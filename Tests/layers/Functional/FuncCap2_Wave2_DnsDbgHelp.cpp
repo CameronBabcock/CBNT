@@ -270,6 +270,7 @@ TEST(Func_Cap2_Wave2, DnsApiCompleteRemaining)
     void* netSrvs = nullptr;
     const auto rNetSrvs = DNS::InvokeDnsGetNetworkServers(bogusGuid, &netSrvCnt, &netSrvs);
     ASSERT_TRUE(rNetSrvs.has_value());
+    EXPECT_LT(*rNetSrvs, 0x10000U);
     if (netSrvs != nullptr)
     {
         static_cast<void>(DNS::InvokeDnsApiFree(netSrvs));
@@ -286,12 +287,14 @@ TEST(Func_Cap2_Wave2, DnsApiCompleteRemaining)
     pInfo.version = 1U;
     const auto rPxy = DNS::InvokeDnsGetProxyInformation(L"localhost", &pInfo, nullptr, nullptr, nullptr);
     ASSERT_TRUE(rPxy.has_value());
+    EXPECT_LT(*rPxy, 0x10000U);
     if (pInfo.proxyName != nullptr) static_cast<void>(DNS::InvokeDnsFreeProxyName(pInfo.proxyName));
     if (pInfo.proxyExceptions != nullptr) static_cast<void>(DNS::InvokeDnsFreeProxyName(pInfo.proxyExceptions));
     pInfo = {};
     pInfo.version = 1U;
     const auto rPxyEx = DNS::InvokeDnsGetProxyInformationEx(L"localhost", 0ULL, &pInfo, nullptr, nullptr, nullptr);
     ASSERT_TRUE(rPxyEx.has_value());
+    EXPECT_LT(*rPxyEx, 0x10000U);
     if (pInfo.proxyName != nullptr) static_cast<void>(DNS::InvokeDnsFreeProxyName(pInfo.proxyName));
     if (pInfo.proxyExceptions != nullptr) static_cast<void>(DNS::InvokeDnsFreeProxyName(pInfo.proxyExceptions));
 
@@ -346,33 +349,34 @@ TEST(Func_Cap2_Wave2, DnsApiCompleteRemaining)
     void* netInfo = nullptr;
     const auto rNi = DNS::InvokeNetInfo_BuildEx(0U, nullptr, &netInfo);
     ASSERT_TRUE(rNi.has_value());
+    EXPECT_EQ(*rNi == 0, netInfo != nullptr);
     if (netInfo != nullptr)
     {
         CbNt::Testing::ExpectBoolFlag(DNS::InvokeNetInfo_IsTcpipConfigChange(std::bit_cast<std::uintptr_t>(netInfo)), "InvokeNetInfo_IsTcpipConfigChange");
-        CbNt::Testing::ExpectVoidAbiCall(DNS::InvokeNetInfo_ResetServerPriorities(static_cast<void**>(netInfo), 0), "InvokeNetInfo_ResetServerPriorities");
+        CbNt::Testing::ExpectVoidOk(DNS::InvokeNetInfo_ResetServerPriorities(static_cast<void**>(netInfo), 0), "InvokeNetInfo_ResetServerPriorities");
         std::array<std::uint8_t, 64> addrBuf{};
         CbNt::Testing::ExpectValNe(DNS::InvokeNetInfo_GetAdapterByAddress(std::bit_cast<std::uintptr_t>(netInfo), addrBuf.data(), 0), 0xFFFFFFFFFFFFFFFFULL, "InvokeNetInfo_GetAdapterByAddress");
-        CbNt::Testing::ExpectVoidAbiCall(DNS::InvokeNetInfo_UpdateDnsInterfaceConfigChange(std::bit_cast<std::uintptr_t>(netInfo)), "InvokeNetInfo_UpdateDnsInterfaceConfigChange");
+        CbNt::Testing::ExpectValIn(DNS::InvokeNetInfo_UpdateDnsInterfaceConfigChange(std::bit_cast<std::uintptr_t>(netInfo)), { 0ULL, 87ULL, 120ULL }, "InvokeNetInfo_UpdateDnsInterfaceConfigChange");
         std::int64_t npOut64 = 0LL;
         std::uint32_t npOut32 = 0U;
         CbNt::Testing::ExpectValIn(DNS::InvokeNetInfo_UpdateNetworkProperties(0U, 0, 0, netInfo, 0U, &npOut64, &npOut32), { 0ULL, 120ULL, 87ULL }, "InvokeNetInfo_UpdateNetworkProperties");
-        CbNt::Testing::ExpectVoidAbiCall(DNS::InvokeNetInfo_UpdateServerReachability(std::bit_cast<std::uintptr_t>(netInfo), 0U, nullptr), "InvokeNetInfo_UpdateServerReachability");
-        CbNt::Testing::ExpectVoidAbiCall(DNS::InvokeNetInfo_Clean(static_cast<void**>(netInfo), 0), "InvokeNetInfo_Clean");
+        CbNt::Testing::ExpectValIn(DNS::InvokeNetInfo_UpdateServerReachability(std::bit_cast<std::uintptr_t>(netInfo), 0U, nullptr), { 0ULL, 87ULL, 120ULL }, "InvokeNetInfo_UpdateServerReachability");
+        CbNt::Testing::ExpectVoidOk(DNS::InvokeNetInfo_Clean(static_cast<void**>(netInfo), 0), "InvokeNetInfo_Clean");
         EXPECT_TRUE(DNS::InvokeNetInfo_Free(netInfo).has_value());
     }
     else
     {
         CbNt::Testing::ExpectBoolFlag(DNS::InvokeNetInfo_IsTcpipConfigChange(0U), "InvokeNetInfo_IsTcpipConfigChange");
-        CbNt::Testing::ExpectVoidAbiCall(DNS::InvokeNetInfo_ResetServerPriorities(nullptr, 0), "InvokeNetInfo_ResetServerPriorities");
+        CbNt::Testing::ExpectVoidOk(DNS::InvokeNetInfo_ResetServerPriorities(nullptr, 0), "InvokeNetInfo_ResetServerPriorities");
         CbNt::Testing::ExpectValNe(DNS::InvokeNetInfo_GetAdapterByAddress(0U, nullptr, 0), 0xFFFFFFFFFFFFFFFFULL, "InvokeNetInfo_GetAdapterByAddress");
-        CbNt::Testing::ExpectVoidAbiCall(DNS::InvokeNetInfo_UpdateDnsInterfaceConfigChange(0U), "InvokeNetInfo_UpdateDnsInterfaceConfigChange");
+        CbNt::Testing::ExpectValIn(DNS::InvokeNetInfo_UpdateDnsInterfaceConfigChange(0U), { 0ULL, 87ULL, 120ULL }, "InvokeNetInfo_UpdateDnsInterfaceConfigChange");
         std::array<std::uint8_t, 256> dummyNi{};
         std::int64_t npOut64 = 0LL;
         std::uint32_t npOut32 = 0U;
         CbNt::Testing::ExpectValIn(DNS::InvokeNetInfo_UpdateNetworkProperties(0U, 0, 0, dummyNi.data(), 0U, &npOut64, &npOut32), { 0ULL, 120ULL, 87ULL }, "InvokeNetInfo_UpdateNetworkProperties");
-        CbNt::Testing::ExpectVoidAbiCall(DNS::InvokeNetInfo_UpdateServerReachability(0U, 0U, nullptr), "InvokeNetInfo_UpdateServerReachability");
+        CbNt::Testing::ExpectValIn(DNS::InvokeNetInfo_UpdateServerReachability(0U, 0U, nullptr), { 0ULL, 87ULL, 120ULL }, "InvokeNetInfo_UpdateServerReachability");
         std::array<void*, 64> dummyNiPtrs{};
-        CbNt::Testing::ExpectVoidAbiCall(DNS::InvokeNetInfo_Clean(dummyNiPtrs.data(), 0), "InvokeNetInfo_Clean");
+        CbNt::Testing::ExpectVoidOk(DNS::InvokeNetInfo_Clean(dummyNiPtrs.data(), 0), "InvokeNetInfo_Clean");
         EXPECT_TRUE(DNS::InvokeNetInfo_Free(nullptr).has_value());
     }
 

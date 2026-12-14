@@ -237,7 +237,9 @@ int ChildWave3ComBaseFailFast4()
 {
     DisableWerUiForFailFast();
 #if defined(_M_X64)
-    static_cast<void>(CB::InvokeOrdinal_230(0U));
+    const auto r230 = CB::InvokeOrdinal_230(0U);
+    if (!r230.has_value()) return 91;
+    if (*r230 != nullptr) return 0;
 #endif
     return 0;
 }
@@ -1112,19 +1114,19 @@ TEST(Func_Cap2_Wave3, ComBaseProxyForwardersStublessAndUserMarshal)
         CbNt::Testing::ExpectPtrNonNull(CB::InvokeOrdinal_186(flagsU8, wireU32, &hNull), "InvokeOrdinal_186[local]");
         umStubMsg.Buffer = wire.data();
         CbNt::Testing::ExpectPtrNonNull(CB::InvokeOrdinal_187(&mFlags, wire.data(), &hOut), "InvokeOrdinal_187[local]");
-        CbNt::Testing::ExpectVoidAbiCall(CB::InvokeOrdinal_188(flagsU8, &hOut), "InvokeOrdinal_188[local]");
+        CbNt::Testing::ExpectLowByteBoolFlag(CB::InvokeOrdinal_188(flagsU8, &hOut), "InvokeOrdinal_188[local]");
         // 190/191/192: HMETAFILEPICT 32 [local]
         wire.fill(0U); umStubMsg.Buffer = wire.data(); hOut = nullptr;
         CbNt::Testing::ExpectPtrNonNull(CB::InvokeOrdinal_190(flagsU8, wire.data(), &hNull), "InvokeOrdinal_190[local]");
         umStubMsg.Buffer = wire.data();
         CbNt::Testing::ExpectPtrNonNull(CB::InvokeOrdinal_191(&mFlags, wire.data(), &hOut), "InvokeOrdinal_191[local]");
-        CbNt::Testing::ExpectVoidAbiCall(CB::InvokeOrdinal_192(flagsU8, &hOut), "InvokeOrdinal_192[local]");
+        CbNt::Testing::ExpectLowByteBoolFlag(CB::InvokeOrdinal_192(flagsU8, &hOut), "InvokeOrdinal_192[local]");
         // 194/195/196: HMETAFILE 32 [local]
         wire.fill(0U); umStubMsg.Buffer = wire.data(); hOut = nullptr;
         CbNt::Testing::ExpectPtrNonNull(CB::InvokeOrdinal_194(flagsU8, wireU32, &hNull), "InvokeOrdinal_194[local]");
         umStubMsg.Buffer = wire.data();
         CbNt::Testing::ExpectPtrNonNull(CB::InvokeOrdinal_195(&mFlags, wire.data(), &hOut), "InvokeOrdinal_195[local]");
-        CbNt::Testing::ExpectVoidAbiCall(CB::InvokeOrdinal_196(flagsU8, &hOut), "InvokeOrdinal_196[local]");
+        CbNt::Testing::ExpectLowByteBoolFlag(CB::InvokeOrdinal_196(flagsU8, &hOut), "InvokeOrdinal_196[local]");
         // 198/199/200: SNB 32 [local]
         wire.fill(0U); umStubMsg.Buffer = wire.data(); hOut = nullptr;
         CbNt::Testing::ExpectPtrNonNull(CB::InvokeOrdinal_198(&mFlags, wire.data(), &hNull), "InvokeOrdinal_198[local]");
@@ -1601,9 +1603,9 @@ TEST(Func_Cap2_Wave3, ComBaseWinRtComInternalAndChildren)
     {
         CbReleasePtr(idH);
     }
-    std::array<std::uintptr_t, 32> fakeStdId{};
+    std::array<std::uintptr_t, 128> fakeStdId{};
     CbNt::Testing::ExpectValNe(CB::InvokeInternalCStdIdentityGetInternalUnk(std::bit_cast<std::uintptr_t>(fakeStdId.data())), 0ULL, "InvokeInternalCStdIdentityGetInternalUnk");
-    CbNt::Testing::ExpectVoidAbiCall(CB::InvokeInternalCStdIdentityUpdateFlags(fakeStdId.data(), 0U), "InvokeInternalCStdIdentityUpdateFlags");
+    CbNt::Testing::ExpectValEq(CB::InvokeInternalCStdIdentityUpdateFlags(fakeStdId.data(), 0U), 0ULL, "InvokeInternalCStdIdentityUpdateFlags");
     EXPECT_LT(CB::InvokeInternalCoRegisterDisconnectCallback(nullptr, 0U, nullptr, nullptr, &outObj).value_or(0), 0);
     EXPECT_LT(CB::InvokeInternalCoRegisterDisconnectCallback(nullptr, 1U, nullptr, nullptr, &outObj).value_or(0), 0);
     EXPECT_LT(CB::InvokeInternalCoUnregisterDisconnectCallback(nullptr).value_or(0), 0);

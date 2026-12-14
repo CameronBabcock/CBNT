@@ -166,21 +166,22 @@ using TFnRtlAvlInsertNodeEx = void(CBNT_NTAPI*)(
 /// @return `NtStatus`.
 /// @note Clean-room binary reconstruction (SysWOW64 ret=NoneB, callconv=NTAPI).
 /// @note Win32 callers: `ntdll!RtlDeleteFunctionTable`, `ntdll!RtlDeleteGrowableFunctionTable`
-using TFnRtlAvlRemoveNode = NtStatus(CBNT_NTAPI*)(void* outputPointer, void* contextStruct);
+using TFnRtlAvlRemoveNode = void(CBNT_NTAPI*)(void* outputPointer, void* contextStruct);
 /// @brief Dynamically resolves `RtlAvlRemoveNode` (build-adaptive, lock-free cached).
 [[nodiscard]] inline std::expected<TFnRtlAvlRemoveNode, NativeError> ResolveRtlAvlRemoveNode() noexcept
 {
     static std::atomic<void*> s_cache{ nullptr };
     return ResolveExportCached<TFnRtlAvlRemoveNode>(s_cache, ModuleNames::NtDll, "RtlAvlRemoveNode");
 }
-[[nodiscard]] inline std::expected<NtStatus, NativeError> InvokeRtlAvlRemoveNode(void* outputPointer, void* contextStruct) noexcept
+[[nodiscard]] inline std::expected<void, NativeError> InvokeRtlAvlRemoveNode(void* outputPointer, void* contextStruct) noexcept
 {
     const auto fn = ResolveRtlAvlRemoveNode();
     if (!fn)
     {
         return std::unexpected{ fn.error() };
     }
-    return (*fn)(outputPointer, contextStruct);
+    (*fn)(outputPointer, contextStruct);
+    return {};
 }
 
 /// @brief Exported ntdll routine `RtlCheckForOrphanedCriticalSections` (clean-room binary inference, ordinal 795, RVA 0xF1230).
@@ -4881,21 +4882,22 @@ using TFnRtlZeroHeap = NtStatus(CBNT_NTAPI*)(void* heap, ULongPtr parameter);
 /// @param destination [out] Source type `PVOID`.
 /// @param length [in] Source type `SIZE_T`.
 /// @return `NtStatus`.
-using TFnRtlZeroMemory = NtStatus(CBNT_NTAPI*)(void* destination, SizeT length);
+using TFnRtlZeroMemory = void(CBNT_NTAPI*)(void* destination, SizeT length);
 /// @brief Dynamically resolves `RtlZeroMemory` (build-adaptive, lock-free cached).
 [[nodiscard]] inline std::expected<TFnRtlZeroMemory, NativeError> ResolveRtlZeroMemory() noexcept
 {
     static std::atomic<void*> s_cache{ nullptr };
     return ResolveExportCached<TFnRtlZeroMemory>(s_cache, ModuleNames::NtDll, "RtlZeroMemory");
 }
-[[nodiscard]] inline std::expected<NtStatus, NativeError> InvokeRtlZeroMemory(void* destination, SizeT length) noexcept
+[[nodiscard]] inline std::expected<void, NativeError> InvokeRtlZeroMemory(void* destination, SizeT length) noexcept
 {
     const auto fn = ResolveRtlZeroMemory();
     if (!fn)
     {
         return std::unexpected{ fn.error() };
     }
-    return (*fn)(destination, length);
+    (*fn)(destination, length);
+    return {};
 }
 
 /// @brief Exported ntdll routine `RtlpNotOwnerCriticalSection` (clean-room binary inference, ordinal 1725, RVA 0x1D2B0).
@@ -4946,21 +4948,22 @@ using TFnRtlpUnWaitCriticalSection = NtStatus(CBNT_NTAPI*)(RtlCriticalSection* c
 /// @param criticalSection [in,out] Source type `PVOID`.
 /// @return `NtStatus`.
 /// @note ICF-folded 3-byte no-op stub at RVA 0xFA5F0 on native x64 Build 26340.
-using TFnRtlpWaitForCriticalSection = NtStatus(CBNT_NTAPI*)(void* criticalSection);
+using TFnRtlpWaitForCriticalSection = void(CBNT_NTAPI*)(void* criticalSection);
 /// @brief Dynamically resolves `RtlpWaitForCriticalSection` (build-adaptive, lock-free cached).
 [[nodiscard]] inline std::expected<TFnRtlpWaitForCriticalSection, NativeError> ResolveRtlpWaitForCriticalSection() noexcept
 {
     static std::atomic<void*> s_cache{ nullptr };
     return ResolveExportCached<TFnRtlpWaitForCriticalSection>(s_cache, ModuleNames::NtDll, "RtlpWaitForCriticalSection");
 }
-[[nodiscard]] inline std::expected<NtStatus, NativeError> InvokeRtlpWaitForCriticalSection(void* criticalSection) noexcept
+[[nodiscard]] inline std::expected<void, NativeError> InvokeRtlpWaitForCriticalSection(void* criticalSection) noexcept
 {
     const auto fn = ResolveRtlpWaitForCriticalSection();
     if (!fn)
     {
         return std::unexpected{ fn.error() };
     }
-    return (*fn)(criticalSection);
+    (*fn)(criticalSection);
+    return {};
 }
 
 } // namespace CbNt::Native

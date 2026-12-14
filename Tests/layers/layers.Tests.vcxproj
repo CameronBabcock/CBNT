@@ -90,6 +90,7 @@
     <ClCompile Include="Functional\Func_Arguments_KernelBase_Text.cpp" />
     <ClCompile Include="Functional\Func_Arguments_UcrtMath.cpp" />
     <ClCompile Include="Functional\Func_Arguments_Shell32_Text.cpp" />
+    <ClCompile Include="Functional\Func_Arguments_ShellWorkers.cpp" />
     <ClCompile Include="Functional\Func_Arguments_ShlwApi_Text.cpp" />
     <ClCompile Include="Functional\Func_LayerInstrumentedRoundTripTests.cpp" />
     <ClCompile Include="Functional\FuncBatch1_UcrtBase_MathAndChar.cpp" />
@@ -181,6 +182,29 @@
     <ClCompile Include="Functional\FuncMulti_NCrypt.cpp" />
     <ClCompile Include="Functional\FuncMulti_WinHttp.cpp" />
     <ClCompile Include="Functional\FuncMulti_BCrypt.cpp" />
+    <ClCompile Include="Functional\Func_Cap3_AdvApi32.cpp" />
+    <ClCompile Include="Functional\Func_Cap3_BCrypt.cpp" />
+    <ClCompile Include="Functional\Func_Cap3_CfgMgr32.cpp" />
+    <ClCompile Include="Functional\Func_Cap3_ComBase.cpp" />
+    <ClCompile Include="Functional\Func_Cap3_Crypt32.cpp" />
+    <ClCompile Include="Functional\Func_Cap3_DbgHelp.cpp" />
+    <ClCompile Include="Functional\Func_Cap3_DnsApi.cpp" />
+    <ClCompile Include="Functional\Func_Cap3_Gdi32Full.cpp" />
+    <ClCompile Include="Functional\Func_Cap3_Kernel32.cpp" />
+    <ClCompile Include="Functional\Func_Cap3_KernelBase.cpp" />
+    <ClCompile Include="Functional\Func_Cap3_NCrypt.cpp" />
+    <ClCompile Include="Functional\Func_Cap3_Ole32.cpp" />
+    <ClCompile Include="Functional\Func_Cap3_RpcRt4.cpp" />
+    <ClCompile Include="Functional\Func_Cap3_SecHost.cpp" />
+    <ClCompile Include="Functional\Func_Cap3_Shell32.cpp" />
+    <ClCompile Include="Functional\Func_Cap3_ShlwApi.cpp" />
+    <ClCompile Include="Functional\Func_Cap3_UcrtBase.cpp" />
+    <ClCompile Include="Functional\Func_Cap3_User32.cpp" />
+    <ClCompile Include="Functional\Func_Cap3_WinHttp.cpp" />
+    <ClCompile Include="Functional\Func_Cap3_Ws2_32.cpp" />
+    <ClCompile Include="Functional\Func_Cap3_ChildRepeats.cpp" />
+    <ClCompile Include="Functional\Func_Cap3_DualMode_Layers.cpp" />
+    <ClCompile Include="Functional\Func_Cap3_DualMode_UcrtBase.cpp" />
   </ItemGroup>
   <ItemGroup>
     <ProjectReference Include="..\..\ThirdParty\googletest\GoogleTest.vcxproj">

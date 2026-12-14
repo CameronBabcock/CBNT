@@ -1093,7 +1093,7 @@ void NativeTestFixtures::Initialize() noexcept
         };
         if (creator.IsValid())
         {
-            constexpr std::string_view kPayload = "CBNTProbe";
+            constexpr std::string_view kPayload = "WindowsAPIProbe";
             DWORD written = 0U;
             static_cast<void>(::WriteFile(creator.Get(), kPayload.data(), static_cast<DWORD>(kPayload.size()), &written, nullptr));
             m_fileRo.Reset(::CreateFileW(

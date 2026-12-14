@@ -50,7 +50,7 @@ VTL1 trustlet syscall stub `iumdll!IumCreateSecureDevice` (SSN `0x08000002`): tr
 | # | Parameter | Type | Dir | Size (x64/x86) | Description |
 | ---: | :--- | :--- | :---: | :---: | :--- |
 | 0 | `contextBuffer` | `void*` | `inout, opt` | `8/4B` | Pointer (`void*`) referencing context buffer storage. |
-| 1 | `outValue64` | `UINT64*` | `out` | `8/4B` | Pointer (`UINT64*`) to caller-supplied storage receiving out value64 on output. |
+| 1 | `secureOutput64` | `UINT64*` | `out` | `8/4B` | Writable `UINT64*` destination populated by `IumCreateSecureDevice` with VTL1 isolated secure service output data. |
 
 - **Returns:** `NTSTATUS` (VTL1 syscall status).
 - **Possible Error / Status Codes:** `STATUS_SUCCESS`, `STATUS_INVALID_PARAMETER`, `STATUS_ACCESS_DENIED`
@@ -70,8 +70,8 @@ VTL1 trustlet syscall stub `iumdll!IumCreateSecureSection` (SSN `0x08000003`): t
 
 | # | Parameter | Type | Dir | Size (x64/x86) | Description |
 | ---: | :--- | :--- | :---: | :---: | :--- |
-| 0 | `outValue64` | `UINT64*` | `out` | `8/4B` | Pointer (`UINT64*`) to caller-supplied storage receiving out value64 on output. |
-| 1 | `optionValue` | `INT64` | `in, opt` | `8/8B` | Value parameter (`INT64`) specifying option value. |
+| 0 | `secureOutput64` | `UINT64*` | `out` | `8/4B` | Writable `UINT64*` destination populated by `IumCreateSecureSection` with VTL1 isolated secure service output data. |
+| 1 | `secureOptions` | `INT64` | `in, opt` | `8/8B` | `INT64` VTL1 isolated secure service argument supplied to `IumCreateSecureSection` (slot 1). |
 | 2 | `optionValueSecondary` | `ULONGLONG` | `in, opt` | `8/8B` | Value parameter (`ULONGLONG`) specifying option value secondary. |
 | 3 | `PageProtection` | `unsigned int` | `in` | `4/4B` | Value parameter (`unsigned int`) specifying page protection. |
 | 4 | `value` | `unsigned int` | `in` | `4/4B` | Value parameter (`unsigned int`) specifying value. |
@@ -95,8 +95,8 @@ VTL1 trustlet syscall stub `iumdll!IumCreateSecureSectionSpecifyPages` (SSN `0x0
 
 | # | Parameter | Type | Dir | Size (x64/x86) | Description |
 | ---: | :--- | :--- | :---: | :---: | :--- |
-| 0 | `outValue64` | `UINT64*` | `out` | `8/4B` | Pointer (`UINT64*`) to caller-supplied storage receiving out value64 on output. |
-| 1 | `optionValue` | `INT64` | `in, opt` | `8/8B` | Value parameter (`INT64`) specifying option value. |
+| 0 | `secureOutput64` | `UINT64*` | `out` | `8/4B` | Writable `UINT64*` destination populated by `IumCreateSecureSectionSpecifyPages` with VTL1 isolated secure service output data. |
+| 1 | `secureOptions` | `INT64` | `in, opt` | `8/8B` | `INT64` VTL1 isolated secure service argument supplied to `IumCreateSecureSectionSpecifyPages` (slot 1). |
 | 2 | `BugCheckParameter3` | `struct _RTL_BALANCED_NODE*` | `in` | `8/4B` | Pointer (`struct _RTL_BALANCED_NODE*`) referencing bug check parameter3 storage. |
 | 3 | `value` | `unsigned int` | `in` | `4/4B` | Value parameter (`unsigned int`) specifying value. |
 | 4 | `PageProtection` | `unsigned int` | `in` | `4/4B` | Value parameter (`unsigned int`) specifying page protection. |
@@ -121,7 +121,7 @@ VTL1 trustlet syscall stub `iumdll!IumCrypto` (SSN `0x08000005`): transitions in
 
 | # | Parameter | Type | Dir | Size (x64/x86) | Description |
 | ---: | :--- | :--- | :---: | :---: | :--- |
-| 0 | `contextValue` | `INT64` | `in, opt` | `8/8B` | Value parameter (`INT64`) specifying context value. |
+| 0 | `secureSubject` | `INT64` | `in, opt` | `8/8B` | `INT64` VTL1 isolated secure service argument supplied to `IumCrypto` (slot 0). |
 
 - **Returns:** `NTSTATUS` (VTL1 syscall status).
 - **Possible Error / Status Codes:** `STATUS_SUCCESS`, `STATUS_INVALID_SYSTEM_SERVICE`, `STATUS_ACCESS_DENIED`, `STATUS_INVALID_PARAMETER`
@@ -143,10 +143,10 @@ VTL1 trustlet syscall stub `iumdll!IumDmaMapMemory` (SSN `0x08000006`): transiti
 | ---: | :--- | :--- | :---: | :---: | :--- |
 | 0 | `hObject` | `HANDLE` | `in, opt` | `8/4B` | Handle (`HANDLE`) identifying the target object. |
 | 1 | `hObject2` | `HANDLE` | `in` | `8/4B` | Handle (`HANDLE`) identifying the target object2. |
-| 2 | `optionValue` | `INT64` | `in, opt` | `8/8B` | Value parameter (`INT64`) specifying option value. |
+| 2 | `secureOptions` | `INT64` | `in, opt` | `8/8B` | `INT64` VTL1 isolated secure service argument supplied to `IumDmaMapMemory` (slot 2). |
 | 3 | `optionValueSecondary` | `ULONGLONG` | `in, opt` | `8/8B` | Value parameter (`ULONGLONG`) specifying option value secondary. |
 | 4 | `value` | `int` | `in` | `4/4B` | Value parameter (`int`) specifying value. |
-| 5 | `outValue64` | `UINT64*` | `out` | `8/4B` | Pointer (`UINT64*`) to caller-supplied storage receiving out value64 on output. |
+| 5 | `secureOutput64` | `UINT64*` | `out` | `8/4B` | Writable `UINT64*` destination populated by `IumDmaMapMemory` with VTL1 isolated secure service output data. |
 | 6 | `Address` | `void*` | `in` | `8/4B` | Pointer (`void*`) referencing address storage. |
 | 7 | `contextBuffer` | `void*` | `inout, opt` | `8/4B` | Pointer (`void*`) referencing context buffer storage. |
 
@@ -185,7 +185,7 @@ VTL1 trustlet syscall stub `iumdll!IumFlushSecureSectionBuffers` (SSN `0x0800000
 | # | Parameter | Type | Dir | Size (x64/x86) | Description |
 | ---: | :--- | :--- | :---: | :---: | :--- |
 | 0 | `hObject` | `HANDLE` | `in` | `8/4B` | Handle (`HANDLE`) identifying the target object. |
-| 1 | `optionValue` | `ULONGLONG` | `in, opt` | `8/8B` | Value parameter (`ULONGLONG`) specifying option value. |
+| 1 | `secureOptions` | `ULONGLONG` | `in, opt` | `8/8B` | `ULONGLONG` VTL1 isolated secure service argument supplied to `IumFlushSecureSectionBuffers` (slot 1). |
 | 2 | `optionValueSecondary` | `INT64` | `in, opt` | `8/8B` | Value parameter (`INT64`) specifying option value secondary. |
 
 - **Returns:** `NTSTATUS` (VTL1 syscall status).
@@ -207,8 +207,8 @@ VTL1 trustlet syscall stub `iumdll!IumGetDmaEnabler` (SSN `0x08000009`): transit
 | # | Parameter | Type | Dir | Size (x64/x86) | Description |
 | ---: | :--- | :--- | :---: | :---: | :--- |
 | 0 | `hObject` | `HANDLE` | `in` | `8/4B` | Handle (`HANDLE`) identifying the target object. |
-| 1 | `optionValue` | `INT64` | `in, opt` | `8/8B` | Value parameter (`INT64`) specifying option value. |
-| 2 | `outValue64` | `UINT64*` | `out` | `8/4B` | Pointer (`UINT64*`) to caller-supplied storage receiving out value64 on output. |
+| 1 | `secureOptions` | `INT64` | `in, opt` | `8/8B` | `INT64` VTL1 isolated secure service argument supplied to `IumGetDmaEnabler` (slot 1). |
+| 2 | `secureOutput64` | `UINT64*` | `out` | `8/4B` | Writable `UINT64*` destination populated by `IumGetDmaEnabler` with VTL1 isolated secure service output data. |
 
 - **Returns:** `NTSTATUS` (VTL1 syscall status).
 - **Possible Error / Status Codes:** `STATUS_SUCCESS`, `STATUS_ACCESS_DENIED`, `STATUS_NOT_SUPPORTED`, `STATUS_INVALID_PARAMETER`, `STATUS_NOT_FOUND`, `STATUS_UNSUCCESSFUL`
@@ -228,7 +228,7 @@ VTL1 trustlet syscall stub `iumdll!IumGetExposedSecureSection` (SSN `0x0800000A`
 
 | # | Parameter | Type | Dir | Size (x64/x86) | Description |
 | ---: | :--- | :--- | :---: | :---: | :--- |
-| 0 | `outValue64` | `UINT64*` | `out` | `8/4B` | Pointer (`UINT64*`) to caller-supplied storage receiving out value64 on output. |
+| 0 | `secureOutput64` | `UINT64*` | `out` | `8/4B` | Writable `UINT64*` destination populated by `IumGetExposedSecureSection` with VTL1 isolated secure service output data. |
 | 1 | `hObject` | `HANDLE` | `in` | `8/4B` | Handle (`HANDLE`) identifying the target object. |
 
 - **Returns:** `NTSTATUS` (VTL1 syscall status).
@@ -272,11 +272,11 @@ VTL1 trustlet syscall stub `iumdll!IumMapSecureIo` (SSN `0x0800000C`): transitio
 | # | Parameter | Type | Dir | Size (x64/x86) | Description |
 | ---: | :--- | :--- | :---: | :---: | :--- |
 | 0 | `hObject` | `HANDLE` | `in` | `8/4B` | Handle (`HANDLE`) identifying the target object. |
-| 1 | `optionValue` | `ULONGLONG` | `in, opt` | `8/8B` | Value parameter (`ULONGLONG`) specifying option value. |
+| 1 | `secureOptions` | `ULONGLONG` | `in, opt` | `8/8B` | `ULONGLONG` VTL1 isolated secure service argument supplied to `IumMapSecureIo` (slot 1). |
 | 2 | `optionValueSecondary` | `ULONGLONG` | `in, opt` | `8/8B` | Value parameter (`ULONGLONG`) specifying option value secondary. |
 | 3 | `value` | `int` | `in` | `4/4B` | Value parameter (`int`) specifying value. |
 | 4 | `optionValueExtra` | `ULONGLONG` | `in, opt` | `8/8B` | Value parameter (`ULONGLONG`) specifying option value extra. |
-| 5 | `outValue64` | `UINT64*` | `out` | `8/4B` | Pointer (`UINT64*`) to caller-supplied storage receiving out value64 on output. |
+| 5 | `secureOutput64` | `UINT64*` | `out` | `8/4B` | Writable `UINT64*` destination populated by `IumMapSecureIo` with VTL1 isolated secure service output data. |
 
 - **Returns:** `NTSTATUS` (VTL1 syscall status).
 - **Possible Error / Status Codes:** `STATUS_SUCCESS`, `STATUS_NOT_IMPLEMENTED`, `STATUS_OBJECT_TYPE_MISMATCH`, `STATUS_INVALID_PARAMETER`, `STATUS_ACCESS_DENIED`
@@ -312,8 +312,8 @@ VTL1 trustlet syscall stub `iumdll!IumOpenSecureSection` (SSN `0x0800000E`): tra
 
 | # | Parameter | Type | Dir | Size (x64/x86) | Description |
 | ---: | :--- | :--- | :---: | :---: | :--- |
-| 0 | `outValue64` | `UINT64*` | `out` | `8/4B` | Pointer (`UINT64*`) to caller-supplied storage receiving out value64 on output. |
-| 1 | `optionValue` | `INT64` | `in, opt` | `8/8B` | Value parameter (`INT64`) specifying option value. |
+| 0 | `secureOutput64` | `UINT64*` | `out` | `8/4B` | Writable `UINT64*` destination populated by `IumOpenSecureSection` with VTL1 isolated secure service output data. |
+| 1 | `secureOptions` | `INT64` | `in, opt` | `8/8B` | `INT64` VTL1 isolated secure service argument supplied to `IumOpenSecureSection` (slot 1). |
 
 - **Returns:** `NTSTATUS` (VTL1 syscall status).
 - **Possible Error / Status Codes:** `STATUS_SUCCESS`, `STATUS_ACCESS_DENIED`, `STATUS_INVALID_PARAMETER`
@@ -355,7 +355,7 @@ VTL1 trustlet syscall stub `iumdll!IumProtectSecureIo` (SSN `0x08000010`): trans
 
 | # | Parameter | Type | Dir | Size (x64/x86) | Description |
 | ---: | :--- | :--- | :---: | :---: | :--- |
-| 0 | `outValue64` | `ULONGLONG*` | `out` | `8/4B` | Pointer (`ULONGLONG*`) to caller-supplied storage receiving out value64 on output. |
+| 0 | `secureOutput64` | `ULONGLONG*` | `out` | `8/4B` | Writable `ULONGLONG*` destination populated by `IumProtectSecureIo` with VTL1 isolated secure service output data. |
 | 1 | `pValue` | `const ULONGLONG*` | `in` | `8/4B` | Read-only pointer (`const ULONGLONG*`) supplying value input data. |
 | 2 | `value` | `int` | `in` | `4/4B` | Value parameter (`int`) specifying value. |
 
@@ -379,7 +379,7 @@ VTL1 trustlet syscall stub `iumdll!IumQuerySecureDeviceInformation` (SSN `0x0800
 | ---: | :--- | :--- | :---: | :---: | :--- |
 | 0 | `hObject` | `HANDLE` | `in` | `8/4B` | Handle (`HANDLE`) identifying the target object. |
 | 1 | `value` | `int` | `in` | `4/4B` | Value parameter (`int`) specifying value. |
-| 2 | `outValue64` | `UINT64*` | `out` | `8/4B` | Pointer (`UINT64*`) to caller-supplied storage receiving out value64 on output. |
+| 2 | `secureOutput64` | `UINT64*` | `out` | `8/4B` | Writable `UINT64*` destination populated by `IumQuerySecureDeviceInformation` with VTL1 isolated secure service output data. |
 | 3 | `Address` | `void*` | `in` | `8/4B` | Pointer (`void*`) referencing address storage. |
 
 - **Returns:** `NTSTATUS` (VTL1 syscall status).
@@ -402,7 +402,7 @@ VTL1 trustlet syscall stub `iumdll!IumSecureStorageGet` (SSN `0x08000012`): tran
 | ---: | :--- | :--- | :---: | :---: | :--- |
 | 0 | `value` | `unsigned int` | `in` | `4/4B` | Value parameter (`unsigned int`) specifying value. |
 | 1 | `Address` | `void*` | `in, opt` | `8/4B` | Pointer (`void*`) referencing address storage. |
-| 2 | `outValue64` | `UINT64*` | `out` | `8/4B` | Pointer (`UINT64*`) to caller-supplied storage receiving out value64 on output. |
+| 2 | `secureOutput64` | `UINT64*` | `out` | `8/4B` | Writable `UINT64*` destination populated by `IumSecureStorageGet` with VTL1 isolated secure service output data. |
 
 - **Returns:** `NTSTATUS` (VTL1 syscall status).
 - **Possible Error / Status Codes:** `STATUS_SUCCESS`, `STATUS_ACCESS_DENIED`, `STATUS_INVALID_PARAMETER`, `STATUS_BUFFER_TOO_SMALL`
@@ -424,7 +424,7 @@ VTL1 trustlet syscall stub `iumdll!IumSecureStoragePut` (SSN `0x08000013`): tran
 | ---: | :--- | :--- | :---: | :---: | :--- |
 | 0 | `value` | `unsigned int` | `in` | `4/4B` | Value parameter (`unsigned int`) specifying value. |
 | 1 | `Src` | `const void*` | `in` | `8/4B` | Read-only pointer (`const void*`) supplying src input data. |
-| 2 | `optionValue` | `ULONGLONG` | `in, opt` | `8/8B` | Value parameter (`ULONGLONG`) specifying option value. |
+| 2 | `secureOptions` | `ULONGLONG` | `in, opt` | `8/8B` | `ULONGLONG` VTL1 isolated secure service argument supplied to `IumSecureStoragePut` (slot 2). |
 
 - **Returns:** `NTSTATUS` (VTL1 syscall status).
 - **Possible Error / Status Codes:** `STATUS_SUCCESS`, `STATUS_ACCESS_DENIED`, `STATUS_INVALID_PARAMETER`
@@ -445,7 +445,7 @@ VTL1 trustlet syscall stub `iumdll!IumSetDmaTargetProperties` (SSN `0x08000014`)
 | # | Parameter | Type | Dir | Size (x64/x86) | Description |
 | ---: | :--- | :--- | :---: | :---: | :--- |
 | 0 | `hObject` | `HANDLE` | `in` | `8/4B` | Handle (`HANDLE`) identifying the target object. |
-| 1 | `optionValue` | `INT64` | `in, opt` | `8/8B` | Value parameter (`INT64`) specifying option value. |
+| 1 | `secureOptions` | `INT64` | `in, opt` | `8/8B` | `INT64` VTL1 isolated secure service argument supplied to `IumSetDmaTargetProperties` (slot 1). |
 | 2 | `value` | `char` | `in` | `1/1B` | Value parameter (`char`) specifying value. |
 
 - **Returns:** `NTSTATUS` (VTL1 syscall status).
@@ -466,7 +466,7 @@ VTL1 trustlet syscall stub `iumdll!IumSetPolicyExtension` (SSN `0x08000015`): tr
 
 | # | Parameter | Type | Dir | Size (x64/x86) | Description |
 | ---: | :--- | :--- | :---: | :---: | :--- |
-| 0 | `contextValue` | `ULONGLONG` | `in, opt` | `8/8B` | Value parameter (`ULONGLONG`) specifying context value. |
+| 0 | `secureTarget` | `ULONGLONG` | `in, opt` | `8/8B` | `ULONGLONG` VTL1 isolated secure service argument supplied to `IumSetPolicyExtension` (slot 0). |
 
 - **Returns:** `NTSTATUS` (VTL1 syscall status).
 - **Possible Error / Status Codes:** `STATUS_SUCCESS`, `STATUS_NOT_SUPPORTED`, `STATUS_ALREADY_COMPLETE`, `STATUS_NOT_FOUND`, `STATUS_ACCESS_DENIED`, `STATUS_INVALID_PARAMETER`
@@ -486,7 +486,7 @@ VTL1 trustlet syscall stub `iumdll!IumUnmapSecureIo` (SSN `0x08000016`): transit
 
 | # | Parameter | Type | Dir | Size (x64/x86) | Description |
 | ---: | :--- | :--- | :---: | :---: | :--- |
-| 0 | `contextValue` | `ULONGLONG` | `in, opt` | `8/8B` | Value parameter (`ULONGLONG`) specifying context value. |
+| 0 | `secureSubject` | `ULONGLONG` | `in, opt` | `8/8B` | `ULONGLONG` VTL1 isolated secure service argument supplied to `IumUnmapSecureIo` (slot 0). |
 
 - **Returns:** `NTSTATUS` (VTL1 syscall status).
 - **Possible Error / Status Codes:** `STATUS_SUCCESS`, `STATUS_CONFLICTING_ADDRESSES`, `STATUS_ACCESS_DENIED`, `STATUS_INVALID_PARAMETER`
@@ -542,8 +542,8 @@ VTL1 trustlet base runtime export `iumbase!AssignMemoryToSocDomain` (PDB-verifie
 
 | # | Parameter | Type | Dir | Size (x64/x86) | Description |
 | ---: | :--- | :--- | :---: | :---: | :--- |
-| 0 | `contextValue` | `INT64` | `in, opt` | `8/8B` | Value parameter (`INT64`) specifying context value. |
-| 1 | `optionValue` | `INT64` | `in, opt` | `8/8B` | Value parameter (`INT64`) specifying option value. |
+| 0 | `secureSubject` | `INT64` | `in, opt` | `8/8B` | `INT64` argument forwarded by `AssignMemoryToSocDomain` directly into `IumAssignMemoryToSocDomain` (slot 1) during VTL1 isolated user mode processing. |
+| 1 | `secureOptions` | `INT64` | `in, opt` | `8/8B` | `INT64` argument forwarded by `AssignMemoryToSocDomain` directly into `IumAssignMemoryToSocDomain` (slot 2) during VTL1 isolated user mode processing. |
 | 2 | `value` | `unsigned int` | `in` | `4/4B` | Value parameter (`unsigned int`) specifying value. |
 | 3 | `valueSecondary` | `int` | `in` | `4/4B` | Value parameter (`int`) specifying value secondary. |
 | 4 | `valueExtra` | `int` | `in` | `4/4B` | Value parameter (`int`) specifying value extra. |
@@ -582,7 +582,7 @@ VTL1 trustlet base runtime export `iumbase!CreateSecureDevice` (PDB-verified, ar
 
 | # | Parameter | Type | Dir | Size (x64/x86) | Description |
 | ---: | :--- | :--- | :---: | :---: | :--- |
-| 0 | `contextValue` | `INT64` | `in, opt` | `8/8B` | Value parameter (`INT64`) specifying context value. |
+| 0 | `secureSubject` | `INT64` | `in, opt` | `8/8B` | `INT64` argument forwarded by `CreateSecureDevice` directly into `IumCreateSecureDevice` (slot 0) during VTL1 isolated user mode processing. |
 
 - **Returns:** `NTSTATUS / BOOL`.
 - **Possible Error / Status Codes:** `STATUS_SUCCESS`, `STATUS_INVALID_PARAMETER`, `STATUS_ACCESS_DENIED`
@@ -601,10 +601,10 @@ VTL1 trustlet base runtime export `iumbase!CreateSecureSection` (PDB-verified, a
 
 | # | Parameter | Type | Dir | Size (x64/x86) | Description |
 | ---: | :--- | :--- | :---: | :---: | :--- |
-| 0 | `contextValue` | `INT64` | `in, opt` | `8/8B` | Value parameter (`INT64`) specifying context value. |
+| 0 | `secureSubject` | `INT64` | `in, opt` | `8/8B` | `INT64` argument forwarded by `CreateSecureSection` directly into `IumCreateSecureSection` (slot 1) during VTL1 isolated user mode processing. |
 | 1 | `value` | `unsigned int` | `in` | `4/4B` | Value parameter (`unsigned int`) specifying value. |
 | 2 | `valueSecondary` | `int` | `in` | `4/4B` | Value parameter (`int`) specifying value secondary. |
-| 3 | `optionValue` | `INT64` | `in, opt` | `8/8B` | Value parameter (`INT64`) specifying option value. |
+| 3 | `secureOptions` | `INT64` | `in, opt` | `8/8B` | `INT64` argument forwarded by `CreateSecureSection` directly into `IumCreateSecureSection` (slot 2) during VTL1 isolated user mode processing. |
 | 4 | `valueExtra` | `int` | `in` | `4/4B` | Value parameter (`int`) specifying value extra. |
 
 - **Returns:** `NTSTATUS / BOOL`.
@@ -624,8 +624,8 @@ VTL1 trustlet base runtime export `iumbase!CreateSecureSectionSpecifyPages` (PDB
 
 | # | Parameter | Type | Dir | Size (x64/x86) | Description |
 | ---: | :--- | :--- | :---: | :---: | :--- |
-| 0 | `contextValue` | `INT64` | `in, opt` | `8/8B` | Value parameter (`INT64`) specifying context value. |
-| 1 | `optionValue` | `INT64` | `in, opt` | `8/8B` | Value parameter (`INT64`) specifying option value. |
+| 0 | `secureSubject` | `INT64` | `in, opt` | `8/8B` | `INT64` argument forwarded by `CreateSecureSectionSpecifyPages` directly into `IumCreateSecureSectionSpecifyPages` (slot 1) during VTL1 isolated user mode processing. |
+| 1 | `secureOptions` | `INT64` | `in, opt` | `8/8B` | `INT64` argument forwarded by `CreateSecureSectionSpecifyPages` directly into `IumCreateSecureSectionSpecifyPages` (slot 2) during VTL1 isolated user mode processing. |
 | 2 | `value` | `unsigned int` | `in` | `4/4B` | Value parameter (`unsigned int`) specifying value. |
 | 3 | `valueSecondary` | `int` | `in` | `4/4B` | Value parameter (`int`) specifying value secondary. |
 | 4 | `valueExtra` | `int` | `in` | `4/4B` | Value parameter (`int`) specifying value extra. |
@@ -648,12 +648,12 @@ VTL1 trustlet base runtime export `iumbase!DecryptData` (PDB-verified, arity `6`
 
 | # | Parameter | Type | Dir | Size (x64/x86) | Description |
 | ---: | :--- | :--- | :---: | :---: | :--- |
-| 0 | `contextValue` | `INT64` | `in, opt` | `8/8B` | Value parameter (`INT64`) specifying context value. |
-| 1 | `optionValue` | `INT64` | `in, opt` | `8/8B` | Value parameter (`INT64`) specifying option value. |
+| 0 | `reservedAbiField` | `INT64` | `in, opt` | `8/8B` | Reserved `INT64` ABI slot not read by `DecryptData` in security descriptor, token, or audit; callers should pass zero for calling-convention compatibility. |
+| 1 | `reservedAbiFieldPrimary` | `INT64` | `in, opt` | `8/8B` | Reserved `INT64` ABI slot not read by `DecryptData` in security descriptor, token, or audit; callers should pass zero for calling-convention compatibility. |
 | 2 | `optionValueSecondary` | `INT64` | `in, opt` | `8/8B` | Value parameter (`INT64`) specifying option value secondary. |
 | 3 | `optionValueExtra` | `INT64` | `in, opt` | `8/8B` | Value parameter (`INT64`) specifying option value extra. |
-| 4 | `outValue64` | `UINT64*` | `out` | `8/4B` | Pointer (`UINT64*`) to caller-supplied storage receiving out value64 on output. |
-| 5 | `outValue` | `UINT32*` | `out` | `8/4B` | Pointer (`UINT32*`) to caller-supplied storage receiving out value on output. |
+| 4 | `securityOutput64` | `UINT64*` | `out` | `8/4B` | Writable `UINT64*` destination populated by `DecryptData` with security descriptor, token, or audit output data. |
+| 5 | `securityValueOut` | `UINT32*` | `out` | `8/4B` | Writable `UINT32*` destination populated by `DecryptData` with security descriptor, token, or audit output data. |
 
 - **Returns:** `NTSTATUS / BOOL`.
 - **Possible Error / Status Codes:** `STATUS_SUCCESS`, `STATUS_INVALID_SYSTEM_SERVICE`, `STATUS_ACCESS_DENIED`, `STATUS_INVALID_PARAMETER`
@@ -672,11 +672,11 @@ VTL1 trustlet base runtime export `iumbase!DecryptISKBoundData` (PDB-verified, a
 
 | # | Parameter | Type | Dir | Size (x64/x86) | Description |
 | ---: | :--- | :--- | :---: | :---: | :--- |
-| 0 | `contextValue` | `INT64` | `in, opt` | `8/8B` | Value parameter (`INT64`) specifying context value. |
-| 1 | `optionValue` | `INT64` | `in, opt` | `8/8B` | Value parameter (`INT64`) specifying option value. |
+| 0 | `reservedAbiField` | `INT64` | `in, opt` | `8/8B` | Reserved `INT64` ABI slot not read by `DecryptISKBoundData` in security descriptor, token, or audit; callers should pass zero for calling-convention compatibility. |
+| 1 | `reservedAbiFieldPrimary` | `INT64` | `in, opt` | `8/8B` | Reserved `INT64` ABI slot not read by `DecryptISKBoundData` in security descriptor, token, or audit; callers should pass zero for calling-convention compatibility. |
 | 2 | `optionValueSecondary` | `INT64` | `in, opt` | `8/8B` | Value parameter (`INT64`) specifying option value secondary. |
 | 3 | `optionValueExtra` | `INT64` | `in, opt` | `8/8B` | Value parameter (`INT64`) specifying option value extra. |
-| 4 | `outValue64` | `UINT64*` | `out` | `8/4B` | Pointer (`UINT64*`) to caller-supplied storage receiving out value64 on output. |
+| 4 | `securityOutput64` | `UINT64*` | `out` | `8/4B` | Writable `UINT64*` destination populated by `DecryptISKBoundData` with security descriptor, token, or audit output data. |
 
 - **Returns:** `NTSTATUS / BOOL`.
 - **Possible Error / Status Codes:** `STATUS_SUCCESS`, `STATUS_INVALID_SYSTEM_SERVICE`, `STATUS_ACCESS_DENIED`, `STATUS_INVALID_PARAMETER`
@@ -695,8 +695,8 @@ VTL1 trustlet base runtime export `iumbase!DmaMapMemory` (PDB-verified, arity `7
 
 | # | Parameter | Type | Dir | Size (x64/x86) | Description |
 | ---: | :--- | :--- | :---: | :---: | :--- |
-| 0 | `contextValue` | `INT64` | `in, opt` | `8/8B` | Value parameter (`INT64`) specifying context value. |
-| 1 | `optionValue` | `INT64` | `in, opt` | `8/8B` | Value parameter (`INT64`) specifying option value. |
+| 0 | `secureSubject` | `INT64` | `in, opt` | `8/8B` | `INT64` argument forwarded by `DmaMapMemory` directly into `IumDmaMapMemory` (slot 0) during VTL1 isolated user mode processing. |
+| 1 | `secureOptions` | `INT64` | `in, opt` | `8/8B` | `INT64` argument forwarded by `DmaMapMemory` directly into `IumDmaMapMemory` (slot 1) during VTL1 isolated user mode processing. |
 | 2 | `optionValueSecondary` | `INT64` | `in, opt` | `8/8B` | Value parameter (`INT64`) specifying option value secondary. |
 | 3 | `optionValueExtra` | `INT64` | `in, opt` | `8/8B` | Value parameter (`INT64`) specifying option value extra. |
 | 4 | `value` | `int` | `in` | `4/4B` | Value parameter (`int`) specifying value. |
@@ -735,13 +735,13 @@ VTL1 trustlet base runtime export `iumbase!EncryptData` (PDB-verified, arity `8`
 
 | # | Parameter | Type | Dir | Size (x64/x86) | Description |
 | ---: | :--- | :--- | :---: | :---: | :--- |
-| 0 | `contextValue` | `INT64` | `in, opt` | `8/8B` | Value parameter (`INT64`) specifying context value. |
-| 1 | `optionValue` | `INT64` | `in, opt` | `8/8B` | Value parameter (`INT64`) specifying option value. |
+| 0 | `reservedAbiField` | `INT64` | `in, opt` | `8/8B` | Reserved `INT64` ABI slot not read by `EncryptData` in security descriptor, token, or audit; callers should pass zero for calling-convention compatibility. |
+| 1 | `reservedAbiFieldPrimary` | `INT64` | `in, opt` | `8/8B` | Reserved `INT64` ABI slot not read by `EncryptData` in security descriptor, token, or audit; callers should pass zero for calling-convention compatibility. |
 | 2 | `optionValueSecondary` | `INT64` | `in, opt` | `8/8B` | Value parameter (`INT64`) specifying option value secondary. |
 | 3 | `optionValueExtra` | `INT64` | `in, opt` | `8/8B` | Value parameter (`INT64`) specifying option value extra. |
 | 4 | `optionValueAlt` | `INT64` | `in, opt` | `8/8B` | Value parameter (`INT64`) specifying option value alt. |
 | 5 | `optionValueAux` | `INT64` | `in, opt` | `8/8B` | Value parameter (`INT64`) specifying option value aux. |
-| 6 | `outValue64` | `UINT64*` | `out` | `8/4B` | Pointer (`UINT64*`) to caller-supplied storage receiving out value64 on output. |
+| 6 | `securityOutput64` | `UINT64*` | `out` | `8/4B` | Writable `UINT64*` destination populated by `EncryptData` with security descriptor, token, or audit output data. |
 | 7 | `value` | `USHORT` | `in` | `2/2B` | Value parameter (`USHORT`) specifying value. |
 
 - **Returns:** `NTSTATUS / BOOL`.
@@ -776,8 +776,8 @@ VTL1 trustlet base runtime export `iumbase!GetDmaEnabler` (PDB-verified, arity `
 
 | # | Parameter | Type | Dir | Size (x64/x86) | Description |
 | ---: | :--- | :--- | :---: | :---: | :--- |
-| 0 | `contextValue` | `INT64` | `in, opt` | `8/8B` | Value parameter (`INT64`) specifying context value. |
-| 1 | `optionValue` | `INT64` | `in, opt` | `8/8B` | Value parameter (`INT64`) specifying option value. |
+| 0 | `secureTarget` | `INT64` | `in, opt` | `8/8B` | `INT64` argument forwarded by `GetDmaEnabler` directly into `IumGetDmaEnabler` (slot 0) during VTL1 isolated user mode processing. |
+| 1 | `secureOptions` | `INT64` | `in, opt` | `8/8B` | `INT64` argument forwarded by `GetDmaEnabler` directly into `IumGetDmaEnabler` (slot 1) during VTL1 isolated user mode processing. |
 
 - **Returns:** `NTSTATUS / BOOL`.
 - **Possible Error / Status Codes:** `STATUS_INVALID_PARAMETER`, `STATUS_SUCCESS`, `STATUS_ACCESS_DENIED`, `STATUS_NOT_SUPPORTED`, `STATUS_NOT_FOUND`, `STATUS_UNSUCCESSFUL`
@@ -796,7 +796,7 @@ VTL1 trustlet base runtime export `iumbase!GetExposedSecureSection` (PDB-verifie
 
 | # | Parameter | Type | Dir | Size (x64/x86) | Description |
 | ---: | :--- | :--- | :---: | :---: | :--- |
-| 0 | `contextValue` | `INT64` | `in, opt` | `8/8B` | Value parameter (`INT64`) specifying context value. |
+| 0 | `secureTarget` | `INT64` | `in, opt` | `8/8B` | `INT64` argument forwarded by `GetExposedSecureSection` directly into `IumGetExposedSecureSection` (slot 1) during VTL1 isolated user mode processing. |
 
 - **Returns:** `NTSTATUS / BOOL`.
 - **Possible Error / Status Codes:** `STATUS_SUCCESS`, `STATUS_ACCESS_DENIED`, `STATUS_INVALID_PARAMETER`
@@ -815,7 +815,7 @@ VTL1 trustlet base runtime export `iumbase!GetFipsModeFromIumKernelState` (PDB-v
 
 | # | Parameter | Type | Dir | Size (x64/x86) | Description |
 | ---: | :--- | :--- | :---: | :---: | :--- |
-| 0 | `contextValue` | `INT64` | `in, opt` | `8/8B` | Value parameter (`INT64`) specifying context value. |
+| 0 | `secureOptions` | `INT64` | `in, opt` | `8/8B` | `INT64` VTL1 isolated user mode argument supplied to `GetFipsModeFromIumKernelState` (slot 0). |
 
 - **Returns:** `NTSTATUS / BOOL`.
 - **Possible Error / Status Codes:** `STATUS_INVALID_PARAMETER`, `STATUS_SUCCESS`, `STATUS_INVALID_SYSTEM_SERVICE`, `STATUS_ACCESS_DENIED`
@@ -834,8 +834,8 @@ VTL1 trustlet base runtime export `iumbase!GetSecureIdentityKey` (PDB-verified, 
 
 | # | Parameter | Type | Dir | Size (x64/x86) | Description |
 | ---: | :--- | :--- | :---: | :---: | :--- |
-| 0 | `contextValue` | `INT64` | `in, opt` | `8/8B` | Value parameter (`INT64`) specifying context value. |
-| 1 | `outValue64` | `INT64*` | `out` | `8/4B` | Pointer (`INT64*`) to caller-supplied storage receiving out value64 on output. |
+| 0 | `secureTarget` | `INT64` | `in, opt` | `8/8B` | `INT64` argument forwarded by `GetSecureIdentityKey` directly into `IumGetIdk` (slot 1) during VTL1 isolated user mode processing. |
+| 1 | `secureIdentityKey` | `INT64*` | `out` | `8/4B` | Writable `INT64*` destination populated by `GetSecureIdentityKey` with VTL1 isolated user mode output data. |
 
 - **Returns:** `NTSTATUS / BOOL`.
 - **Possible Error / Status Codes:** `STATUS_BUFFER_TOO_SMALL`, `STATUS_SUCCESS`, `STATUS_INVALID_SYSTEM_SERVICE`, `STATUS_INVALID_PARAMETER`, `STATUS_INSUFFICIENT_RESOURCES`, `STATUS_NOT_FOUND`, `STATUS_ACCESS_DENIED`
@@ -854,8 +854,8 @@ VTL1 trustlet base runtime export `iumbase!GetSecureIdentitySigningKey` (PDB-ver
 
 | # | Parameter | Type | Dir | Size (x64/x86) | Description |
 | ---: | :--- | :--- | :---: | :---: | :--- |
-| 0 | `contextValue` | `INT64` | `in, opt` | `8/8B` | Value parameter (`INT64`) specifying context value. |
-| 1 | `outValue64` | `INT64*` | `out` | `8/4B` | Pointer (`INT64*`) to caller-supplied storage receiving out value64 on output. |
+| 0 | `secureTarget` | `INT64` | `in, opt` | `8/8B` | `INT64` argument forwarded by `GetSecureIdentitySigningKey` directly into `IumGetIdk` (slot 1) during VTL1 isolated user mode processing. |
+| 1 | `secureIdentitySigningKey` | `INT64*` | `out` | `8/4B` | Writable `INT64*` destination populated by `GetSecureIdentitySigningKey` with VTL1 isolated user mode output data. |
 
 - **Returns:** `NTSTATUS / BOOL`.
 - **Possible Error / Status Codes:** `STATUS_BUFFER_TOO_SMALL`, `STATUS_SUCCESS`, `STATUS_INVALID_SYSTEM_SERVICE`, `STATUS_INVALID_PARAMETER`, `STATUS_INSUFFICIENT_RESOURCES`, `STATUS_NOT_FOUND`, `STATUS_ACCESS_DENIED`
@@ -874,9 +874,9 @@ VTL1 trustlet base runtime export `iumbase!GetSeedFromIumKernelState` (PDB-verif
 
 | # | Parameter | Type | Dir | Size (x64/x86) | Description |
 | ---: | :--- | :--- | :---: | :---: | :--- |
-| 0 | `contextValue` | `INT64` | `in, opt` | `8/8B` | Value parameter (`INT64`) specifying context value. |
-| 1 | `optionValue` | `INT64` | `in, opt` | `8/8B` | Value parameter (`INT64`) specifying option value. |
-| 2 | `outValue64` | `UINT64*` | `out` | `8/4B` | Pointer (`UINT64*`) to caller-supplied storage receiving out value64 on output. |
+| 0 | `reservedAbiField` | `INT64` | `in, opt` | `8/8B` | Reserved `INT64` ABI slot not read by `GetSeedFromIumKernelState` in VTL1 isolated user mode; callers should pass zero for calling-convention compatibility. |
+| 1 | `reservedAbiFieldPrimary` | `INT64` | `in, opt` | `8/8B` | Reserved `INT64` ABI slot not read by `GetSeedFromIumKernelState` in VTL1 isolated user mode; callers should pass zero for calling-convention compatibility. |
+| 2 | `seed` | `UINT64*` | `out` | `8/4B` | Writable `UINT64*` destination populated by `GetSeedFromIumKernelState` with VTL1 isolated user mode output data. |
 
 - **Returns:** `NTSTATUS / BOOL`.
 - **Possible Error / Status Codes:** `STATUS_INVALID_PARAMETER`, `STATUS_SUCCESS`, `STATUS_INVALID_SYSTEM_SERVICE`, `STATUS_ACCESS_DENIED`
@@ -897,12 +897,12 @@ VTL1 trustlet base runtime export `iumbase!GetSignedReport` (PDB-verified, arity
 | ---: | :--- | :--- | :---: | :---: | :--- |
 | 0 | `value` | `unsigned int` | `in` | `4/4B` | Value parameter (`unsigned int`) specifying value. |
 | 1 | `valueSecondary` | `unsigned int` | `in` | `4/4B` | Value parameter (`unsigned int`) specifying value secondary. |
-| 2 | `optionValue` | `INT64` | `in, opt` | `8/8B` | Value parameter (`INT64`) specifying option value. |
+| 2 | `reservedAbiField` | `INT64` | `in, opt` | `8/8B` | Reserved `INT64` ABI slot not read by `GetSignedReport` in VTL1 isolated user mode; callers should pass zero for calling-convention compatibility. |
 | 3 | `optionValueSecondary` | `INT64` | `in, opt` | `8/8B` | Value parameter (`INT64`) specifying option value secondary. |
 | 4 | `optionValueExtra` | `INT64` | `in, opt` | `8/8B` | Value parameter (`INT64`) specifying option value extra. |
 | 5 | `optionValueAlt` | `ULONGLONG` | `in, opt` | `8/8B` | Value parameter (`ULONGLONG`) specifying option value alt. |
 | 6 | `optionValueAux` | `INT64` | `in, opt` | `8/8B` | Value parameter (`INT64`) specifying option value aux. |
-| 7 | `outValue64` | `INT64*` | `out` | `8/4B` | Pointer (`INT64*`) to caller-supplied storage receiving out value64 on output. |
+| 7 | `signedReport` | `INT64*` | `out` | `8/4B` | Writable `INT64*` destination populated by `GetSignedReport` with VTL1 isolated user mode output data. |
 | 8 | `valueExtra` | `int` | `in` | `4/4B` | Value parameter (`int`) specifying value extra. |
 
 - **Returns:** `NTSTATUS / BOOL`.
@@ -922,7 +922,7 @@ VTL1 trustlet base runtime export `iumbase!GetTaggedData` (PDB-verified, arity `
 
 | # | Parameter | Type | Dir | Size (x64/x86) | Description |
 | ---: | :--- | :--- | :---: | :---: | :--- |
-| 0 | `contextValue` | `INT64` | `in, opt` | `8/8B` | Value parameter (`INT64`) specifying context value. |
+| 0 | `secureState` | `INT64` | `in, opt` | `8/8B` | `INT64` structure address dereferenced by `GetTaggedData` to read VTL1 isolated user mode fields. |
 
 - **Returns:** `NTSTATUS / BOOL`.
 - **Possible Error / Status Codes:** `STATUS_SUCCESS`, `STATUS_ACCESS_DENIED`, `STATUS_INVALID_PARAMETER`
@@ -941,7 +941,7 @@ VTL1 trustlet base runtime export `iumbase!GetTaggedDataSize` (PDB-verified, ari
 
 | # | Parameter | Type | Dir | Size (x64/x86) | Description |
 | ---: | :--- | :--- | :---: | :---: | :--- |
-| 0 | `contextValue` | `INT64` | `in, opt` | `8/8B` | Value parameter (`INT64`) specifying context value. |
+| 0 | `secureState` | `INT64` | `in, opt` | `8/8B` | `INT64` structure address dereferenced by `GetTaggedDataSize` to read VTL1 isolated user mode fields. |
 
 - **Returns:** `NTSTATUS / BOOL`.
 - **Possible Error / Status Codes:** `STATUS_SUCCESS`, `STATUS_ACCESS_DENIED`, `STATUS_INVALID_PARAMETER`
@@ -960,8 +960,8 @@ VTL1 trustlet base runtime export `iumbase!GetTpmBindingInfo` (PDB-verified, ari
 
 | # | Parameter | Type | Dir | Size (x64/x86) | Description |
 | ---: | :--- | :--- | :---: | :---: | :--- |
-| 0 | `contextValue` | `INT64` | `in, opt` | `8/8B` | Value parameter (`INT64`) specifying context value. |
-| 1 | `outValue64` | `INT64*` | `out` | `8/4B` | Pointer (`INT64*`) to caller-supplied storage receiving out value64 on output. |
+| 0 | `reservedAbiField` | `INT64` | `in, opt` | `8/8B` | Reserved `INT64` ABI slot not read by `GetTpmBindingInfo` in VTL1 isolated user mode; callers should pass zero for calling-convention compatibility. |
+| 1 | `tpmBindingInfo` | `INT64*` | `out` | `8/4B` | Writable `INT64*` destination populated by `GetTpmBindingInfo` with VTL1 isolated user mode output data. |
 
 - **Returns:** `NTSTATUS / BOOL`.
 - **Possible Error / Status Codes:** `STATUS_BUFFER_TOO_SMALL`, `STATUS_SUCCESS`, `STATUS_INVALID_SYSTEM_SERVICE`, `STATUS_ACCESS_DENIED`, `STATUS_INVALID_PARAMETER`
@@ -995,8 +995,8 @@ VTL1 trustlet base runtime export `iumbase!MapSecureIo` (PDB-verified, arity `5`
 
 | # | Parameter | Type | Dir | Size (x64/x86) | Description |
 | ---: | :--- | :--- | :---: | :---: | :--- |
-| 0 | `contextValue` | `INT64` | `in, opt` | `8/8B` | Value parameter (`INT64`) specifying context value. |
-| 1 | `optionValue` | `INT64` | `in, opt` | `8/8B` | Value parameter (`INT64`) specifying option value. |
+| 0 | `secureSubject` | `INT64` | `in, opt` | `8/8B` | `INT64` argument forwarded by `MapSecureIo` directly into `IumMapSecureIo` (slot 0) during VTL1 isolated user mode processing. |
+| 1 | `secureOptions` | `INT64` | `in, opt` | `8/8B` | `INT64` argument forwarded by `MapSecureIo` directly into `IumMapSecureIo` (slot 1) during VTL1 isolated user mode processing. |
 | 2 | `value` | `unsigned int` | `in` | `4/4B` | Value parameter (`unsigned int`) specifying value. |
 | 3 | `optionValueSecondary` | `INT64` | `in, opt` | `8/8B` | Value parameter (`INT64`) specifying option value secondary. |
 | 4 | `optionValueExtra` | `INT64` | `in, opt` | `8/8B` | Value parameter (`INT64`) specifying option value extra. |
@@ -1033,7 +1033,7 @@ VTL1 trustlet base runtime export `iumbase!OpenSecureSection` (PDB-verified, ari
 
 | # | Parameter | Type | Dir | Size (x64/x86) | Description |
 | ---: | :--- | :--- | :---: | :---: | :--- |
-| 0 | `contextValue` | `INT64` | `in, opt` | `8/8B` | Value parameter (`INT64`) specifying context value. |
+| 0 | `secureSubject` | `INT64` | `in, opt` | `8/8B` | `INT64` argument forwarded by `OpenSecureSection` directly into `IumOpenSecureSection` (slot 1) during VTL1 isolated user mode processing. |
 
 - **Returns:** `NTSTATUS / BOOL`.
 - **Possible Error / Status Codes:** `STATUS_SUCCESS`, `STATUS_ACCESS_DENIED`, `STATUS_INVALID_PARAMETER`
@@ -1067,8 +1067,8 @@ VTL1 trustlet base runtime export `iumbase!ProtectSecureIo` (PDB-verified, arity
 
 | # | Parameter | Type | Dir | Size (x64/x86) | Description |
 | ---: | :--- | :--- | :---: | :---: | :--- |
-| 0 | `contextValue` | `INT64` | `in, opt` | `8/8B` | Value parameter (`INT64`) specifying context value. |
-| 1 | `optionValue` | `INT64` | `in, opt` | `8/8B` | Value parameter (`INT64`) specifying option value. |
+| 0 | `secureSubject` | `INT64` | `in, opt` | `8/8B` | `INT64` VTL1 isolated user mode argument supplied to `ProtectSecureIo` (slot 0). |
+| 1 | `secureOptions` | `INT64` | `in, opt` | `8/8B` | `INT64` VTL1 isolated user mode argument supplied to `ProtectSecureIo` (slot 1). |
 
 - **Returns:** `NTSTATUS / BOOL`.
 - **Possible Error / Status Codes:** `STATUS_SUCCESS`, `STATUS_INVALID_PARAMETER_3`, `STATUS_ACCESS_DENIED`, `STATUS_CONFLICTING_ADDRESSES`, `STATUS_INVALID_PARAMETER`
@@ -1087,8 +1087,8 @@ VTL1 trustlet base runtime export `iumbase!QuerySecureDeviceInformation` (PDB-ve
 
 | # | Parameter | Type | Dir | Size (x64/x86) | Description |
 | ---: | :--- | :--- | :---: | :---: | :--- |
-| 0 | `contextValue` | `INT64` | `in, opt` | `8/8B` | Value parameter (`INT64`) specifying context value. |
-| 1 | `optionValue` | `INT64` | `in, opt` | `8/8B` | Value parameter (`INT64`) specifying option value. |
+| 0 | `secureTarget` | `INT64` | `in, opt` | `8/8B` | `INT64` argument forwarded by `QuerySecureDeviceInformation` directly into `IumQuerySecureDeviceInformation` (slot 0) during VTL1 isolated user mode processing. |
+| 1 | `secureOptions` | `INT64` | `in, opt` | `8/8B` | `INT64` argument forwarded by `QuerySecureDeviceInformation` directly into `IumQuerySecureDeviceInformation` (slot 1) during VTL1 isolated user mode processing. |
 | 2 | `optionValueSecondary` | `INT64` | `in, opt` | `8/8B` | Value parameter (`INT64`) specifying option value secondary. |
 
 - **Returns:** `NTSTATUS / BOOL`.
@@ -1153,8 +1153,8 @@ VTL1 trustlet base runtime export `iumbase!SetDmaTargetProperties` (PDB-verified
 
 | # | Parameter | Type | Dir | Size (x64/x86) | Description |
 | ---: | :--- | :--- | :---: | :---: | :--- |
-| 0 | `contextValue` | `INT64` | `in, opt` | `8/8B` | Value parameter (`INT64`) specifying context value. |
-| 1 | `optionValue` | `INT64` | `in, opt` | `8/8B` | Value parameter (`INT64`) specifying option value. |
+| 0 | `secureTarget` | `INT64` | `in, opt` | `8/8B` | `INT64` argument forwarded by `SetDmaTargetProperties` directly into `IumSetDmaTargetProperties` (slot 0) during VTL1 isolated user mode processing. |
+| 1 | `secureOptions` | `INT64` | `in, opt` | `8/8B` | `INT64` VTL1 isolated user mode argument supplied to `SetDmaTargetProperties` (slot 1). |
 
 - **Returns:** `NTSTATUS / BOOL`.
 - **Possible Error / Status Codes:** `STATUS_INVALID_PARAMETER`, `STATUS_SUCCESS`, `STATUS_ACCESS_DENIED`
@@ -1218,11 +1218,11 @@ VTL1 trustlet base runtime export `iumbase!VbsVmSysCall` (PDB-verified, arity `5
 
 | # | Parameter | Type | Dir | Size (x64/x86) | Description |
 | ---: | :--- | :--- | :---: | :---: | :--- |
-| 0 | `contextValue` | `INT64` | `in, opt` | `8/8B` | Value parameter (`INT64`) specifying context value. |
-| 1 | `optionValue` | `INT64` | `in, opt` | `8/8B` | Value parameter (`INT64`) specifying option value. |
+| 0 | `reservedAbiField` | `INT64` | `in, opt` | `8/8B` | Reserved `INT64` ABI slot not read by `VbsVmSysCall` in VTL1 isolated user mode; callers should pass zero for calling-convention compatibility. |
+| 1 | `reservedAbiFieldPrimary` | `INT64` | `in, opt` | `8/8B` | Reserved `INT64` ABI slot not read by `VbsVmSysCall` in VTL1 isolated user mode; callers should pass zero for calling-convention compatibility. |
 | 2 | `optionValueSecondary` | `INT64` | `in, opt` | `8/8B` | Value parameter (`INT64`) specifying option value secondary. |
 | 3 | `optionValueExtra` | `INT64` | `in, opt` | `8/8B` | Value parameter (`INT64`) specifying option value extra. |
-| 4 | `outValue64` | `UINT64*` | `out` | `8/4B` | Pointer (`UINT64*`) to caller-supplied storage receiving out value64 on output. |
+| 4 | `secureOutput64` | `UINT64*` | `out` | `8/4B` | Writable `UINT64*` destination populated by `VbsVmSysCall` with VTL1 isolated user mode output data. |
 
 - **Returns:** `NTSTATUS / BOOL`.
 - **Possible Error / Status Codes:** `STATUS_SUCCESS`, `STATUS_INVALID_SYSTEM_SERVICE`, `STATUS_ACCESS_DENIED`, `STATUS_INVALID_PARAMETER`
@@ -1242,7 +1242,7 @@ VTL1 trustlet base runtime export `iumbase!VerifyEnclaveAttestationReport` (PDB-
 | # | Parameter | Type | Dir | Size (x64/x86) | Description |
 | ---: | :--- | :--- | :---: | :---: | :--- |
 | 0 | `value` | `int` | `in` | `4/4B` | Value parameter (`int`) specifying value. |
-| 1 | `optionValue` | `INT64` | `in, opt` | `8/8B` | Value parameter (`INT64`) specifying option value. |
+| 1 | `secureOptions` | `INT64` | `in, opt` | `8/8B` | `INT64` VTL1 isolated user mode argument supplied to `VerifyEnclaveAttestationReport` (slot 1). |
 | 2 | `valueSecondary` | `unsigned int` | `in` | `4/4B` | Value parameter (`unsigned int`) specifying value secondary. |
 
 - **Returns:** `NTSTATUS / BOOL`.
@@ -1490,10 +1490,10 @@ VTL1 Secure Kernel Code Integrity export `skci!SkciBuildAttestationReport` (PDB 
 
 | # | Parameter | Type | Dir | Size (x64/x86) | Description |
 | ---: | :--- | :--- | :---: | :---: | :--- |
-| 0 | `contextValue` | `INT64` | `in, opt` | `8/8B` | Value parameter (`INT64`) specifying context value. |
+| 0 | `secureSubject` | `INT64` | `in, opt` | `8/8B` | `INT64` argument forwarded by `SkciBuildAttestationReport` directly into `SkeEnterCriticalRegion` (slot 0) during VTL1 isolated secure service processing. |
 | 1 | `value` | `unsigned int` | `in` | `4/4B` | Value parameter (`unsigned int`) specifying value. |
-| 2 | `optionValue` | `INT64` | `in, opt` | `8/8B` | Value parameter (`INT64`) specifying option value. |
-| 3 | `outValue` | `unsigned int*` | `out` | `8/4B` | Pointer (`unsigned int*`) to caller-supplied storage receiving out value on output. |
+| 2 | `secureState` | `INT64` | `in, opt` | `8/8B` | `INT64` structure address dereferenced by `SkciBuildAttestationReport` to read VTL1 isolated secure service fields. |
+| 3 | `secureValueOut` | `unsigned int*` | `out` | `8/4B` | Writable `unsigned int*` destination populated by `SkciBuildAttestationReport` with VTL1 isolated secure service output data. |
 
 - **Returns:** `NTSTATUS / BOOL`.
 - **Possible Error / Status Codes:** `STATUS_INVALID_PARAMETER_1`, `STATUS_INTEGER_OVERFLOW`, `STATUS_BUFFER_TOO_SMALL`
@@ -1533,7 +1533,7 @@ VTL1 Secure Kernel Code Integrity export `skci!SkciCreateCodeCatalog` (PDB symbo
 | # | Parameter | Type | Dir | Size (x64/x86) | Description |
 | ---: | :--- | :--- | :---: | :---: | :--- |
 | 0 | `outputData` | `UINT8*` | `out` | `8/4B` | Pointer (`UINT8*`) to caller-supplied storage receiving output data on output. |
-| 1 | `optionValue` | `ULONGLONG` | `in, opt` | `8/8B` | Value parameter (`ULONGLONG`) specifying option value. |
+| 1 | `secureLength` | `ULONGLONG` | `in, opt` | `8/8B` | `ULONGLONG` argument forwarded by `SkciCreateCodeCatalog` directly into `CiVerifyAndAddCatalogToLoadedListWithID` (slot 2) during VTL1 isolated secure service processing. |
 | 2 | `largeInteger` | `LARGE_INTEGER` | `in` | `8/8B` | Value parameter (`LARGE_INTEGER`) specifying large integer. |
 | 3 | `optionValueSecondary` | `INT64` | `in, opt` | `8/8B` | Value parameter (`INT64`) specifying option value secondary. |
 
@@ -1559,7 +1559,7 @@ VTL1 Secure Kernel Code Integrity export `skci!SkciCreateSecureImage` (PDB symbo
 | 2 | `value` | `char` | `in` | `1/1B` | Value parameter (`char`) specifying value. |
 | 3 | `valueSecondary` | `unsigned int` | `in` | `4/4B` | Value parameter (`unsigned int`) specifying value secondary. |
 | 4 | `valueExtra` | `int` | `in` | `4/4B` | Value parameter (`int`) specifying value extra. |
-| 5 | `outValue64` | `INT64*` | `out` | `8/4B` | Pointer (`INT64*`) to caller-supplied storage receiving out value64 on output. |
+| 5 | `secureOutput64` | `INT64*` | `out` | `8/4B` | Writable `INT64*` destination populated by `SkciCreateSecureImage` with VTL1 isolated secure service output data. |
 
 - **Returns:** `NTSTATUS / BOOL`.
 - **Possible Error / Status Codes:** `STATUS_INVALID_PARAMETER_2`, `STATUS_INVALID_PARAMETER_5`, `STATUS_NO_MEMORY`, `STATUS_INVALID_IMAGE_HASH`
@@ -1579,7 +1579,7 @@ VTL1 Secure Kernel Code Integrity export `skci!SkciFinalizeSecureImageHash` (PDB
 | # | Parameter | Type | Dir | Size (x64/x86) | Description |
 | ---: | :--- | :--- | :---: | :---: | :--- |
 | 0 | `m128i` | `__m128i*` | `in` | `8/4B` | Pointer (`__m128i*`) referencing m128i storage. |
-| 1 | `optionValue` | `INT64` | `in, opt` | `8/8B` | Value parameter (`INT64`) specifying option value. |
+| 1 | `secureState` | `INT64` | `in, opt` | `8/8B` | `INT64` structure address dereferenced by `SkciFinalizeSecureImageHash` to read VTL1 isolated secure service fields. |
 
 - **Returns:** `NTSTATUS / BOOL`.
 - **Possible Error / Status Codes:** `STATUS_SUCCESS`, `STATUS_ACCESS_DENIED`, `STATUS_INVALID_PARAMETER`
@@ -1598,15 +1598,15 @@ VTL1 Secure Kernel Code Integrity export `skci!SkciFinishImageValidation` (PDB s
 
 | # | Parameter | Type | Dir | Size (x64/x86) | Description |
 | ---: | :--- | :--- | :---: | :---: | :--- |
-| 0 | `contextValue` | `INT64` | `in, opt` | `8/8B` | Value parameter (`INT64`) specifying context value. |
-| 1 | `optionValue` | `INT64` | `in, opt` | `8/8B` | Value parameter (`INT64`) specifying option value. |
+| 0 | `secureLength` | `INT64` | `in, opt` | `8/8B` | `INT64` argument forwarded by `SkciFinishImageValidation` directly into `SkciCleanupImageContextAfterImageValidation` (slot 0) during VTL1 isolated secure service processing. |
+| 1 | `secureOptions` | `INT64` | `in, opt` | `8/8B` | `INT64` argument forwarded by `SkciFinishImageValidation` directly into `MinCryptGetHashAlgorithmFromWinCertificate` (slot 0) during VTL1 isolated secure service processing. |
 | 2 | `optionValueSecondary` | `INT64` | `in, opt` | `8/8B` | Value parameter (`INT64`) specifying option value secondary. |
 | 3 | `value` | `unsigned int` | `in` | `4/4B` | Value parameter (`unsigned int`) specifying value. |
 | 4 | `valueSecondary` | `char` | `in` | `1/1B` | Value parameter (`char`) specifying value secondary. |
 | 5 | `outputData` | `UINT8*` | `out` | `8/4B` | Pointer (`UINT8*`) to caller-supplied storage receiving output data on output. |
-| 6 | `outValue64` | `UINT64*` | `out` | `8/4B` | Pointer (`UINT64*`) to caller-supplied storage receiving out value64 on output. |
+| 6 | `secureOutput64` | `UINT64*` | `out` | `8/4B` | `UINT64*` argument forwarded by `SkciFinishImageValidation` directly into `SkciReturnPolicyInfo` (slot 1) during VTL1 isolated secure service processing. |
 | 7 | `outValue64Secondary` | `UINT64*` | `out` | `8/4B` | Pointer (`UINT64*`) to caller-supplied storage receiving out value64 secondary on output. |
-| 8 | `outValue` | `unsigned int*` | `out` | `8/4B` | Pointer (`unsigned int*`) to caller-supplied storage receiving out value on output. |
+| 8 | `secureValueOut` | `unsigned int*` | `out` | `8/4B` | Writable `unsigned int*` destination populated by `SkciFinishImageValidation` with VTL1 isolated secure service output data. |
 | 9 | `outValueSecondary` | `UINT32*` | `out` | `8/4B` | Pointer (`UINT32*`) to caller-supplied storage receiving out value secondary on output. |
 
 - **Returns:** `NTSTATUS / BOOL`.
@@ -1626,7 +1626,7 @@ VTL1 Secure Kernel Code Integrity export `skci!SkciFreeImageContext` (PDB symbol
 
 | # | Parameter | Type | Dir | Size (x64/x86) | Description |
 | ---: | :--- | :--- | :---: | :---: | :--- |
-| 0 | `contextValue` | `INT64` | `in, opt` | `8/8B` | Value parameter (`INT64`) specifying context value. |
+| 0 | `secureState` | `INT64` | `in, opt` | `8/8B` | `INT64` argument forwarded by `SkciFreeImageContext` directly into `SkciCleanupImageContextAfterImageValidation` (slot 0) during VTL1 isolated secure service processing. |
 
 - **Returns:** `NTSTATUS / BOOL`.
 - **Possible Error / Status Codes:** `STATUS_SUCCESS`, `STATUS_ACCESS_DENIED`, `STATUS_INVALID_PARAMETER`
@@ -1645,8 +1645,8 @@ VTL1 Secure Kernel Code Integrity export `skci!SkciInitialize` (PDB symbol `Skci
 
 | # | Parameter | Type | Dir | Size (x64/x86) | Description |
 | ---: | :--- | :--- | :---: | :---: | :--- |
-| 0 | `contextValue` | `INT64` | `in, opt` | `8/8B` | Value parameter (`INT64`) specifying context value. |
-| 1 | `outValue` | `int*` | `out` | `8/4B` | Pointer (`int*`) to caller-supplied storage receiving out value on output. |
+| 0 | `secureSubject` | `INT64` | `in, opt` | `8/8B` | `INT64` VTL1 isolated secure service argument supplied to `SkciInitialize` (slot 0). |
+| 1 | `secureValueOut` | `int*` | `out` | `8/4B` | `int*` argument forwarded by `SkciInitialize` directly into `CiInitializePolicyFromPolicies` (slot 2) during VTL1 isolated secure service processing. |
 | 2 | `outputData` | `UINT8*` | `out` | `8/4B` | Pointer (`UINT8*`) to caller-supplied storage receiving output data on output. |
 
 - **Returns:** `NTSTATUS / BOOL`.
@@ -1669,7 +1669,7 @@ VTL1 Secure Kernel Code Integrity export `skci!SkciMatchHotPatch` (PDB symbol `S
 | 0 | `value` | `int` | `in` | `4/4B` | Value parameter (`int`) specifying value. |
 | 1 | `byteCount` | `size_t` | `in` | `4/4B` | Count or size value (`size_t`) specifying the extent of byte count. |
 | 2 | `Buf1` | `const void*` | `in` | `8/4B` | Read-only pointer (`const void*`) supplying buf1 input data. |
-| 3 | `optionValue` | `INT64` | `in, opt` | `8/8B` | Value parameter (`INT64`) specifying option value. |
+| 3 | `secureOptions` | `INT64` | `in, opt` | `8/8B` | `INT64` VTL1 isolated secure service argument supplied to `SkciMatchHotPatch` (slot 3). |
 
 - **Returns:** `NTSTATUS / BOOL`.
 - **Possible Error / Status Codes:** `STATUS_SUCCESS`, `STATUS_ACCESS_DENIED`, `STATUS_INVALID_PARAMETER`
@@ -1688,11 +1688,11 @@ VTL1 Secure Kernel Code Integrity export `skci!SkciQueryImageAttestationData` (P
 
 | # | Parameter | Type | Dir | Size (x64/x86) | Description |
 | ---: | :--- | :--- | :---: | :---: | :--- |
-| 0 | `contextValue` | `INT64` | `in, opt` | `8/8B` | Value parameter (`INT64`) specifying context value. |
-| 1 | `optionValue` | `INT64` | `in, opt` | `8/8B` | Value parameter (`INT64`) specifying option value. |
+| 0 | `secureState` | `INT64` | `in, opt` | `8/8B` | `INT64` structure address dereferenced by `SkciQueryImageAttestationData` to read VTL1 isolated secure service fields. |
+| 1 | `secureStatePrimary` | `INT64` | `in, opt` | `8/8B` | `INT64` structure address dereferenced by `SkciQueryImageAttestationData` to read VTL1 isolated secure service fields. |
 | 2 | `pUnicodeString` | `UNICODE_STRING*` | `out, opt` | `8/4B` | Pointer to `UNICODE_STRING` describing the unicode string. |
 | 3 | `pUnicodeString2` | `UNICODE_STRING*` | `out, opt` | `8/4B` | Pointer to `UNICODE_STRING` describing the unicode string2. |
-| 4 | `outValue64` | `UINT64*` | `out` | `8/4B` | Pointer (`UINT64*`) to caller-supplied storage receiving out value64 on output. |
+| 4 | `secureOutput64` | `UINT64*` | `out` | `8/4B` | Writable `UINT64*` destination populated by `SkciQueryImageAttestationData` with VTL1 isolated secure service output data. |
 
 - **Returns:** `NTSTATUS / BOOL`.
 - **Possible Error / Status Codes:** `STATUS_NOT_FOUND`
@@ -1711,8 +1711,8 @@ VTL1 Secure Kernel Code Integrity export `skci!SkciQueryImageAuthorID` (PDB symb
 
 | # | Parameter | Type | Dir | Size (x64/x86) | Description |
 | ---: | :--- | :--- | :---: | :---: | :--- |
-| 0 | `contextValue` | `INT64` | `in, opt` | `8/8B` | Value parameter (`INT64`) specifying context value. |
-| 1 | `oWORD` | `_OWORD*` | `in` | `8/4B` | Pointer (`_OWORD*`) referencing o word storage. |
+| 0 | `secureState` | `INT64` | `in, opt` | `8/8B` | `INT64` structure address dereferenced by `SkciQueryImageAuthorID` to read VTL1 isolated secure service fields. |
+| 1 | `AuthorId` | `GUID*` | `out` | `8/4B` | Caller-allocated 16-byte `GUID` receiving the code-integrity image author identifier queried by `SkciQueryImageAuthorID`. |
 
 - **Returns:** `NTSTATUS / BOOL`.
 - **Possible Error / Status Codes:** `STATUS_ACCESS_DENIED`
@@ -1731,8 +1731,8 @@ VTL1 Secure Kernel Code Integrity export `skci!SkciQueryImageUniqueID` (PDB symb
 
 | # | Parameter | Type | Dir | Size (x64/x86) | Description |
 | ---: | :--- | :--- | :---: | :---: | :--- |
-| 0 | `contextValue` | `INT64` | `in, opt` | `8/8B` | Value parameter (`INT64`) specifying context value. |
-| 1 | `oWORD` | `_OWORD*` | `in` | `8/4B` | Pointer (`_OWORD*`) referencing o word storage. |
+| 0 | `secureState` | `INT64` | `in, opt` | `8/8B` | `INT64` structure address dereferenced by `SkciQueryImageUniqueID` to read VTL1 isolated secure service fields. |
+| 1 | `UniqueId` | `GUID*` | `out` | `8/4B` | Caller-allocated 16-byte `GUID` receiving the unique code-integrity image identifier queried by `SkciQueryImageUniqueID`. |
 
 - **Returns:** `NTSTATUS / BOOL`.
 - **Possible Error / Status Codes:** `STATUS_ACCESS_DENIED`
@@ -1751,10 +1751,10 @@ VTL1 Secure Kernel Code Integrity export `skci!SkciQueryInformation` (PDB symbol
 
 | # | Parameter | Type | Dir | Size (x64/x86) | Description |
 | ---: | :--- | :--- | :---: | :---: | :--- |
-| 0 | `contextValue` | `INT64` | `in, opt` | `8/8B` | Value parameter (`INT64`) specifying context value. |
-| 1 | `outValue64` | `size_t*` | `out` | `8/4B` | Pointer (`size_t*`) to caller-supplied storage receiving out value64 on output. |
+| 0 | `secureTarget` | `INT64` | `in, opt` | `8/8B` | `INT64` argument forwarded by `SkciQueryInformation` directly into `SkeEnterCriticalRegion` (slot 0) during VTL1 isolated secure service processing. |
+| 1 | `secureOutput64` | `size_t*` | `out` | `8/4B` | `size_t*` argument forwarded by `SkciQueryInformation` directly into `SIPolicyGetSerializedPolicies` (slot 3) during VTL1 isolated secure service processing. |
 | 2 | `value` | `unsigned int` | `in` | `4/4B` | Value parameter (`unsigned int`) specifying value. |
-| 3 | `outValue` | `unsigned int*` | `out` | `8/4B` | Pointer (`unsigned int*`) to caller-supplied storage receiving out value on output. |
+| 3 | `secureValueOut` | `unsigned int*` | `out` | `8/4B` | Writable `unsigned int*` destination populated by `SkciQueryInformation` with VTL1 isolated secure service output data. |
 
 - **Returns:** `NTSTATUS / BOOL`.
 - **Possible Error / Status Codes:** `STATUS_INFO_LENGTH_MISMATCH`, `STATUS_INVALID_INFO_CLASS`
@@ -1774,8 +1774,8 @@ VTL1 Secure Kernel Code Integrity export `skci!SkciSetCodeIntegrityPolicy` (PDB 
 | # | Parameter | Type | Dir | Size (x64/x86) | Description |
 | ---: | :--- | :--- | :---: | :---: | :--- |
 | 0 | `value` | `int` | `in` | `4/4B` | Value parameter (`int`) specifying value. |
-| 1 | `outValue` | `unsigned int*` | `out` | `8/4B` | Pointer (`unsigned int*`) to caller-supplied storage receiving out value on output. |
-| 2 | `optionValue` | `INT64` | `in, opt` | `8/8B` | Value parameter (`INT64`) specifying option value. |
+| 1 | `secureValueOut` | `unsigned int*` | `out` | `8/4B` | `unsigned int*` argument forwarded by `SkciSetCodeIntegrityPolicy` directly into `CiDeserializePolicyFileData` (slot 0) during VTL1 isolated secure service processing. |
+| 2 | `secureOptions` | `INT64` | `in, opt` | `8/8B` | `INT64` argument forwarded by `SkciSetCodeIntegrityPolicy` directly into `CiValidateAndSetRevocationList` (slot 1) during VTL1 isolated secure service processing. |
 
 - **Returns:** `NTSTATUS / BOOL`.
 - **Possible Error / Status Codes:** `STATUS_INVALID_PARAMETER`, `STATUS_NOT_SUPPORTED`
@@ -1794,11 +1794,11 @@ VTL1 Secure Kernel Code Integrity export `skci!SkciTransferVersionResource` (PDB
 
 | # | Parameter | Type | Dir | Size (x64/x86) | Description |
 | ---: | :--- | :--- | :---: | :---: | :--- |
-| 0 | `contextValue` | `INT64` | `in, opt` | `8/8B` | Value parameter (`INT64`) specifying context value. |
+| 0 | `secureState` | `INT64` | `in, opt` | `8/8B` | `INT64` structure address dereferenced by `SkciTransferVersionResource` to read VTL1 isolated secure service fields. |
 | 1 | `value` | `int` | `in` | `4/4B` | Value parameter (`int`) specifying value. |
 | 2 | `inputBytes` | `const UCHAR*` | `in` | `8/4B` | Read-only pointer (`const UCHAR*`) supplying input bytes input data. |
 | 3 | `byteCount` | `size_t` | `in` | `4/4B` | Count or size value (`size_t`) specifying the extent of byte count. |
-| 4 | `optionValue` | `ULONGLONG` | `in, opt` | `8/8B` | Value parameter (`ULONGLONG`) specifying option value. |
+| 4 | `secureOptions` | `ULONGLONG` | `in, opt` | `8/8B` | `ULONGLONG` VTL1 isolated secure service argument supplied to `SkciTransferVersionResource` (slot 4). |
 | 5 | `valueSecondary` | `unsigned int` | `in` | `4/4B` | Value parameter (`unsigned int`) specifying value secondary. |
 | 6 | `optionValueSecondary` | `ULONGLONG` | `in, opt` | `8/8B` | Value parameter (`ULONGLONG`) specifying option value secondary. |
 
@@ -1821,8 +1821,8 @@ VTL1 Secure Kernel Code Integrity export `skci!SkciValidateAmeCertChain` (PDB sy
 | ---: | :--- | :--- | :---: | :---: | :--- |
 | 0 | `outputData` | `UINT8*` | `out` | `8/4B` | Pointer (`UINT8*`) to caller-supplied storage receiving output data on output. |
 | 1 | `value` | `unsigned int` | `in` | `4/4B` | Value parameter (`unsigned int`) specifying value. |
-| 2 | `outValue64` | `UINT64*` | `out` | `8/4B` | Pointer (`UINT64*`) to caller-supplied storage receiving out value64 on output. |
-| 3 | `optionValue` | `INT64` | `in, opt` | `8/8B` | Value parameter (`INT64`) specifying option value. |
+| 2 | `rsaBlob` | `UINT64*` | `out` | `8/4B` | Writable `UINT64*` destination populated by `SkciValidateAmeCertChain` with VTL1 isolated secure service output data. |
+| 3 | `secureOptions` | `INT64` | `in, opt` | `8/8B` | `INT64` argument forwarded by `SkciValidateAmeCertChain` directly into `SkcipBuildCertificateChain` (slot 3) during VTL1 isolated secure service processing. |
 
 - **Returns:** `NTSTATUS / BOOL`.
 - **Possible Error / Status Codes:** `STATUS_INVALID_PARAMETER_3`, `STATUS_INVALID_PARAMETER_4`, `STATUS_INVALID_IMAGE_HASH`
@@ -1844,8 +1844,8 @@ VTL1 Secure Kernel Code Integrity export `skci!SkciValidateCertChain` (PDB symbo
 | 0 | `outputData` | `UINT8*` | `out` | `8/4B` | Pointer (`UINT8*`) to caller-supplied storage receiving output data on output. |
 | 1 | `value` | `unsigned int` | `in` | `4/4B` | Value parameter (`unsigned int`) specifying value. |
 | 2 | `String1` | `const UNICODE_STRING*` | `in, opt` | `8/4B` | Read-only pointer (`const UNICODE_STRING*`) supplying string1 input data. |
-| 3 | `optionValue` | `INT64` | `in, opt` | `8/8B` | Value parameter (`INT64`) specifying option value. |
-| 4 | `outValue64` | `UINT64*` | `out` | `8/4B` | Pointer (`UINT64*`) to caller-supplied storage receiving out value64 on output. |
+| 3 | `secureState` | `INT64` | `in, opt` | `8/8B` | `INT64` argument forwarded by `SkciValidateCertChain` directly into `SkcipBuildCertificateChain` (slot 3) during VTL1 isolated secure service processing. |
+| 4 | `rsaBlob` | `UINT64*` | `out` | `8/4B` | Writable `UINT64*` destination populated by `SkciValidateCertChain` with VTL1 isolated secure service output data. |
 | 5 | `optionValueSecondary` | `INT64` | `in, opt` | `8/8B` | Value parameter (`INT64`) specifying option value secondary. |
 
 - **Returns:** `NTSTATUS / BOOL`.
@@ -1866,7 +1866,7 @@ VTL1 Secure Kernel Code Integrity export `skci!SkciValidateDynamicCodePages` (PD
 | # | Parameter | Type | Dir | Size (x64/x86) | Description |
 | ---: | :--- | :--- | :---: | :---: | :--- |
 | 0 | `m128i` | `__m128i*` | `in` | `8/4B` | Pointer (`__m128i*`) referencing m128i storage. |
-| 1 | `optionValue` | `ULONGLONG` | `in, opt` | `8/8B` | Value parameter (`ULONGLONG`) specifying option value. |
+| 1 | `__int64` | `ULONGLONG` | `in, opt` | `8/8B` | `ULONGLONG` argument forwarded by `SkciValidateDynamicCodePages` directly into `CiValidateFullImagePages` (slot 1) during VTL1 isolated secure service processing. |
 | 2 | `optionValueSecondary` | `INT64` | `in, opt` | `8/8B` | Value parameter (`INT64`) specifying option value secondary. |
 | 3 | `optionValueExtra` | `ULONGLONG` | `in, opt` | `8/8B` | Value parameter (`ULONGLONG`) specifying option value extra. |
 
@@ -1887,10 +1887,10 @@ VTL1 Secure Kernel Code Integrity export `skci!SkciValidateImageData` (PDB symbo
 
 | # | Parameter | Type | Dir | Size (x64/x86) | Description |
 | ---: | :--- | :--- | :---: | :---: | :--- |
-| 0 | `contextValue` | `INT64` | `in, opt` | `8/8B` | Value parameter (`INT64`) specifying context value. |
+| 0 | `secureState` | `INT64` | `in, opt` | `8/8B` | `INT64` structure address dereferenced by `SkciValidateImageData` to read VTL1 isolated secure service fields. |
 | 1 | `inputBytes` | `const UCHAR*` | `in` | `8/4B` | Read-only pointer (`const UCHAR*`) supplying input bytes input data. |
 | 2 | `byteCount` | `size_t` | `in` | `4/4B` | Count or size value (`size_t`) specifying the extent of byte count. |
-| 3 | `optionValue` | `INT64` | `in, opt` | `8/8B` | Value parameter (`INT64`) specifying option value. |
+| 3 | `reservedAbiField` | `INT64` | `in, opt` | `8/8B` | Reserved `INT64` ABI slot not read by `SkciValidateImageData` in VTL1 isolated secure service; callers should pass zero for calling-convention compatibility. |
 | 4 | `optionValueSecondary` | `ULONGLONG` | `in, opt` | `8/8B` | Value parameter (`ULONGLONG`) specifying option value secondary. |
 
 - **Returns:** `NTSTATUS / BOOL`.

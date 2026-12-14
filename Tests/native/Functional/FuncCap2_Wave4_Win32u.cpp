@@ -543,7 +543,9 @@ TEST(Func_Cap2_Wave4, Win32uGdiUserSyscallsDataAndTombstones)
         EXPECT_TRUE(*rPrevViewer == nullptr || ::IsWindow(*rPrevViewer) != 0);
         if (*rPrevViewer != nullptr)
         {
-            static_cast<void>(InvokeNtUserSetClipboardViewer(*rPrevViewer));
+            const auto rRestoreViewer = InvokeNtUserSetClipboardViewer(*rPrevViewer);
+            ASSERT_TRUE(rRestoreViewer.has_value());
+            EXPECT_NE(std::bit_cast<std::uintptr_t>(*rRestoreViewer), ~std::uintptr_t{ 0U });
         }
     }
 

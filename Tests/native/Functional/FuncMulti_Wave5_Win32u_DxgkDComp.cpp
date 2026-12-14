@@ -1634,7 +1634,7 @@ Fix::ChildSpecRegistrar g_regW5MitRimMinqModern("w5_w32u_dd_mit_rim_minq_modern"
 // Test 1: Build-26340 ABI_Get_* Accessors + Live RAII DXGK Adapter Enumeration,
 //         Open/Close, and Read-Only Adapter/Process/Window Queries (65 exports)
 // ============================================================================
-TEST(FuncMulti_Wave5_Win32u_DxgkDComp, AbiAccessorsAndLiveDxgkAdapterQueries)
+TEST(Func_Wave5_Win32u_DxgkDComp, AbiAccessorsAndLiveDxgkAdapterQueries)
 {
     // A. Build-26340 ABI_Get_ForegroundWindow & ABI_Get_currentMonitorTopologyId
     //    Verified against synthetic serverInfoBase buffer at documented offsets (+0x1DE0 / +0x1D4C).
@@ -2024,7 +2024,7 @@ TEST(FuncMulti_Wave5_Win32u_DxgkDComp, AbiAccessorsAndLiveDxgkAdapterQueries)
 // Test 2: Live RAII DirectComposition SynchronizationObject + Read-Only DComp,
 //         InputSpace, CompositionInput, and CompositionSurface Queries (13 exports)
 // ============================================================================
-TEST(FuncMulti_Wave5_Win32u_DxgkDComp, LiveDCompositionSyncAndReadOnlyQueries)
+TEST(Func_Wave5_Win32u_DxgkDComp, LiveDCompositionSyncAndReadOnlyQueries)
 {
     std::array<std::uint8_t, 256U> ioBuf1{};
     std::array<std::uint8_t, 256U> ioBuf2{};
@@ -2099,7 +2099,7 @@ TEST(FuncMulti_Wave5_Win32u_DxgkDComp, LiveDCompositionSyncAndReadOnlyQueries)
 // ============================================================================
 // Test 3: Isolated Restricted-Token Child Workers (283 exports across 4 workers)
 // ============================================================================
-TEST(FuncMulti_Wave5_Win32u_DxgkDComp, IsolatedRestrictedChildWorkers)
+TEST(Func_Wave5_Win32u_DxgkDComp, IsolatedRestrictedChildWorkers)
 {
     constexpr std::uint32_t kChildTimeoutMs = 20000U;
 

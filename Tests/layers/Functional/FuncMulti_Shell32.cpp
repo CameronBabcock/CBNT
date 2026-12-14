@@ -40,18 +40,19 @@ TEST(FuncMulti_Shell32, Group_01)
     ExpectCalibratedOutcome(API::InvokeCheckEscapesW(arena.LayerArg<char*>(0U, 2U), arena.LayerArg<std::uint32_t>(1U, 26U)), 0x0ULL, false, 0x0U, "CheckEscapesW[alt_flags_1]");
     arena.PrepareCall();
     ExpectCalibratedOutcome(API::InvokeCheckEscapesW(arena.LayerArg<char*>(0U, 2U), arena.LayerArg<std::uint32_t>(1U, 25U)), 0x0ULL, false, 0x0U, "CheckEscapesW[alt_flags_invalid]");
-    arena.PrepareCall();
-    ExpectCalibratedOutcome(API::InvokeCreateStorageItemFromPath_FullTrustCaller(arena.LayerArg<wchar_t*>(0U, 2U), arena.LayerArg<std::uint32_t>(1U, 0U), arena.LayerArg<const void*>(2U, 29U), arena.LayerArg<void**>(3U, 2U)), 0x80004002ULL, false, 0x0U, "CreateStorageItemFromPath_FullTrustCaller[sized_scratch_buf]");
-    arena.PrepareCall();
-    ExpectCalibratedOutcome(API::InvokeCreateStorageItemFromPath_FullTrustCaller(arena.LayerArg<wchar_t*>(0U, 2U), arena.LayerArg<std::uint32_t>(1U, 26U), arena.LayerArg<const void*>(2U, 2U), arena.LayerArg<void**>(3U, 2U)), 0x80004002ULL, false, 0x0U, "CreateStorageItemFromPath_FullTrustCaller[alt_flags_1]");
-    arena.PrepareCall();
-    ExpectCalibratedOutcome(API::InvokeCreateStorageItemFromPath_FullTrustCaller_ForPackage(arena.LayerArg<wchar_t*>(0U, 2U), arena.LayerArg<std::uint32_t>(1U, 0U), arena.LayerArg<const std::uint16_t*>(2U, 29U), arena.LayerArg<const void*>(3U, 29U), arena.LayerArg<void**>(4U, 2U)), 0x80004002ULL, false, 0x0U, "CreateStorageItemFromPath_FullTrustCaller_ForPackage[sized_scratch_buf]");
-    arena.PrepareCall();
-    ExpectCalibratedOutcome(API::InvokeCreateStorageItemFromPath_FullTrustCaller_ForPackage(arena.LayerArg<wchar_t*>(0U, 2U), arena.LayerArg<std::uint32_t>(1U, 26U), arena.LayerArg<const std::uint16_t*>(2U, 2U), arena.LayerArg<const void*>(3U, 2U), arena.LayerArg<void**>(4U, 2U)), 0x80004002ULL, false, 0x0U, "CreateStorageItemFromPath_FullTrustCaller_ForPackage[alt_flags_1]");
-    arena.PrepareCall();
-    ExpectCalibratedOutcome(API::InvokeCreateStorageItemFromPath_PartialTrustCaller(arena.LayerArg<const std::uint16_t*>(0U, 2U), arena.LayerArg<std::uint32_t>(1U, 26U), arena.LayerArg<void*>(2U, 2U), arena.LayerArg<void**>(3U, 2U)), 0x80070057ULL, false, 0x0U, "CreateStorageItemFromPath_PartialTrustCaller[alt_flags_1]");
-    arena.PrepareCall();
-    ExpectCalibratedOutcome(API::InvokeCreateStorageItemFromPath_PartialTrustCaller(arena.LayerArg<const std::uint16_t*>(0U, 2U), arena.LayerArg<std::uint32_t>(1U, 25U), arena.LayerArg<void*>(2U, 2U), arena.LayerArg<void**>(3U, 2U)), 0x80070057ULL, false, 0x0U, "CreateStorageItemFromPath_PartialTrustCaller[alt_flags_invalid]");
+    {
+        void* storageOut = nullptr;
+        wchar_t badPath[] = L"Z:\\__cbnt_nonexistent__\\missing.bin";
+        std::uint16_t badPkg[4]{ 'C', 'b', 'n', 0U };
+        constexpr GUID kIUnk{ 0x00000000U, 0x0000U, 0x0000U, { 0xC0U, 0x00U, 0x00U, 0x00U, 0x00U, 0x00U, 0x00U, 0x46U } };
+        constexpr GUID kBadIid{ 0xFFFFFFFFU, 0xFFFFU, 0xFFFFU, { 0xFFU, 0xFFU, 0xFFU, 0xFFU, 0xFFU, 0xFFU, 0xFFU, 0xFFU } };
+        CbNt::Testing::ExpectHrErr(API::InvokeCreateStorageItemFromPath_FullTrustCaller(badPath, 0U, &kIUnk, &storageOut), "CreateStorageItemFromPath_FullTrustCaller[nonexistent]");
+        CbNt::Testing::ExpectHrErr(API::InvokeCreateStorageItemFromPath_FullTrustCaller(badPath, 1U, &kBadIid, &storageOut), "CreateStorageItemFromPath_FullTrustCaller[bad_iid]");
+        CbNt::Testing::ExpectHrErr(API::InvokeCreateStorageItemFromPath_FullTrustCaller_ForPackage(badPath, 0U, badPkg, &kIUnk, &storageOut), "CreateStorageItemFromPath_FullTrustCaller_ForPackage[nonexistent]");
+        CbNt::Testing::ExpectHrErr(API::InvokeCreateStorageItemFromPath_FullTrustCaller_ForPackage(badPath, 1U, badPkg, &kBadIid, &storageOut), "CreateStorageItemFromPath_FullTrustCaller_ForPackage[bad_iid]");
+        CbNt::Testing::ExpectHrErr(API::InvokeCreateStorageItemFromPath_PartialTrustCaller(badPkg, 0U, nullptr, &storageOut), "CreateStorageItemFromPath_PartialTrustCaller[bad_path]");
+        CbNt::Testing::ExpectHrErr(API::InvokeCreateStorageItemFromPath_PartialTrustCaller(badPkg, 0xFFFFFFFFU, nullptr, &storageOut), "CreateStorageItemFromPath_PartialTrustCaller[bad_flags]");
+    }
     arena.PrepareCall();
     ExpectCalibratedOutcome(API::InvokeDAD_AutoScroll(arena.LayerArg<HWND>(0U, 24U), arena.LayerArg<void*>(1U, 37U), arena.LayerArg<const POINT*>(2U, 37U)), 0x0ULL, false, 0x0U, "DAD_AutoScroll[calib_inv_h_scratch]");
     arena.PrepareCall();

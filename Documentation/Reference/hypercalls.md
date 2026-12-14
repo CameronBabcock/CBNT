@@ -10,7 +10,7 @@ Bottom-up Ring -1 hypervisor boundary across `hvix64.exe` (Intel VMX), `hvax64.e
 
 **Kind:** `Hypercall` | **Code:** `0x0001` | **RVA:** `0x28FC40`
 
-Ring -1 Hyper-V hypercall `HvCallSwitchVirtualAddressSpace` (`0x0001`): invokes hypervisor `switch virtual address space` handler (provenance: `ntoskrnl_caller_pdb`; 0 Intel/AMD ABI diffs across `hvix64.exe` and `hvax64.exe`).
+Ring -1 hypervisor call `HvCallSwitchVirtualAddressSpace` (call code `0x0001`) switches virtual address space through the `vmcall`/`vmmcall` hypercall page, returning `HvCallResultValue` status in `RAX`.
 
 - **Boundary Transition:** Transitions from Ring 0/VTL0/VTL1 into Ring -1 via `vmcall` (Intel VMX -> `hvix64+0x28FC40`) or `vmmcall` (AMD SVM -> `hvax64+0x2A3700`) through the hypercall code page with `RCX = HvCallInputControl::Make(0x0001U, ...)` (simple (single operation); supports fast register-based calling (`RCX` control, `RDX`/`R8`/`XMM0..5` payload)).
 - **Internal Behavior / Modes:** Fixed input `8B`, rep input elem `0B`, fixed output `0B`, rep output elem `0B`, dispatch flags `0x0`; Input payload struct `HvInputSwitchVirtualAddressSpace` (`1` field(s)); Reads hypervisor per-LP processor state via `GS:[0x30]`.
@@ -34,7 +34,7 @@ CbNt::Native::HvInputSwitchVirtualAddressSpace inBuf{};
 
 **Kind:** `Hypercall` | **Code:** `0x0002` | **RVA:** `0x28DE30`
 
-Ring -1 Hyper-V hypercall `HvCallFlushVirtualAddressSpace` (`0x0002`): invokes hypervisor `flush virtual address space` handler (provenance: `microsoft_tlfs`; 0 Intel/AMD ABI diffs across `hvix64.exe` and `hvax64.exe`).
+Ring -1 hypervisor call `HvCallFlushVirtualAddressSpace` (call code `0x0002`) flushes virtual address space through the `vmcall`/`vmmcall` hypercall page, returning `HvCallResultValue` status in `RAX`.
 
 - **Boundary Transition:** Transitions from Ring 0/VTL0/VTL1 into Ring -1 via `vmcall` (Intel VMX -> `hvix64+0x28DE30`) or `vmmcall` (AMD SVM -> `hvax64+0x22AF30`) through the hypercall code page with `RCX = HvCallInputControl::Make(0x0002U, ...)` (simple (single operation); supports fast register-based calling (`RCX` control, `RDX`/`R8`/`XMM0..5` payload)).
 - **Internal Behavior / Modes:** Fixed input `24B`, rep input elem `0B`, fixed output `0B`, rep output elem `0B`, dispatch flags `0x0`; Input payload struct `HvInputFlushVirtualAddressSpace` (`3` field(s)); Reads hypervisor per-LP processor state via `GS:[0x30]`.
@@ -58,7 +58,7 @@ CbNt::Native::HvInputFlushVirtualAddressSpace inBuf{};
 
 **Kind:** `Hypercall` | **Code:** `0x0003` | **RVA:** `0x28DCB0`
 
-Ring -1 Hyper-V hypercall `HvCallFlushVirtualAddressList` (`0x0003`): invokes hypervisor `flush virtual address list` handler (provenance: `microsoft_tlfs`; 0 Intel/AMD ABI diffs across `hvix64.exe` and `hvax64.exe`).
+Ring -1 hypervisor call `HvCallFlushVirtualAddressList` (call code `0x0003`) flushes virtual address list through the `vmcall`/`vmmcall` hypercall page, returning `HvCallResultValue` status in `RAX`.
 
 - **Boundary Transition:** Transitions from Ring 0/VTL0/VTL1 into Ring -1 via `vmcall` (Intel VMX -> `hvix64+0x28DCB0`) or `vmmcall` (AMD SVM -> `hvax64+0x200490`) through the hypercall code page with `RCX = HvCallInputControl::Make(0x0003U, ...)` (repeat (`RepCount` elements); memory-GPA calling (`RDX` input GPA, `R8` output GPA, 8-byte aligned)).
 - **Internal Behavior / Modes:** Fixed input `24B`, rep input elem `8B`, fixed output `0B`, rep output elem `0B`, dispatch flags `0x1`; Input payload struct `HvInputFlushVirtualAddressList` (`3` field(s)); Straight-line execution (~11 decompiled lines, zero internal branches).
@@ -82,7 +82,7 @@ CbNt::Native::HvInputFlushVirtualAddressList inBuf{};
 
 **Kind:** `Hypercall` | **Code:** `0x0004` | **RVA:** `0x28BBD0`
 
-Ring -1 Hyper-V hypercall `HvCallGetLogicalProcessorRunTime` (`0x0004`): invokes hypervisor `get logical processor run time` handler (provenance: `winhvr_pdb`; 0 Intel/AMD ABI diffs across `hvix64.exe` and `hvax64.exe`).
+Ring -1 hypervisor call `HvCallGetLogicalProcessorRunTime` (call code `0x0004`) retrieves logical processor run time through the `vmcall`/`vmmcall` hypercall page, returning `HvCallResultValue` status in `RAX`.
 
 - **Boundary Transition:** Transitions from Ring 0/VTL0/VTL1 into Ring -1 via `vmcall` (Intel VMX -> `hvix64+0x28BBD0`) or `vmmcall` (AMD SVM -> `hvax64+0x29FEC0`) through the hypercall code page with `RCX = HvCallInputControl::Make(0x0004U, ...)` (simple (single operation); memory-GPA calling (`RDX` input GPA, `R8` output GPA, 8-byte aligned)).
 - **Internal Behavior / Modes:** Fixed input `8B`, rep input elem `0B`, fixed output `32B`, rep output elem `0B`, dispatch flags `0x0`; Input payload struct `HvInputGetLogicalProcessorRunTime` (`1` field(s)); Output payload struct `HvOutputGetLogicalProcessorRunTime` (`4` field(s)); Reads hypervisor per-LP processor state via `GS:[0x30]`.
@@ -108,7 +108,7 @@ CbNt::Native::HvOutputGetLogicalProcessorRunTime outBuf{};
 
 **Kind:** `Hypercall` | **Code:** `0x0005` | **RVA:** `0x27FBB0`
 
-Ring -1 Hyper-V hypercall `HvCallUpdateHvClock` (`0x0005`): invokes hypervisor `update hv clock` handler (provenance: `microsoft_tlfs`; 0 Intel/AMD ABI diffs across `hvix64.exe` and `hvax64.exe`).
+Ring -1 hypervisor call `HvCallUpdateHvClock` (call code `0x0005`) updates hypervisor clock through the `vmcall`/`vmmcall` hypercall page, returning `HvCallResultValue` status in `RAX`.
 
 - **Boundary Transition:** Transitions from Ring 0/VTL0/VTL1 into Ring -1 via `vmcall` (Intel VMX -> `hvix64+0x27FBB0`) or `vmmcall` (AMD SVM -> `hvax64+0x296030`) through the hypercall code page with `RCX = HvCallInputControl::Make(0x0005U, ...)` (simple (single operation); memory-GPA calling (`RDX` input GPA, `R8` output GPA, 8-byte aligned)).
 - **Internal Behavior / Modes:** Fixed input `16B`, rep input elem `0B`, fixed output `0B`, rep output elem `0B`, dispatch flags `0x0`; Input payload struct `HvInputUpdateHvClock` (`1` field(s)); Reads hypervisor per-LP processor state via `GS:[0x30]`; Validates nullable/required pointer parameter(s) before body execution.
@@ -131,7 +131,7 @@ CbNt::Native::HvInputUpdateHvClock inBuf{};
 
 **Kind:** `Hypercall` | **Code:** `0x0006` | **RVA:** `0x289A10`
 
-Ring -1 Hyper-V hypercall `HvCallSwitchVirtualAddressSpaceEx` (`0x0006`): invokes hypervisor `switch virtual address space ex` handler (provenance: `microsoft_tlfs`; 0 Intel/AMD ABI diffs across `hvix64.exe` and `hvax64.exe`).
+Ring -1 hypervisor call `HvCallSwitchVirtualAddressSpaceEx` (call code `0x0006`) switches virtual address space extended through the `vmcall`/`vmmcall` hypercall page, returning `HvCallResultValue` status in `RAX`.
 
 - **Boundary Transition:** Transitions from Ring 0/VTL0/VTL1 into Ring -1 via `vmcall` (Intel VMX -> `hvix64+0x289A10`) or `vmmcall` (AMD SVM -> `hvax64+0x29E420`) through the hypercall code page with `RCX = HvCallInputControl::Make(0x0006U, ...)` (simple (single operation); memory-GPA calling (`RDX` input GPA, `R8` output GPA, 8-byte aligned)).
 - **Internal Behavior / Modes:** Fixed input `0B`, rep input elem `0B`, fixed output `0B`, rep output elem `0B`, dispatch flags `0x8`; Reads hypervisor per-LP processor state via `GS:[0x30]`.
@@ -152,7 +152,7 @@ const auto* desc = CbNt::Native::Builds::Win11_26340_10032::FindHypercallByCode(
 
 **Kind:** `Hypercall` | **Code:** `0x0007` | **RVA:** `0x27FE20`
 
-Ring -1 Hyper-V hypercall `HvCallUpdateSecFw` (`0x0007`): invokes hypervisor `update sec fw` handler (provenance: `winhvr_pdb`; 0 Intel/AMD ABI diffs across `hvix64.exe` and `hvax64.exe`).
+Ring -1 hypervisor call `HvCallUpdateSecFw` (call code `0x0007`) updates sec fw through the `vmcall`/`vmmcall` hypercall page, returning `HvCallResultValue` status in `RAX`.
 
 - **Boundary Transition:** Transitions from Ring 0/VTL0/VTL1 into Ring -1 via `vmcall` (Intel VMX -> `hvix64+0x27FE20`) or `vmmcall` (AMD SVM -> `hvax64+0x2962A0`) through the hypercall code page with `RCX = HvCallInputControl::Make(0x0007U, ...)` (simple (single operation); memory-GPA calling (`RDX` input GPA, `R8` output GPA, 8-byte aligned)).
 - **Internal Behavior / Modes:** Fixed input `32B`, rep input elem `0B`, fixed output `0B`, rep output elem `0B`, dispatch flags `0x0`; Input payload struct `HvInputUpdateSecFw` (`1` field(s)); Reads hypervisor per-LP processor state via `GS:[0x30]`; Validates nullable/required pointer parameter(s) before body execution.
@@ -176,7 +176,7 @@ CbNt::Native::HvInputUpdateSecFw inBuf{};
 
 **Kind:** `Hypercall` | **Code:** `0x0008` | **RVA:** `0x291220`
 
-Ring -1 Hyper-V hypercall `HvCallNotifyLongSpinWait` (`0x0008`): invokes hypervisor `notify long spin wait` handler (provenance: `ntoskrnl_caller_pdb`; 0 Intel/AMD ABI diffs across `hvix64.exe` and `hvax64.exe`).
+Ring -1 hypervisor call `HvCallNotifyLongSpinWait` (call code `0x0008`) dispatches notification for long spin wait through the `vmcall`/`vmmcall` hypercall page, returning `HvCallResultValue` status in `RAX`.
 
 - **Boundary Transition:** Transitions from Ring 0/VTL0/VTL1 into Ring -1 via `vmcall` (Intel VMX -> `hvix64+0x291220`) or `vmmcall` (AMD SVM -> `hvax64+0x218580`) through the hypercall code page with `RCX = HvCallInputControl::Make(0x0008U, ...)` (simple (single operation); supports fast register-based calling (`RCX` control, `RDX`/`R8`/`XMM0..5` payload)).
 - **Internal Behavior / Modes:** Fixed input `8B`, rep input elem `0B`, fixed output `0B`, rep output elem `0B`, dispatch flags `0x0`; Input payload struct `HvInputNotifyLongSpinWait` (`2` field(s)); Reads hypervisor per-LP processor state via `GS:[0x30]`.
@@ -200,7 +200,7 @@ CbNt::Native::HvInputNotifyLongSpinWait inBuf{};
 
 **Kind:** `Hypercall` | **Code:** `0x0009` | **RVA:** `0x28BDE0`
 
-Ring -1 Hyper-V hypercall `HvCallParkLogicalProcessors` (`0x0009`): invokes hypervisor `park logical processors` handler (provenance: `microsoft_tlfs`; 0 Intel/AMD ABI diffs across `hvix64.exe` and `hvax64.exe`).
+Ring -1 hypervisor call `HvCallParkLogicalProcessors` (call code `0x0009`) implements park logical processors through the `vmcall`/`vmmcall` hypercall page, returning `HvCallResultValue` status in `RAX`.
 
 - **Boundary Transition:** Transitions from Ring 0/VTL0/VTL1 into Ring -1 via `vmcall` (Intel VMX -> `hvix64+0x28BDE0`) or `vmmcall` (AMD SVM -> `hvax64+0x2A00D0`) through the hypercall code page with `RCX = HvCallInputControl::Make(0x0009U, ...)` (simple (single operation); supports fast register-based calling (`RCX` control, `RDX`/`R8`/`XMM0..5` payload)).
 - **Internal Behavior / Modes:** Fixed input `16B`, rep input elem `0B`, fixed output `0B`, rep output elem `0B`, dispatch flags `0x2`; Input payload struct `HvInputParkLogicalProcessors` (`1` field(s)); Reads hypervisor per-LP processor state via `GS:[0x30]`; Validates nullable/required pointer parameter(s) before body execution.
@@ -224,7 +224,7 @@ CbNt::Native::HvInputParkLogicalProcessors inBuf{};
 
 **Kind:** `Hypercall` | **Code:** `0x000A` | **RVA:** `0x28C710`
 
-Ring -1 Hyper-V hypercall `HvCallInvokeHypervisorDebugger` (`0x000A`): invokes hypervisor `invoke hypervisor debugger` handler (provenance: `ntoskrnl_caller_pdb`; 0 Intel/AMD ABI diffs across `hvix64.exe` and `hvax64.exe`).
+Ring -1 hypervisor call `HvCallInvokeHypervisorDebugger` (call code `0x000A`) invokes hypervisor debugger through the `vmcall`/`vmmcall` hypercall page, returning `HvCallResultValue` status in `RAX`.
 
 - **Boundary Transition:** Transitions from Ring 0/VTL0/VTL1 into Ring -1 via `vmcall` (Intel VMX -> `hvix64+0x28C710`) or `vmmcall` (AMD SVM -> `hvax64+0x2A09E0`) through the hypercall code page with `RCX = HvCallInputControl::Make(0x000AU, ...)` (simple (single operation); supports fast register-based calling (`RCX` control, `RDX`/`R8`/`XMM0..5` payload)).
 - **Internal Behavior / Modes:** Fixed input `16B`, rep input elem `0B`, fixed output `0B`, rep output elem `0B`, dispatch flags `0x0`; Input payload struct `HvInputInvokeHypervisorDebugger` (`1` field(s)); Reads hypervisor per-LP processor state via `GS:[0x30]`; Validates nullable/required pointer parameter(s) before body execution.
@@ -248,7 +248,7 @@ CbNt::Native::HvInputInvokeHypervisorDebugger inBuf{};
 
 **Kind:** `Hypercall` | **Code:** `0x000B` | **RVA:** `0x292790`
 
-Ring -1 Hyper-V hypercall `HvCallSendSyntheticClusterIpi` (`0x000B`): invokes hypervisor `send synthetic cluster ipi` handler (provenance: `microsoft_tlfs`; 0 Intel/AMD ABI diffs across `hvix64.exe` and `hvax64.exe`).
+Ring -1 hypervisor call `HvCallSendSyntheticClusterIpi` (call code `0x000B`) sends synthetic cluster ipi through the `vmcall`/`vmmcall` hypercall page, returning `HvCallResultValue` status in `RAX`.
 
 - **Boundary Transition:** Transitions from Ring 0/VTL0/VTL1 into Ring -1 via `vmcall` (Intel VMX -> `hvix64+0x292790`) or `vmmcall` (AMD SVM -> `hvax64+0x21F600`) through the hypercall code page with `RCX = HvCallInputControl::Make(0x000BU, ...)` (simple (single operation); supports fast register-based calling (`RCX` control, `RDX`/`R8`/`XMM0..5` payload)).
 - **Internal Behavior / Modes:** Fixed input `16B`, rep input elem `0B`, fixed output `0B`, rep output elem `0B`, dispatch flags `0x0`; Input payload struct `HvInputSendSyntheticClusterIpi` (`3` field(s)); Reads hypervisor per-LP processor state via `GS:[0x30]`; Validates nullable/required pointer parameter(s) before body execution.
@@ -272,7 +272,7 @@ CbNt::Native::HvInputSendSyntheticClusterIpi inBuf{};
 
 **Kind:** `Hypercall` | **Code:** `0x000C` | **RVA:** `0x28EF50`
 
-Ring -1 Hyper-V hypercall `HvCallModifyVtlProtectionMask` (`0x000C`): invokes hypervisor `modify vtl protection mask` handler (provenance: `vid_dispatch_pdb`; 0 Intel/AMD ABI diffs across `hvix64.exe` and `hvax64.exe`).
+Ring -1 hypervisor call `HvCallModifyVtlProtectionMask` (call code `0x000C`) modifies VTL protection mask through the `vmcall`/`vmmcall` hypercall page, returning `HvCallResultValue` status in `RAX`.
 
 - **Boundary Transition:** Transitions from Ring 0/VTL0/VTL1 into Ring -1 via `vmcall` (Intel VMX -> `hvix64+0x28EF50`) or `vmmcall` (AMD SVM -> `hvax64+0x2A2A10`) through the hypercall code page with `RCX = HvCallInputControl::Make(0x000CU, ...)` (repeat (`RepCount` elements); memory-GPA calling (`RDX` input GPA, `R8` output GPA, 8-byte aligned)).
 - **Internal Behavior / Modes:** Fixed input `16B`, rep input elem `8B`, fixed output `0B`, rep output elem `0B`, dispatch flags `0x1`; Input payload struct `HvInputModifyVtlProtectionMask` (`4` field(s)); Reads hypervisor per-LP processor state via `GS:[0x30]`; Validates nullable/required pointer parameter(s) before body execution.
@@ -296,7 +296,7 @@ CbNt::Native::HvInputModifyVtlProtectionMask inBuf{};
 
 **Kind:** `Hypercall` | **Code:** `0x000D` | **RVA:** `0x292FD0`
 
-Ring -1 Hyper-V hypercall `HvCallEnablePartitionVtl` (`0x000D`): invokes hypervisor `enable partition vtl` handler (provenance: `winhv_pdb`; 0 Intel/AMD ABI diffs across `hvix64.exe` and `hvax64.exe`).
+Ring -1 hypervisor call `HvCallEnablePartitionVtl` (call code `0x000D`) enables partition VTL through the `vmcall`/`vmmcall` hypercall page, returning `HvCallResultValue` status in `RAX`.
 
 - **Boundary Transition:** Transitions from Ring 0/VTL0/VTL1 into Ring -1 via `vmcall` (Intel VMX -> `hvix64+0x292FD0`) or `vmmcall` (AMD SVM -> `hvax64+0x2A6540`) through the hypercall code page with `RCX = HvCallInputControl::Make(0x000DU, ...)` (simple (single operation); memory-GPA calling (`RDX` input GPA, `R8` output GPA, 8-byte aligned)).
 - **Internal Behavior / Modes:** Fixed input `16B`, rep input elem `0B`, fixed output `0B`, rep output elem `0B`, dispatch flags `0x0`; Input payload struct `HvInputEnablePartitionVtl` (`5` field(s)); Validates nullable/required pointer parameter(s) before body execution.
@@ -320,7 +320,7 @@ CbNt::Native::HvInputEnablePartitionVtl inBuf{};
 
 **Kind:** `Hypercall` | **Code:** `0x000E` | **RVA:** `0x292E70`
 
-Ring -1 Hyper-V hypercall `HvCallDisablePartitionVtl` (`0x000E`): invokes hypervisor `disable partition vtl` handler (provenance: `winhvr_pdb`; 0 Intel/AMD ABI diffs across `hvix64.exe` and `hvax64.exe`).
+Ring -1 hypervisor call `HvCallDisablePartitionVtl` (call code `0x000E`) disables partition VTL through the `vmcall`/`vmmcall` hypercall page, returning `HvCallResultValue` status in `RAX`.
 
 - **Boundary Transition:** Transitions from Ring 0/VTL0/VTL1 into Ring -1 via `vmcall` (Intel VMX -> `hvix64+0x292E70`) or `vmmcall` (AMD SVM -> `hvax64+0x2A63E0`) through the hypercall code page with `RCX = HvCallInputControl::Make(0x000EU, ...)` (simple (single operation); memory-GPA calling (`RDX` input GPA, `R8` output GPA, 8-byte aligned)).
 - **Internal Behavior / Modes:** Fixed input `16B`, rep input elem `0B`, fixed output `0B`, rep output elem `0B`, dispatch flags `0x0`; Input payload struct `HvInputDisablePartitionVtl` (`3` field(s)); Validates nullable/required pointer parameter(s) before body execution.
@@ -344,7 +344,7 @@ CbNt::Native::HvInputDisablePartitionVtl inBuf{};
 
 **Kind:** `Hypercall` | **Code:** `0x000F` | **RVA:** `0x2930C0`
 
-Ring -1 Hyper-V hypercall `HvCallEnableVpVtl` (`0x000F`): invokes hypervisor `enable vp vtl` handler (provenance: `securekernel_caller_pdb`; 0 Intel/AMD ABI diffs across `hvix64.exe` and `hvax64.exe`).
+Ring -1 hypervisor call `HvCallEnableVpVtl` (call code `0x000F`) enables virtual processor VTL through the `vmcall`/`vmmcall` hypercall page, returning `HvCallResultValue` status in `RAX`.
 
 - **Boundary Transition:** Transitions from Ring 0/VTL0/VTL1 into Ring -1 via `vmcall` (Intel VMX -> `hvix64+0x2930C0`) or `vmmcall` (AMD SVM -> `hvax64+0x2A6630`) through the hypercall code page with `RCX = HvCallInputControl::Make(0x000FU, ...)` (simple (single operation); memory-GPA calling (`RDX` input GPA, `R8` output GPA, 8-byte aligned)).
 - **Internal Behavior / Modes:** Fixed input `240B`, rep input elem `0B`, fixed output `0B`, rep output elem `0B`, dispatch flags `0x0`; Input payload struct `HvInputEnableVpVtl` (`5` field(s)); Validates nullable/required pointer parameter(s) before body execution.
@@ -368,7 +368,7 @@ CbNt::Native::HvInputEnableVpVtl inBuf{};
 
 **Kind:** `Hypercall` | **Code:** `0x0010` | **RVA:** `0x292F20`
 
-Ring -1 Hyper-V hypercall `HvCallDisableVpVtl` (`0x0010`): invokes hypervisor `disable vp vtl` handler (provenance: `winhvr_pdb`; 0 Intel/AMD ABI diffs across `hvix64.exe` and `hvax64.exe`).
+Ring -1 hypervisor call `HvCallDisableVpVtl` (call code `0x0010`) disables virtual processor VTL through the `vmcall`/`vmmcall` hypercall page, returning `HvCallResultValue` status in `RAX`.
 
 - **Boundary Transition:** Transitions from Ring 0/VTL0/VTL1 into Ring -1 via `vmcall` (Intel VMX -> `hvix64+0x292F20`) or `vmmcall` (AMD SVM -> `hvax64+0x2A6490`) through the hypercall code page with `RCX = HvCallInputControl::Make(0x0010U, ...)` (simple (single operation); memory-GPA calling (`RDX` input GPA, `R8` output GPA, 8-byte aligned)).
 - **Internal Behavior / Modes:** Fixed input `16B`, rep input elem `0B`, fixed output `0B`, rep output elem `0B`, dispatch flags `0x0`; Input payload struct `HvInputDisableVpVtl` (`4` field(s)); Validates nullable/required pointer parameter(s) before body execution.
@@ -392,7 +392,7 @@ CbNt::Native::HvInputDisableVpVtl inBuf{};
 
 **Kind:** `Hypercall` | **Code:** `0x0011` | **RVA:** `0x293170`
 
-Ring -1 Hyper-V hypercall `HvCallVtlCall` (`0x0011`): invokes hypervisor `vtl call` handler (provenance: `microsoft_tlfs`; 0 Intel/AMD ABI diffs across `hvix64.exe` and `hvax64.exe`).
+Ring -1 hypervisor call `HvCallVtlCall` (call code `0x0011`) implements VTL call through the `vmcall`/`vmmcall` hypercall page, returning `HvCallResultValue` status in `RAX`.
 
 - **Boundary Transition:** Transitions from Ring 0/VTL0/VTL1 into Ring -1 via `vmcall` (Intel VMX -> `hvix64+0x293170`) or `vmmcall` (AMD SVM -> `hvax64+0x215540`) through the hypercall code page with `RCX = HvCallInputControl::Make(0x0011U, ...)` (simple (single operation); supports fast register-based calling (`RCX` control, `RDX`/`R8`/`XMM0..5` payload)).
 - **Internal Behavior / Modes:** Fixed input `0B`, rep input elem `0B`, fixed output `0B`, rep output elem `0B`, dispatch flags `0x4`; Executes 1 conditional branch(es) and 0 loop(s) across ~24 decompiled lines.
@@ -414,7 +414,7 @@ const auto* desc = CbNt::Native::Builds::Win11_26340_10032::FindHypercallByCode(
 
 **Kind:** `Hypercall` | **Code:** `0x0012` | **RVA:** `0x293200`
 
-Ring -1 Hyper-V hypercall `HvCallVtlReturn` (`0x0012`): invokes hypervisor `vtl return` handler (provenance: `microsoft_tlfs`; 0 Intel/AMD ABI diffs across `hvix64.exe` and `hvax64.exe`).
+Ring -1 hypervisor call `HvCallVtlReturn` (call code `0x0012`) implements VTL return through the `vmcall`/`vmmcall` hypercall page, returning `HvCallResultValue` status in `RAX`.
 
 - **Boundary Transition:** Transitions from Ring 0/VTL0/VTL1 into Ring -1 via `vmcall` (Intel VMX -> `hvix64+0x293200`) or `vmmcall` (AMD SVM -> `hvax64+0x214EF0`) through the hypercall code page with `RCX = HvCallInputControl::Make(0x0012U, ...)` (simple (single operation); memory-GPA calling (`RDX` input GPA, `R8` output GPA, 8-byte aligned)).
 - **Internal Behavior / Modes:** Fixed input `0B`, rep input elem `0B`, fixed output `0B`, rep output elem `0B`, dispatch flags `0x4`; Executes 9 conditional branch(es) and 0 loop(s) across ~61 decompiled lines.
@@ -435,7 +435,7 @@ const auto* desc = CbNt::Native::Builds::Win11_26340_10032::FindHypercallByCode(
 
 **Kind:** `Hypercall` | **Code:** `0x0013` | **RVA:** `0x28DED0`
 
-Ring -1 Hyper-V hypercall `HvCallFlushVirtualAddressSpaceEx` (`0x0013`): invokes hypervisor `flush virtual address space ex` handler (provenance: `microsoft_tlfs`; 0 Intel/AMD ABI diffs across `hvix64.exe` and `hvax64.exe`).
+Ring -1 hypervisor call `HvCallFlushVirtualAddressSpaceEx` (call code `0x0013`) flushes virtual address space extended through the `vmcall`/`vmmcall` hypercall page, returning `HvCallResultValue` status in `RAX`.
 
 - **Boundary Transition:** Transitions from Ring 0/VTL0/VTL1 into Ring -1 via `vmcall` (Intel VMX -> `hvix64+0x28DED0`) or `vmmcall` (AMD SVM -> `hvax64+0x2A1990`) through the hypercall code page with `RCX = HvCallInputControl::Make(0x0013U, ...)` (simple (single operation); supports fast register-based calling (`RCX` control, `RDX`/`R8`/`XMM0..5` payload)).
 - **Internal Behavior / Modes:** Fixed input `32B`, rep input elem `0B`, fixed output `0B`, rep output elem `0B`, dispatch flags `0x2`; Input payload struct `HvInputFlushVirtualAddressSpaceEx` (`3` field(s)); Reads hypervisor per-LP processor state via `GS:[0x30]`.
@@ -459,7 +459,7 @@ CbNt::Native::HvInputFlushVirtualAddressSpaceEx inBuf{};
 
 **Kind:** `Hypercall` | **Code:** `0x0014` | **RVA:** `0x28DD50`
 
-Ring -1 Hyper-V hypercall `HvCallFlushVirtualAddressListEx` (`0x0014`): invokes hypervisor `flush virtual address list ex` handler (provenance: `microsoft_tlfs`; 0 Intel/AMD ABI diffs across `hvix64.exe` and `hvax64.exe`).
+Ring -1 hypervisor call `HvCallFlushVirtualAddressListEx` (call code `0x0014`) flushes virtual address list extended through the `vmcall`/`vmmcall` hypercall page, returning `HvCallResultValue` status in `RAX`.
 
 - **Boundary Transition:** Transitions from Ring 0/VTL0/VTL1 into Ring -1 via `vmcall` (Intel VMX -> `hvix64+0x28DD50`) or `vmmcall` (AMD SVM -> `hvax64+0x2000D0`) through the hypercall code page with `RCX = HvCallInputControl::Make(0x0014U, ...)` (repeat (`RepCount` elements); supports fast register-based calling (`RCX` control, `RDX`/`R8`/`XMM0..5` payload)).
 - **Internal Behavior / Modes:** Fixed input `32B`, rep input elem `8B`, fixed output `0B`, rep output elem `0B`, dispatch flags `0x3`; Input payload struct `HvInputFlushVirtualAddressListEx` (`3` field(s)); Reads hypervisor per-LP processor state via `GS:[0x30]`.
@@ -483,7 +483,7 @@ CbNt::Native::HvInputFlushVirtualAddressListEx inBuf{};
 
 **Kind:** `Hypercall` | **Code:** `0x0015` | **RVA:** `0x292950`
 
-Ring -1 Hyper-V hypercall `HvCallSendSyntheticClusterIpiEx` (`0x0015`): invokes hypervisor `send synthetic cluster ipi ex` handler (provenance: `microsoft_tlfs`; 0 Intel/AMD ABI diffs across `hvix64.exe` and `hvax64.exe`).
+Ring -1 hypervisor call `HvCallSendSyntheticClusterIpiEx` (call code `0x0015`) sends synthetic cluster ipi extended through the `vmcall`/`vmmcall` hypercall page, returning `HvCallResultValue` status in `RAX`.
 
 - **Boundary Transition:** Transitions from Ring 0/VTL0/VTL1 into Ring -1 via `vmcall` (Intel VMX -> `hvix64+0x292950`) or `vmmcall` (AMD SVM -> `hvax64+0x21F370`) through the hypercall code page with `RCX = HvCallInputControl::Make(0x0015U, ...)` (simple (single operation); supports fast register-based calling (`RCX` control, `RDX`/`R8`/`XMM0..5` payload)).
 - **Internal Behavior / Modes:** Fixed input `24B`, rep input elem `0B`, fixed output `0B`, rep output elem `0B`, dispatch flags `0x2`; Input payload struct `HvInputSendSyntheticClusterIpiEx` (`3` field(s)); Reads hypervisor per-LP processor state via `GS:[0x30]`; Validates nullable/required pointer parameter(s) before body execution.
@@ -507,7 +507,7 @@ CbNt::Native::HvInputSendSyntheticClusterIpiEx inBuf{};
 
 **Kind:** `Hypercall` | **Code:** `0x0016` | **RVA:** `0x276600`
 
-Ring -1 Hyper-V hypercall `HvCallGetHypervisorPatchInformation` (`0x0016`): invokes hypervisor `get hypervisor patch information` handler (provenance: `securekernel_caller_pdb`; 0 Intel/AMD ABI diffs across `hvix64.exe` and `hvax64.exe`).
+Ring -1 hypervisor call `HvCallGetHypervisorPatchInformation` (call code `0x0016`) retrieves hypervisor patch information through the `vmcall`/`vmmcall` hypercall page, returning `HvCallResultValue` status in `RAX`.
 
 - **Boundary Transition:** Transitions from Ring 0/VTL0/VTL1 into Ring -1 via `vmcall` (Intel VMX -> `hvix64+0x276600`) or `vmmcall` (AMD SVM -> `hvax64+0x28E130`) through the hypercall code page with `RCX = HvCallInputControl::Make(0x0016U, ...)` (simple (single operation); memory-GPA calling (`RDX` input GPA, `R8` output GPA, 8-byte aligned)).
 - **Internal Behavior / Modes:** Fixed input `24B`, rep input elem `0B`, fixed output `4096B`, rep output elem `0B`, dispatch flags `0x0`; Input payload struct `HvInputGetHypervisorPatchInformation` (`1` field(s)); Output payload struct `HvOutputGetHypervisorPatchInformation` (`1` field(s)); Reads hypervisor per-LP processor state via `GS:[0x30]`.
@@ -533,7 +533,7 @@ CbNt::Native::HvOutputGetHypervisorPatchInformation outBuf{};
 
 **Kind:** `Hypercall` | **Code:** `0x0017` | **RVA:** `0x2764E0`
 
-Ring -1 Hyper-V hypercall `HvCallMapImagePages` (`0x0017`): invokes hypervisor `map image pages` handler (provenance: `securekernel_caller_pdb`; 0 Intel/AMD ABI diffs across `hvix64.exe` and `hvax64.exe`).
+Ring -1 hypervisor call `HvCallMapImagePages` (call code `0x0017`) maps image pages through the `vmcall`/`vmmcall` hypercall page, returning `HvCallResultValue` status in `RAX`.
 
 - **Boundary Transition:** Transitions from Ring 0/VTL0/VTL1 into Ring -1 via `vmcall` (Intel VMX -> `hvix64+0x2764E0`) or `vmmcall` (AMD SVM -> `hvax64+0x28E050`) through the hypercall code page with `RCX = HvCallInputControl::Make(0x0017U, ...)` (repeat (`RepCount` elements); memory-GPA calling (`RDX` input GPA, `R8` output GPA, 8-byte aligned)).
 - **Internal Behavior / Modes:** Fixed input `8B`, rep input elem `8B`, fixed output `0B`, rep output elem `0B`, dispatch flags `0x1`; Input payload struct `HvInputMapImagePages` (`1` field(s)); Reads hypervisor per-LP processor state via `GS:[0x30]`; Validates nullable/required pointer parameter(s) before body execution.
@@ -557,7 +557,7 @@ CbNt::Native::HvInputMapImagePages inBuf{};
 
 **Kind:** `Hypercall` | **Code:** `0x0018` | **RVA:** `0x2762A0`
 
-Ring -1 Hyper-V hypercall `HvCallCommitImagePages` (`0x0018`): invokes hypervisor `commit image pages` handler (provenance: `securekernel_caller_pdb`; 0 Intel/AMD ABI diffs across `hvix64.exe` and `hvax64.exe`).
+Ring -1 hypervisor call `HvCallCommitImagePages` (call code `0x0018`) commits image pages through the `vmcall`/`vmmcall` hypercall page, returning `HvCallResultValue` status in `RAX`.
 
 - **Boundary Transition:** Transitions from Ring 0/VTL0/VTL1 into Ring -1 via `vmcall` (Intel VMX -> `hvix64+0x2762A0`) or `vmmcall` (AMD SVM -> `hvax64+0x28DE40`) through the hypercall code page with `RCX = HvCallInputControl::Make(0x0018U, ...)` (simple (single operation); memory-GPA calling (`RDX` input GPA, `R8` output GPA, 8-byte aligned)).
 - **Internal Behavior / Modes:** Fixed input `40B`, rep input elem `0B`, fixed output `0B`, rep output elem `0B`, dispatch flags `0x0`; Input payload struct `HvInputCommitImagePages` (`1` field(s)); Reads hypervisor per-LP processor state via `GS:[0x30]`; Validates nullable/required pointer parameter(s) before body execution.
@@ -581,7 +581,7 @@ CbNt::Native::HvInputCommitImagePages inBuf{};
 
 **Kind:** `Hypercall` | **Code:** `0x001B` | **RVA:** `0x294310`
 
-Ring -1 Hyper-V hypercall `HvCallWritePerfRegister` (`0x001B`): invokes hypervisor `write perf register` handler (provenance: `ntoskrnl_caller_pdb`; 0 Intel/AMD ABI diffs across `hvix64.exe` and `hvax64.exe`).
+Ring -1 hypervisor call `HvCallWritePerfRegister` (call code `0x001B`) writes perf register through the `vmcall`/`vmmcall` hypercall page, returning `HvCallResultValue` status in `RAX`.
 
 - **Boundary Transition:** Transitions from Ring 0/VTL0/VTL1 into Ring -1 via `vmcall` (Intel VMX -> `hvix64+0x294310`) or `vmmcall` (AMD SVM -> `hvax64+0x2A7200`) through the hypercall code page with `RCX = HvCallInputControl::Make(0x001BU, ...)` (simple (single operation); supports fast register-based calling (`RCX` control, `RDX`/`R8`/`XMM0..5` payload)).
 - **Internal Behavior / Modes:** Fixed input `32B`, rep input elem `0B`, fixed output `0B`, rep output elem `0B`, dispatch flags `0x0`; Input payload struct `HvInputWritePerfRegister` (`1` field(s)); Reads hypervisor per-LP processor state via `GS:[0x30]`.
@@ -605,7 +605,7 @@ CbNt::Native::HvInputWritePerfRegister inBuf{};
 
 **Kind:** `Hypercall` | **Code:** `0x001C` | **RVA:** `0x293A60`
 
-Ring -1 Hyper-V hypercall `HvCallReadPerfRegister` (`0x001C`): invokes hypervisor `read perf register` handler (provenance: `ntoskrnl_caller_pdb`; 0 Intel/AMD ABI diffs across `hvix64.exe` and `hvax64.exe`).
+Ring -1 hypervisor call `HvCallReadPerfRegister` (call code `0x001C`) reads perf register through the `vmcall`/`vmmcall` hypercall page, returning `HvCallResultValue` status in `RAX`.
 
 - **Boundary Transition:** Transitions from Ring 0/VTL0/VTL1 into Ring -1 via `vmcall` (Intel VMX -> `hvix64+0x293A60`) or `vmmcall` (AMD SVM -> `hvax64+0x2A6A70`) through the hypercall code page with `RCX = HvCallInputControl::Make(0x001CU, ...)` (simple (single operation); supports fast register-based calling (`RCX` control, `RDX`/`R8`/`XMM0..5` payload)).
 - **Internal Behavior / Modes:** Fixed input `16B`, rep input elem `0B`, fixed output `8B`, rep output elem `0B`, dispatch flags `0x0`; Input payload struct `HvInputReadPerfRegister` (`1` field(s)); Output payload struct `HvOutputReadPerfRegister` (`1` field(s)); Reads hypervisor per-LP processor state via `GS:[0x30]`.
@@ -631,7 +631,7 @@ CbNt::Native::HvOutputReadPerfRegister outBuf{};
 
 **Kind:** `Hypercall` | **Code:** `0x001D` | **RVA:** `0x28DB40`
 
-Ring -1 Hyper-V hypercall `HvCallFlushCache` (`0x001D`): invokes hypervisor `flush cache` handler (provenance: `winhvr_pdb`; 0 Intel/AMD ABI diffs across `hvix64.exe` and `hvax64.exe`).
+Ring -1 hypervisor call `HvCallFlushCache` (call code `0x001D`) flushes cache through the `vmcall`/`vmmcall` hypercall page, returning `HvCallResultValue` status in `RAX`.
 
 - **Boundary Transition:** Transitions from Ring 0/VTL0/VTL1 into Ring -1 via `vmcall` (Intel VMX -> `hvix64+0x28DB40`) or `vmmcall` (AMD SVM -> `hvax64+0x2A1860`) through the hypercall code page with `RCX = HvCallInputControl::Make(0x001DU, ...)` (simple (single operation); memory-GPA calling (`RDX` input GPA, `R8` output GPA, 8-byte aligned)).
 - **Internal Behavior / Modes:** Fixed input `0B`, rep input elem `0B`, fixed output `0B`, rep output elem `0B`, dispatch flags `0x0`; Reads hypervisor per-LP processor state via `GS:[0x30]`; Validates nullable/required pointer parameter(s) before body execution.
@@ -653,7 +653,7 @@ const auto* desc = CbNt::Native::Builds::Win11_26340_10032::FindHypercallByCode(
 
 **Kind:** `Hypercall` | **Code:** `0x0040` | **RVA:** `0x2831B0`
 
-Ring -1 Hyper-V hypercall `HvCallCreatePartition` (`0x0040`): invokes hypervisor `create partition` handler (provenance: `winhvr_pdb`; 0 Intel/AMD ABI diffs across `hvix64.exe` and `hvax64.exe`).
+Ring -1 hypervisor call `HvCallCreatePartition` (call code `0x0040`) creates partition through the `vmcall`/`vmmcall` hypercall page, returning `HvCallResultValue` status in `RAX`.
 
 - **Boundary Transition:** Transitions from Ring 0/VTL0/VTL1 into Ring -1 via `vmcall` (Intel VMX -> `hvix64+0x2831B0`) or `vmmcall` (AMD SVM -> `hvax64+0x298E50`) through the hypercall code page with `RCX = HvCallInputControl::Make(0x0040U, ...)` (simple (single operation); memory-GPA calling (`RDX` input GPA, `R8` output GPA, 8-byte aligned)).
 - **Internal Behavior / Modes:** Fixed input `56B`, rep input elem `0B`, fixed output `8B`, rep output elem `0B`, dispatch flags `0x0`; Input payload struct `HvInputCreatePartition` (`5` field(s)); Output payload struct `HvOutputCreatePartition` (`1` field(s)); Reads hypervisor per-LP processor state via `GS:[0x30]`; Validates nullable/required pointer parameter(s) before body execution.
@@ -679,7 +679,7 @@ CbNt::Native::HvOutputCreatePartition outBuf{};
 
 **Kind:** `Hypercall` | **Code:** `0x0041` | **RVA:** `0x2838C0`
 
-Ring -1 Hyper-V hypercall `HvCallInitializePartition` (`0x0041`): invokes hypervisor `initialize partition` handler (provenance: `winhvr_pdb`; 0 Intel/AMD ABI diffs across `hvix64.exe` and `hvax64.exe`).
+Ring -1 hypervisor call `HvCallInitializePartition` (call code `0x0041`) initializes partition through the `vmcall`/`vmmcall` hypercall page, returning `HvCallResultValue` status in `RAX`.
 
 - **Boundary Transition:** Transitions from Ring 0/VTL0/VTL1 into Ring -1 via `vmcall` (Intel VMX -> `hvix64+0x2838C0`) or `vmmcall` (AMD SVM -> `hvax64+0x2994D0`) through the hypercall code page with `RCX = HvCallInputControl::Make(0x0041U, ...)` (simple (single operation); memory-GPA calling (`RDX` input GPA, `R8` output GPA, 8-byte aligned)).
 - **Internal Behavior / Modes:** Fixed input `8B`, rep input elem `0B`, fixed output `0B`, rep output elem `0B`, dispatch flags `0x0`; Input payload struct `HvInputInitializePartition` (`1` field(s)); Validates nullable/required pointer parameter(s) before body execution.
@@ -703,7 +703,7 @@ CbNt::Native::HvInputInitializePartition inBuf{};
 
 **Kind:** `Hypercall` | **Code:** `0x0042` | **RVA:** `0x283520`
 
-Ring -1 Hyper-V hypercall `HvCallFinalizePartition` (`0x0042`): invokes hypervisor `finalize partition` handler (provenance: `winhvr_pdb`; 0 Intel/AMD ABI diffs across `hvix64.exe` and `hvax64.exe`).
+Ring -1 hypervisor call `HvCallFinalizePartition` (call code `0x0042`) implements finalize partition through the `vmcall`/`vmmcall` hypercall page, returning `HvCallResultValue` status in `RAX`.
 
 - **Boundary Transition:** Transitions from Ring 0/VTL0/VTL1 into Ring -1 via `vmcall` (Intel VMX -> `hvix64+0x283520`) or `vmmcall` (AMD SVM -> `hvax64+0x2991B0`) through the hypercall code page with `RCX = HvCallInputControl::Make(0x0042U, ...)` (simple (single operation); memory-GPA calling (`RDX` input GPA, `R8` output GPA, 8-byte aligned)).
 - **Internal Behavior / Modes:** Fixed input `8B`, rep input elem `0B`, fixed output `0B`, rep output elem `0B`, dispatch flags `0x0`; Input payload struct `HvInputFinalizePartition` (`1` field(s)); Validates nullable/required pointer parameter(s) before body execution.
@@ -727,7 +727,7 @@ CbNt::Native::HvInputFinalizePartition inBuf{};
 
 **Kind:** `Hypercall` | **Code:** `0x0043` | **RVA:** `0x283450`
 
-Ring -1 Hyper-V hypercall `HvCallDeletePartition` (`0x0043`): invokes hypervisor `delete partition` handler (provenance: `microsoft_tlfs`; 0 Intel/AMD ABI diffs across `hvix64.exe` and `hvax64.exe`).
+Ring -1 hypervisor call `HvCallDeletePartition` (call code `0x0043`) deletes partition through the `vmcall`/`vmmcall` hypercall page, returning `HvCallResultValue` status in `RAX`.
 
 - **Boundary Transition:** Transitions from Ring 0/VTL0/VTL1 into Ring -1 via `vmcall` (Intel VMX -> `hvix64+0x283450`) or `vmmcall` (AMD SVM -> `hvax64+0x2990F0`) through the hypercall code page with `RCX = HvCallInputControl::Make(0x0043U, ...)` (simple (single operation); memory-GPA calling (`RDX` input GPA, `R8` output GPA, 8-byte aligned)).
 - **Internal Behavior / Modes:** Fixed input `8B`, rep input elem `0B`, fixed output `0B`, rep output elem `0B`, dispatch flags `0x0`; Input payload struct `HvInputDeletePartition` (`1` field(s)); Reads hypervisor per-LP processor state via `GS:[0x30]`; Validates nullable/required pointer parameter(s) before body execution.
@@ -751,7 +751,7 @@ CbNt::Native::HvInputDeletePartition inBuf{};
 
 **Kind:** `Hypercall` | **Code:** `0x0044` | **RVA:** `0x2836F0`
 
-Ring -1 Hyper-V hypercall `HvCallGetPartitionProperty` (`0x0044`): invokes hypervisor `get partition property` handler (provenance: `winhvr_pdb`; 0 Intel/AMD ABI diffs across `hvix64.exe` and `hvax64.exe`).
+Ring -1 hypervisor call `HvCallGetPartitionProperty` (call code `0x0044`) retrieves partition property through the `vmcall`/`vmmcall` hypercall page, returning `HvCallResultValue` status in `RAX`.
 
 - **Boundary Transition:** Transitions from Ring 0/VTL0/VTL1 into Ring -1 via `vmcall` (Intel VMX -> `hvix64+0x2836F0`) or `vmmcall` (AMD SVM -> `hvax64+0x299380`) through the hypercall code page with `RCX = HvCallInputControl::Make(0x0044U, ...)` (simple (single operation); memory-GPA calling (`RDX` input GPA, `R8` output GPA, 8-byte aligned)).
 - **Internal Behavior / Modes:** Fixed input `16B`, rep input elem `0B`, fixed output `8B`, rep output elem `0B`, dispatch flags `0x0`; Input payload struct `HvInputGetPartitionProperty` (`3` field(s)); Output payload struct `HvOutputGetPartitionProperty` (`1` field(s)); Validates nullable/required pointer parameter(s) before body execution.
@@ -777,7 +777,7 @@ CbNt::Native::HvOutputGetPartitionProperty outBuf{};
 
 **Kind:** `Hypercall` | **Code:** `0x0045` | **RVA:** `0x2840C0`
 
-Ring -1 Hyper-V hypercall `HvCallSetPartitionProperty` (`0x0045`): invokes hypervisor `set partition property` handler (provenance: `winhvr_pdb`; 0 Intel/AMD ABI diffs across `hvix64.exe` and `hvax64.exe`).
+Ring -1 hypervisor call `HvCallSetPartitionProperty` (call code `0x0045`) configures partition property through the `vmcall`/`vmmcall` hypercall page, returning `HvCallResultValue` status in `RAX`.
 
 - **Boundary Transition:** Transitions from Ring 0/VTL0/VTL1 into Ring -1 via `vmcall` (Intel VMX -> `hvix64+0x2840C0`) or `vmmcall` (AMD SVM -> `hvax64+0x299CC0`) through the hypercall code page with `RCX = HvCallInputControl::Make(0x0045U, ...)` (simple (single operation); memory-GPA calling (`RDX` input GPA, `R8` output GPA, 8-byte aligned)).
 - **Internal Behavior / Modes:** Fixed input `24B`, rep input elem `0B`, fixed output `0B`, rep output elem `0B`, dispatch flags `0x0`; Input payload struct `HvInputSetPartitionProperty` (`4` field(s)); Straight-line execution (~19 decompiled lines, zero internal branches).
@@ -801,7 +801,7 @@ CbNt::Native::HvInputSetPartitionProperty inBuf{};
 
 **Kind:** `Hypercall` | **Code:** `0x0046` | **RVA:** `0x2836B0`
 
-Ring -1 Hyper-V hypercall `HvCallGetPartitionId` (`0x0046`): invokes hypervisor `get partition id` handler (provenance: `microsoft_tlfs`; 0 Intel/AMD ABI diffs across `hvix64.exe` and `hvax64.exe`).
+Ring -1 hypervisor call `HvCallGetPartitionId` (call code `0x0046`) retrieves partition id through the `vmcall`/`vmmcall` hypercall page, returning `HvCallResultValue` status in `RAX`.
 
 - **Boundary Transition:** Transitions from Ring 0/VTL0/VTL1 into Ring -1 via `vmcall` (Intel VMX -> `hvix64+0x2836B0`) or `vmmcall` (AMD SVM -> `hvax64+0x299340`) through the hypercall code page with `RCX = HvCallInputControl::Make(0x0046U, ...)` (simple (single operation); memory-GPA calling (`RDX` input GPA, `R8` output GPA, 8-byte aligned)).
 - **Internal Behavior / Modes:** Fixed input `0B`, rep input elem `0B`, fixed output `8B`, rep output elem `0B`, dispatch flags `0x0`; Output payload struct `HvOutputGetPartitionId` (`1` field(s)); Reads hypervisor per-LP processor state via `GS:[0x30]`.
@@ -825,7 +825,7 @@ CbNt::Native::HvOutputGetPartitionId outBuf{};
 
 **Kind:** `Hypercall` | **Code:** `0x0047` | **RVA:** `0x2835A0`
 
-Ring -1 Hyper-V hypercall `HvCallGetNextChildPartition` (`0x0047`): invokes hypervisor `get next child partition` handler (provenance: `winhvr_pdb`; 0 Intel/AMD ABI diffs across `hvix64.exe` and `hvax64.exe`).
+Ring -1 hypervisor call `HvCallGetNextChildPartition` (call code `0x0047`) retrieves next child partition through the `vmcall`/`vmmcall` hypercall page, returning `HvCallResultValue` status in `RAX`.
 
 - **Boundary Transition:** Transitions from Ring 0/VTL0/VTL1 into Ring -1 via `vmcall` (Intel VMX -> `hvix64+0x2835A0`) or `vmmcall` (AMD SVM -> `hvax64+0x299230`) through the hypercall code page with `RCX = HvCallInputControl::Make(0x0047U, ...)` (simple (single operation); memory-GPA calling (`RDX` input GPA, `R8` output GPA, 8-byte aligned)).
 - **Internal Behavior / Modes:** Fixed input `16B`, rep input elem `0B`, fixed output `8B`, rep output elem `0B`, dispatch flags `0x0`; Input payload struct `HvInputGetNextChildPartition` (`2` field(s)); Output payload struct `HvOutputGetNextChildPartition` (`1` field(s)); Validates nullable/required pointer parameter(s) before body execution.
@@ -851,7 +851,7 @@ CbNt::Native::HvOutputGetNextChildPartition outBuf{};
 
 **Kind:** `Hypercall` | **Code:** `0x0048` | **RVA:** `0x294670`
 
-Ring -1 Hyper-V hypercall `HvCallDepositMemory` (`0x0048`): invokes hypervisor `deposit memory` handler (provenance: `microsoft_tlfs`; 0 Intel/AMD ABI diffs across `hvix64.exe` and `hvax64.exe`).
+Ring -1 hypervisor call `HvCallDepositMemory` (call code `0x0048`) implements deposit memory through the `vmcall`/`vmmcall` hypercall page, returning `HvCallResultValue` status in `RAX`.
 
 - **Boundary Transition:** Transitions from Ring 0/VTL0/VTL1 into Ring -1 via `vmcall` (Intel VMX -> `hvix64+0x294670`) or `vmmcall` (AMD SVM -> `hvax64+0x2A7520`) through the hypercall code page with `RCX = HvCallInputControl::Make(0x0048U, ...)` (repeat (`RepCount` elements); memory-GPA calling (`RDX` input GPA, `R8` output GPA, 8-byte aligned)).
 - **Internal Behavior / Modes:** Fixed input `8B`, rep input elem `8B`, fixed output `0B`, rep output elem `0B`, dispatch flags `0x1`; Input payload struct `HvInputDepositMemory` (`1` field(s)); Reads hypervisor per-LP processor state via `GS:[0x30]`; Validates nullable/required pointer parameter(s) before body execution.
@@ -874,7 +874,7 @@ CbNt::Native::HvInputDepositMemory inBuf{};
 
 **Kind:** `Hypercall` | **Code:** `0x0049` | **RVA:** `0x295010`
 
-Ring -1 Hyper-V hypercall `HvCallWithdrawMemory` (`0x0049`): invokes hypervisor `withdraw memory` handler (provenance: `microsoft_tlfs`; 0 Intel/AMD ABI diffs across `hvix64.exe` and `hvax64.exe`).
+Ring -1 hypervisor call `HvCallWithdrawMemory` (call code `0x0049`) implements withdraw memory through the `vmcall`/`vmmcall` hypercall page, returning `HvCallResultValue` status in `RAX`.
 
 - **Boundary Transition:** Transitions from Ring 0/VTL0/VTL1 into Ring -1 via `vmcall` (Intel VMX -> `hvix64+0x295010`) or `vmmcall` (AMD SVM -> `hvax64+0x2A7E60`) through the hypercall code page with `RCX = HvCallInputControl::Make(0x0049U, ...)` (repeat (`RepCount` elements); memory-GPA calling (`RDX` input GPA, `R8` output GPA, 8-byte aligned)).
 - **Internal Behavior / Modes:** Fixed input `16B`, rep input elem `0B`, fixed output `0B`, rep output elem `8B`, dispatch flags `0x1`; Input payload struct `HvInputWithdrawMemory` (`2` field(s)); Reads hypervisor per-LP processor state via `GS:[0x30]`; Validates nullable/required pointer parameter(s) before body execution.
@@ -899,7 +899,7 @@ CbNt::Native::HvInputWithdrawMemory inBuf{};
 
 **Kind:** `Hypercall` | **Code:** `0x004A` | **RVA:** `0x294BB0`
 
-Ring -1 Hyper-V hypercall `HvCallGetMemoryBalance` (`0x004A`): invokes hypervisor `get memory balance` handler (provenance: `winhvr_pdb`; 0 Intel/AMD ABI diffs across `hvix64.exe` and `hvax64.exe`).
+Ring -1 hypervisor call `HvCallGetMemoryBalance` (call code `0x004A`) retrieves memory balance through the `vmcall`/`vmmcall` hypercall page, returning `HvCallResultValue` status in `RAX`.
 
 - **Boundary Transition:** Transitions from Ring 0/VTL0/VTL1 into Ring -1 via `vmcall` (Intel VMX -> `hvix64+0x294BB0`) or `vmmcall` (AMD SVM -> `hvax64+0x2A7A60`) through the hypercall code page with `RCX = HvCallInputControl::Make(0x004AU, ...)` (simple (single operation); memory-GPA calling (`RDX` input GPA, `R8` output GPA, 8-byte aligned)).
 - **Internal Behavior / Modes:** Fixed input `16B`, rep input elem `0B`, fixed output `16B`, rep output elem `0B`, dispatch flags `0x0`; Input payload struct `HvInputGetMemoryBalance` (`2` field(s)); Output payload struct `HvOutputGetMemoryBalance` (`2` field(s)); Reads hypervisor per-LP processor state via `GS:[0x30]`; Validates nullable/required pointer parameter(s) before body execution.
@@ -925,7 +925,7 @@ CbNt::Native::HvOutputGetMemoryBalance outBuf{};
 
 **Kind:** `Hypercall` | **Code:** `0x004B` | **RVA:** `0x28E670`
 
-Ring -1 Hyper-V hypercall `HvCallMapGpaPages` (`0x004B`): invokes hypervisor `map gpa pages` handler (provenance: `microsoft_tlfs`; 0 Intel/AMD ABI diffs across `hvix64.exe` and `hvax64.exe`).
+Ring -1 hypervisor call `HvCallMapGpaPages` (call code `0x004B`) maps GPA pages through the `vmcall`/`vmmcall` hypercall page, returning `HvCallResultValue` status in `RAX`.
 
 - **Boundary Transition:** Transitions from Ring 0/VTL0/VTL1 into Ring -1 via `vmcall` (Intel VMX -> `hvix64+0x28E670`) or `vmmcall` (AMD SVM -> `hvax64+0x2A2130`) through the hypercall code page with `RCX = HvCallInputControl::Make(0x004BU, ...)` (repeat (`RepCount` elements); memory-GPA calling (`RDX` input GPA, `R8` output GPA, 8-byte aligned)).
 - **Internal Behavior / Modes:** Fixed input `24B`, rep input elem `8B`, fixed output `0B`, rep output elem `0B`, dispatch flags `0x1`; Input payload struct `HvInputMapGpaPages` (`4` field(s)); Validates nullable/required pointer parameter(s) before body execution.
@@ -949,7 +949,7 @@ CbNt::Native::HvInputMapGpaPages inBuf{};
 
 **Kind:** `Hypercall` | **Code:** `0x004C` | **RVA:** `0x290880`
 
-Ring -1 Hyper-V hypercall `HvCallUnmapGpaPages` (`0x004C`): invokes hypervisor `unmap gpa pages` handler (provenance: `winhvr_pdb`; 0 Intel/AMD ABI diffs across `hvix64.exe` and `hvax64.exe`).
+Ring -1 hypervisor call `HvCallUnmapGpaPages` (call code `0x004C`) unmaps GPA pages through the `vmcall`/`vmmcall` hypercall page, returning `HvCallResultValue` status in `RAX`.
 
 - **Boundary Transition:** Transitions from Ring 0/VTL0/VTL1 into Ring -1 via `vmcall` (Intel VMX -> `hvix64+0x290880`) or `vmmcall` (AMD SVM -> `hvax64+0x2A4370`) through the hypercall code page with `RCX = HvCallInputControl::Make(0x004CU, ...)` (repeat (`RepCount` elements); memory-GPA calling (`RDX` input GPA, `R8` output GPA, 8-byte aligned)).
 - **Internal Behavior / Modes:** Fixed input `24B`, rep input elem `0B`, fixed output `0B`, rep output elem `0B`, dispatch flags `0x1`; Input payload struct `HvInputUnmapGpaPages` (`4` field(s)); Validates nullable/required pointer parameter(s) before body execution.
@@ -973,7 +973,7 @@ CbNt::Native::HvInputUnmapGpaPages inBuf{};
 
 **Kind:** `Hypercall` | **Code:** `0x004D` | **RVA:** `0x2957D0`
 
-Ring -1 Hyper-V hypercall `HvCallInstallIntercept` (`0x004D`): invokes hypervisor `install intercept` handler (provenance: `microsoft_tlfs`; 0 Intel/AMD ABI diffs across `hvix64.exe` and `hvax64.exe`).
+Ring -1 hypervisor call `HvCallInstallIntercept` (call code `0x004D`) installs intercept through the `vmcall`/`vmmcall` hypercall page, returning `HvCallResultValue` status in `RAX`.
 
 - **Boundary Transition:** Transitions from Ring 0/VTL0/VTL1 into Ring -1 via `vmcall` (Intel VMX -> `hvix64+0x2957D0`) or `vmmcall` (AMD SVM -> `hvax64+0x2A8620`) through the hypercall code page with `RCX = HvCallInputControl::Make(0x004DU, ...)` (simple (single operation); memory-GPA calling (`RDX` input GPA, `R8` output GPA, 8-byte aligned)).
 - **Internal Behavior / Modes:** Fixed input `24B`, rep input elem `0B`, fixed output `0B`, rep output elem `0B`, dispatch flags `0x0`; Input payload struct `HvInputInstallIntercept` (`4` field(s)); Reads hypervisor per-LP processor state via `GS:[0x30]`; Dispatches `switch ((UINT32)a4)` across 16 case(s) (incl. `0`, `1`, `2`, `3`, `6`, `7`).
@@ -997,7 +997,7 @@ CbNt::Native::HvInputInstallIntercept inBuf{};
 
 **Kind:** `Hypercall` | **Code:** `0x004E` | **RVA:** `0x287D80`
 
-Ring -1 Hyper-V hypercall `HvCallCreateVp` (`0x004E`): invokes hypervisor `create vp` handler (provenance: `microsoft_tlfs`; 0 Intel/AMD ABI diffs across `hvix64.exe` and `hvax64.exe`).
+Ring -1 hypervisor call `HvCallCreateVp` (call code `0x004E`) creates vp through the `vmcall`/`vmmcall` hypercall page, returning `HvCallResultValue` status in `RAX`.
 
 - **Boundary Transition:** Transitions from Ring 0/VTL0/VTL1 into Ring -1 via `vmcall` (Intel VMX -> `hvix64+0x287D80`) or `vmmcall` (AMD SVM -> `hvax64+0x29C770`) through the hypercall code page with `RCX = HvCallInputControl::Make(0x004EU, ...)` (simple (single operation); memory-GPA calling (`RDX` input GPA, `R8` output GPA, 8-byte aligned)).
 - **Internal Behavior / Modes:** Fixed input `40B`, rep input elem `0B`, fixed output `0B`, rep output elem `0B`, dispatch flags `0x0`; Input payload struct `HvInputCreateVp` (`6` field(s)); Reads hypervisor per-LP processor state via `GS:[0x30]`; Validates nullable/required pointer parameter(s) before body execution.
@@ -1020,7 +1020,7 @@ CbNt::Native::HvInputCreateVp inBuf{};
 
 **Kind:** `Hypercall` | **Code:** `0x004F` | **RVA:** `0x288050`
 
-Ring -1 Hyper-V hypercall `HvCallDeleteVp` (`0x004F`): invokes hypervisor `delete vp` handler (provenance: `winhvr_pdb`; 0 Intel/AMD ABI diffs across `hvix64.exe` and `hvax64.exe`).
+Ring -1 hypervisor call `HvCallDeleteVp` (call code `0x004F`) deletes vp through the `vmcall`/`vmmcall` hypercall page, returning `HvCallResultValue` status in `RAX`.
 
 - **Boundary Transition:** Transitions from Ring 0/VTL0/VTL1 into Ring -1 via `vmcall` (Intel VMX -> `hvix64+0x288050`) or `vmmcall` (AMD SVM -> `hvax64+0x29CA40`) through the hypercall code page with `RCX = HvCallInputControl::Make(0x004FU, ...)` (simple (single operation); memory-GPA calling (`RDX` input GPA, `R8` output GPA, 8-byte aligned)).
 - **Internal Behavior / Modes:** Fixed input `16B`, rep input elem `0B`, fixed output `0B`, rep output elem `0B`, dispatch flags `0x0`; Input payload struct `HvInputDeleteVp` (`3` field(s)); Validates nullable/required pointer parameter(s) before body execution.
@@ -1044,7 +1044,7 @@ CbNt::Native::HvInputDeleteVp inBuf{};
 
 **Kind:** `Hypercall` | **Code:** `0x0050` | **RVA:** `0x295F70`
 
-Ring -1 Hyper-V hypercall `HvCallGetVpRegisters` (`0x0050`): invokes hypervisor `get vp registers` handler (provenance: `winhv_pdb`; 0 Intel/AMD ABI diffs across `hvix64.exe` and `hvax64.exe`).
+Ring -1 hypervisor call `HvCallGetVpRegisters` (call code `0x0050`) retrieves virtual processor registers through the `vmcall`/`vmmcall` hypercall page, returning `HvCallResultValue` status in `RAX`.
 
 - **Boundary Transition:** Transitions from Ring 0/VTL0/VTL1 into Ring -1 via `vmcall` (Intel VMX -> `hvix64+0x295F70`) or `vmmcall` (AMD SVM -> `hvax64+0x22AFD0`) through the hypercall code page with `RCX = HvCallInputControl::Make(0x0050U, ...)` (repeat (`RepCount` elements); supports fast register-based calling (`RCX` control, `RDX`/`R8`/`XMM0..5` payload)).
 - **Internal Behavior / Modes:** Fixed input `16B`, rep input elem `4B`, fixed output `0B`, rep output elem `16B`, dispatch flags `0x1`; Input payload struct `HvInputGetVpRegisters` (`4` field(s)); Reads hypervisor per-LP processor state via `GS:[0x30]`; Validates nullable/required pointer parameter(s) before body execution.
@@ -1069,7 +1069,7 @@ CbNt::Native::HvInputGetVpRegisters inBuf{};
 
 **Kind:** `Hypercall` | **Code:** `0x0051` | **RVA:** `0x296620`
 
-Ring -1 Hyper-V hypercall `HvCallSetVpRegisters` (`0x0051`): invokes hypervisor `set vp registers` handler (provenance: `winhv_pdb`; 0 Intel/AMD ABI diffs across `hvix64.exe` and `hvax64.exe`).
+Ring -1 hypervisor call `HvCallSetVpRegisters` (call code `0x0051`) configures virtual processor registers through the `vmcall`/`vmmcall` hypercall page, returning `HvCallResultValue` status in `RAX`.
 
 - **Boundary Transition:** Transitions from Ring 0/VTL0/VTL1 into Ring -1 via `vmcall` (Intel VMX -> `hvix64+0x296620`) or `vmmcall` (AMD SVM -> `hvax64+0x22B3C0`) through the hypercall code page with `RCX = HvCallInputControl::Make(0x0051U, ...)` (repeat (`RepCount` elements); memory-GPA calling (`RDX` input GPA, `R8` output GPA, 8-byte aligned)).
 - **Internal Behavior / Modes:** Fixed input `16B`, rep input elem `32B`, fixed output `0B`, rep output elem `0B`, dispatch flags `0x1`; Input payload struct `HvInputSetVpRegisters` (`4` field(s)); Reads hypervisor per-LP processor state via `GS:[0x30]`; Validates nullable/required pointer parameter(s) before body execution.
@@ -1093,7 +1093,7 @@ CbNt::Native::HvInputSetVpRegisters inBuf{};
 
 **Kind:** `Hypercall` | **Code:** `0x0052` | **RVA:** `0x28FD30`
 
-Ring -1 Hyper-V hypercall `HvCallTranslateVirtualAddress` (`0x0052`): invokes hypervisor `translate virtual address` handler (provenance: `microsoft_tlfs`; 0 Intel/AMD ABI diffs across `hvix64.exe` and `hvax64.exe`).
+Ring -1 hypervisor call `HvCallTranslateVirtualAddress` (call code `0x0052`) translates virtual address through the `vmcall`/`vmmcall` hypercall page, returning `HvCallResultValue` status in `RAX`.
 
 - **Boundary Transition:** Transitions from Ring 0/VTL0/VTL1 into Ring -1 via `vmcall` (Intel VMX -> `hvix64+0x28FD30`) or `vmmcall` (AMD SVM -> `hvax64+0x2A3820`) through the hypercall code page with `RCX = HvCallInputControl::Make(0x0052U, ...)` (simple (single operation); memory-GPA calling (`RDX` input GPA, `R8` output GPA, 8-byte aligned)).
 - **Internal Behavior / Modes:** Fixed input `32B`, rep input elem `0B`, fixed output `16B`, rep output elem `0B`, dispatch flags `0x0`; Input payload struct `HvInputTranslateVirtualAddress` (`5` field(s)); Output payload struct `HvOutputTranslateVirtualAddress` (`2` field(s)); Validates nullable/required pointer parameter(s) before body execution.
@@ -1119,7 +1119,7 @@ CbNt::Native::HvOutputTranslateVirtualAddress outBuf{};
 
 **Kind:** `Hypercall` | **Code:** `0x0053` | **RVA:** `0x28F620`
 
-Ring -1 Hyper-V hypercall `HvCallReadGpa` (`0x0053`): invokes hypervisor `read gpa` handler (provenance: `winhvr_pdb`; 0 Intel/AMD ABI diffs across `hvix64.exe` and `hvax64.exe`).
+Ring -1 hypervisor call `HvCallReadGpa` (call code `0x0053`) reads gpa through the `vmcall`/`vmmcall` hypercall page, returning `HvCallResultValue` status in `RAX`.
 
 - **Boundary Transition:** Transitions from Ring 0/VTL0/VTL1 into Ring -1 via `vmcall` (Intel VMX -> `hvix64+0x28F620`) or `vmmcall` (AMD SVM -> `hvax64+0x2A30E0`) through the hypercall code page with `RCX = HvCallInputControl::Make(0x0053U, ...)` (simple (single operation); memory-GPA calling (`RDX` input GPA, `R8` output GPA, 8-byte aligned)).
 - **Internal Behavior / Modes:** Fixed input `32B`, rep input elem `0B`, fixed output `24B`, rep output elem `0B`, dispatch flags `0x0`; Input payload struct `HvInputReadGpa` (`6` field(s)); Output payload struct `HvOutputReadGpa` (`3` field(s)); Reads hypervisor per-LP processor state via `GS:[0x30]`; Validates nullable/required pointer parameter(s) before body execution.
@@ -1145,7 +1145,7 @@ CbNt::Native::HvOutputReadGpa outBuf{};
 
 **Kind:** `Hypercall` | **Code:** `0x0054` | **RVA:** `0x290AA0`
 
-Ring -1 Hyper-V hypercall `HvCallWriteGpa` (`0x0054`): invokes hypervisor `write gpa` handler (provenance: `winhvr_pdb`; 0 Intel/AMD ABI diffs across `hvix64.exe` and `hvax64.exe`).
+Ring -1 hypervisor call `HvCallWriteGpa` (call code `0x0054`) writes gpa through the `vmcall`/`vmmcall` hypercall page, returning `HvCallResultValue` status in `RAX`.
 
 - **Boundary Transition:** Transitions from Ring 0/VTL0/VTL1 into Ring -1 via `vmcall` (Intel VMX -> `hvix64+0x290AA0`) or `vmmcall` (AMD SVM -> `hvax64+0x2A4590`) through the hypercall code page with `RCX = HvCallInputControl::Make(0x0054U, ...)` (simple (single operation); memory-GPA calling (`RDX` input GPA, `R8` output GPA, 8-byte aligned)).
 - **Internal Behavior / Modes:** Fixed input `48B`, rep input elem `0B`, fixed output `8B`, rep output elem `0B`, dispatch flags `0x0`; Input payload struct `HvInputWriteGpa` (`7` field(s)); Output payload struct `HvOutputWriteGpa` (`2` field(s)); Reads hypervisor per-LP processor state via `GS:[0x30]`; Validates nullable/required pointer parameter(s) before body execution.
@@ -1171,7 +1171,7 @@ CbNt::Native::HvOutputWriteGpa outBuf{};
 
 **Kind:** `Hypercall` | **Code:** `0x0055` | **RVA:** `0x291470`
 
-Ring -1 Hyper-V hypercall `HvCallAssertVirtualInterruptLegacy` (`0x0055`): invokes hypervisor `assert virtual interrupt legacy` handler (provenance: `microsoft_tlfs`; 0 Intel/AMD ABI diffs across `hvix64.exe` and `hvax64.exe`).
+Ring -1 hypervisor call `HvCallAssertVirtualInterruptLegacy` (call code `0x0055`) implements assert virtual interrupt legacy through the `vmcall`/`vmmcall` hypercall page, returning `HvCallResultValue` status in `RAX`.
 
 - **Boundary Transition:** Transitions from Ring 0/VTL0/VTL1 into Ring -1 via `vmcall` (Intel VMX -> `hvix64+0x291470`) or `vmmcall` (AMD SVM -> `hvax64+0x2A4EE0`) through the hypercall code page with `RCX = HvCallInputControl::Make(0x0055U, ...)` (simple (single operation); memory-GPA calling (`RDX` input GPA, `R8` output GPA, 8-byte aligned)).
 - **Internal Behavior / Modes:** Fixed input `32B`, rep input elem `0B`, fixed output `0B`, rep output elem `0B`, dispatch flags `0x0`; Input payload struct `HvInputAssertVirtualInterruptLegacy` (`1` field(s)); Thin forwarding/tail-call wrapper delegating directly to inner implementation.
@@ -1194,7 +1194,7 @@ CbNt::Native::HvInputAssertVirtualInterruptLegacy inBuf{};
 
 **Kind:** `Hypercall` | **Code:** `0x0056` | **RVA:** `0x291650`
 
-Ring -1 Hyper-V hypercall `HvCallClearVirtualInterrupt` (`0x0056`): invokes hypervisor `clear virtual interrupt` handler (provenance: `winhvr_pdb`; 0 Intel/AMD ABI diffs across `hvix64.exe` and `hvax64.exe`).
+Ring -1 hypervisor call `HvCallClearVirtualInterrupt` (call code `0x0056`) clears virtual interrupt through the `vmcall`/`vmmcall` hypercall page, returning `HvCallResultValue` status in `RAX`.
 
 - **Boundary Transition:** Transitions from Ring 0/VTL0/VTL1 into Ring -1 via `vmcall` (Intel VMX -> `hvix64+0x291650`) or `vmmcall` (AMD SVM -> `hvax64+0x2A5070`) through the hypercall code page with `RCX = HvCallInputControl::Make(0x0056U, ...)` (simple (single operation); memory-GPA calling (`RDX` input GPA, `R8` output GPA, 8-byte aligned)).
 - **Internal Behavior / Modes:** Fixed input `8B`, rep input elem `0B`, fixed output `0B`, rep output elem `0B`, dispatch flags `0x0`; Input payload struct `HvInputClearVirtualInterrupt` (`1` field(s)); Validates nullable/required pointer parameter(s) before body execution.
@@ -1218,7 +1218,7 @@ CbNt::Native::HvInputClearVirtualInterrupt inBuf{};
 
 **Kind:** `Hypercall` | **Code:** `0x0057` | **RVA:** `0x291E70`
 
-Ring -1 Hyper-V hypercall `HvCallCreatePort` (`0x0057`): invokes hypervisor `create port` handler (provenance: `microsoft_tlfs`; 0 Intel/AMD ABI diffs across `hvix64.exe` and `hvax64.exe`).
+Ring -1 hypervisor call `HvCallCreatePort` (call code `0x0057`) creates port through the `vmcall`/`vmmcall` hypercall page, returning `HvCallResultValue` status in `RAX`.
 
 - **Boundary Transition:** Transitions from Ring 0/VTL0/VTL1 into Ring -1 via `vmcall` (Intel VMX -> `hvix64+0x291E70`) or `vmmcall` (AMD SVM -> `hvax64+0x2A5860`) through the hypercall code page with `RCX = HvCallInputControl::Make(0x0057U, ...)` (simple (single operation); memory-GPA calling (`RDX` input GPA, `R8` output GPA, 8-byte aligned)).
 - **Internal Behavior / Modes:** Fixed input `56B`, rep input elem `0B`, fixed output `0B`, rep output elem `0B`, dispatch flags `0x0`; Input payload struct `HvInputCreatePort` (`6` field(s)); Thin forwarding/tail-call wrapper delegating directly to inner implementation.
@@ -1241,7 +1241,7 @@ CbNt::Native::HvInputCreatePort inBuf{};
 
 **Kind:** `Hypercall` | **Code:** `0x0058` | **RVA:** `0x291E90`
 
-Ring -1 Hyper-V hypercall `HvCallDeletePort` (`0x0058`): invokes hypervisor `delete port` handler (provenance: `winhvr_pdb`; 0 Intel/AMD ABI diffs across `hvix64.exe` and `hvax64.exe`).
+Ring -1 hypervisor call `HvCallDeletePort` (call code `0x0058`) deletes port through the `vmcall`/`vmmcall` hypercall page, returning `HvCallResultValue` status in `RAX`.
 
 - **Boundary Transition:** Transitions from Ring 0/VTL0/VTL1 into Ring -1 via `vmcall` (Intel VMX -> `hvix64+0x291E90`) or `vmmcall` (AMD SVM -> `hvax64+0x2A5880`) through the hypercall code page with `RCX = HvCallInputControl::Make(0x0058U, ...)` (simple (single operation); memory-GPA calling (`RDX` input GPA, `R8` output GPA, 8-byte aligned)).
 - **Internal Behavior / Modes:** Fixed input `16B`, rep input elem `0B`, fixed output `0B`, rep output elem `0B`, dispatch flags `0x0`; Input payload struct `HvInputDeletePort` (`3` field(s)); Reads hypervisor per-LP processor state via `GS:[0x30]`; Validates nullable/required pointer parameter(s) before body execution.
@@ -1265,7 +1265,7 @@ CbNt::Native::HvInputDeletePort inBuf{};
 
 **Kind:** `Hypercall` | **Code:** `0x0059` | **RVA:** `0x291A90`
 
-Ring -1 Hyper-V hypercall `HvCallConnectPort` (`0x0059`): invokes hypervisor `connect port` handler (provenance: `microsoft_tlfs`; 0 Intel/AMD ABI diffs across `hvix64.exe` and `hvax64.exe`).
+Ring -1 hypervisor call `HvCallConnectPort` (call code `0x0059`) connects port through the `vmcall`/`vmmcall` hypercall page, returning `HvCallResultValue` status in `RAX`.
 
 - **Boundary Transition:** Transitions from Ring 0/VTL0/VTL1 into Ring -1 via `vmcall` (Intel VMX -> `hvix64+0x291A90`) or `vmmcall` (AMD SVM -> `hvax64+0x2A5490`) through the hypercall code page with `RCX = HvCallInputControl::Make(0x0059U, ...)` (simple (single operation); memory-GPA calling (`RDX` input GPA, `R8` output GPA, 8-byte aligned)).
 - **Internal Behavior / Modes:** Fixed input `72B`, rep input elem `0B`, fixed output `0B`, rep output elem `0B`, dispatch flags `0x0`; Input payload struct `HvInputConnectPort` (`7` field(s)); Thin forwarding/tail-call wrapper delegating directly to inner implementation.
@@ -1288,7 +1288,7 @@ CbNt::Native::HvInputConnectPort inBuf{};
 
 **Kind:** `Hypercall` | **Code:** `0x005A` | **RVA:** `0x292100`
 
-Ring -1 Hyper-V hypercall `HvCallGetPortProperty` (`0x005A`): invokes hypervisor `get port property` handler (provenance: `winhvr_pdb`; 0 Intel/AMD ABI diffs across `hvix64.exe` and `hvax64.exe`).
+Ring -1 hypervisor call `HvCallGetPortProperty` (call code `0x005A`) retrieves port property through the `vmcall`/`vmmcall` hypercall page, returning `HvCallResultValue` status in `RAX`.
 
 - **Boundary Transition:** Transitions from Ring 0/VTL0/VTL1 into Ring -1 via `vmcall` (Intel VMX -> `hvix64+0x292100`) or `vmmcall` (AMD SVM -> `hvax64+0x2A5AF0`) through the hypercall code page with `RCX = HvCallInputControl::Make(0x005AU, ...)` (simple (single operation); memory-GPA calling (`RDX` input GPA, `R8` output GPA, 8-byte aligned)).
 - **Internal Behavior / Modes:** Fixed input `24B`, rep input elem `0B`, fixed output `8B`, rep output elem `0B`, dispatch flags `0x0`; Input payload struct `HvInputGetPortProperty` (`4` field(s)); Output payload struct `HvOutputGetPortProperty` (`1` field(s)); Reads hypervisor per-LP processor state via `GS:[0x30]`; Validates nullable/required pointer parameter(s) before body execution.
@@ -1314,7 +1314,7 @@ CbNt::Native::HvOutputGetPortProperty outBuf{};
 
 **Kind:** `Hypercall` | **Code:** `0x005B` | **RVA:** `0x292000`
 
-Ring -1 Hyper-V hypercall `HvCallDisconnectPort` (`0x005B`): invokes hypervisor `disconnect port` handler (provenance: `winhvr_pdb`; 0 Intel/AMD ABI diffs across `hvix64.exe` and `hvax64.exe`).
+Ring -1 hypervisor call `HvCallDisconnectPort` (call code `0x005B`) disconnects port through the `vmcall`/`vmmcall` hypercall page, returning `HvCallResultValue` status in `RAX`.
 
 - **Boundary Transition:** Transitions from Ring 0/VTL0/VTL1 into Ring -1 via `vmcall` (Intel VMX -> `hvix64+0x292000`) or `vmmcall` (AMD SVM -> `hvax64+0x2A59F0`) through the hypercall code page with `RCX = HvCallInputControl::Make(0x005BU, ...)` (simple (single operation); memory-GPA calling (`RDX` input GPA, `R8` output GPA, 8-byte aligned)).
 - **Internal Behavior / Modes:** Fixed input `16B`, rep input elem `0B`, fixed output `0B`, rep output elem `0B`, dispatch flags `0x0`; Input payload struct `HvInputDisconnectPort` (`3` field(s)); Reads hypervisor per-LP processor state via `GS:[0x30]`; Validates nullable/required pointer parameter(s) before body execution.
@@ -1338,7 +1338,7 @@ CbNt::Native::HvInputDisconnectPort inBuf{};
 
 **Kind:** `Hypercall` | **Code:** `0x005C` | **RVA:** `0x2924A0`
 
-Ring -1 Hyper-V hypercall `HvCallPostMessage` (`0x005C`): invokes hypervisor `post message` handler (provenance: `microsoft_tlfs`; 0 Intel/AMD ABI diffs across `hvix64.exe` and `hvax64.exe`).
+Ring -1 hypervisor call `HvCallPostMessage` (call code `0x005C`) posts message through the `vmcall`/`vmmcall` hypercall page, returning `HvCallResultValue` status in `RAX`.
 
 - **Boundary Transition:** Transitions from Ring 0/VTL0/VTL1 into Ring -1 via `vmcall` (Intel VMX -> `hvix64+0x2924A0`) or `vmmcall` (AMD SVM -> `hvax64+0x2A5E60`) through the hypercall code page with `RCX = HvCallInputControl::Make(0x005CU, ...)` (simple (single operation); memory-GPA calling (`RDX` input GPA, `R8` output GPA, 8-byte aligned)).
 - **Internal Behavior / Modes:** Fixed input `256B`, rep input elem `0B`, fixed output `0B`, rep output elem `0B`, dispatch flags `0x0`; Input payload struct `HvInputPostMessage` (`5` field(s)); Reads hypervisor per-LP processor state via `GS:[0x30]`.
@@ -1362,7 +1362,7 @@ CbNt::Native::HvInputPostMessage inBuf{};
 
 **Kind:** `Hypercall` | **Code:** `0x005D` | **RVA:** `0x292C20`
 
-Ring -1 Hyper-V hypercall `HvCallSignalEvent` (`0x005D`): invokes hypervisor `signal event` handler (provenance: `winhvr_pdb`; 0 Intel/AMD ABI diffs across `hvix64.exe` and `hvax64.exe`).
+Ring -1 hypervisor call `HvCallSignalEvent` (call code `0x005D`) signals event through the `vmcall`/`vmmcall` hypercall page, returning `HvCallResultValue` status in `RAX`.
 
 - **Boundary Transition:** Transitions from Ring 0/VTL0/VTL1 into Ring -1 via `vmcall` (Intel VMX -> `hvix64+0x292C20`) or `vmmcall` (AMD SVM -> `hvax64+0x212220`) through the hypercall code page with `RCX = HvCallInputControl::Make(0x005DU, ...)` (simple (single operation); memory-GPA calling (`RDX` input GPA, `R8` output GPA, 8-byte aligned)).
 - **Internal Behavior / Modes:** Fixed input `8B`, rep input elem `0B`, fixed output `0B`, rep output elem `0B`, dispatch flags `0x0`; Input payload struct `HvInputSignalEvent` (`3` field(s)); Reads hypervisor per-LP processor state via `GS:[0x30]`.
@@ -1386,7 +1386,7 @@ CbNt::Native::HvInputSignalEvent inBuf{};
 
 **Kind:** `Hypercall` | **Code:** `0x005E` | **RVA:** `0x296C40`
 
-Ring -1 Hyper-V hypercall `HvCallSavePartitionState` (`0x005E`): invokes hypervisor `save partition state` handler (provenance: `winhvr_pdb`; 0 Intel/AMD ABI diffs across `hvix64.exe` and `hvax64.exe`).
+Ring -1 hypervisor call `HvCallSavePartitionState` (call code `0x005E`) saves partition state through the `vmcall`/`vmmcall` hypercall page, returning `HvCallResultValue` status in `RAX`.
 
 - **Boundary Transition:** Transitions from Ring 0/VTL0/VTL1 into Ring -1 via `vmcall` (Intel VMX -> `hvix64+0x296C40`) or `vmmcall` (AMD SVM -> `hvax64+0x2A9260`) through the hypercall code page with `RCX = HvCallInputControl::Make(0x005EU, ...)` (simple (single operation); memory-GPA calling (`RDX` input GPA, `R8` output GPA, 8-byte aligned)).
 - **Internal Behavior / Modes:** Fixed input `16B`, rep input elem `0B`, fixed output `4088B`, rep output elem `0B`, dispatch flags `0x0`; Input payload struct `HvInputSavePartitionState` (`1` field(s)); Output payload struct `HvOutputSavePartitionState` (`1` field(s)); Reads hypervisor per-LP processor state via `GS:[0x30]`; Validates nullable/required pointer parameter(s) before body execution.
@@ -1412,7 +1412,7 @@ CbNt::Native::HvOutputSavePartitionState outBuf{};
 
 **Kind:** `Hypercall` | **Code:** `0x005F` | **RVA:** `0x296D90`
 
-Ring -1 Hyper-V hypercall `HvCallRestorePartitionState` (`0x005F`): invokes hypervisor `restore partition state` handler (provenance: `winhvr_pdb`; 0 Intel/AMD ABI diffs across `hvix64.exe` and `hvax64.exe`).
+Ring -1 hypervisor call `HvCallRestorePartitionState` (call code `0x005F`) restores partition state through the `vmcall`/`vmmcall` hypercall page, returning `HvCallResultValue` status in `RAX`.
 
 - **Boundary Transition:** Transitions from Ring 0/VTL0/VTL1 into Ring -1 via `vmcall` (Intel VMX -> `hvix64+0x296D90`) or `vmmcall` (AMD SVM -> `hvax64+0x2A93B0`) through the hypercall code page with `RCX = HvCallInputControl::Make(0x005FU, ...)` (simple (single operation); memory-GPA calling (`RDX` input GPA, `R8` output GPA, 8-byte aligned)).
 - **Internal Behavior / Modes:** Fixed input `4096B`, rep input elem `0B`, fixed output `8B`, rep output elem `0B`, dispatch flags `0x0`; Input payload struct `HvInputRestorePartitionState` (`1` field(s)); Output payload struct `HvOutputRestorePartitionState` (`1` field(s)); Reads hypervisor per-LP processor state via `GS:[0x30]`; Validates nullable/required pointer parameter(s) before body execution.
@@ -1438,7 +1438,7 @@ CbNt::Native::HvOutputRestorePartitionState outBuf{};
 
 **Kind:** `Hypercall` | **Code:** `0x0060` | **RVA:** `0x297800`
 
-Ring -1 Hyper-V hypercall `HvCallInitializeEventLogBufferGroup` (`0x0060`): invokes hypervisor `initialize event log buffer group` handler (provenance: `microsoft_tlfs`; 0 Intel/AMD ABI diffs across `hvix64.exe` and `hvax64.exe`).
+Ring -1 hypervisor call `HvCallInitializeEventLogBufferGroup` (call code `0x0060`) initializes event log buffer group through the `vmcall`/`vmmcall` hypercall page, returning `HvCallResultValue` status in `RAX`.
 
 - **Boundary Transition:** Transitions from Ring 0/VTL0/VTL1 into Ring -1 via `vmcall` (Intel VMX -> `hvix64+0x297800`) or `vmmcall` (AMD SVM -> `hvax64+0x2A9BE0`) through the hypercall code page with `RCX = HvCallInputControl::Make(0x0060U, ...)` (simple (single operation); memory-GPA calling (`RDX` input GPA, `R8` output GPA, 8-byte aligned)).
 - **Internal Behavior / Modes:** Fixed input `32B`, rep input elem `0B`, fixed output `0B`, rep output elem `0B`, dispatch flags `0x0`; Input payload struct `HvInputInitializeEventLogBufferGroup` (`7` field(s)); Reads hypervisor per-LP processor state via `GS:[0x30]`; Validates nullable/required pointer parameter(s) before body execution.
@@ -1461,7 +1461,7 @@ CbNt::Native::HvInputInitializeEventLogBufferGroup inBuf{};
 
 **Kind:** `Hypercall` | **Code:** `0x0061` | **RVA:** `0x297490`
 
-Ring -1 Hyper-V hypercall `HvCallFinalizeEventLogBufferGroup` (`0x0061`): invokes hypervisor `finalize event log buffer group` handler (provenance: `winhvr_pdb`; 0 Intel/AMD ABI diffs across `hvix64.exe` and `hvax64.exe`).
+Ring -1 hypervisor call `HvCallFinalizeEventLogBufferGroup` (call code `0x0061`) implements finalize event log buffer group through the `vmcall`/`vmmcall` hypercall page, returning `HvCallResultValue` status in `RAX`.
 
 - **Boundary Transition:** Transitions from Ring 0/VTL0/VTL1 into Ring -1 via `vmcall` (Intel VMX -> `hvix64+0x297490`) or `vmmcall` (AMD SVM -> `hvax64+0x2A9A20`) through the hypercall code page with `RCX = HvCallInputControl::Make(0x0061U, ...)` (simple (single operation); memory-GPA calling (`RDX` input GPA, `R8` output GPA, 8-byte aligned)).
 - **Internal Behavior / Modes:** Fixed input `8B`, rep input elem `0B`, fixed output `0B`, rep output elem `0B`, dispatch flags `0x0`; Input payload struct `HvInputFinalizeEventLogBufferGroup` (`2` field(s)); Reads hypervisor per-LP processor state via `GS:[0x30]`; Validates nullable/required pointer parameter(s) before body execution.
@@ -1485,7 +1485,7 @@ CbNt::Native::HvInputFinalizeEventLogBufferGroup inBuf{};
 
 **Kind:** `Hypercall` | **Code:** `0x0062` | **RVA:** `0x296FC0`
 
-Ring -1 Hyper-V hypercall `HvCallCreateEventLogBuffer` (`0x0062`): invokes hypervisor `create event log buffer` handler (provenance: `winhvr_pdb`; 0 Intel/AMD ABI diffs across `hvix64.exe` and `hvax64.exe`).
+Ring -1 hypervisor call `HvCallCreateEventLogBuffer` (call code `0x0062`) creates event log buffer through the `vmcall`/`vmmcall` hypercall page, returning `HvCallResultValue` status in `RAX`.
 
 - **Boundary Transition:** Transitions from Ring 0/VTL0/VTL1 into Ring -1 via `vmcall` (Intel VMX -> `hvix64+0x296FC0`) or `vmmcall` (AMD SVM -> `hvax64+0x2A9550`) through the hypercall code page with `RCX = HvCallInputControl::Make(0x0062U, ...)` (simple (single operation); memory-GPA calling (`RDX` input GPA, `R8` output GPA, 8-byte aligned)).
 - **Internal Behavior / Modes:** Fixed input `16B`, rep input elem `0B`, fixed output `0B`, rep output elem `0B`, dispatch flags `0x0`; Input payload struct `HvInputCreateEventLogBuffer` (`4` field(s)); Validates nullable/required pointer parameter(s) before body execution.
@@ -1509,7 +1509,7 @@ CbNt::Native::HvInputCreateEventLogBuffer inBuf{};
 
 **Kind:** `Hypercall` | **Code:** `0x0063` | **RVA:** `0x297270`
 
-Ring -1 Hyper-V hypercall `HvCallDeleteEventLogBuffer` (`0x0063`): invokes hypervisor `delete event log buffer` handler (provenance: `winhvr_pdb`; 0 Intel/AMD ABI diffs across `hvix64.exe` and `hvax64.exe`).
+Ring -1 hypervisor call `HvCallDeleteEventLogBuffer` (call code `0x0063`) deletes event log buffer through the `vmcall`/`vmmcall` hypercall page, returning `HvCallResultValue` status in `RAX`.
 
 - **Boundary Transition:** Transitions from Ring 0/VTL0/VTL1 into Ring -1 via `vmcall` (Intel VMX -> `hvix64+0x297270`) or `vmmcall` (AMD SVM -> `hvax64+0x2A9800`) through the hypercall code page with `RCX = HvCallInputControl::Make(0x0063U, ...)` (simple (single operation); memory-GPA calling (`RDX` input GPA, `R8` output GPA, 8-byte aligned)).
 - **Internal Behavior / Modes:** Fixed input `8B`, rep input elem `0B`, fixed output `0B`, rep output elem `0B`, dispatch flags `0x0`; Input payload struct `HvInputDeleteEventLogBuffer` (`2` field(s)); Reads hypervisor per-LP processor state via `GS:[0x30]`; Validates nullable/required pointer parameter(s) before body execution.
@@ -1533,7 +1533,7 @@ CbNt::Native::HvInputDeleteEventLogBuffer inBuf{};
 
 **Kind:** `Hypercall` | **Code:** `0x0064` | **RVA:** `0x297C60`
 
-Ring -1 Hyper-V hypercall `HvCallMapEventLogBuffer` (`0x0064`): invokes hypervisor `map event log buffer` handler (provenance: `microsoft_tlfs`; 0 Intel/AMD ABI diffs across `hvix64.exe` and `hvax64.exe`).
+Ring -1 hypervisor call `HvCallMapEventLogBuffer` (call code `0x0064`) maps event log buffer through the `vmcall`/`vmmcall` hypercall page, returning `HvCallResultValue` status in `RAX`.
 
 - **Boundary Transition:** Transitions from Ring 0/VTL0/VTL1 into Ring -1 via `vmcall` (Intel VMX -> `hvix64+0x297C60`) or `vmmcall` (AMD SVM -> `hvax64+0x2AA040`) through the hypercall code page with `RCX = HvCallInputControl::Make(0x0064U, ...)` (simple (single operation); memory-GPA calling (`RDX` input GPA, `R8` output GPA, 8-byte aligned)).
 - **Internal Behavior / Modes:** Fixed input `16B`, rep input elem `0B`, fixed output `4096B`, rep output elem `0B`, dispatch flags `0x0`; Input payload struct `HvInputMapEventLogBuffer` (`1` field(s)); Output payload struct `HvOutputMapEventLogBuffer` (`1` field(s)); Reads hypervisor per-LP processor state via `GS:[0x30]`; Validates nullable/required pointer parameter(s) before body execution.
@@ -1558,7 +1558,7 @@ CbNt::Native::HvOutputMapEventLogBuffer outBuf{};
 
 **Kind:** `Hypercall` | **Code:** `0x0065` | **RVA:** `0x2980F0`
 
-Ring -1 Hyper-V hypercall `HvCallUnmapEventLogBuffer` (`0x0065`): invokes hypervisor `unmap event log buffer` handler (provenance: `winhvr_pdb`; 0 Intel/AMD ABI diffs across `hvix64.exe` and `hvax64.exe`).
+Ring -1 hypervisor call `HvCallUnmapEventLogBuffer` (call code `0x0065`) unmaps event log buffer through the `vmcall`/`vmmcall` hypercall page, returning `HvCallResultValue` status in `RAX`.
 
 - **Boundary Transition:** Transitions from Ring 0/VTL0/VTL1 into Ring -1 via `vmcall` (Intel VMX -> `hvix64+0x2980F0`) or `vmmcall` (AMD SVM -> `hvax64+0x2AA3A0`) through the hypercall code page with `RCX = HvCallInputControl::Make(0x0065U, ...)` (simple (single operation); memory-GPA calling (`RDX` input GPA, `R8` output GPA, 8-byte aligned)).
 - **Internal Behavior / Modes:** Fixed input `16B`, rep input elem `0B`, fixed output `0B`, rep output elem `0B`, dispatch flags `0x0`; Input payload struct `HvInputUnmapEventLogBuffer` (`3` field(s)); Reads hypervisor per-LP processor state via `GS:[0x30]`; Validates nullable/required pointer parameter(s) before body execution.
@@ -1582,7 +1582,7 @@ CbNt::Native::HvInputUnmapEventLogBuffer inBuf{};
 
 **Kind:** `Hypercall` | **Code:** `0x0066` | **RVA:** `0x298030`
 
-Ring -1 Hyper-V hypercall `HvCallSetEventLogGroupSources` (`0x0066`): invokes hypervisor `set event log group sources` handler (provenance: `winhvr_pdb`; 0 Intel/AMD ABI diffs across `hvix64.exe` and `hvax64.exe`).
+Ring -1 hypervisor call `HvCallSetEventLogGroupSources` (call code `0x0066`) configures event log group sources through the `vmcall`/`vmmcall` hypercall page, returning `HvCallResultValue` status in `RAX`.
 
 - **Boundary Transition:** Transitions from Ring 0/VTL0/VTL1 into Ring -1 via `vmcall` (Intel VMX -> `hvix64+0x298030`) or `vmmcall` (AMD SVM -> `hvax64+0x228FA0`) through the hypercall code page with `RCX = HvCallInputControl::Make(0x0066U, ...)` (simple (single operation); memory-GPA calling (`RDX` input GPA, `R8` output GPA, 8-byte aligned)).
 - **Internal Behavior / Modes:** Fixed input `544B`, rep input elem `0B`, fixed output `0B`, rep output elem `0B`, dispatch flags `0x0`; Input payload struct `HvInputSetEventLogGroupSources` (`1` field(s)); Validates nullable/required pointer parameter(s) before body execution.
@@ -1606,7 +1606,7 @@ CbNt::Native::HvInputSetEventLogGroupSources inBuf{};
 
 **Kind:** `Hypercall` | **Code:** `0x0067` | **RVA:** `0x297FC0`
 
-Ring -1 Hyper-V hypercall `HvCallReleaseEventLogBuffer` (`0x0067`): invokes hypervisor `release event log buffer` handler (provenance: `winhvr_pdb`; 0 Intel/AMD ABI diffs across `hvix64.exe` and `hvax64.exe`).
+Ring -1 hypervisor call `HvCallReleaseEventLogBuffer` (call code `0x0067`) releases event log buffer through the `vmcall`/`vmmcall` hypercall page, returning `HvCallResultValue` status in `RAX`.
 
 - **Boundary Transition:** Transitions from Ring 0/VTL0/VTL1 into Ring -1 via `vmcall` (Intel VMX -> `hvix64+0x297FC0`) or `vmmcall` (AMD SVM -> `hvax64+0x222E80`) through the hypercall code page with `RCX = HvCallInputControl::Make(0x0067U, ...)` (simple (single operation); memory-GPA calling (`RDX` input GPA, `R8` output GPA, 8-byte aligned)).
 - **Internal Behavior / Modes:** Fixed input `8B`, rep input elem `0B`, fixed output `0B`, rep output elem `0B`, dispatch flags `0x0`; Input payload struct `HvInputReleaseEventLogBuffer` (`2` field(s)); Executes 2 conditional branch(es) and 0 loop(s) across ~22 decompiled lines.
@@ -1630,7 +1630,7 @@ CbNt::Native::HvInputReleaseEventLogBuffer inBuf{};
 
 **Kind:** `Hypercall` | **Code:** `0x0068` | **RVA:** `0x297650`
 
-Ring -1 Hyper-V hypercall `HvCallFlushEventLogBuffer` (`0x0068`): invokes hypervisor `flush event log buffer` handler (provenance: `microsoft_tlfs`; 0 Intel/AMD ABI diffs across `hvix64.exe` and `hvax64.exe`).
+Ring -1 hypervisor call `HvCallFlushEventLogBuffer` (call code `0x0068`) flushes event log buffer through the `vmcall`/`vmmcall` hypercall page, returning `HvCallResultValue` status in `RAX`.
 
 - **Boundary Transition:** Transitions from Ring 0/VTL0/VTL1 into Ring -1 via `vmcall` (Intel VMX -> `hvix64+0x297650`) or `vmmcall` (AMD SVM -> `hvax64+0x228140`) through the hypercall code page with `RCX = HvCallInputControl::Make(0x0068U, ...)` (simple (single operation); memory-GPA calling (`RDX` input GPA, `R8` output GPA, 8-byte aligned)).
 - **Internal Behavior / Modes:** Fixed input `8B`, rep input elem `0B`, fixed output `0B`, rep output elem `0B`, dispatch flags `0x0`; Input payload struct `HvInputFlushEventLogBuffer` (`2` field(s)); Validates nullable/required pointer parameter(s) before body execution.
@@ -1653,7 +1653,7 @@ CbNt::Native::HvInputFlushEventLogBuffer inBuf{};
 
 **Kind:** `Hypercall` | **Code:** `0x0069` | **RVA:** `0x28C7C0`
 
-Ring -1 Hyper-V hypercall `HvCallPostDebugData` (`0x0069`): invokes hypervisor `post debug data` handler (provenance: `microsoft_tlfs`; 0 Intel/AMD ABI diffs across `hvix64.exe` and `hvax64.exe`).
+Ring -1 hypervisor call `HvCallPostDebugData` (call code `0x0069`) posts debug data through the `vmcall`/`vmmcall` hypercall page, returning `HvCallResultValue` status in `RAX`.
 
 - **Boundary Transition:** Transitions from Ring 0/VTL0/VTL1 into Ring -1 via `vmcall` (Intel VMX -> `hvix64+0x28C7C0`) or `vmmcall` (AMD SVM -> `hvax64+0x2A0A90`) through the hypercall code page with `RCX = HvCallInputControl::Make(0x0069U, ...)` (simple (single operation); memory-GPA calling (`RDX` input GPA, `R8` output GPA, 8-byte aligned)).
 - **Internal Behavior / Modes:** Fixed input `4096B`, rep input elem `0B`, fixed output `8B`, rep output elem `0B`, dispatch flags `0x0`; Input payload struct `HvInputPostDebugData` (`1` field(s)); Output payload struct `HvOutputPostDebugData` (`1` field(s)); Reads hypervisor per-LP processor state via `GS:[0x30]`.
@@ -1678,7 +1678,7 @@ CbNt::Native::HvOutputPostDebugData outBuf{};
 
 **Kind:** `Hypercall` | **Code:** `0x006A` | **RVA:** `0x28C960`
 
-Ring -1 Hyper-V hypercall `HvCallRetrieveDebugData` (`0x006A`): invokes hypervisor `retrieve debug data` handler (provenance: `microsoft_tlfs`; 0 Intel/AMD ABI diffs across `hvix64.exe` and `hvax64.exe`).
+Ring -1 hypervisor call `HvCallRetrieveDebugData` (call code `0x006A`) implements retrieve debug data through the `vmcall`/`vmmcall` hypercall page, returning `HvCallResultValue` status in `RAX`.
 
 - **Boundary Transition:** Transitions from Ring 0/VTL0/VTL1 into Ring -1 via `vmcall` (Intel VMX -> `hvix64+0x28C960`) or `vmmcall` (AMD SVM -> `hvax64+0x2A0C30`) through the hypercall code page with `RCX = HvCallInputControl::Make(0x006AU, ...)` (simple (single operation); memory-GPA calling (`RDX` input GPA, `R8` output GPA, 8-byte aligned)).
 - **Internal Behavior / Modes:** Fixed input `16B`, rep input elem `0B`, fixed output `4096B`, rep output elem `0B`, dispatch flags `0x0`; Input payload struct `HvInputRetrieveDebugData` (`1` field(s)); Output payload struct `HvOutputRetrieveDebugData` (`1` field(s)); Reads hypervisor per-LP processor state via `GS:[0x30]`.
@@ -1703,7 +1703,7 @@ CbNt::Native::HvOutputRetrieveDebugData outBuf{};
 
 **Kind:** `Hypercall` | **Code:** `0x006B` | **RVA:** `0x28C860`
 
-Ring -1 Hyper-V hypercall `HvCallResetDebugSession` (`0x006B`): invokes hypervisor `reset debug session` handler (provenance: `microsoft_tlfs`; 0 Intel/AMD ABI diffs across `hvix64.exe` and `hvax64.exe`).
+Ring -1 hypervisor call `HvCallResetDebugSession` (call code `0x006B`) resets debug session through the `vmcall`/`vmmcall` hypercall page, returning `HvCallResultValue` status in `RAX`.
 
 - **Boundary Transition:** Transitions from Ring 0/VTL0/VTL1 into Ring -1 via `vmcall` (Intel VMX -> `hvix64+0x28C860`) or `vmmcall` (AMD SVM -> `hvax64+0x2A0B30`) through the hypercall code page with `RCX = HvCallInputControl::Make(0x006BU, ...)` (simple (single operation); memory-GPA calling (`RDX` input GPA, `R8` output GPA, 8-byte aligned)).
 - **Internal Behavior / Modes:** Fixed input `8B`, rep input elem `0B`, fixed output `48B`, rep output elem `0B`, dispatch flags `0x0`; Input payload struct `HvInputResetDebugSession` (`1` field(s)); Output payload struct `HvOutputResetDebugSession` (`1` field(s)); Reads hypervisor per-LP processor state via `GS:[0x30]`.
@@ -1728,7 +1728,7 @@ CbNt::Native::HvOutputResetDebugSession outBuf{};
 
 **Kind:** `Hypercall` | **Code:** `0x006C` | **RVA:** `0x281E20`
 
-Ring -1 Hyper-V hypercall `HvCallMapStatsPage` (`0x006C`): invokes hypervisor `map stats page` handler (provenance: `microsoft_tlfs`; 0 Intel/AMD ABI diffs across `hvix64.exe` and `hvax64.exe`).
+Ring -1 hypervisor call `HvCallMapStatsPage` (call code `0x006C`) maps stats page through the `vmcall`/`vmmcall` hypercall page, returning `HvCallResultValue` status in `RAX`.
 
 - **Boundary Transition:** Transitions from Ring 0/VTL0/VTL1 into Ring -1 via `vmcall` (Intel VMX -> `hvix64+0x281E20`) or `vmmcall` (AMD SVM -> `hvax64+0x297A00`) through the hypercall code page with `RCX = HvCallInputControl::Make(0x006CU, ...)` (simple (single operation); memory-GPA calling (`RDX` input GPA, `R8` output GPA, 8-byte aligned)).
 - **Internal Behavior / Modes:** Fixed input `24B`, rep input elem `0B`, fixed output `8B`, rep output elem `0B`, dispatch flags `0x0`; Input payload struct `HvInputMapStatsPage` (`4` field(s)); Output payload struct `HvOutputMapStatsPage` (`1` field(s)); Reads hypervisor per-LP processor state via `GS:[0x30]`; Validates nullable/required pointer parameter(s) before body execution.
@@ -1754,7 +1754,7 @@ CbNt::Native::HvOutputMapStatsPage outBuf{};
 
 **Kind:** `Hypercall` | **Code:** `0x006D` | **RVA:** `0x281F00`
 
-Ring -1 Hyper-V hypercall `HvCallUnmapStatsPage` (`0x006D`): invokes hypervisor `unmap stats page` handler (provenance: `winhvr_pdb`; 0 Intel/AMD ABI diffs across `hvix64.exe` and `hvax64.exe`).
+Ring -1 hypervisor call `HvCallUnmapStatsPage` (call code `0x006D`) unmaps stats page through the `vmcall`/`vmmcall` hypercall page, returning `HvCallResultValue` status in `RAX`.
 
 - **Boundary Transition:** Transitions from Ring 0/VTL0/VTL1 into Ring -1 via `vmcall` (Intel VMX -> `hvix64+0x281F00`) or `vmmcall` (AMD SVM -> `hvax64+0x297AE0`) through the hypercall code page with `RCX = HvCallInputControl::Make(0x006DU, ...)` (simple (single operation); memory-GPA calling (`RDX` input GPA, `R8` output GPA, 8-byte aligned)).
 - **Internal Behavior / Modes:** Fixed input `24B`, rep input elem `0B`, fixed output `0B`, rep output elem `0B`, dispatch flags `0x0`; Input payload struct `HvInputUnmapStatsPage` (`4` field(s)); Reads hypervisor per-LP processor state via `GS:[0x30]`; Dispatches `switch (*a1)` across 4 case(s) (incl. `1`, `2`, `0x10001`, `0x10002`).
@@ -1778,7 +1778,7 @@ CbNt::Native::HvInputUnmapStatsPage inBuf{};
 
 **Kind:** `Hypercall` | **Code:** `0x006E` | **RVA:** `0x28E980`
 
-Ring -1 Hyper-V hypercall `HvCallMapSparseGpaPages` (`0x006E`): invokes hypervisor `map sparse gpa pages` handler (provenance: `winhvr_pdb`; 0 Intel/AMD ABI diffs across `hvix64.exe` and `hvax64.exe`).
+Ring -1 hypervisor call `HvCallMapSparseGpaPages` (call code `0x006E`) maps sparse GPA pages through the `vmcall`/`vmmcall` hypercall page, returning `HvCallResultValue` status in `RAX`.
 
 - **Boundary Transition:** Transitions from Ring 0/VTL0/VTL1 into Ring -1 via `vmcall` (Intel VMX -> `hvix64+0x28E980`) or `vmmcall` (AMD SVM -> `hvax64+0x2A2440`) through the hypercall code page with `RCX = HvCallInputControl::Make(0x006EU, ...)` (repeat (`RepCount` elements); memory-GPA calling (`RDX` input GPA, `R8` output GPA, 8-byte aligned)).
 - **Internal Behavior / Modes:** Fixed input `16B`, rep input elem `16B`, fixed output `0B`, rep output elem `0B`, dispatch flags `0x1`; Input payload struct `HvInputMapSparseGpaPages` (`3` field(s)); Validates nullable/required pointer parameter(s) before body execution.
@@ -1802,7 +1802,7 @@ CbNt::Native::HvInputMapSparseGpaPages inBuf{};
 
 **Kind:** `Hypercall` | **Code:** `0x006F` | **RVA:** `0x299270`
 
-Ring -1 Hyper-V hypercall `HvCallSetHvDebugProperty` (`0x006F`): invokes hypervisor `set hv debug property` handler (provenance: `winhvr_pdb`; 0 Intel/AMD ABI diffs across `hvix64.exe` and `hvax64.exe`).
+Ring -1 hypervisor call `HvCallSetHvDebugProperty` (call code `0x006F`) configures hypervisor debug property through the `vmcall`/`vmmcall` hypercall page, returning `HvCallResultValue` status in `RAX`.
 
 - **Boundary Transition:** Transitions from Ring 0/VTL0/VTL1 into Ring -1 via `vmcall` (Intel VMX -> `hvix64+0x299270`) or `vmmcall` (AMD SVM -> `hvax64+0x2AB590`) through the hypercall code page with `RCX = HvCallInputControl::Make(0x006FU, ...)` (simple (single operation); supports fast register-based calling (`RCX` control, `RDX`/`R8`/`XMM0..5` payload)).
 - **Internal Behavior / Modes:** Fixed input `40B`, rep input elem `0B`, fixed output `0B`, rep output elem `0B`, dispatch flags `0x0`; Input payload struct `HvInputSetHvDebugProperty` (`1` field(s)); Reads hypervisor per-LP processor state via `GS:[0x30]`; Dispatches `switch ((UINT32)v4)` across 24 case(s) (incl. `1`, `3`, `4`, `5`, `7`, `9`); Checks flag/bitmask branch(es): `g_data_785DC & 0x10000`, `g_data_785D4 & 0x4000000`.
@@ -1826,7 +1826,7 @@ CbNt::Native::HvInputSetHvDebugProperty inBuf{};
 
 **Kind:** `Hypercall` | **Code:** `0x0070` | **RVA:** `0x292AE0`
 
-Ring -1 Hyper-V hypercall `HvCallSetPortProperty` (`0x0070`): invokes hypervisor `set port property` handler (provenance: `winhvr_pdb`; 0 Intel/AMD ABI diffs across `hvix64.exe` and `hvax64.exe`).
+Ring -1 hypervisor call `HvCallSetPortProperty` (call code `0x0070`) configures port property through the `vmcall`/`vmmcall` hypercall page, returning `HvCallResultValue` status in `RAX`.
 
 - **Boundary Transition:** Transitions from Ring 0/VTL0/VTL1 into Ring -1 via `vmcall` (Intel VMX -> `hvix64+0x292AE0`) or `vmmcall` (AMD SVM -> `hvax64+0x2A6130`) through the hypercall code page with `RCX = HvCallInputControl::Make(0x0070U, ...)` (simple (single operation); memory-GPA calling (`RDX` input GPA, `R8` output GPA, 8-byte aligned)).
 - **Internal Behavior / Modes:** Fixed input `32B`, rep input elem `0B`, fixed output `0B`, rep output elem `0B`, dispatch flags `0x0`; Input payload struct `HvInputSetPortProperty` (`5` field(s)); Reads hypervisor per-LP processor state via `GS:[0x30]`; Validates nullable/required pointer parameter(s) before body execution.
@@ -1850,7 +1850,7 @@ CbNt::Native::HvInputSetPortProperty inBuf{};
 
 **Kind:** `Hypercall` | **Code:** `0x0076` | **RVA:** `0x2935B0`
 
-Ring -1 Hyper-V hypercall `HvCallAddLogicalProcessor` (`0x0076`): invokes hypervisor `add logical processor` handler (provenance: `microsoft_tlfs`; 0 Intel/AMD ABI diffs across `hvix64.exe` and `hvax64.exe`).
+Ring -1 hypervisor call `HvCallAddLogicalProcessor` (call code `0x0076`) adds logical processor through the `vmcall`/`vmmcall` hypercall page, returning `HvCallResultValue` status in `RAX`.
 
 - **Boundary Transition:** Transitions from Ring 0/VTL0/VTL1 into Ring -1 via `vmcall` (Intel VMX -> `hvix64+0x2935B0`) or `vmmcall` (AMD SVM -> `hvax64+0x2A6920`) through the hypercall code page with `RCX = HvCallInputControl::Make(0x0076U, ...)` (simple (single operation); memory-GPA calling (`RDX` input GPA, `R8` output GPA, 8-byte aligned)).
 - **Internal Behavior / Modes:** Fixed input `16B`, rep input elem `0B`, fixed output `56B`, rep output elem `0B`, dispatch flags `0x0`; Input payload struct `HvInputAddLogicalProcessor` (`4` field(s)); Output payload struct `HvOutputAddLogicalProcessor` (`1` field(s)); Reads hypervisor per-LP processor state via `GS:[0x30]`.
@@ -1876,7 +1876,7 @@ CbNt::Native::HvOutputAddLogicalProcessor outBuf{};
 
 **Kind:** `Hypercall` | **Code:** `0x0077` | **RVA:** `0x293EC0`
 
-Ring -1 Hyper-V hypercall `HvCallRemoveLogicalProcessor` (`0x0077`): invokes hypervisor `remove logical processor` handler (provenance: `microsoft_tlfs`; 0 Intel/AMD ABI diffs across `hvix64.exe` and `hvax64.exe`).
+Ring -1 hypervisor call `HvCallRemoveLogicalProcessor` (call code `0x0077`) removes logical processor through the `vmcall`/`vmmcall` hypercall page, returning `HvCallResultValue` status in `RAX`.
 
 - **Boundary Transition:** Transitions from Ring 0/VTL0/VTL1 into Ring -1 via `vmcall` (Intel VMX -> `hvix64+0x293EC0`) or `vmmcall` (AMD SVM -> `hvax64+0x2A6DB0`) through the hypercall code page with `RCX = HvCallInputControl::Make(0x0077U, ...)` (simple (single operation); memory-GPA calling (`RDX` input GPA, `R8` output GPA, 8-byte aligned)).
 - **Internal Behavior / Modes:** Fixed input `16B`, rep input elem `0B`, fixed output `0B`, rep output elem `0B`, dispatch flags `0x0`; Input payload struct `HvInputRemoveLogicalProcessor` (`3` field(s)); Reads hypervisor per-LP processor state via `GS:[0x30]`.
@@ -1899,7 +1899,7 @@ CbNt::Native::HvInputRemoveLogicalProcessor inBuf{};
 
 **Kind:** `Hypercall` | **Code:** `0x0078` | **RVA:** `0x293D00`
 
-Ring -1 Hyper-V hypercall `HvCallQueryNumaDistance` (`0x0078`): invokes hypervisor `query numa distance` handler (provenance: `vid_dispatch_pdb`; 0 Intel/AMD ABI diffs across `hvix64.exe` and `hvax64.exe`).
+Ring -1 hypervisor call `HvCallQueryNumaDistance` (call code `0x0078`) queries numa distance through the `vmcall`/`vmmcall` hypercall page, returning `HvCallResultValue` status in `RAX`.
 
 - **Boundary Transition:** Transitions from Ring 0/VTL0/VTL1 into Ring -1 via `vmcall` (Intel VMX -> `hvix64+0x293D00`) or `vmmcall` (AMD SVM -> `hvax64+0x2A6D10`) through the hypercall code page with `RCX = HvCallInputControl::Make(0x0078U, ...)` (simple (single operation); memory-GPA calling (`RDX` input GPA, `R8` output GPA, 8-byte aligned)).
 - **Internal Behavior / Modes:** Fixed input `8B`, rep input elem `0B`, fixed output `8B`, rep output elem `0B`, dispatch flags `0x0`; Input payload struct `HvInputQueryNumaDistance` (`2` field(s)); Output payload struct `HvOutputQueryNumaDistance` (`1` field(s)); Reads hypervisor per-LP processor state via `GS:[0x30]`.
@@ -1925,7 +1925,7 @@ CbNt::Native::HvOutputQueryNumaDistance outBuf{};
 
 **Kind:** `Hypercall` | **Code:** `0x0079` | **RVA:** `0x293EF0`
 
-Ring -1 Hyper-V hypercall `HvCallSetLogicalProcessorProperty` (`0x0079`): invokes hypervisor `set logical processor property` handler (provenance: `microsoft_tlfs`; 0 Intel/AMD ABI diffs across `hvix64.exe` and `hvax64.exe`).
+Ring -1 hypervisor call `HvCallSetLogicalProcessorProperty` (call code `0x0079`) configures logical processor property through the `vmcall`/`vmmcall` hypercall page, returning `HvCallResultValue` status in `RAX`.
 
 - **Boundary Transition:** Transitions from Ring 0/VTL0/VTL1 into Ring -1 via `vmcall` (Intel VMX -> `hvix64+0x293EF0`) or `vmmcall` (AMD SVM -> `hvax64+0x2A6DE0`) through the hypercall code page with `RCX = HvCallInputControl::Make(0x0079U, ...)` (simple (single operation); memory-GPA calling (`RDX` input GPA, `R8` output GPA, 8-byte aligned)).
 - **Internal Behavior / Modes:** Fixed input `40B`, rep input elem `0B`, fixed output `0B`, rep output elem `0B`, dispatch flags `0x0`; Input payload struct `HvInputSetLogicalProcessorProperty` (`3` field(s)); Reads hypervisor per-LP processor state via `GS:[0x30]`; Validates nullable/required pointer parameter(s) before body execution.
@@ -1949,7 +1949,7 @@ CbNt::Native::HvInputSetLogicalProcessorProperty inBuf{};
 
 **Kind:** `Hypercall` | **Code:** `0x007A` | **RVA:** `0x293600`
 
-Ring -1 Hyper-V hypercall `HvCallGetLogicalProcessorProperty` (`0x007A`): invokes hypervisor `get logical processor property` handler (provenance: `winhvr_pdb`; 0 Intel/AMD ABI diffs across `hvix64.exe` and `hvax64.exe`).
+Ring -1 hypervisor call `HvCallGetLogicalProcessorProperty` (call code `0x007A`) retrieves logical processor property through the `vmcall`/`vmmcall` hypercall page, returning `HvCallResultValue` status in `RAX`.
 
 - **Boundary Transition:** Transitions from Ring 0/VTL0/VTL1 into Ring -1 via `vmcall` (Intel VMX -> `hvix64+0x293600`) or `vmmcall` (AMD SVM -> `hvax64+0x2A6970`) through the hypercall code page with `RCX = HvCallInputControl::Make(0x007AU, ...)` (simple (single operation); memory-GPA calling (`RDX` input GPA, `R8` output GPA, 8-byte aligned)).
 - **Internal Behavior / Modes:** Fixed input `8B`, rep input elem `0B`, fixed output `32B`, rep output elem `0B`, dispatch flags `0x0`; Input payload struct `HvInputGetLogicalProcessorProperty` (`2` field(s)); Output payload struct `HvOutputGetLogicalProcessorProperty` (`1` field(s)); Reads hypervisor per-LP processor state via `GS:[0x30]`; Validates nullable/required pointer parameter(s) before body execution.
@@ -1975,7 +1975,7 @@ CbNt::Native::HvOutputGetLogicalProcessorProperty outBuf{};
 
 **Kind:** `Hypercall` | **Code:** `0x007B` | **RVA:** `0x2986F0`
 
-Ring -1 Hyper-V hypercall `HvCallGetSystemInformation` (`0x007B`): invokes hypervisor `get system information` handler (provenance: `winhvr_pdb`; 0 Intel/AMD ABI diffs across `hvix64.exe` and `hvax64.exe`).
+Ring -1 hypervisor call `HvCallGetSystemInformation` (call code `0x007B`) retrieves system information through the `vmcall`/`vmmcall` hypercall page, returning `HvCallResultValue` status in `RAX`.
 
 - **Boundary Transition:** Transitions from Ring 0/VTL0/VTL1 into Ring -1 via `vmcall` (Intel VMX -> `hvix64+0x2986F0`) or `vmmcall` (AMD SVM -> `hvax64+0x2AA9B0`) through the hypercall code page with `RCX = HvCallInputControl::Make(0x007BU, ...)` (simple (single operation); memory-GPA calling (`RDX` input GPA, `R8` output GPA, 8-byte aligned)).
 - **Internal Behavior / Modes:** Fixed input `16B`, rep input elem `0B`, fixed output `1032B`, rep output elem `0B`, dispatch flags `0x0`; Input payload struct `HvInputGetSystemInformation` (`1` field(s)); Output payload struct `HvOutputGetSystemInformation` (`1` field(s)); Reads hypervisor per-LP processor state via `GS:[0x30]`; Dispatches `switch (a1[2])` across 15 case(s) (incl. `2`, `3`, `6`, `7`, `8`, `9`).
@@ -2001,7 +2001,7 @@ CbNt::Native::HvOutputGetSystemInformation outBuf{};
 
 **Kind:** `Hypercall` | **Code:** `0x007C` | **RVA:** `0x27E5D0`
 
-Ring -1 Hyper-V hypercall `HvCallMapDeviceInterrupt` (`0x007C`): invokes hypervisor `map device interrupt` handler (provenance: `microsoft_tlfs`; 0 Intel/AMD ABI diffs across `hvix64.exe` and `hvax64.exe`).
+Ring -1 hypervisor call `HvCallMapDeviceInterrupt` (call code `0x007C`) maps device interrupt through the `vmcall`/`vmmcall` hypercall page, returning `HvCallResultValue` status in `RAX`.
 
 - **Boundary Transition:** Transitions from Ring 0/VTL0/VTL1 into Ring -1 via `vmcall` (Intel VMX -> `hvix64+0x27E5D0`) or `vmmcall` (AMD SVM -> `hvax64+0x294B20`) through the hypercall code page with `RCX = HvCallInputControl::Make(0x007CU, ...)` (simple (single operation); memory-GPA calling (`RDX` input GPA, `R8` output GPA, 8-byte aligned)).
 - **Internal Behavior / Modes:** Fixed input `72B`, rep input elem `0B`, fixed output `56B`, rep output elem `0B`, dispatch flags `0x2`; Input payload struct `HvInputMapDeviceInterrupt` (`1` field(s)); Output payload struct `HvOutputMapDeviceInterrupt` (`1` field(s)); Validates nullable/required pointer parameter(s) before body execution.
@@ -2027,7 +2027,7 @@ CbNt::Native::HvOutputMapDeviceInterrupt outBuf{};
 
 **Kind:** `Hypercall` | **Code:** `0x007D` | **RVA:** `0x27F0B0`
 
-Ring -1 Hyper-V hypercall `HvCallUnmapDeviceInterrupt` (`0x007D`): invokes hypervisor `unmap device interrupt` handler (provenance: `ntoskrnl_caller_pdb`; 0 Intel/AMD ABI diffs across `hvix64.exe` and `hvax64.exe`).
+Ring -1 hypervisor call `HvCallUnmapDeviceInterrupt` (call code `0x007D`) unmaps device interrupt through the `vmcall`/`vmmcall` hypercall page, returning `HvCallResultValue` status in `RAX`.
 
 - **Boundary Transition:** Transitions from Ring 0/VTL0/VTL1 into Ring -1 via `vmcall` (Intel VMX -> `hvix64+0x27F0B0`) or `vmmcall` (AMD SVM -> `hvax64+0x295600`) through the hypercall code page with `RCX = HvCallInputControl::Make(0x007DU, ...)` (simple (single operation); memory-GPA calling (`RDX` input GPA, `R8` output GPA, 8-byte aligned)).
 - **Internal Behavior / Modes:** Fixed input `40B`, rep input elem `0B`, fixed output `0B`, rep output elem `0B`, dispatch flags `0x0`; Input payload struct `HvInputUnmapDeviceInterrupt` (`1` field(s)); Validates nullable/required pointer parameter(s) before body execution.
@@ -2051,7 +2051,7 @@ CbNt::Native::HvInputUnmapDeviceInterrupt inBuf{};
 
 **Kind:** `Hypercall` | **Code:** `0x007E` | **RVA:** `0x27ED30`
 
-Ring -1 Hyper-V hypercall `HvCallRetargetDeviceInterrupt` (`0x007E`): invokes hypervisor `retarget device interrupt` handler (provenance: `microsoft_tlfs`; 0 Intel/AMD ABI diffs across `hvix64.exe` and `hvax64.exe`).
+Ring -1 hypervisor call `HvCallRetargetDeviceInterrupt` (call code `0x007E`) implements retarget device interrupt through the `vmcall`/`vmmcall` hypercall page, returning `HvCallResultValue` status in `RAX`.
 
 - **Boundary Transition:** Transitions from Ring 0/VTL0/VTL1 into Ring -1 via `vmcall` (Intel VMX -> `hvix64+0x27ED30`) or `vmmcall` (AMD SVM -> `hvax64+0x295280`) through the hypercall code page with `RCX = HvCallInputControl::Make(0x007EU, ...)` (simple (single operation); memory-GPA calling (`RDX` input GPA, `R8` output GPA, 8-byte aligned)).
 - **Internal Behavior / Modes:** Fixed input `56B`, rep input elem `0B`, fixed output `0B`, rep output elem `0B`, dispatch flags `0x2`; Input payload struct `HvInputRetargetDeviceInterrupt` (`1` field(s)); Thin forwarding/tail-call wrapper delegating directly to inner implementation.
@@ -2075,7 +2075,7 @@ CbNt::Native::HvInputRetargetDeviceInterrupt inBuf{};
 
 **Kind:** `Hypercall` | **Code:** `0x007F` | **RVA:** `0x27ED50`
 
-Ring -1 Hyper-V hypercall `HvCallRetargetDeviceInterruptEx` (`0x007F`): invokes hypervisor `retarget device interrupt ex` handler (provenance: `ntoskrnl_caller_pdb`; 0 Intel/AMD ABI diffs across `hvix64.exe` and `hvax64.exe`).
+Ring -1 hypervisor call `HvCallRetargetDeviceInterruptEx` (call code `0x007F`) implements retarget device interrupt extended through the `vmcall`/`vmmcall` hypercall page, returning `HvCallResultValue` status in `RAX`.
 
 - **Boundary Transition:** Transitions from Ring 0/VTL0/VTL1 into Ring -1 via `vmcall` (Intel VMX -> `hvix64+0x27ED50`) or `vmmcall` (AMD SVM -> `hvax64+0x2952A0`) through the hypercall code page with `RCX = HvCallInputControl::Make(0x007FU, ...)` (simple (single operation); memory-GPA calling (`RDX` input GPA, `R8` output GPA, 8-byte aligned)).
 - **Internal Behavior / Modes:** Fixed input `56B`, rep input elem `0B`, fixed output `16B`, rep output elem `0B`, dispatch flags `0x2`; Input payload struct `HvInputRetargetDeviceInterruptEx` (`1` field(s)); Output payload struct `HvOutputRetargetDeviceInterruptEx` (`1` field(s)); Reads hypervisor per-LP processor state via `GS:[0x30]`.
@@ -2101,7 +2101,7 @@ CbNt::Native::HvOutputRetargetDeviceInterruptEx outBuf{};
 
 **Kind:** `Hypercall` | **Code:** `0x0080` | **RVA:** `0x27D050`
 
-Ring -1 Hyper-V hypercall `HvCallAssertDeviceInterrupt` (`0x0080`): invokes hypervisor `assert device interrupt` handler (provenance: `winhvr_pdb`; 0 Intel/AMD ABI diffs across `hvix64.exe` and `hvax64.exe`).
+Ring -1 hypervisor call `HvCallAssertDeviceInterrupt` (call code `0x0080`) implements assert device interrupt through the `vmcall`/`vmmcall` hypercall page, returning `HvCallResultValue` status in `RAX`.
 
 - **Boundary Transition:** Transitions from Ring 0/VTL0/VTL1 into Ring -1 via `vmcall` (Intel VMX -> `hvix64+0x27D050`) or `vmmcall` (AMD SVM -> `hvax64+0x293580`) through the hypercall code page with `RCX = HvCallInputControl::Make(0x0080U, ...)` (simple (single operation); memory-GPA calling (`RDX` input GPA, `R8` output GPA, 8-byte aligned)).
 - **Internal Behavior / Modes:** Fixed input `32B`, rep input elem `0B`, fixed output `0B`, rep output elem `0B`, dispatch flags `0x0`; Input payload struct `HvInputAssertDeviceInterrupt` (`1` field(s)); Validates nullable/required pointer parameter(s) before body execution.
@@ -2125,7 +2125,7 @@ CbNt::Native::HvInputAssertDeviceInterrupt inBuf{};
 
 **Kind:** `Hypercall` | **Code:** `0x0082` | **RVA:** `0x27D0E0`
 
-Ring -1 Hyper-V hypercall `HvCallAttachDevice` (`0x0082`): invokes hypervisor `attach device` handler (provenance: `microsoft_tlfs`; 0 Intel/AMD ABI diffs across `hvix64.exe` and `hvax64.exe`).
+Ring -1 hypervisor call `HvCallAttachDevice` (call code `0x0082`) attaches device through the `vmcall`/`vmmcall` hypercall page, returning `HvCallResultValue` status in `RAX`.
 
 - **Boundary Transition:** Transitions from Ring 0/VTL0/VTL1 into Ring -1 via `vmcall` (Intel VMX -> `hvix64+0x27D0E0`) or `vmmcall` (AMD SVM -> `hvax64+0x293610`) through the hypercall code page with `RCX = HvCallInputControl::Make(0x0082U, ...)` (simple (single operation); memory-GPA calling (`RDX` input GPA, `R8` output GPA, 8-byte aligned)).
 - **Internal Behavior / Modes:** Fixed input `40B`, rep input elem `0B`, fixed output `0B`, rep output elem `0B`, dispatch flags `0x2`; Input payload struct `HvInputAttachDevice` (`6` field(s)); Validates nullable/required pointer parameter(s) before body execution.
@@ -2149,7 +2149,7 @@ CbNt::Native::HvInputAttachDevice inBuf{};
 
 **Kind:** `Hypercall` | **Code:** `0x0083` | **RVA:** `0x27DCB0`
 
-Ring -1 Hyper-V hypercall `HvCallDetachDevice` (`0x0083`): invokes hypervisor `detach device` handler (provenance: `winhvr_pdb`; 0 Intel/AMD ABI diffs across `hvix64.exe` and `hvax64.exe`).
+Ring -1 hypervisor call `HvCallDetachDevice` (call code `0x0083`) detaches device through the `vmcall`/`vmmcall` hypercall page, returning `HvCallResultValue` status in `RAX`.
 
 - **Boundary Transition:** Transitions from Ring 0/VTL0/VTL1 into Ring -1 via `vmcall` (Intel VMX -> `hvix64+0x27DCB0`) or `vmmcall` (AMD SVM -> `hvax64+0x2941E0`) through the hypercall code page with `RCX = HvCallInputControl::Make(0x0083U, ...)` (simple (single operation); supports fast register-based calling (`RCX` control, `RDX`/`R8`/`XMM0..5` payload)).
 - **Internal Behavior / Modes:** Fixed input `16B`, rep input elem `0B`, fixed output `0B`, rep output elem `0B`, dispatch flags `0x0`; Input payload struct `HvInputDetachDevice` (`2` field(s)); Validates nullable/required pointer parameter(s) before body execution.
@@ -2173,7 +2173,7 @@ CbNt::Native::HvInputDetachDevice inBuf{};
 
 **Kind:** `Hypercall` | **Code:** `0x0084` | **RVA:** `0x286ED0`
 
-Ring -1 Hyper-V hypercall `HvCallEnterSleepState` (`0x0084`): invokes hypervisor `enter sleep state` handler (provenance: `ntoskrnl_caller_pdb`; 0 Intel/AMD ABI diffs across `hvix64.exe` and `hvax64.exe`).
+Ring -1 hypervisor call `HvCallEnterSleepState` (call code `0x0084`) enters sleep state through the `vmcall`/`vmmcall` hypercall page, returning `HvCallResultValue` status in `RAX`.
 
 - **Boundary Transition:** Transitions from Ring 0/VTL0/VTL1 into Ring -1 via `vmcall` (Intel VMX -> `hvix64+0x286ED0`) or `vmmcall` (AMD SVM -> `hvax64+0x29B7D0`) through the hypercall code page with `RCX = HvCallInputControl::Make(0x0084U, ...)` (simple (single operation); memory-GPA calling (`RDX` input GPA, `R8` output GPA, 8-byte aligned)).
 - **Internal Behavior / Modes:** Fixed input `8B`, rep input elem `0B`, fixed output `0B`, rep output elem `0B`, dispatch flags `0x0`; Input payload struct `HvInputEnterSleepState` (`2` field(s)); Reads hypervisor per-LP processor state via `GS:[0x30]`.
@@ -2197,7 +2197,7 @@ CbNt::Native::HvInputEnterSleepState inBuf{};
 
 **Kind:** `Hypercall` | **Code:** `0x0085` | **RVA:** `0x286F40`
 
-Ring -1 Hyper-V hypercall `HvCallNotifyStandbyTransition` (`0x0085`): invokes hypervisor `notify standby transition` handler (provenance: `winhvr_pdb`; 0 Intel/AMD ABI diffs across `hvix64.exe` and `hvax64.exe`).
+Ring -1 hypervisor call `HvCallNotifyStandbyTransition` (call code `0x0085`) dispatches notification for standby transition through the `vmcall`/`vmmcall` hypercall page, returning `HvCallResultValue` status in `RAX`.
 
 - **Boundary Transition:** Transitions from Ring 0/VTL0/VTL1 into Ring -1 via `vmcall` (Intel VMX -> `hvix64+0x286F40`) or `vmmcall` (AMD SVM -> `hvax64+0x29B840`) through the hypercall code page with `RCX = HvCallInputControl::Make(0x0085U, ...)` (simple (single operation); memory-GPA calling (`RDX` input GPA, `R8` output GPA, 8-byte aligned)).
 - **Internal Behavior / Modes:** Fixed input `8B`, rep input elem `0B`, fixed output `0B`, rep output elem `0B`, dispatch flags `0x0`; Input payload struct `HvInputNotifyStandbyTransition` (`2` field(s)); Reads hypervisor per-LP processor state via `GS:[0x30]`; Validates nullable/required pointer parameter(s) before body execution.
@@ -2221,7 +2221,7 @@ CbNt::Native::HvInputNotifyStandbyTransition inBuf{};
 
 **Kind:** `Hypercall` | **Code:** `0x0086` | **RVA:** `0x2870E0`
 
-Ring -1 Hyper-V hypercall `HvCallPrepareForHibernate` (`0x0086`): invokes hypervisor `prepare for hibernate` handler (provenance: `ntoskrnl_caller_pdb`; 0 Intel/AMD ABI diffs across `hvix64.exe` and `hvax64.exe`).
+Ring -1 hypervisor call `HvCallPrepareForHibernate` (call code `0x0086`) prepares for hibernate through the `vmcall`/`vmmcall` hypercall page, returning `HvCallResultValue` status in `RAX`.
 
 - **Boundary Transition:** Transitions from Ring 0/VTL0/VTL1 into Ring -1 via `vmcall` (Intel VMX -> `hvix64+0x2870E0`) or `vmmcall` (AMD SVM -> `hvax64+0x29B9D0`) through the hypercall code page with `RCX = HvCallInputControl::Make(0x0086U, ...)` (simple (single operation); memory-GPA calling (`RDX` input GPA, `R8` output GPA, 8-byte aligned)).
 - **Internal Behavior / Modes:** Fixed input `88B`, rep input elem `0B`, fixed output `32B`, rep output elem `0B`, dispatch flags `0x0`; Input payload struct `HvInputPrepareForHibernate` (`1` field(s)); Output payload struct `HvOutputPrepareForHibernate` (`1` field(s)); Reads hypervisor per-LP processor state via `GS:[0x30]`.
@@ -2247,7 +2247,7 @@ CbNt::Native::HvOutputPrepareForHibernate outBuf{};
 
 **Kind:** `Hypercall` | **Code:** `0x0087` | **RVA:** `0x283960`
 
-Ring -1 Hyper-V hypercall `HvCallNotifyPartitionEvent` (`0x0087`): invokes hypervisor `notify partition event` handler (provenance: `microsoft_tlfs`; 0 Intel/AMD ABI diffs across `hvix64.exe` and `hvax64.exe`).
+Ring -1 hypervisor call `HvCallNotifyPartitionEvent` (call code `0x0087`) dispatches notification for partition event through the `vmcall`/`vmmcall` hypercall page, returning `HvCallResultValue` status in `RAX`.
 
 - **Boundary Transition:** Transitions from Ring 0/VTL0/VTL1 into Ring -1 via `vmcall` (Intel VMX -> `hvix64+0x283960`) or `vmmcall` (AMD SVM -> `hvax64+0x299570`) through the hypercall code page with `RCX = HvCallInputControl::Make(0x0087U, ...)` (simple (single operation); memory-GPA calling (`RDX` input GPA, `R8` output GPA, 8-byte aligned)).
 - **Internal Behavior / Modes:** Fixed input `8B`, rep input elem `0B`, fixed output `0B`, rep output elem `0B`, dispatch flags `0x0`; Input payload struct `HvInputNotifyPartitionEvent` (`2` field(s)); Reads hypervisor per-LP processor state via `GS:[0x30]`; Dispatches `switch (*a1)` across 5 case(s) (incl. `1`, `2`, `3`, `4`, `5`).
@@ -2271,7 +2271,7 @@ CbNt::Native::HvInputNotifyPartitionEvent inBuf{};
 
 **Kind:** `Hypercall` | **Code:** `0x0088` | **RVA:** `0x293700`
 
-Ring -1 Hyper-V hypercall `HvCallGetLogicalProcessorRegisters` (`0x0088`): invokes hypervisor `get logical processor registers` handler (provenance: `winhvr_pdb`; 0 Intel/AMD ABI diffs across `hvix64.exe` and `hvax64.exe`).
+Ring -1 hypervisor call `HvCallGetLogicalProcessorRegisters` (call code `0x0088`) retrieves logical processor registers through the `vmcall`/`vmmcall` hypercall page, returning `HvCallResultValue` status in `RAX`.
 
 - **Boundary Transition:** Transitions from Ring 0/VTL0/VTL1 into Ring -1 via `vmcall` (Intel VMX -> `hvix64+0x293700`) or `vmmcall` (AMD SVM -> `hvax64+0x211420`) through the hypercall code page with `RCX = HvCallInputControl::Make(0x0088U, ...)` (repeat (`RepCount` elements); memory-GPA calling (`RDX` input GPA, `R8` output GPA, 8-byte aligned)).
 - **Internal Behavior / Modes:** Fixed input `0B`, rep input elem `16B`, fixed output `0B`, rep output elem `16B`, dispatch flags `0x1`; Reads hypervisor per-LP processor state via `GS:[0x30]`; Validates nullable/required pointer parameter(s) before body execution.
@@ -2295,7 +2295,7 @@ const auto* desc = CbNt::Native::Builds::Win11_26340_10032::FindHypercallByCode(
 
 **Kind:** `Hypercall` | **Code:** `0x0089` | **RVA:** `0x293F90`
 
-Ring -1 Hyper-V hypercall `HvCallSetLogicalProcessorRegisters` (`0x0089`): invokes hypervisor `set logical processor registers` handler (provenance: `winhvr_pdb`; 0 Intel/AMD ABI diffs across `hvix64.exe` and `hvax64.exe`).
+Ring -1 hypervisor call `HvCallSetLogicalProcessorRegisters` (call code `0x0089`) configures logical processor registers through the `vmcall`/`vmmcall` hypercall page, returning `HvCallResultValue` status in `RAX`.
 
 - **Boundary Transition:** Transitions from Ring 0/VTL0/VTL1 into Ring -1 via `vmcall` (Intel VMX -> `hvix64+0x293F90`) or `vmmcall` (AMD SVM -> `hvax64+0x2A6E80`) through the hypercall code page with `RCX = HvCallInputControl::Make(0x0089U, ...)` (repeat (`RepCount` elements); memory-GPA calling (`RDX` input GPA, `R8` output GPA, 8-byte aligned)).
 - **Internal Behavior / Modes:** Fixed input `0B`, rep input elem `32B`, fixed output `0B`, rep output elem `0B`, dispatch flags `0x1`; Reads hypervisor per-LP processor state via `GS:[0x30]`; Validates nullable/required pointer parameter(s) before body execution.
@@ -2318,7 +2318,7 @@ const auto* desc = CbNt::Native::Builds::Win11_26340_10032::FindHypercallByCode(
 
 **Kind:** `Hypercall` | **Code:** `0x008A` | **RVA:** `0x293B60`
 
-Ring -1 Hyper-V hypercall `HvCallQueryAssociatedLpsForMda` (`0x008A`): invokes hypervisor `query associated lps for mda` handler (provenance: `microsoft_tlfs`; 0 Intel/AMD ABI diffs across `hvix64.exe` and `hvax64.exe`).
+Ring -1 hypervisor call `HvCallQueryAssociatedLpsForMda` (call code `0x008A`) queries associated lps for mda through the `vmcall`/`vmmcall` hypercall page, returning `HvCallResultValue` status in `RAX`.
 
 - **Boundary Transition:** Transitions from Ring 0/VTL0/VTL1 into Ring -1 via `vmcall` (Intel VMX -> `hvix64+0x293B60`) or `vmmcall` (AMD SVM -> `hvax64+0x2A6B70`) through the hypercall code page with `RCX = HvCallInputControl::Make(0x008AU, ...)` (simple (single operation); memory-GPA calling (`RDX` input GPA, `R8` output GPA, 8-byte aligned)).
 - **Internal Behavior / Modes:** Fixed input `8B`, rep input elem `0B`, fixed output `2056B`, rep output elem `0B`, dispatch flags `0x0`; Input payload struct `HvInputQueryAssociatedLpsForMda` (`1` field(s)); Output payload struct `HvOutputQueryAssociatedLpsForMda` (`1` field(s)); Validates nullable/required pointer parameter(s) before body execution.
@@ -2344,7 +2344,7 @@ CbNt::Native::HvOutputQueryAssociatedLpsForMda outBuf{};
 
 **Kind:** `Hypercall` | **Code:** `0x008B` | **RVA:** `0x2923E0`
 
-Ring -1 Hyper-V hypercall `HvCallNotifyPortRingEmpty` (`0x008B`): invokes hypervisor `notify port ring empty` handler (provenance: `microsoft_tlfs`; 0 Intel/AMD ABI diffs across `hvix64.exe` and `hvax64.exe`).
+Ring -1 hypervisor call `HvCallNotifyPortRingEmpty` (call code `0x008B`) dispatches notification for port ring empty through the `vmcall`/`vmmcall` hypercall page, returning `HvCallResultValue` status in `RAX`.
 
 - **Boundary Transition:** Transitions from Ring 0/VTL0/VTL1 into Ring -1 via `vmcall` (Intel VMX -> `hvix64+0x2923E0`) or `vmmcall` (AMD SVM -> `hvax64+0x2A5D90`) through the hypercall code page with `RCX = HvCallInputControl::Make(0x008BU, ...)` (simple (single operation); memory-GPA calling (`RDX` input GPA, `R8` output GPA, 8-byte aligned)).
 - **Internal Behavior / Modes:** Fixed input `8B`, rep input elem `0B`, fixed output `0B`, rep output elem `0B`, dispatch flags `0x0`; Input payload struct `HvInputNotifyPortRingEmpty` (`1` field(s)); Reads hypervisor per-LP processor state via `GS:[0x30]`.
@@ -2368,7 +2368,7 @@ CbNt::Native::HvInputNotifyPortRingEmpty inBuf{};
 
 **Kind:** `Hypercall` | **Code:** `0x008C` | **RVA:** `0x288C80`
 
-Ring -1 Hyper-V hypercall `HvCallInjectSyntheticMachineCheckEvent` (`0x008C`): invokes hypervisor `inject synthetic machine check event` handler (provenance: `winhvr_pdb`; 0 Intel/AMD ABI diffs across `hvix64.exe` and `hvax64.exe`).
+Ring -1 hypervisor call `HvCallInjectSyntheticMachineCheckEvent` (call code `0x008C`) injects synthetic machine check event through the `vmcall`/`vmmcall` hypercall page, returning `HvCallResultValue` status in `RAX`.
 
 - **Boundary Transition:** Transitions from Ring 0/VTL0/VTL1 into Ring -1 via `vmcall` (Intel VMX -> `hvix64+0x288C80`) or `vmmcall` (AMD SVM -> `hvax64+0x29D6B0`) through the hypercall code page with `RCX = HvCallInputControl::Make(0x008CU, ...)` (simple (single operation); memory-GPA calling (`RDX` input GPA, `R8` output GPA, 8-byte aligned)).
 - **Internal Behavior / Modes:** Fixed input `128B`, rep input elem `0B`, fixed output `0B`, rep output elem `0B`, dispatch flags `0x0`; Input payload struct `HvInputInjectSyntheticMachineCheckEvent` (`1` field(s)); Validates nullable/required pointer parameter(s) before body execution.
@@ -2392,7 +2392,7 @@ CbNt::Native::HvInputInjectSyntheticMachineCheckEvent inBuf{};
 
 **Kind:** `Hypercall` | **Code:** `0x008D` | **RVA:** `0x284050`
 
-Ring -1 Hyper-V hypercall `HvCallScrubPartition` (`0x008D`): invokes hypervisor `scrub partition` handler (provenance: `winhvr_pdb`; 0 Intel/AMD ABI diffs across `hvix64.exe` and `hvax64.exe`).
+Ring -1 hypervisor call `HvCallScrubPartition` (call code `0x008D`) implements scrub partition through the `vmcall`/`vmmcall` hypercall page, returning `HvCallResultValue` status in `RAX`.
 
 - **Boundary Transition:** Transitions from Ring 0/VTL0/VTL1 into Ring -1 via `vmcall` (Intel VMX -> `hvix64+0x284050`) or `vmmcall` (AMD SVM -> `hvax64+0x299C50`) through the hypercall code page with `RCX = HvCallInputControl::Make(0x008DU, ...)` (simple (single operation); memory-GPA calling (`RDX` input GPA, `R8` output GPA, 8-byte aligned)).
 - **Internal Behavior / Modes:** Fixed input `8B`, rep input elem `0B`, fixed output `0B`, rep output elem `0B`, dispatch flags `0x0`; Input payload struct `HvInputScrubPartition` (`1` field(s)); Validates nullable/required pointer parameter(s) before body execution.
@@ -2416,7 +2416,7 @@ CbNt::Native::HvInputScrubPartition inBuf{};
 
 **Kind:** `Hypercall` | **Code:** `0x008E` | **RVA:** `0x28C670`
 
-Ring -1 Hyper-V hypercall `HvCallCollectLivedump` (`0x008E`): invokes hypervisor `collect livedump` handler (provenance: `ntoskrnl_caller_pdb`; 0 Intel/AMD ABI diffs across `hvix64.exe` and `hvax64.exe`).
+Ring -1 hypervisor call `HvCallCollectLivedump` (call code `0x008E`) implements collect livedump through the `vmcall`/`vmmcall` hypercall page, returning `HvCallResultValue` status in `RAX`.
 
 - **Boundary Transition:** Transitions from Ring 0/VTL0/VTL1 into Ring -1 via `vmcall` (Intel VMX -> `hvix64+0x28C670`) or `vmmcall` (AMD SVM -> `hvax64+0x2A0940`) through the hypercall code page with `RCX = HvCallInputControl::Make(0x008EU, ...)` (simple (single operation); memory-GPA calling (`RDX` input GPA, `R8` output GPA, 8-byte aligned)).
 - **Internal Behavior / Modes:** Fixed input `32B`, rep input elem `0B`, fixed output `16B`, rep output elem `0B`, dispatch flags `0x0`; Input payload struct `HvInputCollectLivedump` (`1` field(s)); Output payload struct `HvOutputCollectLivedump` (`1` field(s)); Reads hypervisor per-LP processor state via `GS:[0x30]`.
@@ -2442,7 +2442,7 @@ CbNt::Native::HvOutputCollectLivedump outBuf{};
 
 **Kind:** `Hypercall` | **Code:** `0x008F` | **RVA:** `0x27FA30`
 
-Ring -1 Hyper-V hypercall `HvCallDisableHypervisor` (`0x008F`): invokes hypervisor `disable hypervisor` handler (provenance: `microsoft_tlfs`; 0 Intel/AMD ABI diffs across `hvix64.exe` and `hvax64.exe`).
+Ring -1 hypervisor call `HvCallDisableHypervisor` (call code `0x008F`) disables hypervisor through the `vmcall`/`vmmcall` hypercall page, returning `HvCallResultValue` status in `RAX`.
 
 - **Boundary Transition:** Transitions from Ring 0/VTL0/VTL1 into Ring -1 via `vmcall` (Intel VMX -> `hvix64+0x27FA30`) or `vmmcall` (AMD SVM -> `hvax64+0x295EC0`) through the hypercall code page with `RCX = HvCallInputControl::Make(0x008FU, ...)` (simple (single operation); memory-GPA calling (`RDX` input GPA, `R8` output GPA, 8-byte aligned)).
 - **Internal Behavior / Modes:** Fixed input `24B`, rep input elem `0B`, fixed output `0B`, rep output elem `0B`, dispatch flags `0x0`; Input payload struct `HvInputDisableHypervisor` (`1` field(s)); Reads hypervisor per-LP processor state via `GS:[0x30]`.
@@ -2465,7 +2465,7 @@ CbNt::Native::HvInputDisableHypervisor inBuf{};
 
 **Kind:** `Hypercall` | **Code:** `0x0090` | **RVA:** `0x28EE50`
 
-Ring -1 Hyper-V hypercall `HvCallModifySparseGpaPages` (`0x0090`): invokes hypervisor `modify sparse gpa pages` handler (provenance: `winhvr_pdb`; 0 Intel/AMD ABI diffs across `hvix64.exe` and `hvax64.exe`).
+Ring -1 hypervisor call `HvCallModifySparseGpaPages` (call code `0x0090`) modifies sparse GPA pages through the `vmcall`/`vmmcall` hypercall page, returning `HvCallResultValue` status in `RAX`.
 
 - **Boundary Transition:** Transitions from Ring 0/VTL0/VTL1 into Ring -1 via `vmcall` (Intel VMX -> `hvix64+0x28EE50`) or `vmmcall` (AMD SVM -> `hvax64+0x2A2910`) through the hypercall code page with `RCX = HvCallInputControl::Make(0x0090U, ...)` (repeat (`RepCount` elements); memory-GPA calling (`RDX` input GPA, `R8` output GPA, 8-byte aligned)).
 - **Internal Behavior / Modes:** Fixed input `16B`, rep input elem `8B`, fixed output `0B`, rep output elem `0B`, dispatch flags `0x1`; Input payload struct `HvInputModifySparseGpaPages` (`1` field(s)); Validates nullable/required pointer parameter(s) before body execution.
@@ -2489,7 +2489,7 @@ CbNt::Native::HvInputModifySparseGpaPages inBuf{};
 
 **Kind:** `Hypercall` | **Code:** `0x0091` | **RVA:** `0x295CC0`
 
-Ring -1 Hyper-V hypercall `HvCallRegisterInterceptResult` (`0x0091`): invokes hypervisor `register intercept result` handler (provenance: `winhvr_pdb`; 0 Intel/AMD ABI diffs across `hvix64.exe` and `hvax64.exe`).
+Ring -1 hypervisor call `HvCallRegisterInterceptResult` (call code `0x0091`) registers intercept result through the `vmcall`/`vmmcall` hypercall page, returning `HvCallResultValue` status in `RAX`.
 
 - **Boundary Transition:** Transitions from Ring 0/VTL0/VTL1 into Ring -1 via `vmcall` (Intel VMX -> `hvix64+0x295CC0`) or `vmmcall` (AMD SVM -> `hvax64+0x2A8B10`) through the hypercall code page with `RCX = HvCallInputControl::Make(0x0091U, ...)` (simple (single operation); memory-GPA calling (`RDX` input GPA, `R8` output GPA, 8-byte aligned)).
 - **Internal Behavior / Modes:** Fixed input `64B`, rep input elem `0B`, fixed output `0B`, rep output elem `0B`, dispatch flags `0x0`; Input payload struct `HvInputRegisterInterceptResult` (`1` field(s)); Validates nullable/required pointer parameter(s) before body execution.
@@ -2513,7 +2513,7 @@ CbNt::Native::HvInputRegisterInterceptResult inBuf{};
 
 **Kind:** `Hypercall` | **Code:** `0x0092` | **RVA:** `0x295E00`
 
-Ring -1 Hyper-V hypercall `HvCallUnregisterInterceptResult` (`0x0092`): invokes hypervisor `unregister intercept result` handler (provenance: `winhvr_pdb`; 0 Intel/AMD ABI diffs across `hvix64.exe` and `hvax64.exe`).
+Ring -1 hypervisor call `HvCallUnregisterInterceptResult` (call code `0x0092`) unregisters intercept result through the `vmcall`/`vmmcall` hypercall page, returning `HvCallResultValue` status in `RAX`.
 
 - **Boundary Transition:** Transitions from Ring 0/VTL0/VTL1 into Ring -1 via `vmcall` (Intel VMX -> `hvix64+0x295E00`) or `vmmcall` (AMD SVM -> `hvax64+0x2A8C50`) through the hypercall code page with `RCX = HvCallInputControl::Make(0x0092U, ...)` (simple (single operation); memory-GPA calling (`RDX` input GPA, `R8` output GPA, 8-byte aligned)).
 - **Internal Behavior / Modes:** Fixed input `32B`, rep input elem `0B`, fixed output `0B`, rep output elem `0B`, dispatch flags `0x0`; Input payload struct `HvInputUnregisterInterceptResult` (`1` field(s)); Validates nullable/required pointer parameter(s) before body execution.
@@ -2537,7 +2537,7 @@ CbNt::Native::HvInputUnregisterInterceptResult inBuf{};
 
 **Kind:** `Hypercall` | **Code:** `0x0094` | **RVA:** `0x291310`
 
-Ring -1 Hyper-V hypercall `HvCallAssertVirtualInterrupt` (`0x0094`): invokes hypervisor `assert virtual interrupt` handler (provenance: `winhvr_pdb`; 0 Intel/AMD ABI diffs across `hvix64.exe` and `hvax64.exe`).
+Ring -1 hypervisor call `HvCallAssertVirtualInterrupt` (call code `0x0094`) implements assert virtual interrupt through the `vmcall`/`vmmcall` hypercall page, returning `HvCallResultValue` status in `RAX`.
 
 - **Boundary Transition:** Transitions from Ring 0/VTL0/VTL1 into Ring -1 via `vmcall` (Intel VMX -> `hvix64+0x291310`) or `vmmcall` (AMD SVM -> `hvax64+0x2A4DB0`) through the hypercall code page with `RCX = HvCallInputControl::Make(0x0094U, ...)` (simple (single operation); memory-GPA calling (`RDX` input GPA, `R8` output GPA, 8-byte aligned)).
 - **Internal Behavior / Modes:** Fixed input `32B`, rep input elem `0B`, fixed output `0B`, rep output elem `0B`, dispatch flags `0x0`; Input payload struct `HvInputAssertVirtualInterrupt` (`1` field(s)); Reads hypervisor per-LP processor state via `GS:[0x30]`; Validates nullable/required pointer parameter(s) before body execution.
@@ -2561,7 +2561,7 @@ CbNt::Native::HvInputAssertVirtualInterrupt inBuf{};
 
 **Kind:** `Hypercall` | **Code:** `0x0095` | **RVA:** `0x291AB0`
 
-Ring -1 Hyper-V hypercall `HvCallCreatePortV2` (`0x0095`): invokes hypervisor `create port v2` handler (provenance: `winhvr_pdb`; 0 Intel/AMD ABI diffs across `hvix64.exe` and `hvax64.exe`).
+Ring -1 hypervisor call `HvCallCreatePortV2` (call code `0x0095`) creates port 2 through the `vmcall`/`vmmcall` hypercall page, returning `HvCallResultValue` status in `RAX`.
 
 - **Boundary Transition:** Transitions from Ring 0/VTL0/VTL1 into Ring -1 via `vmcall` (Intel VMX -> `hvix64+0x291AB0`) or `vmmcall` (AMD SVM -> `hvax64+0x2A54B0`) through the hypercall code page with `RCX = HvCallInputControl::Make(0x0095U, ...)` (simple (single operation); memory-GPA calling (`RDX` input GPA, `R8` output GPA, 8-byte aligned)).
 - **Internal Behavior / Modes:** Fixed input `56B`, rep input elem `0B`, fixed output `0B`, rep output elem `0B`, dispatch flags `0x0`; Input payload struct `HvInputCreatePortV2` (`1` field(s)); Reads hypervisor per-LP processor state via `GS:[0x30]`; Dispatches `switch (*(UINT32 *)(a1 + 24))` across 3 case(s) (incl. `1`, `2`, `3`).
@@ -2585,7 +2585,7 @@ CbNt::Native::HvInputCreatePortV2 inBuf{};
 
 **Kind:** `Hypercall` | **Code:** `0x0096` | **RVA:** `0x2916F0`
 
-Ring -1 Hyper-V hypercall `HvCallConnectPortV2` (`0x0096`): invokes hypervisor `connect port v2` handler (provenance: `winhvr_pdb`; 0 Intel/AMD ABI diffs across `hvix64.exe` and `hvax64.exe`).
+Ring -1 hypervisor call `HvCallConnectPortV2` (call code `0x0096`) connects port 2 through the `vmcall`/`vmmcall` hypercall page, returning `HvCallResultValue` status in `RAX`.
 
 - **Boundary Transition:** Transitions from Ring 0/VTL0/VTL1 into Ring -1 via `vmcall` (Intel VMX -> `hvix64+0x2916F0`) or `vmmcall` (AMD SVM -> `hvax64+0x2A5110`) through the hypercall code page with `RCX = HvCallInputControl::Make(0x0096U, ...)` (simple (single operation); memory-GPA calling (`RDX` input GPA, `R8` output GPA, 8-byte aligned)).
 - **Internal Behavior / Modes:** Fixed input `72B`, rep input elem `0B`, fixed output `0B`, rep output elem `0B`, dispatch flags `0x0`; Input payload struct `HvInputConnectPortV2` (`1` field(s)); Reads hypervisor per-LP processor state via `GS:[0x30]`; Validates nullable/required pointer parameter(s) before body execution.
@@ -2609,7 +2609,7 @@ CbNt::Native::HvInputConnectPortV2 inBuf{};
 
 **Kind:** `Hypercall` | **Code:** `0x0097` | **RVA:** `0x294D00`
 
-Ring -1 Hyper-V hypercall `HvCallGetSpaPageList` (`0x0097`): invokes hypervisor `get spa page list` handler (provenance: `microsoft_tlfs`; 0 Intel/AMD ABI diffs across `hvix64.exe` and `hvax64.exe`).
+Ring -1 hypervisor call `HvCallGetSpaPageList` (call code `0x0097`) retrieves spa page list through the `vmcall`/`vmmcall` hypercall page, returning `HvCallResultValue` status in `RAX`.
 
 - **Boundary Transition:** Transitions from Ring 0/VTL0/VTL1 into Ring -1 via `vmcall` (Intel VMX -> `hvix64+0x294D00`) or `vmmcall` (AMD SVM -> `hvax64+0x2A1860`) through the hypercall code page with `RCX = HvCallInputControl::Make(0x0097U, ...)` (simple (single operation); memory-GPA calling (`RDX` input GPA, `R8` output GPA, 8-byte aligned)).
 - **Internal Behavior / Modes:** Fixed input `24B`, rep input elem `0B`, fixed output `4096B`, rep output elem `0B`, dispatch flags `0x0`; Input payload struct `HvInputGetSpaPageList` (`1` field(s)); Output payload struct `HvOutputGetSpaPageList` (`1` field(s)).
@@ -2635,7 +2635,7 @@ CbNt::Native::HvOutputGetSpaPageList outBuf{};
 
 **Kind:** `Hypercall` | **Code:** `0x0099` | **RVA:** `0x289640`
 
-Ring -1 Hyper-V hypercall `HvCallStartVirtualProcessor` (`0x0099`): invokes hypervisor `start virtual processor` handler (provenance: `ntoskrnl_caller_pdb`; 0 Intel/AMD ABI diffs across `hvix64.exe` and `hvax64.exe`).
+Ring -1 hypervisor call `HvCallStartVirtualProcessor` (call code `0x0099`) starts virtual processor through the `vmcall`/`vmmcall` hypercall page, returning `HvCallResultValue` status in `RAX`.
 
 - **Boundary Transition:** Transitions from Ring 0/VTL0/VTL1 into Ring -1 via `vmcall` (Intel VMX -> `hvix64+0x289640`) or `vmmcall` (AMD SVM -> `hvax64+0x29E050`) through the hypercall code page with `RCX = HvCallInputControl::Make(0x0099U, ...)` (simple (single operation); memory-GPA calling (`RDX` input GPA, `R8` output GPA, 8-byte aligned)).
 - **Internal Behavior / Modes:** Fixed input `240B`, rep input elem `0B`, fixed output `0B`, rep output elem `0B`, dispatch flags `0x0`; Input payload struct `HvInputStartVirtualProcessor` (`5` field(s)); Reads hypervisor per-LP processor state via `GS:[0x30]`; Validates nullable/required pointer parameter(s) before body execution.
@@ -2659,7 +2659,7 @@ CbNt::Native::HvInputStartVirtualProcessor inBuf{};
 
 **Kind:** `Hypercall` | **Code:** `0x009A` | **RVA:** `0x292250`
 
-Ring -1 Hyper-V hypercall `HvCallGetVpIndexFromApicId` (`0x009A`): invokes hypervisor `get vp index from apic id` handler (provenance: `ntoskrnl_caller_pdb`; 0 Intel/AMD ABI diffs across `hvix64.exe` and `hvax64.exe`).
+Ring -1 hypervisor call `HvCallGetVpIndexFromApicId` (call code `0x009A`) retrieves virtual processor index from APIC id through the `vmcall`/`vmmcall` hypercall page, returning `HvCallResultValue` status in `RAX`.
 
 - **Boundary Transition:** Transitions from Ring 0/VTL0/VTL1 into Ring -1 via `vmcall` (Intel VMX -> `hvix64+0x292250`) or `vmmcall` (AMD SVM -> `hvax64+0x2A5C30`) through the hypercall code page with `RCX = HvCallInputControl::Make(0x009AU, ...)` (repeat (`RepCount` elements); memory-GPA calling (`RDX` input GPA, `R8` output GPA, 8-byte aligned)).
 - **Internal Behavior / Modes:** Fixed input `16B`, rep input elem `4B`, fixed output `0B`, rep output elem `4B`, dispatch flags `0x1`; Input payload struct `HvInputGetVpIndexFromApicId` (`3` field(s)); Reads hypervisor per-LP processor state via `GS:[0x30]`; Validates nullable/required pointer parameter(s) before body execution.
@@ -2684,7 +2684,7 @@ CbNt::Native::HvInputGetVpIndexFromApicId inBuf{};
 
 **Kind:** `Hypercall` | **Code:** `0x009B` | **RVA:** `0x298590`
 
-Ring -1 Hyper-V hypercall `HvCallInitializePowerStatistics` (`0x009B`): invokes hypervisor `initialize power statistics` handler (provenance: `ntoskrnl_caller_pdb`; 0 Intel/AMD ABI diffs across `hvix64.exe` and `hvax64.exe`).
+Ring -1 hypervisor call `HvCallInitializePowerStatistics` (call code `0x009B`) initializes power statistics through the `vmcall`/`vmmcall` hypercall page, returning `HvCallResultValue` status in `RAX`.
 
 - **Boundary Transition:** Transitions from Ring 0/VTL0/VTL1 into Ring -1 via `vmcall` (Intel VMX -> `hvix64+0x298590`) or `vmmcall` (AMD SVM -> `hvax64+0x2AA840`) through the hypercall code page with `RCX = HvCallInputControl::Make(0x009BU, ...)` (simple (single operation); memory-GPA calling (`RDX` input GPA, `R8` output GPA, 8-byte aligned)).
 - **Internal Behavior / Modes:** Fixed input `8B`, rep input elem `0B`, fixed output `520B`, rep output elem `0B`, dispatch flags `0x0`; Input payload struct `HvInputInitializePowerStatistics` (`1` field(s)); Output payload struct `HvOutputInitializePowerStatistics` (`1` field(s)); Reads hypervisor per-LP processor state via `GS:[0x30]`; Dispatches `switch (v6)` across 4 case(s) (incl. `0`, `4`, `5`, `7`).
@@ -2710,7 +2710,7 @@ CbNt::Native::HvOutputInitializePowerStatistics outBuf{};
 
 **Kind:** `Hypercall` | **Code:** `0x009C` | **RVA:** `0x298F70`
 
-Ring -1 Hyper-V hypercall `HvCallSetPowerProperty` (`0x009C`): invokes hypervisor `set power property` handler (provenance: `ntoskrnl_caller_pdb`; 0 Intel/AMD ABI diffs across `hvix64.exe` and `hvax64.exe`).
+Ring -1 hypervisor call `HvCallSetPowerProperty` (call code `0x009C`) configures power property through the `vmcall`/`vmmcall` hypercall page, returning `HvCallResultValue` status in `RAX`.
 
 - **Boundary Transition:** Transitions from Ring 0/VTL0/VTL1 into Ring -1 via `vmcall` (Intel VMX -> `hvix64+0x298F70`) or `vmmcall` (AMD SVM -> `hvax64+0x2AB2B0`) through the hypercall code page with `RCX = HvCallInputControl::Make(0x009CU, ...)` (simple (single operation); memory-GPA calling (`RDX` input GPA, `R8` output GPA, 8-byte aligned)).
 - **Internal Behavior / Modes:** Fixed input `536B`, rep input elem `0B`, fixed output `0B`, rep output elem `0B`, dispatch flags `0x0`; Input payload struct `HvInputSetPowerProperty` (`1` field(s)); Reads hypervisor per-LP processor state via `GS:[0x30]`; Dispatches `switch (v4)` across 7 case(s) (incl. `0`, `1`, `2`, `3`, `5`, `6`); Checks flag/bitmask branch(es): `g_AtomicCount_FE0E0 & 0x7FFFFFFF`.
@@ -2734,7 +2734,7 @@ CbNt::Native::HvInputSetPowerProperty inBuf{};
 
 **Kind:** `Hypercall` | **Code:** `0x009D` | **RVA:** `0x27DA00`
 
-Ring -1 Hyper-V hypercall `HvCallCreatePasidSpace` (`0x009D`): invokes hypervisor `create pasid space` handler (provenance: `ntoskrnl_caller_pdb`; 0 Intel/AMD ABI diffs across `hvix64.exe` and `hvax64.exe`).
+Ring -1 hypervisor call `HvCallCreatePasidSpace` (call code `0x009D`) creates pasid space through the `vmcall`/`vmmcall` hypercall page, returning `HvCallResultValue` status in `RAX`.
 
 - **Boundary Transition:** Transitions from Ring 0/VTL0/VTL1 into Ring -1 via `vmcall` (Intel VMX -> `hvix64+0x27DA00`) or `vmmcall` (AMD SVM -> `hvax64+0x293F30`) through the hypercall code page with `RCX = HvCallInputControl::Make(0x009DU, ...)` (simple (single operation); supports fast register-based calling (`RCX` control, `RDX`/`R8`/`XMM0..5` payload)).
 - **Internal Behavior / Modes:** Fixed input `32B`, rep input elem `0B`, fixed output `0B`, rep output elem `0B`, dispatch flags `0x0`; Input payload struct `HvInputCreatePasidSpace` (`1` field(s)); Reads hypervisor per-LP processor state via `GS:[0x30]`; Validates nullable/required pointer parameter(s) before body execution.
@@ -2758,7 +2758,7 @@ CbNt::Native::HvInputCreatePasidSpace inBuf{};
 
 **Kind:** `Hypercall` | **Code:** `0x009E` | **RVA:** `0x27DBD0`
 
-Unpublished active Ring -1 Hyper-V hypercall slot `0x009E` dispatched by both `hvix64.exe` (Intel VMX, RVA `0x27DBD0`) and `hvax64.exe` (AMD SVM, RVA `0x294100`) with identical dispatch-table geometry; no first-party TLFS name or kernel caller symbol exists in Build 26340.
+Unpublished active Ring -1 hypervisor hypercall slot `0x009E` dispatched by both `hvix64.exe` (Intel VMX, RVA `0x27DBD0`) and `hvax64.exe` (AMD SVM, RVA `0x294100`) with identical dispatch-table geometry; no first-party TLFS name or kernel caller symbol exists in Build 26340.
 
 - **Boundary Transition:** Transitions from Ring 0/VTL0/VTL1 into Ring -1 via `vmcall` (Intel VMX -> `hvix64+0x27DBD0`) or `vmmcall` (AMD SVM -> `hvax64+0x294100`) through the hypercall code page with `RCX = HvCallInputControl::Make(0x009EU, ...)` (simple (single operation); memory-GPA calling (`RDX` input GPA, `R8` output GPA, 8-byte aligned)).
 - **Internal Behavior / Modes:** Fixed input `16B`, rep input elem `0B`, fixed output `0B`, rep output elem `0B`, dispatch flags `0x0`; Input payload struct `HvInputSlot_0x009E` (`1` field(s)); Reads hypervisor per-LP processor state via `GS:[0x30]`; Validates nullable/required pointer parameter(s) before body execution.
@@ -2781,7 +2781,7 @@ CbNt::Native::HvInputSlot_0x009E inBuf{};
 
 **Kind:** `Hypercall` | **Code:** `0x009F` | **RVA:** `0x27EF10`
 
-Ring -1 Hyper-V hypercall `HvCallSetPasidAddressSpace` (`0x009F`): invokes hypervisor `set pasid address space` handler (provenance: `ntoskrnl_caller_pdb`; 0 Intel/AMD ABI diffs across `hvix64.exe` and `hvax64.exe`).
+Ring -1 hypervisor call `HvCallSetPasidAddressSpace` (call code `0x009F`) configures pasid address space through the `vmcall`/`vmmcall` hypercall page, returning `HvCallResultValue` status in `RAX`.
 
 - **Boundary Transition:** Transitions from Ring 0/VTL0/VTL1 into Ring -1 via `vmcall` (Intel VMX -> `hvix64+0x27EF10`) or `vmmcall` (AMD SVM -> `hvax64+0x295460`) through the hypercall code page with `RCX = HvCallInputControl::Make(0x009FU, ...)` (simple (single operation); supports fast register-based calling (`RCX` control, `RDX`/`R8`/`XMM0..5` payload)).
 - **Internal Behavior / Modes:** Fixed input `24B`, rep input elem `0B`, fixed output `0B`, rep output elem `0B`, dispatch flags `0x0`; Input payload struct `HvInputSetPasidAddressSpace` (`1` field(s)); Reads hypervisor per-LP processor state via `GS:[0x30]`; Validates nullable/required pointer parameter(s) before body execution.
@@ -2805,7 +2805,7 @@ CbNt::Native::HvInputSetPasidAddressSpace inBuf{};
 
 **Kind:** `Hypercall` | **Code:** `0x00A0` | **RVA:** `0x27E4A0`
 
-Ring -1 Hyper-V hypercall `HvCallFlushPasidAddressSpace` (`0x00A0`): invokes hypervisor `flush pasid address space` handler (provenance: `ntoskrnl_caller_pdb`; 0 Intel/AMD ABI diffs across `hvix64.exe` and `hvax64.exe`).
+Ring -1 hypervisor call `HvCallFlushPasidAddressSpace` (call code `0x00A0`) flushes pasid address space through the `vmcall`/`vmmcall` hypercall page, returning `HvCallResultValue` status in `RAX`.
 
 - **Boundary Transition:** Transitions from Ring 0/VTL0/VTL1 into Ring -1 via `vmcall` (Intel VMX -> `hvix64+0x27E4A0`) or `vmmcall` (AMD SVM -> `hvax64+0x2949D0`) through the hypercall code page with `RCX = HvCallInputControl::Make(0x00A0U, ...)` (simple (single operation); supports fast register-based calling (`RCX` control, `RDX`/`R8`/`XMM0..5` payload)).
 - **Internal Behavior / Modes:** Fixed input `16B`, rep input elem `0B`, fixed output `0B`, rep output elem `0B`, dispatch flags `0x0`; Input payload struct `HvInputFlushPasidAddressSpace` (`1` field(s)); Reads hypervisor per-LP processor state via `GS:[0x30]`.
@@ -2829,7 +2829,7 @@ CbNt::Native::HvInputFlushPasidAddressSpace inBuf{};
 
 **Kind:** `Hypercall` | **Code:** `0x00A1` | **RVA:** `0x27E410`
 
-Ring -1 Hyper-V hypercall `HvCallFlushPasidAddressList` (`0x00A1`): invokes hypervisor `flush pasid address list` handler (provenance: `ntoskrnl_caller_pdb`; 0 Intel/AMD ABI diffs across `hvix64.exe` and `hvax64.exe`).
+Ring -1 hypervisor call `HvCallFlushPasidAddressList` (call code `0x00A1`) flushes pasid address list through the `vmcall`/`vmmcall` hypercall page, returning `HvCallResultValue` status in `RAX`.
 
 - **Boundary Transition:** Transitions from Ring 0/VTL0/VTL1 into Ring -1 via `vmcall` (Intel VMX -> `hvix64+0x27E410`) or `vmmcall` (AMD SVM -> `hvax64+0x294940`) through the hypercall code page with `RCX = HvCallInputControl::Make(0x00A1U, ...)` (repeat (`RepCount` elements); memory-GPA calling (`RDX` input GPA, `R8` output GPA, 8-byte aligned)).
 - **Internal Behavior / Modes:** Fixed input `16B`, rep input elem `8B`, fixed output `0B`, rep output elem `0B`, dispatch flags `0x1`; Input payload struct `HvInputFlushPasidAddressList` (`1` field(s)); Reads hypervisor per-LP processor state via `GS:[0x30]`.
@@ -2853,7 +2853,7 @@ CbNt::Native::HvInputFlushPasidAddressList inBuf{};
 
 **Kind:** `Hypercall` | **Code:** `0x00A2` | **RVA:** `0x27D700`
 
-Ring -1 Hyper-V hypercall `HvCallAttachPasidSpace` (`0x00A2`): invokes hypervisor `attach pasid space` handler (provenance: `ntoskrnl_caller_pdb`; 0 Intel/AMD ABI diffs across `hvix64.exe` and `hvax64.exe`).
+Ring -1 hypervisor call `HvCallAttachPasidSpace` (call code `0x00A2`) attaches pasid space through the `vmcall`/`vmmcall` hypercall page, returning `HvCallResultValue` status in `RAX`.
 
 - **Boundary Transition:** Transitions from Ring 0/VTL0/VTL1 into Ring -1 via `vmcall` (Intel VMX -> `hvix64+0x27D700`) or `vmmcall` (AMD SVM -> `hvax64+0x293C30`) through the hypercall code page with `RCX = HvCallInputControl::Make(0x00A2U, ...)` (simple (single operation); supports fast register-based calling (`RCX` control, `RDX`/`R8`/`XMM0..5` payload)).
 - **Internal Behavior / Modes:** Fixed input `24B`, rep input elem `0B`, fixed output `0B`, rep output elem `0B`, dispatch flags `0x0`; Input payload struct `HvInputAttachPasidSpace` (`1` field(s)); Reads hypervisor per-LP processor state via `GS:[0x30]`; Validates nullable/required pointer parameter(s) before body execution.
@@ -2877,7 +2877,7 @@ CbNt::Native::HvInputAttachPasidSpace inBuf{};
 
 **Kind:** `Hypercall` | **Code:** `0x00A3` | **RVA:** `0x27DEE0`
 
-Ring -1 Hyper-V hypercall `HvCallDetachPasidSpace` (`0x00A3`): invokes hypervisor `detach pasid space` handler (provenance: `ntoskrnl_caller_pdb`; 0 Intel/AMD ABI diffs across `hvix64.exe` and `hvax64.exe`).
+Ring -1 hypervisor call `HvCallDetachPasidSpace` (call code `0x00A3`) detaches pasid space through the `vmcall`/`vmmcall` hypercall page, returning `HvCallResultValue` status in `RAX`.
 
 - **Boundary Transition:** Transitions from Ring 0/VTL0/VTL1 into Ring -1 via `vmcall` (Intel VMX -> `hvix64+0x27DEE0`) or `vmmcall` (AMD SVM -> `hvax64+0x294410`) through the hypercall code page with `RCX = HvCallInputControl::Make(0x00A3U, ...)` (simple (single operation); supports fast register-based calling (`RCX` control, `RDX`/`R8`/`XMM0..5` payload)).
 - **Internal Behavior / Modes:** Fixed input `16B`, rep input elem `0B`, fixed output `0B`, rep output elem `0B`, dispatch flags `0x0`; Input payload struct `HvInputDetachPasidSpace` (`1` field(s)); Reads hypervisor per-LP processor state via `GS:[0x30]`; Validates nullable/required pointer parameter(s) before body execution.
@@ -2901,7 +2901,7 @@ CbNt::Native::HvInputDetachPasidSpace inBuf{};
 
 **Kind:** `Hypercall` | **Code:** `0x00A4` | **RVA:** `0x27E0A0`
 
-Ring -1 Hyper-V hypercall `HvCallEnablePasid` (`0x00A4`): invokes hypervisor `enable pasid` handler (provenance: `ntoskrnl_caller_pdb`; 0 Intel/AMD ABI diffs across `hvix64.exe` and `hvax64.exe`).
+Ring -1 hypervisor call `HvCallEnablePasid` (call code `0x00A4`) enables pasid through the `vmcall`/`vmmcall` hypercall page, returning `HvCallResultValue` status in `RAX`.
 
 - **Boundary Transition:** Transitions from Ring 0/VTL0/VTL1 into Ring -1 via `vmcall` (Intel VMX -> `hvix64+0x27E0A0`) or `vmmcall` (AMD SVM -> `hvax64+0x2945D0`) through the hypercall code page with `RCX = HvCallInputControl::Make(0x00A4U, ...)` (simple (single operation); supports fast register-based calling (`RCX` control, `RDX`/`R8`/`XMM0..5` payload)).
 - **Internal Behavior / Modes:** Fixed input `24B`, rep input elem `0B`, fixed output `0B`, rep output elem `0B`, dispatch flags `0x0`; Input payload struct `HvInputEnablePasid` (`1` field(s)); Reads hypervisor per-LP processor state via `GS:[0x30]`; Validates nullable/required pointer parameter(s) before body execution.
@@ -2925,7 +2925,7 @@ CbNt::Native::HvInputEnablePasid inBuf{};
 
 **Kind:** `Hypercall` | **Code:** `0x00A5` | **RVA:** `0x27DFB0`
 
-Ring -1 Hyper-V hypercall `HvCallDisablePasid` (`0x00A5`): invokes hypervisor `disable pasid` handler (provenance: `ntoskrnl_caller_pdb`; 0 Intel/AMD ABI diffs across `hvix64.exe` and `hvax64.exe`).
+Ring -1 hypervisor call `HvCallDisablePasid` (call code `0x00A5`) disables pasid through the `vmcall`/`vmmcall` hypercall page, returning `HvCallResultValue` status in `RAX`.
 
 - **Boundary Transition:** Transitions from Ring 0/VTL0/VTL1 into Ring -1 via `vmcall` (Intel VMX -> `hvix64+0x27DFB0`) or `vmmcall` (AMD SVM -> `hvax64+0x2944E0`) through the hypercall code page with `RCX = HvCallInputControl::Make(0x00A5U, ...)` (simple (single operation); supports fast register-based calling (`RCX` control, `RDX`/`R8`/`XMM0..5` payload)).
 - **Internal Behavior / Modes:** Fixed input `24B`, rep input elem `0B`, fixed output `0B`, rep output elem `0B`, dispatch flags `0x0`; Input payload struct `HvInputDisablePasid` (`1` field(s)); Reads hypervisor per-LP processor state via `GS:[0x30]`; Validates nullable/required pointer parameter(s) before body execution.
@@ -2949,7 +2949,7 @@ CbNt::Native::HvInputDisablePasid inBuf{};
 
 **Kind:** `Hypercall` | **Code:** `0x00A6` | **RVA:** `0x27CFB0`
 
-Ring -1 Hyper-V hypercall `HvCallAcknowledgePageRequest` (`0x00A6`): invokes hypervisor `acknowledge page request` handler (provenance: `ntoskrnl_caller_pdb`; 0 Intel/AMD ABI diffs across `hvix64.exe` and `hvax64.exe`).
+Ring -1 hypervisor call `HvCallAcknowledgePageRequest` (call code `0x00A6`) implements acknowledge page request through the `vmcall`/`vmmcall` hypercall page, returning `HvCallResultValue` status in `RAX`.
 
 - **Boundary Transition:** Transitions from Ring 0/VTL0/VTL1 into Ring -1 via `vmcall` (Intel VMX -> `hvix64+0x27CFB0`) or `vmmcall` (AMD SVM -> `hvax64+0x2934E0`) through the hypercall code page with `RCX = HvCallInputControl::Make(0x00A6U, ...)` (repeat (`RepCount` elements); memory-GPA calling (`RDX` input GPA, `R8` output GPA, 8-byte aligned)).
 - **Internal Behavior / Modes:** Fixed input `0B`, rep input elem `32B`, fixed output `0B`, rep output elem `0B`, dispatch flags `0x1`; Reads hypervisor per-LP processor state via `GS:[0x30]`; Validates nullable/required pointer parameter(s) before body execution.
@@ -2972,7 +2972,7 @@ const auto* desc = CbNt::Native::Builds::Win11_26340_10032::FindHypercallByCode(
 
 **Kind:** `Hypercall` | **Code:** `0x00A7` | **RVA:** `0x27D900`
 
-Ring -1 Hyper-V hypercall `HvCallCreatePrQueue` (`0x00A7`): invokes hypervisor `create pr queue` handler (provenance: `ntoskrnl_caller_pdb`; 0 Intel/AMD ABI diffs across `hvix64.exe` and `hvax64.exe`).
+Ring -1 hypervisor call `HvCallCreatePrQueue` (call code `0x00A7`) creates pr queue through the `vmcall`/`vmmcall` hypercall page, returning `HvCallResultValue` status in `RAX`.
 
 - **Boundary Transition:** Transitions from Ring 0/VTL0/VTL1 into Ring -1 via `vmcall` (Intel VMX -> `hvix64+0x27D900`) or `vmmcall` (AMD SVM -> `hvax64+0x293E30`) through the hypercall code page with `RCX = HvCallInputControl::Make(0x00A7U, ...)` (simple (single operation); supports fast register-based calling (`RCX` control, `RDX`/`R8`/`XMM0..5` payload)).
 - **Internal Behavior / Modes:** Fixed input `40B`, rep input elem `0B`, fixed output `0B`, rep output elem `0B`, dispatch flags `0x0`; Input payload struct `HvInputCreatePrQueue` (`1` field(s)); Reads hypervisor per-LP processor state via `GS:[0x30]`; Validates nullable/required pointer parameter(s) before body execution.
@@ -2996,7 +2996,7 @@ CbNt::Native::HvInputCreatePrQueue inBuf{};
 
 **Kind:** `Hypercall` | **Code:** `0x00A8` | **RVA:** `0x27DAF0`
 
-Ring -1 Hyper-V hypercall `HvCallDeletePrQueue` (`0x00A8`): invokes hypervisor `delete pr queue` handler (provenance: `ntoskrnl_caller_pdb`; 0 Intel/AMD ABI diffs across `hvix64.exe` and `hvax64.exe`).
+Ring -1 hypervisor call `HvCallDeletePrQueue` (call code `0x00A8`) deletes pr queue through the `vmcall`/`vmmcall` hypercall page, returning `HvCallResultValue` status in `RAX`.
 
 - **Boundary Transition:** Transitions from Ring 0/VTL0/VTL1 into Ring -1 via `vmcall` (Intel VMX -> `hvix64+0x27DAF0`) or `vmmcall` (AMD SVM -> `hvax64+0x294020`) through the hypercall code page with `RCX = HvCallInputControl::Make(0x00A8U, ...)` (simple (single operation); supports fast register-based calling (`RCX` control, `RDX`/`R8`/`XMM0..5` payload)).
 - **Internal Behavior / Modes:** Fixed input `16B`, rep input elem `0B`, fixed output `0B`, rep output elem `0B`, dispatch flags `0x0`; Input payload struct `HvInputDeletePrQueue` (`1` field(s)); Reads hypervisor per-LP processor state via `GS:[0x30]`; Validates nullable/required pointer parameter(s) before body execution.
@@ -3020,7 +3020,7 @@ CbNt::Native::HvInputDeletePrQueue inBuf{};
 
 **Kind:** `Hypercall` | **Code:** `0x00A9` | **RVA:** `0x27EE40`
 
-Ring -1 Hyper-V hypercall `HvCallClearPrqStalled` (`0x00A9`): invokes hypervisor `clear prq stalled` handler (provenance: `ntoskrnl_caller_pdb`; 0 Intel/AMD ABI diffs across `hvix64.exe` and `hvax64.exe`).
+Ring -1 hypervisor call `HvCallClearPrqStalled` (call code `0x00A9`) clears prq stalled through the `vmcall`/`vmmcall` hypercall page, returning `HvCallResultValue` status in `RAX`.
 
 - **Boundary Transition:** Transitions from Ring 0/VTL0/VTL1 into Ring -1 via `vmcall` (Intel VMX -> `hvix64+0x27EE40`) or `vmmcall` (AMD SVM -> `hvax64+0x295390`) through the hypercall code page with `RCX = HvCallInputControl::Make(0x00A9U, ...)` (simple (single operation); supports fast register-based calling (`RCX` control, `RDX`/`R8`/`XMM0..5` payload)).
 - **Internal Behavior / Modes:** Fixed input `8B`, rep input elem `0B`, fixed output `0B`, rep output elem `0B`, dispatch flags `0x2`; Input payload struct `HvInputClearPrqStalled` (`1` field(s)); Reads hypervisor per-LP processor state via `GS:[0x30]`; Validates nullable/required pointer parameter(s) before body execution.
@@ -3044,7 +3044,7 @@ CbNt::Native::HvInputClearPrqStalled inBuf{};
 
 **Kind:** `Hypercall` | **Code:** `0x00AA` | **RVA:** `0x27E500`
 
-Ring -1 Hyper-V hypercall `HvCallGetDeviceCapabilities` (`0x00AA`): invokes hypervisor `get device capabilities` handler (provenance: `ntoskrnl_caller_pdb`; 0 Intel/AMD ABI diffs across `hvix64.exe` and `hvax64.exe`).
+Ring -1 hypervisor call `HvCallGetDeviceCapabilities` (call code `0x00AA`) retrieves device capabilities through the `vmcall`/`vmmcall` hypercall page, returning `HvCallResultValue` status in `RAX`.
 
 - **Boundary Transition:** Transitions from Ring 0/VTL0/VTL1 into Ring -1 via `vmcall` (Intel VMX -> `hvix64+0x27E500`) or `vmmcall` (AMD SVM -> `hvax64+0x294A30`) through the hypercall code page with `RCX = HvCallInputControl::Make(0x00AAU, ...)` (simple (single operation); memory-GPA calling (`RDX` input GPA, `R8` output GPA, 8-byte aligned)).
 - **Internal Behavior / Modes:** Fixed input `24B`, rep input elem `0B`, fixed output `16B`, rep output elem `0B`, dispatch flags `0x0`; Input payload struct `HvInputGetDeviceCapabilities` (`1` field(s)); Output payload struct `HvOutputGetDeviceCapabilities` (`1` field(s)); Reads hypervisor per-LP processor state via `GS:[0x30]`; Validates nullable/required pointer parameter(s) before body execution.
@@ -3070,7 +3070,7 @@ CbNt::Native::HvOutputGetDeviceCapabilities outBuf{};
 
 **Kind:** `Hypercall` | **Code:** `0x00AB` | **RVA:** `0x27EFF0`
 
-Ring -1 Hyper-V hypercall `HvCallSetPhysicalDeviceProperty` (`0x00AB`): invokes hypervisor `set physical device property` handler (provenance: `winhvr_pdb`; 0 Intel/AMD ABI diffs across `hvix64.exe` and `hvax64.exe`).
+Ring -1 hypervisor call `HvCallSetPhysicalDeviceProperty` (call code `0x00AB`) configures physical device property through the `vmcall`/`vmmcall` hypercall page, returning `HvCallResultValue` status in `RAX`.
 
 - **Boundary Transition:** Transitions from Ring 0/VTL0/VTL1 into Ring -1 via `vmcall` (Intel VMX -> `hvix64+0x27EFF0`) or `vmmcall` (AMD SVM -> `hvax64+0x295540`) through the hypercall code page with `RCX = HvCallInputControl::Make(0x00ABU, ...)` (simple (single operation); supports fast register-based calling (`RCX` control, `RDX`/`R8`/`XMM0..5` payload)).
 - **Internal Behavior / Modes:** Fixed input `16B`, rep input elem `0B`, fixed output `0B`, rep output elem `0B`, dispatch flags `0x2`; Input payload struct `HvInputSetPhysicalDeviceProperty` (`1` field(s)); Reads hypervisor per-LP processor state via `GS:[0x30]`.
@@ -3094,7 +3094,7 @@ CbNt::Native::HvInputSetPhysicalDeviceProperty inBuf{};
 
 **Kind:** `Hypercall` | **Code:** `0x00AC` | **RVA:** `0x28FDD0`
 
-Ring -1 Hyper-V hypercall `HvCallTranslateVirtualAddressEx` (`0x00AC`): invokes hypervisor `translate virtual address ex` handler (provenance: `winhvr_pdb`; 0 Intel/AMD ABI diffs across `hvix64.exe` and `hvax64.exe`).
+Ring -1 hypervisor call `HvCallTranslateVirtualAddressEx` (call code `0x00AC`) translates virtual address extended through the `vmcall`/`vmmcall` hypercall page, returning `HvCallResultValue` status in `RAX`.
 
 - **Boundary Transition:** Transitions from Ring 0/VTL0/VTL1 into Ring -1 via `vmcall` (Intel VMX -> `hvix64+0x28FDD0`) or `vmmcall` (AMD SVM -> `hvax64+0x2A38C0`) through the hypercall code page with `RCX = HvCallInputControl::Make(0x00ACU, ...)` (simple (single operation); memory-GPA calling (`RDX` input GPA, `R8` output GPA, 8-byte aligned)).
 - **Internal Behavior / Modes:** Fixed input `32B`, rep input elem `0B`, fixed output `64B`, rep output elem `0B`, dispatch flags `0x0`; Input payload struct `HvInputTranslateVirtualAddressEx` (`1` field(s)); Output payload struct `HvOutputTranslateVirtualAddressEx` (`3` field(s)); Reads hypervisor per-LP processor state via `GS:[0x30]`; Validates nullable/required pointer parameter(s) before body execution.
@@ -3120,7 +3120,7 @@ CbNt::Native::HvOutputTranslateVirtualAddressEx outBuf{};
 
 **Kind:** `Hypercall` | **Code:** `0x00AD` | **RVA:** `0x2951B0`
 
-Ring -1 Hyper-V hypercall `HvCallCheckForIoIntercept` (`0x00AD`): invokes hypervisor `check for io intercept` handler (provenance: `winhvr_pdb`; 0 Intel/AMD ABI diffs across `hvix64.exe` and `hvax64.exe`).
+Ring -1 hypervisor call `HvCallCheckForIoIntercept` (call code `0x00AD`) checks for I/O intercept through the `vmcall`/`vmmcall` hypercall page, returning `HvCallResultValue` status in `RAX`.
 
 - **Boundary Transition:** Transitions from Ring 0/VTL0/VTL1 into Ring -1 via `vmcall` (Intel VMX -> `hvix64+0x2951B0`) or `vmmcall` (AMD SVM -> `hvax64+0x2A8000`) through the hypercall code page with `RCX = HvCallInputControl::Make(0x00ADU, ...)` (simple (single operation); memory-GPA calling (`RDX` input GPA, `R8` output GPA, 8-byte aligned)).
 - **Internal Behavior / Modes:** Fixed input `24B`, rep input elem `0B`, fixed output `8B`, rep output elem `0B`, dispatch flags `0x0`; Input payload struct `HvInputCheckForIoIntercept` (`1` field(s)); Output payload struct `HvOutputCheckForIoIntercept` (`1` field(s)); Reads hypervisor per-LP processor state via `GS:[0x30]`; Validates nullable/required pointer parameter(s) before body execution.
@@ -3146,7 +3146,7 @@ CbNt::Native::HvOutputCheckForIoIntercept outBuf{};
 
 **Kind:** `Hypercall` | **Code:** `0x00AE` | **RVA:** `0x28FB30`
 
-Ring -1 Hyper-V hypercall `HvCallSetGpaPageAttributes` (`0x00AE`): invokes hypervisor `set gpa page attributes` handler (provenance: `securekernel_caller_pdb`; 0 Intel/AMD ABI diffs across `hvix64.exe` and `hvax64.exe`).
+Ring -1 hypervisor call `HvCallSetGpaPageAttributes` (call code `0x00AE`) configures GPA page attributes through the `vmcall`/`vmmcall` hypercall page, returning `HvCallResultValue` status in `RAX`.
 
 - **Boundary Transition:** Transitions from Ring 0/VTL0/VTL1 into Ring -1 via `vmcall` (Intel VMX -> `hvix64+0x28FB30`) or `vmmcall` (AMD SVM -> `hvax64+0x2A35F0`) through the hypercall code page with `RCX = HvCallInputControl::Make(0x00AEU, ...)` (repeat (`RepCount` elements); memory-GPA calling (`RDX` input GPA, `R8` output GPA, 8-byte aligned)).
 - **Internal Behavior / Modes:** Fixed input `16B`, rep input elem `8B`, fixed output `0B`, rep output elem `0B`, dispatch flags `0x1`; Input payload struct `HvInputSetGpaPageAttributes` (`1` field(s)); Reads hypervisor per-LP processor state via `GS:[0x30]`; Validates nullable/required pointer parameter(s) before body execution.
@@ -3170,7 +3170,7 @@ CbNt::Native::HvInputSetGpaPageAttributes inBuf{};
 
 **Kind:** `Hypercall` | **Code:** `0x00AF` | **RVA:** `0x28DC40`
 
-Ring -1 Hyper-V hypercall `HvCallFlushGuestPhysicalAddressSpace` (`0x00AF`): invokes hypervisor `flush guest physical address space` handler (provenance: `microsoft_tlfs`; 0 Intel/AMD ABI diffs across `hvix64.exe` and `hvax64.exe`).
+Ring -1 hypervisor call `HvCallFlushGuestPhysicalAddressSpace` (call code `0x00AF`) flushes guest physical address space through the `vmcall`/`vmmcall` hypercall page, returning `HvCallResultValue` status in `RAX`.
 
 - **Boundary Transition:** Transitions from Ring 0/VTL0/VTL1 into Ring -1 via `vmcall` (Intel VMX -> `hvix64+0x28DC40`) or `vmmcall` (AMD SVM -> `hvax64+0x2A1920`) through the hypercall code page with `RCX = HvCallInputControl::Make(0x00AFU, ...)` (simple (single operation); memory-GPA calling (`RDX` input GPA, `R8` output GPA, 8-byte aligned)).
 - **Internal Behavior / Modes:** Fixed input `16B`, rep input elem `0B`, fixed output `0B`, rep output elem `0B`, dispatch flags `0x0`; Input payload struct `HvInputFlushGuestPhysicalAddressSpace` (`2` field(s)); Reads hypervisor per-LP processor state via `GS:[0x30]`.
@@ -3193,7 +3193,7 @@ CbNt::Native::HvInputFlushGuestPhysicalAddressSpace inBuf{};
 
 **Kind:** `Hypercall` | **Code:** `0x00B0` | **RVA:** `0x28DBB0`
 
-Ring -1 Hyper-V hypercall `HvCallFlushGuestPhysicalAddressList` (`0x00B0`): invokes hypervisor `flush guest physical address list` handler (provenance: `microsoft_tlfs`; 0 Intel/AMD ABI diffs across `hvix64.exe` and `hvax64.exe`).
+Ring -1 hypervisor call `HvCallFlushGuestPhysicalAddressList` (call code `0x00B0`) flushes guest physical address list through the `vmcall`/`vmmcall` hypercall page, returning `HvCallResultValue` status in `RAX`.
 
 - **Boundary Transition:** Transitions from Ring 0/VTL0/VTL1 into Ring -1 via `vmcall` (Intel VMX -> `hvix64+0x28DBB0`) or `vmmcall` (AMD SVM -> `hvax64+0x2A1890`) through the hypercall code page with `RCX = HvCallInputControl::Make(0x00B0U, ...)` (repeat (`RepCount` elements); memory-GPA calling (`RDX` input GPA, `R8` output GPA, 8-byte aligned)).
 - **Internal Behavior / Modes:** Fixed input `16B`, rep input elem `8B`, fixed output `0B`, rep output elem `0B`, dispatch flags `0x1`; Input payload struct `HvInputFlushGuestPhysicalAddressList` (`2` field(s)); Reads hypervisor per-LP processor state via `GS:[0x30]`.
@@ -3216,7 +3216,7 @@ CbNt::Native::HvInputFlushGuestPhysicalAddressList inBuf{};
 
 **Kind:** `Hypercall` | **Code:** `0x00B1` | **RVA:** `0x28D9B0`
 
-Ring -1 Hyper-V hypercall `HvCallCreateDeviceDomain` (`0x00B1`): invokes hypervisor `create device domain` handler (provenance: `ntoskrnl_caller_pdb`; 0 Intel/AMD ABI diffs across `hvix64.exe` and `hvax64.exe`).
+Ring -1 hypervisor call `HvCallCreateDeviceDomain` (call code `0x00B1`) creates device domain through the `vmcall`/`vmmcall` hypercall page, returning `HvCallResultValue` status in `RAX`.
 
 - **Boundary Transition:** Transitions from Ring 0/VTL0/VTL1 into Ring -1 via `vmcall` (Intel VMX -> `hvix64+0x28D9B0`) or `vmmcall` (AMD SVM -> `hvax64+0x2A16D0`) through the hypercall code page with `RCX = HvCallInputControl::Make(0x00B1U, ...)` (simple (single operation); supports fast register-based calling (`RCX` control, `RDX`/`R8`/`XMM0..5` payload)).
 - **Internal Behavior / Modes:** Fixed input `32B`, rep input elem `0B`, fixed output `0B`, rep output elem `0B`, dispatch flags `0x0`; Input payload struct `HvInputCreateDeviceDomain` (`5` field(s)); Validates nullable/required pointer parameter(s) before body execution.
@@ -3240,7 +3240,7 @@ CbNt::Native::HvInputCreateDeviceDomain inBuf{};
 
 **Kind:** `Hypercall` | **Code:** `0x00B2` | **RVA:** `0x27D250`
 
-Ring -1 Hyper-V hypercall `HvCallAttachDeviceDomain` (`0x00B2`): invokes hypervisor `attach device domain` handler (provenance: `securekernel_caller_pdb`; 0 Intel/AMD ABI diffs across `hvix64.exe` and `hvax64.exe`).
+Ring -1 hypervisor call `HvCallAttachDeviceDomain` (call code `0x00B2`) attaches device domain through the `vmcall`/`vmmcall` hypercall page, returning `HvCallResultValue` status in `RAX`.
 
 - **Boundary Transition:** Transitions from Ring 0/VTL0/VTL1 into Ring -1 via `vmcall` (Intel VMX -> `hvix64+0x27D250`) or `vmmcall` (AMD SVM -> `hvax64+0x293780`) through the hypercall code page with `RCX = HvCallInputControl::Make(0x00B2U, ...)` (simple (single operation); supports fast register-based calling (`RCX` control, `RDX`/`R8`/`XMM0..5` payload)).
 - **Internal Behavior / Modes:** Fixed input `32B`, rep input elem `0B`, fixed output `0B`, rep output elem `0B`, dispatch flags `0x0`; Input payload struct `HvInputAttachDeviceDomain` (`5` field(s)); Reads hypervisor per-LP processor state via `GS:[0x30]`; Checks flag/bitmask branch(es): `g_data_B1F24 & 0x40`.
@@ -3264,7 +3264,7 @@ CbNt::Native::HvInputAttachDeviceDomain inBuf{};
 
 **Kind:** `Hypercall` | **Code:** `0x00B3` | **RVA:** `0x28E3C0`
 
-Ring -1 Hyper-V hypercall `HvCallMapDeviceGpaPages` (`0x00B3`): invokes hypervisor `map device gpa pages` handler (provenance: `securekernel_caller_pdb`; 0 Intel/AMD ABI diffs across `hvix64.exe` and `hvax64.exe`).
+Ring -1 hypervisor call `HvCallMapDeviceGpaPages` (call code `0x00B3`) maps device GPA pages through the `vmcall`/`vmmcall` hypercall page, returning `HvCallResultValue` status in `RAX`.
 
 - **Boundary Transition:** Transitions from Ring 0/VTL0/VTL1 into Ring -1 via `vmcall` (Intel VMX -> `hvix64+0x28E3C0`) or `vmmcall` (AMD SVM -> `hvax64+0x2A1E80`) through the hypercall code page with `RCX = HvCallInputControl::Make(0x00B3U, ...)` (repeat (`RepCount` elements); memory-GPA calling (`RDX` input GPA, `R8` output GPA, 8-byte aligned)).
 - **Internal Behavior / Modes:** Fixed input `40B`, rep input elem `8B`, fixed output `0B`, rep output elem `0B`, dispatch flags `0x1`; Input payload struct `HvInputMapDeviceGpaPages` (`1` field(s)); Reads hypervisor per-LP processor state via `GS:[0x30]`; Validates nullable/required pointer parameter(s) before body execution.
@@ -3288,7 +3288,7 @@ CbNt::Native::HvInputMapDeviceGpaPages inBuf{};
 
 **Kind:** `Hypercall` | **Code:** `0x00B4` | **RVA:** `0x290680`
 
-Ring -1 Hyper-V hypercall `HvCallUnmapDeviceGpaPages` (`0x00B4`): invokes hypervisor `unmap device gpa pages` handler (provenance: `securekernel_caller_pdb`; 0 Intel/AMD ABI diffs across `hvix64.exe` and `hvax64.exe`).
+Ring -1 hypervisor call `HvCallUnmapDeviceGpaPages` (call code `0x00B4`) unmaps device GPA pages through the `vmcall`/`vmmcall` hypercall page, returning `HvCallResultValue` status in `RAX`.
 
 - **Boundary Transition:** Transitions from Ring 0/VTL0/VTL1 into Ring -1 via `vmcall` (Intel VMX -> `hvix64+0x290680`) or `vmmcall` (AMD SVM -> `hvax64+0x2A4170`) through the hypercall code page with `RCX = HvCallInputControl::Make(0x00B4U, ...)` (repeat (`RepCount` elements); memory-GPA calling (`RDX` input GPA, `R8` output GPA, 8-byte aligned)).
 - **Internal Behavior / Modes:** Fixed input `32B`, rep input elem `0B`, fixed output `0B`, rep output elem `0B`, dispatch flags `0x1`; Input payload struct `HvInputUnmapDeviceGpaPages` (`1` field(s)); Validates nullable/required pointer parameter(s) before body execution.
@@ -3312,7 +3312,7 @@ CbNt::Native::HvInputUnmapDeviceGpaPages inBuf{};
 
 **Kind:** `Hypercall` | **Code:** `0x00B5` | **RVA:** `0x28B980`
 
-Ring -1 Hyper-V hypercall `HvCallCreateCpuGroup` (`0x00B5`): invokes hypervisor `create cpu group` handler (provenance: `winhvr_pdb`; 0 Intel/AMD ABI diffs across `hvix64.exe` and `hvax64.exe`).
+Ring -1 hypervisor call `HvCallCreateCpuGroup` (call code `0x00B5`) creates cpu group through the `vmcall`/`vmmcall` hypercall page, returning `HvCallResultValue` status in `RAX`.
 
 - **Boundary Transition:** Transitions from Ring 0/VTL0/VTL1 into Ring -1 via `vmcall` (Intel VMX -> `hvix64+0x28B980`) or `vmmcall` (AMD SVM -> `hvax64+0x29FC70`) through the hypercall code page with `RCX = HvCallInputControl::Make(0x00B5U, ...)` (simple (single operation); memory-GPA calling (`RDX` input GPA, `R8` output GPA, 8-byte aligned)).
 - **Internal Behavior / Modes:** Fixed input `0B`, rep input elem `0B`, fixed output `8B`, rep output elem `0B`, dispatch flags `0x2`; Output payload struct `HvOutputCreateCpuGroup` (`1` field(s)); Reads hypervisor per-LP processor state via `GS:[0x30]`.
@@ -3336,7 +3336,7 @@ CbNt::Native::HvOutputCreateCpuGroup outBuf{};
 
 **Kind:** `Hypercall` | **Code:** `0x00B6` | **RVA:** `0x28BA40`
 
-Ring -1 Hyper-V hypercall `HvCallDeleteCpuGroup` (`0x00B6`): invokes hypervisor `delete cpu group` handler (provenance: `winhvr_pdb`; 0 Intel/AMD ABI diffs across `hvix64.exe` and `hvax64.exe`).
+Ring -1 hypervisor call `HvCallDeleteCpuGroup` (call code `0x00B6`) deletes cpu group through the `vmcall`/`vmmcall` hypercall page, returning `HvCallResultValue` status in `RAX`.
 
 - **Boundary Transition:** Transitions from Ring 0/VTL0/VTL1 into Ring -1 via `vmcall` (Intel VMX -> `hvix64+0x28BA40`) or `vmmcall` (AMD SVM -> `hvax64+0x29FD30`) through the hypercall code page with `RCX = HvCallInputControl::Make(0x00B6U, ...)` (simple (single operation); memory-GPA calling (`RDX` input GPA, `R8` output GPA, 8-byte aligned)).
 - **Internal Behavior / Modes:** Fixed input `8B`, rep input elem `0B`, fixed output `0B`, rep output elem `0B`, dispatch flags `0x0`; Input payload struct `HvInputDeleteCpuGroup` (`1` field(s)); Reads hypervisor per-LP processor state via `GS:[0x30]`.
@@ -3360,7 +3360,7 @@ CbNt::Native::HvInputDeleteCpuGroup inBuf{};
 
 **Kind:** `Hypercall` | **Code:** `0x00B7` | **RVA:** `0x28BB50`
 
-Ring -1 Hyper-V hypercall `HvCallGetCpuGroupProperty` (`0x00B7`): invokes hypervisor `get cpu group property` handler (provenance: `winhvr_pdb`; 0 Intel/AMD ABI diffs across `hvix64.exe` and `hvax64.exe`).
+Ring -1 hypervisor call `HvCallGetCpuGroupProperty` (call code `0x00B7`) retrieves cpu group property through the `vmcall`/`vmmcall` hypercall page, returning `HvCallResultValue` status in `RAX`.
 
 - **Boundary Transition:** Transitions from Ring 0/VTL0/VTL1 into Ring -1 via `vmcall` (Intel VMX -> `hvix64+0x28BB50`) or `vmmcall` (AMD SVM -> `hvax64+0x29FE40`) through the hypercall code page with `RCX = HvCallInputControl::Make(0x00B7U, ...)` (simple (single operation); memory-GPA calling (`RDX` input GPA, `R8` output GPA, 8-byte aligned)).
 - **Internal Behavior / Modes:** Fixed input `16B`, rep input elem `0B`, fixed output `8B`, rep output elem `0B`, dispatch flags `0x0`; Input payload struct `HvInputGetCpuGroupProperty` (`3` field(s)); Output payload struct `HvOutputGetCpuGroupProperty` (`1` field(s)); Reads hypervisor per-LP processor state via `GS:[0x30]`; Dispatches `switch (v3)` across 3 case(s) (incl. `65536`, `131072`, `196608`).
@@ -3386,7 +3386,7 @@ CbNt::Native::HvOutputGetCpuGroupProperty outBuf{};
 
 **Kind:** `Hypercall` | **Code:** `0x00B8` | **RVA:** `0x28C0C0`
 
-Ring -1 Hyper-V hypercall `HvCallSetCpuGroupProperty` (`0x00B8`): invokes hypervisor `set cpu group property` handler (provenance: `winhvr_pdb`; 0 Intel/AMD ABI diffs across `hvix64.exe` and `hvax64.exe`).
+Ring -1 hypervisor call `HvCallSetCpuGroupProperty` (call code `0x00B8`) configures cpu group property through the `vmcall`/`vmmcall` hypercall page, returning `HvCallResultValue` status in `RAX`.
 
 - **Boundary Transition:** Transitions from Ring 0/VTL0/VTL1 into Ring -1 via `vmcall` (Intel VMX -> `hvix64+0x28C0C0`) or `vmmcall` (AMD SVM -> `hvax64+0x2A0390`) through the hypercall code page with `RCX = HvCallInputControl::Make(0x00B8U, ...)` (simple (single operation); memory-GPA calling (`RDX` input GPA, `R8` output GPA, 8-byte aligned)).
 - **Internal Behavior / Modes:** Fixed input `24B`, rep input elem `0B`, fixed output `0B`, rep output elem `0B`, dispatch flags `0x0`; Input payload struct `HvInputSetCpuGroupProperty` (`4` field(s)); Reads hypervisor per-LP processor state via `GS:[0x30]`; Dispatches `switch (v3)` across 3 case(s) (incl. `65536`, `131072`, `196608`).
@@ -3410,7 +3410,7 @@ CbNt::Native::HvInputSetCpuGroupProperty inBuf{};
 
 **Kind:** `Hypercall` | **Code:** `0x00B9` | **RVA:** `0x28BA90`
 
-Ring -1 Hyper-V hypercall `HvCallGetCpuGroupAffinity` (`0x00B9`): invokes hypervisor `get cpu group affinity` handler (provenance: `winhvr_pdb`; 0 Intel/AMD ABI diffs across `hvix64.exe` and `hvax64.exe`).
+Ring -1 hypervisor call `HvCallGetCpuGroupAffinity` (call code `0x00B9`) retrieves cpu group affinity through the `vmcall`/`vmmcall` hypercall page, returning `HvCallResultValue` status in `RAX`.
 
 - **Boundary Transition:** Transitions from Ring 0/VTL0/VTL1 into Ring -1 via `vmcall` (Intel VMX -> `hvix64+0x28BA90`) or `vmmcall` (AMD SVM -> `hvax64+0x29FD80`) through the hypercall code page with `RCX = HvCallInputControl::Make(0x00B9U, ...)` (simple (single operation); memory-GPA calling (`RDX` input GPA, `R8` output GPA, 8-byte aligned)).
 - **Internal Behavior / Modes:** Fixed input `8B`, rep input elem `0B`, fixed output `280B`, rep output elem `0B`, dispatch flags `0x0`; Input payload struct `HvInputGetCpuGroupAffinity` (`1` field(s)); Output payload struct `HvOutputGetCpuGroupAffinity` (`1` field(s)); Reads hypervisor per-LP processor state via `GS:[0x30]`; Validates nullable/required pointer parameter(s) before body execution.
@@ -3436,7 +3436,7 @@ CbNt::Native::HvOutputGetCpuGroupAffinity outBuf{};
 
 **Kind:** `Hypercall` | **Code:** `0x00BA` | **RVA:** `0x28BCB0`
 
-Ring -1 Hyper-V hypercall `HvCallGetNextCpuGroup` (`0x00BA`): invokes hypervisor `get next cpu group` handler (provenance: `winhvr_pdb`; 0 Intel/AMD ABI diffs across `hvix64.exe` and `hvax64.exe`).
+Ring -1 hypervisor call `HvCallGetNextCpuGroup` (call code `0x00BA`) retrieves next cpu group through the `vmcall`/`vmmcall` hypercall page, returning `HvCallResultValue` status in `RAX`.
 
 - **Boundary Transition:** Transitions from Ring 0/VTL0/VTL1 into Ring -1 via `vmcall` (Intel VMX -> `hvix64+0x28BCB0`) or `vmmcall` (AMD SVM -> `hvax64+0x29FFA0`) through the hypercall code page with `RCX = HvCallInputControl::Make(0x00BAU, ...)` (simple (single operation); memory-GPA calling (`RDX` input GPA, `R8` output GPA, 8-byte aligned)).
 - **Internal Behavior / Modes:** Fixed input `8B`, rep input elem `0B`, fixed output `8B`, rep output elem `0B`, dispatch flags `0x0`; Input payload struct `HvInputGetNextCpuGroup` (`1` field(s)); Output payload struct `HvOutputGetNextCpuGroup` (`1` field(s)); Reads hypervisor per-LP processor state via `GS:[0x30]`.
@@ -3462,7 +3462,7 @@ CbNt::Native::HvOutputGetNextCpuGroup outBuf{};
 
 **Kind:** `Hypercall` | **Code:** `0x00BB` | **RVA:** `0x28BD00`
 
-Ring -1 Hyper-V hypercall `HvCallGetNextCpuGroupPartition` (`0x00BB`): invokes hypervisor `get next cpu group partition` handler (provenance: `winhvr_pdb`; 0 Intel/AMD ABI diffs across `hvix64.exe` and `hvax64.exe`).
+Ring -1 hypervisor call `HvCallGetNextCpuGroupPartition` (call code `0x00BB`) retrieves next cpu group partition through the `vmcall`/`vmmcall` hypercall page, returning `HvCallResultValue` status in `RAX`.
 
 - **Boundary Transition:** Transitions from Ring 0/VTL0/VTL1 into Ring -1 via `vmcall` (Intel VMX -> `hvix64+0x28BD00`) or `vmmcall` (AMD SVM -> `hvax64+0x29FFF0`) through the hypercall code page with `RCX = HvCallInputControl::Make(0x00BBU, ...)` (simple (single operation); memory-GPA calling (`RDX` input GPA, `R8` output GPA, 8-byte aligned)).
 - **Internal Behavior / Modes:** Fixed input `16B`, rep input elem `0B`, fixed output `8B`, rep output elem `0B`, dispatch flags `0x0`; Input payload struct `HvInputGetNextCpuGroupPartition` (`1` field(s)); Output payload struct `HvOutputGetNextCpuGroupPartition` (`1` field(s)); Reads hypervisor per-LP processor state via `GS:[0x30]`; Validates nullable/required pointer parameter(s) before body execution.
@@ -3488,7 +3488,7 @@ CbNt::Native::HvOutputGetNextCpuGroupPartition outBuf{};
 
 **Kind:** `Hypercall` | **Code:** `0x00BC` | **RVA:** `0x28D610`
 
-Ring -1 Hyper-V hypercall `HvCallAddPhysicalMemory` (`0x00BC`): invokes hypervisor `add physical memory` handler (provenance: `winhvr_pdb`; 0 Intel/AMD ABI diffs across `hvix64.exe` and `hvax64.exe`).
+Ring -1 hypervisor call `HvCallAddPhysicalMemory` (call code `0x00BC`) adds physical memory through the `vmcall`/`vmmcall` hypercall page, returning `HvCallResultValue` status in `RAX`.
 
 - **Boundary Transition:** Transitions from Ring 0/VTL0/VTL1 into Ring -1 via `vmcall` (Intel VMX -> `hvix64+0x28D610`) or `vmmcall` (AMD SVM -> `hvax64+0x2A1330`) through the hypercall code page with `RCX = HvCallInputControl::Make(0x00BCU, ...)` (repeat (`RepCount` elements); memory-GPA calling (`RDX` input GPA, `R8` output GPA, 8-byte aligned)).
 - **Internal Behavior / Modes:** Fixed input `16B`, rep input elem `0B`, fixed output `0B`, rep output elem `0B`, dispatch flags `0x1`; Input payload struct `HvInputAddPhysicalMemory` (`2` field(s)); Reads hypervisor per-LP processor state via `GS:[0x30]`; Validates nullable/required pointer parameter(s) before body execution.
@@ -3512,7 +3512,7 @@ CbNt::Native::HvInputAddPhysicalMemory inBuf{};
 
 **Kind:** `Hypercall` | **Code:** `0x00BD` | **RVA:** `0x2953F0`
 
-Ring -1 Hyper-V hypercall `HvCallCompleteIntercept` (`0x00BD`): invokes hypervisor `complete intercept` handler (provenance: `winhvr_pdb`; 0 Intel/AMD ABI diffs across `hvix64.exe` and `hvax64.exe`).
+Ring -1 hypervisor call `HvCallCompleteIntercept` (call code `0x00BD`) implements complete intercept through the `vmcall`/`vmmcall` hypercall page, returning `HvCallResultValue` status in `RAX`.
 
 - **Boundary Transition:** Transitions from Ring 0/VTL0/VTL1 into Ring -1 via `vmcall` (Intel VMX -> `hvix64+0x2953F0`) or `vmmcall` (AMD SVM -> `hvax64+0x2A8240`) through the hypercall code page with `RCX = HvCallInputControl::Make(0x00BDU, ...)` (simple (single operation); memory-GPA calling (`RDX` input GPA, `R8` output GPA, 8-byte aligned)).
 - **Internal Behavior / Modes:** Fixed input `16B`, rep input elem `0B`, fixed output `0B`, rep output elem `0B`, dispatch flags `0x2`; Input payload struct `HvInputCompleteIntercept` (`3` field(s)); Reads hypervisor per-LP processor state via `GS:[0x30]`; Validates nullable/required pointer parameter(s) before body execution.
@@ -3536,7 +3536,7 @@ CbNt::Native::HvInputCompleteIntercept inBuf{};
 
 **Kind:** `Hypercall` | **Code:** `0x00BE` | **RVA:** `0x28F3D0`
 
-Ring -1 Hyper-V hypercall `HvCallPrecommitGpaPages` (`0x00BE`): invokes hypervisor `precommit gpa pages` handler (provenance: `winhvr_pdb`; 0 Intel/AMD ABI diffs across `hvix64.exe` and `hvax64.exe`).
+Ring -1 hypervisor call `HvCallPrecommitGpaPages` (call code `0x00BE`) implements precommit GPA pages through the `vmcall`/`vmmcall` hypercall page, returning `HvCallResultValue` status in `RAX`.
 
 - **Boundary Transition:** Transitions from Ring 0/VTL0/VTL1 into Ring -1 via `vmcall` (Intel VMX -> `hvix64+0x28F3D0`) or `vmmcall` (AMD SVM -> `hvax64+0x2A2E90`) through the hypercall code page with `RCX = HvCallInputControl::Make(0x00BEU, ...)` (repeat (`RepCount` elements); memory-GPA calling (`RDX` input GPA, `R8` output GPA, 8-byte aligned)).
 - **Internal Behavior / Modes:** Fixed input `24B`, rep input elem `0B`, fixed output `0B`, rep output elem `0B`, dispatch flags `0x1`; Input payload struct `HvInputPrecommitGpaPages` (`1` field(s)); Validates nullable/required pointer parameter(s) before body execution.
@@ -3560,7 +3560,7 @@ CbNt::Native::HvInputPrecommitGpaPages inBuf{};
 
 **Kind:** `Hypercall` | **Code:** `0x00BF` | **RVA:** `0x2904E0`
 
-Ring -1 Hyper-V hypercall `HvCallUncommitGpaPages` (`0x00BF`): invokes hypervisor `uncommit gpa pages` handler (provenance: `winhvr_pdb`; 0 Intel/AMD ABI diffs across `hvix64.exe` and `hvax64.exe`).
+Ring -1 hypervisor call `HvCallUncommitGpaPages` (call code `0x00BF`) implements uncommit GPA pages through the `vmcall`/`vmmcall` hypercall page, returning `HvCallResultValue` status in `RAX`.
 
 - **Boundary Transition:** Transitions from Ring 0/VTL0/VTL1 into Ring -1 via `vmcall` (Intel VMX -> `hvix64+0x2904E0`) or `vmmcall` (AMD SVM -> `hvax64+0x2A3FD0`) through the hypercall code page with `RCX = HvCallInputControl::Make(0x00BFU, ...)` (repeat (`RepCount` elements); memory-GPA calling (`RDX` input GPA, `R8` output GPA, 8-byte aligned)).
 - **Internal Behavior / Modes:** Fixed input `16B`, rep input elem `0B`, fixed output `0B`, rep output elem `0B`, dispatch flags `0x1`; Input payload struct `HvInputUncommitGpaPages` (`1` field(s)); Validates nullable/required pointer parameter(s) before body execution.
@@ -3584,7 +3584,7 @@ CbNt::Native::HvInputUncommitGpaPages inBuf{};
 
 **Kind:** `Hypercall` | **Code:** `0x00C0` | **RVA:** `0x292CC0`
 
-Ring -1 Hyper-V hypercall `HvCallSignalEventDirect` (`0x00C0`): invokes hypervisor `signal event direct` handler (provenance: `winhvr_pdb`; 0 Intel/AMD ABI diffs across `hvix64.exe` and `hvax64.exe`).
+Ring -1 hypervisor call `HvCallSignalEventDirect` (call code `0x00C0`) signals event direct through the `vmcall`/`vmmcall` hypercall page, returning `HvCallResultValue` status in `RAX`.
 
 - **Boundary Transition:** Transitions from Ring 0/VTL0/VTL1 into Ring -1 via `vmcall` (Intel VMX -> `hvix64+0x292CC0`) or `vmmcall` (AMD SVM -> `hvax64+0x2A6260`) through the hypercall code page with `RCX = HvCallInputControl::Make(0x00C0U, ...)` (simple (single operation); memory-GPA calling (`RDX` input GPA, `R8` output GPA, 8-byte aligned)).
 - **Internal Behavior / Modes:** Fixed input `16B`, rep input elem `0B`, fixed output `8B`, rep output elem `0B`, dispatch flags `0x0`; Input payload struct `HvInputSignalEventDirect` (`5` field(s)); Output payload struct `HvOutputSignalEventDirect` (`2` field(s)); Reads hypervisor per-LP processor state via `GS:[0x30]`; Validates nullable/required pointer parameter(s) before body execution.
@@ -3610,7 +3610,7 @@ CbNt::Native::HvOutputSignalEventDirect outBuf{};
 
 **Kind:** `Hypercall` | **Code:** `0x00C1` | **RVA:** `0x292550`
 
-Ring -1 Hyper-V hypercall `HvCallPostMessageDirect` (`0x00C1`): invokes hypervisor `post message direct` handler (provenance: `winhvr_pdb`; 0 Intel/AMD ABI diffs across `hvix64.exe` and `hvax64.exe`).
+Ring -1 hypervisor call `HvCallPostMessageDirect` (call code `0x00C1`) posts message direct through the `vmcall`/`vmmcall` hypercall page, returning `HvCallResultValue` status in `RAX`.
 
 - **Boundary Transition:** Transitions from Ring 0/VTL0/VTL1 into Ring -1 via `vmcall` (Intel VMX -> `hvix64+0x292550`) or `vmmcall` (AMD SVM -> `hvax64+0x2A5F00`) through the hypercall code page with `RCX = HvCallInputControl::Make(0x00C1U, ...)` (simple (single operation); memory-GPA calling (`RDX` input GPA, `R8` output GPA, 8-byte aligned)).
 - **Internal Behavior / Modes:** Fixed input `280B`, rep input elem `0B`, fixed output `0B`, rep output elem `0B`, dispatch flags `0x0`; Input payload struct `HvInputPostMessageDirect` (`7` field(s)); Reads hypervisor per-LP processor state via `GS:[0x30]`; Validates nullable/required pointer parameter(s) before body execution.
@@ -3634,7 +3634,7 @@ CbNt::Native::HvInputPostMessageDirect inBuf{};
 
 **Kind:** `Hypercall` | **Code:** `0x00C2` | **RVA:** `0x288170`
 
-Ring -1 Hyper-V hypercall `HvCallDispatchVp` (`0x00C2`): invokes hypervisor `dispatch vp` handler (provenance: `winhvr_pdb`; 0 Intel/AMD ABI diffs across `hvix64.exe` and `hvax64.exe`).
+Ring -1 hypervisor call `HvCallDispatchVp` (call code `0x00C2`) dispatches vp through the `vmcall`/`vmmcall` hypercall page, returning `HvCallResultValue` status in `RAX`.
 
 - **Boundary Transition:** Transitions from Ring 0/VTL0/VTL1 into Ring -1 via `vmcall` (Intel VMX -> `hvix64+0x288170`) or `vmmcall` (AMD SVM -> `hvax64+0x29CB60`) through the hypercall code page with `RCX = HvCallInputControl::Make(0x00C2U, ...)` (simple (single operation); memory-GPA calling (`RDX` input GPA, `R8` output GPA, 8-byte aligned)).
 - **Internal Behavior / Modes:** Fixed input `32B`, rep input elem `0B`, fixed output `8B`, rep output elem `0B`, dispatch flags `0x0`; Input payload struct `HvInputDispatchVp` (`5` field(s)); Output payload struct `HvOutputDispatchVp` (`2` field(s)); Reads hypervisor per-LP processor state via `GS:[0x30]`; Validates nullable/required pointer parameter(s) before body execution.
@@ -3660,7 +3660,7 @@ CbNt::Native::HvOutputDispatchVp outBuf{};
 
 **Kind:** `Hypercall` | **Code:** `0x00C3` | **RVA:** `0x27E9C0`
 
-Ring -1 Hyper-V hypercall `HvCallProcessIommuPrq` (`0x00C3`): invokes hypervisor `process iommu prq` handler (provenance: `ntoskrnl_caller_pdb`; 0 Intel/AMD ABI diffs across `hvix64.exe` and `hvax64.exe`).
+Ring -1 hypervisor call `HvCallProcessIommuPrq` (call code `0x00C3`) processes IOMMU prq through the `vmcall`/`vmmcall` hypercall page, returning `HvCallResultValue` status in `RAX`.
 
 - **Boundary Transition:** Transitions from Ring 0/VTL0/VTL1 into Ring -1 via `vmcall` (Intel VMX -> `hvix64+0x27E9C0`) or `vmmcall` (AMD SVM -> `hvax64+0x294F10`) through the hypercall code page with `RCX = HvCallInputControl::Make(0x00C3U, ...)` (simple (single operation); supports fast register-based calling (`RCX` control, `RDX`/`R8`/`XMM0..5` payload)).
 - **Internal Behavior / Modes:** Fixed input `8B`, rep input elem `0B`, fixed output `0B`, rep output elem `0B`, dispatch flags `0x0`; Input payload struct `HvInputProcessIommuPrq` (`1` field(s)); Reads hypervisor per-LP processor state via `GS:[0x30]`; Checks flag/bitmask branch(es): `g_data_B1F24 & 0x30`.
@@ -3684,7 +3684,7 @@ CbNt::Native::HvInputProcessIommuPrq inBuf{};
 
 **Kind:** `Hypercall` | **Code:** `0x00C4` | **RVA:** `0x27DD40`
 
-Ring -1 Hyper-V hypercall `HvCallDetachDeviceDomain` (`0x00C4`): invokes hypervisor `detach device domain` handler (provenance: `ntoskrnl_caller_pdb`; 0 Intel/AMD ABI diffs across `hvix64.exe` and `hvax64.exe`).
+Ring -1 hypervisor call `HvCallDetachDeviceDomain` (call code `0x00C4`) detaches device domain through the `vmcall`/`vmmcall` hypercall page, returning `HvCallResultValue` status in `RAX`.
 
 - **Boundary Transition:** Transitions from Ring 0/VTL0/VTL1 into Ring -1 via `vmcall` (Intel VMX -> `hvix64+0x27DD40`) or `vmmcall` (AMD SVM -> `hvax64+0x294270`) through the hypercall code page with `RCX = HvCallInputControl::Make(0x00C4U, ...)` (simple (single operation); supports fast register-based calling (`RCX` control, `RDX`/`R8`/`XMM0..5` payload)).
 - **Internal Behavior / Modes:** Fixed input `16B`, rep input elem `0B`, fixed output `0B`, rep output elem `0B`, dispatch flags `0x0`; Input payload struct `HvInputDetachDeviceDomain` (`2` field(s)); Validates nullable/required pointer parameter(s) before body execution.
@@ -3708,7 +3708,7 @@ CbNt::Native::HvInputDetachDeviceDomain inBuf{};
 
 **Kind:** `Hypercall` | **Code:** `0x00C5` | **RVA:** `0x28DA80`
 
-Ring -1 Hyper-V hypercall `HvCallDeleteDeviceDomain` (`0x00C5`): invokes hypervisor `delete device domain` handler (provenance: `ntoskrnl_caller_pdb`; 0 Intel/AMD ABI diffs across `hvix64.exe` and `hvax64.exe`).
+Ring -1 hypervisor call `HvCallDeleteDeviceDomain` (call code `0x00C5`) deletes device domain through the `vmcall`/`vmmcall` hypercall page, returning `HvCallResultValue` status in `RAX`.
 
 - **Boundary Transition:** Transitions from Ring 0/VTL0/VTL1 into Ring -1 via `vmcall` (Intel VMX -> `hvix64+0x28DA80`) or `vmmcall` (AMD SVM -> `hvax64+0x2A17A0`) through the hypercall code page with `RCX = HvCallInputControl::Make(0x00C5U, ...)` (simple (single operation); supports fast register-based calling (`RCX` control, `RDX`/`R8`/`XMM0..5` payload)).
 - **Internal Behavior / Modes:** Fixed input `24B`, rep input elem `0B`, fixed output `0B`, rep output elem `0B`, dispatch flags `0x0`; Input payload struct `HvInputDeleteDeviceDomain` (`4` field(s)); Validates nullable/required pointer parameter(s) before body execution.
@@ -3732,7 +3732,7 @@ CbNt::Native::HvInputDeleteDeviceDomain inBuf{};
 
 **Kind:** `Hypercall` | **Code:** `0x00C7` | **RVA:** `0x28E7B0`
 
-Ring -1 Hyper-V hypercall `HvCallMapDeviceSparsePages` (`0x00C7`): invokes hypervisor `map device sparse pages` handler (provenance: `ntoskrnl_caller_pdb`; 0 Intel/AMD ABI diffs across `hvix64.exe` and `hvax64.exe`).
+Ring -1 hypervisor call `HvCallMapDeviceSparsePages` (call code `0x00C7`) maps device sparse pages through the `vmcall`/`vmmcall` hypercall page, returning `HvCallResultValue` status in `RAX`.
 
 - **Boundary Transition:** Transitions from Ring 0/VTL0/VTL1 into Ring -1 via `vmcall` (Intel VMX -> `hvix64+0x28E7B0`) or `vmmcall` (AMD SVM -> `hvax64+0x2A2270`) through the hypercall code page with `RCX = HvCallInputControl::Make(0x00C7U, ...)` (repeat (`RepCount` elements); memory-GPA calling (`RDX` input GPA, `R8` output GPA, 8-byte aligned)).
 - **Internal Behavior / Modes:** Fixed input `32B`, rep input elem `16B`, fixed output `0B`, rep output elem `0B`, dispatch flags `0x1`; Input payload struct `HvInputMapDeviceSparsePages` (`1` field(s)); Reads hypervisor per-LP processor state via `GS:[0x30]`; Validates nullable/required pointer parameter(s) before body execution.
@@ -3756,7 +3756,7 @@ CbNt::Native::HvInputMapDeviceSparsePages inBuf{};
 
 **Kind:** `Hypercall` | **Code:** `0x00C8` | **RVA:** `0x290980`
 
-Ring -1 Hyper-V hypercall `HvCallUnmapDeviceSparsePages` (`0x00C8`): invokes hypervisor `unmap device sparse pages` handler (provenance: `ntoskrnl_caller_pdb`; 0 Intel/AMD ABI diffs across `hvix64.exe` and `hvax64.exe`).
+Ring -1 hypervisor call `HvCallUnmapDeviceSparsePages` (call code `0x00C8`) unmaps device sparse pages through the `vmcall`/`vmmcall` hypercall page, returning `HvCallResultValue` status in `RAX`.
 
 - **Boundary Transition:** Transitions from Ring 0/VTL0/VTL1 into Ring -1 via `vmcall` (Intel VMX -> `hvix64+0x290980`) or `vmmcall` (AMD SVM -> `hvax64+0x2A4470`) through the hypercall code page with `RCX = HvCallInputControl::Make(0x00C8U, ...)` (repeat (`RepCount` elements); memory-GPA calling (`RDX` input GPA, `R8` output GPA, 8-byte aligned)).
 - **Internal Behavior / Modes:** Fixed input `24B`, rep input elem `8B`, fixed output `0B`, rep output elem `0B`, dispatch flags `0x1`; Input payload struct `HvInputUnmapDeviceSparsePages` (`1` field(s)); Validates nullable/required pointer parameter(s) before body execution.
@@ -3780,7 +3780,7 @@ CbNt::Native::HvInputUnmapDeviceSparsePages inBuf{};
 
 **Kind:** `Hypercall` | **Code:** `0x00C9` | **RVA:** `0x28DF80`
 
-Ring -1 Hyper-V hypercall `HvCallGetGpaPagesAccessState` (`0x00C9`): invokes hypervisor `get gpa pages access state` handler (provenance: `winhvr_pdb`; 0 Intel/AMD ABI diffs across `hvix64.exe` and `hvax64.exe`).
+Ring -1 hypervisor call `HvCallGetGpaPagesAccessState` (call code `0x00C9`) retrieves GPA pages access state through the `vmcall`/`vmmcall` hypercall page, returning `HvCallResultValue` status in `RAX`.
 
 - **Boundary Transition:** Transitions from Ring 0/VTL0/VTL1 into Ring -1 via `vmcall` (Intel VMX -> `hvix64+0x28DF80`) or `vmmcall` (AMD SVM -> `hvax64+0x2A1A40`) through the hypercall code page with `RCX = HvCallInputControl::Make(0x00C9U, ...)` (repeat (`RepCount` elements); memory-GPA calling (`RDX` input GPA, `R8` output GPA, 8-byte aligned)).
 - **Internal Behavior / Modes:** Fixed input `24B`, rep input elem `0B`, fixed output `0B`, rep output elem `1B`, dispatch flags `0x1`; Input payload struct `HvInputGetGpaPagesAccessState` (`1` field(s)); Validates nullable/required pointer parameter(s) before body execution.
@@ -3805,7 +3805,7 @@ CbNt::Native::HvInputGetGpaPagesAccessState inBuf{};
 
 **Kind:** `Hypercall` | **Code:** `0x00CA` | **RVA:** `0x28E1D0`
 
-Ring -1 Hyper-V hypercall `HvCallGetSparseGpaPagesAccessState` (`0x00CA`): invokes hypervisor `get sparse gpa pages access state` handler (provenance: `winhvr_pdb`; 0 Intel/AMD ABI diffs across `hvix64.exe` and `hvax64.exe`).
+Ring -1 hypervisor call `HvCallGetSparseGpaPagesAccessState` (call code `0x00CA`) retrieves sparse GPA pages access state through the `vmcall`/`vmmcall` hypercall page, returning `HvCallResultValue` status in `RAX`.
 
 - **Boundary Transition:** Transitions from Ring 0/VTL0/VTL1 into Ring -1 via `vmcall` (Intel VMX -> `hvix64+0x28E1D0`) or `vmmcall` (AMD SVM -> `hvax64+0x2A1C90`) through the hypercall code page with `RCX = HvCallInputControl::Make(0x00CAU, ...)` (repeat (`RepCount` elements); memory-GPA calling (`RDX` input GPA, `R8` output GPA, 8-byte aligned)).
 - **Internal Behavior / Modes:** Fixed input `16B`, rep input elem `8B`, fixed output `0B`, rep output elem `1B`, dispatch flags `0x1`; Input payload struct `HvInputGetSparseGpaPagesAccessState` (`1` field(s)); Validates nullable/required pointer parameter(s) before body execution.
@@ -3830,7 +3830,7 @@ CbNt::Native::HvInputGetSparseGpaPagesAccessState inBuf{};
 
 **Kind:** `Hypercall` | **Code:** `0x00CC` | **RVA:** `0x28F4B0`
 
-Ring -1 Hyper-V hypercall `HvCallQueryVtlProtectionMaskRange` (`0x00CC`): invokes hypervisor `query vtl protection mask range` handler (provenance: `winhvr_pdb`; 0 Intel/AMD ABI diffs across `hvix64.exe` and `hvax64.exe`).
+Ring -1 hypervisor call `HvCallQueryVtlProtectionMaskRange` (call code `0x00CC`) queries VTL protection mask range through the `vmcall`/`vmmcall` hypercall page, returning `HvCallResultValue` status in `RAX`.
 
 - **Boundary Transition:** Transitions from Ring 0/VTL0/VTL1 into Ring -1 via `vmcall` (Intel VMX -> `hvix64+0x28F4B0`) or `vmmcall` (AMD SVM -> `hvax64+0x2A2F70`) through the hypercall code page with `RCX = HvCallInputControl::Make(0x00CCU, ...)` (repeat (`RepCount` elements); memory-GPA calling (`RDX` input GPA, `R8` output GPA, 8-byte aligned)).
 - **Internal Behavior / Modes:** Fixed input `24B`, rep input elem `0B`, fixed output `0B`, rep output elem `4B`, dispatch flags `0x1`; Input payload struct `HvInputQueryVtlProtectionMaskRange` (`1` field(s)); Validates nullable/required pointer parameter(s) before body execution.
@@ -3855,7 +3855,7 @@ CbNt::Native::HvInputQueryVtlProtectionMaskRange inBuf{};
 
 **Kind:** `Hypercall` | **Code:** `0x00CD` | **RVA:** `0x28F1F0`
 
-Ring -1 Hyper-V hypercall `HvCallModifyVtlProtectionMaskRange` (`0x00CD`): invokes hypervisor `modify vtl protection mask range` handler (provenance: `winhvr_pdb`; 0 Intel/AMD ABI diffs across `hvix64.exe` and `hvax64.exe`).
+Ring -1 hypervisor call `HvCallModifyVtlProtectionMaskRange` (call code `0x00CD`) modifies VTL protection mask range through the `vmcall`/`vmmcall` hypercall page, returning `HvCallResultValue` status in `RAX`.
 
 - **Boundary Transition:** Transitions from Ring 0/VTL0/VTL1 into Ring -1 via `vmcall` (Intel VMX -> `hvix64+0x28F1F0`) or `vmmcall` (AMD SVM -> `hvax64+0x2A2CB0`) through the hypercall code page with `RCX = HvCallInputControl::Make(0x00CDU, ...)` (repeat (`RepCount` elements); memory-GPA calling (`RDX` input GPA, `R8` output GPA, 8-byte aligned)).
 - **Internal Behavior / Modes:** Fixed input `24B`, rep input elem `4B`, fixed output `0B`, rep output elem `0B`, dispatch flags `0x1`; Input payload struct `HvInputModifyVtlProtectionMaskRange` (`1` field(s)); Validates nullable/required pointer parameter(s) before body execution.
@@ -3879,7 +3879,7 @@ CbNt::Native::HvInputModifyVtlProtectionMaskRange inBuf{};
 
 **Kind:** `Hypercall` | **Code:** `0x00CE` | **RVA:** `0x27D7F0`
 
-Ring -1 Hyper-V hypercall `HvCallConfigureDeviceDomain` (`0x00CE`): invokes hypervisor `configure device domain` handler (provenance: `ntoskrnl_caller_pdb`; 0 Intel/AMD ABI diffs across `hvix64.exe` and `hvax64.exe`).
+Ring -1 hypervisor call `HvCallConfigureDeviceDomain` (call code `0x00CE`) implements configure device domain through the `vmcall`/`vmmcall` hypercall page, returning `HvCallResultValue` status in `RAX`.
 
 - **Boundary Transition:** Transitions from Ring 0/VTL0/VTL1 into Ring -1 via `vmcall` (Intel VMX -> `hvix64+0x27D7F0`) or `vmmcall` (AMD SVM -> `hvax64+0x293D20`) through the hypercall code page with `RCX = HvCallInputControl::Make(0x00CEU, ...)` (simple (single operation); supports fast register-based calling (`RCX` control, `RDX`/`R8`/`XMM0..5` payload)).
 - **Internal Behavior / Modes:** Fixed input `40B`, rep input elem `0B`, fixed output `0B`, rep output elem `0B`, dispatch flags `0x0`; Input payload struct `HvInputConfigureDeviceDomain` (`1` field(s)); Reads hypervisor per-LP processor state via `GS:[0x30]`; Validates nullable/required pointer parameter(s) before body execution.
@@ -3903,7 +3903,7 @@ CbNt::Native::HvInputConfigureDeviceDomain inBuf{};
 
 **Kind:** `Hypercall` | **Code:** `0x00D0` | **RVA:** `0x27E190`
 
-Ring -1 Hyper-V hypercall `HvCallFlushDeviceDomain` (`0x00D0`): invokes hypervisor `flush device domain` handler (provenance: `ntoskrnl_caller_pdb`; 0 Intel/AMD ABI diffs across `hvix64.exe` and `hvax64.exe`).
+Ring -1 hypervisor call `HvCallFlushDeviceDomain` (call code `0x00D0`) flushes device domain through the `vmcall`/`vmmcall` hypercall page, returning `HvCallResultValue` status in `RAX`.
 
 - **Boundary Transition:** Transitions from Ring 0/VTL0/VTL1 into Ring -1 via `vmcall` (Intel VMX -> `hvix64+0x27E190`) or `vmmcall` (AMD SVM -> `hvax64+0x2946C0`) through the hypercall code page with `RCX = HvCallInputControl::Make(0x00D0U, ...)` (simple (single operation); supports fast register-based calling (`RCX` control, `RDX`/`R8`/`XMM0..5` payload)).
 - **Internal Behavior / Modes:** Fixed input `32B`, rep input elem `0B`, fixed output `0B`, rep output elem `0B`, dispatch flags `0x0`; Input payload struct `HvInputFlushDeviceDomain` (`5` field(s)); Reads hypervisor per-LP processor state via `GS:[0x30]`; Validates nullable/required pointer parameter(s) before body execution.
@@ -3927,7 +3927,7 @@ CbNt::Native::HvInputFlushDeviceDomain inBuf{};
 
 **Kind:** `Hypercall` | **Code:** `0x00D1` | **RVA:** `0x27E2B0`
 
-Ring -1 Hyper-V hypercall `HvCallFlushDeviceDomainVaList` (`0x00D1`): invokes hypervisor `flush device domain va list` handler (provenance: `ntoskrnl_caller_pdb`; 0 Intel/AMD ABI diffs across `hvix64.exe` and `hvax64.exe`).
+Ring -1 hypervisor call `HvCallFlushDeviceDomainVaList` (call code `0x00D1`) flushes device domain va list through the `vmcall`/`vmmcall` hypercall page, returning `HvCallResultValue` status in `RAX`.
 
 - **Boundary Transition:** Transitions from Ring 0/VTL0/VTL1 into Ring -1 via `vmcall` (Intel VMX -> `hvix64+0x27E2B0`) or `vmmcall` (AMD SVM -> `hvax64+0x2947E0`) through the hypercall code page with `RCX = HvCallInputControl::Make(0x00D1U, ...)` (repeat (`RepCount` elements); memory-GPA calling (`RDX` input GPA, `R8` output GPA, 8-byte aligned)).
 - **Internal Behavior / Modes:** Fixed input `32B`, rep input elem `8B`, fixed output `0B`, rep output elem `0B`, dispatch flags `0x1`; Input payload struct `HvInputFlushDeviceDomainVaList` (`1` field(s)); Reads hypervisor per-LP processor state via `GS:[0x30]`; Validates nullable/required pointer parameter(s) before body execution.
@@ -3951,7 +3951,7 @@ CbNt::Native::HvInputFlushDeviceDomainVaList inBuf{};
 
 **Kind:** `Hypercall` | **Code:** `0x00D2` | **RVA:** `0x28D5B0`
 
-Ring -1 Hyper-V hypercall `HvCallAcquireSparseGpaPageHostAccess` (`0x00D2`): invokes hypervisor `acquire sparse gpa page host access` handler (provenance: `winhvr_pdb`; 0 Intel/AMD ABI diffs across `hvix64.exe` and `hvax64.exe`).
+Ring -1 hypervisor call `HvCallAcquireSparseGpaPageHostAccess` (call code `0x00D2`) acquires sparse GPA page host access through the `vmcall`/`vmmcall` hypercall page, returning `HvCallResultValue` status in `RAX`.
 
 - **Boundary Transition:** Transitions from Ring 0/VTL0/VTL1 into Ring -1 via `vmcall` (Intel VMX -> `hvix64+0x28D5B0`) or `vmmcall` (AMD SVM -> `hvax64+0x2A12D0`) through the hypercall code page with `RCX = HvCallInputControl::Make(0x00D2U, ...)` (repeat (`RepCount` elements); memory-GPA calling (`RDX` input GPA, `R8` output GPA, 8-byte aligned)).
 - **Internal Behavior / Modes:** Fixed input `16B`, rep input elem `8B`, fixed output `0B`, rep output elem `0B`, dispatch flags `0x1`; Input payload struct `HvInputAcquireSparseGpaPageHostAccess` (`1` field(s)); Thin forwarding/tail-call wrapper delegating directly to inner implementation.
@@ -3975,7 +3975,7 @@ CbNt::Native::HvInputAcquireSparseGpaPageHostAccess inBuf{};
 
 **Kind:** `Hypercall` | **Code:** `0x00D3` | **RVA:** `0x28FA20`
 
-Ring -1 Hyper-V hypercall `HvCallReleaseSparseGpaPageHostAccess` (`0x00D3`): invokes hypervisor `release sparse gpa page host access` handler (provenance: `winhvr_pdb`; 0 Intel/AMD ABI diffs across `hvix64.exe` and `hvax64.exe`).
+Ring -1 hypervisor call `HvCallReleaseSparseGpaPageHostAccess` (call code `0x00D3`) releases sparse GPA page host access through the `vmcall`/`vmmcall` hypercall page, returning `HvCallResultValue` status in `RAX`.
 
 - **Boundary Transition:** Transitions from Ring 0/VTL0/VTL1 into Ring -1 via `vmcall` (Intel VMX -> `hvix64+0x28FA20`) or `vmmcall` (AMD SVM -> `hvax64+0x2A34E0`) through the hypercall code page with `RCX = HvCallInputControl::Make(0x00D3U, ...)` (repeat (`RepCount` elements); memory-GPA calling (`RDX` input GPA, `R8` output GPA, 8-byte aligned)).
 - **Internal Behavior / Modes:** Fixed input `16B`, rep input elem `8B`, fixed output `0B`, rep output elem `0B`, dispatch flags `0x1`; Input payload struct `HvInputReleaseSparseGpaPageHostAccess` (`1` field(s)); Thin forwarding/tail-call wrapper delegating directly to inner implementation.
@@ -3999,7 +3999,7 @@ CbNt::Native::HvInputReleaseSparseGpaPageHostAccess inBuf{};
 
 **Kind:** `Hypercall` | **Code:** `0x00D4` | **RVA:** `0x28D720`
 
-Ring -1 Hyper-V hypercall `HvCallCheckSparseGpaPageVtlAccess` (`0x00D4`): invokes hypervisor `check sparse gpa page vtl access` handler (provenance: `winhvr_pdb`; 0 Intel/AMD ABI diffs across `hvix64.exe` and `hvax64.exe`).
+Ring -1 hypervisor call `HvCallCheckSparseGpaPageVtlAccess` (call code `0x00D4`) checks sparse GPA page VTL access through the `vmcall`/`vmmcall` hypercall page, returning `HvCallResultValue` status in `RAX`.
 
 - **Boundary Transition:** Transitions from Ring 0/VTL0/VTL1 into Ring -1 via `vmcall` (Intel VMX -> `hvix64+0x28D720`) or `vmmcall` (AMD SVM -> `hvax64+0x2A1440`) through the hypercall code page with `RCX = HvCallInputControl::Make(0x00D4U, ...)` (repeat (`RepCount` elements); memory-GPA calling (`RDX` input GPA, `R8` output GPA, 8-byte aligned)).
 - **Internal Behavior / Modes:** Fixed input `16B`, rep input elem `8B`, fixed output `0B`, rep output elem `8B`, dispatch flags `0x1`; Input payload struct `HvInputCheckSparseGpaPageVtlAccess` (`1` field(s)); Reads hypervisor per-LP processor state via `GS:[0x30]`; Validates nullable/required pointer parameter(s) before body execution.
@@ -4024,7 +4024,7 @@ CbNt::Native::HvInputCheckSparseGpaPageVtlAccess inBuf{};
 
 **Kind:** `Hypercall` | **Code:** `0x00D7` | **RVA:** `0x28D5E0`
 
-Ring -1 Hyper-V hypercall `HvCallAcquireSparseSpaPageHostAccess` (`0x00D7`): invokes hypervisor `acquire sparse spa page host access` handler (provenance: `winhvr_pdb`; 0 Intel/AMD ABI diffs across `hvix64.exe` and `hvax64.exe`).
+Ring -1 hypervisor call `HvCallAcquireSparseSpaPageHostAccess` (call code `0x00D7`) acquires sparse spa page host access through the `vmcall`/`vmmcall` hypercall page, returning `HvCallResultValue` status in `RAX`.
 
 - **Boundary Transition:** Transitions from Ring 0/VTL0/VTL1 into Ring -1 via `vmcall` (Intel VMX -> `hvix64+0x28D5E0`) or `vmmcall` (AMD SVM -> `hvax64+0x2A1300`) through the hypercall code page with `RCX = HvCallInputControl::Make(0x00D7U, ...)` (repeat (`RepCount` elements); memory-GPA calling (`RDX` input GPA, `R8` output GPA, 8-byte aligned)).
 - **Internal Behavior / Modes:** Fixed input `16B`, rep input elem `8B`, fixed output `0B`, rep output elem `0B`, dispatch flags `0x1`; Input payload struct `HvInputAcquireSparseSpaPageHostAccess` (`1` field(s)); Thin forwarding/tail-call wrapper delegating directly to inner implementation.
@@ -4048,7 +4048,7 @@ CbNt::Native::HvInputAcquireSparseSpaPageHostAccess inBuf{};
 
 **Kind:** `Hypercall` | **Code:** `0x00D8` | **RVA:** `0x28FA50`
 
-Ring -1 Hyper-V hypercall `HvCallReleaseSparseSpaPageHostAccess` (`0x00D8`): invokes hypervisor `release sparse spa page host access` handler (provenance: `winhvr_pdb`; 0 Intel/AMD ABI diffs across `hvix64.exe` and `hvax64.exe`).
+Ring -1 hypervisor call `HvCallReleaseSparseSpaPageHostAccess` (call code `0x00D8`) releases sparse spa page host access through the `vmcall`/`vmmcall` hypercall page, returning `HvCallResultValue` status in `RAX`.
 
 - **Boundary Transition:** Transitions from Ring 0/VTL0/VTL1 into Ring -1 via `vmcall` (Intel VMX -> `hvix64+0x28FA50`) or `vmmcall` (AMD SVM -> `hvax64+0x2A3510`) through the hypercall code page with `RCX = HvCallInputControl::Make(0x00D8U, ...)` (repeat (`RepCount` elements); memory-GPA calling (`RDX` input GPA, `R8` output GPA, 8-byte aligned)).
 - **Internal Behavior / Modes:** Fixed input `16B`, rep input elem `8B`, fixed output `0B`, rep output elem `0B`, dispatch flags `0x1`; Input payload struct `HvInputReleaseSparseSpaPageHostAccess` (`1` field(s)); Thin forwarding/tail-call wrapper delegating directly to inner implementation.
@@ -4072,7 +4072,7 @@ CbNt::Native::HvInputReleaseSparseSpaPageHostAccess inBuf{};
 
 **Kind:** `Hypercall` | **Code:** `0x00D9` | **RVA:** `0x28D2D0`
 
-Ring -1 Hyper-V hypercall `HvCallAcceptGpaPages` (`0x00D9`): invokes hypervisor `accept gpa pages` handler (provenance: `winhvr_pdb`; 0 Intel/AMD ABI diffs across `hvix64.exe` and `hvax64.exe`).
+Ring -1 hypervisor call `HvCallAcceptGpaPages` (call code `0x00D9`) implements accept GPA pages through the `vmcall`/`vmmcall` hypercall page, returning `HvCallResultValue` status in `RAX`.
 
 - **Boundary Transition:** Transitions from Ring 0/VTL0/VTL1 into Ring -1 via `vmcall` (Intel VMX -> `hvix64+0x28D2D0`) or `vmmcall` (AMD SVM -> `hvax64+0x2A0FF0`) through the hypercall code page with `RCX = HvCallInputControl::Make(0x00D9U, ...)` (repeat (`RepCount` elements); memory-GPA calling (`RDX` input GPA, `R8` output GPA, 8-byte aligned)).
 - **Internal Behavior / Modes:** Fixed input `24B`, rep input elem `0B`, fixed output `0B`, rep output elem `0B`, dispatch flags `0x1`; Input payload struct `HvInputAcceptGpaPages` (`1` field(s)); Reads hypervisor per-LP processor state via `GS:[0x30]`; Validates nullable/required pointer parameter(s) before body execution.
@@ -4096,7 +4096,7 @@ CbNt::Native::HvInputAcceptGpaPages inBuf{};
 
 **Kind:** `Hypercall` | **Code:** `0x00DA` | **RVA:** `0x290240`
 
-Ring -1 Hyper-V hypercall `HvCallUnacceptGpaPages` (`0x00DA`): invokes hypervisor `unaccept gpa pages` handler (provenance: `winhvr_pdb`; 0 Intel/AMD ABI diffs across `hvix64.exe` and `hvax64.exe`).
+Ring -1 hypervisor call `HvCallUnacceptGpaPages` (call code `0x00DA`) implements unaccept GPA pages through the `vmcall`/`vmmcall` hypercall page, returning `HvCallResultValue` status in `RAX`.
 
 - **Boundary Transition:** Transitions from Ring 0/VTL0/VTL1 into Ring -1 via `vmcall` (Intel VMX -> `hvix64+0x290240`) or `vmmcall` (AMD SVM -> `hvax64+0x2A3D30`) through the hypercall code page with `RCX = HvCallInputControl::Make(0x00DAU, ...)` (repeat (`RepCount` elements); memory-GPA calling (`RDX` input GPA, `R8` output GPA, 8-byte aligned)).
 - **Internal Behavior / Modes:** Fixed input `24B`, rep input elem `0B`, fixed output `0B`, rep output elem `0B`, dispatch flags `0x1`; Input payload struct `HvInputUnacceptGpaPages` (`1` field(s)); Reads hypervisor per-LP processor state via `GS:[0x30]`; Validates nullable/required pointer parameter(s) before body execution.
@@ -4120,7 +4120,7 @@ CbNt::Native::HvInputUnacceptGpaPages inBuf{};
 
 **Kind:** `Hypercall` | **Code:** `0x00DB` | **RVA:** `0x28EC60`
 
-Ring -1 Hyper-V hypercall `HvCallModifySparseGpaPageHostVisibility` (`0x00DB`): invokes hypervisor `modify sparse gpa page host visibility` handler (provenance: `winhvr_pdb`; 0 Intel/AMD ABI diffs across `hvix64.exe` and `hvax64.exe`).
+Ring -1 hypervisor call `HvCallModifySparseGpaPageHostVisibility` (call code `0x00DB`) modifies sparse GPA page host visibility through the `vmcall`/`vmmcall` hypercall page, returning `HvCallResultValue` status in `RAX`.
 
 - **Boundary Transition:** Transitions from Ring 0/VTL0/VTL1 into Ring -1 via `vmcall` (Intel VMX -> `hvix64+0x28EC60`) or `vmmcall` (AMD SVM -> `hvax64+0x2A2720`) through the hypercall code page with `RCX = HvCallInputControl::Make(0x00DBU, ...)` (repeat (`RepCount` elements); memory-GPA calling (`RDX` input GPA, `R8` output GPA, 8-byte aligned)).
 - **Internal Behavior / Modes:** Fixed input `16B`, rep input elem `8B`, fixed output `0B`, rep output elem `0B`, dispatch flags `0x1`; Input payload struct `HvInputModifySparseGpaPageHostVisibility` (`3` field(s)); Reads hypervisor per-LP processor state via `GS:[0x30]`; Validates nullable/required pointer parameter(s) before body execution.
@@ -4144,7 +4144,7 @@ CbNt::Native::HvInputModifySparseGpaPageHostVisibility inBuf{};
 
 **Kind:** `Hypercall` | **Code:** `0x00DC` | **RVA:** `0x28E2C0`
 
-Ring -1 Hyper-V hypercall `HvCallLockSparseGpaPageMapping` (`0x00DC`): invokes hypervisor `lock sparse gpa page mapping` handler (provenance: `securekernel_caller_pdb`; 0 Intel/AMD ABI diffs across `hvix64.exe` and `hvax64.exe`).
+Ring -1 hypervisor call `HvCallLockSparseGpaPageMapping` (call code `0x00DC`) locks sparse GPA page mapping through the `vmcall`/`vmmcall` hypercall page, returning `HvCallResultValue` status in `RAX`.
 
 - **Boundary Transition:** Transitions from Ring 0/VTL0/VTL1 into Ring -1 via `vmcall` (Intel VMX -> `hvix64+0x28E2C0`) or `vmmcall` (AMD SVM -> `hvax64+0x2A1D80`) through the hypercall code page with `RCX = HvCallInputControl::Make(0x00DCU, ...)` (repeat (`RepCount` elements); memory-GPA calling (`RDX` input GPA, `R8` output GPA, 8-byte aligned)).
 - **Internal Behavior / Modes:** Fixed input `16B`, rep input elem `8B`, fixed output `0B`, rep output elem `16B`, dispatch flags `0x1`; Input payload struct `HvInputLockSparseGpaPageMapping` (`1` field(s)); Validates nullable/required pointer parameter(s) before body execution.
@@ -4169,7 +4169,7 @@ CbNt::Native::HvInputLockSparseGpaPageMapping inBuf{};
 
 **Kind:** `Hypercall` | **Code:** `0x00DD` | **RVA:** `0x2905B0`
 
-Ring -1 Hyper-V hypercall `HvCallUnlockSparseGpaPageMapping` (`0x00DD`): invokes hypervisor `unlock sparse gpa page mapping` handler (provenance: `securekernel_caller_pdb`; 0 Intel/AMD ABI diffs across `hvix64.exe` and `hvax64.exe`).
+Ring -1 hypervisor call `HvCallUnlockSparseGpaPageMapping` (call code `0x00DD`) unlocks sparse GPA page mapping through the `vmcall`/`vmmcall` hypercall page, returning `HvCallResultValue` status in `RAX`.
 
 - **Boundary Transition:** Transitions from Ring 0/VTL0/VTL1 into Ring -1 via `vmcall` (Intel VMX -> `hvix64+0x2905B0`) or `vmmcall` (AMD SVM -> `hvax64+0x2A40A0`) through the hypercall code page with `RCX = HvCallInputControl::Make(0x00DDU, ...)` (repeat (`RepCount` elements); memory-GPA calling (`RDX` input GPA, `R8` output GPA, 8-byte aligned)).
 - **Internal Behavior / Modes:** Fixed input `8B`, rep input elem `16B`, fixed output `0B`, rep output elem `0B`, dispatch flags `0x1`; Input payload struct `HvInputUnlockSparseGpaPageMapping` (`1` field(s)); Validates nullable/required pointer parameter(s) before body execution.
@@ -4193,7 +4193,7 @@ CbNt::Native::HvInputUnlockSparseGpaPageMapping inBuf{};
 
 **Kind:** `Hypercall` | **Code:** `0x00DE` | **RVA:** `0x299950`
 
-Ring -1 Hyper-V hypercall `HvCallRequestProcessorHalt` (`0x00DE`): invokes hypervisor `request processor halt` handler (provenance: `ntoskrnl_caller_pdb`; 0 Intel/AMD ABI diffs across `hvix64.exe` and `hvax64.exe`).
+Ring -1 hypervisor call `HvCallRequestProcessorHalt` (call code `0x00DE`) implements request processor halt through the `vmcall`/`vmmcall` hypercall page, returning `HvCallResultValue` status in `RAX`.
 
 - **Boundary Transition:** Transitions from Ring 0/VTL0/VTL1 into Ring -1 via `vmcall` (Intel VMX -> `hvix64+0x299950`) or `vmmcall` (AMD SVM -> `hvax64+0x2ABC20`) through the hypercall code page with `RCX = HvCallInputControl::Make(0x00DEU, ...)` (simple (single operation); supports fast register-based calling (`RCX` control, `RDX`/`R8`/`XMM0..5` payload)).
 - **Internal Behavior / Modes:** Fixed input `16B`, rep input elem `0B`, fixed output `0B`, rep output elem `0B`, dispatch flags `0x0`; Input payload struct `HvInputRequestProcessorHalt` (`1` field(s)); Reads hypervisor per-LP processor state via `GS:[0x30]`; Validates nullable/required pointer parameter(s) before body execution.
@@ -4217,7 +4217,7 @@ CbNt::Native::HvInputRequestProcessorHalt inBuf{};
 
 **Kind:** `Hypercall` | **Code:** `0x00DF` | **RVA:** `0x2955B0`
 
-Ring -1 Hyper-V hypercall `HvCallGetInterceptData` (`0x00DF`): invokes hypervisor `get intercept data` handler (provenance: `securekernel_caller_pdb`; 0 Intel/AMD ABI diffs across `hvix64.exe` and `hvax64.exe`).
+Ring -1 hypervisor call `HvCallGetInterceptData` (call code `0x00DF`) retrieves intercept data through the `vmcall`/`vmmcall` hypercall page, returning `HvCallResultValue` status in `RAX`.
 
 - **Boundary Transition:** Transitions from Ring 0/VTL0/VTL1 into Ring -1 via `vmcall` (Intel VMX -> `hvix64+0x2955B0`) or `vmmcall` (AMD SVM -> `hvax64+0x2A8400`) through the hypercall code page with `RCX = HvCallInputControl::Make(0x00DFU, ...)` (repeat (`RepCount` elements); memory-GPA calling (`RDX` input GPA, `R8` output GPA, 8-byte aligned)).
 - **Internal Behavior / Modes:** Fixed input `16B`, rep input elem `0B`, fixed output `0B`, rep output elem `1B`, dispatch flags `0x1`; Input payload struct `HvInputGetInterceptData` (`1` field(s)); Reads hypervisor per-LP processor state via `GS:[0x30]`; Validates nullable/required pointer parameter(s) before body execution.
@@ -4242,7 +4242,7 @@ CbNt::Native::HvInputGetInterceptData inBuf{};
 
 **Kind:** `Hypercall` | **Code:** `0x00E0` | **RVA:** `0x27EA10`
 
-Ring -1 Hyper-V hypercall `HvCallQueryDeviceInterruptTarget` (`0x00E0`): invokes hypervisor `query device interrupt target` handler (provenance: `winhvr_pdb`; 0 Intel/AMD ABI diffs across `hvix64.exe` and `hvax64.exe`).
+Ring -1 hypervisor call `HvCallQueryDeviceInterruptTarget` (call code `0x00E0`) queries device interrupt target through the `vmcall`/`vmmcall` hypercall page, returning `HvCallResultValue` status in `RAX`.
 
 - **Boundary Transition:** Transitions from Ring 0/VTL0/VTL1 into Ring -1 via `vmcall` (Intel VMX -> `hvix64+0x27EA10`) or `vmmcall` (AMD SVM -> `hvax64+0x294F60`) through the hypercall code page with `RCX = HvCallInputControl::Make(0x00E0U, ...)` (simple (single operation); memory-GPA calling (`RDX` input GPA, `R8` output GPA, 8-byte aligned)).
 - **Internal Behavior / Modes:** Fixed input `32B`, rep input elem `0B`, fixed output `304B`, rep output elem `0B`, dispatch flags `0x0`; Input payload struct `HvInputQueryDeviceInterruptTarget` (`1` field(s)); Output payload struct `HvOutputQueryDeviceInterruptTarget` (`1` field(s)); Validates nullable/required pointer parameter(s) before body execution.
@@ -4268,7 +4268,7 @@ CbNt::Native::HvOutputQueryDeviceInterruptTarget outBuf{};
 
 **Kind:** `Hypercall` | **Code:** `0x00E1` | **RVA:** `0x296360`
 
-Ring -1 Hyper-V hypercall `HvCallMapVpStatePage` (`0x00E1`): invokes hypervisor `map vp state page` handler (provenance: `winhvr_pdb`; 0 Intel/AMD ABI diffs across `hvix64.exe` and `hvax64.exe`).
+Ring -1 hypervisor call `HvCallMapVpStatePage` (call code `0x00E1`) maps virtual processor state page through the `vmcall`/`vmmcall` hypercall page, returning `HvCallResultValue` status in `RAX`.
 
 - **Boundary Transition:** Transitions from Ring 0/VTL0/VTL1 into Ring -1 via `vmcall` (Intel VMX -> `hvix64+0x296360`) or `vmmcall` (AMD SVM -> `hvax64+0x2A8DC0`) through the hypercall code page with `RCX = HvCallInputControl::Make(0x00E1U, ...)` (simple (single operation); memory-GPA calling (`RDX` input GPA, `R8` output GPA, 8-byte aligned)).
 - **Internal Behavior / Modes:** Fixed input `24B`, rep input elem `0B`, fixed output `8B`, rep output elem `0B`, dispatch flags `0x0`; Input payload struct `HvInputMapVpStatePage` (`6` field(s)); Output payload struct `HvOutputMapVpStatePage` (`1` field(s)); Reads hypervisor per-LP processor state via `GS:[0x30]`; Validates nullable/required pointer parameter(s) before body execution.
@@ -4294,7 +4294,7 @@ CbNt::Native::HvOutputMapVpStatePage outBuf{};
 
 **Kind:** `Hypercall` | **Code:** `0x00E2` | **RVA:** `0x296A60`
 
-Ring -1 Hyper-V hypercall `HvCallUnmapVpStatePage` (`0x00E2`): invokes hypervisor `unmap vp state page` handler (provenance: `winhvr_pdb`; 0 Intel/AMD ABI diffs across `hvix64.exe` and `hvax64.exe`).
+Ring -1 hypervisor call `HvCallUnmapVpStatePage` (call code `0x00E2`) unmaps virtual processor state page through the `vmcall`/`vmmcall` hypercall page, returning `HvCallResultValue` status in `RAX`.
 
 - **Boundary Transition:** Transitions from Ring 0/VTL0/VTL1 into Ring -1 via `vmcall` (Intel VMX -> `hvix64+0x296A60`) or `vmmcall` (AMD SVM -> `hvax64+0x2A9080`) through the hypercall code page with `RCX = HvCallInputControl::Make(0x00E2U, ...)` (simple (single operation); memory-GPA calling (`RDX` input GPA, `R8` output GPA, 8-byte aligned)).
 - **Internal Behavior / Modes:** Fixed input `16B`, rep input elem `0B`, fixed output `0B`, rep output elem `0B`, dispatch flags `0x0`; Input payload struct `HvInputUnmapVpStatePage` (`5` field(s)); Reads hypervisor per-LP processor state via `GS:[0x30]`; Validates nullable/required pointer parameter(s) before body execution.
@@ -4318,7 +4318,7 @@ CbNt::Native::HvInputUnmapVpStatePage inBuf{};
 
 **Kind:** `Hypercall` | **Code:** `0x00E3` | **RVA:** `0x288510`
 
-Ring -1 Hyper-V hypercall `HvCallGetVpState` (`0x00E3`): invokes hypervisor `get vp state` handler (provenance: `winhvr_pdb`; 0 Intel/AMD ABI diffs across `hvix64.exe` and `hvax64.exe`).
+Ring -1 hypervisor call `HvCallGetVpState` (call code `0x00E3`) retrieves virtual processor state through the `vmcall`/`vmmcall` hypercall page, returning `HvCallResultValue` status in `RAX`.
 
 - **Boundary Transition:** Transitions from Ring 0/VTL0/VTL1 into Ring -1 via `vmcall` (Intel VMX -> `hvix64+0x288510`) or `vmmcall` (AMD SVM -> `hvax64+0x29CF40`) through the hypercall code page with `RCX = HvCallInputControl::Make(0x00E3U, ...)` (simple (single operation); memory-GPA calling (`RDX` input GPA, `R8` output GPA, 8-byte aligned)).
 - **Internal Behavior / Modes:** Fixed input `40B`, rep input elem `0B`, fixed output `200B`, rep output elem `0B`, dispatch flags `0x2`; Input payload struct `HvInputGetVpState` (`1` field(s)); Output payload struct `HvOutputGetVpState` (`1` field(s)); Reads hypervisor per-LP processor state via `GS:[0x30]`; Validates nullable/required pointer parameter(s) before body execution.
@@ -4344,7 +4344,7 @@ CbNt::Native::HvOutputGetVpState outBuf{};
 
 **Kind:** `Hypercall` | **Code:** `0x00E4` | **RVA:** `0x288E60`
 
-Ring -1 Hyper-V hypercall `HvCallSetVpState` (`0x00E4`): invokes hypervisor `set vp state` handler (provenance: `winhvr_pdb`; 0 Intel/AMD ABI diffs across `hvix64.exe` and `hvax64.exe`).
+Ring -1 hypervisor call `HvCallSetVpState` (call code `0x00E4`) configures virtual processor state through the `vmcall`/`vmmcall` hypercall page, returning `HvCallResultValue` status in `RAX`.
 
 - **Boundary Transition:** Transitions from Ring 0/VTL0/VTL1 into Ring -1 via `vmcall` (Intel VMX -> `hvix64+0x288E60`) or `vmmcall` (AMD SVM -> `hvax64+0x29D870`) through the hypercall code page with `RCX = HvCallInputControl::Make(0x00E4U, ...)` (simple (single operation); memory-GPA calling (`RDX` input GPA, `R8` output GPA, 8-byte aligned)).
 - **Internal Behavior / Modes:** Fixed input `40B`, rep input elem `0B`, fixed output `0B`, rep output elem `0B`, dispatch flags `0x2`; Input payload struct `HvInputSetVpState` (`1` field(s)); Validates nullable/required pointer parameter(s) before body execution.
@@ -4368,7 +4368,7 @@ CbNt::Native::HvInputSetVpState inBuf{};
 
 **Kind:** `Hypercall` | **Code:** `0x00E5` | **RVA:** `0x291490`
 
-Ring -1 Hyper-V hypercall `HvCallGetVpSetFromMda` (`0x00E5`): invokes hypervisor `get vp set from mda` handler (provenance: `microsoft_tlfs`; 0 Intel/AMD ABI diffs across `hvix64.exe` and `hvax64.exe`).
+Ring -1 hypervisor call `HvCallGetVpSetFromMda` (call code `0x00E5`) retrieves virtual processor set from mda through the `vmcall`/`vmmcall` hypercall page, returning `HvCallResultValue` status in `RAX`.
 
 - **Boundary Transition:** Transitions from Ring 0/VTL0/VTL1 into Ring -1 via `vmcall` (Intel VMX -> `hvix64+0x291490`) or `vmmcall` (AMD SVM -> `hvax64+0x2A4F00`) through the hypercall code page with `RCX = HvCallInputControl::Make(0x00E5U, ...)` (simple (single operation); memory-GPA calling (`RDX` input GPA, `R8` output GPA, 8-byte aligned)).
 - **Internal Behavior / Modes:** Fixed input `24B`, rep input elem `0B`, fixed output `272B`, rep output elem `0B`, dispatch flags `0x2`; Input payload struct `HvInputGetVpSetFromMda` (`6` field(s)); Output payload struct `HvOutputGetVpSetFromMda` (`3` field(s)); Reads hypervisor per-LP processor state via `GS:[0x30]`; Validates nullable/required pointer parameter(s) before body execution.
@@ -4394,7 +4394,7 @@ CbNt::Native::HvOutputGetVpSetFromMda outBuf{};
 
 **Kind:** `Hypercall` | **Code:** `0x00E7` | **RVA:** `0x28B500`
 
-Ring -1 Hyper-V hypercall `HvCallCreateIptBuffers` (`0x00E7`): invokes hypervisor `create ipt buffers` handler (provenance: `winhvr_pdb`; 0 Intel/AMD ABI diffs across `hvix64.exe` and `hvax64.exe`).
+Ring -1 hypervisor call `HvCallCreateIptBuffers` (call code `0x00E7`) creates ipt buffers through the `vmcall`/`vmmcall` hypercall page, returning `HvCallResultValue` status in `RAX`.
 
 - **Boundary Transition:** Transitions from Ring 0/VTL0/VTL1 into Ring -1 via `vmcall` (Intel VMX -> `hvix64+0x28B500`) or `vmmcall` (AMD SVM -> `hvax64+0x29F980`) through the hypercall code page with `RCX = HvCallInputControl::Make(0x00E7U, ...)` (simple (single operation); memory-GPA calling (`RDX` input GPA, `R8` output GPA, 8-byte aligned)).
 - **Internal Behavior / Modes:** Fixed input `8B`, rep input elem `0B`, fixed output `8B`, rep output elem `0B`, dispatch flags `0x0`; Input payload struct `HvInputCreateIptBuffers` (`1` field(s)); Output payload struct `HvOutputCreateIptBuffers` (`1` field(s)); Thin forwarding/tail-call wrapper delegating directly to inner implementation.
@@ -4420,7 +4420,7 @@ CbNt::Native::HvOutputCreateIptBuffers outBuf{};
 
 **Kind:** `Hypercall` | **Code:** `0x00E8` | **RVA:** `0x28B520`
 
-Ring -1 Hyper-V hypercall `HvCallDeleteIptBuffers` (`0x00E8`): invokes hypervisor `delete ipt buffers` handler (provenance: `winhvr_pdb`; 0 Intel/AMD ABI diffs across `hvix64.exe` and `hvax64.exe`).
+Ring -1 hypervisor call `HvCallDeleteIptBuffers` (call code `0x00E8`) deletes ipt buffers through the `vmcall`/`vmmcall` hypercall page, returning `HvCallResultValue` status in `RAX`.
 
 - **Boundary Transition:** Transitions from Ring 0/VTL0/VTL1 into Ring -1 via `vmcall` (Intel VMX -> `hvix64+0x28B520`) or `vmmcall` (AMD SVM -> `hvax64+0x29F980`) through the hypercall code page with `RCX = HvCallInputControl::Make(0x00E8U, ...)` (simple (single operation); memory-GPA calling (`RDX` input GPA, `R8` output GPA, 8-byte aligned)).
 - **Internal Behavior / Modes:** Fixed input `8B`, rep input elem `0B`, fixed output `0B`, rep output elem `0B`, dispatch flags `0x0`; Input payload struct `HvInputDeleteIptBuffers` (`1` field(s)); Thin forwarding/tail-call wrapper delegating directly to inner implementation.
@@ -4444,7 +4444,7 @@ CbNt::Native::HvInputDeleteIptBuffers inBuf{};
 
 **Kind:** `Hypercall` | **Code:** `0x00E9` | **RVA:** `0x28B390`
 
-Ring -1 Hyper-V hypercall `HvCallControlHypervisorIptTrace` (`0x00E9`): invokes hypervisor `control hypervisor ipt trace` handler (provenance: `winhvr_pdb`; 0 Intel/AMD ABI diffs across `hvix64.exe` and `hvax64.exe`).
+Ring -1 hypervisor call `HvCallControlHypervisorIptTrace` (call code `0x00E9`) implements control hypervisor ipt trace through the `vmcall`/`vmmcall` hypercall page, returning `HvCallResultValue` status in `RAX`.
 
 - **Boundary Transition:** Transitions from Ring 0/VTL0/VTL1 into Ring -1 via `vmcall` (Intel VMX -> `hvix64+0x28B390`) or `vmmcall` (AMD SVM -> `hvax64+0x29F810`) through the hypercall code page with `RCX = HvCallInputControl::Make(0x00E9U, ...)` (simple (single operation); memory-GPA calling (`RDX` input GPA, `R8` output GPA, 8-byte aligned)).
 - **Internal Behavior / Modes:** Fixed input `2080B`, rep input elem `0B`, fixed output `4096B`, rep output elem `0B`, dispatch flags `0x0`; Input payload struct `HvInputControlHypervisorIptTrace` (`1` field(s)); Output payload struct `HvOutputControlHypervisorIptTrace` (`1` field(s)); Validates nullable/required pointer parameter(s) before body execution.
@@ -4470,7 +4470,7 @@ CbNt::Native::HvOutputControlHypervisorIptTrace outBuf{};
 
 **Kind:** `Hypercall` | **Code:** `0x00EA` | **RVA:** `0x27EC90`
 
-Ring -1 Hyper-V hypercall `HvCallReserveDeviceInterrupt` (`0x00EA`): invokes hypervisor `reserve device interrupt` handler (provenance: `winhvr_pdb`; 0 Intel/AMD ABI diffs across `hvix64.exe` and `hvax64.exe`).
+Ring -1 hypervisor call `HvCallReserveDeviceInterrupt` (call code `0x00EA`) implements reserve device interrupt through the `vmcall`/`vmmcall` hypercall page, returning `HvCallResultValue` status in `RAX`.
 
 - **Boundary Transition:** Transitions from Ring 0/VTL0/VTL1 into Ring -1 via `vmcall` (Intel VMX -> `hvix64+0x27EC90`) or `vmmcall` (AMD SVM -> `hvax64+0x2951E0`) through the hypercall code page with `RCX = HvCallInputControl::Make(0x00EAU, ...)` (simple (single operation); memory-GPA calling (`RDX` input GPA, `R8` output GPA, 8-byte aligned)).
 - **Internal Behavior / Modes:** Fixed input `56B`, rep input elem `0B`, fixed output `0B`, rep output elem `0B`, dispatch flags `0x0`; Input payload struct `HvInputReserveDeviceInterrupt` (`1` field(s)); Validates nullable/required pointer parameter(s) before body execution.
@@ -4494,7 +4494,7 @@ CbNt::Native::HvInputReserveDeviceInterrupt inBuf{};
 
 **Kind:** `Hypercall` | **Code:** `0x00EB` | **RVA:** `0x27E7A0`
 
-Ring -1 Hyper-V hypercall `HvCallPersistDevice` (`0x00EB`): invokes hypervisor `persist device` handler (provenance: `winhvr_pdb`; 0 Intel/AMD ABI diffs across `hvix64.exe` and `hvax64.exe`).
+Ring -1 hypervisor call `HvCallPersistDevice` (call code `0x00EB`) implements persist device through the `vmcall`/`vmmcall` hypercall page, returning `HvCallResultValue` status in `RAX`.
 
 - **Boundary Transition:** Transitions from Ring 0/VTL0/VTL1 into Ring -1 via `vmcall` (Intel VMX -> `hvix64+0x27E7A0`) or `vmmcall` (AMD SVM -> `hvax64+0x294CF0`) through the hypercall code page with `RCX = HvCallInputControl::Make(0x00EBU, ...)` (simple (single operation); memory-GPA calling (`RDX` input GPA, `R8` output GPA, 8-byte aligned)).
 - **Internal Behavior / Modes:** Fixed input `40B`, rep input elem `0B`, fixed output `0B`, rep output elem `0B`, dispatch flags `0x0`; Input payload struct `HvInputPersistDevice` (`1` field(s)); Reads hypervisor per-LP processor state via `GS:[0x30]`; Validates nullable/required pointer parameter(s) before body execution.
@@ -4518,7 +4518,7 @@ CbNt::Native::HvInputPersistDevice inBuf{};
 
 **Kind:** `Hypercall` | **Code:** `0x00EC` | **RVA:** `0x27F170`
 
-Ring -1 Hyper-V hypercall `HvCallUnpersistDevice` (`0x00EC`): invokes hypervisor `unpersist device` handler (provenance: `winhvr_pdb`; 0 Intel/AMD ABI diffs across `hvix64.exe` and `hvax64.exe`).
+Ring -1 hypervisor call `HvCallUnpersistDevice` (call code `0x00EC`) implements unpersist device through the `vmcall`/`vmmcall` hypercall page, returning `HvCallResultValue` status in `RAX`.
 
 - **Boundary Transition:** Transitions from Ring 0/VTL0/VTL1 into Ring -1 via `vmcall` (Intel VMX -> `hvix64+0x27F170`) or `vmmcall` (AMD SVM -> `hvax64+0x2956C0`) through the hypercall code page with `RCX = HvCallInputControl::Make(0x00ECU, ...)` (simple (single operation); memory-GPA calling (`RDX` input GPA, `R8` output GPA, 8-byte aligned)).
 - **Internal Behavior / Modes:** Fixed input `16B`, rep input elem `0B`, fixed output `0B`, rep output elem `0B`, dispatch flags `0x0`; Input payload struct `HvInputUnpersistDevice` (`1` field(s)); Reads hypervisor per-LP processor state via `GS:[0x30]`; Validates nullable/required pointer parameter(s) before body execution.
@@ -4542,7 +4542,7 @@ CbNt::Native::HvInputUnpersistDevice inBuf{};
 
 **Kind:** `Hypercall` | **Code:** `0x00ED` | **RVA:** `0x27E8D0`
 
-Ring -1 Hyper-V hypercall `HvCallPersistDeviceInterrupt` (`0x00ED`): invokes hypervisor `persist device interrupt` handler (provenance: `winhvr_pdb`; 0 Intel/AMD ABI diffs across `hvix64.exe` and `hvax64.exe`).
+Ring -1 hypervisor call `HvCallPersistDeviceInterrupt` (call code `0x00ED`) implements persist device interrupt through the `vmcall`/`vmmcall` hypercall page, returning `HvCallResultValue` status in `RAX`.
 
 - **Boundary Transition:** Transitions from Ring 0/VTL0/VTL1 into Ring -1 via `vmcall` (Intel VMX -> `hvix64+0x27E8D0`) or `vmmcall` (AMD SVM -> `hvax64+0x294E20`) through the hypercall code page with `RCX = HvCallInputControl::Make(0x00EDU, ...)` (simple (single operation); supports fast register-based calling (`RCX` control, `RDX`/`R8`/`XMM0..5` payload)).
 - **Internal Behavior / Modes:** Fixed input `48B`, rep input elem `0B`, fixed output `8B`, rep output elem `0B`, dispatch flags `0x0`; Input payload struct `HvInputPersistDeviceInterrupt` (`1` field(s)); Output payload struct `HvOutputPersistDeviceInterrupt` (`1` field(s)); Reads hypervisor per-LP processor state via `GS:[0x30]`; Validates nullable/required pointer parameter(s) before body execution.
@@ -4568,7 +4568,7 @@ CbNt::Native::HvOutputPersistDeviceInterrupt outBuf{};
 
 **Kind:** `Hypercall` | **Code:** `0x00EE` | **RVA:** `0x293DA0`
 
-Ring -1 Hyper-V hypercall `HvCallUpdatePerformanceStateCountersForLp` (`0x00EE`): invokes hypervisor `update performance state counters for lp` handler (provenance: `ntoskrnl_caller_pdb`; 0 Intel/AMD ABI diffs across `hvix64.exe` and `hvax64.exe`).
+Ring -1 hypervisor call `HvCallUpdatePerformanceStateCountersForLp` (call code `0x00EE`) updates performance state counters for lp through the `vmcall`/`vmmcall` hypercall page, returning `HvCallResultValue` status in `RAX`.
 
 - **Boundary Transition:** Transitions from Ring 0/VTL0/VTL1 into Ring -1 via `vmcall` (Intel VMX -> `hvix64+0x293DA0`) or `vmmcall` (AMD SVM -> `hvax64+0x23FDB0`) through the hypercall code page with `RCX = HvCallInputControl::Make(0x00EEU, ...)` (simple (single operation); memory-GPA calling (`RDX` input GPA, `R8` output GPA, 8-byte aligned)).
 - **Internal Behavior / Modes:** Fixed input `8B`, rep input elem `0B`, fixed output `0B`, rep output elem `0B`, dispatch flags `0x0`; Input payload struct `HvInputUpdatePerformanceStateCountersForLp` (`2` field(s)); Reads hypervisor per-LP processor state via `GS:[0x30]`.
@@ -4592,7 +4592,7 @@ CbNt::Native::HvInputUpdatePerformanceStateCountersForLp inBuf{};
 
 **Kind:** `Hypercall` | **Code:** `0x00EF` | **RVA:** `0x299A50`
 
-Ring -1 Hyper-V hypercall `HvCallImportIsolatedPages` (`0x00EF`): invokes hypervisor `import isolated pages` handler (provenance: `winhvr_pdb`; 0 Intel/AMD ABI diffs across `hvix64.exe` and `hvax64.exe`).
+Ring -1 hypervisor call `HvCallImportIsolatedPages` (call code `0x00EF`) imports isolated pages through the `vmcall`/`vmmcall` hypercall page, returning `HvCallResultValue` status in `RAX`.
 
 - **Boundary Transition:** Transitions from Ring 0/VTL0/VTL1 into Ring -1 via `vmcall` (Intel VMX -> `hvix64+0x299A50`) or `vmmcall` (AMD SVM -> `hvax64+0x2ABD20`) through the hypercall code page with `RCX = HvCallInputControl::Make(0x00EFU, ...)` (repeat (`RepCount` elements); memory-GPA calling (`RDX` input GPA, `R8` output GPA, 8-byte aligned)).
 - **Internal Behavior / Modes:** Fixed input `16B`, rep input elem `8B`, fixed output `0B`, rep output elem `0B`, dispatch flags `0x1`; Input payload struct `HvInputImportIsolatedPages` (`1` field(s)); Reads hypervisor per-LP processor state via `GS:[0x30]`; Validates nullable/required pointer parameter(s) before body execution.
@@ -4616,7 +4616,7 @@ CbNt::Native::HvInputImportIsolatedPages inBuf{};
 
 **Kind:** `Hypercall` | **Code:** `0x00F1` | **RVA:** `0x283110`
 
-Ring -1 Hyper-V hypercall `HvCallCompleteIsolatedImport` (`0x00F1`): invokes hypervisor `complete isolated import` handler (provenance: `securekernel_caller_pdb`; 0 Intel/AMD ABI diffs across `hvix64.exe` and `hvax64.exe`).
+Ring -1 hypervisor call `HvCallCompleteIsolatedImport` (call code `0x00F1`) implements complete isolated import through the `vmcall`/`vmmcall` hypercall page, returning `HvCallResultValue` status in `RAX`.
 
 - **Boundary Transition:** Transitions from Ring 0/VTL0/VTL1 into Ring -1 via `vmcall` (Intel VMX -> `hvix64+0x283110`) or `vmmcall` (AMD SVM -> `hvax64+0x298DA0`) through the hypercall code page with `RCX = HvCallInputControl::Make(0x00F1U, ...)` (simple (single operation); memory-GPA calling (`RDX` input GPA, `R8` output GPA, 8-byte aligned)).
 - **Internal Behavior / Modes:** Fixed input `3344B`, rep input elem `0B`, fixed output `0B`, rep output elem `0B`, dispatch flags `0x0`; Input payload struct `HvInputCompleteIsolatedImport` (`1` field(s)); Validates nullable/required pointer parameter(s) before body execution.
@@ -4640,7 +4640,7 @@ CbNt::Native::HvInputCompleteIsolatedImport inBuf{};
 
 **Kind:** `Hypercall` | **Code:** `0x00F2` | **RVA:** `0x299B90`
 
-Ring -1 Hyper-V hypercall `HvCallIssueSnpPspGuestRequest` (`0x00F2`): invokes hypervisor `issue snp psp guest request` handler (provenance: `winhvr_pdb`; 0 Intel/AMD ABI diffs across `hvix64.exe` and `hvax64.exe`).
+Ring -1 hypervisor call `HvCallIssueSnpPspGuestRequest` (call code `0x00F2`) implements issue snp psp guest request through the `vmcall`/`vmmcall` hypercall page, returning `HvCallResultValue` status in `RAX`.
 
 - **Boundary Transition:** Transitions from Ring 0/VTL0/VTL1 into Ring -1 via `vmcall` (Intel VMX -> `hvix64+0x299B90`) or `vmmcall` (AMD SVM -> `hvax64+0x2ABE10`) through the hypercall code page with `RCX = HvCallInputControl::Make(0x00F2U, ...)` (simple (single operation); memory-GPA calling (`RDX` input GPA, `R8` output GPA, 8-byte aligned)).
 - **Internal Behavior / Modes:** Fixed input `24B`, rep input elem `0B`, fixed output `0B`, rep output elem `0B`, dispatch flags `0x0`; Input payload struct `HvInputIssueSnpPspGuestRequest` (`1` field(s)); Reads hypervisor per-LP processor state via `GS:[0x30]`; Validates nullable/required pointer parameter(s) before body execution.
@@ -4664,7 +4664,7 @@ CbNt::Native::HvInputIssueSnpPspGuestRequest inBuf{};
 
 **Kind:** `Hypercall` | **Code:** `0x00F3` | **RVA:** `0x2926B0`
 
-Ring -1 Hyper-V hypercall `HvCallSignalEventWithSchedulerAssist` (`0x00F3`): invokes hypervisor `signal event with scheduler assist` handler (provenance: `winhvr_pdb`; 0 Intel/AMD ABI diffs across `hvix64.exe` and `hvax64.exe`).
+Ring -1 hypervisor call `HvCallSignalEventWithSchedulerAssist` (call code `0x00F3`) signals event with scheduler assist through the `vmcall`/`vmmcall` hypercall page, returning `HvCallResultValue` status in `RAX`.
 
 - **Boundary Transition:** Transitions from Ring 0/VTL0/VTL1 into Ring -1 via `vmcall` (Intel VMX -> `hvix64+0x2926B0`) or `vmmcall` (AMD SVM -> `hvax64+0x2A6060`) through the hypercall code page with `RCX = HvCallInputControl::Make(0x00F3U, ...)` (simple (single operation); memory-GPA calling (`RDX` input GPA, `R8` output GPA, 8-byte aligned)).
 - **Internal Behavior / Modes:** Fixed input `8B`, rep input elem `0B`, fixed output `16B`, rep output elem `0B`, dispatch flags `0x0`; Input payload struct `HvInputSignalEventWithSchedulerAssist` (`1` field(s)); Output payload struct `HvOutputSignalEventWithSchedulerAssist` (`1` field(s)); Reads hypervisor per-LP processor state via `GS:[0x30]`.
@@ -4690,7 +4690,7 @@ CbNt::Native::HvOutputSignalEventWithSchedulerAssist outBuf{};
 
 **Kind:** `Hypercall` | **Code:** `0x00F4` | **RVA:** `0x277C70`
 
-Ring -1 Hyper-V hypercall `HvCallGetVpCpuidValues` (`0x00F4`): invokes hypervisor `get vp cpuid values` handler (provenance: `winhvr_pdb`; 0 Intel/AMD ABI diffs across `hvix64.exe` and `hvax64.exe`).
+Ring -1 hypervisor call `HvCallGetVpCpuidValues` (call code `0x00F4`) retrieves virtual processor cpuid values through the `vmcall`/`vmmcall` hypercall page, returning `HvCallResultValue` status in `RAX`.
 
 - **Boundary Transition:** Transitions from Ring 0/VTL0/VTL1 into Ring -1 via `vmcall` (Intel VMX -> `hvix64+0x277C70`) or `vmmcall` (AMD SVM -> `hvax64+0x28EF80`) through the hypercall code page with `RCX = HvCallInputControl::Make(0x00F4U, ...)` (repeat (`RepCount` elements); memory-GPA calling (`RDX` input GPA, `R8` output GPA, 8-byte aligned)).
 - **Internal Behavior / Modes:** Fixed input `24B`, rep input elem `24B`, fixed output `0B`, rep output elem `16B`, dispatch flags `0x1`; Input payload struct `HvInputGetVpCpuidValues` (`4` field(s)); Reads hypervisor per-LP processor state via `GS:[0x30]`; Validates nullable/required pointer parameter(s) before body execution.
@@ -4715,7 +4715,7 @@ CbNt::Native::HvInputGetVpCpuidValues inBuf{};
 
 **Kind:** `Hypercall` | **Code:** `0x00F5` | **RVA:** `0x28F900`
 
-Unpublished active Ring -1 Hyper-V hypercall slot `0x00F5` dispatched by both `hvix64.exe` (Intel VMX, RVA `0x28F900`) and `hvax64.exe` (AMD SVM, RVA `0x2A33C0`) with identical dispatch-table geometry; no first-party TLFS name or kernel caller symbol exists in Build 26340.
+Unpublished active Ring -1 hypervisor hypercall slot `0x00F5` dispatched by both `hvix64.exe` (Intel VMX, RVA `0x28F900`) and `hvax64.exe` (AMD SVM, RVA `0x2A33C0`) with identical dispatch-table geometry; no first-party TLFS name or kernel caller symbol exists in Build 26340.
 
 - **Boundary Transition:** Transitions from Ring 0/VTL0/VTL1 into Ring -1 via `vmcall` (Intel VMX -> `hvix64+0x28F900`) or `vmmcall` (AMD SVM -> `hvax64+0x2A33C0`) through the hypercall code page with `RCX = HvCallInputControl::Make(0x00F5U, ...)` (repeat (`RepCount` elements); memory-GPA calling (`RDX` input GPA, `R8` output GPA, 8-byte aligned)).
 - **Internal Behavior / Modes:** Fixed input `0B`, rep input elem `8B`, fixed output `0B`, rep output elem `8B`, dispatch flags `0x1`; Reads hypervisor per-LP processor state via `GS:[0x30]`; Validates nullable/required pointer parameter(s) before body execution.
@@ -4738,7 +4738,7 @@ const auto* desc = CbNt::Native::Builds::Win11_26340_10032::FindHypercallByCode(
 
 **Kind:** `Hypercall` | **Code:** `0x00F6` | **RVA:** `0x298F60`
 
-Ring -1 Hyper-V hypercall `HvCallSetHwWatchdogConfig` (`0x00F6`): invokes hypervisor `set hw watchdog config` handler (provenance: `winhvr_pdb`; 0 Intel/AMD ABI diffs across `hvix64.exe` and `hvax64.exe`).
+Ring -1 hypervisor call `HvCallSetHwWatchdogConfig` (call code `0x00F6`) configures hw watchdog config through the `vmcall`/`vmmcall` hypercall page, returning `HvCallResultValue` status in `RAX`.
 
 - **Boundary Transition:** Transitions from Ring 0/VTL0/VTL1 into Ring -1 via `vmcall` (Intel VMX -> `hvix64+0x298F60`) or `vmmcall` (AMD SVM -> `hvax64+0x2AB2A0`) through the hypercall code page with `RCX = HvCallInputControl::Make(0x00F6U, ...)` (simple (single operation); memory-GPA calling (`RDX` input GPA, `R8` output GPA, 8-byte aligned)).
 - **Internal Behavior / Modes:** Fixed input `1B`, rep input elem `0B`, fixed output `0B`, rep output elem `0B`, dispatch flags `0x2`; Input payload struct `HvInputSetHwWatchdogConfig` (`1` field(s)); Straight-line execution (~6 decompiled lines, zero internal branches).
@@ -4762,7 +4762,7 @@ CbNt::Native::HvInputSetHwWatchdogConfig inBuf{};
 
 **Kind:** `Hypercall` | **Code:** `0x00F7` | **RVA:** `0x28FA80`
 
-Ring -1 Hyper-V hypercall `HvCallRemovePhysicalMemory` (`0x00F7`): invokes hypervisor `remove physical memory` handler (provenance: `winhvr_pdb`; 0 Intel/AMD ABI diffs across `hvix64.exe` and `hvax64.exe`).
+Ring -1 hypervisor call `HvCallRemovePhysicalMemory` (call code `0x00F7`) removes physical memory through the `vmcall`/`vmmcall` hypercall page, returning `HvCallResultValue` status in `RAX`.
 
 - **Boundary Transition:** Transitions from Ring 0/VTL0/VTL1 into Ring -1 via `vmcall` (Intel VMX -> `hvix64+0x28FA80`) or `vmmcall` (AMD SVM -> `hvax64+0x2A3540`) through the hypercall code page with `RCX = HvCallInputControl::Make(0x00F7U, ...)` (repeat (`RepCount` elements); memory-GPA calling (`RDX` input GPA, `R8` output GPA, 8-byte aligned)).
 - **Internal Behavior / Modes:** Fixed input `16B`, rep input elem `0B`, fixed output `0B`, rep output elem `0B`, dispatch flags `0x1`; Input payload struct `HvInputRemovePhysicalMemory` (`2` field(s)); Reads hypervisor per-LP processor state via `GS:[0x30]`; Validates nullable/required pointer parameter(s) before body execution.
@@ -4786,7 +4786,7 @@ CbNt::Native::HvInputRemovePhysicalMemory inBuf{};
 
 **Kind:** `Hypercall` | **Code:** `0x00F8` | **RVA:** `0x298F10`
 
-Ring -1 Hyper-V hypercall `HvCallLogHypervisorSystemConfig` (`0x00F8`): invokes hypervisor `log hypervisor system config` handler (provenance: `winhvr_pdb`; 0 Intel/AMD ABI diffs across `hvix64.exe` and `hvax64.exe`).
+Ring -1 hypervisor call `HvCallLogHypervisorSystemConfig` (call code `0x00F8`) records hypervisor system config through the `vmcall`/`vmmcall` hypercall page, returning `HvCallResultValue` status in `RAX`.
 
 - **Boundary Transition:** Transitions from Ring 0/VTL0/VTL1 into Ring -1 via `vmcall` (Intel VMX -> `hvix64+0x298F10`) or `vmmcall` (AMD SVM -> `hvax64+0x2AB250`) through the hypercall code page with `RCX = HvCallInputControl::Make(0x00F8U, ...)` (simple (single operation); memory-GPA calling (`RDX` input GPA, `R8` output GPA, 8-byte aligned)).
 - **Internal Behavior / Modes:** Fixed input `0B`, rep input elem `0B`, fixed output `0B`, rep output elem `0B`, dispatch flags `0x0`; Reads hypervisor per-LP processor state via `GS:[0x30]`.
@@ -4808,7 +4808,7 @@ const auto* desc = CbNt::Native::Builds::Win11_26340_10032::FindHypercallByCode(
 
 **Kind:** `Hypercall` | **Code:** `0x00FB` | **RVA:** `0x294ED0`
 
-Ring -1 Hyper-V hypercall `HvCallSubsumeInitializedMemory` (`0x00FB`): invokes hypervisor `subsume initialized memory` handler (provenance: `winhvr_pdb`; 0 Intel/AMD ABI diffs across `hvix64.exe` and `hvax64.exe`).
+Ring -1 hypervisor call `HvCallSubsumeInitializedMemory` (call code `0x00FB`) implements subsume initialized memory through the `vmcall`/`vmmcall` hypercall page, returning `HvCallResultValue` status in `RAX`.
 
 - **Boundary Transition:** Transitions from Ring 0/VTL0/VTL1 into Ring -1 via `vmcall` (Intel VMX -> `hvix64+0x294ED0`) or `vmmcall` (AMD SVM -> `hvax64+0x2A7D20`) through the hypercall code page with `RCX = HvCallInputControl::Make(0x00FBU, ...)` (repeat (`RepCount` elements); memory-GPA calling (`RDX` input GPA, `R8` output GPA, 8-byte aligned)).
 - **Internal Behavior / Modes:** Fixed input `8B`, rep input elem `8B`, fixed output `0B`, rep output elem `0B`, dispatch flags `0x1`; Input payload struct `HvInputSubsumeInitializedMemory` (`1` field(s)); Reads hypervisor per-LP processor state via `GS:[0x30]`; Validates nullable/required pointer parameter(s) before body execution.
@@ -4832,7 +4832,7 @@ CbNt::Native::HvInputSubsumeInitializedMemory inBuf{};
 
 **Kind:** `Hypercall` | **Code:** `0x00FC` | **RVA:** `0x289720`
 
-Ring -1 Hyper-V hypercall `HvCallSubsumeVp` (`0x00FC`): invokes hypervisor `subsume vp` handler (provenance: `winhvr_pdb`; 0 Intel/AMD ABI diffs across `hvix64.exe` and `hvax64.exe`).
+Ring -1 hypervisor call `HvCallSubsumeVp` (call code `0x00FC`) implements subsume virtual processor through the `vmcall`/`vmmcall` hypercall page, returning `HvCallResultValue` status in `RAX`.
 
 - **Boundary Transition:** Transitions from Ring 0/VTL0/VTL1 into Ring -1 via `vmcall` (Intel VMX -> `hvix64+0x289720`) or `vmmcall` (AMD SVM -> `hvax64+0x29E130`) through the hypercall code page with `RCX = HvCallInputControl::Make(0x00FCU, ...)` (simple (single operation); memory-GPA calling (`RDX` input GPA, `R8` output GPA, 8-byte aligned)).
 - **Internal Behavior / Modes:** Fixed input `16B`, rep input elem `0B`, fixed output `0B`, rep output elem `0B`, dispatch flags `0x0`; Input payload struct `HvInputSubsumeVp` (`1` field(s)); Reads hypervisor per-LP processor state via `GS:[0x30]`; Validates nullable/required pointer parameter(s) before body execution.
@@ -4856,7 +4856,7 @@ CbNt::Native::HvInputSubsumeVp inBuf{};
 
 **Kind:** `Hypercall` | **Code:** `0x00FD` | **RVA:** `0x294910`
 
-Ring -1 Hyper-V hypercall `HvCallDestroySubsumedContext` (`0x00FD`): invokes hypervisor `destroy subsumed context` handler (provenance: `winhvr_pdb`; 0 Intel/AMD ABI diffs across `hvix64.exe` and `hvax64.exe`).
+Ring -1 hypervisor call `HvCallDestroySubsumedContext` (call code `0x00FD`) destroys subsumed context through the `vmcall`/`vmmcall` hypercall page, returning `HvCallResultValue` status in `RAX`.
 
 - **Boundary Transition:** Transitions from Ring 0/VTL0/VTL1 into Ring -1 via `vmcall` (Intel VMX -> `hvix64+0x294910`) or `vmmcall` (AMD SVM -> `hvax64+0x2A77A0`) through the hypercall code page with `RCX = HvCallInputControl::Make(0x00FDU, ...)` (simple (single operation); memory-GPA calling (`RDX` input GPA, `R8` output GPA, 8-byte aligned)).
 - **Internal Behavior / Modes:** Fixed input `0B`, rep input elem `0B`, fixed output `0B`, rep output elem `0B`, dispatch flags `0x0`; Reads hypervisor per-LP processor state via `GS:[0x30]`; Validates nullable/required pointer parameter(s) before body execution.
@@ -4878,7 +4878,7 @@ const auto* desc = CbNt::Native::Builds::Win11_26340_10032::FindHypercallByCode(
 
 **Kind:** `Hypercall` | **Code:** `0x00FF` | **RVA:** `0x2947F0`
 
-Unpublished active Ring -1 Hyper-V hypercall slot `0x00FF` dispatched by both `hvix64.exe` (Intel VMX, RVA `0x2947F0`) and `hvax64.exe` (AMD SVM, RVA `0x2A7690`) with identical dispatch-table geometry; no first-party TLFS name or kernel caller symbol exists in Build 26340.
+Unpublished active Ring -1 hypervisor hypercall slot `0x00FF` dispatched by both `hvix64.exe` (Intel VMX, RVA `0x2947F0`) and `hvax64.exe` (AMD SVM, RVA `0x2A7690`) with identical dispatch-table geometry; no first-party TLFS name or kernel caller symbol exists in Build 26340.
 
 - **Boundary Transition:** Transitions from Ring 0/VTL0/VTL1 into Ring -1 via `vmcall` (Intel VMX -> `hvix64+0x2947F0`) or `vmmcall` (AMD SVM -> `hvax64+0x2A7690`) through the hypercall code page with `RCX = HvCallInputControl::Make(0x00FFU, ...)` (repeat (`RepCount` elements); memory-GPA calling (`RDX` input GPA, `R8` output GPA, 8-byte aligned)).
 - **Internal Behavior / Modes:** Fixed input `8B`, rep input elem `8B`, fixed output `0B`, rep output elem `0B`, dispatch flags `0x1`; Input payload struct `HvInputSlot_0x00FF` (`1` field(s)); Reads hypervisor per-LP processor state via `GS:[0x30]`; Validates nullable/required pointer parameter(s) before body execution.
@@ -4901,7 +4901,7 @@ CbNt::Native::HvInputSlot_0x00FF inBuf{};
 
 **Kind:** `Hypercall` | **Code:** `0x0100` | **RVA:** `0x27ED90`
 
-Ring -1 Hyper-V hypercall `HvCallSetDeviceCapabilities` (`0x0100`): invokes hypervisor `set device capabilities` handler (provenance: `ntoskrnl_caller_pdb`; 0 Intel/AMD ABI diffs across `hvix64.exe` and `hvax64.exe`).
+Ring -1 hypervisor call `HvCallSetDeviceCapabilities` (call code `0x0100`) configures device capabilities through the `vmcall`/`vmmcall` hypercall page, returning `HvCallResultValue` status in `RAX`.
 
 - **Boundary Transition:** Transitions from Ring 0/VTL0/VTL1 into Ring -1 via `vmcall` (Intel VMX -> `hvix64+0x27ED90`) or `vmmcall` (AMD SVM -> `hvax64+0x2952E0`) through the hypercall code page with `RCX = HvCallInputControl::Make(0x0100U, ...)` (simple (single operation); supports fast register-based calling (`RCX` control, `RDX`/`R8`/`XMM0..5` payload)).
 - **Internal Behavior / Modes:** Fixed input `24B`, rep input elem `0B`, fixed output `0B`, rep output elem `0B`, dispatch flags `0x0`; Input payload struct `HvInputSetDeviceCapabilities` (`1` field(s)); Validates nullable/required pointer parameter(s) before body execution.
@@ -4925,7 +4925,7 @@ CbNt::Native::HvInputSetDeviceCapabilities inBuf{};
 
 **Kind:** `Hypercall` | **Code:** `0x0101` | **RVA:** `0x283790`
 
-Ring -1 Hyper-V hypercall `HvCallGetPartitionPropertyEx` (`0x0101`): invokes hypervisor `get partition property ex` handler (provenance: `winhvr_pdb`; 0 Intel/AMD ABI diffs across `hvix64.exe` and `hvax64.exe`).
+Ring -1 hypervisor call `HvCallGetPartitionPropertyEx` (call code `0x0101`) retrieves partition property extended through the `vmcall`/`vmmcall` hypercall page, returning `HvCallResultValue` status in `RAX`.
 
 - **Boundary Transition:** Transitions from Ring 0/VTL0/VTL1 into Ring -1 via `vmcall` (Intel VMX -> `hvix64+0x283790`) or `vmmcall` (AMD SVM -> `hvax64+0x299420`) through the hypercall code page with `RCX = HvCallInputControl::Make(0x0101U, ...)` (simple (single operation); memory-GPA calling (`RDX` input GPA, `R8` output GPA, 8-byte aligned)).
 - **Internal Behavior / Modes:** Fixed input `24B`, rep input elem `0B`, fixed output `4072B`, rep output elem `0B`, dispatch flags `0x0`; Input payload struct `HvInputGetPartitionPropertyEx` (`1` field(s)); Output payload struct `HvOutputGetPartitionPropertyEx` (`1` field(s)); Validates nullable/required pointer parameter(s) before body execution.
@@ -4951,7 +4951,7 @@ CbNt::Native::HvOutputGetPartitionPropertyEx outBuf{};
 
 **Kind:** `Hypercall` | **Code:** `0x0102` | **RVA:** `0x28E080`
 
-Ring -1 Hyper-V hypercall `HvCallGetGpaRangesAccessState` (`0x0102`): invokes hypervisor `get gpa ranges access state` handler (provenance: `winhvr_pdb`; 0 Intel/AMD ABI diffs across `hvix64.exe` and `hvax64.exe`).
+Ring -1 hypervisor call `HvCallGetGpaRangesAccessState` (call code `0x0102`) retrieves GPA ranges access state through the `vmcall`/`vmmcall` hypercall page, returning `HvCallResultValue` status in `RAX`.
 
 - **Boundary Transition:** Transitions from Ring 0/VTL0/VTL1 into Ring -1 via `vmcall` (Intel VMX -> `hvix64+0x28E080`) or `vmmcall` (AMD SVM -> `hvax64+0x2A1B40`) through the hypercall code page with `RCX = HvCallInputControl::Make(0x0102U, ...)` (repeat (`RepCount` elements); memory-GPA calling (`RDX` input GPA, `R8` output GPA, 8-byte aligned)).
 - **Internal Behavior / Modes:** Fixed input `32B`, rep input elem `0B`, fixed output `0B`, rep output elem `1B`, dispatch flags `0x1`; Input payload struct `HvInputGetGpaRangesAccessState` (`1` field(s)); Validates nullable/required pointer parameter(s) before body execution.
@@ -4976,7 +4976,7 @@ CbNt::Native::HvInputGetGpaRangesAccessState inBuf{};
 
 **Kind:** `Hypercall` | **Code:** `0x0103` | **RVA:** `0x283D50`
 
-Ring -1 Hyper-V hypercall `HvCallRestoreTime` (`0x0103`): invokes hypervisor `restore time` handler (provenance: `ntoskrnl_caller_pdb`; 0 Intel/AMD ABI diffs across `hvix64.exe` and `hvax64.exe`).
+Ring -1 hypervisor call `HvCallRestoreTime` (call code `0x0103`) restores time through the `vmcall`/`vmmcall` hypercall page, returning `HvCallResultValue` status in `RAX`.
 
 - **Boundary Transition:** Transitions from Ring 0/VTL0/VTL1 into Ring -1 via `vmcall` (Intel VMX -> `hvix64+0x283D50`) or `vmmcall` (AMD SVM -> `hvax64+0x299950`) through the hypercall code page with `RCX = HvCallInputControl::Make(0x0103U, ...)` (simple (single operation); supports fast register-based calling (`RCX` control, `RDX`/`R8`/`XMM0..5` payload)).
 - **Internal Behavior / Modes:** Fixed input `32B`, rep input elem `0B`, fixed output `0B`, rep output elem `0B`, dispatch flags `0x0`; Input payload struct `HvInputRestoreTime` (`1` field(s)); Reads hypervisor per-LP processor state via `GS:[0x30]`; Validates nullable/required pointer parameter(s) before body execution.
@@ -5000,7 +5000,7 @@ CbNt::Native::HvInputRestoreTime inBuf{};
 
 **Kind:** `Hypercall` | **Code:** `0x0104` | **RVA:** `0x293C60`
 
-Ring -1 Hyper-V hypercall `HvCallQueryAssociatedProcessors` (`0x0104`): invokes hypervisor `query associated processors` handler (provenance: `ntoskrnl_caller_pdb`; 0 Intel/AMD ABI diffs across `hvix64.exe` and `hvax64.exe`).
+Ring -1 hypervisor call `HvCallQueryAssociatedProcessors` (call code `0x0104`) queries associated processors through the `vmcall`/`vmmcall` hypercall page, returning `HvCallResultValue` status in `RAX`.
 
 - **Boundary Transition:** Transitions from Ring 0/VTL0/VTL1 into Ring -1 via `vmcall` (Intel VMX -> `hvix64+0x293C60`) or `vmmcall` (AMD SVM -> `hvax64+0x2A6C70`) through the hypercall code page with `RCX = HvCallInputControl::Make(0x0104U, ...)` (simple (single operation); memory-GPA calling (`RDX` input GPA, `R8` output GPA, 8-byte aligned)).
 - **Internal Behavior / Modes:** Fixed input `8B`, rep input elem `0B`, fixed output `272B`, rep output elem `0B`, dispatch flags `0x0`; Input payload struct `HvInputQueryAssociatedProcessors` (`1` field(s)); Output payload struct `HvOutputQueryAssociatedProcessors` (`1` field(s)); Validates nullable/required pointer parameter(s) before body execution.
@@ -5026,7 +5026,7 @@ CbNt::Native::HvOutputQueryAssociatedProcessors outBuf{};
 
 **Kind:** `Hypercall` | **Code:** `0x0105` | **RVA:** `0x294D30`
 
-Ring -1 Hyper-V hypercall `HvCallQueryPartitionReservedPages` (`0x0105`): invokes hypervisor `query partition reserved pages` handler (provenance: `winhvr_pdb`; 0 Intel/AMD ABI diffs across `hvix64.exe` and `hvax64.exe`).
+Ring -1 hypervisor call `HvCallQueryPartitionReservedPages` (call code `0x0105`) queries partition reserved pages through the `vmcall`/`vmmcall` hypercall page, returning `HvCallResultValue` status in `RAX`.
 
 - **Boundary Transition:** Transitions from Ring 0/VTL0/VTL1 into Ring -1 via `vmcall` (Intel VMX -> `hvix64+0x294D30`) or `vmmcall` (AMD SVM -> `hvax64+0x2A7BB0`) through the hypercall code page with `RCX = HvCallInputControl::Make(0x0105U, ...)` (simple (single operation); memory-GPA calling (`RDX` input GPA, `R8` output GPA, 8-byte aligned)).
 - **Internal Behavior / Modes:** Fixed input `16B`, rep input elem `0B`, fixed output `4096B`, rep output elem `0B`, dispatch flags `0x0`; Input payload struct `HvInputQueryPartitionReservedPages` (`1` field(s)); Output payload struct `HvOutputQueryPartitionReservedPages` (`1` field(s)); Reads hypervisor per-LP processor state via `GS:[0x30]`; Validates nullable/required pointer parameter(s) before body execution.
@@ -5052,7 +5052,7 @@ CbNt::Native::HvOutputQueryPartitionReservedPages outBuf{};
 
 **Kind:** `Hypercall` | **Code:** `0x0106` | **RVA:** `0x28EAD0`
 
-Ring -1 Hyper-V hypercall `HvCallMemoryMappedIoRead` (`0x0106`): invokes hypervisor `memory mapped io read` handler (provenance: `microsoft_tlfs`; 0 Intel/AMD ABI diffs across `hvix64.exe` and `hvax64.exe`).
+Ring -1 hypervisor call `HvCallMemoryMappedIoRead` (call code `0x0106`) implements memory mapped I/O read through the `vmcall`/`vmmcall` hypercall page, returning `HvCallResultValue` status in `RAX`.
 
 - **Boundary Transition:** Transitions from Ring 0/VTL0/VTL1 into Ring -1 via `vmcall` (Intel VMX -> `hvix64+0x28EAD0`) or `vmmcall` (AMD SVM -> `hvax64+0x2A2590`) through the hypercall code page with `RCX = HvCallInputControl::Make(0x0106U, ...)` (simple (single operation); memory-GPA calling (`RDX` input GPA, `R8` output GPA, 8-byte aligned)).
 - **Internal Behavior / Modes:** Fixed input `16B`, rep input elem `0B`, fixed output `64B`, rep output elem `0B`, dispatch flags `0x0`; Input payload struct `HvInputMemoryMappedIoRead` (`3` field(s)); Output payload struct `HvOutputMemoryMappedIoRead` (`1` field(s)); Reads hypervisor per-LP processor state via `GS:[0x30]`.
@@ -5077,7 +5077,7 @@ CbNt::Native::HvOutputMemoryMappedIoRead outBuf{};
 
 **Kind:** `Hypercall` | **Code:** `0x0107` | **RVA:** `0x28EB60`
 
-Ring -1 Hyper-V hypercall `HvCallMemoryMappedIoWrite` (`0x0107`): invokes hypervisor `memory mapped io write` handler (provenance: `microsoft_tlfs`; 0 Intel/AMD ABI diffs across `hvix64.exe` and `hvax64.exe`).
+Ring -1 hypervisor call `HvCallMemoryMappedIoWrite` (call code `0x0107`) implements memory mapped I/O write through the `vmcall`/`vmmcall` hypercall page, returning `HvCallResultValue` status in `RAX`.
 
 - **Boundary Transition:** Transitions from Ring 0/VTL0/VTL1 into Ring -1 via `vmcall` (Intel VMX -> `hvix64+0x28EB60`) or `vmmcall` (AMD SVM -> `hvax64+0x2A2620`) through the hypercall code page with `RCX = HvCallInputControl::Make(0x0107U, ...)` (simple (single operation); memory-GPA calling (`RDX` input GPA, `R8` output GPA, 8-byte aligned)).
 - **Internal Behavior / Modes:** Fixed input `80B`, rep input elem `0B`, fixed output `0B`, rep output elem `0B`, dispatch flags `0x0`; Input payload struct `HvInputMemoryMappedIoWrite` (`4` field(s)); Reads hypervisor per-LP processor state via `GS:[0x30]`.
@@ -5100,7 +5100,7 @@ CbNt::Native::HvInputMemoryMappedIoWrite inBuf{};
 
 **Kind:** `Hypercall` | **Code:** `0x0108` | **RVA:** `0x28E5A0`
 
-Ring -1 Hyper-V hypercall `HvCallMapDmaRanges` (`0x0108`): invokes hypervisor `map dma ranges` handler (provenance: `ntoskrnl_caller_pdb`; 0 Intel/AMD ABI diffs across `hvix64.exe` and `hvax64.exe`).
+Ring -1 hypervisor call `HvCallMapDmaRanges` (call code `0x0108`) maps dma ranges through the `vmcall`/`vmmcall` hypercall page, returning `HvCallResultValue` status in `RAX`.
 
 - **Boundary Transition:** Transitions from Ring 0/VTL0/VTL1 into Ring -1 via `vmcall` (Intel VMX -> `hvix64+0x28E5A0`) or `vmmcall` (AMD SVM -> `hvax64+0x2A2060`) through the hypercall code page with `RCX = HvCallInputControl::Make(0x0108U, ...)` (repeat (`RepCount` elements); memory-GPA calling (`RDX` input GPA, `R8` output GPA, 8-byte aligned)).
 - **Internal Behavior / Modes:** Fixed input `0B`, rep input elem `16B`, fixed output `0B`, rep output elem `0B`, dispatch flags `0x1`; Reads hypervisor per-LP processor state via `GS:[0x30]`; Validates nullable/required pointer parameter(s) before body execution.
@@ -5123,7 +5123,7 @@ const auto* desc = CbNt::Native::Builds::Win11_26340_10032::FindHypercallByCode(
 
 **Kind:** `Hypercall` | **Code:** `0x0109` | **RVA:** `0x2907B0`
 
-Ring -1 Hyper-V hypercall `HvCallUnmapDmaRanges` (`0x0109`): invokes hypervisor `unmap dma ranges` handler (provenance: `ntoskrnl_caller_pdb`; 0 Intel/AMD ABI diffs across `hvix64.exe` and `hvax64.exe`).
+Ring -1 hypervisor call `HvCallUnmapDmaRanges` (call code `0x0109`) unmaps dma ranges through the `vmcall`/`vmmcall` hypercall page, returning `HvCallResultValue` status in `RAX`.
 
 - **Boundary Transition:** Transitions from Ring 0/VTL0/VTL1 into Ring -1 via `vmcall` (Intel VMX -> `hvix64+0x2907B0`) or `vmmcall` (AMD SVM -> `hvax64+0x2A42A0`) through the hypercall code page with `RCX = HvCallInputControl::Make(0x0109U, ...)` (repeat (`RepCount` elements); memory-GPA calling (`RDX` input GPA, `R8` output GPA, 8-byte aligned)).
 - **Internal Behavior / Modes:** Fixed input `0B`, rep input elem `16B`, fixed output `0B`, rep output elem `0B`, dispatch flags `0x1`; Reads hypervisor per-LP processor state via `GS:[0x30]`; Validates nullable/required pointer parameter(s) before body execution.
@@ -5146,7 +5146,7 @@ const auto* desc = CbNt::Native::Builds::Win11_26340_10032::FindHypercallByCode(
 
 **Kind:** `Hypercall` | **Code:** `0x010A` | **RVA:** `0x284120`
 
-Ring -1 Hyper-V hypercall `HvCallSetPartitionPropertyEx` (`0x010A`): invokes hypervisor `set partition property ex` handler (provenance: `microsoft_tlfs`; 0 Intel/AMD ABI diffs across `hvix64.exe` and `hvax64.exe`).
+Ring -1 hypervisor call `HvCallSetPartitionPropertyEx` (call code `0x010A`) configures partition property extended through the `vmcall`/`vmmcall` hypercall page, returning `HvCallResultValue` status in `RAX`.
 
 - **Boundary Transition:** Transitions from Ring 0/VTL0/VTL1 into Ring -1 via `vmcall` (Intel VMX -> `hvix64+0x284120`) or `vmmcall` (AMD SVM -> `hvax64+0x299D20`) through the hypercall code page with `RCX = HvCallInputControl::Make(0x010AU, ...)` (simple (single operation); memory-GPA calling (`RDX` input GPA, `R8` output GPA, 8-byte aligned)).
 - **Internal Behavior / Modes:** Fixed input `24B`, rep input elem `0B`, fixed output `0B`, rep output elem `0B`, dispatch flags `0x2`; Input payload struct `HvInputSetPartitionPropertyEx` (`4` field(s)); Reads hypervisor per-LP processor state via `GS:[0x30]`; Validates nullable/required pointer parameter(s) before body execution.
@@ -5169,7 +5169,7 @@ CbNt::Native::HvInputSetPartitionPropertyEx inBuf{};
 
 **Kind:** `Hypercall` | **Code:** `0x010B` | **RVA:** `0x27D620`
 
-Ring -1 Hyper-V hypercall `HvCallAttachPrQueue` (`0x010B`): invokes hypervisor `attach pr queue` handler (provenance: `ntoskrnl_caller_pdb`; 0 Intel/AMD ABI diffs across `hvix64.exe` and `hvax64.exe`).
+Ring -1 hypervisor call `HvCallAttachPrQueue` (call code `0x010B`) attaches pr queue through the `vmcall`/`vmmcall` hypercall page, returning `HvCallResultValue` status in `RAX`.
 
 - **Boundary Transition:** Transitions from Ring 0/VTL0/VTL1 into Ring -1 via `vmcall` (Intel VMX -> `hvix64+0x27D620`) or `vmmcall` (AMD SVM -> `hvax64+0x293B50`) through the hypercall code page with `RCX = HvCallInputControl::Make(0x010BU, ...)` (simple (single operation); supports fast register-based calling (`RCX` control, `RDX`/`R8`/`XMM0..5` payload)).
 - **Internal Behavior / Modes:** Fixed input `24B`, rep input elem `0B`, fixed output `0B`, rep output elem `0B`, dispatch flags `0x0`; Input payload struct `HvInputAttachPrQueue` (`1` field(s)); Reads hypervisor per-LP processor state via `GS:[0x30]`; Validates nullable/required pointer parameter(s) before body execution.
@@ -5193,7 +5193,7 @@ CbNt::Native::HvInputAttachPrQueue inBuf{};
 
 **Kind:** `Hypercall` | **Code:** `0x010C` | **RVA:** `0x27DE10`
 
-Ring -1 Hyper-V hypercall `HvCallDetachPrQueue` (`0x010C`): invokes hypervisor `detach pr queue` handler (provenance: `ntoskrnl_caller_pdb`; 0 Intel/AMD ABI diffs across `hvix64.exe` and `hvax64.exe`).
+Ring -1 hypervisor call `HvCallDetachPrQueue` (call code `0x010C`) detaches pr queue through the `vmcall`/`vmmcall` hypercall page, returning `HvCallResultValue` status in `RAX`.
 
 - **Boundary Transition:** Transitions from Ring 0/VTL0/VTL1 into Ring -1 via `vmcall` (Intel VMX -> `hvix64+0x27DE10`) or `vmmcall` (AMD SVM -> `hvax64+0x294340`) through the hypercall code page with `RCX = HvCallInputControl::Make(0x010CU, ...)` (simple (single operation); supports fast register-based calling (`RCX` control, `RDX`/`R8`/`XMM0..5` payload)).
 - **Internal Behavior / Modes:** Fixed input `16B`, rep input elem `0B`, fixed output `0B`, rep output elem `0B`, dispatch flags `0x0`; Input payload struct `HvInputDetachPrQueue` (`1` field(s)); Reads hypervisor per-LP processor state via `GS:[0x30]`; Validates nullable/required pointer parameter(s) before body execution.
@@ -5217,7 +5217,7 @@ CbNt::Native::HvInputDetachPrQueue inBuf{};
 
 **Kind:** `Hypercall` | **Code:** `0x010D` | **RVA:** `0x27EB40`
 
-Ring -1 Hyper-V hypercall `HvCallReserveDeviceDomainAttachment` (`0x010D`): invokes hypervisor `reserve device domain attachment` handler (provenance: `ntoskrnl_caller_pdb`; 0 Intel/AMD ABI diffs across `hvix64.exe` and `hvax64.exe`).
+Ring -1 hypervisor call `HvCallReserveDeviceDomainAttachment` (call code `0x010D`) implements reserve device domain attachment through the `vmcall`/`vmmcall` hypercall page, returning `HvCallResultValue` status in `RAX`.
 
 - **Boundary Transition:** Transitions from Ring 0/VTL0/VTL1 into Ring -1 via `vmcall` (Intel VMX -> `hvix64+0x27EB40`) or `vmmcall` (AMD SVM -> `hvax64+0x295090`) through the hypercall code page with `RCX = HvCallInputControl::Make(0x010DU, ...)` (simple (single operation); supports fast register-based calling (`RCX` control, `RDX`/`R8`/`XMM0..5` payload)).
 - **Internal Behavior / Modes:** Fixed input `32B`, rep input elem `0B`, fixed output `0B`, rep output elem `0B`, dispatch flags `0x0`; Input payload struct `HvInputReserveDeviceDomainAttachment` (`1` field(s)); Reads hypervisor per-LP processor state via `GS:[0x30]`; Validates nullable/required pointer parameter(s) before body execution.
@@ -5241,7 +5241,7 @@ CbNt::Native::HvInputReserveDeviceDomainAttachment inBuf{};
 
 **Kind:** `Hypercall` | **Code:** `0x010E` | **RVA:** `0x27F240`
 
-Ring -1 Hyper-V hypercall `HvCallUnreserveDeviceDomainAttachment` (`0x010E`): invokes hypervisor `unreserve device domain attachment` handler (provenance: `ntoskrnl_caller_pdb`; 0 Intel/AMD ABI diffs across `hvix64.exe` and `hvax64.exe`).
+Ring -1 hypervisor call `HvCallUnreserveDeviceDomainAttachment` (call code `0x010E`) implements unreserve device domain attachment through the `vmcall`/`vmmcall` hypercall page, returning `HvCallResultValue` status in `RAX`.
 
 - **Boundary Transition:** Transitions from Ring 0/VTL0/VTL1 into Ring -1 via `vmcall` (Intel VMX -> `hvix64+0x27F240`) or `vmmcall` (AMD SVM -> `hvax64+0x295790`) through the hypercall code page with `RCX = HvCallInputControl::Make(0x010EU, ...)` (simple (single operation); supports fast register-based calling (`RCX` control, `RDX`/`R8`/`XMM0..5` payload)).
 - **Internal Behavior / Modes:** Fixed input `16B`, rep input elem `0B`, fixed output `0B`, rep output elem `0B`, dispatch flags `0x0`; Input payload struct `HvInputUnreserveDeviceDomainAttachment` (`1` field(s)); Validates nullable/required pointer parameter(s) before body execution.
@@ -5265,7 +5265,7 @@ CbNt::Native::HvInputUnreserveDeviceDomainAttachment inBuf{};
 
 **Kind:** `Hypercall` | **Code:** `0x010F` | **RVA:** `0x27FAC0`
 
-Ring -1 Hyper-V hypercall `HvCallDisableHypEx` (`0x010F`): invokes hypervisor `disable hyp ex` handler (provenance: `microsoft_tlfs`; 0 Intel/AMD ABI diffs across `hvix64.exe` and `hvax64.exe`).
+Ring -1 hypervisor call `HvCallDisableHypEx` (call code `0x010F`) disables hyp extended through the `vmcall`/`vmmcall` hypercall page, returning `HvCallResultValue` status in `RAX`.
 
 - **Boundary Transition:** Transitions from Ring 0/VTL0/VTL1 into Ring -1 via `vmcall` (Intel VMX -> `hvix64+0x27FAC0`) or `vmmcall` (AMD SVM -> `hvax64+0x295F50`) through the hypercall code page with `RCX = HvCallInputControl::Make(0x010FU, ...)` (simple (single operation); memory-GPA calling (`RDX` input GPA, `R8` output GPA, 8-byte aligned)).
 - **Internal Behavior / Modes:** Fixed input `16B`, rep input elem `0B`, fixed output `0B`, rep output elem `0B`, dispatch flags `0x0`; Input payload struct `HvInputDisableHypEx` (`2` field(s)); Reads hypervisor per-LP processor state via `GS:[0x30]`; Validates nullable/required pointer parameter(s) before body execution.
@@ -5288,7 +5288,7 @@ CbNt::Native::HvInputDisableHypEx inBuf{};
 
 **Kind:** `Hypercall` | **Code:** `0x0112` | **RVA:** `0x28D6C0`
 
-Ring -1 Hyper-V hypercall `HvCallPinGpaPageRanges` (`0x0112`): invokes hypervisor `pin gpa page ranges` handler (provenance: `vid_dispatch_pdb`; 0 Intel/AMD ABI diffs across `hvix64.exe` and `hvax64.exe`).
+Ring -1 hypervisor call `HvCallPinGpaPageRanges` (call code `0x0112`) pins GPA page ranges through the `vmcall`/`vmmcall` hypercall page, returning `HvCallResultValue` status in `RAX`.
 
 - **Boundary Transition:** Transitions from Ring 0/VTL0/VTL1 into Ring -1 via `vmcall` (Intel VMX -> `hvix64+0x28D6C0`) or `vmmcall` (AMD SVM -> `hvax64+0x2A13E0`) through the hypercall code page with `RCX = HvCallInputControl::Make(0x0112U, ...)` (repeat (`RepCount` elements); memory-GPA calling (`RDX` input GPA, `R8` output GPA, 8-byte aligned)).
 - **Internal Behavior / Modes:** Fixed input `8B`, rep input elem `8B`, fixed output `0B`, rep output elem `0B`, dispatch flags `0x1`; Input payload struct `HvInputPinGpaPageRanges` (`1` field(s)); Reads hypervisor per-LP processor state via `GS:[0x30]`.
@@ -5312,7 +5312,7 @@ CbNt::Native::HvInputPinGpaPageRanges inBuf{};
 
 **Kind:** `Hypercall` | **Code:** `0x0113` | **RVA:** `0x28D6C0`
 
-Ring -1 Hyper-V hypercall `HvCallUnpinGpaPageRanges` (`0x0113`): invokes hypervisor `unpin gpa page ranges` handler (provenance: `vid_dispatch_pdb`; 0 Intel/AMD ABI diffs across `hvix64.exe` and `hvax64.exe`).
+Ring -1 hypervisor call `HvCallUnpinGpaPageRanges` (call code `0x0113`) unpins GPA page ranges through the `vmcall`/`vmmcall` hypercall page, returning `HvCallResultValue` status in `RAX`.
 
 - **Boundary Transition:** Transitions from Ring 0/VTL0/VTL1 into Ring -1 via `vmcall` (Intel VMX -> `hvix64+0x28D6C0`) or `vmmcall` (AMD SVM -> `hvax64+0x2A13E0`) through the hypercall code page with `RCX = HvCallInputControl::Make(0x0113U, ...)` (repeat (`RepCount` elements); memory-GPA calling (`RDX` input GPA, `R8` output GPA, 8-byte aligned)).
 - **Internal Behavior / Modes:** Fixed input `8B`, rep input elem `8B`, fixed output `0B`, rep output elem `0B`, dispatch flags `0x1`; Input payload struct `HvInputUnpinGpaPageRanges` (`1` field(s)); Reads hypervisor per-LP processor state via `GS:[0x30]`.
@@ -5336,7 +5336,7 @@ CbNt::Native::HvInputUnpinGpaPageRanges inBuf{};
 
 **Kind:** `Hypercall` | **Code:** `0x0114` | **RVA:** `0x289A90`
 
-Ring -1 Hyper-V hypercall `HvCallWakeVirtualProcessors` (`0x0114`): invokes hypervisor `wake virtual processors` handler (provenance: `ntoskrnl_caller_pdb`; 0 Intel/AMD ABI diffs across `hvix64.exe` and `hvax64.exe`).
+Ring -1 hypervisor call `HvCallWakeVirtualProcessors` (call code `0x0114`) implements wake virtual processors through the `vmcall`/`vmmcall` hypercall page, returning `HvCallResultValue` status in `RAX`.
 
 - **Boundary Transition:** Transitions from Ring 0/VTL0/VTL1 into Ring -1 via `vmcall` (Intel VMX -> `hvix64+0x289A90`) or `vmmcall` (AMD SVM -> `hvax64+0x29E4A0`) through the hypercall code page with `RCX = HvCallInputControl::Make(0x0114U, ...)` (simple (single operation); supports fast register-based calling (`RCX` control, `RDX`/`R8`/`XMM0..5` payload)).
 - **Internal Behavior / Modes:** Fixed input `24B`, rep input elem `0B`, fixed output `0B`, rep output elem `0B`, dispatch flags `0x2`; Input payload struct `HvInputWakeVirtualProcessors` (`3` field(s)); Reads hypervisor per-LP processor state via `GS:[0x30]`; Validates nullable/required pointer parameter(s) before body execution.
@@ -5360,7 +5360,7 @@ CbNt::Native::HvInputWakeVirtualProcessors inBuf{};
 
 **Kind:** `Hypercall` | **Code:** `0x0115` | **RVA:** `0x28C000`
 
-Ring -1 Hyper-V hypercall `HvCallSetCpuGroupAffinity` (`0x0115`): invokes hypervisor `set cpu group affinity` handler (provenance: `winhvr_pdb`; 0 Intel/AMD ABI diffs across `hvix64.exe` and `hvax64.exe`).
+Ring -1 hypervisor call `HvCallSetCpuGroupAffinity` (call code `0x0115`) configures cpu group affinity through the `vmcall`/`vmmcall` hypercall page, returning `HvCallResultValue` status in `RAX`.
 
 - **Boundary Transition:** Transitions from Ring 0/VTL0/VTL1 into Ring -1 via `vmcall` (Intel VMX -> `hvix64+0x28C000`) or `vmmcall` (AMD SVM -> `hvax64+0x2A02D0`) through the hypercall code page with `RCX = HvCallInputControl::Make(0x0115U, ...)` (simple (single operation); memory-GPA calling (`RDX` input GPA, `R8` output GPA, 8-byte aligned)).
 - **Internal Behavior / Modes:** Fixed input `280B`, rep input elem `0B`, fixed output `0B`, rep output elem `0B`, dispatch flags `0x0`; Input payload struct `HvInputSetCpuGroupAffinity` (`1` field(s)); Reads hypervisor per-LP processor state via `GS:[0x30]`.
@@ -5384,7 +5384,7 @@ CbNt::Native::HvInputSetCpuGroupAffinity inBuf{};
 
 **Kind:** `ExtendedHypercall` | **Code:** `0x8000`
 
-Extended Hyper-V partition hypercall `HvExtCallUnimplemented` (`0x8000`) handled by `vid.sys` (`vid!VidExtHypercallHandlerUnimplemented`).
+Extended hypervisor partition hypercall `HvExtCallUnimplemented` (`0x8000`) handled by `vid.sys` (`vid!VidExtHypercallHandlerUnimplemented`).
 
 - **Boundary Transition:** Dispatched through `vid.sys!VidExtHypercallExtendedDispatchTable` via extended hypercall call code `0x8000` (`hvcall` >= `0x8000`).
 - **Internal Behavior / Modes:** Fixed input `0B`, rep input `0B`, fixed output `0B`, rep output `0B`..
@@ -5403,7 +5403,7 @@ constexpr auto ctl = CbNt::Native::HvCallInputControl::Make(0x8000U, false, 0U, 
 
 **Kind:** `ExtendedHypercall` | **Code:** `0x8001`
 
-Extended Hyper-V partition hypercall `HvExtCallQueryCapabilities` (`0x8001`) handled by `vid.sys` (`vid!VidExtHypercallHandlerQueryCapabilities`).
+Extended hypervisor partition hypercall `HvExtCallQueryCapabilities` (`0x8001`) handled by `vid.sys` (`vid!VidExtHypercallHandlerQueryCapabilities`).
 
 - **Boundary Transition:** Dispatched through `vid.sys!VidExtHypercallExtendedDispatchTable` via extended hypercall call code `0x8001` (`hvcall` >= `0x8000`).
 - **Internal Behavior / Modes:** Fixed input `0B`, rep input `0B`, fixed output `8B`, rep output `0B`..
@@ -5422,7 +5422,7 @@ constexpr auto ctl = CbNt::Native::HvCallInputControl::Make(0x8001U, false, 0U, 
 
 **Kind:** `ExtendedHypercall` | **Code:** `0x8002`
 
-Extended Hyper-V partition hypercall `HvExtCallGetBootZeroedMemory` (`0x8002`) handled by `vid.sys` (`vid!VidExtHypercallHandlerGetBootZeroedMemory`).
+Extended hypervisor partition hypercall `HvExtCallGetBootZeroedMemory` (`0x8002`) handled by `vid.sys` (`vid!VidExtHypercallHandlerGetBootZeroedMemory`).
 
 - **Boundary Transition:** Dispatched through `vid.sys!VidExtHypercallExtendedDispatchTable` via extended hypercall call code `0x8002` (`hvcall` >= `0x8000`).
 - **Internal Behavior / Modes:** Fixed input `0B`, rep input `0B`, fixed output `4088B`, rep output `0B`..
@@ -5441,7 +5441,7 @@ constexpr auto ctl = CbNt::Native::HvCallInputControl::Make(0x8002U, false, 0U, 
 
 **Kind:** `ExtendedHypercall` | **Code:** `0x8003`
 
-Extended Hyper-V partition hypercall `HvExtCallMemoryHeatHintSync` (`0x8003`) handled by `vid.sys` (`vid!VidExtHypercallHandlerMemoryHeatHintSync`).
+Extended hypervisor partition hypercall `HvExtCallMemoryHeatHintSync` (`0x8003`) handled by `vid.sys` (`vid!VidExtHypercallHandlerMemoryHeatHintSync`).
 
 - **Boundary Transition:** Dispatched through `vid.sys!VidExtHypercallExtendedDispatchTable` via extended hypercall call code `0x8003` (`hvcall` >= `0x8000`).
 - **Internal Behavior / Modes:** Fixed input `8B`, rep input `8B`, fixed output `0B`, rep output `0B`..
@@ -5460,7 +5460,7 @@ constexpr auto ctl = CbNt::Native::HvCallInputControl::Make(0x8003U, false, 0U, 
 
 **Kind:** `ExtendedHypercall` | **Code:** `0x8004`
 
-Extended Hyper-V partition hypercall `HvExtCallEpfSetup` (`0x8004`) handled by `vid.sys` (`vid!VidExtHypercallHandlerEpfSetup`).
+Extended hypervisor partition hypercall `HvExtCallEpfSetup` (`0x8004`) handled by `vid.sys` (`vid!VidExtHypercallHandlerEpfSetup`).
 
 - **Boundary Transition:** Dispatched through `vid.sys!VidExtHypercallExtendedDispatchTable` via extended hypercall call code `0x8004` (`hvcall` >= `0x8000`).
 - **Internal Behavior / Modes:** Fixed input `24B`, rep input `0B`, fixed output `8B`, rep output `0B`..
@@ -5479,7 +5479,7 @@ constexpr auto ctl = CbNt::Native::HvCallInputControl::Make(0x8004U, false, 0U, 
 
 **Kind:** `ExtendedHypercall` | **Code:** `0x8005`
 
-Extended Hyper-V partition hypercall `HvExtCallSchedulerAssistSetup` (`0x8005`) handled by `vid.sys` (`vid!VidExtHypercallHandlerSchedulerAssistSetup`).
+Extended hypervisor partition hypercall `HvExtCallSchedulerAssistSetup` (`0x8005`) handled by `vid.sys` (`vid!VidExtHypercallHandlerSchedulerAssistSetup`).
 
 - **Boundary Transition:** Dispatched through `vid.sys!VidExtHypercallExtendedDispatchTable` via extended hypercall call code `0x8005` (`hvcall` >= `0x8000`).
 - **Internal Behavior / Modes:** Fixed input `16B`, rep input `0B`, fixed output `0B`, rep output `0B`..
@@ -5498,7 +5498,7 @@ constexpr auto ctl = CbNt::Native::HvCallInputControl::Make(0x8005U, false, 0U, 
 
 **Kind:** `ExtendedHypercall` | **Code:** `0x8006`
 
-Extended Hyper-V partition hypercall `HvExtCallMemoryHeatHintAsync` (`0x8006`) handled by `vid.sys` (`vid!VidExtHypercallHandlerMemoryHeatHintAsync`).
+Extended hypervisor partition hypercall `HvExtCallMemoryHeatHintAsync` (`0x8006`) handled by `vid.sys` (`vid!VidExtHypercallHandlerMemoryHeatHintAsync`).
 
 - **Boundary Transition:** Dispatched through `vid.sys!VidExtHypercallExtendedDispatchTable` via extended hypercall call code `0x8006` (`hvcall` >= `0x8000`).
 - **Internal Behavior / Modes:** Fixed input `8B`, rep input `8B`, fixed output `0B`, rep output `8B`..

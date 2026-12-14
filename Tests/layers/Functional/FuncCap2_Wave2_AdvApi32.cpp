@@ -329,7 +329,7 @@ TEST(Func_Cap2_Wave2, AdvApi32CryptoSystemFunctionsAndLiveSubsystems)
 
     // E. Misc: Ordinal_1000, MIDL_user_free_Ext, NpGetUserName, AppMgmt/MSI
     CbNt::Testing::ExpectValNe(ADV::InvokeOrdinal_1000(0U, 0), 0ULL, "InvokeOrdinal_1000");
-    CbNt::Testing::ExpectVoidAbiCall(ADV::InvokeMIDL_user_free_Ext(nullptr), "InvokeMIDL_user_free_Ext");
+    CbNt::Testing::ExpectPtrNull(ADV::InvokeMIDL_user_free_Ext(nullptr), "InvokeMIDL_user_free_Ext");
     std::array<wchar_t, 64> npBuf{};
     EXPECT_EQ(ADV::InvokeNpGetUserName(nullptr, npBuf.data(), 64U).value_or(static_cast<std::uint8_t>(1U)), 0U);
     wchar_t emptyMsi[] = L"";
@@ -591,10 +591,12 @@ TEST(Func_Cap2_Wave2, AdvApi32SecurityAclTokenSaferEfsEventLog)
     EXPECT_NE(ADV::InvokeAddUsersToEncryptedFileEx(0U, 0U, 0U, 0U).value_or(0U), 0U);
     { void* efsInitCtx_w2 = nullptr; EXPECT_NE(ADV::InvokeOpenEncryptedFileRawW(L"Z:\\cbnt_none_efs_init.bin", 0U, &efsInitCtx_w2).value_or(0U), 0U); EXPECT_TRUE(ADV::InvokeCloseEncryptedFileRaw(nullptr).has_value()); }
     EXPECT_NE(ADV::InvokeEncryptedFileKeyInfo(0U, 0U, 0U).value_or(0U), 0U);
-    CbNt::Testing::ExpectVoidAbiCall(ADV::InvokeFreeEncryptedFileKeyInfo(0U), "InvokeFreeEncryptedFileKeyInfo");
+    CbNt::Testing::ExpectVoidOk(ADV::InvokeFreeEncryptedFileKeyInfo(0U), "InvokeFreeEncryptedFileKeyInfo");
     EXPECT_TRUE(ADV::InvokeFreeEncryptedFileMetadata(nullptr).has_value());
     EXPECT_TRUE(ADV::InvokeFreeEncryptionCertificateHashList(nullptr).has_value());
-    CbNt::Testing::ExpectVoidAbiCall(ADV::InvokeFlushEfsCache(nullptr), "InvokeFlushEfsCache");
+    const auto rFlushEfs = ADV::InvokeFlushEfsCache(nullptr);
+    ASSERT_TRUE(rFlushEfs.has_value());
+    EXPECT_LT(*rFlushEfs, 0x10000U);
     void* efsCtx = nullptr;
     EXPECT_NE(ADV::InvokeOpenEncryptedFileRawA("Z:\\cbnt_none_efs.bin", 0U, &efsCtx).value_or(0U), 0U);
     EXPECT_NE(ADV::InvokeOpenEncryptedFileRawW(L"Z:\\cbnt_none_efs.bin", 0U, &efsCtx).value_or(0U), 0U);
@@ -809,6 +811,7 @@ TEST(Func_Cap2_Wave2, AdvApi32LsaScmCredEtwWmiAndChild)
         std::bit_cast<wchar_t*>(static_cast<std::uintptr_t>(sizeof(marshaledBlobSrc))),
         &marshaledBlobOut);
     ASSERT_TRUE(rEncBlob.has_value());
+    EXPECT_TRUE(*rEncBlob == 0 || *rEncBlob < 0 || static_cast<std::uint32_t>(*rEncBlob) < 0x10000U);
     if (marshaledBlobOut != nullptr)
     {
         static_cast<void>(ADV::InvokeCredFree(marshaledBlobOut));

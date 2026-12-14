@@ -547,6 +547,7 @@ TEST(Func_Cap2_Wave3, Ole32ProxyForwardersStublessAndUserMarshalRoundTrips)
 #if defined(_M_X64)
         auto endM64 = OLE::InvokeCLIPFORMAT_UserMarshal64(&mFlags, wire.data(), &cfIn);
         ASSERT_TRUE(endM64.has_value());
+        EXPECT_GT(*endM64, wire.data());
         cfOut = 0U;
         CbNt::Testing::ExpectPtrNonNull(OLE::InvokeCLIPFORMAT_UserUnmarshal64(&mFlags, wire.data(), &cfOut), "InvokeCLIPFORMAT_UserUnmarshal64");
         EXPECT_EQ(cfOut, CF_TEXT);

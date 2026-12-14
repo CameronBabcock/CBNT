@@ -304,19 +304,19 @@ int ChildWave3Gdi32FullRaiiIsolated()
         "IcmDeleteLocalDC[zero_ldc_1024]");
 
     std::array<std::uint64_t, 64> fakeEmfSpool{}; // 512 zeroed bytes on both x64 and Win32 (null AVs at +0x80)
-    v.VerifyVoidAbiCall(
+    v.VerifyVoid(
         GDI::InvokeDeleteEMFSpoolData(fakeEmfSpool.data()),
         "DeleteEMFSpoolData[zero_spool_512]");
 
-    v.VerifyVoidAbiCall(
+    v.VerifyVoid(
         GDI::InvokevFreeUFIHashTable(nullptr, static_cast<char>(1)),
         "vFreeUFIHashTable[null_1]");
-    v.VerifyVoidAbiCall(
+    v.VerifyVoid(
         GDI::InvokevFreeUFIHashTable(nullptr, static_cast<char>(0)),
         "vFreeUFIHashTable[null_0]");
 
-    v.VerifyVoidAbiCall(GDI::InvokeUnloadNetworkFonts(1U), "UnloadNetworkFonts[1]");
-    v.VerifyVoidAbiCall(GDI::InvokeUnloadNetworkFonts(0U), "UnloadNetworkFonts[0]");
+    v.VerifyVoid(GDI::InvokeUnloadNetworkFonts(1U), "UnloadNetworkFonts[1]");
+    v.VerifyVoid(GDI::InvokeUnloadNetworkFonts(0U), "UnloadNetworkFonts[0]");
 
     // 3. Font resource / tracking / EUDC unload negative boundaries (distinct paths & flags from Wave 4)
     v.VerifyEq(GDI::InvokeAddFontResourceA("Z:\\cbnt_w3_no_font_a.ttf"), 0ULL, "AddFontResourceA[missing]");
@@ -371,7 +371,7 @@ const Fix::ChildSpecRegistrar kRegWave3Gdi32FullIso{
 // ============================================================================
 // 1. GDI Objects, Regions, Enhanced Metafiles, Transforms & NtGdi State Closure
 // ============================================================================
-TEST(FuncMulti_Wave3_Gdi32Full_Raii, GdiObjectsRegionsEmfAndTransformsClosure)
+TEST(Func_Wave3_Gdi32Full_Raii, GdiObjectsRegionsEmfAndTransformsClosure)
 {
     // Prime gdi32full's one-time per-process solid-brush lookaside cache slot before snapshotting GDI handles.
     if (const HBRUSH warmBrush = ::CreateSolidBrush(RGB(0, 0, 0)); warmBrush != nullptr)
@@ -924,7 +924,7 @@ TEST(FuncMulti_Wave3_Gdi32Full_Raii, GdiObjectsRegionsEmfAndTransformsClosure)
 // ============================================================================
 // 2. Fonts, Uniscribe, LPK, Eng* Primitives & Child-Isolated Global Mutators
 // ============================================================================
-TEST(FuncMulti_Wave3_Gdi32Full_Raii, FontsUniscribeEngAndChildIsolated)
+TEST(Func_Wave3_Gdi32Full_Raii, FontsUniscribeEngAndChildIsolated)
 {
     ::GdiFlush();
     Fix::ScopedHandleLeakGuard gdiLeakGuard;
@@ -1292,7 +1292,7 @@ TEST(FuncMulti_Wave3_Gdi32Full_Raii, FontsUniscribeEngAndChildIsolated)
 // ============================================================================
 // 3. Second-Mode Negative & Alternate-Flag Parity for Core Gdi32Full APIs
 // ============================================================================
-TEST(FuncMulti_Wave3_Gdi32Full_Raii, SecondModeParityAndNegativeBoundaries)
+TEST(Func_Wave3_Gdi32Full_Raii, SecondModeParityAndNegativeBoundaries)
 {
     if (const HBRUSH warmBrush = ::CreateSolidBrush(RGB(0, 0, 0)); warmBrush != nullptr)
     {

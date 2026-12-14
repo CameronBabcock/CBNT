@@ -1300,7 +1300,7 @@ bool RunRtlWow64GetCurrentCpuAreaGuarded() noexcept
 // Tests 1-5: Pure Local / Read-Only / Full-RAII In-Process Rtl* Verification
 // ============================================================================
 
-TEST(FuncMulti_Wave5_NtDll_RtlC, StringsEncodingSizingAndCaseConversion)
+TEST(Func_Wave5_NtDll_RtlC, StringsEncodingSizingAndCaseConversion)
 {
     Fix::ScopedHandleLeakGuard handleGuard;
     {
@@ -1557,7 +1557,7 @@ TEST(FuncMulti_Wave5_NtDll_RtlC, StringsEncodingSizingAndCaseConversion)
     EXPECT_LE(handleGuard.DeltaHandles(), 0);
 }
 
-TEST(FuncMulti_Wave5_NtDll_RtlC, RandomMathTimeAndXSaveRoundTrip)
+TEST(Func_Wave5_NtDll_RtlC, RandomMathTimeAndXSaveRoundTrip)
 {
     Fix::ScopedHandleLeakGuard handleGuard;
     {
@@ -1705,7 +1705,7 @@ TEST(FuncMulti_Wave5_NtDll_RtlC, RandomMathTimeAndXSaveRoundTrip)
         EXPECT_GT(time64, 0ULL);
 
         LocalTimeFields tfOut{};
-        ExpectVoidAbiOrNotFound(
+        ExpectVoidOrNotFound(
             NT::InvokeRtlpTimeToTimeFields(&time64, &tfOut, 0U),
             "RtlpTimeToTimeFields");
         EXPECT_EQ(tfOut.year, 2026);
@@ -1744,7 +1744,7 @@ TEST(FuncMulti_Wave5_NtDll_RtlC, RandomMathTimeAndXSaveRoundTrip)
     EXPECT_LE(handleGuard.DeltaHandles(), 0);
 }
 
-TEST(FuncMulti_Wave5_NtDll_RtlC, TreesRcuHashTablesAndTraceDatabase)
+TEST(Func_Wave5_NtDll_RtlC, TreesRcuHashTablesAndTraceDatabase)
 {
     Fix::ScopedHandleLeakGuard handleGuard;
     {
@@ -1938,7 +1938,7 @@ TEST(FuncMulti_Wave5_NtDll_RtlC, TreesRcuHashTablesAndTraceDatabase)
     EXPECT_LE(handleGuard.DeltaHandles(), 0);
 }
 
-TEST(FuncMulti_Wave5_NtDll_RtlC, MemoryStreamsLocalHeapSyncAndProfiling)
+TEST(Func_Wave5_NtDll_RtlC, MemoryStreamsLocalHeapSyncAndProfiling)
 {
     Fix::ScopedHandleLeakGuard handleGuard;
     {
@@ -2041,7 +2041,7 @@ TEST(FuncMulti_Wave5_NtDll_RtlC, MemoryStreamsLocalHeapSyncAndProfiling)
 
             std::array<std::uint8_t, 64> zBuf{};
             zBuf.fill(0xA5U);
-            ExpectVoidAbiOrNotFound(NT::InvokeRtlZeroMemory(zBuf.data(), zBuf.size()), "RtlZeroMemory");
+            ExpectVoidOrNotFound(NT::InvokeRtlZeroMemory(zBuf.data(), zBuf.size()), "RtlZeroMemory");
             EXPECT_EQ(zBuf[0], 0U);
             EXPECT_EQ(zBuf[63], 0U);
         }
@@ -2211,7 +2211,7 @@ TEST(FuncMulti_Wave5_NtDll_RtlC, MemoryStreamsLocalHeapSyncAndProfiling)
     EXPECT_LE(handleGuard.DeltaHandles(), 0);
 }
 
-TEST(FuncMulti_Wave5_NtDll_RtlC, SecurityDescriptorsSidsAndWow64Queries)
+TEST(Func_Wave5_NtDll_RtlC, SecurityDescriptorsSidsAndWow64Queries)
 {
     Fix::ScopedHandleLeakGuard handleGuard;
     {
@@ -3077,7 +3077,7 @@ int ChildW5NtRcProcEnvMui()
     ChildVerifyStatusZeroOrNegOrNotFound(tracker, rUi2, "RtlSetThreadPreferredUILanguages2");
     if (rUi2.has_value() && *rUi2 >= 0 && uiSnap != nullptr)
     {
-        static_cast<void>(NT::InvokeRtlRestoreThreadPreferredUILanguages(uiSnap));
+        CbNt::Testing::ExpectVoidOk(NT::InvokeRtlRestoreThreadPreferredUILanguages(uiSnap), "RtlRestoreThreadPreferredUILanguages[restore]");
     }
 
     GUID policyGuid{ 0x5A5A1234U, 0x2222U, 0x3333U, { 1U, 2U, 3U, 4U, 5U, 6U, 7U, 8U } };
@@ -3543,7 +3543,7 @@ const Fix::ChildSpecRegistrar g_regW5NtRcNotOwnerCs("w5_nt_rc_notowner_cs", &Chi
 // Tests 6-13: Isolated --child-exec GTest Drivers (Zero Host/VM/CI Disruption)
 // ============================================================================
 
-TEST(FuncMulti_Wave5_NtDll_RtlC, ChildBitmapsMemoryZonesHeapsAndStreams)
+TEST(Func_Wave5_NtDll_RtlC, ChildBitmapsMemoryZonesHeapsAndStreams)
 {
     const Fix::ChildProbeResult res = Fix::RunSelfChildProbe("w5_nt_rc_bitmaps_heaps_mem", 15000U);
     ASSERT_TRUE(res.launched) << "launchError=" << res.launchError;
@@ -3551,7 +3551,7 @@ TEST(FuncMulti_Wave5_NtDll_RtlC, ChildBitmapsMemoryZonesHeapsAndStreams)
     EXPECT_EQ(res.exitCode, 0U) << res.output;
 }
 
-TEST(FuncMulti_Wave5_NtDll_RtlC, ChildSecurityMutatorsAndPrivileges)
+TEST(Func_Wave5_NtDll_RtlC, ChildSecurityMutatorsAndPrivileges)
 {
     const Fix::ChildProbeResult res = Fix::RunSelfChildProbe("w5_nt_rc_security_privs", 15000U);
     ASSERT_TRUE(res.launched) << "launchError=" << res.launchError;
@@ -3559,7 +3559,7 @@ TEST(FuncMulti_Wave5_NtDll_RtlC, ChildSecurityMutatorsAndPrivileges)
     EXPECT_EQ(res.exitCode, 0U) << res.output;
 }
 
-TEST(FuncMulti_Wave5_NtDll_RtlC, ChildSyncWakeSleepTimersAndCsInternals)
+TEST(Func_Wave5_NtDll_RtlC, ChildSyncWakeSleepTimersAndCsInternals)
 {
     const Fix::ChildProbeResult res = Fix::RunSelfChildProbe("w5_nt_rc_sync_timers", 15000U);
     ASSERT_TRUE(res.launched) << "launchError=" << res.launchError;
@@ -3567,7 +3567,7 @@ TEST(FuncMulti_Wave5_NtDll_RtlC, ChildSyncWakeSleepTimersAndCsInternals)
     EXPECT_EQ(res.exitCode, 0U) << res.output;
 }
 
-TEST(FuncMulti_Wave5_NtDll_RtlC, ChildProcessThreadEnvUiAndErrorState)
+TEST(Func_Wave5_NtDll_RtlC, ChildProcessThreadEnvUiAndErrorState)
 {
     const Fix::ChildProbeResult res = Fix::RunSelfChildProbe("w5_nt_rc_proc_env_mui", 15000U);
     ASSERT_TRUE(res.launched) << "launchError=" << res.launchError;
@@ -3575,7 +3575,7 @@ TEST(FuncMulti_Wave5_NtDll_RtlC, ChildProcessThreadEnvUiAndErrorState)
     EXPECT_EQ(res.exitCode, 0U) << res.output;
 }
 
-TEST(FuncMulti_Wave5_NtDll_RtlC, ChildLowIlBootRegistrySystemAndSmBoundaries)
+TEST(Func_Wave5_NtDll_RtlC, ChildLowIlBootRegistrySystemAndSmBoundaries)
 {
     const Fix::ChildProbeResult res = Fix::RunSelfChildProbe("w5_nt_rc_boot_reg_sys", 15000U);
     ASSERT_TRUE(res.launched) << "launchError=" << res.launchError;
@@ -3583,7 +3583,7 @@ TEST(FuncMulti_Wave5_NtDll_RtlC, ChildLowIlBootRegistrySystemAndSmBoundaries)
     EXPECT_EQ(res.exitCode, 0U) << res.output;
 }
 
-TEST(FuncMulti_Wave5_NtDll_RtlC, ChildWnfAndFeatureNotifications)
+TEST(Func_Wave5_NtDll_RtlC, ChildWnfAndFeatureNotifications)
 {
     const Fix::ChildProbeResult res = Fix::RunSelfChildProbe("w5_nt_rc_wnf_feature", 15000U);
     ASSERT_TRUE(res.launched) << "launchError=" << res.launchError;
@@ -3591,7 +3591,7 @@ TEST(FuncMulti_Wave5_NtDll_RtlC, ChildWnfAndFeatureNotifications)
     EXPECT_EQ(res.exitCode, 0U) << res.output;
 }
 
-TEST(FuncMulti_Wave5_NtDll_RtlC, ChildExceptionsDebugCfgAndWow64)
+TEST(Func_Wave5_NtDll_RtlC, ChildExceptionsDebugCfgAndWow64)
 {
     const Fix::ChildProbeResult res = Fix::RunSelfChildProbe("w5_nt_rc_exc_debug_wow64", 15000U);
     ASSERT_TRUE(res.launched) << "launchError=" << res.launchError;
@@ -3599,7 +3599,7 @@ TEST(FuncMulti_Wave5_NtDll_RtlC, ChildExceptionsDebugCfgAndWow64)
     EXPECT_EQ(res.exitCode, 0U) << res.output;
 }
 
-TEST(FuncMulti_Wave5_NtDll_RtlC, ChildNotOwnerCriticalSection)
+TEST(Func_Wave5_NtDll_RtlC, ChildNotOwnerCriticalSection)
 {
     const Fix::ChildProbeResult res = Fix::RunSelfChildProbe("w5_nt_rc_notowner_cs", 15000U);
     ASSERT_TRUE(res.launched) << "launchError=" << res.launchError;

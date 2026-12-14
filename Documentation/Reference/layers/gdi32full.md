@@ -10,7 +10,7 @@ Bottom-up clean-room MSDN-style + Build `10.0.26340.10032` control-flow referenc
 
 **Kind:** `OrdinalOnly` | **Ordinal:** `1000` | **RVA:** `0x67810` | **CC:** `stdcall` | **x86 stack:** `20B`
 
-Executes Desktop Window Manager `hl surf set signal on dirty` operation in `gdi32full.dll` (exported by ordinal `#1000`; PDB symbol `DwmHLSurfSetSignalOnDirty`); delegates to `win32u!NtGdiHLSurfSetInformation`; reaches syscall(s) `NtGdiHLSurfSetInformation`.
+By-ordinal export `DwmHLSurfSetSignalOnDirty` (ordinal #1000) in `gdi32full.dll` implements dwm HL surf set signal on dirty; invokes `win32u!NtGdiHLSurfSetInformation`; reaches syscall(s) `NtGdiHLSurfSetInformation`.
 
 - **Internal Behavior / Modes:** Straight-line execution (~12 decompiled lines, zero internal branches).
 - **Direct Callees:** `win32u!NtGdiHLSurfSetInformation`
@@ -36,7 +36,7 @@ if (res.has_value() && (*res != 0)) { /* consume *res */ }
 
 **Kind:** `OrdinalOnly` | **Ordinal:** `1001` | **RVA:** `0x89A30` | **CC:** `stdcall` | **x86 stack:** `8B`
 
-Executes Desktop Window Manager `h lsurf set present flags` operation in `gdi32full.dll` (exported by ordinal `#1001`; PDB symbol `DwmHLsurfSetPresentFlags`); delegates to `win32u!NtGdiHLSurfSetInformation`; reaches syscall(s) `NtGdiHLSurfSetInformation`.
+By-ordinal export `DwmHLsurfSetPresentFlags` (ordinal #1001) in `gdi32full.dll` implements dwm h lsurf set present flags; invokes `win32u!NtGdiHLSurfSetInformation`; reaches syscall(s) `NtGdiHLSurfSetInformation`.
 
 - **Internal Behavior / Modes:** Thin forwarding/tail-call wrapper delegating directly to inner implementation.
 - **Direct Callees:** `win32u!NtGdiHLSurfSetInformation`
@@ -46,7 +46,7 @@ Executes Desktop Window Manager `h lsurf set present flags` operation in `gdi32f
 
 | # | Parameter | Type | Dir | Size (x64/x86) | Description |
 | ---: | :--- | :--- | :---: | :---: | :--- |
-| 0 | `param` | `std::uintptr_t` | `in` | `8/4B` | Value parameter (`std::uintptr_t`) specifying param. |
+| 0 | `gdiSubject` | `std::uintptr_t` | `in` | `8/4B` | `std::uintptr_t` GDI graphics argument consumed by `Ordinal_1001` when dispatching through `NtGdiHLSurfSetInformation`. |
 | 1 | `value` | `std::int32_t` | `in` | `4/4B` | Value parameter (`std::int32_t`) specifying value. |
 
 - **Returns:** Returns `std::uintptr_t`.
@@ -60,7 +60,7 @@ if (res.has_value()) { /* consume *res */ }
 
 **Kind:** `OrdinalOnly` | **Ordinal:** `1002` | **RVA:** `0x89A60` | **CC:** `stdcall` | **x86 stack:** `8B`
 
-Executes Desktop Window Manager `h lsurf set updated id` operation in `gdi32full.dll` (exported by ordinal `#1002`; PDB symbol `DwmHLsurfSetUpdatedId`); delegates to `win32u!NtGdiHLSurfSetInformation`; reaches syscall(s) `NtGdiHLSurfSetInformation`.
+By-ordinal export `DwmHLsurfSetUpdatedId` (ordinal #1002) in `gdi32full.dll` implements dwm h lsurf set updated id; invokes `win32u!NtGdiHLSurfSetInformation`; reaches syscall(s) `NtGdiHLSurfSetInformation`.
 
 - **Internal Behavior / Modes:** Thin forwarding/tail-call wrapper delegating directly to inner implementation.
 - **Direct Callees:** `win32u!NtGdiHLSurfSetInformation`
@@ -70,8 +70,8 @@ Executes Desktop Window Manager `h lsurf set updated id` operation in `gdi32full
 
 | # | Parameter | Type | Dir | Size (x64/x86) | Description |
 | ---: | :--- | :--- | :---: | :---: | :--- |
-| 0 | `param` | `std::uintptr_t` | `in` | `8/4B` | Value parameter (`std::uintptr_t`) specifying param. |
-| 1 | `contextValue` | `std::uintptr_t` | `in, opt` | `8/4B` | Value parameter (`std::uintptr_t`) specifying context value. |
+| 0 | `gdiSubject` | `std::uintptr_t` | `in` | `8/4B` | `std::uintptr_t` GDI graphics argument consumed by `Ordinal_1002` when dispatching through `NtGdiHLSurfSetInformation`. |
+| 1 | `gdiAttribute` | `std::uintptr_t` | `in, opt` | `8/4B` | `std::uintptr_t` GDI graphics argument consumed by `Ordinal_1002` when dispatching through `NtGdiHLSurfSetInformation`. |
 
 - **Returns:** Returns `std::uintptr_t`.
 - **Possible Error / Status Codes:** `STATUS_INVALID_PARAMETER`, `STATUS_INVALID_BUFFER_SIZE`, `STATUS_INVALID_INFO_CLASS`
@@ -84,7 +84,7 @@ if (res.has_value()) { /* consume *res */ }
 
 **Kind:** `OrdinalOnly` | **Ordinal:** `1003` | **RVA:** `0x69DD0` | **CC:** `stdcall` | **x86 stack:** `8B`
 
-Retrieves surface data within the Desktop Window Manager (exported by ordinal `#1003`; PDB symbol `DwmGetSurfaceData`); delegates to `win32u!NtGdiHLSurfGetInformation`; reaches syscall(s) `NtGdiHLSurfGetInformation`.
+By-ordinal export `DwmGetSurfaceData` (ordinal #1003) in `gdi32full.dll` implements dwm get surface data; invokes `win32u!NtGdiHLSurfGetInformation`; reaches syscall(s) `NtGdiHLSurfGetInformation`.
 
 - **Internal Behavior / Modes:** Thin forwarding/tail-call wrapper delegating directly to inner implementation.
 - **Direct Callees:** `win32u!NtGdiHLSurfGetInformation`
@@ -94,8 +94,8 @@ Retrieves surface data within the Desktop Window Manager (exported by ordinal `#
 
 | # | Parameter | Type | Dir | Size (x64/x86) | Description |
 | ---: | :--- | :--- | :---: | :---: | :--- |
-| 0 | `param` | `std::uintptr_t` | `in` | `8/4B` | Value parameter (`std::uintptr_t`) specifying param. |
-| 1 | `contextValue` | `std::uintptr_t` | `in, opt` | `8/4B` | Value parameter (`std::uintptr_t`) specifying context value. |
+| 0 | `gdiSubject` | `std::uintptr_t` | `in` | `8/4B` | `std::uintptr_t` GDI graphics argument consumed by `Ordinal_1003` when dispatching through `NtGdiHLSurfGetInformation`. |
+| 1 | `gdiAttribute` | `std::uintptr_t` | `in, opt` | `8/4B` | `std::uintptr_t` GDI graphics argument consumed by `Ordinal_1003` when dispatching through `NtGdiHLSurfGetInformation`. |
 
 - **Returns:** Returns `std::uintptr_t`.
 - **Possible Error / Status Codes:** `STATUS_INVALID_PARAMETER`, `STATUS_INVALID_BUFFER_SIZE`, `STATUS_INVALID_INFO_CLASS`
@@ -108,7 +108,7 @@ if (res.has_value()) { /* consume *res */ }
 
 **Kind:** `OrdinalOnly` | **Ordinal:** `1005` | **RVA:** `0x55820` | **CC:** `stdcall` | **x86 stack:** `0B`
 
-Queries composition id within the Desktop Window Manager (exported by ordinal `#1005`; PDB symbol `DwmQueryCompositionId`); invoked by `dwmcore!CInternalMilCmdConnection::GetComposedEventId`, `gdi32!DwmQueryCompositionId`.
+By-ordinal export `DwmQueryCompositionId` (ordinal #1005) in `gdi32full.dll` implements dwm query composition id; is called by `dwmcore!CInternalMilCmdConnection::GetComposedEventId`, `gdi32!DwmQueryCompositionId`.
 
 - **Internal Behavior / Modes:** Straight-line execution (~7 decompiled lines, zero internal branches).
 - **Callers (2 across corpus):** `dwmcore!CInternalMilCmdConnection::GetComposedEventId`, `gdi32!DwmQueryCompositionId`
@@ -125,7 +125,7 @@ if (res.has_value()) { /* consume *res */ }
 
 **Kind:** `OrdinalOnly` | **Ordinal:** `1006` | **RVA:** `0x899F0` | **CC:** `stdcall` | **x86 stack:** `8B`
 
-Retrieves redirection style within the Desktop Window Manager (exported by ordinal `#1006`; PDB symbol `DwmGetRedirectionStyle`); delegates to `win32u!NtGdiHLSurfGetInformation`; reaches syscall(s) `NtGdiHLSurfGetInformation`.
+By-ordinal export `DwmGetRedirectionStyle` (ordinal #1006) in `gdi32full.dll` implements dwm get redirection style; invokes `win32u!NtGdiHLSurfGetInformation`; reaches syscall(s) `NtGdiHLSurfGetInformation`.
 
 - **Internal Behavior / Modes:** Thin forwarding/tail-call wrapper delegating directly to inner implementation.
 - **Direct Callees:** `win32u!NtGdiHLSurfGetInformation`
@@ -135,8 +135,8 @@ Retrieves redirection style within the Desktop Window Manager (exported by ordin
 
 | # | Parameter | Type | Dir | Size (x64/x86) | Description |
 | ---: | :--- | :--- | :---: | :---: | :--- |
-| 0 | `param` | `std::uintptr_t` | `in` | `8/4B` | Value parameter (`std::uintptr_t`) specifying param. |
-| 1 | `contextValue` | `std::uintptr_t` | `in, opt` | `8/4B` | Value parameter (`std::uintptr_t`) specifying context value. |
+| 0 | `gdiSubject` | `std::uintptr_t` | `in` | `8/4B` | `std::uintptr_t` GDI graphics argument consumed by `Ordinal_1006` when dispatching through `NtGdiHLSurfGetInformation`. |
+| 1 | `gdiAttribute` | `std::uintptr_t` | `in, opt` | `8/4B` | `std::uintptr_t` GDI graphics argument consumed by `Ordinal_1006` when dispatching through `NtGdiHLSurfGetInformation`. |
 
 - **Returns:** Returns `std::uintptr_t`.
 - **Possible Error / Status Codes:** `STATUS_INVALID_PARAMETER`, `STATUS_INVALID_BUFFER_SIZE`, `STATUS_INVALID_INFO_CLASS`
@@ -149,7 +149,7 @@ if (res.has_value()) { /* consume *res */ }
 
 **Kind:** `OrdinalOnly` | **Ordinal:** `1007` | **RVA:** `0x50D60` | **CC:** `stdcall` | **x86 stack:** `40B`
 
-Executes Desktop Window Manager `hl surf get dirty rgn` operation in `gdi32full.dll` (exported by ordinal `#1007`; PDB symbol `DwmHLSurfGetDirtyRgn`); delegates to `win32u!NtGdiHLSurfGetInformation`, `gdi32!DeleteObject`; reaches syscall(s) `NtGdiHLSurfGetInformation`.
+By-ordinal export `DwmHLSurfGetDirtyRgn` (ordinal #1007) in `gdi32full.dll` implements dwm HL surf get dirty rgn; invokes `win32u!NtGdiHLSurfGetInformation`, `gdi32!DeleteObject`; reaches syscall(s) `NtGdiHLSurfGetInformation`.
 
 - **Internal Behavior / Modes:** Validates nullable/required pointer parameter(s) before body execution.
 - **Direct Callees:** `win32u!NtGdiHLSurfGetInformation`, `gdi32!DeleteObject`
@@ -184,7 +184,7 @@ if (res.has_value() && (*res != 0)) { /* consume *res */ }
 
 **Kind:** `OrdinalOnly` | **Ordinal:** `1009` | **RVA:** `0x6BE40` | **CC:** `stdcall` | **x86 stack:** `4B`
 
-Executes Desktop Window Manager `hl surf open compositor ref` operation in `gdi32full.dll` (exported by ordinal `#1009`; PDB symbol `DwmHLSurfOpenCompositorRef`); delegates to `win32u!NtGdiHLSurfSetInformation`; reaches syscall(s) `NtGdiHLSurfSetInformation`.
+By-ordinal export `DwmHLSurfOpenCompositorRef` (ordinal #1009) in `gdi32full.dll` implements dwm HL surf open compositor ref; invokes `win32u!NtGdiHLSurfSetInformation`; reaches syscall(s) `NtGdiHLSurfSetInformation`.
 
 - **Internal Behavior / Modes:** Thin forwarding/tail-call wrapper delegating directly to inner implementation.
 - **Direct Callees:** `win32u!NtGdiHLSurfSetInformation`
@@ -194,7 +194,7 @@ Executes Desktop Window Manager `hl surf open compositor ref` operation in `gdi3
 
 | # | Parameter | Type | Dir | Size (x64/x86) | Description |
 | ---: | :--- | :--- | :---: | :---: | :--- |
-| 0 | `param` | `std::uintptr_t` | `in` | `8/4B` | Value parameter (`std::uintptr_t`) specifying param. |
+| 0 | `gdiSubject` | `std::uintptr_t` | `in` | `8/4B` | `std::uintptr_t` GDI graphics argument consumed by `Ordinal_1009` when dispatching through `NtGdiHLSurfSetInformation`. |
 
 - **Returns:** Returns `std::uintptr_t`.
 - **Possible Error / Status Codes:** `STATUS_INVALID_PARAMETER`, `STATUS_INVALID_BUFFER_SIZE`, `STATUS_INVALID_INFO_CLASS`
@@ -207,7 +207,7 @@ if (res.has_value()) { /* consume *res */ }
 
 **Kind:** `OrdinalOnly` | **Ordinal:** `1010` | **RVA:** `0x6D090` | **CC:** `stdcall` | **x86 stack:** `4B`
 
-Executes Desktop Window Manager `hl surf close compositor ref` operation in `gdi32full.dll` (exported by ordinal `#1010`; PDB symbol `DwmHLSurfCloseCompositorRef`); delegates to `win32u!NtGdiHLSurfSetInformation`; reaches syscall(s) `NtGdiHLSurfSetInformation`.
+By-ordinal export `DwmHLSurfCloseCompositorRef` (ordinal #1010) in `gdi32full.dll` implements dwm HL surf close compositor ref; invokes `win32u!NtGdiHLSurfSetInformation`; reaches syscall(s) `NtGdiHLSurfSetInformation`.
 
 - **Internal Behavior / Modes:** Thin forwarding/tail-call wrapper delegating directly to inner implementation.
 - **Direct Callees:** `win32u!NtGdiHLSurfSetInformation`
@@ -217,7 +217,7 @@ Executes Desktop Window Manager `hl surf close compositor ref` operation in `gdi
 
 | # | Parameter | Type | Dir | Size (x64/x86) | Description |
 | ---: | :--- | :--- | :---: | :---: | :--- |
-| 0 | `param` | `std::uintptr_t` | `in` | `8/4B` | Value parameter (`std::uintptr_t`) specifying param. |
+| 0 | `gdiSubject` | `std::uintptr_t` | `in` | `8/4B` | `std::uintptr_t` GDI graphics argument consumed by `Ordinal_1010` when dispatching through `NtGdiHLSurfSetInformation`. |
 
 - **Returns:** Returns `std::uintptr_t`.
 - **Possible Error / Status Codes:** `STATUS_INVALID_PARAMETER`, `STATUS_INVALID_BUFFER_SIZE`, `STATUS_INVALID_INFO_CLASS`
@@ -230,7 +230,7 @@ if (res.has_value()) { /* consume *res */ }
 
 **Kind:** `OrdinalOnly` | **Ordinal:** `1013` | **RVA:** `0x89980` | **CC:** `stdcall` | **x86 stack:** `4B`
 
-Generates move data within the Desktop Window Manager (exported by ordinal `#1013`; PDB symbol `DwmGenerateMoveData`); delegates to `win32u!NtGdiHLSurfSetInformation`; reaches syscall(s) `NtGdiHLSurfSetInformation`.
+By-ordinal export `DwmGenerateMoveData` (ordinal #1013) in `gdi32full.dll` implements dwm generate move data; invokes `win32u!NtGdiHLSurfSetInformation`; reaches syscall(s) `NtGdiHLSurfSetInformation`.
 
 - **Internal Behavior / Modes:** Thin forwarding/tail-call wrapper delegating directly to inner implementation.
 - **Direct Callees:** `win32u!NtGdiHLSurfSetInformation`
@@ -253,7 +253,7 @@ if (res.has_value()) { /* consume *res */ }
 
 **Kind:** `Function` | **Ordinal:** `1004` | **RVA:** `0xA0660` | **CC:** `stdcall` | **x86 stack:** `4B`
 
-Aborts doc impl within the Win32 GDI subsystem; delegates to `gdi32!pldcGet`, `gdi32full!LdcGetUmpd`, `gdi32full!DocumentEventEx`, `gdi32full!UnassociateEnhMetaFile`; reaches syscall(s) `NtAlertThreadByThreadIdEx`, `NtAllocateVirtualMemory`, `NtContinueEx`; propagates failure codes via `SetLastError()`.
+Routine `AbortDocImpl` in the GDI graphics engine (`gdi32full.dll`) aborts doc impl; invokes `gdi32!pldcGet`, `gdi32full!LdcGetUmpd`, `gdi32full!DocumentEventEx`; reaches syscall(s) `NtAlertThreadByThreadIdEx`, `NtAllocateVirtualMemory`.
 
 - **Internal Behavior / Modes:** Accesses per-thread `TEB` state (`NtCurrentTeb()`); Checks flag/bitmask branch(es): `hdc & 0x7F0000`; Reports failure details via thread-local `SetLastError` / `RtlSetLastWin32Error`.
 - **Direct Callees:** `gdi32!pldcGet`, `gdi32full!LdcGetUmpd`, `gdi32full!DocumentEventEx`, `gdi32full!UnassociateEnhMetaFile`, `gdi32full!DeleteEnhMetaFile`, `gdi32full!DeleteEMFSpoolData`, `gdi32full!UmpdPtr::operator=`, `gdi32full!UmpdPtr::reset`, `gdi32full!UmpdPtr::operator bool`, `gdi32full!WOW64PRINTING`
@@ -399,7 +399,7 @@ if (res.has_value() && (*res != 0)) { /* consume *res */ }
 
 **Kind:** `Function` | **Ordinal:** `1061` | **RVA:** `0x89F60` | **CC:** `stdcall` | **x86 stack:** `8B`
 
-Adds font resource tracking within the Win32 GDI subsystem; delegates to `ucrtbase!memset`, `kernel32!lstrlenAStub`, `ntdll!RtlMultiByteToUnicodeN`, `gdi32full!GdiAddFontResourceW`; reaches syscall(s) `NtAlertThreadByThreadIdEx`, `NtAllocateVirtualMemory`, `NtContinueEx`.
+Routine `AddFontResourceTracking` in the GDI graphics engine (`gdi32full.dll`) adds font resource tracking; invokes `ucrtbase!memset`, `kernel32!lstrlenAStub`, `ntdll!RtlMultiByteToUnicodeN`; reaches syscall(s) `NtAlertThreadByThreadIdEx`, `NtAllocateVirtualMemory`.
 
 - **Internal Behavior / Modes:** Reads process state from `PEB` (`NtCurrentPeb()`); Dynamically allocates temporary or output heap memory.
 - **Direct Callees:** `ucrtbase!memset`, `kernel32!lstrlenAStub`, `ntdll!RtlMultiByteToUnicodeN`, `gdi32full!GdiAddFontResourceW`, `gdi32full!bMakePathNameW`, `gdi32full!bFileIsOnTheHardDrive`, `ucrtbase!_o__wcsicmp`, `ntdll!RtlAllocateHeap`, `gdi32full!StringCchCopyW`
@@ -424,7 +424,7 @@ if (res.has_value()) { /* consume *res */ }
 
 **Kind:** `Function` | **Ordinal:** `1062` | **RVA:** `0x8A110` | **CC:** `stdcall` | **x86 stack:** `4B`
 
-Adds font resource w impl within the Win32 GDI subsystem; delegates to `gdi32full!GdiAddFontResourceW`; reaches syscall(s) `NtAlertThreadByThreadIdEx`, `NtAllocateVirtualMemory`, `NtContinueEx`.
+Routine `AddFontResourceWImpl` in the GDI graphics engine (`gdi32full.dll`) adds font resource (UTF-16) impl; invokes `gdi32full!GdiAddFontResourceW`; reaches syscall(s) `NtAlertThreadByThreadIdEx`, `NtAllocateVirtualMemory`.
 
 - **Internal Behavior / Modes:** Thin forwarding/tail-call wrapper delegating directly to inner implementation.
 - **Direct Callees:** `gdi32full!GdiAddFontResourceW`
@@ -502,7 +502,7 @@ if (res.has_value() && (*res != 0)) { /* consume *res */ }
 
 **Kind:** `Function` | **Ordinal:** `1065` | **RVA:** `0x7BFA0` | **CC:** `stdcall` | **x86 stack:** `0B`
 
-Executes Win32 GDI subsystem `any linked fonts` operation in `gdi32full.dll`; delegates to `win32u!NtGdiAnyLinkedFonts`; reaches syscall(s) `NtGdiAnyLinkedFonts`.
+Routine `AnyLinkedFonts` in the GDI graphics engine (`gdi32full.dll`) implements any linked fonts; invokes `win32u!NtGdiAnyLinkedFonts`; reaches syscall(s) `NtGdiAnyLinkedFonts`.
 
 - **Internal Behavior / Modes:** Thin forwarding/tail-call wrapper delegating directly to inner implementation.
 - **Direct Callees:** `win32u!NtGdiAnyLinkedFonts`
@@ -605,7 +605,7 @@ if (res.has_value() && (*res != 0)) { /* consume *res */ }
 
 **Kind:** `Function` | **Ordinal:** `1069` | **RVA:** `0x669C0` | **CC:** `stdcall` | **x86 stack:** `4B`
 
-Begins path impl within the Win32 GDI subsystem; delegates to `gdi32!pldcGet`, `gdi32full!MF_Record`, `win32u!NtGdiBeginPath`, `gdi32!GdiSetLastError`; reaches syscall(s) `NtGdiBeginPath`; propagates failure codes via `SetLastError()`.
+Routine `BeginPathImpl` in the GDI graphics engine (`gdi32full.dll`) begins path impl; invokes `gdi32!pldcGet`, `gdi32full!MF_Record`, `win32u!NtGdiBeginPath`; reaches syscall(s) `NtGdiBeginPath`.
 
 - **Internal Behavior / Modes:** Checks flag/bitmask branch(es): `hdc & 0x7F0000`; Reports failure details via thread-local `SetLastError` / `RtlSetLastWin32Error`.
 - **Direct Callees:** `gdi32!pldcGet`, `gdi32full!MF_Record`, `win32u!NtGdiBeginPath`, `gdi32!GdiSetLastError`
@@ -763,7 +763,7 @@ if (res.has_value() && (*res != 0)) { /* consume *res */ }
 
 **Kind:** `Function` | **Ordinal:** `1075` | **RVA:** `0x6D870` | **CC:** `stdcall` | **x86 stack:** `8B`
 
-Clears bitmap attributes within the Win32 GDI subsystem; delegates to `win32u!NtGdiClearBitmapAttributes`; reaches syscall(s) `NtGdiClearBitmapAttributes`.
+Routine `ClearBitmapAttributes` in the GDI graphics engine (`gdi32full.dll`) clears bitmap attributes; invokes `win32u!NtGdiClearBitmapAttributes`; reaches syscall(s) `NtGdiClearBitmapAttributes`.
 
 - **Internal Behavior / Modes:** Executes 1 conditional branch(es) and 0 loop(s) across ~10 decompiled lines.
 - **Direct Callees:** `win32u!NtGdiClearBitmapAttributes`
@@ -773,7 +773,7 @@ Clears bitmap attributes within the Win32 GDI subsystem; delegates to `win32u!Nt
 
 | # | Parameter | Type | Dir | Size (x64/x86) | Description |
 | ---: | :--- | :--- | :---: | :---: | :--- |
-| 0 | `contextValue` | `std::uintptr_t` | `in, opt` | `8/4B` | Value parameter (`std::uintptr_t`) specifying context value. |
+| 0 | `__int64` | `std::uintptr_t` | `in, opt` | `8/4B` | `std::uintptr_t` argument forwarded by `ClearBitmapAttributes` directly into `NtGdiClearBitmapAttributes` (slot 0) during GDI graphics processing. |
 | 1 | `value` | `std::int32_t` | `in` | `4/4B` | Value parameter (`std::int32_t`) specifying value. |
 
 - **Returns:** `HGDIOBJ`: valid handle/pointer on success, or `nullptr` on failure.
@@ -787,7 +787,7 @@ if (res.has_value()) { /* consume *res */ }
 
 **Kind:** `Function` | **Ordinal:** `1076` | **RVA:** `0x89CB0` | **CC:** `stdcall` | **x86 stack:** `8B`
 
-Clears brush attributes within the Win32 GDI subsystem; delegates to `win32u!NtGdiClearBrushAttributes` (clears brush attributes within the GDI graphics engine; delegates to `win32k!W32GetSessionState`); reaches syscall(s) `NtGdiClearBrushAttributes`.
+Routine `ClearBrushAttributes` in the GDI graphics engine (`gdi32full.dll`) clears brush attributes; invokes `win32u!NtGdiClearBrushAttributes`; reaches syscall(s) `NtGdiClearBrushAttributes`.
 
 - **Internal Behavior / Modes:** Executes 1 conditional branch(es) and 0 loop(s) across ~10 decompiled lines.
 - **Direct Callees:** `win32u!NtGdiClearBrushAttributes`
@@ -797,7 +797,7 @@ Clears brush attributes within the Win32 GDI subsystem; delegates to `win32u!NtG
 
 | # | Parameter | Type | Dir | Size (x64/x86) | Description |
 | ---: | :--- | :--- | :---: | :---: | :--- |
-| 0 | `contextValue` | `std::uintptr_t` | `in, opt` | `8/4B` | Value parameter (`std::uintptr_t`) specifying context value. |
+| 0 | `reservedAbiField` | `std::uintptr_t` | `in, opt` | `8/4B` | Reserved `std::uintptr_t` ABI slot not read by `ClearBrushAttributes` in GDI graphics; callers should pass zero for calling-convention compatibility. |
 | 1 | `value` | `std::int32_t` | `in` | `4/4B` | Value parameter (`std::int32_t`) specifying value. |
 
 - **Returns:** Returns `std::uintptr_t`.
@@ -856,7 +856,7 @@ if (res.has_value() && (*res != 0)) { /* consume *res */ }
 
 **Kind:** `Function` | **Ordinal:** `1079` | **RVA:** `0x15CF0` | **CC:** `stdcall` | **x86 stack:** `4B`
 
-Closes figure impl within the Win32 GDI subsystem; delegates to `gdi32!pldcGet`, `gdi32full!MF_Record`, `win32u!NtGdiCloseFigure`, `gdi32!GdiSetLastError`; reaches syscall(s) `NtGdiCloseFigure`; propagates failure codes via `SetLastError()`.
+Routine `CloseFigureImpl` in the GDI graphics engine (`gdi32full.dll`) closes figure impl; invokes `gdi32!pldcGet`, `gdi32full!MF_Record`, `win32u!NtGdiCloseFigure`; reaches syscall(s) `NtGdiCloseFigure`.
 
 - **Internal Behavior / Modes:** Checks flag/bitmask branch(es): `hdc & 0x7F0000`; Reports failure details via thread-local `SetLastError` / `RtlSetLastWin32Error`.
 - **Direct Callees:** `gdi32!pldcGet`, `gdi32full!MF_Record`, `win32u!NtGdiCloseFigure`, `gdi32!GdiSetLastError`
@@ -1264,7 +1264,7 @@ if (res.has_value() && (*res != nullptr)) { /* consume *res */ }
 
 **Kind:** `Function` | **Ordinal:** `1008` | **RVA:** `0x432A0` | **CC:** `stdcall` | **x86 stack:** `16B`
 
-Creates dca impl within the Win32 GDI subsystem; delegates to `gdi32full!bCreateDCA`, `gdi32full!GdiTrackHCreate`; reaches syscall(s) `NtAlertThreadByThreadId`, `NtWaitForAlertByThreadId`, `NtContinue`.
+Routine `CreateDCAImpl` in the GDI graphics engine (`gdi32full.dll`) creates DCA impl; invokes `gdi32full!bCreateDCA`, `gdi32full!GdiTrackHCreate`; reaches syscall(s) `NtAlertThreadByThreadId`, `NtWaitForAlertByThreadId`.
 
 - **Internal Behavior / Modes:** Straight-line execution (~14 decompiled lines, zero internal branches).
 - **Direct Callees:** `gdi32full!bCreateDCA`, `gdi32full!GdiTrackHCreate`
@@ -1290,7 +1290,7 @@ if (res.has_value() && (*res != nullptr)) { /* consume *res */ }
 
 **Kind:** `Function` | **Ordinal:** `1096` | **RVA:** `0x7D750` | **CC:** `stdcall` | **x86 stack:** `20B`
 
-Creates dc ex w within the Win32 GDI subsystem (UTF-16 wide-character variant); delegates to `gdi32!bCreateDCW`, `gdi32full!GdiTrackHCreate`; reaches syscall(s) `NtAlertThreadByThreadId`, `NtWaitForAlertByThreadId`, `NtContinue`.
+Routine `CreateDCExW` in the GDI graphics engine (`gdi32full.dll`) creates device context extended (UTF-16 wide-character variant); invokes `gdi32!bCreateDCW`, `gdi32full!GdiTrackHCreate`; reaches syscall(s) `NtAlertThreadByThreadId`, `NtWaitForAlertByThreadId`.
 
 - **Internal Behavior / Modes:** Executes 1 conditional branch(es) and 0 loop(s) across ~17 decompiled lines.
 - **Direct Callees:** `gdi32!bCreateDCW`, `gdi32full!GdiTrackHCreate`
@@ -1448,7 +1448,7 @@ if (res.has_value()) { /* consume *res */ }
 
 **Kind:** `Function` | **Ordinal:** `1102` | **RVA:** `0x46DB0` | **CC:** `stdcall` | **x86 stack:** `28B`
 
-Creates dpi scaled dib section within the Win32 GDI subsystem; delegates to `gdi32full!CreateDIBSectionInternal`, `gdi32full!GdiTrackHCreate`; reaches syscall(s) `NtAlertThreadByThreadId`, `NtWaitForAlertByThreadId`, `NtContinue`.
+Routine `CreateDPIScaledDIBSection` in the GDI graphics engine (`gdi32full.dll`) creates DPI scaled DIB section; invokes `gdi32full!CreateDIBSectionInternal`, `gdi32full!GdiTrackHCreate`; reaches syscall(s) `NtAlertThreadByThreadId`, `NtWaitForAlertByThreadId`.
 
 - **Internal Behavior / Modes:** Straight-line execution (~16 decompiled lines, zero internal branches).
 - **Direct Callees:** `gdi32full!CreateDIBSectionInternal`, `gdi32full!GdiTrackHCreate`
@@ -1733,7 +1733,7 @@ if (res.has_value()) { /* consume *res */ }
 
 **Kind:** `Function` | **Ordinal:** `1113` | **RVA:** `0x119E0` | **CC:** `stdcall` | **x86 stack:** `4B`
 
-Creates font indirect w impl within the Win32 GDI subsystem; delegates to `ucrtbase!memset`, `user32!GetAppCompatFlags2`, `gdi32full!CreateFontIndirectExW`, `ucrtbase!_o__wcsicmp`; reaches syscall(s) `NtAllocateVirtualMemory`, `NtClose`, `NtContinueEx`.
+Routine `CreateFontIndirectWImpl` in the GDI graphics engine (`gdi32full.dll`) creates font indirect (UTF-16) impl; invokes `ucrtbase!memset`, `user32!GetAppCompatFlags2`, `gdi32full!CreateFontIndirectExW`; reaches syscall(s) `NtAllocateVirtualMemory`, `NtClose`.
 
 - **Internal Behavior / Modes:** Validates nullable/required pointer parameter(s) before body execution.
 - **Direct Callees:** `ucrtbase!memset`, `user32!GetAppCompatFlags2`, `gdi32full!CreateFontIndirectExW`, `ucrtbase!_o__wcsicmp`
@@ -2132,7 +2132,7 @@ if (res.has_value() && (*res != 0)) { /* consume *res */ }
 
 **Kind:** `Function` | **Ordinal:** `1129` | **RVA:** `0x8A880` | **CC:** `stdcall` | **x86 stack:** `16B`
 
-Creates scalable font resource w impl within the Win32 GDI subsystem; delegates to `gdi32full!bMakePathNameW`, `gdi32full!StringCchCopyW`, `gdi32full!StringCchCatW`, `kernelbase!GetFullPathNameW`; reaches syscall(s) `NtAllocateVirtualMemory`, `NtClose`, `NtContinueEx`; propagates failure codes via `SetLastError()`.
+Routine `CreateScalableFontResourceWImpl` in the GDI graphics engine (`gdi32full.dll`) creates scalable font resource (UTF-16) impl; invokes `gdi32full!bMakePathNameW`, `gdi32full!StringCchCopyW`, `gdi32full!StringCchCatW`; reaches syscall(s) `NtAllocateVirtualMemory`, `NtClose`.
 
 - **Internal Behavior / Modes:** Reports failure details via thread-local `SetLastError` / `RtlSetLastWin32Error`; Validates nullable/required pointer parameter(s) before body execution.
 - **Direct Callees:** `gdi32full!bMakePathNameW`, `gdi32full!StringCchCopyW`, `gdi32full!StringCchCatW`, `kernelbase!GetFullPathNameW`, `gdi32full!CreateScalableFontResourceInternalW`, `gdi32!GdiSetLastError`
@@ -2160,7 +2160,7 @@ if (res.has_value() && (*res != 0)) { /* consume *res */ }
 
 **Kind:** `Function` | **Ordinal:** `1130` | **RVA:** `0x95120` | **CC:** `stdcall` | **x86 stack:** `16B`
 
-Creates scaled compatible bitmap within the Win32 GDI subsystem; delegates to `gdi32full!NamedEscape`, `gdi32full!GdiTrackHCreate`; reaches syscall(s) `NtGdiExtEscape`, `NtAlertThreadByThreadId`, `NtWaitForAlertByThreadId`.
+Routine `CreateScaledCompatibleBitmap` in the GDI graphics engine (`gdi32full.dll`) creates scaled compatible bitmap; invokes `gdi32full!NamedEscape`, `gdi32full!GdiTrackHCreate`; reaches syscall(s) `NtGdiExtEscape`, `NtAlertThreadByThreadId`.
 
 - **Internal Behavior / Modes:** Executes 1 conditional branch(es) and 0 loop(s) across ~18 decompiled lines.
 - **Direct Callees:** `gdi32full!NamedEscape`, `gdi32full!GdiTrackHCreate`
@@ -2186,7 +2186,7 @@ if (res.has_value() && (*res != nullptr)) { /* consume *res */ }
 
 **Kind:** `Function` | **Ordinal:** `1131` | **RVA:** `0x46D70` | **CC:** `stdcall` | **x86 stack:** `20B`
 
-Creates session mapped dib section within the Win32 GDI subsystem; delegates to `gdi32full!CreateDIBSectionInternal`.
+Routine `CreateSessionMappedDIBSection` in the GDI graphics engine (`gdi32full.dll`) creates session mapped DIB section; invokes `gdi32full!CreateDIBSectionInternal`.
 
 - **Internal Behavior / Modes:** Straight-line execution (~12 decompiled lines, zero internal branches).
 - **Direct Callees:** `gdi32full!CreateDIBSectionInternal`
@@ -2303,19 +2303,19 @@ if (res.has_value() && (*res != 0)) { /* consume *res */ }
 
 **Kind:** `Function` | **Ordinal:** `1136` | **RVA:** `0x868A0` | **CC:** `stdcall` | **x86 stack:** `4B`
 
-Deletes emf spool data within the Win32 GDI subsystem; delegates to `gdi32full!EMFSpoolData::Cleanup`, `ntdll!RtlFreeHeap`; reaches syscall(s) `NtAlertThreadByThreadIdEx`, `NtAllocateVirtualMemory`, `NtContinueEx`.
+Routine `DeleteEMFSpoolData` in the GDI graphics engine (`gdi32full.dll`) deletes EMF spool data; invokes `gdi32full!EMFSpoolData::Cleanup`, `ntdll!RtlFreeHeap`; reaches syscall(s) `NtAlertThreadByThreadIdEx`, `NtAllocateVirtualMemory`.
 
 - **Internal Behavior / Modes:** Reads process state from `PEB` (`NtCurrentPeb()`); Validates nullable/required pointer parameter(s) before body execution.
 - **Direct Callees:** `gdi32full!EMFSpoolData::Cleanup`, `ntdll!RtlFreeHeap`
 - **Syscall Reach:** `NtAlertThreadByThreadIdEx`, `NtAllocateVirtualMemory`, `NtContinueEx`, `NtFreeVirtualMemory`, `NtProtectVirtualMemory`, `NtQueryDebugFilterState`, `NtQueryPerformanceCounter`, `NtQueryVirtualMemory`
 - **Callers (4 across corpus):** `gdi32!bDeleteLDC`, `gdi32full!AbortDocImpl`, `gdi32full!AllocEMFSpoolData`, `gdi32full!MFP_EndDoc`
-- **Signature:** `std::uint32_t CBNT_WINAPI DeleteEMFSpoolData(HLOCAL item)`
+- **Signature:** `void CBNT_WINAPI DeleteEMFSpoolData(HLOCAL item)`
 
 | # | Parameter | Type | Dir | Size (x64/x86) | Description |
 | ---: | :--- | :--- | :---: | :---: | :--- |
 | 0 | `item` | `HLOCAL` | `in` | `8/4B` | Value parameter (`HLOCAL`) specifying item. |
 
-- **Returns:** Returns `std::uint32_t`.
+- **Returns:** `void` (no return value).
 - **Possible Error / Status Codes:** `STATUS_INVALID_PARAMETER`, `STATUS_RETURN_ADDRESS_HIJACK_ATTEMPT`, `STATUS_NOT_SUPPORTED`, `STATUS_NOT_IMPLEMENTED`, `STATUS_RESOURCE_NOT_OWNED`, `STATUS_THREAD_IS_TERMINATING`, `STATUS_SUCCESS`, `STATUS_ACCESS_DENIED`
 ```cpp
 const auto res = CbNt::Layers::Gdi32Full::InvokeDeleteEMFSpoolData(nullptr);
@@ -2420,7 +2420,7 @@ if (res.has_value() && (*res != 0)) { /* consume *res */ }
 
 **Kind:** `Function` | **Ordinal:** `1012` | **RVA:** `0xA0840` | **CC:** `stdcall` | **x86 stack:** `24B`
 
-Executes Win32 GDI subsystem `device capabilities ex a` operation in `gdi32full.dll` (ANSI narrow-character variant); invoked by `gdi32!DeviceCapabilitiesExA`.
+Routine `DeviceCapabilitiesExA` in the GDI graphics engine (`gdi32full.dll`) implements device capabilities extended (ANSI multi-byte variant); is called by `gdi32!DeviceCapabilitiesExA`.
 
 - **Internal Behavior / Modes:** Straight-line execution (~7 decompiled lines, zero internal branches).
 - **Callers (1 across corpus):** `gdi32!DeviceCapabilitiesExA`
@@ -2472,7 +2472,7 @@ if (res.has_value() && (*res != 0)) { /* consume *res */ }
 
 **Kind:** `Function` | **Ordinal:** `1141` | **RVA:** `0x7FAE0` | **CC:** `stdcall` | **x86 stack:** `0B`
 
-Executes Desktop Window Manager `created bitmap remoting output` operation in `gdi32full.dll`; delegates to `win32u!NtGdiDwmCreatedBitmapRemotingOutput`; reaches syscall(s) `NtGdiDwmCreatedBitmapRemotingOutput`.
+Routine `DwmCreatedBitmapRemotingOutput` in the GDI graphics engine (`gdi32full.dll`) implements dwm created bitmap remoting output; invokes `win32u!NtGdiDwmCreatedBitmapRemotingOutput`; reaches syscall(s) `NtGdiDwmCreatedBitmapRemotingOutput`.
 
 - **Internal Behavior / Modes:** Thin forwarding/tail-call wrapper delegating directly to inner implementation.
 - **Direct Callees:** `win32u!NtGdiDwmCreatedBitmapRemotingOutput`
@@ -2491,7 +2491,7 @@ if (res.has_value()) { /* consume *res */ }
 
 **Kind:** `Function` | **Ordinal:** `1142` | **RVA:** `0x899C0` | **CC:** `stdcall` | **x86 stack:** `20B`
 
-Retrieves dirty rgn impl within the Desktop Window Manager; delegates to `gdi32!GdiSetLastError`; propagates failure codes via `SetLastError()`.
+Routine `DwmGetDirtyRgnImpl` in the GDI graphics engine (`gdi32full.dll`) implements dwm get dirty rgn impl; invokes `gdi32!GdiSetLastError`.
 
 - **Internal Behavior / Modes:** Reports failure details via thread-local `SetLastError` / `RtlSetLastWin32Error`; Trivial constant-return stub returning `false`.
 - **Direct Callees:** `gdi32!GdiSetLastError`
@@ -2500,11 +2500,11 @@ Retrieves dirty rgn impl within the Desktop Window Manager; delegates to `gdi32!
 
 | # | Parameter | Type | Dir | Size (x64/x86) | Description |
 | ---: | :--- | :--- | :---: | :---: | :--- |
-| 0 | `contextValue` | `std::uintptr_t` | `in, opt` | `8/4B` | Value parameter (`std::uintptr_t`) specifying context value. |
-| 1 | `contextValue2` | `std::uintptr_t` | `in, opt` | `8/4B` | Value parameter (`std::uintptr_t`) specifying context value2. |
-| 2 | `contextValue3` | `std::uintptr_t` | `in, opt` | `8/4B` | Value parameter (`std::uintptr_t`) specifying context value3. |
-| 3 | `contextValue4` | `std::uintptr_t` | `in, opt` | `8/4B` | Value parameter (`std::uintptr_t`) specifying context value4. |
-| 4 | `contextValue5` | `std::uintptr_t` | `in, opt` | `8/4B` | Value parameter (`std::uintptr_t`) specifying context value5. |
+| 0 | `gdiTarget` | `std::uintptr_t` | `in, opt` | `8/4B` | `std::uintptr_t` GDI graphics argument consumed by `DwmGetDirtyRgnImpl` when dispatching through `GdiSetLastError`. |
+| 1 | `gdiAttribute` | `std::uintptr_t` | `in, opt` | `8/4B` | `std::uintptr_t` GDI graphics argument consumed by `DwmGetDirtyRgnImpl` when dispatching through `GdiSetLastError`. |
+| 2 | `gdiControl` | `std::uintptr_t` | `in, opt` | `8/4B` | `std::uintptr_t` GDI graphics argument consumed by `DwmGetDirtyRgnImpl` when dispatching through `GdiSetLastError`. |
+| 3 | `gdiExtent` | `std::uintptr_t` | `in, opt` | `8/4B` | `std::uintptr_t` GDI graphics argument consumed by `DwmGetDirtyRgnImpl` when dispatching through `GdiSetLastError`. |
+| 4 | `gdiContext` | `std::uintptr_t` | `in, opt` | `8/4B` | `std::uintptr_t` GDI graphics argument consumed by `DwmGetDirtyRgnImpl` when dispatching through `GdiSetLastError`. |
 
 - **Returns:** `std::int32_t`: non-zero on success; `0` on failure with `GetLastError()` populated.
 - **Status and boundary behavior** Reports Win32 error via SetLastError() on failure.
@@ -2565,7 +2565,7 @@ if (res.has_value() && (*res != 0)) { /* consume *res */ }
 
 **Kind:** `Function` | **Ordinal:** `1014` | **RVA:** `0xA0850` | **CC:** `stdcall` | **x86 stack:** `4B`
 
-Completes doc impl within the Win32 GDI subsystem; delegates to `gdi32!pldcGet`, `gdi32full!MFP_EndDoc`, `gdi32full!HANDLE_TO_INDEX`, `gdi32!GdiGetEntry`; reaches syscall(s) `NtGdiEndDoc`; propagates failure codes via `SetLastError()`.
+Routine `EndDocImpl` in the GDI graphics engine (`gdi32full.dll`) completes doc impl; invokes `gdi32!pldcGet`, `gdi32full!MFP_EndDoc`, `gdi32full!HANDLE_TO_INDEX`; reaches syscall(s) `NtGdiEndDoc`.
 
 - **Internal Behavior / Modes:** Accesses per-thread `TEB` state (`NtCurrentTeb()`); Checks flag/bitmask branch(es): `hdc & 0x7F0000`; Reports failure details via thread-local `SetLastError` / `RtlSetLastWin32Error`.
 - **Direct Callees:** `gdi32!pldcGet`, `gdi32full!MFP_EndDoc`, `gdi32full!HANDLE_TO_INDEX`, `gdi32!GdiGetEntry`, `gdi32full!LogEndDocTelemetry`, `gdi32!EndPage`, `gdi32full!LdcGetUmpd`, `gdi32full!DocumentEventEx`, `win32u!NtGdiEndDoc`, `gdi32full!UmpdPtr::operator=`
@@ -2588,7 +2588,7 @@ if (res.has_value() && (*res != 0)) { /* consume *res */ }
 
 **Kind:** `Function` | **Ordinal:** `1015` | **RVA:** `0xA0BF0` | **CC:** `stdcall` | **x86 stack:** `4B`
 
-Completes form page within the Win32 GDI subsystem; delegates to `gdi32full!InternalEndPage`.
+Routine `EndFormPage` in the GDI graphics engine (`gdi32full.dll`) completes form page; invokes `gdi32full!InternalEndPage`.
 
 - **Internal Behavior / Modes:** Thin forwarding/tail-call wrapper delegating directly to inner implementation.
 - **Direct Callees:** `gdi32full!InternalEndPage`
@@ -2632,7 +2632,7 @@ if (res.has_value() && (*res != 0)) { /* consume *res */ }
 
 **Kind:** `Function` | **Ordinal:** `1016` | **RVA:** `0xA0C00` | **CC:** `stdcall` | **x86 stack:** `4B`
 
-Completes page impl within the Win32 GDI subsystem; delegates to `gdi32full!InternalEndPage`.
+Routine `EndPageImpl` in the GDI graphics engine (`gdi32full.dll`) completes page impl; invokes `gdi32full!InternalEndPage`.
 
 - **Internal Behavior / Modes:** Thin forwarding/tail-call wrapper delegating directly to inner implementation.
 - **Direct Callees:** `gdi32full!InternalEndPage`
@@ -2676,7 +2676,7 @@ if (res.has_value() && (*res != 0)) { /* consume *res */ }
 
 **Kind:** `Function` | **Ordinal:** `1147` | **RVA:** `0x66F50` | **CC:** `stdcall` | **x86 stack:** `4B`
 
-Completes path impl within the Win32 GDI subsystem; delegates to `gdi32!pldcGet`, `gdi32full!MF_Record`, `win32u!NtGdiEndPath`, `gdi32!GdiSetLastError`; reaches syscall(s) `NtGdiEndPath`; propagates failure codes via `SetLastError()`.
+Routine `EndPathImpl` in the GDI graphics engine (`gdi32full.dll`) completes path impl; invokes `gdi32!pldcGet`, `gdi32full!MF_Record`, `win32u!NtGdiEndPath`; reaches syscall(s) `NtGdiEndPath`.
 
 - **Internal Behavior / Modes:** Checks flag/bitmask branch(es): `hdc & 0x7F0000`; Reports failure details via thread-local `SetLastError` / `RtlSetLastWin32Error`.
 - **Direct Callees:** `gdi32!pldcGet`, `gdi32full!MF_Record`, `win32u!NtGdiEndPath`, `gdi32!GdiSetLastError`
@@ -3260,7 +3260,7 @@ if (res.has_value() && (*res != 0)) { /* consume *res */ }
 
 **Kind:** `Function` | **Ordinal:** `1171` | **RVA:** `0x702D0` | **CC:** `stdcall` | **x86 stack:** `20B` | [Microsoft Learn](https://learn.microsoft.com/en-us/windows/win32/api/wingdi/nf-wingdi-enumenhmetafile)
 
-The EnumEnhMetaFile function enumerates the records within an enhanced-format metafile by retrieving each record and passing it to the specified callback function.
+The EnumEnhMetaFile function enumerates the records across an enhanced-format metafile by retrieving each record and passing it to the specified callback function.
 
 - **Internal Behavior / Modes:** Reports failure details via thread-local `SetLastError` / `RtlSetLastWin32Error`; Validates nullable/required pointer parameter(s) before body execution.
 - **Direct Callees:** `gdi32full!bInternalPlayEMF`, `gdi32!GdiSetLastError`
@@ -3486,7 +3486,7 @@ if (res.has_value() && (*res != 0)) { /* consume *res */ }
 
 **Kind:** `Function` | **Ordinal:** `1180` | **RVA:** `0x7ABD0` | **CC:** `stdcall` | **x86 stack:** `16B` | [Microsoft Learn](https://learn.microsoft.com/en-us/windows/win32/api/wingdi/nf-wingdi-enummetafile)
 
-The EnumMetaFile function enumerates the records within a Windows-format metafile by retrieving each record and passing it to the specified callback function.
+The EnumMetaFile function enumerates the records across a Windows-format metafile by retrieving each record and passing it to the specified callback function.
 
 - **Internal Behavior / Modes:** Reports failure details via thread-local `SetLastError` / `RtlSetLastWin32Error`; Validates nullable/required pointer parameter(s) before body execution.
 - **Direct Callees:** `gdi32!GdiSetLastError`, `gdi32full!CommonEnumMetaFile`
@@ -3537,7 +3537,7 @@ if (res.has_value() && (*res != 0)) { /* consume *res */ }
 
 **Kind:** `Function` | **Ordinal:** `1017` | **RVA:** `0x81AC0` | **CC:** `stdcall` | **x86 stack:** `20B`
 
-Executes Win32 GDI subsystem `escape impl` operation in `gdi32full.dll`; delegates to `gdi32full!MF16_Escape`, `gdi32!pldcGet`, `gdi32full!StartDocA`, `gdi32full!SetAbortProc`; reaches syscall(s) `NtAlertThreadByThreadIdEx`, `NtQueryVirtualMemory`, `NtSetInformationThread`; propagates failure codes via `SetLastError()`.
+Routine `EscapeImpl` in the GDI graphics engine (`gdi32full.dll`) implements escape impl; invokes `gdi32full!MF16_Escape`, `gdi32!pldcGet`, `gdi32full!StartDocA`; reaches syscall(s) `NtAlertThreadByThreadIdEx`, `NtQueryVirtualMemory`.
 
 - **Internal Behavior / Modes:** Dispatches `switch (a2)` across 19 case(s) (incl. `1`, `2`, `3`, `9`, `10`, `11`); Checks flag/bitmask branch(es): `hdc & 0x7F0000`; Reports failure details via thread-local `SetLastError` / `RtlSetLastWin32Error`; Consults Windows feature-staging gate (`Feature_*` / WIL).
 - **Direct Callees:** `gdi32full!MF16_Escape`, `gdi32!pldcGet`, `gdi32full!StartDocA`, `gdi32full!SetAbortProc`, `user32!GetAppCompatFlags`, `gdi32!StartPage`, `gdi32!EndPage`, `gdi32!GetDeviceCaps`, `gdi32!AbortDoc`, `gdi32full!wil::details::FeatureImpl<...>::__private_IsEnabled`
@@ -3564,7 +3564,7 @@ if (res.has_value() && (*res != 0)) { /* consume *res */ }
 
 **Kind:** `Function` | **Ordinal:** `1182` | **RVA:** `0x8C9A0` | **CC:** `stdcall` | **x86 stack:** `16B`
 
-Executes Win32 GDI subsystem `eudc load link w` operation in `gdi32full.dll` (UTF-16 wide-character variant); delegates to `win32u!NtGdiEudcLoadUnloadLink`; reaches syscall(s) `NtGdiEudcLoadUnloadLink`.
+Routine `EudcLoadLinkW` in the GDI graphics engine (`gdi32full.dll`) implements eudc load link (UTF-16 wide-character variant); invokes `win32u!NtGdiEudcLoadUnloadLink`; reaches syscall(s) `NtGdiEudcLoadUnloadLink`.
 
 - **Internal Behavior / Modes:** Validates nullable/required pointer parameter(s) before body execution.
 - **Direct Callees:** `win32u!NtGdiEudcLoadUnloadLink`
@@ -3590,7 +3590,7 @@ if (res.has_value() && (*res != 0)) { /* consume *res */ }
 
 **Kind:** `Function` | **Ordinal:** `1183` | **RVA:** `0x8CA00` | **CC:** `stdcall` | **x86 stack:** `8B`
 
-Executes Win32 GDI subsystem `eudc unload link w` operation in `gdi32full.dll` (UTF-16 wide-character variant); delegates to `win32u!NtGdiEudcLoadUnloadLink`; reaches syscall(s) `NtGdiEudcLoadUnloadLink`.
+Routine `EudcUnloadLinkW` in the GDI graphics engine (`gdi32full.dll`) implements eudc unload link (UTF-16 wide-character variant); invokes `win32u!NtGdiEudcLoadUnloadLink`; reaches syscall(s) `NtGdiEudcLoadUnloadLink`.
 
 - **Internal Behavior / Modes:** Validates nullable/required pointer parameter(s) before body execution.
 - **Direct Callees:** `win32u!NtGdiEudcLoadUnloadLink`
@@ -3601,7 +3601,7 @@ Executes Win32 GDI subsystem `eudc unload link w` operation in `gdi32full.dll` (
 | # | Parameter | Type | Dir | Size (x64/x86) | Description |
 | ---: | :--- | :--- | :---: | :---: | :--- |
 | 0 | `str1` | `std::uintptr_t` | `in, opt` | `8/4B` | Value parameter (`std::uintptr_t`) specifying str1. |
-| 1 | `contextValue` | `std::uintptr_t` | `in, opt` | `8/4B` | Value parameter (`std::uintptr_t`) specifying context value. |
+| 1 | `gdiAttribute` | `std::uintptr_t` | `in, opt` | `8/4B` | `std::uintptr_t` GDI graphics argument consumed by `EudcUnloadLinkW` when dispatching through `NtGdiEudcLoadUnloadLink`. |
 
 - **Returns:** Returns `std::uintptr_t`.
 - **Status and boundary behavior** Propagates return/error status from invoked callee(s).
@@ -3668,7 +3668,7 @@ if (res.has_value()) { /* consume *res */ }
 
 **Kind:** `Function` | **Ordinal:** `1018` | **RVA:** `0x82320` | **CC:** `stdcall` | **x86 stack:** `24B`
 
-Executes Kernel Executive `t escape impl` operation in `gdi32full.dll`; delegates to `ucrtbase!memset`, `gdi32full!GetETM`, `ucrtbase!memmove`, `user32!GetAppCompatFlags2`; reaches syscall(s) `NtGdiGetETM`, `NtGdiGetKerningPairs`, `NtGdiGetCharSet`; propagates failure codes via `SetLastError()`.
+Routine `ExtEscapeImpl` in the GDI graphics engine (`gdi32full.dll`) implements ext escape impl; invokes `ucrtbase!memset`, `gdi32full!GetETM`, `ucrtbase!memmove`; reaches syscall(s) `NtGdiGetETM`, `NtGdiGetKerningPairs`.
 
 - **Internal Behavior / Modes:** Reads process state from `PEB` (`NtCurrentPeb()`); Checks flag/bitmask branch(es): `param1 & 0x7F0000`; Reports failure details via thread-local `SetLastError` / `RtlSetLastWin32Error`; Dynamically allocates temporary or output heap memory; Consults Windows feature-staging gate (`Feature_*` / WIL).
 - **Direct Callees:** `ucrtbase!memset`, `gdi32full!GetETM`, `ucrtbase!memmove`, `user32!GetAppCompatFlags2`, `gdi32full!HANDLE_TO_INDEX`, `gdi32!GdiGetEntry`, `gdi32!pldcGet`, `gdi32full!vSAPCallback`, `gdi32!StartPage`, `win32u!NtGdiGetTransform`
@@ -3724,7 +3724,7 @@ if (res.has_value() && (*res != 0)) { /* consume *res */ }
 
 **Kind:** `Function` | **Ordinal:** `1187` | **RVA:** `0x3E410` | **CC:** `stdcall` | **x86 stack:** `12B`
 
-Executes Kernel Executive `t select clip rgn impl` operation in `gdi32full.dll`; delegates to `gdi32!GdiGetEntry`, `win32u!NtGdiFlush`, `win32u!NtGdiExtSelectClipRgn`, `gdi32!pldcGet`; reaches syscall(s) `NtGdiFlush`, `NtGdiExtSelectClipRgn`, `NtAlertThreadByThreadId`; propagates failure codes via `SetLastError()`.
+Routine `ExtSelectClipRgnImpl` in the GDI graphics engine (`gdi32full.dll`) implements ext select clip rgn impl; invokes `gdi32!GdiGetEntry`, `win32u!NtGdiFlush`, `win32u!NtGdiExtSelectClipRgn`; reaches syscall(s) `NtGdiFlush`, `NtGdiExtSelectClipRgn`.
 
 - **Internal Behavior / Modes:** Accesses per-thread `TEB` state (`NtCurrentTeb()`); Checks flag/bitmask branch(es): `hdc & 0x7F0000`; Reports failure details via thread-local `SetLastError` / `RtlSetLastWin32Error`.
 - **Direct Callees:** `gdi32!GdiGetEntry`, `win32u!NtGdiFlush`, `win32u!NtGdiExtSelectClipRgn`, `gdi32!pldcGet`, `gdi32full!MF_ExtSelectClipRgn`, `gdi32full!GetLayout`, `gdi32full!MirrorRgnDC`, `gdi32full!plinkGet`, `gdi32!GdiSetLastError`, `gdi32!DeleteObject`
@@ -3778,7 +3778,7 @@ if (res.has_value() && (*res != 0)) { /* consume *res */ }
 
 **Kind:** `Function` | **Ordinal:** `1019` | **RVA:** `0x22DD0` | **CC:** `stdcall` | **x86 stack:** `32B`
 
-Executes Kernel Executive `t text out a impl` operation in `gdi32full.dll`; delegates to `gdi32full!ExtTextOutInternalA`.
+Routine `ExtTextOutAImpl` in the GDI graphics engine (`gdi32full.dll`) implements ext text out (ANSI) impl; invokes `gdi32full!ExtTextOutInternalA`.
 
 - **Internal Behavior / Modes:** Straight-line execution (~15 decompiled lines, zero internal branches).
 - **Direct Callees:** `gdi32full!ExtTextOutInternalA`
@@ -3836,7 +3836,7 @@ if (res.has_value() && (*res != 0)) { /* consume *res */ }
 
 **Kind:** `Function` | **Ordinal:** `1020` | **RVA:** `0x3B150` | **CC:** `stdcall` | **x86 stack:** `32B`
 
-Executes Kernel Executive `t text out w impl` operation in `gdi32full.dll`; delegates to `gdi32full!InternalTextOut`, `gdi32full!bBatchTextOut`, `gdi32full!GditStoreCallerTelemetry`, `win32u!NtGdiExtTextOutW`; reaches syscall(s) `NtGdiExtTextOutW`, `NtGdiFlush`, `NtAlertThreadByThreadIdEx`; propagates failure codes via `SetLastError()`.
+Routine `ExtTextOutWImpl` in the GDI graphics engine (`gdi32full.dll`) implements ext text out (UTF-16) impl; invokes `gdi32full!InternalTextOut`, `gdi32full!bBatchTextOut`, `gdi32full!GditStoreCallerTelemetry`; reaches syscall(s) `NtGdiExtTextOutW`, `NtGdiFlush`.
 
 - **Internal Behavior / Modes:** Reads process state from `PEB` (`NtCurrentPeb()`); Accesses per-thread `TEB` state (`NtCurrentTeb()`); Checks flag/bitmask branch(es): `param4 & 0x10000`, `param1 & 0x7F0000`, `param4 & 0x1010`, `param4 & 0x10`; Reports failure details via thread-local `SetLastError` / `RtlSetLastWin32Error`; Dynamically allocates temporary or output heap memory.
 - **Synchronization / Locks:** `Interlocked Atomic`
@@ -3889,7 +3889,7 @@ if (res.has_value() && (*res != 0)) { /* consume *res */ }
 
 **Kind:** `Function` | **Ordinal:** `1191` | **RVA:** `0x19BE0` | **CC:** `stdcall` | **x86 stack:** `4B`
 
-Fills path impl within the Win32 GDI subsystem; delegates to `gdi32!pldcGet`, `gdi32full!MF_BoundRecord`, `gdi32full!vSAPCallback`, `win32u!NtGdiFillPath`; reaches syscall(s) `NtGdiFillPath`; propagates failure codes via `SetLastError()`.
+Routine `FillPathImpl` in the GDI graphics engine (`gdi32full.dll`) fills path impl; invokes `gdi32!pldcGet`, `gdi32full!MF_BoundRecord`, `gdi32full!vSAPCallback`; reaches syscall(s) `NtGdiFillPath`.
 
 - **Internal Behavior / Modes:** Accesses per-thread `TEB` state (`NtCurrentTeb()`); Checks flag/bitmask branch(es): `hdc & 0x7F0000`; Reports failure details via thread-local `SetLastError` / `RtlSetLastWin32Error`.
 - **Direct Callees:** `gdi32!pldcGet`, `gdi32full!MF_BoundRecord`, `gdi32full!vSAPCallback`, `win32u!NtGdiFillPath`, `gdi32!StartPage`, `gdi32!GdiSetLastError`
@@ -4010,7 +4010,7 @@ if (res.has_value() && (*res != 0)) { /* consume *res */ }
 
 **Kind:** `Function` | **Ordinal:** `1196` | **RVA:** `0x7CAB0` | **CC:** `stdcall` | **x86 stack:** `4B`
 
-Executes Win32 GDI subsystem `font is linked` operation in `gdi32full.dll`; delegates to `win32u!NtGdiFontIsLinked`; reaches syscall(s) `NtGdiFontIsLinked`.
+Routine `FontIsLinked` in the GDI graphics engine (`gdi32full.dll`) implements font is linked; invokes `win32u!NtGdiFontIsLinked`; reaches syscall(s) `NtGdiFontIsLinked`.
 
 - **Internal Behavior / Modes:** Thin forwarding/tail-call wrapper delegating directly to inner implementation.
 - **Direct Callees:** `win32u!NtGdiFontIsLinked`
@@ -4060,7 +4060,7 @@ if (res.has_value() && (*res != 0)) { /* consume *res */ }
 
 **Kind:** `Function` | **Ordinal:** `1198` | **RVA:** `0x5DC20` | **CC:** `stdcall` | **x86 stack:** `12B`
 
-Adds font resource w within the GDI graphics (UTF-16 wide-character variant); delegates to `gdi32full!pwszAllocNtMultiplePath`, `gdi32full!NtGdiAddFontResourceWWrapper`, `ntdll!RtlFreeHeap`, `ntdll!RtlDosPathNameToNtPathName_U`; reaches syscall(s) `NtAlertThreadByThreadIdEx`, `NtAllocateVirtualMemory`, `NtContinueEx`.
+Routine `GdiAddFontResourceW` in the GDI graphics engine (`gdi32full.dll`) adds font resource (UTF-16 wide-character variant); invokes `gdi32full!pwszAllocNtMultiplePath`, `gdi32full!NtGdiAddFontResourceWWrapper`, `ntdll!RtlFreeHeap`; reaches syscall(s) `NtAlertThreadByThreadIdEx`, `NtAllocateVirtualMemory`.
 
 - **Internal Behavior / Modes:** Reads process state from `PEB` (`NtCurrentPeb()`); Validates nullable/required pointer parameter(s) before body execution.
 - **Direct Callees:** `gdi32full!pwszAllocNtMultiplePath`, `gdi32full!NtGdiAddFontResourceWWrapper`, `ntdll!RtlFreeHeap`, `ntdll!RtlDosPathNameToNtPathName_U`, `ntdll!RtlFreeAnsiString`
@@ -4072,7 +4072,7 @@ Adds font resource w within the GDI graphics (UTF-16 wide-character variant); de
 | ---: | :--- | :--- | :---: | :---: | :--- |
 | 0 | `dosFileName` | `wchar_t*` | `in` | `8/4B` | Pointer to a writable UTF-16LE wide-character buffer for dos file name. |
 | 1 | `fl` | `std::uint32_t` | `in` | `4/4B` | Value parameter (`std::uint32_t`) specifying fl. |
-| 2 | `contextValue` | `std::uintptr_t` | `in, opt` | `8/4B` | Value parameter (`std::uintptr_t`) specifying context value. |
+| 2 | `fontControl` | `std::uintptr_t` | `in, opt` | `8/4B` | `std::uintptr_t` argument forwarded by `GdiAddFontResourceW` directly into `NtGdiAddFontResourceWWrapper` (slot 5) during font or glyph state processing. |
 
 - **Returns:** Returns `std::uintptr_t`.
 - **Possible Error / Status Codes:** `STATUS_INVALID_PARAMETER`, `STATUS_RETURN_ADDRESS_HIJACK_ATTEMPT`, `STATUS_NOT_SUPPORTED`, `STATUS_NOT_IMPLEMENTED`, `STATUS_RESOURCE_NOT_OWNED`, `STATUS_THREAD_IS_TERMINATING`, `STATUS_SUCCESS`, `STATUS_ACCESS_DENIED`
@@ -4086,7 +4086,7 @@ if (res.has_value()) { /* consume *res */ }
 
 **Kind:** `Function` | **Ordinal:** `1199` | **RVA:** `0x9A9C0` | **CC:** `stdcall` | **x86 stack:** `8B`
 
-Adds gls bounds within the GDI graphics; delegates to `win32u!NtGdiSetBoundsRect`; reaches syscall(s) `NtGdiSetBoundsRect`.
+Routine `GdiAddGlsBounds` in the GDI graphics engine (`gdi32full.dll`) adds gls bounds; invokes `win32u!NtGdiSetBoundsRect`; reaches syscall(s) `NtGdiSetBoundsRect`.
 
 - **Internal Behavior / Modes:** Straight-line execution (~7 decompiled lines, zero internal branches).
 - **Direct Callees:** `win32u!NtGdiSetBoundsRect`
@@ -4096,8 +4096,8 @@ Adds gls bounds within the GDI graphics; delegates to `win32u!NtGdiSetBoundsRect
 
 | # | Parameter | Type | Dir | Size (x64/x86) | Description |
 | ---: | :--- | :--- | :---: | :---: | :--- |
-| 0 | `contextValue` | `std::uintptr_t` | `in, opt` | `8/4B` | Value parameter (`std::uintptr_t`) specifying context value. |
-| 1 | `contextValue2` | `std::uintptr_t` | `in, opt` | `8/4B` | Value parameter (`std::uintptr_t`) specifying context value2. |
+| 0 | `__int64` | `std::uintptr_t` | `in, opt` | `8/4B` | `std::uintptr_t` argument (`__int64`) recovered from cross-module export declaration for GDI graphics routine `GdiAddGlsBounds`. |
+| 1 | `__int64Primary` | `std::uintptr_t` | `in, opt` | `8/4B` | `std::uintptr_t` argument (`__int64Primary`) recovered from cross-module export declaration for GDI graphics routine `GdiAddGlsBounds`. |
 
 - **Returns:** Returns `std::int32_t`.
 - **Status and boundary behavior** Propagates return/error status from invoked callee(s).
@@ -4110,7 +4110,7 @@ if (res.has_value() && (*res != 0)) { /* consume *res */ }
 
 **Kind:** `Function` | **Ordinal:** `1200` | **RVA:** `0x9A9F0` | **CC:** `stdcall` | **x86 stack:** `16B`
 
-Adds gls record within the GDI graphics; delegates to `gdi32!pldcGet`, `gdi32full!MDC::pvNewRecord`, `ucrtbase!memmove`, `gdi32!GdiSetLastError`; propagates failure codes via `SetLastError()`.
+Routine `GdiAddGlsRecord` in the GDI graphics engine (`gdi32full.dll`) adds gls record; invokes `gdi32!pldcGet`, `gdi32full!MDC::pvNewRecord`, `ucrtbase!memmove`.
 
 - **Internal Behavior / Modes:** Reports failure details via thread-local `SetLastError` / `RtlSetLastWin32Error`; Validates nullable/required pointer parameter(s) before body execution.
 - **Direct Callees:** `gdi32!pldcGet`, `gdi32full!MDC::pvNewRecord`, `ucrtbase!memmove`, `gdi32!GdiSetLastError`
@@ -4135,7 +4135,7 @@ if (res.has_value() && (*res != 0)) { /* consume *res */ }
 
 **Kind:** `Function` | **Ordinal:** `1201` | **RVA:** `0x881C0` | **CC:** `stdcall` | **x86 stack:** `0B`
 
-Adds initial fonts within the GDI graphics; delegates to `win32u!NtGdiAddInitialFonts` (adds initial fonts within the GDI graphics engine; delegates to `win32kfull!UmfdHostLifeTimeManager::AddInitialFonts`); reaches syscall(s) `NtGdiAddInitialFonts`.
+Routine `GdiAddInitialFonts` in the GDI graphics engine (`gdi32full.dll`) adds initial fonts; invokes `win32u!NtGdiAddInitialFonts`; reaches syscall(s) `NtGdiAddInitialFonts`.
 
 - **Internal Behavior / Modes:** Thin forwarding/tail-call wrapper delegating directly to inner implementation.
 - **Direct Callees:** `win32u!NtGdiAddInitialFonts`
@@ -4187,7 +4187,7 @@ if (res.has_value() && (*res != 0)) { /* consume *res */ }
 
 **Kind:** `Function` | **Ordinal:** `1203` | **RVA:** `0xA4CC0` | **CC:** `stdcall` | **x86 stack:** `8B`
 
-Executes GDI graphics `artificial decrement driver` operation in `gdi32full.dll`; delegates to `win32u!NtGdiUnloadPrinterDriver`, `gdi32full!wil::EnterCriticalSection`, `gdi32full!UmpdPtr::assert`, `ucrtbase!_o__wcsicmp`; reaches syscall(s) `NtGdiUnloadPrinterDriver`, `NtAlertThreadByThreadIdEx`, `NtQueryVirtualMemory`; synchronizes via `EnterCriticalSection`.
+Routine `GdiArtificialDecrementDriver` in the GDI graphics engine (`gdi32full.dll`) implements artificial decrement driver; invokes `win32u!NtGdiUnloadPrinterDriver`, `gdi32full!wil::EnterCriticalSection`, `gdi32full!UmpdPtr::assert`; reaches syscall(s) `NtGdiUnloadPrinterDriver`, `NtAlertThreadByThreadIdEx`.
 
 - **Internal Behavior / Modes:** Acquires synchronization primitive(s): `EnterCriticalSection`; Consults Windows feature-staging gate (`Feature_*` / WIL).
 - **Synchronization / Locks:** `EnterCriticalSection`, `Critical Section`
@@ -4212,7 +4212,7 @@ if (res.has_value()) { /* consume *res */ }
 
 **Kind:** `Function` | **Ordinal:** `1021` | **RVA:** `0x8FEA0` | **CC:** `stdcall` | **x86 stack:** `4B`
 
-Cleans cache dc within the GDI graphics; delegates to `gdi32!GdiSetLastError`; propagates failure codes via `SetLastError()`.
+Routine `GdiCleanCacheDC` in the GDI graphics engine (`gdi32full.dll`) cleans up cache device context; invokes `gdi32!GdiSetLastError`.
 
 - **Internal Behavior / Modes:** Reports failure details via thread-local `SetLastError` / `RtlSetLastWin32Error`.
 - **Direct Callees:** `gdi32!GdiSetLastError`
@@ -4258,7 +4258,7 @@ if (res.has_value() && (*res != 0)) { /* consume *res */ }
 
 **Kind:** `Function` | **Ordinal:** `1022` | **RVA:** `0xA0C10` | **CC:** `stdcall` | **x86 stack:** `16B`
 
-Executes GDI graphics `console text out` operation in `gdi32full.dll`; delegates to `gdi32!GdiSetLastError`; propagates failure codes via `SetLastError()`.
+Routine `GdiConsoleTextOut` in the GDI graphics engine (`gdi32full.dll`) implements console text out; invokes `gdi32!GdiSetLastError`.
 
 - **Internal Behavior / Modes:** Reports failure details via thread-local `SetLastError` / `RtlSetLastWin32Error`; Trivial constant-return stub returning `0`.
 - **Direct Callees:** `gdi32!GdiSetLastError`
@@ -4283,7 +4283,7 @@ if (res.has_value() && (*res != 0)) { /* consume *res */ }
 
 **Kind:** `Function` | **Ordinal:** `1205` | **RVA:** `0x69A60` | **CC:** `stdcall` | **x86 stack:** `4B`
 
-Converts and check dc within the GDI graphics; delegates to `gdi32!pldcGet`, `gdi32full!vSAPCallback`, `gdi32!StartPage`, `gdi32!GdiSetLastError`; propagates failure codes via `SetLastError()`.
+Routine `GdiConvertAndCheckDC` in the GDI graphics engine (`gdi32full.dll`) converts and check device context; invokes `gdi32!pldcGet`, `gdi32full!vSAPCallback`, `gdi32!StartPage` and returns object handle.
 
 - **Internal Behavior / Modes:** Checks flag/bitmask branch(es): `hdc & 0x7F0000`; Reports failure details via thread-local `SetLastError` / `RtlSetLastWin32Error`.
 - **Direct Callees:** `gdi32!pldcGet`, `gdi32full!vSAPCallback`, `gdi32!StartPage`, `gdi32!GdiSetLastError`
@@ -4305,7 +4305,7 @@ if (res.has_value() && (*res != nullptr)) { /* consume *res */ }
 
 **Kind:** `Function` | **Ordinal:** `1023` | **RVA:** `0x8FEE0` | **CC:** `stdcall` | **x86 stack:** `4B`
 
-Converts bitmap within the GDI graphics; invoked by `gdi32!GdiConvertBitmap`, `gdi32!GdiConvertBrush`, `gdi32!GdiConvertDC`.
+Routine `GdiConvertBitmap` in the GDI graphics engine (`gdi32full.dll`) converts bitmap; is called by `gdi32!GdiConvertBitmap`, `gdi32!GdiConvertBrush` and returns object handle.
 
 - **Internal Behavior / Modes:** Straight-line execution (~15 decompiled lines, zero internal branches).
 - **Callers (9 across corpus):** `gdi32!GdiConvertBitmap`, `gdi32!GdiConvertBrush`, `gdi32!GdiConvertDC`, `gdi32!GdiConvertFont`, `gdi32!GdiConvertPalette`, `gdi32!GdiConvertRegion`
@@ -4326,7 +4326,7 @@ if (res.has_value() && (*res != nullptr)) { /* consume *res */ }
 
 **Kind:** `Function` | **Ordinal:** `1206` | **RVA:** `0x96DE0` | **CC:** `stdcall` | **x86 stack:** `16B`
 
-Converts bitmap v5 within the GDI graphics; delegates to `gdi32full!IcmInitialize`, `gdi32full!GdiGetBitmapBitsSizeSpecificHeight`, `ntdll!RtlAllocateHeap`, `kernelbase!GlobalLock`; reaches syscall(s) `NtAlertThreadByThreadIdEx`, `NtAllocateVirtualMemory`, `NtContinueEx`.
+Routine `GdiConvertBitmapV5` in the GDI graphics engine (`gdi32full.dll`) converts bitmap 5; invokes `gdi32full!IcmInitialize`, `gdi32full!GdiGetBitmapBitsSizeSpecificHeight`, `ntdll!RtlAllocateHeap`; reaches syscall(s) `NtAlertThreadByThreadIdEx`, `NtAllocateVirtualMemory`.
 
 - **Internal Behavior / Modes:** Reads process state from `PEB` (`NtCurrentPeb()`); Dynamically allocates temporary or output heap memory.
 - **Direct Callees:** `gdi32full!IcmInitialize`, `gdi32full!GdiGetBitmapBitsSizeSpecificHeight`, `ntdll!RtlAllocateHeap`, `kernelbase!GlobalLock`, `ucrtbase!memset`, `gdi32full!IcmGetBitmapColorSpace`, `gdi32full!IcmGetOrCreateColorSpaceByColorSpace`, `gdi32full!IcmRealizeColorProfile`, `gdi32full!IcmAreIccProfiles`, `ucrtbase!memmove`
@@ -4338,7 +4338,7 @@ Converts bitmap v5 within the GDI graphics; delegates to `gdi32full!IcmInitializ
 | ---: | :--- | :--- | :---: | :---: | :--- |
 | 0 | `pbmi` | `void*` | `in, opt` | `8/4B` | Pointer (`void*`) referencing pbmi storage. |
 | 1 | `flags` | `std::uint32_t` | `in` | `4/4B` | Bitmask or mode selector (`std::uint32_t`) controlling flags behavior. |
-| 2 | `contextValue` | `std::uintptr_t` | `in, opt` | `8/4B` | Value parameter (`std::uintptr_t`) specifying context value. |
+| 2 | `__int64` | `std::uintptr_t` | `in, opt` | `8/4B` | Reserved `std::uintptr_t` ABI slot not read by `GdiConvertBitmapV5` in bitmap or surface; callers should pass zero for calling-convention compatibility. |
 | 3 | `value` | `std::int32_t` | `in` | `4/4B` | Value parameter (`std::int32_t`) specifying value. |
 
 - **Returns:** Returns `HBITMAP`.
@@ -4352,7 +4352,7 @@ if (res.has_value()) { /* consume *res */ }
 
 **Kind:** `Function` | **Ordinal:** `1207` | **RVA:** `0x8FEE0` | **CC:** `stdcall` | **x86 stack:** `4B`
 
-Converts brush within the GDI graphics; invoked by `gdi32!GdiConvertBitmap`, `gdi32!GdiConvertBrush`, `gdi32!GdiConvertDC`.
+Routine `GdiConvertBrush` in the GDI graphics engine (`gdi32full.dll`) converts brush; is called by `gdi32!GdiConvertBitmap`, `gdi32!GdiConvertBrush` and returns object handle.
 
 - **Internal Behavior / Modes:** Straight-line execution (~15 decompiled lines, zero internal branches).
 - **Callers (9 across corpus):** `gdi32!GdiConvertBitmap`, `gdi32!GdiConvertBrush`, `gdi32!GdiConvertDC`, `gdi32!GdiConvertFont`, `gdi32!GdiConvertPalette`, `gdi32!GdiConvertRegion`
@@ -4373,7 +4373,7 @@ if (res.has_value() && (*res != nullptr)) { /* consume *res */ }
 
 **Kind:** `Function` | **Ordinal:** `1208` | **RVA:** `0x8FEE0` | **CC:** `stdcall` | **x86 stack:** `4B`
 
-Converts dc within the GDI graphics; invoked by `gdi32!GdiConvertBitmap`, `gdi32!GdiConvertBrush`, `gdi32!GdiConvertDC`.
+Routine `GdiConvertDC` in the GDI graphics engine (`gdi32full.dll`) converts device context; is called by `gdi32!GdiConvertBitmap`, `gdi32!GdiConvertBrush` and returns object handle.
 
 - **Internal Behavior / Modes:** Straight-line execution (~15 decompiled lines, zero internal branches).
 - **Callers (9 across corpus):** `gdi32!GdiConvertBitmap`, `gdi32!GdiConvertBrush`, `gdi32!GdiConvertDC`, `gdi32!GdiConvertFont`, `gdi32!GdiConvertPalette`, `gdi32!GdiConvertRegion`
@@ -4394,7 +4394,7 @@ if (res.has_value() && (*res != nullptr)) { /* consume *res */ }
 
 **Kind:** `Function` | **Ordinal:** `1209` | **RVA:** `0x7F370` | **CC:** `stdcall` | **x86 stack:** `4B`
 
-Converts enh meta file within the GDI graphics; delegates to `gdi32full!pvClientObjGet`, `gdi32full!EMFContainer::ObtainPtr`, `win32u!NtGdiCreateServerMetaFile`; reaches syscall(s) `NtGdiCreateServerMetaFile`.
+Routine `GdiConvertEnhMetaFile` in the GDI graphics engine (`gdi32full.dll`) converts enh meta file; invokes `gdi32full!pvClientObjGet`, `gdi32full!EMFContainer::ObtainPtr`, `win32u!NtGdiCreateServerMetaFile`; reaches syscall(s) `NtGdiCreateServerMetaFile`.
 
 - **Internal Behavior / Modes:** Validates nullable/required pointer parameter(s) before body execution.
 - **Direct Callees:** `gdi32full!pvClientObjGet`, `gdi32full!EMFContainer::ObtainPtr`, `win32u!NtGdiCreateServerMetaFile`
@@ -4417,7 +4417,7 @@ if (res.has_value()) { /* consume *res */ }
 
 **Kind:** `Function` | **Ordinal:** `1024` | **RVA:** `0x8FEE0` | **CC:** `stdcall` | **x86 stack:** `4B`
 
-Converts font within the GDI graphics; invoked by `gdi32!GdiConvertBitmap`, `gdi32!GdiConvertBrush`, `gdi32!GdiConvertDC`.
+Routine `GdiConvertFont` in the GDI graphics engine (`gdi32full.dll`) converts font; is called by `gdi32!GdiConvertBitmap`, `gdi32!GdiConvertBrush` and returns object handle.
 
 - **Internal Behavior / Modes:** Straight-line execution (~15 decompiled lines, zero internal branches).
 - **Callers (9 across corpus):** `gdi32!GdiConvertBitmap`, `gdi32!GdiConvertBrush`, `gdi32!GdiConvertDC`, `gdi32!GdiConvertFont`, `gdi32!GdiConvertPalette`, `gdi32!GdiConvertRegion`
@@ -4438,7 +4438,7 @@ if (res.has_value() && (*res != nullptr)) { /* consume *res */ }
 
 **Kind:** `Function` | **Ordinal:** `1210` | **RVA:** `0x9CE70` | **CC:** `stdcall` | **x86 stack:** `4B`
 
-Converts meta file pict within the GDI graphics; delegates to `kernelbase!GlobalLock`, `gdi32full!pvClientObjGet`, `gdi32!GdiSetLastError`, `win32u!NtGdiCreateServerMetaFile`; reaches syscall(s) `NtAlertThreadByThreadIdEx`, `NtAllocateVirtualMemory`, `NtContinue`; propagates failure codes via `SetLastError()`.
+Routine `GdiConvertMetaFilePict` in the GDI graphics engine (`gdi32full.dll`) converts meta file pict; invokes `kernelbase!GlobalLock`, `gdi32full!pvClientObjGet`, `gdi32!GdiSetLastError`; reaches syscall(s) `NtAlertThreadByThreadIdEx`, `NtAllocateVirtualMemory`.
 
 - **Internal Behavior / Modes:** Reports failure details via thread-local `SetLastError` / `RtlSetLastWin32Error`; Validates nullable/required pointer parameter(s) before body execution.
 - **Direct Callees:** `kernelbase!GlobalLock`, `gdi32full!pvClientObjGet`, `gdi32!GdiSetLastError`, `win32u!NtGdiCreateServerMetaFile`, `kernelbase!GlobalUnlock`
@@ -4461,7 +4461,7 @@ if (res.has_value() && (*res != 0)) { /* consume *res */ }
 
 **Kind:** `Function` | **Ordinal:** `1025` | **RVA:** `0x8FEE0` | **CC:** `stdcall` | **x86 stack:** `4B`
 
-Converts palette within the GDI graphics; invoked by `gdi32!GdiConvertBitmap`, `gdi32!GdiConvertBrush`, `gdi32!GdiConvertDC`.
+Routine `GdiConvertPalette` in the GDI graphics engine (`gdi32full.dll`) converts palette; is called by `gdi32!GdiConvertBitmap`, `gdi32!GdiConvertBrush` and returns object handle.
 
 - **Internal Behavior / Modes:** Straight-line execution (~15 decompiled lines, zero internal branches).
 - **Callers (9 across corpus):** `gdi32!GdiConvertBitmap`, `gdi32!GdiConvertBrush`, `gdi32!GdiConvertDC`, `gdi32!GdiConvertFont`, `gdi32!GdiConvertPalette`, `gdi32!GdiConvertRegion`
@@ -4482,7 +4482,7 @@ if (res.has_value() && (*res != nullptr)) { /* consume *res */ }
 
 **Kind:** `Function` | **Ordinal:** `1211` | **RVA:** `0x8FEE0` | **CC:** `stdcall` | **x86 stack:** `4B`
 
-Converts region within the GDI graphics; invoked by `gdi32!GdiConvertBitmap`, `gdi32!GdiConvertBrush`, `gdi32!GdiConvertDC`.
+Routine `GdiConvertRegion` in the GDI graphics engine (`gdi32full.dll`) converts region; is called by `gdi32!GdiConvertBitmap`, `gdi32!GdiConvertBrush` and returns object handle.
 
 - **Internal Behavior / Modes:** Straight-line execution (~15 decompiled lines, zero internal branches).
 - **Callers (9 across corpus):** `gdi32!GdiConvertBitmap`, `gdi32!GdiConvertBrush`, `gdi32!GdiConvertDC`, `gdi32!GdiConvertFont`, `gdi32!GdiConvertPalette`, `gdi32!GdiConvertRegion`
@@ -4503,7 +4503,7 @@ if (res.has_value() && (*res != nullptr)) { /* consume *res */ }
 
 **Kind:** `Function` | **Ordinal:** `1212` | **RVA:** `0x7ACF0` | **CC:** `stdcall` | **x86 stack:** `4B`
 
-Converts to devmode w within the GDI graphics (UTF-16 wide-character variant); delegates to `ntdll!RtlAllocateHeap`, `ntdll!RtlMultiByteToUnicodeN`, `ucrtbase!memmove`; reaches syscall(s) `NtAlertThreadByThreadIdEx`, `NtAllocateVirtualMemory`, `NtContinueEx`.
+Routine `GdiConvertToDevmodeW` in the GDI graphics engine (`gdi32full.dll`) converts to devmode (UTF-16 wide-character variant); invokes `ntdll!RtlAllocateHeap`, `ntdll!RtlMultiByteToUnicodeN`, `ucrtbase!memmove`; reaches syscall(s) `NtAlertThreadByThreadIdEx`, `NtAllocateVirtualMemory`.
 
 - **Internal Behavior / Modes:** Reads process state from `PEB` (`NtCurrentPeb()`); Dynamically allocates temporary or output heap memory.
 - **Direct Callees:** `ntdll!RtlAllocateHeap`, `ntdll!RtlMultiByteToUnicodeN`, `ucrtbase!memmove`
@@ -4526,7 +4526,7 @@ if (res.has_value() && (*res != nullptr)) { /* consume *res */ }
 
 **Kind:** `Function` | **Ordinal:** `1213` | **RVA:** `0x858D0` | **CC:** `stdcall` | **x86 stack:** `4B`
 
-Creates local enh meta file within the GDI graphics; delegates to `gdi32full!InternalCreateLocalMetaFile`.
+Routine `GdiCreateLocalEnhMetaFile` in the GDI graphics engine (`gdi32full.dll`) creates local enh meta file; invokes `gdi32full!InternalCreateLocalMetaFile`.
 
 - **Internal Behavior / Modes:** Thin forwarding/tail-call wrapper delegating directly to inner implementation.
 - **Direct Callees:** `gdi32full!InternalCreateLocalMetaFile`
@@ -4548,7 +4548,7 @@ if (res.has_value()) { /* consume *res */ }
 
 **Kind:** `Function` | **Ordinal:** `1214` | **RVA:** `0x9CF30` | **CC:** `stdcall` | **x86 stack:** `4B`
 
-Creates local meta file pict within the GDI graphics; delegates to `gdi32full!InternalCreateLocalMetaFile`.
+Routine `GdiCreateLocalMetaFilePict` in the GDI graphics engine (`gdi32full.dll`) creates local meta file pict; invokes `gdi32full!InternalCreateLocalMetaFile`.
 
 - **Internal Behavior / Modes:** Thin forwarding/tail-call wrapper delegating directly to inner implementation.
 - **Direct Callees:** `gdi32full!InternalCreateLocalMetaFile`
@@ -4570,7 +4570,7 @@ if (res.has_value()) { /* consume *res */ }
 
 **Kind:** `Function` | **Ordinal:** `1026` | **RVA:** `0x7FB00` | **CC:** `stdcall` | **x86 stack:** `0B`
 
-Executes GDI graphics `current process spl wow64` operation in `gdi32full.dll`; invoked by `gdi32!GdiCurrentProcessSplWow64`.
+Routine `GdiCurrentProcessSplWow64` in the GDI graphics engine (`gdi32full.dll`) implements current process spl WoW64 64; is called by `gdi32!GdiCurrentProcessSplWow64`.
 
 - **Internal Behavior / Modes:** Contains WoW64 / 32-bit compatibility path.
 - **Callers (1 across corpus):** `gdi32!GdiCurrentProcessSplWow64`
@@ -4630,7 +4630,7 @@ if (res.has_value() && (*res != 0)) { /* consume *res */ }
 
 **Kind:** `Function` | **Ordinal:** `1216` | **RVA:** `0x8C940` | **CC:** `stdcall` | **x86 stack:** `16B`
 
-Executes GDI graphics `describe pixel format` operation in `gdi32full.dll`; delegates to `win32u!NtGdiDescribePixelFormat`; reaches syscall(s) `NtGdiDescribePixelFormat`.
+Routine `GdiDescribePixelFormat` in the GDI graphics engine (`gdi32full.dll`) implements describe pixel format; invokes `win32u!NtGdiDescribePixelFormat`; reaches syscall(s) `NtGdiDescribePixelFormat`.
 
 - **Internal Behavior / Modes:** Thin forwarding/tail-call wrapper delegating directly to inner implementation.
 - **Direct Callees:** `win32u!NtGdiDescribePixelFormat`
@@ -4656,7 +4656,7 @@ if (res.has_value() && (*res != 0)) { /* consume *res */ }
 
 **Kind:** `Function` | **Ordinal:** `1217` | **RVA:** `0x70730` | **CC:** `stdcall` | **x86 stack:** `0B`
 
-Disables umpd sandboxing within the GDI graphics; invoked by `dxcore!DllMain`, `gdi32!GdiDisableUMPDSandboxing`, `gdi32!GdiEntry12`.
+Routine `GdiDisableUMPDSandboxing` in the GDI graphics engine (`gdi32full.dll`) disables UMPD sandboxing; is called by `dxcore!DllMain`, `gdi32!GdiDisableUMPDSandboxing`.
 
 - **Internal Behavior / Modes:** Straight-line execution (~11 decompiled lines, zero internal branches).
 - **Callers (4 across corpus):** `dxcore!DllMain`, `gdi32!GdiDisableUMPDSandboxing`, `gdi32!GdiEntry12`, `gdi32!GdiSetServerAttr`
@@ -4672,7 +4672,7 @@ if (auto res = CbNt::Layers::Gdi32Full::InvokeGdiDisableUMPDSandboxing(); !res.h
 
 **Kind:** `Function` | **Ordinal:** `1218` | **RVA:** `0x80AE0` | **CC:** `stdcall` | **x86 stack:** `8B`
 
-Executes GDI graphics `dll initialize` operation in `gdi32full.dll`; delegates to `gdi32full!InitializeGdiHeap`, `gdi32full!_DllMainCRTStartup`, `gdi32full!UninitializeGdiHeap`.
+Routine `GdiDllInitialize` in the GDI graphics engine (`gdi32full.dll`) implements dll initialize; invokes `gdi32full!InitializeGdiHeap`, `gdi32full!_DllMainCRTStartup`, `gdi32full!UninitializeGdiHeap`; reports status codes such as `STATUS_SUCCESS`, `STATUS_NO_MEMORY`.
 
 - **Internal Behavior / Modes:** Executes 3 conditional branch(es) and 0 loop(s) across ~31 decompiled lines.
 - **Direct Callees:** `gdi32full!InitializeGdiHeap`, `gdi32full!_DllMainCRTStartup`, `gdi32full!UninitializeGdiHeap`
@@ -4695,7 +4695,7 @@ if (res.has_value() && (*res != 0)) { /* consume *res */ }
 
 **Kind:** `Function` | **Ordinal:** `1219` | **RVA:** `0x70730` | **CC:** `stdcall` | **x86 stack:** `0B`
 
-Executes GDI graphics `dll initialize wrapper` operation in `gdi32full.dll`; invoked by `dxcore!DllMain`, `gdi32!GdiDisableUMPDSandboxing`, `gdi32!GdiEntry12`.
+Routine `GdiDllInitializeWrapper` in the GDI graphics engine (`gdi32full.dll`) implements dll initialize wrapper; is called by `dxcore!DllMain`, `gdi32!GdiDisableUMPDSandboxing`.
 
 - **Internal Behavior / Modes:** Straight-line execution (~11 decompiled lines, zero internal branches).
 - **Callers (4 across corpus):** `dxcore!DllMain`, `gdi32!GdiDisableUMPDSandboxing`, `gdi32!GdiEntry12`, `gdi32!GdiSetServerAttr`
@@ -4711,7 +4711,7 @@ if (auto res = CbNt::Layers::Gdi32Full::InvokeGdiDllInitializeWrapper(); !res.ha
 
 **Kind:** `Function` | **Ordinal:** `1220` | **RVA:** `0x539B0` | **CC:** `stdcall` | **x86 stack:** `12B`
 
-Draws stream within the GDI graphics; delegates to `win32u!NtGdiDrawStream`, `ucrtbase!memset`, `gdi32!DeleteObject`, `gdi32full!CreateDIBitmap`; reaches syscall(s) `NtGdiDrawStream`, `NtGdiCreateDIBitmapInternal`, `NtAlertThreadByThreadId`.
+Routine `GdiDrawStream` in the GDI graphics engine (`gdi32full.dll`) renders stream; invokes `win32u!NtGdiDrawStream`, `ucrtbase!memset`, `gdi32!DeleteObject`; reaches syscall(s) `NtGdiDrawStream`, `NtGdiCreateDIBitmapInternal`.
 
 - **Internal Behavior / Modes:** Accesses per-thread `TEB` state (`NtCurrentTeb()`); Checks flag/bitmask branch(es): `hdc & 0x7F0000`.
 - **Direct Callees:** `win32u!NtGdiDrawStream`, `ucrtbase!memset`, `gdi32!DeleteObject`, `gdi32full!CreateDIBitmap`, `gdi32full!CreateCompatibleDC`, `gdi32!SelectObject`, `gdi32full!GdiTransparentBlt`, `gdi32full!GdiAlphaBlend`, `gdi32full!BitBlt`, `gdi32!CreateRectRgn`
@@ -4722,8 +4722,8 @@ Draws stream within the GDI graphics; delegates to `win32u!NtGdiDrawStream`, `uc
 | # | Parameter | Type | Dir | Size (x64/x86) | Description |
 | ---: | :--- | :--- | :---: | :---: | :--- |
 | 0 | `hdc` | `HDC` | `in` | `8/4B` | Handle (`HDC`) identifying the target hdc. |
-| 1 | `contextValue` | `std::uintptr_t` | `in, opt` | `8/4B` | Value parameter (`std::uintptr_t`) specifying context value. |
-| 2 | `outValue` | `std::uint32_t*` | `out` | `8/4B` | Pointer (`std::uint32_t*`) to caller-supplied storage receiving out value on output. |
+| 1 | `__int64` | `std::uintptr_t` | `in, opt` | `8/4B` | `std::uintptr_t` argument forwarded by `GdiDrawStream` directly into `NtGdiDrawStream` (slot 1) during GDI graphics processing. |
+| 2 | `Src` | `std::uint32_t*` | `out` | `8/4B` | `std::uint32_t*` argument forwarded by `GdiDrawStream` directly into `NtGdiDrawStream` (slot 2) during GDI graphics processing. |
 
 - **Returns:** Returns `std::uintptr_t`.
 - **Possible Error / Status Codes:** `ERROR_INVALID_PARAMETER`, `GDI_ERROR`, `STATUS_INVALID_PARAMETER_2`, `STATUS_UNSUCCESSFUL`, `STATUS_INVALID_PARAMETER_3`, `STATUS_INVALID_OWNER`, `STATUS_OBJECT_NAME_COLLISION`, `STATUS_SUCCESS`, `STATUS_INVALID_CID`, `STATUS_ACCESS_DENIED`
@@ -4851,7 +4851,7 @@ if (res.has_value() && (*res != 0)) { /* consume *res */ }
 
 **Kind:** `Function` | **Ordinal:** `1226` | **RVA:** `0x70730` | **CC:** `stdcall` | **x86 stack:** `8B`
 
-Executes GDI graphics `entry12` operation in `gdi32full.dll`; invoked by `dxcore!DllMain`, `gdi32!GdiDisableUMPDSandboxing`, `gdi32!GdiEntry12`.
+Routine `GdiEntry12` in the GDI graphics engine (`gdi32full.dll`) implements entry 12; is called by `dxcore!DllMain`, `gdi32!GdiDisableUMPDSandboxing`.
 
 - **Internal Behavior / Modes:** Straight-line execution (~11 decompiled lines, zero internal branches).
 - **Callers (4 across corpus):** `dxcore!DllMain`, `gdi32!GdiDisableUMPDSandboxing`, `gdi32!GdiEntry12`, `gdi32!GdiSetServerAttr`
@@ -4926,9 +4926,9 @@ Build 26340 `GDI graphics` constant-return stub for `entry16` in `gdi32full.dll`
 
 | # | Parameter | Type | Dir | Size (x64/x86) | Description |
 | ---: | :--- | :--- | :---: | :---: | :--- |
-| 0 | `unused1` | `std::uintptr_t` | `in` | `8/4B` | Value parameter (`std::uintptr_t`) specifying unused1. |
-| 1 | `unused2` | `std::uintptr_t` | `in` | `8/4B` | Value parameter (`std::uintptr_t`) specifying unused2. |
-| 2 | `unused3` | `std::uintptr_t` | `in` | `8/4B` | Value parameter (`std::uintptr_t`) specifying unused3. |
+| 0 | `reservedAbiField` | `std::uintptr_t` | `in` | `8/4B` | Reserved `std::uintptr_t` ABI slot not read by `GdiEntry16` in GDI graphics; callers should pass zero for calling-convention compatibility. |
+| 1 | `reservedAbiFieldPrimary` | `std::uintptr_t` | `in` | `8/4B` | Reserved `std::uintptr_t` ABI slot not read by `GdiEntry16` in GDI graphics; callers should pass zero for calling-convention compatibility. |
+| 2 | `reservedAbiFieldSecondary` | `std::uintptr_t` | `in` | `8/4B` | Reserved `std::uintptr_t` ABI slot not read by `GdiEntry16` in GDI graphics; callers should pass zero for calling-convention compatibility. |
 
 - **Returns:** Returns `std::int32_t`.
 - **Status and boundary behavior** None observed in Build 26340 binary control flow (direct scalar/pointer return).
@@ -5102,7 +5102,7 @@ if (res.has_value() && (*res != 0)) { /* consume *res */ }
 
 **Kind:** `Function` | **Ordinal:** `1237` | **RVA:** `0x89A80` | **CC:** `stdcall` | **x86 stack:** `24B`
 
-Executes GDI graphics `entry9` operation in `gdi32full.dll`; delegates to `gdi32full!pbmiConvertInfo`, `win32u!NtGdiCreateDIBSection`, `kernelbase!LocalFree`; reaches syscall(s) `NtGdiCreateDIBSection`, `NtAlertThreadByThreadIdEx`, `NtAllocateVirtualMemory`.
+Routine `GdiEntry9` in the GDI graphics engine (`gdi32full.dll`) implements entry 9; invokes `gdi32full!pbmiConvertInfo`, `win32u!NtGdiCreateDIBSection`, `kernelbase!LocalFree`; reaches syscall(s) `NtGdiCreateDIBSection`, `NtAlertThreadByThreadIdEx`.
 
 - **Internal Behavior / Modes:** Validates nullable/required pointer parameter(s) before body execution.
 - **Direct Callees:** `gdi32full!pbmiConvertInfo`, `win32u!NtGdiCreateDIBSection`, `kernelbase!LocalFree`
@@ -5131,7 +5131,7 @@ if (res.has_value()) { /* consume *res */ }
 
 **Kind:** `Function` | **Ordinal:** `1238` | **RVA:** `0x11050` | **CC:** `stdcall` | **x86 stack:** `4B`
 
-Executes GDI graphics `fix up handle` operation in `gdi32full.dll`; delegates to `gdi32!GdiGetEntry`.
+Routine `GdiFixUpHandle` in the GDI graphics engine (`gdi32full.dll`) implements fix up handle; invokes `gdi32!GdiGetEntry` and returns object handle.
 
 - **Internal Behavior / Modes:** Checks flag/bitmask branch(es): `fixed & 0xFFFF0000`.
 - **Direct Callees:** `gdi32!GdiGetEntry`
@@ -5189,7 +5189,7 @@ if (res.has_value()) { /* consume *res */ }
 
 **Kind:** `Function` | **Ordinal:** `1241` | **RVA:** `0x536C0` | **CC:** `stdcall` | **x86 stack:** `4B`
 
-Retrieves bitmap bits size within the GDI graphics; delegates to `gdi32full!CJSCAN`.
+Routine `GdiGetBitmapBitsSize` in the GDI graphics engine (`gdi32full.dll`) retrieves bitmap bits size; invokes `gdi32full!CJSCAN`.
 
 - **Internal Behavior / Modes:** Executes 7 conditional branch(es) and 0 loop(s) across ~60 decompiled lines.
 - **Direct Callees:** `gdi32full!CJSCAN`
@@ -5198,7 +5198,7 @@ Retrieves bitmap bits size within the GDI graphics; delegates to `gdi32full!CJSC
 
 | # | Parameter | Type | Dir | Size (x64/x86) | Description |
 | ---: | :--- | :--- | :---: | :---: | :--- |
-| 0 | `contextValue` | `std::uintptr_t` | `in, opt` | `8/4B` | Value parameter (`std::uintptr_t`) specifying context value. |
+| 0 | `surfaceLength` | `std::uintptr_t` | `in, opt` | `8/4B` | `std::uintptr_t` structure address dereferenced by `GdiGetBitmapBitsSize` to read bitmap or surface fields. |
 
 - **Returns:** Returns `std::uintptr_t`.
 - **Status and boundary behavior** Propagates return/error status from invoked callee(s).
@@ -5211,7 +5211,7 @@ if (res.has_value()) { /* consume *res */ }
 
 **Kind:** `Function` | **Ordinal:** `1242` | **RVA:** `0x2E300` | **CC:** `stdcall` | **x86 stack:** `12B`
 
-Retrieves char dimensions within the GDI graphics; delegates to `gdi32full!HANDLE_TO_INDEX`, `gdi32!GdiGetEntry`, `ntdll!RtlEnterCriticalSection`, `gdi32full!pcfLocateCFONT`; reaches syscall(s) `NtAllocateVirtualMemory`, `NtClose`, `NtContinueEx`; synchronizes via `RtlEnterCriticalSection`.
+Routine `GdiGetCharDimensions` in the GDI graphics engine (`gdi32full.dll`) retrieves char dimensions; invokes `gdi32full!HANDLE_TO_INDEX`, `gdi32!GdiGetEntry`, `ntdll!RtlEnterCriticalSection`; reaches syscall(s) `NtAllocateVirtualMemory`, `NtClose`.
 
 - **Internal Behavior / Modes:** Acquires synchronization primitive(s): `RtlEnterCriticalSection`; Validates nullable/required pointer parameter(s) before body execution.
 - **Synchronization / Locks:** `RtlEnterCriticalSection`, `Critical Section`
@@ -5284,7 +5284,7 @@ if (res.has_value() && (*res != 0)) { /* consume *res */ }
 
 **Kind:** `Function` | **Ordinal:** `1028` | **RVA:** `0x8FEE0` | **CC:** `stdcall` | **x86 stack:** `4B`
 
-Retrieves local brush within the GDI graphics; invoked by `gdi32!GdiConvertBitmap`, `gdi32!GdiConvertBrush`, `gdi32!GdiConvertDC`.
+Routine `GdiGetLocalBrush` in the GDI graphics engine (`gdi32full.dll`) retrieves local brush; is called by `gdi32!GdiConvertBitmap`, `gdi32!GdiConvertBrush` and returns object handle.
 
 - **Internal Behavior / Modes:** Straight-line execution (~15 decompiled lines, zero internal branches).
 - **Callers (9 across corpus):** `gdi32!GdiConvertBitmap`, `gdi32!GdiConvertBrush`, `gdi32!GdiConvertDC`, `gdi32!GdiConvertFont`, `gdi32!GdiConvertPalette`, `gdi32!GdiConvertRegion`
@@ -5305,7 +5305,7 @@ if (res.has_value() && (*res != nullptr)) { /* consume *res */ }
 
 **Kind:** `Function` | **Ordinal:** `1029` | **RVA:** `0x8FEE0` | **CC:** `stdcall` | **x86 stack:** `4B`
 
-Retrieves local dc within the GDI graphics; invoked by `gdi32!GdiConvertBitmap`, `gdi32!GdiConvertBrush`, `gdi32!GdiConvertDC`.
+Routine `GdiGetLocalDC` in the GDI graphics engine (`gdi32full.dll`) retrieves local device context; is called by `gdi32!GdiConvertBitmap`, `gdi32!GdiConvertBrush` and returns object handle.
 
 - **Internal Behavior / Modes:** Straight-line execution (~15 decompiled lines, zero internal branches).
 - **Callers (9 across corpus):** `gdi32!GdiConvertBitmap`, `gdi32!GdiConvertBrush`, `gdi32!GdiConvertDC`, `gdi32!GdiConvertFont`, `gdi32!GdiConvertPalette`, `gdi32!GdiConvertRegion`
@@ -5326,7 +5326,7 @@ if (res.has_value() && (*res != nullptr)) { /* consume *res */ }
 
 **Kind:** `Function` | **Ordinal:** `1030` | **RVA:** `0x8FEE0` | **CC:** `stdcall` | **x86 stack:** `4B`
 
-Retrieves local font within the GDI graphics; invoked by `gdi32!GdiConvertBitmap`, `gdi32!GdiConvertBrush`, `gdi32!GdiConvertDC`.
+Routine `GdiGetLocalFont` in the GDI graphics engine (`gdi32full.dll`) retrieves local font; is called by `gdi32!GdiConvertBitmap`, `gdi32!GdiConvertBrush` and returns object handle.
 
 - **Internal Behavior / Modes:** Straight-line execution (~15 decompiled lines, zero internal branches).
 - **Callers (9 across corpus):** `gdi32!GdiConvertBitmap`, `gdi32!GdiConvertBrush`, `gdi32!GdiConvertDC`, `gdi32!GdiConvertFont`, `gdi32!GdiConvertPalette`, `gdi32!GdiConvertRegion`
@@ -5370,7 +5370,7 @@ if (res.has_value()) { /* consume *res */ }
 
 **Kind:** `Function` | **Ordinal:** `1246` | **RVA:** `0x70740` | **CC:** `stdcall` | **x86 stack:** `12B` | [Microsoft Learn](https://learn.microsoft.com/en-us/windows-hardware/drivers/ddi/winppi/nf-winppi-gdigetpagehandle)
 
-The GdiGetPageHandle function returns a handle to the specified page within a print job.
+The GdiGetPageHandle function returns a handle to the specified page across a print job.
 
 - **Internal Behavior / Modes:** Reads process state from `PEB` (`NtCurrentPeb()`); Dynamically allocates temporary or output heap memory.
 - **Direct Callees:** `gdi32full!ProcessPages`, `ntdll!RtlAllocateHeap`
@@ -5423,7 +5423,7 @@ if (res.has_value() && (*res != nullptr)) { /* consume *res */ }
 
 **Kind:** `Function` | **Ordinal:** `1248` | **RVA:** `0x24CF0` | **CC:** `stdcall` | **x86 stack:** `24B`
 
-Retrieves variation store delta within the GDI graphics; delegates to `gdi32full!std::vector<float,std::allocator<float> >::_Buy_nonzero`, `ucrtbase!memset`, `gdi32full!ItemVariationInterpolator::GetItemDelta`, `gdi32full!std::_Deallocate<16,0>`.
+Routine `GdiGetVariationStoreDelta` in the GDI graphics engine (`gdi32full.dll`) retrieves variation store delta; invokes `gdi32full!std::vector<float,std::allocator<float> >::_Buy_nonzero`, `ucrtbase!memset`, `gdi32full!ItemVariationInterpolator::GetItemDelta`.
 
 - **Internal Behavior / Modes:** Validates nullable/required pointer parameter(s) before body execution.
 - **Direct Callees:** `gdi32full!std::vector<float,std::allocator<float> >::_Buy_nonzero`, `ucrtbase!memset`, `gdi32full!ItemVariationInterpolator::GetItemDelta`, `gdi32full!std::_Deallocate<16,0>`
@@ -5432,9 +5432,9 @@ Retrieves variation store delta within the GDI graphics; delegates to `gdi32full
 
 | # | Parameter | Type | Dir | Size (x64/x86) | Description |
 | ---: | :--- | :--- | :---: | :---: | :--- |
-| 0 | `contextValue` | `std::uintptr_t` | `in, opt` | `8/4B` | Value parameter (`std::uintptr_t`) specifying context value. |
+| 0 | `gdiTarget` | `std::uintptr_t` | `in, opt` | `8/4B` | `std::uintptr_t` GDI graphics argument consumed by `GdiGetVariationStoreDelta` when dispatching through `std::vector<float,std::allocator<float> >::_Buy_nonzero`. |
 | 1 | `flags` | `std::uint32_t` | `in` | `4/4B` | Bitmask or mode selector (`std::uint32_t`) controlling flags behavior. |
-| 2 | `contextValue2` | `std::uintptr_t` | `in, opt` | `8/4B` | Value parameter (`std::uintptr_t`) specifying context value2. |
+| 2 | `gdiControl` | `std::uintptr_t` | `in, opt` | `8/4B` | `std::uintptr_t` GDI graphics argument consumed by `GdiGetVariationStoreDelta` when dispatching through `std::vector<float,std::allocator<float> >::_Buy_nonzero`. |
 | 3 | `flags2` | `std::uint32_t` | `in` | `4/4B` | Bitmask or mode selector (`std::uint32_t`) controlling flags2 behavior. |
 | 4 | `codeUnit` | `std::uint16_t` | `in` | `2/2B` | Value parameter (`std::uint16_t`) specifying code unit. |
 | 5 | `codeUnit2` | `std::uint16_t` | `in` | `2/2B` | Value parameter (`std::uint16_t`) specifying code unit2. |
@@ -5478,7 +5478,7 @@ if (res.has_value() && (*res != 0)) { /* consume *res */ }
 
 **Kind:** `Function` | **Ordinal:** `1031` | **RVA:** `0x57C70` | **CC:** `stdcall` | **x86 stack:** `4B`
 
-Handles being tracked within the GDI graphics; delegates to `gdi32full!NSInstrumentation::CPointerHashTable::Lookup`.
+Routine `GdiHandleBeingTracked` in the GDI graphics engine (`gdi32full.dll`) handles being tracked; invokes `gdi32full!NSInstrumentation::CPointerHashTable::Lookup`.
 
 - **Internal Behavior / Modes:** Validates nullable/required pointer parameter(s) before body execution.
 - **Direct Callees:** `gdi32full!NSInstrumentation::CPointerHashTable::Lookup`
@@ -5500,7 +5500,7 @@ if (res.has_value() && (*res != 0)) { /* consume *res */ }
 
 **Kind:** `Function` | **Ordinal:** `1250` | **RVA:** `0x4DE10` | **CC:** `stdcall` | **x86 stack:** `4B`
 
-Initializes language pack within the GDI graphics; delegates to `gdi32!LpkGetEditControl`, `gdi32full!LpkInitialize`, `user32!InitializeLpkHooks`; reaches syscall(s) `NtAllocateVirtualMemory`, `NtTraceEvent`, `NtAlertThreadByThreadIdEx`.
+Routine `GdiInitializeLanguagePack` in the GDI graphics engine (`gdi32full.dll`) initializes language pack; invokes `gdi32!LpkGetEditControl`, `gdi32full!LpkInitialize`, `user32!InitializeLpkHooks`; reaches syscall(s) `NtAllocateVirtualMemory`, `NtTraceEvent`.
 
 - **Internal Behavior / Modes:** Executes 1 conditional branch(es) and 0 loop(s) across ~20 decompiled lines.
 - **Direct Callees:** `gdi32!LpkGetEditControl`, `gdi32full!LpkInitialize`, `user32!InitializeLpkHooks`
@@ -5523,7 +5523,7 @@ if (res.has_value() && (*res != 0)) { /* consume *res */ }
 
 **Kind:** `Function` | **Ordinal:** `1032` | **RVA:** `0x8FEF0` | **CC:** `stdcall` | **x86 stack:** `4B`
 
-Tests whether meta file dc within the GDI graphics; delegates to `gdi32!pldcGet`, `gdi32!GdiSetLastError`; propagates failure codes via `SetLastError()`.
+Routine `GdiIsMetaFileDC` in the GDI graphics engine (`gdi32full.dll`) tests whether meta file device context; invokes `gdi32!pldcGet`, `gdi32!GdiSetLastError`.
 
 - **Internal Behavior / Modes:** Reports failure details via thread-local `SetLastError` / `RtlSetLastWin32Error`; Validates nullable/required pointer parameter(s) before body execution.
 - **Direct Callees:** `gdi32!pldcGet`, `gdi32!GdiSetLastError`
@@ -5545,7 +5545,7 @@ if (res.has_value() && (*res != 0)) { /* consume *res */ }
 
 **Kind:** `Function` | **Ordinal:** `1251` | **RVA:** `0x55110` | **CC:** `stdcall` | **x86 stack:** `4B`
 
-Tests whether meta print dc within the GDI graphics; delegates to `gdi32!pldcGet`, `gdi32!GdiSetLastError`; propagates failure codes via `SetLastError()`.
+Routine `GdiIsMetaPrintDC` in the GDI graphics engine (`gdi32full.dll`) tests whether meta print device context; invokes `gdi32!pldcGet`, `gdi32!GdiSetLastError`.
 
 - **Internal Behavior / Modes:** Reports failure details via thread-local `SetLastError` / `RtlSetLastWin32Error`; Validates nullable/required pointer parameter(s) before body execution.
 - **Direct Callees:** `gdi32!pldcGet`, `gdi32!GdiSetLastError`
@@ -5567,7 +5567,7 @@ if (res.has_value() && (*res != 0)) { /* consume *res */ }
 
 **Kind:** `Function` | **Ordinal:** `1252` | **RVA:** `0x57820` | **CC:** `stdcall` | **x86 stack:** `4B`
 
-Tests whether play metafile dc within the GDI graphics; delegates to `gdi32full!HANDLE_TO_INDEX`, `gdi32!GdiGetEntry`.
+Routine `GdiIsPlayMetafileDC` in the GDI graphics engine (`gdi32full.dll`) tests whether play metafile device context; invokes `gdi32full!HANDLE_TO_INDEX`, `gdi32!GdiGetEntry`.
 
 - **Internal Behavior / Modes:** Validates nullable/required pointer parameter(s) before body execution.
 - **Direct Callees:** `gdi32full!HANDLE_TO_INDEX`, `gdi32!GdiGetEntry`
@@ -5589,7 +5589,7 @@ if (res.has_value()) { /* consume *res */ }
 
 **Kind:** `Function` | **Ordinal:** `1253` | **RVA:** `0x952C0` | **CC:** `stdcall` | **x86 stack:** `4B`
 
-Tests whether screen dc within the GDI graphics; delegates to `user32!GetDC`, `gdi32full!GetDCObject`, `user32!ReleaseDC`.
+Routine `GdiIsScreenDC` in the GDI graphics engine (`gdi32full.dll`) tests whether screen device context; invokes `user32!GetDC`, `gdi32full!GetDCObject`, `user32!ReleaseDC`.
 
 - **Internal Behavior / Modes:** Validates nullable/required pointer parameter(s) before body execution.
 - **Direct Callees:** `user32!GetDC`, `gdi32full!GetDCObject`, `user32!ReleaseDC`
@@ -5611,7 +5611,7 @@ if (res.has_value()) { /* consume *res */ }
 
 **Kind:** `Function` | **Ordinal:** `1254` | **RVA:** `0x45D30` | **CC:** `stdcall` | **x86 stack:** `0B`
 
-Tests whether umpd sandboxing enabled within the GDI graphics; delegates to `ntdll!RtlEnterCriticalSection`, `ntdll!RtlLeaveCriticalSection`, `ntdll!RtlInitUnicodeString`, `ntdll!NtOpenKey`; reaches syscall(s) `NtAllocateVirtualMemory`, `NtClose`, `NtContinueEx`; synchronizes via `EnterCriticalSection`.
+Routine `GdiIsUMPDSandboxingEnabled` in the GDI graphics engine (`gdi32full.dll`) tests whether UMPD sandboxing enabled; invokes `ntdll!RtlEnterCriticalSection`, `ntdll!RtlLeaveCriticalSection`, `ntdll!RtlInitUnicodeString`; reaches syscall(s) `NtAllocateVirtualMemory`, `NtClose`.
 
 - **Internal Behavior / Modes:** Reads process state from `PEB` (`NtCurrentPeb()`); Contains WoW64 / 32-bit compatibility path; Acquires synchronization primitive(s): `EnterCriticalSection`; Consults Windows feature-staging gate (`Feature_*` / WIL).
 - **Synchronization / Locks:** `EnterCriticalSection`, `Critical Section`
@@ -5631,7 +5631,7 @@ if (res.has_value()) { /* consume *res */ }
 
 **Kind:** `Function` | **Ordinal:** `1255` | **RVA:** `0x7D160` | **CC:** `stdcall` | **x86 stack:** `0B`
 
-Loads type1 fonts within the GDI graphics; delegates to `kernelbase!RegOpenKeyExW`, `kernelbase!RegEnumValueW`, `gdi32full!AddType1Font`, `kernelbase!RegCloseKey`; reaches syscall(s) `NtAlertThreadByThreadIdEx`, `NtTerminateProcess`, `NtWaitForAlertByThreadId`.
+Routine `GdiLoadType1Fonts` in the GDI graphics engine (`gdi32full.dll`) loads type 1 fonts; invokes `kernelbase!RegOpenKeyExW`, `kernelbase!RegEnumValueW`, `gdi32full!AddType1Font`; reaches syscall(s) `NtAlertThreadByThreadIdEx`, `NtTerminateProcess`.
 
 - **Internal Behavior / Modes:** Handles standard pseudo-handle(s): `HKEY_LOCAL_MACHINE`; Validates nullable/required pointer parameter(s) before body execution.
 - **Direct Callees:** `kernelbase!RegOpenKeyExW`, `kernelbase!RegEnumValueW`, `gdi32full!AddType1Font`, `kernelbase!RegCloseKey`
@@ -5658,12 +5658,12 @@ Build 26340 `GDI graphics` constant-return stub for `play dc script` in `gdi32fu
 
 | # | Parameter | Type | Dir | Size (x64/x86) | Description |
 | ---: | :--- | :--- | :---: | :---: | :--- |
-| 0 | `unused1` | `std::uintptr_t` | `in` | `8/4B` | Value parameter (`std::uintptr_t`) specifying unused1. |
-| 1 | `unused2` | `std::uintptr_t` | `in` | `8/4B` | Value parameter (`std::uintptr_t`) specifying unused2. |
-| 2 | `unused3` | `std::uintptr_t` | `in` | `8/4B` | Value parameter (`std::uintptr_t`) specifying unused3. |
-| 3 | `unused4` | `std::uintptr_t` | `in` | `8/4B` | Value parameter (`std::uintptr_t`) specifying unused4. |
-| 4 | `unused5` | `std::uintptr_t` | `in` | `8/4B` | Value parameter (`std::uintptr_t`) specifying unused5. |
-| 5 | `unused6` | `std::uintptr_t` | `in` | `8/4B` | Value parameter (`std::uintptr_t`) specifying unused6. |
+| 0 | `reservedAbiField` | `std::uintptr_t` | `in` | `8/4B` | Reserved `std::uintptr_t` ABI slot not read by `GdiPlayDCScript` in font or glyph state; callers should pass zero for calling-convention compatibility. |
+| 1 | `reservedAbiFieldPrimary` | `std::uintptr_t` | `in` | `8/4B` | Reserved `std::uintptr_t` ABI slot not read by `GdiPlayDCScript` in font or glyph state; callers should pass zero for calling-convention compatibility. |
+| 2 | `reservedAbiFieldSecondary` | `std::uintptr_t` | `in` | `8/4B` | Reserved `std::uintptr_t` ABI slot not read by `GdiPlayDCScript` in font or glyph state; callers should pass zero for calling-convention compatibility. |
+| 3 | `reservedAbiFieldTertiary` | `std::uintptr_t` | `in` | `8/4B` | Reserved `std::uintptr_t` ABI slot not read by `GdiPlayDCScript` in font or glyph state; callers should pass zero for calling-convention compatibility. |
+| 4 | `reservedAbiFieldQuaternary` | `std::uintptr_t` | `in` | `8/4B` | Reserved `std::uintptr_t` ABI slot not read by `GdiPlayDCScript` in font or glyph state; callers should pass zero for calling-convention compatibility. |
+| 5 | `reservedAbiFieldExtra` | `std::uintptr_t` | `in` | `8/4B` | Reserved `std::uintptr_t` ABI slot not read by `GdiPlayDCScript` in font or glyph state; callers should pass zero for calling-convention compatibility. |
 
 - **Returns:** Returns `std::int32_t`.
 - **Status and boundary behavior** None observed in Build 26340 binary control flow (direct scalar/pointer return).
@@ -5676,7 +5676,7 @@ if (res.has_value() && (*res != 0)) { /* consume *res */ }
 
 **Kind:** `Function` | **Ordinal:** `1257` | **RVA:** `0xA3690` | **CC:** `stdcall` | **x86 stack:** `20B`
 
-Plays emf within the GDI graphics; delegates to `gdi32full!GdiGetSpoolFileHandle`, `gdi32full!GdiGetDC`, `gdi32!GetDeviceCaps`, `gdi32full!GdiStartDocEMF`; reaches syscall(s) `NtAlertThreadByThreadIdEx`, `NtAllocateVirtualMemory`, `NtContinueEx`.
+Routine `GdiPlayEMF` in the GDI graphics engine (`gdi32full.dll`) implements play EMF; invokes `gdi32full!GdiGetSpoolFileHandle`, `gdi32full!GdiGetDC`, `gdi32!GetDeviceCaps`; reaches syscall(s) `NtAlertThreadByThreadIdEx`, `NtAllocateVirtualMemory`.
 
 - **Internal Behavior / Modes:** Validates nullable/required pointer parameter(s) before body execution.
 - **Direct Callees:** `gdi32full!GdiGetSpoolFileHandle`, `gdi32full!GdiGetDC`, `gdi32!GetDeviceCaps`, `gdi32full!GdiStartDocEMF`, `gdi32full!GdiGetPageHandle`, `gdi32full!GdiGetDevmodeForPage`, `gdi32full!GdiResetDCEMF`, `gdi32full!SetGraphicsMode`, `gdi32full!GdiStartPageEMF`, `gdi32full!GdiPlayPageEMF`
@@ -5713,11 +5713,11 @@ Build 26340 `GDI graphics` constant-return stub for `play journal` in `gdi32full
 
 | # | Parameter | Type | Dir | Size (x64/x86) | Description |
 | ---: | :--- | :--- | :---: | :---: | :--- |
-| 0 | `unused1` | `std::uintptr_t` | `in` | `8/4B` | Value parameter (`std::uintptr_t`) specifying unused1. |
-| 1 | `unused2` | `std::uintptr_t` | `in` | `8/4B` | Value parameter (`std::uintptr_t`) specifying unused2. |
-| 2 | `unused3` | `std::uintptr_t` | `in` | `8/4B` | Value parameter (`std::uintptr_t`) specifying unused3. |
-| 3 | `unused4` | `std::uintptr_t` | `in` | `8/4B` | Value parameter (`std::uintptr_t`) specifying unused4. |
-| 4 | `unused5` | `std::uintptr_t` | `in` | `8/4B` | Value parameter (`std::uintptr_t`) specifying unused5. |
+| 0 | `reservedAbiField` | `std::uintptr_t` | `in` | `8/4B` | Reserved `std::uintptr_t` ABI slot not read by `GdiPlayJournal` in GDI graphics; callers should pass zero for calling-convention compatibility. |
+| 1 | `reservedAbiFieldPrimary` | `std::uintptr_t` | `in` | `8/4B` | Reserved `std::uintptr_t` ABI slot not read by `GdiPlayJournal` in GDI graphics; callers should pass zero for calling-convention compatibility. |
+| 2 | `reservedAbiFieldSecondary` | `std::uintptr_t` | `in` | `8/4B` | Reserved `std::uintptr_t` ABI slot not read by `GdiPlayJournal` in GDI graphics; callers should pass zero for calling-convention compatibility. |
+| 3 | `reservedAbiFieldTertiary` | `std::uintptr_t` | `in` | `8/4B` | Reserved `std::uintptr_t` ABI slot not read by `GdiPlayJournal` in GDI graphics; callers should pass zero for calling-convention compatibility. |
+| 4 | `reservedAbiFieldQuaternary` | `std::uintptr_t` | `in` | `8/4B` | Reserved `std::uintptr_t` ABI slot not read by `GdiPlayJournal` in GDI graphics; callers should pass zero for calling-convention compatibility. |
 
 - **Returns:** Returns `std::int32_t`.
 - **Status and boundary behavior** None observed in Build 26340 binary control flow (direct scalar/pointer return).
@@ -5730,7 +5730,7 @@ if (res.has_value() && (*res != 0)) { /* consume *res */ }
 
 **Kind:** `Function` | **Ordinal:** `1259` | **RVA:** `0x82D20` | **CC:** `stdcall` | **x86 stack:** `20B` | [Microsoft Learn](https://learn.microsoft.com/en-us/windows-hardware/drivers/ddi/winppi/nf-winppi-gdiplaypageemf)
 
-The GdiPlayPageEMF function plays the EMF records within a specified rectangle for one document page of a spooled print job.
+The GdiPlayPageEMF function plays the EMF records across a specified rectangle for one document page of a spooled print job.
 
 - **Internal Behavior / Modes:** Reads process state from `PEB` (`NtCurrentPeb()`); Reports failure details via thread-local `SetLastError` / `RtlSetLastWin32Error`; Dynamically allocates temporary or output heap memory; Consults Windows feature-staging gate (`Feature_*` / WIL).
 - **Direct Callees:** `ntdll!RtlDecodePointer`, `gdi32full!MemMapReadPrinter`, `gdi32full!wil::details::FeatureImpl<...>::__private_IsEnabled`, `ntdll!RtlLogUnexpectedCodepath`, `gdi32full!SetEnhMetaFileBitsAlt`, `gdi32full!CreateTempSpoolFile`, `kernelbase!LocalAlloc`, `gdi32full!MyReadPrinter`, `kernelbase!WriteFile`, `kernelbase!LocalFree`
@@ -5757,7 +5757,7 @@ if (res.has_value() && (*res != 0)) { /* consume *res */ }
 
 **Kind:** `Function` | **Ordinal:** `1260` | **RVA:** `0xA3820` | **CC:** `stdcall` | **x86 stack:** `12B`
 
-Plays private page emf within the GDI graphics; delegates to `gdi32full!GdiPlayPageEMF` (the GdiPlayPageEMF function plays the EMF records within a specified rectangle for one document page of a spooled print job); reaches syscall(s) `NtQueryInformationProcess`, `NtQueryWnfStateData`, `NtAlertThreadByThreadIdEx`.
+Routine `GdiPlayPrivatePageEMF` in the GDI graphics engine (`gdi32full.dll`) implements play private page EMF; invokes `gdi32full!GdiPlayPageEMF`; reaches syscall(s) `NtQueryInformationProcess`, `NtQueryWnfStateData`.
 
 - **Internal Behavior / Modes:** Straight-line execution (~17 decompiled lines, zero internal branches).
 - **Direct Callees:** `gdi32full!GdiPlayPageEMF`
@@ -5768,7 +5768,7 @@ Plays private page emf within the GDI graphics; delegates to `gdi32full!GdiPlayP
 | # | Parameter | Type | Dir | Size (x64/x86) | Description |
 | ---: | :--- | :--- | :---: | :---: | :--- |
 | 0 | `spoolFileHandle` | `HANDLE` | `in` | `8/4B` | Handle (`HANDLE`) identifying the target spool file handle. |
-| 1 | `contextValue` | `std::uintptr_t` | `in, opt` | `8/4B` | Value parameter (`std::uintptr_t`) specifying context value. |
+| 1 | `deviceAttribute` | `std::uintptr_t` | `in, opt` | `8/4B` | `std::uintptr_t` GDI device context or spool argument consumed by `GdiPlayPrivatePageEMF` when dispatching through `GdiPlayPageEMF`. |
 | 2 | `prectDocument` | `void*` | `in` | `8/4B` | Pointer (`void*`) referencing prect document storage. |
 
 - **Returns:** Returns `std::int32_t`.
@@ -5790,13 +5790,13 @@ Build 26340 `GDI graphics` constant-return stub for `play script` in `gdi32full.
 
 | # | Parameter | Type | Dir | Size (x64/x86) | Description |
 | ---: | :--- | :--- | :---: | :---: | :--- |
-| 0 | `unused1` | `std::uintptr_t` | `in` | `8/4B` | Value parameter (`std::uintptr_t`) specifying unused1. |
-| 1 | `unused2` | `std::uintptr_t` | `in` | `8/4B` | Value parameter (`std::uintptr_t`) specifying unused2. |
-| 2 | `unused3` | `std::uintptr_t` | `in` | `8/4B` | Value parameter (`std::uintptr_t`) specifying unused3. |
-| 3 | `unused4` | `std::uintptr_t` | `in` | `8/4B` | Value parameter (`std::uintptr_t`) specifying unused4. |
-| 4 | `unused5` | `std::uintptr_t` | `in` | `8/4B` | Value parameter (`std::uintptr_t`) specifying unused5. |
-| 5 | `unused6` | `std::uintptr_t` | `in` | `8/4B` | Value parameter (`std::uintptr_t`) specifying unused6. |
-| 6 | `unused7` | `std::uintptr_t` | `in` | `8/4B` | Value parameter (`std::uintptr_t`) specifying unused7. |
+| 0 | `reservedAbiField` | `std::uintptr_t` | `in` | `8/4B` | Reserved `std::uintptr_t` ABI slot not read by `GdiPlayScript` in font or glyph state; callers should pass zero for calling-convention compatibility. |
+| 1 | `reservedAbiFieldPrimary` | `std::uintptr_t` | `in` | `8/4B` | Reserved `std::uintptr_t` ABI slot not read by `GdiPlayScript` in font or glyph state; callers should pass zero for calling-convention compatibility. |
+| 2 | `reservedAbiFieldSecondary` | `std::uintptr_t` | `in` | `8/4B` | Reserved `std::uintptr_t` ABI slot not read by `GdiPlayScript` in font or glyph state; callers should pass zero for calling-convention compatibility. |
+| 3 | `reservedAbiFieldTertiary` | `std::uintptr_t` | `in` | `8/4B` | Reserved `std::uintptr_t` ABI slot not read by `GdiPlayScript` in font or glyph state; callers should pass zero for calling-convention compatibility. |
+| 4 | `reservedAbiFieldQuaternary` | `std::uintptr_t` | `in` | `8/4B` | Reserved `std::uintptr_t` ABI slot not read by `GdiPlayScript` in font or glyph state; callers should pass zero for calling-convention compatibility. |
+| 5 | `reservedAbiFieldExtra` | `std::uintptr_t` | `in` | `8/4B` | Reserved `std::uintptr_t` ABI slot not read by `GdiPlayScript` in font or glyph state; callers should pass zero for calling-convention compatibility. |
+| 6 | `reservedAbiFieldAux` | `std::uintptr_t` | `in` | `8/4B` | Reserved `std::uintptr_t` ABI slot not read by `GdiPlayScript` in font or glyph state; callers should pass zero for calling-convention compatibility. |
 
 - **Returns:** Returns `std::int32_t`.
 - **Status and boundary behavior** None observed in Build 26340 binary control flow (direct scalar/pointer return).
@@ -5837,7 +5837,7 @@ const auto thunk = CbNt::Layers::Gdi32Full::ResolveGdiPrinterThunk().value();
 
 **Kind:** `Function` | **Ordinal:** `1263` | **RVA:** `0x80470` | **CC:** `stdcall` | **x86 stack:** `0B`
 
-Processes setup within the GDI graphics; delegates to `ntdll!RtlInitializeCriticalSection`, `kernelbase!GetACP`, `gdi32full!vSetCheckDBCSTrailByte`, `gdi32full!GdiInitializeLanguagePack`; reaches syscall(s) `NtAllocateVirtualMemory`, `NtTraceEvent`, `NtAlertThreadByThreadIdEx`.
+Routine `GdiProcessSetup` in the GDI graphics engine (`gdi32full.dll`) processes setup; invokes `ntdll!RtlInitializeCriticalSection`, `kernelbase!GetACP`, `gdi32full!vSetCheckDBCSTrailByte`; reaches syscall(s) `NtAllocateVirtualMemory`, `NtTraceEvent`.
 
 - **Internal Behavior / Modes:** Reads process state from `PEB` (`NtCurrentPeb()`); Accesses per-thread `TEB` state (`NtCurrentTeb()`); Contains WoW64 / 32-bit compatibility path.
 - **Direct Callees:** `ntdll!RtlInitializeCriticalSection`, `kernelbase!GetACP`, `gdi32full!vSetCheckDBCSTrailByte`, `gdi32full!GdiInitializeLanguagePack`, `ntdll!RtlEncodePointer`, `gdi32full!UspProcessAttach`, `kernelbase!GetModuleHandleW`, `kernelbase!GetProcAddress`, `user32!GetAppCompatFlags2`
@@ -5856,7 +5856,7 @@ if (res.has_value() && (*res != 0)) { /* consume *res */ }
 
 **Kind:** `Function` | **Ordinal:** `1033` | **RVA:** `0x8FF50` | **CC:** `stdcall` | **x86 stack:** `0B`
 
-Queries table within the GDI graphics; delegates to `ntdll!NtVdmControl`; reaches syscall(s) `NtVdmControl`.
+Routine `GdiQueryTable` in the GDI graphics engine (`gdi32full.dll`) queries table; invokes `ntdll!NtVdmControl`; reaches syscall(s) `NtVdmControl`.
 
 - **Internal Behavior / Modes:** Executes 1 conditional branch(es) and 0 loop(s) across ~13 decompiled lines.
 - **Direct Callees:** `ntdll!NtVdmControl`
@@ -5875,7 +5875,7 @@ if (res.has_value() && (*res != nullptr)) { /* consume *res */ }
 
 **Kind:** `Function` | **Ordinal:** `1264` | **RVA:** `0x2AA80` | **CC:** `stdcall` | **x86 stack:** `8B`
 
-Executes GDI graphics `realization info` operation in `gdi32full.dll`; delegates to `gdi32!GdiGetEntry`, `ntdll!RtlEnterCriticalSection`, `gdi32full!pcfLocateCFONT`, `ucrtbase!memmove`; reaches syscall(s) `NtAllocateVirtualMemory`, `NtClose`, `NtContinueEx`; synchronizes via `RtlEnterCriticalSection`.
+Routine `GdiRealizationInfo` in the GDI graphics engine (`gdi32full.dll`) implements realization info; invokes `gdi32!GdiGetEntry`, `ntdll!RtlEnterCriticalSection`, `gdi32full!pcfLocateCFONT`; reaches syscall(s) `NtAllocateVirtualMemory`, `NtClose`.
 
 - **Internal Behavior / Modes:** Acquires synchronization primitive(s): `RtlEnterCriticalSection`; Validates nullable/required pointer parameter(s) before body execution.
 - **Synchronization / Locks:** `RtlEnterCriticalSection`, `Critical Section`
@@ -5887,7 +5887,7 @@ Executes GDI graphics `realization info` operation in `gdi32full.dll`; delegates
 | # | Parameter | Type | Dir | Size (x64/x86) | Description |
 | ---: | :--- | :--- | :---: | :---: | :--- |
 | 0 | `hdc` | `HDC` | `in` | `8/4B` | Handle (`HDC`) identifying the target hdc. |
-| 1 | `contextValue` | `std::uintptr_t` | `in, opt` | `8/4B` | Value parameter (`std::uintptr_t`) specifying context value. |
+| 1 | `gdiState` | `std::uintptr_t` | `in, opt` | `8/4B` | `std::uintptr_t` structure address dereferenced by `GdiRealizationInfo` to read GDI graphics fields. |
 
 - **Returns:** Returns `std::int32_t`.
 - **Possible Error / Status Codes:** `STATUS_SUCCESS`, `STATUS_INFO_LENGTH_MISMATCH`, `STATUS_INVALID_PARAMETER`, `STATUS_PRIVILEGE_NOT_HELD`, `STATUS_PROCESS_IS_TERMINATING`, `STATUS_BAD_TOKEN_TYPE`, `STATUS_NOT_IMPLEMENTED`, `STATUS_THREAD_IS_TERMINATING`
@@ -5988,7 +5988,7 @@ if (res.has_value()) { /* consume *res */ }
 
 **Kind:** `Function` | **Ordinal:** `1267` | **RVA:** `0x8C960` | **CC:** `stdcall` | **x86 stack:** `8B`
 
-Updates or configures pixel format within the GDI graphics; delegates to `win32u!NtGdiSetPixelFormat`; reaches syscall(s) `NtGdiSetPixelFormat`.
+Routine `GdiSetPixelFormat` in the GDI graphics engine (`gdi32full.dll`) configures pixel format; invokes `win32u!NtGdiSetPixelFormat`; reaches syscall(s) `NtGdiSetPixelFormat`.
 
 - **Internal Behavior / Modes:** Thin forwarding/tail-call wrapper delegating directly to inner implementation.
 - **Direct Callees:** `win32u!NtGdiSetPixelFormat`
@@ -5999,7 +5999,7 @@ Updates or configures pixel format within the GDI graphics; delegates to `win32u
 | # | Parameter | Type | Dir | Size (x64/x86) | Description |
 | ---: | :--- | :--- | :---: | :---: | :--- |
 | 0 | `dcHandle` | `HDC` | `in` | `8/4B` | Handle (`HDC`) identifying the target dc handle. |
-| 1 | `optionValue` | `std::uint32_t` | `in, opt` | `4/4B` | Value parameter (`std::uint32_t`) specifying option value. |
+| 1 | `surfaceOptions` | `std::uint32_t` | `in, opt` | `4/4B` | `std::uint32_t` bitmap or surface argument consumed by `GdiSetPixelFormat` when dispatching through `NtGdiSetPixelFormat`. |
 
 - **Returns:** Returns `std::uintptr_t`.
 - **Status and boundary behavior** Propagates return/error status from invoked callee(s).
@@ -6012,7 +6012,7 @@ if (res.has_value()) { /* consume *res */ }
 
 **Kind:** `Function` | **Ordinal:** `1036` | **RVA:** `0x70730` | **CC:** `stdcall` | **x86 stack:** `8B`
 
-Updates or configures server attr within the GDI graphics; invoked by `dxcore!DllMain`, `gdi32!GdiDisableUMPDSandboxing`, `gdi32!GdiEntry12`.
+Routine `GdiSetServerAttr` in the GDI graphics engine (`gdi32full.dll`) configures server attr; is called by `dxcore!DllMain`, `gdi32!GdiDisableUMPDSandboxing`.
 
 - **Internal Behavior / Modes:** Straight-line execution (~11 decompiled lines, zero internal branches).
 - **Callers (4 across corpus):** `dxcore!DllMain`, `gdi32!GdiDisableUMPDSandboxing`, `gdi32!GdiEntry12`, `gdi32!GdiSetServerAttr`
@@ -6095,7 +6095,7 @@ if (res.has_value()) { /* consume *res */ }
 
 **Kind:** `Function` | **Ordinal:** `1271` | **RVA:** `0x8C980` | **CC:** `stdcall` | **x86 stack:** `4B`
 
-Swaps buffers within the GDI graphics; delegates to `win32u!NtGdiSwapBuffers`; reaches syscall(s) `NtGdiSwapBuffers`.
+Routine `GdiSwapBuffers` in the GDI graphics engine (`gdi32full.dll`) swaps buffers; invokes `win32u!NtGdiSwapBuffers`; reaches syscall(s) `NtGdiSwapBuffers`.
 
 - **Internal Behavior / Modes:** Thin forwarding/tail-call wrapper delegating directly to inner implementation.
 - **Direct Callees:** `win32u!NtGdiSwapBuffers`
@@ -6118,7 +6118,7 @@ if (res.has_value() && (*res != 0)) { /* consume *res */ }
 
 **Kind:** `Function` | **Ordinal:** `1272` | **RVA:** `0x11D80` | **CC:** `stdcall` | **x86 stack:** `4B`
 
-Tracks h create within the GDI graphics; delegates to `kernel32!GetCurrentProcess`, `user32!NtUserGetGuiResources_0`, `kernelbase!InitOnceExecuteOnce`, `gdi32full!CGDIHandleLeakTracker::TrackHandleCreation`; reaches syscall(s) `NtAlertThreadByThreadId`, `NtWaitForAlertByThreadId`, `NtContinue`.
+Routine `GdiTrackHCreate` in the GDI graphics engine (`gdi32full.dll`) implements track h create; invokes `kernel32!GetCurrentProcess`, `user32!NtUserGetGuiResources_0`, `kernelbase!InitOnceExecuteOnce`; reaches syscall(s) `NtAlertThreadByThreadId`, `NtWaitForAlertByThreadId` and returns object handle.
 
 - **Internal Behavior / Modes:** Validates nullable/required pointer parameter(s) before body execution.
 - **Synchronization / Locks:** `InitOnce`, `Interlocked Atomic`
@@ -6129,7 +6129,7 @@ Tracks h create within the GDI graphics; delegates to `kernel32!GetCurrentProces
 
 | # | Parameter | Type | Dir | Size (x64/x86) | Description |
 | ---: | :--- | :--- | :---: | :---: | :--- |
-| 0 | `contextValue` | `std::uintptr_t` | `in, opt` | `8/4B` | Value parameter (`std::uintptr_t`) specifying context value. |
+| 0 | `gdiSubject` | `std::uintptr_t` | `in, opt` | `8/4B` | `std::uintptr_t` argument forwarded by `GdiTrackHCreate` directly into `TrackHandleCreation` (slot 0) during GDI graphics processing. |
 
 - **Returns:** `HDC`: valid handle/pointer on success, or `nullptr` on failure.
 - **Possible Error / Status Codes:** `STATUS_INVALID_PARAMETER_2`, `STATUS_UNSUCCESSFUL`, `STATUS_INVALID_PARAMETER_3`, `STATUS_INVALID_OWNER`, `STATUS_OBJECT_NAME_COLLISION`, `STATUS_SUCCESS`, `STATUS_INVALID_CID`, `STATUS_ACCESS_DENIED`
@@ -6142,7 +6142,7 @@ if (res.has_value() && (*res != nullptr)) { /* consume *res */ }
 
 **Kind:** `Function` | **Ordinal:** `1273` | **RVA:** `0x45A10` | **CC:** `stdcall` | **x86 stack:** `4B`
 
-Tracks h delete within the GDI graphics; delegates to `gdi32full!CGDIHandleLeakTracker::TrackHandleDestruction`.
+Routine `GdiTrackHDelete` in the GDI graphics engine (`gdi32full.dll`) implements track h delete; invokes `gdi32full!CGDIHandleLeakTracker::TrackHandleDestruction`.
 
 - **Internal Behavior / Modes:** Validates nullable/required pointer parameter(s) before body execution.
 - **Synchronization / Locks:** `Interlocked Atomic`
@@ -6197,7 +6197,7 @@ if (res.has_value() && (*res != 0)) { /* consume *res */ }
 
 **Kind:** `Function` | **Ordinal:** `1275` | **RVA:** `0x6EF70` | **CC:** `stdcall` | **x86 stack:** `4B`
 
-Validates handle within the GDI graphics; delegates to `gdi32full!HANDLE_TO_INDEX`, `gdi32!GdiGetEntry`.
+Routine `GdiValidateHandle` in the GDI graphics engine (`gdi32full.dll`) validates handle; invokes `gdi32full!HANDLE_TO_INDEX`, `gdi32!GdiGetEntry`.
 
 - **Internal Behavior / Modes:** Validates nullable/required pointer parameter(s) before body execution.
 - **Direct Callees:** `gdi32full!HANDLE_TO_INDEX`, `gdi32!GdiGetEntry`
@@ -6219,7 +6219,7 @@ if (res.has_value() && (*res != 0)) { /* consume *res */ }
 
 **Kind:** `Function` | **Ordinal:** `1276` | **RVA:** `0x881D0` | **CC:** `stdcall` | **x86 stack:** `0B`
 
-Waits on for text ready within the GDI graphics; delegates to `win32u!NtGdiWaitForTextReady`; reaches syscall(s) `NtGdiWaitForTextReady`.
+Routine `GdiWaitForTextReady` in the GDI graphics engine (`gdi32full.dll`) waits on for text ready; invokes `win32u!NtGdiWaitForTextReady`; reaches syscall(s) `NtGdiWaitForTextReady`.
 
 - **Internal Behavior / Modes:** Thin forwarding/tail-call wrapper delegating directly to inner implementation.
 - **Direct Callees:** `win32u!NtGdiWaitForTextReady`
@@ -6238,7 +6238,7 @@ if (res.has_value()) { /* consume *res */ }
 
 **Kind:** `Function` | **Ordinal:** `1277` | **RVA:** `0xA1B70` | **CC:** `stdcall` | **x86 stack:** `0B`
 
-Executes Win32 GDI subsystem `gdit get caller tl storage` operation in `gdi32full.dll`; invoked by `gdi32!GditGetCallerTLStorage`.
+Routine `GditGetCallerTLStorage` in the GDI graphics engine (`gdi32full.dll`) implements gdit get caller TL storage; is called by `gdi32!GditGetCallerTLStorage`.
 
 - **Internal Behavior / Modes:** Accesses per-thread `TEB` state (`NtCurrentTeb()`).
 - **Callers (1 across corpus):** `gdi32!GditGetCallerTLStorage`
@@ -6255,7 +6255,7 @@ if (res.has_value()) { /* consume *res */ }
 
 **Kind:** `Function` | **Ordinal:** `1278` | **RVA:** `0x236C0` | **CC:** `stdcall` | **x86 stack:** `0B`
 
-Executes Win32 GDI subsystem `gdit pop caller info` operation in `gdi32full.dll`; invoked by `gdi32!EndPage`, `gdi32!ExtTextOutA`, `gdi32!ExtTextOutW`.
+Routine `GditPopCallerInfo` in the GDI graphics engine (`gdi32full.dll`) implements gdit pop caller info; is called by `gdi32!EndPage`, `gdi32!ExtTextOutA`.
 
 - **Internal Behavior / Modes:** Accesses per-thread `TEB` state (`NtCurrentTeb()`); Validates nullable/required pointer parameter(s) before body execution.
 - **Callers (12 across corpus):** `gdi32!EndPage`, `gdi32!ExtTextOutA`, `gdi32!ExtTextOutW`, `gdi32!GditPopCallerInfo`, `gdi32full!EditDrawText`, `gdi32full!PlayEnhMetaFile`
@@ -6272,7 +6272,7 @@ if (res.has_value() && (*res != 0)) { /* consume *res */ }
 
 **Kind:** `Function` | **Ordinal:** `1279` | **RVA:** `0x22CB0` | **CC:** `stdcall` | **x86 stack:** `4B`
 
-Executes Win32 GDI subsystem `gdit push caller info` operation in `gdi32full.dll`; delegates to `gdi32full!std::deque<void * __ptr64,std::allocator<...> >::_Emplac`.
+Routine `GditPushCallerInfo` in the GDI graphics engine (`gdi32full.dll`) implements gdit push caller info; invokes `gdi32full!std::deque<void * __ptr64,std::allocator<...> >::_Emplac`.
 
 - **Internal Behavior / Modes:** Accesses per-thread `TEB` state (`NtCurrentTeb()`).
 - **Direct Callees:** `gdi32full!std::deque<void * __ptr64,std::allocator<...> >::_Emplac`
@@ -6340,7 +6340,7 @@ if (res.has_value() && (*res != 0)) { /* consume *res */ }
 
 **Kind:** `Function` | **Ordinal:** `1282` | **RVA:** `0x89CD0` | **CC:** `stdcall` | **x86 stack:** `4B`
 
-Retrieves bitmap attributes within the Win32 GDI subsystem; invoked by `gdi32!GetBitmapAttributes`, `gdi32!GetBrushAttributes`.
+Routine `GetBitmapAttributes` in the GDI graphics engine (`gdi32full.dll`) retrieves bitmap attributes; is called by `gdi32!GetBitmapAttributes`, `gdi32!GetBrushAttributes`.
 
 - **Internal Behavior / Modes:** Straight-line execution (~8 decompiled lines, zero internal branches).
 - **Callers (2 across corpus):** `gdi32!GetBitmapAttributes`, `gdi32!GetBrushAttributes`
@@ -6479,7 +6479,7 @@ if (res.has_value()) { /* consume *res */ }
 
 **Kind:** `Function` | **Ordinal:** `1288` | **RVA:** `0x89CD0` | **CC:** `stdcall` | **x86 stack:** `4B`
 
-Retrieves brush attributes within the Win32 GDI subsystem; invoked by `gdi32!GetBitmapAttributes`, `gdi32!GetBrushAttributes`.
+Routine `GetBrushAttributes` in the GDI graphics engine (`gdi32full.dll`) retrieves brush attributes; is called by `gdi32!GetBitmapAttributes`, `gdi32!GetBrushAttributes`.
 
 - **Internal Behavior / Modes:** Straight-line execution (~8 decompiled lines, zero internal branches).
 - **Callers (2 across corpus):** `gdi32!GetBitmapAttributes`, `gdi32!GetBrushAttributes`
@@ -6573,7 +6573,7 @@ if (res.has_value() && (*res != 0)) { /* consume *res */ }
 
 **Kind:** `Function` | **Ordinal:** `1292` | **RVA:** `0x6D6D0` | **CC:** `stdcall` | **x86 stack:** `20B`
 
-Retrieves char abc widths float i within the Win32 GDI subsystem; delegates to `win32u!NtGdiGetCharABCWidthsW`; reaches syscall(s) `NtGdiGetCharABCWidthsW`.
+Routine `GetCharABCWidthsFloatI` in the GDI graphics engine (`gdi32full.dll`) retrieves char ABC widths float i; invokes `win32u!NtGdiGetCharABCWidthsW`; reaches syscall(s) `NtGdiGetCharABCWidthsW`.
 
 - **Internal Behavior / Modes:** Thin forwarding/tail-call wrapper delegating directly to inner implementation.
 - **Direct Callees:** `win32u!NtGdiGetCharABCWidthsW`
@@ -6859,7 +6859,7 @@ if (res.has_value() && (*res != 0)) { /* consume *res */ }
 
 **Kind:** `Function` | **Ordinal:** `1303` | **RVA:** `0x3EC80` | **CC:** `stdcall` | **x86 stack:** `24B` | [Microsoft Learn](https://learn.microsoft.com/en-us/windows/win32/api/wingdi/nf-wingdi-getcharacterplacementa)
 
-The GetCharacterPlacement function retrieves information about a character string, such as character widths, caret positioning, ordering within the string, and glyph rendering.
+The GetCharacterPlacement function retrieves information about a character string, such as character widths, caret positioning, ordering across the string, and glyph rendering.
 
 - **Internal Behavior / Modes:** Reads process state from `PEB` (`NtCurrentPeb()`); Checks flag/bitmask branch(es): `dwFlags & 0x200000`; Performs multi-byte / UTF-16 character encoding conversion; Reports failure details via thread-local `SetLastError` / `RtlSetLastWin32Error`; Dynamically allocates temporary or output heap memory.
 - **Direct Callees:** `gdi32full!GetTextExtentPointAInternal`, `ntdll!RtlAllocateHeap`, `gdi32full!GetCodePage`, `kernelbase!MultiByteToWideChar`, `kernelbase!IsDBCSLeadByteEx`, `gdi32full!LpkGetCharacterPlacement`, `win32u!NtGdiGetCharacterPlacementW`, `kernelbase!WideCharToMultiByte`, `gdi32!GdiSetLastError`, `ntdll!RtlFreeHeap`
@@ -6887,7 +6887,7 @@ if (res.has_value()) { /* consume *res */ }
 
 **Kind:** `Function` | **Ordinal:** `1304` | **RVA:** `0x3D8F0` | **CC:** `stdcall` | **x86 stack:** `24B` | [Microsoft Learn](https://learn.microsoft.com/en-us/windows/win32/api/wingdi/nf-wingdi-getcharacterplacementw)
 
-The GetCharacterPlacement function retrieves information about a character string, such as character widths, caret positioning, ordering within the string, and glyph rendering.
+The GetCharacterPlacement function retrieves information about a character string, such as character widths, caret positioning, ordering across the string, and glyph rendering.
 
 - **Internal Behavior / Modes:** Reports failure details via thread-local `SetLastError` / `RtlSetLastWin32Error`; Validates nullable/required pointer parameter(s) before body execution.
 - **Direct Callees:** `gdi32full!LpkGetCharacterPlacement`, `gdi32!GdiSetLastError`, `win32u!NtGdiGetCharacterPlacementW`, `gdi32full!GetTextExtentPointWInternal`
@@ -6938,7 +6938,7 @@ if (res.has_value() && (*res != 0)) { /* consume *res */ }
 
 **Kind:** `Function` | **Ordinal:** `1037` | **RVA:** `0x7B380` | **CC:** `stdcall` | **x86 stack:** `8B`
 
-Retrieves clip box impl within the Win32 GDI subsystem; delegates to `win32u!NtGdiGetAppClipBox`; reaches syscall(s) `NtGdiGetAppClipBox`.
+Routine `GetClipBoxImpl` in the GDI graphics engine (`gdi32full.dll`) retrieves clip box impl; invokes `win32u!NtGdiGetAppClipBox`; reaches syscall(s) `NtGdiGetAppClipBox`.
 
 - **Internal Behavior / Modes:** Thin forwarding/tail-call wrapper delegating directly to inner implementation.
 - **Direct Callees:** `win32u!NtGdiGetAppClipBox`
@@ -6986,7 +6986,7 @@ if (res.has_value() && (*res != 0)) { /* consume *res */ }
 
 **Kind:** `Function` | **Ordinal:** `1307` | **RVA:** `0x243D0` | **CC:** `stdcall` | **x86 stack:** `4B`
 
-Retrieves code page within the Win32 GDI subsystem; delegates to `gdi32!GdiGetEntry`, `gdi32!GdiSetLastError`, `win32u!NtGdiGetCharSet`; reaches syscall(s) `NtGdiGetCharSet`; propagates failure codes via `SetLastError()`.
+Routine `GetCodePage` in the GDI graphics engine (`gdi32full.dll`) retrieves code page; invokes `gdi32!GdiGetEntry`, `gdi32!GdiSetLastError`, `win32u!NtGdiGetCharSet`; reaches syscall(s) `NtGdiGetCharSet`.
 
 - **Internal Behavior / Modes:** Reports failure details via thread-local `SetLastError` / `RtlSetLastWin32Error`; Validates nullable/required pointer parameter(s) before body execution.
 - **Direct Callees:** `gdi32!GdiGetEntry`, `gdi32!GdiSetLastError`, `win32u!NtGdiGetCharSet`
@@ -7125,7 +7125,7 @@ if (res.has_value()) { /* consume *res */ }
 
 **Kind:** `Function` | **Ordinal:** `1313` | **RVA:** `0x398F0` | **CC:** `stdcall` | **x86 stack:** `4B`
 
-Retrieves dc dpi scale value within the Win32 GDI subsystem; delegates to `gdi32!GdiGetEntry`, `gdi32full!ReturnValueTracer<long>::ReturnValueTracer<long>`, `win32u!NtGdiGetDCDpiScaleValue`; reaches syscall(s) `NtGdiGetDCDpiScaleValue`.
+Routine `GetDCDpiScaleValue` in the GDI graphics engine (`gdi32full.dll`) retrieves device context DPI scale value; invokes `gdi32!GdiGetEntry`, `gdi32full!ReturnValueTracer<long>::ReturnValueTracer<long>`, `win32u!NtGdiGetDCDpiScaleValue`; reaches syscall(s) `NtGdiGetDCDpiScaleValue`.
 
 - **Internal Behavior / Modes:** Validates nullable/required pointer parameter(s) before body execution.
 - **Direct Callees:** `gdi32!GdiGetEntry`, `gdi32full!ReturnValueTracer<long>::ReturnValueTracer<long>`, `win32u!NtGdiGetDCDpiScaleValue`
@@ -7295,7 +7295,7 @@ if (res.has_value() && (*res != 0)) { /* consume *res */ }
 
 **Kind:** `Function` | **Ordinal:** `1320` | **RVA:** `0x86080` | **CC:** `stdcall` | **x86 stack:** `8B`
 
-Retrieves etm within the Win32 GDI subsystem; delegates to `win32u!NtGdiGetETM`, `gdi32full!GetKerningPairsA`; reaches syscall(s) `NtGdiGetETM`, `NtGdiGetKerningPairs`, `NtGdiGetCharSet`.
+Routine `GetETM` in the GDI graphics engine (`gdi32full.dll`) retrieves ETM; invokes `win32u!NtGdiGetETM`, `gdi32full!GetKerningPairsA`; reaches syscall(s) `NtGdiGetETM`, `NtGdiGetKerningPairs`.
 
 - **Internal Behavior / Modes:** Validates nullable/required pointer parameter(s) before body execution.
 - **Direct Callees:** `win32u!NtGdiGetETM`, `gdi32full!GetKerningPairsA`
@@ -7319,7 +7319,7 @@ if (res.has_value()) { /* consume *res */ }
 
 **Kind:** `Function` | **Ordinal:** `1321` | **RVA:** `0x8CA60` | **CC:** `stdcall` | **x86 stack:** `0B`
 
-Retrieves eudc time stamp within the Win32 GDI subsystem; delegates to `win32u!NtGdiGetEudcTimeStampEx`; reaches syscall(s) `NtGdiGetEudcTimeStampEx`.
+Routine `GetEUDCTimeStamp` in the GDI graphics engine (`gdi32full.dll`) retrieves EUDC time stamp; invokes `win32u!NtGdiGetEudcTimeStampEx`; reaches syscall(s) `NtGdiGetEudcTimeStampEx`.
 
 - **Internal Behavior / Modes:** Thin forwarding/tail-call wrapper delegating directly to inner implementation.
 - **Direct Callees:** `win32u!NtGdiGetEudcTimeStampEx`
@@ -7338,7 +7338,7 @@ if (res.has_value()) { /* consume *res */ }
 
 **Kind:** `Function` | **Ordinal:** `1322` | **RVA:** `0x8CA80` | **CC:** `stdcall` | **x86 stack:** `4B`
 
-Retrieves eudc time stamp ex w within the Win32 GDI subsystem (UTF-16 wide-character variant); delegates to `win32u!NtGdiGetEudcTimeStampEx`; reaches syscall(s) `NtGdiGetEudcTimeStampEx`.
+Routine `GetEUDCTimeStampExW` in the GDI graphics engine (`gdi32full.dll`) retrieves EUDC time stamp extended (UTF-16 wide-character variant); invokes `win32u!NtGdiGetEudcTimeStampEx`; reaches syscall(s) `NtGdiGetEudcTimeStampEx`.
 
 - **Internal Behavior / Modes:** Validates nullable/required pointer parameter(s) before body execution.
 - **Direct Callees:** `win32u!NtGdiGetEudcTimeStampEx`
@@ -7348,7 +7348,7 @@ Retrieves eudc time stamp ex w within the Win32 GDI subsystem (UTF-16 wide-chara
 
 | # | Parameter | Type | Dir | Size (x64/x86) | Description |
 | ---: | :--- | :--- | :---: | :---: | :--- |
-| 0 | `contextValue` | `std::uintptr_t` | `in, opt` | `8/4B` | Value parameter (`std::uintptr_t`) specifying context value. |
+| 0 | `gdiTarget` | `std::uintptr_t` | `in, opt` | `8/4B` | `std::uintptr_t` argument forwarded by `GetEUDCTimeStampExW` directly into `NtGdiGetEudcTimeStampEx` (slot 0) during GDI graphics processing. |
 
 - **Returns:** Returns `std::uintptr_t`.
 - **Status and boundary behavior** Propagates return/error status from invoked callee(s).
@@ -7551,7 +7551,7 @@ if (res.has_value()) { /* consume *res */ }
 
 **Kind:** `Function` | **Ordinal:** `1331` | **RVA:** `0x6D540` | **CC:** `stdcall` | **x86 stack:** `4B`
 
-Retrieves font assoc status within the Win32 GDI subsystem; delegates to `win32u!NtGdiQueryFontAssocInfo`; reaches syscall(s) `NtGdiQueryFontAssocInfo`.
+Routine `GetFontAssocStatus` in the GDI graphics engine (`gdi32full.dll`) retrieves font assoc status; invokes `win32u!NtGdiQueryFontAssocInfo`; reaches syscall(s) `NtGdiQueryFontAssocInfo`.
 
 - **Internal Behavior / Modes:** Validates nullable/required pointer parameter(s) before body execution.
 - **Direct Callees:** `win32u!NtGdiQueryFontAssocInfo`
@@ -7561,7 +7561,7 @@ Retrieves font assoc status within the Win32 GDI subsystem; delegates to `win32u
 
 | # | Parameter | Type | Dir | Size (x64/x86) | Description |
 | ---: | :--- | :--- | :---: | :---: | :--- |
-| 0 | `contextValue` | `std::uintptr_t` | `in, opt` | `8/4B` | Value parameter (`std::uintptr_t`) specifying context value. |
+| 0 | `DcHandle` | `std::uintptr_t` | `in, opt` | `8/4B` | `std::uintptr_t` argument forwarded by `GetFontAssocStatus` directly into `NtGdiQueryFontAssocInfo` (slot 0) during GDI graphics processing. |
 
 - **Returns:** Returns `std::uintptr_t`.
 - **Status and boundary behavior** Propagates return/error status from invoked callee(s).
@@ -7600,7 +7600,7 @@ if (res.has_value()) { /* consume *res */ }
 
 **Kind:** `Function` | **Ordinal:** `1038` | **RVA:** `0x5D300` | **CC:** `stdcall` | **x86 stack:** `20B`
 
-Retrieves font data impl within the Win32 GDI subsystem; delegates to `win32u!NtGdiGetFontData`; reaches syscall(s) `NtGdiGetFontData`.
+Routine `GetFontDataImpl` in the GDI graphics engine (`gdi32full.dll`) retrieves font data impl; invokes `win32u!NtGdiGetFontData`; reaches syscall(s) `NtGdiGetFontData`.
 
 - **Internal Behavior / Modes:** Validates nullable/required pointer parameter(s) before body execution.
 - **Direct Callees:** `win32u!NtGdiGetFontData`
@@ -7627,7 +7627,7 @@ if (res.has_value()) { /* consume *res */ }
 
 **Kind:** `Function` | **Ordinal:** `1333` | **RVA:** `0x6D4E0` | **CC:** `stdcall` | **x86 stack:** `24B`
 
-Retrieves font file data within the Win32 GDI subsystem; delegates to `win32u!NtGdiGetFontFileData`; reaches syscall(s) `NtGdiGetFontFileData`, `NtAlertThreadByThreadIdEx`, `NtQueryVirtualMemory`; propagates failure codes via `SetLastError()`.
+Routine `GetFontFileData` in the GDI graphics engine (`gdi32full.dll`) retrieves font file data; invokes `win32u!NtGdiGetFontFileData`, `ntdll!RtlSetLastWin32Error`; reaches syscall(s) `NtGdiGetFontFileData`, `NtAlertThreadByThreadIdEx`.
 
 - **Internal Behavior / Modes:** Reports failure details via thread-local `SetLastError` / `RtlSetLastWin32Error`; Validates nullable/required pointer parameter(s) before body execution.
 - **Direct Callees:** `win32u!NtGdiGetFontFileData`, `ntdll!RtlSetLastWin32Error`
@@ -7654,7 +7654,7 @@ if (res.has_value() && (*res != 0)) { /* consume *res */ }
 
 **Kind:** `Function` | **Ordinal:** `1334` | **RVA:** `0x544D0` | **CC:** `stdcall` | **x86 stack:** `20B`
 
-Retrieves font file info within the Win32 GDI subsystem; delegates to `win32u!NtGdiGetFontFileInfo`, `ntdll!RtlpEnsureBufferSize`, `ucrtbase!memmove`, `ntdll!RtlNtPathNameToDosPathName`; reaches syscall(s) `NtGdiGetFontFileInfo`, `NtAlertThreadByThreadIdEx`, `NtProtectVirtualMemory`; propagates failure codes via `SetLastError()`.
+Routine `GetFontFileInfo` in the GDI graphics engine (`gdi32full.dll`) retrieves font file info; invokes `win32u!NtGdiGetFontFileInfo`, `ntdll!RtlpEnsureBufferSize`, `ucrtbase!memmove`; reaches syscall(s) `NtGdiGetFontFileInfo`, `NtAlertThreadByThreadIdEx`.
 
 - **Internal Behavior / Modes:** Maps `NTSTATUS` to Win32 error code via `RtlNtStatusToDosError`; Validates nullable/required pointer parameter(s) before body execution.
 - **Direct Callees:** `win32u!NtGdiGetFontFileInfo`, `ntdll!RtlpEnsureBufferSize`, `ucrtbase!memmove`, `ntdll!RtlNtPathNameToDosPathName`, `ntdll!RtlNtStatusToDosError`, `ntdll!RtlSetLastWin32Error`, `ntdll!RtlFreeAnsiString`
@@ -7664,10 +7664,10 @@ Retrieves font file info within the Win32 GDI subsystem; delegates to `win32u!Nt
 
 | # | Parameter | Type | Dir | Size (x64/x86) | Description |
 | ---: | :--- | :--- | :---: | :---: | :--- |
-| 0 | `contextValue` | `std::uintptr_t` | `in, opt` | `8/4B` | Value parameter (`std::uintptr_t`) specifying context value. |
-| 1 | `contextValue2` | `std::uintptr_t` | `in, opt` | `8/4B` | Value parameter (`std::uintptr_t`) specifying context value2. |
-| 2 | `contextValue3` | `std::uintptr_t` | `in, opt` | `8/4B` | Value parameter (`std::uintptr_t`) specifying context value3. |
-| 3 | `contextValue4` | `std::uintptr_t` | `in, opt` | `8/4B` | Value parameter (`std::uintptr_t`) specifying context value4. |
+| 0 | `gdiTarget` | `std::uintptr_t` | `in, opt` | `8/4B` | `std::uintptr_t` argument forwarded by `GetFontFileInfo` directly into `NtGdiGetFontFileInfo` (slot 0) during GDI graphics processing. |
+| 1 | `reservedAbiField` | `std::uintptr_t` | `in, opt` | `8/4B` | Reserved `std::uintptr_t` ABI slot not read by `GetFontFileInfo` in GDI graphics; callers should pass zero for calling-convention compatibility. |
+| 2 | `gdiControl` | `std::uintptr_t` | `in, opt` | `8/4B` | `std::uintptr_t` GDI graphics argument consumed by `GetFontFileInfo` when dispatching through `NtGdiGetFontFileInfo`. |
+| 3 | `gdiExtent` | `std::uintptr_t` | `in, opt` | `8/4B` | `std::uintptr_t` GDI graphics argument consumed by `GetFontFileInfo` when dispatching through `NtGdiGetFontFileInfo`. |
 | 4 | `outQword` | `std::uint64_t*` | `out` | `8/4B` | Pointer (`std::uint64_t*`) to caller-supplied storage receiving out qword on output. |
 
 - **Returns:** `std::int32_t`: non-zero on success; `0` on failure with `GetLastError()` populated.
@@ -7705,7 +7705,7 @@ if (res.has_value()) { /* consume *res */ }
 
 **Kind:** `Function` | **Ordinal:** `1336` | **RVA:** `0x387F0` | **CC:** `stdcall` | **x86 stack:** `8B`
 
-Retrieves font realization info within the Win32 GDI subsystem; delegates to `gdi32!GdiGetEntry`, `ntdll!RtlEnterCriticalSection`, `gdi32full!pcfLocateCFONT`, `ucrtbase!memmove`; reaches syscall(s) `NtAllocateVirtualMemory`, `NtClose`, `NtContinueEx`; synchronizes via `RtlEnterCriticalSection`.
+Routine `GetFontRealizationInfo` in the GDI graphics engine (`gdi32full.dll`) retrieves font realization info; invokes `gdi32!GdiGetEntry`, `ntdll!RtlEnterCriticalSection`, `gdi32full!pcfLocateCFONT`; reaches syscall(s) `NtAllocateVirtualMemory`, `NtClose`.
 
 - **Internal Behavior / Modes:** Acquires synchronization primitive(s): `RtlEnterCriticalSection`; Validates nullable/required pointer parameter(s) before body execution.
 - **Synchronization / Locks:** `RtlEnterCriticalSection`, `Critical Section`
@@ -7717,7 +7717,7 @@ Retrieves font realization info within the Win32 GDI subsystem; delegates to `gd
 | # | Parameter | Type | Dir | Size (x64/x86) | Description |
 | ---: | :--- | :--- | :---: | :---: | :--- |
 | 0 | `hdc` | `HDC` | `in` | `8/4B` | Handle (`HDC`) identifying the target hdc. |
-| 1 | `outValue` | `std::uint32_t*` | `out` | `8/4B` | Pointer (`std::uint32_t*`) to caller-supplied storage receiving out value on output. |
+| 1 | `Dst` | `std::uint32_t*` | `out` | `8/4B` | `std::uint32_t*` argument forwarded by `GetFontRealizationInfo` directly into `memcpy` (slot 0) during GDI graphics processing. |
 
 - **Returns:** Returns `std::uintptr_t`.
 - **Possible Error / Status Codes:** `STATUS_SUCCESS`, `STATUS_INFO_LENGTH_MISMATCH`, `STATUS_INVALID_PARAMETER`, `STATUS_PRIVILEGE_NOT_HELD`, `STATUS_PROCESS_IS_TERMINATING`, `STATUS_BAD_TOKEN_TYPE`, `STATUS_NOT_IMPLEMENTED`, `STATUS_THREAD_IS_TERMINATING`
@@ -7731,7 +7731,7 @@ if (res.has_value()) { /* consume *res */ }
 
 **Kind:** `Function` | **Ordinal:** `1337` | **RVA:** `0x5D990` | **CC:** `stdcall` | **x86 stack:** `16B`
 
-Retrieves font resource info w within the Win32 GDI subsystem (UTF-16 wide-character variant); delegates to `gdi32full!bMakePathNameW`, `gdi32full!cGetTTFFromFOT`, `ucrtbase!_o__wcsicmp`, `ucrtbase!memmove`; reaches syscall(s) `NtAllocateVirtualMemory`, `NtClose`, `NtContinueEx`.
+Routine `GetFontResourceInfoW` in the GDI graphics engine (`gdi32full.dll`) retrieves font resource info (UTF-16 wide-character variant); invokes `gdi32full!bMakePathNameW`, `gdi32full!cGetTTFFromFOT`, `ucrtbase!_o__wcsicmp`; reaches syscall(s) `NtAllocateVirtualMemory`, `NtClose`.
 
 - **Internal Behavior / Modes:** Reads process state from `PEB` (`NtCurrentPeb()`); Validates nullable/required pointer parameter(s) before body execution.
 - **Direct Callees:** `gdi32full!bMakePathNameW`, `gdi32full!cGetTTFFromFOT`, `ucrtbase!_o__wcsicmp`, `ucrtbase!memmove`, `gdi32full!pwszAllocNtMultiplePath`, `win32u!NtGdiGetFontResourceInfoInternalW`, `ntdll!RtlFreeHeap`
@@ -7742,7 +7742,7 @@ Retrieves font resource info w within the Win32 GDI subsystem (UTF-16 wide-chara
 | # | Parameter | Type | Dir | Size (x64/x86) | Description |
 | ---: | :--- | :--- | :---: | :---: | :--- |
 | 0 | `fileName` | `wchar_t*` | `in` | `8/4B` | Pointer to a writable UTF-16LE wide-character buffer for file name. |
-| 1 | `outValue` | `std::uint32_t*` | `out` | `8/4B` | Pointer (`std::uint32_t*`) to caller-supplied storage receiving out value on output. |
+| 1 | `gdiValueOut` | `std::uint32_t*` | `out` | `8/4B` | `std::uint32_t*` argument forwarded by `GetFontResourceInfoW` directly into `NtGdiGetFontResourceInfoInternalW` (slot 4) during GDI graphics processing. |
 | 2 | `context` | `void*` | `in, opt` | `8/4B` | Pointer (`void*`) referencing context storage. |
 | 3 | `value` | `std::int32_t` | `in` | `4/4B` | Value parameter (`std::int32_t`) specifying value. |
 
@@ -7893,7 +7893,7 @@ if (res.has_value()) { /* consume *res */ }
 
 **Kind:** `Function` | **Ordinal:** `1039` | **RVA:** `0x948F0` | **CC:** `stdcall` | **x86 stack:** `28B`
 
-Retrieves glyph outline wow within the Win32 GDI subsystem; delegates to `gdi32full!GetGlyphOutlineInternalA`.
+Routine `GetGlyphOutlineWow` in the GDI graphics engine (`gdi32full.dll`) retrieves glyph outline WoW64; invokes `gdi32full!GetGlyphOutlineInternalA`.
 
 - **Internal Behavior / Modes:** Straight-line execution (~14 decompiled lines, zero internal branches).
 - **Direct Callees:** `gdi32full!GetGlyphOutlineInternalA`
@@ -7943,7 +7943,7 @@ if (res.has_value() && (*res != 0)) { /* consume *res */ }
 
 **Kind:** `Function` | **Ordinal:** `1344` | **RVA:** `0x4C300` | **CC:** `stdcall` | **x86 stack:** `4B`
 
-Retrieves hfont within the Win32 GDI subsystem; delegates to `gdi32!GdiGetEntry`.
+Routine `GetHFONT` in the GDI graphics engine (`gdi32full.dll`) retrieves font; invokes `gdi32!GdiGetEntry`.
 
 - **Internal Behavior / Modes:** Validates nullable/required pointer parameter(s) before body execution.
 - **Direct Callees:** `gdi32!GdiGetEntry`
@@ -7952,7 +7952,7 @@ Retrieves hfont within the Win32 GDI subsystem; delegates to `gdi32!GdiGetEntry`
 
 | # | Parameter | Type | Dir | Size (x64/x86) | Description |
 | ---: | :--- | :--- | :---: | :---: | :--- |
-| 0 | `param` | `std::uintptr_t` | `in` | `8/4B` | Value parameter (`std::uintptr_t`) specifying param. |
+| 0 | `gdiTarget` | `std::uintptr_t` | `in` | `8/4B` | `std::uintptr_t` argument forwarded by `GetHFONT` directly into `WORD1` (slot 0) during GDI graphics processing. |
 
 - **Returns:** Returns `std::uintptr_t`.
 - **Status and boundary behavior** Propagates return/error status from invoked callee(s).
@@ -8570,7 +8570,7 @@ if (res.has_value() && (*res != 0)) { /* consume *res */ }
 
 **Kind:** `Function` | **Ordinal:** `1370` | **RVA:** `0x7B3A0` | **CC:** `stdcall` | **x86 stack:** `20B`
 
-Retrieves process session fonts within the Win32 GDI subsystem; delegates to `win32u!NtGdiGetProcessSessionFonts`; reaches syscall(s) `NtGdiGetProcessSessionFonts`.
+Routine `GetProcessSessionFonts` in the GDI graphics engine (`gdi32full.dll`) retrieves process session fonts; invokes `win32u!NtGdiGetProcessSessionFonts`; reaches syscall(s) `NtGdiGetProcessSessionFonts`.
 
 - **Internal Behavior / Modes:** Straight-line execution (~7 decompiled lines, zero internal branches).
 - **Direct Callees:** `win32u!NtGdiGetProcessSessionFonts`
@@ -8693,7 +8693,7 @@ if (res.has_value()) { /* consume *res */ }
 
 **Kind:** `Function` | **Ordinal:** `1375` | **RVA:** `0x8B940` | **CC:** `stdcall` | **x86 stack:** `8B`
 
-Retrieves rel abs within the Win32 GDI subsystem; delegates to `gdi32full!GetDCDWord`.
+Routine `GetRelAbs` in the GDI graphics engine (`gdi32full.dll`) retrieves rel abs; invokes `gdi32full!GetDCDWord`.
 
 - **Internal Behavior / Modes:** Thin forwarding/tail-call wrapper delegating directly to inner implementation.
 - **Direct Callees:** `gdi32full!GetDCDWord`
@@ -8784,7 +8784,7 @@ if (res.has_value() && (*res != 0)) { /* consume *res */ }
 
 **Kind:** `Function` | **Ordinal:** `1379` | **RVA:** `0x8CAB0` | **CC:** `stdcall` | **x86 stack:** `20B`
 
-Retrieves string bitmap a within the Win32 GDI subsystem (ANSI narrow-character variant); delegates to `kernelbase!MultiByteToWideChar`, `win32u!NtGdiGetStringBitmapW`; reaches syscall(s) `NtAlertThreadByThreadIdEx`, `NtQueryVirtualMemory`, `NtSetInformationThread`.
+Routine `GetStringBitmapA` in the GDI graphics engine (`gdi32full.dll`) retrieves string bitmap (ANSI multi-byte variant); invokes `kernelbase!MultiByteToWideChar`, `win32u!NtGdiGetStringBitmapW`; reaches syscall(s) `NtAlertThreadByThreadIdEx`, `NtQueryVirtualMemory`.
 
 - **Internal Behavior / Modes:** Performs multi-byte / UTF-16 character encoding conversion.
 - **Direct Callees:** `kernelbase!MultiByteToWideChar`, `win32u!NtGdiGetStringBitmapW`
@@ -8794,11 +8794,11 @@ Retrieves string bitmap a within the Win32 GDI subsystem (ANSI narrow-character 
 
 | # | Parameter | Type | Dir | Size (x64/x86) | Description |
 | ---: | :--- | :--- | :---: | :---: | :--- |
-| 0 | `contextValue` | `std::uintptr_t` | `in, opt` | `8/4B` | Value parameter (`std::uintptr_t`) specifying context value. |
+| 0 | `DcHandle` | `std::uintptr_t` | `in, opt` | `8/4B` | `std::uintptr_t` argument (`DcHandle`) recovered from binary symbol analysis for GDI graphics routine `GetStringBitmapA`. |
 | 1 | `multiByteStr` | `const char*` | `in` | `8/4B` | Pointer to a null-terminated narrow/ANSI/UTF-8 string specifying multi byte str. |
 | 2 | `cbMultiByte` | `std::uint32_t` | `in` | `4/4B` | Count or size value (`std::uint32_t`) specifying the extent of multi byte. |
 | 3 | `flags` | `std::uint32_t` | `in` | `4/4B` | Bitmask or mode selector (`std::uint32_t`) controlling flags behavior. |
-| 4 | `contextValue2` | `std::uintptr_t` | `in, opt` | `8/4B` | Value parameter (`std::uintptr_t`) specifying context value2. |
+| 4 | `gdiContext` | `std::uintptr_t` | `in, opt` | `8/4B` | `std::uintptr_t` GDI graphics argument consumed by `GetStringBitmapA` when dispatching through `MultiByteToWideChar`. |
 
 - **Returns:** Returns `std::uintptr_t`.
 - **Possible Error / Status Codes:** `ERROR_INSUFFICIENT_BUFFER`, `ERROR_INVALID_FLAGS`, `ERROR_INVALID_PARAMETER`, `ERROR_NO_UNICODE_TRANSLATION`, `ERROR_BAD_LENGTH`, `ERROR_ACCESS_DENIED`, `ERROR_NOT_SUPPORTED`, `ERROR_OBJECT_NAME_EXISTS`, `STATUS_INVALID_PARAMETER_4`, `STATUS_INVALID_PARAMETER`, `STATUS_SOME_NOT_MAPPED`, `STATUS_BUFFER_TOO_SMALL`, `STATUS_SUCCESS`, `STATUS_STACK_BUFFER_OVERRUN`, `STATUS_NOT_IMPLEMENTED`, `STATUS_RESOURCE_NOT_OWNED`
@@ -8974,7 +8974,7 @@ if (res.has_value()) { /* consume *res */ }
 
 **Kind:** `Function` | **Ordinal:** `1387` | **RVA:** `0x24090` | **CC:** `stdcall` | **x86 stack:** `28B` | [Microsoft Learn](https://learn.microsoft.com/en-us/windows/win32/api/wingdi/nf-wingdi-gettextextentexpointa)
 
-The GetTextExtentExPoint function retrieves the number of characters in a specified string that will fit within a specified space and fills an array with the text extent for each of those characters.
+The GetTextExtentExPoint function retrieves the number of characters in a specified string that will fit across a specified space and fills an array with the text extent for each of those characters.
 
 - **Internal Behavior / Modes:** Reads process state from `PEB` (`NtCurrentPeb()`); Performs multi-byte / UTF-16 character encoding conversion; Reports failure details via thread-local `SetLastError` / `RtlSetLastWin32Error`; Dynamically allocates temporary or output heap memory.
 - **Direct Callees:** `gdi32full!GetCodePage`, `kernelbase!MultiByteToWideChar`, `gdi32full!LpkGetTextExtentExPoint`, `ntdll!RtlFreeHeap`, `gdi32!GdiSetLastError`, `ntdll!RtlAllocateHeap`, `win32u!NtGdiGetTextExtentExW`, `kernelbase!WideCharToMultiByte`, `kernelbase!IsDBCSLeadByteEx`
@@ -9005,7 +9005,7 @@ if (res.has_value() && (*res != 0)) { /* consume *res */ }
 
 **Kind:** `Function` | **Ordinal:** `1388` | **RVA:** `0x79CC0` | **CC:** `stdcall` | **x86 stack:** `28B` | [Microsoft Learn](https://learn.microsoft.com/en-us/windows/win32/api/wingdi/nf-wingdi-gettextextentexpointi)
 
-The GetTextExtentExPointI function retrieves the number of characters in a specified string that will fit within a specified space and fills an array with the text extent for each of those characters.
+The GetTextExtentExPointI function retrieves the number of characters in a specified string that will fit across a specified space and fills an array with the text extent for each of those characters.
 
 - **Internal Behavior / Modes:** Straight-line execution (~14 decompiled lines, zero internal branches).
 - **Direct Callees:** `win32u!NtGdiGetTextExtentExW`
@@ -9036,7 +9036,7 @@ if (res.has_value() && (*res != 0)) { /* consume *res */ }
 
 **Kind:** `Function` | **Ordinal:** `1389` | **RVA:** `0x265A0` | **CC:** `stdcall` | **x86 stack:** `28B` | [Microsoft Learn](https://learn.microsoft.com/en-us/windows/win32/api/wingdi/nf-wingdi-gettextextentexpointw)
 
-The GetTextExtentExPoint function retrieves the number of characters in a specified string that will fit within a specified space and fills an array with the text extent for each of those characters.
+The GetTextExtentExPoint function retrieves the number of characters in a specified string that will fit across a specified space and fills an array with the text extent for each of those characters.
 
 - **Internal Behavior / Modes:** Validates nullable/required pointer parameter(s) before body execution.
 - **Direct Callees:** `gdi32full!LpkGetTextExtentExPoint`, `win32u!NtGdiGetTextExtentExW`
@@ -9067,7 +9067,7 @@ if (res.has_value() && (*res != 0)) { /* consume *res */ }
 
 **Kind:** `Function` | **Ordinal:** `1390` | **RVA:** `0x58AB0` | **CC:** `stdcall` | **x86 stack:** `28B`
 
-Retrieves text extent ex point w pri within the Win32 GDI subsystem; delegates to `win32u!NtGdiGetTextExtentExW`; reaches syscall(s) `NtGdiGetTextExtentExW`.
+Routine `GetTextExtentExPointWPri` in the GDI graphics engine (`gdi32full.dll`) retrieves text extent extended point (UTF-16) pri; invokes `win32u!NtGdiGetTextExtentExW`; reaches syscall(s) `NtGdiGetTextExtentExW`.
 
 - **Internal Behavior / Modes:** Straight-line execution (~14 decompiled lines, zero internal branches).
 - **Direct Callees:** `win32u!NtGdiGetTextExtentExW`
@@ -9077,13 +9077,13 @@ Retrieves text extent ex point w pri within the Win32 GDI subsystem; delegates t
 
 | # | Parameter | Type | Dir | Size (x64/x86) | Description |
 | ---: | :--- | :--- | :---: | :---: | :--- |
-| 0 | `param` | `std::uintptr_t` | `in` | `8/4B` | Value parameter (`std::uintptr_t`) specifying param. |
-| 1 | `contextValue` | `std::uintptr_t` | `in, opt` | `8/4B` | Value parameter (`std::uintptr_t`) specifying context value. |
-| 2 | `contextValue2` | `std::uintptr_t` | `in, opt` | `8/4B` | Value parameter (`std::uintptr_t`) specifying context value2. |
-| 3 | `contextValue3` | `std::uintptr_t` | `in, opt` | `8/4B` | Value parameter (`std::uintptr_t`) specifying context value3. |
-| 4 | `contextValue4` | `std::uintptr_t` | `in, opt` | `8/4B` | Value parameter (`std::uintptr_t`) specifying context value4. |
-| 5 | `contextValue5` | `std::uintptr_t` | `in, opt` | `8/4B` | Value parameter (`std::uintptr_t`) specifying context value5. |
-| 6 | `contextValue6` | `std::uintptr_t` | `in, opt` | `8/4B` | Value parameter (`std::uintptr_t`) specifying context value6. |
+| 0 | `DcHandle` | `std::uintptr_t` | `in` | `8/4B` | `std::uintptr_t` argument forwarded by `GetTextExtentExPointWPri` directly into `NtGdiGetTextExtentExW` (slot 0) during GDI graphics processing. |
+| 1 | `Src` | `std::uintptr_t` | `in, opt` | `8/4B` | `std::uintptr_t` argument forwarded by `GetTextExtentExPointWPri` directly into `NtGdiGetTextExtentExW` (slot 1) during GDI graphics processing. |
+| 2 | `String2` | `std::uintptr_t` | `in, opt` | `8/4B` | `std::uintptr_t` argument forwarded by `GetTextExtentExPointWPri` directly into `NtGdiGetTextExtentExW` (slot 2) during GDI graphics processing. |
+| 3 | `MaxExtent` | `std::uintptr_t` | `in, opt` | `8/4B` | `std::uintptr_t` argument forwarded by `GetTextExtentExPointWPri` directly into `NtGdiGetTextExtentExW` (slot 3) during GDI graphics processing. |
+| 4 | `LpnFit` | `std::uintptr_t` | `in, opt` | `8/4B` | `std::uintptr_t` argument forwarded by `GetTextExtentExPointWPri` directly into `NtGdiGetTextExtentExW` (slot 4) during GDI graphics processing. |
+| 5 | `Dst` | `std::uintptr_t` | `in, opt` | `8/4B` | `std::uintptr_t` argument forwarded by `GetTextExtentExPointWPri` directly into `NtGdiGetTextExtentExW` (slot 5) during GDI graphics processing. |
+| 6 | `Size` | `std::uintptr_t` | `in, opt` | `8/4B` | `std::uintptr_t` argument forwarded by `GetTextExtentExPointWPri` directly into `NtGdiGetTextExtentExW` (slot 6) during GDI graphics processing. |
 
 - **Returns:** Returns `std::uintptr_t`.
 - **Status and boundary behavior** Propagates return/error status from invoked callee(s).
@@ -9252,7 +9252,7 @@ if (res.has_value() && (*res != 0)) { /* consume *res */ }
 
 **Kind:** `Function` | **Ordinal:** `1397` | **RVA:** `0x66180` | **CC:** `stdcall` | **x86 stack:** `12B`
 
-Retrieves text face alias w within the Win32 GDI subsystem (UTF-16 wide-character variant); delegates to `win32u!NtGdiGetTextFaceW`, `gdi32!GdiSetLastError`; reaches syscall(s) `NtGdiGetTextFaceW`; propagates failure codes via `SetLastError()`.
+Routine `GetTextFaceAliasW` in the GDI graphics engine (`gdi32full.dll`) retrieves text face alias (UTF-16 wide-character variant); invokes `win32u!NtGdiGetTextFaceW`, `gdi32!GdiSetLastError`; reaches syscall(s) `NtGdiGetTextFaceW`.
 
 - **Internal Behavior / Modes:** Reports failure details via thread-local `SetLastError` / `RtlSetLastWin32Error`; Validates nullable/required pointer parameter(s) before body execution.
 - **Direct Callees:** `win32u!NtGdiGetTextFaceW`, `gdi32!GdiSetLastError`
@@ -9262,9 +9262,9 @@ Retrieves text face alias w within the Win32 GDI subsystem (UTF-16 wide-characte
 
 | # | Parameter | Type | Dir | Size (x64/x86) | Description |
 | ---: | :--- | :--- | :---: | :---: | :--- |
-| 0 | `contextValue` | `std::uintptr_t` | `in, opt` | `8/4B` | Value parameter (`std::uintptr_t`) specifying context value. |
-| 1 | `contextValue2` | `std::uintptr_t` | `in, opt` | `8/4B` | Value parameter (`std::uintptr_t`) specifying context value2. |
-| 2 | `contextValue3` | `std::uintptr_t` | `in, opt` | `8/4B` | Value parameter (`std::uintptr_t`) specifying context value3. |
+| 0 | `DcHandle` | `std::uintptr_t` | `in, opt` | `8/4B` | `std::uintptr_t` argument forwarded by `GetTextFaceAliasW` directly into `NtGdiGetTextFaceW` (slot 0) during GDI graphics processing. |
+| 1 | `Source` | `std::uintptr_t` | `in, opt` | `8/4B` | `std::uintptr_t` argument forwarded by `GetTextFaceAliasW` directly into `NtGdiGetTextFaceW` (slot 1) during GDI graphics processing. |
+| 2 | `Dst` | `std::uintptr_t` | `in, opt` | `8/4B` | `std::uintptr_t` argument forwarded by `GetTextFaceAliasW` directly into `NtGdiGetTextFaceW` (slot 2) during GDI graphics processing. |
 
 - **Returns:** `std::int32_t`: non-zero on success; `0` on failure with `GetLastError()` populated.
 - **Status and boundary behavior** Reports Win32 error via SetLastError() on failure.
@@ -9325,7 +9325,7 @@ if (res.has_value() && (*res != 0)) { /* consume *res */ }
 
 **Kind:** `Function` | **Ordinal:** `1040` | **RVA:** `0x68450` | **CC:** `stdcall` | **x86 stack:** `8B`
 
-Retrieves text metrics a impl within the Win32 GDI subsystem; delegates to `gdi32full!HANDLE_TO_INDEX`, `gdi32!GdiGetEntry`, `ucrtbase!memset`, `ntdll!RtlEnterCriticalSection`; reaches syscall(s) `NtAllocateVirtualMemory`, `NtClose`, `NtContinueEx`; synchronizes via `RtlEnterCriticalSection`.
+Routine `GetTextMetricsAImpl` in the GDI graphics engine (`gdi32full.dll`) retrieves text metrics (ANSI) impl; invokes `gdi32full!HANDLE_TO_INDEX`, `gdi32!GdiGetEntry`, `ucrtbase!memset`; reaches syscall(s) `NtAllocateVirtualMemory`, `NtClose`.
 
 - **Internal Behavior / Modes:** Acquires synchronization primitive(s): `RtlEnterCriticalSection`; Validates nullable/required pointer parameter(s) before body execution.
 - **Synchronization / Locks:** `RtlEnterCriticalSection`, `Critical Section`
@@ -9375,7 +9375,7 @@ if (res.has_value() && (*res != 0)) { /* consume *res */ }
 
 **Kind:** `Function` | **Ordinal:** `1401` | **RVA:** `0x6C480` | **CC:** `stdcall` | **x86 stack:** `12B`
 
-Retrieves transform within the Win32 GDI subsystem; delegates to `win32u!NtGdiGetTransform`; reaches syscall(s) `NtGdiGetTransform`.
+Routine `GetTransform` in the GDI graphics engine (`gdi32full.dll`) retrieves transform; invokes `win32u!NtGdiGetTransform`; reaches syscall(s) `NtGdiGetTransform`.
 
 - **Internal Behavior / Modes:** Thin forwarding/tail-call wrapper delegating directly to inner implementation.
 - **Direct Callees:** `win32u!NtGdiGetTransform`
@@ -9544,7 +9544,7 @@ if (res.has_value() && (*res != 0)) { /* consume *res */ }
 
 **Kind:** `Function` | **Ordinal:** `1408` | **RVA:** `0x46600` | **CC:** `stdcall` | **x86 stack:** `12B`
 
-Executes Win32 GDI subsystem `icm delete local dc` operation in `gdi32full.dll`; delegates to `win32u!NtGdiSetIcmMode`, `ntdll!RtlEnterCriticalSection`, `gdi32full!IcmCleanupIcmInfo`, `ntdll!RtlLeaveCriticalSection`; reaches syscall(s) `NtGdiSetIcmMode`, `NtAllocateVirtualMemory`, `NtClose`; synchronizes via `RtlEnterCriticalSection`.
+Routine `IcmDeleteLocalDC` in the GDI graphics engine (`gdi32full.dll`) implements ICM delete local device context; invokes `win32u!NtGdiSetIcmMode`, `ntdll!RtlEnterCriticalSection`, `gdi32full!IcmCleanupIcmInfo`; reaches syscall(s) `NtGdiSetIcmMode`, `NtAllocateVirtualMemory`.
 
 - **Internal Behavior / Modes:** Reads process state from `PEB` (`NtCurrentPeb()`); Acquires synchronization primitive(s): `RtlEnterCriticalSection`.
 - **Synchronization / Locks:** `RtlEnterCriticalSection`, `Critical Section`
@@ -9556,7 +9556,7 @@ Executes Win32 GDI subsystem `icm delete local dc` operation in `gdi32full.dll`;
 | # | Parameter | Type | Dir | Size (x64/x86) | Description |
 | ---: | :--- | :--- | :---: | :---: | :--- |
 | 0 | `hdc` | `HDC` | `in` | `8/4B` | Handle (`HDC`) identifying the target hdc. |
-| 1 | `contextValue` | `std::uintptr_t` | `in, opt` | `8/4B` | Value parameter (`std::uintptr_t`) specifying context value. |
+| 1 | `gdiState` | `std::uintptr_t` | `in, opt` | `8/4B` | `std::uintptr_t` argument forwarded by `IcmDeleteLocalDC` directly into `IcmCleanupIcmInfo` (slot 0) during GDI graphics processing. |
 | 2 | `baseAddress` | `std::uint64_t*` | `in, opt` | `8/4B` | Pointer (`std::uint64_t*`) referencing base address storage. |
 
 - **Returns:** Returns `std::uintptr_t`.
@@ -9571,7 +9571,7 @@ if (res.has_value()) { /* consume *res */ }
 
 **Kind:** `Function` | **Ordinal:** `1409` | **RVA:** `0x46740` | **CC:** `stdcall` | **x86 stack:** `4B`
 
-Executes Win32 GDI subsystem `icm release cached color space` operation in `gdi32full.dll`; delegates to `ntdll!RtlEnterCriticalSection`, `ntdll!RtlLeaveCriticalSection`, `ntdll!RtlFreeHeap`, `gdi32full!IcmUnrealizeColorProfile`; reaches syscall(s) `NtAllocateVirtualMemory`, `NtClose`, `NtContinueEx`; synchronizes via `RtlEnterCriticalSection`.
+Routine `IcmReleaseCachedColorSpace` in the GDI graphics engine (`gdi32full.dll`) implements ICM release cached color space; invokes `ntdll!RtlEnterCriticalSection`, `ntdll!RtlLeaveCriticalSection`, `ntdll!RtlFreeHeap`; reaches syscall(s) `NtAllocateVirtualMemory`, `NtClose`.
 
 - **Internal Behavior / Modes:** Reads process state from `PEB` (`NtCurrentPeb()`); Acquires synchronization primitive(s): `RtlEnterCriticalSection`.
 - **Synchronization / Locks:** `RtlEnterCriticalSection`, `Critical Section`
@@ -9595,7 +9595,7 @@ if (res.has_value()) { /* consume *res */ }
 
 **Kind:** `Function` | **Ordinal:** `1410` | **RVA:** `0x46230` | **CC:** `stdcall` | **x86 stack:** `4B`
 
-Executes Win32 GDI subsystem `internal delete dc` operation in `gdi32full.dll`; delegates to `gdi32!pldcGet`, `gdi32!GdiGetEntry`, `gdi32full!IcmDeleteLocalDC`, `gdi32!vSetPldc`; reaches syscall(s) `NtGdiSetIcmMode`, `NtAllocateVirtualMemory`, `NtClose`; synchronizes via `EnterCriticalSection`.
+Routine `InternalDeleteDC` in the GDI graphics engine (`gdi32full.dll`) implements internal delete device context; invokes `gdi32!pldcGet`, `gdi32!GdiGetEntry`, `gdi32full!IcmDeleteLocalDC`; reaches syscall(s) `NtGdiSetIcmMode`, `NtAllocateVirtualMemory`.
 
 - **Internal Behavior / Modes:** Reads process state from `PEB` (`NtCurrentPeb()`); Reports failure details via thread-local `SetLastError` / `RtlSetLastWin32Error`; Acquires synchronization primitive(s): `EnterCriticalSection`.
 - **Synchronization / Locks:** `EnterCriticalSection`, `Critical Section`, `Interlocked Atomic`
@@ -9644,7 +9644,7 @@ if (res.has_value() && (*res != 0)) { /* consume *res */ }
 
 **Kind:** `Function` | **Ordinal:** `1412` | **RVA:** `0x4E420` | **CC:** `stdcall` | **x86 stack:** `20B`
 
-Intersects clip rect impl within the Win32 GDI subsystem; delegates to `win32u!NtGdiIntersectClipRect`, `gdi32!pldcGet`, `gdi32full!MF_AnyClipRect`, `gdi32full!MF16_RecordParms5`; reaches syscall(s) `NtGdiIntersectClipRect`; propagates failure codes via `SetLastError()`.
+Routine `IntersectClipRectImpl` in the GDI graphics engine (`gdi32full.dll`) intersects clip rect impl; invokes `win32u!NtGdiIntersectClipRect`, `gdi32!pldcGet`, `gdi32full!MF_AnyClipRect`; reaches syscall(s) `NtGdiIntersectClipRect`.
 
 - **Internal Behavior / Modes:** Checks flag/bitmask branch(es): `hdc & 0x7F0000`; Reports failure details via thread-local `SetLastError` / `RtlSetLastWin32Error`.
 - **Direct Callees:** `win32u!NtGdiIntersectClipRect`, `gdi32!pldcGet`, `gdi32full!MF_AnyClipRect`, `gdi32full!MF16_RecordParms5`, `gdi32!GdiSetLastError`
@@ -9695,7 +9695,7 @@ if (res.has_value() && (*res != 0)) { /* consume *res */ }
 
 **Kind:** `Function` | **Ordinal:** `1414` | **RVA:** `0x6B420` | **CC:** `stdcall` | **x86 stack:** `8B`
 
-Tests whether valid enh meta record within the Win32 GDI subsystem; delegates to `gdi32full!MRCREATEBRUSHINDIRECT::bCheckRecord`.
+Routine `IsValidEnhMetaRecord` in the GDI graphics engine (`gdi32full.dll`) tests whether valid enh meta record; invokes `gdi32full!MRCREATEBRUSHINDIRECT::bCheckRecord`.
 
 - **Internal Behavior / Modes:** Validates nullable/required pointer parameter(s) before body execution.
 - **Direct Callees:** `gdi32full!MRCREATEBRUSHINDIRECT::bCheckRecord`
@@ -9704,8 +9704,8 @@ Tests whether valid enh meta record within the Win32 GDI subsystem; delegates to
 
 | # | Parameter | Type | Dir | Size (x64/x86) | Description |
 | ---: | :--- | :--- | :---: | :---: | :--- |
-| 0 | `contextValue` | `std::uintptr_t` | `in, opt` | `8/4B` | Value parameter (`std::uintptr_t`) specifying context value. |
-| 1 | `outValue` | `std::uint32_t*` | `out` | `8/4B` | Pointer (`std::uint32_t*`) to caller-supplied storage receiving out value on output. |
+| 0 | `gdiSubject` | `std::uintptr_t` | `in, opt` | `8/4B` | `std::uintptr_t` GDI graphics argument consumed by `IsValidEnhMetaRecord` when dispatching through `MRCREATEBRUSHINDIRECT::bCheckRecord`. |
+| 1 | `gdiValueOut` | `std::uint32_t*` | `out` | `8/4B` | Writable `std::uint32_t*` destination populated by `IsValidEnhMetaRecord` with GDI graphics output data. |
 
 - **Returns:** Returns `std::int32_t`.
 - **Status and boundary behavior** Propagates return/error status from invoked callee(s).
@@ -9719,7 +9719,7 @@ if (res.has_value() && (*res != 0)) { /* consume *res */ }
 
 **Kind:** `Function` | **Ordinal:** `1415` | **RVA:** `0x71C70` | **CC:** `stdcall` | **x86 stack:** `16B`
 
-Tests whether valid enh meta record off ext within the Win32 GDI subsystem; delegates to `gdi32full!MR::bValidOffExt`.
+Routine `IsValidEnhMetaRecordOffExt` in the GDI graphics engine (`gdi32full.dll`) tests whether valid enh meta record off ext; invokes `gdi32full!MR::bValidOffExt`.
 
 - **Internal Behavior / Modes:** Validates nullable/required pointer parameter(s) before body execution.
 - **Direct Callees:** `gdi32full!MR::bValidOffExt`
@@ -9819,7 +9819,7 @@ if (res.has_value() && (*res != 0)) { /* consume *res */ }
 
 **Kind:** `Function` | **Ordinal:** `1041` | **RVA:** `0x174C0` | **CC:** `stdcall` | **x86 stack:** `12B`
 
-Executes Win32 GDI subsystem `line to impl` operation in `gdi32full.dll`; delegates to `win32u!NtGdiLineTo`, `gdi32!pldcGet`, `gdi32full!MF_SetDD`, `gdi32full!vSAPCallback`; reaches syscall(s) `NtGdiLineTo`; propagates failure codes via `SetLastError()`.
+Routine `LineToImpl` in the GDI graphics engine (`gdi32full.dll`) implements line to impl; invokes `win32u!NtGdiLineTo`, `gdi32!pldcGet`, `gdi32full!MF_SetDD`; reaches syscall(s) `NtGdiLineTo`.
 
 - **Internal Behavior / Modes:** Accesses per-thread `TEB` state (`NtCurrentTeb()`); Checks flag/bitmask branch(es): `hdc & 0x7F0000`; Reports failure details via thread-local `SetLastError` / `RtlSetLastWin32Error`.
 - **Direct Callees:** `win32u!NtGdiLineTo`, `gdi32!pldcGet`, `gdi32full!MF_SetDD`, `gdi32full!vSAPCallback`, `gdi32!StartPage`, `gdi32full!RecordParms`, `gdi32!GdiSetLastError`
@@ -9844,7 +9844,7 @@ if (res.has_value() && (*res != 0)) { /* consume *res */ }
 
 **Kind:** `Function` | **Ordinal:** `1419` | **RVA:** `0x308E0` | **CC:** `stdcall` | **x86 stack:** `40B`
 
-Executes Win32 GDI subsystem `lpk draw text ex` operation in `gdi32full.dll`; delegates to `gdi32full!LpkCharsetDraw`, `gdi32full!LpkGetNextWord`.
+Routine `LpkDrawTextEx` in the GDI graphics engine (`gdi32full.dll`) implements lpk draw text extended; invokes `gdi32full!LpkCharsetDraw`, `gdi32full!LpkGetNextWord`.
 
 - **Internal Behavior / Modes:** Executes 1 conditional branch(es) and 0 loop(s) across ~20 decompiled lines.
 - **Direct Callees:** `gdi32full!LpkCharsetDraw`, `gdi32full!LpkGetNextWord`
@@ -9853,13 +9853,13 @@ Executes Win32 GDI subsystem `lpk draw text ex` operation in `gdi32full.dll`; de
 | # | Parameter | Type | Dir | Size (x64/x86) | Description |
 | ---: | :--- | :--- | :---: | :---: | :--- |
 | 0 | `hdc` | `HDC` | `in` | `8/4B` | Handle (`HDC`) identifying the target hdc. |
-| 1 | `contextValue` | `std::uintptr_t` | `in, opt` | `8/4B` | Value parameter (`std::uintptr_t`) specifying context value. |
+| 1 | `reservedAbiField` | `std::uintptr_t` | `in, opt` | `8/4B` | Reserved `std::uintptr_t` ABI slot not read by `LpkDrawTextEx` in GDI graphics; callers should pass zero for calling-convention compatibility. |
 | 2 | `iY` | `std::int32_t` | `in` | `4/4B` | Value parameter (`std::int32_t`) specifying y. |
 | 3 | `pString` | `const wchar_t*` | `in` | `8/4B` | Pointer to a null-terminated UTF-16LE wide string specifying string. |
 | 4 | `cString` | `std::int32_t` | `in` | `4/4B` | Value parameter (`std::int32_t`) specifying c string. |
 | 5 | `value` | `std::int32_t` | `in` | `4/4B` | Value parameter (`std::int32_t`) specifying value. |
 | 6 | `value2` | `std::int32_t` | `in` | `4/4B` | Value parameter (`std::int32_t`) specifying value2. |
-| 7 | `contextValue2` | `std::uintptr_t` | `in, opt` | `8/4B` | Value parameter (`std::uintptr_t`) specifying context value2. |
+| 7 | `gdiState` | `std::uintptr_t` | `in, opt` | `8/4B` | `std::uintptr_t` structure address dereferenced by `LpkDrawTextEx` to read GDI graphics fields. |
 | 8 | `value3` | `std::int32_t` | `in` | `4/4B` | Value parameter (`std::int32_t`) specifying value3. |
 | 9 | `value4` | `std::int32_t` | `in` | `4/4B` | Value parameter (`std::int32_t`) specifying value4. |
 
@@ -9874,7 +9874,7 @@ if (res.has_value() && (*res != 0)) { /* consume *res */ }
 
 **Kind:** `Function` | **Ordinal:** `1420` | **RVA:** `0x3B980` | **CC:** `stdcall` | **x86 stack:** `36B`
 
-Executes Win32 GDI subsystem `lpk ext text out` operation in `gdi32full.dll`; delegates to `gdi32full!InternalTextOut`.
+Routine `LpkExtTextOut` in the GDI graphics engine (`gdi32full.dll`) implements lpk ext text out; invokes `gdi32full!InternalTextOut`.
 
 - **Internal Behavior / Modes:** Straight-line execution (~16 decompiled lines, zero internal branches).
 - **Direct Callees:** `gdi32full!InternalTextOut`
@@ -9904,7 +9904,7 @@ if (res.has_value() && (*res != 0)) { /* consume *res */ }
 
 **Kind:** `Function` | **Ordinal:** `1421` | **RVA:** `0x3D9B0` | **CC:** `stdcall` | **x86 stack:** `28B`
 
-Executes Win32 GDI subsystem `lpk get character placement` operation in `gdi32full.dll`; delegates to `gdi32full!LpkStringAnalyse`, `gdi32full!ScriptStringGetOrder`, `gdi32full!GCPgenerateClass`, `ucrtbase!memmove`; reaches syscall(s) `NtAlertThreadByThreadIdEx`, `NtAllocateVirtualMemory`, `NtContinueEx`; propagates failure codes via `SetLastError()`.
+Routine `LpkGetCharacterPlacement` in the GDI graphics engine (`gdi32full.dll`) implements lpk get character placement; invokes `gdi32full!LpkStringAnalyse`, `gdi32full!ScriptStringGetOrder`, `gdi32full!GCPgenerateClass`; reaches syscall(s) `NtAlertThreadByThreadIdEx`, `NtAllocateVirtualMemory`.
 
 - **Internal Behavior / Modes:** Checks flag/bitmask branch(es): `cchWideChar & 0x100000`, `cchWideChar & 0x80000`, `cchWideChar & 0xC000000`; Reports failure details via thread-local `SetLastError` / `RtlSetLastWin32Error`; Dynamically allocates temporary or output heap memory.
 - **Direct Callees:** `gdi32full!LpkStringAnalyse`, `gdi32full!ScriptStringGetOrder`, `gdi32full!GCPgenerateClass`, `ucrtbase!memmove`, `gdi32full!ScriptStringFree`, `gdi32full!GetTextAlign`, `gdi32!GdiSetLastError`, `gdi32full!CheckInitUspMemory`, `ntdll!RtlAllocateHeap`, `gdi32full!UspFreeMem`
@@ -9933,7 +9933,7 @@ if (res.has_value()) { /* consume *res */ }
 
 **Kind:** `Function` | **Ordinal:** `1422` | **RVA:** `0x371A0` | **CC:** `stdcall` | **x86 stack:** `36B`
 
-Executes Win32 GDI subsystem `lpk get text extent ex point` operation in `gdi32full.dll`; delegates to `kernelbase!NlsGetCacheUpdateCount`, `kernelbase!GetUserDefaultLCID`, `kernelbase!GetLocaleInfoW`, `gdi32full!ScriptRecordDigitSubstitution`; reaches syscall(s) `NtAlertThreadByThreadIdEx`, `NtTerminateProcess`, `NtWaitForAlertByThreadId`; propagates failure codes via `SetLastError()`.
+Routine `LpkGetTextExtentExPoint` in the GDI graphics engine (`gdi32full.dll`) implements lpk get text extent extended point; invokes `kernelbase!NlsGetCacheUpdateCount`, `kernelbase!GetUserDefaultLCID`, `kernelbase!GetLocaleInfoW`; reaches syscall(s) `NtAlertThreadByThreadIdEx`, `NtTerminateProcess`.
 
 - **Internal Behavior / Modes:** Checks flag/bitmask branch(es): `param1 & 0x7F0000`; Reports failure details via thread-local `SetLastError` / `RtlSetLastWin32Error`.
 - **Direct Callees:** `kernelbase!NlsGetCacheUpdateCount`, `kernelbase!GetUserDefaultLCID`, `kernelbase!GetLocaleInfoW`, `gdi32full!ScriptRecordDigitSubstitution`, `gdi32!GdiGetEntry`, `gdi32full!UspAcquireTempAlloc`, `gdi32full!DoubleWideCharMappedString::DoubleWideCharMappedString`, `gdi32full!CTempMemory::~CTempMemory`, `gdi32full!GetTextCharacterExtra`, `gdi32full!GetObjectType`
@@ -9966,7 +9966,7 @@ if (res.has_value() && (*res != 0)) { /* consume *res */ }
 
 **Kind:** `Function` | **Ordinal:** `1423` | **RVA:** `0x4DEA0` | **CC:** `stdcall` | **x86 stack:** `4B`
 
-Executes Win32 GDI subsystem `lpk initialize` operation in `gdi32full.dll`; delegates to `kernelbase!InitializeCriticalSectionAndSpinCount`, `gdi32full!LpkCheckForMirrorSignature`; reaches syscall(s) `NtAllocateVirtualMemory`, `NtTraceEvent`, `NtAlertThreadByThreadIdEx`.
+Routine `LpkInitialize` in the GDI graphics engine (`gdi32full.dll`) implements lpk initialize; invokes `kernelbase!InitializeCriticalSectionAndSpinCount`, `gdi32full!LpkCheckForMirrorSignature`; reaches syscall(s) `NtAllocateVirtualMemory`, `NtTraceEvent`.
 
 - **Internal Behavior / Modes:** Executes 1 conditional branch(es) and 0 loop(s) across ~15 decompiled lines.
 - **Direct Callees:** `kernelbase!InitializeCriticalSectionAndSpinCount`, `gdi32full!LpkCheckForMirrorSignature`
@@ -9989,7 +9989,7 @@ if (res.has_value() && (*res != 0)) { /* consume *res */ }
 
 **Kind:** `Function` | **Ordinal:** `1424` | **RVA:** `0x861B0` | **CC:** `stdcall` | **x86 stack:** `24B`
 
-Executes Win32 GDI subsystem `lpk psm text out` operation in `gdi32full.dll`; delegates to `gdi32full!GetObjectType`, `gdi32full!GetTextAlign`, `gdi32full!LpkStringAnalyse`, `gdi32full!ScriptStringOut`; reaches syscall(s) `NtGdiGetDCDword`.
+Routine `LpkPSMTextOut` in the GDI graphics engine (`gdi32full.dll`) implements lpk PSM text out; invokes `gdi32full!GetObjectType`, `gdi32full!GetTextAlign`, `gdi32full!LpkStringAnalyse`; reaches syscall(s) `NtGdiGetDCDword`.
 
 - **Internal Behavior / Modes:** Checks flag/bitmask branch(es): `TextAlign & 0x100`; Validates nullable/required pointer parameter(s) before body execution.
 - **Direct Callees:** `gdi32full!GetObjectType`, `gdi32full!GetTextAlign`, `gdi32full!LpkStringAnalyse`, `gdi32full!ScriptStringOut`, `gdi32full!ScriptStringFree`
@@ -10016,7 +10016,7 @@ if (res.has_value()) { /* consume *res */ }
 
 **Kind:** `Function` | **Ordinal:** `1425` | **RVA:** `0x70730` | **CC:** `stdcall` | **x86 stack:** `0B`
 
-Executes Win32 GDI subsystem `lpk present` operation in `gdi32full.dll`; invoked by `dxcore!DllMain`, `gdi32!GdiDisableUMPDSandboxing`, `gdi32!GdiEntry12`.
+Routine `LpkPresent` in the GDI graphics engine (`gdi32full.dll`) implements lpk present; is called by `dxcore!DllMain`, `gdi32!GdiDisableUMPDSandboxing`.
 
 - **Internal Behavior / Modes:** Straight-line execution (~11 decompiled lines, zero internal branches).
 - **Callers (4 across corpus):** `dxcore!DllMain`, `gdi32!GdiDisableUMPDSandboxing`, `gdi32!GdiEntry12`, `gdi32!GdiSetServerAttr`
@@ -10032,7 +10032,7 @@ if (auto res = CbNt::Layers::Gdi32Full::InvokeLpkPresent(); !res.has_value()) { 
 
 **Kind:** `Function` | **Ordinal:** `1426` | **RVA:** `0x29F00` | **CC:** `stdcall` | **x86 stack:** `48B`
 
-Executes Win32 GDI subsystem `lpk tabbed text out` operation in `gdi32full.dll`; delegates to `gdi32full!GetBkMode`, `gdi32full!GetViewportExtEx`, `gdi32full!GetWindowExtEx`, `gdi32full!GetTextAlign`; reaches syscall(s) `NtGdiGetDCPoint`, `NtGdiGetDCDword`, `NtGdiGetDCDpiScaleValue`.
+Routine `LpkTabbedTextOut` in the GDI graphics engine (`gdi32full.dll`) implements lpk tabbed text out; invokes `gdi32full!GetBkMode`, `gdi32full!GetViewportExtEx`, `gdi32full!GetWindowExtEx`; reaches syscall(s) `NtGdiGetDCPoint`, `NtGdiGetDCDword`.
 
 - **Internal Behavior / Modes:** Validates nullable/required pointer parameter(s) before body execution.
 - **Direct Callees:** `gdi32full!GetBkMode`, `gdi32full!GetViewportExtEx`, `gdi32full!GetWindowExtEx`, `gdi32full!GetTextAlign`, `gdi32!SetTextAlign`, `gdi32full!GetObjectType`, `gdi32full!LpkStringAnalyse`, `gdi32full!ScriptStringOut`, `gdi32full!ScriptStringFree`, `gdi32full!GdiIsPlayMetafileDC`
@@ -10044,10 +10044,10 @@ Executes Win32 GDI subsystem `lpk tabbed text out` operation in `gdi32full.dll`;
 | 0 | `hdc` | `HDC` | `in` | `8/4B` | Handle (`HDC`) identifying the target hdc. |
 | 1 | `iX` | `std::int32_t` | `in` | `4/4B` | Value parameter (`std::int32_t`) specifying x. |
 | 2 | `iY` | `std::int32_t` | `in` | `4/4B` | Value parameter (`std::int32_t`) specifying y. |
-| 3 | `contextValue` | `std::uintptr_t` | `in, opt` | `8/4B` | Value parameter (`std::uintptr_t`) specifying context value. |
+| 3 | `gdiExtent` | `std::uintptr_t` | `in, opt` | `8/4B` | `std::uintptr_t` GDI graphics argument consumed by `LpkTabbedTextOut` when dispatching through `GetBkMode`. |
 | 4 | `value` | `std::int32_t` | `in` | `4/4B` | Value parameter (`std::int32_t`) specifying value. |
 | 5 | `value2` | `std::int32_t` | `in` | `4/4B` | Value parameter (`std::int32_t`) specifying value2. |
-| 6 | `outValue` | `std::uint32_t*` | `out` | `8/4B` | Pointer (`std::uint32_t*`) to caller-supplied storage receiving out value on output. |
+| 6 | `gdiValueOut` | `std::uint32_t*` | `out` | `8/4B` | Writable `std::uint32_t*` destination populated by `LpkTabbedTextOut` with GDI graphics output data. |
 | 7 | `value3` | `std::int32_t` | `in` | `4/4B` | Value parameter (`std::int32_t`) specifying value3. |
 | 8 | `value4` | `std::int32_t` | `in` | `4/4B` | Value parameter (`std::int32_t`) specifying value4. |
 | 9 | `value5` | `std::int32_t` | `in` | `4/4B` | Value parameter (`std::int32_t`) specifying value5. |
@@ -10066,7 +10066,7 @@ if (res.has_value()) { /* consume *res */ }
 
 **Kind:** `Function` | **Ordinal:** `1427` | **RVA:** `0x4C860` | **CC:** `stdcall` | **x86 stack:** `20B`
 
-Executes Win32 GDI subsystem `lpk use gdi width cache` operation in `gdi32full.dll`; delegates to `kernelbase!NlsGetCacheUpdateCount`, `gdi32full!ReadNLSScriptSettings`, `gdi32!GdiGetEntry`, `gdi32full!FontHasWesternScript`; propagates failure codes via `SetLastError()`.
+Routine `LpkUseGDIWidthCache` in the GDI graphics engine (`gdi32full.dll`) implements lpk use GDI width cache; invokes `kernelbase!NlsGetCacheUpdateCount`, `gdi32full!ReadNLSScriptSettings`, `gdi32!GdiGetEntry`.
 
 - **Internal Behavior / Modes:** Dispatches `switch (v17)` across 9 case(s) (incl. `0`, `1`, `2`, `3`, `4`, `5`); Reports failure details via thread-local `SetLastError` / `RtlSetLastWin32Error`.
 - **Direct Callees:** `kernelbase!NlsGetCacheUpdateCount`, `gdi32full!ReadNLSScriptSettings`, `gdi32!GdiGetEntry`, `gdi32full!FontHasWesternScript`, `gdi32!GdiSetLastError`
@@ -10093,7 +10093,7 @@ if (res.has_value() && (*res != 0)) { /* consume *res */ }
 
 **Kind:** `Function` | **Ordinal:** `1042` | **RVA:** `0x454A0` | **CC:** `stdcall` | **x86 stack:** `4B`
 
-Executes Win32 GDI subsystem `mf delete object helper` operation in `gdi32full.dll`; delegates to `ntdll!RtlEnterCriticalSection`, `ntdll!RtlLeaveCriticalSection`, `gdi32full!MF_DeleteObject`, `gdi32full!plinkGet`; reaches syscall(s) `NtAllocateVirtualMemory`, `NtClose`, `NtContinueEx`; synchronizes via `RtlEnterCriticalSection`.
+Routine `MF_DeleteObjectHelper` in the GDI graphics engine (`gdi32full.dll`) implements delete object helper; invokes `ntdll!RtlEnterCriticalSection`, `ntdll!RtlLeaveCriticalSection`, `gdi32full!MF_DeleteObject`; reaches syscall(s) `NtAllocateVirtualMemory`, `NtClose`.
 
 - **Internal Behavior / Modes:** Acquires synchronization primitive(s): `RtlEnterCriticalSection`; Validates nullable/required pointer parameter(s) before body execution.
 - **Synchronization / Locks:** `RtlEnterCriticalSection`, `Critical Section`
@@ -10151,7 +10151,7 @@ if (res.has_value() && (*res != 0)) { /* consume *res */ }
 
 **Kind:** `Function` | **Ordinal:** `1429` | **RVA:** `0x3EAA0` | **CC:** `stdcall` | **x86 stack:** `8B`
 
-Executes Kernel Memory Manager `rror rgn` operation in `gdi32full.dll`; delegates to `user32!GetWindowRect`, `gdi32full!MirrorRgnByWidth`.
+Routine `MirrorRgn` in the GDI graphics engine (`gdi32full.dll`) implements mirror rgn; invokes `user32!GetWindowRect`, `gdi32full!MirrorRgnByWidth`.
 
 - **Internal Behavior / Modes:** Straight-line execution (~11 decompiled lines, zero internal branches).
 - **Direct Callees:** `user32!GetWindowRect`, `gdi32full!MirrorRgnByWidth`
@@ -10182,10 +10182,10 @@ Build 26340 `Win32 GDI subsystem` constant-return stub for `moderncore create ic
 
 | # | Parameter | Type | Dir | Size (x64/x86) | Description |
 | ---: | :--- | :--- | :---: | :---: | :--- |
-| 0 | `unused1` | `std::uintptr_t` | `in` | `8/4B` | Value parameter (`std::uintptr_t`) specifying unused1. |
-| 1 | `unused2` | `std::uintptr_t` | `in` | `8/4B` | Value parameter (`std::uintptr_t`) specifying unused2. |
-| 2 | `unused3` | `std::uintptr_t` | `in` | `8/4B` | Value parameter (`std::uintptr_t`) specifying unused3. |
-| 3 | `unused4` | `std::uintptr_t` | `in` | `8/4B` | Value parameter (`std::uintptr_t`) specifying unused4. |
+| 0 | `reservedAbiField` | `std::uintptr_t` | `in` | `8/4B` | Reserved `std::uintptr_t` ABI slot not read by `ModerncoreCreateICW` in GDI graphics; callers should pass zero for calling-convention compatibility. |
+| 1 | `reservedAbiFieldPrimary` | `std::uintptr_t` | `in` | `8/4B` | Reserved `std::uintptr_t` ABI slot not read by `ModerncoreCreateICW` in GDI graphics; callers should pass zero for calling-convention compatibility. |
+| 2 | `reservedAbiFieldSecondary` | `std::uintptr_t` | `in` | `8/4B` | Reserved `std::uintptr_t` ABI slot not read by `ModerncoreCreateICW` in GDI graphics; callers should pass zero for calling-convention compatibility. |
+| 3 | `reservedAbiFieldTertiary` | `std::uintptr_t` | `in` | `8/4B` | Reserved `std::uintptr_t` ABI slot not read by `ModerncoreCreateICW` in GDI graphics; callers should pass zero for calling-convention compatibility. |
 
 - **Returns:** Returns `std::int32_t`.
 - **Status and boundary behavior** None observed in Build 26340 binary control flow (direct scalar/pointer return).
@@ -10206,7 +10206,7 @@ Build 26340 `Win32 GDI subsystem` constant-return stub for `moderncore delete dc
 
 | # | Parameter | Type | Dir | Size (x64/x86) | Description |
 | ---: | :--- | :--- | :---: | :---: | :--- |
-| 0 | `unused1` | `std::uintptr_t` | `in` | `8/4B` | Value parameter (`std::uintptr_t`) specifying unused1. |
+| 0 | `reservedAbiField` | `std::uintptr_t` | `in` | `8/4B` | Reserved `std::uintptr_t` ABI slot not read by `ModerncoreDeleteDC` in GDI graphics; callers should pass zero for calling-convention compatibility. |
 
 - **Returns:** Returns `std::int32_t`.
 - **Status and boundary behavior** None observed in Build 26340 binary control flow (direct scalar/pointer return).
@@ -10286,7 +10286,7 @@ if (res.has_value() && (*res != 0)) { /* consume *res */ }
 
 **Kind:** `Function` | **Ordinal:** `1435` | **RVA:** `0x14A30` | **CC:** `stdcall` | **x86 stack:** `16B`
 
-Moves to ex impl within the Win32 GDI subsystem; delegates to `gdi32!GdiGetEntry`, `gdi32!GdiSetLastError`, `gdi32full!plinkGet`, `gdi32full!AttemptWrite`; propagates failure codes via `SetLastError()`.
+Routine `MoveToExImpl` in the GDI graphics engine (`gdi32full.dll`) moves to extended impl; invokes `gdi32!GdiGetEntry`, `gdi32!GdiSetLastError`, `gdi32full!plinkGet`.
 
 - **Internal Behavior / Modes:** Checks flag/bitmask branch(es): `hdc & 0x7F0000`; Reports failure details via thread-local `SetLastError` / `RtlSetLastWin32Error`.
 - **Direct Callees:** `gdi32!GdiGetEntry`, `gdi32!GdiSetLastError`, `gdi32full!plinkGet`, `gdi32full!AttemptWrite`, `gdi32!pldcGet`, `gdi32full!MF_SetDD`, `gdi32full!DPToLPInternal`
@@ -10311,7 +10311,7 @@ if (res.has_value() && (*res != 0)) { /* consume *res */ }
 
 **Kind:** `Function` | **Ordinal:** `1436` | **RVA:** `0x85F30` | **CC:** `stdcall` | **x86 stack:** `28B`
 
-Executes Win32 GDI subsystem `named escape` operation in `gdi32full.dll`; delegates to `gdi32!pldcGet`, `gdi32full!vSAPCallback`, `gdi32full!MF_WriteNamedEscape`, `win32u!NtGdiExtEscape`; reaches syscall(s) `NtGdiExtEscape`; propagates failure codes via `SetLastError()`.
+Routine `NamedEscape` in the GDI graphics engine (`gdi32full.dll`) implements named escape; invokes `gdi32!pldcGet`, `gdi32full!vSAPCallback`, `gdi32full!MF_WriteNamedEscape`; reaches syscall(s) `NtGdiExtEscape`.
 
 - **Internal Behavior / Modes:** Reports failure details via thread-local `SetLastError` / `RtlSetLastWin32Error`; Validates nullable/required pointer parameter(s) before body execution.
 - **Direct Callees:** `gdi32!pldcGet`, `gdi32full!vSAPCallback`, `gdi32full!MF_WriteNamedEscape`, `win32u!NtGdiExtEscape`, `gdi32!GdiSetLastError`
@@ -10321,13 +10321,13 @@ Executes Win32 GDI subsystem `named escape` operation in `gdi32full.dll`; delega
 
 | # | Parameter | Type | Dir | Size (x64/x86) | Description |
 | ---: | :--- | :--- | :---: | :---: | :--- |
-| 0 | `contextValue` | `std::uintptr_t` | `in, opt` | `8/4B` | Value parameter (`std::uintptr_t`) specifying context value. |
+| 0 | `flagsPrimary` | `std::uintptr_t` | `in, opt` | `8/4B` | `std::uintptr_t` argument forwarded by `NamedEscape` directly into `pldcGet` (slot 0) during GDI graphics processing. |
 | 1 | `wideText` | `const wchar_t*` | `in` | `8/4B` | Pointer to a null-terminated UTF-16LE wide string specifying wide text. |
 | 2 | `flags` | `std::uint32_t` | `in` | `4/4B` | Bitmask or mode selector (`std::uint32_t`) controlling flags behavior. |
 | 3 | `count` | `std::size_t` | `in` | `8/4B` | Count or size value (`std::size_t`) specifying the extent of count. |
 | 4 | `src` | `void*` | `in` | `8/4B` | Pointer (`void*`) referencing src storage. |
 | 5 | `value` | `std::int32_t` | `in` | `4/4B` | Value parameter (`std::int32_t`) specifying value. |
-| 6 | `contextValue2` | `std::uintptr_t` | `in, opt` | `8/4B` | Value parameter (`std::uintptr_t`) specifying context value2. |
+| 6 | `address` | `std::uintptr_t` | `in, opt` | `8/4B` | `std::uintptr_t` argument forwarded by `NamedEscape` directly into `NtGdiExtEscape` (slot 7) during GDI graphics processing. |
 
 - **Returns:** `std::int32_t`: non-zero on success; `0` on failure with `GetLastError()` populated.
 - **Possible Error / Status Codes:** `STATUS_AAD_CLOUDAP_E_CALLER_MISMATCH`, `STATUS_RTPM_CONTEXT_CONTINUE`, `STATUS_ABANDONED`
@@ -10340,7 +10340,7 @@ if (res.has_value() && (*res != 0)) { /* consume *res */ }
 
 **Kind:** `Function` | **Ordinal:** `1437` | **RVA:** `0x88200` | **CC:** `stdcall` | **x86 stack:** `4B`
 
-Aborts doc within the GDI graphics engine; delegates to `win32u!NtGdiAbortDoc`; reaches syscall(s) `NtGdiAbortDoc`.
+Routine `NtGdiAbortDoc` in the GDI graphics engine (`gdi32full.dll`) aborts doc; invokes `win32u!NtGdiAbortDoc`; reaches syscall(s) `NtGdiAbortDoc`.
 
 - **Internal Behavior / Modes:** Thin forwarding/tail-call wrapper delegating directly to inner implementation.
 - **Direct Callees:** `win32u!NtGdiAbortDoc`
@@ -10362,7 +10362,7 @@ if (res.has_value() && (*res != 0)) { /* consume *res */ }
 
 **Kind:** `Function` | **Ordinal:** `1438` | **RVA:** `0x88210` | **CC:** `stdcall` | **x86 stack:** `4B`
 
-Aborts path within the GDI graphics engine; delegates to `win32u!NtGdiAbortPath`; reaches syscall(s) `NtGdiAbortPath`.
+Routine `NtGdiAbortPath` in the GDI graphics engine (`gdi32full.dll`) aborts path; invokes `win32u!NtGdiAbortPath`; reaches syscall(s) `NtGdiAbortPath`.
 
 - **Internal Behavior / Modes:** Thin forwarding/tail-call wrapper delegating directly to inner implementation.
 - **Direct Callees:** `win32u!NtGdiAbortPath`
@@ -10371,7 +10371,7 @@ Aborts path within the GDI graphics engine; delegates to `win32u!NtGdiAbortPath`
 
 | # | Parameter | Type | Dir | Size (x64/x86) | Description |
 | ---: | :--- | :--- | :---: | :---: | :--- |
-| 0 | `contextValue` | `std::uintptr_t` | `in, opt` | `8/4B` | Value parameter (`std::uintptr_t`) specifying context value. |
+| 0 | `Hdc` | `std::uintptr_t` | `in, opt` | `8/4B` | `std::uintptr_t` argument forwarded by `NtGdiAbortPath` directly into `__imp_NtGdiAbortPath` (slot 0) during clipping region or path processing. |
 
 - **Returns:** Returns `std::int32_t`.
 - **Status and boundary behavior** Propagates return/error status from invoked callee(s).
@@ -10384,7 +10384,7 @@ if (res.has_value() && (*res != 0)) { /* consume *res */ }
 
 **Kind:** `Function` | **Ordinal:** `1439` | **RVA:** `0x88220` | **CC:** `stdcall` | **x86 stack:** `8B`
 
-Adds emb font to dc within the GDI graphics engine; delegates to `win32u!NtGdiAddEmbFontToDC`; reaches syscall(s) `NtGdiAddEmbFontToDC`.
+Routine `NtGdiAddEmbFontToDC` in the GDI graphics engine (`gdi32full.dll`) adds emb font to device context; invokes `win32u!NtGdiAddEmbFontToDC`; reaches syscall(s) `NtGdiAddEmbFontToDC`.
 
 - **Internal Behavior / Modes:** Thin forwarding/tail-call wrapper delegating directly to inner implementation.
 - **Direct Callees:** `win32u!NtGdiAddEmbFontToDC`
@@ -10407,7 +10407,7 @@ if (res.has_value()) { /* consume *res */ }
 
 **Kind:** `Function` | **Ordinal:** `1440` | **RVA:** `0x88230` | **CC:** `stdcall` | **x86 stack:** `20B`
 
-Adds font mem resource ex within the GDI graphics engine; delegates to `win32u!NtGdiAddFontMemResourceEx`; reaches syscall(s) `NtGdiAddFontMemResourceEx`.
+Routine `NtGdiAddFontMemResourceEx` in the GDI graphics engine (`gdi32full.dll`) adds font mem resource extended; invokes `win32u!NtGdiAddFontMemResourceEx`; reaches syscall(s) `NtGdiAddFontMemResourceEx` and returns object handle.
 
 - **Internal Behavior / Modes:** Thin forwarding/tail-call wrapper delegating directly to inner implementation.
 - **Direct Callees:** `win32u!NtGdiAddFontMemResourceEx`
@@ -10416,11 +10416,11 @@ Adds font mem resource ex within the GDI graphics engine; delegates to `win32u!N
 
 | # | Parameter | Type | Dir | Size (x64/x86) | Description |
 | ---: | :--- | :--- | :---: | :---: | :--- |
-| 0 | `contextValue` | `std::uintptr_t` | `in, opt` | `8/4B` | Value parameter (`std::uintptr_t`) specifying context value. |
+| 0 | `FileView` | `std::uintptr_t` | `in, opt` | `8/4B` | `std::uintptr_t` argument forwarded by `NtGdiAddFontMemResourceEx` directly into `__imp_NtGdiAddFontMemResourceEx` (slot 0) during font or glyph state processing. |
 | 1 | `flags` | `std::uint32_t` | `in` | `4/4B` | Bitmask or mode selector (`std::uint32_t`) controlling flags behavior. |
-| 2 | `contextValue2` | `std::uintptr_t` | `in, opt` | `8/4B` | Value parameter (`std::uintptr_t`) specifying context value2. |
-| 3 | `contextValue3` | `std::uintptr_t` | `in, opt` | `8/4B` | Value parameter (`std::uintptr_t`) specifying context value3. |
-| 4 | `contextValue4` | `std::uintptr_t` | `in, opt` | `8/4B` | Value parameter (`std::uintptr_t`) specifying context value4. |
+| 2 | `src` | `std::uintptr_t` | `in, opt` | `8/4B` | `std::uintptr_t` argument forwarded by `NtGdiAddFontMemResourceEx` directly into `__imp_NtGdiAddFontMemResourceEx` (slot 2) during font or glyph state processing. |
+| 3 | `size` | `std::uintptr_t` | `in, opt` | `8/4B` | `std::uintptr_t` argument forwarded by `NtGdiAddFontMemResourceEx` directly into `__imp_NtGdiAddFontMemResourceEx` (slot 3) during font or glyph state processing. |
+| 4 | `NumFonts` | `std::uintptr_t` | `in, opt` | `8/4B` | `std::uintptr_t` argument forwarded by `NtGdiAddFontMemResourceEx` directly into `__imp_NtGdiAddFontMemResourceEx` (slot 4) during font or glyph state processing. |
 
 - **Returns:** `HANDLE`: valid handle/pointer on success, or `nullptr` on failure.
 - **Status and boundary behavior** Propagates return/error status from invoked callee(s).
@@ -10433,7 +10433,7 @@ if (res.has_value() && (*res != nullptr)) { /* consume *res */ }
 
 **Kind:** `Function` | **Ordinal:** `1441` | **RVA:** `0x88240` | **CC:** `stdcall` | **x86 stack:** `24B`
 
-Adds font resource w within the GDI graphics engine (UTF-16 wide-character variant); delegates to `win32u!NtGdiAddFontResourceW`; reaches syscall(s) `NtGdiAddFontResourceW`.
+Routine `NtGdiAddFontResourceW` in the GDI graphics engine (`gdi32full.dll`) adds font resource (UTF-16 wide-character variant); invokes `win32u!NtGdiAddFontResourceW`; reaches syscall(s) `NtGdiAddFontResourceW`.
 
 - **Internal Behavior / Modes:** Thin forwarding/tail-call wrapper delegating directly to inner implementation.
 - **Direct Callees:** `win32u!NtGdiAddFontResourceW`
@@ -10460,7 +10460,7 @@ if (res.has_value()) { /* consume *res */ }
 
 **Kind:** `Function` | **Ordinal:** `1442` | **RVA:** `0x88250` | **CC:** `stdcall` | **x86 stack:** `16B`
 
-Adds remote font to dc within the GDI graphics engine; delegates to `win32u!NtGdiAddRemoteFontToDC`; reaches syscall(s) `NtGdiAddRemoteFontToDC`.
+Routine `NtGdiAddRemoteFontToDC` in the GDI graphics engine (`gdi32full.dll`) adds remote font to device context; invokes `win32u!NtGdiAddRemoteFontToDC`; reaches syscall(s) `NtGdiAddRemoteFontToDC`.
 
 - **Internal Behavior / Modes:** Thin forwarding/tail-call wrapper delegating directly to inner implementation.
 - **Direct Callees:** `win32u!NtGdiAddRemoteFontToDC`
@@ -10485,7 +10485,7 @@ if (res.has_value()) { /* consume *res */ }
 
 **Kind:** `Function` | **Ordinal:** `1443` | **RVA:** `0x88260` | **CC:** `stdcall` | **x86 stack:** `12B`
 
-Adds remote mm instance to dc within the GDI graphics engine; delegates to `win32u!NtGdiAddRemoteMMInstanceToDC`; reaches syscall(s) `NtGdiAddRemoteMMInstanceToDC`.
+Routine `NtGdiAddRemoteMMInstanceToDC` in the GDI graphics engine (`gdi32full.dll`) adds remote MM instance to device context; invokes `win32u!NtGdiAddRemoteMMInstanceToDC`; reaches syscall(s) `NtGdiAddRemoteMMInstanceToDC`.
 
 - **Internal Behavior / Modes:** Thin forwarding/tail-call wrapper delegating directly to inner implementation.
 - **Direct Callees:** `win32u!NtGdiAddRemoteMMInstanceToDC`
@@ -10509,7 +10509,7 @@ if (res.has_value()) { /* consume *res */ }
 
 **Kind:** `Function` | **Ordinal:** `1444` | **RVA:** `0x88270` | **CC:** `stdcall` | **x86 stack:** `48B`
 
-Executes GDI graphics engine `alpha blend` operation in `gdi32full.dll`; delegates to `win32u!NtGdiAlphaBlend` (executes GDI graphics engine `alpha blend` operation in `win32u.dll`; delegates to `win32kfull!GreAlphaBlend`); reaches syscall(s) `NtGdiAlphaBlend`.
+Routine `NtGdiAlphaBlend` in the GDI graphics engine (`gdi32full.dll`) implements alpha blend; invokes `win32u!NtGdiAlphaBlend`; reaches syscall(s) `NtGdiAlphaBlend`.
 
 - **Internal Behavior / Modes:** Thin forwarding/tail-call wrapper delegating directly to inner implementation.
 - **Direct Callees:** `win32u!NtGdiAlphaBlend`
@@ -10518,18 +10518,18 @@ Executes GDI graphics engine `alpha blend` operation in `gdi32full.dll`; delegat
 
 | # | Parameter | Type | Dir | Size (x64/x86) | Description |
 | ---: | :--- | :--- | :---: | :---: | :--- |
-| 0 | `contextValue` | `std::uintptr_t` | `in, opt` | `8/4B` | Value parameter (`std::uintptr_t`) specifying context value. |
-| 1 | `contextValue2` | `std::uintptr_t` | `in, opt` | `8/4B` | Value parameter (`std::uintptr_t`) specifying context value2. |
-| 2 | `contextValue3` | `std::uintptr_t` | `in, opt` | `8/4B` | Value parameter (`std::uintptr_t`) specifying context value3. |
-| 3 | `contextValue4` | `std::uintptr_t` | `in, opt` | `8/4B` | Value parameter (`std::uintptr_t`) specifying context value4. |
+| 0 | `HdcDest` | `std::uintptr_t` | `in, opt` | `8/4B` | `std::uintptr_t` argument forwarded by `NtGdiAlphaBlend` directly into `__imp_NtGdiAlphaBlend` (slot 0) during bitmap or surface processing. |
+| 1 | `XoriginDest` | `std::uintptr_t` | `in, opt` | `8/4B` | `std::uintptr_t` argument forwarded by `NtGdiAlphaBlend` directly into `__imp_NtGdiAlphaBlend` (slot 1) during bitmap or surface processing. |
+| 2 | `YoriginDest` | `std::uintptr_t` | `in, opt` | `8/4B` | `std::uintptr_t` argument forwarded by `NtGdiAlphaBlend` directly into `__imp_NtGdiAlphaBlend` (slot 2) during bitmap or surface processing. |
+| 3 | `Dest` | `std::uintptr_t` | `in, opt` | `8/4B` | `std::uintptr_t` argument forwarded by `NtGdiAlphaBlend` directly into `__imp_NtGdiAlphaBlend` (slot 3) during bitmap or surface processing. |
 | 4 | `value` | `std::int32_t` | `in` | `4/4B` | Value parameter (`std::int32_t`) specifying value. |
-| 5 | `contextValue5` | `std::uintptr_t` | `in, opt` | `8/4B` | Value parameter (`std::uintptr_t`) specifying context value5. |
+| 5 | `HdcSrc` | `std::uintptr_t` | `in, opt` | `8/4B` | `std::uintptr_t` argument forwarded by `NtGdiAlphaBlend` directly into `__imp_NtGdiAlphaBlend` (slot 5) during bitmap or surface processing. |
 | 6 | `value2` | `std::int32_t` | `in` | `4/4B` | Value parameter (`std::int32_t`) specifying value2. |
 | 7 | `value3` | `std::int32_t` | `in` | `4/4B` | Value parameter (`std::int32_t`) specifying value3. |
 | 8 | `value4` | `std::int32_t` | `in` | `4/4B` | Value parameter (`std::int32_t`) specifying value4. |
 | 9 | `value5` | `std::int32_t` | `in` | `4/4B` | Value parameter (`std::int32_t`) specifying value5. |
 | 10 | `value6` | `std::int32_t` | `in` | `4/4B` | Value parameter (`std::int32_t`) specifying value6. |
-| 11 | `contextValue6` | `std::uintptr_t` | `in, opt` | `8/4B` | Value parameter (`std::uintptr_t`) specifying context value6. |
+| 11 | `hcmXform` | `std::uintptr_t` | `in, opt` | `8/4B` | `std::uintptr_t` argument forwarded by `NtGdiAlphaBlend` directly into `__imp_NtGdiAlphaBlend` (slot 11) during bitmap or surface processing. |
 
 - **Returns:** Returns `std::int32_t`.
 - **Status and boundary behavior** Propagates return/error status from invoked callee(s).
@@ -10542,7 +10542,7 @@ if (res.has_value() && (*res != 0)) { /* consume *res */ }
 
 **Kind:** `Function` | **Ordinal:** `1445` | **RVA:** `0x88280` | **CC:** `stdcall` | **x86 stack:** `24B`
 
-Executes GDI graphics engine `angle arc` operation in `gdi32full.dll`; delegates to `win32u!NtGdiAngleArc`; reaches syscall(s) `NtGdiAngleArc`.
+Routine `NtGdiAngleArc` in the GDI graphics engine (`gdi32full.dll`) implements angle arc; invokes `win32u!NtGdiAngleArc`; reaches syscall(s) `NtGdiAngleArc`.
 
 - **Internal Behavior / Modes:** Thin forwarding/tail-call wrapper delegating directly to inner implementation.
 - **Direct Callees:** `win32u!NtGdiAngleArc`
@@ -10551,9 +10551,9 @@ Executes GDI graphics engine `angle arc` operation in `gdi32full.dll`; delegates
 
 | # | Parameter | Type | Dir | Size (x64/x86) | Description |
 | ---: | :--- | :--- | :---: | :---: | :--- |
-| 0 | `contextValue` | `std::uintptr_t` | `in, opt` | `8/4B` | Value parameter (`std::uintptr_t`) specifying context value. |
-| 1 | `contextValue2` | `std::uintptr_t` | `in, opt` | `8/4B` | Value parameter (`std::uintptr_t`) specifying context value2. |
-| 2 | `contextValue3` | `std::uintptr_t` | `in, opt` | `8/4B` | Value parameter (`std::uintptr_t`) specifying context value3. |
+| 0 | `Hdc` | `std::uintptr_t` | `in, opt` | `8/4B` | `std::uintptr_t` argument forwarded by `NtGdiAngleArc` directly into `__imp_NtGdiAngleArc` (slot 0) during GDI graphics processing. |
+| 1 | `gdiAttribute` | `std::uintptr_t` | `in, opt` | `8/4B` | `std::uintptr_t` argument forwarded by `NtGdiAngleArc` directly into `__imp_NtGdiAngleArc` (slot 1) during GDI graphics processing. |
+| 2 | `gdiControl` | `std::uintptr_t` | `in, opt` | `8/4B` | `std::uintptr_t` argument forwarded by `NtGdiAngleArc` directly into `__imp_NtGdiAngleArc` (slot 2) during GDI graphics processing. |
 | 3 | `flags` | `std::uint32_t` | `in` | `4/4B` | Bitmask or mode selector (`std::uint32_t`) controlling flags behavior. |
 | 4 | `value` | `std::int32_t` | `in` | `4/4B` | Value parameter (`std::int32_t`) specifying value. |
 | 5 | `value2` | `std::int32_t` | `in` | `4/4B` | Value parameter (`std::int32_t`) specifying value2. |
@@ -10569,7 +10569,7 @@ if (res.has_value() && (*res != 0)) { /* consume *res */ }
 
 **Kind:** `Function` | **Ordinal:** `1446` | **RVA:** `0x88290` | **CC:** `stdcall` | **x86 stack:** `0B`
 
-Executes GDI graphics engine `any linked fonts` operation in `gdi32full.dll`; delegates to `win32u!NtGdiAnyLinkedFonts`; reaches syscall(s) `NtGdiAnyLinkedFonts`.
+Routine `NtGdiAnyLinkedFonts` in the GDI graphics engine (`gdi32full.dll`) implements any linked fonts; invokes `win32u!NtGdiAnyLinkedFonts`; reaches syscall(s) `NtGdiAnyLinkedFonts`.
 
 - **Internal Behavior / Modes:** Thin forwarding/tail-call wrapper delegating directly to inner implementation.
 - **Direct Callees:** `win32u!NtGdiAnyLinkedFonts`
@@ -10587,7 +10587,7 @@ if (res.has_value()) { /* consume *res */ }
 
 **Kind:** `Function` | **Ordinal:** `1447` | **RVA:** `0x882A0` | **CC:** `stdcall` | **x86 stack:** `40B`
 
-Executes GDI graphics engine `arc internal` operation in `gdi32full.dll`; delegates to `win32u!NtGdiArcInternal`; reaches syscall(s) `NtGdiArcInternal`.
+Routine `NtGdiArcInternal` in the GDI graphics engine (`gdi32full.dll`) implements arc internal; invokes `win32u!NtGdiArcInternal`; reaches syscall(s) `NtGdiArcInternal`.
 
 - **Internal Behavior / Modes:** Thin forwarding/tail-call wrapper delegating directly to inner implementation.
 - **Direct Callees:** `win32u!NtGdiArcInternal`
@@ -10596,10 +10596,10 @@ Executes GDI graphics engine `arc internal` operation in `gdi32full.dll`; delega
 
 | # | Parameter | Type | Dir | Size (x64/x86) | Description |
 | ---: | :--- | :--- | :---: | :---: | :--- |
-| 0 | `contextValue` | `std::uintptr_t` | `in, opt` | `8/4B` | Value parameter (`std::uintptr_t`) specifying context value. |
-| 1 | `contextValue2` | `std::uintptr_t` | `in, opt` | `8/4B` | Value parameter (`std::uintptr_t`) specifying context value2. |
-| 2 | `contextValue3` | `std::uintptr_t` | `in, opt` | `8/4B` | Value parameter (`std::uintptr_t`) specifying context value3. |
-| 3 | `contextValue4` | `std::uintptr_t` | `in, opt` | `8/4B` | Value parameter (`std::uintptr_t`) specifying context value4. |
+| 0 | `gdiSubject` | `std::uintptr_t` | `in, opt` | `8/4B` | `std::uintptr_t` argument forwarded by `NtGdiArcInternal` directly into `__imp_NtGdiArcInternal` (slot 0) during GDI graphics processing. |
+| 1 | `Hdc` | `std::uintptr_t` | `in, opt` | `8/4B` | `std::uintptr_t` argument forwarded by `NtGdiArcInternal` directly into `__imp_NtGdiArcInternal` (slot 1) during GDI graphics processing. |
+| 2 | `X1` | `std::uintptr_t` | `in, opt` | `8/4B` | `std::uintptr_t` argument forwarded by `NtGdiArcInternal` directly into `__imp_NtGdiArcInternal` (slot 2) during GDI graphics processing. |
+| 3 | `Y1` | `std::uintptr_t` | `in, opt` | `8/4B` | `std::uintptr_t` argument forwarded by `NtGdiArcInternal` directly into `__imp_NtGdiArcInternal` (slot 3) during GDI graphics processing. |
 | 4 | `value` | `std::int32_t` | `in` | `4/4B` | Value parameter (`std::int32_t`) specifying value. |
 | 5 | `value2` | `std::int32_t` | `in` | `4/4B` | Value parameter (`std::int32_t`) specifying value2. |
 | 6 | `value3` | `std::int32_t` | `in` | `4/4B` | Value parameter (`std::int32_t`) specifying value3. |
@@ -10618,7 +10618,7 @@ if (res.has_value() && (*res != 0)) { /* consume *res */ }
 
 **Kind:** `Function` | **Ordinal:** `1448` | **RVA:** `0x882B0` | **CC:** `stdcall` | **x86 stack:** `8B`
 
-Executes GDI graphics engine `brushobj delete rbrush` operation in `gdi32full.dll`; delegates to `win32u!NtGdiBRUSHOBJ_DeleteRbrush`; reaches syscall(s) `NtGdiBRUSHOBJ_DeleteRbrush`.
+Routine `NtGdiBRUSHOBJ_DeleteRbrush` in the GDI graphics engine (`gdi32full.dll`) implements delete rbrush; invokes `win32u!NtGdiBRUSHOBJ_DeleteRbrush`; reaches syscall(s) `NtGdiBRUSHOBJ_DeleteRbrush`.
 
 - **Internal Behavior / Modes:** Thin forwarding/tail-call wrapper delegating directly to inner implementation.
 - **Direct Callees:** `win32u!NtGdiBRUSHOBJ_DeleteRbrush`
@@ -10628,7 +10628,7 @@ Executes GDI graphics engine `brushobj delete rbrush` operation in `gdi32full.dl
 | # | Parameter | Type | Dir | Size (x64/x86) | Description |
 | ---: | :--- | :--- | :---: | :---: | :--- |
 | 0 | `BRUSHOBJ_DeleteRbrushObject` | `std::uintptr_t` | `in` | `8/4B` | Value parameter (`std::uintptr_t`) specifying brushobj delete rbrush object. |
-| 1 | `parameter` | `std::uintptr_t` | `in` | `8/4B` | Value parameter (`std::uintptr_t`) specifying parameter. |
+| 1 | `gdiAttribute` | `std::uintptr_t` | `in` | `8/4B` | `std::uintptr_t` argument forwarded by `NtGdiBRUSHOBJ_DeleteRbrush` directly into `__imp_NtGdiBRUSHOBJ_DeleteRbrush` (slot 1) during GDI graphics processing. |
 
 - **Returns:** Returns `std::uintptr_t`.
 - **Status and boundary behavior** Propagates return/error status from invoked callee(s).
@@ -10641,7 +10641,7 @@ if (res.has_value()) { /* consume *res */ }
 
 **Kind:** `Function` | **Ordinal:** `1449` | **RVA:** `0x882C0` | **CC:** `stdcall` | **x86 stack:** `4B`
 
-Executes GDI graphics engine `brushobj h get color transform` operation in `gdi32full.dll`; delegates to `win32u!NtGdiBRUSHOBJ_hGetColorTransform`; reaches syscall(s) `NtGdiBRUSHOBJ_hGetColorTransform`.
+Routine `NtGdiBRUSHOBJ_hGetColorTransform` in the GDI graphics engine (`gdi32full.dll`) implements h get color transform; invokes `win32u!NtGdiBRUSHOBJ_hGetColorTransform`; reaches syscall(s) `NtGdiBRUSHOBJ_hGetColorTransform`.
 
 - **Internal Behavior / Modes:** Thin forwarding/tail-call wrapper delegating directly to inner implementation.
 - **Direct Callees:** `win32u!NtGdiBRUSHOBJ_hGetColorTransform`
@@ -10663,7 +10663,7 @@ if (res.has_value()) { /* consume *res */ }
 
 **Kind:** `Function` | **Ordinal:** `1450` | **RVA:** `0x882D0` | **CC:** `stdcall` | **x86 stack:** `8B`
 
-Executes GDI graphics engine `brushobj pv alloc rbrush` operation in `gdi32full.dll`; delegates to `win32u!NtGdiBRUSHOBJ_pvAllocRbrush`; reaches syscall(s) `NtGdiBRUSHOBJ_pvAllocRbrush`.
+Routine `NtGdiBRUSHOBJ_pvAllocRbrush` in the GDI graphics engine (`gdi32full.dll`) implements pv alloc rbrush; invokes `win32u!NtGdiBRUSHOBJ_pvAllocRbrush`; reaches syscall(s) `NtGdiBRUSHOBJ_pvAllocRbrush`.
 
 - **Internal Behavior / Modes:** Thin forwarding/tail-call wrapper delegating directly to inner implementation.
 - **Direct Callees:** `win32u!NtGdiBRUSHOBJ_pvAllocRbrush`
@@ -10686,7 +10686,7 @@ if (res.has_value()) { /* consume *res */ }
 
 **Kind:** `Function` | **Ordinal:** `1451` | **RVA:** `0x882E0` | **CC:** `stdcall` | **x86 stack:** `4B`
 
-Executes GDI graphics engine `brushobj pv get rbrush` operation in `gdi32full.dll`; delegates to `win32u!NtGdiBRUSHOBJ_pvGetRbrush`; reaches syscall(s) `NtGdiBRUSHOBJ_pvGetRbrush`.
+Routine `NtGdiBRUSHOBJ_pvGetRbrush` in the GDI graphics engine (`gdi32full.dll`) implements pv get rbrush; invokes `win32u!NtGdiBRUSHOBJ_pvGetRbrush`; reaches syscall(s) `NtGdiBRUSHOBJ_pvGetRbrush`.
 
 - **Internal Behavior / Modes:** Thin forwarding/tail-call wrapper delegating directly to inner implementation.
 - **Direct Callees:** `win32u!NtGdiBRUSHOBJ_pvGetRbrush`
@@ -10708,7 +10708,7 @@ if (res.has_value()) { /* consume *res */ }
 
 **Kind:** `Function` | **Ordinal:** `1452` | **RVA:** `0x882F0` | **CC:** `stdcall` | **x86 stack:** `4B`
 
-Executes GDI graphics engine `brushobj ul get brush color` operation in `gdi32full.dll`; delegates to `win32u!NtGdiBRUSHOBJ_ulGetBrushColor`; reaches syscall(s) `NtGdiBRUSHOBJ_ulGetBrushColor`.
+Routine `NtGdiBRUSHOBJ_ulGetBrushColor` in the GDI graphics engine (`gdi32full.dll`) implements ul get brush color; invokes `win32u!NtGdiBRUSHOBJ_ulGetBrushColor`; reaches syscall(s) `NtGdiBRUSHOBJ_ulGetBrushColor`.
 
 - **Internal Behavior / Modes:** Thin forwarding/tail-call wrapper delegating directly to inner implementation.
 - **Direct Callees:** `win32u!NtGdiBRUSHOBJ_ulGetBrushColor`
@@ -10730,7 +10730,7 @@ if (res.has_value()) { /* consume *res */ }
 
 **Kind:** `Function` | **Ordinal:** `1453` | **RVA:** `0x88300` | **CC:** `stdcall` | **x86 stack:** `12B`
 
-Begins gdi rendering within the GDI graphics engine; delegates to `win32u!NtGdiBeginGdiRendering` (begins gdi rendering within the GDI graphics engine; delegates to `win32kfull!GreBeginGdiRenderingToDxSurface`); reaches syscall(s) `NtGdiBeginGdiRendering`.
+Routine `NtGdiBeginGdiRendering` in the GDI graphics engine (`gdi32full.dll`) begins GDI rendering; invokes `win32u!NtGdiBeginGdiRendering`; reaches syscall(s) `NtGdiBeginGdiRendering`.
 
 - **Internal Behavior / Modes:** Thin forwarding/tail-call wrapper delegating directly to inner implementation.
 - **Direct Callees:** `win32u!NtGdiBeginGdiRendering`
@@ -10740,8 +10740,8 @@ Begins gdi rendering within the GDI graphics engine; delegates to `win32u!NtGdiB
 | # | Parameter | Type | Dir | Size (x64/x86) | Description |
 | ---: | :--- | :--- | :---: | :---: | :--- |
 | 0 | `gdiRenderingContext` | `std::uintptr_t` | `in, opt` | `8/4B` | Value parameter (`std::uintptr_t`) specifying gdi rendering context. |
-| 1 | `parameter` | `std::uintptr_t` | `in` | `8/4B` | Value parameter (`std::uintptr_t`) specifying parameter. |
-| 2 | `parameter2` | `std::uintptr_t` | `in` | `8/4B` | Value parameter (`std::uintptr_t`) specifying parameter2. |
+| 1 | `gdiAttribute` | `std::uintptr_t` | `in` | `8/4B` | `std::uintptr_t` GDI graphics argument consumed by `NtGdiBeginGdiRendering` when dispatching through `NtGdiBeginGdiRendering`. |
+| 2 | `gdiControl` | `std::uintptr_t` | `in` | `8/4B` | `std::uintptr_t` GDI graphics argument consumed by `NtGdiBeginGdiRendering` when dispatching through `NtGdiBeginGdiRendering`. |
 
 - **Returns:** Returns `std::uintptr_t`.
 - **Status and boundary behavior** Propagates return/error status from invoked callee(s).
@@ -10754,7 +10754,7 @@ if (res.has_value()) { /* consume *res */ }
 
 **Kind:** `Function` | **Ordinal:** `1454` | **RVA:** `0x88310` | **CC:** `stdcall` | **x86 stack:** `4B`
 
-Begins path within the GDI graphics engine; delegates to `win32u!NtGdiBeginPath`; reaches syscall(s) `NtGdiBeginPath`.
+Routine `NtGdiBeginPath` in the GDI graphics engine (`gdi32full.dll`) begins path; invokes `win32u!NtGdiBeginPath`; reaches syscall(s) `NtGdiBeginPath`.
 
 - **Internal Behavior / Modes:** Thin forwarding/tail-call wrapper delegating directly to inner implementation.
 - **Direct Callees:** `win32u!NtGdiBeginPath`
@@ -10776,7 +10776,7 @@ if (res.has_value() && (*res != 0)) { /* consume *res */ }
 
 **Kind:** `Function` | **Ordinal:** `1455` | **RVA:** `0x88320` | **CC:** `stdcall` | **x86 stack:** `44B`
 
-Executes GDI graphics engine `bit blt` operation in `gdi32full.dll`; delegates to `win32u!NtGdiBitBlt`; reaches syscall(s) `NtGdiBitBlt`.
+Routine `NtGdiBitBlt` in the GDI graphics engine (`gdi32full.dll`) implements bit blt; invokes `win32u!NtGdiBitBlt`; reaches syscall(s) `NtGdiBitBlt`.
 
 - **Internal Behavior / Modes:** Thin forwarding/tail-call wrapper delegating directly to inner implementation.
 - **Direct Callees:** `win32u!NtGdiBitBlt`
@@ -10785,12 +10785,12 @@ Executes GDI graphics engine `bit blt` operation in `gdi32full.dll`; delegates t
 
 | # | Parameter | Type | Dir | Size (x64/x86) | Description |
 | ---: | :--- | :--- | :---: | :---: | :--- |
-| 0 | `contextValue` | `std::uintptr_t` | `in, opt` | `8/4B` | Value parameter (`std::uintptr_t`) specifying context value. |
-| 1 | `contextValue2` | `std::uintptr_t` | `in, opt` | `8/4B` | Value parameter (`std::uintptr_t`) specifying context value2. |
-| 2 | `contextValue3` | `std::uintptr_t` | `in, opt` | `8/4B` | Value parameter (`std::uintptr_t`) specifying context value3. |
-| 3 | `contextValue4` | `std::uintptr_t` | `in, opt` | `8/4B` | Value parameter (`std::uintptr_t`) specifying context value4. |
+| 0 | `Hdc` | `std::uintptr_t` | `in, opt` | `8/4B` | `std::uintptr_t` argument forwarded by `NtGdiBitBlt` directly into `__imp_NtGdiBitBlt` (slot 0) during bitmap or surface processing. |
+| 1 | `surfaceAttribute` | `std::uintptr_t` | `in, opt` | `8/4B` | `std::uintptr_t` argument forwarded by `NtGdiBitBlt` directly into `__imp_NtGdiBitBlt` (slot 1) during bitmap or surface processing. |
+| 2 | `surfaceControl` | `std::uintptr_t` | `in, opt` | `8/4B` | `std::uintptr_t` argument forwarded by `NtGdiBitBlt` directly into `__imp_NtGdiBitBlt` (slot 2) during bitmap or surface processing. |
+| 3 | `Cx` | `std::uintptr_t` | `in, opt` | `8/4B` | `std::uintptr_t` argument forwarded by `NtGdiBitBlt` directly into `__imp_NtGdiBitBlt` (slot 3) during bitmap or surface processing. |
 | 4 | `value` | `std::int32_t` | `in` | `4/4B` | Value parameter (`std::int32_t`) specifying value. |
-| 5 | `contextValue5` | `std::uintptr_t` | `in, opt` | `8/4B` | Value parameter (`std::uintptr_t`) specifying context value5. |
+| 5 | `HdcSrc` | `std::uintptr_t` | `in, opt` | `8/4B` | `std::uintptr_t` argument forwarded by `NtGdiBitBlt` directly into `__imp_NtGdiBitBlt` (slot 5) during bitmap or surface processing. |
 | 6 | `value2` | `std::int32_t` | `in` | `4/4B` | Value parameter (`std::int32_t`) specifying value2. |
 | 7 | `value3` | `std::int32_t` | `in` | `4/4B` | Value parameter (`std::int32_t`) specifying value3. |
 | 8 | `value4` | `std::int32_t` | `in` | `4/4B` | Value parameter (`std::int32_t`) specifying value4. |
@@ -10808,7 +10808,7 @@ if (res.has_value() && (*res != 0)) { /* consume *res */ }
 
 **Kind:** `Function` | **Ordinal:** `1456` | **RVA:** `0x88330` | **CC:** `stdcall` | **x86 stack:** `12B`
 
-Executes GDI graphics engine `clipobj b enum` operation in `gdi32full.dll`; delegates to `win32u!NtGdiCLIPOBJ_bEnum`; reaches syscall(s) `NtGdiCLIPOBJ_bEnum`.
+Routine `NtGdiCLIPOBJ_bEnum` in the GDI graphics engine (`gdi32full.dll`) implements b enum; invokes `win32u!NtGdiCLIPOBJ_bEnum`; reaches syscall(s) `NtGdiCLIPOBJ_bEnum`.
 
 - **Internal Behavior / Modes:** Thin forwarding/tail-call wrapper delegating directly to inner implementation.
 - **Direct Callees:** `win32u!NtGdiCLIPOBJ_bEnum`
@@ -10833,7 +10833,7 @@ if (res.has_value()) { /* consume *res */ }
 
 **Kind:** `Function` | **Ordinal:** `1457` | **RVA:** `0x88340` | **CC:** `stdcall` | **x86 stack:** `20B`
 
-Executes GDI graphics engine `clipobj c enum start` operation in `gdi32full.dll`; delegates to `win32u!NtGdiCLIPOBJ_cEnumStart`; reaches syscall(s) `NtGdiCLIPOBJ_cEnumStart`.
+Routine `NtGdiCLIPOBJ_cEnumStart` in the GDI graphics engine (`gdi32full.dll`) implements c enum start; invokes `win32u!NtGdiCLIPOBJ_cEnumStart`; reaches syscall(s) `NtGdiCLIPOBJ_cEnumStart`.
 
 - **Internal Behavior / Modes:** Thin forwarding/tail-call wrapper delegating directly to inner implementation.
 - **Direct Callees:** `win32u!NtGdiCLIPOBJ_cEnumStart`
@@ -10859,7 +10859,7 @@ if (res.has_value()) { /* consume *res */ }
 
 **Kind:** `Function` | **Ordinal:** `1458` | **RVA:** `0x88350` | **CC:** `stdcall` | **x86 stack:** `4B`
 
-Executes GDI graphics engine `clipobj ppo get path` operation in `gdi32full.dll`; delegates to `win32u!NtGdiCLIPOBJ_ppoGetPath`; reaches syscall(s) `NtGdiCLIPOBJ_ppoGetPath`.
+Routine `NtGdiCLIPOBJ_ppoGetPath` in the GDI graphics engine (`gdi32full.dll`) implements ppo get path; invokes `win32u!NtGdiCLIPOBJ_ppoGetPath`; reaches syscall(s) `NtGdiCLIPOBJ_ppoGetPath`.
 
 - **Internal Behavior / Modes:** Thin forwarding/tail-call wrapper delegating directly to inner implementation.
 - **Direct Callees:** `win32u!NtGdiCLIPOBJ_ppoGetPath`
@@ -10881,7 +10881,7 @@ if (res.has_value() && (*res != nullptr)) { /* consume *res */ }
 
 **Kind:** `Function` | **Ordinal:** `1459` | **RVA:** `0x88360` | **CC:** `stdcall` | **x86 stack:** `4B`
 
-Cancels dc within the GDI graphics engine; delegates to `win32u!NtGdiCancelDC` (cancels dc within the GDI graphics engine; delegates to `win32kfull!GreCancelDC`); reaches syscall(s) `NtGdiCancelDC`.
+Routine `NtGdiCancelDC` in the GDI graphics engine (`gdi32full.dll`) cancels device context; invokes `win32u!NtGdiCancelDC`; reaches syscall(s) `NtGdiCancelDC`.
 
 - **Internal Behavior / Modes:** Thin forwarding/tail-call wrapper delegating directly to inner implementation.
 - **Direct Callees:** `win32u!NtGdiCancelDC`
@@ -10903,7 +10903,7 @@ if (res.has_value() && (*res != 0)) { /* consume *res */ }
 
 **Kind:** `Function` | **Ordinal:** `1460` | **RVA:** `0x88370` | **CC:** `stdcall` | **x86 stack:** `8B`
 
-Changes ghost font within the GDI graphics engine; delegates to `win32u!NtGdiChangeGhostFont` (changes ghost font within the GDI graphics engine; delegates to `win32kfull!GreChangeGhostFont`); reaches syscall(s) `NtGdiChangeGhostFont`.
+Routine `NtGdiChangeGhostFont` in the GDI graphics engine (`gdi32full.dll`) modifies ghost font; invokes `win32u!NtGdiChangeGhostFont`; reaches syscall(s) `NtGdiChangeGhostFont`.
 
 - **Internal Behavior / Modes:** Thin forwarding/tail-call wrapper delegating directly to inner implementation.
 - **Direct Callees:** `win32u!NtGdiChangeGhostFont`
@@ -10926,7 +10926,7 @@ if (res.has_value()) { /* consume *res */ }
 
 **Kind:** `Function` | **Ordinal:** `1461` | **RVA:** `0x88380` | **CC:** `stdcall` | **x86 stack:** `32B`
 
-Checks bitmap bits within the GDI graphics engine; delegates to `win32u!NtGdiCheckBitmapBits`; reaches syscall(s) `NtGdiCheckBitmapBits`.
+Routine `NtGdiCheckBitmapBits` in the GDI graphics engine (`gdi32full.dll`) checks bitmap bits; invokes `win32u!NtGdiCheckBitmapBits`; reaches syscall(s) `NtGdiCheckBitmapBits`.
 
 - **Internal Behavior / Modes:** Thin forwarding/tail-call wrapper delegating directly to inner implementation.
 - **Direct Callees:** `win32u!NtGdiCheckBitmapBits`
@@ -10935,14 +10935,14 @@ Checks bitmap bits within the GDI graphics engine; delegates to `win32u!NtGdiChe
 
 | # | Parameter | Type | Dir | Size (x64/x86) | Description |
 | ---: | :--- | :--- | :---: | :---: | :--- |
-| 0 | `contextValue` | `std::uintptr_t` | `in, opt` | `8/4B` | Value parameter (`std::uintptr_t`) specifying context value. |
-| 1 | `contextValue2` | `std::uintptr_t` | `in, opt` | `8/4B` | Value parameter (`std::uintptr_t`) specifying context value2. |
-| 2 | `contextValue3` | `std::uintptr_t` | `in, opt` | `8/4B` | Value parameter (`std::uintptr_t`) specifying context value3. |
-| 3 | `contextValue4` | `std::uintptr_t` | `in, opt` | `8/4B` | Value parameter (`std::uintptr_t`) specifying context value4. |
+| 0 | `Hdc` | `std::uintptr_t` | `in, opt` | `8/4B` | `std::uintptr_t` argument forwarded by `NtGdiCheckBitmapBits` directly into `__imp_NtGdiCheckBitmapBits` (slot 0) during bitmap or surface processing. |
+| 1 | `RGBTriple` | `std::uintptr_t` | `in, opt` | `8/4B` | `std::uintptr_t` argument forwarded by `NtGdiCheckBitmapBits` directly into `__imp_NtGdiCheckBitmapBits` (slot 1) during bitmap or surface processing. |
+| 2 | `RGBTriplePrimary` | `std::uintptr_t` | `in, opt` | `8/4B` | `std::uintptr_t` argument forwarded by `NtGdiCheckBitmapBits` directly into `__imp_NtGdiCheckBitmapBits` (slot 2) during bitmap or surface processing. |
+| 3 | `__int64` | `std::uintptr_t` | `in, opt` | `8/4B` | `std::uintptr_t` argument forwarded by `NtGdiCheckBitmapBits` directly into `__imp_NtGdiCheckBitmapBits` (slot 3) during bitmap or surface processing. |
 | 4 | `flags` | `std::uint32_t` | `in` | `4/4B` | Bitmask or mode selector (`std::uint32_t`) controlling flags behavior. |
 | 5 | `value` | `std::int32_t` | `in` | `4/4B` | Value parameter (`std::int32_t`) specifying value. |
 | 6 | `value2` | `std::int32_t` | `in` | `4/4B` | Value parameter (`std::int32_t`) specifying value2. |
-| 7 | `contextValue5` | `std::uintptr_t` | `in, opt` | `8/4B` | Value parameter (`std::uintptr_t`) specifying context value5. |
+| 7 | `DlpBuffer` | `std::uintptr_t` | `in, opt` | `8/4B` | `std::uintptr_t` argument forwarded by `NtGdiCheckBitmapBits` directly into `__imp_NtGdiCheckBitmapBits` (slot 7) during bitmap or surface processing. |
 
 - **Returns:** Returns `std::uintptr_t`.
 - **Status and boundary behavior** Propagates return/error status from invoked callee(s).
@@ -10955,7 +10955,7 @@ if (res.has_value()) { /* consume *res */ }
 
 **Kind:** `Function` | **Ordinal:** `1462` | **RVA:** `0x88390` | **CC:** `stdcall` | **x86 stack:** `8B`
 
-Clears bitmap attributes within the GDI graphics engine; delegates to `win32u!NtGdiClearBitmapAttributes`; reaches syscall(s) `NtGdiClearBitmapAttributes`.
+Routine `NtGdiClearBitmapAttributes` in the GDI graphics engine (`gdi32full.dll`) clears bitmap attributes; invokes `win32u!NtGdiClearBitmapAttributes`; reaches syscall(s) `NtGdiClearBitmapAttributes`.
 
 - **Internal Behavior / Modes:** Thin forwarding/tail-call wrapper delegating directly to inner implementation.
 - **Direct Callees:** `win32u!NtGdiClearBitmapAttributes`
@@ -10978,7 +10978,7 @@ if (res.has_value()) { /* consume *res */ }
 
 **Kind:** `Function` | **Ordinal:** `1463` | **RVA:** `0x883A0` | **CC:** `stdcall` | **x86 stack:** `8B`
 
-Clears brush attributes within the GDI graphics engine; delegates to `win32u!NtGdiClearBrushAttributes` (clears brush attributes within the GDI graphics engine; delegates to `win32k!W32GetSessionState`); reaches syscall(s) `NtGdiClearBrushAttributes`.
+Routine `NtGdiClearBrushAttributes` in the GDI graphics engine (`gdi32full.dll`) clears brush attributes; invokes `win32u!NtGdiClearBrushAttributes`; reaches syscall(s) `NtGdiClearBrushAttributes`.
 
 - **Internal Behavior / Modes:** Thin forwarding/tail-call wrapper delegating directly to inner implementation.
 - **Direct Callees:** `win32u!NtGdiClearBrushAttributes`
@@ -11001,7 +11001,7 @@ if (res.has_value()) { /* consume *res */ }
 
 **Kind:** `Function` | **Ordinal:** `1464` | **RVA:** `0x883B0` | **CC:** `stdcall` | **x86 stack:** `4B`
 
-Closes figure within the GDI graphics engine; delegates to `win32u!NtGdiCloseFigure`; reaches syscall(s) `NtGdiCloseFigure`.
+Routine `NtGdiCloseFigure` in the GDI graphics engine (`gdi32full.dll`) closes figure; invokes `win32u!NtGdiCloseFigure`; reaches syscall(s) `NtGdiCloseFigure`.
 
 - **Internal Behavior / Modes:** Thin forwarding/tail-call wrapper delegating directly to inner implementation.
 - **Direct Callees:** `win32u!NtGdiCloseFigure`
@@ -11023,7 +11023,7 @@ if (res.has_value() && (*res != 0)) { /* consume *res */ }
 
 **Kind:** `Function` | **Ordinal:** `1465` | **RVA:** `0x883C0` | **CC:** `stdcall` | **x86 stack:** `24B`
 
-Executes GDI graphics engine `color correct palette` operation in `gdi32full.dll`; delegates to `win32u!NtGdiColorCorrectPalette`; reaches syscall(s) `NtGdiColorCorrectPalette`.
+Routine `NtGdiColorCorrectPalette` in the GDI graphics engine (`gdi32full.dll`) implements color correct palette; invokes `win32u!NtGdiColorCorrectPalette`; reaches syscall(s) `NtGdiColorCorrectPalette`.
 
 - **Internal Behavior / Modes:** Thin forwarding/tail-call wrapper delegating directly to inner implementation.
 - **Direct Callees:** `win32u!NtGdiColorCorrectPalette`
@@ -11032,11 +11032,11 @@ Executes GDI graphics engine `color correct palette` operation in `gdi32full.dll
 
 | # | Parameter | Type | Dir | Size (x64/x86) | Description |
 | ---: | :--- | :--- | :---: | :---: | :--- |
-| 0 | `contextValue` | `std::uintptr_t` | `in, opt` | `8/4B` | Value parameter (`std::uintptr_t`) specifying context value. |
-| 1 | `contextValue2` | `std::uintptr_t` | `in, opt` | `8/4B` | Value parameter (`std::uintptr_t`) specifying context value2. |
+| 0 | `Hdc` | `std::uintptr_t` | `in, opt` | `8/4B` | `std::uintptr_t` argument forwarded by `NtGdiColorCorrectPalette` directly into `__imp_NtGdiColorCorrectPalette` (slot 0) during brush, pen, or color state processing. |
+| 1 | `Pal` | `std::uintptr_t` | `in, opt` | `8/4B` | `std::uintptr_t` argument forwarded by `NtGdiColorCorrectPalette` directly into `__imp_NtGdiColorCorrectPalette` (slot 1) during brush, pen, or color state processing. |
 | 2 | `flags` | `std::uint32_t` | `in` | `4/4B` | Bitmask or mode selector (`std::uint32_t`) controlling flags behavior. |
 | 3 | `flags2` | `std::uint32_t` | `in` | `4/4B` | Bitmask or mode selector (`std::uint32_t`) controlling flags2 behavior. |
-| 4 | `contextValue3` | `std::uintptr_t` | `in, opt` | `8/4B` | Value parameter (`std::uintptr_t`) specifying context value3. |
+| 4 | `Num` | `std::uintptr_t` | `in, opt` | `8/4B` | `std::uintptr_t` argument forwarded by `NtGdiColorCorrectPalette` directly into `__imp_NtGdiColorCorrectPalette` (slot 4) during brush, pen, or color state processing. |
 | 5 | `value` | `std::int32_t` | `in` | `4/4B` | Value parameter (`std::int32_t`) specifying value. |
 
 - **Returns:** Returns `std::uintptr_t`.
@@ -11050,7 +11050,7 @@ if (res.has_value()) { /* consume *res */ }
 
 **Kind:** `Function` | **Ordinal:** `1466` | **RVA:** `0x883D0` | **CC:** `stdcall` | **x86 stack:** `16B`
 
-Combines rgn within the GDI graphics engine; delegates to `win32u!NtGdiCombineRgn` (combines rgn within the GDI graphics engine; delegates to `win32kbase!GreCombineRgn`); reaches syscall(s) `NtGdiCombineRgn`.
+Routine `NtGdiCombineRgn` in the GDI graphics engine (`gdi32full.dll`) combines rgn; invokes `win32u!NtGdiCombineRgn`; reaches syscall(s) `NtGdiCombineRgn`.
 
 - **Internal Behavior / Modes:** Thin forwarding/tail-call wrapper delegating directly to inner implementation.
 - **Direct Callees:** `win32u!NtGdiCombineRgn`
@@ -11075,7 +11075,7 @@ if (res.has_value() && (*res != 0)) { /* consume *res */ }
 
 **Kind:** `Function` | **Ordinal:** `1467` | **RVA:** `0x883E0` | **CC:** `stdcall` | **x86 stack:** `12B`
 
-Combines transform within the GDI graphics engine; delegates to `win32u!NtGdiCombineTransform` (combines transform within the GDI graphics engine; delegates to `win32kfull!GreCombineTransform`, `win32kfull!RtlCopyVolatileMemory`); reaches syscall(s) `NtGdiCombineTransform`.
+Routine `NtGdiCombineTransform` in the GDI graphics engine (`gdi32full.dll`) combines transform; invokes `win32u!NtGdiCombineTransform`; reaches syscall(s) `NtGdiCombineTransform`.
 
 - **Internal Behavior / Modes:** Thin forwarding/tail-call wrapper delegating directly to inner implementation.
 - **Direct Callees:** `win32u!NtGdiCombineTransform`
@@ -11099,7 +11099,7 @@ if (res.has_value() && (*res != 0)) { /* consume *res */ }
 
 **Kind:** `Function` | **Ordinal:** `1468` | **RVA:** `0x883F0` | **CC:** `stdcall` | **x86 stack:** `4B`
 
-Computes xform coefficients within the GDI graphics engine; delegates to `win32u!NtGdiComputeXformCoefficients`; reaches syscall(s) `NtGdiComputeXformCoefficients`.
+Routine `NtGdiComputeXformCoefficients` in the GDI graphics engine (`gdi32full.dll`) computes xform coefficients; invokes `win32u!NtGdiComputeXformCoefficients`; reaches syscall(s) `NtGdiComputeXformCoefficients`.
 
 - **Internal Behavior / Modes:** Thin forwarding/tail-call wrapper delegating directly to inner implementation.
 - **Direct Callees:** `win32u!NtGdiComputeXformCoefficients`
@@ -11121,7 +11121,7 @@ if (res.has_value()) { /* consume *res */ }
 
 **Kind:** `Function` | **Ordinal:** `1469` | **RVA:** `0x88400` | **CC:** `stdcall` | **x86 stack:** `16B`
 
-Configures opm protected output within the GDI graphics engine; delegates to `win32u!NtGdiConfigureOPMProtectedOutput`; reaches syscall(s) `NtGdiConfigureOPMProtectedOutput`.
+Routine `NtGdiConfigureOPMProtectedOutput` in the GDI graphics engine (`gdi32full.dll`) implements configure OPM protected output; invokes `win32u!NtGdiConfigureOPMProtectedOutput`; reaches syscall(s) `NtGdiConfigureOPMProtectedOutput`.
 
 - **Internal Behavior / Modes:** Thin forwarding/tail-call wrapper delegating directly to inner implementation.
 - **Direct Callees:** `win32u!NtGdiConfigureOPMProtectedOutput`
@@ -11146,7 +11146,7 @@ if (res.has_value()) { /* consume *res */ }
 
 **Kind:** `Function` | **Ordinal:** `1470` | **RVA:** `0x88410` | **CC:** `stdcall` | **x86 stack:** `8B`
 
-Converts metafile rect within the GDI graphics engine; delegates to `win32u!NtGdiConvertMetafileRect`; reaches syscall(s) `NtGdiConvertMetafileRect`.
+Routine `NtGdiConvertMetafileRect` in the GDI graphics engine (`gdi32full.dll`) converts metafile rect; invokes `win32u!NtGdiConvertMetafileRect`; reaches syscall(s) `NtGdiConvertMetafileRect`.
 
 - **Internal Behavior / Modes:** Thin forwarding/tail-call wrapper delegating directly to inner implementation.
 - **Direct Callees:** `win32u!NtGdiConvertMetafileRect`
@@ -11169,7 +11169,7 @@ if (res.has_value()) { /* consume *res */ }
 
 **Kind:** `Function` | **Ordinal:** `1471` | **RVA:** `0x88420` | **CC:** `stdcall` | **x86 stack:** `20B`
 
-Creates bitmap within the GDI graphics engine; delegates to `win32u!NtGdiCreateBitmap` (creates bitmap within the GDI graphics engine; delegates to `win32kfull!umptr_r<unsigned char>::init_probe`); reaches syscall(s) `NtGdiCreateBitmap`.
+Routine `NtGdiCreateBitmap` in the GDI graphics engine (`gdi32full.dll`) creates bitmap; invokes `win32u!NtGdiCreateBitmap`; reaches syscall(s) `NtGdiCreateBitmap`.
 
 - **Internal Behavior / Modes:** Thin forwarding/tail-call wrapper delegating directly to inner implementation.
 - **Direct Callees:** `win32u!NtGdiCreateBitmap`
@@ -11178,11 +11178,11 @@ Creates bitmap within the GDI graphics engine; delegates to `win32u!NtGdiCreateB
 
 | # | Parameter | Type | Dir | Size (x64/x86) | Description |
 | ---: | :--- | :--- | :---: | :---: | :--- |
-| 0 | `contextValue` | `std::uintptr_t` | `in, opt` | `8/4B` | Value parameter (`std::uintptr_t`) specifying context value. |
-| 1 | `contextValue2` | `std::uintptr_t` | `in, opt` | `8/4B` | Value parameter (`std::uintptr_t`) specifying context value2. |
+| 0 | `Width` | `std::uintptr_t` | `in, opt` | `8/4B` | `std::uintptr_t` argument forwarded by `NtGdiCreateBitmap` directly into `__imp_NtGdiCreateBitmap` (slot 0) during bitmap or surface processing. |
+| 1 | `Height` | `std::uintptr_t` | `in, opt` | `8/4B` | `std::uintptr_t` argument forwarded by `NtGdiCreateBitmap` directly into `__imp_NtGdiCreateBitmap` (slot 1) during bitmap or surface processing. |
 | 2 | `flags` | `std::uint32_t` | `in` | `4/4B` | Bitmask or mode selector (`std::uint32_t`) controlling flags behavior. |
 | 3 | `flags2` | `std::uint32_t` | `in` | `4/4B` | Bitmask or mode selector (`std::uint32_t`) controlling flags2 behavior. |
-| 4 | `contextValue3` | `std::uintptr_t` | `in, opt` | `8/4B` | Value parameter (`std::uintptr_t`) specifying context value3. |
+| 4 | `Bits` | `std::uintptr_t` | `in, opt` | `8/4B` | `std::uintptr_t` argument forwarded by `NtGdiCreateBitmap` directly into `__imp_NtGdiCreateBitmap` (slot 4) during bitmap or surface processing. |
 
 - **Returns:** Returns `std::uintptr_t`.
 - **Status and boundary behavior** Propagates return/error status from invoked callee(s).
@@ -11195,7 +11195,7 @@ if (res.has_value()) { /* consume *res */ }
 
 **Kind:** `Function` | **Ordinal:** `1472` | **RVA:** `0x88430` | **CC:** `stdcall` | **x86 stack:** `20B`
 
-Creates bitmap from dx surface within the GDI graphics engine; delegates to `win32u!NtGdiCreateBitmapFromDxSurface`; reaches syscall(s) `NtGdiCreateBitmapFromDxSurface`.
+Routine `NtGdiCreateBitmapFromDxSurface` in the GDI graphics engine (`gdi32full.dll`) creates bitmap from dx surface; invokes `win32u!NtGdiCreateBitmapFromDxSurface`; reaches syscall(s) `NtGdiCreateBitmapFromDxSurface`.
 
 - **Internal Behavior / Modes:** Thin forwarding/tail-call wrapper delegating directly to inner implementation.
 - **Direct Callees:** `win32u!NtGdiCreateBitmapFromDxSurface`
@@ -11221,7 +11221,7 @@ if (res.has_value()) { /* consume *res */ }
 
 **Kind:** `Function` | **Ordinal:** `1473` | **RVA:** `0x88440` | **CC:** `stdcall` | **x86 stack:** `28B`
 
-Creates bitmap from dx surface2 within the GDI graphics engine; delegates to `win32u!NtGdiCreateBitmapFromDxSurface2`; reaches syscall(s) `NtGdiCreateBitmapFromDxSurface2`.
+Routine `NtGdiCreateBitmapFromDxSurface2` in the GDI graphics engine (`gdi32full.dll`) creates bitmap from dx surface 2; invokes `win32u!NtGdiCreateBitmapFromDxSurface2`; reaches syscall(s) `NtGdiCreateBitmapFromDxSurface2`.
 
 - **Internal Behavior / Modes:** Thin forwarding/tail-call wrapper delegating directly to inner implementation.
 - **Direct Callees:** `win32u!NtGdiCreateBitmapFromDxSurface2`
@@ -11249,7 +11249,7 @@ if (res.has_value()) { /* consume *res */ }
 
 **Kind:** `Function` | **Ordinal:** `1474` | **RVA:** `0x88450` | **CC:** `stdcall` | **x86 stack:** `4B`
 
-Creates client obj within the GDI graphics engine; delegates to `win32u!NtGdiCreateClientObj` (creates client obj within the GDI graphics engine; delegates to `win32kfull!OBJECT::InterlockedDecrementExclusiveLockCount`); reaches syscall(s) `NtGdiCreateClientObj`.
+Routine `NtGdiCreateClientObj` in the GDI graphics engine (`gdi32full.dll`) creates client obj; invokes `win32u!NtGdiCreateClientObj`; reaches syscall(s) `NtGdiCreateClientObj`.
 
 - **Internal Behavior / Modes:** Thin forwarding/tail-call wrapper delegating directly to inner implementation.
 - **Direct Callees:** `win32u!NtGdiCreateClientObj`
@@ -11271,7 +11271,7 @@ if (res.has_value()) { /* consume *res */ }
 
 **Kind:** `Function` | **Ordinal:** `1475` | **RVA:** `0x88460` | **CC:** `stdcall` | **x86 stack:** `4B`
 
-Creates color space within the GDI graphics engine; delegates to `win32u!NtGdiCreateColorSpace` (creates color space within the GDI graphics engine; invoked by `gdi32full!CreateColorSpaceInternalW`, `gdi32full!NtGdiCreateColorSpace`); reaches syscall(s) `NtGdiCreateColorSpace`.
+Routine `NtGdiCreateColorSpace` in the GDI graphics engine (`gdi32full.dll`) creates color space; invokes `win32u!NtGdiCreateColorSpace`; reaches syscall(s) `NtGdiCreateColorSpace`.
 
 - **Internal Behavior / Modes:** Thin forwarding/tail-call wrapper delegating directly to inner implementation.
 - **Direct Callees:** `win32u!NtGdiCreateColorSpace`
@@ -11293,7 +11293,7 @@ if (res.has_value()) { /* consume *res */ }
 
 **Kind:** `Function` | **Ordinal:** `1476` | **RVA:** `0x88470` | **CC:** `stdcall` | **x86 stack:** `32B`
 
-Creates color transform within the GDI graphics engine; delegates to `win32u!NtGdiCreateColorTransform`; reaches syscall(s) `NtGdiCreateColorTransform`.
+Routine `NtGdiCreateColorTransform` in the GDI graphics engine (`gdi32full.dll`) creates color transform; invokes `win32u!NtGdiCreateColorTransform`; reaches syscall(s) `NtGdiCreateColorTransform`.
 
 - **Internal Behavior / Modes:** Thin forwarding/tail-call wrapper delegating directly to inner implementation.
 - **Direct Callees:** `win32u!NtGdiCreateColorTransform`
@@ -11305,7 +11305,7 @@ Creates color transform within the GDI graphics engine; delegates to `win32u!NtG
 | 0 | `dcHandle` | `HDC` | `in` | `8/4B` | Handle (`HDC`) identifying the target dc handle. |
 | 1 | `inputBlock16` | `const void*` | `in` | `8/4B` | Read-only pointer (`const void*`) supplying input block16 input data. |
 | 2 | `outputBuffer` | `void*` | `inout` | `8/4B` | Pointer (`void*`) to caller-supplied storage receiving output buffer on output. |
-| 3 | `optionValue` | `std::uint32_t` | `in, opt` | `4/4B` | Value parameter (`std::uint32_t`) specifying option value. |
+| 3 | `paintOptions` | `std::uint32_t` | `in, opt` | `4/4B` | `std::uint32_t` argument forwarded by `NtGdiCreateColorTransform` directly into `__imp_NtGdiCreateColorTransform` (slot 3) during brush, pen, or color state processing. |
 | 4 | `outputBuffer2` | `void*` | `inout` | `8/4B` | Pointer (`void*`) to caller-supplied storage receiving output buffer2 on output. |
 | 5 | `enabled` | `std::uintptr_t` | `in` | `8/4B` | Value parameter (`std::uintptr_t`) specifying enabled. |
 | 6 | `outputBuffer3` | `void*` | `inout` | `8/4B` | Pointer (`void*`) to caller-supplied storage receiving output buffer3 on output. |
@@ -11322,7 +11322,7 @@ if (res.has_value()) { /* consume *res */ }
 
 **Kind:** `Function` | **Ordinal:** `1477` | **RVA:** `0x88480` | **CC:** `stdcall` | **x86 stack:** `12B`
 
-Creates compatible bitmap within the GDI graphics engine; delegates to `win32u!NtGdiCreateCompatibleBitmap`; reaches syscall(s) `NtGdiCreateCompatibleBitmap`.
+Routine `NtGdiCreateCompatibleBitmap` in the GDI graphics engine (`gdi32full.dll`) creates compatible bitmap; invokes `win32u!NtGdiCreateCompatibleBitmap`; reaches syscall(s) `NtGdiCreateCompatibleBitmap`.
 
 - **Internal Behavior / Modes:** Thin forwarding/tail-call wrapper delegating directly to inner implementation.
 - **Direct Callees:** `win32u!NtGdiCreateCompatibleBitmap`
@@ -11346,7 +11346,7 @@ if (res.has_value()) { /* consume *res */ }
 
 **Kind:** `Function` | **Ordinal:** `1478` | **RVA:** `0x88490` | **CC:** `stdcall` | **x86 stack:** `4B`
 
-Creates compatible dc within the GDI graphics engine; delegates to `win32u!NtGdiCreateCompatibleDC` (creates compatible dc within the GDI graphics engine; invoked by `gdi32full!CreateCompatibleDC`, `gdi32full!NtGdiCreateCompatibleDC`); reaches syscall(s) `NtGdiCreateCompatibleDC`.
+Routine `NtGdiCreateCompatibleDC` in the GDI graphics engine (`gdi32full.dll`) creates compatible device context; invokes `win32u!NtGdiCreateCompatibleDC`; reaches syscall(s) `NtGdiCreateCompatibleDC` and returns object handle.
 
 - **Internal Behavior / Modes:** Thin forwarding/tail-call wrapper delegating directly to inner implementation.
 - **Direct Callees:** `win32u!NtGdiCreateCompatibleDC`
@@ -11368,7 +11368,7 @@ if (res.has_value() && (*res != nullptr)) { /* consume *res */ }
 
 **Kind:** `Function` | **Ordinal:** `1479` | **RVA:** `0x884A0` | **CC:** `stdcall` | **x86 stack:** `24B`
 
-Creates dib brush within the GDI graphics engine; delegates to `win32u!NtGdiCreateDIBBrush` (creates dib brush within the GDI graphics engine; delegates to `win32kfull!memmove`, `win32kfull!GreCreateDIBBrush`); reaches syscall(s) `NtGdiCreateDIBBrush`.
+Routine `NtGdiCreateDIBBrush` in the GDI graphics engine (`gdi32full.dll`) creates DIB brush; invokes `win32u!NtGdiCreateDIBBrush`; reaches syscall(s) `NtGdiCreateDIBBrush`.
 
 - **Internal Behavior / Modes:** Thin forwarding/tail-call wrapper delegating directly to inner implementation.
 - **Direct Callees:** `win32u!NtGdiCreateDIBBrush`
@@ -11377,12 +11377,12 @@ Creates dib brush within the GDI graphics engine; delegates to `win32u!NtGdiCrea
 
 | # | Parameter | Type | Dir | Size (x64/x86) | Description |
 | ---: | :--- | :--- | :---: | :---: | :--- |
-| 0 | `contextValue` | `std::uintptr_t` | `in, opt` | `8/4B` | Value parameter (`std::uintptr_t`) specifying context value. |
+| 0 | `__int64` | `std::uintptr_t` | `in, opt` | `8/4B` | `std::uintptr_t` argument forwarded by `NtGdiCreateDIBBrush` directly into `__imp_NtGdiCreateDIBBrush` (slot 0) during brush, pen, or color state processing. |
 | 1 | `flags` | `std::uint32_t` | `in` | `4/4B` | Bitmask or mode selector (`std::uint32_t`) controlling flags behavior. |
-| 2 | `contextValue2` | `std::uintptr_t` | `in, opt` | `8/4B` | Value parameter (`std::uintptr_t`) specifying context value2. |
-| 3 | `contextValue3` | `std::uintptr_t` | `in, opt` | `8/4B` | Value parameter (`std::uintptr_t`) specifying context value3. |
+| 2 | `__int64Primary` | `std::uintptr_t` | `in, opt` | `8/4B` | `std::uintptr_t` argument forwarded by `NtGdiCreateDIBBrush` directly into `__imp_NtGdiCreateDIBBrush` (slot 2) during brush, pen, or color state processing. |
+| 3 | `__int64Secondary` | `std::uintptr_t` | `in, opt` | `8/4B` | `std::uintptr_t` argument forwarded by `NtGdiCreateDIBBrush` directly into `__imp_NtGdiCreateDIBBrush` (slot 3) during brush, pen, or color state processing. |
 | 4 | `value` | `std::int32_t` | `in` | `4/4B` | Value parameter (`std::int32_t`) specifying value. |
-| 5 | `contextValue4` | `std::uintptr_t` | `in, opt` | `8/4B` | Value parameter (`std::uintptr_t`) specifying context value4. |
+| 5 | `PackedDIB` | `std::uintptr_t` | `in, opt` | `8/4B` | `std::uintptr_t` argument forwarded by `NtGdiCreateDIBBrush` directly into `__imp_NtGdiCreateDIBBrush` (slot 5) during brush, pen, or color state processing. |
 
 - **Returns:** Returns `std::uintptr_t`.
 - **Status and boundary behavior** Propagates return/error status from invoked callee(s).
@@ -11395,7 +11395,7 @@ if (res.has_value()) { /* consume *res */ }
 
 **Kind:** `Function` | **Ordinal:** `1480` | **RVA:** `0x884B0` | **CC:** `stdcall` | **x86 stack:** `36B`
 
-Creates dib section within the GDI graphics engine; delegates to `win32u!NtGdiCreateDIBSection`; reaches syscall(s) `NtGdiCreateDIBSection`.
+Routine `NtGdiCreateDIBSection` in the GDI graphics engine (`gdi32full.dll`) creates DIB section; invokes `win32u!NtGdiCreateDIBSection`; reaches syscall(s) `NtGdiCreateDIBSection`.
 
 - **Internal Behavior / Modes:** Thin forwarding/tail-call wrapper delegating directly to inner implementation.
 - **Direct Callees:** `win32u!NtGdiCreateDIBSection`
@@ -11404,15 +11404,15 @@ Creates dib section within the GDI graphics engine; delegates to `win32u!NtGdiCr
 
 | # | Parameter | Type | Dir | Size (x64/x86) | Description |
 | ---: | :--- | :--- | :---: | :---: | :--- |
-| 0 | `contextValue` | `std::uintptr_t` | `in, opt` | `8/4B` | Value parameter (`std::uintptr_t`) specifying context value. |
-| 1 | `contextValue2` | `std::uintptr_t` | `in, opt` | `8/4B` | Value parameter (`std::uintptr_t`) specifying context value2. |
+| 0 | `Hdc` | `std::uintptr_t` | `in, opt` | `8/4B` | `std::uintptr_t` argument forwarded by `NtGdiCreateDIBSection` directly into `__imp_NtGdiCreateDIBSection` (slot 0) during GDI graphics processing. |
+| 1 | `__int64` | `std::uintptr_t` | `in, opt` | `8/4B` | `std::uintptr_t` argument forwarded by `NtGdiCreateDIBSection` directly into `__imp_NtGdiCreateDIBSection` (slot 1) during GDI graphics processing. |
 | 2 | `flags` | `std::uint32_t` | `in` | `4/4B` | Bitmask or mode selector (`std::uint32_t`) controlling flags behavior. |
-| 3 | `contextValue3` | `std::uintptr_t` | `in, opt` | `8/4B` | Value parameter (`std::uintptr_t`) specifying context value3. |
+| 3 | `Pbmi` | `std::uintptr_t` | `in, opt` | `8/4B` | `std::uintptr_t` argument forwarded by `NtGdiCreateDIBSection` directly into `__imp_NtGdiCreateDIBSection` (slot 3) during GDI graphics processing. |
 | 4 | `value` | `std::int32_t` | `in` | `4/4B` | Value parameter (`std::int32_t`) specifying value. |
 | 5 | `value2` | `std::int32_t` | `in` | `4/4B` | Value parameter (`std::int32_t`) specifying value2. |
 | 6 | `value3` | `std::int32_t` | `in` | `4/4B` | Value parameter (`std::int32_t`) specifying value3. |
 | 7 | `context` | `void*` | `in, opt` | `8/4B` | Pointer (`void*`) referencing context storage. |
-| 8 | `contextValue4` | `std::uintptr_t` | `in, opt` | `8/4B` | Value parameter (`std::uintptr_t`) specifying context value4. |
+| 8 | `PbmiPrimary` | `std::uintptr_t` | `in, opt` | `8/4B` | `std::uintptr_t` argument forwarded by `NtGdiCreateDIBSection` directly into `__imp_NtGdiCreateDIBSection` (slot 8) during GDI graphics processing. |
 
 - **Returns:** Returns `std::uintptr_t`.
 - **Possible Error / Status Codes:** `STATUS_INTEGER_OVERFLOW`
@@ -11425,7 +11425,7 @@ if (res.has_value()) { /* consume *res */ }
 
 **Kind:** `Function` | **Ordinal:** `1481` | **RVA:** `0x884C0` | **CC:** `stdcall` | **x86 stack:** `44B`
 
-Creates di bitmap internal within the GDI graphics engine; delegates to `win32u!NtGdiCreateDIBitmapInternal`; reaches syscall(s) `NtGdiCreateDIBitmapInternal`.
+Routine `NtGdiCreateDIBitmapInternal` in the GDI graphics engine (`gdi32full.dll`) creates DI bitmap internal; invokes `win32u!NtGdiCreateDIBitmapInternal`; reaches syscall(s) `NtGdiCreateDIBitmapInternal`.
 
 - **Internal Behavior / Modes:** Thin forwarding/tail-call wrapper delegating directly to inner implementation.
 - **Direct Callees:** `win32u!NtGdiCreateDIBitmapInternal`
@@ -11434,17 +11434,17 @@ Creates di bitmap internal within the GDI graphics engine; delegates to `win32u!
 
 | # | Parameter | Type | Dir | Size (x64/x86) | Description |
 | ---: | :--- | :--- | :---: | :---: | :--- |
-| 0 | `contextValue` | `std::uintptr_t` | `in, opt` | `8/4B` | Value parameter (`std::uintptr_t`) specifying context value. |
-| 1 | `contextValue2` | `std::uintptr_t` | `in, opt` | `8/4B` | Value parameter (`std::uintptr_t`) specifying context value2. |
-| 2 | `contextValue3` | `std::uintptr_t` | `in, opt` | `8/4B` | Value parameter (`std::uintptr_t`) specifying context value3. |
+| 0 | `Hdc` | `std::uintptr_t` | `in, opt` | `8/4B` | `std::uintptr_t` argument forwarded by `NtGdiCreateDIBitmapInternal` directly into `__imp_NtGdiCreateDIBitmapInternal` (slot 0) during bitmap or surface processing. |
+| 1 | `__int64` | `std::uintptr_t` | `in, opt` | `8/4B` | `std::uintptr_t` argument forwarded by `NtGdiCreateDIBitmapInternal` directly into `__imp_NtGdiCreateDIBitmapInternal` (slot 1) during bitmap or surface processing. |
+| 2 | `__int64Primary` | `std::uintptr_t` | `in, opt` | `8/4B` | `std::uintptr_t` argument forwarded by `NtGdiCreateDIBitmapInternal` directly into `__imp_NtGdiCreateDIBitmapInternal` (slot 2) during bitmap or surface processing. |
 | 3 | `flags` | `std::uint32_t` | `in` | `4/4B` | Bitmask or mode selector (`std::uint32_t`) controlling flags behavior. |
 | 4 | `inputBuffer` | `const void*` | `in` | `8/4B` | Read-only pointer (`const void*`) supplying input buffer input data. |
-| 5 | `contextValue4` | `std::uintptr_t` | `in, opt` | `8/4B` | Value parameter (`std::uintptr_t`) specifying context value4. |
+| 5 | `Pbmi` | `std::uintptr_t` | `in, opt` | `8/4B` | `std::uintptr_t` argument forwarded by `NtGdiCreateDIBitmapInternal` directly into `__imp_NtGdiCreateDIBitmapInternal` (slot 5) during bitmap or surface processing. |
 | 6 | `value` | `std::int32_t` | `in` | `4/4B` | Value parameter (`std::int32_t`) specifying value. |
 | 7 | `value2` | `std::int32_t` | `in` | `4/4B` | Value parameter (`std::int32_t`) specifying value2. |
 | 8 | `value3` | `std::int32_t` | `in` | `4/4B` | Value parameter (`std::int32_t`) specifying value3. |
 | 9 | `value4` | `std::int32_t` | `in` | `4/4B` | Value parameter (`std::int32_t`) specifying value4. |
-| 10 | `contextValue5` | `std::uintptr_t` | `in, opt` | `8/4B` | Value parameter (`std::uintptr_t`) specifying context value5. |
+| 10 | `__int64Secondary` | `std::uintptr_t` | `in, opt` | `8/4B` | `std::uintptr_t` argument forwarded by `NtGdiCreateDIBitmapInternal` directly into `__imp_NtGdiCreateDIBitmapInternal` (slot 10) during bitmap or surface processing. |
 
 - **Returns:** Returns `std::uintptr_t`.
 - **Status and boundary behavior** Propagates return/error status from invoked callee(s).
@@ -11457,7 +11457,7 @@ if (res.has_value()) { /* consume *res */ }
 
 **Kind:** `Function` | **Ordinal:** `1482` | **RVA:** `0x884D0` | **CC:** `stdcall` | **x86 stack:** `16B`
 
-Creates elliptic rgn within the GDI graphics engine; delegates to `win32u!NtGdiCreateEllipticRgn`; reaches syscall(s) `NtGdiCreateEllipticRgn`.
+Routine `NtGdiCreateEllipticRgn` in the GDI graphics engine (`gdi32full.dll`) creates elliptic rgn; invokes `win32u!NtGdiCreateEllipticRgn`; reaches syscall(s) `NtGdiCreateEllipticRgn`.
 
 - **Internal Behavior / Modes:** Thin forwarding/tail-call wrapper delegating directly to inner implementation.
 - **Direct Callees:** `win32u!NtGdiCreateEllipticRgn`
@@ -11482,7 +11482,7 @@ if (res.has_value()) { /* consume *res */ }
 
 **Kind:** `Function` | **Ordinal:** `1483` | **RVA:** `0x881B0` | **CC:** `stdcall` | **x86 stack:** `4B`
 
-Creates halftone palette within the GDI graphics engine; delegates to `win32u!NtGdiCreateHalftonePalette` (creates halftone palette within the GDI graphics engine; delegates to `win32kfull!GreCreateCompatibleHalftonePalette`); reaches syscall(s) `NtGdiCreateHalftonePalette`.
+Routine `NtGdiCreateHalftonePalette` in the GDI graphics engine (`gdi32full.dll`) creates halftone palette; invokes `win32u!NtGdiCreateHalftonePalette`; reaches syscall(s) `NtGdiCreateHalftonePalette`.
 
 - **Internal Behavior / Modes:** Thin forwarding/tail-call wrapper delegating directly to inner implementation.
 - **Direct Callees:** `win32u!NtGdiCreateHalftonePalette`
@@ -11504,7 +11504,7 @@ if (res.has_value()) { /* consume *res */ }
 
 **Kind:** `Function` | **Ordinal:** `1484` | **RVA:** `0x884E0` | **CC:** `stdcall` | **x86 stack:** `12B`
 
-Creates hatch brush internal within the GDI graphics engine; delegates to `win32u!NtGdiCreateHatchBrushInternal` (creates hatch brush internal within the GDI graphics engine; delegates to `win32kfull!hCreateHatchBrushInternal`); reaches syscall(s) `NtGdiCreateHatchBrushInternal`.
+Routine `NtGdiCreateHatchBrushInternal` in the GDI graphics engine (`gdi32full.dll`) creates hatch brush internal; invokes `win32u!NtGdiCreateHatchBrushInternal`; reaches syscall(s) `NtGdiCreateHatchBrushInternal`.
 
 - **Internal Behavior / Modes:** Thin forwarding/tail-call wrapper delegating directly to inner implementation.
 - **Direct Callees:** `win32u!NtGdiCreateHatchBrushInternal`
@@ -11513,9 +11513,9 @@ Creates hatch brush internal within the GDI graphics engine; delegates to `win32
 
 | # | Parameter | Type | Dir | Size (x64/x86) | Description |
 | ---: | :--- | :--- | :---: | :---: | :--- |
-| 0 | `contextValue` | `std::uintptr_t` | `in, opt` | `8/4B` | Value parameter (`std::uintptr_t`) specifying context value. |
+| 0 | `Hatch` | `std::uintptr_t` | `in, opt` | `8/4B` | `std::uintptr_t` argument forwarded by `NtGdiCreateHatchBrushInternal` directly into `__imp_NtGdiCreateHatchBrushInternal` (slot 0) during brush, pen, or color state processing. |
 | 1 | `flags` | `std::uint32_t` | `in` | `4/4B` | Bitmask or mode selector (`std::uint32_t`) controlling flags behavior. |
-| 2 | `contextValue2` | `std::uintptr_t` | `in, opt` | `8/4B` | Value parameter (`std::uintptr_t`) specifying context value2. |
+| 2 | `__int64` | `std::uintptr_t` | `in, opt` | `8/4B` | `std::uintptr_t` argument forwarded by `NtGdiCreateHatchBrushInternal` directly into `__imp_NtGdiCreateHatchBrushInternal` (slot 2) during brush, pen, or color state processing. |
 
 - **Returns:** Returns `std::uintptr_t`.
 - **Status and boundary behavior** Propagates return/error status from invoked callee(s).
@@ -11528,7 +11528,7 @@ if (res.has_value()) { /* consume *res */ }
 
 **Kind:** `Function` | **Ordinal:** `1485` | **RVA:** `0x884F0` | **CC:** `stdcall` | **x86 stack:** `4B`
 
-Creates metafile dc within the GDI graphics engine; delegates to `win32u!NtGdiCreateMetafileDC` (creates metafile dc within the GDI graphics engine; invoked by `gdi32full!CreateEnhMetaFileW`, `gdi32full!NtGdiCreateMetafileDC`); reaches syscall(s) `NtGdiCreateMetafileDC`.
+Routine `NtGdiCreateMetafileDC` in the GDI graphics engine (`gdi32full.dll`) creates metafile device context; invokes `win32u!NtGdiCreateMetafileDC`; reaches syscall(s) `NtGdiCreateMetafileDC` and returns object handle.
 
 - **Internal Behavior / Modes:** Thin forwarding/tail-call wrapper delegating directly to inner implementation.
 - **Direct Callees:** `win32u!NtGdiCreateMetafileDC`
@@ -11550,7 +11550,7 @@ if (res.has_value() && (*res != nullptr)) { /* consume *res */ }
 
 **Kind:** `Function` | **Ordinal:** `1486` | **RVA:** `0x88500` | **CC:** `stdcall` | **x86 stack:** `8B`
 
-Creates opm protected output within the GDI graphics engine; delegates to `win32u!NtGdiCreateOPMProtectedOutput`; reaches syscall(s) `NtGdiCreateOPMProtectedOutput`.
+Routine `NtGdiCreateOPMProtectedOutput` in the GDI graphics engine (`gdi32full.dll`) creates OPM protected output; invokes `win32u!NtGdiCreateOPMProtectedOutput`; reaches syscall(s) `NtGdiCreateOPMProtectedOutput`.
 
 - **Internal Behavior / Modes:** Thin forwarding/tail-call wrapper delegating directly to inner implementation.
 - **Direct Callees:** `win32u!NtGdiCreateOPMProtectedOutput`
@@ -11560,7 +11560,7 @@ Creates opm protected output within the GDI graphics engine; delegates to `win32
 | # | Parameter | Type | Dir | Size (x64/x86) | Description |
 | ---: | :--- | :--- | :---: | :---: | :--- |
 | 0 | `inputBuffer` | `void*` | `in` | `8/4B` | Pointer (`void*`) referencing input buffer storage. |
-| 1 | `outputPointer` | `void*` | `out` | `8/4B` | Pointer (`void*`) to caller-supplied storage receiving output pointer on output. |
+| 1 | `gdiResultPtr` | `void*` | `out` | `8/4B` | Writable `void*` destination populated by `NtGdiCreateOPMProtectedOutput` with GDI graphics output data. |
 
 - **Returns:** Returns `std::uintptr_t`.
 - **Possible Error / Status Codes:** `STATUS_NO_MATCH`
@@ -11573,7 +11573,7 @@ if (res.has_value()) { /* consume *res */ }
 
 **Kind:** `Function` | **Ordinal:** `1487` | **RVA:** `0x88510` | **CC:** `stdcall` | **x86 stack:** `20B`
 
-Creates opm protected outputs within the GDI graphics engine; delegates to `win32u!NtGdiCreateOPMProtectedOutputs`; reaches syscall(s) `NtGdiCreateOPMProtectedOutputs`.
+Routine `NtGdiCreateOPMProtectedOutputs` in the GDI graphics engine (`gdi32full.dll`) creates OPM protected outputs; invokes `win32u!NtGdiCreateOPMProtectedOutputs`; reaches syscall(s) `NtGdiCreateOPMProtectedOutputs`.
 
 - **Internal Behavior / Modes:** Thin forwarding/tail-call wrapper delegating directly to inner implementation.
 - **Direct Callees:** `win32u!NtGdiCreateOPMProtectedOutputs`
@@ -11600,7 +11600,7 @@ if (res.has_value()) { /* consume *res */ }
 
 **Kind:** `Function` | **Ordinal:** `1488` | **RVA:** `0x88520` | **CC:** `stdcall` | **x86 stack:** `8B`
 
-Creates palette internal within the GDI graphics engine; delegates to `win32u!NtGdiCreatePaletteInternal` (creates palette internal within the GDI graphics engine; invoked by `gdi32full!CreatePalette`, `gdi32full!NtGdiCreatePaletteInternal`); reaches syscall(s) `NtGdiCreatePaletteInternal`.
+Routine `NtGdiCreatePaletteInternal` in the GDI graphics engine (`gdi32full.dll`) creates palette internal; invokes `win32u!NtGdiCreatePaletteInternal`; reaches syscall(s) `NtGdiCreatePaletteInternal`.
 
 - **Internal Behavior / Modes:** Thin forwarding/tail-call wrapper delegating directly to inner implementation.
 - **Direct Callees:** `win32u!NtGdiCreatePaletteInternal`
@@ -11623,7 +11623,7 @@ if (res.has_value()) { /* consume *res */ }
 
 **Kind:** `Function` | **Ordinal:** `1489` | **RVA:** `0x88530` | **CC:** `stdcall` | **x86 stack:** `12B`
 
-Creates pattern brush internal within the GDI graphics engine; delegates to `win32u!NtGdiCreatePatternBrushInternal`; reaches syscall(s) `NtGdiCreatePatternBrushInternal`.
+Routine `NtGdiCreatePatternBrushInternal` in the GDI graphics engine (`gdi32full.dll`) creates pattern brush internal; invokes `win32u!NtGdiCreatePatternBrushInternal`; reaches syscall(s) `NtGdiCreatePatternBrushInternal`.
 
 - **Internal Behavior / Modes:** Thin forwarding/tail-call wrapper delegating directly to inner implementation.
 - **Direct Callees:** `win32u!NtGdiCreatePatternBrushInternal`
@@ -11633,8 +11633,8 @@ Creates pattern brush internal within the GDI graphics engine; delegates to `win
 | # | Parameter | Type | Dir | Size (x64/x86) | Description |
 | ---: | :--- | :--- | :---: | :---: | :--- |
 | 0 | `bitmapHandle` | `HBITMAP` | `in` | `8/4B` | Handle (`HBITMAP`) identifying the target bitmap handle. |
-| 1 | `parameter` | `std::uintptr_t` | `in` | `8/4B` | Value parameter (`std::uintptr_t`) specifying parameter. |
-| 2 | `parameter2` | `std::uintptr_t` | `in` | `8/4B` | Value parameter (`std::uintptr_t`) specifying parameter2. |
+| 1 | `paintAttribute` | `std::uintptr_t` | `in` | `8/4B` | `std::uintptr_t` argument forwarded by `NtGdiCreatePatternBrushInternal` directly into `__imp_NtGdiCreatePatternBrushInternal` (slot 1) during brush, pen, or color state processing. |
+| 2 | `paintControl` | `std::uintptr_t` | `in` | `8/4B` | `std::uintptr_t` argument forwarded by `NtGdiCreatePatternBrushInternal` directly into `__imp_NtGdiCreatePatternBrushInternal` (slot 2) during brush, pen, or color state processing. |
 
 - **Returns:** Returns `std::uintptr_t`.
 - **Status and boundary behavior** Propagates return/error status from invoked callee(s).
@@ -11647,7 +11647,7 @@ if (res.has_value()) { /* consume *res */ }
 
 **Kind:** `Function` | **Ordinal:** `1490` | **RVA:** `0x88540` | **CC:** `stdcall` | **x86 stack:** `16B`
 
-Creates pen within the GDI graphics engine; delegates to `win32u!NtGdiCreatePen` (creates pen within the GDI graphics engine; delegates to `win32kfull!GreExtCreatePen`; propagates failure codes via `SetLastError()`); reaches syscall(s) `NtGdiCreatePen`.
+Routine `NtGdiCreatePen` in the GDI graphics engine (`gdi32full.dll`) creates pen; invokes `win32u!NtGdiCreatePen`; reaches syscall(s) `NtGdiCreatePen`.
 
 - **Internal Behavior / Modes:** Thin forwarding/tail-call wrapper delegating directly to inner implementation.
 - **Direct Callees:** `win32u!NtGdiCreatePen`
@@ -11656,10 +11656,10 @@ Creates pen within the GDI graphics engine; delegates to `win32u!NtGdiCreatePen`
 
 | # | Parameter | Type | Dir | Size (x64/x86) | Description |
 | ---: | :--- | :--- | :---: | :---: | :--- |
-| 0 | `contextValue` | `std::uintptr_t` | `in, opt` | `8/4B` | Value parameter (`std::uintptr_t`) specifying context value. |
-| 1 | `contextValue2` | `std::uintptr_t` | `in, opt` | `8/4B` | Value parameter (`std::uintptr_t`) specifying context value2. |
+| 0 | `Style` | `std::uintptr_t` | `in, opt` | `8/4B` | `std::uintptr_t` argument forwarded by `NtGdiCreatePen` directly into `__imp_NtGdiCreatePen` (slot 0) during brush, pen, or color state processing. |
+| 1 | `Width` | `std::uintptr_t` | `in, opt` | `8/4B` | `std::uintptr_t` argument forwarded by `NtGdiCreatePen` directly into `__imp_NtGdiCreatePen` (slot 1) during brush, pen, or color state processing. |
 | 2 | `flags` | `std::uint32_t` | `in` | `4/4B` | Bitmask or mode selector (`std::uint32_t`) controlling flags behavior. |
-| 3 | `contextValue3` | `std::uintptr_t` | `in, opt` | `8/4B` | Value parameter (`std::uintptr_t`) specifying context value3. |
+| 3 | `__int64` | `std::uintptr_t` | `in, opt` | `8/4B` | `std::uintptr_t` argument forwarded by `NtGdiCreatePen` directly into `__imp_NtGdiCreatePen` (slot 3) during brush, pen, or color state processing. |
 
 - **Returns:** Returns `std::uintptr_t`.
 - **Status and boundary behavior** Propagates return/error status from invoked callee(s).
@@ -11672,7 +11672,7 @@ if (res.has_value()) { /* consume *res */ }
 
 **Kind:** `Function` | **Ordinal:** `1491` | **RVA:** `0x88550` | **CC:** `stdcall` | **x86 stack:** `16B`
 
-Creates rect rgn within the GDI graphics engine; delegates to `win32u!NtGdiCreateRectRgn`; reaches syscall(s) `NtGdiCreateRectRgn`.
+Routine `NtGdiCreateRectRgn` in the GDI graphics engine (`gdi32full.dll`) creates rect rgn; invokes `win32u!NtGdiCreateRectRgn`; reaches syscall(s) `NtGdiCreateRectRgn`.
 
 - **Internal Behavior / Modes:** Thin forwarding/tail-call wrapper delegating directly to inner implementation.
 - **Direct Callees:** `win32u!NtGdiCreateRectRgn`
@@ -11697,7 +11697,7 @@ if (res.has_value()) { /* consume *res */ }
 
 **Kind:** `Function` | **Ordinal:** `1492` | **RVA:** `0x88560` | **CC:** `stdcall` | **x86 stack:** `24B`
 
-Creates round rect rgn within the GDI graphics engine; delegates to `win32u!NtGdiCreateRoundRectRgn`; reaches syscall(s) `NtGdiCreateRoundRectRgn`.
+Routine `NtGdiCreateRoundRectRgn` in the GDI graphics engine (`gdi32full.dll`) creates round rect rgn; invokes `win32u!NtGdiCreateRoundRectRgn`; reaches syscall(s) `NtGdiCreateRoundRectRgn`.
 
 - **Internal Behavior / Modes:** Thin forwarding/tail-call wrapper delegating directly to inner implementation.
 - **Direct Callees:** `win32u!NtGdiCreateRoundRectRgn`
@@ -11724,7 +11724,7 @@ if (res.has_value()) { /* consume *res */ }
 
 **Kind:** `Function` | **Ordinal:** `1493` | **RVA:** `0x88570` | **CC:** `stdcall` | **x86 stack:** `24B`
 
-Creates server meta file within the GDI graphics engine; delegates to `win32u!NtGdiCreateServerMetaFile` (creates server meta file within the GDI graphics engine; delegates to `win32kfull!OBJECT::InterlockedDecrementExclusiveLockCount`); reaches syscall(s) `NtGdiCreateServerMetaFile`.
+Routine `NtGdiCreateServerMetaFile` in the GDI graphics engine (`gdi32full.dll`) creates server meta file; invokes `win32u!NtGdiCreateServerMetaFile`; reaches syscall(s) `NtGdiCreateServerMetaFile`.
 
 - **Internal Behavior / Modes:** Thin forwarding/tail-call wrapper delegating directly to inner implementation.
 - **Direct Callees:** `win32u!NtGdiCreateServerMetaFile`
@@ -11734,11 +11734,11 @@ Creates server meta file within the GDI graphics engine; delegates to `win32u!Nt
 | # | Parameter | Type | Dir | Size (x64/x86) | Description |
 | ---: | :--- | :--- | :---: | :---: | :--- |
 | 0 | `serverMetaFileContext` | `std::uintptr_t` | `in, opt` | `8/4B` | Value parameter (`std::uintptr_t`) specifying server meta file context. |
-| 1 | `optionValue` | `std::uint32_t` | `in, opt` | `4/4B` | Value parameter (`std::uint32_t`) specifying option value. |
+| 1 | `deviceOptions` | `std::uint32_t` | `in, opt` | `4/4B` | `std::uint32_t` argument forwarded by `NtGdiCreateServerMetaFile` directly into `__imp_NtGdiCreateServerMetaFile` (slot 1) during GDI device context or spool processing. |
 | 2 | `inputBuffer` | `const void*` | `in` | `8/4B` | Read-only pointer (`const void*`) supplying input buffer input data. |
 | 3 | `length` | `std::uintptr_t` | `in` | `8/4B` | Count or size value (`std::uintptr_t`) specifying the extent of length. |
-| 4 | `parameter` | `std::uintptr_t` | `in` | `8/4B` | Value parameter (`std::uintptr_t`) specifying parameter. |
-| 5 | `parameter2` | `std::uintptr_t` | `in` | `8/4B` | Value parameter (`std::uintptr_t`) specifying parameter2. |
+| 4 | `deviceContext` | `std::uintptr_t` | `in` | `8/4B` | `std::uintptr_t` argument forwarded by `NtGdiCreateServerMetaFile` directly into `__imp_NtGdiCreateServerMetaFile` (slot 4) during GDI device context or spool processing. |
+| 5 | `deviceAuxData` | `std::uintptr_t` | `in` | `8/4B` | `std::uintptr_t` argument forwarded by `NtGdiCreateServerMetaFile` directly into `__imp_NtGdiCreateServerMetaFile` (slot 5) during GDI device context or spool processing. |
 
 - **Returns:** Returns `std::uintptr_t`.
 - **Status and boundary behavior** Propagates return/error status from invoked callee(s).
@@ -11751,7 +11751,7 @@ if (res.has_value()) { /* consume *res */ }
 
 **Kind:** `Function` | **Ordinal:** `1494` | **RVA:** `0x88580` | **CC:** `stdcall` | **x86 stack:** `32B`
 
-Creates session mapped dib section within the GDI graphics engine; delegates to `win32u!NtGdiCreateSessionMappedDIBSection`; reaches syscall(s) `NtGdiCreateSessionMappedDIBSection`.
+Routine `NtGdiCreateSessionMappedDIBSection` in the GDI graphics engine (`gdi32full.dll`) creates session mapped DIB section; invokes `win32u!NtGdiCreateSessionMappedDIBSection`; reaches syscall(s) `NtGdiCreateSessionMappedDIBSection`.
 
 - **Internal Behavior / Modes:** Thin forwarding/tail-call wrapper delegating directly to inner implementation.
 - **Direct Callees:** `win32u!NtGdiCreateSessionMappedDIBSection`
@@ -11760,10 +11760,10 @@ Creates session mapped dib section within the GDI graphics engine; delegates to 
 
 | # | Parameter | Type | Dir | Size (x64/x86) | Description |
 | ---: | :--- | :--- | :---: | :---: | :--- |
-| 0 | `contextValue` | `std::uintptr_t` | `in, opt` | `8/4B` | Value parameter (`std::uintptr_t`) specifying context value. |
-| 1 | `contextValue2` | `std::uintptr_t` | `in, opt` | `8/4B` | Value parameter (`std::uintptr_t`) specifying context value2. |
+| 0 | `Hdc` | `std::uintptr_t` | `in, opt` | `8/4B` | `std::uintptr_t` argument forwarded by `NtGdiCreateSessionMappedDIBSection` directly into `__imp_NtGdiCreateSessionMappedDIBSection` (slot 0) during GDI graphics processing. |
+| 1 | `__int64` | `std::uintptr_t` | `in, opt` | `8/4B` | `std::uintptr_t` argument forwarded by `NtGdiCreateSessionMappedDIBSection` directly into `__imp_NtGdiCreateSessionMappedDIBSection` (slot 1) during GDI graphics processing. |
 | 2 | `flags` | `std::uint32_t` | `in` | `4/4B` | Bitmask or mode selector (`std::uint32_t`) controlling flags behavior. |
-| 3 | `contextValue3` | `std::uintptr_t` | `in, opt` | `8/4B` | Value parameter (`std::uintptr_t`) specifying context value3. |
+| 3 | `Pbmi` | `std::uintptr_t` | `in, opt` | `8/4B` | `std::uintptr_t` argument forwarded by `NtGdiCreateSessionMappedDIBSection` directly into `__imp_NtGdiCreateSessionMappedDIBSection` (slot 3) during GDI graphics processing. |
 | 4 | `value` | `std::int32_t` | `in` | `4/4B` | Value parameter (`std::int32_t`) specifying value. |
 | 5 | `value2` | `std::int32_t` | `in` | `4/4B` | Value parameter (`std::int32_t`) specifying value2. |
 | 6 | `value3` | `std::int32_t` | `in` | `4/4B` | Value parameter (`std::int32_t`) specifying value3. |
@@ -11780,7 +11780,7 @@ if (res.has_value()) { /* consume *res */ }
 
 **Kind:** `Function` | **Ordinal:** `1495` | **RVA:** `0x88590` | **CC:** `stdcall` | **x86 stack:** `8B`
 
-Creates solid brush within the GDI graphics engine; delegates to `win32u!NtGdiCreateSolidBrush`; reaches syscall(s) `NtGdiCreateSolidBrush`.
+Routine `NtGdiCreateSolidBrush` in the GDI graphics engine (`gdi32full.dll`) creates solid brush; invokes `win32u!NtGdiCreateSolidBrush`; reaches syscall(s) `NtGdiCreateSolidBrush`.
 
 - **Internal Behavior / Modes:** Thin forwarding/tail-call wrapper delegating directly to inner implementation.
 - **Direct Callees:** `win32u!NtGdiCreateSolidBrush`
@@ -11790,7 +11790,7 @@ Creates solid brush within the GDI graphics engine; delegates to `win32u!NtGdiCr
 | # | Parameter | Type | Dir | Size (x64/x86) | Description |
 | ---: | :--- | :--- | :---: | :---: | :--- |
 | 0 | `flags` | `std::uint32_t` | `in` | `4/4B` | Bitmask or mode selector (`std::uint32_t`) controlling flags behavior. |
-| 1 | `contextValue` | `std::uintptr_t` | `in, opt` | `8/4B` | Value parameter (`std::uintptr_t`) specifying context value. |
+| 1 | `__int64` | `std::uintptr_t` | `in, opt` | `8/4B` | `std::uintptr_t` argument forwarded by `NtGdiCreateSolidBrush` directly into `__imp_NtGdiCreateSolidBrush` (slot 1) during brush, pen, or color state processing. |
 
 - **Returns:** Returns `std::uintptr_t`.
 - **Status and boundary behavior** Propagates return/error status from invoked callee(s).
@@ -11811,10 +11811,10 @@ Build 26340 `GDI graphics engine` constant-return stub for `d3d context create` 
 
 | # | Parameter | Type | Dir | Size (x64/x86) | Description |
 | ---: | :--- | :--- | :---: | :---: | :--- |
-| 0 | `unused1` | `std::uintptr_t` | `in` | `8/4B` | Value parameter (`std::uintptr_t`) specifying unused1. |
-| 1 | `unused2` | `std::uintptr_t` | `in` | `8/4B` | Value parameter (`std::uintptr_t`) specifying unused2. |
-| 2 | `unused3` | `std::uintptr_t` | `in` | `8/4B` | Value parameter (`std::uintptr_t`) specifying unused3. |
-| 3 | `unused4` | `std::uintptr_t` | `in` | `8/4B` | Value parameter (`std::uintptr_t`) specifying unused4. |
+| 0 | `reservedAbiField` | `std::uintptr_t` | `in` | `8/4B` | Reserved `std::uintptr_t` ABI slot not read by `NtGdiD3dContextCreate` in bitmap or surface; callers should pass zero for calling-convention compatibility. |
+| 1 | `reservedAbiFieldPrimary` | `std::uintptr_t` | `in` | `8/4B` | Reserved `std::uintptr_t` ABI slot not read by `NtGdiD3dContextCreate` in bitmap or surface; callers should pass zero for calling-convention compatibility. |
+| 2 | `reservedAbiFieldSecondary` | `std::uintptr_t` | `in` | `8/4B` | Reserved `std::uintptr_t` ABI slot not read by `NtGdiD3dContextCreate` in bitmap or surface; callers should pass zero for calling-convention compatibility. |
+| 3 | `reservedAbiFieldTertiary` | `std::uintptr_t` | `in` | `8/4B` | Reserved `std::uintptr_t` ABI slot not read by `NtGdiD3dContextCreate` in bitmap or surface; callers should pass zero for calling-convention compatibility. |
 
 - **Returns:** Returns `std::int32_t`.
 - **Status and boundary behavior** None observed in Build 26340 binary control flow (direct scalar/pointer return).
@@ -11835,7 +11835,7 @@ Build 26340 `GDI graphics engine` constant-return stub for `d3d context destroy`
 
 | # | Parameter | Type | Dir | Size (x64/x86) | Description |
 | ---: | :--- | :--- | :---: | :---: | :--- |
-| 0 | `unused1` | `std::uintptr_t` | `in` | `8/4B` | Value parameter (`std::uintptr_t`) specifying unused1. |
+| 0 | `reservedAbiField` | `std::uintptr_t` | `in` | `8/4B` | Reserved `std::uintptr_t` ABI slot not read by `NtGdiD3dContextDestroy` in bitmap or surface; callers should pass zero for calling-convention compatibility. |
 
 - **Returns:** Returns `std::int32_t`.
 - **Status and boundary behavior** None observed in Build 26340 binary control flow (direct scalar/pointer return).
@@ -11856,7 +11856,7 @@ Build 26340 `GDI graphics engine` constant-return stub for `d3d context destroy 
 
 | # | Parameter | Type | Dir | Size (x64/x86) | Description |
 | ---: | :--- | :--- | :---: | :---: | :--- |
-| 0 | `unused1` | `std::uintptr_t` | `in` | `8/4B` | Value parameter (`std::uintptr_t`) specifying unused1. |
+| 0 | `reservedAbiField` | `std::uintptr_t` | `in` | `8/4B` | Reserved `std::uintptr_t` ABI slot not read by `NtGdiD3dContextDestroyAll` in bitmap or surface; callers should pass zero for calling-convention compatibility. |
 
 - **Returns:** Returns `std::int32_t`.
 - **Status and boundary behavior** None observed in Build 26340 binary control flow (direct scalar/pointer return).
@@ -11877,13 +11877,13 @@ Build 26340 `GDI graphics engine` constant-return stub for `d3d draw primitives2
 
 | # | Parameter | Type | Dir | Size (x64/x86) | Description |
 | ---: | :--- | :--- | :---: | :---: | :--- |
-| 0 | `unused1` | `std::uintptr_t` | `in` | `8/4B` | Value parameter (`std::uintptr_t`) specifying unused1. |
-| 1 | `unused2` | `std::uintptr_t` | `in` | `8/4B` | Value parameter (`std::uintptr_t`) specifying unused2. |
-| 2 | `unused3` | `std::uintptr_t` | `in` | `8/4B` | Value parameter (`std::uintptr_t`) specifying unused3. |
-| 3 | `unused4` | `std::uintptr_t` | `in` | `8/4B` | Value parameter (`std::uintptr_t`) specifying unused4. |
-| 4 | `unused5` | `std::uintptr_t` | `in` | `8/4B` | Value parameter (`std::uintptr_t`) specifying unused5. |
-| 5 | `unused6` | `std::uintptr_t` | `in` | `8/4B` | Value parameter (`std::uintptr_t`) specifying unused6. |
-| 6 | `unused7` | `std::uintptr_t` | `in` | `8/4B` | Value parameter (`std::uintptr_t`) specifying unused7. |
+| 0 | `reservedAbiField` | `std::uintptr_t` | `in` | `8/4B` | Reserved `std::uintptr_t` ABI slot not read by `NtGdiD3dDrawPrimitives2` in bitmap or surface; callers should pass zero for calling-convention compatibility. |
+| 1 | `reservedAbiFieldPrimary` | `std::uintptr_t` | `in` | `8/4B` | Reserved `std::uintptr_t` ABI slot not read by `NtGdiD3dDrawPrimitives2` in bitmap or surface; callers should pass zero for calling-convention compatibility. |
+| 2 | `reservedAbiFieldSecondary` | `std::uintptr_t` | `in` | `8/4B` | Reserved `std::uintptr_t` ABI slot not read by `NtGdiD3dDrawPrimitives2` in bitmap or surface; callers should pass zero for calling-convention compatibility. |
+| 3 | `reservedAbiFieldTertiary` | `std::uintptr_t` | `in` | `8/4B` | Reserved `std::uintptr_t` ABI slot not read by `NtGdiD3dDrawPrimitives2` in bitmap or surface; callers should pass zero for calling-convention compatibility. |
+| 4 | `reservedAbiFieldQuaternary` | `std::uintptr_t` | `in` | `8/4B` | Reserved `std::uintptr_t` ABI slot not read by `NtGdiD3dDrawPrimitives2` in bitmap or surface; callers should pass zero for calling-convention compatibility. |
+| 5 | `reservedAbiFieldExtra` | `std::uintptr_t` | `in` | `8/4B` | Reserved `std::uintptr_t` ABI slot not read by `NtGdiD3dDrawPrimitives2` in bitmap or surface; callers should pass zero for calling-convention compatibility. |
+| 6 | `reservedAbiFieldAux` | `std::uintptr_t` | `in` | `8/4B` | Reserved `std::uintptr_t` ABI slot not read by `NtGdiD3dDrawPrimitives2` in bitmap or surface; callers should pass zero for calling-convention compatibility. |
 
 - **Returns:** Returns `std::int32_t`.
 - **Status and boundary behavior** None observed in Build 26340 binary control flow (direct scalar/pointer return).
@@ -11904,7 +11904,7 @@ Build 26340 `GDI graphics engine` constant-return stub for `d3d validate texture
 
 | # | Parameter | Type | Dir | Size (x64/x86) | Description |
 | ---: | :--- | :--- | :---: | :---: | :--- |
-| 0 | `unused1` | `std::uintptr_t` | `in` | `8/4B` | Value parameter (`std::uintptr_t`) specifying unused1. |
+| 0 | `reservedAbiField` | `std::uintptr_t` | `in` | `8/4B` | Reserved `std::uintptr_t` ABI slot not read by `NtGdiD3dValidateTextureStageState` in font or glyph state; callers should pass zero for calling-convention compatibility. |
 
 - **Returns:** Returns `std::int32_t`.
 - **Status and boundary behavior** None observed in Build 26340 binary control flow (direct scalar/pointer return).
@@ -11917,7 +11917,7 @@ if (res.has_value() && (*res != 0)) { /* consume *res */ }
 
 **Kind:** `Function` | **Ordinal:** `1501` | **RVA:** `0x885A0` | **CC:** `stdcall` | **x86 stack:** `12B`
 
-Executes GDI graphics engine `ddcci get capabilities string` operation in `gdi32full.dll`; delegates to `win32u!NtGdiDDCCIGetCapabilitiesString`; reaches syscall(s) `NtGdiDDCCIGetCapabilitiesString`.
+Routine `NtGdiDDCCIGetCapabilitiesString` in the GDI graphics engine (`gdi32full.dll`) implements DDCCI get capabilities string; invokes `win32u!NtGdiDDCCIGetCapabilitiesString`; reaches syscall(s) `NtGdiDDCCIGetCapabilitiesString`.
 
 - **Internal Behavior / Modes:** Thin forwarding/tail-call wrapper delegating directly to inner implementation.
 - **Direct Callees:** `win32u!NtGdiDDCCIGetCapabilitiesString`
@@ -11926,8 +11926,8 @@ Executes GDI graphics engine `ddcci get capabilities string` operation in `gdi32
 
 | # | Parameter | Type | Dir | Size (x64/x86) | Description |
 | ---: | :--- | :--- | :---: | :---: | :--- |
-| 0 | `optionValue` | `std::uint32_t` | `in, opt` | `4/4B` | Value parameter (`std::uint32_t`) specifying option value. |
-| 1 | `optionValue2` | `std::uint32_t` | `in, opt` | `4/4B` | Value parameter (`std::uint32_t`) specifying option value2. |
+| 0 | `deviceOptions` | `std::uint32_t` | `in, opt` | `4/4B` | `std::uint32_t` GDI device context or spool argument consumed by `NtGdiDDCCIGetCapabilitiesString` when dispatching through `NtGdiDDCCIGetCapabilitiesString`. |
+| 1 | `deviceOptionsPrimary` | `std::uint32_t` | `in, opt` | `4/4B` | `std::uint32_t` GDI device context or spool argument consumed by `NtGdiDDCCIGetCapabilitiesString` when dispatching through `NtGdiDDCCIGetCapabilitiesString`. |
 | 2 | `enabled` | `std::uint32_t` | `in` | `4/4B` | Value parameter (`std::uint32_t`) specifying enabled. |
 
 - **Returns:** Returns `std::uintptr_t`.
@@ -11941,7 +11941,7 @@ if (res.has_value()) { /* consume *res */ }
 
 **Kind:** `Function` | **Ordinal:** `1502` | **RVA:** `0x885B0` | **CC:** `stdcall` | **x86 stack:** `8B`
 
-Executes GDI graphics engine `ddcci get capabilities string length` operation in `gdi32full.dll`; delegates to `win32u!NtGdiDDCCIGetCapabilitiesStringLength`; reaches syscall(s) `NtGdiDDCCIGetCapabilitiesStringLength`.
+Routine `NtGdiDDCCIGetCapabilitiesStringLength` in the GDI graphics engine (`gdi32full.dll`) implements DDCCI get capabilities string length; invokes `win32u!NtGdiDDCCIGetCapabilitiesStringLength`; reaches syscall(s) `NtGdiDDCCIGetCapabilitiesStringLength`.
 
 - **Internal Behavior / Modes:** Thin forwarding/tail-call wrapper delegating directly to inner implementation.
 - **Direct Callees:** `win32u!NtGdiDDCCIGetCapabilitiesStringLength`
@@ -11950,7 +11950,7 @@ Executes GDI graphics engine `ddcci get capabilities string length` operation in
 
 | # | Parameter | Type | Dir | Size (x64/x86) | Description |
 | ---: | :--- | :--- | :---: | :---: | :--- |
-| 0 | `optionValue` | `std::uint32_t` | `in, opt` | `4/4B` | Value parameter (`std::uint32_t`) specifying option value. |
+| 0 | `deviceOptions` | `std::uint32_t` | `in, opt` | `4/4B` | `std::uint32_t` GDI device context or spool argument consumed by `NtGdiDDCCIGetCapabilitiesStringLength` when dispatching through `NtGdiDDCCIGetCapabilitiesStringLength`. |
 | 1 | `outputBuffer` | `void*` | `inout` | `8/4B` | Pointer (`void*`) to caller-supplied storage receiving output buffer on output. |
 
 - **Returns:** Returns `std::uintptr_t`.
@@ -11964,7 +11964,7 @@ if (res.has_value()) { /* consume *res */ }
 
 **Kind:** `Function` | **Ordinal:** `1503` | **RVA:** `0x885C0` | **CC:** `stdcall` | **x86 stack:** `8B`
 
-Executes GDI graphics engine `ddcci get timing report` operation in `gdi32full.dll`; delegates to `win32u!NtGdiDDCCIGetTimingReport`; reaches syscall(s) `NtGdiDDCCIGetTimingReport`.
+Routine `NtGdiDDCCIGetTimingReport` in the GDI graphics engine (`gdi32full.dll`) implements DDCCI get timing report; invokes `win32u!NtGdiDDCCIGetTimingReport`; reaches syscall(s) `NtGdiDDCCIGetTimingReport`.
 
 - **Internal Behavior / Modes:** Thin forwarding/tail-call wrapper delegating directly to inner implementation.
 - **Direct Callees:** `win32u!NtGdiDDCCIGetTimingReport`
@@ -11973,7 +11973,7 @@ Executes GDI graphics engine `ddcci get timing report` operation in `gdi32full.d
 
 | # | Parameter | Type | Dir | Size (x64/x86) | Description |
 | ---: | :--- | :--- | :---: | :---: | :--- |
-| 0 | `optionValue` | `std::uint32_t` | `in, opt` | `4/4B` | Value parameter (`std::uint32_t`) specifying option value. |
+| 0 | `deviceOptions` | `std::uint32_t` | `in, opt` | `4/4B` | `std::uint32_t` GDI device context or spool argument consumed by `NtGdiDDCCIGetTimingReport` when dispatching through `NtGdiDDCCIGetTimingReport`. |
 | 1 | `outputBuffer` | `void*` | `inout` | `8/4B` | Pointer (`void*`) to caller-supplied storage receiving output buffer on output. |
 
 - **Returns:** Returns `std::uintptr_t`.
@@ -11987,7 +11987,7 @@ if (res.has_value()) { /* consume *res */ }
 
 **Kind:** `Function` | **Ordinal:** `1504` | **RVA:** `0x885D0` | **CC:** `stdcall` | **x86 stack:** `20B`
 
-Executes GDI graphics engine `ddcci get vcp feature` operation in `gdi32full.dll`; delegates to `win32u!NtGdiDDCCIGetVCPFeature` (executes GDI graphics engine `ddcci get vcp feature` operation in `win32u.dll`; delegates to `win32kfull!CMonitorAPI::DdcciGetVCPFeature`); reaches syscall(s) `NtGdiDDCCIGetVCPFeature`.
+Routine `NtGdiDDCCIGetVCPFeature` in the GDI graphics engine (`gdi32full.dll`) implements DDCCI get VCP feature; invokes `win32u!NtGdiDDCCIGetVCPFeature`; reaches syscall(s) `NtGdiDDCCIGetVCPFeature`.
 
 - **Internal Behavior / Modes:** Thin forwarding/tail-call wrapper delegating directly to inner implementation.
 - **Direct Callees:** `win32u!NtGdiDDCCIGetVCPFeature`
@@ -11996,7 +11996,7 @@ Executes GDI graphics engine `ddcci get vcp feature` operation in `gdi32full.dll
 
 | # | Parameter | Type | Dir | Size (x64/x86) | Description |
 | ---: | :--- | :--- | :---: | :---: | :--- |
-| 0 | `optionValue` | `std::uint32_t` | `in, opt` | `4/4B` | Value parameter (`std::uint32_t`) specifying option value. |
+| 0 | `deviceOptions` | `std::uint32_t` | `in, opt` | `4/4B` | `std::uint32_t` GDI device context or spool argument consumed by `NtGdiDDCCIGetVCPFeature` when dispatching through `NtGdiDDCCIGetVCPFeature`. |
 | 1 | `value` | `std::uint32_t` | `in` | `4/4B` | Value parameter (`std::uint32_t`) specifying value. |
 | 2 | `outputBuffer` | `void*` | `inout` | `8/4B` | Pointer (`void*`) to caller-supplied storage receiving output buffer on output. |
 | 3 | `outputBuffer2` | `void*` | `inout` | `8/4B` | Pointer (`void*`) to caller-supplied storage receiving output buffer2 on output. |
@@ -12013,7 +12013,7 @@ if (res.has_value()) { /* consume *res */ }
 
 **Kind:** `Function` | **Ordinal:** `1505` | **RVA:** `0x885E0` | **CC:** `stdcall` | **x86 stack:** `4B`
 
-Executes GDI graphics engine `ddcci save current settings` operation in `gdi32full.dll`; delegates to `win32u!NtGdiDDCCISaveCurrentSettings`; reaches syscall(s) `NtGdiDDCCISaveCurrentSettings`.
+Routine `NtGdiDDCCISaveCurrentSettings` in the GDI graphics engine (`gdi32full.dll`) implements DDCCI save current settings; invokes `win32u!NtGdiDDCCISaveCurrentSettings`; reaches syscall(s) `NtGdiDDCCISaveCurrentSettings`.
 
 - **Internal Behavior / Modes:** Thin forwarding/tail-call wrapper delegating directly to inner implementation.
 - **Direct Callees:** `win32u!NtGdiDDCCISaveCurrentSettings`
@@ -12022,7 +12022,7 @@ Executes GDI graphics engine `ddcci save current settings` operation in `gdi32fu
 
 | # | Parameter | Type | Dir | Size (x64/x86) | Description |
 | ---: | :--- | :--- | :---: | :---: | :--- |
-| 0 | `optionValue` | `std::uint32_t` | `in, opt` | `4/4B` | Value parameter (`std::uint32_t`) specifying option value. |
+| 0 | `deviceOptions` | `std::uint32_t` | `in, opt` | `4/4B` | `std::uint32_t` GDI device context or spool argument consumed by `NtGdiDDCCISaveCurrentSettings` when dispatching through `NtGdiDDCCISaveCurrentSettings`. |
 
 - **Returns:** Returns `std::uintptr_t`.
 - **Status and boundary behavior** Propagates return/error status from invoked callee(s).
@@ -12035,7 +12035,7 @@ if (res.has_value()) { /* consume *res */ }
 
 **Kind:** `Function` | **Ordinal:** `1506` | **RVA:** `0x885F0` | **CC:** `stdcall` | **x86 stack:** `12B`
 
-Executes GDI graphics engine `ddcci set vcp feature` operation in `gdi32full.dll`; delegates to `win32u!NtGdiDDCCISetVCPFeature`; reaches syscall(s) `NtGdiDDCCISetVCPFeature`.
+Routine `NtGdiDDCCISetVCPFeature` in the GDI graphics engine (`gdi32full.dll`) implements DDCCI set VCP feature; invokes `win32u!NtGdiDDCCISetVCPFeature`; reaches syscall(s) `NtGdiDDCCISetVCPFeature`.
 
 - **Internal Behavior / Modes:** Thin forwarding/tail-call wrapper delegating directly to inner implementation.
 - **Direct Callees:** `win32u!NtGdiDDCCISetVCPFeature`
@@ -12044,7 +12044,7 @@ Executes GDI graphics engine `ddcci set vcp feature` operation in `gdi32full.dll
 
 | # | Parameter | Type | Dir | Size (x64/x86) | Description |
 | ---: | :--- | :--- | :---: | :---: | :--- |
-| 0 | `optionValue` | `std::uint32_t` | `in, opt` | `4/4B` | Value parameter (`std::uint32_t`) specifying option value. |
+| 0 | `deviceOptions` | `std::uint32_t` | `in, opt` | `4/4B` | `std::uint32_t` GDI device context or spool argument consumed by `NtGdiDDCCISetVCPFeature` when dispatching through `NtGdiDDCCISetVCPFeature`. |
 | 1 | `value` | `std::uint32_t` | `in` | `4/4B` | Value parameter (`std::uint32_t`) specifying value. |
 | 2 | `flags` | `std::uint32_t` | `in` | `4/4B` | Bitmask or mode selector (`std::uint32_t`) controlling flags behavior. |
 
@@ -12067,9 +12067,9 @@ Build 26340 `GDI graphics engine` constant-return stub for `dd add attached surf
 
 | # | Parameter | Type | Dir | Size (x64/x86) | Description |
 | ---: | :--- | :--- | :---: | :---: | :--- |
-| 0 | `unused1` | `std::uintptr_t` | `in` | `8/4B` | Value parameter (`std::uintptr_t`) specifying unused1. |
-| 1 | `unused2` | `std::uintptr_t` | `in` | `8/4B` | Value parameter (`std::uintptr_t`) specifying unused2. |
-| 2 | `unused3` | `std::uintptr_t` | `in` | `8/4B` | Value parameter (`std::uintptr_t`) specifying unused3. |
+| 0 | `reservedAbiField` | `std::uintptr_t` | `in` | `8/4B` | Reserved `std::uintptr_t` ABI slot not read by `NtGdiDdAddAttachedSurface` in bitmap or surface; callers should pass zero for calling-convention compatibility. |
+| 1 | `reservedAbiFieldPrimary` | `std::uintptr_t` | `in` | `8/4B` | Reserved `std::uintptr_t` ABI slot not read by `NtGdiDdAddAttachedSurface` in bitmap or surface; callers should pass zero for calling-convention compatibility. |
+| 2 | `reservedAbiFieldSecondary` | `std::uintptr_t` | `in` | `8/4B` | Reserved `std::uintptr_t` ABI slot not read by `NtGdiDdAddAttachedSurface` in bitmap or surface; callers should pass zero for calling-convention compatibility. |
 
 - **Returns:** Returns `std::int32_t`.
 - **Status and boundary behavior** None observed in Build 26340 binary control flow (direct scalar/pointer return).
@@ -12090,9 +12090,9 @@ Build 26340 `GDI graphics engine` constant-return stub for `dd alpha blt` in `gd
 
 | # | Parameter | Type | Dir | Size (x64/x86) | Description |
 | ---: | :--- | :--- | :---: | :---: | :--- |
-| 0 | `unused1` | `std::uintptr_t` | `in` | `8/4B` | Value parameter (`std::uintptr_t`) specifying unused1. |
-| 1 | `unused2` | `std::uintptr_t` | `in` | `8/4B` | Value parameter (`std::uintptr_t`) specifying unused2. |
-| 2 | `unused3` | `std::uintptr_t` | `in` | `8/4B` | Value parameter (`std::uintptr_t`) specifying unused3. |
+| 0 | `reservedAbiField` | `std::uintptr_t` | `in` | `8/4B` | Reserved `std::uintptr_t` ABI slot not read by `NtGdiDdAlphaBlt` in bitmap or surface; callers should pass zero for calling-convention compatibility. |
+| 1 | `reservedAbiFieldPrimary` | `std::uintptr_t` | `in` | `8/4B` | Reserved `std::uintptr_t` ABI slot not read by `NtGdiDdAlphaBlt` in bitmap or surface; callers should pass zero for calling-convention compatibility. |
+| 2 | `reservedAbiFieldSecondary` | `std::uintptr_t` | `in` | `8/4B` | Reserved `std::uintptr_t` ABI slot not read by `NtGdiDdAlphaBlt` in bitmap or surface; callers should pass zero for calling-convention compatibility. |
 
 - **Returns:** Returns `std::int32_t`.
 - **Status and boundary behavior** None observed in Build 26340 binary control flow (direct scalar/pointer return).
@@ -12113,8 +12113,8 @@ Build 26340 `GDI graphics engine` constant-return stub for `dd attach surface` i
 
 | # | Parameter | Type | Dir | Size (x64/x86) | Description |
 | ---: | :--- | :--- | :---: | :---: | :--- |
-| 0 | `unused1` | `std::uintptr_t` | `in` | `8/4B` | Value parameter (`std::uintptr_t`) specifying unused1. |
-| 1 | `unused2` | `std::uintptr_t` | `in` | `8/4B` | Value parameter (`std::uintptr_t`) specifying unused2. |
+| 0 | `reservedAbiField` | `std::uintptr_t` | `in` | `8/4B` | Reserved `std::uintptr_t` ABI slot not read by `NtGdiDdAttachSurface` in bitmap or surface; callers should pass zero for calling-convention compatibility. |
+| 1 | `reservedAbiFieldPrimary` | `std::uintptr_t` | `in` | `8/4B` | Reserved `std::uintptr_t` ABI slot not read by `NtGdiDdAttachSurface` in bitmap or surface; callers should pass zero for calling-convention compatibility. |
 
 - **Returns:** Returns `std::int32_t`.
 - **Status and boundary behavior** None observed in Build 26340 binary control flow (direct scalar/pointer return).
@@ -12135,8 +12135,8 @@ Build 26340 `GDI graphics engine` constant-return stub for `dd begin mo comp fra
 
 | # | Parameter | Type | Dir | Size (x64/x86) | Description |
 | ---: | :--- | :--- | :---: | :---: | :--- |
-| 0 | `unused1` | `std::uintptr_t` | `in` | `8/4B` | Value parameter (`std::uintptr_t`) specifying unused1. |
-| 1 | `unused2` | `std::uintptr_t` | `in` | `8/4B` | Value parameter (`std::uintptr_t`) specifying unused2. |
+| 0 | `reservedAbiField` | `std::uintptr_t` | `in` | `8/4B` | Reserved `std::uintptr_t` ABI slot not read by `NtGdiDdBeginMoCompFrame` in bitmap or surface; callers should pass zero for calling-convention compatibility. |
+| 1 | `reservedAbiFieldPrimary` | `std::uintptr_t` | `in` | `8/4B` | Reserved `std::uintptr_t` ABI slot not read by `NtGdiDdBeginMoCompFrame` in bitmap or surface; callers should pass zero for calling-convention compatibility. |
 
 - **Returns:** Returns `std::int32_t`.
 - **Status and boundary behavior** None observed in Build 26340 binary control flow (direct scalar/pointer return).
@@ -12157,9 +12157,9 @@ Build 26340 `GDI graphics engine` constant-return stub for `dd blt` in `gdi32ful
 
 | # | Parameter | Type | Dir | Size (x64/x86) | Description |
 | ---: | :--- | :--- | :---: | :---: | :--- |
-| 0 | `unused1` | `std::uintptr_t` | `in` | `8/4B` | Value parameter (`std::uintptr_t`) specifying unused1. |
-| 1 | `unused2` | `std::uintptr_t` | `in` | `8/4B` | Value parameter (`std::uintptr_t`) specifying unused2. |
-| 2 | `unused3` | `std::uintptr_t` | `in` | `8/4B` | Value parameter (`std::uintptr_t`) specifying unused3. |
+| 0 | `reservedAbiField` | `std::uintptr_t` | `in` | `8/4B` | Reserved `std::uintptr_t` ABI slot not read by `NtGdiDdBlt` in bitmap or surface; callers should pass zero for calling-convention compatibility. |
+| 1 | `reservedAbiFieldPrimary` | `std::uintptr_t` | `in` | `8/4B` | Reserved `std::uintptr_t` ABI slot not read by `NtGdiDdBlt` in bitmap or surface; callers should pass zero for calling-convention compatibility. |
+| 2 | `reservedAbiFieldSecondary` | `std::uintptr_t` | `in` | `8/4B` | Reserved `std::uintptr_t` ABI slot not read by `NtGdiDdBlt` in bitmap or surface; callers should pass zero for calling-convention compatibility. |
 
 - **Returns:** Returns `std::int32_t`.
 - **Status and boundary behavior** None observed in Build 26340 binary control flow (direct scalar/pointer return).
@@ -12180,8 +12180,8 @@ Build 26340 `GDI graphics engine` constant-return stub for `dd can create d3 d b
 
 | # | Parameter | Type | Dir | Size (x64/x86) | Description |
 | ---: | :--- | :--- | :---: | :---: | :--- |
-| 0 | `unused1` | `std::uintptr_t` | `in` | `8/4B` | Value parameter (`std::uintptr_t`) specifying unused1. |
-| 1 | `unused2` | `std::uintptr_t` | `in` | `8/4B` | Value parameter (`std::uintptr_t`) specifying unused2. |
+| 0 | `reservedAbiField` | `std::uintptr_t` | `in` | `8/4B` | Reserved `std::uintptr_t` ABI slot not read by `NtGdiDdCanCreateD3DBuffer` in bitmap or surface; callers should pass zero for calling-convention compatibility. |
+| 1 | `reservedAbiFieldPrimary` | `std::uintptr_t` | `in` | `8/4B` | Reserved `std::uintptr_t` ABI slot not read by `NtGdiDdCanCreateD3DBuffer` in bitmap or surface; callers should pass zero for calling-convention compatibility. |
 
 - **Returns:** Returns `std::int32_t`.
 - **Status and boundary behavior** None observed in Build 26340 binary control flow (direct scalar/pointer return).
@@ -12202,8 +12202,8 @@ Build 26340 `GDI graphics engine` constant-return stub for `dd can create surfac
 
 | # | Parameter | Type | Dir | Size (x64/x86) | Description |
 | ---: | :--- | :--- | :---: | :---: | :--- |
-| 0 | `unused1` | `std::uintptr_t` | `in` | `8/4B` | Value parameter (`std::uintptr_t`) specifying unused1. |
-| 1 | `unused2` | `std::uintptr_t` | `in` | `8/4B` | Value parameter (`std::uintptr_t`) specifying unused2. |
+| 0 | `reservedAbiField` | `std::uintptr_t` | `in` | `8/4B` | Reserved `std::uintptr_t` ABI slot not read by `NtGdiDdCanCreateSurface` in bitmap or surface; callers should pass zero for calling-convention compatibility. |
+| 1 | `reservedAbiFieldPrimary` | `std::uintptr_t` | `in` | `8/4B` | Reserved `std::uintptr_t` ABI slot not read by `NtGdiDdCanCreateSurface` in bitmap or surface; callers should pass zero for calling-convention compatibility. |
 
 - **Returns:** Returns `std::int32_t`.
 - **Status and boundary behavior** None observed in Build 26340 binary control flow (direct scalar/pointer return).
@@ -12224,8 +12224,8 @@ Build 26340 `GDI graphics engine` constant-return stub for `dd color control` in
 
 | # | Parameter | Type | Dir | Size (x64/x86) | Description |
 | ---: | :--- | :--- | :---: | :---: | :--- |
-| 0 | `unused1` | `std::uintptr_t` | `in` | `8/4B` | Value parameter (`std::uintptr_t`) specifying unused1. |
-| 1 | `unused2` | `std::uintptr_t` | `in` | `8/4B` | Value parameter (`std::uintptr_t`) specifying unused2. |
+| 0 | `reservedAbiField` | `std::uintptr_t` | `in` | `8/4B` | Reserved `std::uintptr_t` ABI slot not read by `NtGdiDdColorControl` in brush, pen, or color state; callers should pass zero for calling-convention compatibility. |
+| 1 | `reservedAbiFieldPrimary` | `std::uintptr_t` | `in` | `8/4B` | Reserved `std::uintptr_t` ABI slot not read by `NtGdiDdColorControl` in brush, pen, or color state; callers should pass zero for calling-convention compatibility. |
 
 - **Returns:** Returns `std::int32_t`.
 - **Status and boundary behavior** None observed in Build 26340 binary control flow (direct scalar/pointer return).
@@ -12246,14 +12246,14 @@ Build 26340 `GDI graphics engine` constant-return stub for `dd create d3 d buffe
 
 | # | Parameter | Type | Dir | Size (x64/x86) | Description |
 | ---: | :--- | :--- | :---: | :---: | :--- |
-| 0 | `unused1` | `std::uintptr_t` | `in` | `8/4B` | Value parameter (`std::uintptr_t`) specifying unused1. |
-| 1 | `unused2` | `std::uintptr_t` | `in` | `8/4B` | Value parameter (`std::uintptr_t`) specifying unused2. |
-| 2 | `unused3` | `std::uintptr_t` | `in` | `8/4B` | Value parameter (`std::uintptr_t`) specifying unused3. |
-| 3 | `unused4` | `std::uintptr_t` | `in` | `8/4B` | Value parameter (`std::uintptr_t`) specifying unused4. |
-| 4 | `unused5` | `std::uintptr_t` | `in` | `8/4B` | Value parameter (`std::uintptr_t`) specifying unused5. |
-| 5 | `unused6` | `std::uintptr_t` | `in` | `8/4B` | Value parameter (`std::uintptr_t`) specifying unused6. |
-| 6 | `unused7` | `std::uintptr_t` | `in` | `8/4B` | Value parameter (`std::uintptr_t`) specifying unused7. |
-| 7 | `unused8` | `std::uintptr_t` | `in` | `8/4B` | Value parameter (`std::uintptr_t`) specifying unused8. |
+| 0 | `reservedAbiField` | `std::uintptr_t` | `in` | `8/4B` | Reserved `std::uintptr_t` ABI slot not read by `NtGdiDdCreateD3DBuffer` in bitmap or surface; callers should pass zero for calling-convention compatibility. |
+| 1 | `reservedAbiFieldPrimary` | `std::uintptr_t` | `in` | `8/4B` | Reserved `std::uintptr_t` ABI slot not read by `NtGdiDdCreateD3DBuffer` in bitmap or surface; callers should pass zero for calling-convention compatibility. |
+| 2 | `reservedAbiFieldSecondary` | `std::uintptr_t` | `in` | `8/4B` | Reserved `std::uintptr_t` ABI slot not read by `NtGdiDdCreateD3DBuffer` in bitmap or surface; callers should pass zero for calling-convention compatibility. |
+| 3 | `reservedAbiFieldTertiary` | `std::uintptr_t` | `in` | `8/4B` | Reserved `std::uintptr_t` ABI slot not read by `NtGdiDdCreateD3DBuffer` in bitmap or surface; callers should pass zero for calling-convention compatibility. |
+| 4 | `reservedAbiFieldQuaternary` | `std::uintptr_t` | `in` | `8/4B` | Reserved `std::uintptr_t` ABI slot not read by `NtGdiDdCreateD3DBuffer` in bitmap or surface; callers should pass zero for calling-convention compatibility. |
+| 5 | `reservedAbiFieldExtra` | `std::uintptr_t` | `in` | `8/4B` | Reserved `std::uintptr_t` ABI slot not read by `NtGdiDdCreateD3DBuffer` in bitmap or surface; callers should pass zero for calling-convention compatibility. |
+| 6 | `reservedAbiFieldAux` | `std::uintptr_t` | `in` | `8/4B` | Reserved `std::uintptr_t` ABI slot not read by `NtGdiDdCreateD3DBuffer` in bitmap or surface; callers should pass zero for calling-convention compatibility. |
+| 7 | `reservedAbiFieldAlt` | `std::uintptr_t` | `in` | `8/4B` | Reserved `std::uintptr_t` ABI slot not read by `NtGdiDdCreateD3DBuffer` in bitmap or surface; callers should pass zero for calling-convention compatibility. |
 
 - **Returns:** Returns `std::int32_t`.
 - **Status and boundary behavior** None observed in Build 26340 binary control flow (direct scalar/pointer return).
@@ -12274,7 +12274,7 @@ Build 26340 `GDI graphics engine` constant-return stub for `dd create direct dra
 
 | # | Parameter | Type | Dir | Size (x64/x86) | Description |
 | ---: | :--- | :--- | :---: | :---: | :--- |
-| 0 | `unused1` | `std::uintptr_t` | `in` | `8/4B` | Value parameter (`std::uintptr_t`) specifying unused1. |
+| 0 | `reservedAbiField` | `std::uintptr_t` | `in` | `8/4B` | Reserved `std::uintptr_t` ABI slot not read by `NtGdiDdCreateDirectDrawObject` in bitmap or surface; callers should pass zero for calling-convention compatibility. |
 
 - **Returns:** Returns `std::int32_t`.
 - **Status and boundary behavior** None observed in Build 26340 binary control flow (direct scalar/pointer return).
@@ -12287,7 +12287,7 @@ if (res.has_value() && (*res != 0)) { /* consume *res */ }
 
 **Kind:** `Function` | **Ordinal:** `1517` | **RVA:** `0x88600` | **CC:** `stdcall` | **x86 stack:** `16B`
 
-Executes GDI graphics engine `dd create fullscreen sprite` operation in `gdi32full.dll`; delegates to `win32u!NtGdiDdCreateFullscreenSprite`; reaches syscall(s) `NtGdiDdCreateFullscreenSprite`.
+Routine `NtGdiDdCreateFullscreenSprite` in the GDI graphics engine (`gdi32full.dll`) implements dd create fullscreen sprite; invokes `win32u!NtGdiDdCreateFullscreenSprite`; reaches syscall(s) `NtGdiDdCreateFullscreenSprite`.
 
 - **Internal Behavior / Modes:** Thin forwarding/tail-call wrapper delegating directly to inner implementation.
 - **Direct Callees:** `win32u!NtGdiDdCreateFullscreenSprite`
@@ -12320,8 +12320,8 @@ Build 26340 `GDI graphics engine` constant-return stub for `dd create mo comp` i
 
 | # | Parameter | Type | Dir | Size (x64/x86) | Description |
 | ---: | :--- | :--- | :---: | :---: | :--- |
-| 0 | `unused1` | `std::uintptr_t` | `in` | `8/4B` | Value parameter (`std::uintptr_t`) specifying unused1. |
-| 1 | `unused2` | `std::uintptr_t` | `in` | `8/4B` | Value parameter (`std::uintptr_t`) specifying unused2. |
+| 0 | `reservedAbiField` | `std::uintptr_t` | `in` | `8/4B` | Reserved `std::uintptr_t` ABI slot not read by `NtGdiDdCreateMoComp` in bitmap or surface; callers should pass zero for calling-convention compatibility. |
+| 1 | `reservedAbiFieldPrimary` | `std::uintptr_t` | `in` | `8/4B` | Reserved `std::uintptr_t` ABI slot not read by `NtGdiDdCreateMoComp` in bitmap or surface; callers should pass zero for calling-convention compatibility. |
 
 - **Returns:** Returns `std::int32_t`.
 - **Status and boundary behavior** None observed in Build 26340 binary control flow (direct scalar/pointer return).
@@ -12342,14 +12342,14 @@ Build 26340 `GDI graphics engine` constant-return stub for `dd create surface` i
 
 | # | Parameter | Type | Dir | Size (x64/x86) | Description |
 | ---: | :--- | :--- | :---: | :---: | :--- |
-| 0 | `unused1` | `std::uintptr_t` | `in` | `8/4B` | Value parameter (`std::uintptr_t`) specifying unused1. |
-| 1 | `unused2` | `std::uintptr_t` | `in` | `8/4B` | Value parameter (`std::uintptr_t`) specifying unused2. |
-| 2 | `unused3` | `std::uintptr_t` | `in` | `8/4B` | Value parameter (`std::uintptr_t`) specifying unused3. |
-| 3 | `unused4` | `std::uintptr_t` | `in` | `8/4B` | Value parameter (`std::uintptr_t`) specifying unused4. |
-| 4 | `unused5` | `std::uintptr_t` | `in` | `8/4B` | Value parameter (`std::uintptr_t`) specifying unused5. |
-| 5 | `unused6` | `std::uintptr_t` | `in` | `8/4B` | Value parameter (`std::uintptr_t`) specifying unused6. |
-| 6 | `unused7` | `std::uintptr_t` | `in` | `8/4B` | Value parameter (`std::uintptr_t`) specifying unused7. |
-| 7 | `unused8` | `std::uintptr_t` | `in` | `8/4B` | Value parameter (`std::uintptr_t`) specifying unused8. |
+| 0 | `reservedAbiField` | `std::uintptr_t` | `in` | `8/4B` | Reserved `std::uintptr_t` ABI slot not read by `NtGdiDdCreateSurface` in bitmap or surface; callers should pass zero for calling-convention compatibility. |
+| 1 | `reservedAbiFieldPrimary` | `std::uintptr_t` | `in` | `8/4B` | Reserved `std::uintptr_t` ABI slot not read by `NtGdiDdCreateSurface` in bitmap or surface; callers should pass zero for calling-convention compatibility. |
+| 2 | `reservedAbiFieldSecondary` | `std::uintptr_t` | `in` | `8/4B` | Reserved `std::uintptr_t` ABI slot not read by `NtGdiDdCreateSurface` in bitmap or surface; callers should pass zero for calling-convention compatibility. |
+| 3 | `reservedAbiFieldTertiary` | `std::uintptr_t` | `in` | `8/4B` | Reserved `std::uintptr_t` ABI slot not read by `NtGdiDdCreateSurface` in bitmap or surface; callers should pass zero for calling-convention compatibility. |
+| 4 | `reservedAbiFieldQuaternary` | `std::uintptr_t` | `in` | `8/4B` | Reserved `std::uintptr_t` ABI slot not read by `NtGdiDdCreateSurface` in bitmap or surface; callers should pass zero for calling-convention compatibility. |
+| 5 | `reservedAbiFieldExtra` | `std::uintptr_t` | `in` | `8/4B` | Reserved `std::uintptr_t` ABI slot not read by `NtGdiDdCreateSurface` in bitmap or surface; callers should pass zero for calling-convention compatibility. |
+| 6 | `reservedAbiFieldAux` | `std::uintptr_t` | `in` | `8/4B` | Reserved `std::uintptr_t` ABI slot not read by `NtGdiDdCreateSurface` in bitmap or surface; callers should pass zero for calling-convention compatibility. |
+| 7 | `reservedAbiFieldAlt` | `std::uintptr_t` | `in` | `8/4B` | Reserved `std::uintptr_t` ABI slot not read by `NtGdiDdCreateSurface` in bitmap or surface; callers should pass zero for calling-convention compatibility. |
 
 - **Returns:** Returns `std::int32_t`.
 - **Status and boundary behavior** None observed in Build 26340 binary control flow (direct scalar/pointer return).
@@ -12370,9 +12370,9 @@ Build 26340 `GDI graphics engine` constant-return stub for `dd create surface ex
 
 | # | Parameter | Type | Dir | Size (x64/x86) | Description |
 | ---: | :--- | :--- | :---: | :---: | :--- |
-| 0 | `unused1` | `std::uintptr_t` | `in` | `8/4B` | Value parameter (`std::uintptr_t`) specifying unused1. |
-| 1 | `unused2` | `std::uintptr_t` | `in` | `8/4B` | Value parameter (`std::uintptr_t`) specifying unused2. |
-| 2 | `unused3` | `std::uintptr_t` | `in` | `8/4B` | Value parameter (`std::uintptr_t`) specifying unused3. |
+| 0 | `reservedAbiField` | `std::uintptr_t` | `in` | `8/4B` | Reserved `std::uintptr_t` ABI slot not read by `NtGdiDdCreateSurfaceEx` in bitmap or surface; callers should pass zero for calling-convention compatibility. |
+| 1 | `reservedAbiFieldPrimary` | `std::uintptr_t` | `in` | `8/4B` | Reserved `std::uintptr_t` ABI slot not read by `NtGdiDdCreateSurfaceEx` in bitmap or surface; callers should pass zero for calling-convention compatibility. |
+| 2 | `reservedAbiFieldSecondary` | `std::uintptr_t` | `in` | `8/4B` | Reserved `std::uintptr_t` ABI slot not read by `NtGdiDdCreateSurfaceEx` in bitmap or surface; callers should pass zero for calling-convention compatibility. |
 
 - **Returns:** Returns `std::int32_t`.
 - **Status and boundary behavior** None observed in Build 26340 binary control flow (direct scalar/pointer return).
@@ -12393,12 +12393,12 @@ Build 26340 `GDI graphics engine` constant-return stub for `dd create surface ob
 
 | # | Parameter | Type | Dir | Size (x64/x86) | Description |
 | ---: | :--- | :--- | :---: | :---: | :--- |
-| 0 | `unused1` | `std::uintptr_t` | `in` | `8/4B` | Value parameter (`std::uintptr_t`) specifying unused1. |
-| 1 | `unused2` | `std::uintptr_t` | `in` | `8/4B` | Value parameter (`std::uintptr_t`) specifying unused2. |
-| 2 | `unused3` | `std::uintptr_t` | `in` | `8/4B` | Value parameter (`std::uintptr_t`) specifying unused3. |
-| 3 | `unused4` | `std::uintptr_t` | `in` | `8/4B` | Value parameter (`std::uintptr_t`) specifying unused4. |
-| 4 | `unused5` | `std::uintptr_t` | `in` | `8/4B` | Value parameter (`std::uintptr_t`) specifying unused5. |
-| 5 | `unused6` | `std::uintptr_t` | `in` | `8/4B` | Value parameter (`std::uintptr_t`) specifying unused6. |
+| 0 | `reservedAbiField` | `std::uintptr_t` | `in` | `8/4B` | Reserved `std::uintptr_t` ABI slot not read by `NtGdiDdCreateSurfaceObject` in bitmap or surface; callers should pass zero for calling-convention compatibility. |
+| 1 | `reservedAbiFieldPrimary` | `std::uintptr_t` | `in` | `8/4B` | Reserved `std::uintptr_t` ABI slot not read by `NtGdiDdCreateSurfaceObject` in bitmap or surface; callers should pass zero for calling-convention compatibility. |
+| 2 | `reservedAbiFieldSecondary` | `std::uintptr_t` | `in` | `8/4B` | Reserved `std::uintptr_t` ABI slot not read by `NtGdiDdCreateSurfaceObject` in bitmap or surface; callers should pass zero for calling-convention compatibility. |
+| 3 | `reservedAbiFieldTertiary` | `std::uintptr_t` | `in` | `8/4B` | Reserved `std::uintptr_t` ABI slot not read by `NtGdiDdCreateSurfaceObject` in bitmap or surface; callers should pass zero for calling-convention compatibility. |
+| 4 | `reservedAbiFieldQuaternary` | `std::uintptr_t` | `in` | `8/4B` | Reserved `std::uintptr_t` ABI slot not read by `NtGdiDdCreateSurfaceObject` in bitmap or surface; callers should pass zero for calling-convention compatibility. |
+| 5 | `reservedAbiFieldExtra` | `std::uintptr_t` | `in` | `8/4B` | Reserved `std::uintptr_t` ABI slot not read by `NtGdiDdCreateSurfaceObject` in bitmap or surface; callers should pass zero for calling-convention compatibility. |
 
 - **Returns:** Returns `std::int32_t`.
 - **Status and boundary behavior** None observed in Build 26340 binary control flow (direct scalar/pointer return).
@@ -12419,7 +12419,7 @@ Build 26340 `GDI graphics engine` constant-return stub for `dd delete direct dra
 
 | # | Parameter | Type | Dir | Size (x64/x86) | Description |
 | ---: | :--- | :--- | :---: | :---: | :--- |
-| 0 | `unused1` | `std::uintptr_t` | `in` | `8/4B` | Value parameter (`std::uintptr_t`) specifying unused1. |
+| 0 | `reservedAbiField` | `std::uintptr_t` | `in` | `8/4B` | Reserved `std::uintptr_t` ABI slot not read by `NtGdiDdDeleteDirectDrawObject` in bitmap or surface; callers should pass zero for calling-convention compatibility. |
 
 - **Returns:** Returns `std::int32_t`.
 - **Status and boundary behavior** None observed in Build 26340 binary control flow (direct scalar/pointer return).
@@ -12440,7 +12440,7 @@ Build 26340 `GDI graphics engine` constant-return stub for `dd delete surface ob
 
 | # | Parameter | Type | Dir | Size (x64/x86) | Description |
 | ---: | :--- | :--- | :---: | :---: | :--- |
-| 0 | `unused1` | `std::uintptr_t` | `in` | `8/4B` | Value parameter (`std::uintptr_t`) specifying unused1. |
+| 0 | `reservedAbiField` | `std::uintptr_t` | `in` | `8/4B` | Reserved `std::uintptr_t` ABI slot not read by `NtGdiDdDeleteSurfaceObject` in bitmap or surface; callers should pass zero for calling-convention compatibility. |
 
 - **Returns:** Returns `std::int32_t`.
 - **Status and boundary behavior** None observed in Build 26340 binary control flow (direct scalar/pointer return).
@@ -12461,7 +12461,7 @@ Build 26340 `GDI graphics engine` constant-return stub for `dd destroy d3 d buff
 
 | # | Parameter | Type | Dir | Size (x64/x86) | Description |
 | ---: | :--- | :--- | :---: | :---: | :--- |
-| 0 | `unused1` | `std::uintptr_t` | `in` | `8/4B` | Value parameter (`std::uintptr_t`) specifying unused1. |
+| 0 | `reservedAbiField` | `std::uintptr_t` | `in` | `8/4B` | Reserved `std::uintptr_t` ABI slot not read by `NtGdiDdDestroyD3DBuffer` in bitmap or surface; callers should pass zero for calling-convention compatibility. |
 
 - **Returns:** Returns `std::int32_t`.
 - **Status and boundary behavior** None observed in Build 26340 binary control flow (direct scalar/pointer return).
@@ -12474,7 +12474,7 @@ if (res.has_value() && (*res != 0)) { /* consume *res */ }
 
 **Kind:** `Function` | **Ordinal:** `1525` | **RVA:** `0x88610` | **CC:** `stdcall` | **x86 stack:** `8B`
 
-Executes GDI graphics engine `dd destroy fullscreen sprite` operation in `gdi32full.dll`; delegates to `win32u!NtGdiDdDestroyFullscreenSprite`; reaches syscall(s) `NtGdiDdDestroyFullscreenSprite`.
+Routine `NtGdiDdDestroyFullscreenSprite` in the GDI graphics engine (`gdi32full.dll`) implements dd destroy fullscreen sprite; invokes `win32u!NtGdiDdDestroyFullscreenSprite`; reaches syscall(s) `NtGdiDdDestroyFullscreenSprite`.
 
 - **Internal Behavior / Modes:** Thin forwarding/tail-call wrapper delegating directly to inner implementation.
 - **Direct Callees:** `win32u!NtGdiDdDestroyFullscreenSprite`
@@ -12505,8 +12505,8 @@ Build 26340 `GDI graphics engine` constant-return stub for `dd destroy mo comp` 
 
 | # | Parameter | Type | Dir | Size (x64/x86) | Description |
 | ---: | :--- | :--- | :---: | :---: | :--- |
-| 0 | `unused1` | `std::uintptr_t` | `in` | `8/4B` | Value parameter (`std::uintptr_t`) specifying unused1. |
-| 1 | `unused2` | `std::uintptr_t` | `in` | `8/4B` | Value parameter (`std::uintptr_t`) specifying unused2. |
+| 0 | `reservedAbiField` | `std::uintptr_t` | `in` | `8/4B` | Reserved `std::uintptr_t` ABI slot not read by `NtGdiDdDestroyMoComp` in bitmap or surface; callers should pass zero for calling-convention compatibility. |
+| 1 | `reservedAbiFieldPrimary` | `std::uintptr_t` | `in` | `8/4B` | Reserved `std::uintptr_t` ABI slot not read by `NtGdiDdDestroyMoComp` in bitmap or surface; callers should pass zero for calling-convention compatibility. |
 
 - **Returns:** Returns `std::int32_t`.
 - **Status and boundary behavior** None observed in Build 26340 binary control flow (direct scalar/pointer return).
@@ -12527,8 +12527,8 @@ Build 26340 `GDI graphics engine` constant-return stub for `dd destroy surface` 
 
 | # | Parameter | Type | Dir | Size (x64/x86) | Description |
 | ---: | :--- | :--- | :---: | :---: | :--- |
-| 0 | `unused1` | `std::uintptr_t` | `in` | `8/4B` | Value parameter (`std::uintptr_t`) specifying unused1. |
-| 1 | `unused2` | `std::uintptr_t` | `in` | `8/4B` | Value parameter (`std::uintptr_t`) specifying unused2. |
+| 0 | `reservedAbiField` | `std::uintptr_t` | `in` | `8/4B` | Reserved `std::uintptr_t` ABI slot not read by `NtGdiDdDestroySurface` in bitmap or surface; callers should pass zero for calling-convention compatibility. |
+| 1 | `reservedAbiFieldPrimary` | `std::uintptr_t` | `in` | `8/4B` | Reserved `std::uintptr_t` ABI slot not read by `NtGdiDdDestroySurface` in bitmap or surface; callers should pass zero for calling-convention compatibility. |
 
 - **Returns:** Returns `std::int32_t`.
 - **Status and boundary behavior** None observed in Build 26340 binary control flow (direct scalar/pointer return).
@@ -12549,8 +12549,8 @@ Build 26340 `GDI graphics engine` constant-return stub for `dd end mo comp frame
 
 | # | Parameter | Type | Dir | Size (x64/x86) | Description |
 | ---: | :--- | :--- | :---: | :---: | :--- |
-| 0 | `unused1` | `std::uintptr_t` | `in` | `8/4B` | Value parameter (`std::uintptr_t`) specifying unused1. |
-| 1 | `unused2` | `std::uintptr_t` | `in` | `8/4B` | Value parameter (`std::uintptr_t`) specifying unused2. |
+| 0 | `reservedAbiField` | `std::uintptr_t` | `in` | `8/4B` | Reserved `std::uintptr_t` ABI slot not read by `NtGdiDdEndMoCompFrame` in bitmap or surface; callers should pass zero for calling-convention compatibility. |
+| 1 | `reservedAbiFieldPrimary` | `std::uintptr_t` | `in` | `8/4B` | Reserved `std::uintptr_t` ABI slot not read by `NtGdiDdEndMoCompFrame` in bitmap or surface; callers should pass zero for calling-convention compatibility. |
 
 - **Returns:** Returns `std::int32_t`.
 - **Status and boundary behavior** None observed in Build 26340 binary control flow (direct scalar/pointer return).
@@ -12571,11 +12571,11 @@ Build 26340 `GDI graphics engine` constant-return stub for `dd flip` in `gdi32fu
 
 | # | Parameter | Type | Dir | Size (x64/x86) | Description |
 | ---: | :--- | :--- | :---: | :---: | :--- |
-| 0 | `unused1` | `std::uintptr_t` | `in` | `8/4B` | Value parameter (`std::uintptr_t`) specifying unused1. |
-| 1 | `unused2` | `std::uintptr_t` | `in` | `8/4B` | Value parameter (`std::uintptr_t`) specifying unused2. |
-| 2 | `unused3` | `std::uintptr_t` | `in` | `8/4B` | Value parameter (`std::uintptr_t`) specifying unused3. |
-| 3 | `unused4` | `std::uintptr_t` | `in` | `8/4B` | Value parameter (`std::uintptr_t`) specifying unused4. |
-| 4 | `unused5` | `std::uintptr_t` | `in` | `8/4B` | Value parameter (`std::uintptr_t`) specifying unused5. |
+| 0 | `reservedAbiField` | `std::uintptr_t` | `in` | `8/4B` | Reserved `std::uintptr_t` ABI slot not read by `NtGdiDdFlip` in bitmap or surface; callers should pass zero for calling-convention compatibility. |
+| 1 | `reservedAbiFieldPrimary` | `std::uintptr_t` | `in` | `8/4B` | Reserved `std::uintptr_t` ABI slot not read by `NtGdiDdFlip` in bitmap or surface; callers should pass zero for calling-convention compatibility. |
+| 2 | `reservedAbiFieldSecondary` | `std::uintptr_t` | `in` | `8/4B` | Reserved `std::uintptr_t` ABI slot not read by `NtGdiDdFlip` in bitmap or surface; callers should pass zero for calling-convention compatibility. |
+| 3 | `reservedAbiFieldTertiary` | `std::uintptr_t` | `in` | `8/4B` | Reserved `std::uintptr_t` ABI slot not read by `NtGdiDdFlip` in bitmap or surface; callers should pass zero for calling-convention compatibility. |
+| 4 | `reservedAbiFieldQuaternary` | `std::uintptr_t` | `in` | `8/4B` | Reserved `std::uintptr_t` ABI slot not read by `NtGdiDdFlip` in bitmap or surface; callers should pass zero for calling-convention compatibility. |
 
 - **Returns:** Returns `std::int32_t`.
 - **Status and boundary behavior** None observed in Build 26340 binary control flow (direct scalar/pointer return).
@@ -12596,8 +12596,8 @@ Build 26340 `GDI graphics engine` constant-return stub for `dd flip to gdi surfa
 
 | # | Parameter | Type | Dir | Size (x64/x86) | Description |
 | ---: | :--- | :--- | :---: | :---: | :--- |
-| 0 | `unused1` | `std::uintptr_t` | `in` | `8/4B` | Value parameter (`std::uintptr_t`) specifying unused1. |
-| 1 | `unused2` | `std::uintptr_t` | `in` | `8/4B` | Value parameter (`std::uintptr_t`) specifying unused2. |
+| 0 | `reservedAbiField` | `std::uintptr_t` | `in` | `8/4B` | Reserved `std::uintptr_t` ABI slot not read by `NtGdiDdFlipToGDISurface` in bitmap or surface; callers should pass zero for calling-convention compatibility. |
+| 1 | `reservedAbiFieldPrimary` | `std::uintptr_t` | `in` | `8/4B` | Reserved `std::uintptr_t` ABI slot not read by `NtGdiDdFlipToGDISurface` in bitmap or surface; callers should pass zero for calling-convention compatibility. |
 
 - **Returns:** Returns `std::int32_t`.
 - **Status and boundary behavior** None observed in Build 26340 binary control flow (direct scalar/pointer return).
@@ -12618,8 +12618,8 @@ Build 26340 `GDI graphics engine` constant-return stub for `dd get avail driver 
 
 | # | Parameter | Type | Dir | Size (x64/x86) | Description |
 | ---: | :--- | :--- | :---: | :---: | :--- |
-| 0 | `unused1` | `std::uintptr_t` | `in` | `8/4B` | Value parameter (`std::uintptr_t`) specifying unused1. |
-| 1 | `unused2` | `std::uintptr_t` | `in` | `8/4B` | Value parameter (`std::uintptr_t`) specifying unused2. |
+| 0 | `reservedAbiField` | `std::uintptr_t` | `in` | `8/4B` | Reserved `std::uintptr_t` ABI slot not read by `NtGdiDdGetAvailDriverMemory` in bitmap or surface; callers should pass zero for calling-convention compatibility. |
+| 1 | `reservedAbiFieldPrimary` | `std::uintptr_t` | `in` | `8/4B` | Reserved `std::uintptr_t` ABI slot not read by `NtGdiDdGetAvailDriverMemory` in bitmap or surface; callers should pass zero for calling-convention compatibility. |
 
 - **Returns:** Returns `std::int32_t`.
 - **Status and boundary behavior** None observed in Build 26340 binary control flow (direct scalar/pointer return).
@@ -12640,8 +12640,8 @@ Build 26340 `GDI graphics engine` constant-return stub for `dd get blt status` i
 
 | # | Parameter | Type | Dir | Size (x64/x86) | Description |
 | ---: | :--- | :--- | :---: | :---: | :--- |
-| 0 | `unused1` | `std::uintptr_t` | `in` | `8/4B` | Value parameter (`std::uintptr_t`) specifying unused1. |
-| 1 | `unused2` | `std::uintptr_t` | `in` | `8/4B` | Value parameter (`std::uintptr_t`) specifying unused2. |
+| 0 | `reservedAbiField` | `std::uintptr_t` | `in` | `8/4B` | Reserved `std::uintptr_t` ABI slot not read by `NtGdiDdGetBltStatus` in bitmap or surface; callers should pass zero for calling-convention compatibility. |
+| 1 | `reservedAbiFieldPrimary` | `std::uintptr_t` | `in` | `8/4B` | Reserved `std::uintptr_t` ABI slot not read by `NtGdiDdGetBltStatus` in bitmap or surface; callers should pass zero for calling-convention compatibility. |
 
 - **Returns:** Returns `std::int32_t`.
 - **Status and boundary behavior** None observed in Build 26340 binary control flow (direct scalar/pointer return).
@@ -12662,8 +12662,8 @@ Build 26340 `GDI graphics engine` constant-return stub for `dd get dc` in `gdi32
 
 | # | Parameter | Type | Dir | Size (x64/x86) | Description |
 | ---: | :--- | :--- | :---: | :---: | :--- |
-| 0 | `unused1` | `std::uintptr_t` | `in` | `8/4B` | Value parameter (`std::uintptr_t`) specifying unused1. |
-| 1 | `unused2` | `std::uintptr_t` | `in` | `8/4B` | Value parameter (`std::uintptr_t`) specifying unused2. |
+| 0 | `reservedAbiField` | `std::uintptr_t` | `in` | `8/4B` | Reserved `std::uintptr_t` ABI slot not read by `NtGdiDdGetDC` in bitmap or surface; callers should pass zero for calling-convention compatibility. |
+| 1 | `reservedAbiFieldPrimary` | `std::uintptr_t` | `in` | `8/4B` | Reserved `std::uintptr_t` ABI slot not read by `NtGdiDdGetDC` in bitmap or surface; callers should pass zero for calling-convention compatibility. |
 
 - **Returns:** Returns `std::int32_t`.
 - **Status and boundary behavior** None observed in Build 26340 binary control flow (direct scalar/pointer return).
@@ -12684,8 +12684,8 @@ Build 26340 `GDI graphics engine` constant-return stub for `dd get driver info` 
 
 | # | Parameter | Type | Dir | Size (x64/x86) | Description |
 | ---: | :--- | :--- | :---: | :---: | :--- |
-| 0 | `unused1` | `std::uintptr_t` | `in` | `8/4B` | Value parameter (`std::uintptr_t`) specifying unused1. |
-| 1 | `unused2` | `std::uintptr_t` | `in` | `8/4B` | Value parameter (`std::uintptr_t`) specifying unused2. |
+| 0 | `reservedAbiField` | `std::uintptr_t` | `in` | `8/4B` | Reserved `std::uintptr_t` ABI slot not read by `NtGdiDdGetDriverInfo` in bitmap or surface; callers should pass zero for calling-convention compatibility. |
+| 1 | `reservedAbiFieldPrimary` | `std::uintptr_t` | `in` | `8/4B` | Reserved `std::uintptr_t` ABI slot not read by `NtGdiDdGetDriverInfo` in bitmap or surface; callers should pass zero for calling-convention compatibility. |
 
 - **Returns:** Returns `std::int32_t`.
 - **Status and boundary behavior** None observed in Build 26340 binary control flow (direct scalar/pointer return).
@@ -12706,7 +12706,7 @@ Build 26340 `GDI graphics engine` constant-return stub for `dd get driver state`
 
 | # | Parameter | Type | Dir | Size (x64/x86) | Description |
 | ---: | :--- | :--- | :---: | :---: | :--- |
-| 0 | `unused1` | `std::uintptr_t` | `in` | `8/4B` | Value parameter (`std::uintptr_t`) specifying unused1. |
+| 0 | `reservedAbiField` | `std::uintptr_t` | `in` | `8/4B` | Reserved `std::uintptr_t` ABI slot not read by `NtGdiDdGetDriverState` in bitmap or surface; callers should pass zero for calling-convention compatibility. |
 
 - **Returns:** Returns `std::int32_t`.
 - **Status and boundary behavior** None observed in Build 26340 binary control flow (direct scalar/pointer return).
@@ -12727,9 +12727,9 @@ Build 26340 `GDI graphics engine` constant-return stub for `dd get dx handle` in
 
 | # | Parameter | Type | Dir | Size (x64/x86) | Description |
 | ---: | :--- | :--- | :---: | :---: | :--- |
-| 0 | `unused1` | `std::uintptr_t` | `in` | `8/4B` | Value parameter (`std::uintptr_t`) specifying unused1. |
-| 1 | `unused2` | `std::uintptr_t` | `in` | `8/4B` | Value parameter (`std::uintptr_t`) specifying unused2. |
-| 2 | `unused3` | `std::uintptr_t` | `in` | `8/4B` | Value parameter (`std::uintptr_t`) specifying unused3. |
+| 0 | `reservedAbiField` | `std::uintptr_t` | `in` | `8/4B` | Reserved `std::uintptr_t` ABI slot not read by `NtGdiDdGetDxHandle` in bitmap or surface; callers should pass zero for calling-convention compatibility. |
+| 1 | `reservedAbiFieldPrimary` | `std::uintptr_t` | `in` | `8/4B` | Reserved `std::uintptr_t` ABI slot not read by `NtGdiDdGetDxHandle` in bitmap or surface; callers should pass zero for calling-convention compatibility. |
+| 2 | `reservedAbiFieldSecondary` | `std::uintptr_t` | `in` | `8/4B` | Reserved `std::uintptr_t` ABI slot not read by `NtGdiDdGetDxHandle` in bitmap or surface; callers should pass zero for calling-convention compatibility. |
 
 - **Returns:** Returns `std::int32_t`.
 - **Status and boundary behavior** None observed in Build 26340 binary control flow (direct scalar/pointer return).
@@ -12750,8 +12750,8 @@ Build 26340 `GDI graphics engine` constant-return stub for `dd get flip status` 
 
 | # | Parameter | Type | Dir | Size (x64/x86) | Description |
 | ---: | :--- | :--- | :---: | :---: | :--- |
-| 0 | `unused1` | `std::uintptr_t` | `in` | `8/4B` | Value parameter (`std::uintptr_t`) specifying unused1. |
-| 1 | `unused2` | `std::uintptr_t` | `in` | `8/4B` | Value parameter (`std::uintptr_t`) specifying unused2. |
+| 0 | `reservedAbiField` | `std::uintptr_t` | `in` | `8/4B` | Reserved `std::uintptr_t` ABI slot not read by `NtGdiDdGetFlipStatus` in bitmap or surface; callers should pass zero for calling-convention compatibility. |
+| 1 | `reservedAbiFieldPrimary` | `std::uintptr_t` | `in` | `8/4B` | Reserved `std::uintptr_t` ABI slot not read by `NtGdiDdGetFlipStatus` in bitmap or surface; callers should pass zero for calling-convention compatibility. |
 
 - **Returns:** Returns `std::int32_t`.
 - **Status and boundary behavior** None observed in Build 26340 binary control flow (direct scalar/pointer return).
@@ -12772,8 +12772,8 @@ Build 26340 `GDI graphics engine` constant-return stub for `dd get internal mo c
 
 | # | Parameter | Type | Dir | Size (x64/x86) | Description |
 | ---: | :--- | :--- | :---: | :---: | :--- |
-| 0 | `unused1` | `std::uintptr_t` | `in` | `8/4B` | Value parameter (`std::uintptr_t`) specifying unused1. |
-| 1 | `unused2` | `std::uintptr_t` | `in` | `8/4B` | Value parameter (`std::uintptr_t`) specifying unused2. |
+| 0 | `reservedAbiField` | `std::uintptr_t` | `in` | `8/4B` | Reserved `std::uintptr_t` ABI slot not read by `NtGdiDdGetInternalMoCompInfo` in bitmap or surface; callers should pass zero for calling-convention compatibility. |
+| 1 | `reservedAbiFieldPrimary` | `std::uintptr_t` | `in` | `8/4B` | Reserved `std::uintptr_t` ABI slot not read by `NtGdiDdGetInternalMoCompInfo` in bitmap or surface; callers should pass zero for calling-convention compatibility. |
 
 - **Returns:** Returns `std::int32_t`.
 - **Status and boundary behavior** None observed in Build 26340 binary control flow (direct scalar/pointer return).
@@ -12794,8 +12794,8 @@ Build 26340 `GDI graphics engine` constant-return stub for `dd get mo comp buff 
 
 | # | Parameter | Type | Dir | Size (x64/x86) | Description |
 | ---: | :--- | :--- | :---: | :---: | :--- |
-| 0 | `unused1` | `std::uintptr_t` | `in` | `8/4B` | Value parameter (`std::uintptr_t`) specifying unused1. |
-| 1 | `unused2` | `std::uintptr_t` | `in` | `8/4B` | Value parameter (`std::uintptr_t`) specifying unused2. |
+| 0 | `reservedAbiField` | `std::uintptr_t` | `in` | `8/4B` | Reserved `std::uintptr_t` ABI slot not read by `NtGdiDdGetMoCompBuffInfo` in bitmap or surface; callers should pass zero for calling-convention compatibility. |
+| 1 | `reservedAbiFieldPrimary` | `std::uintptr_t` | `in` | `8/4B` | Reserved `std::uintptr_t` ABI slot not read by `NtGdiDdGetMoCompBuffInfo` in bitmap or surface; callers should pass zero for calling-convention compatibility. |
 
 - **Returns:** Returns `std::int32_t`.
 - **Status and boundary behavior** None observed in Build 26340 binary control flow (direct scalar/pointer return).
@@ -12816,8 +12816,8 @@ Build 26340 `GDI graphics engine` constant-return stub for `dd get mo comp forma
 
 | # | Parameter | Type | Dir | Size (x64/x86) | Description |
 | ---: | :--- | :--- | :---: | :---: | :--- |
-| 0 | `unused1` | `std::uintptr_t` | `in` | `8/4B` | Value parameter (`std::uintptr_t`) specifying unused1. |
-| 1 | `unused2` | `std::uintptr_t` | `in` | `8/4B` | Value parameter (`std::uintptr_t`) specifying unused2. |
+| 0 | `reservedAbiField` | `std::uintptr_t` | `in` | `8/4B` | Reserved `std::uintptr_t` ABI slot not read by `NtGdiDdGetMoCompFormats` in bitmap or surface; callers should pass zero for calling-convention compatibility. |
+| 1 | `reservedAbiFieldPrimary` | `std::uintptr_t` | `in` | `8/4B` | Reserved `std::uintptr_t` ABI slot not read by `NtGdiDdGetMoCompFormats` in bitmap or surface; callers should pass zero for calling-convention compatibility. |
 
 - **Returns:** Returns `std::int32_t`.
 - **Status and boundary behavior** None observed in Build 26340 binary control flow (direct scalar/pointer return).
@@ -12838,8 +12838,8 @@ Build 26340 `GDI graphics engine` constant-return stub for `dd get mo comp guids
 
 | # | Parameter | Type | Dir | Size (x64/x86) | Description |
 | ---: | :--- | :--- | :---: | :---: | :--- |
-| 0 | `unused1` | `std::uintptr_t` | `in` | `8/4B` | Value parameter (`std::uintptr_t`) specifying unused1. |
-| 1 | `unused2` | `std::uintptr_t` | `in` | `8/4B` | Value parameter (`std::uintptr_t`) specifying unused2. |
+| 0 | `reservedAbiField` | `std::uintptr_t` | `in` | `8/4B` | Reserved `std::uintptr_t` ABI slot not read by `NtGdiDdGetMoCompGuids` in bitmap or surface; callers should pass zero for calling-convention compatibility. |
+| 1 | `reservedAbiFieldPrimary` | `std::uintptr_t` | `in` | `8/4B` | Reserved `std::uintptr_t` ABI slot not read by `NtGdiDdGetMoCompGuids` in bitmap or surface; callers should pass zero for calling-convention compatibility. |
 
 - **Returns:** Returns `std::int32_t`.
 - **Status and boundary behavior** None observed in Build 26340 binary control flow (direct scalar/pointer return).
@@ -12860,8 +12860,8 @@ Build 26340 `GDI graphics engine` constant-return stub for `dd get scan line` in
 
 | # | Parameter | Type | Dir | Size (x64/x86) | Description |
 | ---: | :--- | :--- | :---: | :---: | :--- |
-| 0 | `unused1` | `std::uintptr_t` | `in` | `8/4B` | Value parameter (`std::uintptr_t`) specifying unused1. |
-| 1 | `unused2` | `std::uintptr_t` | `in` | `8/4B` | Value parameter (`std::uintptr_t`) specifying unused2. |
+| 0 | `reservedAbiField` | `std::uintptr_t` | `in` | `8/4B` | Reserved `std::uintptr_t` ABI slot not read by `NtGdiDdGetScanLine` in bitmap or surface; callers should pass zero for calling-convention compatibility. |
+| 1 | `reservedAbiFieldPrimary` | `std::uintptr_t` | `in` | `8/4B` | Reserved `std::uintptr_t` ABI slot not read by `NtGdiDdGetScanLine` in bitmap or surface; callers should pass zero for calling-convention compatibility. |
 
 - **Returns:** Returns `std::int32_t`.
 - **Status and boundary behavior** None observed in Build 26340 binary control flow (direct scalar/pointer return).
@@ -12882,9 +12882,9 @@ Build 26340 `GDI graphics engine` constant-return stub for `dd lock` in `gdi32fu
 
 | # | Parameter | Type | Dir | Size (x64/x86) | Description |
 | ---: | :--- | :--- | :---: | :---: | :--- |
-| 0 | `unused1` | `std::uintptr_t` | `in` | `8/4B` | Value parameter (`std::uintptr_t`) specifying unused1. |
-| 1 | `unused2` | `std::uintptr_t` | `in` | `8/4B` | Value parameter (`std::uintptr_t`) specifying unused2. |
-| 2 | `unused3` | `std::uintptr_t` | `in` | `8/4B` | Value parameter (`std::uintptr_t`) specifying unused3. |
+| 0 | `reservedAbiField` | `std::uintptr_t` | `in` | `8/4B` | Reserved `std::uintptr_t` ABI slot not read by `NtGdiDdLock` in bitmap or surface; callers should pass zero for calling-convention compatibility. |
+| 1 | `reservedAbiFieldPrimary` | `std::uintptr_t` | `in` | `8/4B` | Reserved `std::uintptr_t` ABI slot not read by `NtGdiDdLock` in bitmap or surface; callers should pass zero for calling-convention compatibility. |
+| 2 | `reservedAbiFieldSecondary` | `std::uintptr_t` | `in` | `8/4B` | Reserved `std::uintptr_t` ABI slot not read by `NtGdiDdLock` in bitmap or surface; callers should pass zero for calling-convention compatibility. |
 
 - **Returns:** Returns `std::int32_t`.
 - **Status and boundary behavior** None observed in Build 26340 binary control flow (direct scalar/pointer return).
@@ -12905,8 +12905,8 @@ Build 26340 `GDI graphics engine` constant-return stub for `dd lock d3 d` in `gd
 
 | # | Parameter | Type | Dir | Size (x64/x86) | Description |
 | ---: | :--- | :--- | :---: | :---: | :--- |
-| 0 | `unused1` | `std::uintptr_t` | `in` | `8/4B` | Value parameter (`std::uintptr_t`) specifying unused1. |
-| 1 | `unused2` | `std::uintptr_t` | `in` | `8/4B` | Value parameter (`std::uintptr_t`) specifying unused2. |
+| 0 | `reservedAbiField` | `std::uintptr_t` | `in` | `8/4B` | Reserved `std::uintptr_t` ABI slot not read by `NtGdiDdLockD3D` in bitmap or surface; callers should pass zero for calling-convention compatibility. |
+| 1 | `reservedAbiFieldPrimary` | `std::uintptr_t` | `in` | `8/4B` | Reserved `std::uintptr_t` ABI slot not read by `NtGdiDdLockD3D` in bitmap or surface; callers should pass zero for calling-convention compatibility. |
 
 - **Returns:** Returns `std::int32_t`.
 - **Status and boundary behavior** None observed in Build 26340 binary control flow (direct scalar/pointer return).
@@ -12919,7 +12919,7 @@ if (res.has_value() && (*res != 0)) { /* consume *res */ }
 
 **Kind:** `Function` | **Ordinal:** `1545` | **RVA:** `0x88620` | **CC:** `stdcall` | **x86 stack:** `8B`
 
-Executes GDI graphics engine `dd notify fullscreen sprite update` operation in `gdi32full.dll`; delegates to `win32u!NtGdiDdNotifyFullscreenSpriteUpdate`; reaches syscall(s) `NtGdiDdNotifyFullscreenSpriteUpdate`.
+Routine `NtGdiDdNotifyFullscreenSpriteUpdate` in the GDI graphics engine (`gdi32full.dll`) implements dd notify fullscreen sprite update; invokes `win32u!NtGdiDdNotifyFullscreenSpriteUpdate`; reaches syscall(s) `NtGdiDdNotifyFullscreenSpriteUpdate`.
 
 - **Internal Behavior / Modes:** Thin forwarding/tail-call wrapper delegating directly to inner implementation.
 - **Direct Callees:** `win32u!NtGdiDdNotifyFullscreenSpriteUpdate`
@@ -12950,17 +12950,17 @@ Build 26340 `GDI graphics engine` constant-return stub for `dd query direct draw
 
 | # | Parameter | Type | Dir | Size (x64/x86) | Description |
 | ---: | :--- | :--- | :---: | :---: | :--- |
-| 0 | `unused1` | `std::uintptr_t` | `in` | `8/4B` | Value parameter (`std::uintptr_t`) specifying unused1. |
-| 1 | `unused2` | `std::uintptr_t` | `in` | `8/4B` | Value parameter (`std::uintptr_t`) specifying unused2. |
-| 2 | `unused3` | `std::uintptr_t` | `in` | `8/4B` | Value parameter (`std::uintptr_t`) specifying unused3. |
-| 3 | `unused4` | `std::uintptr_t` | `in` | `8/4B` | Value parameter (`std::uintptr_t`) specifying unused4. |
-| 4 | `unused5` | `std::uintptr_t` | `in` | `8/4B` | Value parameter (`std::uintptr_t`) specifying unused5. |
-| 5 | `unused6` | `std::uintptr_t` | `in` | `8/4B` | Value parameter (`std::uintptr_t`) specifying unused6. |
-| 6 | `unused7` | `std::uintptr_t` | `in` | `8/4B` | Value parameter (`std::uintptr_t`) specifying unused7. |
-| 7 | `unused8` | `std::uintptr_t` | `in` | `8/4B` | Value parameter (`std::uintptr_t`) specifying unused8. |
-| 8 | `unused9` | `std::uintptr_t` | `in` | `8/4B` | Value parameter (`std::uintptr_t`) specifying unused9. |
-| 9 | `unused10` | `std::uintptr_t` | `in` | `8/4B` | Value parameter (`std::uintptr_t`) specifying unused10. |
-| 10 | `unused11` | `std::uintptr_t` | `in` | `8/4B` | Value parameter (`std::uintptr_t`) specifying unused11. |
+| 0 | `reservedAbiField` | `std::uintptr_t` | `in` | `8/4B` | Reserved `std::uintptr_t` ABI slot not read by `NtGdiDdQueryDirectDrawObject` in bitmap or surface; callers should pass zero for calling-convention compatibility. |
+| 1 | `reservedAbiFieldPrimary` | `std::uintptr_t` | `in` | `8/4B` | Reserved `std::uintptr_t` ABI slot not read by `NtGdiDdQueryDirectDrawObject` in bitmap or surface; callers should pass zero for calling-convention compatibility. |
+| 2 | `reservedAbiFieldSecondary` | `std::uintptr_t` | `in` | `8/4B` | Reserved `std::uintptr_t` ABI slot not read by `NtGdiDdQueryDirectDrawObject` in bitmap or surface; callers should pass zero for calling-convention compatibility. |
+| 3 | `reservedAbiFieldTertiary` | `std::uintptr_t` | `in` | `8/4B` | Reserved `std::uintptr_t` ABI slot not read by `NtGdiDdQueryDirectDrawObject` in bitmap or surface; callers should pass zero for calling-convention compatibility. |
+| 4 | `reservedAbiFieldQuaternary` | `std::uintptr_t` | `in` | `8/4B` | Reserved `std::uintptr_t` ABI slot not read by `NtGdiDdQueryDirectDrawObject` in bitmap or surface; callers should pass zero for calling-convention compatibility. |
+| 5 | `reservedAbiFieldExtra` | `std::uintptr_t` | `in` | `8/4B` | Reserved `std::uintptr_t` ABI slot not read by `NtGdiDdQueryDirectDrawObject` in bitmap or surface; callers should pass zero for calling-convention compatibility. |
+| 6 | `reservedAbiFieldAux` | `std::uintptr_t` | `in` | `8/4B` | Reserved `std::uintptr_t` ABI slot not read by `NtGdiDdQueryDirectDrawObject` in bitmap or surface; callers should pass zero for calling-convention compatibility. |
+| 7 | `reservedAbiFieldAlt` | `std::uintptr_t` | `in` | `8/4B` | Reserved `std::uintptr_t` ABI slot not read by `NtGdiDdQueryDirectDrawObject` in bitmap or surface; callers should pass zero for calling-convention compatibility. |
+| 8 | `reservedAbiFieldNext` | `std::uintptr_t` | `in` | `8/4B` | Reserved `std::uintptr_t` ABI slot not read by `NtGdiDdQueryDirectDrawObject` in bitmap or surface; callers should pass zero for calling-convention compatibility. |
+| 9 | `reservedAbiFieldTail` | `std::uintptr_t` | `in` | `8/4B` | Reserved `std::uintptr_t` ABI slot not read by `NtGdiDdQueryDirectDrawObject` in bitmap or surface; callers should pass zero for calling-convention compatibility. |
+| 10 | `reservedAbiFieldFinal` | `std::uintptr_t` | `in` | `8/4B` | Reserved `std::uintptr_t` ABI slot not read by `NtGdiDdQueryDirectDrawObject` in bitmap or surface; callers should pass zero for calling-convention compatibility. |
 
 - **Returns:** Returns `std::int32_t`.
 - **Status and boundary behavior** None observed in Build 26340 binary control flow (direct scalar/pointer return).
@@ -12981,8 +12981,8 @@ Build 26340 `GDI graphics engine` constant-return stub for `dd query mo comp sta
 
 | # | Parameter | Type | Dir | Size (x64/x86) | Description |
 | ---: | :--- | :--- | :---: | :---: | :--- |
-| 0 | `unused1` | `std::uintptr_t` | `in` | `8/4B` | Value parameter (`std::uintptr_t`) specifying unused1. |
-| 1 | `unused2` | `std::uintptr_t` | `in` | `8/4B` | Value parameter (`std::uintptr_t`) specifying unused2. |
+| 0 | `reservedAbiField` | `std::uintptr_t` | `in` | `8/4B` | Reserved `std::uintptr_t` ABI slot not read by `NtGdiDdQueryMoCompStatus` in bitmap or surface; callers should pass zero for calling-convention compatibility. |
+| 1 | `reservedAbiFieldPrimary` | `std::uintptr_t` | `in` | `8/4B` | Reserved `std::uintptr_t` ABI slot not read by `NtGdiDdQueryMoCompStatus` in bitmap or surface; callers should pass zero for calling-convention compatibility. |
 
 - **Returns:** Returns `std::int32_t`.
 - **Status and boundary behavior** None observed in Build 26340 binary control flow (direct scalar/pointer return).
@@ -12995,7 +12995,7 @@ if (res.has_value() && (*res != 0)) { /* consume *res */ }
 
 **Kind:** `Function` | **Ordinal:** `1548` | **RVA:** `0x88630` | **CC:** `stdcall` | **x86 stack:** `0B`
 
-Executes GDI graphics engine `dd query vis rgn uniqueness` operation in `gdi32full.dll`; delegates to `win32u!NtGdiDdQueryVisRgnUniqueness`; reaches syscall(s) `NtGdiDdQueryVisRgnUniqueness`.
+Routine `NtGdiDdQueryVisRgnUniqueness` in the GDI graphics engine (`gdi32full.dll`) implements dd query vis rgn uniqueness; invokes `win32u!NtGdiDdQueryVisRgnUniqueness`; reaches syscall(s) `NtGdiDdQueryVisRgnUniqueness`.
 
 - **Internal Behavior / Modes:** Thin forwarding/tail-call wrapper delegating directly to inner implementation.
 - **Direct Callees:** `win32u!NtGdiDdQueryVisRgnUniqueness`
@@ -13021,8 +13021,8 @@ Build 26340 `GDI graphics engine` constant-return stub for `dd reenable direct d
 
 | # | Parameter | Type | Dir | Size (x64/x86) | Description |
 | ---: | :--- | :--- | :---: | :---: | :--- |
-| 0 | `unused1` | `std::uintptr_t` | `in` | `8/4B` | Value parameter (`std::uintptr_t`) specifying unused1. |
-| 1 | `unused2` | `std::uintptr_t` | `in` | `8/4B` | Value parameter (`std::uintptr_t`) specifying unused2. |
+| 0 | `reservedAbiField` | `std::uintptr_t` | `in` | `8/4B` | Reserved `std::uintptr_t` ABI slot not read by `NtGdiDdReenableDirectDrawObject` in bitmap or surface; callers should pass zero for calling-convention compatibility. |
+| 1 | `reservedAbiFieldPrimary` | `std::uintptr_t` | `in` | `8/4B` | Reserved `std::uintptr_t` ABI slot not read by `NtGdiDdReenableDirectDrawObject` in bitmap or surface; callers should pass zero for calling-convention compatibility. |
 
 - **Returns:** Returns `std::int32_t`.
 - **Status and boundary behavior** None observed in Build 26340 binary control flow (direct scalar/pointer return).
@@ -13043,7 +13043,7 @@ Build 26340 `GDI graphics engine` constant-return stub for `dd release dc` in `g
 
 | # | Parameter | Type | Dir | Size (x64/x86) | Description |
 | ---: | :--- | :--- | :---: | :---: | :--- |
-| 0 | `unused1` | `std::uintptr_t` | `in` | `8/4B` | Value parameter (`std::uintptr_t`) specifying unused1. |
+| 0 | `reservedAbiField` | `std::uintptr_t` | `in` | `8/4B` | Reserved `std::uintptr_t` ABI slot not read by `NtGdiDdReleaseDC` in bitmap or surface; callers should pass zero for calling-convention compatibility. |
 
 - **Returns:** Returns `std::int32_t`.
 - **Status and boundary behavior** None observed in Build 26340 binary control flow (direct scalar/pointer return).
@@ -13064,8 +13064,8 @@ Build 26340 `GDI graphics engine` constant-return stub for `dd render mo comp` i
 
 | # | Parameter | Type | Dir | Size (x64/x86) | Description |
 | ---: | :--- | :--- | :---: | :---: | :--- |
-| 0 | `unused1` | `std::uintptr_t` | `in` | `8/4B` | Value parameter (`std::uintptr_t`) specifying unused1. |
-| 1 | `unused2` | `std::uintptr_t` | `in` | `8/4B` | Value parameter (`std::uintptr_t`) specifying unused2. |
+| 0 | `reservedAbiField` | `std::uintptr_t` | `in` | `8/4B` | Reserved `std::uintptr_t` ABI slot not read by `NtGdiDdRenderMoComp` in bitmap or surface; callers should pass zero for calling-convention compatibility. |
+| 1 | `reservedAbiFieldPrimary` | `std::uintptr_t` | `in` | `8/4B` | Reserved `std::uintptr_t` ABI slot not read by `NtGdiDdRenderMoComp` in bitmap or surface; callers should pass zero for calling-convention compatibility. |
 
 - **Returns:** Returns `std::int32_t`.
 - **Status and boundary behavior** None observed in Build 26340 binary control flow (direct scalar/pointer return).
@@ -13086,8 +13086,8 @@ Build 26340 `GDI graphics engine` constant-return stub for `dd reset visrgn` in 
 
 | # | Parameter | Type | Dir | Size (x64/x86) | Description |
 | ---: | :--- | :--- | :---: | :---: | :--- |
-| 0 | `unused1` | `std::uintptr_t` | `in` | `8/4B` | Value parameter (`std::uintptr_t`) specifying unused1. |
-| 1 | `unused2` | `std::uintptr_t` | `in` | `8/4B` | Value parameter (`std::uintptr_t`) specifying unused2. |
+| 0 | `reservedAbiField` | `std::uintptr_t` | `in` | `8/4B` | Reserved `std::uintptr_t` ABI slot not read by `NtGdiDdResetVisrgn` in bitmap or surface; callers should pass zero for calling-convention compatibility. |
+| 1 | `reservedAbiFieldPrimary` | `std::uintptr_t` | `in` | `8/4B` | Reserved `std::uintptr_t` ABI slot not read by `NtGdiDdResetVisrgn` in bitmap or surface; callers should pass zero for calling-convention compatibility. |
 
 - **Returns:** Returns `std::int32_t`.
 - **Status and boundary behavior** None observed in Build 26340 binary control flow (direct scalar/pointer return).
@@ -13108,8 +13108,8 @@ Build 26340 `GDI graphics engine` constant-return stub for `dd set color key` in
 
 | # | Parameter | Type | Dir | Size (x64/x86) | Description |
 | ---: | :--- | :--- | :---: | :---: | :--- |
-| 0 | `unused1` | `std::uintptr_t` | `in` | `8/4B` | Value parameter (`std::uintptr_t`) specifying unused1. |
-| 1 | `unused2` | `std::uintptr_t` | `in` | `8/4B` | Value parameter (`std::uintptr_t`) specifying unused2. |
+| 0 | `reservedAbiField` | `std::uintptr_t` | `in` | `8/4B` | Reserved `std::uintptr_t` ABI slot not read by `NtGdiDdSetColorKey` in brush, pen, or color state; callers should pass zero for calling-convention compatibility. |
+| 1 | `reservedAbiFieldPrimary` | `std::uintptr_t` | `in` | `8/4B` | Reserved `std::uintptr_t` ABI slot not read by `NtGdiDdSetColorKey` in brush, pen, or color state; callers should pass zero for calling-convention compatibility. |
 
 - **Returns:** Returns `std::int32_t`.
 - **Status and boundary behavior** None observed in Build 26340 binary control flow (direct scalar/pointer return).
@@ -13130,8 +13130,8 @@ Build 26340 `GDI graphics engine` constant-return stub for `dd set exclusive mod
 
 | # | Parameter | Type | Dir | Size (x64/x86) | Description |
 | ---: | :--- | :--- | :---: | :---: | :--- |
-| 0 | `unused1` | `std::uintptr_t` | `in` | `8/4B` | Value parameter (`std::uintptr_t`) specifying unused1. |
-| 1 | `unused2` | `std::uintptr_t` | `in` | `8/4B` | Value parameter (`std::uintptr_t`) specifying unused2. |
+| 0 | `reservedAbiField` | `std::uintptr_t` | `in` | `8/4B` | Reserved `std::uintptr_t` ABI slot not read by `NtGdiDdSetExclusiveMode` in bitmap or surface; callers should pass zero for calling-convention compatibility. |
+| 1 | `reservedAbiFieldPrimary` | `std::uintptr_t` | `in` | `8/4B` | Reserved `std::uintptr_t` ABI slot not read by `NtGdiDdSetExclusiveMode` in bitmap or surface; callers should pass zero for calling-convention compatibility. |
 
 - **Returns:** Returns `std::int32_t`.
 - **Status and boundary behavior** None observed in Build 26340 binary control flow (direct scalar/pointer return).
@@ -13152,9 +13152,9 @@ Build 26340 `GDI graphics engine` constant-return stub for `dd set gamma ramp` i
 
 | # | Parameter | Type | Dir | Size (x64/x86) | Description |
 | ---: | :--- | :--- | :---: | :---: | :--- |
-| 0 | `unused1` | `std::uintptr_t` | `in` | `8/4B` | Value parameter (`std::uintptr_t`) specifying unused1. |
-| 1 | `unused2` | `std::uintptr_t` | `in` | `8/4B` | Value parameter (`std::uintptr_t`) specifying unused2. |
-| 2 | `unused3` | `std::uintptr_t` | `in` | `8/4B` | Value parameter (`std::uintptr_t`) specifying unused3. |
+| 0 | `reservedAbiField` | `std::uintptr_t` | `in` | `8/4B` | Reserved `std::uintptr_t` ABI slot not read by `NtGdiDdSetGammaRamp` in bitmap or surface; callers should pass zero for calling-convention compatibility. |
+| 1 | `reservedAbiFieldPrimary` | `std::uintptr_t` | `in` | `8/4B` | Reserved `std::uintptr_t` ABI slot not read by `NtGdiDdSetGammaRamp` in bitmap or surface; callers should pass zero for calling-convention compatibility. |
+| 2 | `reservedAbiFieldSecondary` | `std::uintptr_t` | `in` | `8/4B` | Reserved `std::uintptr_t` ABI slot not read by `NtGdiDdSetGammaRamp` in bitmap or surface; callers should pass zero for calling-convention compatibility. |
 
 - **Returns:** Returns `std::int32_t`.
 - **Status and boundary behavior** None observed in Build 26340 binary control flow (direct scalar/pointer return).
@@ -13175,9 +13175,9 @@ Build 26340 `GDI graphics engine` constant-return stub for `dd set overlay posit
 
 | # | Parameter | Type | Dir | Size (x64/x86) | Description |
 | ---: | :--- | :--- | :---: | :---: | :--- |
-| 0 | `unused1` | `std::uintptr_t` | `in` | `8/4B` | Value parameter (`std::uintptr_t`) specifying unused1. |
-| 1 | `unused2` | `std::uintptr_t` | `in` | `8/4B` | Value parameter (`std::uintptr_t`) specifying unused2. |
-| 2 | `unused3` | `std::uintptr_t` | `in` | `8/4B` | Value parameter (`std::uintptr_t`) specifying unused3. |
+| 0 | `reservedAbiField` | `std::uintptr_t` | `in` | `8/4B` | Reserved `std::uintptr_t` ABI slot not read by `NtGdiDdSetOverlayPosition` in bitmap or surface; callers should pass zero for calling-convention compatibility. |
+| 1 | `reservedAbiFieldPrimary` | `std::uintptr_t` | `in` | `8/4B` | Reserved `std::uintptr_t` ABI slot not read by `NtGdiDdSetOverlayPosition` in bitmap or surface; callers should pass zero for calling-convention compatibility. |
+| 2 | `reservedAbiFieldSecondary` | `std::uintptr_t` | `in` | `8/4B` | Reserved `std::uintptr_t` ABI slot not read by `NtGdiDdSetOverlayPosition` in bitmap or surface; callers should pass zero for calling-convention compatibility. |
 
 - **Returns:** Returns `std::int32_t`.
 - **Status and boundary behavior** None observed in Build 26340 binary control flow (direct scalar/pointer return).
@@ -13220,8 +13220,8 @@ Build 26340 `GDI graphics engine` constant-return stub for `dd unlock` in `gdi32
 
 | # | Parameter | Type | Dir | Size (x64/x86) | Description |
 | ---: | :--- | :--- | :---: | :---: | :--- |
-| 0 | `unused1` | `std::uintptr_t` | `in` | `8/4B` | Value parameter (`std::uintptr_t`) specifying unused1. |
-| 1 | `unused2` | `std::uintptr_t` | `in` | `8/4B` | Value parameter (`std::uintptr_t`) specifying unused2. |
+| 0 | `reservedAbiField` | `std::uintptr_t` | `in` | `8/4B` | Reserved `std::uintptr_t` ABI slot not read by `NtGdiDdUnlock` in bitmap or surface; callers should pass zero for calling-convention compatibility. |
+| 1 | `reservedAbiFieldPrimary` | `std::uintptr_t` | `in` | `8/4B` | Reserved `std::uintptr_t` ABI slot not read by `NtGdiDdUnlock` in bitmap or surface; callers should pass zero for calling-convention compatibility. |
 
 - **Returns:** Returns `std::int32_t`.
 - **Status and boundary behavior** None observed in Build 26340 binary control flow (direct scalar/pointer return).
@@ -13242,8 +13242,8 @@ Build 26340 `GDI graphics engine` constant-return stub for `dd unlock d3 d` in `
 
 | # | Parameter | Type | Dir | Size (x64/x86) | Description |
 | ---: | :--- | :--- | :---: | :---: | :--- |
-| 0 | `unused1` | `std::uintptr_t` | `in` | `8/4B` | Value parameter (`std::uintptr_t`) specifying unused1. |
-| 1 | `unused2` | `std::uintptr_t` | `in` | `8/4B` | Value parameter (`std::uintptr_t`) specifying unused2. |
+| 0 | `reservedAbiField` | `std::uintptr_t` | `in` | `8/4B` | Reserved `std::uintptr_t` ABI slot not read by `NtGdiDdUnlockD3D` in bitmap or surface; callers should pass zero for calling-convention compatibility. |
+| 1 | `reservedAbiFieldPrimary` | `std::uintptr_t` | `in` | `8/4B` | Reserved `std::uintptr_t` ABI slot not read by `NtGdiDdUnlockD3D` in bitmap or surface; callers should pass zero for calling-convention compatibility. |
 
 - **Returns:** Returns `std::int32_t`.
 - **Status and boundary behavior** None observed in Build 26340 binary control flow (direct scalar/pointer return).
@@ -13264,9 +13264,9 @@ Build 26340 `GDI graphics engine` constant-return stub for `dd update overlay` i
 
 | # | Parameter | Type | Dir | Size (x64/x86) | Description |
 | ---: | :--- | :--- | :---: | :---: | :--- |
-| 0 | `unused1` | `std::uintptr_t` | `in` | `8/4B` | Value parameter (`std::uintptr_t`) specifying unused1. |
-| 1 | `unused2` | `std::uintptr_t` | `in` | `8/4B` | Value parameter (`std::uintptr_t`) specifying unused2. |
-| 2 | `unused3` | `std::uintptr_t` | `in` | `8/4B` | Value parameter (`std::uintptr_t`) specifying unused3. |
+| 0 | `reservedAbiField` | `std::uintptr_t` | `in` | `8/4B` | Reserved `std::uintptr_t` ABI slot not read by `NtGdiDdUpdateOverlay` in bitmap or surface; callers should pass zero for calling-convention compatibility. |
+| 1 | `reservedAbiFieldPrimary` | `std::uintptr_t` | `in` | `8/4B` | Reserved `std::uintptr_t` ABI slot not read by `NtGdiDdUpdateOverlay` in bitmap or surface; callers should pass zero for calling-convention compatibility. |
+| 2 | `reservedAbiFieldSecondary` | `std::uintptr_t` | `in` | `8/4B` | Reserved `std::uintptr_t` ABI slot not read by `NtGdiDdUpdateOverlay` in bitmap or surface; callers should pass zero for calling-convention compatibility. |
 
 - **Returns:** Returns `std::int32_t`.
 - **Status and boundary behavior** None observed in Build 26340 binary control flow (direct scalar/pointer return).
@@ -13287,8 +13287,8 @@ Build 26340 `GDI graphics engine` constant-return stub for `dd wait for vertical
 
 | # | Parameter | Type | Dir | Size (x64/x86) | Description |
 | ---: | :--- | :--- | :---: | :---: | :--- |
-| 0 | `unused1` | `std::uintptr_t` | `in` | `8/4B` | Value parameter (`std::uintptr_t`) specifying unused1. |
-| 1 | `unused2` | `std::uintptr_t` | `in` | `8/4B` | Value parameter (`std::uintptr_t`) specifying unused2. |
+| 0 | `reservedAbiField` | `std::uintptr_t` | `in` | `8/4B` | Reserved `std::uintptr_t` ABI slot not read by `NtGdiDdWaitForVerticalBlank` in bitmap or surface; callers should pass zero for calling-convention compatibility. |
+| 1 | `reservedAbiFieldPrimary` | `std::uintptr_t` | `in` | `8/4B` | Reserved `std::uintptr_t` ABI slot not read by `NtGdiDdWaitForVerticalBlank` in bitmap or surface; callers should pass zero for calling-convention compatibility. |
 
 - **Returns:** Returns `std::int32_t`.
 - **Status and boundary behavior** None observed in Build 26340 binary control flow (direct scalar/pointer return).
@@ -13301,7 +13301,7 @@ if (res.has_value() && (*res != 0)) { /* consume *res */ }
 
 **Kind:** `Function` | **Ordinal:** `1562` | **RVA:** `0x88640` | **CC:** `stdcall` | **x86 stack:** `4B`
 
-Deletes client obj within the GDI graphics engine; delegates to `win32u!NtGdiDeleteClientObj` (deletes client obj within the GDI graphics engine; delegates to `win32kfull!GreDeleteClientObj`); reaches syscall(s) `NtGdiDeleteClientObj`.
+Routine `NtGdiDeleteClientObj` in the GDI graphics engine (`gdi32full.dll`) deletes client obj; invokes `win32u!NtGdiDeleteClientObj`; reaches syscall(s) `NtGdiDeleteClientObj`.
 
 - **Internal Behavior / Modes:** Thin forwarding/tail-call wrapper delegating directly to inner implementation.
 - **Direct Callees:** `win32u!NtGdiDeleteClientObj`
@@ -13323,7 +13323,7 @@ if (res.has_value()) { /* consume *res */ }
 
 **Kind:** `Function` | **Ordinal:** `1563` | **RVA:** `0x88650` | **CC:** `stdcall` | **x86 stack:** `4B`
 
-Deletes color space within the GDI graphics engine; delegates to `win32u!NtGdiDeleteColorSpace`; reaches syscall(s) `NtGdiDeleteColorSpace`.
+Routine `NtGdiDeleteColorSpace` in the GDI graphics engine (`gdi32full.dll`) deletes color space; invokes `win32u!NtGdiDeleteColorSpace`; reaches syscall(s) `NtGdiDeleteColorSpace`.
 
 - **Internal Behavior / Modes:** Thin forwarding/tail-call wrapper delegating directly to inner implementation.
 - **Direct Callees:** `win32u!NtGdiDeleteColorSpace`
@@ -13345,7 +13345,7 @@ if (res.has_value() && (*res != 0)) { /* consume *res */ }
 
 **Kind:** `Function` | **Ordinal:** `1564` | **RVA:** `0x88660` | **CC:** `stdcall` | **x86 stack:** `8B`
 
-Deletes color transform within the GDI graphics engine; delegates to `win32u!NtGdiDeleteColorTransform`; reaches syscall(s) `NtGdiDeleteColorTransform`.
+Routine `NtGdiDeleteColorTransform` in the GDI graphics engine (`gdi32full.dll`) deletes color transform; invokes `win32u!NtGdiDeleteColorTransform`; reaches syscall(s) `NtGdiDeleteColorTransform`.
 
 - **Internal Behavior / Modes:** Thin forwarding/tail-call wrapper delegating directly to inner implementation.
 - **Direct Callees:** `win32u!NtGdiDeleteColorTransform`
@@ -13368,7 +13368,7 @@ if (res.has_value()) { /* consume *res */ }
 
 **Kind:** `Function` | **Ordinal:** `1565` | **RVA:** `0x88670` | **CC:** `stdcall` | **x86 stack:** `4B`
 
-Deletes object app within the GDI graphics engine; delegates to `win32u!NtGdiDeleteObjectApp`; reaches syscall(s) `NtGdiDeleteObjectApp`.
+Routine `NtGdiDeleteObjectApp` in the GDI graphics engine (`gdi32full.dll`) deletes object app; invokes `win32u!NtGdiDeleteObjectApp`; reaches syscall(s) `NtGdiDeleteObjectApp`.
 
 - **Internal Behavior / Modes:** Thin forwarding/tail-call wrapper delegating directly to inner implementation.
 - **Direct Callees:** `win32u!NtGdiDeleteObjectApp`
@@ -13390,7 +13390,7 @@ if (res.has_value() && (*res != 0)) { /* consume *res */ }
 
 **Kind:** `Function` | **Ordinal:** `1566` | **RVA:** `0x88680` | **CC:** `stdcall` | **x86 stack:** `16B`
 
-Executes GDI graphics engine `describe pixel format` operation in `gdi32full.dll`; delegates to `win32u!NtGdiDescribePixelFormat`; reaches syscall(s) `NtGdiDescribePixelFormat`.
+Routine `NtGdiDescribePixelFormat` in the GDI graphics engine (`gdi32full.dll`) implements describe pixel format; invokes `win32u!NtGdiDescribePixelFormat`; reaches syscall(s) `NtGdiDescribePixelFormat`.
 
 - **Internal Behavior / Modes:** Thin forwarding/tail-call wrapper delegating directly to inner implementation.
 - **Direct Callees:** `win32u!NtGdiDescribePixelFormat`
@@ -13415,7 +13415,7 @@ if (res.has_value() && (*res != 0)) { /* consume *res */ }
 
 **Kind:** `Function` | **Ordinal:** `1567` | **RVA:** `0x88690` | **CC:** `stdcall` | **x86 stack:** `4B`
 
-Destroys opm protected output within the GDI graphics engine; delegates to `win32u!NtGdiDestroyOPMProtectedOutput` (destroys opm protected output within the GDI graphics engine; delegates to `win32kbase!OPMDestroyProtectedOutput`); reaches syscall(s) `NtGdiDestroyOPMProtectedOutput`.
+Routine `NtGdiDestroyOPMProtectedOutput` in the GDI graphics engine (`gdi32full.dll`) destroys OPM protected output; invokes `win32u!NtGdiDestroyOPMProtectedOutput`; reaches syscall(s) `NtGdiDestroyOPMProtectedOutput`.
 
 - **Internal Behavior / Modes:** Thin forwarding/tail-call wrapper delegating directly to inner implementation.
 - **Direct Callees:** `win32u!NtGdiDestroyOPMProtectedOutput`
@@ -13437,7 +13437,7 @@ if (res.has_value()) { /* consume *res */ }
 
 **Kind:** `Function` | **Ordinal:** `1568` | **RVA:** `0x886A0` | **CC:** `stdcall` | **x86 stack:** `4B`
 
-Destroys physical monitor within the GDI graphics engine; delegates to `win32u!NtGdiDestroyPhysicalMonitor` (destroys physical monitor within the GDI graphics engine; delegates to `win32kfull!CMonitorAPI::DestroyPhysicalMonitor`); reaches syscall(s) `NtGdiDestroyPhysicalMonitor`.
+Routine `NtGdiDestroyPhysicalMonitor` in the GDI graphics engine (`gdi32full.dll`) destroys physical monitor; invokes `win32u!NtGdiDestroyPhysicalMonitor`; reaches syscall(s) `NtGdiDestroyPhysicalMonitor`.
 
 - **Internal Behavior / Modes:** Thin forwarding/tail-call wrapper delegating directly to inner implementation.
 - **Direct Callees:** `win32u!NtGdiDestroyPhysicalMonitor`
@@ -13459,7 +13459,7 @@ if (res.has_value()) { /* consume *res */ }
 
 **Kind:** `Function` | **Ordinal:** `1569` | **RVA:** `0x886B0` | **CC:** `stdcall` | **x86 stack:** `16B`
 
-Executes GDI graphics engine `do banding` operation in `gdi32full.dll`; delegates to `win32u!NtGdiDoBanding`; reaches syscall(s) `NtGdiDoBanding`.
+Routine `NtGdiDoBanding` in the GDI graphics engine (`gdi32full.dll`) implements do banding; invokes `win32u!NtGdiDoBanding`; reaches syscall(s) `NtGdiDoBanding`.
 
 - **Internal Behavior / Modes:** Thin forwarding/tail-call wrapper delegating directly to inner implementation.
 - **Direct Callees:** `win32u!NtGdiDoBanding`
@@ -13471,7 +13471,7 @@ Executes GDI graphics engine `do banding` operation in `gdi32full.dll`; delegate
 | 0 | `dcHandle` | `HDC` | `in` | `8/4B` | Handle (`HDC`) identifying the target dc handle. |
 | 1 | `value` | `std::int32_t` | `in` | `4/4B` | Value parameter (`std::int32_t`) specifying value. |
 | 2 | `point` | `void*` | `in` | `8/4B` | Pointer (`void*`) referencing point storage. |
-| 3 | `outputPointer` | `void*` | `out` | `8/4B` | Pointer (`void*`) to caller-supplied storage receiving output pointer on output. |
+| 3 | `gdiResultPtr` | `void*` | `out` | `8/4B` | `void*` argument forwarded by `NtGdiDoBanding` directly into `__imp_NtGdiDoBanding` (slot 3) during GDI graphics processing. |
 
 - **Returns:** Returns `std::uintptr_t`.
 - **Status and boundary behavior** Propagates return/error status from invoked callee(s).
@@ -13484,7 +13484,7 @@ if (res.has_value()) { /* consume *res */ }
 
 **Kind:** `Function` | **Ordinal:** `1570` | **RVA:** `0x886C0` | **CC:** `stdcall` | **x86 stack:** `24B`
 
-Executes GDI graphics engine `do palette` operation in `gdi32full.dll`; delegates to `win32u!NtGdiDoPalette` (executes GDI graphics engine `do palette` operation in `win32u.dll`; delegates to `win32kfull!memmove`); reaches syscall(s) `NtGdiDoPalette`.
+Routine `NtGdiDoPalette` in the GDI graphics engine (`gdi32full.dll`) implements do palette; invokes `win32u!NtGdiDoPalette`; reaches syscall(s) `NtGdiDoPalette`.
 
 - **Internal Behavior / Modes:** Thin forwarding/tail-call wrapper delegating directly to inner implementation.
 - **Direct Callees:** `win32u!NtGdiDoPalette`
@@ -13493,10 +13493,10 @@ Executes GDI graphics engine `do palette` operation in `gdi32full.dll`; delegate
 
 | # | Parameter | Type | Dir | Size (x64/x86) | Description |
 | ---: | :--- | :--- | :---: | :---: | :--- |
-| 0 | `contextValue` | `std::uintptr_t` | `in, opt` | `8/4B` | Value parameter (`std::uintptr_t`) specifying context value. |
+| 0 | `Hdc` | `std::uintptr_t` | `in, opt` | `8/4B` | `std::uintptr_t` argument forwarded by `NtGdiDoPalette` directly into `__imp_NtGdiDoPalette` (slot 0) during brush, pen, or color state processing. |
 | 1 | `flags` | `std::uint32_t` | `in` | `4/4B` | Bitmask or mode selector (`std::uint32_t`) controlling flags behavior. |
 | 2 | `flags2` | `std::uint32_t` | `in` | `4/4B` | Bitmask or mode selector (`std::uint32_t`) controlling flags2 behavior. |
-| 3 | `contextValue2` | `std::uintptr_t` | `in, opt` | `8/4B` | Value parameter (`std::uintptr_t`) specifying context value2. |
+| 3 | `PalEntries` | `std::uintptr_t` | `in, opt` | `8/4B` | `std::uintptr_t` argument forwarded by `NtGdiDoPalette` directly into `__imp_NtGdiDoPalette` (slot 3) during brush, pen, or color state processing. |
 | 4 | `value` | `std::int32_t` | `in` | `4/4B` | Value parameter (`std::int32_t`) specifying value. |
 | 5 | `value2` | `std::int32_t` | `in` | `4/4B` | Value parameter (`std::int32_t`) specifying value2. |
 
@@ -13511,7 +13511,7 @@ if (res.has_value()) { /* consume *res */ }
 
 **Kind:** `Function` | **Ordinal:** `1571` | **RVA:** `0x886D0` | **CC:** `stdcall` | **x86 stack:** `16B`
 
-Draws escape within the GDI graphics engine; delegates to `win32u!NtGdiDrawEscape`; reaches syscall(s) `NtGdiDrawEscape`.
+Routine `NtGdiDrawEscape` in the GDI graphics engine (`gdi32full.dll`) renders escape; invokes `win32u!NtGdiDrawEscape`; reaches syscall(s) `NtGdiDrawEscape`.
 
 - **Internal Behavior / Modes:** Thin forwarding/tail-call wrapper delegating directly to inner implementation.
 - **Direct Callees:** `win32u!NtGdiDrawEscape`
@@ -13536,7 +13536,7 @@ if (res.has_value() && (*res != 0)) { /* consume *res */ }
 
 **Kind:** `Function` | **Ordinal:** `1572` | **RVA:** `0x886E0` | **CC:** `stdcall` | **x86 stack:** `12B`
 
-Draws stream within the GDI graphics engine; delegates to `win32u!NtGdiDrawStream` (draws stream within the GDI graphics engine; delegates to `win32kfull!memmove`, `win32kfull!GreDrawStream`); reaches syscall(s) `NtGdiDrawStream`.
+Routine `NtGdiDrawStream` in the GDI graphics engine (`gdi32full.dll`) renders stream; invokes `win32u!NtGdiDrawStream`; reaches syscall(s) `NtGdiDrawStream`.
 
 - **Internal Behavior / Modes:** Thin forwarding/tail-call wrapper delegating directly to inner implementation.
 - **Direct Callees:** `win32u!NtGdiDrawStream`
@@ -13568,9 +13568,9 @@ Build 26340 `GDI graphics engine` constant-return stub for `dvp acquire notifica
 
 | # | Parameter | Type | Dir | Size (x64/x86) | Description |
 | ---: | :--- | :--- | :---: | :---: | :--- |
-| 0 | `unused1` | `std::uintptr_t` | `in` | `8/4B` | Value parameter (`std::uintptr_t`) specifying unused1. |
-| 1 | `unused2` | `std::uintptr_t` | `in` | `8/4B` | Value parameter (`std::uintptr_t`) specifying unused2. |
-| 2 | `unused3` | `std::uintptr_t` | `in` | `8/4B` | Value parameter (`std::uintptr_t`) specifying unused3. |
+| 0 | `reservedAbiField` | `std::uintptr_t` | `in` | `8/4B` | Reserved `std::uintptr_t` ABI slot not read by `NtGdiDvpAcquireNotification` in GDI graphics; callers should pass zero for calling-convention compatibility. |
+| 1 | `reservedAbiFieldPrimary` | `std::uintptr_t` | `in` | `8/4B` | Reserved `std::uintptr_t` ABI slot not read by `NtGdiDvpAcquireNotification` in GDI graphics; callers should pass zero for calling-convention compatibility. |
+| 2 | `reservedAbiFieldSecondary` | `std::uintptr_t` | `in` | `8/4B` | Reserved `std::uintptr_t` ABI slot not read by `NtGdiDvpAcquireNotification` in GDI graphics; callers should pass zero for calling-convention compatibility. |
 
 - **Returns:** Returns `std::int32_t`.
 - **Status and boundary behavior** None observed in Build 26340 binary control flow (direct scalar/pointer return).
@@ -13591,8 +13591,8 @@ Build 26340 `GDI graphics engine` constant-return stub for `dvp can create video
 
 | # | Parameter | Type | Dir | Size (x64/x86) | Description |
 | ---: | :--- | :--- | :---: | :---: | :--- |
-| 0 | `unused1` | `std::uintptr_t` | `in` | `8/4B` | Value parameter (`std::uintptr_t`) specifying unused1. |
-| 1 | `unused2` | `std::uintptr_t` | `in` | `8/4B` | Value parameter (`std::uintptr_t`) specifying unused2. |
+| 0 | `reservedAbiField` | `std::uintptr_t` | `in` | `8/4B` | Reserved `std::uintptr_t` ABI slot not read by `NtGdiDvpCanCreateVideoPort` in GDI graphics; callers should pass zero for calling-convention compatibility. |
+| 1 | `reservedAbiFieldPrimary` | `std::uintptr_t` | `in` | `8/4B` | Reserved `std::uintptr_t` ABI slot not read by `NtGdiDvpCanCreateVideoPort` in GDI graphics; callers should pass zero for calling-convention compatibility. |
 
 - **Returns:** Returns `std::int32_t`.
 - **Status and boundary behavior** None observed in Build 26340 binary control flow (direct scalar/pointer return).
@@ -13613,8 +13613,8 @@ Build 26340 `GDI graphics engine` constant-return stub for `dvp color control` i
 
 | # | Parameter | Type | Dir | Size (x64/x86) | Description |
 | ---: | :--- | :--- | :---: | :---: | :--- |
-| 0 | `unused1` | `std::uintptr_t` | `in` | `8/4B` | Value parameter (`std::uintptr_t`) specifying unused1. |
-| 1 | `unused2` | `std::uintptr_t` | `in` | `8/4B` | Value parameter (`std::uintptr_t`) specifying unused2. |
+| 0 | `reservedAbiField` | `std::uintptr_t` | `in` | `8/4B` | Reserved `std::uintptr_t` ABI slot not read by `NtGdiDvpColorControl` in brush, pen, or color state; callers should pass zero for calling-convention compatibility. |
+| 1 | `reservedAbiFieldPrimary` | `std::uintptr_t` | `in` | `8/4B` | Reserved `std::uintptr_t` ABI slot not read by `NtGdiDvpColorControl` in brush, pen, or color state; callers should pass zero for calling-convention compatibility. |
 
 - **Returns:** Returns `std::int32_t`.
 - **Status and boundary behavior** None observed in Build 26340 binary control flow (direct scalar/pointer return).
@@ -13635,8 +13635,8 @@ Build 26340 `GDI graphics engine` constant-return stub for `dvp create video por
 
 | # | Parameter | Type | Dir | Size (x64/x86) | Description |
 | ---: | :--- | :--- | :---: | :---: | :--- |
-| 0 | `unused1` | `std::uintptr_t` | `in` | `8/4B` | Value parameter (`std::uintptr_t`) specifying unused1. |
-| 1 | `unused2` | `std::uintptr_t` | `in` | `8/4B` | Value parameter (`std::uintptr_t`) specifying unused2. |
+| 0 | `reservedAbiField` | `std::uintptr_t` | `in` | `8/4B` | Reserved `std::uintptr_t` ABI slot not read by `NtGdiDvpCreateVideoPort` in GDI graphics; callers should pass zero for calling-convention compatibility. |
+| 1 | `reservedAbiFieldPrimary` | `std::uintptr_t` | `in` | `8/4B` | Reserved `std::uintptr_t` ABI slot not read by `NtGdiDvpCreateVideoPort` in GDI graphics; callers should pass zero for calling-convention compatibility. |
 
 - **Returns:** Returns `std::int32_t`.
 - **Status and boundary behavior** None observed in Build 26340 binary control flow (direct scalar/pointer return).
@@ -13657,8 +13657,8 @@ Build 26340 `GDI graphics engine` constant-return stub for `dvp destroy video po
 
 | # | Parameter | Type | Dir | Size (x64/x86) | Description |
 | ---: | :--- | :--- | :---: | :---: | :--- |
-| 0 | `unused1` | `std::uintptr_t` | `in` | `8/4B` | Value parameter (`std::uintptr_t`) specifying unused1. |
-| 1 | `unused2` | `std::uintptr_t` | `in` | `8/4B` | Value parameter (`std::uintptr_t`) specifying unused2. |
+| 0 | `reservedAbiField` | `std::uintptr_t` | `in` | `8/4B` | Reserved `std::uintptr_t` ABI slot not read by `NtGdiDvpDestroyVideoPort` in GDI graphics; callers should pass zero for calling-convention compatibility. |
+| 1 | `reservedAbiFieldPrimary` | `std::uintptr_t` | `in` | `8/4B` | Reserved `std::uintptr_t` ABI slot not read by `NtGdiDvpDestroyVideoPort` in GDI graphics; callers should pass zero for calling-convention compatibility. |
 
 - **Returns:** Returns `std::int32_t`.
 - **Status and boundary behavior** None observed in Build 26340 binary control flow (direct scalar/pointer return).
@@ -13679,10 +13679,10 @@ Build 26340 `GDI graphics engine` constant-return stub for `dvp flip video port`
 
 | # | Parameter | Type | Dir | Size (x64/x86) | Description |
 | ---: | :--- | :--- | :---: | :---: | :--- |
-| 0 | `unused1` | `std::uintptr_t` | `in` | `8/4B` | Value parameter (`std::uintptr_t`) specifying unused1. |
-| 1 | `unused2` | `std::uintptr_t` | `in` | `8/4B` | Value parameter (`std::uintptr_t`) specifying unused2. |
-| 2 | `unused3` | `std::uintptr_t` | `in` | `8/4B` | Value parameter (`std::uintptr_t`) specifying unused3. |
-| 3 | `unused4` | `std::uintptr_t` | `in` | `8/4B` | Value parameter (`std::uintptr_t`) specifying unused4. |
+| 0 | `reservedAbiField` | `std::uintptr_t` | `in` | `8/4B` | Reserved `std::uintptr_t` ABI slot not read by `NtGdiDvpFlipVideoPort` in GDI graphics; callers should pass zero for calling-convention compatibility. |
+| 1 | `reservedAbiFieldPrimary` | `std::uintptr_t` | `in` | `8/4B` | Reserved `std::uintptr_t` ABI slot not read by `NtGdiDvpFlipVideoPort` in GDI graphics; callers should pass zero for calling-convention compatibility. |
+| 2 | `reservedAbiFieldSecondary` | `std::uintptr_t` | `in` | `8/4B` | Reserved `std::uintptr_t` ABI slot not read by `NtGdiDvpFlipVideoPort` in GDI graphics; callers should pass zero for calling-convention compatibility. |
+| 3 | `reservedAbiFieldTertiary` | `std::uintptr_t` | `in` | `8/4B` | Reserved `std::uintptr_t` ABI slot not read by `NtGdiDvpFlipVideoPort` in GDI graphics; callers should pass zero for calling-convention compatibility. |
 
 - **Returns:** Returns `std::int32_t`.
 - **Status and boundary behavior** None observed in Build 26340 binary control flow (direct scalar/pointer return).
@@ -13703,8 +13703,8 @@ Build 26340 `GDI graphics engine` constant-return stub for `dvp get video port b
 
 | # | Parameter | Type | Dir | Size (x64/x86) | Description |
 | ---: | :--- | :--- | :---: | :---: | :--- |
-| 0 | `unused1` | `std::uintptr_t` | `in` | `8/4B` | Value parameter (`std::uintptr_t`) specifying unused1. |
-| 1 | `unused2` | `std::uintptr_t` | `in` | `8/4B` | Value parameter (`std::uintptr_t`) specifying unused2. |
+| 0 | `reservedAbiField` | `std::uintptr_t` | `in` | `8/4B` | Reserved `std::uintptr_t` ABI slot not read by `NtGdiDvpGetVideoPortBandwidth` in GDI graphics; callers should pass zero for calling-convention compatibility. |
+| 1 | `reservedAbiFieldPrimary` | `std::uintptr_t` | `in` | `8/4B` | Reserved `std::uintptr_t` ABI slot not read by `NtGdiDvpGetVideoPortBandwidth` in GDI graphics; callers should pass zero for calling-convention compatibility. |
 
 - **Returns:** Returns `std::int32_t`.
 - **Status and boundary behavior** None observed in Build 26340 binary control flow (direct scalar/pointer return).
@@ -13725,8 +13725,8 @@ Build 26340 `GDI graphics engine` constant-return stub for `dvp get video port c
 
 | # | Parameter | Type | Dir | Size (x64/x86) | Description |
 | ---: | :--- | :--- | :---: | :---: | :--- |
-| 0 | `unused1` | `std::uintptr_t` | `in` | `8/4B` | Value parameter (`std::uintptr_t`) specifying unused1. |
-| 1 | `unused2` | `std::uintptr_t` | `in` | `8/4B` | Value parameter (`std::uintptr_t`) specifying unused2. |
+| 0 | `reservedAbiField` | `std::uintptr_t` | `in` | `8/4B` | Reserved `std::uintptr_t` ABI slot not read by `NtGdiDvpGetVideoPortConnectInfo` in GDI graphics; callers should pass zero for calling-convention compatibility. |
+| 1 | `reservedAbiFieldPrimary` | `std::uintptr_t` | `in` | `8/4B` | Reserved `std::uintptr_t` ABI slot not read by `NtGdiDvpGetVideoPortConnectInfo` in GDI graphics; callers should pass zero for calling-convention compatibility. |
 
 - **Returns:** Returns `std::int32_t`.
 - **Status and boundary behavior** None observed in Build 26340 binary control flow (direct scalar/pointer return).
@@ -13747,8 +13747,8 @@ Build 26340 `GDI graphics engine` constant-return stub for `dvp get video port f
 
 | # | Parameter | Type | Dir | Size (x64/x86) | Description |
 | ---: | :--- | :--- | :---: | :---: | :--- |
-| 0 | `unused1` | `std::uintptr_t` | `in` | `8/4B` | Value parameter (`std::uintptr_t`) specifying unused1. |
-| 1 | `unused2` | `std::uintptr_t` | `in` | `8/4B` | Value parameter (`std::uintptr_t`) specifying unused2. |
+| 0 | `reservedAbiField` | `std::uintptr_t` | `in` | `8/4B` | Reserved `std::uintptr_t` ABI slot not read by `NtGdiDvpGetVideoPortField` in GDI graphics; callers should pass zero for calling-convention compatibility. |
+| 1 | `reservedAbiFieldPrimary` | `std::uintptr_t` | `in` | `8/4B` | Reserved `std::uintptr_t` ABI slot not read by `NtGdiDvpGetVideoPortField` in GDI graphics; callers should pass zero for calling-convention compatibility. |
 
 - **Returns:** Returns `std::int32_t`.
 - **Status and boundary behavior** None observed in Build 26340 binary control flow (direct scalar/pointer return).
@@ -13769,8 +13769,8 @@ Build 26340 `GDI graphics engine` constant-return stub for `dvp get video port f
 
 | # | Parameter | Type | Dir | Size (x64/x86) | Description |
 | ---: | :--- | :--- | :---: | :---: | :--- |
-| 0 | `unused1` | `std::uintptr_t` | `in` | `8/4B` | Value parameter (`std::uintptr_t`) specifying unused1. |
-| 1 | `unused2` | `std::uintptr_t` | `in` | `8/4B` | Value parameter (`std::uintptr_t`) specifying unused2. |
+| 0 | `reservedAbiField` | `std::uintptr_t` | `in` | `8/4B` | Reserved `std::uintptr_t` ABI slot not read by `NtGdiDvpGetVideoPortFlipStatus` in GDI graphics; callers should pass zero for calling-convention compatibility. |
+| 1 | `reservedAbiFieldPrimary` | `std::uintptr_t` | `in` | `8/4B` | Reserved `std::uintptr_t` ABI slot not read by `NtGdiDvpGetVideoPortFlipStatus` in GDI graphics; callers should pass zero for calling-convention compatibility. |
 
 - **Returns:** Returns `std::int32_t`.
 - **Status and boundary behavior** None observed in Build 26340 binary control flow (direct scalar/pointer return).
@@ -13791,8 +13791,8 @@ Build 26340 `GDI graphics engine` constant-return stub for `dvp get video port i
 
 | # | Parameter | Type | Dir | Size (x64/x86) | Description |
 | ---: | :--- | :--- | :---: | :---: | :--- |
-| 0 | `unused1` | `std::uintptr_t` | `in` | `8/4B` | Value parameter (`std::uintptr_t`) specifying unused1. |
-| 1 | `unused2` | `std::uintptr_t` | `in` | `8/4B` | Value parameter (`std::uintptr_t`) specifying unused2. |
+| 0 | `reservedAbiField` | `std::uintptr_t` | `in` | `8/4B` | Reserved `std::uintptr_t` ABI slot not read by `NtGdiDvpGetVideoPortInputFormats` in GDI graphics; callers should pass zero for calling-convention compatibility. |
+| 1 | `reservedAbiFieldPrimary` | `std::uintptr_t` | `in` | `8/4B` | Reserved `std::uintptr_t` ABI slot not read by `NtGdiDvpGetVideoPortInputFormats` in GDI graphics; callers should pass zero for calling-convention compatibility. |
 
 - **Returns:** Returns `std::int32_t`.
 - **Status and boundary behavior** None observed in Build 26340 binary control flow (direct scalar/pointer return).
@@ -13813,8 +13813,8 @@ Build 26340 `GDI graphics engine` constant-return stub for `dvp get video port l
 
 | # | Parameter | Type | Dir | Size (x64/x86) | Description |
 | ---: | :--- | :--- | :---: | :---: | :--- |
-| 0 | `unused1` | `std::uintptr_t` | `in` | `8/4B` | Value parameter (`std::uintptr_t`) specifying unused1. |
-| 1 | `unused2` | `std::uintptr_t` | `in` | `8/4B` | Value parameter (`std::uintptr_t`) specifying unused2. |
+| 0 | `reservedAbiField` | `std::uintptr_t` | `in` | `8/4B` | Reserved `std::uintptr_t` ABI slot not read by `NtGdiDvpGetVideoPortLine` in GDI graphics; callers should pass zero for calling-convention compatibility. |
+| 1 | `reservedAbiFieldPrimary` | `std::uintptr_t` | `in` | `8/4B` | Reserved `std::uintptr_t` ABI slot not read by `NtGdiDvpGetVideoPortLine` in GDI graphics; callers should pass zero for calling-convention compatibility. |
 
 - **Returns:** Returns `std::int32_t`.
 - **Status and boundary behavior** None observed in Build 26340 binary control flow (direct scalar/pointer return).
@@ -13835,8 +13835,8 @@ Build 26340 `GDI graphics engine` constant-return stub for `dvp get video port o
 
 | # | Parameter | Type | Dir | Size (x64/x86) | Description |
 | ---: | :--- | :--- | :---: | :---: | :--- |
-| 0 | `unused1` | `std::uintptr_t` | `in` | `8/4B` | Value parameter (`std::uintptr_t`) specifying unused1. |
-| 1 | `unused2` | `std::uintptr_t` | `in` | `8/4B` | Value parameter (`std::uintptr_t`) specifying unused2. |
+| 0 | `reservedAbiField` | `std::uintptr_t` | `in` | `8/4B` | Reserved `std::uintptr_t` ABI slot not read by `NtGdiDvpGetVideoPortOutputFormats` in GDI graphics; callers should pass zero for calling-convention compatibility. |
+| 1 | `reservedAbiFieldPrimary` | `std::uintptr_t` | `in` | `8/4B` | Reserved `std::uintptr_t` ABI slot not read by `NtGdiDvpGetVideoPortOutputFormats` in GDI graphics; callers should pass zero for calling-convention compatibility. |
 
 - **Returns:** Returns `std::int32_t`.
 - **Status and boundary behavior** None observed in Build 26340 binary control flow (direct scalar/pointer return).
@@ -13857,8 +13857,8 @@ Build 26340 `GDI graphics engine` constant-return stub for `dvp get video signal
 
 | # | Parameter | Type | Dir | Size (x64/x86) | Description |
 | ---: | :--- | :--- | :---: | :---: | :--- |
-| 0 | `unused1` | `std::uintptr_t` | `in` | `8/4B` | Value parameter (`std::uintptr_t`) specifying unused1. |
-| 1 | `unused2` | `std::uintptr_t` | `in` | `8/4B` | Value parameter (`std::uintptr_t`) specifying unused2. |
+| 0 | `reservedAbiField` | `std::uintptr_t` | `in` | `8/4B` | Reserved `std::uintptr_t` ABI slot not read by `NtGdiDvpGetVideoSignalStatus` in GDI graphics; callers should pass zero for calling-convention compatibility. |
+| 1 | `reservedAbiFieldPrimary` | `std::uintptr_t` | `in` | `8/4B` | Reserved `std::uintptr_t` ABI slot not read by `NtGdiDvpGetVideoSignalStatus` in GDI graphics; callers should pass zero for calling-convention compatibility. |
 
 - **Returns:** Returns `std::int32_t`.
 - **Status and boundary behavior** None observed in Build 26340 binary control flow (direct scalar/pointer return).
@@ -13879,8 +13879,8 @@ Build 26340 `GDI graphics engine` constant-return stub for `dvp release notifica
 
 | # | Parameter | Type | Dir | Size (x64/x86) | Description |
 | ---: | :--- | :--- | :---: | :---: | :--- |
-| 0 | `unused1` | `std::uintptr_t` | `in` | `8/4B` | Value parameter (`std::uintptr_t`) specifying unused1. |
-| 1 | `unused2` | `std::uintptr_t` | `in` | `8/4B` | Value parameter (`std::uintptr_t`) specifying unused2. |
+| 0 | `reservedAbiField` | `std::uintptr_t` | `in` | `8/4B` | Reserved `std::uintptr_t` ABI slot not read by `NtGdiDvpReleaseNotification` in GDI graphics; callers should pass zero for calling-convention compatibility. |
+| 1 | `reservedAbiFieldPrimary` | `std::uintptr_t` | `in` | `8/4B` | Reserved `std::uintptr_t` ABI slot not read by `NtGdiDvpReleaseNotification` in GDI graphics; callers should pass zero for calling-convention compatibility. |
 
 - **Returns:** Returns `std::int32_t`.
 - **Status and boundary behavior** None observed in Build 26340 binary control flow (direct scalar/pointer return).
@@ -13901,10 +13901,10 @@ Build 26340 `GDI graphics engine` constant-return stub for `dvp update video por
 
 | # | Parameter | Type | Dir | Size (x64/x86) | Description |
 | ---: | :--- | :--- | :---: | :---: | :--- |
-| 0 | `unused1` | `std::uintptr_t` | `in` | `8/4B` | Value parameter (`std::uintptr_t`) specifying unused1. |
-| 1 | `unused2` | `std::uintptr_t` | `in` | `8/4B` | Value parameter (`std::uintptr_t`) specifying unused2. |
-| 2 | `unused3` | `std::uintptr_t` | `in` | `8/4B` | Value parameter (`std::uintptr_t`) specifying unused3. |
-| 3 | `unused4` | `std::uintptr_t` | `in` | `8/4B` | Value parameter (`std::uintptr_t`) specifying unused4. |
+| 0 | `reservedAbiField` | `std::uintptr_t` | `in` | `8/4B` | Reserved `std::uintptr_t` ABI slot not read by `NtGdiDvpUpdateVideoPort` in GDI graphics; callers should pass zero for calling-convention compatibility. |
+| 1 | `reservedAbiFieldPrimary` | `std::uintptr_t` | `in` | `8/4B` | Reserved `std::uintptr_t` ABI slot not read by `NtGdiDvpUpdateVideoPort` in GDI graphics; callers should pass zero for calling-convention compatibility. |
+| 2 | `reservedAbiFieldSecondary` | `std::uintptr_t` | `in` | `8/4B` | Reserved `std::uintptr_t` ABI slot not read by `NtGdiDvpUpdateVideoPort` in GDI graphics; callers should pass zero for calling-convention compatibility. |
+| 3 | `reservedAbiFieldTertiary` | `std::uintptr_t` | `in` | `8/4B` | Reserved `std::uintptr_t` ABI slot not read by `NtGdiDvpUpdateVideoPort` in GDI graphics; callers should pass zero for calling-convention compatibility. |
 
 - **Returns:** Returns `std::int32_t`.
 - **Status and boundary behavior** None observed in Build 26340 binary control flow (direct scalar/pointer return).
@@ -13925,8 +13925,8 @@ Build 26340 `GDI graphics engine` constant-return stub for `dvp wait for video p
 
 | # | Parameter | Type | Dir | Size (x64/x86) | Description |
 | ---: | :--- | :--- | :---: | :---: | :--- |
-| 0 | `unused1` | `std::uintptr_t` | `in` | `8/4B` | Value parameter (`std::uintptr_t`) specifying unused1. |
-| 1 | `unused2` | `std::uintptr_t` | `in` | `8/4B` | Value parameter (`std::uintptr_t`) specifying unused2. |
+| 0 | `reservedAbiField` | `std::uintptr_t` | `in` | `8/4B` | Reserved `std::uintptr_t` ABI slot not read by `NtGdiDvpWaitForVideoPortSync` in GDI graphics; callers should pass zero for calling-convention compatibility. |
+| 1 | `reservedAbiFieldPrimary` | `std::uintptr_t` | `in` | `8/4B` | Reserved `std::uintptr_t` ABI slot not read by `NtGdiDvpWaitForVideoPortSync` in GDI graphics; callers should pass zero for calling-convention compatibility. |
 
 - **Returns:** Returns `std::int32_t`.
 - **Status and boundary behavior** None observed in Build 26340 binary control flow (direct scalar/pointer return).
@@ -13939,7 +13939,7 @@ if (res.has_value() && (*res != 0)) { /* consume *res */ }
 
 **Kind:** `Function` | **Ordinal:** `1590` | **RVA:** `0x886F0` | **CC:** `stdcall` | **x86 stack:** `0B`
 
-Executes GDI graphics engine `dwm created bitmap remoting output` operation in `gdi32full.dll`; delegates to `win32u!NtGdiDwmCreatedBitmapRemotingOutput`; reaches syscall(s) `NtGdiDwmCreatedBitmapRemotingOutput`.
+Routine `NtGdiDwmCreatedBitmapRemotingOutput` in the GDI graphics engine (`gdi32full.dll`) implements dwm created bitmap remoting output; invokes `win32u!NtGdiDwmCreatedBitmapRemotingOutput`; reaches syscall(s) `NtGdiDwmCreatedBitmapRemotingOutput`.
 
 - **Internal Behavior / Modes:** Thin forwarding/tail-call wrapper delegating directly to inner implementation.
 - **Direct Callees:** `win32u!NtGdiDwmCreatedBitmapRemotingOutput`
@@ -13965,12 +13965,12 @@ Build 26340 `GDI graphics engine` constant-return stub for `dxg generic thunk` i
 
 | # | Parameter | Type | Dir | Size (x64/x86) | Description |
 | ---: | :--- | :--- | :---: | :---: | :--- |
-| 0 | `unused1` | `std::uintptr_t` | `in` | `8/4B` | Value parameter (`std::uintptr_t`) specifying unused1. |
-| 1 | `unused2` | `std::uintptr_t` | `in` | `8/4B` | Value parameter (`std::uintptr_t`) specifying unused2. |
-| 2 | `unused3` | `std::uintptr_t` | `in` | `8/4B` | Value parameter (`std::uintptr_t`) specifying unused3. |
-| 3 | `unused4` | `std::uintptr_t` | `in` | `8/4B` | Value parameter (`std::uintptr_t`) specifying unused4. |
-| 4 | `unused5` | `std::uintptr_t` | `in` | `8/4B` | Value parameter (`std::uintptr_t`) specifying unused5. |
-| 5 | `unused6` | `std::uintptr_t` | `in` | `8/4B` | Value parameter (`std::uintptr_t`) specifying unused6. |
+| 0 | `reservedAbiField` | `std::uintptr_t` | `in` | `8/4B` | Reserved `std::uintptr_t` ABI slot not read by `NtGdiDxgGenericThunk` in bitmap or surface; callers should pass zero for calling-convention compatibility. |
+| 1 | `reservedAbiFieldPrimary` | `std::uintptr_t` | `in` | `8/4B` | Reserved `std::uintptr_t` ABI slot not read by `NtGdiDxgGenericThunk` in bitmap or surface; callers should pass zero for calling-convention compatibility. |
+| 2 | `reservedAbiFieldSecondary` | `std::uintptr_t` | `in` | `8/4B` | Reserved `std::uintptr_t` ABI slot not read by `NtGdiDxgGenericThunk` in bitmap or surface; callers should pass zero for calling-convention compatibility. |
+| 3 | `reservedAbiFieldTertiary` | `std::uintptr_t` | `in` | `8/4B` | Reserved `std::uintptr_t` ABI slot not read by `NtGdiDxgGenericThunk` in bitmap or surface; callers should pass zero for calling-convention compatibility. |
+| 4 | `reservedAbiFieldQuaternary` | `std::uintptr_t` | `in` | `8/4B` | Reserved `std::uintptr_t` ABI slot not read by `NtGdiDxgGenericThunk` in bitmap or surface; callers should pass zero for calling-convention compatibility. |
+| 5 | `reservedAbiFieldExtra` | `std::uintptr_t` | `in` | `8/4B` | Reserved `std::uintptr_t` ABI slot not read by `NtGdiDxgGenericThunk` in bitmap or surface; callers should pass zero for calling-convention compatibility. |
 
 - **Returns:** Returns `std::int32_t`.
 - **Status and boundary behavior** None observed in Build 26340 binary control flow (direct scalar/pointer return).
@@ -13983,7 +13983,7 @@ if (res.has_value() && (*res != 0)) { /* consume *res */ }
 
 **Kind:** `Function` | **Ordinal:** `1592` | **RVA:** `0x88700` | **CC:** `stdcall` | **x86 stack:** `20B`
 
-Executes GDI graphics engine `ellipse` operation in `gdi32full.dll`; delegates to `win32u!NtGdiEllipse` (executes GDI graphics engine `ellipse` operation in `win32u.dll`; delegates to `win32kfull!GreEllipse`); reaches syscall(s) `NtGdiEllipse`.
+Routine `NtGdiEllipse` in the GDI graphics engine (`gdi32full.dll`) implements ellipse; invokes `win32u!NtGdiEllipse`; reaches syscall(s) `NtGdiEllipse`.
 
 - **Internal Behavior / Modes:** Thin forwarding/tail-call wrapper delegating directly to inner implementation.
 - **Direct Callees:** `win32u!NtGdiEllipse`
@@ -13992,10 +13992,10 @@ Executes GDI graphics engine `ellipse` operation in `gdi32full.dll`; delegates t
 
 | # | Parameter | Type | Dir | Size (x64/x86) | Description |
 | ---: | :--- | :--- | :---: | :---: | :--- |
-| 0 | `contextValue` | `std::uintptr_t` | `in, opt` | `8/4B` | Value parameter (`std::uintptr_t`) specifying context value. |
-| 1 | `contextValue2` | `std::uintptr_t` | `in, opt` | `8/4B` | Value parameter (`std::uintptr_t`) specifying context value2. |
-| 2 | `contextValue3` | `std::uintptr_t` | `in, opt` | `8/4B` | Value parameter (`std::uintptr_t`) specifying context value3. |
-| 3 | `contextValue4` | `std::uintptr_t` | `in, opt` | `8/4B` | Value parameter (`std::uintptr_t`) specifying context value4. |
+| 0 | `Hdc` | `std::uintptr_t` | `in, opt` | `8/4B` | `std::uintptr_t` argument forwarded by `NtGdiEllipse` directly into `__imp_NtGdiEllipse` (slot 0) during GDI graphics processing. |
+| 1 | `Left` | `std::uintptr_t` | `in, opt` | `8/4B` | `std::uintptr_t` argument forwarded by `NtGdiEllipse` directly into `__imp_NtGdiEllipse` (slot 1) during GDI graphics processing. |
+| 2 | `Top` | `std::uintptr_t` | `in, opt` | `8/4B` | `std::uintptr_t` argument forwarded by `NtGdiEllipse` directly into `__imp_NtGdiEllipse` (slot 2) during GDI graphics processing. |
+| 3 | `Right` | `std::uintptr_t` | `in, opt` | `8/4B` | `std::uintptr_t` argument forwarded by `NtGdiEllipse` directly into `__imp_NtGdiEllipse` (slot 3) during GDI graphics processing. |
 | 4 | `value` | `std::int32_t` | `in` | `4/4B` | Value parameter (`std::int32_t`) specifying value. |
 
 - **Returns:** Returns `std::int32_t`.
@@ -14009,7 +14009,7 @@ if (res.has_value() && (*res != 0)) { /* consume *res */ }
 
 **Kind:** `Function` | **Ordinal:** `1593` | **RVA:** `0x88710` | **CC:** `stdcall` | **x86 stack:** `4B`
 
-Enables eudc within the GDI graphics engine; delegates to `win32u!NtGdiEnableEudc` (enables eudc within the GDI graphics engine; delegates to `win32kfull!GreEnableEUDC`); reaches syscall(s) `NtGdiEnableEudc`.
+Routine `NtGdiEnableEudc` in the GDI graphics engine (`gdi32full.dll`) enables eudc; invokes `win32u!NtGdiEnableEudc`; reaches syscall(s) `NtGdiEnableEudc`.
 
 - **Internal Behavior / Modes:** Thin forwarding/tail-call wrapper delegating directly to inner implementation.
 - **Direct Callees:** `win32u!NtGdiEnableEudc`
@@ -14031,7 +14031,7 @@ if (res.has_value()) { /* consume *res */ }
 
 **Kind:** `Function` | **Ordinal:** `1594` | **RVA:** `0x88720` | **CC:** `stdcall` | **x86 stack:** `4B`
 
-Completes doc within the GDI graphics engine; delegates to `win32u!NtGdiEndDoc`; reaches syscall(s) `NtGdiEndDoc`.
+Routine `NtGdiEndDoc` in the GDI graphics engine (`gdi32full.dll`) completes doc; invokes `win32u!NtGdiEndDoc`; reaches syscall(s) `NtGdiEndDoc`.
 
 - **Internal Behavior / Modes:** Thin forwarding/tail-call wrapper delegating directly to inner implementation.
 - **Direct Callees:** `win32u!NtGdiEndDoc`
@@ -14053,7 +14053,7 @@ if (res.has_value() && (*res != 0)) { /* consume *res */ }
 
 **Kind:** `Function` | **Ordinal:** `1595` | **RVA:** `0x88730` | **CC:** `stdcall` | **x86 stack:** `16B`
 
-Completes gdi rendering within the GDI graphics engine; delegates to `win32u!NtGdiEndGdiRendering` (completes gdi rendering within the GDI graphics engine; delegates to `win32kfull!GreEndGdiRenderingToDxSurface`); reaches syscall(s) `NtGdiEndGdiRendering`.
+Routine `NtGdiEndGdiRendering` in the GDI graphics engine (`gdi32full.dll`) completes GDI rendering; invokes `win32u!NtGdiEndGdiRendering`; reaches syscall(s) `NtGdiEndGdiRendering`.
 
 - **Internal Behavior / Modes:** Thin forwarding/tail-call wrapper delegating directly to inner implementation.
 - **Direct Callees:** `win32u!NtGdiEndGdiRendering`
@@ -14062,10 +14062,10 @@ Completes gdi rendering within the GDI graphics engine; delegates to `win32u!NtG
 
 | # | Parameter | Type | Dir | Size (x64/x86) | Description |
 | ---: | :--- | :--- | :---: | :---: | :--- |
-| 0 | `optionValue` | `std::uint32_t` | `in, opt` | `4/4B` | Value parameter (`std::uint32_t`) specifying option value. |
-| 1 | `parameter` | `std::uintptr_t` | `in` | `8/4B` | Value parameter (`std::uintptr_t`) specifying parameter. |
-| 2 | `outputPointer` | `void*` | `out` | `8/4B` | Pointer (`void*`) to caller-supplied storage receiving output pointer on output. |
-| 3 | `optionValue2` | `std::uint32_t` | `in, opt` | `4/4B` | Value parameter (`std::uint32_t`) specifying option value2. |
+| 0 | `gdiOptions` | `std::uint32_t` | `in, opt` | `4/4B` | `std::uint32_t` GDI graphics argument consumed by `NtGdiEndGdiRendering` when dispatching through `NtGdiEndGdiRendering`. |
+| 1 | `gdiAttribute` | `std::uintptr_t` | `in` | `8/4B` | `std::uintptr_t` GDI graphics argument consumed by `NtGdiEndGdiRendering` when dispatching through `NtGdiEndGdiRendering`. |
+| 2 | `gdiResultPtr` | `void*` | `out` | `8/4B` | Writable `void*` destination populated by `NtGdiEndGdiRendering` with GDI graphics output data. |
+| 3 | `gdiOptionsPrimary` | `std::uint32_t` | `in, opt` | `4/4B` | `std::uint32_t` GDI graphics argument consumed by `NtGdiEndGdiRendering` when dispatching through `NtGdiEndGdiRendering`. |
 
 - **Returns:** Returns `std::uintptr_t`.
 - **Status and boundary behavior** Propagates return/error status from invoked callee(s).
@@ -14078,7 +14078,7 @@ if (res.has_value()) { /* consume *res */ }
 
 **Kind:** `Function` | **Ordinal:** `1596` | **RVA:** `0x88740` | **CC:** `stdcall` | **x86 stack:** `4B`
 
-Completes page within the GDI graphics engine; delegates to `win32u!NtGdiEndPage`; reaches syscall(s) `NtGdiEndPage`.
+Routine `NtGdiEndPage` in the GDI graphics engine (`gdi32full.dll`) completes page; invokes `win32u!NtGdiEndPage`; reaches syscall(s) `NtGdiEndPage`.
 
 - **Internal Behavior / Modes:** Thin forwarding/tail-call wrapper delegating directly to inner implementation.
 - **Direct Callees:** `win32u!NtGdiEndPage`
@@ -14100,7 +14100,7 @@ if (res.has_value() && (*res != 0)) { /* consume *res */ }
 
 **Kind:** `Function` | **Ordinal:** `1597` | **RVA:** `0x88750` | **CC:** `stdcall` | **x86 stack:** `4B`
 
-Completes path within the GDI graphics engine; delegates to `win32u!NtGdiEndPath`; reaches syscall(s) `NtGdiEndPath`.
+Routine `NtGdiEndPath` in the GDI graphics engine (`gdi32full.dll`) completes path; invokes `win32u!NtGdiEndPath`; reaches syscall(s) `NtGdiEndPath`.
 
 - **Internal Behavior / Modes:** Thin forwarding/tail-call wrapper delegating directly to inner implementation.
 - **Direct Callees:** `win32u!NtGdiEndPath`
@@ -14122,7 +14122,7 @@ if (res.has_value() && (*res != 0)) { /* consume *res */ }
 
 **Kind:** `Function` | **Ordinal:** `1598` | **RVA:** `0x88760` | **CC:** `stdcall` | **x86 stack:** `28B`
 
-Executes GDI graphics engine `eng alpha blend` operation in `gdi32full.dll`; delegates to `win32u!NtGdiEngAlphaBlend`; reaches syscall(s) `NtGdiEngAlphaBlend`.
+Routine `NtGdiEngAlphaBlend` in the GDI graphics engine (`gdi32full.dll`) implements eng alpha blend; invokes `win32u!NtGdiEngAlphaBlend`; reaches syscall(s) `NtGdiEngAlphaBlend`.
 
 - **Internal Behavior / Modes:** Thin forwarding/tail-call wrapper delegating directly to inner implementation.
 - **Direct Callees:** `win32u!NtGdiEngAlphaBlend`
@@ -14150,7 +14150,7 @@ if (res.has_value()) { /* consume *res */ }
 
 **Kind:** `Function` | **Ordinal:** `1599` | **RVA:** `0x88770` | **CC:** `stdcall` | **x86 stack:** `12B`
 
-Executes GDI graphics engine `eng associate surface` operation in `gdi32full.dll`; delegates to `win32u!NtGdiEngAssociateSurface`; reaches syscall(s) `NtGdiEngAssociateSurface`.
+Routine `NtGdiEngAssociateSurface` in the GDI graphics engine (`gdi32full.dll`) implements eng associate surface; invokes `win32u!NtGdiEngAssociateSurface`; reaches syscall(s) `NtGdiEngAssociateSurface`.
 
 - **Internal Behavior / Modes:** Thin forwarding/tail-call wrapper delegating directly to inner implementation.
 - **Direct Callees:** `win32u!NtGdiEngAssociateSurface`
@@ -14174,7 +14174,7 @@ if (res.has_value()) { /* consume *res */ }
 
 **Kind:** `Function` | **Ordinal:** `1600` | **RVA:** `0x88780` | **CC:** `stdcall` | **x86 stack:** `44B`
 
-Executes GDI graphics engine `eng bit blt` operation in `gdi32full.dll`; delegates to `win32u!NtGdiEngBitBlt`; reaches syscall(s) `NtGdiEngBitBlt`.
+Routine `NtGdiEngBitBlt` in the GDI graphics engine (`gdi32full.dll`) implements eng bit blt; invokes `win32u!NtGdiEngBitBlt`; reaches syscall(s) `NtGdiEngBitBlt`.
 
 - **Internal Behavior / Modes:** Thin forwarding/tail-call wrapper delegating directly to inner implementation.
 - **Direct Callees:** `win32u!NtGdiEngBitBlt`
@@ -14206,7 +14206,7 @@ if (res.has_value()) { /* consume *res */ }
 
 **Kind:** `Function` | **Ordinal:** `1601` | **RVA:** `0x88790` | **CC:** `stdcall` | **x86 stack:** `4B`
 
-Executes GDI graphics engine `eng check abort` operation in `gdi32full.dll`; delegates to `win32u!NtGdiEngCheckAbort`; reaches syscall(s) `NtGdiEngCheckAbort`.
+Routine `NtGdiEngCheckAbort` in the GDI graphics engine (`gdi32full.dll`) implements eng check abort; invokes `win32u!NtGdiEngCheckAbort`; reaches syscall(s) `NtGdiEngCheckAbort`.
 
 - **Internal Behavior / Modes:** Thin forwarding/tail-call wrapper delegating directly to inner implementation.
 - **Direct Callees:** `win32u!NtGdiEngCheckAbort`
@@ -14228,7 +14228,7 @@ if (res.has_value()) { /* consume *res */ }
 
 **Kind:** `Function` | **Ordinal:** `1602` | **RVA:** `0x887A0` | **CC:** `stdcall` | **x86 stack:** `12B`
 
-Executes GDI graphics engine `eng compute glyph set` operation in `gdi32full.dll`; delegates to `win32u!NtGdiEngComputeGlyphSet`; reaches syscall(s) `NtGdiEngComputeGlyphSet`.
+Routine `NtGdiEngComputeGlyphSet` in the GDI graphics engine (`gdi32full.dll`) implements eng compute glyph set; invokes `win32u!NtGdiEngComputeGlyphSet`; reaches syscall(s) `NtGdiEngComputeGlyphSet`.
 
 - **Internal Behavior / Modes:** Thin forwarding/tail-call wrapper delegating directly to inner implementation.
 - **Direct Callees:** `win32u!NtGdiEngComputeGlyphSet`
@@ -14252,7 +14252,7 @@ if (res.has_value()) { /* consume *res */ }
 
 **Kind:** `Function` | **Ordinal:** `1603` | **RVA:** `0x887B0` | **CC:** `stdcall` | **x86 stack:** `24B`
 
-Executes GDI graphics engine `eng copy bits` operation in `gdi32full.dll`; delegates to `win32u!NtGdiEngCopyBits`; reaches syscall(s) `NtGdiEngCopyBits`.
+Routine `NtGdiEngCopyBits` in the GDI graphics engine (`gdi32full.dll`) implements eng copy bits; invokes `win32u!NtGdiEngCopyBits`; reaches syscall(s) `NtGdiEngCopyBits`.
 
 - **Internal Behavior / Modes:** Thin forwarding/tail-call wrapper delegating directly to inner implementation.
 - **Direct Callees:** `win32u!NtGdiEngCopyBits`
@@ -14279,7 +14279,7 @@ if (res.has_value()) { /* consume *res */ }
 
 **Kind:** `Function` | **Ordinal:** `1604` | **RVA:** `0x887C0` | **CC:** `stdcall` | **x86 stack:** `0B`
 
-Executes GDI graphics engine `eng create clip` operation in `gdi32full.dll`; delegates to `win32u!NtGdiEngCreateClip`; reaches syscall(s) `NtGdiEngCreateClip`.
+Routine `NtGdiEngCreateClip` in the GDI graphics engine (`gdi32full.dll`) implements eng create clip; invokes `win32u!NtGdiEngCreateClip`; reaches syscall(s) `NtGdiEngCreateClip`.
 
 - **Internal Behavior / Modes:** Thin forwarding/tail-call wrapper delegating directly to inner implementation.
 - **Direct Callees:** `win32u!NtGdiEngCreateClip`
@@ -14297,7 +14297,7 @@ if (res.has_value()) { /* consume *res */ }
 
 **Kind:** `Function` | **Ordinal:** `1605` | **RVA:** `0x887D0` | **CC:** `stdcall` | **x86 stack:** `4B`
 
-Executes GDI graphics engine `eng delete clip` operation in `gdi32full.dll`; delegates to `win32u!NtGdiEngDeleteClip`; reaches syscall(s) `NtGdiEngDeleteClip`.
+Routine `NtGdiEngDeleteClip` in the GDI graphics engine (`gdi32full.dll`) implements eng delete clip; invokes `win32u!NtGdiEngDeleteClip`; reaches syscall(s) `NtGdiEngDeleteClip`.
 
 - **Internal Behavior / Modes:** Thin forwarding/tail-call wrapper delegating directly to inner implementation.
 - **Direct Callees:** `win32u!NtGdiEngDeleteClip`
@@ -14319,7 +14319,7 @@ if (res.has_value()) { /* consume *res */ }
 
 **Kind:** `Function` | **Ordinal:** `1606` | **RVA:** `0x887E0` | **CC:** `stdcall` | **x86 stack:** `4B`
 
-Executes GDI graphics engine `eng delete path` operation in `gdi32full.dll`; delegates to `win32u!NtGdiEngDeletePath`; reaches syscall(s) `NtGdiEngDeletePath`.
+Routine `NtGdiEngDeletePath` in the GDI graphics engine (`gdi32full.dll`) implements eng delete path; invokes `win32u!NtGdiEngDeletePath`; reaches syscall(s) `NtGdiEngDeletePath`.
 
 - **Internal Behavior / Modes:** Thin forwarding/tail-call wrapper delegating directly to inner implementation.
 - **Direct Callees:** `win32u!NtGdiEngDeletePath`
@@ -14341,7 +14341,7 @@ if (res.has_value()) { /* consume *res */ }
 
 **Kind:** `Function` | **Ordinal:** `1607` | **RVA:** `0x887F0` | **CC:** `stdcall` | **x86 stack:** `12B`
 
-Executes GDI graphics engine `eng erase surface` operation in `gdi32full.dll`; delegates to `win32u!NtGdiEngEraseSurface`; reaches syscall(s) `NtGdiEngEraseSurface`.
+Routine `NtGdiEngEraseSurface` in the GDI graphics engine (`gdi32full.dll`) implements eng erase surface; invokes `win32u!NtGdiEngEraseSurface`; reaches syscall(s) `NtGdiEngEraseSurface`.
 
 - **Internal Behavior / Modes:** Thin forwarding/tail-call wrapper delegating directly to inner implementation.
 - **Direct Callees:** `win32u!NtGdiEngEraseSurface`
@@ -14365,7 +14365,7 @@ if (res.has_value()) { /* consume *res */ }
 
 **Kind:** `Function` | **Ordinal:** `1608` | **RVA:** `0x88800` | **CC:** `stdcall` | **x86 stack:** `28B`
 
-Executes GDI graphics engine `eng fill path` operation in `gdi32full.dll`; delegates to `win32u!NtGdiEngFillPath`; reaches syscall(s) `NtGdiEngFillPath`.
+Routine `NtGdiEngFillPath` in the GDI graphics engine (`gdi32full.dll`) implements eng fill path; invokes `win32u!NtGdiEngFillPath`; reaches syscall(s) `NtGdiEngFillPath`.
 
 - **Internal Behavior / Modes:** Thin forwarding/tail-call wrapper delegating directly to inner implementation.
 - **Direct Callees:** `win32u!NtGdiEngFillPath`
@@ -14393,7 +14393,7 @@ if (res.has_value()) { /* consume *res */ }
 
 **Kind:** `Function` | **Ordinal:** `1609` | **RVA:** `0x88810` | **CC:** `stdcall` | **x86 stack:** `40B`
 
-Executes GDI graphics engine `eng gradient fill` operation in `gdi32full.dll`; delegates to `win32u!NtGdiEngGradientFill`; reaches syscall(s) `NtGdiEngGradientFill`.
+Routine `NtGdiEngGradientFill` in the GDI graphics engine (`gdi32full.dll`) implements eng gradient fill; invokes `win32u!NtGdiEngGradientFill`; reaches syscall(s) `NtGdiEngGradientFill`.
 
 - **Internal Behavior / Modes:** Thin forwarding/tail-call wrapper delegating directly to inner implementation.
 - **Direct Callees:** `win32u!NtGdiEngGradientFill`
@@ -14424,7 +14424,7 @@ if (res.has_value()) { /* consume *res */ }
 
 **Kind:** `Function` | **Ordinal:** `1610` | **RVA:** `0x88820` | **CC:** `stdcall` | **x86 stack:** `36B`
 
-Executes GDI graphics engine `eng line to` operation in `gdi32full.dll`; delegates to `win32u!NtGdiEngLineTo`; reaches syscall(s) `NtGdiEngLineTo`.
+Routine `NtGdiEngLineTo` in the GDI graphics engine (`gdi32full.dll`) implements eng line to; invokes `win32u!NtGdiEngLineTo`; reaches syscall(s) `NtGdiEngLineTo`.
 
 - **Internal Behavior / Modes:** Thin forwarding/tail-call wrapper delegating directly to inner implementation.
 - **Direct Callees:** `win32u!NtGdiEngLineTo`
@@ -14454,7 +14454,7 @@ if (res.has_value()) { /* consume *res */ }
 
 **Kind:** `Function` | **Ordinal:** `1611` | **RVA:** `0x88830` | **CC:** `stdcall` | **x86 stack:** `4B`
 
-Executes GDI graphics engine `eng lock surface` operation in `gdi32full.dll`; delegates to `win32u!NtGdiEngLockSurface`; reaches syscall(s) `NtGdiEngLockSurface`.
+Routine `NtGdiEngLockSurface` in the GDI graphics engine (`gdi32full.dll`) implements eng lock surface; invokes `win32u!NtGdiEngLockSurface`; reaches syscall(s) `NtGdiEngLockSurface`.
 
 - **Internal Behavior / Modes:** Thin forwarding/tail-call wrapper delegating directly to inner implementation.
 - **Direct Callees:** `win32u!NtGdiEngLockSurface`
@@ -14476,7 +14476,7 @@ if (res.has_value() && (*res != nullptr)) { /* consume *res */ }
 
 **Kind:** `Function` | **Ordinal:** `1612` | **RVA:** `0x88840` | **CC:** `stdcall` | **x86 stack:** `4B`
 
-Executes GDI graphics engine `eng mark banding surface` operation in `gdi32full.dll`; delegates to `win32u!NtGdiEngMarkBandingSurface`; reaches syscall(s) `NtGdiEngMarkBandingSurface`.
+Routine `NtGdiEngMarkBandingSurface` in the GDI graphics engine (`gdi32full.dll`) implements eng mark banding surface; invokes `win32u!NtGdiEngMarkBandingSurface`; reaches syscall(s) `NtGdiEngMarkBandingSurface`.
 
 - **Internal Behavior / Modes:** Thin forwarding/tail-call wrapper delegating directly to inner implementation.
 - **Direct Callees:** `win32u!NtGdiEngMarkBandingSurface`
@@ -14498,7 +14498,7 @@ if (res.has_value()) { /* consume *res */ }
 
 **Kind:** `Function` | **Ordinal:** `1613` | **RVA:** `0x88850` | **CC:** `stdcall` | **x86 stack:** `20B`
 
-Executes GDI graphics engine `eng paint` operation in `gdi32full.dll`; delegates to `win32u!NtGdiEngPaint`; reaches syscall(s) `NtGdiEngPaint`.
+Routine `NtGdiEngPaint` in the GDI graphics engine (`gdi32full.dll`) implements eng paint; invokes `win32u!NtGdiEngPaint`; reaches syscall(s) `NtGdiEngPaint`.
 
 - **Internal Behavior / Modes:** Thin forwarding/tail-call wrapper delegating directly to inner implementation.
 - **Direct Callees:** `win32u!NtGdiEngPaint`
@@ -14524,7 +14524,7 @@ if (res.has_value()) { /* consume *res */ }
 
 **Kind:** `Function` | **Ordinal:** `1614` | **RVA:** `0x88860` | **CC:** `stdcall` | **x86 stack:** `44B`
 
-Executes GDI graphics engine `eng plg blt` operation in `gdi32full.dll`; delegates to `win32u!NtGdiEngPlgBlt`; reaches syscall(s) `NtGdiEngPlgBlt`.
+Routine `NtGdiEngPlgBlt` in the GDI graphics engine (`gdi32full.dll`) implements eng plg blt; invokes `win32u!NtGdiEngPlgBlt`; reaches syscall(s) `NtGdiEngPlgBlt`.
 
 - **Internal Behavior / Modes:** Thin forwarding/tail-call wrapper delegating directly to inner implementation.
 - **Direct Callees:** `win32u!NtGdiEngPlgBlt`
@@ -14556,7 +14556,7 @@ if (res.has_value()) { /* consume *res */ }
 
 **Kind:** `Function` | **Ordinal:** `1615` | **RVA:** `0x88870` | **CC:** `stdcall` | **x86 stack:** `44B`
 
-Executes GDI graphics engine `eng stretch blt` operation in `gdi32full.dll`; delegates to `win32u!NtGdiEngStretchBlt`; reaches syscall(s) `NtGdiEngStretchBlt`.
+Routine `NtGdiEngStretchBlt` in the GDI graphics engine (`gdi32full.dll`) implements eng stretch blt; invokes `win32u!NtGdiEngStretchBlt`; reaches syscall(s) `NtGdiEngStretchBlt`.
 
 - **Internal Behavior / Modes:** Thin forwarding/tail-call wrapper delegating directly to inner implementation.
 - **Direct Callees:** `win32u!NtGdiEngStretchBlt`
@@ -14588,7 +14588,7 @@ if (res.has_value()) { /* consume *res */ }
 
 **Kind:** `Function` | **Ordinal:** `1616` | **RVA:** `0x88880` | **CC:** `stdcall` | **x86 stack:** `52B`
 
-Executes GDI graphics engine `eng stretch blt rop` operation in `gdi32full.dll`; delegates to `win32u!NtGdiEngStretchBltROP`; reaches syscall(s) `NtGdiEngStretchBltROP`.
+Routine `NtGdiEngStretchBltROP` in the GDI graphics engine (`gdi32full.dll`) implements eng stretch blt ROP; invokes `win32u!NtGdiEngStretchBltROP`; reaches syscall(s) `NtGdiEngStretchBltROP`.
 
 - **Internal Behavior / Modes:** Thin forwarding/tail-call wrapper delegating directly to inner implementation.
 - **Direct Callees:** `win32u!NtGdiEngStretchBltROP`
@@ -14622,7 +14622,7 @@ if (res.has_value()) { /* consume *res */ }
 
 **Kind:** `Function` | **Ordinal:** `1617` | **RVA:** `0x88890` | **CC:** `stdcall` | **x86 stack:** `40B`
 
-Executes GDI graphics engine `eng stroke and fill path` operation in `gdi32full.dll`; delegates to `win32u!NtGdiEngStrokeAndFillPath`; reaches syscall(s) `NtGdiEngStrokeAndFillPath`.
+Routine `NtGdiEngStrokeAndFillPath` in the GDI graphics engine (`gdi32full.dll`) implements eng stroke and fill path; invokes `win32u!NtGdiEngStrokeAndFillPath`; reaches syscall(s) `NtGdiEngStrokeAndFillPath`.
 
 - **Internal Behavior / Modes:** Thin forwarding/tail-call wrapper delegating directly to inner implementation.
 - **Direct Callees:** `win32u!NtGdiEngStrokeAndFillPath`
@@ -14653,7 +14653,7 @@ if (res.has_value()) { /* consume *res */ }
 
 **Kind:** `Function` | **Ordinal:** `1618` | **RVA:** `0x888A0` | **CC:** `stdcall` | **x86 stack:** `32B`
 
-Executes GDI graphics engine `eng stroke path` operation in `gdi32full.dll`; delegates to `win32u!NtGdiEngStrokePath`; reaches syscall(s) `NtGdiEngStrokePath`.
+Routine `NtGdiEngStrokePath` in the GDI graphics engine (`gdi32full.dll`) implements eng stroke path; invokes `win32u!NtGdiEngStrokePath`; reaches syscall(s) `NtGdiEngStrokePath`.
 
 - **Internal Behavior / Modes:** Thin forwarding/tail-call wrapper delegating directly to inner implementation.
 - **Direct Callees:** `win32u!NtGdiEngStrokePath`
@@ -14682,7 +14682,7 @@ if (res.has_value()) { /* consume *res */ }
 
 **Kind:** `Function` | **Ordinal:** `1619` | **RVA:** `0x888B0` | **CC:** `stdcall` | **x86 stack:** `40B`
 
-Executes GDI graphics engine `eng text out` operation in `gdi32full.dll`; delegates to `win32u!NtGdiEngTextOut`; reaches syscall(s) `NtGdiEngTextOut`.
+Routine `NtGdiEngTextOut` in the GDI graphics engine (`gdi32full.dll`) implements eng text out; invokes `win32u!NtGdiEngTextOut`; reaches syscall(s) `NtGdiEngTextOut`.
 
 - **Internal Behavior / Modes:** Thin forwarding/tail-call wrapper delegating directly to inner implementation.
 - **Direct Callees:** `win32u!NtGdiEngTextOut`
@@ -14713,7 +14713,7 @@ if (res.has_value()) { /* consume *res */ }
 
 **Kind:** `Function` | **Ordinal:** `1620` | **RVA:** `0x888C0` | **CC:** `stdcall` | **x86 stack:** `32B`
 
-Executes GDI graphics engine `eng transparent blt` operation in `gdi32full.dll`; delegates to `win32u!NtGdiEngTransparentBlt`; reaches syscall(s) `NtGdiEngTransparentBlt`.
+Routine `NtGdiEngTransparentBlt` in the GDI graphics engine (`gdi32full.dll`) implements eng transparent blt; invokes `win32u!NtGdiEngTransparentBlt`; reaches syscall(s) `NtGdiEngTransparentBlt`.
 
 - **Internal Behavior / Modes:** Thin forwarding/tail-call wrapper delegating directly to inner implementation.
 - **Direct Callees:** `win32u!NtGdiEngTransparentBlt`
@@ -14742,7 +14742,7 @@ if (res.has_value()) { /* consume *res */ }
 
 **Kind:** `Function` | **Ordinal:** `1621` | **RVA:** `0x888D0` | **CC:** `stdcall` | **x86 stack:** `4B`
 
-Executes GDI graphics engine `eng unlock surface` operation in `gdi32full.dll`; delegates to `win32u!NtGdiEngUnlockSurface`; reaches syscall(s) `NtGdiEngUnlockSurface`.
+Routine `NtGdiEngUnlockSurface` in the GDI graphics engine (`gdi32full.dll`) implements eng unlock surface; invokes `win32u!NtGdiEngUnlockSurface`; reaches syscall(s) `NtGdiEngUnlockSurface`.
 
 - **Internal Behavior / Modes:** Thin forwarding/tail-call wrapper delegating directly to inner implementation.
 - **Direct Callees:** `win32u!NtGdiEngUnlockSurface`
@@ -14764,7 +14764,7 @@ if (res.has_value()) { /* consume *res */ }
 
 **Kind:** `Function` | **Ordinal:** `1622` | **RVA:** `0x888E0` | **CC:** `stdcall` | **x86 stack:** `4B`
 
-Executes GDI graphics engine `ensure dpi dep default gui font for plateau` operation in `gdi32full.dll`; delegates to `win32u!NtGdiEnsureDpiDepDefaultGuiFontForPlateau`; reaches syscall(s) `NtGdiEnsureDpiDepDefaultGuiFontForPlateau`.
+Routine `NtGdiEnsureDpiDepDefaultGuiFontForPlateau` in the GDI graphics engine (`gdi32full.dll`) implements ensure DPI dep default gui font for plateau; invokes `win32u!NtGdiEnsureDpiDepDefaultGuiFontForPlateau`; reaches syscall(s) `NtGdiEnsureDpiDepDefaultGuiFontForPlateau`.
 
 - **Internal Behavior / Modes:** Thin forwarding/tail-call wrapper delegating directly to inner implementation.
 - **Direct Callees:** `win32u!NtGdiEnsureDpiDepDefaultGuiFontForPlateau`
@@ -14786,7 +14786,7 @@ if (res.has_value()) { /* consume *res */ }
 
 **Kind:** `Function` | **Ordinal:** `1623` | **RVA:** `0x888F0` | **CC:** `stdcall` | **x86 stack:** `32B`
 
-Enumerates fonts within the GDI graphics engine; delegates to `win32u!NtGdiEnumFonts`; reaches syscall(s) `NtGdiEnumFonts`.
+Routine `NtGdiEnumFonts` in the GDI graphics engine (`gdi32full.dll`) enumerates fonts; invokes `win32u!NtGdiEnumFonts`; reaches syscall(s) `NtGdiEnumFonts`.
 
 - **Internal Behavior / Modes:** Thin forwarding/tail-call wrapper delegating directly to inner implementation.
 - **Direct Callees:** `win32u!NtGdiEnumFonts`
@@ -14801,7 +14801,7 @@ Enumerates fonts within the GDI graphics engine; delegates to `win32u!NtGdiEnumF
 | 3 | `logfont` | `const wchar_t*` | `in` | `8/4B` | Pointer to a null-terminated UTF-16LE wide string specifying logfont. |
 | 4 | `source` | `const void*` | `in` | `8/4B` | Read-only pointer (`const void*`) supplying source input data. |
 | 5 | `logfont2` | `void*` | `in` | `8/4B` | Pointer (`void*`) referencing logfont2 storage. |
-| 6 | `outputPointer` | `void*` | `out` | `8/4B` | Pointer (`void*`) to caller-supplied storage receiving output pointer on output. |
+| 6 | `fontResultPtr` | `void*` | `out` | `8/4B` | `void*` argument forwarded by `NtGdiEnumFonts` directly into `__imp_NtGdiEnumFonts` (slot 6) during font or glyph state processing. |
 | 7 | `outputBuffer` | `void*` | `inout` | `8/4B` | Pointer (`void*`) to caller-supplied storage receiving output buffer on output. |
 
 - **Returns:** Returns `std::uintptr_t`.
@@ -14815,7 +14815,7 @@ if (res.has_value()) { /* consume *res */ }
 
 **Kind:** `Function` | **Ordinal:** `1624` | **RVA:** `0x88900` | **CC:** `stdcall` | **x86 stack:** `16B`
 
-Enumerates objects within the GDI graphics engine; delegates to `win32u!NtGdiEnumObjects` (enumerates objects within the GDI graphics engine; delegates to `win32kfull!APIDCOBJ::APIDCOBJ`, `win32kfull!APIDCOBJ::~APIDCOBJ`); reaches syscall(s) `NtGdiEnumObjects`.
+Routine `NtGdiEnumObjects` in the GDI graphics engine (`gdi32full.dll`) enumerates objects; invokes `win32u!NtGdiEnumObjects`; reaches syscall(s) `NtGdiEnumObjects`.
 
 - **Internal Behavior / Modes:** Thin forwarding/tail-call wrapper delegating directly to inner implementation.
 - **Direct Callees:** `win32u!NtGdiEnumObjects`
@@ -14840,7 +14840,7 @@ if (res.has_value() && (*res != 0)) { /* consume *res */ }
 
 **Kind:** `Function` | **Ordinal:** `1625` | **RVA:** `0x88910` | **CC:** `stdcall` | **x86 stack:** `8B`
 
-Compares rgn within the GDI graphics engine; delegates to `win32u!NtGdiEqualRgn` (compares rgn within the GDI graphics engine; delegates to `win32k!GetCurrentProcessSessionId`, `win32k!W32GetSessionStateForSession`); reaches syscall(s) `NtGdiEqualRgn`.
+Routine `NtGdiEqualRgn` in the GDI graphics engine (`gdi32full.dll`) checks equality for rgn; invokes `win32u!NtGdiEqualRgn`; reaches syscall(s) `NtGdiEqualRgn`.
 
 - **Internal Behavior / Modes:** Thin forwarding/tail-call wrapper delegating directly to inner implementation.
 - **Direct Callees:** `win32u!NtGdiEqualRgn`
@@ -14863,7 +14863,7 @@ if (res.has_value() && (*res != 0)) { /* consume *res */ }
 
 **Kind:** `Function` | **Ordinal:** `1626` | **RVA:** `0x88920` | **CC:** `stdcall` | **x86 stack:** `28B`
 
-Executes GDI graphics engine `eudc load unload link` operation in `gdi32full.dll`; delegates to `win32u!NtGdiEudcLoadUnloadLink`; reaches syscall(s) `NtGdiEudcLoadUnloadLink`.
+Routine `NtGdiEudcLoadUnloadLink` in the GDI graphics engine (`gdi32full.dll`) implements eudc load unload link; invokes `win32u!NtGdiEudcLoadUnloadLink`; reaches syscall(s) `NtGdiEudcLoadUnloadLink`.
 
 - **Internal Behavior / Modes:** Thin forwarding/tail-call wrapper delegating directly to inner implementation.
 - **Direct Callees:** `win32u!NtGdiEudcLoadUnloadLink`
@@ -14876,8 +14876,8 @@ Executes GDI graphics engine `eudc load unload link` operation in `gdi32full.dll
 | 1 | `string2Length` | `std::uintptr_t` | `in` | `8/4B` | Count or size value (`std::uintptr_t`) specifying the extent of string2 length. |
 | 2 | `inputBuffer` | `const void*` | `in` | `8/4B` | Read-only pointer (`const void*`) supplying input buffer input data. |
 | 3 | `count` | `std::uintptr_t` | `in` | `8/4B` | Count or size value (`std::uintptr_t`) specifying the extent of count. |
-| 4 | `parameter` | `std::uintptr_t` | `in` | `8/4B` | Value parameter (`std::uintptr_t`) specifying parameter. |
-| 5 | `parameter2` | `std::uintptr_t` | `in` | `8/4B` | Value parameter (`std::uintptr_t`) specifying parameter2. |
+| 4 | `gdiContext` | `std::uintptr_t` | `in` | `8/4B` | `std::uintptr_t` GDI graphics argument consumed by `NtGdiEudcLoadUnloadLink` when dispatching through `NtGdiEudcLoadUnloadLink`. |
+| 5 | `gdiAuxData` | `std::uintptr_t` | `in` | `8/4B` | `std::uintptr_t` GDI graphics argument consumed by `NtGdiEudcLoadUnloadLink` when dispatching through `NtGdiEudcLoadUnloadLink`. |
 | 6 | `enabled` | `std::uintptr_t` | `in` | `8/4B` | Value parameter (`std::uintptr_t`) specifying enabled. |
 
 - **Returns:** Returns `std::uintptr_t`.
@@ -14891,7 +14891,7 @@ if (res.has_value()) { /* consume *res */ }
 
 **Kind:** `Function` | **Ordinal:** `1627` | **RVA:** `0x88930` | **CC:** `stdcall` | **x86 stack:** `20B`
 
-Excludes clip rect within the GDI graphics engine; delegates to `win32u!NtGdiExcludeClipRect` (excludes clip rect within the GDI graphics engine; delegates to `win32kfull!GreExcludeClipRect`); reaches syscall(s) `NtGdiExcludeClipRect`.
+Routine `NtGdiExcludeClipRect` in the GDI graphics engine (`gdi32full.dll`) implements exclude clip rect; invokes `win32u!NtGdiExcludeClipRect`; reaches syscall(s) `NtGdiExcludeClipRect`.
 
 - **Internal Behavior / Modes:** Thin forwarding/tail-call wrapper delegating directly to inner implementation.
 - **Direct Callees:** `win32u!NtGdiExcludeClipRect`
@@ -14917,7 +14917,7 @@ if (res.has_value() && (*res != 0)) { /* consume *res */ }
 
 **Kind:** `Function` | **Ordinal:** `1628` | **RVA:** `0x88940` | **CC:** `stdcall` | **x86 stack:** `44B`
 
-Executes GDI graphics engine `ext create pen` operation in `gdi32full.dll`; delegates to `win32u!NtGdiExtCreatePen` (executes GDI graphics engine `ext create pen` operation in `win32u.dll`; delegates to `win32kfull!memmove`, `win32kfull!GreExtCreatePen`); reaches syscall(s) `NtGdiExtCreatePen`.
+Routine `NtGdiExtCreatePen` in the GDI graphics engine (`gdi32full.dll`) implements ext create pen; invokes `win32u!NtGdiExtCreatePen`; reaches syscall(s) `NtGdiExtCreatePen`.
 
 - **Internal Behavior / Modes:** Thin forwarding/tail-call wrapper delegating directly to inner implementation.
 - **Direct Callees:** `win32u!NtGdiExtCreatePen`
@@ -14928,15 +14928,15 @@ Executes GDI graphics engine `ext create pen` operation in `gdi32full.dll`; dele
 | ---: | :--- | :--- | :---: | :---: | :--- |
 | 0 | `flags` | `std::uint32_t` | `in` | `4/4B` | Bitmask or mode selector (`std::uint32_t`) controlling flags behavior. |
 | 1 | `flags2` | `std::uint32_t` | `in` | `4/4B` | Bitmask or mode selector (`std::uint32_t`) controlling flags2 behavior. |
-| 2 | `contextValue` | `std::uintptr_t` | `in, opt` | `8/4B` | Value parameter (`std::uintptr_t`) specifying context value. |
-| 3 | `contextValue2` | `std::uintptr_t` | `in, opt` | `8/4B` | Value parameter (`std::uintptr_t`) specifying context value2. |
-| 4 | `contextValue3` | `std::uintptr_t` | `in, opt` | `8/4B` | Value parameter (`std::uintptr_t`) specifying context value3. |
-| 5 | `contextValue4` | `std::uintptr_t` | `in, opt` | `8/4B` | Value parameter (`std::uintptr_t`) specifying context value4. |
+| 2 | `__int64` | `std::uintptr_t` | `in, opt` | `8/4B` | `std::uintptr_t` argument forwarded by `NtGdiExtCreatePen` directly into `__imp_NtGdiExtCreatePen` (slot 2) during brush, pen, or color state processing. |
+| 3 | `__int64Primary` | `std::uintptr_t` | `in, opt` | `8/4B` | `std::uintptr_t` argument forwarded by `NtGdiExtCreatePen` directly into `__imp_NtGdiExtCreatePen` (slot 3) during brush, pen, or color state processing. |
+| 4 | `__int64Secondary` | `std::uintptr_t` | `in, opt` | `8/4B` | `std::uintptr_t` argument forwarded by `NtGdiExtCreatePen` directly into `__imp_NtGdiExtCreatePen` (slot 4) during brush, pen, or color state processing. |
+| 5 | `__int64Tertiary` | `std::uintptr_t` | `in, opt` | `8/4B` | `std::uintptr_t` argument forwarded by `NtGdiExtCreatePen` directly into `__imp_NtGdiExtCreatePen` (slot 5) during brush, pen, or color state processing. |
 | 6 | `value` | `std::int32_t` | `in` | `4/4B` | Value parameter (`std::int32_t`) specifying value. |
-| 7 | `contextValue5` | `std::uintptr_t` | `in, opt` | `8/4B` | Value parameter (`std::uintptr_t`) specifying context value5. |
+| 7 | `Pstyle` | `std::uintptr_t` | `in, opt` | `8/4B` | `std::uintptr_t` argument forwarded by `NtGdiExtCreatePen` directly into `__imp_NtGdiExtCreatePen` (slot 7) during brush, pen, or color state processing. |
 | 8 | `value2` | `std::int32_t` | `in` | `4/4B` | Value parameter (`std::int32_t`) specifying value2. |
 | 9 | `value3` | `std::int32_t` | `in` | `4/4B` | Value parameter (`std::int32_t`) specifying value3. |
-| 10 | `contextValue6` | `std::uintptr_t` | `in, opt` | `8/4B` | Value parameter (`std::uintptr_t`) specifying context value6. |
+| 10 | `__int64Quaternary` | `std::uintptr_t` | `in, opt` | `8/4B` | `std::uintptr_t` argument forwarded by `NtGdiExtCreatePen` directly into `__imp_NtGdiExtCreatePen` (slot 10) during brush, pen, or color state processing. |
 
 - **Returns:** Returns `std::uintptr_t`.
 - **Status and boundary behavior** Propagates return/error status from invoked callee(s).
@@ -14949,7 +14949,7 @@ if (res.has_value()) { /* consume *res */ }
 
 **Kind:** `Function` | **Ordinal:** `1629` | **RVA:** `0x88950` | **CC:** `stdcall` | **x86 stack:** `12B`
 
-Executes GDI graphics engine `ext create region` operation in `gdi32full.dll`; delegates to `win32u!NtGdiExtCreateRegion`; reaches syscall(s) `NtGdiExtCreateRegion`.
+Routine `NtGdiExtCreateRegion` in the GDI graphics engine (`gdi32full.dll`) implements ext create region; invokes `win32u!NtGdiExtCreateRegion`; reaches syscall(s) `NtGdiExtCreateRegion`.
 
 - **Internal Behavior / Modes:** Thin forwarding/tail-call wrapper delegating directly to inner implementation.
 - **Direct Callees:** `win32u!NtGdiExtCreateRegion`
@@ -14973,7 +14973,7 @@ if (res.has_value()) { /* consume *res */ }
 
 **Kind:** `Function` | **Ordinal:** `1630` | **RVA:** `0x88960` | **CC:** `stdcall` | **x86 stack:** `32B`
 
-Executes GDI graphics engine `ext escape` operation in `gdi32full.dll`; delegates to `win32u!NtGdiExtEscape`; reaches syscall(s) `NtGdiExtEscape`.
+Routine `NtGdiExtEscape` in the GDI graphics engine (`gdi32full.dll`) implements ext escape; invokes `win32u!NtGdiExtEscape`; reaches syscall(s) `NtGdiExtEscape`.
 
 - **Internal Behavior / Modes:** Thin forwarding/tail-call wrapper delegating directly to inner implementation.
 - **Direct Callees:** `win32u!NtGdiExtEscape`
@@ -14982,10 +14982,10 @@ Executes GDI graphics engine `ext escape` operation in `gdi32full.dll`; delegate
 
 | # | Parameter | Type | Dir | Size (x64/x86) | Description |
 | ---: | :--- | :--- | :---: | :---: | :--- |
-| 0 | `contextValue` | `std::uintptr_t` | `in, opt` | `8/4B` | Value parameter (`std::uintptr_t`) specifying context value. |
-| 1 | `contextValue2` | `std::uintptr_t` | `in, opt` | `8/4B` | Value parameter (`std::uintptr_t`) specifying context value2. |
-| 2 | `contextValue3` | `std::uintptr_t` | `in, opt` | `8/4B` | Value parameter (`std::uintptr_t`) specifying context value3. |
-| 3 | `contextValue4` | `std::uintptr_t` | `in, opt` | `8/4B` | Value parameter (`std::uintptr_t`) specifying context value4. |
+| 0 | `DcHandle` | `std::uintptr_t` | `in, opt` | `8/4B` | `std::uintptr_t` argument forwarded by `NtGdiExtEscape` directly into `__imp_NtGdiExtEscape` (slot 0) during GDI graphics processing. |
+| 1 | `__int64` | `std::uintptr_t` | `in, opt` | `8/4B` | `std::uintptr_t` argument forwarded by `NtGdiExtEscape` directly into `__imp_NtGdiExtEscape` (slot 1) during GDI graphics processing. |
+| 2 | `__int64Primary` | `std::uintptr_t` | `in, opt` | `8/4B` | `std::uintptr_t` argument forwarded by `NtGdiExtEscape` directly into `__imp_NtGdiExtEscape` (slot 2) during GDI graphics processing. |
+| 3 | `__int64Secondary` | `std::uintptr_t` | `in, opt` | `8/4B` | `std::uintptr_t` argument forwarded by `NtGdiExtEscape` directly into `__imp_NtGdiExtEscape` (slot 3) during GDI graphics processing. |
 | 4 | `value` | `std::int32_t` | `in` | `4/4B` | Value parameter (`std::int32_t`) specifying value. |
 | 5 | `text` | `const char*` | `in` | `8/4B` | Pointer to a null-terminated narrow/ANSI/UTF-8 string specifying text. |
 | 6 | `value2` | `std::int32_t` | `in` | `4/4B` | Value parameter (`std::int32_t`) specifying value2. |
@@ -15002,7 +15002,7 @@ if (res.has_value()) { /* consume *res */ }
 
 **Kind:** `Function` | **Ordinal:** `1631` | **RVA:** `0x88970` | **CC:** `stdcall` | **x86 stack:** `20B`
 
-Executes GDI graphics engine `ext flood fill` operation in `gdi32full.dll`; delegates to `win32u!NtGdiExtFloodFill`; reaches syscall(s) `NtGdiExtFloodFill`.
+Routine `NtGdiExtFloodFill` in the GDI graphics engine (`gdi32full.dll`) implements ext flood fill; invokes `win32u!NtGdiExtFloodFill`; reaches syscall(s) `NtGdiExtFloodFill`.
 
 - **Internal Behavior / Modes:** Thin forwarding/tail-call wrapper delegating directly to inner implementation.
 - **Direct Callees:** `win32u!NtGdiExtFloodFill`
@@ -15011,9 +15011,9 @@ Executes GDI graphics engine `ext flood fill` operation in `gdi32full.dll`; dele
 
 | # | Parameter | Type | Dir | Size (x64/x86) | Description |
 | ---: | :--- | :--- | :---: | :---: | :--- |
-| 0 | `contextValue` | `std::uintptr_t` | `in, opt` | `8/4B` | Value parameter (`std::uintptr_t`) specifying context value. |
-| 1 | `contextValue2` | `std::uintptr_t` | `in, opt` | `8/4B` | Value parameter (`std::uintptr_t`) specifying context value2. |
-| 2 | `contextValue3` | `std::uintptr_t` | `in, opt` | `8/4B` | Value parameter (`std::uintptr_t`) specifying context value3. |
+| 0 | `Hdc` | `std::uintptr_t` | `in, opt` | `8/4B` | `std::uintptr_t` argument forwarded by `NtGdiExtFloodFill` directly into `__imp_NtGdiExtFloodFill` (slot 0) during GDI graphics processing. |
+| 1 | `gdiAttribute` | `std::uintptr_t` | `in, opt` | `8/4B` | `std::uintptr_t` argument forwarded by `NtGdiExtFloodFill` directly into `__imp_NtGdiExtFloodFill` (slot 1) during GDI graphics processing. |
+| 2 | `gdiControl` | `std::uintptr_t` | `in, opt` | `8/4B` | `std::uintptr_t` argument forwarded by `NtGdiExtFloodFill` directly into `__imp_NtGdiExtFloodFill` (slot 2) during GDI graphics processing. |
 | 3 | `flags` | `std::uint32_t` | `in` | `4/4B` | Bitmask or mode selector (`std::uint32_t`) controlling flags behavior. |
 | 4 | `value` | `std::int32_t` | `in` | `4/4B` | Value parameter (`std::int32_t`) specifying value. |
 
@@ -15028,7 +15028,7 @@ if (res.has_value() && (*res != 0)) { /* consume *res */ }
 
 **Kind:** `Function` | **Ordinal:** `1632` | **RVA:** `0x88980` | **CC:** `stdcall` | **x86 stack:** `12B`
 
-Executes GDI graphics engine `ext get object w` operation in `gdi32full.dll` (UTF-16 wide-character variant); delegates to `win32u!NtGdiExtGetObjectW`; reaches syscall(s) `NtGdiExtGetObjectW`.
+Routine `NtGdiExtGetObjectW` in the GDI graphics engine (`gdi32full.dll`) implements ext get object (UTF-16 wide-character variant); invokes `win32u!NtGdiExtGetObjectW`; reaches syscall(s) `NtGdiExtGetObjectW`.
 
 - **Internal Behavior / Modes:** Thin forwarding/tail-call wrapper delegating directly to inner implementation.
 - **Direct Callees:** `win32u!NtGdiExtGetObjectW`
@@ -15038,7 +15038,7 @@ Executes GDI graphics engine `ext get object w` operation in `gdi32full.dll` (UT
 | # | Parameter | Type | Dir | Size (x64/x86) | Description |
 | ---: | :--- | :--- | :---: | :---: | :--- |
 | 0 | `handle` | `HANDLE` | `in` | `8/4B` | Handle (`HANDLE`) identifying the target handle. |
-| 1 | `contextValue` | `std::uintptr_t` | `in, opt` | `8/4B` | Value parameter (`std::uintptr_t`) specifying context value. |
+| 1 | `__int64` | `std::uintptr_t` | `in, opt` | `8/4B` | `std::uintptr_t` argument forwarded by `NtGdiExtGetObjectW` directly into `__imp_NtGdiExtGetObjectW` (slot 1) during GDI graphics processing. |
 | 2 | `context` | `void*` | `in, opt` | `8/4B` | Pointer (`void*`) referencing context storage. |
 
 - **Returns:** Returns `std::uintptr_t`.
@@ -15052,7 +15052,7 @@ if (res.has_value()) { /* consume *res */ }
 
 **Kind:** `Function` | **Ordinal:** `1633` | **RVA:** `0x88990` | **CC:** `stdcall` | **x86 stack:** `12B`
 
-Executes GDI graphics engine `ext select clip rgn` operation in `gdi32full.dll`; delegates to `win32u!NtGdiExtSelectClipRgn`; reaches syscall(s) `NtGdiExtSelectClipRgn`.
+Routine `NtGdiExtSelectClipRgn` in the GDI graphics engine (`gdi32full.dll`) implements ext select clip rgn; invokes `win32u!NtGdiExtSelectClipRgn`; reaches syscall(s) `NtGdiExtSelectClipRgn`.
 
 - **Internal Behavior / Modes:** Thin forwarding/tail-call wrapper delegating directly to inner implementation.
 - **Direct Callees:** `win32u!NtGdiExtSelectClipRgn`
@@ -15076,7 +15076,7 @@ if (res.has_value() && (*res != 0)) { /* consume *res */ }
 
 **Kind:** `Function` | **Ordinal:** `1634` | **RVA:** `0x889A0` | **CC:** `stdcall` | **x86 stack:** `36B`
 
-Executes GDI graphics engine `ext text out w` operation in `gdi32full.dll` (UTF-16 wide-character variant); delegates to `win32u!NtGdiExtTextOutW`; reaches syscall(s) `NtGdiExtTextOutW`.
+Routine `NtGdiExtTextOutW` in the GDI graphics engine (`gdi32full.dll`) implements ext text out (UTF-16 wide-character variant); invokes `win32u!NtGdiExtTextOutW`; reaches syscall(s) `NtGdiExtTextOutW`.
 
 - **Internal Behavior / Modes:** Thin forwarding/tail-call wrapper delegating directly to inner implementation.
 - **Direct Callees:** `win32u!NtGdiExtTextOutW`
@@ -15086,13 +15086,13 @@ Executes GDI graphics engine `ext text out w` operation in `gdi32full.dll` (UTF-
 | # | Parameter | Type | Dir | Size (x64/x86) | Description |
 | ---: | :--- | :--- | :---: | :---: | :--- |
 | 0 | `deviceContext` | `HDC` | `in, opt` | `8/4B` | Handle (`HDC`) identifying the target device context. |
-| 1 | `contextValue` | `std::uintptr_t` | `in, opt` | `8/4B` | Value parameter (`std::uintptr_t`) specifying context value. |
-| 2 | `contextValue2` | `std::uintptr_t` | `in, opt` | `8/4B` | Value parameter (`std::uintptr_t`) specifying context value2. |
-| 3 | `contextValue3` | `std::uintptr_t` | `in, opt` | `8/4B` | Value parameter (`std::uintptr_t`) specifying context value3. |
+| 1 | `__int64` | `std::uintptr_t` | `in, opt` | `8/4B` | `std::uintptr_t` argument forwarded by `NtGdiExtTextOutW` directly into `__imp_NtGdiExtTextOutW` (slot 1) during font or glyph state processing. |
+| 2 | `__int64Primary` | `std::uintptr_t` | `in, opt` | `8/4B` | `std::uintptr_t` argument forwarded by `NtGdiExtTextOutW` directly into `__imp_NtGdiExtTextOutW` (slot 2) during font or glyph state processing. |
+| 3 | `__int64Secondary` | `std::uintptr_t` | `in, opt` | `8/4B` | `std::uintptr_t` argument forwarded by `NtGdiExtTextOutW` directly into `__imp_NtGdiExtTextOutW` (slot 3) during font or glyph state processing. |
 | 4 | `context` | `void*` | `in, opt` | `8/4B` | Pointer (`void*`) referencing context storage. |
-| 5 | `contextValue4` | `std::uintptr_t` | `in, opt` | `8/4B` | Value parameter (`std::uintptr_t`) specifying context value4. |
+| 5 | `String` | `std::uintptr_t` | `in, opt` | `8/4B` | `std::uintptr_t` argument forwarded by `NtGdiExtTextOutW` directly into `__imp_NtGdiExtTextOutW` (slot 5) during font or glyph state processing. |
 | 6 | `value` | `std::int32_t` | `in` | `4/4B` | Value parameter (`std::int32_t`) specifying value. |
-| 7 | `contextValue5` | `std::uintptr_t` | `in, opt` | `8/4B` | Value parameter (`std::uintptr_t`) specifying context value5. |
+| 7 | `__int64Tertiary` | `std::uintptr_t` | `in, opt` | `8/4B` | `std::uintptr_t` argument forwarded by `NtGdiExtTextOutW` directly into `__imp_NtGdiExtTextOutW` (slot 7) during font or glyph state processing. |
 | 8 | `flags` | `std::uint32_t` | `in` | `4/4B` | Bitmask or mode selector (`std::uint32_t`) controlling flags behavior. |
 
 - **Returns:** Returns `std::uintptr_t`.
@@ -15106,7 +15106,7 @@ if (res.has_value()) { /* consume *res */ }
 
 **Kind:** `Function` | **Ordinal:** `1635` | **RVA:** `0x889B0` | **CC:** `stdcall` | **x86 stack:** `8B`
 
-Executes GDI graphics engine `fontobj c get all glyph handles` operation in `gdi32full.dll`; delegates to `win32u!NtGdiFONTOBJ_cGetAllGlyphHandles`; reaches syscall(s) `NtGdiFONTOBJ_cGetAllGlyphHandles`.
+Routine `NtGdiFONTOBJ_cGetAllGlyphHandles` in the GDI graphics engine (`gdi32full.dll`) implements c get all glyph handles; invokes `win32u!NtGdiFONTOBJ_cGetAllGlyphHandles`; reaches syscall(s) `NtGdiFONTOBJ_cGetAllGlyphHandles`.
 
 - **Internal Behavior / Modes:** Thin forwarding/tail-call wrapper delegating directly to inner implementation.
 - **Direct Callees:** `win32u!NtGdiFONTOBJ_cGetAllGlyphHandles`
@@ -15129,7 +15129,7 @@ if (res.has_value()) { /* consume *res */ }
 
 **Kind:** `Function` | **Ordinal:** `1636` | **RVA:** `0x889C0` | **CC:** `stdcall` | **x86 stack:** `20B`
 
-Executes GDI graphics engine `fontobj c get glyphs` operation in `gdi32full.dll`; delegates to `win32u!NtGdiFONTOBJ_cGetGlyphs`; reaches syscall(s) `NtGdiFONTOBJ_cGetGlyphs`.
+Routine `NtGdiFONTOBJ_cGetGlyphs` in the GDI graphics engine (`gdi32full.dll`) implements c get glyphs; invokes `win32u!NtGdiFONTOBJ_cGetGlyphs`; reaches syscall(s) `NtGdiFONTOBJ_cGetGlyphs`.
 
 - **Internal Behavior / Modes:** Thin forwarding/tail-call wrapper delegating directly to inner implementation.
 - **Direct Callees:** `win32u!NtGdiFONTOBJ_cGetGlyphs`
@@ -15155,7 +15155,7 @@ if (res.has_value()) { /* consume *res */ }
 
 **Kind:** `Function` | **Ordinal:** `1637` | **RVA:** `0x889D0` | **CC:** `stdcall` | **x86 stack:** `8B`
 
-Executes GDI graphics engine `fontobj p query glyph attrs` operation in `gdi32full.dll`; delegates to `win32u!NtGdiFONTOBJ_pQueryGlyphAttrs`; reaches syscall(s) `NtGdiFONTOBJ_pQueryGlyphAttrs`.
+Routine `NtGdiFONTOBJ_pQueryGlyphAttrs` in the GDI graphics engine (`gdi32full.dll`) implements p query glyph attrs; invokes `win32u!NtGdiFONTOBJ_pQueryGlyphAttrs`; reaches syscall(s) `NtGdiFONTOBJ_pQueryGlyphAttrs`.
 
 - **Internal Behavior / Modes:** Thin forwarding/tail-call wrapper delegating directly to inner implementation.
 - **Direct Callees:** `win32u!NtGdiFONTOBJ_pQueryGlyphAttrs`
@@ -15178,7 +15178,7 @@ if (res.has_value() && (*res != nullptr)) { /* consume *res */ }
 
 **Kind:** `Function` | **Ordinal:** `1638` | **RVA:** `0x889E0` | **CC:** `stdcall` | **x86 stack:** `4B`
 
-Executes GDI graphics engine `fontobj pfdg` operation in `gdi32full.dll`; delegates to `win32u!NtGdiFONTOBJ_pfdg`; reaches syscall(s) `NtGdiFONTOBJ_pfdg`.
+Routine `NtGdiFONTOBJ_pfdg` in the GDI graphics engine (`gdi32full.dll`) implements pfdg; invokes `win32u!NtGdiFONTOBJ_pfdg`; reaches syscall(s) `NtGdiFONTOBJ_pfdg`.
 
 - **Internal Behavior / Modes:** Thin forwarding/tail-call wrapper delegating directly to inner implementation.
 - **Direct Callees:** `win32u!NtGdiFONTOBJ_pfdg`
@@ -15200,7 +15200,7 @@ if (res.has_value() && (*res != nullptr)) { /* consume *res */ }
 
 **Kind:** `Function` | **Ordinal:** `1639` | **RVA:** `0x889F0` | **CC:** `stdcall` | **x86 stack:** `4B`
 
-Executes GDI graphics engine `fontobj pifi` operation in `gdi32full.dll`; delegates to `win32u!NtGdiFONTOBJ_pifi`; reaches syscall(s) `NtGdiFONTOBJ_pifi`.
+Routine `NtGdiFONTOBJ_pifi` in the GDI graphics engine (`gdi32full.dll`) implements pifi; invokes `win32u!NtGdiFONTOBJ_pifi`; reaches syscall(s) `NtGdiFONTOBJ_pifi`.
 
 - **Internal Behavior / Modes:** Thin forwarding/tail-call wrapper delegating directly to inner implementation.
 - **Direct Callees:** `win32u!NtGdiFONTOBJ_pifi`
@@ -15222,7 +15222,7 @@ if (res.has_value() && (*res != nullptr)) { /* consume *res */ }
 
 **Kind:** `Function` | **Ordinal:** `1640` | **RVA:** `0x88A00` | **CC:** `stdcall` | **x86 stack:** `8B`
 
-Executes GDI graphics engine `fontobj pv true type font file` operation in `gdi32full.dll`; delegates to `win32u!NtGdiFONTOBJ_pvTrueTypeFontFile`; reaches syscall(s) `NtGdiFONTOBJ_pvTrueTypeFontFile`.
+Routine `NtGdiFONTOBJ_pvTrueTypeFontFile` in the GDI graphics engine (`gdi32full.dll`) implements pv true type font file; invokes `win32u!NtGdiFONTOBJ_pvTrueTypeFontFile`; reaches syscall(s) `NtGdiFONTOBJ_pvTrueTypeFontFile`.
 
 - **Internal Behavior / Modes:** Thin forwarding/tail-call wrapper delegating directly to inner implementation.
 - **Direct Callees:** `win32u!NtGdiFONTOBJ_pvTrueTypeFontFile`
@@ -15246,7 +15246,7 @@ if (res.has_value() && (*res != nullptr)) { /* consume *res */ }
 
 **Kind:** `Function` | **Ordinal:** `1641` | **RVA:** `0x88A10` | **CC:** `stdcall` | **x86 stack:** `4B`
 
-Executes GDI graphics engine `fontobj pxo get xform` operation in `gdi32full.dll`; delegates to `win32u!NtGdiFONTOBJ_pxoGetXform`; reaches syscall(s) `NtGdiFONTOBJ_pxoGetXform`.
+Routine `NtGdiFONTOBJ_pxoGetXform` in the GDI graphics engine (`gdi32full.dll`) implements pxo get xform; invokes `win32u!NtGdiFONTOBJ_pxoGetXform`; reaches syscall(s) `NtGdiFONTOBJ_pxoGetXform`.
 
 - **Internal Behavior / Modes:** Thin forwarding/tail-call wrapper delegating directly to inner implementation.
 - **Direct Callees:** `win32u!NtGdiFONTOBJ_pxoGetXform`
@@ -15268,7 +15268,7 @@ if (res.has_value() && (*res != nullptr)) { /* consume *res */ }
 
 **Kind:** `Function` | **Ordinal:** `1642` | **RVA:** `0x88A20` | **CC:** `stdcall` | **x86 stack:** `12B`
 
-Executes GDI graphics engine `fontobj v get info` operation in `gdi32full.dll`; delegates to `win32u!NtGdiFONTOBJ_vGetInfo`; reaches syscall(s) `NtGdiFONTOBJ_vGetInfo`.
+Routine `NtGdiFONTOBJ_vGetInfo` in the GDI graphics engine (`gdi32full.dll`) implements v get info; invokes `win32u!NtGdiFONTOBJ_vGetInfo`; reaches syscall(s) `NtGdiFONTOBJ_vGetInfo`.
 
 - **Internal Behavior / Modes:** Thin forwarding/tail-call wrapper delegating directly to inner implementation.
 - **Direct Callees:** `win32u!NtGdiFONTOBJ_vGetInfo`
@@ -15291,7 +15291,7 @@ if (auto res = CbNt::Layers::Gdi32Full::InvokeNtGdiFONTOBJ_vGetInfo(nullptr, 0U,
 
 **Kind:** `Function` | **Ordinal:** `1643` | **RVA:** `0x88A30` | **CC:** `stdcall` | **x86 stack:** `4B`
 
-Fills path within the GDI graphics engine; delegates to `win32u!NtGdiFillPath`; reaches syscall(s) `NtGdiFillPath`.
+Routine `NtGdiFillPath` in the GDI graphics engine (`gdi32full.dll`) fills path; invokes `win32u!NtGdiFillPath`; reaches syscall(s) `NtGdiFillPath`.
 
 - **Internal Behavior / Modes:** Thin forwarding/tail-call wrapper delegating directly to inner implementation.
 - **Direct Callees:** `win32u!NtGdiFillPath`
@@ -15313,7 +15313,7 @@ if (res.has_value() && (*res != 0)) { /* consume *res */ }
 
 **Kind:** `Function` | **Ordinal:** `1644` | **RVA:** `0x88A40` | **CC:** `stdcall` | **x86 stack:** `12B`
 
-Fills rgn within the GDI graphics engine; delegates to `win32u!NtGdiFillRgn` (fills rgn within the GDI graphics engine; delegates to `win32kfull!GreFillRgn`); reaches syscall(s) `NtGdiFillRgn`.
+Routine `NtGdiFillRgn` in the GDI graphics engine (`gdi32full.dll`) fills rgn; invokes `win32u!NtGdiFillRgn`; reaches syscall(s) `NtGdiFillRgn`.
 
 - **Internal Behavior / Modes:** Thin forwarding/tail-call wrapper delegating directly to inner implementation.
 - **Direct Callees:** `win32u!NtGdiFillRgn`
@@ -15322,9 +15322,9 @@ Fills rgn within the GDI graphics engine; delegates to `win32u!NtGdiFillRgn` (fi
 
 | # | Parameter | Type | Dir | Size (x64/x86) | Description |
 | ---: | :--- | :--- | :---: | :---: | :--- |
-| 0 | `contextValue` | `std::uintptr_t` | `in, opt` | `8/4B` | Value parameter (`std::uintptr_t`) specifying context value. |
-| 1 | `contextValue2` | `std::uintptr_t` | `in, opt` | `8/4B` | Value parameter (`std::uintptr_t`) specifying context value2. |
-| 2 | `contextValue3` | `std::uintptr_t` | `in, opt` | `8/4B` | Value parameter (`std::uintptr_t`) specifying context value3. |
+| 0 | `Hdc` | `std::uintptr_t` | `in, opt` | `8/4B` | `std::uintptr_t` argument forwarded by `NtGdiFillRgn` directly into `__imp_NtGdiFillRgn` (slot 0) during clipping region or path processing. |
+| 1 | `Hrgn` | `std::uintptr_t` | `in, opt` | `8/4B` | `std::uintptr_t` argument forwarded by `NtGdiFillRgn` directly into `__imp_NtGdiFillRgn` (slot 1) during clipping region or path processing. |
+| 2 | `Hbr` | `std::uintptr_t` | `in, opt` | `8/4B` | `std::uintptr_t` argument forwarded by `NtGdiFillRgn` directly into `__imp_NtGdiFillRgn` (slot 2) during clipping region or path processing. |
 
 - **Returns:** Returns `std::int32_t`.
 - **Status and boundary behavior** Propagates return/error status from invoked callee(s).
@@ -15337,7 +15337,7 @@ if (res.has_value() && (*res != 0)) { /* consume *res */ }
 
 **Kind:** `Function` | **Ordinal:** `1645` | **RVA:** `0x88A50` | **CC:** `stdcall` | **x86 stack:** `4B`
 
-Executes GDI graphics engine `flatten path` operation in `gdi32full.dll`; delegates to `win32u!NtGdiFlattenPath`; reaches syscall(s) `NtGdiFlattenPath`.
+Routine `NtGdiFlattenPath` in the GDI graphics engine (`gdi32full.dll`) implements flatten path; invokes `win32u!NtGdiFlattenPath`; reaches syscall(s) `NtGdiFlattenPath`.
 
 - **Internal Behavior / Modes:** Thin forwarding/tail-call wrapper delegating directly to inner implementation.
 - **Direct Callees:** `win32u!NtGdiFlattenPath`
@@ -15346,7 +15346,7 @@ Executes GDI graphics engine `flatten path` operation in `gdi32full.dll`; delega
 
 | # | Parameter | Type | Dir | Size (x64/x86) | Description |
 | ---: | :--- | :--- | :---: | :---: | :--- |
-| 0 | `contextValue` | `std::uintptr_t` | `in, opt` | `8/4B` | Value parameter (`std::uintptr_t`) specifying context value. |
+| 0 | `Hdc` | `std::uintptr_t` | `in, opt` | `8/4B` | `std::uintptr_t` argument forwarded by `NtGdiFlattenPath` directly into `__imp_NtGdiFlattenPath` (slot 0) during clipping region or path processing. |
 
 - **Returns:** Returns `std::int32_t`.
 - **Status and boundary behavior** Propagates return/error status from invoked callee(s).
@@ -15377,7 +15377,7 @@ if (res.has_value()) { /* consume *res */ }
 
 **Kind:** `Function` | **Ordinal:** `1647` | **RVA:** `0x88A70` | **CC:** `stdcall` | **x86 stack:** `4B`
 
-Executes GDI graphics engine `font is linked` operation in `gdi32full.dll`; delegates to `win32u!NtGdiFontIsLinked`; reaches syscall(s) `NtGdiFontIsLinked`.
+Routine `NtGdiFontIsLinked` in the GDI graphics engine (`gdi32full.dll`) implements font is linked; invokes `win32u!NtGdiFontIsLinked`; reaches syscall(s) `NtGdiFontIsLinked`.
 
 - **Internal Behavior / Modes:** Thin forwarding/tail-call wrapper delegating directly to inner implementation.
 - **Direct Callees:** `win32u!NtGdiFontIsLinked`
@@ -15399,7 +15399,7 @@ if (res.has_value()) { /* consume *res */ }
 
 **Kind:** `Function` | **Ordinal:** `1648` | **RVA:** `0x88A80` | **CC:** `stdcall` | **x86 stack:** `8B`
 
-Executes GDI graphics engine `force ufi mapping` operation in `gdi32full.dll`; delegates to `win32u!NtGdiForceUFIMapping`; reaches syscall(s) `NtGdiForceUFIMapping`.
+Routine `NtGdiForceUFIMapping` in the GDI graphics engine (`gdi32full.dll`) implements force UFI mapping; invokes `win32u!NtGdiForceUFIMapping`; reaches syscall(s) `NtGdiForceUFIMapping`.
 
 - **Internal Behavior / Modes:** Thin forwarding/tail-call wrapper delegating directly to inner implementation.
 - **Direct Callees:** `win32u!NtGdiForceUFIMapping`
@@ -15422,7 +15422,7 @@ if (res.has_value()) { /* consume *res */ }
 
 **Kind:** `Function` | **Ordinal:** `1649` | **RVA:** `0x88A90` | **CC:** `stdcall` | **x86 stack:** `20B`
 
-Executes GDI graphics engine `frame rgn` operation in `gdi32full.dll`; delegates to `win32u!NtGdiFrameRgn` (executes GDI graphics engine `frame rgn` operation in `win32u.dll`; delegates to `win32kfull!GreFrameRgn`); reaches syscall(s) `NtGdiFrameRgn`.
+Routine `NtGdiFrameRgn` in the GDI graphics engine (`gdi32full.dll`) implements frame rgn; invokes `win32u!NtGdiFrameRgn`; reaches syscall(s) `NtGdiFrameRgn`.
 
 - **Internal Behavior / Modes:** Thin forwarding/tail-call wrapper delegating directly to inner implementation.
 - **Direct Callees:** `win32u!NtGdiFrameRgn`
@@ -15431,10 +15431,10 @@ Executes GDI graphics engine `frame rgn` operation in `gdi32full.dll`; delegates
 
 | # | Parameter | Type | Dir | Size (x64/x86) | Description |
 | ---: | :--- | :--- | :---: | :---: | :--- |
-| 0 | `contextValue` | `std::uintptr_t` | `in, opt` | `8/4B` | Value parameter (`std::uintptr_t`) specifying context value. |
-| 1 | `contextValue2` | `std::uintptr_t` | `in, opt` | `8/4B` | Value parameter (`std::uintptr_t`) specifying context value2. |
-| 2 | `contextValue3` | `std::uintptr_t` | `in, opt` | `8/4B` | Value parameter (`std::uintptr_t`) specifying context value3. |
-| 3 | `contextValue4` | `std::uintptr_t` | `in, opt` | `8/4B` | Value parameter (`std::uintptr_t`) specifying context value4. |
+| 0 | `Hdc` | `std::uintptr_t` | `in, opt` | `8/4B` | `std::uintptr_t` argument forwarded by `NtGdiFrameRgn` directly into `__imp_NtGdiFrameRgn` (slot 0) during clipping region or path processing. |
+| 1 | `Hrgn` | `std::uintptr_t` | `in, opt` | `8/4B` | `std::uintptr_t` argument forwarded by `NtGdiFrameRgn` directly into `__imp_NtGdiFrameRgn` (slot 1) during clipping region or path processing. |
+| 2 | `Hbr` | `std::uintptr_t` | `in, opt` | `8/4B` | `std::uintptr_t` argument forwarded by `NtGdiFrameRgn` directly into `__imp_NtGdiFrameRgn` (slot 2) during clipping region or path processing. |
+| 3 | `regionExtent` | `std::uintptr_t` | `in, opt` | `8/4B` | `std::uintptr_t` argument forwarded by `NtGdiFrameRgn` directly into `__imp_NtGdiFrameRgn` (slot 3) during clipping region or path processing. |
 | 4 | `value` | `std::int32_t` | `in` | `4/4B` | Value parameter (`std::int32_t`) specifying value. |
 
 - **Returns:** Returns `std::int32_t`.
@@ -15448,7 +15448,7 @@ if (res.has_value() && (*res != 0)) { /* consume *res */ }
 
 **Kind:** `Function` | **Ordinal:** `1650` | **RVA:** `0x88AA0` | **CC:** `stdcall` | **x86 stack:** `20B`
 
-Executes GDI graphics engine `fullscreen control` operation in `gdi32full.dll`; delegates to `win32u!NtGdiFullscreenControl` (executes GDI graphics engine `fullscreen control` operation in `win32u.dll`; delegates to `win32k!W32GetSessionState`); reaches syscall(s) `NtGdiFullscreenControl`.
+Routine `NtGdiFullscreenControl` in the GDI graphics engine (`gdi32full.dll`) implements fullscreen control; invokes `win32u!NtGdiFullscreenControl`; reaches syscall(s) `NtGdiFullscreenControl`.
 
 - **Internal Behavior / Modes:** Thin forwarding/tail-call wrapper delegating directly to inner implementation.
 - **Direct Callees:** `win32u!NtGdiFullscreenControl`
@@ -15475,7 +15475,7 @@ if (res.has_value() && (*res != 0)) { /* consume *res */ }
 
 **Kind:** `Function` | **Ordinal:** `1651` | **RVA:** `0x88AB0` | **CC:** `stdcall` | **x86 stack:** `16B`
 
-Retrieves and set dc dword within the GDI graphics engine; delegates to `win32u!NtGdiGetAndSetDCDword`; reaches syscall(s) `NtGdiGetAndSetDCDword`.
+Routine `NtGdiGetAndSetDCDword` in the GDI graphics engine (`gdi32full.dll`) retrieves and set device context dword; invokes `win32u!NtGdiGetAndSetDCDword`; reaches syscall(s) `NtGdiGetAndSetDCDword`.
 
 - **Internal Behavior / Modes:** Thin forwarding/tail-call wrapper delegating directly to inner implementation.
 - **Direct Callees:** `win32u!NtGdiGetAndSetDCDword`
@@ -15484,10 +15484,10 @@ Retrieves and set dc dword within the GDI graphics engine; delegates to `win32u!
 
 | # | Parameter | Type | Dir | Size (x64/x86) | Description |
 | ---: | :--- | :--- | :---: | :---: | :--- |
-| 0 | `contextValue` | `std::uintptr_t` | `in, opt` | `8/4B` | Value parameter (`std::uintptr_t`) specifying context value. |
-| 1 | `contextValue2` | `std::uintptr_t` | `in, opt` | `8/4B` | Value parameter (`std::uintptr_t`) specifying context value2. |
+| 0 | `Hdc` | `std::uintptr_t` | `in, opt` | `8/4B` | `std::uintptr_t` argument forwarded by `NtGdiGetAndSetDCDword` directly into `__imp_NtGdiGetAndSetDCDword` (slot 0) during GDI device context or spool processing. |
+| 1 | `__int64` | `std::uintptr_t` | `in, opt` | `8/4B` | `std::uintptr_t` argument forwarded by `NtGdiGetAndSetDCDword` directly into `__imp_NtGdiGetAndSetDCDword` (slot 1) during GDI device context or spool processing. |
 | 2 | `value` | `std::int32_t` | `in` | `4/4B` | Value parameter (`std::int32_t`) specifying value. |
-| 3 | `contextValue3` | `std::uintptr_t` | `in, opt` | `8/4B` | Value parameter (`std::uintptr_t`) specifying context value3. |
+| 3 | `Mode` | `std::uintptr_t` | `in, opt` | `8/4B` | `std::uintptr_t` argument forwarded by `NtGdiGetAndSetDCDword` directly into `__imp_NtGdiGetAndSetDCDword` (slot 3) during GDI device context or spool processing. |
 
 - **Returns:** Returns `std::uintptr_t`.
 - **Status and boundary behavior** Propagates return/error status from invoked callee(s).
@@ -15500,7 +15500,7 @@ if (res.has_value()) { /* consume *res */ }
 
 **Kind:** `Function` | **Ordinal:** `1652` | **RVA:** `0x88AC0` | **CC:** `stdcall` | **x86 stack:** `8B`
 
-Retrieves app clip box within the GDI graphics engine; delegates to `win32u!NtGdiGetAppClipBox`; reaches syscall(s) `NtGdiGetAppClipBox`.
+Routine `NtGdiGetAppClipBox` in the GDI graphics engine (`gdi32full.dll`) retrieves app clip box; invokes `win32u!NtGdiGetAppClipBox`; reaches syscall(s) `NtGdiGetAppClipBox`.
 
 - **Internal Behavior / Modes:** Thin forwarding/tail-call wrapper delegating directly to inner implementation.
 - **Direct Callees:** `win32u!NtGdiGetAppClipBox`
@@ -15523,7 +15523,7 @@ if (res.has_value()) { /* consume *res */ }
 
 **Kind:** `Function` | **Ordinal:** `1653` | **RVA:** `0x88AD0` | **CC:** `stdcall` | **x86 stack:** `12B`
 
-Retrieves bitmap bits within the GDI graphics engine; delegates to `win32u!NtGdiGetBitmapBits`; reaches syscall(s) `NtGdiGetBitmapBits`.
+Routine `NtGdiGetBitmapBits` in the GDI graphics engine (`gdi32full.dll`) retrieves bitmap bits; invokes `win32u!NtGdiGetBitmapBits`; reaches syscall(s) `NtGdiGetBitmapBits`.
 
 - **Internal Behavior / Modes:** Thin forwarding/tail-call wrapper delegating directly to inner implementation.
 - **Direct Callees:** `win32u!NtGdiGetBitmapBits`
@@ -15547,7 +15547,7 @@ if (res.has_value() && (*res != 0)) { /* consume *res */ }
 
 **Kind:** `Function` | **Ordinal:** `1654` | **RVA:** `0x88AE0` | **CC:** `stdcall` | **x86 stack:** `8B`
 
-Retrieves bitmap dimension within the GDI graphics engine; delegates to `win32u!NtGdiGetBitmapDimension`; reaches syscall(s) `NtGdiGetBitmapDimension`.
+Routine `NtGdiGetBitmapDimension` in the GDI graphics engine (`gdi32full.dll`) retrieves bitmap dimension; invokes `win32u!NtGdiGetBitmapDimension`; reaches syscall(s) `NtGdiGetBitmapDimension`.
 
 - **Internal Behavior / Modes:** Thin forwarding/tail-call wrapper delegating directly to inner implementation.
 - **Direct Callees:** `win32u!NtGdiGetBitmapDimension`
@@ -15570,7 +15570,7 @@ if (res.has_value() && (*res != 0)) { /* consume *res */ }
 
 **Kind:** `Function` | **Ordinal:** `1655` | **RVA:** `0x88AF0` | **CC:** `stdcall` | **x86 stack:** `4B`
 
-Retrieves bitmap dpi scale value within the GDI graphics engine; delegates to `win32u!NtGdiGetBitmapDpiScaleValue` (retrieves bitmap dpi scale value within the GDI graphics engine; delegates to `win32kfull!GreGetBitmapDpiScaleValue`); reaches syscall(s) `NtGdiGetBitmapDpiScaleValue`.
+Routine `NtGdiGetBitmapDpiScaleValue` in the GDI graphics engine (`gdi32full.dll`) retrieves bitmap DPI scale value; invokes `win32u!NtGdiGetBitmapDpiScaleValue`; reaches syscall(s) `NtGdiGetBitmapDpiScaleValue`.
 
 - **Internal Behavior / Modes:** Thin forwarding/tail-call wrapper delegating directly to inner implementation.
 - **Direct Callees:** `win32u!NtGdiGetBitmapDpiScaleValue`
@@ -15592,7 +15592,7 @@ if (res.has_value()) { /* consume *res */ }
 
 **Kind:** `Function` | **Ordinal:** `1656` | **RVA:** `0x88B00` | **CC:** `stdcall` | **x86 stack:** `12B`
 
-Retrieves bounds rect within the GDI graphics engine; delegates to `win32u!NtGdiGetBoundsRect`; reaches syscall(s) `NtGdiGetBoundsRect`.
+Routine `NtGdiGetBoundsRect` in the GDI graphics engine (`gdi32full.dll`) retrieves bounds rect; invokes `win32u!NtGdiGetBoundsRect`; reaches syscall(s) `NtGdiGetBoundsRect`.
 
 - **Internal Behavior / Modes:** Thin forwarding/tail-call wrapper delegating directly to inner implementation.
 - **Direct Callees:** `win32u!NtGdiGetBoundsRect`
@@ -15601,9 +15601,9 @@ Retrieves bounds rect within the GDI graphics engine; delegates to `win32u!NtGdi
 
 | # | Parameter | Type | Dir | Size (x64/x86) | Description |
 | ---: | :--- | :--- | :---: | :---: | :--- |
-| 0 | `contextValue` | `std::uintptr_t` | `in, opt` | `8/4B` | Value parameter (`std::uintptr_t`) specifying context value. |
-| 1 | `contextValue2` | `std::uintptr_t` | `in, opt` | `8/4B` | Value parameter (`std::uintptr_t`) specifying context value2. |
-| 2 | `contextValue3` | `std::uintptr_t` | `in, opt` | `8/4B` | Value parameter (`std::uintptr_t`) specifying context value3. |
+| 0 | `Hdc` | `std::uintptr_t` | `in, opt` | `8/4B` | `std::uintptr_t` argument forwarded by `NtGdiGetBoundsRect` directly into `__imp_NtGdiGetBoundsRect` (slot 0) during clipping region or path processing. |
+| 1 | `Lprect` | `std::uintptr_t` | `in, opt` | `8/4B` | `std::uintptr_t` argument forwarded by `NtGdiGetBoundsRect` directly into `__imp_NtGdiGetBoundsRect` (slot 1) during clipping region or path processing. |
+| 2 | `Flags` | `std::uintptr_t` | `in, opt` | `8/4B` | `std::uintptr_t` argument forwarded by `NtGdiGetBoundsRect` directly into `__imp_NtGdiGetBoundsRect` (slot 2) during clipping region or path processing. |
 
 - **Returns:** Returns `std::uint32_t`.
 - **Status and boundary behavior** Propagates return/error status from invoked callee(s).
@@ -15616,7 +15616,7 @@ if (res.has_value()) { /* consume *res */ }
 
 **Kind:** `Function` | **Ordinal:** `1657` | **RVA:** `0x88B10` | **CC:** `stdcall` | **x86 stack:** `12B`
 
-Retrieves copp compatible opm information within the GDI graphics engine; delegates to `win32u!NtGdiGetCOPPCompatibleOPMInformation`; reaches syscall(s) `NtGdiGetCOPPCompatibleOPMInformation`.
+Routine `NtGdiGetCOPPCompatibleOPMInformation` in the GDI graphics engine (`gdi32full.dll`) retrieves COPP compatible OPM information; invokes `win32u!NtGdiGetCOPPCompatibleOPMInformation`; reaches syscall(s) `NtGdiGetCOPPCompatibleOPMInformation`.
 
 - **Internal Behavior / Modes:** Thin forwarding/tail-call wrapper delegating directly to inner implementation.
 - **Direct Callees:** `win32u!NtGdiGetCOPPCompatibleOPMInformation`
@@ -15625,7 +15625,7 @@ Retrieves copp compatible opm information within the GDI graphics engine; delega
 
 | # | Parameter | Type | Dir | Size (x64/x86) | Description |
 | ---: | :--- | :--- | :---: | :---: | :--- |
-| 0 | `parameter` | `std::uintptr_t` | `in` | `8/4B` | Value parameter (`std::uintptr_t`) specifying parameter. |
+| 0 | `gdiTarget` | `std::uintptr_t` | `in` | `8/4B` | `std::uintptr_t` GDI graphics argument consumed by `NtGdiGetCOPPCompatibleOPMInformation` when dispatching through `NtGdiGetCOPPCompatibleOPMInformation`. |
 | 1 | `source` | `const void*` | `in` | `8/4B` | Read-only pointer (`const void*`) supplying source input data. |
 | 2 | `destination` | `void*` | `inout` | `8/4B` | Pointer (`void*`) referencing destination storage. |
 
@@ -15640,7 +15640,7 @@ if (res.has_value()) { /* consume *res */ }
 
 **Kind:** `Function` | **Ordinal:** `1658` | **RVA:** `0x88B20` | **CC:** `stdcall` | **x86 stack:** `16B`
 
-Retrieves certificate within the GDI graphics engine; delegates to `win32u!NtGdiGetCertificate`; reaches syscall(s) `NtGdiGetCertificate`.
+Routine `NtGdiGetCertificate` in the GDI graphics engine (`gdi32full.dll`) retrieves certificate; invokes `win32u!NtGdiGetCertificate`; reaches syscall(s) `NtGdiGetCertificate`.
 
 - **Internal Behavior / Modes:** Thin forwarding/tail-call wrapper delegating directly to inner implementation.
 - **Direct Callees:** `win32u!NtGdiGetCertificate`
@@ -15650,7 +15650,7 @@ Retrieves certificate within the GDI graphics engine; delegates to `win32u!NtGdi
 | # | Parameter | Type | Dir | Size (x64/x86) | Description |
 | ---: | :--- | :--- | :---: | :---: | :--- |
 | 0 | `string1` | `const void*` | `in` | `8/4B` | Read-only pointer (`const void*`) supplying string1 input data. |
-| 1 | `optionValue` | `std::uint32_t` | `in, opt` | `4/4B` | Value parameter (`std::uint32_t`) specifying option value. |
+| 1 | `gdiOptions` | `std::uint32_t` | `in, opt` | `4/4B` | `std::uint32_t` GDI graphics argument consumed by `NtGdiGetCertificate` when dispatching through `NtGdiGetCertificate`. |
 | 2 | `outputBuffer` | `void*` | `inout` | `8/4B` | Pointer (`void*`) to caller-supplied storage receiving output buffer on output. |
 | 3 | `outputBufferLength` | `std::uintptr_t` | `in` | `8/4B` | Count or size value (`std::uintptr_t`) specifying the extent of output buffer length. |
 
@@ -15665,7 +15665,7 @@ if (res.has_value()) { /* consume *res */ }
 
 **Kind:** `Function` | **Ordinal:** `1659` | **RVA:** `0x88B30` | **CC:** `stdcall` | **x86 stack:** `16B`
 
-Retrieves certificate by handle within the GDI graphics engine; delegates to `win32u!NtGdiGetCertificateByHandle`; reaches syscall(s) `NtGdiGetCertificateByHandle`.
+Routine `NtGdiGetCertificateByHandle` in the GDI graphics engine (`gdi32full.dll`) retrieves certificate by handle; invokes `win32u!NtGdiGetCertificateByHandle`; reaches syscall(s) `NtGdiGetCertificateByHandle`.
 
 - **Internal Behavior / Modes:** Thin forwarding/tail-call wrapper delegating directly to inner implementation.
 - **Direct Callees:** `win32u!NtGdiGetCertificateByHandle`
@@ -15690,7 +15690,7 @@ if (res.has_value()) { /* consume *res */ }
 
 **Kind:** `Function` | **Ordinal:** `1660` | **RVA:** `0x88B40` | **CC:** `stdcall` | **x86 stack:** `12B`
 
-Retrieves certificate size within the GDI graphics engine; delegates to `win32u!NtGdiGetCertificateSize`; reaches syscall(s) `NtGdiGetCertificateSize`.
+Routine `NtGdiGetCertificateSize` in the GDI graphics engine (`gdi32full.dll`) retrieves certificate size; invokes `win32u!NtGdiGetCertificateSize`; reaches syscall(s) `NtGdiGetCertificateSize`.
 
 - **Internal Behavior / Modes:** Thin forwarding/tail-call wrapper delegating directly to inner implementation.
 - **Direct Callees:** `win32u!NtGdiGetCertificateSize`
@@ -15700,7 +15700,7 @@ Retrieves certificate size within the GDI graphics engine; delegates to `win32u!
 | # | Parameter | Type | Dir | Size (x64/x86) | Description |
 | ---: | :--- | :--- | :---: | :---: | :--- |
 | 0 | `string1` | `const void*` | `in` | `8/4B` | Read-only pointer (`const void*`) supplying string1 input data. |
-| 1 | `optionValue` | `std::uint32_t` | `in, opt` | `4/4B` | Value parameter (`std::uint32_t`) specifying option value. |
+| 1 | `gdiOptions` | `std::uint32_t` | `in, opt` | `4/4B` | `std::uint32_t` GDI graphics argument consumed by `NtGdiGetCertificateSize` when dispatching through `NtGdiGetCertificateSize`. |
 | 2 | `outputBuffer` | `void*` | `inout` | `8/4B` | Pointer (`void*`) to caller-supplied storage receiving output buffer on output. |
 
 - **Returns:** Returns `std::uintptr_t`.
@@ -15714,7 +15714,7 @@ if (res.has_value()) { /* consume *res */ }
 
 **Kind:** `Function` | **Ordinal:** `1661` | **RVA:** `0x88B50` | **CC:** `stdcall` | **x86 stack:** `12B`
 
-Retrieves certificate size by handle within the GDI graphics engine; delegates to `win32u!NtGdiGetCertificateSizeByHandle`; reaches syscall(s) `NtGdiGetCertificateSizeByHandle`.
+Routine `NtGdiGetCertificateSizeByHandle` in the GDI graphics engine (`gdi32full.dll`) retrieves certificate size by handle; invokes `win32u!NtGdiGetCertificateSizeByHandle`; reaches syscall(s) `NtGdiGetCertificateSizeByHandle`.
 
 - **Internal Behavior / Modes:** Thin forwarding/tail-call wrapper delegating directly to inner implementation.
 - **Direct Callees:** `win32u!NtGdiGetCertificateSizeByHandle`
@@ -15738,7 +15738,7 @@ if (res.has_value()) { /* consume *res */ }
 
 **Kind:** `Function` | **Ordinal:** `1662` | **RVA:** `0x88B60` | **CC:** `stdcall` | **x86 stack:** `24B`
 
-Retrieves char abc widths w within the GDI graphics engine (UTF-16 wide-character variant); delegates to `win32u!NtGdiGetCharABCWidthsW`; reaches syscall(s) `NtGdiGetCharABCWidthsW`.
+Routine `NtGdiGetCharABCWidthsW` in the GDI graphics engine (`gdi32full.dll`) retrieves char ABC widths (UTF-16 wide-character variant); invokes `win32u!NtGdiGetCharABCWidthsW`; reaches syscall(s) `NtGdiGetCharABCWidthsW`.
 
 - **Internal Behavior / Modes:** Thin forwarding/tail-call wrapper delegating directly to inner implementation.
 - **Direct Callees:** `win32u!NtGdiGetCharABCWidthsW`
@@ -15765,7 +15765,7 @@ if (res.has_value() && (*res != 0)) { /* consume *res */ }
 
 **Kind:** `Function` | **Ordinal:** `1663` | **RVA:** `0x88B70` | **CC:** `stdcall` | **x86 stack:** `4B`
 
-Retrieves char set within the GDI graphics engine; delegates to `win32u!NtGdiGetCharSet` (retrieves char set within the GDI graphics engine; delegates to `win32kfull!GreGetCharSet`); reaches syscall(s) `NtGdiGetCharSet`.
+Routine `NtGdiGetCharSet` in the GDI graphics engine (`gdi32full.dll`) retrieves char set; invokes `win32u!NtGdiGetCharSet`; reaches syscall(s) `NtGdiGetCharSet`.
 
 - **Internal Behavior / Modes:** Thin forwarding/tail-call wrapper delegating directly to inner implementation.
 - **Direct Callees:** `win32u!NtGdiGetCharSet`
@@ -15787,7 +15787,7 @@ if (res.has_value()) { /* consume *res */ }
 
 **Kind:** `Function` | **Ordinal:** `1664` | **RVA:** `0x88B80` | **CC:** `stdcall` | **x86 stack:** `8B`
 
-Retrieves char width info within the GDI graphics engine; delegates to `win32u!NtGdiGetCharWidthInfo`; reaches syscall(s) `NtGdiGetCharWidthInfo`.
+Routine `NtGdiGetCharWidthInfo` in the GDI graphics engine (`gdi32full.dll`) retrieves char width info; invokes `win32u!NtGdiGetCharWidthInfo`; reaches syscall(s) `NtGdiGetCharWidthInfo`.
 
 - **Internal Behavior / Modes:** Thin forwarding/tail-call wrapper delegating directly to inner implementation.
 - **Direct Callees:** `win32u!NtGdiGetCharWidthInfo`
@@ -15797,7 +15797,7 @@ Retrieves char width info within the GDI graphics engine; delegates to `win32u!N
 | # | Parameter | Type | Dir | Size (x64/x86) | Description |
 | ---: | :--- | :--- | :---: | :---: | :--- |
 | 0 | `dcHandle` | `HDC` | `in` | `8/4B` | Handle (`HDC`) identifying the target dc handle. |
-| 1 | `outputValue64` | `std::uint64_t*` | `out` | `8/4B` | Pointer (`std::uint64_t*`) to caller-supplied storage receiving output value64 on output. |
+| 1 | `fontOutput64` | `std::uint64_t*` | `out` | `8/4B` | Writable `std::uint64_t*` destination populated by `NtGdiGetCharWidthInfo` with font or glyph state output data. |
 
 - **Returns:** Returns `std::uintptr_t`.
 - **Status and boundary behavior** Propagates return/error status from invoked callee(s).
@@ -15811,7 +15811,7 @@ if (res.has_value()) { /* consume *res */ }
 
 **Kind:** `Function` | **Ordinal:** `1665` | **RVA:** `0x88B90` | **CC:** `stdcall` | **x86 stack:** `24B`
 
-Retrieves char width w within the GDI graphics engine (UTF-16 wide-character variant); delegates to `win32u!NtGdiGetCharWidthW`; reaches syscall(s) `NtGdiGetCharWidthW`.
+Routine `NtGdiGetCharWidthW` in the GDI graphics engine (`gdi32full.dll`) retrieves char width (UTF-16 wide-character variant); invokes `win32u!NtGdiGetCharWidthW`; reaches syscall(s) `NtGdiGetCharWidthW`.
 
 - **Internal Behavior / Modes:** Thin forwarding/tail-call wrapper delegating directly to inner implementation.
 - **Direct Callees:** `win32u!NtGdiGetCharWidthW`
@@ -15838,7 +15838,7 @@ if (res.has_value() && (*res != 0)) { /* consume *res */ }
 
 **Kind:** `Function` | **Ordinal:** `1666` | **RVA:** `0x88BA0` | **CC:** `stdcall` | **x86 stack:** `24B`
 
-Retrieves character placement w within the GDI graphics engine (UTF-16 wide-character variant); delegates to `win32u!NtGdiGetCharacterPlacementW`; reaches syscall(s) `NtGdiGetCharacterPlacementW`.
+Routine `NtGdiGetCharacterPlacementW` in the GDI graphics engine (`gdi32full.dll`) retrieves character placement (UTF-16 wide-character variant); invokes `win32u!NtGdiGetCharacterPlacementW`; reaches syscall(s) `NtGdiGetCharacterPlacementW`.
 
 - **Internal Behavior / Modes:** Thin forwarding/tail-call wrapper delegating directly to inner implementation.
 - **Direct Callees:** `win32u!NtGdiGetCharacterPlacementW`
@@ -15865,7 +15865,7 @@ if (res.has_value()) { /* consume *res */ }
 
 **Kind:** `Function` | **Ordinal:** `1667` | **RVA:** `0x88BB0` | **CC:** `stdcall` | **x86 stack:** `8B`
 
-Retrieves color adjustment within the GDI graphics engine; delegates to `win32u!NtGdiGetColorAdjustment`; reaches syscall(s) `NtGdiGetColorAdjustment`.
+Routine `NtGdiGetColorAdjustment` in the GDI graphics engine (`gdi32full.dll`) retrieves color adjustment; invokes `win32u!NtGdiGetColorAdjustment`; reaches syscall(s) `NtGdiGetColorAdjustment`.
 
 - **Internal Behavior / Modes:** Thin forwarding/tail-call wrapper delegating directly to inner implementation.
 - **Direct Callees:** `win32u!NtGdiGetColorAdjustment`
@@ -15888,7 +15888,7 @@ if (res.has_value() && (*res != 0)) { /* consume *res */ }
 
 **Kind:** `Function` | **Ordinal:** `1668` | **RVA:** `0x88BC0` | **CC:** `stdcall` | **x86 stack:** `4B`
 
-Retrieves color spacefor bitmap within the GDI graphics engine; delegates to `win32u!NtGdiGetColorSpaceforBitmap`; reaches syscall(s) `NtGdiGetColorSpaceforBitmap`.
+Routine `NtGdiGetColorSpaceforBitmap` in the GDI graphics engine (`gdi32full.dll`) retrieves color spacefor bitmap; invokes `win32u!NtGdiGetColorSpaceforBitmap`; reaches syscall(s) `NtGdiGetColorSpaceforBitmap`.
 
 - **Internal Behavior / Modes:** Thin forwarding/tail-call wrapper delegating directly to inner implementation.
 - **Direct Callees:** `win32u!NtGdiGetColorSpaceforBitmap`
@@ -15910,7 +15910,7 @@ if (res.has_value()) { /* consume *res */ }
 
 **Kind:** `Function` | **Ordinal:** `1669` | **RVA:** `0x88BD0` | **CC:** `stdcall` | **x86 stack:** `8B`
 
-Retrieves current dpi info within the GDI graphics engine; delegates to `win32u!NtGdiGetCurrentDpiInfo`; reaches syscall(s) `NtGdiGetCurrentDpiInfo`.
+Routine `NtGdiGetCurrentDpiInfo` in the GDI graphics engine (`gdi32full.dll`) retrieves current DPI info; invokes `win32u!NtGdiGetCurrentDpiInfo`; reaches syscall(s) `NtGdiGetCurrentDpiInfo`.
 
 - **Internal Behavior / Modes:** Thin forwarding/tail-call wrapper delegating directly to inner implementation.
 - **Direct Callees:** `win32u!NtGdiGetCurrentDpiInfo`
@@ -15933,7 +15933,7 @@ if (res.has_value()) { /* consume *res */ }
 
 **Kind:** `Function` | **Ordinal:** `1670` | **RVA:** `0x88BE0` | **CC:** `stdcall` | **x86 stack:** `4B`
 
-Retrieves dc dpi scale value within the GDI graphics engine; delegates to `win32u!NtGdiGetDCDpiScaleValue` (retrieves dc dpi scale value within the GDI graphics engine; delegates to `win32kfull!GreGetDCDpiScaleValue`); reaches syscall(s) `NtGdiGetDCDpiScaleValue`.
+Routine `NtGdiGetDCDpiScaleValue` in the GDI graphics engine (`gdi32full.dll`) retrieves device context DPI scale value; invokes `win32u!NtGdiGetDCDpiScaleValue`; reaches syscall(s) `NtGdiGetDCDpiScaleValue`.
 
 - **Internal Behavior / Modes:** Thin forwarding/tail-call wrapper delegating directly to inner implementation.
 - **Direct Callees:** `win32u!NtGdiGetDCDpiScaleValue`
@@ -15955,7 +15955,7 @@ if (res.has_value()) { /* consume *res */ }
 
 **Kind:** `Function` | **Ordinal:** `1671` | **RVA:** `0x88BF0` | **CC:** `stdcall` | **x86 stack:** `12B`
 
-Retrieves dc dword within the GDI graphics engine; delegates to `win32u!NtGdiGetDCDword`; reaches syscall(s) `NtGdiGetDCDword`.
+Routine `NtGdiGetDCDword` in the GDI graphics engine (`gdi32full.dll`) retrieves device context dword; invokes `win32u!NtGdiGetDCDword`; reaches syscall(s) `NtGdiGetDCDword`.
 
 - **Internal Behavior / Modes:** Thin forwarding/tail-call wrapper delegating directly to inner implementation.
 - **Direct Callees:** `win32u!NtGdiGetDCDword`
@@ -15966,7 +15966,7 @@ Retrieves dc dword within the GDI graphics engine; delegates to `win32u!NtGdiGet
 | ---: | :--- | :--- | :---: | :---: | :--- |
 | 0 | `dcHandle` | `HDC` | `in` | `8/4B` | Handle (`HDC`) identifying the target dc handle. |
 | 1 | `enabled` | `std::uintptr_t` | `in` | `8/4B` | Value parameter (`std::uintptr_t`) specifying enabled. |
-| 2 | `outputPointer` | `void*` | `out` | `8/4B` | Pointer (`void*`) to caller-supplied storage receiving output pointer on output. |
+| 2 | `deviceResultPtr` | `void*` | `in` | `8/4B` | `void*` argument forwarded by `NtGdiGetDCDword` directly into `__imp_NtGdiGetDCDword` (slot 2) during GDI device context or spool processing. |
 
 - **Returns:** Returns `std::uintptr_t`.
 - **Status and boundary behavior** Propagates return/error status from invoked callee(s).
@@ -15979,7 +15979,7 @@ if (res.has_value()) { /* consume *res */ }
 
 **Kind:** `Function` | **Ordinal:** `1672` | **RVA:** `0x88C00` | **CC:** `stdcall` | **x86 stack:** `8B`
 
-Retrieves dc object within the GDI graphics engine; delegates to `win32u!NtGdiGetDCObject`; reaches syscall(s) `NtGdiGetDCObject`.
+Routine `NtGdiGetDCObject` in the GDI graphics engine (`gdi32full.dll`) retrieves device context object; invokes `win32u!NtGdiGetDCObject`; reaches syscall(s) `NtGdiGetDCObject`.
 
 - **Internal Behavior / Modes:** Thin forwarding/tail-call wrapper delegating directly to inner implementation.
 - **Direct Callees:** `win32u!NtGdiGetDCObject`
@@ -16002,7 +16002,7 @@ if (res.has_value()) { /* consume *res */ }
 
 **Kind:** `Function` | **Ordinal:** `1673` | **RVA:** `0x88C10` | **CC:** `stdcall` | **x86 stack:** `12B`
 
-Retrieves dc point within the GDI graphics engine; delegates to `win32u!NtGdiGetDCPoint` (retrieves dc point within the GDI graphics engine; delegates to `win32kfull!RtlCopyVolatileMemory`); reaches syscall(s) `NtGdiGetDCPoint`.
+Routine `NtGdiGetDCPoint` in the GDI graphics engine (`gdi32full.dll`) retrieves device context point; invokes `win32u!NtGdiGetDCPoint`; reaches syscall(s) `NtGdiGetDCPoint`.
 
 - **Internal Behavior / Modes:** Thin forwarding/tail-call wrapper delegating directly to inner implementation.
 - **Direct Callees:** `win32u!NtGdiGetDCPoint`
@@ -16011,9 +16011,9 @@ Retrieves dc point within the GDI graphics engine; delegates to `win32u!NtGdiGet
 
 | # | Parameter | Type | Dir | Size (x64/x86) | Description |
 | ---: | :--- | :--- | :---: | :---: | :--- |
-| 0 | `contextValue` | `std::uintptr_t` | `in, opt` | `8/4B` | Value parameter (`std::uintptr_t`) specifying context value. |
-| 1 | `contextValue2` | `std::uintptr_t` | `in, opt` | `8/4B` | Value parameter (`std::uintptr_t`) specifying context value2. |
-| 2 | `contextValue3` | `std::uintptr_t` | `in, opt` | `8/4B` | Value parameter (`std::uintptr_t`) specifying context value3. |
+| 0 | `Hdc` | `std::uintptr_t` | `in, opt` | `8/4B` | `std::uintptr_t` argument forwarded by `NtGdiGetDCPoint` directly into `__imp_NtGdiGetDCPoint` (slot 0) during GDI device context or spool processing. |
+| 1 | `deviceAttribute` | `std::uintptr_t` | `in, opt` | `8/4B` | `std::uintptr_t` argument forwarded by `NtGdiGetDCPoint` directly into `__imp_NtGdiGetDCPoint` (slot 1) during GDI device context or spool processing. |
+| 2 | `Lpsize` | `std::uintptr_t` | `in, opt` | `8/4B` | `std::uintptr_t` argument forwarded by `NtGdiGetDCPoint` directly into `__imp_NtGdiGetDCPoint` (slot 2) during GDI device context or spool processing. |
 
 - **Returns:** Returns `std::int32_t`.
 - **Status and boundary behavior** Propagates return/error status from invoked callee(s).
@@ -16026,7 +16026,7 @@ if (res.has_value() && (*res != 0)) { /* consume *res */ }
 
 **Kind:** `Function` | **Ordinal:** `1674` | **RVA:** `0x88C20` | **CC:** `stdcall` | **x86 stack:** `4B`
 
-Retrieves d cfor bitmap within the GDI graphics engine; delegates to `win32u!NtGdiGetDCforBitmap` (retrieves d cfor bitmap within the GDI graphics engine; invoked by `gdi32full!NtGdiGetDCforBitmap`, `gdi32full!SetDIBits`); reaches syscall(s) `NtGdiGetDCforBitmap`.
+Routine `NtGdiGetDCforBitmap` in the GDI graphics engine (`gdi32full.dll`) retrieves d cfor bitmap; invokes `win32u!NtGdiGetDCforBitmap`; reaches syscall(s) `NtGdiGetDCforBitmap` and returns object handle.
 
 - **Internal Behavior / Modes:** Thin forwarding/tail-call wrapper delegating directly to inner implementation.
 - **Direct Callees:** `win32u!NtGdiGetDCforBitmap`
@@ -16035,7 +16035,7 @@ Retrieves d cfor bitmap within the GDI graphics engine; delegates to `win32u!NtG
 
 | # | Parameter | Type | Dir | Size (x64/x86) | Description |
 | ---: | :--- | :--- | :---: | :---: | :--- |
-| 0 | `contextValue` | `std::uintptr_t` | `in, opt` | `8/4B` | Value parameter (`std::uintptr_t`) specifying context value. |
+| 0 | `Hbm` | `std::uintptr_t` | `in, opt` | `8/4B` | `std::uintptr_t` argument (`Hbm`) recovered from SDK caller dataflow for bitmap or surface routine `NtGdiGetDCforBitmap`. |
 
 - **Returns:** `HDC`: valid handle/pointer on success, or `nullptr` on failure.
 - **Status and boundary behavior** Propagates return/error status from invoked callee(s).
@@ -16048,7 +16048,7 @@ if (res.has_value() && (*res != nullptr)) { /* consume *res */ }
 
 **Kind:** `Function` | **Ordinal:** `1675` | **RVA:** `0x88C30` | **CC:** `stdcall` | **x86 stack:** `36B`
 
-Retrieves di bits internal within the GDI graphics engine; delegates to `win32u!NtGdiGetDIBitsInternal`; reaches syscall(s) `NtGdiGetDIBitsInternal`.
+Routine `NtGdiGetDIBitsInternal` in the GDI graphics engine (`gdi32full.dll`) retrieves DI bits internal; invokes `win32u!NtGdiGetDIBitsInternal`; reaches syscall(s) `NtGdiGetDIBitsInternal`.
 
 - **Internal Behavior / Modes:** Thin forwarding/tail-call wrapper delegating directly to inner implementation.
 - **Direct Callees:** `win32u!NtGdiGetDIBitsInternal`
@@ -16057,12 +16057,12 @@ Retrieves di bits internal within the GDI graphics engine; delegates to `win32u!
 
 | # | Parameter | Type | Dir | Size (x64/x86) | Description |
 | ---: | :--- | :--- | :---: | :---: | :--- |
-| 0 | `contextValue` | `std::uintptr_t` | `in, opt` | `8/4B` | Value parameter (`std::uintptr_t`) specifying context value. |
-| 1 | `contextValue2` | `std::uintptr_t` | `in, opt` | `8/4B` | Value parameter (`std::uintptr_t`) specifying context value2. |
+| 0 | `Hdc` | `std::uintptr_t` | `in, opt` | `8/4B` | `std::uintptr_t` argument forwarded by `NtGdiGetDIBitsInternal` directly into `__imp_NtGdiGetDIBitsInternal` (slot 0) during bitmap or surface processing. |
+| 1 | `Hbm` | `std::uintptr_t` | `in, opt` | `8/4B` | `std::uintptr_t` argument forwarded by `NtGdiGetDIBitsInternal` directly into `__imp_NtGdiGetDIBitsInternal` (slot 1) during bitmap or surface processing. |
 | 2 | `flags` | `std::uint32_t` | `in` | `4/4B` | Bitmask or mode selector (`std::uint32_t`) controlling flags behavior. |
 | 3 | `flags2` | `std::uint32_t` | `in` | `4/4B` | Bitmask or mode selector (`std::uint32_t`) controlling flags2 behavior. |
-| 4 | `contextValue3` | `std::uintptr_t` | `in, opt` | `8/4B` | Value parameter (`std::uintptr_t`) specifying context value3. |
-| 5 | `contextValue4` | `std::uintptr_t` | `in, opt` | `8/4B` | Value parameter (`std::uintptr_t`) specifying context value4. |
+| 4 | `LpvBits` | `std::uintptr_t` | `in, opt` | `8/4B` | `std::uintptr_t` argument forwarded by `NtGdiGetDIBitsInternal` directly into `__imp_NtGdiGetDIBitsInternal` (slot 4) during bitmap or surface processing. |
+| 5 | `Lpbmi` | `std::uintptr_t` | `in, opt` | `8/4B` | `std::uintptr_t` argument forwarded by `NtGdiGetDIBitsInternal` directly into `__imp_NtGdiGetDIBitsInternal` (slot 5) during bitmap or surface processing. |
 | 6 | `value` | `std::int32_t` | `in` | `4/4B` | Value parameter (`std::int32_t`) specifying value. |
 | 7 | `count` | `std::size_t` | `in` | `8/4B` | Count or size value (`std::size_t`) specifying the extent of count. |
 | 8 | `value2` | `std::int32_t` | `in` | `4/4B` | Value parameter (`std::int32_t`) specifying value2. |
@@ -16078,7 +16078,7 @@ if (res.has_value()) { /* consume *res */ }
 
 **Kind:** `Function` | **Ordinal:** `1676` | **RVA:** `0x88C40` | **CC:** `stdcall` | **x86 stack:** `8B`
 
-Retrieves device caps within the GDI graphics engine; delegates to `win32u!NtGdiGetDeviceCaps`; reaches syscall(s) `NtGdiGetDeviceCaps`.
+Routine `NtGdiGetDeviceCaps` in the GDI graphics engine (`gdi32full.dll`) retrieves device caps; invokes `win32u!NtGdiGetDeviceCaps`; reaches syscall(s) `NtGdiGetDeviceCaps`.
 
 - **Internal Behavior / Modes:** Thin forwarding/tail-call wrapper delegating directly to inner implementation.
 - **Direct Callees:** `win32u!NtGdiGetDeviceCaps`
@@ -16101,7 +16101,7 @@ if (res.has_value() && (*res != 0)) { /* consume *res */ }
 
 **Kind:** `Function` | **Ordinal:** `1677` | **RVA:** `0x88C50` | **CC:** `stdcall` | **x86 stack:** `8B`
 
-Retrieves device caps all within the GDI graphics engine; delegates to `win32u!NtGdiGetDeviceCapsAll`; reaches syscall(s) `NtGdiGetDeviceCapsAll`.
+Routine `NtGdiGetDeviceCapsAll` in the GDI graphics engine (`gdi32full.dll`) retrieves device caps all; invokes `win32u!NtGdiGetDeviceCapsAll`; reaches syscall(s) `NtGdiGetDeviceCapsAll`.
 
 - **Internal Behavior / Modes:** Thin forwarding/tail-call wrapper delegating directly to inner implementation.
 - **Direct Callees:** `win32u!NtGdiGetDeviceCapsAll`
@@ -16124,7 +16124,7 @@ if (res.has_value()) { /* consume *res */ }
 
 **Kind:** `Function` | **Ordinal:** `1678` | **RVA:** `0x88C60` | **CC:** `stdcall` | **x86 stack:** `4B`
 
-Retrieves device width within the GDI graphics engine; delegates to `win32u!NtGdiGetDeviceWidth`; reaches syscall(s) `NtGdiGetDeviceWidth`.
+Routine `NtGdiGetDeviceWidth` in the GDI graphics engine (`gdi32full.dll`) retrieves device width; invokes `win32u!NtGdiGetDeviceWidth`; reaches syscall(s) `NtGdiGetDeviceWidth`.
 
 - **Internal Behavior / Modes:** Thin forwarding/tail-call wrapper delegating directly to inner implementation.
 - **Direct Callees:** `win32u!NtGdiGetDeviceWidth`
@@ -16146,7 +16146,7 @@ if (res.has_value()) { /* consume *res */ }
 
 **Kind:** `Function` | **Ordinal:** `1679` | **RVA:** `0x88C70` | **CC:** `stdcall` | **x86 stack:** `4B`
 
-Retrieves dhpdev within the GDI graphics engine; delegates to `win32u!NtGdiGetDhpdev` (retrieves dhpdev within the GDI graphics engine; delegates to `win32kfull!ValidUmpdHdev`); reaches syscall(s) `NtGdiGetDhpdev`.
+Routine `NtGdiGetDhpdev` in the GDI graphics engine (`gdi32full.dll`) retrieves dhpdev; invokes `win32u!NtGdiGetDhpdev`; reaches syscall(s) `NtGdiGetDhpdev`.
 
 - **Internal Behavior / Modes:** Thin forwarding/tail-call wrapper delegating directly to inner implementation.
 - **Direct Callees:** `win32u!NtGdiGetDhpdev`
@@ -16168,7 +16168,7 @@ if (res.has_value()) { /* consume *res */ }
 
 **Kind:** `Function` | **Ordinal:** `1680` | **RVA:** `0x88C80` | **CC:** `stdcall` | **x86 stack:** `8B`
 
-Retrieves etm within the GDI graphics engine; delegates to `win32u!NtGdiGetETM`; reaches syscall(s) `NtGdiGetETM`.
+Routine `NtGdiGetETM` in the GDI graphics engine (`gdi32full.dll`) retrieves ETM; invokes `win32u!NtGdiGetETM`; reaches syscall(s) `NtGdiGetETM`.
 
 - **Internal Behavior / Modes:** Thin forwarding/tail-call wrapper delegating directly to inner implementation.
 - **Direct Callees:** `win32u!NtGdiGetETM`
@@ -16191,7 +16191,7 @@ if (res.has_value()) { /* consume *res */ }
 
 **Kind:** `Function` | **Ordinal:** `1681` | **RVA:** `0x88C90` | **CC:** `stdcall` | **x86 stack:** `28B`
 
-Retrieves emb ufi within the GDI graphics engine; delegates to `win32u!NtGdiGetEmbUFI`; reaches syscall(s) `NtGdiGetEmbUFI`.
+Routine `NtGdiGetEmbUFI` in the GDI graphics engine (`gdi32full.dll`) retrieves emb UFI; invokes `win32u!NtGdiGetEmbUFI`; reaches syscall(s) `NtGdiGetEmbUFI`.
 
 - **Internal Behavior / Modes:** Thin forwarding/tail-call wrapper delegating directly to inner implementation.
 - **Direct Callees:** `win32u!NtGdiGetEmbUFI`
@@ -16203,10 +16203,10 @@ Retrieves emb ufi within the GDI graphics engine; delegates to `win32u!NtGdiGetE
 | 0 | `dcHandle` | `HDC` | `in` | `8/4B` | Handle (`HDC`) identifying the target dc handle. |
 | 1 | `outputBuffer` | `void*` | `inout` | `8/4B` | Pointer (`void*`) to caller-supplied storage receiving output buffer on output. |
 | 2 | `destination` | `void*` | `inout` | `8/4B` | Pointer (`void*`) referencing destination storage. |
-| 3 | `parameter` | `std::uintptr_t` | `in` | `8/4B` | Value parameter (`std::uintptr_t`) specifying parameter. |
-| 4 | `outputPointer` | `void*` | `out` | `8/4B` | Pointer (`void*`) to caller-supplied storage receiving output pointer on output. |
-| 5 | `outputPointer2` | `void*` | `out` | `8/4B` | Pointer (`void*`) to caller-supplied storage receiving output pointer2 on output. |
-| 6 | `outputPointer3` | `void*` | `out` | `8/4B` | Pointer (`void*`) to caller-supplied storage receiving output pointer3 on output. |
+| 3 | `fontExtent` | `std::uintptr_t` | `in` | `8/4B` | `std::uintptr_t` argument forwarded by `NtGdiGetEmbUFI` directly into `__imp_NtGdiGetEmbUFI` (slot 3) during font or glyph state processing. |
+| 4 | `fontResultPtr` | `void*` | `out` | `8/4B` | `void*` argument forwarded by `NtGdiGetEmbUFI` directly into `__imp_NtGdiGetEmbUFI` (slot 4) during font or glyph state processing. |
+| 5 | `fontResultPtrPrimary` | `void*` | `out` | `8/4B` | `void*` argument forwarded by `NtGdiGetEmbUFI` directly into `__imp_NtGdiGetEmbUFI` (slot 5) during font or glyph state processing. |
+| 6 | `fontResultPtrSecondary` | `void*` | `out` | `8/4B` | `void*` argument forwarded by `NtGdiGetEmbUFI` directly into `__imp_NtGdiGetEmbUFI` (slot 6) during font or glyph state processing. |
 
 - **Returns:** Returns `std::uintptr_t`.
 - **Status and boundary behavior** Propagates return/error status from invoked callee(s).
@@ -16219,7 +16219,7 @@ if (res.has_value()) { /* consume *res */ }
 
 **Kind:** `Function` | **Ordinal:** `1682` | **RVA:** `0x88CA0` | **CC:** `stdcall` | **x86 stack:** `0B`
 
-Retrieves embed fonts within the GDI graphics engine; delegates to `win32u!NtGdiGetEmbedFonts` (retrieves embed fonts within the GDI graphics engine; delegates to `win32kfull!PUBLIC_PFTOBJ::GetEmbedFonts`); reaches syscall(s) `NtGdiGetEmbedFonts`.
+Routine `NtGdiGetEmbedFonts` in the GDI graphics engine (`gdi32full.dll`) retrieves embed fonts; invokes `win32u!NtGdiGetEmbedFonts`; reaches syscall(s) `NtGdiGetEmbedFonts`.
 
 - **Internal Behavior / Modes:** Thin forwarding/tail-call wrapper delegating directly to inner implementation.
 - **Direct Callees:** `win32u!NtGdiGetEmbedFonts`
@@ -16237,7 +16237,7 @@ if (res.has_value()) { /* consume *res */ }
 
 **Kind:** `Function` | **Ordinal:** `1683` | **RVA:** `0x88CB0` | **CC:** `stdcall` | **x86 stack:** `8B`
 
-Retrieves entry within the GDI graphics engine; delegates to `win32u!NtGdiGetEntry` (retrieves entry within the GDI graphics engine; delegates to `win32kbase!GdiHandleManager::GetEntryFromIndex`); reaches syscall(s) `NtGdiGetEntry`.
+Routine `NtGdiGetEntry` in the GDI graphics engine (`gdi32full.dll`) retrieves entry; invokes `win32u!NtGdiGetEntry`; reaches syscall(s) `NtGdiGetEntry`.
 
 - **Internal Behavior / Modes:** Thin forwarding/tail-call wrapper delegating directly to inner implementation.
 - **Direct Callees:** `win32u!NtGdiGetEntry`
@@ -16260,7 +16260,7 @@ if (res.has_value()) { /* consume *res */ }
 
 **Kind:** `Function` | **Ordinal:** `1684` | **RVA:** `0x88CC0` | **CC:** `stdcall` | **x86 stack:** `12B`
 
-Retrieves eudc time stamp ex within the GDI graphics engine; delegates to `win32u!NtGdiGetEudcTimeStampEx`; reaches syscall(s) `NtGdiGetEudcTimeStampEx`.
+Routine `NtGdiGetEudcTimeStampEx` in the GDI graphics engine (`gdi32full.dll`) retrieves eudc time stamp extended; invokes `win32u!NtGdiGetEudcTimeStampEx`; reaches syscall(s) `NtGdiGetEudcTimeStampEx`.
 
 - **Internal Behavior / Modes:** Thin forwarding/tail-call wrapper delegating directly to inner implementation.
 - **Direct Callees:** `win32u!NtGdiGetEudcTimeStampEx`
@@ -16269,8 +16269,8 @@ Retrieves eudc time stamp ex within the GDI graphics engine; delegates to `win32
 
 | # | Parameter | Type | Dir | Size (x64/x86) | Description |
 | ---: | :--- | :--- | :---: | :---: | :--- |
-| 0 | `optionValue` | `std::uint32_t` | `in, opt` | `4/4B` | Value parameter (`std::uint32_t`) specifying option value. |
-| 1 | `optionValue2` | `std::uint32_t` | `in, opt` | `4/4B` | Value parameter (`std::uint32_t`) specifying option value2. |
+| 0 | `gdiOptions` | `std::uint32_t` | `in, opt` | `4/4B` | `std::uint32_t` argument forwarded by `NtGdiGetEudcTimeStampEx` directly into `__imp_NtGdiGetEudcTimeStampEx` (slot 0) during GDI graphics processing. |
+| 1 | `gdiOptionsPrimary` | `std::uint32_t` | `in, opt` | `4/4B` | `std::uint32_t` argument forwarded by `NtGdiGetEudcTimeStampEx` directly into `__imp_NtGdiGetEudcTimeStampEx` (slot 1) during GDI graphics processing. |
 | 2 | `enabled` | `std::uintptr_t` | `in` | `8/4B` | Value parameter (`std::uintptr_t`) specifying enabled. |
 
 - **Returns:** Returns `std::uintptr_t`.
@@ -16284,7 +16284,7 @@ if (res.has_value()) { /* consume *res */ }
 
 **Kind:** `Function` | **Ordinal:** `1685` | **RVA:** `0x88CD0` | **CC:** `stdcall` | **x86 stack:** `20B`
 
-Retrieves font data within the GDI graphics engine; delegates to `win32u!NtGdiGetFontData`; reaches syscall(s) `NtGdiGetFontData`.
+Routine `NtGdiGetFontData` in the GDI graphics engine (`gdi32full.dll`) retrieves font data; invokes `win32u!NtGdiGetFontData`; reaches syscall(s) `NtGdiGetFontData`.
 
 - **Internal Behavior / Modes:** Thin forwarding/tail-call wrapper delegating directly to inner implementation.
 - **Direct Callees:** `win32u!NtGdiGetFontData`
@@ -16310,7 +16310,7 @@ if (res.has_value()) { /* consume *res */ }
 
 **Kind:** `Function` | **Ordinal:** `1686` | **RVA:** `0x88CE0` | **CC:** `stdcall` | **x86 stack:** `20B`
 
-Retrieves font file data within the GDI graphics engine; delegates to `win32u!NtGdiGetFontFileData`; reaches syscall(s) `NtGdiGetFontFileData`.
+Routine `NtGdiGetFontFileData` in the GDI graphics engine (`gdi32full.dll`) retrieves font file data; invokes `win32u!NtGdiGetFontFileData`; reaches syscall(s) `NtGdiGetFontFileData`.
 
 - **Internal Behavior / Modes:** Thin forwarding/tail-call wrapper delegating directly to inner implementation.
 - **Direct Callees:** `win32u!NtGdiGetFontFileData`
@@ -16320,7 +16320,7 @@ Retrieves font file data within the GDI graphics engine; delegates to `win32u!Nt
 | # | Parameter | Type | Dir | Size (x64/x86) | Description |
 | ---: | :--- | :--- | :---: | :---: | :--- |
 | 0 | `value` | `std::uint32_t` | `in` | `4/4B` | Value parameter (`std::uint32_t`) specifying value. |
-| 1 | `optionValue` | `std::uint32_t` | `in, opt` | `4/4B` | Value parameter (`std::uint32_t`) specifying option value. |
+| 1 | `fontOptions` | `std::uint32_t` | `in, opt` | `4/4B` | `std::uint32_t` font or glyph state argument consumed by `NtGdiGetFontFileData` when dispatching through `NtGdiGetFontFileData`. |
 | 2 | `inputBuffer` | `const void*` | `in` | `8/4B` | Read-only pointer (`const void*`) supplying input buffer input data. |
 | 3 | `outputBuffer` | `void*` | `inout` | `8/4B` | Pointer (`void*`) to caller-supplied storage receiving output buffer on output. |
 | 4 | `length` | `std::uintptr_t` | `in` | `8/4B` | Count or size value (`std::uintptr_t`) specifying the extent of length. |
@@ -16336,7 +16336,7 @@ if (res.has_value()) { /* consume *res */ }
 
 **Kind:** `Function` | **Ordinal:** `1687` | **RVA:** `0x88CF0` | **CC:** `stdcall` | **x86 stack:** `20B`
 
-Retrieves font file info within the GDI graphics engine; delegates to `win32u!NtGdiGetFontFileInfo`; reaches syscall(s) `NtGdiGetFontFileInfo`.
+Routine `NtGdiGetFontFileInfo` in the GDI graphics engine (`gdi32full.dll`) retrieves font file info; invokes `win32u!NtGdiGetFontFileInfo`; reaches syscall(s) `NtGdiGetFontFileInfo`.
 
 - **Internal Behavior / Modes:** Thin forwarding/tail-call wrapper delegating directly to inner implementation.
 - **Direct Callees:** `win32u!NtGdiGetFontFileInfo`
@@ -16346,7 +16346,7 @@ Retrieves font file info within the GDI graphics engine; delegates to `win32u!Nt
 | # | Parameter | Type | Dir | Size (x64/x86) | Description |
 | ---: | :--- | :--- | :---: | :---: | :--- |
 | 0 | `value` | `std::uint32_t` | `in` | `4/4B` | Value parameter (`std::uint32_t`) specifying value. |
-| 1 | `optionValue` | `std::uint32_t` | `in, opt` | `4/4B` | Value parameter (`std::uint32_t`) specifying option value. |
+| 1 | `fontOptions` | `std::uint32_t` | `in, opt` | `4/4B` | `std::uint32_t` font or glyph state argument consumed by `NtGdiGetFontFileInfo` when dispatching through `NtGdiGetFontFileInfo`. |
 | 2 | `outputBuffer` | `void*` | `inout` | `8/4B` | Pointer (`void*`) to caller-supplied storage receiving output buffer on output. |
 | 3 | `length` | `std::uintptr_t` | `in` | `8/4B` | Count or size value (`std::uintptr_t`) specifying the extent of length. |
 | 4 | `outputBuffer2` | `void*` | `inout` | `8/4B` | Pointer (`void*`) to caller-supplied storage receiving output buffer2 on output. |
@@ -16362,7 +16362,7 @@ if (res.has_value()) { /* consume *res */ }
 
 **Kind:** `Function` | **Ordinal:** `1688` | **RVA:** `0x88D00` | **CC:** `stdcall` | **x86 stack:** `28B`
 
-Retrieves font resource info internal w within the GDI graphics engine (UTF-16 wide-character variant); delegates to `win32u!NtGdiGetFontResourceInfoInternalW`; reaches syscall(s) `NtGdiGetFontResourceInfoInternalW`.
+Routine `NtGdiGetFontResourceInfoInternalW` in the GDI graphics engine (`gdi32full.dll`) retrieves font resource info internal (UTF-16 wide-character variant); invokes `win32u!NtGdiGetFontResourceInfoInternalW`; reaches syscall(s) `NtGdiGetFontResourceInfoInternalW`.
 
 - **Internal Behavior / Modes:** Thin forwarding/tail-call wrapper delegating directly to inner implementation.
 - **Direct Callees:** `win32u!NtGdiGetFontResourceInfoInternalW`
@@ -16375,7 +16375,7 @@ Retrieves font resource info internal w within the GDI graphics engine (UTF-16 w
 | 1 | `length` | `std::size_t` | `in` | `8/4B` | Count or size value (`std::size_t`) specifying the extent of length. |
 | 2 | `value` | `std::uint32_t` | `in` | `4/4B` | Value parameter (`std::uint32_t`) specifying value. |
 | 3 | `length2` | `std::size_t` | `in` | `8/4B` | Count or size value (`std::size_t`) specifying the extent of length2. |
-| 4 | `outputPointer` | `void*` | `out` | `8/4B` | Pointer (`void*`) to caller-supplied storage receiving output pointer on output. |
+| 4 | `fontResultPtr` | `void*` | `out` | `8/4B` | `void*` argument forwarded by `NtGdiGetFontResourceInfoInternalW` directly into `__imp_NtGdiGetFontResourceInfoInternalW` (slot 4) during font or glyph state processing. |
 | 5 | `destination` | `void*` | `inout` | `8/4B` | Pointer (`void*`) referencing destination storage. |
 | 6 | `value2` | `std::uint32_t` | `in` | `4/4B` | Value parameter (`std::uint32_t`) specifying value2. |
 
@@ -16390,7 +16390,7 @@ if (res.has_value()) { /* consume *res */ }
 
 **Kind:** `Function` | **Ordinal:** `1689` | **RVA:** `0x881E0` | **CC:** `stdcall` | **x86 stack:** `8B`
 
-Retrieves font unicode ranges within the GDI graphics engine; delegates to `win32u!NtGdiGetFontUnicodeRanges`; reaches syscall(s) `NtGdiGetFontUnicodeRanges`.
+Routine `NtGdiGetFontUnicodeRanges` in the GDI graphics engine (`gdi32full.dll`) retrieves font unicode ranges; invokes `win32u!NtGdiGetFontUnicodeRanges`; reaches syscall(s) `NtGdiGetFontUnicodeRanges`.
 
 - **Internal Behavior / Modes:** Thin forwarding/tail-call wrapper delegating directly to inner implementation.
 - **Direct Callees:** `win32u!NtGdiGetFontUnicodeRanges`
@@ -16413,7 +16413,7 @@ if (res.has_value()) { /* consume *res */ }
 
 **Kind:** `Function` | **Ordinal:** `1690` | **RVA:** `0x88D10` | **CC:** `stdcall` | **x86 stack:** `20B`
 
-Retrieves glyph indices w within the GDI graphics engine (UTF-16 wide-character variant); delegates to `win32u!NtGdiGetGlyphIndicesW`; reaches syscall(s) `NtGdiGetGlyphIndicesW`.
+Routine `NtGdiGetGlyphIndicesW` in the GDI graphics engine (`gdi32full.dll`) retrieves glyph indices (UTF-16 wide-character variant); invokes `win32u!NtGdiGetGlyphIndicesW`; reaches syscall(s) `NtGdiGetGlyphIndicesW`.
 
 - **Internal Behavior / Modes:** Thin forwarding/tail-call wrapper delegating directly to inner implementation.
 - **Direct Callees:** `win32u!NtGdiGetGlyphIndicesW`
@@ -16439,7 +16439,7 @@ if (res.has_value()) { /* consume *res */ }
 
 **Kind:** `Function` | **Ordinal:** `1691` | **RVA:** `0x88D20` | **CC:** `stdcall` | **x86 stack:** `24B`
 
-Retrieves glyph indices w internal within the GDI graphics engine; delegates to `win32u!NtGdiGetGlyphIndicesWInternal`; reaches syscall(s) `NtGdiGetGlyphIndicesWInternal`.
+Routine `NtGdiGetGlyphIndicesWInternal` in the GDI graphics engine (`gdi32full.dll`) retrieves glyph indices (UTF-16) internal; invokes `win32u!NtGdiGetGlyphIndicesWInternal`; reaches syscall(s) `NtGdiGetGlyphIndicesWInternal`.
 
 - **Internal Behavior / Modes:** Thin forwarding/tail-call wrapper delegating directly to inner implementation.
 - **Direct Callees:** `win32u!NtGdiGetGlyphIndicesWInternal`
@@ -16448,9 +16448,9 @@ Retrieves glyph indices w internal within the GDI graphics engine; delegates to 
 
 | # | Parameter | Type | Dir | Size (x64/x86) | Description |
 | ---: | :--- | :--- | :---: | :---: | :--- |
-| 0 | `contextValue` | `std::uintptr_t` | `in, opt` | `8/4B` | Value parameter (`std::uintptr_t`) specifying context value. |
-| 1 | `contextValue2` | `std::uintptr_t` | `in, opt` | `8/4B` | Value parameter (`std::uintptr_t`) specifying context value2. |
-| 2 | `contextValue3` | `std::uintptr_t` | `in, opt` | `8/4B` | Value parameter (`std::uintptr_t`) specifying context value3. |
+| 0 | `Hdc` | `std::uintptr_t` | `in, opt` | `8/4B` | `std::uintptr_t` argument forwarded by `NtGdiGetGlyphIndicesWInternal` directly into `__imp_NtGdiGetGlyphIndicesWInternal` (slot 0) during font or glyph state processing. |
+| 1 | `String` | `std::uintptr_t` | `in, opt` | `8/4B` | `std::uintptr_t` argument forwarded by `NtGdiGetGlyphIndicesWInternal` directly into `__imp_NtGdiGetGlyphIndicesWInternal` (slot 1) during font or glyph state processing. |
+| 2 | `__int64` | `std::uintptr_t` | `in, opt` | `8/4B` | `std::uintptr_t` argument forwarded by `NtGdiGetGlyphIndicesWInternal` directly into `__imp_NtGdiGetGlyphIndicesWInternal` (slot 2) during font or glyph state processing. |
 | 3 | `item` | `HLOCAL` | `in` | `8/4B` | Value parameter (`HLOCAL`) specifying item. |
 | 4 | `value` | `std::int32_t` | `in` | `4/4B` | Value parameter (`std::int32_t`) specifying value. |
 | 5 | `value2` | `std::int32_t` | `in` | `4/4B` | Value parameter (`std::int32_t`) specifying value2. |
@@ -16466,7 +16466,7 @@ if (res.has_value()) { /* consume *res */ }
 
 **Kind:** `Function` | **Ordinal:** `1692` | **RVA:** `0x88D30` | **CC:** `stdcall` | **x86 stack:** `32B`
 
-Retrieves glyph outline within the GDI graphics engine; delegates to `win32u!NtGdiGetGlyphOutline`; reaches syscall(s) `NtGdiGetGlyphOutline`.
+Routine `NtGdiGetGlyphOutline` in the GDI graphics engine (`gdi32full.dll`) retrieves glyph outline; invokes `win32u!NtGdiGetGlyphOutline`; reaches syscall(s) `NtGdiGetGlyphOutline`.
 
 - **Internal Behavior / Modes:** Thin forwarding/tail-call wrapper delegating directly to inner implementation.
 - **Direct Callees:** `win32u!NtGdiGetGlyphOutline`
@@ -16495,7 +16495,7 @@ if (res.has_value()) { /* consume *res */ }
 
 **Kind:** `Function` | **Ordinal:** `1693` | **RVA:** `0x88D40` | **CC:** `stdcall` | **x86 stack:** `12B`
 
-Retrieves kerning pairs within the GDI graphics engine; delegates to `win32u!NtGdiGetKerningPairs`; reaches syscall(s) `NtGdiGetKerningPairs`.
+Routine `NtGdiGetKerningPairs` in the GDI graphics engine (`gdi32full.dll`) retrieves kerning pairs; invokes `win32u!NtGdiGetKerningPairs`; reaches syscall(s) `NtGdiGetKerningPairs`.
 
 - **Internal Behavior / Modes:** Thin forwarding/tail-call wrapper delegating directly to inner implementation.
 - **Direct Callees:** `win32u!NtGdiGetKerningPairs`
@@ -16504,9 +16504,9 @@ Retrieves kerning pairs within the GDI graphics engine; delegates to `win32u!NtG
 
 | # | Parameter | Type | Dir | Size (x64/x86) | Description |
 | ---: | :--- | :--- | :---: | :---: | :--- |
-| 0 | `contextValue` | `std::uintptr_t` | `in, opt` | `8/4B` | Value parameter (`std::uintptr_t`) specifying context value. |
+| 0 | `Hdc` | `std::uintptr_t` | `in, opt` | `8/4B` | `std::uintptr_t` argument forwarded by `NtGdiGetKerningPairs` directly into `__imp_NtGdiGetKerningPairs` (slot 0) during GDI graphics processing. |
 | 1 | `flags` | `std::uint32_t` | `in` | `4/4B` | Bitmask or mode selector (`std::uint32_t`) controlling flags behavior. |
-| 2 | `contextValue2` | `std::uintptr_t` | `in, opt` | `8/4B` | Value parameter (`std::uintptr_t`) specifying context value2. |
+| 2 | `KernPair` | `std::uintptr_t` | `in, opt` | `8/4B` | `std::uintptr_t` argument forwarded by `NtGdiGetKerningPairs` directly into `__imp_NtGdiGetKerningPairs` (slot 2) during GDI graphics processing. |
 
 - **Returns:** Returns `std::uintptr_t`.
 - **Status and boundary behavior** Propagates return/error status from invoked callee(s).
@@ -16519,7 +16519,7 @@ if (res.has_value()) { /* consume *res */ }
 
 **Kind:** `Function` | **Ordinal:** `1694` | **RVA:** `0x88D50` | **CC:** `stdcall` | **x86 stack:** `12B`
 
-Retrieves linked uf is within the GDI graphics engine; delegates to `win32u!NtGdiGetLinkedUFIs`; reaches syscall(s) `NtGdiGetLinkedUFIs`.
+Routine `NtGdiGetLinkedUFIs` in the GDI graphics engine (`gdi32full.dll`) retrieves linked UF is; invokes `win32u!NtGdiGetLinkedUFIs`; reaches syscall(s) `NtGdiGetLinkedUFIs`.
 
 - **Internal Behavior / Modes:** Thin forwarding/tail-call wrapper delegating directly to inner implementation.
 - **Direct Callees:** `win32u!NtGdiGetLinkedUFIs`
@@ -16528,9 +16528,9 @@ Retrieves linked uf is within the GDI graphics engine; delegates to `win32u!NtGd
 
 | # | Parameter | Type | Dir | Size (x64/x86) | Description |
 | ---: | :--- | :--- | :---: | :---: | :--- |
-| 0 | `contextValue` | `std::uintptr_t` | `in, opt` | `8/4B` | Value parameter (`std::uintptr_t`) specifying context value. |
+| 0 | `Hdc` | `std::uintptr_t` | `in, opt` | `8/4B` | `std::uintptr_t` argument forwarded by `NtGdiGetLinkedUFIs` directly into `__imp_NtGdiGetLinkedUFIs` (slot 0) during font or glyph state processing. |
 | 1 | `item` | `HLOCAL` | `in` | `8/4B` | Value parameter (`HLOCAL`) specifying item. |
-| 2 | `contextValue2` | `std::uintptr_t` | `in, opt` | `8/4B` | Value parameter (`std::uintptr_t`) specifying context value2. |
+| 2 | `__int64` | `std::uintptr_t` | `in, opt` | `8/4B` | `std::uintptr_t` argument forwarded by `NtGdiGetLinkedUFIs` directly into `__imp_NtGdiGetLinkedUFIs` (slot 2) during font or glyph state processing. |
 
 - **Returns:** Returns `std::uintptr_t`.
 - **Status and boundary behavior** Propagates return/error status from invoked callee(s).
@@ -16543,7 +16543,7 @@ if (res.has_value()) { /* consume *res */ }
 
 **Kind:** `Function` | **Ordinal:** `1695` | **RVA:** `0x88D60` | **CC:** `stdcall` | **x86 stack:** `8B`
 
-Retrieves miter limit within the GDI graphics engine; delegates to `win32u!NtGdiGetMiterLimit`; reaches syscall(s) `NtGdiGetMiterLimit`.
+Routine `NtGdiGetMiterLimit` in the GDI graphics engine (`gdi32full.dll`) retrieves miter limit; invokes `win32u!NtGdiGetMiterLimit`; reaches syscall(s) `NtGdiGetMiterLimit`.
 
 - **Internal Behavior / Modes:** Thin forwarding/tail-call wrapper delegating directly to inner implementation.
 - **Direct Callees:** `win32u!NtGdiGetMiterLimit`
@@ -16566,7 +16566,7 @@ if (res.has_value() && (*res != 0)) { /* consume *res */ }
 
 **Kind:** `Function` | **Ordinal:** `1696` | **RVA:** `0x88D70` | **CC:** `stdcall` | **x86 stack:** `12B`
 
-Retrieves monitor id within the GDI graphics engine; delegates to `win32u!NtGdiGetMonitorID`; reaches syscall(s) `NtGdiGetMonitorID`.
+Routine `NtGdiGetMonitorID` in the GDI graphics engine (`gdi32full.dll`) retrieves monitor ID; invokes `win32u!NtGdiGetMonitorID`; reaches syscall(s) `NtGdiGetMonitorID`.
 
 - **Internal Behavior / Modes:** Thin forwarding/tail-call wrapper delegating directly to inner implementation.
 - **Direct Callees:** `win32u!NtGdiGetMonitorID`
@@ -16590,7 +16590,7 @@ if (res.has_value()) { /* consume *res */ }
 
 **Kind:** `Function` | **Ordinal:** `1697` | **RVA:** `0x88D80` | **CC:** `stdcall` | **x86 stack:** `8B`
 
-Retrieves nearest color within the GDI graphics engine; delegates to `win32u!NtGdiGetNearestColor`; reaches syscall(s) `NtGdiGetNearestColor`.
+Routine `NtGdiGetNearestColor` in the GDI graphics engine (`gdi32full.dll`) retrieves nearest color; invokes `win32u!NtGdiGetNearestColor`; reaches syscall(s) `NtGdiGetNearestColor`.
 
 - **Internal Behavior / Modes:** Thin forwarding/tail-call wrapper delegating directly to inner implementation.
 - **Direct Callees:** `win32u!NtGdiGetNearestColor`
@@ -16613,7 +16613,7 @@ if (res.has_value()) { /* consume *res */ }
 
 **Kind:** `Function` | **Ordinal:** `1698` | **RVA:** `0x88D90` | **CC:** `stdcall` | **x86 stack:** `8B`
 
-Retrieves nearest palette index within the GDI graphics engine; delegates to `win32u!NtGdiGetNearestPaletteIndex` (retrieves nearest palette index within the GDI graphics engine; propagates failure codes via `SetLastError()`); reaches syscall(s) `NtGdiGetNearestPaletteIndex`.
+Routine `NtGdiGetNearestPaletteIndex` in the GDI graphics engine (`gdi32full.dll`) retrieves nearest palette index; invokes `win32u!NtGdiGetNearestPaletteIndex`; reaches syscall(s) `NtGdiGetNearestPaletteIndex`.
 
 - **Internal Behavior / Modes:** Thin forwarding/tail-call wrapper delegating directly to inner implementation.
 - **Direct Callees:** `win32u!NtGdiGetNearestPaletteIndex`
@@ -16636,7 +16636,7 @@ if (res.has_value()) { /* consume *res */ }
 
 **Kind:** `Function` | **Ordinal:** `1699` | **RVA:** `0x88DA0` | **CC:** `stdcall` | **x86 stack:** `8B`
 
-Retrieves number of physical monitors within the GDI graphics engine; delegates to `win32u!NtGdiGetNumberOfPhysicalMonitors`; reaches syscall(s) `NtGdiGetNumberOfPhysicalMonitors`.
+Routine `NtGdiGetNumberOfPhysicalMonitors` in the GDI graphics engine (`gdi32full.dll`) retrieves number of physical monitors; invokes `win32u!NtGdiGetNumberOfPhysicalMonitors`; reaches syscall(s) `NtGdiGetNumberOfPhysicalMonitors`.
 
 - **Internal Behavior / Modes:** Thin forwarding/tail-call wrapper delegating directly to inner implementation.
 - **Direct Callees:** `win32u!NtGdiGetNumberOfPhysicalMonitors`
@@ -16645,8 +16645,8 @@ Retrieves number of physical monitors within the GDI graphics engine; delegates 
 
 | # | Parameter | Type | Dir | Size (x64/x86) | Description |
 | ---: | :--- | :--- | :---: | :---: | :--- |
-| 0 | `parameter` | `std::uintptr_t` | `in` | `8/4B` | Value parameter (`std::uintptr_t`) specifying parameter. |
-| 1 | `parameter2` | `std::uintptr_t` | `in` | `8/4B` | Value parameter (`std::uintptr_t`) specifying parameter2. |
+| 0 | `gdiTarget` | `std::uintptr_t` | `in` | `8/4B` | `std::uintptr_t` GDI graphics argument consumed by `NtGdiGetNumberOfPhysicalMonitors` when dispatching through `NtGdiGetNumberOfPhysicalMonitors`. |
+| 1 | `gdiAttribute` | `std::uintptr_t` | `in` | `8/4B` | `std::uintptr_t` GDI graphics argument consumed by `NtGdiGetNumberOfPhysicalMonitors` when dispatching through `NtGdiGetNumberOfPhysicalMonitors`. |
 
 - **Returns:** Returns `std::uintptr_t`.
 - **Status and boundary behavior** Propagates return/error status from invoked callee(s).
@@ -16659,7 +16659,7 @@ if (res.has_value()) { /* consume *res */ }
 
 **Kind:** `Function` | **Ordinal:** `1700` | **RVA:** `0x88DB0` | **CC:** `stdcall` | **x86 stack:** `12B`
 
-Retrieves opm information within the GDI graphics engine; delegates to `win32u!NtGdiGetOPMInformation`; reaches syscall(s) `NtGdiGetOPMInformation`.
+Routine `NtGdiGetOPMInformation` in the GDI graphics engine (`gdi32full.dll`) retrieves OPM information; invokes `win32u!NtGdiGetOPMInformation`; reaches syscall(s) `NtGdiGetOPMInformation`.
 
 - **Internal Behavior / Modes:** Thin forwarding/tail-call wrapper delegating directly to inner implementation.
 - **Direct Callees:** `win32u!NtGdiGetOPMInformation`
@@ -16683,7 +16683,7 @@ if (res.has_value()) { /* consume *res */ }
 
 **Kind:** `Function` | **Ordinal:** `1701` | **RVA:** `0x88DC0` | **CC:** `stdcall` | **x86 stack:** `8B`
 
-Retrieves opm random number within the GDI graphics engine; delegates to `win32u!NtGdiGetOPMRandomNumber`; reaches syscall(s) `NtGdiGetOPMRandomNumber`.
+Routine `NtGdiGetOPMRandomNumber` in the GDI graphics engine (`gdi32full.dll`) retrieves OPM random number; invokes `win32u!NtGdiGetOPMRandomNumber`; reaches syscall(s) `NtGdiGetOPMRandomNumber`.
 
 - **Internal Behavior / Modes:** Thin forwarding/tail-call wrapper delegating directly to inner implementation.
 - **Direct Callees:** `win32u!NtGdiGetOPMRandomNumber`
@@ -16706,7 +16706,7 @@ if (res.has_value()) { /* consume *res */ }
 
 **Kind:** `Function` | **Ordinal:** `1702` | **RVA:** `0x88DD0` | **CC:** `stdcall` | **x86 stack:** `8B`
 
-Retrieves object bitmap handle within the GDI graphics engine; delegates to `win32u!NtGdiGetObjectBitmapHandle` (retrieves object bitmap handle within the GDI graphics engine; delegates to `win32kfull!GreGetObjectBitmapHandle`); reaches syscall(s) `NtGdiGetObjectBitmapHandle`.
+Routine `NtGdiGetObjectBitmapHandle` in the GDI graphics engine (`gdi32full.dll`) retrieves object bitmap handle; invokes `win32u!NtGdiGetObjectBitmapHandle`; reaches syscall(s) `NtGdiGetObjectBitmapHandle`.
 
 - **Internal Behavior / Modes:** Thin forwarding/tail-call wrapper delegating directly to inner implementation.
 - **Direct Callees:** `win32u!NtGdiGetObjectBitmapHandle`
@@ -16716,7 +16716,7 @@ Retrieves object bitmap handle within the GDI graphics engine; delegates to `win
 | # | Parameter | Type | Dir | Size (x64/x86) | Description |
 | ---: | :--- | :--- | :---: | :---: | :--- |
 | 0 | `brushHandle` | `HBRUSH` | `in` | `8/4B` | Handle (`HBRUSH`) identifying the target brush handle. |
-| 1 | `outputPointer` | `void*` | `out` | `8/4B` | Pointer (`void*`) to caller-supplied storage receiving output pointer on output. |
+| 1 | `Pal` | `void*` | `in` | `8/4B` | `void*` argument forwarded by `NtGdiGetObjectBitmapHandle` directly into `__imp_NtGdiGetObjectBitmapHandle` (slot 1) during bitmap or surface processing. |
 
 - **Returns:** Returns `std::uintptr_t`.
 - **Status and boundary behavior** Propagates return/error status from invoked callee(s).
@@ -16729,7 +16729,7 @@ if (res.has_value()) { /* consume *res */ }
 
 **Kind:** `Function` | **Ordinal:** `1703` | **RVA:** `0x88DE0` | **CC:** `stdcall` | **x86 stack:** `16B`
 
-Retrieves outline text metrics internal w within the GDI graphics engine (UTF-16 wide-character variant); delegates to `win32u!NtGdiGetOutlineTextMetricsInternalW`; reaches syscall(s) `NtGdiGetOutlineTextMetricsInternalW`.
+Routine `NtGdiGetOutlineTextMetricsInternalW` in the GDI graphics engine (`gdi32full.dll`) retrieves outline text metrics internal (UTF-16 wide-character variant); invokes `win32u!NtGdiGetOutlineTextMetricsInternalW`; reaches syscall(s) `NtGdiGetOutlineTextMetricsInternalW`.
 
 - **Internal Behavior / Modes:** Thin forwarding/tail-call wrapper delegating directly to inner implementation.
 - **Direct Callees:** `win32u!NtGdiGetOutlineTextMetricsInternalW`
@@ -16741,7 +16741,7 @@ Retrieves outline text metrics internal w within the GDI graphics engine (UTF-16
 | 0 | `dcHandle` | `HDC` | `in` | `8/4B` | Handle (`HDC`) identifying the target dc handle. |
 | 1 | `length` | `std::size_t` | `in` | `8/4B` | Count or size value (`std::size_t`) specifying the extent of length. |
 | 2 | `destination` | `void*` | `inout` | `8/4B` | Pointer (`void*`) referencing destination storage. |
-| 3 | `outputValue64` | `std::uint64_t*` | `out` | `8/4B` | Pointer (`std::uint64_t*`) to caller-supplied storage receiving output value64 on output. |
+| 3 | `fontOutput64` | `std::uint64_t*` | `out` | `8/4B` | Writable `std::uint64_t*` destination populated by `NtGdiGetOutlineTextMetricsInternalW` with font or glyph state output data. |
 
 - **Returns:** Returns `std::uintptr_t`.
 - **Status and boundary behavior** Propagates return/error status from invoked callee(s).
@@ -16755,7 +16755,7 @@ if (res.has_value()) { /* consume *res */ }
 
 **Kind:** `Function` | **Ordinal:** `1704` | **RVA:** `0x88DF0` | **CC:** `stdcall` | **x86 stack:** `16B`
 
-Retrieves path within the GDI graphics engine; delegates to `win32u!NtGdiGetPath`; reaches syscall(s) `NtGdiGetPath`.
+Routine `NtGdiGetPath` in the GDI graphics engine (`gdi32full.dll`) retrieves path; invokes `win32u!NtGdiGetPath`; reaches syscall(s) `NtGdiGetPath`.
 
 - **Internal Behavior / Modes:** Thin forwarding/tail-call wrapper delegating directly to inner implementation.
 - **Direct Callees:** `win32u!NtGdiGetPath`
@@ -16780,7 +16780,7 @@ if (res.has_value() && (*res != 0)) { /* consume *res */ }
 
 **Kind:** `Function` | **Ordinal:** `1705` | **RVA:** `0x88E00` | **CC:** `stdcall` | **x86 stack:** `8B`
 
-Retrieves per band info within the GDI graphics engine; delegates to `win32u!NtGdiGetPerBandInfo`; reaches syscall(s) `NtGdiGetPerBandInfo`.
+Routine `NtGdiGetPerBandInfo` in the GDI graphics engine (`gdi32full.dll`) retrieves per band info; invokes `win32u!NtGdiGetPerBandInfo`; reaches syscall(s) `NtGdiGetPerBandInfo`.
 
 - **Internal Behavior / Modes:** Thin forwarding/tail-call wrapper delegating directly to inner implementation.
 - **Direct Callees:** `win32u!NtGdiGetPerBandInfo`
@@ -16790,7 +16790,7 @@ Retrieves per band info within the GDI graphics engine; delegates to `win32u!NtG
 | # | Parameter | Type | Dir | Size (x64/x86) | Description |
 | ---: | :--- | :--- | :---: | :---: | :--- |
 | 0 | `dcHandle` | `HDC` | `in` | `8/4B` | Handle (`HDC`) identifying the target dc handle. |
-| 1 | `outputPointer` | `void*` | `out` | `8/4B` | Pointer (`void*`) to caller-supplied storage receiving output pointer on output. |
+| 1 | `gdiResultPtr` | `void*` | `out` | `8/4B` | `void*` argument forwarded by `NtGdiGetPerBandInfo` directly into `__imp_NtGdiGetPerBandInfo` (slot 1) during GDI graphics processing. |
 
 - **Returns:** Returns `std::uintptr_t`.
 - **Status and boundary behavior** Propagates return/error status from invoked callee(s).
@@ -16803,7 +16803,7 @@ if (res.has_value()) { /* consume *res */ }
 
 **Kind:** `Function` | **Ordinal:** `1706` | **RVA:** `0x88E10` | **CC:** `stdcall` | **x86 stack:** `12B`
 
-Retrieves physical monitor description within the GDI graphics engine; delegates to `win32u!NtGdiGetPhysicalMonitorDescription`; reaches syscall(s) `NtGdiGetPhysicalMonitorDescription`.
+Routine `NtGdiGetPhysicalMonitorDescription` in the GDI graphics engine (`gdi32full.dll`) retrieves physical monitor description; invokes `win32u!NtGdiGetPhysicalMonitorDescription`; reaches syscall(s) `NtGdiGetPhysicalMonitorDescription`.
 
 - **Internal Behavior / Modes:** Thin forwarding/tail-call wrapper delegating directly to inner implementation.
 - **Direct Callees:** `win32u!NtGdiGetPhysicalMonitorDescription`
@@ -16812,8 +16812,8 @@ Retrieves physical monitor description within the GDI graphics engine; delegates
 
 | # | Parameter | Type | Dir | Size (x64/x86) | Description |
 | ---: | :--- | :--- | :---: | :---: | :--- |
-| 0 | `optionValue` | `std::uint32_t` | `in, opt` | `4/4B` | Value parameter (`std::uint32_t`) specifying option value. |
-| 1 | `parameter` | `std::uintptr_t` | `in` | `8/4B` | Value parameter (`std::uintptr_t`) specifying parameter. |
+| 0 | `gdiOptions` | `std::uint32_t` | `in, opt` | `4/4B` | `std::uint32_t` GDI graphics argument consumed by `NtGdiGetPhysicalMonitorDescription` when dispatching through `NtGdiGetPhysicalMonitorDescription`. |
+| 1 | `gdiAttribute` | `std::uintptr_t` | `in` | `8/4B` | `std::uintptr_t` GDI graphics argument consumed by `NtGdiGetPhysicalMonitorDescription` when dispatching through `NtGdiGetPhysicalMonitorDescription`. |
 | 2 | `outputBuffer` | `void*` | `inout` | `8/4B` | Pointer (`void*`) to caller-supplied storage receiving output buffer on output. |
 
 - **Returns:** Returns `std::uintptr_t`.
@@ -16827,7 +16827,7 @@ if (res.has_value()) { /* consume *res */ }
 
 **Kind:** `Function` | **Ordinal:** `1707` | **RVA:** `0x88E20` | **CC:** `stdcall` | **x86 stack:** `16B`
 
-Retrieves physical monitor from target within the GDI graphics engine; delegates to `win32u!NtGdiGetPhysicalMonitorFromTarget` (retrieves physical monitor from target within the GDI graphics engine; delegates to `win32kfull!CreatePhysicalMonitor`); reaches syscall(s) `NtGdiGetPhysicalMonitorFromTarget`.
+Routine `NtGdiGetPhysicalMonitorFromTarget` in the GDI graphics engine (`gdi32full.dll`) retrieves physical monitor from target; invokes `win32u!NtGdiGetPhysicalMonitorFromTarget`; reaches syscall(s) `NtGdiGetPhysicalMonitorFromTarget`.
 
 - **Internal Behavior / Modes:** Thin forwarding/tail-call wrapper delegating directly to inner implementation.
 - **Direct Callees:** `win32u!NtGdiGetPhysicalMonitorFromTarget`
@@ -16851,7 +16851,7 @@ if (res.has_value() && (*res != 0)) { /* consume *res */ }
 
 **Kind:** `Function` | **Ordinal:** `1708` | **RVA:** `0x88E30` | **CC:** `stdcall` | **x86 stack:** `16B`
 
-Retrieves physical monitors within the GDI graphics engine; delegates to `win32u!NtGdiGetPhysicalMonitors`; reaches syscall(s) `NtGdiGetPhysicalMonitors`.
+Routine `NtGdiGetPhysicalMonitors` in the GDI graphics engine (`gdi32full.dll`) retrieves physical monitors; invokes `win32u!NtGdiGetPhysicalMonitors`; reaches syscall(s) `NtGdiGetPhysicalMonitors`.
 
 - **Internal Behavior / Modes:** Thin forwarding/tail-call wrapper delegating directly to inner implementation.
 - **Direct Callees:** `win32u!NtGdiGetPhysicalMonitors`
@@ -16861,9 +16861,9 @@ Retrieves physical monitors within the GDI graphics engine; delegates to `win32u
 | # | Parameter | Type | Dir | Size (x64/x86) | Description |
 | ---: | :--- | :--- | :---: | :---: | :--- |
 | 0 | `physicalMonitorsContext` | `std::uintptr_t` | `in, opt` | `8/4B` | Value parameter (`std::uintptr_t`) specifying physical monitors context. |
-| 1 | `parameter` | `std::uintptr_t` | `in` | `8/4B` | Value parameter (`std::uintptr_t`) specifying parameter. |
-| 2 | `parameter2` | `std::uintptr_t` | `in` | `8/4B` | Value parameter (`std::uintptr_t`) specifying parameter2. |
-| 3 | `parameter3` | `std::uintptr_t` | `in` | `8/4B` | Value parameter (`std::uintptr_t`) specifying parameter3. |
+| 1 | `gdiAttribute` | `std::uintptr_t` | `in` | `8/4B` | `std::uintptr_t` GDI graphics argument consumed by `NtGdiGetPhysicalMonitors` when dispatching through `NtGdiGetPhysicalMonitors`. |
+| 2 | `gdiControl` | `std::uintptr_t` | `in` | `8/4B` | `std::uintptr_t` GDI graphics argument consumed by `NtGdiGetPhysicalMonitors` when dispatching through `NtGdiGetPhysicalMonitors`. |
+| 3 | `gdiExtent` | `std::uintptr_t` | `in` | `8/4B` | `std::uintptr_t` GDI graphics argument consumed by `NtGdiGetPhysicalMonitors` when dispatching through `NtGdiGetPhysicalMonitors`. |
 
 - **Returns:** Returns `std::uintptr_t`.
 - **Status and boundary behavior** Propagates return/error status from invoked callee(s).
@@ -16876,7 +16876,7 @@ if (res.has_value()) { /* consume *res */ }
 
 **Kind:** `Function` | **Ordinal:** `1709` | **RVA:** `0x88E40` | **CC:** `stdcall` | **x86 stack:** `12B`
 
-Retrieves pixel within the GDI graphics engine; delegates to `win32u!NtGdiGetPixel`; reaches syscall(s) `NtGdiGetPixel`.
+Routine `NtGdiGetPixel` in the GDI graphics engine (`gdi32full.dll`) retrieves pixel; invokes `win32u!NtGdiGetPixel`; reaches syscall(s) `NtGdiGetPixel`.
 
 - **Internal Behavior / Modes:** Thin forwarding/tail-call wrapper delegating directly to inner implementation.
 - **Direct Callees:** `win32u!NtGdiGetPixel`
@@ -16885,9 +16885,9 @@ Retrieves pixel within the GDI graphics engine; delegates to `win32u!NtGdiGetPix
 
 | # | Parameter | Type | Dir | Size (x64/x86) | Description |
 | ---: | :--- | :--- | :---: | :---: | :--- |
-| 0 | `contextValue` | `std::uintptr_t` | `in, opt` | `8/4B` | Value parameter (`std::uintptr_t`) specifying context value. |
-| 1 | `contextValue2` | `std::uintptr_t` | `in, opt` | `8/4B` | Value parameter (`std::uintptr_t`) specifying context value2. |
-| 2 | `contextValue3` | `std::uintptr_t` | `in, opt` | `8/4B` | Value parameter (`std::uintptr_t`) specifying context value3. |
+| 0 | `Hdc` | `std::uintptr_t` | `in, opt` | `8/4B` | `std::uintptr_t` argument forwarded by `NtGdiGetPixel` directly into `__imp_NtGdiGetPixel` (slot 0) during bitmap or surface processing. |
+| 1 | `__int64` | `std::uintptr_t` | `in, opt` | `8/4B` | `std::uintptr_t` argument forwarded by `NtGdiGetPixel` directly into `__imp_NtGdiGetPixel` (slot 1) during bitmap or surface processing. |
+| 2 | `__int64Primary` | `std::uintptr_t` | `in, opt` | `8/4B` | `std::uintptr_t` argument forwarded by `NtGdiGetPixel` directly into `__imp_NtGdiGetPixel` (slot 2) during bitmap or surface processing. |
 
 - **Returns:** Returns `std::uint32_t`.
 - **Status and boundary behavior** Propagates return/error status from invoked callee(s).
@@ -16900,7 +16900,7 @@ if (res.has_value()) { /* consume *res */ }
 
 **Kind:** `Function` | **Ordinal:** `1710` | **RVA:** `0x88E50` | **CC:** `stdcall` | **x86 stack:** `12B`
 
-Retrieves random rgn within the GDI graphics engine; delegates to `win32u!NtGdiGetRandomRgn` (retrieves random rgn within the GDI graphics engine; delegates to `win32kfull!GreGetRandomRgn`); reaches syscall(s) `NtGdiGetRandomRgn`.
+Routine `NtGdiGetRandomRgn` in the GDI graphics engine (`gdi32full.dll`) retrieves random rgn; invokes `win32u!NtGdiGetRandomRgn`; reaches syscall(s) `NtGdiGetRandomRgn`.
 
 - **Internal Behavior / Modes:** Thin forwarding/tail-call wrapper delegating directly to inner implementation.
 - **Direct Callees:** `win32u!NtGdiGetRandomRgn`
@@ -16909,8 +16909,8 @@ Retrieves random rgn within the GDI graphics engine; delegates to `win32u!NtGdiG
 
 | # | Parameter | Type | Dir | Size (x64/x86) | Description |
 | ---: | :--- | :--- | :---: | :---: | :--- |
-| 0 | `contextValue` | `std::uintptr_t` | `in, opt` | `8/4B` | Value parameter (`std::uintptr_t`) specifying context value. |
-| 1 | `contextValue2` | `std::uintptr_t` | `in, opt` | `8/4B` | Value parameter (`std::uintptr_t`) specifying context value2. |
+| 0 | `Hdc` | `std::uintptr_t` | `in, opt` | `8/4B` | `std::uintptr_t` argument forwarded by `NtGdiGetRandomRgn` directly into `__imp_NtGdiGetRandomRgn` (slot 0) during clipping region or path processing. |
+| 1 | `Hrgn` | `std::uintptr_t` | `in, opt` | `8/4B` | `std::uintptr_t` argument forwarded by `NtGdiGetRandomRgn` directly into `__imp_NtGdiGetRandomRgn` (slot 1) during clipping region or path processing. |
 | 2 | `value` | `std::int32_t` | `in` | `4/4B` | Value parameter (`std::int32_t`) specifying value. |
 
 - **Returns:** Returns `std::uintptr_t`.
@@ -16924,7 +16924,7 @@ if (res.has_value()) { /* consume *res */ }
 
 **Kind:** `Function` | **Ordinal:** `1711` | **RVA:** `0x88E60` | **CC:** `stdcall` | **x86 stack:** `8B`
 
-Retrieves rasterizer caps within the GDI graphics engine; delegates to `win32u!NtGdiGetRasterizerCaps` (retrieves rasterizer caps within the GDI graphics engine; delegates to `win32kfull!memmove`); reaches syscall(s) `NtGdiGetRasterizerCaps`.
+Routine `NtGdiGetRasterizerCaps` in the GDI graphics engine (`gdi32full.dll`) retrieves rasterizer caps; invokes `win32u!NtGdiGetRasterizerCaps`; reaches syscall(s) `NtGdiGetRasterizerCaps`.
 
 - **Internal Behavior / Modes:** Thin forwarding/tail-call wrapper delegating directly to inner implementation.
 - **Direct Callees:** `win32u!NtGdiGetRasterizerCaps`
@@ -16947,7 +16947,7 @@ if (res.has_value() && (*res != 0)) { /* consume *res */ }
 
 **Kind:** `Function` | **Ordinal:** `1712` | **RVA:** `0x88E70` | **CC:** `stdcall` | **x86 stack:** `8B`
 
-Retrieves realization info within the GDI graphics engine; delegates to `win32u!NtGdiGetRealizationInfo`; reaches syscall(s) `NtGdiGetRealizationInfo`.
+Routine `NtGdiGetRealizationInfo` in the GDI graphics engine (`gdi32full.dll`) retrieves realization info; invokes `win32u!NtGdiGetRealizationInfo`; reaches syscall(s) `NtGdiGetRealizationInfo`.
 
 - **Internal Behavior / Modes:** Thin forwarding/tail-call wrapper delegating directly to inner implementation.
 - **Direct Callees:** `win32u!NtGdiGetRealizationInfo`
@@ -16970,7 +16970,7 @@ if (res.has_value()) { /* consume *res */ }
 
 **Kind:** `Function` | **Ordinal:** `1713` | **RVA:** `0x88E80` | **CC:** `stdcall` | **x86 stack:** `12B`
 
-Retrieves region data within the GDI graphics engine; delegates to `win32u!NtGdiGetRegionData`; reaches syscall(s) `NtGdiGetRegionData`.
+Routine `NtGdiGetRegionData` in the GDI graphics engine (`gdi32full.dll`) retrieves region data; invokes `win32u!NtGdiGetRegionData`; reaches syscall(s) `NtGdiGetRegionData`.
 
 - **Internal Behavior / Modes:** Thin forwarding/tail-call wrapper delegating directly to inner implementation.
 - **Direct Callees:** `win32u!NtGdiGetRegionData`
@@ -16994,7 +16994,7 @@ if (res.has_value()) { /* consume *res */ }
 
 **Kind:** `Function` | **Ordinal:** `1714` | **RVA:** `0x88E90` | **CC:** `stdcall` | **x86 stack:** `8B`
 
-Retrieves rgn box within the GDI graphics engine; delegates to `win32u!NtGdiGetRgnBox` (retrieves rgn box within the GDI graphics engine; delegates to `win32kbase!GreGetRgnBox`, `win32kbase!RtlCopyVolatileMemory`); reaches syscall(s) `NtGdiGetRgnBox`.
+Routine `NtGdiGetRgnBox` in the GDI graphics engine (`gdi32full.dll`) retrieves rgn box; invokes `win32u!NtGdiGetRgnBox`; reaches syscall(s) `NtGdiGetRgnBox`.
 
 - **Internal Behavior / Modes:** Thin forwarding/tail-call wrapper delegating directly to inner implementation.
 - **Direct Callees:** `win32u!NtGdiGetRgnBox`
@@ -17017,7 +17017,7 @@ if (res.has_value() && (*res != 0)) { /* consume *res */ }
 
 **Kind:** `Function` | **Ordinal:** `1715` | **RVA:** `0x88EA0` | **CC:** `stdcall` | **x86 stack:** `28B`
 
-Retrieves server meta file bits within the GDI graphics engine; delegates to `win32u!NtGdiGetServerMetaFileBits`; reaches syscall(s) `NtGdiGetServerMetaFileBits`.
+Routine `NtGdiGetServerMetaFileBits` in the GDI graphics engine (`gdi32full.dll`) retrieves server meta file bits; invokes `win32u!NtGdiGetServerMetaFileBits`; reaches syscall(s) `NtGdiGetServerMetaFileBits`.
 
 - **Internal Behavior / Modes:** Thin forwarding/tail-call wrapper delegating directly to inner implementation.
 - **Direct Callees:** `win32u!NtGdiGetServerMetaFileBits`
@@ -17045,7 +17045,7 @@ if (res.has_value()) { /* consume *res */ }
 
 **Kind:** `Function` | **Ordinal:** `1716` | **RVA:** `0x88EB0` | **CC:** `stdcall` | **x86 stack:** `16B`
 
-Retrieves spool message within the GDI graphics engine; delegates to `win32u!NtGdiGetSpoolMessage` (retrieves spool message within the GDI graphics engine; delegates to `win32k!W32GetSessionState`); reaches syscall(s) `NtGdiGetSpoolMessage`.
+Routine `NtGdiGetSpoolMessage` in the GDI graphics engine (`gdi32full.dll`) retrieves spool message; invokes `win32u!NtGdiGetSpoolMessage`; reaches syscall(s) `NtGdiGetSpoolMessage`.
 
 - **Internal Behavior / Modes:** Thin forwarding/tail-call wrapper delegating directly to inner implementation.
 - **Direct Callees:** `win32u!NtGdiGetSpoolMessage`
@@ -17071,7 +17071,7 @@ if (res.has_value()) { /* consume *res */ }
 
 **Kind:** `Function` | **Ordinal:** `1717` | **RVA:** `0x88EC0` | **CC:** `stdcall` | **x86 stack:** `20B`
 
-Retrieves stats within the GDI graphics engine; delegates to `win32u!NtGdiGetStats` (retrieves stats within the GDI graphics engine; invoked by `gdi32full!NtGdiGetStats`); reaches syscall(s) `NtGdiGetStats`.
+Routine `NtGdiGetStats` in the GDI graphics engine (`gdi32full.dll`) retrieves stats; invokes `win32u!NtGdiGetStats`; reaches syscall(s) `NtGdiGetStats`.
 
 - **Internal Behavior / Modes:** Thin forwarding/tail-call wrapper delegating directly to inner implementation.
 - **Direct Callees:** `win32u!NtGdiGetStats`
@@ -17097,7 +17097,7 @@ if (res.has_value() && (*res != 0)) { /* consume *res */ }
 
 **Kind:** `Function` | **Ordinal:** `1718` | **RVA:** `0x88ED0` | **CC:** `stdcall` | **x86 stack:** `20B`
 
-Retrieves string bitmap w within the GDI graphics engine (UTF-16 wide-character variant); delegates to `win32u!NtGdiGetStringBitmapW`; reaches syscall(s) `NtGdiGetStringBitmapW`.
+Routine `NtGdiGetStringBitmapW` in the GDI graphics engine (`gdi32full.dll`) retrieves string bitmap (UTF-16 wide-character variant); invokes `win32u!NtGdiGetStringBitmapW`; reaches syscall(s) `NtGdiGetStringBitmapW`.
 
 - **Internal Behavior / Modes:** Thin forwarding/tail-call wrapper delegating directly to inner implementation.
 - **Direct Callees:** `win32u!NtGdiGetStringBitmapW`
@@ -17123,7 +17123,7 @@ if (res.has_value()) { /* consume *res */ }
 
 **Kind:** `Function` | **Ordinal:** `1719` | **RVA:** `0x88EE0` | **CC:** `stdcall` | **x86 stack:** `8B`
 
-Retrieves suggested opm protected output array size within the GDI graphics engine; delegates to `win32u!NtGdiGetSuggestedOPMProtectedOutputArraySize`; reaches syscall(s) `NtGdiGetSuggestedOPMProtectedOutputArraySize`.
+Routine `NtGdiGetSuggestedOPMProtectedOutputArraySize` in the GDI graphics engine (`gdi32full.dll`) retrieves suggested OPM protected output array size; invokes `win32u!NtGdiGetSuggestedOPMProtectedOutputArraySize`; reaches syscall(s) `NtGdiGetSuggestedOPMProtectedOutputArraySize`.
 
 - **Internal Behavior / Modes:** Thin forwarding/tail-call wrapper delegating directly to inner implementation.
 - **Direct Callees:** `win32u!NtGdiGetSuggestedOPMProtectedOutputArraySize`
@@ -17147,7 +17147,7 @@ if (res.has_value()) { /* consume *res */ }
 
 **Kind:** `Function` | **Ordinal:** `1720` | **RVA:** `0x88EF0` | **CC:** `stdcall` | **x86 stack:** `4B`
 
-Retrieves system palette use within the GDI graphics engine; delegates to `win32u!NtGdiGetSystemPaletteUse` (retrieves system palette use within the GDI graphics engine; delegates to `win32kfull!GreGetSystemPaletteUse`); reaches syscall(s) `NtGdiGetSystemPaletteUse`.
+Routine `NtGdiGetSystemPaletteUse` in the GDI graphics engine (`gdi32full.dll`) retrieves system palette use; invokes `win32u!NtGdiGetSystemPaletteUse`; reaches syscall(s) `NtGdiGetSystemPaletteUse`.
 
 - **Internal Behavior / Modes:** Thin forwarding/tail-call wrapper delegating directly to inner implementation.
 - **Direct Callees:** `win32u!NtGdiGetSystemPaletteUse`
@@ -17169,7 +17169,7 @@ if (res.has_value()) { /* consume *res */ }
 
 **Kind:** `Function` | **Ordinal:** `1721` | **RVA:** `0x881F0` | **CC:** `stdcall` | **x86 stack:** `12B`
 
-Retrieves text charset info within the GDI graphics engine; delegates to `win32u!NtGdiGetTextCharsetInfo`; reaches syscall(s) `NtGdiGetTextCharsetInfo`.
+Routine `NtGdiGetTextCharsetInfo` in the GDI graphics engine (`gdi32full.dll`) retrieves text charset info; invokes `win32u!NtGdiGetTextCharsetInfo`; reaches syscall(s) `NtGdiGetTextCharsetInfo`.
 
 - **Internal Behavior / Modes:** Thin forwarding/tail-call wrapper delegating directly to inner implementation.
 - **Direct Callees:** `win32u!NtGdiGetTextCharsetInfo`
@@ -17194,7 +17194,7 @@ if (res.has_value() && (*res != 0)) { /* consume *res */ }
 
 **Kind:** `Function` | **Ordinal:** `1722` | **RVA:** `0x88F00` | **CC:** `stdcall` | **x86 stack:** `20B`
 
-Retrieves text extent within the GDI graphics engine; delegates to `win32u!NtGdiGetTextExtent`; reaches syscall(s) `NtGdiGetTextExtent`.
+Routine `NtGdiGetTextExtent` in the GDI graphics engine (`gdi32full.dll`) retrieves text extent; invokes `win32u!NtGdiGetTextExtent`; reaches syscall(s) `NtGdiGetTextExtent`.
 
 - **Internal Behavior / Modes:** Thin forwarding/tail-call wrapper delegating directly to inner implementation.
 - **Direct Callees:** `win32u!NtGdiGetTextExtent`
@@ -17220,7 +17220,7 @@ if (res.has_value()) { /* consume *res */ }
 
 **Kind:** `Function` | **Ordinal:** `1723` | **RVA:** `0x88F10` | **CC:** `stdcall` | **x86 stack:** `32B`
 
-Retrieves text extent ex w within the GDI graphics engine (UTF-16 wide-character variant); delegates to `win32u!NtGdiGetTextExtentExW`; reaches syscall(s) `NtGdiGetTextExtentExW`.
+Routine `NtGdiGetTextExtentExW` in the GDI graphics engine (`gdi32full.dll`) retrieves text extent extended (UTF-16 wide-character variant); invokes `win32u!NtGdiGetTextExtentExW`; reaches syscall(s) `NtGdiGetTextExtentExW`.
 
 - **Internal Behavior / Modes:** Thin forwarding/tail-call wrapper delegating directly to inner implementation.
 - **Direct Callees:** `win32u!NtGdiGetTextExtentExW`
@@ -17229,13 +17229,13 @@ Retrieves text extent ex w within the GDI graphics engine (UTF-16 wide-character
 
 | # | Parameter | Type | Dir | Size (x64/x86) | Description |
 | ---: | :--- | :--- | :---: | :---: | :--- |
-| 0 | `contextValue` | `std::uintptr_t` | `in, opt` | `8/4B` | Value parameter (`std::uintptr_t`) specifying context value. |
+| 0 | `Hdc` | `std::uintptr_t` | `in, opt` | `8/4B` | `std::uintptr_t` argument forwarded by `NtGdiGetTextExtentExW` directly into `__imp_NtGdiGetTextExtentExW` (slot 0) during font or glyph state processing. |
 | 1 | `inputWords` | `const std::uint16_t*` | `in` | `8/4B` | Pointer to a null-terminated UTF-16LE wide string specifying input words. |
-| 2 | `contextValue2` | `std::uintptr_t` | `in, opt` | `8/4B` | Value parameter (`std::uintptr_t`) specifying context value2. |
-| 3 | `contextValue3` | `std::uintptr_t` | `in, opt` | `8/4B` | Value parameter (`std::uintptr_t`) specifying context value3. |
-| 4 | `contextValue4` | `std::uintptr_t` | `in, opt` | `8/4B` | Value parameter (`std::uintptr_t`) specifying context value4. |
+| 2 | `Glyphs` | `std::uintptr_t` | `in, opt` | `8/4B` | `std::uintptr_t` argument forwarded by `NtGdiGetTextExtentExW` directly into `__imp_NtGdiGetTextExtentExW` (slot 2) during font or glyph state processing. |
+| 3 | `MaxExtent` | `std::uintptr_t` | `in, opt` | `8/4B` | `std::uintptr_t` argument forwarded by `NtGdiGetTextExtentExW` directly into `__imp_NtGdiGetTextExtentExW` (slot 3) during font or glyph state processing. |
+| 4 | `LpnFit` | `std::uintptr_t` | `in, opt` | `8/4B` | `std::uintptr_t` argument forwarded by `NtGdiGetTextExtentExW` directly into `__imp_NtGdiGetTextExtentExW` (slot 4) during font or glyph state processing. |
 | 5 | `outInt` | `std::int32_t*` | `out` | `8/4B` | Pointer (`std::int32_t*`) to caller-supplied storage receiving out int on output. |
-| 6 | `contextValue5` | `std::uintptr_t` | `in, opt` | `8/4B` | Value parameter (`std::uintptr_t`) specifying context value5. |
+| 6 | `Size` | `std::uintptr_t` | `in, opt` | `8/4B` | `std::uintptr_t` argument forwarded by `NtGdiGetTextExtentExW` directly into `__imp_NtGdiGetTextExtentExW` (slot 6) during font or glyph state processing. |
 | 7 | `value` | `std::int32_t` | `in` | `4/4B` | Value parameter (`std::int32_t`) specifying value. |
 
 - **Returns:** Returns `std::uintptr_t`.
@@ -17250,7 +17250,7 @@ if (res.has_value()) { /* consume *res */ }
 
 **Kind:** `Function` | **Ordinal:** `1724` | **RVA:** `0x88F20` | **CC:** `stdcall` | **x86 stack:** `16B`
 
-Retrieves text face w within the GDI graphics engine (UTF-16 wide-character variant); delegates to `win32u!NtGdiGetTextFaceW`; reaches syscall(s) `NtGdiGetTextFaceW`.
+Routine `NtGdiGetTextFaceW` in the GDI graphics engine (`gdi32full.dll`) retrieves text face (UTF-16 wide-character variant); invokes `win32u!NtGdiGetTextFaceW`; reaches syscall(s) `NtGdiGetTextFaceW`.
 
 - **Internal Behavior / Modes:** Thin forwarding/tail-call wrapper delegating directly to inner implementation.
 - **Direct Callees:** `win32u!NtGdiGetTextFaceW`
@@ -17276,7 +17276,7 @@ if (res.has_value()) { /* consume *res */ }
 
 **Kind:** `Function` | **Ordinal:** `1725` | **RVA:** `0x88F30` | **CC:** `stdcall` | **x86 stack:** `12B`
 
-Retrieves text metrics w within the GDI graphics engine (UTF-16 wide-character variant); delegates to `win32u!NtGdiGetTextMetricsW`; reaches syscall(s) `NtGdiGetTextMetricsW`.
+Routine `NtGdiGetTextMetricsW` in the GDI graphics engine (`gdi32full.dll`) retrieves text metrics (UTF-16 wide-character variant); invokes `win32u!NtGdiGetTextMetricsW`; reaches syscall(s) `NtGdiGetTextMetricsW`.
 
 - **Internal Behavior / Modes:** Thin forwarding/tail-call wrapper delegating directly to inner implementation.
 - **Direct Callees:** `win32u!NtGdiGetTextMetricsW`
@@ -17300,7 +17300,7 @@ if (res.has_value()) { /* consume *res */ }
 
 **Kind:** `Function` | **Ordinal:** `1726` | **RVA:** `0x88F40` | **CC:** `stdcall` | **x86 stack:** `12B`
 
-Retrieves transform within the GDI graphics engine; delegates to `win32u!NtGdiGetTransform`; reaches syscall(s) `NtGdiGetTransform`.
+Routine `NtGdiGetTransform` in the GDI graphics engine (`gdi32full.dll`) retrieves transform; invokes `win32u!NtGdiGetTransform`; reaches syscall(s) `NtGdiGetTransform`.
 
 - **Internal Behavior / Modes:** Thin forwarding/tail-call wrapper delegating directly to inner implementation.
 - **Direct Callees:** `win32u!NtGdiGetTransform`
@@ -17309,9 +17309,9 @@ Retrieves transform within the GDI graphics engine; delegates to `win32u!NtGdiGe
 
 | # | Parameter | Type | Dir | Size (x64/x86) | Description |
 | ---: | :--- | :--- | :---: | :---: | :--- |
-| 0 | `contextValue` | `std::uintptr_t` | `in, opt` | `8/4B` | Value parameter (`std::uintptr_t`) specifying context value. |
+| 0 | `Hdc` | `std::uintptr_t` | `in, opt` | `8/4B` | `std::uintptr_t` argument forwarded by `NtGdiGetTransform` directly into `__imp_NtGdiGetTransform` (slot 0) during GDI graphics processing. |
 | 1 | `flags` | `std::uint32_t` | `in` | `4/4B` | Bitmask or mode selector (`std::uint32_t`) controlling flags behavior. |
-| 2 | `contextValue2` | `std::uintptr_t` | `in, opt` | `8/4B` | Value parameter (`std::uintptr_t`) specifying context value2. |
+| 2 | `Lpxf` | `std::uintptr_t` | `in, opt` | `8/4B` | `std::uintptr_t` argument forwarded by `NtGdiGetTransform` directly into `__imp_NtGdiGetTransform` (slot 2) during GDI graphics processing. |
 
 - **Returns:** Returns `std::uintptr_t`.
 - **Status and boundary behavior** Propagates return/error status from invoked callee(s).
@@ -17324,7 +17324,7 @@ if (res.has_value()) { /* consume *res */ }
 
 **Kind:** `Function` | **Ordinal:** `1727` | **RVA:** `0x88F50` | **CC:** `stdcall` | **x86 stack:** `24B`
 
-Retrieves ufi within the GDI graphics engine; delegates to `win32u!NtGdiGetUFI`; reaches syscall(s) `NtGdiGetUFI`.
+Routine `NtGdiGetUFI` in the GDI graphics engine (`gdi32full.dll`) retrieves UFI; invokes `win32u!NtGdiGetUFI`; reaches syscall(s) `NtGdiGetUFI`.
 
 - **Internal Behavior / Modes:** Thin forwarding/tail-call wrapper delegating directly to inner implementation.
 - **Direct Callees:** `win32u!NtGdiGetUFI`
@@ -17336,9 +17336,9 @@ Retrieves ufi within the GDI graphics engine; delegates to `win32u!NtGdiGetUFI`;
 | 0 | `dcHandle` | `HDC` | `in` | `8/4B` | Handle (`HDC`) identifying the target dc handle. |
 | 1 | `outputBuffer` | `void*` | `inout` | `8/4B` | Pointer (`void*`) to caller-supplied storage receiving output buffer on output. |
 | 2 | `destination` | `void*` | `inout` | `8/4B` | Pointer (`void*`) referencing destination storage. |
-| 3 | `outputPointer` | `void*` | `out` | `8/4B` | Pointer (`void*`) to caller-supplied storage receiving output pointer on output. |
-| 4 | `outputPointer2` | `void*` | `out` | `8/4B` | Pointer (`void*`) to caller-supplied storage receiving output pointer2 on output. |
-| 5 | `outputPointer3` | `void*` | `out` | `8/4B` | Pointer (`void*`) to caller-supplied storage receiving output pointer3 on output. |
+| 3 | `fontResultPtr` | `void*` | `out` | `8/4B` | `void*` argument forwarded by `NtGdiGetUFI` directly into `__imp_NtGdiGetUFI` (slot 3) during font or glyph state processing. |
+| 4 | `fontResultPtrPrimary` | `void*` | `out` | `8/4B` | Writable `void*` destination populated by `NtGdiGetUFI` with font or glyph state output data. |
+| 5 | `fontResultPtrSecondary` | `void*` | `out` | `8/4B` | Writable `void*` destination populated by `NtGdiGetUFI` with font or glyph state output data. |
 
 - **Returns:** Returns `std::uintptr_t`.
 - **Status and boundary behavior** Propagates return/error status from invoked callee(s).
@@ -17351,7 +17351,7 @@ if (res.has_value()) { /* consume *res */ }
 
 **Kind:** `Function` | **Ordinal:** `1728` | **RVA:** `0x88F60` | **CC:** `stdcall` | **x86 stack:** `40B`
 
-Retrieves ufi pathname within the GDI graphics engine; delegates to `win32u!NtGdiGetUFIPathname`; reaches syscall(s) `NtGdiGetUFIPathname`.
+Routine `NtGdiGetUFIPathname` in the GDI graphics engine (`gdi32full.dll`) retrieves UFI pathname; invokes `win32u!NtGdiGetUFIPathname`; reaches syscall(s) `NtGdiGetUFIPathname`.
 
 - **Internal Behavior / Modes:** Thin forwarding/tail-call wrapper delegating directly to inner implementation.
 - **Direct Callees:** `win32u!NtGdiGetUFIPathname`
@@ -17366,10 +17366,10 @@ Retrieves ufi pathname within the GDI graphics engine; delegates to `win32u!NtGd
 | 3 | `outputBuffer2` | `void*` | `inout` | `8/4B` | Pointer (`void*`) to caller-supplied storage receiving output buffer2 on output. |
 | 4 | `length` | `std::uint32_t` | `in` | `4/4B` | Count or size value (`std::uint32_t`) specifying the extent of length. |
 | 5 | `outputBuffer3` | `void*` | `inout` | `8/4B` | Pointer (`void*`) to caller-supplied storage receiving output buffer3 on output. |
-| 6 | `outputPointer` | `void*` | `out` | `8/4B` | Pointer (`void*`) to caller-supplied storage receiving output pointer on output. |
+| 6 | `fontResultPtr` | `void*` | `out` | `8/4B` | `void*` argument forwarded by `NtGdiGetUFIPathname` directly into `__imp_NtGdiGetUFIPathname` (slot 6) during font or glyph state processing. |
 | 7 | `destination2` | `void*` | `inout` | `8/4B` | Pointer (`void*`) referencing destination2 storage. |
 | 8 | `outputBuffer4` | `void*` | `inout` | `8/4B` | Pointer (`void*`) to caller-supplied storage receiving output buffer4 on output. |
-| 9 | `outputPointer2` | `void*` | `out` | `8/4B` | Pointer (`void*`) to caller-supplied storage receiving output pointer2 on output. |
+| 9 | `fontResultPtrPrimary` | `void*` | `out` | `8/4B` | `void*` argument forwarded by `NtGdiGetUFIPathname` directly into `__imp_NtGdiGetUFIPathname` (slot 9) during font or glyph state processing. |
 
 - **Returns:** Returns `std::uintptr_t`.
 - **Status and boundary behavior** Propagates return/error status from invoked callee(s).
@@ -17382,7 +17382,7 @@ if (res.has_value()) { /* consume *res */ }
 
 **Kind:** `Function` | **Ordinal:** `1729` | **RVA:** `0x88F70` | **CC:** `stdcall` | **x86 stack:** `28B`
 
-Retrieves width table within the GDI graphics engine; delegates to `win32u!NtGdiGetWidthTable`; reaches syscall(s) `NtGdiGetWidthTable`.
+Routine `NtGdiGetWidthTable` in the GDI graphics engine (`gdi32full.dll`) retrieves width table; invokes `win32u!NtGdiGetWidthTable`; reaches syscall(s) `NtGdiGetWidthTable`.
 
 - **Internal Behavior / Modes:** Thin forwarding/tail-call wrapper delegating directly to inner implementation.
 - **Direct Callees:** `win32u!NtGdiGetWidthTable`
@@ -17391,13 +17391,13 @@ Retrieves width table within the GDI graphics engine; delegates to `win32u!NtGdi
 
 | # | Parameter | Type | Dir | Size (x64/x86) | Description |
 | ---: | :--- | :--- | :---: | :---: | :--- |
-| 0 | `contextValue` | `std::uintptr_t` | `in, opt` | `8/4B` | Value parameter (`std::uintptr_t`) specifying context value. |
-| 1 | `contextValue2` | `std::uintptr_t` | `in, opt` | `8/4B` | Value parameter (`std::uintptr_t`) specifying context value2. |
+| 0 | `Hdc` | `std::uintptr_t` | `in, opt` | `8/4B` | `std::uintptr_t` argument forwarded by `NtGdiGetWidthTable` directly into `__imp_NtGdiGetWidthTable` (slot 0) during GDI graphics processing. |
+| 1 | `__int64` | `std::uintptr_t` | `in, opt` | `8/4B` | `std::uintptr_t` argument forwarded by `NtGdiGetWidthTable` directly into `__imp_NtGdiGetWidthTable` (slot 1) during GDI graphics processing. |
 | 2 | `item` | `HLOCAL` | `in` | `8/4B` | Value parameter (`HLOCAL`) specifying item. |
-| 3 | `contextValue3` | `std::uintptr_t` | `in, opt` | `8/4B` | Value parameter (`std::uintptr_t`) specifying context value3. |
-| 4 | `contextValue4` | `std::uintptr_t` | `in, opt` | `8/4B` | Value parameter (`std::uintptr_t`) specifying context value4. |
-| 5 | `contextValue5` | `std::uintptr_t` | `in, opt` | `8/4B` | Value parameter (`std::uintptr_t`) specifying context value5. |
-| 6 | `contextValue6` | `std::uintptr_t` | `in, opt` | `8/4B` | Value parameter (`std::uintptr_t`) specifying context value6. |
+| 3 | `__int64Primary` | `std::uintptr_t` | `in, opt` | `8/4B` | `std::uintptr_t` argument forwarded by `NtGdiGetWidthTable` directly into `__imp_NtGdiGetWidthTable` (slot 3) during GDI graphics processing. |
+| 4 | `__int64Secondary` | `std::uintptr_t` | `in, opt` | `8/4B` | `std::uintptr_t` argument forwarded by `NtGdiGetWidthTable` directly into `__imp_NtGdiGetWidthTable` (slot 4) during GDI graphics processing. |
+| 5 | `__int64Tertiary` | `std::uintptr_t` | `in, opt` | `8/4B` | `std::uintptr_t` argument forwarded by `NtGdiGetWidthTable` directly into `__imp_NtGdiGetWidthTable` (slot 5) during GDI graphics processing. |
+| 6 | `__int64Quaternary` | `std::uintptr_t` | `in, opt` | `8/4B` | `std::uintptr_t` argument forwarded by `NtGdiGetWidthTable` directly into `__imp_NtGdiGetWidthTable` (slot 6) during GDI graphics processing. |
 
 - **Returns:** Returns `std::uintptr_t`.
 - **Status and boundary behavior** Propagates return/error status from invoked callee(s).
@@ -17410,7 +17410,7 @@ if (res.has_value()) { /* consume *res */ }
 
 **Kind:** `Function` | **Ordinal:** `1730` | **RVA:** `0x88F80` | **CC:** `stdcall` | **x86 stack:** `24B`
 
-Executes GDI graphics engine `gradient fill` operation in `gdi32full.dll`; delegates to `win32u!NtGdiGradientFill`; reaches syscall(s) `NtGdiGradientFill`.
+Routine `NtGdiGradientFill` in the GDI graphics engine (`gdi32full.dll`) implements gradient fill; invokes `win32u!NtGdiGradientFill`; reaches syscall(s) `NtGdiGradientFill`.
 
 - **Internal Behavior / Modes:** Thin forwarding/tail-call wrapper delegating directly to inner implementation.
 - **Direct Callees:** `win32u!NtGdiGradientFill`
@@ -17437,7 +17437,7 @@ if (res.has_value() && (*res != 0)) { /* consume *res */ }
 
 **Kind:** `Function` | **Ordinal:** `1731` | **RVA:** `0x88F90` | **CC:** `stdcall` | **x86 stack:** `16B`
 
-Executes GDI graphics engine `hl surf get information` operation in `gdi32full.dll`; delegates to `win32u!NtGdiHLSurfGetInformation`; reaches syscall(s) `NtGdiHLSurfGetInformation`.
+Routine `NtGdiHLSurfGetInformation` in the GDI graphics engine (`gdi32full.dll`) implements HL surf get information; invokes `win32u!NtGdiHLSurfGetInformation`; reaches syscall(s) `NtGdiHLSurfGetInformation`.
 
 - **Internal Behavior / Modes:** Thin forwarding/tail-call wrapper delegating directly to inner implementation.
 - **Direct Callees:** `win32u!NtGdiHLSurfGetInformation`
@@ -17449,7 +17449,7 @@ Executes GDI graphics engine `hl surf get information` operation in `gdi32full.d
 | 0 | `logicalSurfaceHandle` | `HANDLE` | `in` | `8/4B` | Handle (`HANDLE`) identifying the target logical surface handle. |
 | 1 | `operationClass` | `std::uint32_t` | `in` | `4/4B` | Value parameter (`std::uint32_t`) specifying operation class. |
 | 2 | `inputBuffer` | `const void*` | `in` | `8/4B` | Read-only pointer (`const void*`) supplying input buffer input data. |
-| 3 | `outputPointer` | `void*` | `out` | `8/4B` | Pointer (`void*`) to caller-supplied storage receiving output pointer on output. |
+| 3 | `surfaceResultPtr` | `void*` | `out` | `8/4B` | `void*` argument forwarded by `NtGdiHLSurfGetInformation` directly into `__imp_NtGdiHLSurfGetInformation` (slot 3) during bitmap or surface processing. |
 
 - **Returns:** Returns `std::uintptr_t`.
 - **Possible Error / Status Codes:** `STATUS_INVALID_PARAMETER`, `STATUS_INVALID_BUFFER_SIZE`, `STATUS_INVALID_INFO_CLASS`
@@ -17462,7 +17462,7 @@ if (res.has_value()) { /* consume *res */ }
 
 **Kind:** `Function` | **Ordinal:** `1732` | **RVA:** `0x88FA0` | **CC:** `stdcall` | **x86 stack:** `16B`
 
-Executes GDI graphics engine `hl surf set information` operation in `gdi32full.dll`; delegates to `win32u!NtGdiHLSurfSetInformation`; reaches syscall(s) `NtGdiHLSurfSetInformation`.
+Routine `NtGdiHLSurfSetInformation` in the GDI graphics engine (`gdi32full.dll`) implements HL surf set information; invokes `win32u!NtGdiHLSurfSetInformation`; reaches syscall(s) `NtGdiHLSurfSetInformation`.
 
 - **Internal Behavior / Modes:** Thin forwarding/tail-call wrapper delegating directly to inner implementation.
 - **Direct Callees:** `win32u!NtGdiHLSurfSetInformation`
@@ -17487,7 +17487,7 @@ if (res.has_value()) { /* consume *res */ }
 
 **Kind:** `Function` | **Ordinal:** `1733` | **RVA:** `0x88FB0` | **CC:** `stdcall` | **x86 stack:** `16B`
 
-Executes GDI graphics engine `ht get8 bpp format palette` operation in `gdi32full.dll`; delegates to `win32u!NtGdiHT_Get8BPPFormatPalette`; reaches syscall(s) `NtGdiHT_Get8BPPFormatPalette`.
+Routine `NtGdiHT_Get8BPPFormatPalette` in the GDI graphics engine (`gdi32full.dll`) implements get 8 BPP format palette; invokes `win32u!NtGdiHT_Get8BPPFormatPalette`; reaches syscall(s) `NtGdiHT_Get8BPPFormatPalette`.
 
 - **Internal Behavior / Modes:** Thin forwarding/tail-call wrapper delegating directly to inner implementation.
 - **Direct Callees:** `win32u!NtGdiHT_Get8BPPFormatPalette`
@@ -17512,7 +17512,7 @@ if (res.has_value() && (*res != 0)) { /* consume *res */ }
 
 **Kind:** `Function` | **Ordinal:** `1734` | **RVA:** `0x88FC0` | **CC:** `stdcall` | **x86 stack:** `24B`
 
-Executes GDI graphics engine `ht get8 bpp mask palette` operation in `gdi32full.dll`; delegates to `win32u!NtGdiHT_Get8BPPMaskPalette`; reaches syscall(s) `NtGdiHT_Get8BPPMaskPalette`.
+Routine `NtGdiHT_Get8BPPMaskPalette` in the GDI graphics engine (`gdi32full.dll`) implements get 8 BPP mask palette; invokes `win32u!NtGdiHT_Get8BPPMaskPalette`; reaches syscall(s) `NtGdiHT_Get8BPPMaskPalette`.
 
 - **Internal Behavior / Modes:** Thin forwarding/tail-call wrapper delegating directly to inner implementation.
 - **Direct Callees:** `win32u!NtGdiHT_Get8BPPMaskPalette`
@@ -17539,7 +17539,7 @@ if (res.has_value() && (*res != 0)) { /* consume *res */ }
 
 **Kind:** `Function` | **Ordinal:** `1735` | **RVA:** `0x88FD0` | **CC:** `stdcall` | **x86 stack:** `20B`
 
-Executes GDI graphics engine `hfont create` operation in `gdi32full.dll`; delegates to `win32u!NtGdiHfontCreate`; reaches syscall(s) `NtGdiHfontCreate`.
+Routine `NtGdiHfontCreate` in the GDI graphics engine (`gdi32full.dll`) implements font create; invokes `win32u!NtGdiHfontCreate`; reaches syscall(s) `NtGdiHfontCreate`.
 
 - **Internal Behavior / Modes:** Thin forwarding/tail-call wrapper delegating directly to inner implementation.
 - **Direct Callees:** `win32u!NtGdiHfontCreate`
@@ -17565,7 +17565,7 @@ if (res.has_value()) { /* consume *res */ }
 
 **Kind:** `Function` | **Ordinal:** `1736` | **RVA:** `0x88FE0` | **CC:** `stdcall` | **x86 stack:** `32B`
 
-Executes GDI graphics engine `icm brush info` operation in `gdi32full.dll`; delegates to `win32u!NtGdiIcmBrushInfo`; reaches syscall(s) `NtGdiIcmBrushInfo`.
+Routine `NtGdiIcmBrushInfo` in the GDI graphics engine (`gdi32full.dll`) implements ICM brush info; invokes `win32u!NtGdiIcmBrushInfo`; reaches syscall(s) `NtGdiIcmBrushInfo`.
 
 - **Internal Behavior / Modes:** Thin forwarding/tail-call wrapper delegating directly to inner implementation.
 - **Direct Callees:** `win32u!NtGdiIcmBrushInfo`
@@ -17578,9 +17578,9 @@ Executes GDI graphics engine `icm brush info` operation in `gdi32full.dll`; dele
 | 1 | `brushHandle` | `HBRUSH` | `in` | `8/4B` | Handle (`HBRUSH`) identifying the target brush handle. |
 | 2 | `outputBuffer` | `void*` | `inout` | `8/4B` | Pointer (`void*`) to caller-supplied storage receiving output buffer on output. |
 | 3 | `outputBuffer2` | `void*` | `inout` | `8/4B` | Pointer (`void*`) to caller-supplied storage receiving output buffer2 on output. |
-| 4 | `outputPointer` | `void*` | `out` | `8/4B` | Pointer (`void*`) to caller-supplied storage receiving output pointer on output. |
-| 5 | `outputPointer2` | `void*` | `out` | `8/4B` | Pointer (`void*`) to caller-supplied storage receiving output pointer2 on output. |
-| 6 | `outputPointer3` | `void*` | `out` | `8/4B` | Pointer (`void*`) to caller-supplied storage receiving output pointer3 on output. |
+| 4 | `paintResultPtr` | `void*` | `out` | `8/4B` | `void*` argument forwarded by `NtGdiIcmBrushInfo` directly into `__imp_NtGdiIcmBrushInfo` (slot 4) during brush, pen, or color state processing. |
+| 5 | `paintResultPtrPrimary` | `void*` | `out` | `8/4B` | `void*` argument forwarded by `NtGdiIcmBrushInfo` directly into `__imp_NtGdiIcmBrushInfo` (slot 5) during brush, pen, or color state processing. |
+| 6 | `paintResultPtrSecondary` | `void*` | `out` | `8/4B` | `void*` argument forwarded by `NtGdiIcmBrushInfo` directly into `__imp_NtGdiIcmBrushInfo` (slot 6) during brush, pen, or color state processing. |
 | 7 | `enabled` | `std::uintptr_t` | `in` | `8/4B` | Value parameter (`std::uintptr_t`) specifying enabled. |
 
 - **Returns:** Returns `std::uintptr_t`.
@@ -17612,7 +17612,7 @@ if (res.has_value()) { /* consume *res */ }
 
 **Kind:** `Function` | **Ordinal:** `1738` | **RVA:** `0x89000` | **CC:** `stdcall` | **x86 stack:** `0B`
 
-Initializes 2 within the GDI graphics engine; delegates to `win32u!NtGdiInit2`; reaches syscall(s) `NtGdiInit2`.
+Routine `NtGdiInit2` in the GDI graphics engine (`gdi32full.dll`) implements init 2; invokes `win32u!NtGdiInit2`; reaches syscall(s) `NtGdiInit2`.
 
 - **Internal Behavior / Modes:** Thin forwarding/tail-call wrapper delegating directly to inner implementation.
 - **Direct Callees:** `win32u!NtGdiInit2`
@@ -17630,7 +17630,7 @@ if (res.has_value()) { /* consume *res */ }
 
 **Kind:** `Function` | **Ordinal:** `1739` | **RVA:** `0x89010` | **CC:** `stdcall` | **x86 stack:** `0B`
 
-Initializes spool within the GDI graphics engine; delegates to `win32u!NtGdiInitSpool`; reaches syscall(s) `NtGdiInitSpool`.
+Routine `NtGdiInitSpool` in the GDI graphics engine (`gdi32full.dll`) initializes spool; invokes `win32u!NtGdiInitSpool`; reaches syscall(s) `NtGdiInitSpool`.
 
 - **Internal Behavior / Modes:** Thin forwarding/tail-call wrapper delegating directly to inner implementation.
 - **Direct Callees:** `win32u!NtGdiInitSpool`
@@ -17648,7 +17648,7 @@ if (res.has_value()) { /* consume *res */ }
 
 **Kind:** `Function` | **Ordinal:** `1740` | **RVA:** `0x89020` | **CC:** `stdcall` | **x86 stack:** `20B`
 
-Intersects clip rect within the GDI graphics engine; delegates to `win32u!NtGdiIntersectClipRect` (intersects clip rect within the GDI graphics engine; invoked by `gdi32full!IntersectClipRectImpl`, `gdi32full!NtGdiIntersectClipRect`); reaches syscall(s) `NtGdiIntersectClipRect`.
+Routine `NtGdiIntersectClipRect` in the GDI graphics engine (`gdi32full.dll`) intersects clip rect; invokes `win32u!NtGdiIntersectClipRect`; reaches syscall(s) `NtGdiIntersectClipRect`.
 
 - **Internal Behavior / Modes:** Thin forwarding/tail-call wrapper delegating directly to inner implementation.
 - **Direct Callees:** `win32u!NtGdiIntersectClipRect`
@@ -17658,9 +17658,9 @@ Intersects clip rect within the GDI graphics engine; delegates to `win32u!NtGdiI
 | # | Parameter | Type | Dir | Size (x64/x86) | Description |
 | ---: | :--- | :--- | :---: | :---: | :--- |
 | 0 | `deviceContext` | `HDC` | `in, opt` | `8/4B` | Handle (`HDC`) identifying the target device context. |
-| 1 | `contextValue` | `std::uintptr_t` | `in, opt` | `8/4B` | Value parameter (`std::uintptr_t`) specifying context value. |
-| 2 | `contextValue2` | `std::uintptr_t` | `in, opt` | `8/4B` | Value parameter (`std::uintptr_t`) specifying context value2. |
-| 3 | `contextValue3` | `std::uintptr_t` | `in, opt` | `8/4B` | Value parameter (`std::uintptr_t`) specifying context value3. |
+| 1 | `__int64` | `std::uintptr_t` | `in, opt` | `8/4B` | `std::uintptr_t` argument forwarded by `NtGdiIntersectClipRect` directly into `__imp_NtGdiIntersectClipRect` (slot 1) during clipping region or path processing. |
+| 2 | `__int64Primary` | `std::uintptr_t` | `in, opt` | `8/4B` | `std::uintptr_t` argument forwarded by `NtGdiIntersectClipRect` directly into `__imp_NtGdiIntersectClipRect` (slot 2) during clipping region or path processing. |
+| 3 | `__int64Secondary` | `std::uintptr_t` | `in, opt` | `8/4B` | `std::uintptr_t` argument forwarded by `NtGdiIntersectClipRect` directly into `__imp_NtGdiIntersectClipRect` (slot 3) during clipping region or path processing. |
 | 4 | `value` | `std::int32_t` | `in` | `4/4B` | Value parameter (`std::int32_t`) specifying value. |
 
 - **Returns:** Returns `std::uintptr_t`.
@@ -17674,7 +17674,7 @@ if (res.has_value()) { /* consume *res */ }
 
 **Kind:** `Function` | **Ordinal:** `1741` | **RVA:** `0x89030` | **CC:** `stdcall` | **x86 stack:** `8B`
 
-Executes GDI graphics engine `invert rgn` operation in `gdi32full.dll`; delegates to `win32u!NtGdiInvertRgn`; reaches syscall(s) `NtGdiInvertRgn`.
+Routine `NtGdiInvertRgn` in the GDI graphics engine (`gdi32full.dll`) implements invert rgn; invokes `win32u!NtGdiInvertRgn`; reaches syscall(s) `NtGdiInvertRgn`.
 
 - **Internal Behavior / Modes:** Thin forwarding/tail-call wrapper delegating directly to inner implementation.
 - **Direct Callees:** `win32u!NtGdiInvertRgn`
@@ -17683,8 +17683,8 @@ Executes GDI graphics engine `invert rgn` operation in `gdi32full.dll`; delegate
 
 | # | Parameter | Type | Dir | Size (x64/x86) | Description |
 | ---: | :--- | :--- | :---: | :---: | :--- |
-| 0 | `contextValue` | `std::uintptr_t` | `in, opt` | `8/4B` | Value parameter (`std::uintptr_t`) specifying context value. |
-| 1 | `contextValue2` | `std::uintptr_t` | `in, opt` | `8/4B` | Value parameter (`std::uintptr_t`) specifying context value2. |
+| 0 | `Hdc` | `std::uintptr_t` | `in, opt` | `8/4B` | `std::uintptr_t` argument forwarded by `NtGdiInvertRgn` directly into `__imp_NtGdiInvertRgn` (slot 0) during clipping region or path processing. |
+| 1 | `Hrgn` | `std::uintptr_t` | `in, opt` | `8/4B` | `std::uintptr_t` argument forwarded by `NtGdiInvertRgn` directly into `__imp_NtGdiInvertRgn` (slot 1) during clipping region or path processing. |
 
 - **Returns:** Returns `std::int32_t`.
 - **Status and boundary behavior** Propagates return/error status from invoked callee(s).
@@ -17697,7 +17697,7 @@ if (res.has_value() && (*res != 0)) { /* consume *res */ }
 
 **Kind:** `Function` | **Ordinal:** `1742` | **RVA:** `0x89040` | **CC:** `stdcall` | **x86 stack:** `12B`
 
-Executes GDI graphics engine `line to` operation in `gdi32full.dll`; delegates to `win32u!NtGdiLineTo`; reaches syscall(s) `NtGdiLineTo`.
+Routine `NtGdiLineTo` in the GDI graphics engine (`gdi32full.dll`) implements line to; invokes `win32u!NtGdiLineTo`; reaches syscall(s) `NtGdiLineTo`.
 
 - **Internal Behavior / Modes:** Thin forwarding/tail-call wrapper delegating directly to inner implementation.
 - **Direct Callees:** `win32u!NtGdiLineTo`
@@ -17706,8 +17706,8 @@ Executes GDI graphics engine `line to` operation in `gdi32full.dll`; delegates t
 
 | # | Parameter | Type | Dir | Size (x64/x86) | Description |
 | ---: | :--- | :--- | :---: | :---: | :--- |
-| 0 | `contextValue` | `std::uintptr_t` | `in, opt` | `8/4B` | Value parameter (`std::uintptr_t`) specifying context value. |
-| 1 | `contextValue2` | `std::uintptr_t` | `in, opt` | `8/4B` | Value parameter (`std::uintptr_t`) specifying context value2. |
+| 0 | `DcHandle` | `std::uintptr_t` | `in, opt` | `8/4B` | `std::uintptr_t` argument forwarded by `NtGdiLineTo` directly into `__imp_NtGdiLineTo` (slot 0) during GDI graphics processing. |
+| 1 | `__int64` | `std::uintptr_t` | `in, opt` | `8/4B` | `std::uintptr_t` argument forwarded by `NtGdiLineTo` directly into `__imp_NtGdiLineTo` (slot 1) during GDI graphics processing. |
 | 2 | `flags` | `std::uint32_t` | `in` | `4/4B` | Bitmask or mode selector (`std::uint32_t`) controlling flags behavior. |
 
 - **Returns:** Returns `std::uintptr_t`.
@@ -17721,7 +17721,7 @@ if (res.has_value()) { /* consume *res */ }
 
 **Kind:** `Function` | **Ordinal:** `1743` | **RVA:** `0x89050` | **CC:** `stdcall` | **x86 stack:** `20B`
 
-Constructs font dir within the GDI graphics engine; delegates to `win32u!NtGdiMakeFontDir`; reaches syscall(s) `NtGdiMakeFontDir`.
+Routine `NtGdiMakeFontDir` in the GDI graphics engine (`gdi32full.dll`) implements make font dir; invokes `win32u!NtGdiMakeFontDir`; reaches syscall(s) `NtGdiMakeFontDir`.
 
 - **Internal Behavior / Modes:** Thin forwarding/tail-call wrapper delegating directly to inner implementation.
 - **Direct Callees:** `win32u!NtGdiMakeFontDir`
@@ -17731,7 +17731,7 @@ Constructs font dir within the GDI graphics engine; delegates to `win32u!NtGdiMa
 | # | Parameter | Type | Dir | Size (x64/x86) | Description |
 | ---: | :--- | :--- | :---: | :---: | :--- |
 | 0 | `value` | `std::uint32_t` | `in` | `4/4B` | Value parameter (`std::uint32_t`) specifying value. |
-| 1 | `outputPointer` | `void*` | `out` | `8/4B` | Pointer (`void*`) to caller-supplied storage receiving output pointer on output. |
+| 1 | `fontResultPtr` | `void*` | `out` | `8/4B` | `void*` argument forwarded by `NtGdiMakeFontDir` directly into `__imp_NtGdiMakeFontDir` (slot 1) during font or glyph state processing. |
 | 2 | `bufferSize` | `std::uintptr_t` | `in` | `8/4B` | Count or size value (`std::uintptr_t`) specifying the extent of buffer size. |
 | 3 | `source` | `const void*` | `in` | `8/4B` | Read-only pointer (`const void*`) supplying source input data. |
 | 4 | `length` | `std::size_t` | `in` | `8/4B` | Count or size value (`std::size_t`) specifying the extent of length. |
@@ -17747,7 +17747,7 @@ if (res.has_value()) { /* consume *res */ }
 
 **Kind:** `Function` | **Ordinal:** `1744` | **RVA:** `0x89060` | **CC:** `stdcall` | **x86 stack:** `8B`
 
-Constructs info dc within the GDI graphics engine; delegates to `win32u!NtGdiMakeInfoDC` (constructs info dc within the GDI graphics engine; delegates to `win32kfull!APIDCOBJ::APIDCOBJ`, `win32kfull!XDCOBJ::vUnlockNoNullSet`); reaches syscall(s) `NtGdiMakeInfoDC`.
+Routine `NtGdiMakeInfoDC` in the GDI graphics engine (`gdi32full.dll`) implements make info device context; invokes `win32u!NtGdiMakeInfoDC`; reaches syscall(s) `NtGdiMakeInfoDC`.
 
 - **Internal Behavior / Modes:** Thin forwarding/tail-call wrapper delegating directly to inner implementation.
 - **Direct Callees:** `win32u!NtGdiMakeInfoDC`
@@ -17770,7 +17770,7 @@ if (res.has_value()) { /* consume *res */ }
 
 **Kind:** `Function` | **Ordinal:** `1745` | **RVA:** `0x89070` | **CC:** `stdcall` | **x86 stack:** `4B`
 
-Constructs object un xferable within the GDI graphics engine; delegates to `win32u!NtGdiMakeObjectUnXferable`; reaches syscall(s) `NtGdiMakeObjectUnXferable`.
+Routine `NtGdiMakeObjectUnXferable` in the GDI graphics engine (`gdi32full.dll`) implements make object un xferable; invokes `win32u!NtGdiMakeObjectUnXferable`; reaches syscall(s) `NtGdiMakeObjectUnXferable`.
 
 - **Internal Behavior / Modes:** Thin forwarding/tail-call wrapper delegating directly to inner implementation.
 - **Direct Callees:** `win32u!NtGdiMakeObjectUnXferable`
@@ -17792,7 +17792,7 @@ if (res.has_value()) { /* consume *res */ }
 
 **Kind:** `Function` | **Ordinal:** `1746` | **RVA:** `0x89080` | **CC:** `stdcall` | **x86 stack:** `8B`
 
-Constructs object xferable within the GDI graphics engine; delegates to `win32u!NtGdiMakeObjectXferable`; reaches syscall(s) `NtGdiMakeObjectXferable`.
+Routine `NtGdiMakeObjectXferable` in the GDI graphics engine (`gdi32full.dll`) implements make object xferable; invokes `win32u!NtGdiMakeObjectXferable`; reaches syscall(s) `NtGdiMakeObjectXferable`.
 
 - **Internal Behavior / Modes:** Thin forwarding/tail-call wrapper delegating directly to inner implementation.
 - **Direct Callees:** `win32u!NtGdiMakeObjectXferable`
@@ -17815,7 +17815,7 @@ if (res.has_value()) { /* consume *res */ }
 
 **Kind:** `Function` | **Ordinal:** `1747` | **RVA:** `0x89090` | **CC:** `stdcall` | **x86 stack:** `52B`
 
-Executes GDI graphics engine `mask blt` operation in `gdi32full.dll`; delegates to `win32u!NtGdiMaskBlt`; reaches syscall(s) `NtGdiMaskBlt`.
+Routine `NtGdiMaskBlt` in the GDI graphics engine (`gdi32full.dll`) implements mask blt; invokes `win32u!NtGdiMaskBlt`; reaches syscall(s) `NtGdiMaskBlt`.
 
 - **Internal Behavior / Modes:** Thin forwarding/tail-call wrapper delegating directly to inner implementation.
 - **Direct Callees:** `win32u!NtGdiMaskBlt`
@@ -17824,15 +17824,15 @@ Executes GDI graphics engine `mask blt` operation in `gdi32full.dll`; delegates 
 
 | # | Parameter | Type | Dir | Size (x64/x86) | Description |
 | ---: | :--- | :--- | :---: | :---: | :--- |
-| 0 | `contextValue` | `std::uintptr_t` | `in, opt` | `8/4B` | Value parameter (`std::uintptr_t`) specifying context value. |
-| 1 | `contextValue2` | `std::uintptr_t` | `in, opt` | `8/4B` | Value parameter (`std::uintptr_t`) specifying context value2. |
-| 2 | `contextValue3` | `std::uintptr_t` | `in, opt` | `8/4B` | Value parameter (`std::uintptr_t`) specifying context value3. |
-| 3 | `contextValue4` | `std::uintptr_t` | `in, opt` | `8/4B` | Value parameter (`std::uintptr_t`) specifying context value4. |
+| 0 | `HdcDest` | `std::uintptr_t` | `in, opt` | `8/4B` | `std::uintptr_t` argument forwarded by `NtGdiMaskBlt` directly into `__imp_NtGdiMaskBlt` (slot 0) during bitmap or surface processing. |
+| 1 | `XDest` | `std::uintptr_t` | `in, opt` | `8/4B` | `std::uintptr_t` argument forwarded by `NtGdiMaskBlt` directly into `__imp_NtGdiMaskBlt` (slot 1) during bitmap or surface processing. |
+| 2 | `YDest` | `std::uintptr_t` | `in, opt` | `8/4B` | `std::uintptr_t` argument forwarded by `NtGdiMaskBlt` directly into `__imp_NtGdiMaskBlt` (slot 2) during bitmap or surface processing. |
+| 3 | `Width` | `std::uintptr_t` | `in, opt` | `8/4B` | `std::uintptr_t` argument forwarded by `NtGdiMaskBlt` directly into `__imp_NtGdiMaskBlt` (slot 3) during bitmap or surface processing. |
 | 4 | `value` | `std::int32_t` | `in` | `4/4B` | Value parameter (`std::int32_t`) specifying value. |
-| 5 | `contextValue5` | `std::uintptr_t` | `in, opt` | `8/4B` | Value parameter (`std::uintptr_t`) specifying context value5. |
+| 5 | `HdcSrc` | `std::uintptr_t` | `in, opt` | `8/4B` | `std::uintptr_t` argument forwarded by `NtGdiMaskBlt` directly into `__imp_NtGdiMaskBlt` (slot 5) during bitmap or surface processing. |
 | 6 | `value2` | `std::int32_t` | `in` | `4/4B` | Value parameter (`std::int32_t`) specifying value2. |
 | 7 | `value3` | `std::int32_t` | `in` | `4/4B` | Value parameter (`std::int32_t`) specifying value3. |
-| 8 | `contextValue6` | `std::uintptr_t` | `in, opt` | `8/4B` | Value parameter (`std::uintptr_t`) specifying context value6. |
+| 8 | `HbmMask` | `std::uintptr_t` | `in, opt` | `8/4B` | `std::uintptr_t` argument forwarded by `NtGdiMaskBlt` directly into `__imp_NtGdiMaskBlt` (slot 8) during bitmap or surface processing. |
 | 9 | `value4` | `std::int32_t` | `in` | `4/4B` | Value parameter (`std::int32_t`) specifying value4. |
 | 10 | `value5` | `std::int32_t` | `in` | `4/4B` | Value parameter (`std::int32_t`) specifying value5. |
 | 11 | `value6` | `std::int32_t` | `in` | `4/4B` | Value parameter (`std::int32_t`) specifying value6. |
@@ -17849,7 +17849,7 @@ if (res.has_value() && (*res != 0)) { /* consume *res */ }
 
 **Kind:** `Function` | **Ordinal:** `1748` | **RVA:** `0x890A0` | **CC:** `stdcall` | **x86 stack:** `4B`
 
-Executes GDI graphics engine `mirror window org` operation in `gdi32full.dll`; delegates to `win32u!NtGdiMirrorWindowOrg`; reaches syscall(s) `NtGdiMirrorWindowOrg`.
+Routine `NtGdiMirrorWindowOrg` in the GDI graphics engine (`gdi32full.dll`) implements mirror window org; invokes `win32u!NtGdiMirrorWindowOrg`; reaches syscall(s) `NtGdiMirrorWindowOrg`.
 
 - **Internal Behavior / Modes:** Thin forwarding/tail-call wrapper delegating directly to inner implementation.
 - **Direct Callees:** `win32u!NtGdiMirrorWindowOrg`
@@ -17871,7 +17871,7 @@ if (res.has_value()) { /* consume *res */ }
 
 **Kind:** `Function` | **Ordinal:** `1749` | **RVA:** `0x890B0` | **CC:** `stdcall` | **x86 stack:** `12B`
 
-Modifies world transform within the GDI graphics engine; delegates to `win32u!NtGdiModifyWorldTransform`; reaches syscall(s) `NtGdiModifyWorldTransform`.
+Routine `NtGdiModifyWorldTransform` in the GDI graphics engine (`gdi32full.dll`) modifies world transform; invokes `win32u!NtGdiModifyWorldTransform`; reaches syscall(s) `NtGdiModifyWorldTransform`.
 
 - **Internal Behavior / Modes:** Thin forwarding/tail-call wrapper delegating directly to inner implementation.
 - **Direct Callees:** `win32u!NtGdiModifyWorldTransform`
@@ -17880,8 +17880,8 @@ Modifies world transform within the GDI graphics engine; delegates to `win32u!Nt
 
 | # | Parameter | Type | Dir | Size (x64/x86) | Description |
 | ---: | :--- | :--- | :---: | :---: | :--- |
-| 0 | `contextValue` | `std::uintptr_t` | `in, opt` | `8/4B` | Value parameter (`std::uintptr_t`) specifying context value. |
-| 1 | `contextValue2` | `std::uintptr_t` | `in, opt` | `8/4B` | Value parameter (`std::uintptr_t`) specifying context value2. |
+| 0 | `Hdc` | `std::uintptr_t` | `in, opt` | `8/4B` | `std::uintptr_t` argument forwarded by `NtGdiModifyWorldTransform` directly into `__imp_NtGdiModifyWorldTransform` (slot 0) during GDI graphics processing. |
+| 1 | `Lpxf` | `std::uintptr_t` | `in, opt` | `8/4B` | `std::uintptr_t` argument forwarded by `NtGdiModifyWorldTransform` directly into `__imp_NtGdiModifyWorldTransform` (slot 1) during GDI graphics processing. |
 | 2 | `flags` | `std::uint32_t` | `in` | `4/4B` | Bitmask or mode selector (`std::uint32_t`) controlling flags behavior. |
 
 - **Returns:** Returns `std::uintptr_t`.
@@ -17895,7 +17895,7 @@ if (res.has_value()) { /* consume *res */ }
 
 **Kind:** `Function` | **Ordinal:** `1750` | **RVA:** `0x890C0` | **CC:** `stdcall` | **x86 stack:** `4B`
 
-Executes GDI graphics engine `mono bitmap` operation in `gdi32full.dll`; delegates to `win32u!NtGdiMonoBitmap`; reaches syscall(s) `NtGdiMonoBitmap`.
+Routine `NtGdiMonoBitmap` in the GDI graphics engine (`gdi32full.dll`) implements mono bitmap; invokes `win32u!NtGdiMonoBitmap`; reaches syscall(s) `NtGdiMonoBitmap`.
 
 - **Internal Behavior / Modes:** Thin forwarding/tail-call wrapper delegating directly to inner implementation.
 - **Direct Callees:** `win32u!NtGdiMonoBitmap`
@@ -17917,7 +17917,7 @@ if (res.has_value()) { /* consume *res */ }
 
 **Kind:** `Function` | **Ordinal:** `1751` | **RVA:** `0x890D0` | **CC:** `stdcall` | **x86 stack:** `16B`
 
-Moves to within the GDI graphics engine; delegates to `win32u!NtGdiMoveTo`; reaches syscall(s) `NtGdiMoveTo`.
+Routine `NtGdiMoveTo` in the GDI graphics engine (`gdi32full.dll`) moves to; invokes `win32u!NtGdiMoveTo`; reaches syscall(s) `NtGdiMoveTo`.
 
 - **Internal Behavior / Modes:** Thin forwarding/tail-call wrapper delegating directly to inner implementation.
 - **Direct Callees:** `win32u!NtGdiMoveTo`
@@ -17942,7 +17942,7 @@ if (res.has_value()) { /* consume *res */ }
 
 **Kind:** `Function` | **Ordinal:** `1752` | **RVA:** `0x890E0` | **CC:** `stdcall` | **x86 stack:** `12B`
 
-Offsets clip rgn within the GDI graphics engine; delegates to `win32u!NtGdiOffsetClipRgn`; reaches syscall(s) `NtGdiOffsetClipRgn`.
+Routine `NtGdiOffsetClipRgn` in the GDI graphics engine (`gdi32full.dll`) offsets clip rgn; invokes `win32u!NtGdiOffsetClipRgn`; reaches syscall(s) `NtGdiOffsetClipRgn`.
 
 - **Internal Behavior / Modes:** Thin forwarding/tail-call wrapper delegating directly to inner implementation.
 - **Direct Callees:** `win32u!NtGdiOffsetClipRgn`
@@ -17966,7 +17966,7 @@ if (res.has_value() && (*res != 0)) { /* consume *res */ }
 
 **Kind:** `Function` | **Ordinal:** `1753` | **RVA:** `0x890F0` | **CC:** `stdcall` | **x86 stack:** `12B`
 
-Offsets rgn within the GDI graphics engine; delegates to `win32u!NtGdiOffsetRgn` (offsets rgn within the GDI graphics engine; delegates to `win32kbase!GreOffsetRgn`); reaches syscall(s) `NtGdiOffsetRgn`.
+Routine `NtGdiOffsetRgn` in the GDI graphics engine (`gdi32full.dll`) offsets rgn; invokes `win32u!NtGdiOffsetRgn`; reaches syscall(s) `NtGdiOffsetRgn`.
 
 - **Internal Behavior / Modes:** Thin forwarding/tail-call wrapper delegating directly to inner implementation.
 - **Direct Callees:** `win32u!NtGdiOffsetRgn`
@@ -17990,7 +17990,7 @@ if (res.has_value() && (*res != 0)) { /* consume *res */ }
 
 **Kind:** `Function` | **Ordinal:** `1754` | **RVA:** `0x89100` | **CC:** `stdcall` | **x86 stack:** `36B`
 
-Opens a handle or reference to dcw within the GDI graphics engine; delegates to `win32u!NtGdiOpenDCW`; reaches syscall(s) `NtGdiOpenDCW`.
+Routine `NtGdiOpenDCW` in the GDI graphics engine (`gdi32full.dll`) opens DCW; invokes `win32u!NtGdiOpenDCW`; reaches syscall(s) `NtGdiOpenDCW`.
 
 - **Internal Behavior / Modes:** Thin forwarding/tail-call wrapper delegating directly to inner implementation.
 - **Direct Callees:** `win32u!NtGdiOpenDCW`
@@ -18001,13 +18001,13 @@ Opens a handle or reference to dcw within the GDI graphics engine; delegates to 
 | ---: | :--- | :--- | :---: | :---: | :--- |
 | 0 | `unicodeString` | `void*` | `inout` | `8/4B` | Pointer to `UNICODE_STRING` describing the unicode string. |
 | 1 | `devicemodeW` | `void*` | `in` | `8/4B` | Bitmask or mode selector (`void*`) controlling devicemode w behavior. |
-| 2 | `unusedArg3` | `std::uintptr_t` | `in` | `8/4B` | Value parameter (`std::uintptr_t`) specifying unused arg3. |
-| 3 | `parameter` | `std::uintptr_t` | `in` | `8/4B` | Value parameter (`std::uintptr_t`) specifying parameter. |
+| 2 | `reservedAbiField` | `std::uintptr_t` | `in` | `8/4B` | Reserved `std::uintptr_t` ABI slot not read by `NtGdiOpenDCW` in GDI device context or spool; callers should pass zero for calling-convention compatibility. |
+| 3 | `deviceExtent` | `std::uintptr_t` | `in` | `8/4B` | `std::uintptr_t` argument forwarded by `NtGdiOpenDCW` directly into `__imp_NtGdiOpenDCW` (slot 3) during GDI device context or spool processing. |
 | 4 | `device` | `const char*` | `in` | `8/4B` | Pointer to a null-terminated narrow/ANSI/UTF-8 string specifying device. |
 | 5 | `deviceLength` | `std::uintptr_t` | `in` | `8/4B` | Count or size value (`std::uintptr_t`) specifying the extent of device length. |
-| 6 | `parameter2` | `std::uintptr_t` | `in` | `8/4B` | Value parameter (`std::uintptr_t`) specifying parameter2. |
+| 6 | `deviceTag` | `std::uintptr_t` | `in` | `8/4B` | `std::uintptr_t` GDI device context or spool argument consumed by `NtGdiOpenDCW` when dispatching through `NtGdiOpenDCW`. |
 | 7 | `driverInfo2w` | `void*` | `inout` | `8/4B` | Pointer (`void*`) referencing driver info2w storage. |
-| 8 | `outputPointer` | `void*` | `out` | `8/4B` | Pointer (`void*`) to caller-supplied storage receiving output pointer on output. |
+| 8 | `deviceResultPtr` | `void*` | `out` | `8/4B` | Writable `void*` destination populated by `NtGdiOpenDCW` with GDI device context or spool output data. |
 
 - **Returns:** Returns `std::uintptr_t`.
 - **Status and boundary behavior** Propagates return/error status from invoked callee(s).
@@ -18020,7 +18020,7 @@ if (res.has_value()) { /* consume *res */ }
 
 **Kind:** `Function` | **Ordinal:** `1755` | **RVA:** `0x89110` | **CC:** `stdcall` | **x86 stack:** `8B`
 
-Executes GDI graphics engine `pathobj b enum` operation in `gdi32full.dll`; delegates to `win32u!NtGdiPATHOBJ_bEnum`; reaches syscall(s) `NtGdiPATHOBJ_bEnum`.
+Routine `NtGdiPATHOBJ_bEnum` in the GDI graphics engine (`gdi32full.dll`) implements b enum; invokes `win32u!NtGdiPATHOBJ_bEnum`; reaches syscall(s) `NtGdiPATHOBJ_bEnum`.
 
 - **Internal Behavior / Modes:** Thin forwarding/tail-call wrapper delegating directly to inner implementation.
 - **Direct Callees:** `win32u!NtGdiPATHOBJ_bEnum`
@@ -18043,7 +18043,7 @@ if (res.has_value()) { /* consume *res */ }
 
 **Kind:** `Function` | **Ordinal:** `1756` | **RVA:** `0x89120` | **CC:** `stdcall` | **x86 stack:** `12B`
 
-Executes GDI graphics engine `pathobj b enum clip lines` operation in `gdi32full.dll`; delegates to `win32u!NtGdiPATHOBJ_bEnumClipLines`; reaches syscall(s) `NtGdiPATHOBJ_bEnumClipLines`.
+Routine `NtGdiPATHOBJ_bEnumClipLines` in the GDI graphics engine (`gdi32full.dll`) implements b enum clip lines; invokes `win32u!NtGdiPATHOBJ_bEnumClipLines`; reaches syscall(s) `NtGdiPATHOBJ_bEnumClipLines`.
 
 - **Internal Behavior / Modes:** Thin forwarding/tail-call wrapper delegating directly to inner implementation.
 - **Direct Callees:** `win32u!NtGdiPATHOBJ_bEnumClipLines`
@@ -18067,7 +18067,7 @@ if (res.has_value()) { /* consume *res */ }
 
 **Kind:** `Function` | **Ordinal:** `1757` | **RVA:** `0x89130` | **CC:** `stdcall` | **x86 stack:** `4B`
 
-Executes GDI graphics engine `pathobj v enum start` operation in `gdi32full.dll`; delegates to `win32u!NtGdiPATHOBJ_vEnumStart`; reaches syscall(s) `NtGdiPATHOBJ_vEnumStart`.
+Routine `NtGdiPATHOBJ_vEnumStart` in the GDI graphics engine (`gdi32full.dll`) implements v enum start; invokes `win32u!NtGdiPATHOBJ_vEnumStart`; reaches syscall(s) `NtGdiPATHOBJ_vEnumStart`.
 
 - **Internal Behavior / Modes:** Thin forwarding/tail-call wrapper delegating directly to inner implementation.
 - **Direct Callees:** `win32u!NtGdiPATHOBJ_vEnumStart`
@@ -18089,7 +18089,7 @@ if (res.has_value()) { /* consume *res */ }
 
 **Kind:** `Function` | **Ordinal:** `1758` | **RVA:** `0x89140` | **CC:** `stdcall` | **x86 stack:** `16B`
 
-Executes GDI graphics engine `pathobj v enum start clip lines` operation in `gdi32full.dll`; delegates to `win32u!NtGdiPATHOBJ_vEnumStartClipLines`; reaches syscall(s) `NtGdiPATHOBJ_vEnumStartClipLines`.
+Routine `NtGdiPATHOBJ_vEnumStartClipLines` in the GDI graphics engine (`gdi32full.dll`) implements v enum start clip lines; invokes `win32u!NtGdiPATHOBJ_vEnumStartClipLines`; reaches syscall(s) `NtGdiPATHOBJ_vEnumStartClipLines`.
 
 - **Internal Behavior / Modes:** Thin forwarding/tail-call wrapper delegating directly to inner implementation.
 - **Direct Callees:** `win32u!NtGdiPATHOBJ_vEnumStartClipLines`
@@ -18114,7 +18114,7 @@ if (res.has_value()) { /* consume *res */ }
 
 **Kind:** `Function` | **Ordinal:** `1759` | **RVA:** `0x89150` | **CC:** `stdcall` | **x86 stack:** `8B`
 
-Executes GDI graphics engine `pathobj v get bounds` operation in `gdi32full.dll`; delegates to `win32u!NtGdiPATHOBJ_vGetBounds`; reaches syscall(s) `NtGdiPATHOBJ_vGetBounds`.
+Routine `NtGdiPATHOBJ_vGetBounds` in the GDI graphics engine (`gdi32full.dll`) implements v get bounds; invokes `win32u!NtGdiPATHOBJ_vGetBounds`; reaches syscall(s) `NtGdiPATHOBJ_vGetBounds`.
 
 - **Internal Behavior / Modes:** Thin forwarding/tail-call wrapper delegating directly to inner implementation.
 - **Direct Callees:** `win32u!NtGdiPATHOBJ_vGetBounds`
@@ -18137,7 +18137,7 @@ if (res.has_value()) { /* consume *res */ }
 
 **Kind:** `Function` | **Ordinal:** `1760` | **RVA:** `0x89160` | **CC:** `stdcall` | **x86 stack:** `24B`
 
-Executes GDI graphics engine `pat blt` operation in `gdi32full.dll`; delegates to `win32u!NtGdiPatBlt`; reaches syscall(s) `NtGdiPatBlt`.
+Routine `NtGdiPatBlt` in the GDI graphics engine (`gdi32full.dll`) implements pat blt; invokes `win32u!NtGdiPatBlt`; reaches syscall(s) `NtGdiPatBlt`.
 
 - **Internal Behavior / Modes:** Thin forwarding/tail-call wrapper delegating directly to inner implementation.
 - **Direct Callees:** `win32u!NtGdiPatBlt`
@@ -18147,9 +18147,9 @@ Executes GDI graphics engine `pat blt` operation in `gdi32full.dll`; delegates t
 | # | Parameter | Type | Dir | Size (x64/x86) | Description |
 | ---: | :--- | :--- | :---: | :---: | :--- |
 | 0 | `deviceContext` | `HDC` | `in, opt` | `8/4B` | Handle (`HDC`) identifying the target device context. |
-| 1 | `contextValue` | `std::uintptr_t` | `in, opt` | `8/4B` | Value parameter (`std::uintptr_t`) specifying context value. |
-| 2 | `contextValue2` | `std::uintptr_t` | `in, opt` | `8/4B` | Value parameter (`std::uintptr_t`) specifying context value2. |
-| 3 | `contextValue3` | `std::uintptr_t` | `in, opt` | `8/4B` | Value parameter (`std::uintptr_t`) specifying context value3. |
+| 1 | `surfaceAttribute` | `std::uintptr_t` | `in, opt` | `8/4B` | `std::uintptr_t` argument forwarded by `NtGdiPatBlt` directly into `__imp_NtGdiPatBlt` (slot 1) during bitmap or surface processing. |
+| 2 | `surfaceControl` | `std::uintptr_t` | `in, opt` | `8/4B` | `std::uintptr_t` argument forwarded by `NtGdiPatBlt` directly into `__imp_NtGdiPatBlt` (slot 2) during bitmap or surface processing. |
+| 3 | `surfaceExtent` | `std::uintptr_t` | `in, opt` | `8/4B` | `std::uintptr_t` argument forwarded by `NtGdiPatBlt` directly into `__imp_NtGdiPatBlt` (slot 3) during bitmap or surface processing. |
 | 4 | `value` | `std::int32_t` | `in` | `4/4B` | Value parameter (`std::int32_t`) specifying value. |
 | 5 | `flags` | `std::uint32_t` | `in` | `4/4B` | Bitmask or mode selector (`std::uint32_t`) controlling flags behavior. |
 
@@ -18164,7 +18164,7 @@ if (res.has_value() && (*res != 0)) { /* consume *res */ }
 
 **Kind:** `Function` | **Ordinal:** `1761` | **RVA:** `0x89170` | **CC:** `stdcall` | **x86 stack:** `4B`
 
-Executes GDI graphics engine `path to region` operation in `gdi32full.dll`; delegates to `win32u!NtGdiPathToRegion`; reaches syscall(s) `NtGdiPathToRegion`.
+Routine `NtGdiPathToRegion` in the GDI graphics engine (`gdi32full.dll`) implements path to region; invokes `win32u!NtGdiPathToRegion`; reaches syscall(s) `NtGdiPathToRegion`.
 
 - **Internal Behavior / Modes:** Thin forwarding/tail-call wrapper delegating directly to inner implementation.
 - **Direct Callees:** `win32u!NtGdiPathToRegion`
@@ -18186,7 +18186,7 @@ if (res.has_value()) { /* consume *res */ }
 
 **Kind:** `Function` | **Ordinal:** `1762` | **RVA:** `0x89180` | **CC:** `stdcall` | **x86 stack:** `44B`
 
-Executes GDI graphics engine `plg blt` operation in `gdi32full.dll`; delegates to `win32u!NtGdiPlgBlt`; reaches syscall(s) `NtGdiPlgBlt`.
+Routine `NtGdiPlgBlt` in the GDI graphics engine (`gdi32full.dll`) implements plg blt; invokes `win32u!NtGdiPlgBlt`; reaches syscall(s) `NtGdiPlgBlt`.
 
 - **Internal Behavior / Modes:** Thin forwarding/tail-call wrapper delegating directly to inner implementation.
 - **Direct Callees:** `win32u!NtGdiPlgBlt`
@@ -18195,14 +18195,14 @@ Executes GDI graphics engine `plg blt` operation in `gdi32full.dll`; delegates t
 
 | # | Parameter | Type | Dir | Size (x64/x86) | Description |
 | ---: | :--- | :--- | :---: | :---: | :--- |
-| 0 | `contextValue` | `std::uintptr_t` | `in, opt` | `8/4B` | Value parameter (`std::uintptr_t`) specifying context value. |
-| 1 | `contextValue2` | `std::uintptr_t` | `in, opt` | `8/4B` | Value parameter (`std::uintptr_t`) specifying context value2. |
-| 2 | `contextValue3` | `std::uintptr_t` | `in, opt` | `8/4B` | Value parameter (`std::uintptr_t`) specifying context value3. |
-| 3 | `contextValue4` | `std::uintptr_t` | `in, opt` | `8/4B` | Value parameter (`std::uintptr_t`) specifying context value4. |
+| 0 | `HdcDest` | `std::uintptr_t` | `in, opt` | `8/4B` | `std::uintptr_t` argument forwarded by `NtGdiPlgBlt` directly into `__imp_NtGdiPlgBlt` (slot 0) during bitmap or surface processing. |
+| 1 | `Point` | `std::uintptr_t` | `in, opt` | `8/4B` | `std::uintptr_t` argument forwarded by `NtGdiPlgBlt` directly into `__imp_NtGdiPlgBlt` (slot 1) during bitmap or surface processing. |
+| 2 | `HdcSrc` | `std::uintptr_t` | `in, opt` | `8/4B` | `std::uintptr_t` argument forwarded by `NtGdiPlgBlt` directly into `__imp_NtGdiPlgBlt` (slot 2) during bitmap or surface processing. |
+| 3 | `XSrc` | `std::uintptr_t` | `in, opt` | `8/4B` | `std::uintptr_t` argument forwarded by `NtGdiPlgBlt` directly into `__imp_NtGdiPlgBlt` (slot 3) during bitmap or surface processing. |
 | 4 | `value` | `std::int32_t` | `in` | `4/4B` | Value parameter (`std::int32_t`) specifying value. |
 | 5 | `value2` | `std::int32_t` | `in` | `4/4B` | Value parameter (`std::int32_t`) specifying value2. |
 | 6 | `value3` | `std::int32_t` | `in` | `4/4B` | Value parameter (`std::int32_t`) specifying value3. |
-| 7 | `contextValue5` | `std::uintptr_t` | `in, opt` | `8/4B` | Value parameter (`std::uintptr_t`) specifying context value5. |
+| 7 | `HbmMask` | `std::uintptr_t` | `in, opt` | `8/4B` | `std::uintptr_t` argument forwarded by `NtGdiPlgBlt` directly into `__imp_NtGdiPlgBlt` (slot 7) during bitmap or surface processing. |
 | 8 | `value4` | `std::int32_t` | `in` | `4/4B` | Value parameter (`std::int32_t`) specifying value4. |
 | 9 | `value5` | `std::int32_t` | `in` | `4/4B` | Value parameter (`std::int32_t`) specifying value5. |
 | 10 | `value6` | `std::int32_t` | `in` | `4/4B` | Value parameter (`std::int32_t`) specifying value6. |
@@ -18218,7 +18218,7 @@ if (res.has_value() && (*res != 0)) { /* consume *res */ }
 
 **Kind:** `Function` | **Ordinal:** `1763` | **RVA:** `0x89190` | **CC:** `stdcall` | **x86 stack:** `16B`
 
-Executes GDI graphics engine `poly draw` operation in `gdi32full.dll`; delegates to `win32u!NtGdiPolyDraw`; reaches syscall(s) `NtGdiPolyDraw`.
+Routine `NtGdiPolyDraw` in the GDI graphics engine (`gdi32full.dll`) implements poly draw; invokes `win32u!NtGdiPolyDraw`; reaches syscall(s) `NtGdiPolyDraw`.
 
 - **Internal Behavior / Modes:** Thin forwarding/tail-call wrapper delegating directly to inner implementation.
 - **Direct Callees:** `win32u!NtGdiPolyDraw`
@@ -18243,7 +18243,7 @@ if (res.has_value() && (*res != 0)) { /* consume *res */ }
 
 **Kind:** `Function` | **Ordinal:** `1764` | **RVA:** `0x891A0` | **CC:** `stdcall` | **x86 stack:** `20B`
 
-Executes GDI graphics engine `poly pat blt` operation in `gdi32full.dll`; delegates to `win32u!NtGdiPolyPatBlt`; reaches syscall(s) `NtGdiPolyPatBlt`.
+Routine `NtGdiPolyPatBlt` in the GDI graphics engine (`gdi32full.dll`) implements poly pat blt; invokes `win32u!NtGdiPolyPatBlt`; reaches syscall(s) `NtGdiPolyPatBlt`.
 
 - **Internal Behavior / Modes:** Thin forwarding/tail-call wrapper delegating directly to inner implementation.
 - **Direct Callees:** `win32u!NtGdiPolyPatBlt`
@@ -18255,7 +18255,7 @@ Executes GDI graphics engine `poly pat blt` operation in `gdi32full.dll`; delega
 | 0 | `deviceContext` | `HDC` | `in, opt` | `8/4B` | Handle (`HDC`) identifying the target device context. |
 | 1 | `flags` | `std::uint32_t` | `in` | `4/4B` | Bitmask or mode selector (`std::uint32_t`) controlling flags behavior. |
 | 2 | `context` | `void*` | `in, opt` | `8/4B` | Pointer (`void*`) referencing context storage. |
-| 3 | `contextValue` | `std::uintptr_t` | `in, opt` | `8/4B` | Value parameter (`std::uintptr_t`) specifying context value. |
+| 3 | `__int64` | `std::uintptr_t` | `in, opt` | `8/4B` | `std::uintptr_t` argument forwarded by `NtGdiPolyPatBlt` directly into `__imp_NtGdiPolyPatBlt` (slot 3) during bitmap or surface processing. |
 | 4 | `value` | `std::int32_t` | `in` | `4/4B` | Value parameter (`std::int32_t`) specifying value. |
 
 - **Returns:** Returns `std::uintptr_t`.
@@ -18269,7 +18269,7 @@ if (res.has_value()) { /* consume *res */ }
 
 **Kind:** `Function` | **Ordinal:** `1765` | **RVA:** `0x891B0` | **CC:** `stdcall` | **x86 stack:** `20B`
 
-Executes GDI graphics engine `poly poly draw` operation in `gdi32full.dll`; delegates to `win32u!NtGdiPolyPolyDraw`; reaches syscall(s) `NtGdiPolyPolyDraw`.
+Routine `NtGdiPolyPolyDraw` in the GDI graphics engine (`gdi32full.dll`) implements poly poly draw; invokes `win32u!NtGdiPolyPolyDraw`; reaches syscall(s) `NtGdiPolyPolyDraw`.
 
 - **Internal Behavior / Modes:** Thin forwarding/tail-call wrapper delegating directly to inner implementation.
 - **Direct Callees:** `win32u!NtGdiPolyPolyDraw`
@@ -18278,9 +18278,9 @@ Executes GDI graphics engine `poly poly draw` operation in `gdi32full.dll`; dele
 
 | # | Parameter | Type | Dir | Size (x64/x86) | Description |
 | ---: | :--- | :--- | :---: | :---: | :--- |
-| 0 | `contextValue` | `std::uintptr_t` | `in, opt` | `8/4B` | Value parameter (`std::uintptr_t`) specifying context value. |
-| 1 | `contextValue2` | `std::uintptr_t` | `in, opt` | `8/4B` | Value parameter (`std::uintptr_t`) specifying context value2. |
-| 2 | `contextValue3` | `std::uintptr_t` | `in, opt` | `8/4B` | Value parameter (`std::uintptr_t`) specifying context value3. |
+| 0 | `Hdc` | `std::uintptr_t` | `in, opt` | `8/4B` | `std::uintptr_t` argument forwarded by `NtGdiPolyPolyDraw` directly into `__imp_NtGdiPolyPolyDraw` (slot 0) during GDI graphics processing. |
+| 1 | `Apt` | `std::uintptr_t` | `in, opt` | `8/4B` | `std::uintptr_t` argument forwarded by `NtGdiPolyPolyDraw` directly into `__imp_NtGdiPolyPolyDraw` (slot 1) during GDI graphics processing. |
+| 2 | `Asz` | `std::uintptr_t` | `in, opt` | `8/4B` | `std::uintptr_t` argument forwarded by `NtGdiPolyPolyDraw` directly into `__imp_NtGdiPolyPolyDraw` (slot 2) during GDI graphics processing. |
 | 3 | `flags` | `std::uint32_t` | `in` | `4/4B` | Bitmask or mode selector (`std::uint32_t`) controlling flags behavior. |
 | 4 | `value` | `std::int32_t` | `in` | `4/4B` | Value parameter (`std::int32_t`) specifying value. |
 
@@ -18295,7 +18295,7 @@ if (res.has_value()) { /* consume *res */ }
 
 **Kind:** `Function` | **Ordinal:** `1766` | **RVA:** `0x891C0` | **CC:** `stdcall` | **x86 stack:** `16B`
 
-Executes GDI graphics engine `poly text out w` operation in `gdi32full.dll` (UTF-16 wide-character variant); delegates to `win32u!NtGdiPolyTextOutW`; reaches syscall(s) `NtGdiPolyTextOutW`.
+Routine `NtGdiPolyTextOutW` in the GDI graphics engine (`gdi32full.dll`) implements poly text out (UTF-16 wide-character variant); invokes `win32u!NtGdiPolyTextOutW`; reaches syscall(s) `NtGdiPolyTextOutW`.
 
 - **Internal Behavior / Modes:** Thin forwarding/tail-call wrapper delegating directly to inner implementation.
 - **Direct Callees:** `win32u!NtGdiPolyTextOutW`
@@ -18304,9 +18304,9 @@ Executes GDI graphics engine `poly text out w` operation in `gdi32full.dll` (UTF
 
 | # | Parameter | Type | Dir | Size (x64/x86) | Description |
 | ---: | :--- | :--- | :---: | :---: | :--- |
-| 0 | `contextValue` | `std::uintptr_t` | `in, opt` | `8/4B` | Value parameter (`std::uintptr_t`) specifying context value. |
-| 1 | `contextValue2` | `std::uintptr_t` | `in, opt` | `8/4B` | Value parameter (`std::uintptr_t`) specifying context value2. |
-| 2 | `contextValue3` | `std::uintptr_t` | `in, opt` | `8/4B` | Value parameter (`std::uintptr_t`) specifying context value3. |
+| 0 | `Hdc` | `std::uintptr_t` | `in, opt` | `8/4B` | `std::uintptr_t` argument forwarded by `NtGdiPolyTextOutW` directly into `__imp_NtGdiPolyTextOutW` (slot 0) during font or glyph state processing. |
+| 1 | `Ppt` | `std::uintptr_t` | `in, opt` | `8/4B` | `std::uintptr_t` argument forwarded by `NtGdiPolyTextOutW` directly into `__imp_NtGdiPolyTextOutW` (slot 1) during font or glyph state processing. |
+| 2 | `Nstrings` | `std::uintptr_t` | `in, opt` | `8/4B` | `std::uintptr_t` argument forwarded by `NtGdiPolyTextOutW` directly into `__imp_NtGdiPolyTextOutW` (slot 2) during font or glyph state processing. |
 | 3 | `flags` | `std::uint32_t` | `in` | `4/4B` | Bitmask or mode selector (`std::uint32_t`) controlling flags behavior. |
 
 - **Returns:** Returns `std::uintptr_t`.
@@ -18320,7 +18320,7 @@ if (res.has_value()) { /* consume *res */ }
 
 **Kind:** `Function` | **Ordinal:** `1767` | **RVA:** `0x891D0` | **CC:** `stdcall` | **x86 stack:** `12B`
 
-Executes GDI graphics engine `pt in region` operation in `gdi32full.dll`; delegates to `win32u!NtGdiPtInRegion` (executes GDI graphics engine `pt in region` operation in `win32u.dll`; invoked by `gdi32full!NtGdiPtInRegion`, `gdi32full!PtInRegion`); reaches syscall(s) `NtGdiPtInRegion`.
+Routine `NtGdiPtInRegion` in the GDI graphics engine (`gdi32full.dll`) implements pt in region; invokes `win32u!NtGdiPtInRegion`; reaches syscall(s) `NtGdiPtInRegion`.
 
 - **Internal Behavior / Modes:** Thin forwarding/tail-call wrapper delegating directly to inner implementation.
 - **Direct Callees:** `win32u!NtGdiPtInRegion`
@@ -18344,7 +18344,7 @@ if (res.has_value() && (*res != 0)) { /* consume *res */ }
 
 **Kind:** `Function` | **Ordinal:** `1768` | **RVA:** `0x891E0` | **CC:** `stdcall` | **x86 stack:** `12B`
 
-Executes GDI graphics engine `pt visible` operation in `gdi32full.dll`; delegates to `win32u!NtGdiPtVisible`; reaches syscall(s) `NtGdiPtVisible`.
+Routine `NtGdiPtVisible` in the GDI graphics engine (`gdi32full.dll`) implements pt visible; invokes `win32u!NtGdiPtVisible`; reaches syscall(s) `NtGdiPtVisible`.
 
 - **Internal Behavior / Modes:** Thin forwarding/tail-call wrapper delegating directly to inner implementation.
 - **Direct Callees:** `win32u!NtGdiPtVisible`
@@ -18368,7 +18368,7 @@ if (res.has_value() && (*res != 0)) { /* consume *res */ }
 
 **Kind:** `Function` | **Ordinal:** `1769` | **RVA:** `0x891F0` | **CC:** `stdcall` | **x86 stack:** `4B`
 
-Queries font assoc info within the GDI graphics engine; delegates to `win32u!NtGdiQueryFontAssocInfo`; reaches syscall(s) `NtGdiQueryFontAssocInfo`.
+Routine `NtGdiQueryFontAssocInfo` in the GDI graphics engine (`gdi32full.dll`) queries font assoc info; invokes `win32u!NtGdiQueryFontAssocInfo`; reaches syscall(s) `NtGdiQueryFontAssocInfo`.
 
 - **Internal Behavior / Modes:** Thin forwarding/tail-call wrapper delegating directly to inner implementation.
 - **Direct Callees:** `win32u!NtGdiQueryFontAssocInfo`
@@ -18390,7 +18390,7 @@ if (res.has_value()) { /* consume *res */ }
 
 **Kind:** `Function` | **Ordinal:** `1770` | **RVA:** `0x89200` | **CC:** `stdcall` | **x86 stack:** `12B`
 
-Queries fonts within the GDI graphics engine; delegates to `win32u!NtGdiQueryFonts`; reaches syscall(s) `NtGdiQueryFonts`.
+Routine `NtGdiQueryFonts` in the GDI graphics engine (`gdi32full.dll`) queries fonts; invokes `win32u!NtGdiQueryFonts`; reaches syscall(s) `NtGdiQueryFonts`.
 
 - **Internal Behavior / Modes:** Thin forwarding/tail-call wrapper delegating directly to inner implementation.
 - **Direct Callees:** `win32u!NtGdiQueryFonts`
@@ -18414,7 +18414,7 @@ if (res.has_value()) { /* consume *res */ }
 
 **Kind:** `Function` | **Ordinal:** `1771` | **RVA:** `0x89210` | **CC:** `stdcall` | **x86 stack:** `8B`
 
-Executes GDI graphics engine `rect in region` operation in `gdi32full.dll`; delegates to `win32u!NtGdiRectInRegion`; reaches syscall(s) `NtGdiRectInRegion`.
+Routine `NtGdiRectInRegion` in the GDI graphics engine (`gdi32full.dll`) implements rect in region; invokes `win32u!NtGdiRectInRegion`; reaches syscall(s) `NtGdiRectInRegion`.
 
 - **Internal Behavior / Modes:** Thin forwarding/tail-call wrapper delegating directly to inner implementation.
 - **Direct Callees:** `win32u!NtGdiRectInRegion`
@@ -18437,7 +18437,7 @@ if (res.has_value() && (*res != 0)) { /* consume *res */ }
 
 **Kind:** `Function` | **Ordinal:** `1772` | **RVA:** `0x89220` | **CC:** `stdcall` | **x86 stack:** `8B`
 
-Executes GDI graphics engine `rect visible` operation in `gdi32full.dll`; delegates to `win32u!NtGdiRectVisible`; reaches syscall(s) `NtGdiRectVisible`.
+Routine `NtGdiRectVisible` in the GDI graphics engine (`gdi32full.dll`) implements rect visible; invokes `win32u!NtGdiRectVisible`; reaches syscall(s) `NtGdiRectVisible`.
 
 - **Internal Behavior / Modes:** Thin forwarding/tail-call wrapper delegating directly to inner implementation.
 - **Direct Callees:** `win32u!NtGdiRectVisible`
@@ -18460,7 +18460,7 @@ if (res.has_value() && (*res != 0)) { /* consume *res */ }
 
 **Kind:** `Function` | **Ordinal:** `1773` | **RVA:** `0x89230` | **CC:** `stdcall` | **x86 stack:** `20B`
 
-Executes GDI graphics engine `rectangle` operation in `gdi32full.dll`; delegates to `win32u!NtGdiRectangle`; reaches syscall(s) `NtGdiRectangle`.
+Routine `NtGdiRectangle` in the GDI graphics engine (`gdi32full.dll`) implements rectangle; invokes `win32u!NtGdiRectangle`; reaches syscall(s) `NtGdiRectangle`.
 
 - **Internal Behavior / Modes:** Thin forwarding/tail-call wrapper delegating directly to inner implementation.
 - **Direct Callees:** `win32u!NtGdiRectangle`
@@ -18486,7 +18486,7 @@ if (res.has_value() && (*res != 0)) { /* consume *res */ }
 
 **Kind:** `Function` | **Ordinal:** `1774` | **RVA:** `0x89240` | **CC:** `stdcall` | **x86 stack:** `4B`
 
-Removes font mem resource ex within the GDI graphics engine; delegates to `win32u!NtGdiRemoveFontMemResourceEx` (removes font mem resource ex within the GDI graphics engine; delegates to `win32kfull!GrepRemoveFontMemResource`); reaches syscall(s) `NtGdiRemoveFontMemResourceEx`.
+Routine `NtGdiRemoveFontMemResourceEx` in the GDI graphics engine (`gdi32full.dll`) removes font mem resource extended; invokes `win32u!NtGdiRemoveFontMemResourceEx`; reaches syscall(s) `NtGdiRemoveFontMemResourceEx`.
 
 - **Internal Behavior / Modes:** Thin forwarding/tail-call wrapper delegating directly to inner implementation.
 - **Direct Callees:** `win32u!NtGdiRemoveFontMemResourceEx`
@@ -18508,7 +18508,7 @@ if (res.has_value() && (*res != 0)) { /* consume *res */ }
 
 **Kind:** `Function` | **Ordinal:** `1775` | **RVA:** `0x89250` | **CC:** `stdcall` | **x86 stack:** `24B`
 
-Removes font resource w within the GDI graphics engine (UTF-16 wide-character variant); delegates to `win32u!NtGdiRemoveFontResourceW`; reaches syscall(s) `NtGdiRemoveFontResourceW`.
+Routine `NtGdiRemoveFontResourceW` in the GDI graphics engine (`gdi32full.dll`) removes font resource (UTF-16 wide-character variant); invokes `win32u!NtGdiRemoveFontResourceW`; reaches syscall(s) `NtGdiRemoveFontResourceW`.
 
 - **Internal Behavior / Modes:** Thin forwarding/tail-call wrapper delegating directly to inner implementation.
 - **Direct Callees:** `win32u!NtGdiRemoveFontResourceW`
@@ -18517,12 +18517,12 @@ Removes font resource w within the GDI graphics engine (UTF-16 wide-character va
 
 | # | Parameter | Type | Dir | Size (x64/x86) | Description |
 | ---: | :--- | :--- | :---: | :---: | :--- |
-| 0 | `contextValue` | `std::uintptr_t` | `in, opt` | `8/4B` | Value parameter (`std::uintptr_t`) specifying context value. |
-| 1 | `contextValue2` | `std::uintptr_t` | `in, opt` | `8/4B` | Value parameter (`std::uintptr_t`) specifying context value2. |
-| 2 | `contextValue3` | `std::uintptr_t` | `in, opt` | `8/4B` | Value parameter (`std::uintptr_t`) specifying context value3. |
+| 0 | `__int64` | `std::uintptr_t` | `in, opt` | `8/4B` | `std::uintptr_t` argument forwarded by `NtGdiRemoveFontResourceW` directly into `__imp_NtGdiRemoveFontResourceW` (slot 0) during font or glyph state processing. |
+| 1 | `__int64Primary` | `std::uintptr_t` | `in, opt` | `8/4B` | `std::uintptr_t` argument forwarded by `NtGdiRemoveFontResourceW` directly into `__imp_NtGdiRemoveFontResourceW` (slot 1) during font or glyph state processing. |
+| 2 | `__int64Secondary` | `std::uintptr_t` | `in, opt` | `8/4B` | `std::uintptr_t` argument forwarded by `NtGdiRemoveFontResourceW` directly into `__imp_NtGdiRemoveFontResourceW` (slot 2) during font or glyph state processing. |
 | 3 | `flags` | `std::uint32_t` | `in` | `4/4B` | Bitmask or mode selector (`std::uint32_t`) controlling flags behavior. |
 | 4 | `value` | `std::int32_t` | `in` | `4/4B` | Value parameter (`std::int32_t`) specifying value. |
-| 5 | `contextValue4` | `std::uintptr_t` | `in, opt` | `8/4B` | Value parameter (`std::uintptr_t`) specifying context value4. |
+| 5 | `__int64Tertiary` | `std::uintptr_t` | `in, opt` | `8/4B` | `std::uintptr_t` argument forwarded by `NtGdiRemoveFontResourceW` directly into `__imp_NtGdiRemoveFontResourceW` (slot 5) during font or glyph state processing. |
 
 - **Returns:** Returns `std::uintptr_t`.
 - **Status and boundary behavior** Propagates return/error status from invoked callee(s).
@@ -18535,7 +18535,7 @@ if (res.has_value()) { /* consume *res */ }
 
 **Kind:** `Function` | **Ordinal:** `1776` | **RVA:** `0x89260` | **CC:** `stdcall` | **x86 stack:** `8B`
 
-Removes merge font within the GDI graphics engine; delegates to `win32u!NtGdiRemoveMergeFont`; reaches syscall(s) `NtGdiRemoveMergeFont`.
+Routine `NtGdiRemoveMergeFont` in the GDI graphics engine (`gdi32full.dll`) removes merge font; invokes `win32u!NtGdiRemoveMergeFont`; reaches syscall(s) `NtGdiRemoveMergeFont`.
 
 - **Internal Behavior / Modes:** Thin forwarding/tail-call wrapper delegating directly to inner implementation.
 - **Direct Callees:** `win32u!NtGdiRemoveMergeFont`
@@ -18558,7 +18558,7 @@ if (res.has_value()) { /* consume *res */ }
 
 **Kind:** `Function` | **Ordinal:** `1777` | **RVA:** `0x89270` | **CC:** `stdcall` | **x86 stack:** `20B`
 
-Resets dc within the GDI graphics engine; delegates to `win32u!NtGdiResetDC`; reaches syscall(s) `NtGdiResetDC`.
+Routine `NtGdiResetDC` in the GDI graphics engine (`gdi32full.dll`) resets device context; invokes `win32u!NtGdiResetDC`; reaches syscall(s) `NtGdiResetDC`.
 
 - **Internal Behavior / Modes:** Thin forwarding/tail-call wrapper delegating directly to inner implementation.
 - **Direct Callees:** `win32u!NtGdiResetDC`
@@ -18567,11 +18567,11 @@ Resets dc within the GDI graphics engine; delegates to `win32u!NtGdiResetDC`; re
 
 | # | Parameter | Type | Dir | Size (x64/x86) | Description |
 | ---: | :--- | :--- | :---: | :---: | :--- |
-| 0 | `contextValue` | `std::uintptr_t` | `in, opt` | `8/4B` | Value parameter (`std::uintptr_t`) specifying context value. |
+| 0 | `Hdc` | `std::uintptr_t` | `in, opt` | `8/4B` | `std::uintptr_t` argument forwarded by `NtGdiResetDC` directly into `__imp_NtGdiResetDC` (slot 0) during GDI device context or spool processing. |
 | 1 | `context` | `void*` | `in, opt` | `8/4B` | Pointer (`void*`) referencing context storage. |
-| 2 | `contextValue2` | `std::uintptr_t` | `in, opt` | `8/4B` | Value parameter (`std::uintptr_t`) specifying context value2. |
-| 3 | `contextValue3` | `std::uintptr_t` | `in, opt` | `8/4B` | Value parameter (`std::uintptr_t`) specifying context value3. |
-| 4 | `contextValue4` | `std::uintptr_t` | `in, opt` | `8/4B` | Value parameter (`std::uintptr_t`) specifying context value4. |
+| 2 | `__int64` | `std::uintptr_t` | `in, opt` | `8/4B` | `std::uintptr_t` argument forwarded by `NtGdiResetDC` directly into `__imp_NtGdiResetDC` (slot 2) during GDI device context or spool processing. |
+| 3 | `__int64Primary` | `std::uintptr_t` | `in, opt` | `8/4B` | `std::uintptr_t` argument forwarded by `NtGdiResetDC` directly into `__imp_NtGdiResetDC` (slot 3) during GDI device context or spool processing. |
+| 4 | `__int64Secondary` | `std::uintptr_t` | `in, opt` | `8/4B` | `std::uintptr_t` argument forwarded by `NtGdiResetDC` directly into `__imp_NtGdiResetDC` (slot 4) during GDI device context or spool processing. |
 
 - **Returns:** Returns `std::uintptr_t`.
 - **Status and boundary behavior** Propagates return/error status from invoked callee(s).
@@ -18584,7 +18584,7 @@ if (res.has_value()) { /* consume *res */ }
 
 **Kind:** `Function` | **Ordinal:** `1778` | **RVA:** `0x89280` | **CC:** `stdcall` | **x86 stack:** `8B`
 
-Resizes palette within the GDI graphics engine; delegates to `win32u!NtGdiResizePalette`; reaches syscall(s) `NtGdiResizePalette`.
+Routine `NtGdiResizePalette` in the GDI graphics engine (`gdi32full.dll`) implements resize palette; invokes `win32u!NtGdiResizePalette`; reaches syscall(s) `NtGdiResizePalette`.
 
 - **Internal Behavior / Modes:** Thin forwarding/tail-call wrapper delegating directly to inner implementation.
 - **Direct Callees:** `win32u!NtGdiResizePalette`
@@ -18593,7 +18593,7 @@ Resizes palette within the GDI graphics engine; delegates to `win32u!NtGdiResize
 
 | # | Parameter | Type | Dir | Size (x64/x86) | Description |
 | ---: | :--- | :--- | :---: | :---: | :--- |
-| 0 | `contextValue` | `std::uintptr_t` | `in, opt` | `8/4B` | Value parameter (`std::uintptr_t`) specifying context value. |
+| 0 | `Hpal` | `std::uintptr_t` | `in, opt` | `8/4B` | `std::uintptr_t` argument forwarded by `NtGdiResizePalette` directly into `__imp_NtGdiResizePalette` (slot 0) during brush, pen, or color state processing. |
 | 1 | `flags` | `std::uint32_t` | `in` | `4/4B` | Bitmask or mode selector (`std::uint32_t`) controlling flags behavior. |
 
 - **Returns:** Returns `std::int32_t`.
@@ -18607,7 +18607,7 @@ if (res.has_value() && (*res != 0)) { /* consume *res */ }
 
 **Kind:** `Function` | **Ordinal:** `1779` | **RVA:** `0x89290` | **CC:** `stdcall` | **x86 stack:** `8B`
 
-Restores dc within the GDI graphics engine; delegates to `win32u!NtGdiRestoreDC`; reaches syscall(s) `NtGdiRestoreDC`.
+Routine `NtGdiRestoreDC` in the GDI graphics engine (`gdi32full.dll`) restores device context; invokes `win32u!NtGdiRestoreDC`; reaches syscall(s) `NtGdiRestoreDC`.
 
 - **Internal Behavior / Modes:** Thin forwarding/tail-call wrapper delegating directly to inner implementation.
 - **Direct Callees:** `win32u!NtGdiRestoreDC`
@@ -18630,7 +18630,7 @@ if (res.has_value() && (*res != 0)) { /* consume *res */ }
 
 **Kind:** `Function` | **Ordinal:** `1780` | **RVA:** `0x892A0` | **CC:** `stdcall` | **x86 stack:** `28B`
 
-Executes GDI graphics engine `round rect` operation in `gdi32full.dll`; delegates to `win32u!NtGdiRoundRect`; reaches syscall(s) `NtGdiRoundRect`.
+Routine `NtGdiRoundRect` in the GDI graphics engine (`gdi32full.dll`) implements round rect; invokes `win32u!NtGdiRoundRect`; reaches syscall(s) `NtGdiRoundRect`.
 
 - **Internal Behavior / Modes:** Thin forwarding/tail-call wrapper delegating directly to inner implementation.
 - **Direct Callees:** `win32u!NtGdiRoundRect`
@@ -18639,10 +18639,10 @@ Executes GDI graphics engine `round rect` operation in `gdi32full.dll`; delegate
 
 | # | Parameter | Type | Dir | Size (x64/x86) | Description |
 | ---: | :--- | :--- | :---: | :---: | :--- |
-| 0 | `contextValue` | `std::uintptr_t` | `in, opt` | `8/4B` | Value parameter (`std::uintptr_t`) specifying context value. |
-| 1 | `contextValue2` | `std::uintptr_t` | `in, opt` | `8/4B` | Value parameter (`std::uintptr_t`) specifying context value2. |
-| 2 | `contextValue3` | `std::uintptr_t` | `in, opt` | `8/4B` | Value parameter (`std::uintptr_t`) specifying context value3. |
-| 3 | `contextValue4` | `std::uintptr_t` | `in, opt` | `8/4B` | Value parameter (`std::uintptr_t`) specifying context value4. |
+| 0 | `Hdc` | `std::uintptr_t` | `in, opt` | `8/4B` | `std::uintptr_t` argument forwarded by `NtGdiRoundRect` directly into `__imp_NtGdiRoundRect` (slot 0) during clipping region or path processing. |
+| 1 | `Left` | `std::uintptr_t` | `in, opt` | `8/4B` | `std::uintptr_t` argument forwarded by `NtGdiRoundRect` directly into `__imp_NtGdiRoundRect` (slot 1) during clipping region or path processing. |
+| 2 | `Top` | `std::uintptr_t` | `in, opt` | `8/4B` | `std::uintptr_t` argument forwarded by `NtGdiRoundRect` directly into `__imp_NtGdiRoundRect` (slot 2) during clipping region or path processing. |
+| 3 | `Right` | `std::uintptr_t` | `in, opt` | `8/4B` | `std::uintptr_t` argument forwarded by `NtGdiRoundRect` directly into `__imp_NtGdiRoundRect` (slot 3) during clipping region or path processing. |
 | 4 | `value` | `std::int32_t` | `in` | `4/4B` | Value parameter (`std::int32_t`) specifying value. |
 | 5 | `value2` | `std::int32_t` | `in` | `4/4B` | Value parameter (`std::int32_t`) specifying value2. |
 | 6 | `value3` | `std::int32_t` | `in` | `4/4B` | Value parameter (`std::int32_t`) specifying value3. |
@@ -18658,7 +18658,7 @@ if (res.has_value() && (*res != 0)) { /* consume *res */ }
 
 **Kind:** `Function` | **Ordinal:** `1781` | **RVA:** `0x892B0` | **CC:** `stdcall` | **x86 stack:** `12B`
 
-Executes GDI graphics engine `strobj b enum` operation in `gdi32full.dll`; delegates to `win32u!NtGdiSTROBJ_bEnum` (executes GDI graphics engine `strobj b enum` operation in `win32u.dll`; delegates to `win32kfull!NtGdiSTROBJ_bEnumInternal`); reaches syscall(s) `NtGdiSTROBJ_bEnum`.
+Routine `NtGdiSTROBJ_bEnum` in the GDI graphics engine (`gdi32full.dll`) implements b enum; invokes `win32u!NtGdiSTROBJ_bEnum`; reaches syscall(s) `NtGdiSTROBJ_bEnum`.
 
 - **Internal Behavior / Modes:** Thin forwarding/tail-call wrapper delegating directly to inner implementation.
 - **Direct Callees:** `win32u!NtGdiSTROBJ_bEnum`
@@ -18683,7 +18683,7 @@ if (res.has_value()) { /* consume *res */ }
 
 **Kind:** `Function` | **Ordinal:** `1782` | **RVA:** `0x892C0` | **CC:** `stdcall` | **x86 stack:** `12B`
 
-Executes GDI graphics engine `strobj b enum positions only` operation in `gdi32full.dll`; delegates to `win32u!NtGdiSTROBJ_bEnumPositionsOnly` (executes GDI graphics engine `strobj b enum positions only` operation in `win32u.dll`; delegates to `win32kfull!NtGdiSTROBJ_bEnumInternal`); reaches syscall(s) `NtGdiSTROBJ_bEnumPositionsOnly`.
+Routine `NtGdiSTROBJ_bEnumPositionsOnly` in the GDI graphics engine (`gdi32full.dll`) implements b enum positions only; invokes `win32u!NtGdiSTROBJ_bEnumPositionsOnly`; reaches syscall(s) `NtGdiSTROBJ_bEnumPositionsOnly`.
 
 - **Internal Behavior / Modes:** Thin forwarding/tail-call wrapper delegating directly to inner implementation.
 - **Direct Callees:** `win32u!NtGdiSTROBJ_bEnumPositionsOnly`
@@ -18708,7 +18708,7 @@ if (res.has_value()) { /* consume *res */ }
 
 **Kind:** `Function` | **Ordinal:** `1783` | **RVA:** `0x892D0` | **CC:** `stdcall` | **x86 stack:** `16B`
 
-Executes GDI graphics engine `strobj b get advance widths` operation in `gdi32full.dll`; delegates to `win32u!NtGdiSTROBJ_bGetAdvanceWidths`; reaches syscall(s) `NtGdiSTROBJ_bGetAdvanceWidths`.
+Routine `NtGdiSTROBJ_bGetAdvanceWidths` in the GDI graphics engine (`gdi32full.dll`) implements b get advance widths; invokes `win32u!NtGdiSTROBJ_bGetAdvanceWidths`; reaches syscall(s) `NtGdiSTROBJ_bGetAdvanceWidths`.
 
 - **Internal Behavior / Modes:** Thin forwarding/tail-call wrapper delegating directly to inner implementation.
 - **Direct Callees:** `win32u!NtGdiSTROBJ_bGetAdvanceWidths`
@@ -18733,7 +18733,7 @@ if (res.has_value()) { /* consume *res */ }
 
 **Kind:** `Function` | **Ordinal:** `1784` | **RVA:** `0x892E0` | **CC:** `stdcall` | **x86 stack:** `4B`
 
-Executes GDI graphics engine `strobj dw get code page` operation in `gdi32full.dll`; delegates to `win32u!NtGdiSTROBJ_dwGetCodePage`; reaches syscall(s) `NtGdiSTROBJ_dwGetCodePage`.
+Routine `NtGdiSTROBJ_dwGetCodePage` in the GDI graphics engine (`gdi32full.dll`) implements dw get code page; invokes `win32u!NtGdiSTROBJ_dwGetCodePage`; reaches syscall(s) `NtGdiSTROBJ_dwGetCodePage`.
 
 - **Internal Behavior / Modes:** Thin forwarding/tail-call wrapper delegating directly to inner implementation.
 - **Direct Callees:** `win32u!NtGdiSTROBJ_dwGetCodePage`
@@ -18755,7 +18755,7 @@ if (res.has_value()) { /* consume *res */ }
 
 **Kind:** `Function` | **Ordinal:** `1785` | **RVA:** `0x892F0` | **CC:** `stdcall` | **x86 stack:** `4B`
 
-Executes GDI graphics engine `strobj v enum start` operation in `gdi32full.dll`; delegates to `win32u!NtGdiSTROBJ_vEnumStart`; reaches syscall(s) `NtGdiSTROBJ_vEnumStart`.
+Routine `NtGdiSTROBJ_vEnumStart` in the GDI graphics engine (`gdi32full.dll`) implements v enum start; invokes `win32u!NtGdiSTROBJ_vEnumStart`; reaches syscall(s) `NtGdiSTROBJ_vEnumStart`.
 
 - **Internal Behavior / Modes:** Thin forwarding/tail-call wrapper delegating directly to inner implementation.
 - **Direct Callees:** `win32u!NtGdiSTROBJ_vEnumStart`
@@ -18777,7 +18777,7 @@ if (res.has_value()) { /* consume *res */ }
 
 **Kind:** `Function` | **Ordinal:** `1786` | **RVA:** `0x89300` | **CC:** `stdcall` | **x86 stack:** `4B`
 
-Saves dc within the GDI graphics engine; delegates to `win32u!NtGdiSaveDC`; reaches syscall(s) `NtGdiSaveDC`.
+Routine `NtGdiSaveDC` in the GDI graphics engine (`gdi32full.dll`) saves device context; invokes `win32u!NtGdiSaveDC`; reaches syscall(s) `NtGdiSaveDC`.
 
 - **Internal Behavior / Modes:** Thin forwarding/tail-call wrapper delegating directly to inner implementation.
 - **Direct Callees:** `win32u!NtGdiSaveDC`
@@ -18799,7 +18799,7 @@ if (res.has_value() && (*res != 0)) { /* consume *res */ }
 
 **Kind:** `Function` | **Ordinal:** `1787` | **RVA:** `0x89310` | **CC:** `stdcall` | **x86 stack:** `8B`
 
-Scales rgn within the GDI graphics engine; delegates to `win32u!NtGdiScaleRgn`; reaches syscall(s) `NtGdiScaleRgn`.
+Routine `NtGdiScaleRgn` in the GDI graphics engine (`gdi32full.dll`) scales rgn; invokes `win32u!NtGdiScaleRgn`; reaches syscall(s) `NtGdiScaleRgn`.
 
 - **Internal Behavior / Modes:** Thin forwarding/tail-call wrapper delegating directly to inner implementation.
 - **Direct Callees:** `win32u!NtGdiScaleRgn`
@@ -18822,7 +18822,7 @@ if (res.has_value()) { /* consume *res */ }
 
 **Kind:** `Function` | **Ordinal:** `1788` | **RVA:** `0x89320` | **CC:** `stdcall` | **x86 stack:** `12B`
 
-Scales values within the GDI graphics engine; delegates to `win32u!NtGdiScaleValues`; reaches syscall(s) `NtGdiScaleValues`.
+Routine `NtGdiScaleValues` in the GDI graphics engine (`gdi32full.dll`) scales values; invokes `win32u!NtGdiScaleValues`; reaches syscall(s) `NtGdiScaleValues`.
 
 - **Internal Behavior / Modes:** Thin forwarding/tail-call wrapper delegating directly to inner implementation.
 - **Direct Callees:** `win32u!NtGdiScaleValues`
@@ -18846,7 +18846,7 @@ if (res.has_value()) { /* consume *res */ }
 
 **Kind:** `Function` | **Ordinal:** `1789` | **RVA:** `0x89330` | **CC:** `stdcall` | **x86 stack:** `24B`
 
-Scales viewport ext ex within the GDI graphics engine; delegates to `win32u!NtGdiScaleViewportExtEx`; reaches syscall(s) `NtGdiScaleViewportExtEx`.
+Routine `NtGdiScaleViewportExtEx` in the GDI graphics engine (`gdi32full.dll`) scales viewport ext extended; invokes `win32u!NtGdiScaleViewportExtEx`; reaches syscall(s) `NtGdiScaleViewportExtEx`.
 
 - **Internal Behavior / Modes:** Thin forwarding/tail-call wrapper delegating directly to inner implementation.
 - **Direct Callees:** `win32u!NtGdiScaleViewportExtEx`
@@ -18873,7 +18873,7 @@ if (res.has_value() && (*res != 0)) { /* consume *res */ }
 
 **Kind:** `Function` | **Ordinal:** `1790` | **RVA:** `0x89340` | **CC:** `stdcall` | **x86 stack:** `24B`
 
-Scales window ext ex within the GDI graphics engine; delegates to `win32u!NtGdiScaleWindowExtEx`; reaches syscall(s) `NtGdiScaleWindowExtEx`.
+Routine `NtGdiScaleWindowExtEx` in the GDI graphics engine (`gdi32full.dll`) scales window ext extended; invokes `win32u!NtGdiScaleWindowExtEx`; reaches syscall(s) `NtGdiScaleWindowExtEx`.
 
 - **Internal Behavior / Modes:** Thin forwarding/tail-call wrapper delegating directly to inner implementation.
 - **Direct Callees:** `win32u!NtGdiScaleWindowExtEx`
@@ -18900,7 +18900,7 @@ if (res.has_value() && (*res != 0)) { /* consume *res */ }
 
 **Kind:** `Function` | **Ordinal:** `1791` | **RVA:** `0x89350` | **CC:** `stdcall` | **x86 stack:** `8B`
 
-Selects bitmap within the GDI graphics engine; delegates to `win32u!NtGdiSelectBitmap`; reaches syscall(s) `NtGdiSelectBitmap`.
+Routine `NtGdiSelectBitmap` in the GDI graphics engine (`gdi32full.dll`) selects bitmap; invokes `win32u!NtGdiSelectBitmap`; reaches syscall(s) `NtGdiSelectBitmap`.
 
 - **Internal Behavior / Modes:** Thin forwarding/tail-call wrapper delegating directly to inner implementation.
 - **Direct Callees:** `win32u!NtGdiSelectBitmap`
@@ -18923,7 +18923,7 @@ if (res.has_value()) { /* consume *res */ }
 
 **Kind:** `Function` | **Ordinal:** `1792` | **RVA:** `0x89360` | **CC:** `stdcall` | **x86 stack:** `8B`
 
-Selects brush within the GDI graphics engine; delegates to `win32u!NtGdiSelectBrush` (selects brush within the GDI graphics engine; delegates to `win32kfull!APIDCOBJ::APIDCOBJ`, `win32kfull!APIDCOBJ::~APIDCOBJ`); reaches syscall(s) `NtGdiSelectBrush`.
+Routine `NtGdiSelectBrush` in the GDI graphics engine (`gdi32full.dll`) selects brush; invokes `win32u!NtGdiSelectBrush`; reaches syscall(s) `NtGdiSelectBrush`.
 
 - **Internal Behavior / Modes:** Thin forwarding/tail-call wrapper delegating directly to inner implementation.
 - **Direct Callees:** `win32u!NtGdiSelectBrush`
@@ -18946,7 +18946,7 @@ if (res.has_value()) { /* consume *res */ }
 
 **Kind:** `Function` | **Ordinal:** `1793` | **RVA:** `0x89370` | **CC:** `stdcall` | **x86 stack:** `8B`
 
-Selects clip path within the GDI graphics engine; delegates to `win32u!NtGdiSelectClipPath`; reaches syscall(s) `NtGdiSelectClipPath`.
+Routine `NtGdiSelectClipPath` in the GDI graphics engine (`gdi32full.dll`) selects clip path; invokes `win32u!NtGdiSelectClipPath`; reaches syscall(s) `NtGdiSelectClipPath`.
 
 - **Internal Behavior / Modes:** Thin forwarding/tail-call wrapper delegating directly to inner implementation.
 - **Direct Callees:** `win32u!NtGdiSelectClipPath`
@@ -18969,7 +18969,7 @@ if (res.has_value() && (*res != 0)) { /* consume *res */ }
 
 **Kind:** `Function` | **Ordinal:** `1794` | **RVA:** `0x89380` | **CC:** `stdcall` | **x86 stack:** `8B`
 
-Selects font within the GDI graphics engine; delegates to `win32u!NtGdiSelectFont`; reaches syscall(s) `NtGdiSelectFont`.
+Routine `NtGdiSelectFont` in the GDI graphics engine (`gdi32full.dll`) selects font; invokes `win32u!NtGdiSelectFont`; reaches syscall(s) `NtGdiSelectFont`.
 
 - **Internal Behavior / Modes:** Thin forwarding/tail-call wrapper delegating directly to inner implementation.
 - **Direct Callees:** `win32u!NtGdiSelectFont`
@@ -18992,7 +18992,7 @@ if (res.has_value()) { /* consume *res */ }
 
 **Kind:** `Function` | **Ordinal:** `1795` | **RVA:** `0x89390` | **CC:** `stdcall` | **x86 stack:** `8B`
 
-Selects pen within the GDI graphics engine; delegates to `win32u!NtGdiSelectPen` (selects pen within the GDI graphics engine; delegates to `win32kfull!APIDCOBJ::APIDCOBJ`, `win32kfull!APIDCOBJ::~APIDCOBJ`); reaches syscall(s) `NtGdiSelectPen`.
+Routine `NtGdiSelectPen` in the GDI graphics engine (`gdi32full.dll`) selects pen; invokes `win32u!NtGdiSelectPen`; reaches syscall(s) `NtGdiSelectPen`.
 
 - **Internal Behavior / Modes:** Thin forwarding/tail-call wrapper delegating directly to inner implementation.
 - **Direct Callees:** `win32u!NtGdiSelectPen`
@@ -19015,7 +19015,7 @@ if (res.has_value()) { /* consume *res */ }
 
 **Kind:** `Function` | **Ordinal:** `1796` | **RVA:** `0x893A0` | **CC:** `stdcall` | **x86 stack:** `8B`
 
-Updates or configures bitmap attributes within the GDI graphics engine; delegates to `win32u!NtGdiSetBitmapAttributes` (updates or configures bitmap attributes within the GDI graphics engine; delegates to `win32kfull!GreMakeBitmapStock`); reaches syscall(s) `NtGdiSetBitmapAttributes`.
+Routine `NtGdiSetBitmapAttributes` in the GDI graphics engine (`gdi32full.dll`) configures bitmap attributes; invokes `win32u!NtGdiSetBitmapAttributes`; reaches syscall(s) `NtGdiSetBitmapAttributes`.
 
 - **Internal Behavior / Modes:** Thin forwarding/tail-call wrapper delegating directly to inner implementation.
 - **Direct Callees:** `win32u!NtGdiSetBitmapAttributes`
@@ -19038,7 +19038,7 @@ if (res.has_value()) { /* consume *res */ }
 
 **Kind:** `Function` | **Ordinal:** `1797` | **RVA:** `0x893B0` | **CC:** `stdcall` | **x86 stack:** `12B`
 
-Updates or configures bitmap bits within the GDI graphics engine; delegates to `win32u!NtGdiSetBitmapBits`; reaches syscall(s) `NtGdiSetBitmapBits`.
+Routine `NtGdiSetBitmapBits` in the GDI graphics engine (`gdi32full.dll`) configures bitmap bits; invokes `win32u!NtGdiSetBitmapBits`; reaches syscall(s) `NtGdiSetBitmapBits`.
 
 - **Internal Behavior / Modes:** Thin forwarding/tail-call wrapper delegating directly to inner implementation.
 - **Direct Callees:** `win32u!NtGdiSetBitmapBits`
@@ -19062,7 +19062,7 @@ if (res.has_value() && (*res != 0)) { /* consume *res */ }
 
 **Kind:** `Function` | **Ordinal:** `1798` | **RVA:** `0x893C0` | **CC:** `stdcall` | **x86 stack:** `16B`
 
-Updates or configures bitmap dimension within the GDI graphics engine; delegates to `win32u!NtGdiSetBitmapDimension`; reaches syscall(s) `NtGdiSetBitmapDimension`.
+Routine `NtGdiSetBitmapDimension` in the GDI graphics engine (`gdi32full.dll`) configures bitmap dimension; invokes `win32u!NtGdiSetBitmapDimension`; reaches syscall(s) `NtGdiSetBitmapDimension`.
 
 - **Internal Behavior / Modes:** Thin forwarding/tail-call wrapper delegating directly to inner implementation.
 - **Direct Callees:** `win32u!NtGdiSetBitmapDimension`
@@ -19087,7 +19087,7 @@ if (res.has_value() && (*res != 0)) { /* consume *res */ }
 
 **Kind:** `Function` | **Ordinal:** `1799` | **RVA:** `0x893D0` | **CC:** `stdcall` | **x86 stack:** `12B`
 
-Updates or configures bounds rect within the GDI graphics engine; delegates to `win32u!NtGdiSetBoundsRect`; reaches syscall(s) `NtGdiSetBoundsRect`.
+Routine `NtGdiSetBoundsRect` in the GDI graphics engine (`gdi32full.dll`) configures bounds rect; invokes `win32u!NtGdiSetBoundsRect`; reaches syscall(s) `NtGdiSetBoundsRect`.
 
 - **Internal Behavior / Modes:** Thin forwarding/tail-call wrapper delegating directly to inner implementation.
 - **Direct Callees:** `win32u!NtGdiSetBoundsRect`
@@ -19111,7 +19111,7 @@ if (res.has_value()) { /* consume *res */ }
 
 **Kind:** `Function` | **Ordinal:** `1800` | **RVA:** `0x893E0` | **CC:** `stdcall` | **x86 stack:** `8B`
 
-Updates or configures brush attributes within the GDI graphics engine; delegates to `win32u!NtGdiSetBrushAttributes` (updates or configures brush attributes within the GDI graphics engine; delegates to `win32k!W32GetSessionState`); reaches syscall(s) `NtGdiSetBrushAttributes`.
+Routine `NtGdiSetBrushAttributes` in the GDI graphics engine (`gdi32full.dll`) configures brush attributes; invokes `win32u!NtGdiSetBrushAttributes`; reaches syscall(s) `NtGdiSetBrushAttributes`.
 
 - **Internal Behavior / Modes:** Thin forwarding/tail-call wrapper delegating directly to inner implementation.
 - **Direct Callees:** `win32u!NtGdiSetBrushAttributes`
@@ -19134,7 +19134,7 @@ if (res.has_value()) { /* consume *res */ }
 
 **Kind:** `Function` | **Ordinal:** `1801` | **RVA:** `0x893F0` | **CC:** `stdcall` | **x86 stack:** `16B`
 
-Updates or configures brush org within the GDI graphics engine; delegates to `win32u!NtGdiSetBrushOrg` (updates or configures brush org within the GDI graphics engine; delegates to `win32kfull!GreSetBrushOrg`, `win32kfull!RtlCopyVolatileMemory`); reaches syscall(s) `NtGdiSetBrushOrg`.
+Routine `NtGdiSetBrushOrg` in the GDI graphics engine (`gdi32full.dll`) configures brush org; invokes `win32u!NtGdiSetBrushOrg`; reaches syscall(s) `NtGdiSetBrushOrg`.
 
 - **Internal Behavior / Modes:** Thin forwarding/tail-call wrapper delegating directly to inner implementation.
 - **Direct Callees:** `win32u!NtGdiSetBrushOrg`
@@ -19144,8 +19144,8 @@ Updates or configures brush org within the GDI graphics engine; delegates to `wi
 | # | Parameter | Type | Dir | Size (x64/x86) | Description |
 | ---: | :--- | :--- | :---: | :---: | :--- |
 | 0 | `deviceContext` | `HDC` | `in, opt` | `8/4B` | Handle (`HDC`) identifying the target device context. |
-| 1 | `contextValue` | `std::uintptr_t` | `in, opt` | `8/4B` | Value parameter (`std::uintptr_t`) specifying context value. |
-| 2 | `contextValue2` | `std::uintptr_t` | `in, opt` | `8/4B` | Value parameter (`std::uintptr_t`) specifying context value2. |
+| 1 | `__int64` | `std::uintptr_t` | `in, opt` | `8/4B` | `std::uintptr_t` argument forwarded by `NtGdiSetBrushOrg` directly into `__imp_NtGdiSetBrushOrg` (slot 1) during brush, pen, or color state processing. |
+| 2 | `__int64Primary` | `std::uintptr_t` | `in, opt` | `8/4B` | `std::uintptr_t` argument forwarded by `NtGdiSetBrushOrg` directly into `__imp_NtGdiSetBrushOrg` (slot 2) during brush, pen, or color state processing. |
 | 3 | `context` | `void*` | `in, opt` | `8/4B` | Pointer (`void*`) referencing context storage. |
 
 - **Returns:** Returns `std::uintptr_t`.
@@ -19159,7 +19159,7 @@ if (res.has_value()) { /* consume *res */ }
 
 **Kind:** `Function` | **Ordinal:** `1802` | **RVA:** `0x89400` | **CC:** `stdcall` | **x86 stack:** `8B`
 
-Updates or configures color adjustment within the GDI graphics engine; delegates to `win32u!NtGdiSetColorAdjustment`; reaches syscall(s) `NtGdiSetColorAdjustment`.
+Routine `NtGdiSetColorAdjustment` in the GDI graphics engine (`gdi32full.dll`) configures color adjustment; invokes `win32u!NtGdiSetColorAdjustment`; reaches syscall(s) `NtGdiSetColorAdjustment`.
 
 - **Internal Behavior / Modes:** Thin forwarding/tail-call wrapper delegating directly to inner implementation.
 - **Direct Callees:** `win32u!NtGdiSetColorAdjustment`
@@ -19168,8 +19168,8 @@ Updates or configures color adjustment within the GDI graphics engine; delegates
 
 | # | Parameter | Type | Dir | Size (x64/x86) | Description |
 | ---: | :--- | :--- | :---: | :---: | :--- |
-| 0 | `contextValue` | `std::uintptr_t` | `in, opt` | `8/4B` | Value parameter (`std::uintptr_t`) specifying context value. |
-| 1 | `contextValue2` | `std::uintptr_t` | `in, opt` | `8/4B` | Value parameter (`std::uintptr_t`) specifying context value2. |
+| 0 | `Hdc` | `std::uintptr_t` | `in, opt` | `8/4B` | `std::uintptr_t` argument forwarded by `NtGdiSetColorAdjustment` directly into `__imp_NtGdiSetColorAdjustment` (slot 0) during brush, pen, or color state processing. |
+| 1 | `Lpca` | `std::uintptr_t` | `in, opt` | `8/4B` | `std::uintptr_t` argument forwarded by `NtGdiSetColorAdjustment` directly into `__imp_NtGdiSetColorAdjustment` (slot 1) during brush, pen, or color state processing. |
 
 - **Returns:** Returns `std::int32_t`.
 - **Status and boundary behavior** Propagates return/error status from invoked callee(s).
@@ -19182,7 +19182,7 @@ if (res.has_value() && (*res != 0)) { /* consume *res */ }
 
 **Kind:** `Function` | **Ordinal:** `1803` | **RVA:** `0x89410` | **CC:** `stdcall` | **x86 stack:** `8B`
 
-Updates or configures color space within the GDI graphics engine; delegates to `win32u!NtGdiSetColorSpace`; reaches syscall(s) `NtGdiSetColorSpace`.
+Routine `NtGdiSetColorSpace` in the GDI graphics engine (`gdi32full.dll`) configures color space; invokes `win32u!NtGdiSetColorSpace`; reaches syscall(s) `NtGdiSetColorSpace`.
 
 - **Internal Behavior / Modes:** Thin forwarding/tail-call wrapper delegating directly to inner implementation.
 - **Direct Callees:** `win32u!NtGdiSetColorSpace`
@@ -19205,7 +19205,7 @@ if (res.has_value()) { /* consume *res */ }
 
 **Kind:** `Function` | **Ordinal:** `1804` | **RVA:** `0x89420` | **CC:** `stdcall` | **x86 stack:** `64B`
 
-Updates or configures di bits to device internal within the GDI graphics engine; delegates to `win32u!NtGdiSetDIBitsToDeviceInternal`; reaches syscall(s) `NtGdiSetDIBitsToDeviceInternal`.
+Routine `NtGdiSetDIBitsToDeviceInternal` in the GDI graphics engine (`gdi32full.dll`) configures DI bits to device internal; invokes `win32u!NtGdiSetDIBitsToDeviceInternal`; reaches syscall(s) `NtGdiSetDIBitsToDeviceInternal`.
 
 - **Internal Behavior / Modes:** Thin forwarding/tail-call wrapper delegating directly to inner implementation.
 - **Direct Callees:** `win32u!NtGdiSetDIBitsToDeviceInternal`
@@ -19214,22 +19214,22 @@ Updates or configures di bits to device internal within the GDI graphics engine;
 
 | # | Parameter | Type | Dir | Size (x64/x86) | Description |
 | ---: | :--- | :--- | :---: | :---: | :--- |
-| 0 | `contextValue` | `std::uintptr_t` | `in, opt` | `8/4B` | Value parameter (`std::uintptr_t`) specifying context value. |
-| 1 | `contextValue2` | `std::uintptr_t` | `in, opt` | `8/4B` | Value parameter (`std::uintptr_t`) specifying context value2. |
-| 2 | `contextValue3` | `std::uintptr_t` | `in, opt` | `8/4B` | Value parameter (`std::uintptr_t`) specifying context value3. |
+| 0 | `Hdc` | `std::uintptr_t` | `in, opt` | `8/4B` | `std::uintptr_t` argument forwarded by `NtGdiSetDIBitsToDeviceInternal` directly into `__imp_NtGdiSetDIBitsToDeviceInternal` (slot 0) during bitmap or surface processing. |
+| 1 | `XDest` | `std::uintptr_t` | `in, opt` | `8/4B` | `std::uintptr_t` argument forwarded by `NtGdiSetDIBitsToDeviceInternal` directly into `__imp_NtGdiSetDIBitsToDeviceInternal` (slot 1) during bitmap or surface processing. |
+| 2 | `YDest` | `std::uintptr_t` | `in, opt` | `8/4B` | `std::uintptr_t` argument forwarded by `NtGdiSetDIBitsToDeviceInternal` directly into `__imp_NtGdiSetDIBitsToDeviceInternal` (slot 2) during bitmap or surface processing. |
 | 3 | `flags` | `std::uint32_t` | `in` | `4/4B` | Bitmask or mode selector (`std::uint32_t`) controlling flags behavior. |
 | 4 | `value` | `std::int32_t` | `in` | `4/4B` | Value parameter (`std::int32_t`) specifying value. |
 | 5 | `value2` | `std::int32_t` | `in` | `4/4B` | Value parameter (`std::int32_t`) specifying value2. |
 | 6 | `value3` | `std::int32_t` | `in` | `4/4B` | Value parameter (`std::int32_t`) specifying value3. |
 | 7 | `value4` | `std::int32_t` | `in` | `4/4B` | Value parameter (`std::int32_t`) specifying value4. |
 | 8 | `value5` | `std::int32_t` | `in` | `4/4B` | Value parameter (`std::int32_t`) specifying value5. |
-| 9 | `contextValue4` | `std::uintptr_t` | `in, opt` | `8/4B` | Value parameter (`std::uintptr_t`) specifying context value4. |
-| 10 | `contextValue5` | `std::uintptr_t` | `in, opt` | `8/4B` | Value parameter (`std::uintptr_t`) specifying context value5. |
-| 11 | `contextValue6` | `std::uintptr_t` | `in, opt` | `8/4B` | Value parameter (`std::uintptr_t`) specifying context value6. |
-| 12 | `contextValue7` | `std::uintptr_t` | `in, opt` | `8/4B` | Value parameter (`std::uintptr_t`) specifying context value7. |
+| 9 | `LpvBits` | `std::uintptr_t` | `in, opt` | `8/4B` | `std::uintptr_t` argument forwarded by `NtGdiSetDIBitsToDeviceInternal` directly into `__imp_NtGdiSetDIBitsToDeviceInternal` (slot 9) during bitmap or surface processing. |
+| 10 | `Lpbmi` | `std::uintptr_t` | `in, opt` | `8/4B` | `std::uintptr_t` argument forwarded by `NtGdiSetDIBitsToDeviceInternal` directly into `__imp_NtGdiSetDIBitsToDeviceInternal` (slot 10) during bitmap or surface processing. |
+| 11 | `__int64` | `std::uintptr_t` | `in, opt` | `8/4B` | `std::uintptr_t` argument forwarded by `NtGdiSetDIBitsToDeviceInternal` directly into `__imp_NtGdiSetDIBitsToDeviceInternal` (slot 11) during bitmap or surface processing. |
+| 12 | `__int64Primary` | `std::uintptr_t` | `in, opt` | `8/4B` | `std::uintptr_t` argument forwarded by `NtGdiSetDIBitsToDeviceInternal` directly into `__imp_NtGdiSetDIBitsToDeviceInternal` (slot 12) during bitmap or surface processing. |
 | 13 | `value6` | `std::int32_t` | `in` | `4/4B` | Value parameter (`std::int32_t`) specifying value6. |
 | 14 | `value7` | `std::int32_t` | `in` | `4/4B` | Value parameter (`std::int32_t`) specifying value7. |
-| 15 | `contextValue8` | `std::uintptr_t` | `in, opt` | `8/4B` | Value parameter (`std::uintptr_t`) specifying context value8. |
+| 15 | `__int64Secondary` | `std::uintptr_t` | `in, opt` | `8/4B` | `std::uintptr_t` argument forwarded by `NtGdiSetDIBitsToDeviceInternal` directly into `__imp_NtGdiSetDIBitsToDeviceInternal` (slot 15) during bitmap or surface processing. |
 
 - **Returns:** Returns `std::uintptr_t`.
 - **Status and boundary behavior** Propagates return/error status from invoked callee(s).
@@ -19242,7 +19242,7 @@ if (res.has_value()) { /* consume *res */ }
 
 **Kind:** `Function` | **Ordinal:** `1805` | **RVA:** `0x89430` | **CC:** `stdcall` | **x86 stack:** `4B`
 
-Updates or configures font enumeration within the GDI graphics engine; delegates to `win32u!NtGdiSetFontEnumeration` (updates or configures font enumeration within the GDI graphics engine; propagates failure codes via `SetLastError()`); reaches syscall(s) `NtGdiSetFontEnumeration`.
+Routine `NtGdiSetFontEnumeration` in the GDI graphics engine (`gdi32full.dll`) configures font enumeration; invokes `win32u!NtGdiSetFontEnumeration`; reaches syscall(s) `NtGdiSetFontEnumeration`.
 
 - **Internal Behavior / Modes:** Thin forwarding/tail-call wrapper delegating directly to inner implementation.
 - **Direct Callees:** `win32u!NtGdiSetFontEnumeration`
@@ -19264,7 +19264,7 @@ if (res.has_value()) { /* consume *res */ }
 
 **Kind:** `Function` | **Ordinal:** `1806` | **RVA:** `0x89440` | **CC:** `stdcall` | **x86 stack:** `12B`
 
-Updates or configures font xform within the GDI graphics engine; delegates to `win32u!NtGdiSetFontXform`; reaches syscall(s) `NtGdiSetFontXform`.
+Routine `NtGdiSetFontXform` in the GDI graphics engine (`gdi32full.dll`) configures font xform; invokes `win32u!NtGdiSetFontXform`; reaches syscall(s) `NtGdiSetFontXform`.
 
 - **Internal Behavior / Modes:** Thin forwarding/tail-call wrapper delegating directly to inner implementation.
 - **Direct Callees:** `win32u!NtGdiSetFontXform`
@@ -19288,7 +19288,7 @@ if (res.has_value()) { /* consume *res */ }
 
 **Kind:** `Function` | **Ordinal:** `1807` | **RVA:** `0x89450` | **CC:** `stdcall` | **x86 stack:** `12B`
 
-Updates or configures icm mode within the GDI graphics engine; delegates to `win32u!NtGdiSetIcmMode`; reaches syscall(s) `NtGdiSetIcmMode`.
+Routine `NtGdiSetIcmMode` in the GDI graphics engine (`gdi32full.dll`) configures ICM mode; invokes `win32u!NtGdiSetIcmMode`; reaches syscall(s) `NtGdiSetIcmMode`.
 
 - **Internal Behavior / Modes:** Thin forwarding/tail-call wrapper delegating directly to inner implementation.
 - **Direct Callees:** `win32u!NtGdiSetIcmMode`
@@ -19312,7 +19312,7 @@ if (res.has_value()) { /* consume *res */ }
 
 **Kind:** `Function` | **Ordinal:** `1808` | **RVA:** `0x89460` | **CC:** `stdcall` | **x86 stack:** `12B`
 
-Updates or configures layout within the GDI graphics engine; delegates to `win32u!NtGdiSetLayout`; reaches syscall(s) `NtGdiSetLayout`.
+Routine `NtGdiSetLayout` in the GDI graphics engine (`gdi32full.dll`) configures layout; invokes `win32u!NtGdiSetLayout`; reaches syscall(s) `NtGdiSetLayout`.
 
 - **Internal Behavior / Modes:** Thin forwarding/tail-call wrapper delegating directly to inner implementation.
 - **Direct Callees:** `win32u!NtGdiSetLayout`
@@ -19321,8 +19321,8 @@ Updates or configures layout within the GDI graphics engine; delegates to `win32
 
 | # | Parameter | Type | Dir | Size (x64/x86) | Description |
 | ---: | :--- | :--- | :---: | :---: | :--- |
-| 0 | `contextValue` | `std::uintptr_t` | `in, opt` | `8/4B` | Value parameter (`std::uintptr_t`) specifying context value. |
-| 1 | `contextValue2` | `std::uintptr_t` | `in, opt` | `8/4B` | Value parameter (`std::uintptr_t`) specifying context value2. |
+| 0 | `Hdc` | `std::uintptr_t` | `in, opt` | `8/4B` | `std::uintptr_t` argument forwarded by `NtGdiSetLayout` directly into `__imp_NtGdiSetLayout` (slot 0) during GDI graphics processing. |
+| 1 | `__int64` | `std::uintptr_t` | `in, opt` | `8/4B` | `std::uintptr_t` argument forwarded by `NtGdiSetLayout` directly into `__imp_NtGdiSetLayout` (slot 1) during GDI graphics processing. |
 | 2 | `flags` | `std::uint32_t` | `in` | `4/4B` | Bitmask or mode selector (`std::uint32_t`) controlling flags behavior. |
 
 - **Returns:** Returns `std::uintptr_t`.
@@ -19336,7 +19336,7 @@ if (res.has_value()) { /* consume *res */ }
 
 **Kind:** `Function` | **Ordinal:** `1809` | **RVA:** `0x89470` | **CC:** `stdcall` | **x86 stack:** `12B`
 
-Updates or configures linked uf is within the GDI graphics engine; delegates to `win32u!NtGdiSetLinkedUFIs`; reaches syscall(s) `NtGdiSetLinkedUFIs`.
+Routine `NtGdiSetLinkedUFIs` in the GDI graphics engine (`gdi32full.dll`) configures linked UF is; invokes `win32u!NtGdiSetLinkedUFIs`; reaches syscall(s) `NtGdiSetLinkedUFIs`.
 
 - **Internal Behavior / Modes:** Thin forwarding/tail-call wrapper delegating directly to inner implementation.
 - **Direct Callees:** `win32u!NtGdiSetLinkedUFIs`
@@ -19360,7 +19360,7 @@ if (res.has_value()) { /* consume *res */ }
 
 **Kind:** `Function` | **Ordinal:** `1810` | **RVA:** `0x89480` | **CC:** `stdcall` | **x86 stack:** `12B`
 
-Updates or configures magic colors within the GDI graphics engine; delegates to `win32u!NtGdiSetMagicColors` (updates or configures magic colors within the GDI graphics engine; invoked by `gdi32!NtGdiSetMagicColors_0`, `gdi32full!NtGdiSetMagicColors`); reaches syscall(s) `NtGdiSetMagicColors`.
+Routine `NtGdiSetMagicColors` in the GDI graphics engine (`gdi32full.dll`) configures magic colors; invokes `win32u!NtGdiSetMagicColors`; reaches syscall(s) `NtGdiSetMagicColors`.
 
 - **Internal Behavior / Modes:** Thin forwarding/tail-call wrapper delegating directly to inner implementation.
 - **Direct Callees:** `win32u!NtGdiSetMagicColors`
@@ -19370,8 +19370,8 @@ Updates or configures magic colors within the GDI graphics engine; delegates to 
 | # | Parameter | Type | Dir | Size (x64/x86) | Description |
 | ---: | :--- | :--- | :---: | :---: | :--- |
 | 0 | `dcHandle` | `HDC` | `in` | `8/4B` | Handle (`HDC`) identifying the target dc handle. |
-| 1 | `parameter` | `std::uintptr_t` | `in` | `8/4B` | Value parameter (`std::uintptr_t`) specifying parameter. |
-| 2 | `parameter2` | `std::uintptr_t` | `in` | `8/4B` | Value parameter (`std::uintptr_t`) specifying parameter2. |
+| 1 | `paintAttribute` | `std::uintptr_t` | `in` | `8/4B` | `std::uintptr_t` brush, pen, or color state argument consumed by `NtGdiSetMagicColors` when dispatching through `NtGdiSetMagicColors`. |
+| 2 | `paintControl` | `std::uintptr_t` | `in` | `8/4B` | `std::uintptr_t` brush, pen, or color state argument consumed by `NtGdiSetMagicColors` when dispatching through `NtGdiSetMagicColors`. |
 
 - **Returns:** Returns `std::uintptr_t`.
 - **Status and boundary behavior** Propagates return/error status from invoked callee(s).
@@ -19384,7 +19384,7 @@ if (res.has_value()) { /* consume *res */ }
 
 **Kind:** `Function` | **Ordinal:** `1811` | **RVA:** `0x89490` | **CC:** `stdcall` | **x86 stack:** `4B`
 
-Updates or configures meta rgn within the GDI graphics engine; delegates to `win32u!NtGdiSetMetaRgn`; reaches syscall(s) `NtGdiSetMetaRgn`.
+Routine `NtGdiSetMetaRgn` in the GDI graphics engine (`gdi32full.dll`) configures meta rgn; invokes `win32u!NtGdiSetMetaRgn`; reaches syscall(s) `NtGdiSetMetaRgn`.
 
 - **Internal Behavior / Modes:** Thin forwarding/tail-call wrapper delegating directly to inner implementation.
 - **Direct Callees:** `win32u!NtGdiSetMetaRgn`
@@ -19406,7 +19406,7 @@ if (res.has_value() && (*res != 0)) { /* consume *res */ }
 
 **Kind:** `Function` | **Ordinal:** `1812` | **RVA:** `0x894A0` | **CC:** `stdcall` | **x86 stack:** `12B`
 
-Updates or configures miter limit within the GDI graphics engine; delegates to `win32u!NtGdiSetMiterLimit`; reaches syscall(s) `NtGdiSetMiterLimit`.
+Routine `NtGdiSetMiterLimit` in the GDI graphics engine (`gdi32full.dll`) configures miter limit; invokes `win32u!NtGdiSetMiterLimit`; reaches syscall(s) `NtGdiSetMiterLimit`.
 
 - **Internal Behavior / Modes:** Thin forwarding/tail-call wrapper delegating directly to inner implementation.
 - **Direct Callees:** `win32u!NtGdiSetMiterLimit`
@@ -19430,7 +19430,7 @@ if (res.has_value() && (*res != 0)) { /* consume *res */ }
 
 **Kind:** `Function` | **Ordinal:** `1813` | **RVA:** `0x894B0` | **CC:** `stdcall` | **x86 stack:** `8B`
 
-Updates or configures opm signing key and sequence numbers within the GDI graphics engine; delegates to `win32u!NtGdiSetOPMSigningKeyAndSequenceNumbers`; reaches syscall(s) `NtGdiSetOPMSigningKeyAndSequenceNumbers`.
+Routine `NtGdiSetOPMSigningKeyAndSequenceNumbers` in the GDI graphics engine (`gdi32full.dll`) configures OPM signing key and sequence numbers; invokes `win32u!NtGdiSetOPMSigningKeyAndSequenceNumbers`; reaches syscall(s) `NtGdiSetOPMSigningKeyAndSequenceNumbers`.
 
 - **Internal Behavior / Modes:** Thin forwarding/tail-call wrapper delegating directly to inner implementation.
 - **Direct Callees:** `win32u!NtGdiSetOPMSigningKeyAndSequenceNumbers`
@@ -19453,7 +19453,7 @@ if (res.has_value()) { /* consume *res */ }
 
 **Kind:** `Function` | **Ordinal:** `1814` | **RVA:** `0x894C0` | **CC:** `stdcall` | **x86 stack:** `16B`
 
-Updates or configures pumpdobj within the GDI graphics engine; delegates to `win32u!NtGdiSetPUMPDOBJ`; reaches syscall(s) `NtGdiSetPUMPDOBJ`.
+Routine `NtGdiSetPUMPDOBJ` in the GDI graphics engine (`gdi32full.dll`) configures PUMPDOBJ; invokes `win32u!NtGdiSetPUMPDOBJ`; reaches syscall(s) `NtGdiSetPUMPDOBJ`.
 
 - **Internal Behavior / Modes:** Thin forwarding/tail-call wrapper delegating directly to inner implementation.
 - **Direct Callees:** `win32u!NtGdiSetPUMPDOBJ`
@@ -19462,10 +19462,10 @@ Updates or configures pumpdobj within the GDI graphics engine; delegates to `win
 
 | # | Parameter | Type | Dir | Size (x64/x86) | Description |
 | ---: | :--- | :--- | :---: | :---: | :--- |
-| 0 | `outputValue64` | `std::uint64_t*` | `out` | `8/4B` | Pointer (`std::uint64_t*`) to caller-supplied storage receiving output value64 on output. |
+| 0 | `gdiOutput64` | `std::uint64_t*` | `out` | `8/4B` | `std::uint64_t*` argument forwarded by `NtGdiSetPUMPDOBJ` directly into `__imp_NtGdiSetPUMPDOBJ` (slot 0) during GDI graphics processing. |
 | 1 | `enabled` | `std::uintptr_t` | `in` | `8/4B` | Value parameter (`std::uintptr_t`) specifying enabled. |
-| 2 | `outputPointer` | `void*` | `out` | `8/4B` | Pointer (`void*`) to caller-supplied storage receiving output pointer on output. |
-| 3 | `outputPointer2` | `void*` | `out` | `8/4B` | Pointer (`void*`) to caller-supplied storage receiving output pointer2 on output. |
+| 2 | `gdiResultPtr` | `void*` | `out` | `8/4B` | `void*` argument forwarded by `NtGdiSetPUMPDOBJ` directly into `__imp_NtGdiSetPUMPDOBJ` (slot 2) during GDI graphics processing. |
+| 3 | `gdiResultPtrPrimary` | `void*` | `out` | `8/4B` | `void*` argument forwarded by `NtGdiSetPUMPDOBJ` directly into `__imp_NtGdiSetPUMPDOBJ` (slot 3) during GDI graphics processing. |
 
 - **Returns:** Returns `std::uintptr_t`.
 - **Status and boundary behavior** Propagates return/error status from invoked callee(s).
@@ -19479,7 +19479,7 @@ if (res.has_value()) { /* consume *res */ }
 
 **Kind:** `Function` | **Ordinal:** `1815` | **RVA:** `0x894D0` | **CC:** `stdcall` | **x86 stack:** `16B`
 
-Updates or configures pixel within the GDI graphics engine; delegates to `win32u!NtGdiSetPixel`; reaches syscall(s) `NtGdiSetPixel`.
+Routine `NtGdiSetPixel` in the GDI graphics engine (`gdi32full.dll`) configures pixel; invokes `win32u!NtGdiSetPixel`; reaches syscall(s) `NtGdiSetPixel`.
 
 - **Internal Behavior / Modes:** Thin forwarding/tail-call wrapper delegating directly to inner implementation.
 - **Direct Callees:** `win32u!NtGdiSetPixel`
@@ -19488,9 +19488,9 @@ Updates or configures pixel within the GDI graphics engine; delegates to `win32u
 
 | # | Parameter | Type | Dir | Size (x64/x86) | Description |
 | ---: | :--- | :--- | :---: | :---: | :--- |
-| 0 | `contextValue` | `std::uintptr_t` | `in, opt` | `8/4B` | Value parameter (`std::uintptr_t`) specifying context value. |
-| 1 | `contextValue2` | `std::uintptr_t` | `in, opt` | `8/4B` | Value parameter (`std::uintptr_t`) specifying context value2. |
-| 2 | `contextValue3` | `std::uintptr_t` | `in, opt` | `8/4B` | Value parameter (`std::uintptr_t`) specifying context value3. |
+| 0 | `Hdc` | `std::uintptr_t` | `in, opt` | `8/4B` | `std::uintptr_t` argument forwarded by `NtGdiSetPixel` directly into `__imp_NtGdiSetPixel` (slot 0) during bitmap or surface processing. |
+| 1 | `__int64` | `std::uintptr_t` | `in, opt` | `8/4B` | `std::uintptr_t` argument forwarded by `NtGdiSetPixel` directly into `__imp_NtGdiSetPixel` (slot 1) during bitmap or surface processing. |
+| 2 | `__int64Primary` | `std::uintptr_t` | `in, opt` | `8/4B` | `std::uintptr_t` argument forwarded by `NtGdiSetPixel` directly into `__imp_NtGdiSetPixel` (slot 2) during bitmap or surface processing. |
 | 3 | `flags` | `std::uint32_t` | `in` | `4/4B` | Bitmask or mode selector (`std::uint32_t`) controlling flags behavior. |
 
 - **Returns:** Returns `std::uint32_t`.
@@ -19504,7 +19504,7 @@ if (res.has_value()) { /* consume *res */ }
 
 **Kind:** `Function` | **Ordinal:** `1816` | **RVA:** `0x894E0` | **CC:** `stdcall` | **x86 stack:** `8B`
 
-Updates or configures pixel format within the GDI graphics engine; delegates to `win32u!NtGdiSetPixelFormat`; reaches syscall(s) `NtGdiSetPixelFormat`.
+Routine `NtGdiSetPixelFormat` in the GDI graphics engine (`gdi32full.dll`) configures pixel format; invokes `win32u!NtGdiSetPixelFormat`; reaches syscall(s) `NtGdiSetPixelFormat`.
 
 - **Internal Behavior / Modes:** Thin forwarding/tail-call wrapper delegating directly to inner implementation.
 - **Direct Callees:** `win32u!NtGdiSetPixelFormat`
@@ -19514,7 +19514,7 @@ Updates or configures pixel format within the GDI graphics engine; delegates to 
 | # | Parameter | Type | Dir | Size (x64/x86) | Description |
 | ---: | :--- | :--- | :---: | :---: | :--- |
 | 0 | `dcHandle` | `HDC` | `in` | `8/4B` | Handle (`HDC`) identifying the target dc handle. |
-| 1 | `optionValue` | `std::uint32_t` | `in, opt` | `4/4B` | Value parameter (`std::uint32_t`) specifying option value. |
+| 1 | `surfaceOptions` | `std::uint32_t` | `in, opt` | `4/4B` | `std::uint32_t` bitmap or surface argument consumed by `NtGdiSetPixelFormat` when dispatching through `NtGdiSetPixelFormat`. |
 
 - **Returns:** Returns `std::uintptr_t`.
 - **Status and boundary behavior** Propagates return/error status from invoked callee(s).
@@ -19527,7 +19527,7 @@ if (res.has_value()) { /* consume *res */ }
 
 **Kind:** `Function` | **Ordinal:** `1817` | **RVA:** `0x894F0` | **CC:** `stdcall` | **x86 stack:** `20B`
 
-Updates or configures rect rgn within the GDI graphics engine; delegates to `win32u!NtGdiSetRectRgn` (updates or configures rect rgn within the GDI graphics engine; delegates to `win32kbase!GreSetRectRgn`); reaches syscall(s) `NtGdiSetRectRgn`.
+Routine `NtGdiSetRectRgn` in the GDI graphics engine (`gdi32full.dll`) configures rect rgn; invokes `win32u!NtGdiSetRectRgn`; reaches syscall(s) `NtGdiSetRectRgn`.
 
 - **Internal Behavior / Modes:** Thin forwarding/tail-call wrapper delegating directly to inner implementation.
 - **Direct Callees:** `win32u!NtGdiSetRectRgn`
@@ -19553,7 +19553,7 @@ if (res.has_value() && (*res != 0)) { /* consume *res */ }
 
 **Kind:** `Function` | **Ordinal:** `1818` | **RVA:** `0x89500` | **CC:** `stdcall` | **x86 stack:** `12B`
 
-Updates or configures size device within the GDI graphics engine; delegates to `win32u!NtGdiSetSizeDevice`; reaches syscall(s) `NtGdiSetSizeDevice`.
+Routine `NtGdiSetSizeDevice` in the GDI graphics engine (`gdi32full.dll`) configures size device; invokes `win32u!NtGdiSetSizeDevice`; reaches syscall(s) `NtGdiSetSizeDevice`.
 
 - **Internal Behavior / Modes:** Thin forwarding/tail-call wrapper delegating directly to inner implementation.
 - **Direct Callees:** `win32u!NtGdiSetSizeDevice`
@@ -19577,7 +19577,7 @@ if (res.has_value()) { /* consume *res */ }
 
 **Kind:** `Function` | **Ordinal:** `1819` | **RVA:** `0x89510` | **CC:** `stdcall` | **x86 stack:** `8B`
 
-Updates or configures system palette use within the GDI graphics engine; delegates to `win32u!NtGdiSetSystemPaletteUse`; reaches syscall(s) `NtGdiSetSystemPaletteUse`.
+Routine `NtGdiSetSystemPaletteUse` in the GDI graphics engine (`gdi32full.dll`) configures system palette use; invokes `win32u!NtGdiSetSystemPaletteUse`; reaches syscall(s) `NtGdiSetSystemPaletteUse`.
 
 - **Internal Behavior / Modes:** Thin forwarding/tail-call wrapper delegating directly to inner implementation.
 - **Direct Callees:** `win32u!NtGdiSetSystemPaletteUse`
@@ -19600,7 +19600,7 @@ if (res.has_value()) { /* consume *res */ }
 
 **Kind:** `Function` | **Ordinal:** `1820` | **RVA:** `0x89520` | **CC:** `stdcall` | **x86 stack:** `12B`
 
-Updates or configures text justification within the GDI graphics engine; delegates to `win32u!NtGdiSetTextJustification`; reaches syscall(s) `NtGdiSetTextJustification`.
+Routine `NtGdiSetTextJustification` in the GDI graphics engine (`gdi32full.dll`) configures text justification; invokes `win32u!NtGdiSetTextJustification`; reaches syscall(s) `NtGdiSetTextJustification`.
 
 - **Internal Behavior / Modes:** Thin forwarding/tail-call wrapper delegating directly to inner implementation.
 - **Direct Callees:** `win32u!NtGdiSetTextJustification`
@@ -19624,7 +19624,7 @@ if (res.has_value() && (*res != 0)) { /* consume *res */ }
 
 **Kind:** `Function` | **Ordinal:** `1821` | **RVA:** `0x89530` | **CC:** `stdcall` | **x86 stack:** `4B`
 
-Updates or configures umpd sandbox state within the GDI graphics engine; delegates to `win32u!NtGdiSetUMPDSandboxState`; reaches syscall(s) `NtGdiSetUMPDSandboxState`.
+Routine `NtGdiSetUMPDSandboxState` in the GDI graphics engine (`gdi32full.dll`) configures UMPD sandbox state; invokes `win32u!NtGdiSetUMPDSandboxState`; reaches syscall(s) `NtGdiSetUMPDSandboxState`.
 
 - **Internal Behavior / Modes:** Thin forwarding/tail-call wrapper delegating directly to inner implementation.
 - **Direct Callees:** `win32u!NtGdiSetUMPDSandboxState`
@@ -19646,7 +19646,7 @@ if (res.has_value()) { /* consume *res */ }
 
 **Kind:** `Function` | **Ordinal:** `1822` | **RVA:** `0x89540` | **CC:** `stdcall` | **x86 stack:** `20B`
 
-Updates or configures virtual resolution within the GDI graphics engine; delegates to `win32u!NtGdiSetVirtualResolution`; reaches syscall(s) `NtGdiSetVirtualResolution`.
+Routine `NtGdiSetVirtualResolution` in the GDI graphics engine (`gdi32full.dll`) configures virtual resolution; invokes `win32u!NtGdiSetVirtualResolution`; reaches syscall(s) `NtGdiSetVirtualResolution`.
 
 - **Internal Behavior / Modes:** Thin forwarding/tail-call wrapper delegating directly to inner implementation.
 - **Direct Callees:** `win32u!NtGdiSetVirtualResolution`
@@ -19672,7 +19672,7 @@ if (res.has_value()) { /* consume *res */ }
 
 **Kind:** `Function` | **Ordinal:** `1823` | **RVA:** `0x89550` | **CC:** `stdcall` | **x86 stack:** `16B`
 
-Starts doc within the GDI graphics engine; delegates to `win32u!NtGdiStartDoc`; reaches syscall(s) `NtGdiStartDoc`.
+Routine `NtGdiStartDoc` in the GDI graphics engine (`gdi32full.dll`) starts doc; invokes `win32u!NtGdiStartDoc`; reaches syscall(s) `NtGdiStartDoc`.
 
 - **Internal Behavior / Modes:** Thin forwarding/tail-call wrapper delegating directly to inner implementation.
 - **Direct Callees:** `win32u!NtGdiStartDoc`
@@ -19683,7 +19683,7 @@ Starts doc within the GDI graphics engine; delegates to `win32u!NtGdiStartDoc`; 
 | ---: | :--- | :--- | :---: | :---: | :--- |
 | 0 | `dcHandle` | `HDC` | `in` | `8/4B` | Handle (`HDC`) identifying the target dc handle. |
 | 1 | `docInfo` | `void*` | `inout` | `8/4B` | Pointer (`void*`) referencing doc info storage. |
-| 2 | `outputPointer` | `void*` | `out` | `8/4B` | Pointer (`void*`) to caller-supplied storage receiving output pointer on output. |
+| 2 | `deviceResultPtr` | `void*` | `out` | `8/4B` | `void*` argument forwarded by `NtGdiStartDoc` directly into `__imp_NtGdiStartDoc` (slot 2) during GDI device context or spool processing. |
 | 3 | `value` | `std::int32_t` | `in` | `4/4B` | Value parameter (`std::int32_t`) specifying value. |
 
 - **Returns:** Returns `std::uintptr_t`.
@@ -19697,7 +19697,7 @@ if (res.has_value()) { /* consume *res */ }
 
 **Kind:** `Function` | **Ordinal:** `1824` | **RVA:** `0x89560` | **CC:** `stdcall` | **x86 stack:** `4B`
 
-Starts page within the GDI graphics engine; delegates to `win32u!NtGdiStartPage`; reaches syscall(s) `NtGdiStartPage`.
+Routine `NtGdiStartPage` in the GDI graphics engine (`gdi32full.dll`) starts page; invokes `win32u!NtGdiStartPage`; reaches syscall(s) `NtGdiStartPage`.
 
 - **Internal Behavior / Modes:** Thin forwarding/tail-call wrapper delegating directly to inner implementation.
 - **Direct Callees:** `win32u!NtGdiStartPage`
@@ -19719,7 +19719,7 @@ if (res.has_value() && (*res != 0)) { /* consume *res */ }
 
 **Kind:** `Function` | **Ordinal:** `1825` | **RVA:** `0x89570` | **CC:** `stdcall` | **x86 stack:** `48B`
 
-Scales and copies blt within the GDI graphics engine; delegates to `win32u!NtGdiStretchBlt`; reaches syscall(s) `NtGdiStretchBlt`.
+Routine `NtGdiStretchBlt` in the GDI graphics engine (`gdi32full.dll`) stretches and blits blt; invokes `win32u!NtGdiStretchBlt`; reaches syscall(s) `NtGdiStretchBlt`.
 
 - **Internal Behavior / Modes:** Thin forwarding/tail-call wrapper delegating directly to inner implementation.
 - **Direct Callees:** `win32u!NtGdiStretchBlt`
@@ -19728,12 +19728,12 @@ Scales and copies blt within the GDI graphics engine; delegates to `win32u!NtGdi
 
 | # | Parameter | Type | Dir | Size (x64/x86) | Description |
 | ---: | :--- | :--- | :---: | :---: | :--- |
-| 0 | `contextValue` | `std::uintptr_t` | `in, opt` | `8/4B` | Value parameter (`std::uintptr_t`) specifying context value. |
-| 1 | `contextValue2` | `std::uintptr_t` | `in, opt` | `8/4B` | Value parameter (`std::uintptr_t`) specifying context value2. |
-| 2 | `contextValue3` | `std::uintptr_t` | `in, opt` | `8/4B` | Value parameter (`std::uintptr_t`) specifying context value3. |
-| 3 | `contextValue4` | `std::uintptr_t` | `in, opt` | `8/4B` | Value parameter (`std::uintptr_t`) specifying context value4. |
+| 0 | `HdcDest` | `std::uintptr_t` | `in, opt` | `8/4B` | `std::uintptr_t` argument forwarded by `NtGdiStretchBlt` directly into `__imp_NtGdiStretchBlt` (slot 0) during bitmap or surface processing. |
+| 1 | `XDest` | `std::uintptr_t` | `in, opt` | `8/4B` | `std::uintptr_t` argument forwarded by `NtGdiStretchBlt` directly into `__imp_NtGdiStretchBlt` (slot 1) during bitmap or surface processing. |
+| 2 | `YDest` | `std::uintptr_t` | `in, opt` | `8/4B` | `std::uintptr_t` argument forwarded by `NtGdiStretchBlt` directly into `__imp_NtGdiStretchBlt` (slot 2) during bitmap or surface processing. |
+| 3 | `Dest` | `std::uintptr_t` | `in, opt` | `8/4B` | `std::uintptr_t` argument forwarded by `NtGdiStretchBlt` directly into `__imp_NtGdiStretchBlt` (slot 3) during bitmap or surface processing. |
 | 4 | `value` | `std::int32_t` | `in` | `4/4B` | Value parameter (`std::int32_t`) specifying value. |
-| 5 | `contextValue5` | `std::uintptr_t` | `in, opt` | `8/4B` | Value parameter (`std::uintptr_t`) specifying context value5. |
+| 5 | `HdcSrc` | `std::uintptr_t` | `in, opt` | `8/4B` | `std::uintptr_t` argument forwarded by `NtGdiStretchBlt` directly into `__imp_NtGdiStretchBlt` (slot 5) during bitmap or surface processing. |
 | 6 | `value2` | `std::int32_t` | `in` | `4/4B` | Value parameter (`std::int32_t`) specifying value2. |
 | 7 | `value3` | `std::int32_t` | `in` | `4/4B` | Value parameter (`std::int32_t`) specifying value3. |
 | 8 | `value4` | `std::int32_t` | `in` | `4/4B` | Value parameter (`std::int32_t`) specifying value4. |
@@ -19752,7 +19752,7 @@ if (res.has_value() && (*res != 0)) { /* consume *res */ }
 
 **Kind:** `Function` | **Ordinal:** `1826` | **RVA:** `0x89580` | **CC:** `stdcall` | **x86 stack:** `64B`
 
-Scales and copies di bits internal within the GDI graphics engine; delegates to `win32u!NtGdiStretchDIBitsInternal`; reaches syscall(s) `NtGdiStretchDIBitsInternal`.
+Routine `NtGdiStretchDIBitsInternal` in the GDI graphics engine (`gdi32full.dll`) stretches and blits DI bits internal; invokes `win32u!NtGdiStretchDIBitsInternal`; reaches syscall(s) `NtGdiStretchDIBitsInternal`.
 
 - **Internal Behavior / Modes:** Thin forwarding/tail-call wrapper delegating directly to inner implementation.
 - **Direct Callees:** `win32u!NtGdiStretchDIBitsInternal`
@@ -19775,7 +19775,7 @@ Scales and copies di bits internal within the GDI graphics engine; delegates to 
 | 11 | `length` | `std::size_t` | `in` | `8/4B` | Count or size value (`std::size_t`) specifying the extent of length. |
 | 12 | `rop` | `std::uint32_t` | `in` | `4/4B` | Value parameter (`std::uint32_t`) specifying rop. |
 | 13 | `length2` | `std::size_t` | `in` | `8/4B` | Count or size value (`std::size_t`) specifying the extent of length2. |
-| 14 | `parameter` | `std::uintptr_t` | `in` | `8/4B` | Value parameter (`std::uintptr_t`) specifying parameter. |
+| 14 | `surfaceTag` | `std::uintptr_t` | `in` | `8/4B` | `std::uintptr_t` argument forwarded by `NtGdiStretchDIBitsInternal` directly into `__imp_NtGdiStretchDIBitsInternal` (slot 14) during bitmap or surface processing. |
 | 15 | `outputBuffer` | `void*` | `inout` | `8/4B` | Pointer (`void*`) to caller-supplied storage receiving output buffer on output. |
 
 - **Returns:** Returns `std::uintptr_t`.
@@ -19789,7 +19789,7 @@ if (res.has_value()) { /* consume *res */ }
 
 **Kind:** `Function` | **Ordinal:** `1827` | **RVA:** `0x89590` | **CC:** `stdcall` | **x86 stack:** `4B`
 
-Executes GDI graphics engine `stroke and fill path` operation in `gdi32full.dll`; delegates to `win32u!NtGdiStrokeAndFillPath`; reaches syscall(s) `NtGdiStrokeAndFillPath`.
+Routine `NtGdiStrokeAndFillPath` in the GDI graphics engine (`gdi32full.dll`) implements stroke and fill path; invokes `win32u!NtGdiStrokeAndFillPath`; reaches syscall(s) `NtGdiStrokeAndFillPath`.
 
 - **Internal Behavior / Modes:** Thin forwarding/tail-call wrapper delegating directly to inner implementation.
 - **Direct Callees:** `win32u!NtGdiStrokeAndFillPath`
@@ -19798,7 +19798,7 @@ Executes GDI graphics engine `stroke and fill path` operation in `gdi32full.dll`
 
 | # | Parameter | Type | Dir | Size (x64/x86) | Description |
 | ---: | :--- | :--- | :---: | :---: | :--- |
-| 0 | `contextValue` | `std::uintptr_t` | `in, opt` | `8/4B` | Value parameter (`std::uintptr_t`) specifying context value. |
+| 0 | `Hdc` | `std::uintptr_t` | `in, opt` | `8/4B` | `std::uintptr_t` argument forwarded by `NtGdiStrokeAndFillPath` directly into `__imp_NtGdiStrokeAndFillPath` (slot 0) during clipping region or path processing. |
 
 - **Returns:** Returns `std::int32_t`.
 - **Status and boundary behavior** Propagates return/error status from invoked callee(s).
@@ -19811,7 +19811,7 @@ if (res.has_value() && (*res != 0)) { /* consume *res */ }
 
 **Kind:** `Function` | **Ordinal:** `1828` | **RVA:** `0x895A0` | **CC:** `stdcall` | **x86 stack:** `4B`
 
-Executes GDI graphics engine `stroke path` operation in `gdi32full.dll`; delegates to `win32u!NtGdiStrokePath`; reaches syscall(s) `NtGdiStrokePath`.
+Routine `NtGdiStrokePath` in the GDI graphics engine (`gdi32full.dll`) implements stroke path; invokes `win32u!NtGdiStrokePath`; reaches syscall(s) `NtGdiStrokePath`.
 
 - **Internal Behavior / Modes:** Thin forwarding/tail-call wrapper delegating directly to inner implementation.
 - **Direct Callees:** `win32u!NtGdiStrokePath`
@@ -19833,7 +19833,7 @@ if (res.has_value() && (*res != 0)) { /* consume *res */ }
 
 **Kind:** `Function` | **Ordinal:** `1829` | **RVA:** `0x895B0` | **CC:** `stdcall` | **x86 stack:** `4B`
 
-Swaps buffers within the GDI graphics engine; delegates to `win32u!NtGdiSwapBuffers`; reaches syscall(s) `NtGdiSwapBuffers`.
+Routine `NtGdiSwapBuffers` in the GDI graphics engine (`gdi32full.dll`) swaps buffers; invokes `win32u!NtGdiSwapBuffers`; reaches syscall(s) `NtGdiSwapBuffers`.
 
 - **Internal Behavior / Modes:** Thin forwarding/tail-call wrapper delegating directly to inner implementation.
 - **Direct Callees:** `win32u!NtGdiSwapBuffers`
@@ -19855,7 +19855,7 @@ if (res.has_value() && (*res != 0)) { /* consume *res */ }
 
 **Kind:** `Function` | **Ordinal:** `1830` | **RVA:** `0x895C0` | **CC:** `stdcall` | **x86 stack:** `20B`
 
-Transforms points within the GDI graphics engine; delegates to `win32u!NtGdiTransformPoints`; reaches syscall(s) `NtGdiTransformPoints`.
+Routine `NtGdiTransformPoints` in the GDI graphics engine (`gdi32full.dll`) transforms points; invokes `win32u!NtGdiTransformPoints`; reaches syscall(s) `NtGdiTransformPoints`.
 
 - **Internal Behavior / Modes:** Thin forwarding/tail-call wrapper delegating directly to inner implementation.
 - **Direct Callees:** `win32u!NtGdiTransformPoints`
@@ -19881,7 +19881,7 @@ if (res.has_value()) { /* consume *res */ }
 
 **Kind:** `Function` | **Ordinal:** `1831` | **RVA:** `0x895D0` | **CC:** `stdcall` | **x86 stack:** `44B`
 
-Executes GDI graphics engine `transparent blt` operation in `gdi32full.dll`; delegates to `win32u!NtGdiTransparentBlt`; reaches syscall(s) `NtGdiTransparentBlt`.
+Routine `NtGdiTransparentBlt` in the GDI graphics engine (`gdi32full.dll`) implements transparent blt; invokes `win32u!NtGdiTransparentBlt`; reaches syscall(s) `NtGdiTransparentBlt`.
 
 - **Internal Behavior / Modes:** Thin forwarding/tail-call wrapper delegating directly to inner implementation.
 - **Direct Callees:** `win32u!NtGdiTransparentBlt`
@@ -19890,12 +19890,12 @@ Executes GDI graphics engine `transparent blt` operation in `gdi32full.dll`; del
 
 | # | Parameter | Type | Dir | Size (x64/x86) | Description |
 | ---: | :--- | :--- | :---: | :---: | :--- |
-| 0 | `contextValue` | `std::uintptr_t` | `in, opt` | `8/4B` | Value parameter (`std::uintptr_t`) specifying context value. |
-| 1 | `contextValue2` | `std::uintptr_t` | `in, opt` | `8/4B` | Value parameter (`std::uintptr_t`) specifying context value2. |
-| 2 | `contextValue3` | `std::uintptr_t` | `in, opt` | `8/4B` | Value parameter (`std::uintptr_t`) specifying context value3. |
-| 3 | `contextValue4` | `std::uintptr_t` | `in, opt` | `8/4B` | Value parameter (`std::uintptr_t`) specifying context value4. |
+| 0 | `HdcDest` | `std::uintptr_t` | `in, opt` | `8/4B` | `std::uintptr_t` argument forwarded by `NtGdiTransparentBlt` directly into `__imp_NtGdiTransparentBlt` (slot 0) during bitmap or surface processing. |
+| 1 | `XoriginDest` | `std::uintptr_t` | `in, opt` | `8/4B` | `std::uintptr_t` argument forwarded by `NtGdiTransparentBlt` directly into `__imp_NtGdiTransparentBlt` (slot 1) during bitmap or surface processing. |
+| 2 | `YoriginDest` | `std::uintptr_t` | `in, opt` | `8/4B` | `std::uintptr_t` argument forwarded by `NtGdiTransparentBlt` directly into `__imp_NtGdiTransparentBlt` (slot 2) during bitmap or surface processing. |
+| 3 | `Dest` | `std::uintptr_t` | `in, opt` | `8/4B` | `std::uintptr_t` argument forwarded by `NtGdiTransparentBlt` directly into `__imp_NtGdiTransparentBlt` (slot 3) during bitmap or surface processing. |
 | 4 | `value` | `std::int32_t` | `in` | `4/4B` | Value parameter (`std::int32_t`) specifying value. |
-| 5 | `contextValue5` | `std::uintptr_t` | `in, opt` | `8/4B` | Value parameter (`std::uintptr_t`) specifying context value5. |
+| 5 | `HdcSrc` | `std::uintptr_t` | `in, opt` | `8/4B` | `std::uintptr_t` argument forwarded by `NtGdiTransparentBlt` directly into `__imp_NtGdiTransparentBlt` (slot 5) during bitmap or surface processing. |
 | 6 | `value2` | `std::int32_t` | `in` | `4/4B` | Value parameter (`std::int32_t`) specifying value2. |
 | 7 | `value3` | `std::int32_t` | `in` | `4/4B` | Value parameter (`std::int32_t`) specifying value3. |
 | 8 | `value4` | `std::int32_t` | `in` | `4/4B` | Value parameter (`std::int32_t`) specifying value4. |
@@ -19913,7 +19913,7 @@ if (res.has_value() && (*res != 0)) { /* consume *res */ }
 
 **Kind:** `Function` | **Ordinal:** `1832` | **RVA:** `0x895E0` | **CC:** `stdcall` | **x86 stack:** `4B`
 
-Executes GDI graphics engine `umpd eng free user mem` operation in `gdi32full.dll`; delegates to `win32u!NtGdiUMPDEngFreeUserMem`; reaches syscall(s) `NtGdiUMPDEngFreeUserMem`.
+Routine `NtGdiUMPDEngFreeUserMem` in the GDI graphics engine (`gdi32full.dll`) implements UMPD eng free user mem; invokes `win32u!NtGdiUMPDEngFreeUserMem`; reaches syscall(s) `NtGdiUMPDEngFreeUserMem`.
 
 - **Internal Behavior / Modes:** Thin forwarding/tail-call wrapper delegating directly to inner implementation.
 - **Direct Callees:** `win32u!NtGdiUMPDEngFreeUserMem`
@@ -19935,7 +19935,7 @@ if (res.has_value()) { /* consume *res */ }
 
 **Kind:** `Function` | **Ordinal:** `1833` | **RVA:** `0x895F0` | **CC:** `stdcall` | **x86 stack:** `8B`
 
-Unloads printer driver within the GDI graphics engine; delegates to `win32u!NtGdiUnloadPrinterDriver` (unloads printer driver within the GDI graphics engine; delegates to `win32k!W32GetSessionState`); reaches syscall(s) `NtGdiUnloadPrinterDriver`.
+Routine `NtGdiUnloadPrinterDriver` in the GDI graphics engine (`gdi32full.dll`) unloads printer driver; invokes `win32u!NtGdiUnloadPrinterDriver`; reaches syscall(s) `NtGdiUnloadPrinterDriver`.
 
 - **Internal Behavior / Modes:** Thin forwarding/tail-call wrapper delegating directly to inner implementation.
 - **Direct Callees:** `win32u!NtGdiUnloadPrinterDriver`
@@ -19958,7 +19958,7 @@ if (res.has_value() && (*res != 0)) { /* consume *res */ }
 
 **Kind:** `Function` | **Ordinal:** `1834` | **RVA:** `0x89600` | **CC:** `stdcall` | **x86 stack:** `4B`
 
-Unmaps mem font within the GDI graphics engine; delegates to `win32u!NtGdiUnmapMemFont` (unmaps mem font within the GDI graphics engine; delegates to `win32k!W32GetSessionState`); reaches syscall(s) `NtGdiUnmapMemFont`.
+Routine `NtGdiUnmapMemFont` in the GDI graphics engine (`gdi32full.dll`) unmaps mem font; invokes `win32u!NtGdiUnmapMemFont`; reaches syscall(s) `NtGdiUnmapMemFont`.
 
 - **Internal Behavior / Modes:** Thin forwarding/tail-call wrapper delegating directly to inner implementation.
 - **Direct Callees:** `win32u!NtGdiUnmapMemFont`
@@ -19980,7 +19980,7 @@ if (res.has_value() && (*res != 0)) { /* consume *res */ }
 
 **Kind:** `Function` | **Ordinal:** `1835` | **RVA:** `0x89610` | **CC:** `stdcall` | **x86 stack:** `4B`
 
-Executes GDI graphics engine `unrealize object` operation in `gdi32full.dll`; delegates to `win32u!NtGdiUnrealizeObject`; reaches syscall(s) `NtGdiUnrealizeObject`.
+Routine `NtGdiUnrealizeObject` in the GDI graphics engine (`gdi32full.dll`) implements unrealize object; invokes `win32u!NtGdiUnrealizeObject`; reaches syscall(s) `NtGdiUnrealizeObject`.
 
 - **Internal Behavior / Modes:** Thin forwarding/tail-call wrapper delegating directly to inner implementation.
 - **Direct Callees:** `win32u!NtGdiUnrealizeObject`
@@ -20002,7 +20002,7 @@ if (res.has_value() && (*res != 0)) { /* consume *res */ }
 
 **Kind:** `Function` | **Ordinal:** `1836` | **RVA:** `0x89620` | **CC:** `stdcall` | **x86 stack:** `4B`
 
-Updates colors within the GDI graphics engine; delegates to `win32u!NtGdiUpdateColors`; reaches syscall(s) `NtGdiUpdateColors`.
+Routine `NtGdiUpdateColors` in the GDI graphics engine (`gdi32full.dll`) updates colors; invokes `win32u!NtGdiUpdateColors`; reaches syscall(s) `NtGdiUpdateColors`.
 
 - **Internal Behavior / Modes:** Thin forwarding/tail-call wrapper delegating directly to inner implementation.
 - **Direct Callees:** `win32u!NtGdiUpdateColors`
@@ -20011,7 +20011,7 @@ Updates colors within the GDI graphics engine; delegates to `win32u!NtGdiUpdateC
 
 | # | Parameter | Type | Dir | Size (x64/x86) | Description |
 | ---: | :--- | :--- | :---: | :---: | :--- |
-| 0 | `contextValue` | `std::uintptr_t` | `in, opt` | `8/4B` | Value parameter (`std::uintptr_t`) specifying context value. |
+| 0 | `Hdc` | `std::uintptr_t` | `in, opt` | `8/4B` | `std::uintptr_t` argument forwarded by `NtGdiUpdateColors` directly into `__imp_NtGdiUpdateColors` (slot 0) during brush, pen, or color state processing. |
 
 - **Returns:** Returns `std::int32_t`.
 - **Status and boundary behavior** Propagates return/error status from invoked callee(s).
@@ -20024,7 +20024,7 @@ if (res.has_value() && (*res != 0)) { /* consume *res */ }
 
 **Kind:** `Function` | **Ordinal:** `1837` | **RVA:** `0x89630` | **CC:** `stdcall` | **x86 stack:** `4B`
 
-Updates transform within the GDI graphics engine; delegates to `win32u!NtGdiUpdateTransform` (updates transform within the GDI graphics engine; delegates to `win32kfull!APIDCOBJ::APIDCOBJ`, `win32kfull!APIDCOBJ::~APIDCOBJ`); reaches syscall(s) `NtGdiUpdateTransform`.
+Routine `NtGdiUpdateTransform` in the GDI graphics engine (`gdi32full.dll`) updates transform; invokes `win32u!NtGdiUpdateTransform`; reaches syscall(s) `NtGdiUpdateTransform`.
 
 - **Internal Behavior / Modes:** Thin forwarding/tail-call wrapper delegating directly to inner implementation.
 - **Direct Callees:** `win32u!NtGdiUpdateTransform`
@@ -20046,7 +20046,7 @@ if (res.has_value()) { /* consume *res */ }
 
 **Kind:** `Function` | **Ordinal:** `1838` | **RVA:** `0x89640` | **CC:** `stdcall` | **x86 stack:** `4B`
 
-Executes GDI graphics engine `widen path` operation in `gdi32full.dll`; delegates to `win32u!NtGdiWidenPath`; reaches syscall(s) `NtGdiWidenPath`.
+Routine `NtGdiWidenPath` in the GDI graphics engine (`gdi32full.dll`) implements widen path; invokes `win32u!NtGdiWidenPath`; reaches syscall(s) `NtGdiWidenPath`.
 
 - **Internal Behavior / Modes:** Thin forwarding/tail-call wrapper delegating directly to inner implementation.
 - **Direct Callees:** `win32u!NtGdiWidenPath`
@@ -20055,7 +20055,7 @@ Executes GDI graphics engine `widen path` operation in `gdi32full.dll`; delegate
 
 | # | Parameter | Type | Dir | Size (x64/x86) | Description |
 | ---: | :--- | :--- | :---: | :---: | :--- |
-| 0 | `contextValue` | `std::uintptr_t` | `in, opt` | `8/4B` | Value parameter (`std::uintptr_t`) specifying context value. |
+| 0 | `Hdc` | `std::uintptr_t` | `in, opt` | `8/4B` | `std::uintptr_t` argument forwarded by `NtGdiWidenPath` directly into `__imp_NtGdiWidenPath` (slot 0) during clipping region or path processing. |
 
 - **Returns:** Returns `std::int32_t`.
 - **Status and boundary behavior** Propagates return/error status from invoked callee(s).
@@ -20068,7 +20068,7 @@ if (res.has_value() && (*res != 0)) { /* consume *res */ }
 
 **Kind:** `Function` | **Ordinal:** `1839` | **RVA:** `0x89650` | **CC:** `stdcall` | **x86 stack:** `20B`
 
-Executes GDI graphics engine `xformobj b apply xform` operation in `gdi32full.dll`; delegates to `win32u!NtGdiXFORMOBJ_bApplyXform`; reaches syscall(s) `NtGdiXFORMOBJ_bApplyXform`.
+Routine `NtGdiXFORMOBJ_bApplyXform` in the GDI graphics engine (`gdi32full.dll`) implements b apply xform; invokes `win32u!NtGdiXFORMOBJ_bApplyXform`; reaches syscall(s) `NtGdiXFORMOBJ_bApplyXform`.
 
 - **Internal Behavior / Modes:** Thin forwarding/tail-call wrapper delegating directly to inner implementation.
 - **Direct Callees:** `win32u!NtGdiXFORMOBJ_bApplyXform`
@@ -20081,7 +20081,7 @@ Executes GDI graphics engine `xformobj b apply xform` operation in `gdi32full.dl
 | 1 | `mode` | `std::uint32_t` | `in` | `4/4B` | Bitmask or mode selector (`std::uint32_t`) controlling mode behavior. |
 | 2 | `points` | `std::uint32_t` | `in` | `4/4B` | Value parameter (`std::uint32_t`) specifying points. |
 | 3 | `inValue` | `void*` | `inout` | `8/4B` | Pointer (`void*`) referencing in value storage. |
-| 4 | `outValue` | `void*` | `out` | `8/4B` | Pointer (`void*`) to caller-supplied storage receiving out value on output. |
+| 4 | `gdiResultPtr` | `void*` | `out` | `8/4B` | Writable `void*` destination populated by `NtGdiXFORMOBJ_bApplyXform` with GDI graphics output data. |
 
 - **Returns:** Returns `std::uintptr_t`.
 - **Status and boundary behavior** Propagates return/error status from invoked callee(s).
@@ -20094,7 +20094,7 @@ if (res.has_value()) { /* consume *res */ }
 
 **Kind:** `Function` | **Ordinal:** `1840` | **RVA:** `0x89660` | **CC:** `stdcall` | **x86 stack:** `8B`
 
-Executes GDI graphics engine `xformobj i get xform` operation in `gdi32full.dll`; delegates to `win32u!NtGdiXFORMOBJ_iGetXform`; reaches syscall(s) `NtGdiXFORMOBJ_iGetXform`.
+Routine `NtGdiXFORMOBJ_iGetXform` in the GDI graphics engine (`gdi32full.dll`) implements i get xform; invokes `win32u!NtGdiXFORMOBJ_iGetXform`; reaches syscall(s) `NtGdiXFORMOBJ_iGetXform`.
 
 - **Internal Behavior / Modes:** Thin forwarding/tail-call wrapper delegating directly to inner implementation.
 - **Direct Callees:** `win32u!NtGdiXFORMOBJ_iGetXform`
@@ -20117,7 +20117,7 @@ if (res.has_value()) { /* consume *res */ }
 
 **Kind:** `Function` | **Ordinal:** `1841` | **RVA:** `0x89670` | **CC:** `stdcall` | **x86 stack:** `16B`
 
-Executes GDI graphics engine `xlateobj c get palette` operation in `gdi32full.dll`; delegates to `win32u!NtGdiXLATEOBJ_cGetPalette`; reaches syscall(s) `NtGdiXLATEOBJ_cGetPalette`.
+Routine `NtGdiXLATEOBJ_cGetPalette` in the GDI graphics engine (`gdi32full.dll`) implements c get palette; invokes `win32u!NtGdiXLATEOBJ_cGetPalette`; reaches syscall(s) `NtGdiXLATEOBJ_cGetPalette`.
 
 - **Internal Behavior / Modes:** Thin forwarding/tail-call wrapper delegating directly to inner implementation.
 - **Direct Callees:** `win32u!NtGdiXLATEOBJ_cGetPalette`
@@ -20143,7 +20143,7 @@ if (res.has_value()) { /* consume *res */ }
 
 **Kind:** `Function` | **Ordinal:** `1842` | **RVA:** `0x89680` | **CC:** `stdcall` | **x86 stack:** `4B`
 
-Executes GDI graphics engine `xlateobj h get color transform` operation in `gdi32full.dll`; delegates to `win32u!NtGdiXLATEOBJ_hGetColorTransform`; reaches syscall(s) `NtGdiXLATEOBJ_hGetColorTransform`.
+Routine `NtGdiXLATEOBJ_hGetColorTransform` in the GDI graphics engine (`gdi32full.dll`) implements h get color transform; invokes `win32u!NtGdiXLATEOBJ_hGetColorTransform`; reaches syscall(s) `NtGdiXLATEOBJ_hGetColorTransform`.
 
 - **Internal Behavior / Modes:** Thin forwarding/tail-call wrapper delegating directly to inner implementation.
 - **Direct Callees:** `win32u!NtGdiXLATEOBJ_hGetColorTransform`
@@ -20165,7 +20165,7 @@ if (res.has_value()) { /* consume *res */ }
 
 **Kind:** `Function` | **Ordinal:** `1843` | **RVA:** `0x89690` | **CC:** `stdcall` | **x86 stack:** `8B`
 
-Executes GDI graphics engine `xlateobj i xlate` operation in `gdi32full.dll`; delegates to `win32u!NtGdiXLATEOBJ_iXlate`; reaches syscall(s) `NtGdiXLATEOBJ_iXlate`.
+Routine `NtGdiXLATEOBJ_iXlate` in the GDI graphics engine (`gdi32full.dll`) implements i xlate; invokes `win32u!NtGdiXLATEOBJ_iXlate`; reaches syscall(s) `NtGdiXLATEOBJ_iXlate`.
 
 - **Internal Behavior / Modes:** Thin forwarding/tail-call wrapper delegating directly to inner implementation.
 - **Direct Callees:** `win32u!NtGdiXLATEOBJ_iXlate`
@@ -20552,7 +20552,7 @@ if (res.has_value() && (*res != 0)) { /* consume *res */ }
 
 **Kind:** `Function` | **Ordinal:** `1858` | **RVA:** `0x17690` | **CC:** `stdcall` | **x86 stack:** `12B`
 
-Executes Kernel Power Manager `ly bezier to impl` operation in `gdi32full.dll`; delegates to `gdi32!pldcGet`, `gdi32full!MDC::pvNewRecord`, `gdi32full!MDC::vFlushBounds`, `gdi32full!vSAPCallback`; reaches syscall(s) `NtGdiPolyPolyDraw`; propagates failure codes via `SetLastError()`.
+Routine `PolyBezierToImpl` in the GDI graphics engine (`gdi32full.dll`) implements poly bezier to impl; invokes `gdi32!pldcGet`, `gdi32full!MDC::pvNewRecord`, `gdi32full!MDC::vFlushBounds`; reaches syscall(s) `NtGdiPolyPolyDraw`.
 
 - **Internal Behavior / Modes:** Checks flag/bitmask branch(es): `hdc & 0x7F0000`; Reports failure details via thread-local `SetLastError` / `RtlSetLastWin32Error`.
 - **Direct Callees:** `gdi32!pldcGet`, `gdi32full!MDC::pvNewRecord`, `gdi32full!MDC::vFlushBounds`, `gdi32full!vSAPCallback`, `win32u!NtGdiPolyPolyDraw`, `gdi32!GdiSetLastError`, `gdi32full!MRBP::vInit`, `gdi32!StartPage`
@@ -20577,7 +20577,7 @@ if (res.has_value() && (*res != 0)) { /* consume *res */ }
 
 **Kind:** `Function` | **Ordinal:** `1859` | **RVA:** `0x568E0` | **CC:** `stdcall` | **x86 stack:** `16B`
 
-Executes Kernel Power Manager `ly draw impl` operation in `gdi32full.dll`; delegates to `gdi32!pldcGet`, `win32u!NtGdiPolyDraw`, `gdi32full!MF_PolyDraw`, `gdi32full!vSAPCallback`; reaches syscall(s) `NtGdiPolyDraw`; propagates failure codes via `SetLastError()`.
+Routine `PolyDrawImpl` in the GDI graphics engine (`gdi32full.dll`) implements poly draw impl; invokes `gdi32!pldcGet`, `win32u!NtGdiPolyDraw`, `gdi32full!MF_PolyDraw`; reaches syscall(s) `NtGdiPolyDraw`.
 
 - **Internal Behavior / Modes:** Checks flag/bitmask branch(es): `hdc & 0x7F0000`; Reports failure details via thread-local `SetLastError` / `RtlSetLastWin32Error`.
 - **Direct Callees:** `gdi32!pldcGet`, `win32u!NtGdiPolyDraw`, `gdi32full!MF_PolyDraw`, `gdi32full!vSAPCallback`, `gdi32!StartPage`, `gdi32!GdiSetLastError`
@@ -20603,7 +20603,7 @@ if (res.has_value() && (*res != 0)) { /* consume *res */ }
 
 **Kind:** `Function` | **Ordinal:** `1860` | **RVA:** `0x2F820` | **CC:** `stdcall` | **x86 stack:** `20B`
 
-Executes Kernel Power Manager `ly pat blt` operation in `gdi32full.dll`; delegates to `gdi32full!HANDLE_TO_INDEX`, `gdi32!GdiGetEntry`, `user32!IsThreadDesktopComposited`, `win32u!NtGdiPolyPatBlt`; reaches syscall(s) `NtGdiPolyPatBlt`, `NtGdiPatBlt`, `NtAlertThreadByThreadId`.
+Routine `PolyPatBlt` in the GDI graphics engine (`gdi32full.dll`) implements poly pat blt; invokes `gdi32full!HANDLE_TO_INDEX`, `gdi32!GdiGetEntry`, `user32!IsThreadDesktopComposited`; reaches syscall(s) `NtGdiPolyPatBlt`, `NtGdiPatBlt`.
 
 - **Internal Behavior / Modes:** Accesses per-thread `TEB` state (`NtCurrentTeb()`); Checks flag/bitmask branch(es): `hdc & 0x7F0000`.
 - **Direct Callees:** `gdi32full!HANDLE_TO_INDEX`, `gdi32!GdiGetEntry`, `user32!IsThreadDesktopComposited`, `win32u!NtGdiPolyPatBlt`, `gdi32!SelectObject`, `gdi32full!PatBlt`, `ucrtbase!memmove`, `win32u!NtGdiFlush`, `gdi32full!TraceLoggingGdiBatchInProcessing`
@@ -20782,7 +20782,7 @@ if (res.has_value() && (*res != 0)) { /* consume *res */ }
 
 **Kind:** `Function` | **Ordinal:** `1867` | **RVA:** `0x705F0` | **CC:** `stdcall` | **x86 stack:** `12B`
 
-Executes Kernel Power Manager `lyline to impl` operation in `gdi32full.dll`; delegates to `win32u!NtGdiPolyPolyDraw`, `gdi32!pldcGet`, `gdi32full!vSAPCallback`, `gdi32!StartPage`; reaches syscall(s) `NtGdiPolyPolyDraw`; propagates failure codes via `SetLastError()`.
+Routine `PolylineToImpl` in the GDI graphics engine (`gdi32full.dll`) implements polyline to impl; invokes `win32u!NtGdiPolyPolyDraw`, `gdi32!pldcGet`, `gdi32full!vSAPCallback`; reaches syscall(s) `NtGdiPolyPolyDraw`.
 
 - **Internal Behavior / Modes:** Checks flag/bitmask branch(es): `hdc & 0x7F0000`; Reports failure details via thread-local `SetLastError` / `RtlSetLastWin32Error`.
 - **Direct Callees:** `win32u!NtGdiPolyPolyDraw`, `gdi32!pldcGet`, `gdi32full!vSAPCallback`, `gdi32!StartPage`, `gdi32full!MF_Poly`, `gdi32!GdiSetLastError`
@@ -20832,7 +20832,7 @@ if (res.has_value() && (*res != 0)) { /* consume *res */ }
 
 **Kind:** `Function` | **Ordinal:** `1869` | **RVA:** `0x89C90` | **CC:** `stdcall` | **x86 stack:** `12B` | [Microsoft Learn](https://learn.microsoft.com/en-us/windows/win32/api/wingdi/nf-wingdi-ptvisible)
 
-The PtVisible function determines whether the specified point is within the clipping region of a device context.
+The PtVisible function determines whether the specified point is across the clipping region of a device context.
 
 - **Internal Behavior / Modes:** Thin forwarding/tail-call wrapper delegating directly to inner implementation.
 - **Direct Callees:** `win32u!NtGdiPtVisible`
@@ -20857,7 +20857,7 @@ if (res.has_value() && (*res != 0)) { /* consume *res */ }
 
 **Kind:** `Function` | **Ordinal:** `1870` | **RVA:** `0x239D0` | **CC:** `stdcall` | **x86 stack:** `0B`
 
-Queries font assoc status within the Win32 GDI subsystem; delegates to `win32u!NtGdiQueryFontAssocInfo`; reaches syscall(s) `NtGdiQueryFontAssocInfo`.
+Routine `QueryFontAssocStatus` in the GDI graphics engine (`gdi32full.dll`) implements font assoc status; invokes `win32u!NtGdiQueryFontAssocInfo`; reaches syscall(s) `NtGdiQueryFontAssocInfo`.
 
 - **Internal Behavior / Modes:** Executes 1 conditional branch(es) and 0 loop(s) across ~15 decompiled lines.
 - **Direct Callees:** `win32u!NtGdiQueryFontAssocInfo`
@@ -20898,7 +20898,7 @@ if (res.has_value()) { /* consume *res */ }
 
 **Kind:** `Function` | **Ordinal:** `1872` | **RVA:** `0x6FFE0` | **CC:** `stdcall` | **x86 stack:** `8B` | [Microsoft Learn](https://learn.microsoft.com/en-us/windows/win32/api/wingdi/nf-wingdi-rectvisible)
 
-The RectVisible function determines whether any part of the specified rectangle lies within the clipping region of a device context.
+The RectVisible function determines whether any part of the specified rectangle lies across the clipping region of a device context.
 
 - **Internal Behavior / Modes:** Thin forwarding/tail-call wrapper delegating directly to inner implementation.
 - **Direct Callees:** `win32u!NtGdiRectVisible`
@@ -20948,7 +20948,7 @@ if (res.has_value() && (*res != 0)) { /* consume *res */ }
 
 **Kind:** `Function` | **Ordinal:** `1043` | **RVA:** `0x27FD0` | **CC:** `stdcall` | **x86 stack:** `20B`
 
-Executes Win32 GDI subsystem `rectangle impl` operation in `gdi32full.dll`; delegates to `win32u!NtGdiRectangle`, `gdi32!pldcGet`, `gdi32!StartPage`, `gdi32full!MF_EllipseRect`; reaches syscall(s) `NtGdiRectangle`; propagates failure codes via `SetLastError()`.
+Routine `RectangleImpl` in the GDI graphics engine (`gdi32full.dll`) implements rectangle impl; invokes `win32u!NtGdiRectangle`, `gdi32!pldcGet`, `gdi32!StartPage`; reaches syscall(s) `NtGdiRectangle`.
 
 - **Internal Behavior / Modes:** Accesses per-thread `TEB` state (`NtCurrentTeb()`); Checks flag/bitmask branch(es): `hdc & 0x7F0000`; Reports failure details via thread-local `SetLastError` / `RtlSetLastWin32Error`.
 - **Direct Callees:** `win32u!NtGdiRectangle`, `gdi32!pldcGet`, `gdi32!StartPage`, `gdi32full!MF_EllipseRect`, `gdi32!GdiSetLastError`, `gdi32full!MF16_RecordParms5`, `gdi32full!vSAPCallback`
@@ -21071,7 +21071,7 @@ if (res.has_value() && (*res != 0)) { /* consume *res */ }
 
 **Kind:** `Function` | **Ordinal:** `1878` | **RVA:** `0x8ABA0` | **CC:** `stdcall` | **x86 stack:** `8B`
 
-Removes font resource tracking within the Win32 GDI subsystem; delegates to `ucrtbase!memset`, `kernel32!lstrlenAStub`, `ntdll!RtlMultiByteToUnicodeN`, `gdi32!RemoveFontResourceW`; reaches syscall(s) `NtAllocateVirtualMemory`, `NtClose`, `NtContinueEx`.
+Routine `RemoveFontResourceTracking` in the GDI graphics engine (`gdi32full.dll`) removes font resource tracking; invokes `ucrtbase!memset`, `kernel32!lstrlenAStub`, `ntdll!RtlMultiByteToUnicodeN`; reaches syscall(s) `NtAllocateVirtualMemory`, `NtClose`.
 
 - **Internal Behavior / Modes:** Executes 2 conditional branch(es) and 0 loop(s) across ~26 decompiled lines.
 - **Direct Callees:** `ucrtbase!memset`, `kernel32!lstrlenAStub`, `ntdll!RtlMultiByteToUnicodeN`, `gdi32!RemoveFontResourceW`, `gdi32full!bMakePathNameW`, `gdi32full!bFileIsOnTheHardDrive`, `gdi32full!RemoveFontResourceEntry`
@@ -21096,7 +21096,7 @@ if (res.has_value() && (*res != 0)) { /* consume *res */ }
 
 **Kind:** `Function` | **Ordinal:** `1879` | **RVA:** `0x85770` | **CC:** `stdcall` | **x86 stack:** `4B`
 
-Removes font resource w impl within the Win32 GDI subsystem; delegates to `gdi32full!RemoveFontResourceExW` (the RemoveFontResourceEx function removes the fonts in the specified file from the system font table); reaches syscall(s) `NtAlertThreadByThreadIdEx`, `NtAllocateVirtualMemory`, `NtContinueEx`.
+Routine `RemoveFontResourceWImpl` in the GDI graphics engine (`gdi32full.dll`) removes font resource (UTF-16) impl; invokes `gdi32full!RemoveFontResourceExW`; reaches syscall(s) `NtAlertThreadByThreadIdEx`, `NtAllocateVirtualMemory`.
 
 - **Internal Behavior / Modes:** Thin forwarding/tail-call wrapper delegating directly to inner implementation.
 - **Direct Callees:** `gdi32full!RemoveFontResourceExW`
@@ -21143,7 +21143,7 @@ if (res.has_value() && (*res != nullptr)) { /* consume *res */ }
 
 **Kind:** `Function` | **Ordinal:** `1044` | **RVA:** `0x94F90` | **CC:** `stdcall` | **x86 stack:** `8B`
 
-Resets dcw impl within the Win32 GDI subsystem; delegates to `gdi32full!ResetDCWInternal`.
+Routine `ResetDCWImpl` in the GDI graphics engine (`gdi32full.dll`) resets DCW impl; invokes `gdi32full!ResetDCWInternal`.
 
 - **Internal Behavior / Modes:** Thin forwarding/tail-call wrapper delegating directly to inner implementation.
 - **Direct Callees:** `gdi32full!ResetDCWInternal`
@@ -21213,7 +21213,7 @@ if (res.has_value() && (*res != 0)) { /* consume *res */ }
 
 **Kind:** `Function` | **Ordinal:** `1045` | **RVA:** `0x2E6A0` | **CC:** `stdcall` | **x86 stack:** `8B`
 
-Restores dc impl within the Win32 GDI subsystem; delegates to `gdi32full!HANDLE_TO_INDEX`, `gdi32!GdiGetEntry`, `win32u!NtGdiRestoreDC`, `gdi32full!IcmRestoreDC`; reaches syscall(s) `NtGdiRestoreDC`, `NtAllocateVirtualMemory`, `NtClose`; synchronizes via `RtlEnterCriticalSection`.
+Routine `RestoreDCImpl` in the GDI graphics engine (`gdi32full.dll`) restores device context impl; invokes `gdi32full!HANDLE_TO_INDEX`, `gdi32!GdiGetEntry`, `win32u!NtGdiRestoreDC`; reaches syscall(s) `NtGdiRestoreDC`, `NtAllocateVirtualMemory`.
 
 - **Internal Behavior / Modes:** Checks flag/bitmask branch(es): `param1 & 0x7F0000`; Reports failure details via thread-local `SetLastError` / `RtlSetLastWin32Error`; Acquires synchronization primitive(s): `RtlEnterCriticalSection`.
 - **Synchronization / Locks:** `RtlEnterCriticalSection`, `Critical Section`
@@ -21289,7 +21289,7 @@ if (res.has_value() && (*res != 0)) { /* consume *res */ }
 
 **Kind:** `Function` | **Ordinal:** `1046` | **RVA:** `0x2F550` | **CC:** `stdcall` | **x86 stack:** `4B`
 
-Saves dc impl within the Win32 GDI subsystem; delegates to `gdi32full!HANDLE_TO_INDEX`, `gdi32!GdiGetEntry`, `win32u!NtGdiSaveDC`, `gdi32full!RecordParms`; reaches syscall(s) `NtGdiSaveDC`; propagates failure codes via `SetLastError()`.
+Routine `SaveDCImpl` in the GDI graphics engine (`gdi32full.dll`) saves device context impl; invokes `gdi32full!HANDLE_TO_INDEX`, `gdi32!GdiGetEntry`, `win32u!NtGdiSaveDC`; reaches syscall(s) `NtGdiSaveDC`.
 
 - **Internal Behavior / Modes:** Checks flag/bitmask branch(es): `param1 & 0x7F0000`; Reports failure details via thread-local `SetLastError` / `RtlSetLastWin32Error`.
 - **Direct Callees:** `gdi32full!HANDLE_TO_INDEX`, `gdi32!GdiGetEntry`, `win32u!NtGdiSaveDC`, `gdi32full!RecordParms`, `gdi32full!IcmRestoreDC`, `gdi32!pldcGet`, `gdi32full!MF_Record`, `gdi32full!IcmSaveDC`, `gdi32!GdiSetLastError`
@@ -22494,7 +22494,7 @@ if (res.has_value() && (*res != 0)) { /* consume *res */ }
 
 **Kind:** `Function` | **Ordinal:** `1047` | **RVA:** `0x92850` | **CC:** `stdcall` | **x86 stack:** `8B`
 
-Executes Security Reference Monitor `lect brush local` operation in `gdi32full.dll`; invoked by `gdi32!SelectBrushLocal`, `gdi32!SelectFontLocal`.
+Routine `SelectBrushLocal` in the GDI graphics engine (`gdi32full.dll`) selects brush local; is called by `gdi32!SelectBrushLocal`, `gdi32!SelectFontLocal`.
 
 - **Internal Behavior / Modes:** Straight-line execution (~8 decompiled lines, zero internal branches).
 - **Callers (2 across corpus):** `gdi32!SelectBrushLocal`, `gdi32!SelectFontLocal`
@@ -22538,7 +22538,7 @@ if (res.has_value() && (*res != 0)) { /* consume *res */ }
 
 **Kind:** `Function` | **Ordinal:** `1928` | **RVA:** `0x6FA00` | **CC:** `stdcall` | **x86 stack:** `8B`
 
-Executes Security Reference Monitor `lect clip path impl` operation in `gdi32full.dll`; delegates to `gdi32!pldcGet`, `gdi32full!MF_SelectClipPath`, `win32u!NtGdiSelectClipPath`, `gdi32!GdiSetLastError`; reaches syscall(s) `NtGdiSelectClipPath`; propagates failure codes via `SetLastError()`.
+Routine `SelectClipPathImpl` in the GDI graphics engine (`gdi32full.dll`) selects clip path impl; invokes `gdi32!pldcGet`, `gdi32full!MF_SelectClipPath`, `win32u!NtGdiSelectClipPath`; reaches syscall(s) `NtGdiSelectClipPath`.
 
 - **Internal Behavior / Modes:** Checks flag/bitmask branch(es): `hdc & 0x7F0000`; Reports failure details via thread-local `SetLastError` / `RtlSetLastWin32Error`.
 - **Direct Callees:** `gdi32!pldcGet`, `gdi32full!MF_SelectClipPath`, `win32u!NtGdiSelectClipPath`, `gdi32!GdiSetLastError`
@@ -22584,7 +22584,7 @@ if (res.has_value() && (*res != 0)) { /* consume *res */ }
 
 **Kind:** `Function` | **Ordinal:** `1930` | **RVA:** `0x5E460` | **CC:** `stdcall` | **x86 stack:** `8B`
 
-Executes Security Reference Monitor `lect clip rgn impl` operation in `gdi32full.dll`; delegates to `gdi32!ExtSelectClipRgn`.
+Routine `SelectClipRgnImpl` in the GDI graphics engine (`gdi32full.dll`) selects clip rgn impl; invokes `gdi32!ExtSelectClipRgn`.
 
 - **Internal Behavior / Modes:** Thin forwarding/tail-call wrapper delegating directly to inner implementation.
 - **Direct Callees:** `gdi32!ExtSelectClipRgn`
@@ -22607,7 +22607,7 @@ if (res.has_value() && (*res != 0)) { /* consume *res */ }
 
 **Kind:** `Function` | **Ordinal:** `1048` | **RVA:** `0x92850` | **CC:** `stdcall` | **x86 stack:** `8B`
 
-Executes Security Reference Monitor `lect font local` operation in `gdi32full.dll`; invoked by `gdi32!SelectBrushLocal`, `gdi32!SelectFontLocal`.
+Routine `SelectFontLocal` in the GDI graphics engine (`gdi32full.dll`) selects font local; is called by `gdi32!SelectBrushLocal`, `gdi32!SelectFontLocal`.
 
 - **Internal Behavior / Modes:** Straight-line execution (~8 decompiled lines, zero internal branches).
 - **Callers (2 across corpus):** `gdi32!SelectBrushLocal`, `gdi32!SelectFontLocal`
@@ -22652,7 +22652,7 @@ if (res.has_value()) { /* consume *res */ }
 
 **Kind:** `Function` | **Ordinal:** `1049` | **RVA:** `0x15D70` | **CC:** `stdcall` | **x86 stack:** `8B`
 
-Executes Security Reference Monitor `lect object impl` operation in `gdi32full.dll`; delegates to `gdi32!GdiGetEntry`, `win32u!NtGdiSelectBitmap`, `gdi32full!IcmUpdateLocalDCColorSpace`, `gdi32full!IcmCreateColorTransform`; reaches syscall(s) `NtGdiSelectBitmap`, `NtAlertThreadByThreadIdEx`, `NtQueryVirtualMemory`; propagates failure codes via `SetLastError()`.
+Routine `SelectObjectImpl` in the GDI graphics engine (`gdi32full.dll`) selects object impl; invokes `gdi32!GdiGetEntry`, `win32u!NtGdiSelectBitmap`, `gdi32full!IcmUpdateLocalDCColorSpace`; reaches syscall(s) `NtGdiSelectBitmap`, `NtAlertThreadByThreadIdEx`.
 
 - **Internal Behavior / Modes:** Accesses per-thread `TEB` state (`NtCurrentTeb()`); Checks flag/bitmask branch(es): `hcs & 0xFF0000`, `hcs & 0xFFFF0000`, `hrgn & 0x7F0000`, `hdc & 0x7F0000`; Reports failure details via thread-local `SetLastError` / `RtlSetLastWin32Error`.
 - **Direct Callees:** `gdi32!GdiGetEntry`, `win32u!NtGdiSelectBitmap`, `gdi32full!IcmUpdateLocalDCColorSpace`, `gdi32full!IcmCreateColorTransform`, `gdi32full!IcmSelectColorTransform`, `gdi32full!IcmDeleteDCColorTransforms`, `ntdll!RtlSetLastWin32Error`, `gdi32!GdiSetLastError`, `win32u!NtGdiFlush`, `win32u!NtGdiSelectFont`
@@ -22748,7 +22748,7 @@ if (res.has_value() && (*res != 0)) { /* consume *res */ }
 
 **Kind:** `Function` | **Ordinal:** `1935` | **RVA:** `0x6D660` | **CC:** `stdcall` | **x86 stack:** `8B`
 
-Executes Security Reference Monitor `t bitmap attributes` operation in `gdi32full.dll`; delegates to `win32u!NtGdiSetBitmapAttributes` (updates or configures bitmap attributes within the GDI graphics engine; delegates to `win32kfull!GreMakeBitmapStock`); reaches syscall(s) `NtGdiSetBitmapAttributes`.
+Routine `SetBitmapAttributes` in the GDI graphics engine (`gdi32full.dll`) configures bitmap attributes; invokes `win32u!NtGdiSetBitmapAttributes`; reaches syscall(s) `NtGdiSetBitmapAttributes`.
 
 - **Internal Behavior / Modes:** Executes 1 conditional branch(es) and 0 loop(s) across ~10 decompiled lines.
 - **Direct Callees:** `win32u!NtGdiSetBitmapAttributes`
@@ -22758,7 +22758,7 @@ Executes Security Reference Monitor `t bitmap attributes` operation in `gdi32ful
 
 | # | Parameter | Type | Dir | Size (x64/x86) | Description |
 | ---: | :--- | :--- | :---: | :---: | :--- |
-| 0 | `contextValue` | `std::uintptr_t` | `in, opt` | `8/4B` | Value parameter (`std::uintptr_t`) specifying context value. |
+| 0 | `reservedAbiField` | `std::uintptr_t` | `in, opt` | `8/4B` | Reserved `std::uintptr_t` ABI slot not read by `SetBitmapAttributes` in GDI graphics; callers should pass zero for calling-convention compatibility. |
 | 1 | `value` | `std::int32_t` | `in` | `4/4B` | Value parameter (`std::int32_t`) specifying value. |
 
 - **Returns:** Returns `std::uintptr_t`.
@@ -22869,7 +22869,7 @@ if (res.has_value() && (*res != 0)) { /* consume *res */ }
 
 **Kind:** `Function` | **Ordinal:** `1940` | **RVA:** `0x15370` | **CC:** `stdcall` | **x86 stack:** `8B`
 
-Executes Security Reference Monitor `t bk mode impl` operation in `gdi32full.dll`; delegates to `gdi32!GdiGetEntry`, `gdi32full!plinkGet`, `gdi32full!AttemptWrite`, `gdi32!GdiSetLastError`; propagates failure codes via `SetLastError()`.
+Routine `SetBkModeImpl` in the GDI graphics engine (`gdi32full.dll`) configures bk mode impl; invokes `gdi32!GdiGetEntry`, `gdi32full!plinkGet`, `gdi32full!AttemptWrite`.
 
 - **Internal Behavior / Modes:** Checks flag/bitmask branch(es): `hdc & 0x7F0000`; Reports failure details via thread-local `SetLastError` / `RtlSetLastWin32Error`.
 - **Direct Callees:** `gdi32!GdiGetEntry`, `gdi32full!plinkGet`, `gdi32full!AttemptWrite`, `gdi32!GdiSetLastError`, `gdi32!pldcGet`, `gdi32full!MF_SetD`
@@ -22917,7 +22917,7 @@ if (res.has_value()) { /* consume *res */ }
 
 **Kind:** `Function` | **Ordinal:** `1942` | **RVA:** `0x89CF0` | **CC:** `stdcall` | **x86 stack:** `8B`
 
-Executes Security Reference Monitor `t brush attributes` operation in `gdi32full.dll`; delegates to `win32u!NtGdiSetBrushAttributes` (updates or configures brush attributes within the GDI graphics engine; delegates to `win32k!W32GetSessionState`); reaches syscall(s) `NtGdiSetBrushAttributes`.
+Routine `SetBrushAttributes` in the GDI graphics engine (`gdi32full.dll`) configures brush attributes; invokes `win32u!NtGdiSetBrushAttributes`; reaches syscall(s) `NtGdiSetBrushAttributes`.
 
 - **Internal Behavior / Modes:** Executes 1 conditional branch(es) and 0 loop(s) across ~10 decompiled lines.
 - **Direct Callees:** `win32u!NtGdiSetBrushAttributes`
@@ -22927,7 +22927,7 @@ Executes Security Reference Monitor `t brush attributes` operation in `gdi32full
 
 | # | Parameter | Type | Dir | Size (x64/x86) | Description |
 | ---: | :--- | :--- | :---: | :---: | :--- |
-| 0 | `contextValue` | `std::uintptr_t` | `in, opt` | `8/4B` | Value parameter (`std::uintptr_t`) specifying context value. |
+| 0 | `reservedAbiField` | `std::uintptr_t` | `in, opt` | `8/4B` | Reserved `std::uintptr_t` ABI slot not read by `SetBrushAttributes` in GDI graphics; callers should pass zero for calling-convention compatibility. |
 | 1 | `value` | `std::int32_t` | `in` | `4/4B` | Value parameter (`std::int32_t`) specifying value. |
 
 - **Returns:** Returns `std::uintptr_t`.
@@ -23197,7 +23197,7 @@ if (res.has_value()) { /* consume *res */ }
 
 **Kind:** `Function` | **Ordinal:** `1953` | **RVA:** `0x8AC90` | **CC:** `stdcall` | **x86 stack:** `4B`
 
-Executes Security Reference Monitor `t font enumeration` operation in `gdi32full.dll`; delegates to `win32u!NtGdiSetFontEnumeration` (updates or configures font enumeration within the GDI graphics engine; propagates failure codes via `SetLastError()`); reaches syscall(s) `NtGdiSetFontEnumeration`.
+Routine `SetFontEnumeration` in the GDI graphics engine (`gdi32full.dll`) configures font enumeration; invokes `win32u!NtGdiSetFontEnumeration`; reaches syscall(s) `NtGdiSetFontEnumeration`.
 
 - **Internal Behavior / Modes:** Thin forwarding/tail-call wrapper delegating directly to inner implementation.
 - **Direct Callees:** `win32u!NtGdiSetFontEnumeration`
@@ -23244,7 +23244,7 @@ if (res.has_value() && (*res != 0)) { /* consume *res */ }
 
 **Kind:** `Function` | **Ordinal:** `1050` | **RVA:** `0x4AC00` | **CC:** `stdcall` | **x86 stack:** `8B`
 
-Executes Security Reference Monitor `t icm mode impl` operation in `gdi32full.dll`; delegates to `gdi32full!HANDLE_TO_INDEX`, `gdi32!GdiGetEntry`, `gdi32!pldcGet`, `gdi32full!MF_SetD`; reaches syscall(s) `NtGdiSetIcmMode`, `NtGdiFlush`; propagates failure codes via `SetLastError()`.
+Routine `SetICMModeImpl` in the GDI graphics engine (`gdi32full.dll`) configures ICM mode impl; invokes `gdi32full!HANDLE_TO_INDEX`, `gdi32!GdiGetEntry`, `gdi32!pldcGet`; reaches syscall(s) `NtGdiSetIcmMode`, `NtGdiFlush`.
 
 - **Internal Behavior / Modes:** Accesses per-thread `TEB` state (`NtCurrentTeb()`); Checks flag/bitmask branch(es): `hdc & 0x7F0000`; Reports failure details via thread-local `SetLastError` / `RtlSetLastWin32Error`.
 - **Direct Callees:** `gdi32full!HANDLE_TO_INDEX`, `gdi32!GdiGetEntry`, `gdi32!pldcGet`, `gdi32full!MF_SetD`, `gdi32!GdiSetLastError`, `gdi32!GetDeviceCaps`, `gdi32full!IcmInitIcmInfo`, `win32u!NtGdiSetIcmMode`, `win32u!NtGdiFlush`, `gdi32full!IcmSelectColorTransform`
@@ -23340,7 +23340,7 @@ if (res.has_value()) { /* consume *res */ }
 
 **Kind:** `Function` | **Ordinal:** `1958` | **RVA:** `0x73020` | **CC:** `stdcall` | **x86 stack:** `12B`
 
-Executes Security Reference Monitor `t layout width` operation in `gdi32full.dll`; delegates to `gdi32full!HANDLE_TO_INDEX`, `gdi32!GdiGetEntry`, `win32u!NtGdiSetLayout`, `gdi32!GdiSetLastError`; reaches syscall(s) `NtGdiSetLayout`; propagates failure codes via `SetLastError()`.
+Routine `SetLayoutWidth` in the GDI graphics engine (`gdi32full.dll`) configures layout width; invokes `gdi32full!HANDLE_TO_INDEX`, `gdi32!GdiGetEntry`, `win32u!NtGdiSetLayout`; reaches syscall(s) `NtGdiSetLayout`.
 
 - **Internal Behavior / Modes:** Checks flag/bitmask branch(es): `hdc & 0x7F0000`; Reports failure details via thread-local `SetLastError` / `RtlSetLastWin32Error`.
 - **Direct Callees:** `gdi32full!HANDLE_TO_INDEX`, `gdi32!GdiGetEntry`, `win32u!NtGdiSetLayout`, `gdi32!GdiSetLastError`
@@ -23459,7 +23459,7 @@ if (res.has_value() && (*res != 0)) { /* consume *res */ }
 
 **Kind:** `Function` | **Ordinal:** `1963` | **RVA:** `0x6BE60` | **CC:** `stdcall` | **x86 stack:** `12B`
 
-Executes Security Reference Monitor `t miter limit impl` operation in `gdi32full.dll`; delegates to `win32u!NtGdiSetMiterLimit`, `gdi32!pldcGet`, `gdi32full!MF_SetD`, `gdi32!GdiSetLastError`; reaches syscall(s) `NtGdiSetMiterLimit`; propagates failure codes via `SetLastError()`.
+Routine `SetMiterLimitImpl` in the GDI graphics engine (`gdi32full.dll`) configures miter limit impl; invokes `win32u!NtGdiSetMiterLimit`, `gdi32!pldcGet`, `gdi32full!MF_SetD`; reaches syscall(s) `NtGdiSetMiterLimit`.
 
 - **Internal Behavior / Modes:** Checks flag/bitmask branch(es): `hdc & 0x7F0000`; Reports failure details via thread-local `SetLastError` / `RtlSetLastWin32Error`.
 - **Direct Callees:** `win32u!NtGdiSetMiterLimit`, `gdi32!pldcGet`, `gdi32full!MF_SetD`, `gdi32!GdiSetLastError`
@@ -23609,7 +23609,7 @@ if (res.has_value() && (*res != 0)) { /* consume *res */ }
 
 **Kind:** `Function` | **Ordinal:** `1969` | **RVA:** `0x5E530` | **CC:** `stdcall` | **x86 stack:** `8B`
 
-Executes Security Reference Monitor `t poly fill mode impl` operation in `gdi32full.dll`; delegates to `gdi32!pldcGet`, `gdi32full!HANDLE_TO_INDEX`, `gdi32!GdiGetEntry`, `gdi32!GdiSetLastError`; reaches syscall(s) `NtGdiFlush`; propagates failure codes via `SetLastError()`.
+Routine `SetPolyFillModeImpl` in the GDI graphics engine (`gdi32full.dll`) configures poly fill mode impl; invokes `gdi32!pldcGet`, `gdi32full!HANDLE_TO_INDEX`, `gdi32!GdiGetEntry`; reaches syscall(s) `NtGdiFlush`.
 
 - **Internal Behavior / Modes:** Accesses per-thread `TEB` state (`NtCurrentTeb()`); Checks flag/bitmask branch(es): `hdc & 0x7F0000`; Reports failure details via thread-local `SetLastError` / `RtlSetLastWin32Error`.
 - **Direct Callees:** `gdi32!pldcGet`, `gdi32full!HANDLE_TO_INDEX`, `gdi32!GdiGetEntry`, `gdi32!GdiSetLastError`, `gdi32full!MF_SetD`, `win32u!NtGdiFlush`, `gdi32full!RecordParms`
@@ -23657,7 +23657,7 @@ if (res.has_value() && (*res != 0)) { /* consume *res */ }
 
 **Kind:** `Function` | **Ordinal:** `1971` | **RVA:** `0x8B960` | **CC:** `stdcall` | **x86 stack:** `8B`
 
-Executes Security Reference Monitor `t rel abs` operation in `gdi32full.dll`; delegates to `gdi32full!GetAndSetDCDWord`.
+Routine `SetRelAbs` in the GDI graphics engine (`gdi32full.dll`) configures rel abs; invokes `gdi32full!GetAndSetDCDWord`.
 
 - **Internal Behavior / Modes:** Thin forwarding/tail-call wrapper delegating directly to inner implementation.
 - **Direct Callees:** `gdi32full!GetAndSetDCDWord`
@@ -23703,7 +23703,7 @@ if (res.has_value() && (*res != 0)) { /* consume *res */ }
 
 **Kind:** `Function` | **Ordinal:** `1973` | **RVA:** `0x14410` | **CC:** `stdcall` | **x86 stack:** `8B`
 
-Executes Security Reference Monitor `t stretch blt mode impl` operation in `gdi32full.dll`; delegates to `gdi32!GdiGetEntry`, `gdi32!GdiSetLastError`, `gdi32full!plinkGet`, `gdi32full!AttemptWrite`; propagates failure codes via `SetLastError()`.
+Routine `SetStretchBltModeImpl` in the GDI graphics engine (`gdi32full.dll`) configures stretch blt mode impl; invokes `gdi32!GdiGetEntry`, `gdi32!GdiSetLastError`, `gdi32full!plinkGet`.
 
 - **Internal Behavior / Modes:** Checks flag/bitmask branch(es): `hdc & 0x7F0000`; Reports failure details via thread-local `SetLastError` / `RtlSetLastWin32Error`.
 - **Direct Callees:** `gdi32!GdiGetEntry`, `gdi32!GdiSetLastError`, `gdi32full!plinkGet`, `gdi32full!AttemptWrite`, `gdi32!pldcGet`, `gdi32full!MF_SetD`
@@ -23773,7 +23773,7 @@ if (res.has_value()) { /* consume *res */ }
 
 **Kind:** `Function` | **Ordinal:** `1976` | **RVA:** `0x14D00` | **CC:** `stdcall` | **x86 stack:** `8B`
 
-Executes Security Reference Monitor `t text align impl` operation in `gdi32full.dll`; delegates to `gdi32!GdiGetEntry`, `gdi32!GdiSetLastError`, `gdi32full!plinkGet`, `gdi32full!AttemptWrite`; propagates failure codes via `SetLastError()`.
+Routine `SetTextAlignImpl` in the GDI graphics engine (`gdi32full.dll`) configures text align impl; invokes `gdi32!GdiGetEntry`, `gdi32!GdiSetLastError`, `gdi32full!plinkGet`.
 
 - **Internal Behavior / Modes:** Checks flag/bitmask branch(es): `hdc & 0x7F0000`; Reports failure details via thread-local `SetLastError` / `RtlSetLastWin32Error`.
 - **Direct Callees:** `gdi32!GdiGetEntry`, `gdi32!GdiSetLastError`, `gdi32full!plinkGet`, `gdi32full!AttemptWrite`, `gdi32!pldcGet`, `gdi32full!MF_SetD`
@@ -23843,7 +23843,7 @@ if (res.has_value()) { /* consume *res */ }
 
 **Kind:** `Function` | **Ordinal:** `1979` | **RVA:** `0x14730` | **CC:** `stdcall` | **x86 stack:** `8B`
 
-Executes Security Reference Monitor `t text color impl` operation in `gdi32full.dll`; delegates to `gdi32!GdiGetEntry`, `gdi32!GdiSetLastError`, `gdi32full!plinkGet`, `gdi32full!AttemptWrite`; propagates failure codes via `SetLastError()`.
+Routine `SetTextColorImpl` in the GDI graphics engine (`gdi32full.dll`) configures text color impl; invokes `gdi32!GdiGetEntry`, `gdi32!GdiSetLastError`, `gdi32full!plinkGet`.
 
 - **Internal Behavior / Modes:** Checks flag/bitmask branch(es): `hdc & 0x7F0000`; Reports failure details via thread-local `SetLastError` / `RtlSetLastWin32Error`.
 - **Direct Callees:** `gdi32!GdiGetEntry`, `gdi32!GdiSetLastError`, `gdi32full!plinkGet`, `gdi32full!AttemptWrite`, `gdi32!pldcGet`, `gdi32full!MF_SetD`, `gdi32full!IcmTranslateCOLORREF`
@@ -23942,7 +23942,7 @@ if (res.has_value() && (*res != 0)) { /* consume *res */ }
 
 **Kind:** `Function` | **Ordinal:** `1983` | **RVA:** `0x7D2F0` | **CC:** `stdcall` | **x86 stack:** `20B`
 
-Executes Security Reference Monitor `t virtual resolution` operation in `gdi32full.dll`; delegates to `win32u!NtGdiSetVirtualResolution`; reaches syscall(s) `NtGdiSetVirtualResolution`.
+Routine `SetVirtualResolution` in the GDI graphics engine (`gdi32full.dll`) configures virtual resolution; invokes `win32u!NtGdiSetVirtualResolution`; reaches syscall(s) `NtGdiSetVirtualResolution`.
 
 - **Internal Behavior / Modes:** Thin forwarding/tail-call wrapper delegating directly to inner implementation.
 - **Direct Callees:** `win32u!NtGdiSetVirtualResolution`
@@ -24070,7 +24070,7 @@ if (res.has_value() && (*res != 0)) { /* consume *res */ }
 
 **Kind:** `Function` | **Ordinal:** `1988` | **RVA:** `0x27800` | **CC:** `stdcall` | **x86 stack:** `8B`
 
-Executes Security Reference Monitor `t world transform impl` operation in `gdi32full.dll`; delegates to `gdi32!GdiSetLastError`, `gdi32!GdiGetEntry`, `win32u!NtGdiModifyWorldTransform`, `gdi32!pldcGet`; reaches syscall(s) `NtGdiModifyWorldTransform`; propagates failure codes via `SetLastError()`.
+Routine `SetWorldTransformImpl` in the GDI graphics engine (`gdi32full.dll`) configures world transform impl; invokes `gdi32!GdiSetLastError`, `gdi32!GdiGetEntry`, `win32u!NtGdiModifyWorldTransform`; reaches syscall(s) `NtGdiModifyWorldTransform`.
 
 - **Internal Behavior / Modes:** Checks flag/bitmask branch(es): `hdc & 0x7F0000`; Reports failure details via thread-local `SetLastError` / `RtlSetLastWin32Error`.
 - **Direct Callees:** `gdi32!GdiSetLastError`, `gdi32!GdiGetEntry`, `win32u!NtGdiModifyWorldTransform`, `gdi32!pldcGet`, `gdi32full!MF_SetWorldTransform`, `gdi32full!MF_ModifyWorldTransform`
@@ -24140,7 +24140,7 @@ if (res.has_value() && (*res != 0)) { /* consume *res */ }
 
 **Kind:** `Function` | **Ordinal:** `1051` | **RVA:** `0xA0F00` | **CC:** `stdcall` | **x86 stack:** `8B`
 
-Starts doc w impl within the Win32 GDI subsystem; delegates to `gdi32!pldcGet`, `gdi32full!HANDLE_TO_INDEX`, `gdi32!GdiGetEntry`, `gdi32full!TryReadDocInfo`; reaches syscall(s) `NtAlertThreadByThreadIdEx`, `NtQueryVirtualMemory`, `NtSetInformationThread`; propagates failure codes via `SetLastError()`.
+Routine `StartDocWImpl` in the GDI graphics engine (`gdi32full.dll`) starts doc (UTF-16) impl; invokes `gdi32!pldcGet`, `ntdll!RtlSetLastWin32Error`, `gdi32full!HANDLE_TO_INDEX`; reaches syscall(s) `NtAlertThreadByThreadIdEx`, `NtQueryVirtualMemory`.
 
 - **Internal Behavior / Modes:** Checks flag/bitmask branch(es): `hdc & 0x7F0000`; Reports failure details via thread-local `SetLastError` / `RtlSetLastWin32Error`.
 - **Direct Callees:** `gdi32!pldcGet`, `ntdll!RtlSetLastWin32Error`, `gdi32full!HANDLE_TO_INDEX`, `gdi32!GdiGetEntry`, `gdi32full!TryReadDocInfo`, `ntdll!RtlDecodePointer`, `gdi32full!LdcGetUmpd`, `gdi32full!DocumentEventEx`, `gdi32full!UmpdPtr::reset`, `gdi32full!UmpdPtr::operator bool`
@@ -24208,7 +24208,7 @@ if (res.has_value() && (*res != 0)) { /* consume *res */ }
 
 **Kind:** `Function` | **Ordinal:** `1053` | **RVA:** `0x7C890` | **CC:** `stdcall` | **x86 stack:** `4B`
 
-Starts page impl within the Win32 GDI subsystem; delegates to `gdi32!pldcGet`, `gdi32full!MFP_StartPage`, `gdi32full!LdcGetUmpd`, `gdi32full!DocumentEventEx`; reaches syscall(s) `NtGdiStartPage`, `NtAlertThreadByThreadIdEx`, `NtQueryVirtualMemory`; propagates failure codes via `SetLastError()`.
+Routine `StartPageImpl` in the GDI graphics engine (`gdi32full.dll`) starts page impl; invokes `gdi32!pldcGet`, `gdi32full!MFP_StartPage`, `gdi32full!LdcGetUmpd`; reaches syscall(s) `NtGdiStartPage`, `NtAlertThreadByThreadIdEx`.
 
 - **Internal Behavior / Modes:** Accesses per-thread `TEB` state (`NtCurrentTeb()`); Checks flag/bitmask branch(es): `param1 & 0x7F0000`; Reports failure details via thread-local `SetLastError` / `RtlSetLastWin32Error`.
 - **Direct Callees:** `gdi32!pldcGet`, `gdi32full!MFP_StartPage`, `gdi32full!LdcGetUmpd`, `gdi32full!DocumentEventEx`, `gdi32full!UmpdPtr::reset`, `gdi32full!StartPagePrinterEx`, `win32u!NtGdiStartPage`, `gdi32!EndDoc`, `ntdll!RtlSetLastWin32Error`, `gdi32!GdiSetLastError`
@@ -24298,7 +24298,7 @@ if (res.has_value() && (*res != 0)) { /* consume *res */ }
 
 **Kind:** `Function` | **Ordinal:** `1994` | **RVA:** `0x1CC60` | **CC:** `stdcall` | **x86 stack:** `52B`
 
-Scales and copies di bits impl within the Win32 GDI subsystem; delegates to `gdi32full!HANDLE_TO_INDEX`, `gdi32!GdiGetEntry`, `win32u!NtGdiStretchDIBitsInternal`, `ntdll!RtlFreeHeap`; reaches syscall(s) `NtGdiStretchDIBitsInternal`, `NtAlertThreadByThreadIdEx`, `NtAllocateVirtualMemory`; propagates failure codes via `SetLastError()`.
+Routine `StretchDIBitsImpl` in the GDI graphics engine (`gdi32full.dll`) stretches and blits DI bits impl; invokes `gdi32full!HANDLE_TO_INDEX`, `gdi32!GdiGetEntry`, `win32u!NtGdiStretchDIBitsInternal`; reaches syscall(s) `NtGdiStretchDIBitsInternal`, `NtAlertThreadByThreadIdEx`.
 
 - **Internal Behavior / Modes:** Reads process state from `PEB` (`NtCurrentPeb()`); Accesses per-thread `TEB` state (`NtCurrentTeb()`); Checks flag/bitmask branch(es): `hdc & 0x7F0000`; Reports failure details via thread-local `SetLastError` / `RtlSetLastWin32Error`; Dynamically allocates temporary or output heap memory.
 - **Direct Callees:** `gdi32full!HANDLE_TO_INDEX`, `gdi32!GdiGetEntry`, `win32u!NtGdiStretchDIBitsInternal`, `ntdll!RtlFreeHeap`, `ntdll!RtlAllocateHeap`, `gdi32!pldcGet`, `gdi32full!vSAPCallback`, `gdi32!StartPage`, `ucrtbase!memmove`, `gdi32full!hrBitmapScanSize`
@@ -24356,7 +24356,7 @@ if (res.has_value() && (*res != 0)) { /* consume *res */ }
 
 **Kind:** `Function` | **Ordinal:** `1996` | **RVA:** `0x1BB70` | **CC:** `stdcall` | **x86 stack:** `4B`
 
-Executes Win32 GDI subsystem `stroke path impl` operation in `gdi32full.dll`; delegates to `gdi32!pldcGet`, `gdi32full!MF_BoundRecord`, `gdi32full!vSAPCallback`, `win32u!NtGdiStrokePath`; reaches syscall(s) `NtGdiStrokePath`; propagates failure codes via `SetLastError()`.
+Routine `StrokePathImpl` in the GDI graphics engine (`gdi32full.dll`) implements stroke path impl; invokes `gdi32!pldcGet`, `gdi32full!MF_BoundRecord`, `gdi32full!vSAPCallback`; reaches syscall(s) `NtGdiStrokePath`.
 
 - **Internal Behavior / Modes:** Accesses per-thread `TEB` state (`NtCurrentTeb()`); Checks flag/bitmask branch(es): `hdc & 0x7F0000`; Reports failure details via thread-local `SetLastError` / `RtlSetLastWin32Error`.
 - **Direct Callees:** `gdi32!pldcGet`, `gdi32full!MF_BoundRecord`, `gdi32full!vSAPCallback`, `win32u!NtGdiStrokePath`, `gdi32!GdiSetLastError`, `gdi32!StartPage`
@@ -24455,7 +24455,7 @@ if (res.has_value() && (*res != 0)) { /* consume *res */ }
 
 **Kind:** `Function` | **Ordinal:** `2000` | **RVA:** `0x86460` | **CC:** `stdcall` | **x86 stack:** `4B`
 
-Records trace telemetry for logging gdi batch in processing within the Win32 GDI subsystem; delegates to `kernelbase!InitOnceExecuteOnce`, `gdi32full!_tlgKeywordOn`; reaches syscall(s) `NtAlertThreadByThreadId`, `NtWaitForAlertByThreadId`, `NtContinue`.
+Routine `TraceLoggingGdiBatchInProcessing` in the GDI graphics engine (`gdi32full.dll`) traces logging GDI batch in processing; invokes `kernelbase!InitOnceExecuteOnce`, `gdi32full!_tlgKeywordOn`, `gdi32full!_tlgWriteTemplate<...>::Write<_tlgWrapperByVal<...>,_tlg`; reaches syscall(s) `NtAlertThreadByThreadId`, `NtWaitForAlertByThreadId`.
 
 - **Internal Behavior / Modes:** Emits ETW / TraceLogging telemetry event(s).
 - **Synchronization / Locks:** `InitOnce`
@@ -24505,18 +24505,18 @@ if (res.has_value() && (*res != 0)) { /* consume *res */ }
 
 **Kind:** `Function` | **Ordinal:** `2002` | **RVA:** `0x8ACB0` | **CC:** `stdcall` | **x86 stack:** `4B`
 
-Unloads network fonts within the Win32 GDI subsystem; delegates to `gdi32full!RemoveFontResourceEntry`.
+Routine `UnloadNetworkFonts` in the GDI graphics engine (`gdi32full.dll`) unloads network fonts; invokes `gdi32full!RemoveFontResourceEntry`.
 
 - **Internal Behavior / Modes:** Thin forwarding/tail-call wrapper delegating directly to inner implementation.
 - **Direct Callees:** `gdi32full!RemoveFontResourceEntry`
 - **Callers (1 across corpus):** `gdi32!UnloadNetworkFonts`
-- **Signature:** `std::int32_t CBNT_WINAPI UnloadNetworkFonts(std::uint32_t reserved)`
+- **Signature:** `void CBNT_WINAPI UnloadNetworkFonts(std::uint32_t reserved)`
 
 | # | Parameter | Type | Dir | Size (x64/x86) | Description |
 | ---: | :--- | :--- | :---: | :---: | :--- |
 | 0 | `reserved` | `std::uint32_t` | `in, opt` | `4/4B` | Reserved ABI parameter (`std::uint32_t`); ignored by the retired stub. |
 
-- **Returns:** Returns `std::int32_t`.
+- **Returns:** `void` (no return value).
 - **Status and boundary behavior** Propagates return/error status from invoked callee(s).
 ```cpp
 const auto res = CbNt::Layers::Gdi32Full::InvokeUnloadNetworkFonts(0U);
@@ -24627,7 +24627,7 @@ if (res.has_value() && (*res != 0)) { /* consume *res */ }
 
 **Kind:** `Function` | **Ordinal:** `2007` | **RVA:** `0x8480` | **CC:** `stdcall` | **x86 stack:** `8B`
 
-Executes Win32 GDI subsystem `usp alloc cache` operation in `gdi32full.dll`; delegates to `gdi32full!CheckInitUspMemory`, `ntdll!RtlAllocateHeap`; reaches syscall(s) `NtAlertThreadByThreadIdEx`, `NtAllocateVirtualMemory`, `NtContinueEx`.
+Routine `UspAllocCache` in the GDI graphics engine (`gdi32full.dll`) implements usp alloc cache; invokes `gdi32full!CheckInitUspMemory`, `ntdll!RtlAllocateHeap`; reaches syscall(s) `NtAlertThreadByThreadIdEx`, `NtAllocateVirtualMemory`.
 
 - **Internal Behavior / Modes:** Checks flag/bitmask branch(es): `dwBytes & 0x80000000`; Dynamically allocates temporary or output heap memory.
 - **Direct Callees:** `gdi32full!CheckInitUspMemory`, `ntdll!RtlAllocateHeap`
@@ -24652,7 +24652,7 @@ if (res.has_value() && (*res != 0)) { /* consume *res */ }
 
 **Kind:** `Function` | **Ordinal:** `2008` | **RVA:** `0x10220` | **CC:** `stdcall` | **x86 stack:** `8B`
 
-Executes Win32 GDI subsystem `usp alloc temp` operation in `gdi32full.dll`; delegates to `kernel32!TlsGetValue`, `gdi32full!UspInitMemory`, `ntdll!RtlAllocateHeap`; reaches syscall(s) `NtAlertThreadByThreadIdEx`, `NtAllocateVirtualMemory`, `NtContinue`.
+Routine `UspAllocTemp` in the GDI graphics engine (`gdi32full.dll`) implements usp alloc temp; invokes `kernel32!TlsGetValue`, `gdi32full!UspInitMemory`, `ntdll!RtlAllocateHeap`; reaches syscall(s) `NtAlertThreadByThreadIdEx`, `NtAllocateVirtualMemory`.
 
 - **Internal Behavior / Modes:** Checks flag/bitmask branch(es): `dwBytes & 0x80000000`; Dynamically allocates temporary or output heap memory.
 - **Direct Callees:** `kernel32!TlsGetValue`, `gdi32full!UspInitMemory`, `ntdll!RtlAllocateHeap`
@@ -24677,7 +24677,7 @@ if (res.has_value() && (*res != 0)) { /* consume *res */ }
 
 **Kind:** `Function` | **Ordinal:** `2009` | **RVA:** `0xB150` | **CC:** `stdcall` | **x86 stack:** `4B`
 
-Executes Win32 GDI subsystem `usp free mem` operation in `gdi32full.dll`; delegates to `kernel32!TlsGetValue`, `ntdll!RtlFreeHeap`, `kernelbase!GetLastError`, `gdi32full!UspInitMemory`; reaches syscall(s) `NtAlertThreadByThreadIdEx`, `NtAllocateVirtualMemory`, `NtContinue`.
+Routine `UspFreeMem` in the GDI graphics engine (`gdi32full.dll`) implements usp free mem; invokes `kernel32!TlsGetValue`, `ntdll!RtlFreeHeap`, `kernelbase!GetLastError`; reaches syscall(s) `NtAlertThreadByThreadIdEx`, `NtAllocateVirtualMemory`.
 
 - **Internal Behavior / Modes:** Validates nullable/required pointer parameter(s) before body execution.
 - **Synchronization / Locks:** `Interlocked Atomic`
@@ -24746,7 +24746,7 @@ if (res.has_value() && (*res != nullptr)) { /* consume *res */ }
 
 **Kind:** `Function` | **Ordinal:** `2012` | **RVA:** `0x54E30` | **CC:** `stdcall` | **x86 stack:** `8B`
 
-Executes Win32 GDI subsystem `b init system and fonts directories w` operation in `gdi32full.dll` (UTF-16 wide-character variant); delegates to `kernelbase!GetSystemWindowsDirectoryW`, `kernelbase!LocalAlloc`, `gdi32full!StringCchCopyW`, `gdi32full!__report_rangecheckfailure`; reaches syscall(s) `NtAlertThreadByThreadIdEx`, `NtAllocateVirtualMemory`, `NtContinueEx`.
+Routine `bInitSystemAndFontsDirectoriesW` in the GDI graphics engine (`gdi32full.dll`) implements b init system and fonts directories (UTF-16 wide-character variant); invokes `kernelbase!GetSystemWindowsDirectoryW`, `kernelbase!LocalAlloc`, `gdi32full!StringCchCopyW`; reaches syscall(s) `NtAlertThreadByThreadIdEx`, `NtAllocateVirtualMemory`.
 
 - **Internal Behavior / Modes:** Dynamically allocates temporary or output heap memory; Validates nullable/required pointer parameter(s) before body execution.
 - **Direct Callees:** `kernelbase!GetSystemWindowsDirectoryW`, `kernelbase!LocalAlloc`, `gdi32full!StringCchCopyW`, `gdi32full!__report_rangecheckfailure`
@@ -24772,7 +24772,7 @@ if (res.has_value()) { /* consume *res */ }
 
 **Kind:** `Function` | **Ordinal:** `2013` | **RVA:** `0x54B60` | **CC:** `stdcall` | **x86 stack:** `16B`
 
-Executes Win32 GDI subsystem `b make path name w` operation in `gdi32full.dll` (UTF-16 wide-character variant); delegates to `ntdll!RtlEnterCriticalSection`, `gdi32full!bInitSystemAndFontsDirectoriesW`, `ntdll!RtlLeaveCriticalSection`, `kernelbase!SearchPathW`; reaches syscall(s) `NtAllocateVirtualMemory`, `NtClose`, `NtContinueEx`; synchronizes via `RtlEnterCriticalSection`.
+Routine `bMakePathNameW` in the GDI graphics engine (`gdi32full.dll`) implements b make path name (UTF-16 wide-character variant); invokes `ntdll!RtlEnterCriticalSection`, `gdi32full!bInitSystemAndFontsDirectoriesW`, `ntdll!RtlLeaveCriticalSection`; reaches syscall(s) `NtAllocateVirtualMemory`, `NtClose`.
 
 - **Internal Behavior / Modes:** Acquires synchronization primitive(s): `RtlEnterCriticalSection`; Validates nullable/required pointer parameter(s) before body execution.
 - **Synchronization / Locks:** `RtlEnterCriticalSection`, `Critical Section`
@@ -24786,7 +24786,7 @@ Executes Win32 GDI subsystem `b make path name w` operation in `gdi32full.dll` (
 | 0 | `buffer` | `wchar_t*` | `inout` | `8/4B` | Pointer to a writable UTF-16LE wide-character buffer for buffer. |
 | 1 | `fileName` | `wchar_t*` | `in` | `8/4B` | Pointer to a writable UTF-16LE wide-character buffer for file name. |
 | 2 | `filePart` | `void*` | `in` | `8/4B` | Pointer (`void*`) referencing file part storage. |
-| 3 | `outValue` | `std::uint32_t*` | `out` | `8/4B` | Pointer (`std::uint32_t*`) to caller-supplied storage receiving out value on output. |
+| 3 | `gdiValueOut` | `std::uint32_t*` | `out` | `8/4B` | Writable `std::uint32_t*` destination populated by `bMakePathNameW` with GDI graphics output data. |
 
 - **Returns:** Returns `std::uintptr_t`.
 - **Possible Error / Status Codes:** `ERROR_INVALID_PARAMETER`, `ERROR_NOT_ENOUGH_MEMORY`, `ERROR_INSUFFICIENT_BUFFER`, `ERROR_FILENAME_EXCED_RANGE`, `ERROR_FILE_NOT_FOUND`, `ERROR_INTERNAL_ERROR`, `ERROR_SXS_KEY_NOT_FOUND`, `ERROR_SHARING_VIOLATION`, `EINVAL`, `ERANGE`, `STATUS_SUCCESS`, `STATUS_INFO_LENGTH_MISMATCH`, `STATUS_INVALID_PARAMETER`, `STATUS_PRIVILEGE_NOT_HELD`, `STATUS_PROCESS_IS_TERMINATING`, `STATUS_BAD_TOKEN_TYPE`, `STATUS_NOT_IMPLEMENTED`, `STATUS_THREAD_IS_TERMINATING`
@@ -24802,7 +24802,7 @@ if (res.has_value()) { /* consume *res */ }
 
 **Kind:** `Function` | **Ordinal:** `2014` | **RVA:** `0x510F0` | **CC:** `stdcall` | **x86 stack:** `28B`
 
-Executes Win32 GDI subsystem `c get ttf from fot` operation in `gdi32full.dll`; delegates to `ucrtbase!memset`, `gdi32full!bMapFileUNICODEClideSide`, `gdi32full!bVerifyFOT`, `ntdll!RtlMultiByteToUnicodeN`; reaches syscall(s) `NtAllocateVirtualMemory`, `NtClose`, `NtContinueEx`.
+Routine `cGetTTFFromFOT` in the GDI graphics engine (`gdi32full.dll`) implements c get TTF from FOT; invokes `ucrtbase!memset`, `gdi32full!bMapFileUNICODEClideSide`, `gdi32full!bVerifyFOT`; reaches syscall(s) `NtAllocateVirtualMemory`, `NtClose`.
 
 - **Internal Behavior / Modes:** Validates nullable/required pointer parameter(s) before body execution.
 - **Direct Callees:** `ucrtbase!memset`, `gdi32full!bMapFileUNICODEClideSide`, `gdi32full!bVerifyFOT`, `ntdll!RtlMultiByteToUnicodeN`, `gdi32full!vUnmapFileClideSide`, `gdi32full!bMakePathNameW`
@@ -24815,9 +24815,9 @@ Executes Win32 GDI subsystem `c get ttf from fot` operation in `gdi32full.dll`; 
 | 0 | `sourceString` | `wchar_t*` | `in` | `8/4B` | Pointer to a writable UTF-16LE wide-character buffer for source string. |
 | 1 | `flags` | `std::uint32_t` | `in` | `4/4B` | Bitmask or mode selector (`std::uint32_t`) controlling flags behavior. |
 | 2 | `dosPathName` | `char*` | `in` | `8/4B` | Pointer to a writable narrow character buffer for dos path name. |
-| 3 | `outValue` | `std::uint32_t*` | `out` | `8/4B` | Pointer (`std::uint32_t*`) to caller-supplied storage receiving out value on output. |
-| 4 | `outValue2` | `std::uint32_t*` | `out` | `8/4B` | Pointer (`std::uint32_t*`) to caller-supplied storage receiving out value2 on output. |
-| 5 | `outValue3` | `std::uint32_t*` | `out` | `8/4B` | Pointer (`std::uint32_t*`) to caller-supplied storage receiving out value3 on output. |
+| 3 | `gdiValueOut` | `std::uint32_t*` | `out` | `8/4B` | Writable `std::uint32_t*` destination populated by `cGetTTFFromFOT` with GDI graphics output data. |
+| 4 | `gdiValueOutPrimary` | `std::uint32_t*` | `out` | `8/4B` | `std::uint32_t*` argument forwarded by `cGetTTFFromFOT` directly into `bVerifyFOT` (slot 2) during GDI graphics processing. |
+| 5 | `gdiValueOutSecondary` | `std::uint32_t*` | `out` | `8/4B` | Writable `std::uint32_t*` destination populated by `cGetTTFFromFOT` with GDI graphics output data. |
 | 6 | `value` | `std::int32_t` | `in` | `4/4B` | Value parameter (`std::int32_t`) specifying value. |
 
 - **Returns:** Returns `std::uintptr_t`.
@@ -24836,7 +24836,7 @@ if (res.has_value()) { /* consume *res */ }
 
 **Kind:** `Function` | **Ordinal:** `2015` | **RVA:** `0xAE130` | **CC:** `stdcall` | **x86 stack:** `20B`
 
-Executes Win32 GDI subsystem `fts word break` operation in `gdi32full.dll`; delegates to `gdi32full!LpkStringAnalyse`, `gdi32full!ScriptStringFree`; reaches syscall(s) `NtAlertThreadByThreadIdEx`, `NtAllocateVirtualMemory`, `NtContinueEx`.
+Routine `ftsWordBreak` in the GDI graphics engine (`gdi32full.dll`) implements fts word break; invokes `gdi32full!LpkStringAnalyse`, `gdi32full!ScriptStringFree`; reaches syscall(s) `NtAlertThreadByThreadIdEx`, `NtAllocateVirtualMemory`.
 
 - **Internal Behavior / Modes:** Executes 5 conditional branch(es) and 1 loop(s) across ~62 decompiled lines.
 - **Direct Callees:** `gdi32full!LpkStringAnalyse`, `gdi32full!ScriptStringFree`
@@ -24862,7 +24862,7 @@ if (res.has_value()) { /* consume *res */ }
 
 **Kind:** `Function` | **Ordinal:** `1054` | **RVA:** `0x94FA0` | **CC:** `stdcall` | **x86 stack:** `24B`
 
-Executes Win32 GDI subsystem `gdi play spool stream` operation in `gdi32full.dll`; delegates to `gdi32!GdiSetLastError`; propagates failure codes via `SetLastError()`.
+Routine `gdiPlaySpoolStream` in the GDI graphics engine (`gdi32full.dll`) implements GDI play spool stream; invokes `gdi32!GdiSetLastError`.
 
 - **Internal Behavior / Modes:** Reports failure details via thread-local `SetLastError` / `RtlSetLastWin32Error`.
 - **Direct Callees:** `gdi32!GdiSetLastError`
@@ -24875,7 +24875,7 @@ Executes Win32 GDI subsystem `gdi play spool stream` operation in `gdi32full.dll
 | 1 | `buffer2` | `char*` | `inout` | `8/4B` | Pointer to a writable narrow character buffer for buffer2. |
 | 2 | `buffer3` | `char*` | `inout` | `8/4B` | Pointer to a writable narrow character buffer for buffer3. |
 | 3 | `flags` | `std::uint32_t` | `in` | `4/4B` | Bitmask or mode selector (`std::uint32_t`) controlling flags behavior. |
-| 4 | `outValue` | `std::uint32_t*` | `out` | `8/4B` | Pointer (`std::uint32_t*`) to caller-supplied storage receiving out value on output. |
+| 4 | `gdiValueOut` | `std::uint32_t*` | `out` | `8/4B` | Writable `std::uint32_t*` destination populated by `gdiPlaySpoolStream` with GDI graphics output data. |
 | 5 | `context` | `void*` | `in, opt` | `8/4B` | Pointer (`void*`) referencing context storage. |
 
 - **Returns:** `void*`: valid handle/pointer on success; `nullptr` (or `INVALID_HANDLE_VALUE`) on failure with `GetLastError()` set.
@@ -24893,7 +24893,7 @@ if (res.has_value() && (*res != nullptr)) { /* consume *res */ }
 
 **Kind:** `Function` | **Ordinal:** `1055` | **RVA:** `0x434D0` | **CC:** `stdcall` | **x86 stack:** `24B`
 
-Executes Win32 GDI subsystem `hdc create dcw` operation in `gdi32full.dll`; delegates to `win32u!NtGdiOpenDCW`, `gdi32full!bLoadSpooler`, `ntdll!RtlDecodePointer`, `gdi32full!LoadUserModePrinterDriver`; reaches syscall(s) `NtGdiOpenDCW`, `NtQueryInformationProcess`, `NtAlertThreadByThreadIdEx`; synchronizes via `EnterCriticalSection`.
+Routine `hdcCreateDCW` in the GDI graphics engine (`gdi32full.dll`) implements device context create DCW; invokes `win32u!NtGdiOpenDCW`, `gdi32full!bLoadSpooler`, `ntdll!RtlDecodePointer`; reaches syscall(s) `NtGdiOpenDCW`, `NtQueryInformationProcess`.
 
 - **Internal Behavior / Modes:** Reads process state from `PEB` (`NtCurrentPeb()`); Dynamically allocates temporary or output heap memory; Acquires synchronization primitive(s): `EnterCriticalSection`; Consults Windows feature-staging gate (`Feature_*` / WIL).
 - **Synchronization / Locks:** `EnterCriticalSection`, `Critical Section`, `Interlocked Atomic`
@@ -24922,20 +24922,20 @@ if (res.has_value() && (*res != nullptr)) { /* consume *res */ }
 
 **Kind:** `Function` | **Ordinal:** `2016` | **RVA:** `0x44550` | **CC:** `stdcall` | **x86 stack:** `8B`
 
-Executes Win32 GDI subsystem `v free ufi hash table` operation in `gdi32full.dll`; delegates to `kernelbase!LocalFree` (frees the specified local memory object and invalidates its handle); reaches syscall(s) `NtAlertThreadByThreadIdEx`, `NtAllocateVirtualMemory`, `NtContinueEx`.
+Routine `vFreeUFIHashTable` in the GDI graphics engine (`gdi32full.dll`) implements v free UFI hash table; invokes `kernelbase!LocalFree`; reaches syscall(s) `NtAlertThreadByThreadIdEx`, `NtAllocateVirtualMemory`.
 
 - **Internal Behavior / Modes:** Validates nullable/required pointer parameter(s) before body execution.
 - **Direct Callees:** `kernelbase!LocalFree`
 - **Syscall Reach:** `NtAlertThreadByThreadIdEx`, `NtAllocateVirtualMemory`, `NtContinueEx`, `NtFreeVirtualMemory`, `NtProtectVirtualMemory`, `NtQueryDebugFilterState`, `NtQueryPerformanceCounter`, `NtQueryVirtualMemory`
 - **Callers (1 across corpus):** `gdi32full!InternalDeleteDC`
-- **Signature:** `HLOCAL CBNT_WINAPI vFreeUFIHashTable(std::int64_t* outInt64, char ch)`
+- **Signature:** `void CBNT_WINAPI vFreeUFIHashTable(std::int64_t* outInt64, char ch)`
 
 | # | Parameter | Type | Dir | Size (x64/x86) | Description |
 | ---: | :--- | :--- | :---: | :---: | :--- |
 | 0 | `outInt64` | `std::int64_t*` | `out` | `8/4B` | Pointer (`std::int64_t*`) to caller-supplied storage receiving out int64 on output. |
 | 1 | `ch` | `char` | `in` | `1/1B` | Value parameter (`char`) specifying ch. |
 
-- **Returns:** Returns `HLOCAL`.
+- **Returns:** `void` (no return value).
 - **Possible Error / Status Codes:** `ERROR_INVALID_HANDLE`, `STATUS_INVALID_PARAMETER`, `STATUS_RETURN_ADDRESS_HIJACK_ATTEMPT`, `STATUS_NOT_SUPPORTED`, `STATUS_NOT_IMPLEMENTED`, `STATUS_RESOURCE_NOT_OWNED`, `STATUS_THREAD_IS_TERMINATING`, `STATUS_SUCCESS`, `STATUS_ACCESS_DENIED`
 ```cpp
 std::int64_t outInt64Val{};

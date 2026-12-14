@@ -1478,7 +1478,7 @@ Fix::ChildSpecRegistrar g_regRedirWait("w5_w32u_ub_redir_wait", &ChildRedirectio
 // Test 1: In-Process Read-Only Queries, DPI Coordinate Transforms, Hit-Testing,
 //         and Private Menu/Property RAII Round-Trips (17 syscalls, zero leaks!)
 // ============================================================================
-TEST(FuncMulti_Wave5_Win32u_UserB, InProcessQueriesMenuPropAndGeometry)
+TEST(Func_Wave5_Win32u_UserB, InProcessQueriesMenuPropAndGeometry)
 {
     // Warm up thread USER state before leak snapshot.
     Fix::ScopedMessageWindow warmupWin{ L"CbNtW5UserBWarmup" };
@@ -1688,7 +1688,7 @@ TEST(FuncMulti_Wave5_Win32u_UserB, InProcessQueriesMenuPropAndGeometry)
 // ============================================================================
 // Test 2: Child Worker — Window Messaging, Timers, Extra Bytes, Regions & Attrs
 // ============================================================================
-TEST(FuncMulti_Wave5_Win32u_UserB, ChildWorker_WindowMessagingTimersAndPrivateAttrs)
+TEST(Func_Wave5_Win32u_UserB, ChildWorker_WindowMessagingTimersAndPrivateAttrs)
 {
     const auto r = Fix::RunSelfChildProbe("w5_w32u_ub_win_msg", 15000U);
     ASSERT_TRUE(r.launched) << "launchError=" << r.launchError;
@@ -1699,7 +1699,7 @@ TEST(FuncMulti_Wave5_Win32u_UserB, ChildWorker_WindowMessagingTimersAndPrivateAt
 // ============================================================================
 // Test 3: Child Worker — Registration, Hooks, WinEvents, Clipboard & Shutdown Reason
 // ============================================================================
-TEST(FuncMulti_Wave5_Win32u_UserB, ChildWorker_RegistrationHooksAndClipboard)
+TEST(Func_Wave5_Win32u_UserB, ChildWorker_RegistrationHooksAndClipboard)
 {
     const auto r = Fix::RunSelfChildProbe("w5_w32u_ub_reg_hook", 15000U);
     ASSERT_TRUE(r.launched) << "launchError=" << r.launchError;
@@ -1710,7 +1710,7 @@ TEST(FuncMulti_Wave5_Win32u_UserB, ChildWorker_RegistrationHooksAndClipboard)
 // ============================================================================
 // Test 4: Child Worker — Display, Cursor, Desktop/WinSta, SysParams & Shell Roles
 // ============================================================================
-TEST(FuncMulti_Wave5_Win32u_UserB, ChildWorker_DisplayCursorDesktopSysParamsAndShell)
+TEST(Func_Wave5_Win32u_UserB, ChildWorker_DisplayCursorDesktopSysParamsAndShell)
 {
     const auto r = Fix::RunSelfChildProbe("w5_w32u_ub_disp_desk", 15000U);
     ASSERT_TRUE(r.launched) << "launchError=" << r.launchError;
@@ -1721,7 +1721,7 @@ TEST(FuncMulti_Wave5_Win32u_UserB, ChildWorker_DisplayCursorDesktopSysParamsAndS
 // ============================================================================
 // Test 5: Child Worker — Input, Touch, Handwriting, IME, Process & Thread Syscalls
 // ============================================================================
-TEST(FuncMulti_Wave5_Win32u_UserB, ChildWorker_InputTouchImeProcessAndThread)
+TEST(Func_Wave5_Win32u_UserB, ChildWorker_InputTouchImeProcessAndThread)
 {
     const auto r = Fix::RunSelfChildProbe("w5_w32u_ub_input_proc", 15000U);
     ASSERT_TRUE(r.launched) << "launchError=" << r.launchError;
@@ -1732,7 +1732,7 @@ TEST(FuncMulti_Wave5_Win32u_UserB, ChildWorker_InputTouchImeProcessAndThread)
 // ============================================================================
 // Test 6: Child Workers — Remote RDP Session Syscalls & Redirection Start Wait
 // ============================================================================
-TEST(FuncMulti_Wave5_Win32u_UserB, ChildWorker_RemoteSessionAndRedirectionWait)
+TEST(Func_Wave5_Win32u_UserB, ChildWorker_RemoteSessionAndRedirectionWait)
 {
     const auto rRemote = Fix::RunSelfChildProbe("w5_w32u_ub_remote_rdp", 15000U);
     ASSERT_TRUE(rRemote.launched) << "launchError=" << rRemote.launchError;

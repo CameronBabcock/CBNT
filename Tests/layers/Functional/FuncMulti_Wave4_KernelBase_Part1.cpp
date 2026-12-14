@@ -550,8 +550,8 @@ void __stdcall W4KbP1FiberProc(void* param) noexcept
 
 DWORD __stdcall W4KbP1ExitThreadProc(void*) noexcept
 {
-    static_cast<void>(KB::InvokeExitThread(0x1337U));
-    return 0xDEAD0002U;
+    const auto rEx = KB::InvokeExitThread(0x1337U);
+    return (rEx.has_value() && *rEx == 0) ? 0xDEAD0003U : 0xDEAD0002U;
 }
 
 DWORD __stdcall W4KbP1FreeLibExitThreadProc(void* param) noexcept
@@ -1759,7 +1759,7 @@ static const Fix::ChildSpecRegistrar kRegW4KbP1FatalW{ "w4_kb_p1_fatal_app_exit_
 // ============================================================================
 // 1. Path Helpers, Strings, NLS, Time, System Info, & OS Policy/Feature Queries
 // ============================================================================
-TEST(FuncMulti_Wave4_KernelBase_Part1, PathStringsNlsTimeAndSystemQueries)
+TEST(Func_Wave4_KernelBase_Part1, PathStringsNlsTimeAndSystemQueries)
 {
     // A. All 10 Path*A/W helpers (2 distinct modes each, exact string verification)
     {
@@ -2128,7 +2128,7 @@ TEST(FuncMulti_Wave4_KernelBase_Part1, PathStringsNlsTimeAndSystemQueries)
 // ============================================================================
 // 2. File System, Directories, Copy/Move/Delete, Locking, Mapping, Find, & Disk
 // ============================================================================
-TEST(FuncMulti_Wave4_KernelBase_Part1, FileSystemDirectoriesMappingAndFind)
+TEST(Func_Wave4_KernelBase_Part1, FileSystemDirectoriesMappingAndFind)
 {
     // The first system file copy initializes process-lifetime handles on a
     // fresh worker. Exercise that path with a real, verified SDK copy before
@@ -2482,7 +2482,7 @@ TEST(FuncMulti_Wave4_KernelBase_Part1, FileSystemDirectoriesMappingAndFind)
 // ============================================================================
 // 3. Sync Primitives, Pipes, IOCP, Overlapped Cancellation, & Threadpool
 // ============================================================================
-TEST(FuncMulti_Wave4_KernelBase_Part1, SyncPipesIocpOverlappedAndThreadpool)
+TEST(Func_Wave4_KernelBase_Part1, SyncPipesIocpOverlappedAndThreadpool)
 {
     // Scope A: Handle-leak-audited sync, pipe, IOCP, and overlapped cancellation primitives
     {
@@ -2876,7 +2876,7 @@ TEST(FuncMulti_Wave4_KernelBase_Part1, SyncPipesIocpOverlappedAndThreadpool)
 // ============================================================================
 // 4. Memory, Heaps, Pointers, Modules, Resources, PageFiles, Base*, IoRing, Enclave
 // ============================================================================
-TEST(FuncMulti_Wave4_KernelBase_Part1, MemoryHeapsPointersModulesResourcesAndIoRing)
+TEST(Func_Wave4_KernelBase_Part1, MemoryHeapsPointersModulesResourcesAndIoRing)
 {
     // A. Pointer Encoding/Decoding round-trip (EncodePointer, DecodePointer, EncodeSystemPointer, DecodeSystemPointer)
     {
@@ -3111,8 +3111,8 @@ TEST(FuncMulti_Wave4_KernelBase_Part1, MemoryHeapsPointersModulesResourcesAndIoR
         ASSERT_TRUE(rMapStr.has_value());
         EXPECT_NE(*rMapStr, nullptr);
         EXPECT_NE(*rMapStr, INVALID_HANDLE_VALUE);
-        CbNt::Testing::ExpectVoidAbiCall(
-            KB::InvokeBaseDllFreeResourceId(*rMapStr), "BaseDllFreeResourceId[mapped_str]");
+        CbNt::Testing::ExpectValNe(
+            KB::InvokeBaseDllFreeResourceId(*rMapStr), 0ULL, "BaseDllFreeResourceId[mapped_str]");
 
         // BaseFormatObjectAttributes (need=2): Mode 1 (null SA, null name -> outOa==nullptr)
         //                                      Mode 2 (inheritable SA -> outOa==&oa, OBJ_INHERIT set)
@@ -3297,7 +3297,7 @@ TEST(FuncMulti_Wave4_KernelBase_Part1, MemoryHeapsPointersModulesResourcesAndIoR
 // ============================================================================
 // 5. Security (SID/ACL/SD/Audit/PrivateSD), AppModel ANSI, & Free Helpers
 // ============================================================================
-TEST(FuncMulti_Wave4_KernelBase_Part1, SecurityAppModelAndFreeHelpers)
+TEST(Func_Wave4_KernelBase_Part1, SecurityAppModelAndFreeHelpers)
 {
     // A. Security: CreateWellKnownSid, IsValidSid, GetSidSubAuthority (need=2), IsValidAcl (need=2),
     //    FindFirstFreeAce, GetAce (need=2), IsValidSecurityDescriptor,
@@ -3615,7 +3615,7 @@ TEST(FuncMulti_Wave4_KernelBase_Part1, SecurityAppModelAndFreeHelpers)
 // 6. Child-Isolated Verification: Console, Process-Global, Security/Policy/PCW,
 //    Fibers/Threads/FLS, Internal NLS, and Terminating FatalAppExitA/W
 // ============================================================================
-TEST(FuncMulti_Wave4_KernelBase_Part1, ChildIsolatedGlobalConsoleSecurityFibersNlsAndFatal)
+TEST(Func_Wave4_KernelBase_Part1, ChildIsolatedGlobalConsoleSecurityFibersNlsAndFatal)
 {
     constexpr std::array<const char*, 5> kCleanExitSpecs{
         "w4_kb_p1_console",

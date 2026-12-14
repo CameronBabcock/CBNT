@@ -337,7 +337,7 @@ const Fix::ChildSpecRegistrar kRegWave2MultiIso{ "wave2_multi_raii_isolated", &C
 // ============================================================================
 // 1. RpcRt4 RAII Multi-Mode Closure (allocators, UUID, NDR, error/mgmt)
 // ============================================================================
-TEST(FuncMulti_Wave2_Raii, RpcRt4MultiModeClosure)
+TEST(Func_Wave2_Raii, RpcRt4MultiModeClosure)
 {
     // I_RpcAllocate + I_RpcFree (2 distinct sizes)
     void* pA1 = RPC::InvokeI_RpcAllocate(32U).value_or(nullptr);
@@ -675,7 +675,7 @@ int Ole32MultiModeChild()
 const Fix::ChildSpecRegistrar kOleWorker("ole32_multimode_sta", &Ole32MultiModeChild);
 } // namespace
 
-TEST(FuncMulti_Wave2_Raii, Ole32MultiModeClosure)
+TEST(Func_Wave2_Raii, Ole32MultiModeClosure)
 {
     const auto child = Fix::RunSelfChildProbe("ole32_multimode_sta", 20000U);
     ASSERT_TRUE(child.launched) << child.launchError;
@@ -685,7 +685,7 @@ TEST(FuncMulti_Wave2_Raii, Ole32MultiModeClosure)
 
 // 3. ComBase RAII Multi-Mode Closure
 // ============================================================================
-TEST(FuncMulti_Wave2_Raii, ComBaseMultiModeClosure)
+TEST(Func_Wave2_Raii, ComBaseMultiModeClosure)
 {
     ScopedComSta sta;
 
@@ -805,7 +805,7 @@ TEST(FuncMulti_Wave2_Raii, ComBaseMultiModeClosure)
 // ============================================================================
 // 4. Shell32 RAII Multi-Mode Closure
 // ============================================================================
-TEST(FuncMulti_Wave2_Raii, Shell32MultiModeClosure)
+TEST(Func_Wave2_Raii, Shell32MultiModeClosure)
 {
     ScopedComSta sta;
     Fix::ScopedMessageWindow msgWin;
@@ -1115,7 +1115,7 @@ TEST(FuncMulti_Wave2_Raii, Shell32MultiModeClosure)
 // ============================================================================
 // 5. ShlwApi RAII Multi-Mode Closure
 // ============================================================================
-TEST(FuncMulti_Wave2_Raii, ShlwApiMultiModeClosure)
+TEST(Func_Wave2_Raii, ShlwApiMultiModeClosure)
 {
     // x64-only ualstrcmpiW (#501) and ualstrlenW (#503)
 #if defined(_M_AMD64) || defined(_M_ARM64)
@@ -1279,7 +1279,7 @@ TEST(FuncMulti_Wave2_Raii, ShlwApiMultiModeClosure)
 // ============================================================================
 // 6. Child-Isolated Subprocess Verification for Wave 2 Global/Mutator Flows
 // ============================================================================
-TEST(FuncMulti_Wave2_Raii, ChildIsolatedMultiMode)
+TEST(Func_Wave2_Raii, ChildIsolatedMultiMode)
 {
     const auto rChild = Fix::RunSelfChildProbe("wave2_multi_raii_isolated", 15000U);
     ASSERT_TRUE(rChild.launched) << rChild.output;

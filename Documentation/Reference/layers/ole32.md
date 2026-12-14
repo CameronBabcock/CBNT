@@ -10,7 +10,7 @@ Bottom-up clean-room MSDN-style + Build `10.0.26340.10032` control-flow referenc
 
 **Kind:** `OrdinalOnly` | **Ordinal:** `800` | **RVA:** `0x37CC0` | **CC:** `stdcall` | **x86 stack:** `4B`
 
-Retrieves clipboard broker within the OLE compound/automation (exported by ordinal `#800`; PDB symbol `OleGetClipboardBroker`); delegates to `ole32!ClipboardBrokerFactory::GetInstance`, `ole32!OleClipboardTracing::CClipboardBroker_OleGetClipboardBro`.
+By-ordinal export `OleGetClipboardBroker` (ordinal #800) in `ole32.dll` implements OLE get clipboard broker; invokes `ole32!ClipboardBrokerFactory::GetInstance`, `ole32!OleClipboardTracing::CClipboardBroker_OleGetClipboardBro` and returns HRESULT.
 
 - **Internal Behavior / Modes:** Consults Windows feature-staging gate (`Feature_*` / WIL).
 - **Direct Callees:** `ole32!ClipboardBrokerFactory::GetInstance`, `ole32!OleClipboardTracing::CClipboardBroker_OleGetClipboardBro`
@@ -32,7 +32,7 @@ if (res.has_value() && (*res >= 0)) { /* consume *res */ }
 
 **Kind:** `OrdinalOnly` | **Ordinal:** `801` | **RVA:** `0x42B20` | **CC:** `stdcall` | **x86 stack:** `0B`
 
-Executes OLE compound/automation `rundown clipboard broker` operation in `ole32.dll` (exported by ordinal `#801`; PDB symbol `OleRundownClipboardBroker`); delegates to `ole32!ClipboardBrokerFactory::Shutdown`, `ole32!OleClipboardTracing::CClipboardBroker_OleRundownClipboar`.
+By-ordinal export `OleRundownClipboardBroker` (ordinal #801) in `ole32.dll` implements OLE rundown clipboard broker; invokes `ole32!ClipboardBrokerFactory::Shutdown`, `ole32!OleClipboardTracing::CClipboardBroker_OleRundownClipboar` and returns HRESULT.
 
 - **Internal Behavior / Modes:** Consults Windows feature-staging gate (`Feature_*` / WIL).
 - **Direct Callees:** `ole32!ClipboardBrokerFactory::Shutdown`, `ole32!OleClipboardTracing::CClipboardBroker_OleRundownClipboar`
@@ -49,7 +49,7 @@ if (res.has_value() && (*res >= 0)) { /* consume *res */ }
 
 **Kind:** `OrdinalOnly` | **Ordinal:** `803` | **RVA:** `0x37840` | **CC:** `stdcall` | **x86 stack:** `0B`
 
-Initializes clipboard broker within the OLE compound/automation (exported by ordinal `#803`; PDB symbol `OleInitClipboardBroker`); delegates to `ole32!OleClipboardTracing::CClipboardBroker_OleInitClipboardBr`.
+By-ordinal export `OleInitClipboardBroker` (ordinal #803) in `ole32.dll` implements OLE init clipboard broker; invokes `ole32!OleClipboardTracing::CClipboardBroker_OleInitClipboardBr` and returns HRESULT.
 
 - **Internal Behavior / Modes:** Consults Windows feature-staging gate (`Feature_*` / WIL).
 - **Direct Callees:** `ole32!OleClipboardTracing::CClipboardBroker_OleInitClipboardBr`
@@ -66,7 +66,7 @@ if (res.has_value() && (*res >= 0)) { /* consume *res */ }
 
 **Kind:** `OrdinalOnly` | **Ordinal:** `804` | **RVA:** `0x89070` | **CC:** `stdcall` | **x86 stack:** `4B`
 
-Retrieves session clipboard broker within the OLE compound/automation (exported by ordinal `#804`; PDB symbol `OleGetSessionClipboardBroker`); delegates to `ole32!GetSessionClipboardBroker`, `ole32!OleClipboardTracing::CClipboardBroker_OleGetSessionClipb`.
+By-ordinal export `OleGetSessionClipboardBroker` (ordinal #804) in `ole32.dll` implements OLE get session clipboard broker; invokes `ole32!GetSessionClipboardBroker`, `ole32!OleClipboardTracing::CClipboardBroker_OleGetSessionClipb` and returns HRESULT.
 
 - **Internal Behavior / Modes:** Consults Windows feature-staging gate (`Feature_*` / WIL).
 - **Direct Callees:** `ole32!GetSessionClipboardBroker`, `ole32!OleClipboardTracing::CClipboardBroker_OleGetSessionClipb`
@@ -88,7 +88,7 @@ if (res.has_value() && (*res >= 0)) { /* consume *res */ }
 
 **Kind:** `OrdinalOnly` | **Ordinal:** `820` | **RVA:** `0x93A40` | **CC:** `stdcall` | **x86 stack:** `8B`
 
-Registers drop target internal within the OLE compound/automation (exported by ordinal `#820`; PDB symbol `OleRegisterDropTargetInternal`); delegates to `ole32!McGenEventWrite_EventWriteTransfer`, `combase!InternalIsApartmentInitialized`, `combase!CoVrfShouldCallOleInit`, `ole32!RegisterOLEAtoms`.
+By-ordinal export `OleRegisterDropTargetInternal` (ordinal #820) in `ole32.dll` implements OLE register drop target internal; invokes `ole32!McGenEventWrite_EventWriteTransfer`, `combase!InternalIsApartmentInitialized`, `combase!CoVrfShouldCallOleInit` and returns HRESULT.
 
 - **Internal Behavior / Modes:** Executes 6 conditional branch(es) and 0 loop(s) across ~54 decompiled lines.
 - **Direct Callees:** `ole32!McGenEventWrite_EventWriteTransfer`, `combase!InternalIsApartmentInitialized`, `combase!CoVrfShouldCallOleInit`, `ole32!RegisterOLEAtoms`, `ole32!InitializeAndReadIsAppContainer`, `ole32!Microsoft::WRL::ComPtr<IUnknown>::InternalRelease`, `ole32!OleCreateHostedDragDropBroker`, `ole32!RegisterDragDropImpl`, `ole32!McTemplateU0d_EventWriteTransfer`
@@ -110,7 +110,7 @@ if (res.has_value() && (*res >= 0)) { /* consume *res */ }
 
 **Kind:** `OrdinalOnly` | **Ordinal:** `821` | **RVA:** `0x93B70` | **CC:** `stdcall` | **x86 stack:** `4B`
 
-Revokes drop target internal within the OLE compound/automation (exported by ordinal `#821`; PDB symbol `OleRevokeDropTargetInternal`); delegates to `ole32!McGenEventWrite_EventWriteTransfer`, `combase!InternalIsApartmentInitialized`, `combase!CoVrfShouldCallOleInit`, `ole32!RegisterOLEAtoms`.
+By-ordinal export `OleRevokeDropTargetInternal` (ordinal #821) in `ole32.dll` implements OLE revoke drop target internal; invokes `ole32!McGenEventWrite_EventWriteTransfer`, `combase!InternalIsApartmentInitialized`, `combase!CoVrfShouldCallOleInit` and returns HRESULT.
 
 - **Internal Behavior / Modes:** Executes 6 conditional branch(es) and 0 loop(s) across ~49 decompiled lines.
 - **Direct Callees:** `ole32!McGenEventWrite_EventWriteTransfer`, `combase!InternalIsApartmentInitialized`, `combase!CoVrfShouldCallOleInit`, `ole32!RegisterOLEAtoms`, `ole32!InitializeAndReadIsAppContainer`, `ole32!Microsoft::WRL::ComPtr<IUnknown>::InternalRelease`, `ole32!OleCreateHostedDragDropBroker`, `ole32!RevokeDragDropImpl`, `ole32!McTemplateU0d_EventWriteTransfer`
@@ -131,7 +131,7 @@ if (res.has_value() && (*res >= 0)) { /* consume *res */ }
 
 **Kind:** `OrdinalOnly` | **Ordinal:** `822` | **RVA:** `0x93A10` | **CC:** `stdcall` | **x86 stack:** `12B`
 
-Creates drag operation internal within the OLE compound/automation (exported by ordinal `#822`; PDB symbol `OleCreateDragOperationInternal`); delegates to `ole32!OleStartDragOperationInternal`.
+By-ordinal export `OleCreateDragOperationInternal` (ordinal #822) in `ole32.dll` implements OLE create drag operation internal; invokes `ole32!OleStartDragOperationInternal` and returns HRESULT.
 
 - **Internal Behavior / Modes:** Thin forwarding/tail-call wrapper delegating directly to inner implementation.
 - **Direct Callees:** `ole32!OleStartDragOperationInternal`
@@ -155,7 +155,7 @@ if (res.has_value() && (*res >= 0)) { /* consume *res */ }
 
 **Kind:** `OrdinalOnly` | **Ordinal:** `823` | **RVA:** `0x93C90` | **CC:** `stdcall` | **x86 stack:** `20B`
 
-Starts drag operation internal within the OLE compound/automation (exported by ordinal `#823`; PDB symbol `OleStartDragOperationInternal`); delegates to `ole32!McGenEventWrite_EventWriteTransfer`, `ole32!RegisterOLEAtoms`, `ole32!Microsoft::WRL::ComPtr<IUnknown>::InternalRelease`, `combase!CoGetCallContext`; reaches syscall(s) `NtAlertThreadByThreadIdEx`, `NtClose`, `NtCreateEvent`.
+By-ordinal export `OleStartDragOperationInternal` (ordinal #823) in `ole32.dll` implements OLE start drag operation internal; invokes `ole32!McGenEventWrite_EventWriteTransfer`, `ole32!RegisterOLEAtoms`, `ole32!Microsoft::WRL::ComPtr<IUnknown>::InternalRelease`; reaches syscall(s) `NtAlertThreadByThreadIdEx`, `NtClose` and returns HRESULT.
 
 - **Internal Behavior / Modes:** Validates nullable/required pointer parameter(s) before body execution.
 - **Direct Callees:** `ole32!McGenEventWrite_EventWriteTransfer`, `ole32!RegisterOLEAtoms`, `ole32!Microsoft::WRL::ComPtr<IUnknown>::InternalRelease`, `combase!CoGetCallContext`, `kernelbase!OpenProcessToken`, `kernelbase!DuplicateToken`, `kernelbase!GetLastError`, `kernelbase!CloseHandle`, `ole32!IsContainerDragOperation`, `ole32!Microsoft::WRL::Details::MakeAndInitialize<...>`
@@ -169,7 +169,7 @@ Starts drag operation internal within the OLE compound/automation (exported by o
 | 1 | `value` | `std::int32_t` | `in` | `4/4B` | Value parameter (`std::int32_t`) specifying value. |
 | 2 | `inputBuffer` | `const void*` | `in` | `8/4B` | Read-only pointer (`const void*`) supplying input buffer input data. |
 | 3 | `outPointer` | `void**` | `out` | `8/4B` | Address of a pointer variable (`void**`) that receives the returned out pointer. |
-| 4 | `param` | `std::uintptr_t` | `in` | `8/4B` | Value parameter (`std::uintptr_t`) specifying param. |
+| 4 | `fWinRTDrag` | `std::uintptr_t` | `in` | `8/4B` | `std::uintptr_t` argument (`fWinRTDrag`) recovered from cross-module export declaration for OLE/COM routine `Ordinal_823`. |
 
 - **Returns:** `HRESULT` / `SECURITY_STATUS` (`0` = `S_OK` / `ERROR_SUCCESS`; negative values indicate failure) or boolean/count per API convention.
 - **Possible Error / Status Codes:** `S_OK`, `E_NOINTERFACE`, `RPC_E_CALL_COMPLETE`, `E_INVALIDARG`, `ERROR_INVALID_PARAMETER`, `ERROR_MORE_DATA`, `ERROR_SOME_NOT_MAPPED`, `ERROR_INSUFFICIENT_BUFFER`, `ERROR_ACCESS_DENIED`, `ERROR_NO_SYSTEM_RESOURCES`, `STATUS_INVALID_PARAMETER`, `STATUS_BUFFER_OVERFLOW`, `STATUS_INVALID_PARAMETER_4`, `STATUS_SOME_NOT_MAPPED`, `STATUS_BUFFER_TOO_SMALL`, `STATUS_SUCCESS`, `STATUS_INVALID_CRUNTIME_PARAMETER`, `STATUS_NOT_IMPLEMENTED`
@@ -262,8 +262,8 @@ MIDL user-marshal helper in `ole32.dll` that releases unmarshaled resources owne
 
 | # | Parameter | Type | Dir | Size (x64/x86) | Description |
 | ---: | :--- | :--- | :---: | :---: | :--- |
-| 0 | `rpcFlags` | `std::uint32_t*` | `in` | `8/4B` | Bitmask or mode selector (`std::uint32_t*`) controlling rpc flags behavior. |
-| 1 | `userObject` | `std::uint16_t*` | `in` | `8/4B` | Pointer to a writable UTF-16LE wide-character buffer for user object. |
+| 0 | `oleFlags` | `std::uint32_t*` | `in` | `8/4B` | `std::uint32_t*` bitmask tested by `CLIPFORMAT_UserFreeExt` to select OLE/COM execution options. |
+| 1 | `oleDataPtr` | `std::uint16_t*` | `in` | `8/4B` | `std::uint16_t*` OLE/COM argument consumed by `CLIPFORMAT_UserFreeExt` when dispatching through `CLIPFORMAT_UserFree`. |
 
 - **Returns:** None (`void`); does not return a status value.
 - **Possible Error / Status Codes:** `E_NOTIMPL`
@@ -310,9 +310,9 @@ MIDL user-marshal helper in `combase.dll` that serializes into an NDR wire buffe
 
 | # | Parameter | Type | Dir | Size (x64/x86) | Description |
 | ---: | :--- | :--- | :---: | :---: | :--- |
-| 0 | `rpcFlags` | `std::uint32_t*` | `in` | `8/4B` | Bitmask or mode selector (`std::uint32_t*`) controlling rpc flags behavior. |
+| 0 | `oleFlags` | `std::uint32_t*` | `in` | `8/4B` | `std::uint32_t*` bitmask tested by `CLIPFORMAT_UserMarshal64` to select OLE/COM execution options. |
 | 1 | `wireBuffer` | `std::uint8_t*` | `inout` | `8/4B` | Pointer (`std::uint8_t*`) referencing wire buffer storage. |
-| 2 | `userObject` | `std::uint16_t*` | `in` | `8/4B` | Pointer to a writable UTF-16LE wide-character buffer for user object. |
+| 2 | `oleDataPtr` | `std::uint16_t*` | `in` | `8/4B` | `std::uint16_t*` OLE/COM argument consumed by `CLIPFORMAT_UserMarshal64` when dispatching through `CLIPFORMAT_UserMarshal64`. |
 
 - **Returns:** `std::uint8_t*`: valid handle/pointer on success, or `nullptr` on failure.
 - **Possible Error / Status Codes:** `E_NOTIMPL`
@@ -336,9 +336,9 @@ MIDL user-marshal helper in `ole32.dll` that serializes into an NDR wire buffer 
 
 | # | Parameter | Type | Dir | Size (x64/x86) | Description |
 | ---: | :--- | :--- | :---: | :---: | :--- |
-| 0 | `rpcFlags` | `std::uint32_t*` | `in` | `8/4B` | Bitmask or mode selector (`std::uint32_t*`) controlling rpc flags behavior. |
+| 0 | `oleFlags` | `std::uint32_t*` | `in` | `8/4B` | `std::uint32_t*` bitmask tested by `CLIPFORMAT_UserMarshalExt` to select OLE/COM execution options. |
 | 1 | `wireBuffer` | `std::uint8_t*` | `inout` | `8/4B` | Pointer (`std::uint8_t*`) referencing wire buffer storage. |
-| 2 | `userObject` | `std::uint16_t*` | `in` | `8/4B` | Pointer to a writable UTF-16LE wide-character buffer for user object. |
+| 2 | `oleDataPtr` | `std::uint16_t*` | `in` | `8/4B` | `std::uint16_t*` OLE/COM argument consumed by `CLIPFORMAT_UserMarshalExt` when dispatching through `CLIPFORMAT_UserMarshal`. |
 
 - **Returns:** `std::uint8_t*`: valid handle/pointer on success, or `nullptr` on failure.
 - **Possible Error / Status Codes:** `E_NOTIMPL`
@@ -361,9 +361,9 @@ MIDL user-marshal helper in `combase.dll` that computes the NDR wire buffer size
 
 | # | Parameter | Type | Dir | Size (x64/x86) | Description |
 | ---: | :--- | :--- | :---: | :---: | :--- |
-| 0 | `rpcFlags` | `std::uint32_t*` | `in` | `8/4B` | Bitmask or mode selector (`std::uint32_t*`) controlling rpc flags behavior. |
+| 0 | `oleFlags` | `std::uint32_t*` | `in` | `8/4B` | `std::uint32_t*` bitmask tested by `CLIPFORMAT_UserSize` to select OLE/COM execution options. |
 | 1 | `wireSize` | `std::uint32_t` | `in` | `4/4B` | Count or size value (`std::uint32_t`) specifying the extent of wire size. |
-| 2 | `userObject` | `std::uint16_t*` | `in` | `8/4B` | Pointer to a writable UTF-16LE wide-character buffer for user object. |
+| 2 | `oleDataPtr` | `std::uint16_t*` | `in` | `8/4B` | `std::uint16_t*` OLE/COM argument consumed by `CLIPFORMAT_UserSize` when dispatching through `CLIPFORMAT_UserSize`. |
 
 - **Returns:** Returns `std::uint32_t`.
 - **Possible Error / Status Codes:** `E_NOTIMPL`
@@ -386,9 +386,9 @@ MIDL user-marshal helper in `combase.dll` that computes the NDR wire buffer size
 
 | # | Parameter | Type | Dir | Size (x64/x86) | Description |
 | ---: | :--- | :--- | :---: | :---: | :--- |
-| 0 | `rpcFlags` | `std::uint32_t*` | `in` | `8/4B` | Bitmask or mode selector (`std::uint32_t*`) controlling rpc flags behavior. |
+| 0 | `oleFlags` | `std::uint32_t*` | `in` | `8/4B` | `std::uint32_t*` bitmask tested by `CLIPFORMAT_UserSize64` to select OLE/COM execution options. |
 | 1 | `wireSize` | `std::uint32_t` | `in` | `4/4B` | Count or size value (`std::uint32_t`) specifying the extent of wire size. |
-| 2 | `userObject` | `std::uint16_t*` | `in` | `8/4B` | Pointer to a writable UTF-16LE wide-character buffer for user object. |
+| 2 | `oleDataPtr` | `std::uint16_t*` | `in` | `8/4B` | `std::uint16_t*` OLE/COM argument consumed by `CLIPFORMAT_UserSize64` when dispatching through `CLIPFORMAT_UserSize64`. |
 
 - **Returns:** Returns `std::uint32_t`.
 - **Possible Error / Status Codes:** `E_NOTIMPL`
@@ -412,9 +412,9 @@ MIDL user-marshal helper in `ole32.dll` that computes the NDR wire buffer size r
 
 | # | Parameter | Type | Dir | Size (x64/x86) | Description |
 | ---: | :--- | :--- | :---: | :---: | :--- |
-| 0 | `rpcFlags` | `std::uint32_t*` | `in` | `8/4B` | Bitmask or mode selector (`std::uint32_t*`) controlling rpc flags behavior. |
+| 0 | `oleFlags` | `std::uint32_t*` | `in` | `8/4B` | `std::uint32_t*` bitmask tested by `CLIPFORMAT_UserSizeExt` to select OLE/COM execution options. |
 | 1 | `wireSize` | `std::uint32_t` | `in` | `4/4B` | Count or size value (`std::uint32_t`) specifying the extent of wire size. |
-| 2 | `userObject` | `std::uint16_t*` | `in` | `8/4B` | Pointer to a writable UTF-16LE wide-character buffer for user object. |
+| 2 | `oleDataPtr` | `std::uint16_t*` | `in` | `8/4B` | `std::uint16_t*` OLE/COM argument consumed by `CLIPFORMAT_UserSizeExt` when dispatching through `CLIPFORMAT_UserSize`. |
 
 - **Returns:** Returns `std::uint32_t`.
 - **Possible Error / Status Codes:** `E_NOTIMPL`
@@ -437,9 +437,9 @@ MIDL user-marshal helper in `combase.dll` that deserializes from an NDR wire buf
 
 | # | Parameter | Type | Dir | Size (x64/x86) | Description |
 | ---: | :--- | :--- | :---: | :---: | :--- |
-| 0 | `rpcFlags` | `std::uint32_t*` | `in` | `8/4B` | Bitmask or mode selector (`std::uint32_t*`) controlling rpc flags behavior. |
+| 0 | `oleFlags` | `std::uint32_t*` | `in` | `8/4B` | `std::uint32_t*` bitmask tested by `CLIPFORMAT_UserUnmarshal` to select OLE/COM execution options. |
 | 1 | `wireBuffer` | `std::uint8_t*` | `inout` | `8/4B` | Pointer (`std::uint8_t*`) referencing wire buffer storage. |
-| 2 | `userObject` | `std::uint16_t*` | `in` | `8/4B` | Pointer to a writable UTF-16LE wide-character buffer for user object. |
+| 2 | `oleDataPtr` | `std::uint16_t*` | `in` | `8/4B` | `std::uint16_t*` OLE/COM argument consumed by `CLIPFORMAT_UserUnmarshal` when dispatching through `CLIPFORMAT_UserUnmarshal`. |
 
 - **Returns:** `std::uint8_t*`: valid handle/pointer on success, or `nullptr` on failure.
 - **Possible Error / Status Codes:** `E_NOTIMPL`, `STATUS_BUFFER_OVERFLOW`
@@ -462,9 +462,9 @@ MIDL user-marshal helper in `combase.dll` that deserializes from an NDR wire buf
 
 | # | Parameter | Type | Dir | Size (x64/x86) | Description |
 | ---: | :--- | :--- | :---: | :---: | :--- |
-| 0 | `rpcFlags` | `std::uint32_t*` | `in` | `8/4B` | Bitmask or mode selector (`std::uint32_t*`) controlling rpc flags behavior. |
+| 0 | `oleFlags` | `std::uint32_t*` | `in` | `8/4B` | `std::uint32_t*` bitmask tested by `CLIPFORMAT_UserUnmarshal64` to select OLE/COM execution options. |
 | 1 | `wireBuffer` | `std::uint8_t*` | `inout` | `8/4B` | Pointer (`std::uint8_t*`) referencing wire buffer storage. |
-| 2 | `userObject` | `std::uint16_t*` | `in` | `8/4B` | Pointer to a writable UTF-16LE wide-character buffer for user object. |
+| 2 | `oleDataPtr` | `std::uint16_t*` | `in` | `8/4B` | `std::uint16_t*` OLE/COM argument consumed by `CLIPFORMAT_UserUnmarshal64` when dispatching through `CLIPFORMAT_UserUnmarshal64`. |
 
 - **Returns:** `std::uint8_t*`: valid handle/pointer on success, or `nullptr` on failure.
 - **Possible Error / Status Codes:** `E_NOTIMPL`, `RPC_S_OK`, `RPC_S_INVALID_ARG`, `ERROR_INVALID_PARAMETER`, `ERROR_SUCCESS`, `ERROR_INVALID_USER_BUFFER`, `STATUS_BUFFER_OVERFLOW`
@@ -488,9 +488,9 @@ MIDL user-marshal helper in `ole32.dll` that deserializes from an NDR wire buffe
 
 | # | Parameter | Type | Dir | Size (x64/x86) | Description |
 | ---: | :--- | :--- | :---: | :---: | :--- |
-| 0 | `rpcFlags` | `std::uint32_t*` | `in` | `8/4B` | Bitmask or mode selector (`std::uint32_t*`) controlling rpc flags behavior. |
+| 0 | `oleFlags` | `std::uint32_t*` | `in` | `8/4B` | `std::uint32_t*` bitmask tested by `CLIPFORMAT_UserUnmarshalExt` to select OLE/COM execution options. |
 | 1 | `wireBuffer` | `std::uint8_t*` | `inout` | `8/4B` | Pointer (`std::uint8_t*`) referencing wire buffer storage. |
-| 2 | `userObject` | `std::uint16_t*` | `in` | `8/4B` | Pointer to a writable UTF-16LE wide-character buffer for user object. |
+| 2 | `oleDataPtr` | `std::uint16_t*` | `in` | `8/4B` | `std::uint16_t*` OLE/COM argument consumed by `CLIPFORMAT_UserUnmarshalExt` when dispatching through `CLIPFORMAT_UserUnmarshal`. |
 
 - **Returns:** `std::uint8_t*`: valid handle/pointer on success, or `nullptr` on failure.
 - **Possible Error / Status Codes:** `E_NOTIMPL`, `STATUS_BUFFER_OVERFLOW`
@@ -504,7 +504,7 @@ if (res.has_value() && (*res != nullptr)) { /* consume *res */ }
 
 **Kind:** `Forwarded` | **Ordinal:** `845` | **CC:** `stdcall` | **x86 stack:** `12B` | **Forwards to:** `api-ms-win-core-com-private-l1-1-1.CLSIDFromOle1Class`
 
-Executes Modern COM/WinRT runtime `clsid from ole1 class` operation in `combase.dll`; delegates to `combase!wCLSIDFromOle1Class`. (Forwarded directly from `ole32!CLSIDFromOle1Class` to `api-ms-win-core-com-private-l1-1-1.CLSIDFromOle1Class`.)
+Export `CLSIDFromOle1Class` in `ole32.dll` implements CLSID from OLE 1 class; it resolves at load time via PE export forwarding to `api-ms-win-core-com-private-l1-1-1.CLSIDFromOle1Class`; reaches `combase!CLSIDFromOle1Class`.
 
 - **Internal Behavior / Modes:** PE export forwarder resolving to `combase!CLSIDFromOle1Class`; Validates nullable/required pointer parameter(s) before body execution.
 - **Direct Callees:** `combase!CLSIDFromOle1Class`
@@ -876,7 +876,7 @@ if (res.has_value() && (*res >= 0)) { /* consume *res */ }
 
 **Kind:** `Function` | **Ordinal:** `862` | **RVA:** `0x1B810` | **CC:** `stdcall` | **x86 stack:** `4B`
 
-Checks init dde within the OLE/COM runtime; delegates to `ole32!COleStaticMutexSem::Request`, `ole32!DDELibMain`, `ole32!COleStaticMutexSem::Release`, `combase!InternalTlsAllocData`.
+Routine `CheckInitDde` in the OLE and structured storage library (`ole32.dll`) checks init DDE; invokes `ole32!COleStaticMutexSem::Request`, `ole32!DDELibMain`, `ole32!COleStaticMutexSem::Release`; reports status codes such as `S_OK`, `CO_E_OLE1DDE_DISABLED` and returns HRESULT.
 
 - **Internal Behavior / Modes:** Accesses per-thread `TEB` state (`NtCurrentTeb()`); Validates nullable/required pointer parameter(s) before body execution.
 - **Direct Callees:** `ole32!COleStaticMutexSem::Request`, `ole32!DDELibMain`, `ole32!COleStaticMutexSem::Release`, `combase!InternalTlsAllocData`, `ole32!CreateCommonDdeWindow`
@@ -898,7 +898,7 @@ if (res.has_value() && (*res >= 0)) { /* consume *res */ }
 
 **Kind:** `Function` | **Ordinal:** `863` | **RVA:** `0xECF0` | **CC:** `stdcall` | **x86 stack:** `0B`
 
-Cleans rot for apartment within the OLE/COM runtime; delegates to `ole32!GetCurrentApartmentId`, `ole32!CRunningObjectTable::CleanupApartment`.
+Routine `CleanROTForApartment` in the OLE and structured storage library (`ole32.dll`) cleans up ROT for apartment; invokes `ole32!GetCurrentApartmentId`, `ole32!CRunningObjectTable::CleanupApartment`.
 
 - **Internal Behavior / Modes:** Validates nullable/required pointer parameter(s) before body execution.
 - **Direct Callees:** `ole32!GetCurrentApartmentId`, `ole32!CRunningObjectTable::CleanupApartment`
@@ -915,7 +915,7 @@ if (auto res = CbNt::Layers::Ole32::InvokeCleanROTForApartment(); !res.has_value
 
 **Kind:** `Function` | **Ordinal:** `809` | **RVA:** `0x89E0` | **CC:** `stdcall` | **x86 stack:** `0B`
 
-Executes OLE/COM runtime `clipboard process uninitialize` operation in `ole32.dll`; delegates to `ole32!COleStaticMutexSem::Request`, `ole32!OleClipboardTracing::ClipboardProcessUninitializeEtw`, `ole32!COleStaticMutexSem::Release`, `user32!UnregisterClassW`; reaches syscall(s) `NtUserUnregisterClass`, `NtAlertThreadByThreadIdEx`, `NtAllocateVirtualMemory`.
+Routine `ClipboardProcessUninitialize` in the OLE and structured storage library (`ole32.dll`) implements clipboard process uninitialize; invokes `ole32!COleStaticMutexSem::Request`, `ole32!OleClipboardTracing::ClipboardProcessUninitializeEtw`, `ole32!COleStaticMutexSem::Release`; reaches syscall(s) `NtUserUnregisterClass`, `NtAlertThreadByThreadIdEx`.
 
 - **Internal Behavior / Modes:** Consults Windows feature-staging gate (`Feature_*` / WIL).
 - **Direct Callees:** `ole32!COleStaticMutexSem::Request`, `ole32!OleClipboardTracing::ClipboardProcessUninitializeEtw`, `ole32!COleStaticMutexSem::Release`, `user32!UnregisterClassW`
@@ -950,7 +950,7 @@ if (res.has_value()) { /* consume *res */ }
 
 **Kind:** `Function` | **Ordinal:** `865` | **RVA:** `0x4AFE0` | **CC:** `stdcall` | **x86 stack:** `48B`
 
-Executes COM runtime `aic get token for com` operation in `ole32.dll`; delegates to `ole32!AicGetTokenForCOM`.
+Routine `CoAicGetTokenForCOM` in the OLE and structured storage library (`ole32.dll`) implements aic get token for COM; invokes `ole32!AicGetTokenForCOM`.
 
 - **Internal Behavior / Modes:** Straight-line execution (~31 decompiled lines, zero internal branches).
 - **Direct Callees:** `ole32!AicGetTokenForCOM`
@@ -1066,7 +1066,7 @@ if (res.has_value() && (*res >= 0)) { /* consume *res */ }
 
 **Kind:** `Function` | **Ordinal:** `870` | **RVA:** `0x4B060` | **CC:** `stdcall` | **x86 stack:** `4B`
 
-Checks elevation enabled within the COM runtime; delegates to `kernel32!CheckElevationEnabled`; reaches syscall(s) `NtAlertThreadByThreadIdEx`, `NtAllocateVirtualMemory`, `NtContinue`.
+Routine `CoCheckElevationEnabled` in the OLE and structured storage library (`ole32.dll`) checks elevation enabled; invokes `kernel32!CheckElevationEnabled`; reaches syscall(s) `NtAlertThreadByThreadIdEx`, `NtAllocateVirtualMemory`.
 
 - **Internal Behavior / Modes:** Thin forwarding/tail-call wrapper delegating directly to inner implementation.
 - **Direct Callees:** `kernel32!CheckElevationEnabled`
@@ -1233,7 +1233,7 @@ if (res.has_value() && (*res >= 0)) { /* consume *res */ }
 
 **Kind:** `Forwarded` | **Ordinal:** `877` | **CC:** `stdcall` | **x86 stack:** `16B` | **Forwards to:** `api-ms-win-core-com-private-l1-1-1.CoCreateObjectInContext`
 
-Creates object in context within the COM runtime; delegates to `combase!CStdWrapper::IsNotImplInterface`, `combase!InitChannelIfNecessary`, `combase!GetCurrentContext`, `combase!PerformCallback`. (Forwarded directly from `ole32!CoCreateObjectInContext` to `api-ms-win-core-com-private-l1-1-1.CoCreateObjectInContext`.)
+Export `CoCreateObjectInContext` in `ole32.dll` creates object in context; it resolves at load time via PE export forwarding to `api-ms-win-core-com-private-l1-1-1.CoCreateObjectInContext`; reaches `combase!CoCreateObjectInContext`.
 
 - **Internal Behavior / Modes:** PE export forwarder resolving to `combase!CoCreateObjectInContext`; Executes 5 conditional branch(es) and 0 loop(s) across ~58 decompiled lines.
 - **Direct Callees:** `combase!CoCreateObjectInContext`
@@ -1242,7 +1242,7 @@ Creates object in context within the COM runtime; delegates to `combase!CStdWrap
 | # | Parameter | Type | Dir | Size (x64/x86) | Description |
 | ---: | :--- | :--- | :---: | :---: | :--- |
 | 0 | `context` | `void*` | `in, opt` | `8/4B` | Pointer (`void*`) referencing context storage. |
-| 1 | `contextValue` | `std::uintptr_t` | `in, opt` | `8/4B` | Value parameter (`std::uintptr_t`) specifying context value. |
+| 1 | `comAttribute` | `std::uintptr_t` | `in, opt` | `8/4B` | `std::uintptr_t` COM/WinRT activation or marshaling argument consumed by `CoCreateObjectInContext` when dispatching through `CoCreateObjectInContext`. |
 | 2 | `riid` | `const void*` | `in` | `8/4B` | Read-only pointer (`const void*`) supplying riid input data. |
 | 3 | `outPointer` | `void**` | `out` | `8/4B` | Address of a pointer variable (`void**`) that receives the returned out pointer. |
 
@@ -1258,7 +1258,7 @@ if (res.has_value() && (*res >= 0)) { /* consume *res */ }
 
 **Kind:** `Forwarded` | **Ordinal:** `878` | **CC:** `stdcall` | **x86 stack:** `8B` | **Forwards to:** `api-ms-win-core-com-private-l1-1-1.CoDeactivateObject`
 
-Deactivates object within the COM runtime; delegates to `combase!COleStaticMutexSem::Request`, `combase!GetCurrentContext`, `combase!CPIDTable::Lookup`, `combase!CIDObject::Deactivate`. (Forwarded directly from `ole32!CoDeactivateObject` to `api-ms-win-core-com-private-l1-1-1.CoDeactivateObject`.)
+Export `CoDeactivateObject` in `ole32.dll` deactivates object; it resolves at load time via PE export forwarding to `api-ms-win-core-com-private-l1-1-1.CoDeactivateObject`; reaches `combase!CoDeactivateObject`.
 
 - **Internal Behavior / Modes:** PE export forwarder resolving to `combase!CoDeactivateObject`; Validates nullable/required pointer parameter(s) before body execution.
 - **Direct Callees:** `combase!CoDeactivateObject`
@@ -1553,7 +1553,7 @@ if (auto res = CbNt::Layers::Ole32::InvokeCoFreeUnusedLibrariesEx(0U, 0U); !res.
 
 **Kind:** `Forwarded` | **Ordinal:** `892` | **CC:** `stdcall` | **x86 stack:** `24B` | **Forwards to:** `api-ms-win-core-com-private-l1-1-1.CoGetActivationState`
 
-Retrieves activation state within the COM runtime; delegates to `combase!CRpcResolver::QueryPIDForActivation`. (Forwarded directly from `ole32!CoGetActivationState` to `api-ms-win-core-com-private-l1-1-1.CoGetActivationState`.)
+Export `CoGetActivationState` in `ole32.dll` retrieves activation state; it resolves at load time via PE export forwarding to `api-ms-win-core-com-private-l1-1-1.CoGetActivationState`; reaches `combase!CoGetActivationState`.
 
 - **Internal Behavior / Modes:** PE export forwarder resolving to `combase!CoGetActivationState`; Validates nullable/required pointer parameter(s) before body execution.
 - **Direct Callees:** `combase!CoGetActivationState`
@@ -1563,7 +1563,7 @@ Retrieves activation state within the COM runtime; delegates to `combase!CRpcRes
 | ---: | :--- | :--- | :---: | :---: | :--- |
 | 0 | `gUID` | `GUID` | `in` | `16/16B` | By-value 128-bit globally unique identifier (`GUID`, `g uid`, 16 bytes). |
 | 1 | `flags` | `std::uint32_t` | `in` | `4/4B` | Bitmask or mode selector (`std::uint32_t`) controlling flags behavior. |
-| 2 | `outValue` | `std::uint32_t*` | `out` | `8/4B` | Pointer (`std::uint32_t*`) to caller-supplied storage receiving out value on output. |
+| 2 | `pdwServerPid` | `std::uint32_t*` | `out` | `8/4B` | Writable `std::uint32_t*` destination populated by `CoGetActivationState` with COM/WinRT activation or marshaling output data. |
 
 - **Returns:** `HRESULT` / `SECURITY_STATUS` (`0` = `S_OK` / `ERROR_SUCCESS`; negative values indicate failure) or boolean/count per API convention.
 - **Possible Error / Status Codes:** `E_INVALIDARG`
@@ -1577,7 +1577,7 @@ if (res.has_value() && (*res >= 0)) { /* consume *res */ }
 
 **Kind:** `Forwarded` | **Ordinal:** `893` | **CC:** `stdcall` | **x86 stack:** `8B` | **Forwards to:** `api-ms-win-core-com-private-l1-1-1.CoGetApartmentID`
 
-Retrieves apartment id within the COM runtime; delegates to `combase!IsApartmentInitialized`, `combase!GetCurrentContext`, `combase!GetEmptyContext`, `combase!CApartmentHashTable::GetOrCreateCOMActivatorForCurrentAp`. (Forwarded directly from `ole32!CoGetApartmentID` to `api-ms-win-core-com-private-l1-1-1.CoGetApartmentID`.)
+Export `CoGetApartmentID` in `ole32.dll` retrieves apartment ID; it resolves at load time via PE export forwarding to `api-ms-win-core-com-private-l1-1-1.CoGetApartmentID`; reaches `combase!CoGetApartmentID`.
 
 - **Internal Behavior / Modes:** PE export forwarder resolving to `combase!CoGetApartmentID`; Validates nullable/required pointer parameter(s) before body execution.
 - **Direct Callees:** `combase!CoGetApartmentID`
@@ -1655,7 +1655,7 @@ Retrieves call state within the COM runtime; operates directly in `combase.dll` 
 | # | Parameter | Type | Dir | Size (x64/x86) | Description |
 | ---: | :--- | :--- | :---: | :---: | :--- |
 | 0 | `flags` | `std::uint32_t` | `in` | `4/4B` | Bitmask or mode selector (`std::uint32_t`) controlling flags behavior. |
-| 1 | `outValue` | `std::uint32_t*` | `out` | `8/4B` | Pointer (`std::uint32_t*`) to caller-supplied storage receiving out value on output. |
+| 1 | `comValueOut` | `std::uint32_t*` | `out` | `8/4B` | Writable `std::uint32_t*` destination populated by `CoGetCallState` with COM/WinRT activation or marshaling output data. |
 
 - **Returns:** `HRESULT` / `SECURITY_STATUS` (`0` = `S_OK` / `ERROR_SUCCESS`; negative values indicate failure) or boolean/count per API convention.
 - **Possible Error / Status Codes:** `E_INVALIDARG`, `S_OK`
@@ -1741,7 +1741,7 @@ if (res.has_value() && (*res >= 0)) { /* consume *res */ }
 
 **Kind:** `Forwarded` | **Ordinal:** `900` | **CC:** `stdcall` | **x86 stack:** `12B` | **Forwards to:** `api-ms-win-core-com-private-l1-1-1.CoGetClassVersion`
 
-Retrieves class version within the COM runtime; delegates to `combase!GetComCatalogObject`. (Forwarded directly from `ole32!CoGetClassVersion` to `api-ms-win-core-com-private-l1-1-1.CoGetClassVersion`.)
+Export `CoGetClassVersion` in `ole32.dll` retrieves class version; it resolves at load time via PE export forwarding to `api-ms-win-core-com-private-l1-1-1.CoGetClassVersion`; reaches `combase!CoGetClassVersion`.
 
 - **Internal Behavior / Modes:** PE export forwarder resolving to `combase!CoGetClassVersion`; Validates nullable/required pointer parameter(s) before body execution.
 - **Direct Callees:** `combase!CoGetClassVersion`
@@ -1750,8 +1750,8 @@ Retrieves class version within the COM runtime; delegates to `combase!GetComCata
 | # | Parameter | Type | Dir | Size (x64/x86) | Description |
 | ---: | :--- | :--- | :---: | :---: | :--- |
 | 0 | `objectContext` | `void*` | `in, opt` | `8/4B` | Pointer (`void*`) referencing object context storage. |
-| 1 | `outValue` | `std::uint32_t*` | `out` | `8/4B` | Pointer (`std::uint32_t*`) to caller-supplied storage receiving out value on output. |
-| 2 | `outValue2` | `std::uint32_t*` | `out` | `8/4B` | Pointer (`std::uint32_t*`) to caller-supplied storage receiving out value2 on output. |
+| 1 | `comValueOut` | `std::uint32_t*` | `out` | `8/4B` | Writable `std::uint32_t*` destination populated by `CoGetClassVersion` with COM/WinRT activation or marshaling output data. |
+| 2 | `comValueOutPrimary` | `std::uint32_t*` | `out` | `8/4B` | Writable `std::uint32_t*` destination populated by `CoGetClassVersion` with COM/WinRT activation or marshaling output data. |
 
 - **Returns:** `HRESULT` / `SECURITY_STATUS` (`0` = `S_OK` / `ERROR_SUCCESS`; negative values indicate failure) or boolean/count per API convention.
 - **Possible Error / Status Codes:** `E_INVALIDARG`
@@ -1766,7 +1766,7 @@ if (res.has_value() && (*res >= 0)) { /* consume *res */ }
 
 **Kind:** `Forwarded` | **Ordinal:** `901` | **CC:** `stdcall` | **x86 stack:** `8B` | **Forwards to:** `api-ms-win-core-com-private-l1-1-1.GetCatalogHelper`
 
-Retrieves catalog helper within the Modern COM/WinRT runtime; delegates to `combase!CComCatalog::InitializeCatalogIfNecessary`, `combase!CComCatalog::QueryInterface`, `combase!wil::details::in1diag3::Return_Hr`. (Forwarded directly from `ole32!CoGetComCatalog` to `api-ms-win-core-com-private-l1-1-1.GetCatalogHelper`.)
+Export `CoGetComCatalog` in `ole32.dll` retrieves COM catalog; it resolves at load time via PE export forwarding to `api-ms-win-core-com-private-l1-1-1.GetCatalogHelper`; reaches `combase!GetCatalogHelper`.
 
 - **Internal Behavior / Modes:** PE export forwarder resolving to `combase!GetCatalogHelper`; Executes 2 conditional branch(es) and 0 loop(s) across ~26 decompiled lines.
 - **Direct Callees:** `combase!GetCatalogHelper`
@@ -1956,7 +1956,7 @@ if (res.has_value() && (*res >= 0)) { /* consume *res */ }
 
 **Kind:** `Function` | **Ordinal:** `909` | **RVA:** `0x16140` | **CC:** `stdcall` | **x86 stack:** `16B`
 
-Retrieves interceptor for ole32 within the COM runtime; delegates to `kernelbase!InitOnceExecuteOnce`, `ole32!GetInterfaceHelperClsid`, `ole32!Interceptor::TryCreateFromTypeInfo`, `ole32!GenericInstantiator<...>::CreateInstance`; reaches syscall(s) `NtAlertThreadByThreadId`, `NtWaitForAlertByThreadId`, `NtContinue`.
+Routine `CoGetInterceptorForOle32` in the OLE and structured storage library (`ole32.dll`) retrieves interceptor for OLE 32; invokes `kernelbase!InitOnceExecuteOnce`, `ole32!GetInterfaceHelperClsid`, `ole32!Interceptor::TryCreateFromTypeInfo`; reaches syscall(s) `NtAlertThreadByThreadId`, `NtWaitForAlertByThreadId` and returns HRESULT.
 
 - **Internal Behavior / Modes:** Validates nullable/required pointer parameter(s) before body execution.
 - **Synchronization / Locks:** `InitOnce`
@@ -1984,7 +1984,7 @@ if (res.has_value() && (*res >= 0)) { /* consume *res */ }
 
 **Kind:** `Function` | **Ordinal:** `910` | **RVA:** `0x3C1F0` | **CC:** `stdcall` | **x86 stack:** `20B`
 
-Retrieves interceptor from type info within the COM runtime; delegates to `kernelbase!InitOnceExecuteOnce`, `ole32!Interceptor::TryInterfaceHelper`, `ole32!Interceptor::CreateFromTypeInfo`, `kernelbase!GetLastError`; reaches syscall(s) `NtAlertThreadByThreadId`, `NtWaitForAlertByThreadId`, `NtContinue`.
+Routine `CoGetInterceptorFromTypeInfo` in the OLE and structured storage library (`ole32.dll`) retrieves interceptor from type info; invokes `kernelbase!InitOnceExecuteOnce`, `ole32!Interceptor::TryInterfaceHelper`, `ole32!Interceptor::CreateFromTypeInfo`; reaches syscall(s) `NtAlertThreadByThreadId`, `NtWaitForAlertByThreadId` and returns HRESULT.
 
 - **Internal Behavior / Modes:** Validates nullable/required pointer parameter(s) before body execution.
 - **Synchronization / Locks:** `InitOnce`
@@ -2085,7 +2085,7 @@ if (res.has_value() && (*res >= 0)) { /* consume *res */ }
 
 **Kind:** `Forwarded` | **Ordinal:** `914` | **CC:** `stdcall` | **x86 stack:** `8B` | **Forwards to:** `api-ms-win-core-com-private-l1-1-1.CoGetModuleType`
 
-Retrieves module type within the COM runtime; delegates to `combase!CoGetModuleArchitecture`, `combase!IsWppLevelEnabled`, `combase!ComTraceMessageT<unsigned short * __ptr64,long>`; reaches syscall(s) `NtQueryInformationFile`, `NtCreateSection`, `NtAlertThreadByThreadIdEx`. (Forwarded directly from `ole32!CoGetModuleType` to `api-ms-win-core-com-private-l1-1-1.CoGetModuleType`.)
+Export `CoGetModuleType` in `ole32.dll` retrieves module type; it resolves at load time via PE export forwarding to `api-ms-win-core-com-private-l1-1-1.CoGetModuleType`; reaches `combase!CoGetModuleType` and transitions through `NtQueryInformationFile`, `NtCreateSection`.
 
 - **Internal Behavior / Modes:** PE export forwarder resolving to `combase!CoGetModuleType`; Validates nullable/required pointer parameter(s) before body execution.
 - **Direct Callees:** `combase!CoGetModuleType`
@@ -2095,7 +2095,7 @@ Retrieves module type within the COM runtime; delegates to `combase!CoGetModuleA
 | # | Parameter | Type | Dir | Size (x64/x86) | Description |
 | ---: | :--- | :--- | :---: | :---: | :--- |
 | 0 | `fileName` | `wchar_t*` | `in` | `8/4B` | Pointer to a writable UTF-16LE wide-character buffer for file name. |
-| 1 | `outValue` | `std::uint32_t*` | `out` | `8/4B` | Pointer (`std::uint32_t*`) to caller-supplied storage receiving out value on output. |
+| 1 | `comValueOut` | `std::uint32_t*` | `out` | `8/4B` | Writable `std::uint32_t*` destination populated by `CoGetModuleType` with COM/WinRT activation or marshaling output data. |
 
 - **Returns:** `HRESULT` / `SECURITY_STATUS` (`0` = `S_OK` / `ERROR_SUCCESS`; negative values indicate failure) or boolean/count per API convention.
 - **Possible Error / Status Codes:** `E_INVALIDARG`, `ERROR_BAD_EXE_FORMAT`, `S_OK`, `E_OUTOFMEMORY`, `ERROR_BAD_LENGTH`, `ERROR_NO_SYSTEM_RESOURCES`, `ERROR_IO_PENDING`, `ERROR_ALERTED`, `STATUS_SUCCESS`, `STATUS_INFO_LENGTH_MISMATCH`, `STATUS_INSUFFICIENT_RESOURCES`, `STATUS_PENDING`, `STATUS_ALERTED`, `STATUS_USER_APC`, `STATUS_INVALID_INFO_CLASS`, `STATUS_FILE_HANDLE_REVOKED`
@@ -2183,7 +2183,7 @@ if (res.has_value() && (*res >= 0)) { /* consume *res */ }
 
 **Kind:** `Forwarded` | **Ordinal:** `918` | **CC:** `stdcall` | **x86 stack:** `4B` | **Forwards to:** `api-ms-win-core-com-private-l1-1-1.CoGetProcessIdentifier`
 
-Retrieves process identifier within the COM runtime; invoked by `comsvcs!CMTSPackage::HandleTrackingInitialization`. (Forwarded directly from `ole32!CoGetProcessIdentifier` to `api-ms-win-core-com-private-l1-1-1.CoGetProcessIdentifier`.)
+Export `CoGetProcessIdentifier` in `ole32.dll` retrieves process identifier; it resolves at load time via PE export forwarding to `api-ms-win-core-com-private-l1-1-1.CoGetProcessIdentifier`; reaches `combase!CoGetProcessIdentifier`.
 
 - **Internal Behavior / Modes:** PE export forwarder resolving to `combase!CoGetProcessIdentifier`; Validates nullable/required pointer parameter(s) before body execution.
 - **Direct Callees:** `combase!CoGetProcessIdentifier`
@@ -2452,7 +2452,7 @@ if (res.has_value() && (*res >= 0)) { /* consume *res */ }
 
 **Kind:** `Function` | **Ordinal:** `930` | **RVA:** `0x47840` | **CC:** `stdcall` | **x86 stack:** `8B`
 
-Initializes wow within the COM runtime; delegates to `combase!CoInitializeWOW`.
+Routine `CoInitializeWOW` in the OLE and structured storage library (`ole32.dll`) initializes WoW64; invokes `combase!CoInitializeWOW` and returns HRESULT.
 
 - **Internal Behavior / Modes:** Thin forwarding/tail-call wrapper delegating directly to inner implementation.
 - **Direct Callees:** `combase!CoInitializeWOW`
@@ -2684,7 +2684,7 @@ if (res.has_value() && (*res >= 0)) { /* consume *res */ }
 
 **Kind:** `Forwarded` | **Ordinal:** `940` | **CC:** `stdcall` | **x86 stack:** `4B` | **Forwards to:** `api-ms-win-core-com-private-l1-1-1.CoPopServiceDomain`
 
-Pops service domain within the COM runtime; delegates to `combase!LeaveServiceDomain`. (Forwarded directly from `ole32!CoPopServiceDomain` to `api-ms-win-core-com-private-l1-1-1.CoPopServiceDomain`.)
+Export `CoPopServiceDomain` in `ole32.dll` pops service domain; it resolves at load time via PE export forwarding to `api-ms-win-core-com-private-l1-1-1.CoPopServiceDomain`; reaches `combase!CoPopServiceDomain`.
 
 - **Internal Behavior / Modes:** PE export forwarder resolving to `combase!CoPopServiceDomain`; Validates nullable/required pointer parameter(s) before body execution.
 - **Direct Callees:** `combase!CoPopServiceDomain`
@@ -2706,7 +2706,7 @@ if (res.has_value() && (*res >= 0)) { /* consume *res */ }
 
 **Kind:** `Forwarded` | **Ordinal:** `941` | **CC:** `stdcall` | **x86 stack:** `4B` | **Forwards to:** `api-ms-win-core-com-private-l1-1-1.CoPushServiceDomain`
 
-Pushes service domain within the COM runtime; delegates to `combase!IsValidInterface`, `combase!IsApartmentInitialized`, `combase!CoVrfNotifyEnterServiceDomain`. (Forwarded directly from `ole32!CoPushServiceDomain` to `api-ms-win-core-com-private-l1-1-1.CoPushServiceDomain`.)
+Export `CoPushServiceDomain` in `ole32.dll` pushes service domain; it resolves at load time via PE export forwarding to `api-ms-win-core-com-private-l1-1-1.CoPushServiceDomain`; reaches `combase!CoPushServiceDomain`.
 
 - **Internal Behavior / Modes:** PE export forwarder resolving to `combase!CoPushServiceDomain`; Validates nullable/required pointer parameter(s) before body execution.
 - **Direct Callees:** `combase!CoPushServiceDomain`
@@ -2714,7 +2714,7 @@ Pushes service domain within the COM runtime; delegates to `combase!IsValidInter
 
 | # | Parameter | Type | Dir | Size (x64/x86) | Description |
 | ---: | :--- | :--- | :---: | :---: | :--- |
-| 0 | `contextValue` | `std::uintptr_t` | `in, opt` | `8/4B` | Value parameter (`std::uintptr_t`) specifying context value. |
+| 0 | `comSubject` | `std::uintptr_t` | `in, opt` | `8/4B` | `std::uintptr_t` COM/WinRT activation or marshaling argument consumed by `CoPushServiceDomain` when dispatching through `CoPushServiceDomain`. |
 
 - **Returns:** `HRESULT` / `SECURITY_STATUS` (`0` = `S_OK` / `ERROR_SUCCESS`; negative values indicate failure) or boolean/count per API convention.
 - **Possible Error / Status Codes:** `E_INVALIDARG`, `CO_E_NOTINITIALIZED`
@@ -2839,7 +2839,7 @@ if (res.has_value()) { /* consume *res */ }
 
 **Kind:** `Forwarded` | **Ordinal:** `946` | **CC:** `stdcall` | **x86 stack:** `8B` | **Forwards to:** `api-ms-win-core-com-private-l1-1-1.CoReactivateObject`
 
-Executes COM runtime `reactivate object` operation in `combase.dll`; delegates to `combase!CIDObject::Reactivate`, `combase!CIDObject::Release`. (Forwarded directly from `ole32!CoReactivateObject` to `api-ms-win-core-com-private-l1-1-1.CoReactivateObject`.)
+Export `CoReactivateObject` in `ole32.dll` implements reactivate object; it resolves at load time via PE export forwarding to `api-ms-win-core-com-private-l1-1-1.CoReactivateObject`; reaches `combase!CoReactivateObject`.
 
 - **Internal Behavior / Modes:** PE export forwarder resolving to `combase!CoReactivateObject`; Validates nullable/required pointer parameter(s) before body execution.
 - **Direct Callees:** `combase!CoReactivateObject`
@@ -3041,7 +3041,7 @@ if (res.has_value() && (*res >= 0)) { /* consume *res */ }
 
 **Kind:** `Function` | **Ordinal:** `955` | **RVA:** `0x47900` | **CC:** `stdcall` | **x86 stack:** `8B`
 
-Registers surrogate ex within the COM runtime; delegates to `combase!CoRegisterSurrogateEx`; reaches syscall(s) `NtAlertThreadByThreadIdEx`, `NtAllocateVirtualMemory`, `NtContinueEx`.
+Routine `CoRegisterSurrogateEx` in the OLE and structured storage library (`ole32.dll`) registers surrogate extended; invokes `combase!CoRegisterSurrogateEx`; reaches syscall(s) `NtAlertThreadByThreadIdEx`, `NtAllocateVirtualMemory` and returns HRESULT.
 
 - **Internal Behavior / Modes:** Thin forwarding/tail-call wrapper delegating directly to inner implementation.
 - **Direct Callees:** `combase!CoRegisterSurrogateEx`
@@ -3119,7 +3119,7 @@ if (res.has_value() && (*res >= 0)) { /* consume *res */ }
 
 **Kind:** `Forwarded` | **Ordinal:** `959` | **CC:** `stdcall` | **x86 stack:** `4B` | **Forwards to:** `api-ms-win-core-com-private-l1-1-1.CoRetireServer`
 
-Executes COM runtime `retire server` operation in `combase.dll`; delegates to `combase!CRpcResolver::RetireServer`. (Forwarded directly from `ole32!CoRetireServer` to `api-ms-win-core-com-private-l1-1-1.CoRetireServer`.)
+Export `CoRetireServer` in `ole32.dll` implements retire server; it resolves at load time via PE export forwarding to `api-ms-win-core-com-private-l1-1-1.CoRetireServer`; reaches `combase!CoRetireServer`.
 
 - **Internal Behavior / Modes:** PE export forwarder resolving to `combase!CoRetireServer`; Validates nullable/required pointer parameter(s) before body execution.
 - **Direct Callees:** `combase!CoRetireServer`
@@ -3453,7 +3453,7 @@ if (res.has_value() && (*res >= 0)) { /* consume *res */ }
 
 **Kind:** `Function` | **Ordinal:** `975` | **RVA:** `0x5AB00` | **CC:** `stdcall` | **x86 stack:** `16B`
 
-Attempts to get interceptor for app model virtualization within the COM runtime; delegates to `ole32!wil::details::in1diag3::Return_Hr`, `ole32!GenericInstantiator<...>::CreateInstance`, `ole32!wil::details::in1diag3::_FailFast_Hr`, `ole32!wil::com_ptr_t<...>::~com_ptr_t<...>`.
+Routine `CoTryGetInterceptorForAppModelVirtualization` in the OLE and structured storage library (`ole32.dll`) implements try get interceptor for app model virtualization; invokes `ole32!wil::details::in1diag3::Return_Hr`, `ole32!GenericInstantiator<...>::CreateInstance`, `ole32!wil::details::in1diag3::_FailFast_Hr`.
 
 - **Internal Behavior / Modes:** Validates nullable/required pointer parameter(s) before body execution.
 - **Direct Callees:** `ole32!wil::details::in1diag3::Return_Hr`, `ole32!GenericInstantiator<...>::CreateInstance`, `ole32!wil::details::in1diag3::_FailFast_Hr`, `ole32!wil::com_ptr_t<...>::~com_ptr_t<...>`, `ole32!Interceptor::TryCreateFromTypeInfo`, `ole32!TryGetAdHocInterceptor`
@@ -3495,7 +3495,7 @@ if (auto res = CbNt::Layers::Ole32::InvokeCoUninitialize(); !res.has_value()) { 
 
 **Kind:** `Function` | **Ordinal:** `977` | **RVA:** `0x47920` | **CC:** `stdcall` | **x86 stack:** `4B`
 
-Executes COM runtime `unloading wow` operation in `ole32.dll`; delegates to `combase!CNdrStream::Commit`.
+Routine `CoUnloadingWOW` in the OLE and structured storage library (`ole32.dll`) implements unloading WoW64; invokes `combase!CNdrStream::Commit` and returns HRESULT.
 
 - **Internal Behavior / Modes:** Thin forwarding/tail-call wrapper delegating directly to inner implementation.
 - **Direct Callees:** `combase!CNdrStream::Commit`
@@ -3563,7 +3563,7 @@ if (res.has_value() && (*res >= 0)) { /* consume *res */ }
 
 **Kind:** `Forwarded` | **Ordinal:** `980` | **CC:** `stdcall` | **x86 stack:** `4B` | **Forwards to:** `api-ms-win-core-com-private-l1-1-1.CoVrfCheckThreadState`
 
-Executes COM runtime `vrf check thread state` operation in `combase.dll`; delegates to `combase!ComVerifierSettings::VerifyThreadStateEnabled`, `combase!StringCchCopyA`, `combase!CoVrfFormatInitUninitMessagesWithStacks`, `ntdll!RtlApplicationVerifierStop`; reaches syscall(s) `NtContinue`, `NtContinueEx`, `NtProtectVirtualMemory`. (Forwarded directly from `ole32!CoVrfCheckThreadState` to `api-ms-win-core-com-private-l1-1-1.CoVrfCheckThreadState`.)
+Export `CoVrfCheckThreadState` in `ole32.dll` implements vrf check thread state; it resolves at load time via PE export forwarding to `api-ms-win-core-com-private-l1-1-1.CoVrfCheckThreadState`; reaches `combase!CoVrfCheckThreadState` and transitions through `NtContinue`, `NtContinueEx`.
 
 - **Internal Behavior / Modes:** PE export forwarder resolving to `combase!CoVrfCheckThreadState`; Accesses per-thread `TEB` state (`NtCurrentTeb()`); Validates nullable/required pointer parameter(s) before body execution.
 - **Direct Callees:** `combase!CoVrfCheckThreadState`
@@ -3585,7 +3585,7 @@ if (res.has_value() && (*res >= 0)) { /* consume *res */ }
 
 **Kind:** `Forwarded` | **Ordinal:** `981` | **CC:** `stdcall` | **x86 stack:** `4B` | **Forwards to:** `api-ms-win-core-com-private-l1-1-1.CoVrfGetThreadState`
 
-Executes COM runtime `vrf get thread state` operation in `combase.dll`; delegates to `combase!ComVerifierSettings::VerifyThreadStateEnabled`, `combase!COleTls::TLSAllocData`, `ntdll!RtlAllocateHeap`; reaches syscall(s) `NtAlertThreadByThreadIdEx`, `NtAllocateVirtualMemory`, `NtContinueEx`. (Forwarded directly from `ole32!CoVrfGetThreadState` to `api-ms-win-core-com-private-l1-1-1.CoVrfGetThreadState`.)
+Export `CoVrfGetThreadState` in `ole32.dll` implements vrf get thread state; it resolves at load time via PE export forwarding to `api-ms-win-core-com-private-l1-1-1.CoVrfGetThreadState`; reaches `combase!CoVrfGetThreadState` and transitions through `NtAlertThreadByThreadIdEx`, `NtAllocateVirtualMemory`.
 
 - **Internal Behavior / Modes:** PE export forwarder resolving to `combase!CoVrfGetThreadState`; Accesses per-thread `TEB` state (`NtCurrentTeb()`); Dynamically allocates temporary or output heap memory.
 - **Direct Callees:** `combase!CoVrfGetThreadState`
@@ -3608,7 +3608,7 @@ if (res.has_value() && (*res >= 0)) { /* consume *res */ }
 
 **Kind:** `Forwarded` | **Ordinal:** `982` | **CC:** `stdcall` | **x86 stack:** `4B` | **Forwards to:** `api-ms-win-core-com-private-l1-1-1.CoVrfReleaseThreadState`
 
-Executes COM runtime `vrf release thread state` operation in `combase.dll`; delegates to `combase!operator delete`. (Forwarded directly from `ole32!CoVrfReleaseThreadState` to `api-ms-win-core-com-private-l1-1-1.CoVrfReleaseThreadState`.)
+Export `CoVrfReleaseThreadState` in `ole32.dll` implements vrf release thread state; it resolves at load time via PE export forwarding to `api-ms-win-core-com-private-l1-1-1.CoVrfReleaseThreadState`; reaches `combase!CoVrfReleaseThreadState`.
 
 - **Internal Behavior / Modes:** PE export forwarder resolving to `combase!CoVrfReleaseThreadState`; Validates nullable/required pointer parameter(s) before body execution.
 - **Direct Callees:** `combase!CoVrfReleaseThreadState`
@@ -3703,7 +3703,7 @@ if (res.has_value()) { /* consume *res */ }
 
 **Kind:** `Function` | **Ordinal:** `986` | **RVA:** `0x5AD20` | **CC:** `stdcall` | **x86 stack:** `24B`
 
-Executes COM runtime `m ps ndr dll get class object` operation in `ole32.dll`; delegates to `combase!NdrOleDllGetClassObject`, `ntdll!RtlAllocateHeap`; reaches syscall(s) `NtAlertThreadByThreadIdEx`, `NtAllocateVirtualMemory`, `NtContinueEx`.
+Routine `ComPs_NdrDllGetClassObject` in the OLE and structured storage library (`ole32.dll`) implements COM ps NDR dll get class object; invokes `combase!NdrOleDllGetClassObject`, `ntdll!RtlAllocateHeap`; reaches syscall(s) `NtAlertThreadByThreadIdEx`, `NtAllocateVirtualMemory` and returns HRESULT.
 
 - **Internal Behavior / Modes:** Dynamically allocates temporary or output heap memory; Validates nullable/required pointer parameter(s) before body execution.
 - **Direct Callees:** `combase!NdrOleDllGetClassObject`, `ntdll!RtlAllocateHeap`
@@ -3714,8 +3714,8 @@ Executes COM runtime `m ps ndr dll get class object` operation in `ole32.dll`; d
 | # | Parameter | Type | Dir | Size (x64/x86) | Description |
 | ---: | :--- | :--- | :---: | :---: | :--- |
 | 0 | `buf2` | `const void*` | `in` | `8/4B` | Read-only pointer (`const void*`) supplying buf2 input data. |
-| 1 | `contextValue` | `std::uintptr_t` | `in, opt` | `8/4B` | Value parameter (`std::uintptr_t`) specifying context value. |
-| 2 | `contextValue2` | `std::uintptr_t` | `in, opt` | `8/4B` | Value parameter (`std::uintptr_t`) specifying context value2. |
+| 1 | `comAttribute` | `std::uintptr_t` | `in, opt` | `8/4B` | `std::uintptr_t` COM/WinRT activation or marshaling argument consumed by `ComPs_NdrDllGetClassObject` when dispatching through `NdrOleDllGetClassObject`. |
+| 2 | `comControl` | `std::uintptr_t` | `in, opt` | `8/4B` | `std::uintptr_t` COM/WinRT activation or marshaling argument consumed by `ComPs_NdrDllGetClassObject` when dispatching through `NdrOleDllGetClassObject`. |
 | 3 | `outPointer` | `void**` | `out` | `8/4B` | Address of a pointer variable (`void**`) that receives the returned out pointer. |
 | 4 | `outQword` | `std::uint64_t*` | `out` | `8/4B` | Pointer (`std::uint64_t*`) to caller-supplied storage receiving out qword on output. |
 | 5 | `context` | `void*` | `in, opt` | `8/4B` | Pointer (`void*`) referencing context storage. |
@@ -3733,7 +3733,7 @@ if (res.has_value() && (*res >= 0)) { /* consume *res */ }
 
 **Kind:** `Function` | **Ordinal:** `987` | **RVA:** `0x5B400` | **CC:** `stdcall` | **x86 stack:** `20B`
 
-Executes COM runtime `m ps ndr dll register proxy` operation in `ole32.dll`; delegates to `ole32!RegisterUnregisterProxy`.
+Routine `ComPs_NdrDllRegisterProxy` in the OLE and structured storage library (`ole32.dll`) implements COM ps NDR dll register proxy; invokes `ole32!RegisterUnregisterProxy`.
 
 - **Internal Behavior / Modes:** Straight-line execution (~12 decompiled lines, zero internal branches).
 - **Direct Callees:** `ole32!RegisterUnregisterProxy`
@@ -3761,7 +3761,7 @@ if (res.has_value()) { /* consume *res */ }
 
 **Kind:** `Function` | **Ordinal:** `988` | **RVA:** `0x5B440` | **CC:** `stdcall` | **x86 stack:** `20B`
 
-Executes COM runtime `m ps ndr dll unregister proxy` operation in `ole32.dll`; delegates to `ole32!RegisterUnregisterProxy`.
+Routine `ComPs_NdrDllUnregisterProxy` in the OLE and structured storage library (`ole32.dll`) implements COM ps NDR dll unregister proxy; invokes `ole32!RegisterUnregisterProxy`.
 
 - **Internal Behavior / Modes:** Straight-line execution (~12 decompiled lines, zero internal branches).
 - **Direct Callees:** `ole32!RegisterUnregisterProxy`
@@ -4006,7 +4006,7 @@ if (res.has_value() && (*res >= 0)) { /* consume *res */ }
 
 **Kind:** `Function` | **Ordinal:** `998` | **RVA:** `0xB0A0` | **CC:** `stdcall` | **x86 stack:** `12B` | [Microsoft Learn](https://learn.microsoft.com/en-us/windows/win32/api/objbase/nf-objbase-createitemmoniker)
 
-Creates an item moniker that identifies an object within a containing object (typically a compound document).
+Creates an item moniker that identifies an object across a containing object (typically a compound document).
 
 - **Internal Behavior / Modes:** Validates nullable/required pointer parameter(s) before body execution.
 - **Direct Callees:** `ole32!CItemMoniker::Create`
@@ -4100,7 +4100,7 @@ if (res.has_value() && (*res >= 0)) { /* consume *res */ }
 
 **Kind:** `Function` | **Ordinal:** `1002` | **RVA:** `0x32DE0` | **CC:** `stdcall` | **x86 stack:** `16B`
 
-Creates std progress indicator within the OLE/COM runtime; delegates to `ntdll!RtlAllocateHeap`, `ole32!DefaultIBindStatusCallback::DefaultIBindStatusCallback`, `ole32!DefaultIBindStatusCallback::Init`; reaches syscall(s) `NtAlertThreadByThreadIdEx`, `NtAllocateVirtualMemory`, `NtContinueEx`.
+Routine `CreateStdProgressIndicator` in the OLE and structured storage library (`ole32.dll`) creates std progress indicator; invokes `ntdll!RtlAllocateHeap`, `ole32!DefaultIBindStatusCallback::DefaultIBindStatusCallback`, `ole32!DefaultIBindStatusCallback::Init`; reaches syscall(s) `NtAlertThreadByThreadIdEx`, `NtAllocateVirtualMemory` and returns HRESULT.
 
 - **Internal Behavior / Modes:** Dynamically allocates temporary or output heap memory; Validates nullable/required pointer parameter(s) before body execution.
 - **Direct Callees:** `ntdll!RtlAllocateHeap`, `ole32!DefaultIBindStatusCallback::DefaultIBindStatusCallback`, `ole32!DefaultIBindStatusCallback::Init`
@@ -4151,7 +4151,7 @@ if (res.has_value() && (*res >= 0)) { /* consume *res */ }
 
 **Kind:** `Forwarded` | **Ordinal:** `1004` | **CC:** `stdcall` | **x86 stack:** `12B` | **Forwards to:** `COMBASE.DcomChannelSetHResult`
 
-Executes Modern COM/WinRT runtime `dcom channel set h result` operation in `combase.dll`; delegates to `combase!ObjectLibrary::PolymorphicType<ObjectLibrary::OneOf<...>`, `combase!ObjectLibrary::PolymorphicType<ObjectLibrary::OneOf<...>`. (Forwarded directly from `ole32!DcomChannelSetHResult` to `COMBASE.DcomChannelSetHResult`.)
+Export `DcomChannelSetHResult` in `ole32.dll` implements dcom channel set h result; it resolves at load time via PE export forwarding to `COMBASE.DcomChannelSetHResult`; reaches `combase!DcomChannelSetHResult`.
 
 - **Internal Behavior / Modes:** PE export forwarder resolving to `combase!DcomChannelSetHResult`; Accesses per-thread `TEB` state (`NtCurrentTeb()`); Validates nullable/required pointer parameter(s) before body execution.
 - **Direct Callees:** `combase!DcomChannelSetHResult`
@@ -4175,7 +4175,7 @@ if (res.has_value() && (*res >= 0)) { /* consume *res */ }
 
 **Kind:** `Function` | **Ordinal:** `1005` | **RVA:** `0x69690` | **CC:** `stdcall` | **x86 stack:** `20B`
 
-Executes OLE/COM runtime `dde bind to object` operation in `ole32.dll`; delegates to `ole32!safe_lstrlenW`, `kernelbase!GetShortPathNameW`, `ole32!StringCbCopyW`, `ole32!wGlobalAddAtom`; reaches syscall(s) `NtQueryInformationProcess`, `NtSetInformationProcess`, `NtAlertThreadByThreadIdEx`.
+Routine `DdeBindToObject` in the OLE and structured storage library (`ole32.dll`) implements DDE bind to object; invokes `ole32!safe_lstrlenW`, `kernelbase!GetShortPathNameW`, `ole32!StringCbCopyW`; reaches syscall(s) `NtQueryInformationProcess`, `NtSetInformationProcess` and returns HRESULT.
 
 - **Internal Behavior / Modes:** Accesses per-thread `TEB` state (`NtCurrentTeb()`); Validates nullable/required pointer parameter(s) before body execution.
 - **Direct Callees:** `ole32!safe_lstrlenW`, `kernelbase!GetShortPathNameW`, `ole32!StringCbCopyW`, `ole32!wGlobalAddAtom`, `ole32!CDdeObject::Create`, `ole32!CDdeObject::DocumentLevelConnect`, `ole32!CDdeObject::AllocDdeChannel`, `ole32!StringCbCatW`, `ole32!CDdeObject::SetTopic`, `ole32!CDdeObject::InitSysConv`
@@ -4204,7 +4204,7 @@ if (res.has_value() && (*res >= 0)) { /* consume *res */ }
 
 **Kind:** `Function` | **Ordinal:** `1006` | **RVA:** `0x4B0A0` | **CC:** `stdcall` | **x86 stack:** `0B`
 
-Deletes pattern and extension tables within the OLE/COM runtime; delegates to `ole32!COleStaticMutexSem::Request`, `combase!ClearCleanupFlag`, `ole32!Microsoft::WRL::ComPtr<IUnknown>::InternalRelease`, `ole32!COleStaticMutexSem::Release`.
+Routine `DeletePatternAndExtensionTables` in the OLE and structured storage library (`ole32.dll`) deletes pattern and extension tables; invokes `ole32!COleStaticMutexSem::Request`, `combase!ClearCleanupFlag`, `ole32!Microsoft::WRL::ComPtr<IUnknown>::InternalRelease`.
 
 - **Internal Behavior / Modes:** Straight-line execution (~11 decompiled lines, zero internal branches).
 - **Direct Callees:** `ole32!COleStaticMutexSem::Request`, `combase!ClearCleanupFlag`, `ole32!Microsoft::WRL::ComPtr<IUnknown>::InternalRelease`, `ole32!COleStaticMutexSem::Release`
@@ -4221,7 +4221,7 @@ if (auto res = CbNt::Layers::Ole32::InvokeDeletePatternAndExtensionTables(); !re
 
 **Kind:** `Function` | **Ordinal:** `1007` | **RVA:** `0x3AF70` | **CC:** `stdcall` | **x86 stack:** `0B`
 
-Destroys running object table within the OLE/COM runtime; delegates to `combase!ClearCleanupFlag`, `ole32!COleStaticMutexSem::Request`, `ole32!CRunningObjectTable::~CRunningObjectTable`, `ntdll!RtlFreeHeap`; reaches syscall(s) `NtAlertThreadByThreadIdEx`, `NtAllocateVirtualMemory`, `NtContinueEx`.
+Routine `DestroyRunningObjectTable` in the OLE and structured storage library (`ole32.dll`) destroys running object table; invokes `combase!ClearCleanupFlag`, `ole32!COleStaticMutexSem::Request`, `ole32!CRunningObjectTable::~CRunningObjectTable`; reaches syscall(s) `NtAlertThreadByThreadIdEx`, `NtAllocateVirtualMemory`.
 
 - **Internal Behavior / Modes:** Validates nullable/required pointer parameter(s) before body execution.
 - **Direct Callees:** `combase!ClearCleanupFlag`, `ole32!COleStaticMutexSem::Request`, `ole32!CRunningObjectTable::~CRunningObjectTable`, `ntdll!RtlFreeHeap`, `ole32!COleStaticMutexSem::Release`
@@ -4239,7 +4239,7 @@ if (auto res = CbNt::Layers::Ole32::InvokeDestroyRunningObjectTable(); !res.has_
 
 **Kind:** `Forwarded` | **Ordinal:** `1008` | **CC:** `stdcall` | **x86 stack:** `8B` | **Forwards to:** `api-ms-win-core-com-private-l1-1-1.DllDebugObjectRPCHook`
 
-Executes Modern COM/WinRT runtime `dll debug object rpc hook` operation in `combase.dll`; operates directly in `combase.dll` with `2` parameter(s). (Forwarded directly from `ole32!DllDebugObjectRPCHook` to `api-ms-win-core-com-private-l1-1-1.DllDebugObjectRPCHook`.)
+Export `DllDebugObjectRPCHook` in `ole32.dll` implements dll debug object RPC hook; it resolves at load time via PE export forwarding to `api-ms-win-core-com-private-l1-1-1.DllDebugObjectRPCHook`; reaches `combase!DllDebugObjectRPCHook`.
 
 - **Internal Behavior / Modes:** PE export forwarder resolving to `combase!DllDebugObjectRPCHook`; Straight-line execution (~9 decompiled lines, zero internal branches).
 - **Direct Callees:** `combase!DllDebugObjectRPCHook`
@@ -4286,7 +4286,7 @@ if (res.has_value() && (*res >= 0)) { /* consume *res */ }
 
 **Kind:** `Function` | **Ordinal:** `1010` | **RVA:** `0x1F200` | **CC:** `stdcall` | **x86 stack:** `12B`
 
-Executes OLE/COM runtime `dll get class object wow` operation in `ole32.dll`; delegates to `ole32!InternalDllGetClassObject`, `ole32!MonikerDllGetClassObject`, `ole32!Ole232DllGetClassObject`.
+Routine `DllGetClassObjectWOW` in the OLE and structured storage library (`ole32.dll`) implements dll get class object WoW64; invokes `ole32!InternalDllGetClassObject`, `ole32!MonikerDllGetClassObject`, `ole32!Ole232DllGetClassObject` and returns HRESULT.
 
 - **Internal Behavior / Modes:** Executes 2 conditional branch(es) and 0 loop(s) across ~17 decompiled lines.
 - **Direct Callees:** `ole32!InternalDllGetClassObject`, `ole32!MonikerDllGetClassObject`, `ole32!Ole232DllGetClassObject`
@@ -4353,7 +4353,7 @@ if (res.has_value() && (*res >= 0)) { /* consume *res */ }
 
 **Kind:** `Function` | **Ordinal:** `1013` | **RVA:** `0x93980` | **CC:** `stdcall` | **x86 stack:** `4B`
 
-Executes OLE/COM runtime `drag drop set fdt` operation in `ole32.dll`; invoked by `combase!_NotifyFDT`, `dataexchange!DragDropContainerProxy::OnHostDragEnter`.
+Routine `DragDropSetFDT` in the OLE and structured storage library (`ole32.dll`) implements drag drop set FDT; is called by `combase!_NotifyFDT`, `dataexchange!DragDropContainerProxy::OnHostDragEnter`.
 
 - **Internal Behavior / Modes:** Validates nullable/required pointer parameter(s) before body execution.
 - **Callers (2 across corpus):** `combase!_NotifyFDT`, `dataexchange!DragDropContainerProxy::OnHostDragEnter`
@@ -4374,7 +4374,7 @@ if (res.has_value()) { /* consume *res */ }
 
 **Kind:** `Forwarded` | **Ordinal:** `1014` | **CC:** `stdcall` | **x86 stack:** `8B` | **Forwards to:** `api-ms-win-core-com-private-l1-1-1.EnableHookObject`
 
-Enables hook object within the Modern COM/WinRT runtime; delegates to `combase!HkFindAndLoadDll`. (Forwarded directly from `ole32!EnableHookObject` to `api-ms-win-core-com-private-l1-1-1.EnableHookObject`.)
+Export `EnableHookObject` in `ole32.dll` enables hook object; it resolves at load time via PE export forwarding to `api-ms-win-core-com-private-l1-1-1.EnableHookObject`; reaches `combase!EnableHookObject`.
 
 - **Internal Behavior / Modes:** PE export forwarder resolving to `combase!EnableHookObject`; Validates nullable/required pointer parameter(s) before body execution.
 - **Direct Callees:** `combase!EnableHookObject`
@@ -4397,7 +4397,7 @@ if (res.has_value() && (*res >= 0)) { /* consume *res */ }
 
 **Kind:** `Function` | **Ordinal:** `1015` | **RVA:** `0x52E10` | **CC:** `stdcall` | **x86 stack:** `4B`
 
-Searches for ext within the OLE/COM runtime; delegates to `kernelbase!lstrlenW`, `kernelbase!CharPrevW`; reaches syscall(s) `NtAlertThreadByThreadIdEx`, `NtQueryVirtualMemory`, `NtSetInformationThread`.
+Routine `FindExt` in the OLE and structured storage library (`ole32.dll`) searches for ext; invokes `kernelbase!lstrlenW`, `kernelbase!CharPrevW`; reaches syscall(s) `NtAlertThreadByThreadIdEx`, `NtQueryVirtualMemory`.
 
 - **Internal Behavior / Modes:** Validates nullable/required pointer parameter(s) before body execution.
 - **Direct Callees:** `kernelbase!lstrlenW`, `kernelbase!CharPrevW`
@@ -4465,7 +4465,7 @@ if (res.has_value() && (*res >= 0)) { /* consume *res */ }
 
 **Kind:** `Function` | **Ordinal:** `1018` | **RVA:** `0xC6A00` | **CC:** `stdcall` | **x86 stack:** `12B`
 
-Retrieves active object ext within the OLE/COM runtime; delegates to `ole32!CreateActiveObjectMoniker`, `ole32!GetRunningObjectTable`.
+Routine `GetActiveObjectExt` in the OLE and structured storage library (`ole32.dll`) retrieves active object ext; invokes `ole32!CreateActiveObjectMoniker`, `ole32!GetRunningObjectTable` and returns HRESULT.
 
 - **Internal Behavior / Modes:** Executes 2 conditional branch(es) and 0 loop(s) across ~33 decompiled lines.
 - **Direct Callees:** `ole32!CreateActiveObjectMoniker`, `ole32!GetRunningObjectTable`
@@ -4475,8 +4475,8 @@ Retrieves active object ext within the OLE/COM runtime; delegates to `ole32!Crea
 | # | Parameter | Type | Dir | Size (x64/x86) | Description |
 | ---: | :--- | :--- | :---: | :---: | :--- |
 | 0 | `rclsid` | `const void*` | `in` | `8/4B` | Read-only pointer (`const void*`) supplying rclsid input data. |
-| 1 | `contextValue` | `std::uintptr_t` | `in, opt` | `8/4B` | Value parameter (`std::uintptr_t`) specifying context value. |
-| 2 | `contextValue2` | `std::uintptr_t` | `in, opt` | `8/4B` | Value parameter (`std::uintptr_t`) specifying context value2. |
+| 1 | `reservedAbiField` | `std::uintptr_t` | `in, opt` | `8/4B` | Reserved `std::uintptr_t` ABI slot not read by `GetActiveObjectExt` in OLE/COM; callers should pass zero for calling-convention compatibility. |
+| 2 | `oleControl` | `std::uintptr_t` | `in, opt` | `8/4B` | `std::uintptr_t` argument forwarded by `GetActiveObjectExt` directly into `GetObjectA` (slot 1) during OLE/COM processing. |
 
 - **Returns:** `HRESULT` / `SECURITY_STATUS` (`0` = `S_OK` / `ERROR_SUCCESS`; negative values indicate failure) or boolean/count per API convention.
 - **Possible Error / Status Codes:** `E_UNEXPECTED`, `S_OK`, `CO_E_NOTINITIALIZED`
@@ -4533,7 +4533,7 @@ if (res.has_value() && (*res >= 0)) { /* consume *res */ }
 
 **Kind:** `Function` | **Ordinal:** `1021` | **RVA:** `0x4B660` | **CC:** `stdcall` | **x86 stack:** `4B`
 
-Retrieves document bit stg within the OLE/COM runtime; delegates to `coml2!GetDocumentBitStg`.
+Routine `GetDocumentBitStg` in the OLE and structured storage library (`ole32.dll`) retrieves document bit stg; invokes `coml2!GetDocumentBitStg` and returns HRESULT.
 
 - **Internal Behavior / Modes:** Thin forwarding/tail-call wrapper delegating directly to inner implementation.
 - **Direct Callees:** `coml2!GetDocumentBitStg`
@@ -4541,7 +4541,7 @@ Retrieves document bit stg within the OLE/COM runtime; delegates to `coml2!GetDo
 
 | # | Parameter | Type | Dir | Size (x64/x86) | Description |
 | ---: | :--- | :--- | :---: | :---: | :--- |
-| 0 | `contextValue` | `std::uintptr_t` | `in, opt` | `8/4B` | Value parameter (`std::uintptr_t`) specifying context value. |
+| 0 | `__int64` | `std::uintptr_t` | `in, opt` | `8/4B` | `std::uintptr_t` argument (`__int64`) recovered from cross-module export declaration for OLE/COM routine `GetDocumentBitStg`. |
 
 - **Returns:** `HRESULT` / `SECURITY_STATUS` (`0` = `S_OK` / `ERROR_SUCCESS`; negative values indicate failure) or boolean/count per API convention.
 - **Status and boundary behavior** Propagates return/error status from invoked callee(s).
@@ -4644,7 +4644,7 @@ if (res.has_value() && (*res >= 0)) { /* consume *res */ }
 
 **Kind:** `Function` | **Ordinal:** `1026` | **RVA:** `0x68DE0` | **CC:** `stdcall` | **x86 stack:** `8B`
 
-Retrieves object from rot by path within the OLE/COM runtime; delegates to `ole32!GetRunningObjectTable`, `ole32!CRunningObjectTable::IGetObjectByPath`.
+Routine `GetObjectFromRotByPath` in the OLE and structured storage library (`ole32.dll`) retrieves object from rot by path; invokes `ole32!GetRunningObjectTable`, `ole32!CRunningObjectTable::IGetObjectByPath`; reports status codes such as `S_FALSE` and returns HRESULT.
 
 - **Internal Behavior / Modes:** Validates nullable/required pointer parameter(s) before body execution.
 - **Direct Callees:** `ole32!GetRunningObjectTable`, `ole32!CRunningObjectTable::IGetObjectByPath`
@@ -4698,8 +4698,8 @@ MIDL user-marshal helper in `combase.dll` that releases unmarshaled resources ow
 
 | # | Parameter | Type | Dir | Size (x64/x86) | Description |
 | ---: | :--- | :--- | :---: | :---: | :--- |
-| 0 | `rpcFlags` | `std::uint32_t*` | `in` | `8/4B` | Bitmask or mode selector (`std::uint32_t*`) controlling rpc flags behavior. |
-| 1 | `userObject` | `HACCEL*` | `in` | `8/4B` | Pointer (`HACCEL*`) referencing user object storage. |
+| 0 | `oleFlags` | `std::uint32_t*` | `in` | `8/4B` | `std::uint32_t*` bitmask tested by `HACCEL_UserFree` to select OLE/COM execution options. |
+| 1 | `oleDataPtr` | `HACCEL*` | `in` | `8/4B` | `HACCEL*` OLE/COM argument consumed by `HACCEL_UserFree` when dispatching through `HACCEL_UserFree`. |
 
 - **Returns:** None (`void`); does not return a status value.
 - **Status and boundary behavior** None (void return; no error channel observed in Build 26340).
@@ -4720,8 +4720,8 @@ MIDL user-marshal helper in `combase.dll` that releases unmarshaled resources ow
 
 | # | Parameter | Type | Dir | Size (x64/x86) | Description |
 | ---: | :--- | :--- | :---: | :---: | :--- |
-| 0 | `rpcFlags` | `std::uint32_t*` | `in` | `8/4B` | Bitmask or mode selector (`std::uint32_t*`) controlling rpc flags behavior. |
-| 1 | `userObject` | `HACCEL*` | `in` | `8/4B` | Pointer (`HACCEL*`) referencing user object storage. |
+| 0 | `oleFlags` | `std::uint32_t*` | `in` | `8/4B` | `std::uint32_t*` bitmask tested by `HACCEL_UserFree64` to select OLE/COM execution options. |
+| 1 | `oleDataPtr` | `HACCEL*` | `in` | `8/4B` | `HACCEL*` OLE/COM argument consumed by `HACCEL_UserFree64` when dispatching through `HACCEL_UserFree64`. |
 
 - **Returns:** None (`void`); does not return a status value.
 - **Status and boundary behavior** None (void return; no error channel observed in Build 26340).
@@ -4742,9 +4742,9 @@ MIDL user-marshal helper in `combase.dll` that serializes into an NDR wire buffe
 
 | # | Parameter | Type | Dir | Size (x64/x86) | Description |
 | ---: | :--- | :--- | :---: | :---: | :--- |
-| 0 | `rpcFlags` | `std::uint32_t*` | `in` | `8/4B` | Bitmask or mode selector (`std::uint32_t*`) controlling rpc flags behavior. |
+| 0 | `oleFlags` | `std::uint32_t*` | `in` | `8/4B` | `std::uint32_t*` bitmask tested by `HACCEL_UserMarshal` to select OLE/COM execution options. |
 | 1 | `wireBuffer` | `std::uint8_t*` | `inout` | `8/4B` | Pointer (`std::uint8_t*`) referencing wire buffer storage. |
-| 2 | `userObject` | `HACCEL*` | `in` | `8/4B` | Pointer (`HACCEL*`) referencing user object storage. |
+| 2 | `oleDataPtr` | `HACCEL*` | `in` | `8/4B` | `HACCEL*` OLE/COM argument consumed by `HACCEL_UserMarshal` when dispatching through `HACCEL_UserMarshal`. |
 
 - **Returns:** `std::uint8_t*`: valid handle/pointer on success, or `nullptr` on failure.
 - **Possible Error / Status Codes:** `E_NOTIMPL`
@@ -4766,9 +4766,9 @@ MIDL user-marshal helper in `combase.dll` that serializes into an NDR wire buffe
 
 | # | Parameter | Type | Dir | Size (x64/x86) | Description |
 | ---: | :--- | :--- | :---: | :---: | :--- |
-| 0 | `rpcFlags` | `std::uint32_t*` | `in` | `8/4B` | Bitmask or mode selector (`std::uint32_t*`) controlling rpc flags behavior. |
+| 0 | `oleFlags` | `std::uint32_t*` | `in` | `8/4B` | `std::uint32_t*` bitmask tested by `HACCEL_UserMarshal64` to select OLE/COM execution options. |
 | 1 | `wireBuffer` | `std::uint8_t*` | `inout` | `8/4B` | Pointer (`std::uint8_t*`) referencing wire buffer storage. |
-| 2 | `userObject` | `HACCEL*` | `in` | `8/4B` | Pointer (`HACCEL*`) referencing user object storage. |
+| 2 | `oleDataPtr` | `HACCEL*` | `in` | `8/4B` | `HACCEL*` OLE/COM argument consumed by `HACCEL_UserMarshal64` when dispatching through `HACCEL_UserMarshal64`. |
 
 - **Returns:** `std::uint8_t*`: valid handle/pointer on success, or `nullptr` on failure.
 - **Possible Error / Status Codes:** `E_NOTIMPL`
@@ -4790,9 +4790,9 @@ MIDL user-marshal helper in `combase.dll` that computes the NDR wire buffer size
 
 | # | Parameter | Type | Dir | Size (x64/x86) | Description |
 | ---: | :--- | :--- | :---: | :---: | :--- |
-| 0 | `rpcFlags` | `std::uint32_t*` | `in` | `8/4B` | Bitmask or mode selector (`std::uint32_t*`) controlling rpc flags behavior. |
+| 0 | `oleFlags` | `std::uint32_t*` | `in` | `8/4B` | `std::uint32_t*` bitmask tested by `HACCEL_UserSize` to select OLE/COM execution options. |
 | 1 | `wireSize` | `std::uint32_t` | `in` | `4/4B` | Count or size value (`std::uint32_t`) specifying the extent of wire size. |
-| 2 | `userObject` | `HACCEL*` | `in` | `8/4B` | Pointer (`HACCEL*`) referencing user object storage. |
+| 2 | `oleDataPtr` | `HACCEL*` | `in` | `8/4B` | `HACCEL*` OLE/COM argument consumed by `HACCEL_UserSize` when dispatching through `HACCEL_UserSize`. |
 
 - **Returns:** Returns `std::uint32_t`.
 - **Possible Error / Status Codes:** `E_NOTIMPL`
@@ -4814,9 +4814,9 @@ MIDL user-marshal helper in `combase.dll` that computes the NDR wire buffer size
 
 | # | Parameter | Type | Dir | Size (x64/x86) | Description |
 | ---: | :--- | :--- | :---: | :---: | :--- |
-| 0 | `rpcFlags` | `std::uint32_t*` | `in` | `8/4B` | Bitmask or mode selector (`std::uint32_t*`) controlling rpc flags behavior. |
+| 0 | `oleFlags` | `std::uint32_t*` | `in` | `8/4B` | `std::uint32_t*` bitmask tested by `HACCEL_UserSize64` to select OLE/COM execution options. |
 | 1 | `wireSize` | `std::uint32_t` | `in` | `4/4B` | Count or size value (`std::uint32_t`) specifying the extent of wire size. |
-| 2 | `userObject` | `HACCEL*` | `in` | `8/4B` | Pointer (`HACCEL*`) referencing user object storage. |
+| 2 | `oleDataPtr` | `HACCEL*` | `in` | `8/4B` | `HACCEL*` OLE/COM argument consumed by `HACCEL_UserSize64` when dispatching through `HACCEL_UserSize64`. |
 
 - **Returns:** Returns `std::uint32_t`.
 - **Possible Error / Status Codes:** `E_NOTIMPL`
@@ -4838,9 +4838,9 @@ MIDL user-marshal helper in `combase.dll` that deserializes from an NDR wire buf
 
 | # | Parameter | Type | Dir | Size (x64/x86) | Description |
 | ---: | :--- | :--- | :---: | :---: | :--- |
-| 0 | `rpcFlags` | `std::uint32_t*` | `in` | `8/4B` | Bitmask or mode selector (`std::uint32_t*`) controlling rpc flags behavior. |
+| 0 | `oleFlags` | `std::uint32_t*` | `in` | `8/4B` | `std::uint32_t*` bitmask tested by `HACCEL_UserUnmarshal` to select OLE/COM execution options. |
 | 1 | `wireBuffer` | `std::uint8_t*` | `inout` | `8/4B` | Pointer (`std::uint8_t*`) referencing wire buffer storage. |
-| 2 | `userObject` | `HACCEL*` | `in` | `8/4B` | Pointer (`HACCEL*`) referencing user object storage. |
+| 2 | `oleDataPtr` | `HACCEL*` | `in` | `8/4B` | `HACCEL*` OLE/COM argument consumed by `HACCEL_UserUnmarshal` when dispatching through `HACCEL_UserUnmarshal`. |
 
 - **Returns:** `std::uint8_t*`: valid handle/pointer on success, or `nullptr` on failure.
 - **Possible Error / Status Codes:** `E_NOTIMPL`, `RPC_S_OK`, `RPC_S_INVALID_ARG`, `ERROR_INVALID_PARAMETER`, `ERROR_SUCCESS`, `ERROR_INVALID_USER_BUFFER`
@@ -4862,9 +4862,9 @@ MIDL user-marshal helper in `combase.dll` that deserializes from an NDR wire buf
 
 | # | Parameter | Type | Dir | Size (x64/x86) | Description |
 | ---: | :--- | :--- | :---: | :---: | :--- |
-| 0 | `rpcFlags` | `std::uint32_t*` | `in` | `8/4B` | Bitmask or mode selector (`std::uint32_t*`) controlling rpc flags behavior. |
+| 0 | `oleFlags` | `std::uint32_t*` | `in` | `8/4B` | `std::uint32_t*` bitmask tested by `HACCEL_UserUnmarshal64` to select OLE/COM execution options. |
 | 1 | `wireBuffer` | `std::uint8_t*` | `inout` | `8/4B` | Pointer (`std::uint8_t*`) referencing wire buffer storage. |
-| 2 | `userObject` | `HACCEL*` | `in` | `8/4B` | Pointer (`HACCEL*`) referencing user object storage. |
+| 2 | `oleDataPtr` | `HACCEL*` | `in` | `8/4B` | `HACCEL*` OLE/COM argument consumed by `HACCEL_UserUnmarshal64` when dispatching through `HACCEL_UserUnmarshal64`. |
 
 - **Returns:** `std::uint8_t*`: valid handle/pointer on success, or `nullptr` on failure.
 - **Possible Error / Status Codes:** `E_NOTIMPL`, `RPC_S_OK`, `RPC_S_INVALID_ARG`, `ERROR_INVALID_PARAMETER`, `ERROR_SUCCESS`, `ERROR_INVALID_USER_BUFFER`
@@ -4886,8 +4886,8 @@ MIDL user-marshal helper in `combase.dll` that releases unmarshaled resources ow
 
 | # | Parameter | Type | Dir | Size (x64/x86) | Description |
 | ---: | :--- | :--- | :---: | :---: | :--- |
-| 0 | `rpcFlags` | `std::uint32_t*` | `in` | `8/4B` | Bitmask or mode selector (`std::uint32_t*`) controlling rpc flags behavior. |
-| 1 | `userObject` | `HBITMAP*` | `in` | `8/4B` | Pointer (`HBITMAP*`) referencing user object storage. |
+| 0 | `oleFlags` | `std::uint32_t*` | `in` | `8/4B` | `std::uint32_t*` bitmask tested by `HBITMAP_UserFree` to select OLE/COM execution options. |
+| 1 | `oleDataPtr` | `HBITMAP*` | `in` | `8/4B` | `HBITMAP*` OLE/COM argument consumed by `HBITMAP_UserFree` when dispatching through `HBITMAP_UserFree`. |
 
 - **Returns:** None (`void`); does not return a status value.
 - **Possible Error / Status Codes:** `E_NOTIMPL`
@@ -4908,8 +4908,8 @@ MIDL user-marshal helper in `combase.dll` that releases unmarshaled resources ow
 
 | # | Parameter | Type | Dir | Size (x64/x86) | Description |
 | ---: | :--- | :--- | :---: | :---: | :--- |
-| 0 | `rpcFlags` | `std::uint32_t*` | `in` | `8/4B` | Bitmask or mode selector (`std::uint32_t*`) controlling rpc flags behavior. |
-| 1 | `userObject` | `HBITMAP*` | `in` | `8/4B` | Pointer (`HBITMAP*`) referencing user object storage. |
+| 0 | `oleFlags` | `std::uint32_t*` | `in` | `8/4B` | `std::uint32_t*` bitmask tested by `HBITMAP_UserFree64` to select OLE/COM execution options. |
+| 1 | `oleDataPtr` | `HBITMAP*` | `in` | `8/4B` | `HBITMAP*` OLE/COM argument consumed by `HBITMAP_UserFree64` when dispatching through `HBITMAP_UserFree64`. |
 
 - **Returns:** None (`void`); does not return a status value.
 - **Possible Error / Status Codes:** `E_NOTIMPL`
@@ -4931,9 +4931,9 @@ MIDL user-marshal helper in `combase.dll` that serializes into an NDR wire buffe
 
 | # | Parameter | Type | Dir | Size (x64/x86) | Description |
 | ---: | :--- | :--- | :---: | :---: | :--- |
-| 0 | `rpcFlags` | `std::uint32_t*` | `in` | `8/4B` | Bitmask or mode selector (`std::uint32_t*`) controlling rpc flags behavior. |
+| 0 | `oleFlags` | `std::uint32_t*` | `in` | `8/4B` | `std::uint32_t*` bitmask tested by `HBITMAP_UserMarshal` to select OLE/COM execution options. |
 | 1 | `wireBuffer` | `std::uint8_t*` | `inout` | `8/4B` | Pointer (`std::uint8_t*`) referencing wire buffer storage. |
-| 2 | `userObject` | `HBITMAP*` | `in` | `8/4B` | Pointer (`HBITMAP*`) referencing user object storage. |
+| 2 | `oleDataPtr` | `HBITMAP*` | `in` | `8/4B` | `HBITMAP*` OLE/COM argument consumed by `HBITMAP_UserMarshal` when dispatching through `HBITMAP_UserMarshal`. |
 
 - **Returns:** `std::uint8_t*`: valid handle/pointer on success, or `nullptr` on failure.
 - **Possible Error / Status Codes:** `E_NOTIMPL`
@@ -4956,9 +4956,9 @@ MIDL user-marshal helper in `combase.dll` that serializes into an NDR wire buffe
 
 | # | Parameter | Type | Dir | Size (x64/x86) | Description |
 | ---: | :--- | :--- | :---: | :---: | :--- |
-| 0 | `rpcFlags` | `std::uint32_t*` | `in` | `8/4B` | Bitmask or mode selector (`std::uint32_t*`) controlling rpc flags behavior. |
+| 0 | `oleFlags` | `std::uint32_t*` | `in` | `8/4B` | `std::uint32_t*` bitmask tested by `HBITMAP_UserMarshal64` to select OLE/COM execution options. |
 | 1 | `wireBuffer` | `std::uint8_t*` | `inout` | `8/4B` | Pointer (`std::uint8_t*`) referencing wire buffer storage. |
-| 2 | `userObject` | `HBITMAP*` | `in` | `8/4B` | Pointer (`HBITMAP*`) referencing user object storage. |
+| 2 | `oleDataPtr` | `HBITMAP*` | `in` | `8/4B` | `HBITMAP*` OLE/COM argument consumed by `HBITMAP_UserMarshal64` when dispatching through `HBITMAP_UserMarshal64`. |
 
 - **Returns:** `std::uint8_t*`: valid handle/pointer on success, or `nullptr` on failure.
 - **Possible Error / Status Codes:** `E_NOTIMPL`
@@ -4981,9 +4981,9 @@ MIDL user-marshal helper in `combase.dll` that computes the NDR wire buffer size
 
 | # | Parameter | Type | Dir | Size (x64/x86) | Description |
 | ---: | :--- | :--- | :---: | :---: | :--- |
-| 0 | `rpcFlags` | `std::uint32_t*` | `in` | `8/4B` | Bitmask or mode selector (`std::uint32_t*`) controlling rpc flags behavior. |
+| 0 | `oleFlags` | `std::uint32_t*` | `in` | `8/4B` | `std::uint32_t*` bitmask tested by `HBITMAP_UserSize` to select OLE/COM execution options. |
 | 1 | `wireSize` | `std::uint32_t` | `in` | `4/4B` | Count or size value (`std::uint32_t`) specifying the extent of wire size. |
-| 2 | `userObject` | `HBITMAP*` | `in` | `8/4B` | Pointer (`HBITMAP*`) referencing user object storage. |
+| 2 | `oleDataPtr` | `HBITMAP*` | `in` | `8/4B` | `HBITMAP*` OLE/COM argument consumed by `HBITMAP_UserSize` when dispatching through `HBITMAP_UserSize`. |
 
 - **Returns:** Returns `std::uint32_t`.
 - **Possible Error / Status Codes:** `E_NOTIMPL`
@@ -5006,9 +5006,9 @@ MIDL user-marshal helper in `combase.dll` that computes the NDR wire buffer size
 
 | # | Parameter | Type | Dir | Size (x64/x86) | Description |
 | ---: | :--- | :--- | :---: | :---: | :--- |
-| 0 | `rpcFlags` | `std::uint32_t*` | `in` | `8/4B` | Bitmask or mode selector (`std::uint32_t*`) controlling rpc flags behavior. |
+| 0 | `oleFlags` | `std::uint32_t*` | `in` | `8/4B` | `std::uint32_t*` bitmask tested by `HBITMAP_UserSize64` to select OLE/COM execution options. |
 | 1 | `wireSize` | `std::uint32_t` | `in` | `4/4B` | Count or size value (`std::uint32_t`) specifying the extent of wire size. |
-| 2 | `userObject` | `HBITMAP*` | `in` | `8/4B` | Pointer (`HBITMAP*`) referencing user object storage. |
+| 2 | `oleDataPtr` | `HBITMAP*` | `in` | `8/4B` | `HBITMAP*` OLE/COM argument consumed by `HBITMAP_UserSize64` when dispatching through `HBITMAP_UserSize64`. |
 
 - **Returns:** Returns `std::uint32_t`.
 - **Possible Error / Status Codes:** `E_NOTIMPL`
@@ -5030,9 +5030,9 @@ MIDL user-marshal helper in `combase.dll` that deserializes from an NDR wire buf
 
 | # | Parameter | Type | Dir | Size (x64/x86) | Description |
 | ---: | :--- | :--- | :---: | :---: | :--- |
-| 0 | `rpcFlags` | `std::uint32_t*` | `in` | `8/4B` | Bitmask or mode selector (`std::uint32_t*`) controlling rpc flags behavior. |
+| 0 | `oleFlags` | `std::uint32_t*` | `in` | `8/4B` | `std::uint32_t*` bitmask tested by `HBITMAP_UserUnmarshal` to select OLE/COM execution options. |
 | 1 | `wireBuffer` | `std::uint8_t*` | `inout` | `8/4B` | Pointer (`std::uint8_t*`) referencing wire buffer storage. |
-| 2 | `userObject` | `HBITMAP*` | `in` | `8/4B` | Pointer (`HBITMAP*`) referencing user object storage. |
+| 2 | `oleDataPtr` | `HBITMAP*` | `in` | `8/4B` | `HBITMAP*` OLE/COM argument consumed by `HBITMAP_UserUnmarshal` when dispatching through `HBITMAP_UserUnmarshal`. |
 
 - **Returns:** `std::uint8_t*`: valid handle/pointer on success, or `nullptr` on failure.
 - **Possible Error / Status Codes:** `E_NOTIMPL`
@@ -5054,9 +5054,9 @@ MIDL user-marshal helper in `combase.dll` that deserializes from an NDR wire buf
 
 | # | Parameter | Type | Dir | Size (x64/x86) | Description |
 | ---: | :--- | :--- | :---: | :---: | :--- |
-| 0 | `rpcFlags` | `std::uint32_t*` | `in` | `8/4B` | Bitmask or mode selector (`std::uint32_t*`) controlling rpc flags behavior. |
+| 0 | `oleFlags` | `std::uint32_t*` | `in` | `8/4B` | `std::uint32_t*` bitmask tested by `HBITMAP_UserUnmarshal64` to select OLE/COM execution options. |
 | 1 | `wireBuffer` | `std::uint8_t*` | `inout` | `8/4B` | Pointer (`std::uint8_t*`) referencing wire buffer storage. |
-| 2 | `userObject` | `HBITMAP*` | `in` | `8/4B` | Pointer (`HBITMAP*`) referencing user object storage. |
+| 2 | `oleDataPtr` | `HBITMAP*` | `in` | `8/4B` | `HBITMAP*` OLE/COM argument consumed by `HBITMAP_UserUnmarshal64` when dispatching through `HBITMAP_UserUnmarshal64`. |
 
 - **Returns:** `std::uint8_t*`: valid handle/pointer on success, or `nullptr` on failure.
 - **Possible Error / Status Codes:** `E_NOTIMPL`
@@ -5078,7 +5078,7 @@ MIDL user-marshal helper in `combase.dll` that releases unmarshaled resources ow
 
 | # | Parameter | Type | Dir | Size (x64/x86) | Description |
 | ---: | :--- | :--- | :---: | :---: | :--- |
-| 0 | `rpcFlags` | `std::uint32_t*` | `in` | `8/4B` | Bitmask or mode selector (`std::uint32_t*`) controlling rpc flags behavior. |
+| 0 | `oleFlags` | `std::uint32_t*` | `in` | `8/4B` | `std::uint32_t*` bitmask tested by `HBRUSH_UserFree` to select OLE/COM execution options. |
 | 1 | `hBRUSH` | `void**` | `out` | `8/4B` | Address of a pointer variable (`void**`) that receives the returned brush. |
 
 - **Returns:** None (`void`); does not return a status value.
@@ -5101,7 +5101,7 @@ MIDL user-marshal helper in `combase.dll` that releases unmarshaled resources ow
 
 | # | Parameter | Type | Dir | Size (x64/x86) | Description |
 | ---: | :--- | :--- | :---: | :---: | :--- |
-| 0 | `rpcFlags` | `std::uint32_t*` | `in` | `8/4B` | Bitmask or mode selector (`std::uint32_t*`) controlling rpc flags behavior. |
+| 0 | `oleFlags` | `std::uint32_t*` | `in` | `8/4B` | `std::uint32_t*` bitmask tested by `HBRUSH_UserFree64` to select OLE/COM execution options. |
 | 1 | `hBRUSH` | `void**` | `out` | `8/4B` | Address of a pointer variable (`void**`) that receives the returned brush. |
 
 - **Returns:** None (`void`); does not return a status value.
@@ -5124,9 +5124,9 @@ MIDL user-marshal helper in `combase.dll` that serializes into an NDR wire buffe
 
 | # | Parameter | Type | Dir | Size (x64/x86) | Description |
 | ---: | :--- | :--- | :---: | :---: | :--- |
-| 0 | `rpcFlags` | `std::uint32_t*` | `in` | `8/4B` | Bitmask or mode selector (`std::uint32_t*`) controlling rpc flags behavior. |
+| 0 | `oleFlags` | `std::uint32_t*` | `in` | `8/4B` | `std::uint32_t*` bitmask tested by `HBRUSH_UserMarshal` to select OLE/COM execution options. |
 | 1 | `wireBuffer` | `std::uint8_t*` | `inout` | `8/4B` | Pointer (`std::uint8_t*`) referencing wire buffer storage. |
-| 2 | `userObject` | `HWND*` | `in` | `8/4B` | Pointer (`HWND*`) referencing user object storage. |
+| 2 | `oleDataPtr` | `HWND*` | `in` | `8/4B` | `HWND*` OLE/COM argument consumed by `HBRUSH_UserMarshal` when dispatching through `HBRUSH_UserMarshal`. |
 
 - **Returns:** `std::uint8_t*`: valid handle/pointer on success, or `nullptr` on failure.
 - **Possible Error / Status Codes:** `E_NOTIMPL`
@@ -5148,7 +5148,7 @@ MIDL user-marshal helper in `combase.dll` that serializes into an NDR wire buffe
 
 | # | Parameter | Type | Dir | Size (x64/x86) | Description |
 | ---: | :--- | :--- | :---: | :---: | :--- |
-| 0 | `rpcFlags` | `std::uint32_t*` | `in` | `8/4B` | Bitmask or mode selector (`std::uint32_t*`) controlling rpc flags behavior. |
+| 0 | `oleFlags` | `std::uint32_t*` | `in` | `8/4B` | `std::uint32_t*` bitmask tested by `HBRUSH_UserMarshal64` to select OLE/COM execution options. |
 | 1 | `wireBuffer` | `std::uint8_t*` | `inout` | `8/4B` | Pointer (`std::uint8_t*`) referencing wire buffer storage. |
 | 2 | `hBRUSH` | `void**` | `out` | `8/4B` | Address of a pointer variable (`void**`) that receives the returned brush. |
 
@@ -5173,9 +5173,9 @@ MIDL user-marshal helper in `combase.dll` that computes the NDR wire buffer size
 
 | # | Parameter | Type | Dir | Size (x64/x86) | Description |
 | ---: | :--- | :--- | :---: | :---: | :--- |
-| 0 | `rpcFlags` | `std::uint32_t*` | `in` | `8/4B` | Bitmask or mode selector (`std::uint32_t*`) controlling rpc flags behavior. |
+| 0 | `oleFlags` | `std::uint32_t*` | `in` | `8/4B` | `std::uint32_t*` bitmask tested by `HBRUSH_UserSize` to select OLE/COM execution options. |
 | 1 | `wireSize` | `std::uint32_t` | `in` | `4/4B` | Count or size value (`std::uint32_t`) specifying the extent of wire size. |
-| 2 | `userObject` | `void*` | `in` | `8/4B` | Pointer (`void*`) referencing user object storage. |
+| 2 | `oleBuffer` | `void*` | `in` | `8/4B` | `void*` OLE/COM argument consumed by `HBRUSH_UserSize` when dispatching through `HBRUSH_UserSize`. |
 
 - **Returns:** Returns `std::uint32_t`.
 - **Possible Error / Status Codes:** `E_NOTIMPL`
@@ -5197,7 +5197,7 @@ MIDL user-marshal helper in `combase.dll` that computes the NDR wire buffer size
 
 | # | Parameter | Type | Dir | Size (x64/x86) | Description |
 | ---: | :--- | :--- | :---: | :---: | :--- |
-| 0 | `rpcFlags` | `std::uint32_t*` | `in` | `8/4B` | Bitmask or mode selector (`std::uint32_t*`) controlling rpc flags behavior. |
+| 0 | `oleFlags` | `std::uint32_t*` | `in` | `8/4B` | `std::uint32_t*` bitmask tested by `HBRUSH_UserSize64` to select OLE/COM execution options. |
 | 1 | `wireSize` | `std::uint32_t` | `in` | `4/4B` | Count or size value (`std::uint32_t`) specifying the extent of wire size. |
 | 2 | `hBRUSH` | `void**` | `out` | `8/4B` | Address of a pointer variable (`void**`) that receives the returned brush. |
 
@@ -5222,9 +5222,9 @@ MIDL user-marshal helper in `combase.dll` that deserializes from an NDR wire buf
 
 | # | Parameter | Type | Dir | Size (x64/x86) | Description |
 | ---: | :--- | :--- | :---: | :---: | :--- |
-| 0 | `rpcFlags` | `std::uint32_t*` | `in` | `8/4B` | Bitmask or mode selector (`std::uint32_t*`) controlling rpc flags behavior. |
+| 0 | `oleFlags` | `std::uint32_t*` | `in` | `8/4B` | `std::uint32_t*` bitmask tested by `HBRUSH_UserUnmarshal` to select OLE/COM execution options. |
 | 1 | `wireBuffer` | `std::uint8_t*` | `inout` | `8/4B` | Pointer (`std::uint8_t*`) referencing wire buffer storage. |
-| 2 | `userObject` | `HWND*` | `in` | `8/4B` | Pointer (`HWND*`) referencing user object storage. |
+| 2 | `oleDataPtr` | `HWND*` | `in` | `8/4B` | `HWND*` OLE/COM argument consumed by `HBRUSH_UserUnmarshal` when dispatching through `HBRUSH_UserUnmarshal`. |
 
 - **Returns:** `std::uint8_t*`: valid handle/pointer on success, or `nullptr` on failure.
 - **Possible Error / Status Codes:** `E_NOTIMPL`, `RPC_S_OK`, `RPC_S_INVALID_ARG`, `ERROR_INVALID_PARAMETER`, `ERROR_SUCCESS`, `ERROR_INVALID_USER_BUFFER`
@@ -5246,7 +5246,7 @@ MIDL user-marshal helper in `combase.dll` that deserializes from an NDR wire buf
 
 | # | Parameter | Type | Dir | Size (x64/x86) | Description |
 | ---: | :--- | :--- | :---: | :---: | :--- |
-| 0 | `rpcFlags` | `std::uint32_t*` | `in` | `8/4B` | Bitmask or mode selector (`std::uint32_t*`) controlling rpc flags behavior. |
+| 0 | `oleFlags` | `std::uint32_t*` | `in` | `8/4B` | `std::uint32_t*` bitmask tested by `HBRUSH_UserUnmarshal64` to select OLE/COM execution options. |
 | 1 | `wireBuffer` | `std::uint8_t*` | `inout` | `8/4B` | Pointer (`std::uint8_t*`) referencing wire buffer storage. |
 | 2 | `hBRUSH` | `void**` | `out` | `8/4B` | Address of a pointer variable (`void**`) that receives the returned brush. |
 
@@ -5271,8 +5271,8 @@ MIDL user-marshal helper in `combase.dll` that releases unmarshaled resources ow
 
 | # | Parameter | Type | Dir | Size (x64/x86) | Description |
 | ---: | :--- | :--- | :---: | :---: | :--- |
-| 0 | `rpcFlags` | `std::uint32_t*` | `in` | `8/4B` | Bitmask or mode selector (`std::uint32_t*`) controlling rpc flags behavior. |
-| 1 | `userObject` | `HDC*` | `in` | `8/4B` | Pointer (`HDC*`) referencing user object storage. |
+| 0 | `oleFlags` | `std::uint32_t*` | `in` | `8/4B` | `std::uint32_t*` bitmask tested by `HDC_UserFree` to select OLE/COM execution options. |
+| 1 | `oleDataPtr` | `HDC*` | `in` | `8/4B` | `HDC*` OLE/COM argument consumed by `HDC_UserFree` when dispatching through `HDC_UserFree`. |
 
 - **Returns:** None (`void`); does not return a status value.
 - **Possible Error / Status Codes:** `E_NOTIMPL`
@@ -5293,8 +5293,8 @@ MIDL user-marshal helper in `combase.dll` that releases unmarshaled resources ow
 
 | # | Parameter | Type | Dir | Size (x64/x86) | Description |
 | ---: | :--- | :--- | :---: | :---: | :--- |
-| 0 | `rpcFlags` | `std::uint32_t*` | `in` | `8/4B` | Bitmask or mode selector (`std::uint32_t*`) controlling rpc flags behavior. |
-| 1 | `userObject` | `HDC*` | `in` | `8/4B` | Pointer (`HDC*`) referencing user object storage. |
+| 0 | `oleFlags` | `std::uint32_t*` | `in` | `8/4B` | `std::uint32_t*` bitmask tested by `HDC_UserFree64` to select OLE/COM execution options. |
+| 1 | `oleDataPtr` | `HDC*` | `in` | `8/4B` | `HDC*` OLE/COM argument consumed by `HDC_UserFree64` when dispatching through `HDC_UserFree64`. |
 
 - **Returns:** None (`void`); does not return a status value.
 - **Status and boundary behavior** None (void return; no error channel observed in Build 26340).
@@ -5315,9 +5315,9 @@ MIDL user-marshal helper in `combase.dll` that serializes into an NDR wire buffe
 
 | # | Parameter | Type | Dir | Size (x64/x86) | Description |
 | ---: | :--- | :--- | :---: | :---: | :--- |
-| 0 | `rpcFlags` | `std::uint32_t*` | `in` | `8/4B` | Bitmask or mode selector (`std::uint32_t*`) controlling rpc flags behavior. |
+| 0 | `oleFlags` | `std::uint32_t*` | `in` | `8/4B` | `std::uint32_t*` bitmask tested by `HDC_UserMarshal` to select OLE/COM execution options. |
 | 1 | `wireBuffer` | `std::uint8_t*` | `inout` | `8/4B` | Pointer (`std::uint8_t*`) referencing wire buffer storage. |
-| 2 | `userObject` | `HDC*` | `in` | `8/4B` | Pointer (`HDC*`) referencing user object storage. |
+| 2 | `oleDataPtr` | `HDC*` | `in` | `8/4B` | `HDC*` OLE/COM argument consumed by `HDC_UserMarshal` when dispatching through `HDC_UserMarshal`. |
 
 - **Returns:** `std::uint8_t*`: valid handle/pointer on success, or `nullptr` on failure.
 - **Possible Error / Status Codes:** `E_NOTIMPL`
@@ -5339,9 +5339,9 @@ MIDL user-marshal helper in `combase.dll` that serializes into an NDR wire buffe
 
 | # | Parameter | Type | Dir | Size (x64/x86) | Description |
 | ---: | :--- | :--- | :---: | :---: | :--- |
-| 0 | `rpcFlags` | `std::uint32_t*` | `in` | `8/4B` | Bitmask or mode selector (`std::uint32_t*`) controlling rpc flags behavior. |
+| 0 | `oleFlags` | `std::uint32_t*` | `in` | `8/4B` | `std::uint32_t*` bitmask tested by `HDC_UserMarshal64` to select OLE/COM execution options. |
 | 1 | `wireBuffer` | `std::uint8_t*` | `inout` | `8/4B` | Pointer (`std::uint8_t*`) referencing wire buffer storage. |
-| 2 | `userObject` | `HDC*` | `in` | `8/4B` | Pointer (`HDC*`) referencing user object storage. |
+| 2 | `oleDataPtr` | `HDC*` | `in` | `8/4B` | `HDC*` OLE/COM argument consumed by `HDC_UserMarshal64` when dispatching through `HDC_UserMarshal64`. |
 
 - **Returns:** `std::uint8_t*`: valid handle/pointer on success, or `nullptr` on failure.
 - **Possible Error / Status Codes:** `E_NOTIMPL`
@@ -5363,9 +5363,9 @@ MIDL user-marshal helper in `combase.dll` that computes the NDR wire buffer size
 
 | # | Parameter | Type | Dir | Size (x64/x86) | Description |
 | ---: | :--- | :--- | :---: | :---: | :--- |
-| 0 | `rpcFlags` | `std::uint32_t*` | `in` | `8/4B` | Bitmask or mode selector (`std::uint32_t*`) controlling rpc flags behavior. |
+| 0 | `oleFlags` | `std::uint32_t*` | `in` | `8/4B` | `std::uint32_t*` bitmask tested by `HDC_UserSize` to select OLE/COM execution options. |
 | 1 | `wireSize` | `std::uint32_t` | `in` | `4/4B` | Count or size value (`std::uint32_t`) specifying the extent of wire size. |
-| 2 | `userObject` | `HDC*` | `in` | `8/4B` | Pointer (`HDC*`) referencing user object storage. |
+| 2 | `oleDataPtr` | `HDC*` | `in` | `8/4B` | `HDC*` OLE/COM argument consumed by `HDC_UserSize` when dispatching through `HDC_UserSize`. |
 
 - **Returns:** Returns `std::uint32_t`.
 - **Possible Error / Status Codes:** `E_NOTIMPL`
@@ -5387,9 +5387,9 @@ MIDL user-marshal helper in `combase.dll` that computes the NDR wire buffer size
 
 | # | Parameter | Type | Dir | Size (x64/x86) | Description |
 | ---: | :--- | :--- | :---: | :---: | :--- |
-| 0 | `rpcFlags` | `std::uint32_t*` | `in` | `8/4B` | Bitmask or mode selector (`std::uint32_t*`) controlling rpc flags behavior. |
+| 0 | `oleFlags` | `std::uint32_t*` | `in` | `8/4B` | `std::uint32_t*` bitmask tested by `HDC_UserSize64` to select OLE/COM execution options. |
 | 1 | `wireSize` | `std::uint32_t` | `in` | `4/4B` | Count or size value (`std::uint32_t`) specifying the extent of wire size. |
-| 2 | `userObject` | `HDC*` | `in` | `8/4B` | Pointer (`HDC*`) referencing user object storage. |
+| 2 | `oleDataPtr` | `HDC*` | `in` | `8/4B` | `HDC*` OLE/COM argument consumed by `HDC_UserSize64` when dispatching through `HDC_UserSize64`. |
 
 - **Returns:** Returns `std::uint32_t`.
 - **Possible Error / Status Codes:** `E_NOTIMPL`
@@ -5411,9 +5411,9 @@ MIDL user-marshal helper in `combase.dll` that deserializes from an NDR wire buf
 
 | # | Parameter | Type | Dir | Size (x64/x86) | Description |
 | ---: | :--- | :--- | :---: | :---: | :--- |
-| 0 | `rpcFlags` | `std::uint32_t*` | `in` | `8/4B` | Bitmask or mode selector (`std::uint32_t*`) controlling rpc flags behavior. |
+| 0 | `oleFlags` | `std::uint32_t*` | `in` | `8/4B` | `std::uint32_t*` bitmask tested by `HDC_UserUnmarshal` to select OLE/COM execution options. |
 | 1 | `wireBuffer` | `std::uint8_t*` | `inout` | `8/4B` | Pointer (`std::uint8_t*`) referencing wire buffer storage. |
-| 2 | `userObject` | `HDC*` | `in` | `8/4B` | Pointer (`HDC*`) referencing user object storage. |
+| 2 | `oleDataPtr` | `HDC*` | `in` | `8/4B` | `HDC*` OLE/COM argument consumed by `HDC_UserUnmarshal` when dispatching through `HDC_UserUnmarshal`. |
 
 - **Returns:** `std::uint8_t*`: valid handle/pointer on success, or `nullptr` on failure.
 - **Possible Error / Status Codes:** `E_NOTIMPL`, `RPC_S_OK`, `RPC_S_INVALID_ARG`, `ERROR_INVALID_PARAMETER`, `ERROR_SUCCESS`, `ERROR_INVALID_USER_BUFFER`
@@ -5435,9 +5435,9 @@ MIDL user-marshal helper in `combase.dll` that deserializes from an NDR wire buf
 
 | # | Parameter | Type | Dir | Size (x64/x86) | Description |
 | ---: | :--- | :--- | :---: | :---: | :--- |
-| 0 | `rpcFlags` | `std::uint32_t*` | `in` | `8/4B` | Bitmask or mode selector (`std::uint32_t*`) controlling rpc flags behavior. |
+| 0 | `oleFlags` | `std::uint32_t*` | `in` | `8/4B` | `std::uint32_t*` bitmask tested by `HDC_UserUnmarshal64` to select OLE/COM execution options. |
 | 1 | `wireBuffer` | `std::uint8_t*` | `inout` | `8/4B` | Pointer (`std::uint8_t*`) referencing wire buffer storage. |
-| 2 | `userObject` | `HDC*` | `in` | `8/4B` | Pointer (`HDC*`) referencing user object storage. |
+| 2 | `oleDataPtr` | `HDC*` | `in` | `8/4B` | `HDC*` OLE/COM argument consumed by `HDC_UserUnmarshal64` when dispatching through `HDC_UserUnmarshal64`. |
 
 - **Returns:** `std::uint8_t*`: valid handle/pointer on success, or `nullptr` on failure.
 - **Possible Error / Status Codes:** `E_NOTIMPL`, `RPC_S_OK`, `RPC_S_INVALID_ARG`, `ERROR_INVALID_PARAMETER`, `ERROR_SUCCESS`, `ERROR_INVALID_USER_BUFFER`
@@ -5459,7 +5459,7 @@ MIDL user-marshal helper in `ole32.dll` that releases unmarshaled resources owne
 
 | # | Parameter | Type | Dir | Size (x64/x86) | Description |
 | ---: | :--- | :--- | :---: | :---: | :--- |
-| 0 | `rpcFlags` | `std::uint32_t*` | `in` | `8/4B` | Bitmask or mode selector (`std::uint32_t*`) controlling rpc flags behavior. |
+| 0 | `oleFlags` | `std::uint32_t*` | `in` | `8/4B` | `std::uint32_t*` bitmask tested by `HENHMETAFILE_UserFree` to select OLE/COM execution options. |
 | 1 | `hENHMETAFILE` | `void**` | `out` | `8/4B` | Address of a pointer variable (`void**`) that receives the returned enhmetafile. |
 
 - **Returns:** None (`void`); does not return a status value.
@@ -5482,7 +5482,7 @@ MIDL user-marshal helper in `ole32.dll` that releases unmarshaled resources owne
 
 | # | Parameter | Type | Dir | Size (x64/x86) | Description |
 | ---: | :--- | :--- | :---: | :---: | :--- |
-| 0 | `rpcFlags` | `std::uint32_t*` | `in` | `8/4B` | Bitmask or mode selector (`std::uint32_t*`) controlling rpc flags behavior. |
+| 0 | `oleFlags` | `std::uint32_t*` | `in` | `8/4B` | `std::uint32_t*` bitmask tested by `HENHMETAFILE_UserFree64` to select OLE/COM execution options. |
 | 1 | `hENHMETAFILE` | `void**` | `out` | `8/4B` | Address of a pointer variable (`void**`) that receives the returned enhmetafile. |
 
 - **Returns:** None (`void`); does not return a status value.
@@ -5505,7 +5505,7 @@ MIDL user-marshal helper in `ole32.dll` that serializes into an NDR wire buffer 
 
 | # | Parameter | Type | Dir | Size (x64/x86) | Description |
 | ---: | :--- | :--- | :---: | :---: | :--- |
-| 0 | `rpcFlags` | `std::uint32_t*` | `in` | `8/4B` | Bitmask or mode selector (`std::uint32_t*`) controlling rpc flags behavior. |
+| 0 | `oleFlags` | `std::uint32_t*` | `in` | `8/4B` | `std::uint32_t*` bitmask tested by `HENHMETAFILE_UserMarshal` to select OLE/COM execution options. |
 | 1 | `wireBuffer` | `std::uint8_t*` | `inout` | `8/4B` | Pointer (`std::uint8_t*`) referencing wire buffer storage. |
 | 2 | `hENHMETAFILE` | `void**` | `out` | `8/4B` | Address of a pointer variable (`void**`) that receives the returned enhmetafile. |
 
@@ -5530,7 +5530,7 @@ MIDL user-marshal helper in `ole32.dll` that serializes into an NDR wire buffer 
 
 | # | Parameter | Type | Dir | Size (x64/x86) | Description |
 | ---: | :--- | :--- | :---: | :---: | :--- |
-| 0 | `rpcFlags` | `std::uint32_t*` | `in` | `8/4B` | Bitmask or mode selector (`std::uint32_t*`) controlling rpc flags behavior. |
+| 0 | `oleFlags` | `std::uint32_t*` | `in` | `8/4B` | `std::uint32_t*` bitmask tested by `HENHMETAFILE_UserMarshal64` to select OLE/COM execution options. |
 | 1 | `wireBuffer` | `std::uint8_t*` | `inout` | `8/4B` | Pointer (`std::uint8_t*`) referencing wire buffer storage. |
 | 2 | `hENHMETAFILE` | `void**` | `out` | `8/4B` | Address of a pointer variable (`void**`) that receives the returned enhmetafile. |
 
@@ -5555,7 +5555,7 @@ MIDL user-marshal helper in `ole32.dll` that computes the NDR wire buffer size r
 
 | # | Parameter | Type | Dir | Size (x64/x86) | Description |
 | ---: | :--- | :--- | :---: | :---: | :--- |
-| 0 | `rpcFlags` | `std::uint32_t*` | `in` | `8/4B` | Bitmask or mode selector (`std::uint32_t*`) controlling rpc flags behavior. |
+| 0 | `oleFlags` | `std::uint32_t*` | `in` | `8/4B` | `std::uint32_t*` bitmask tested by `HENHMETAFILE_UserSize` to select OLE/COM execution options. |
 | 1 | `wireSize` | `std::uint32_t` | `in` | `4/4B` | Count or size value (`std::uint32_t`) specifying the extent of wire size. |
 | 2 | `hENHMETAFILE` | `void**` | `out` | `8/4B` | Address of a pointer variable (`void**`) that receives the returned enhmetafile. |
 
@@ -5580,7 +5580,7 @@ MIDL user-marshal helper in `ole32.dll` that computes the NDR wire buffer size r
 
 | # | Parameter | Type | Dir | Size (x64/x86) | Description |
 | ---: | :--- | :--- | :---: | :---: | :--- |
-| 0 | `rpcFlags` | `std::uint32_t*` | `in` | `8/4B` | Bitmask or mode selector (`std::uint32_t*`) controlling rpc flags behavior. |
+| 0 | `oleFlags` | `std::uint32_t*` | `in` | `8/4B` | `std::uint32_t*` bitmask tested by `HENHMETAFILE_UserSize64` to select OLE/COM execution options. |
 | 1 | `wireSize` | `std::uint32_t` | `in` | `4/4B` | Count or size value (`std::uint32_t`) specifying the extent of wire size. |
 | 2 | `hENHMETAFILE` | `void**` | `out` | `8/4B` | Address of a pointer variable (`void**`) that receives the returned enhmetafile. |
 
@@ -5605,7 +5605,7 @@ MIDL user-marshal helper in `ole32.dll` that deserializes from an NDR wire buffe
 
 | # | Parameter | Type | Dir | Size (x64/x86) | Description |
 | ---: | :--- | :--- | :---: | :---: | :--- |
-| 0 | `rpcFlags` | `std::uint32_t*` | `in` | `8/4B` | Bitmask or mode selector (`std::uint32_t*`) controlling rpc flags behavior. |
+| 0 | `oleFlags` | `std::uint32_t*` | `in` | `8/4B` | `std::uint32_t*` bitmask tested by `HENHMETAFILE_UserUnmarshal` to select OLE/COM execution options. |
 | 1 | `wireBuffer` | `std::uint8_t*` | `inout` | `8/4B` | Pointer (`std::uint8_t*`) referencing wire buffer storage. |
 | 2 | `hENHMETAFILE` | `void**` | `out` | `8/4B` | Address of a pointer variable (`void**`) that receives the returned enhmetafile. |
 
@@ -5630,7 +5630,7 @@ MIDL user-marshal helper in `ole32.dll` that deserializes from an NDR wire buffe
 
 | # | Parameter | Type | Dir | Size (x64/x86) | Description |
 | ---: | :--- | :--- | :---: | :---: | :--- |
-| 0 | `rpcFlags` | `std::uint32_t*` | `in` | `8/4B` | Bitmask or mode selector (`std::uint32_t*`) controlling rpc flags behavior. |
+| 0 | `oleFlags` | `std::uint32_t*` | `in` | `8/4B` | `std::uint32_t*` bitmask tested by `HENHMETAFILE_UserUnmarshal64` to select OLE/COM execution options. |
 | 1 | `wireBuffer` | `std::uint8_t*` | `inout` | `8/4B` | Pointer (`std::uint8_t*`) referencing wire buffer storage. |
 | 2 | `hENHMETAFILE` | `void**` | `out` | `8/4B` | Address of a pointer variable (`void**`) that receives the returned enhmetafile. |
 
@@ -5656,8 +5656,8 @@ MIDL user-marshal helper in `combase.dll` that releases unmarshaled resources ow
 
 | # | Parameter | Type | Dir | Size (x64/x86) | Description |
 | ---: | :--- | :--- | :---: | :---: | :--- |
-| 0 | `rpcFlags` | `std::uint32_t*` | `in` | `8/4B` | Bitmask or mode selector (`std::uint32_t*`) controlling rpc flags behavior. |
-| 1 | `userObject` | `HGLOBAL*` | `in` | `8/4B` | Pointer (`HGLOBAL*`) referencing user object storage. |
+| 0 | `oleFlags` | `std::uint32_t*` | `in` | `8/4B` | `std::uint32_t*` bitmask tested by `HGLOBAL_UserFree` to select OLE/COM execution options. |
+| 1 | `oleDataPtr` | `HGLOBAL*` | `in` | `8/4B` | `HGLOBAL*` OLE/COM argument consumed by `HGLOBAL_UserFree` when dispatching through `HGLOBAL_UserFree`. |
 
 - **Returns:** None (`void`); does not return a status value.
 - **Possible Error / Status Codes:** `E_NOTIMPL`, `ERROR_INVALID_HANDLE`, `STATUS_INVALID_PARAMETER`, `STATUS_RETURN_ADDRESS_HIJACK_ATTEMPT`, `STATUS_NOT_SUPPORTED`, `STATUS_NOT_IMPLEMENTED`, `STATUS_RESOURCE_NOT_OWNED`, `STATUS_THREAD_IS_TERMINATING`, `STATUS_SUCCESS`, `STATUS_ACCESS_DENIED`
@@ -5679,8 +5679,8 @@ MIDL user-marshal helper in `combase.dll` that releases unmarshaled resources ow
 
 | # | Parameter | Type | Dir | Size (x64/x86) | Description |
 | ---: | :--- | :--- | :---: | :---: | :--- |
-| 0 | `rpcFlags` | `std::uint32_t*` | `in` | `8/4B` | Bitmask or mode selector (`std::uint32_t*`) controlling rpc flags behavior. |
-| 1 | `userObject` | `HGLOBAL*` | `in` | `8/4B` | Pointer (`HGLOBAL*`) referencing user object storage. |
+| 0 | `oleFlags` | `std::uint32_t*` | `in` | `8/4B` | `std::uint32_t*` bitmask tested by `HGLOBAL_UserFree64` to select OLE/COM execution options. |
+| 1 | `oleDataPtr` | `HGLOBAL*` | `in` | `8/4B` | `HGLOBAL*` OLE/COM argument consumed by `HGLOBAL_UserFree64` when dispatching through `HGLOBAL_UserFree64`. |
 
 - **Returns:** None (`void`); does not return a status value.
 - **Possible Error / Status Codes:** `E_NOTIMPL`, `ERROR_INVALID_HANDLE`, `STATUS_INVALID_PARAMETER`, `STATUS_RETURN_ADDRESS_HIJACK_ATTEMPT`, `STATUS_NOT_SUPPORTED`, `STATUS_NOT_IMPLEMENTED`, `STATUS_RESOURCE_NOT_OWNED`, `STATUS_THREAD_IS_TERMINATING`, `STATUS_SUCCESS`, `STATUS_ACCESS_DENIED`
@@ -5702,9 +5702,9 @@ MIDL user-marshal helper in `combase.dll` that serializes into an NDR wire buffe
 
 | # | Parameter | Type | Dir | Size (x64/x86) | Description |
 | ---: | :--- | :--- | :---: | :---: | :--- |
-| 0 | `rpcFlags` | `std::uint32_t*` | `in` | `8/4B` | Bitmask or mode selector (`std::uint32_t*`) controlling rpc flags behavior. |
+| 0 | `oleFlags` | `std::uint32_t*` | `in` | `8/4B` | `std::uint32_t*` bitmask tested by `HGLOBAL_UserMarshal` to select OLE/COM execution options. |
 | 1 | `wireBuffer` | `std::uint8_t*` | `inout` | `8/4B` | Pointer (`std::uint8_t*`) referencing wire buffer storage. |
-| 2 | `userObject` | `HGLOBAL*` | `in` | `8/4B` | Pointer (`HGLOBAL*`) referencing user object storage. |
+| 2 | `oleDataPtr` | `HGLOBAL*` | `in` | `8/4B` | `HGLOBAL*` OLE/COM argument consumed by `HGLOBAL_UserMarshal` when dispatching through `HGLOBAL_UserMarshal`. |
 
 - **Returns:** `std::uint8_t*`: valid handle/pointer on success, or `nullptr` on failure.
 - **Possible Error / Status Codes:** `E_NOTIMPL`, `ERROR_INVALID_HANDLE`, `ERROR_DISCARDED`, `NO_ERROR`, `ERROR_NOT_LOCKED`, `STATUS_SUCCESS`, `STATUS_INFO_LENGTH_MISMATCH`, `STATUS_INVALID_PARAMETER`, `STATUS_PRIVILEGE_NOT_HELD`, `STATUS_PROCESS_IS_TERMINATING`, `STATUS_BAD_TOKEN_TYPE`, `STATUS_NOT_IMPLEMENTED`, `STATUS_THREAD_IS_TERMINATING`
@@ -5727,9 +5727,9 @@ MIDL user-marshal helper in `combase.dll` that serializes into an NDR wire buffe
 
 | # | Parameter | Type | Dir | Size (x64/x86) | Description |
 | ---: | :--- | :--- | :---: | :---: | :--- |
-| 0 | `rpcFlags` | `std::uint32_t*` | `in` | `8/4B` | Bitmask or mode selector (`std::uint32_t*`) controlling rpc flags behavior. |
+| 0 | `oleFlags` | `std::uint32_t*` | `in` | `8/4B` | `std::uint32_t*` bitmask tested by `HGLOBAL_UserMarshal64` to select OLE/COM execution options. |
 | 1 | `wireBuffer` | `std::uint8_t*` | `inout` | `8/4B` | Pointer (`std::uint8_t*`) referencing wire buffer storage. |
-| 2 | `userObject` | `HGLOBAL*` | `in` | `8/4B` | Pointer (`HGLOBAL*`) referencing user object storage. |
+| 2 | `oleDataPtr` | `HGLOBAL*` | `in` | `8/4B` | `HGLOBAL*` OLE/COM argument consumed by `HGLOBAL_UserMarshal64` when dispatching through `HGLOBAL_UserMarshal64`. |
 
 - **Returns:** `std::uint8_t*`: valid handle/pointer on success, or `nullptr` on failure.
 - **Possible Error / Status Codes:** `E_NOTIMPL`, `ERROR_INVALID_HANDLE`, `ERROR_DISCARDED`, `NO_ERROR`, `ERROR_NOT_LOCKED`, `STATUS_SUCCESS`, `STATUS_INFO_LENGTH_MISMATCH`, `STATUS_INVALID_PARAMETER`, `STATUS_PRIVILEGE_NOT_HELD`, `STATUS_PROCESS_IS_TERMINATING`, `STATUS_BAD_TOKEN_TYPE`, `STATUS_NOT_IMPLEMENTED`, `STATUS_THREAD_IS_TERMINATING`
@@ -5752,9 +5752,9 @@ MIDL user-marshal helper in `combase.dll` that computes the NDR wire buffer size
 
 | # | Parameter | Type | Dir | Size (x64/x86) | Description |
 | ---: | :--- | :--- | :---: | :---: | :--- |
-| 0 | `rpcFlags` | `std::uint32_t*` | `in` | `8/4B` | Bitmask or mode selector (`std::uint32_t*`) controlling rpc flags behavior. |
+| 0 | `oleFlags` | `std::uint32_t*` | `in` | `8/4B` | `std::uint32_t*` bitmask tested by `HGLOBAL_UserSize` to select OLE/COM execution options. |
 | 1 | `wireSize` | `std::uint32_t` | `in` | `4/4B` | Count or size value (`std::uint32_t`) specifying the extent of wire size. |
-| 2 | `userObject` | `HGLOBAL*` | `in` | `8/4B` | Pointer (`HGLOBAL*`) referencing user object storage. |
+| 2 | `oleDataPtr` | `HGLOBAL*` | `in` | `8/4B` | `HGLOBAL*` OLE/COM argument consumed by `HGLOBAL_UserSize` when dispatching through `HGLOBAL_UserSize`. |
 
 - **Returns:** Returns `std::uint32_t`.
 - **Possible Error / Status Codes:** `E_NOTIMPL`, `ERROR_INVALID_HANDLE`, `STATUS_SUCCESS`, `STATUS_INFO_LENGTH_MISMATCH`, `STATUS_INVALID_PARAMETER`, `STATUS_PRIVILEGE_NOT_HELD`, `STATUS_PROCESS_IS_TERMINATING`, `STATUS_BAD_TOKEN_TYPE`, `STATUS_NOT_IMPLEMENTED`, `STATUS_THREAD_IS_TERMINATING`
@@ -5777,9 +5777,9 @@ MIDL user-marshal helper in `combase.dll` that computes the NDR wire buffer size
 
 | # | Parameter | Type | Dir | Size (x64/x86) | Description |
 | ---: | :--- | :--- | :---: | :---: | :--- |
-| 0 | `rpcFlags` | `std::uint32_t*` | `in` | `8/4B` | Bitmask or mode selector (`std::uint32_t*`) controlling rpc flags behavior. |
+| 0 | `oleFlags` | `std::uint32_t*` | `in` | `8/4B` | `std::uint32_t*` bitmask tested by `HGLOBAL_UserSize64` to select OLE/COM execution options. |
 | 1 | `wireSize` | `std::uint32_t` | `in` | `4/4B` | Count or size value (`std::uint32_t`) specifying the extent of wire size. |
-| 2 | `userObject` | `HGLOBAL*` | `in` | `8/4B` | Pointer (`HGLOBAL*`) referencing user object storage. |
+| 2 | `oleDataPtr` | `HGLOBAL*` | `in` | `8/4B` | `HGLOBAL*` OLE/COM argument consumed by `HGLOBAL_UserSize64` when dispatching through `HGLOBAL_UserSize64`. |
 
 - **Returns:** Returns `std::uint32_t`.
 - **Possible Error / Status Codes:** `E_NOTIMPL`, `ERROR_INVALID_HANDLE`, `STATUS_SUCCESS`, `STATUS_INFO_LENGTH_MISMATCH`, `STATUS_INVALID_PARAMETER`, `STATUS_PRIVILEGE_NOT_HELD`, `STATUS_PROCESS_IS_TERMINATING`, `STATUS_BAD_TOKEN_TYPE`, `STATUS_NOT_IMPLEMENTED`, `STATUS_THREAD_IS_TERMINATING`
@@ -5801,9 +5801,9 @@ MIDL user-marshal helper in `combase.dll` that deserializes from an NDR wire buf
 
 | # | Parameter | Type | Dir | Size (x64/x86) | Description |
 | ---: | :--- | :--- | :---: | :---: | :--- |
-| 0 | `rpcFlags` | `std::uint32_t*` | `in` | `8/4B` | Bitmask or mode selector (`std::uint32_t*`) controlling rpc flags behavior. |
+| 0 | `oleFlags` | `std::uint32_t*` | `in` | `8/4B` | `std::uint32_t*` bitmask tested by `HGLOBAL_UserUnmarshal` to select OLE/COM execution options. |
 | 1 | `wireBuffer` | `std::uint8_t*` | `inout` | `8/4B` | Pointer (`std::uint8_t*`) referencing wire buffer storage. |
-| 2 | `userObject` | `HGLOBAL*` | `in` | `8/4B` | Pointer (`HGLOBAL*`) referencing user object storage. |
+| 2 | `oleDataPtr` | `HGLOBAL*` | `in` | `8/4B` | `HGLOBAL*` OLE/COM argument consumed by `HGLOBAL_UserUnmarshal` when dispatching through `HGLOBAL_UserUnmarshal`. |
 
 - **Returns:** `std::uint8_t*`: valid handle/pointer on success, or `nullptr` on failure.
 - **Possible Error / Status Codes:** `E_NOTIMPL`
@@ -5825,9 +5825,9 @@ MIDL user-marshal helper in `combase.dll` that deserializes from an NDR wire buf
 
 | # | Parameter | Type | Dir | Size (x64/x86) | Description |
 | ---: | :--- | :--- | :---: | :---: | :--- |
-| 0 | `rpcFlags` | `std::uint32_t*` | `in` | `8/4B` | Bitmask or mode selector (`std::uint32_t*`) controlling rpc flags behavior. |
+| 0 | `oleFlags` | `std::uint32_t*` | `in` | `8/4B` | `std::uint32_t*` bitmask tested by `HGLOBAL_UserUnmarshal64` to select OLE/COM execution options. |
 | 1 | `wireBuffer` | `std::uint8_t*` | `inout` | `8/4B` | Pointer (`std::uint8_t*`) referencing wire buffer storage. |
-| 2 | `userObject` | `HGLOBAL*` | `in` | `8/4B` | Pointer (`HGLOBAL*`) referencing user object storage. |
+| 2 | `oleDataPtr` | `HGLOBAL*` | `in` | `8/4B` | `HGLOBAL*` OLE/COM argument consumed by `HGLOBAL_UserUnmarshal64` when dispatching through `HGLOBAL_UserUnmarshal64`. |
 
 - **Returns:** `std::uint8_t*`: valid handle/pointer on success, or `nullptr` on failure.
 - **Possible Error / Status Codes:** `E_NOTIMPL`
@@ -5849,8 +5849,8 @@ MIDL user-marshal helper in `combase.dll` that releases unmarshaled resources ow
 
 | # | Parameter | Type | Dir | Size (x64/x86) | Description |
 | ---: | :--- | :--- | :---: | :---: | :--- |
-| 0 | `rpcFlags` | `std::uint32_t*` | `in` | `8/4B` | Bitmask or mode selector (`std::uint32_t*`) controlling rpc flags behavior. |
-| 1 | `userObject` | `HICON*` | `in` | `8/4B` | Pointer (`HICON*`) referencing user object storage. |
+| 0 | `oleFlags` | `std::uint32_t*` | `in` | `8/4B` | `std::uint32_t*` bitmask tested by `HICON_UserFree` to select OLE/COM execution options. |
+| 1 | `oleDataPtr` | `HICON*` | `in` | `8/4B` | `HICON*` OLE/COM argument consumed by `HICON_UserFree` when dispatching through `HICON_UserFree`. |
 
 - **Returns:** None (`void`); does not return a status value.
 - **Status and boundary behavior** None (void return; no error channel observed in Build 26340).
@@ -5871,8 +5871,8 @@ MIDL user-marshal helper in `combase.dll` that releases unmarshaled resources ow
 
 | # | Parameter | Type | Dir | Size (x64/x86) | Description |
 | ---: | :--- | :--- | :---: | :---: | :--- |
-| 0 | `rpcFlags` | `std::uint32_t*` | `in` | `8/4B` | Bitmask or mode selector (`std::uint32_t*`) controlling rpc flags behavior. |
-| 1 | `userObject` | `HICON*` | `in` | `8/4B` | Pointer (`HICON*`) referencing user object storage. |
+| 0 | `oleFlags` | `std::uint32_t*` | `in` | `8/4B` | `std::uint32_t*` bitmask tested by `HICON_UserFree64` to select OLE/COM execution options. |
+| 1 | `oleDataPtr` | `HICON*` | `in` | `8/4B` | `HICON*` OLE/COM argument consumed by `HICON_UserFree64` when dispatching through `HICON_UserFree64`. |
 
 - **Returns:** None (`void`); does not return a status value.
 - **Status and boundary behavior** None (void return; no error channel observed in Build 26340).
@@ -5893,9 +5893,9 @@ MIDL user-marshal helper in `combase.dll` that serializes into an NDR wire buffe
 
 | # | Parameter | Type | Dir | Size (x64/x86) | Description |
 | ---: | :--- | :--- | :---: | :---: | :--- |
-| 0 | `rpcFlags` | `std::uint32_t*` | `in` | `8/4B` | Bitmask or mode selector (`std::uint32_t*`) controlling rpc flags behavior. |
+| 0 | `oleFlags` | `std::uint32_t*` | `in` | `8/4B` | `std::uint32_t*` bitmask tested by `HICON_UserMarshal` to select OLE/COM execution options. |
 | 1 | `wireBuffer` | `std::uint8_t*` | `inout` | `8/4B` | Pointer (`std::uint8_t*`) referencing wire buffer storage. |
-| 2 | `userObject` | `HICON*` | `in` | `8/4B` | Pointer (`HICON*`) referencing user object storage. |
+| 2 | `oleDataPtr` | `HICON*` | `in` | `8/4B` | `HICON*` OLE/COM argument consumed by `HICON_UserMarshal` when dispatching through `HICON_UserMarshal`. |
 
 - **Returns:** `std::uint8_t*`: valid handle/pointer on success, or `nullptr` on failure.
 - **Possible Error / Status Codes:** `E_NOTIMPL`
@@ -5917,9 +5917,9 @@ MIDL user-marshal helper in `combase.dll` that serializes into an NDR wire buffe
 
 | # | Parameter | Type | Dir | Size (x64/x86) | Description |
 | ---: | :--- | :--- | :---: | :---: | :--- |
-| 0 | `rpcFlags` | `std::uint32_t*` | `in` | `8/4B` | Bitmask or mode selector (`std::uint32_t*`) controlling rpc flags behavior. |
+| 0 | `oleFlags` | `std::uint32_t*` | `in` | `8/4B` | `std::uint32_t*` bitmask tested by `HICON_UserMarshal64` to select OLE/COM execution options. |
 | 1 | `wireBuffer` | `std::uint8_t*` | `inout` | `8/4B` | Pointer (`std::uint8_t*`) referencing wire buffer storage. |
-| 2 | `userObject` | `HICON*` | `in` | `8/4B` | Pointer (`HICON*`) referencing user object storage. |
+| 2 | `oleDataPtr` | `HICON*` | `in` | `8/4B` | `HICON*` OLE/COM argument consumed by `HICON_UserMarshal64` when dispatching through `HICON_UserMarshal64`. |
 
 - **Returns:** `std::uint8_t*`: valid handle/pointer on success, or `nullptr` on failure.
 - **Possible Error / Status Codes:** `E_NOTIMPL`
@@ -5941,9 +5941,9 @@ MIDL user-marshal helper in `combase.dll` that computes the NDR wire buffer size
 
 | # | Parameter | Type | Dir | Size (x64/x86) | Description |
 | ---: | :--- | :--- | :---: | :---: | :--- |
-| 0 | `rpcFlags` | `std::uint32_t*` | `in` | `8/4B` | Bitmask or mode selector (`std::uint32_t*`) controlling rpc flags behavior. |
+| 0 | `oleFlags` | `std::uint32_t*` | `in` | `8/4B` | `std::uint32_t*` bitmask tested by `HICON_UserSize` to select OLE/COM execution options. |
 | 1 | `wireSize` | `std::uint32_t` | `in` | `4/4B` | Count or size value (`std::uint32_t`) specifying the extent of wire size. |
-| 2 | `userObject` | `HICON*` | `in` | `8/4B` | Pointer (`HICON*`) referencing user object storage. |
+| 2 | `oleDataPtr` | `HICON*` | `in` | `8/4B` | `HICON*` OLE/COM argument consumed by `HICON_UserSize` when dispatching through `HICON_UserSize`. |
 
 - **Returns:** Returns `std::uint32_t`.
 - **Possible Error / Status Codes:** `E_NOTIMPL`
@@ -5965,9 +5965,9 @@ MIDL user-marshal helper in `combase.dll` that computes the NDR wire buffer size
 
 | # | Parameter | Type | Dir | Size (x64/x86) | Description |
 | ---: | :--- | :--- | :---: | :---: | :--- |
-| 0 | `rpcFlags` | `std::uint32_t*` | `in` | `8/4B` | Bitmask or mode selector (`std::uint32_t*`) controlling rpc flags behavior. |
+| 0 | `oleFlags` | `std::uint32_t*` | `in` | `8/4B` | `std::uint32_t*` bitmask tested by `HICON_UserSize64` to select OLE/COM execution options. |
 | 1 | `wireSize` | `std::uint32_t` | `in` | `4/4B` | Count or size value (`std::uint32_t`) specifying the extent of wire size. |
-| 2 | `userObject` | `HICON*` | `in` | `8/4B` | Pointer (`HICON*`) referencing user object storage. |
+| 2 | `oleDataPtr` | `HICON*` | `in` | `8/4B` | `HICON*` OLE/COM argument consumed by `HICON_UserSize64` when dispatching through `HICON_UserSize64`. |
 
 - **Returns:** Returns `std::uint32_t`.
 - **Possible Error / Status Codes:** `E_NOTIMPL`
@@ -5989,9 +5989,9 @@ MIDL user-marshal helper in `combase.dll` that deserializes from an NDR wire buf
 
 | # | Parameter | Type | Dir | Size (x64/x86) | Description |
 | ---: | :--- | :--- | :---: | :---: | :--- |
-| 0 | `rpcFlags` | `std::uint32_t*` | `in` | `8/4B` | Bitmask or mode selector (`std::uint32_t*`) controlling rpc flags behavior. |
+| 0 | `oleFlags` | `std::uint32_t*` | `in` | `8/4B` | `std::uint32_t*` bitmask tested by `HICON_UserUnmarshal` to select OLE/COM execution options. |
 | 1 | `wireBuffer` | `std::uint8_t*` | `inout` | `8/4B` | Pointer (`std::uint8_t*`) referencing wire buffer storage. |
-| 2 | `userObject` | `HICON*` | `in` | `8/4B` | Pointer (`HICON*`) referencing user object storage. |
+| 2 | `oleDataPtr` | `HICON*` | `in` | `8/4B` | `HICON*` OLE/COM argument consumed by `HICON_UserUnmarshal` when dispatching through `HICON_UserUnmarshal`. |
 
 - **Returns:** `std::uint8_t*`: valid handle/pointer on success, or `nullptr` on failure.
 - **Possible Error / Status Codes:** `E_NOTIMPL`, `RPC_S_OK`, `RPC_S_INVALID_ARG`, `ERROR_INVALID_PARAMETER`, `ERROR_SUCCESS`, `ERROR_INVALID_USER_BUFFER`
@@ -6013,9 +6013,9 @@ MIDL user-marshal helper in `combase.dll` that deserializes from an NDR wire buf
 
 | # | Parameter | Type | Dir | Size (x64/x86) | Description |
 | ---: | :--- | :--- | :---: | :---: | :--- |
-| 0 | `rpcFlags` | `std::uint32_t*` | `in` | `8/4B` | Bitmask or mode selector (`std::uint32_t*`) controlling rpc flags behavior. |
+| 0 | `oleFlags` | `std::uint32_t*` | `in` | `8/4B` | `std::uint32_t*` bitmask tested by `HICON_UserUnmarshal64` to select OLE/COM execution options. |
 | 1 | `wireBuffer` | `std::uint8_t*` | `inout` | `8/4B` | Pointer (`std::uint8_t*`) referencing wire buffer storage. |
-| 2 | `userObject` | `HICON*` | `in` | `8/4B` | Pointer (`HICON*`) referencing user object storage. |
+| 2 | `oleDataPtr` | `HICON*` | `in` | `8/4B` | `HICON*` OLE/COM argument consumed by `HICON_UserUnmarshal64` when dispatching through `HICON_UserUnmarshal64`. |
 
 - **Returns:** `std::uint8_t*`: valid handle/pointer on success, or `nullptr` on failure.
 - **Possible Error / Status Codes:** `E_NOTIMPL`, `RPC_S_OK`, `RPC_S_INVALID_ARG`, `ERROR_INVALID_PARAMETER`, `ERROR_SUCCESS`, `ERROR_INVALID_USER_BUFFER`
@@ -6037,8 +6037,8 @@ MIDL user-marshal helper in `combase.dll` that releases unmarshaled resources ow
 
 | # | Parameter | Type | Dir | Size (x64/x86) | Description |
 | ---: | :--- | :--- | :---: | :---: | :--- |
-| 0 | `rpcFlags` | `std::uint32_t*` | `in` | `8/4B` | Bitmask or mode selector (`std::uint32_t*`) controlling rpc flags behavior. |
-| 1 | `userObject` | `HMENU*` | `in` | `8/4B` | Pointer (`HMENU*`) referencing user object storage. |
+| 0 | `oleFlags` | `std::uint32_t*` | `in` | `8/4B` | `std::uint32_t*` bitmask tested by `HMENU_UserFree` to select OLE/COM execution options. |
+| 1 | `oleDataPtr` | `HMENU*` | `in` | `8/4B` | `HMENU*` OLE/COM argument consumed by `HMENU_UserFree` when dispatching through `HMENU_UserFree`. |
 
 - **Returns:** None (`void`); does not return a status value.
 - **Status and boundary behavior** None (void return; no error channel observed in Build 26340).
@@ -6059,8 +6059,8 @@ MIDL user-marshal helper in `combase.dll` that releases unmarshaled resources ow
 
 | # | Parameter | Type | Dir | Size (x64/x86) | Description |
 | ---: | :--- | :--- | :---: | :---: | :--- |
-| 0 | `rpcFlags` | `std::uint32_t*` | `in` | `8/4B` | Bitmask or mode selector (`std::uint32_t*`) controlling rpc flags behavior. |
-| 1 | `userObject` | `HMENU*` | `in` | `8/4B` | Pointer (`HMENU*`) referencing user object storage. |
+| 0 | `oleFlags` | `std::uint32_t*` | `in` | `8/4B` | `std::uint32_t*` bitmask tested by `HMENU_UserFree64` to select OLE/COM execution options. |
+| 1 | `oleDataPtr` | `HMENU*` | `in` | `8/4B` | `HMENU*` OLE/COM argument consumed by `HMENU_UserFree64` when dispatching through `HMENU_UserFree64`. |
 
 - **Returns:** None (`void`); does not return a status value.
 - **Status and boundary behavior** None (void return; no error channel observed in Build 26340).
@@ -6081,9 +6081,9 @@ MIDL user-marshal helper in `combase.dll` that serializes into an NDR wire buffe
 
 | # | Parameter | Type | Dir | Size (x64/x86) | Description |
 | ---: | :--- | :--- | :---: | :---: | :--- |
-| 0 | `rpcFlags` | `std::uint32_t*` | `in` | `8/4B` | Bitmask or mode selector (`std::uint32_t*`) controlling rpc flags behavior. |
+| 0 | `oleFlags` | `std::uint32_t*` | `in` | `8/4B` | `std::uint32_t*` bitmask tested by `HMENU_UserMarshal` to select OLE/COM execution options. |
 | 1 | `wireBuffer` | `std::uint8_t*` | `inout` | `8/4B` | Pointer (`std::uint8_t*`) referencing wire buffer storage. |
-| 2 | `userObject` | `HMENU*` | `in` | `8/4B` | Pointer (`HMENU*`) referencing user object storage. |
+| 2 | `oleDataPtr` | `HMENU*` | `in` | `8/4B` | `HMENU*` OLE/COM argument consumed by `HMENU_UserMarshal` when dispatching through `HMENU_UserMarshal`. |
 
 - **Returns:** `std::uint8_t*`: valid handle/pointer on success, or `nullptr` on failure.
 - **Possible Error / Status Codes:** `E_NOTIMPL`
@@ -6105,9 +6105,9 @@ MIDL user-marshal helper in `combase.dll` that serializes into an NDR wire buffe
 
 | # | Parameter | Type | Dir | Size (x64/x86) | Description |
 | ---: | :--- | :--- | :---: | :---: | :--- |
-| 0 | `rpcFlags` | `std::uint32_t*` | `in` | `8/4B` | Bitmask or mode selector (`std::uint32_t*`) controlling rpc flags behavior. |
+| 0 | `oleFlags` | `std::uint32_t*` | `in` | `8/4B` | `std::uint32_t*` bitmask tested by `HMENU_UserMarshal64` to select OLE/COM execution options. |
 | 1 | `wireBuffer` | `std::uint8_t*` | `inout` | `8/4B` | Pointer (`std::uint8_t*`) referencing wire buffer storage. |
-| 2 | `userObject` | `HMENU*` | `in` | `8/4B` | Pointer (`HMENU*`) referencing user object storage. |
+| 2 | `oleDataPtr` | `HMENU*` | `in` | `8/4B` | `HMENU*` OLE/COM argument consumed by `HMENU_UserMarshal64` when dispatching through `HMENU_UserMarshal64`. |
 
 - **Returns:** `std::uint8_t*`: valid handle/pointer on success, or `nullptr` on failure.
 - **Possible Error / Status Codes:** `E_NOTIMPL`
@@ -6129,9 +6129,9 @@ MIDL user-marshal helper in `combase.dll` that computes the NDR wire buffer size
 
 | # | Parameter | Type | Dir | Size (x64/x86) | Description |
 | ---: | :--- | :--- | :---: | :---: | :--- |
-| 0 | `rpcFlags` | `std::uint32_t*` | `in` | `8/4B` | Bitmask or mode selector (`std::uint32_t*`) controlling rpc flags behavior. |
+| 0 | `oleFlags` | `std::uint32_t*` | `in` | `8/4B` | `std::uint32_t*` bitmask tested by `HMENU_UserSize` to select OLE/COM execution options. |
 | 1 | `wireSize` | `std::uint32_t` | `in` | `4/4B` | Count or size value (`std::uint32_t`) specifying the extent of wire size. |
-| 2 | `userObject` | `HMENU*` | `in` | `8/4B` | Pointer (`HMENU*`) referencing user object storage. |
+| 2 | `oleDataPtr` | `HMENU*` | `in` | `8/4B` | `HMENU*` OLE/COM argument consumed by `HMENU_UserSize` when dispatching through `HMENU_UserSize`. |
 
 - **Returns:** Returns `std::uint32_t`.
 - **Possible Error / Status Codes:** `E_NOTIMPL`
@@ -6153,9 +6153,9 @@ MIDL user-marshal helper in `combase.dll` that computes the NDR wire buffer size
 
 | # | Parameter | Type | Dir | Size (x64/x86) | Description |
 | ---: | :--- | :--- | :---: | :---: | :--- |
-| 0 | `rpcFlags` | `std::uint32_t*` | `in` | `8/4B` | Bitmask or mode selector (`std::uint32_t*`) controlling rpc flags behavior. |
+| 0 | `oleFlags` | `std::uint32_t*` | `in` | `8/4B` | `std::uint32_t*` bitmask tested by `HMENU_UserSize64` to select OLE/COM execution options. |
 | 1 | `wireSize` | `std::uint32_t` | `in` | `4/4B` | Count or size value (`std::uint32_t`) specifying the extent of wire size. |
-| 2 | `userObject` | `HMENU*` | `in` | `8/4B` | Pointer (`HMENU*`) referencing user object storage. |
+| 2 | `oleDataPtr` | `HMENU*` | `in` | `8/4B` | `HMENU*` OLE/COM argument consumed by `HMENU_UserSize64` when dispatching through `HMENU_UserSize64`. |
 
 - **Returns:** Returns `std::uint32_t`.
 - **Possible Error / Status Codes:** `E_NOTIMPL`
@@ -6177,9 +6177,9 @@ MIDL user-marshal helper in `combase.dll` that deserializes from an NDR wire buf
 
 | # | Parameter | Type | Dir | Size (x64/x86) | Description |
 | ---: | :--- | :--- | :---: | :---: | :--- |
-| 0 | `rpcFlags` | `std::uint32_t*` | `in` | `8/4B` | Bitmask or mode selector (`std::uint32_t*`) controlling rpc flags behavior. |
+| 0 | `oleFlags` | `std::uint32_t*` | `in` | `8/4B` | `std::uint32_t*` bitmask tested by `HMENU_UserUnmarshal` to select OLE/COM execution options. |
 | 1 | `wireBuffer` | `std::uint8_t*` | `inout` | `8/4B` | Pointer (`std::uint8_t*`) referencing wire buffer storage. |
-| 2 | `userObject` | `HMENU*` | `in` | `8/4B` | Pointer (`HMENU*`) referencing user object storage. |
+| 2 | `oleDataPtr` | `HMENU*` | `in` | `8/4B` | `HMENU*` OLE/COM argument consumed by `HMENU_UserUnmarshal` when dispatching through `HMENU_UserUnmarshal`. |
 
 - **Returns:** `std::uint8_t*`: valid handle/pointer on success, or `nullptr` on failure.
 - **Possible Error / Status Codes:** `E_NOTIMPL`, `RPC_S_OK`, `RPC_S_INVALID_ARG`, `ERROR_INVALID_PARAMETER`, `ERROR_SUCCESS`, `ERROR_INVALID_USER_BUFFER`
@@ -6201,9 +6201,9 @@ MIDL user-marshal helper in `combase.dll` that deserializes from an NDR wire buf
 
 | # | Parameter | Type | Dir | Size (x64/x86) | Description |
 | ---: | :--- | :--- | :---: | :---: | :--- |
-| 0 | `rpcFlags` | `std::uint32_t*` | `in` | `8/4B` | Bitmask or mode selector (`std::uint32_t*`) controlling rpc flags behavior. |
+| 0 | `oleFlags` | `std::uint32_t*` | `in` | `8/4B` | `std::uint32_t*` bitmask tested by `HMENU_UserUnmarshal64` to select OLE/COM execution options. |
 | 1 | `wireBuffer` | `std::uint8_t*` | `inout` | `8/4B` | Pointer (`std::uint8_t*`) referencing wire buffer storage. |
-| 2 | `userObject` | `HMENU*` | `in` | `8/4B` | Pointer (`HMENU*`) referencing user object storage. |
+| 2 | `oleDataPtr` | `HMENU*` | `in` | `8/4B` | `HMENU*` OLE/COM argument consumed by `HMENU_UserUnmarshal64` when dispatching through `HMENU_UserUnmarshal64`. |
 
 - **Returns:** `std::uint8_t*`: valid handle/pointer on success, or `nullptr` on failure.
 - **Possible Error / Status Codes:** `E_NOTIMPL`, `RPC_S_OK`, `RPC_S_INVALID_ARG`, `ERROR_INVALID_PARAMETER`, `ERROR_SUCCESS`, `ERROR_INVALID_USER_BUFFER`
@@ -6225,7 +6225,7 @@ MIDL user-marshal helper in `ole32.dll` that releases unmarshaled resources owne
 
 | # | Parameter | Type | Dir | Size (x64/x86) | Description |
 | ---: | :--- | :--- | :---: | :---: | :--- |
-| 0 | `rpcFlags` | `std::uint32_t*` | `in` | `8/4B` | Bitmask or mode selector (`std::uint32_t*`) controlling rpc flags behavior. |
+| 0 | `oleFlags` | `std::uint32_t*` | `in` | `8/4B` | `std::uint32_t*` bitmask tested by `HMETAFILEPICT_UserFree` to select OLE/COM execution options. |
 | 1 | `userObject` | `void**` | `out` | `8/4B` | Address of a pointer variable (`void**`) that receives the returned user object. |
 
 - **Returns:** None (`void`); does not return a status value.
@@ -6248,7 +6248,7 @@ MIDL user-marshal helper in `ole32.dll` that releases unmarshaled resources owne
 
 | # | Parameter | Type | Dir | Size (x64/x86) | Description |
 | ---: | :--- | :--- | :---: | :---: | :--- |
-| 0 | `rpcFlags` | `std::uint32_t*` | `in` | `8/4B` | Bitmask or mode selector (`std::uint32_t*`) controlling rpc flags behavior. |
+| 0 | `oleFlags` | `std::uint32_t*` | `in` | `8/4B` | `std::uint32_t*` bitmask tested by `HMETAFILEPICT_UserFree64` to select OLE/COM execution options. |
 | 1 | `userObject` | `void**` | `out` | `8/4B` | Address of a pointer variable (`void**`) that receives the returned user object. |
 
 - **Returns:** None (`void`); does not return a status value.
@@ -6271,7 +6271,7 @@ MIDL user-marshal helper in `ole32.dll` that serializes into an NDR wire buffer 
 
 | # | Parameter | Type | Dir | Size (x64/x86) | Description |
 | ---: | :--- | :--- | :---: | :---: | :--- |
-| 0 | `rpcFlags` | `std::uint32_t*` | `in` | `8/4B` | Bitmask or mode selector (`std::uint32_t*`) controlling rpc flags behavior. |
+| 0 | `oleFlags` | `std::uint32_t*` | `in` | `8/4B` | `std::uint32_t*` bitmask tested by `HMETAFILEPICT_UserMarshal` to select OLE/COM execution options. |
 | 1 | `wireBuffer` | `std::uint8_t*` | `inout` | `8/4B` | Pointer (`std::uint8_t*`) referencing wire buffer storage. |
 | 2 | `userObject` | `void**` | `out` | `8/4B` | Address of a pointer variable (`void**`) that receives the returned user object. |
 
@@ -6296,7 +6296,7 @@ MIDL user-marshal helper in `ole32.dll` that serializes into an NDR wire buffer 
 
 | # | Parameter | Type | Dir | Size (x64/x86) | Description |
 | ---: | :--- | :--- | :---: | :---: | :--- |
-| 0 | `rpcFlags` | `std::uint32_t*` | `in` | `8/4B` | Bitmask or mode selector (`std::uint32_t*`) controlling rpc flags behavior. |
+| 0 | `oleFlags` | `std::uint32_t*` | `in` | `8/4B` | `std::uint32_t*` bitmask tested by `HMETAFILEPICT_UserMarshal64` to select OLE/COM execution options. |
 | 1 | `wireBuffer` | `std::uint8_t*` | `inout` | `8/4B` | Pointer (`std::uint8_t*`) referencing wire buffer storage. |
 | 2 | `userObject` | `void**` | `out` | `8/4B` | Address of a pointer variable (`void**`) that receives the returned user object. |
 
@@ -6321,7 +6321,7 @@ MIDL user-marshal helper in `ole32.dll` that computes the NDR wire buffer size r
 
 | # | Parameter | Type | Dir | Size (x64/x86) | Description |
 | ---: | :--- | :--- | :---: | :---: | :--- |
-| 0 | `rpcFlags` | `std::uint32_t*` | `in` | `8/4B` | Bitmask or mode selector (`std::uint32_t*`) controlling rpc flags behavior. |
+| 0 | `oleFlags` | `std::uint32_t*` | `in` | `8/4B` | `std::uint32_t*` bitmask tested by `HMETAFILEPICT_UserSize` to select OLE/COM execution options. |
 | 1 | `wireSize` | `std::uint32_t` | `in` | `4/4B` | Count or size value (`std::uint32_t`) specifying the extent of wire size. |
 | 2 | `userObject` | `void**` | `out` | `8/4B` | Address of a pointer variable (`void**`) that receives the returned user object. |
 
@@ -6346,7 +6346,7 @@ MIDL user-marshal helper in `ole32.dll` that computes the NDR wire buffer size r
 
 | # | Parameter | Type | Dir | Size (x64/x86) | Description |
 | ---: | :--- | :--- | :---: | :---: | :--- |
-| 0 | `rpcFlags` | `std::uint32_t*` | `in` | `8/4B` | Bitmask or mode selector (`std::uint32_t*`) controlling rpc flags behavior. |
+| 0 | `oleFlags` | `std::uint32_t*` | `in` | `8/4B` | `std::uint32_t*` bitmask tested by `HMETAFILEPICT_UserSize64` to select OLE/COM execution options. |
 | 1 | `wireSize` | `std::uint32_t` | `in` | `4/4B` | Count or size value (`std::uint32_t`) specifying the extent of wire size. |
 | 2 | `userObject` | `void**` | `out` | `8/4B` | Address of a pointer variable (`void**`) that receives the returned user object. |
 
@@ -6371,7 +6371,7 @@ MIDL user-marshal helper in `ole32.dll` that deserializes from an NDR wire buffe
 
 | # | Parameter | Type | Dir | Size (x64/x86) | Description |
 | ---: | :--- | :--- | :---: | :---: | :--- |
-| 0 | `rpcFlags` | `std::uint32_t*` | `in` | `8/4B` | Bitmask or mode selector (`std::uint32_t*`) controlling rpc flags behavior. |
+| 0 | `oleFlags` | `std::uint32_t*` | `in` | `8/4B` | `std::uint32_t*` bitmask tested by `HMETAFILEPICT_UserUnmarshal` to select OLE/COM execution options. |
 | 1 | `wireBuffer` | `std::uint8_t*` | `inout` | `8/4B` | Pointer (`std::uint8_t*`) referencing wire buffer storage. |
 | 2 | `userObject` | `void**` | `out` | `8/4B` | Address of a pointer variable (`void**`) that receives the returned user object. |
 
@@ -6396,7 +6396,7 @@ MIDL user-marshal helper in `ole32.dll` that deserializes from an NDR wire buffe
 
 | # | Parameter | Type | Dir | Size (x64/x86) | Description |
 | ---: | :--- | :--- | :---: | :---: | :--- |
-| 0 | `rpcFlags` | `std::uint32_t*` | `in` | `8/4B` | Bitmask or mode selector (`std::uint32_t*`) controlling rpc flags behavior. |
+| 0 | `oleFlags` | `std::uint32_t*` | `in` | `8/4B` | `std::uint32_t*` bitmask tested by `HMETAFILEPICT_UserUnmarshal64` to select OLE/COM execution options. |
 | 1 | `wireBuffer` | `std::uint8_t*` | `inout` | `8/4B` | Pointer (`std::uint8_t*`) referencing wire buffer storage. |
 | 2 | `userObject` | `void**` | `out` | `8/4B` | Address of a pointer variable (`void**`) that receives the returned user object. |
 
@@ -6421,7 +6421,7 @@ MIDL user-marshal helper in `ole32.dll` that releases unmarshaled resources owne
 
 | # | Parameter | Type | Dir | Size (x64/x86) | Description |
 | ---: | :--- | :--- | :---: | :---: | :--- |
-| 0 | `rpcFlags` | `std::uint32_t*` | `in` | `8/4B` | Bitmask or mode selector (`std::uint32_t*`) controlling rpc flags behavior. |
+| 0 | `oleFlags` | `std::uint32_t*` | `in` | `8/4B` | `std::uint32_t*` bitmask tested by `HMETAFILE_UserFree` to select OLE/COM execution options. |
 | 1 | `hMETAFILE` | `void**` | `out` | `8/4B` | Address of a pointer variable (`void**`) that receives the returned metafile. |
 
 - **Returns:** None (`void`); does not return a status value.
@@ -6444,7 +6444,7 @@ MIDL user-marshal helper in `ole32.dll` that releases unmarshaled resources owne
 
 | # | Parameter | Type | Dir | Size (x64/x86) | Description |
 | ---: | :--- | :--- | :---: | :---: | :--- |
-| 0 | `rpcFlags` | `std::uint32_t*` | `in` | `8/4B` | Bitmask or mode selector (`std::uint32_t*`) controlling rpc flags behavior. |
+| 0 | `oleFlags` | `std::uint32_t*` | `in` | `8/4B` | `std::uint32_t*` bitmask tested by `HMETAFILE_UserFree64` to select OLE/COM execution options. |
 | 1 | `hMETAFILE` | `void**` | `out` | `8/4B` | Address of a pointer variable (`void**`) that receives the returned metafile. |
 
 - **Returns:** None (`void`); does not return a status value.
@@ -6467,7 +6467,7 @@ MIDL user-marshal helper in `ole32.dll` that serializes into an NDR wire buffer 
 
 | # | Parameter | Type | Dir | Size (x64/x86) | Description |
 | ---: | :--- | :--- | :---: | :---: | :--- |
-| 0 | `rpcFlags` | `std::uint32_t*` | `in` | `8/4B` | Bitmask or mode selector (`std::uint32_t*`) controlling rpc flags behavior. |
+| 0 | `oleFlags` | `std::uint32_t*` | `in` | `8/4B` | `std::uint32_t*` bitmask tested by `HMETAFILE_UserMarshal` to select OLE/COM execution options. |
 | 1 | `wireBuffer` | `std::uint8_t*` | `inout` | `8/4B` | Pointer (`std::uint8_t*`) referencing wire buffer storage. |
 | 2 | `hMETAFILE` | `void**` | `out` | `8/4B` | Address of a pointer variable (`void**`) that receives the returned metafile. |
 
@@ -6492,7 +6492,7 @@ MIDL user-marshal helper in `ole32.dll` that serializes into an NDR wire buffer 
 
 | # | Parameter | Type | Dir | Size (x64/x86) | Description |
 | ---: | :--- | :--- | :---: | :---: | :--- |
-| 0 | `rpcFlags` | `std::uint32_t*` | `in` | `8/4B` | Bitmask or mode selector (`std::uint32_t*`) controlling rpc flags behavior. |
+| 0 | `oleFlags` | `std::uint32_t*` | `in` | `8/4B` | `std::uint32_t*` bitmask tested by `HMETAFILE_UserMarshal64` to select OLE/COM execution options. |
 | 1 | `wireBuffer` | `std::uint8_t*` | `inout` | `8/4B` | Pointer (`std::uint8_t*`) referencing wire buffer storage. |
 | 2 | `hMETAFILE` | `void**` | `out` | `8/4B` | Address of a pointer variable (`void**`) that receives the returned metafile. |
 
@@ -6517,7 +6517,7 @@ MIDL user-marshal helper in `ole32.dll` that computes the NDR wire buffer size r
 
 | # | Parameter | Type | Dir | Size (x64/x86) | Description |
 | ---: | :--- | :--- | :---: | :---: | :--- |
-| 0 | `rpcFlags` | `std::uint32_t*` | `in` | `8/4B` | Bitmask or mode selector (`std::uint32_t*`) controlling rpc flags behavior. |
+| 0 | `oleFlags` | `std::uint32_t*` | `in` | `8/4B` | `std::uint32_t*` bitmask tested by `HMETAFILE_UserSize` to select OLE/COM execution options. |
 | 1 | `wireSize` | `std::uint32_t` | `in` | `4/4B` | Count or size value (`std::uint32_t`) specifying the extent of wire size. |
 | 2 | `hMETAFILE` | `void**` | `out` | `8/4B` | Address of a pointer variable (`void**`) that receives the returned metafile. |
 
@@ -6542,7 +6542,7 @@ MIDL user-marshal helper in `ole32.dll` that computes the NDR wire buffer size r
 
 | # | Parameter | Type | Dir | Size (x64/x86) | Description |
 | ---: | :--- | :--- | :---: | :---: | :--- |
-| 0 | `rpcFlags` | `std::uint32_t*` | `in` | `8/4B` | Bitmask or mode selector (`std::uint32_t*`) controlling rpc flags behavior. |
+| 0 | `oleFlags` | `std::uint32_t*` | `in` | `8/4B` | `std::uint32_t*` bitmask tested by `HMETAFILE_UserSize64` to select OLE/COM execution options. |
 | 1 | `wireSize` | `std::uint32_t` | `in` | `4/4B` | Count or size value (`std::uint32_t`) specifying the extent of wire size. |
 | 2 | `hMETAFILE` | `void**` | `out` | `8/4B` | Address of a pointer variable (`void**`) that receives the returned metafile. |
 
@@ -6567,7 +6567,7 @@ MIDL user-marshal helper in `ole32.dll` that deserializes from an NDR wire buffe
 
 | # | Parameter | Type | Dir | Size (x64/x86) | Description |
 | ---: | :--- | :--- | :---: | :---: | :--- |
-| 0 | `rpcFlags` | `std::uint32_t*` | `in` | `8/4B` | Bitmask or mode selector (`std::uint32_t*`) controlling rpc flags behavior. |
+| 0 | `oleFlags` | `std::uint32_t*` | `in` | `8/4B` | `std::uint32_t*` bitmask tested by `HMETAFILE_UserUnmarshal` to select OLE/COM execution options. |
 | 1 | `wireBuffer` | `std::uint8_t*` | `inout` | `8/4B` | Pointer (`std::uint8_t*`) referencing wire buffer storage. |
 | 2 | `hMETAFILE` | `void**` | `out` | `8/4B` | Address of a pointer variable (`void**`) that receives the returned metafile. |
 
@@ -6592,7 +6592,7 @@ MIDL user-marshal helper in `ole32.dll` that deserializes from an NDR wire buffe
 
 | # | Parameter | Type | Dir | Size (x64/x86) | Description |
 | ---: | :--- | :--- | :---: | :---: | :--- |
-| 0 | `rpcFlags` | `std::uint32_t*` | `in` | `8/4B` | Bitmask or mode selector (`std::uint32_t*`) controlling rpc flags behavior. |
+| 0 | `oleFlags` | `std::uint32_t*` | `in` | `8/4B` | `std::uint32_t*` bitmask tested by `HMETAFILE_UserUnmarshal64` to select OLE/COM execution options. |
 | 1 | `wireBuffer` | `std::uint8_t*` | `inout` | `8/4B` | Pointer (`std::uint8_t*`) referencing wire buffer storage. |
 | 2 | `hMETAFILE` | `void**` | `out` | `8/4B` | Address of a pointer variable (`void**`) that receives the returned metafile. |
 
@@ -6617,8 +6617,8 @@ MIDL user-marshal helper in `combase.dll` that releases unmarshaled resources ow
 
 | # | Parameter | Type | Dir | Size (x64/x86) | Description |
 | ---: | :--- | :--- | :---: | :---: | :--- |
-| 0 | `rpcFlags` | `std::uint32_t*` | `in` | `8/4B` | Bitmask or mode selector (`std::uint32_t*`) controlling rpc flags behavior. |
-| 1 | `userObject` | `HMONITOR*` | `in` | `8/4B` | Pointer (`HMONITOR*`) referencing user object storage. |
+| 0 | `oleFlags` | `std::uint32_t*` | `in` | `8/4B` | `std::uint32_t*` bitmask tested by `HMONITOR_UserFree` to select OLE/COM execution options. |
+| 1 | `oleDataPtr` | `HMONITOR*` | `in` | `8/4B` | `HMONITOR*` OLE/COM argument consumed by `HMONITOR_UserFree` when dispatching through `HMONITOR_UserFree`. |
 
 - **Returns:** None (`void`); does not return a status value.
 - **Status and boundary behavior** None (void return; no error channel observed in Build 26340).
@@ -6639,8 +6639,8 @@ MIDL user-marshal helper in `combase.dll` that releases unmarshaled resources ow
 
 | # | Parameter | Type | Dir | Size (x64/x86) | Description |
 | ---: | :--- | :--- | :---: | :---: | :--- |
-| 0 | `rpcFlags` | `std::uint32_t*` | `in` | `8/4B` | Bitmask or mode selector (`std::uint32_t*`) controlling rpc flags behavior. |
-| 1 | `userObject` | `HMONITOR*` | `in` | `8/4B` | Pointer (`HMONITOR*`) referencing user object storage. |
+| 0 | `oleFlags` | `std::uint32_t*` | `in` | `8/4B` | `std::uint32_t*` bitmask tested by `HMONITOR_UserFree64` to select OLE/COM execution options. |
+| 1 | `oleDataPtr` | `HMONITOR*` | `in` | `8/4B` | `HMONITOR*` OLE/COM argument consumed by `HMONITOR_UserFree64` when dispatching through `HMONITOR_UserFree64`. |
 
 - **Returns:** None (`void`); does not return a status value.
 - **Status and boundary behavior** None (void return; no error channel observed in Build 26340).
@@ -6661,9 +6661,9 @@ MIDL user-marshal helper in `combase.dll` that serializes into an NDR wire buffe
 
 | # | Parameter | Type | Dir | Size (x64/x86) | Description |
 | ---: | :--- | :--- | :---: | :---: | :--- |
-| 0 | `rpcFlags` | `std::uint32_t*` | `in` | `8/4B` | Bitmask or mode selector (`std::uint32_t*`) controlling rpc flags behavior. |
+| 0 | `oleFlags` | `std::uint32_t*` | `in` | `8/4B` | `std::uint32_t*` bitmask tested by `HMONITOR_UserMarshal` to select OLE/COM execution options. |
 | 1 | `wireBuffer` | `std::uint8_t*` | `inout` | `8/4B` | Pointer (`std::uint8_t*`) referencing wire buffer storage. |
-| 2 | `userObject` | `HMONITOR*` | `in` | `8/4B` | Pointer (`HMONITOR*`) referencing user object storage. |
+| 2 | `oleDataPtr` | `HMONITOR*` | `in` | `8/4B` | `HMONITOR*` OLE/COM argument consumed by `HMONITOR_UserMarshal` when dispatching through `HMONITOR_UserMarshal`. |
 
 - **Returns:** `std::uint8_t*`: valid handle/pointer on success, or `nullptr` on failure.
 - **Possible Error / Status Codes:** `E_NOTIMPL`
@@ -6685,9 +6685,9 @@ MIDL user-marshal helper in `combase.dll` that serializes into an NDR wire buffe
 
 | # | Parameter | Type | Dir | Size (x64/x86) | Description |
 | ---: | :--- | :--- | :---: | :---: | :--- |
-| 0 | `rpcFlags` | `std::uint32_t*` | `in` | `8/4B` | Bitmask or mode selector (`std::uint32_t*`) controlling rpc flags behavior. |
+| 0 | `oleFlags` | `std::uint32_t*` | `in` | `8/4B` | `std::uint32_t*` bitmask tested by `HMONITOR_UserMarshal64` to select OLE/COM execution options. |
 | 1 | `wireBuffer` | `std::uint8_t*` | `inout` | `8/4B` | Pointer (`std::uint8_t*`) referencing wire buffer storage. |
-| 2 | `userObject` | `HMONITOR*` | `in` | `8/4B` | Pointer (`HMONITOR*`) referencing user object storage. |
+| 2 | `oleDataPtr` | `HMONITOR*` | `in` | `8/4B` | `HMONITOR*` OLE/COM argument consumed by `HMONITOR_UserMarshal64` when dispatching through `HMONITOR_UserMarshal64`. |
 
 - **Returns:** `std::uint8_t*`: valid handle/pointer on success, or `nullptr` on failure.
 - **Possible Error / Status Codes:** `E_NOTIMPL`
@@ -6709,9 +6709,9 @@ MIDL user-marshal helper in `combase.dll` that computes the NDR wire buffer size
 
 | # | Parameter | Type | Dir | Size (x64/x86) | Description |
 | ---: | :--- | :--- | :---: | :---: | :--- |
-| 0 | `rpcFlags` | `std::uint32_t*` | `in` | `8/4B` | Bitmask or mode selector (`std::uint32_t*`) controlling rpc flags behavior. |
+| 0 | `oleFlags` | `std::uint32_t*` | `in` | `8/4B` | `std::uint32_t*` bitmask tested by `HMONITOR_UserSize` to select OLE/COM execution options. |
 | 1 | `wireSize` | `std::uint32_t` | `in` | `4/4B` | Count or size value (`std::uint32_t`) specifying the extent of wire size. |
-| 2 | `userObject` | `HMONITOR*` | `in` | `8/4B` | Pointer (`HMONITOR*`) referencing user object storage. |
+| 2 | `oleDataPtr` | `HMONITOR*` | `in` | `8/4B` | `HMONITOR*` OLE/COM argument consumed by `HMONITOR_UserSize` when dispatching through `HMONITOR_UserSize`. |
 
 - **Returns:** Returns `std::uint32_t`.
 - **Possible Error / Status Codes:** `E_NOTIMPL`
@@ -6733,9 +6733,9 @@ MIDL user-marshal helper in `combase.dll` that computes the NDR wire buffer size
 
 | # | Parameter | Type | Dir | Size (x64/x86) | Description |
 | ---: | :--- | :--- | :---: | :---: | :--- |
-| 0 | `rpcFlags` | `std::uint32_t*` | `in` | `8/4B` | Bitmask or mode selector (`std::uint32_t*`) controlling rpc flags behavior. |
+| 0 | `oleFlags` | `std::uint32_t*` | `in` | `8/4B` | `std::uint32_t*` bitmask tested by `HMONITOR_UserSize64` to select OLE/COM execution options. |
 | 1 | `wireSize` | `std::uint32_t` | `in` | `4/4B` | Count or size value (`std::uint32_t`) specifying the extent of wire size. |
-| 2 | `userObject` | `HMONITOR*` | `in` | `8/4B` | Pointer (`HMONITOR*`) referencing user object storage. |
+| 2 | `oleDataPtr` | `HMONITOR*` | `in` | `8/4B` | `HMONITOR*` OLE/COM argument consumed by `HMONITOR_UserSize64` when dispatching through `HMONITOR_UserSize64`. |
 
 - **Returns:** Returns `std::uint32_t`.
 - **Possible Error / Status Codes:** `E_NOTIMPL`
@@ -6757,9 +6757,9 @@ MIDL user-marshal helper in `combase.dll` that deserializes from an NDR wire buf
 
 | # | Parameter | Type | Dir | Size (x64/x86) | Description |
 | ---: | :--- | :--- | :---: | :---: | :--- |
-| 0 | `rpcFlags` | `std::uint32_t*` | `in` | `8/4B` | Bitmask or mode selector (`std::uint32_t*`) controlling rpc flags behavior. |
+| 0 | `oleFlags` | `std::uint32_t*` | `in` | `8/4B` | `std::uint32_t*` bitmask tested by `HMONITOR_UserUnmarshal` to select OLE/COM execution options. |
 | 1 | `wireBuffer` | `std::uint8_t*` | `inout` | `8/4B` | Pointer (`std::uint8_t*`) referencing wire buffer storage. |
-| 2 | `userObject` | `HMONITOR*` | `in` | `8/4B` | Pointer (`HMONITOR*`) referencing user object storage. |
+| 2 | `oleDataPtr` | `HMONITOR*` | `in` | `8/4B` | `HMONITOR*` OLE/COM argument consumed by `HMONITOR_UserUnmarshal` when dispatching through `HMONITOR_UserUnmarshal`. |
 
 - **Returns:** `std::uint8_t*`: valid handle/pointer on success, or `nullptr` on failure.
 - **Possible Error / Status Codes:** `E_NOTIMPL`, `RPC_S_OK`, `RPC_S_INVALID_ARG`, `ERROR_INVALID_PARAMETER`, `ERROR_SUCCESS`, `ERROR_INVALID_USER_BUFFER`
@@ -6781,9 +6781,9 @@ MIDL user-marshal helper in `combase.dll` that deserializes from an NDR wire buf
 
 | # | Parameter | Type | Dir | Size (x64/x86) | Description |
 | ---: | :--- | :--- | :---: | :---: | :--- |
-| 0 | `rpcFlags` | `std::uint32_t*` | `in` | `8/4B` | Bitmask or mode selector (`std::uint32_t*`) controlling rpc flags behavior. |
+| 0 | `oleFlags` | `std::uint32_t*` | `in` | `8/4B` | `std::uint32_t*` bitmask tested by `HMONITOR_UserUnmarshal64` to select OLE/COM execution options. |
 | 1 | `wireBuffer` | `std::uint8_t*` | `inout` | `8/4B` | Pointer (`std::uint8_t*`) referencing wire buffer storage. |
-| 2 | `userObject` | `HMONITOR*` | `in` | `8/4B` | Pointer (`HMONITOR*`) referencing user object storage. |
+| 2 | `oleDataPtr` | `HMONITOR*` | `in` | `8/4B` | `HMONITOR*` OLE/COM argument consumed by `HMONITOR_UserUnmarshal64` when dispatching through `HMONITOR_UserUnmarshal64`. |
 
 - **Returns:** `std::uint8_t*`: valid handle/pointer on success, or `nullptr` on failure.
 - **Possible Error / Status Codes:** `E_NOTIMPL`, `RPC_S_OK`, `RPC_S_INVALID_ARG`, `ERROR_INVALID_PARAMETER`, `ERROR_SUCCESS`, `ERROR_INVALID_USER_BUFFER`
@@ -6805,8 +6805,8 @@ MIDL user-marshal helper in `combase.dll` that releases unmarshaled resources ow
 
 | # | Parameter | Type | Dir | Size (x64/x86) | Description |
 | ---: | :--- | :--- | :---: | :---: | :--- |
-| 0 | `rpcFlags` | `std::uint32_t*` | `in` | `8/4B` | Bitmask or mode selector (`std::uint32_t*`) controlling rpc flags behavior. |
-| 1 | `userObject` | `HPALETTE*` | `in` | `8/4B` | Pointer (`HPALETTE*`) referencing user object storage. |
+| 0 | `oleFlags` | `std::uint32_t*` | `in` | `8/4B` | `std::uint32_t*` bitmask tested by `HPALETTE_UserFree` to select OLE/COM execution options. |
+| 1 | `oleDataPtr` | `HPALETTE*` | `in` | `8/4B` | `HPALETTE*` OLE/COM argument consumed by `HPALETTE_UserFree` when dispatching through `HPALETTE_UserFree`. |
 
 - **Returns:** None (`void`); does not return a status value.
 - **Possible Error / Status Codes:** `E_NOTIMPL`
@@ -6827,8 +6827,8 @@ MIDL user-marshal helper in `combase.dll` that releases unmarshaled resources ow
 
 | # | Parameter | Type | Dir | Size (x64/x86) | Description |
 | ---: | :--- | :--- | :---: | :---: | :--- |
-| 0 | `rpcFlags` | `std::uint32_t*` | `in` | `8/4B` | Bitmask or mode selector (`std::uint32_t*`) controlling rpc flags behavior. |
-| 1 | `userObject` | `HPALETTE*` | `in` | `8/4B` | Pointer (`HPALETTE*`) referencing user object storage. |
+| 0 | `oleFlags` | `std::uint32_t*` | `in` | `8/4B` | `std::uint32_t*` bitmask tested by `HPALETTE_UserFree64` to select OLE/COM execution options. |
+| 1 | `oleDataPtr` | `HPALETTE*` | `in` | `8/4B` | `HPALETTE*` OLE/COM argument consumed by `HPALETTE_UserFree64` when dispatching through `HPALETTE_UserFree64`. |
 
 - **Returns:** None (`void`); does not return a status value.
 - **Possible Error / Status Codes:** `E_NOTIMPL`
@@ -6850,8 +6850,8 @@ MIDL user-marshal helper in `ole32.dll` that releases unmarshaled resources owne
 
 | # | Parameter | Type | Dir | Size (x64/x86) | Description |
 | ---: | :--- | :--- | :---: | :---: | :--- |
-| 0 | `rpcFlags` | `std::uint32_t*` | `in` | `8/4B` | Bitmask or mode selector (`std::uint32_t*`) controlling rpc flags behavior. |
-| 1 | `userObject` | `void*` | `in` | `8/4B` | Pointer (`void*`) referencing user object storage. |
+| 0 | `oleFlags` | `std::uint32_t*` | `in` | `8/4B` | `std::uint32_t*` bitmask tested by `HPALETTE_UserFreeExt` to select OLE/COM execution options. |
+| 1 | `oleBuffer` | `void*` | `in` | `8/4B` | `void*` OLE/COM argument consumed by `HPALETTE_UserFreeExt` when dispatching through `HPALETTE_UserFree64`. |
 
 - **Returns:** None (`void`); does not return a status value.
 - **Possible Error / Status Codes:** `E_NOTIMPL`
@@ -6873,9 +6873,9 @@ MIDL user-marshal helper in `combase.dll` that serializes into an NDR wire buffe
 
 | # | Parameter | Type | Dir | Size (x64/x86) | Description |
 | ---: | :--- | :--- | :---: | :---: | :--- |
-| 0 | `rpcFlags` | `std::uint32_t*` | `in` | `8/4B` | Bitmask or mode selector (`std::uint32_t*`) controlling rpc flags behavior. |
+| 0 | `oleFlags` | `std::uint32_t*` | `in` | `8/4B` | `std::uint32_t*` bitmask tested by `HPALETTE_UserMarshal` to select OLE/COM execution options. |
 | 1 | `wireBuffer` | `std::uint8_t*` | `inout` | `8/4B` | Pointer (`std::uint8_t*`) referencing wire buffer storage. |
-| 2 | `userObject` | `HPALETTE*` | `in` | `8/4B` | Pointer (`HPALETTE*`) referencing user object storage. |
+| 2 | `oleDataPtr` | `HPALETTE*` | `in` | `8/4B` | `HPALETTE*` OLE/COM argument consumed by `HPALETTE_UserMarshal` when dispatching through `HPALETTE_UserMarshal`. |
 
 - **Returns:** `std::uint8_t*`: valid handle/pointer on success, or `nullptr` on failure.
 - **Possible Error / Status Codes:** `E_NOTIMPL`
@@ -6898,9 +6898,9 @@ MIDL user-marshal helper in `combase.dll` that serializes into an NDR wire buffe
 
 | # | Parameter | Type | Dir | Size (x64/x86) | Description |
 | ---: | :--- | :--- | :---: | :---: | :--- |
-| 0 | `rpcFlags` | `std::uint32_t*` | `in` | `8/4B` | Bitmask or mode selector (`std::uint32_t*`) controlling rpc flags behavior. |
+| 0 | `oleFlags` | `std::uint32_t*` | `in` | `8/4B` | `std::uint32_t*` bitmask tested by `HPALETTE_UserMarshal64` to select OLE/COM execution options. |
 | 1 | `wireBuffer` | `std::uint8_t*` | `inout` | `8/4B` | Pointer (`std::uint8_t*`) referencing wire buffer storage. |
-| 2 | `userObject` | `HPALETTE*` | `in` | `8/4B` | Pointer (`HPALETTE*`) referencing user object storage. |
+| 2 | `oleDataPtr` | `HPALETTE*` | `in` | `8/4B` | `HPALETTE*` OLE/COM argument consumed by `HPALETTE_UserMarshal64` when dispatching through `HPALETTE_UserMarshal64`. |
 
 - **Returns:** `std::uint8_t*`: valid handle/pointer on success, or `nullptr` on failure.
 - **Possible Error / Status Codes:** `E_NOTIMPL`
@@ -6924,9 +6924,9 @@ MIDL user-marshal helper in `ole32.dll` that serializes into an NDR wire buffer 
 
 | # | Parameter | Type | Dir | Size (x64/x86) | Description |
 | ---: | :--- | :--- | :---: | :---: | :--- |
-| 0 | `rpcFlags` | `std::uint32_t*` | `in` | `8/4B` | Bitmask or mode selector (`std::uint32_t*`) controlling rpc flags behavior. |
+| 0 | `oleFlags` | `std::uint32_t*` | `in` | `8/4B` | `std::uint32_t*` bitmask tested by `HPALETTE_UserMarshalExt` to select OLE/COM execution options. |
 | 1 | `wireBuffer` | `std::uint8_t*` | `inout` | `8/4B` | Pointer (`std::uint8_t*`) referencing wire buffer storage. |
-| 2 | `userObject` | `void*` | `in` | `8/4B` | Pointer (`void*`) referencing user object storage. |
+| 2 | `oleBuffer` | `void*` | `in` | `8/4B` | `void*` OLE/COM argument consumed by `HPALETTE_UserMarshalExt` when dispatching through `HPALETTE_UserMarshal`. |
 
 - **Returns:** `std::uint8_t*`: valid handle/pointer on success, or `nullptr` on failure.
 - **Possible Error / Status Codes:** `E_NOTIMPL`
@@ -6949,9 +6949,9 @@ MIDL user-marshal helper in `combase.dll` that computes the NDR wire buffer size
 
 | # | Parameter | Type | Dir | Size (x64/x86) | Description |
 | ---: | :--- | :--- | :---: | :---: | :--- |
-| 0 | `rpcFlags` | `std::uint32_t*` | `in` | `8/4B` | Bitmask or mode selector (`std::uint32_t*`) controlling rpc flags behavior. |
+| 0 | `oleFlags` | `std::uint32_t*` | `in` | `8/4B` | `std::uint32_t*` bitmask tested by `HPALETTE_UserSize` to select OLE/COM execution options. |
 | 1 | `wireSize` | `std::uint32_t` | `in` | `4/4B` | Count or size value (`std::uint32_t`) specifying the extent of wire size. |
-| 2 | `userObject` | `HPALETTE*` | `in` | `8/4B` | Pointer (`HPALETTE*`) referencing user object storage. |
+| 2 | `oleDataPtr` | `HPALETTE*` | `in` | `8/4B` | `HPALETTE*` OLE/COM argument consumed by `HPALETTE_UserSize` when dispatching through `HPALETTE_UserSize`. |
 
 - **Returns:** Returns `std::uint32_t`.
 - **Possible Error / Status Codes:** `E_NOTIMPL`
@@ -6974,9 +6974,9 @@ MIDL user-marshal helper in `combase.dll` that computes the NDR wire buffer size
 
 | # | Parameter | Type | Dir | Size (x64/x86) | Description |
 | ---: | :--- | :--- | :---: | :---: | :--- |
-| 0 | `rpcFlags` | `std::uint32_t*` | `in` | `8/4B` | Bitmask or mode selector (`std::uint32_t*`) controlling rpc flags behavior. |
+| 0 | `oleFlags` | `std::uint32_t*` | `in` | `8/4B` | `std::uint32_t*` bitmask tested by `HPALETTE_UserSize64` to select OLE/COM execution options. |
 | 1 | `wireSize` | `std::uint32_t` | `in` | `4/4B` | Count or size value (`std::uint32_t`) specifying the extent of wire size. |
-| 2 | `userObject` | `HPALETTE*` | `in` | `8/4B` | Pointer (`HPALETTE*`) referencing user object storage. |
+| 2 | `oleDataPtr` | `HPALETTE*` | `in` | `8/4B` | `HPALETTE*` OLE/COM argument consumed by `HPALETTE_UserSize64` when dispatching through `HPALETTE_UserSize64`. |
 
 - **Returns:** Returns `std::uint32_t`.
 - **Possible Error / Status Codes:** `E_NOTIMPL`
@@ -7000,9 +7000,9 @@ MIDL user-marshal helper in `ole32.dll` that computes the NDR wire buffer size r
 
 | # | Parameter | Type | Dir | Size (x64/x86) | Description |
 | ---: | :--- | :--- | :---: | :---: | :--- |
-| 0 | `rpcFlags` | `std::uint32_t*` | `in` | `8/4B` | Bitmask or mode selector (`std::uint32_t*`) controlling rpc flags behavior. |
+| 0 | `oleFlags` | `std::uint32_t*` | `in` | `8/4B` | `std::uint32_t*` bitmask tested by `HPALETTE_UserSizeExt` to select OLE/COM execution options. |
 | 1 | `wireSize` | `std::uint32_t` | `in` | `4/4B` | Count or size value (`std::uint32_t`) specifying the extent of wire size. |
-| 2 | `userObject` | `void*` | `in` | `8/4B` | Pointer (`void*`) referencing user object storage. |
+| 2 | `oleBuffer` | `void*` | `in` | `8/4B` | `void*` OLE/COM argument consumed by `HPALETTE_UserSizeExt` when dispatching through `HPALETTE_UserSize`. |
 
 - **Returns:** Returns `std::uint32_t`.
 - **Possible Error / Status Codes:** `E_NOTIMPL`
@@ -7024,9 +7024,9 @@ MIDL user-marshal helper in `combase.dll` that deserializes from an NDR wire buf
 
 | # | Parameter | Type | Dir | Size (x64/x86) | Description |
 | ---: | :--- | :--- | :---: | :---: | :--- |
-| 0 | `rpcFlags` | `std::uint32_t*` | `in` | `8/4B` | Bitmask or mode selector (`std::uint32_t*`) controlling rpc flags behavior. |
+| 0 | `oleFlags` | `std::uint32_t*` | `in` | `8/4B` | `std::uint32_t*` bitmask tested by `HPALETTE_UserUnmarshal` to select OLE/COM execution options. |
 | 1 | `wireBuffer` | `std::uint8_t*` | `inout` | `8/4B` | Pointer (`std::uint8_t*`) referencing wire buffer storage. |
-| 2 | `userObject` | `HPALETTE*` | `in` | `8/4B` | Pointer (`HPALETTE*`) referencing user object storage. |
+| 2 | `oleDataPtr` | `HPALETTE*` | `in` | `8/4B` | `HPALETTE*` OLE/COM argument consumed by `HPALETTE_UserUnmarshal` when dispatching through `HPALETTE_UserUnmarshal`. |
 
 - **Returns:** `std::uint8_t*`: valid handle/pointer on success, or `nullptr` on failure.
 - **Possible Error / Status Codes:** `E_NOTIMPL`
@@ -7048,9 +7048,9 @@ MIDL user-marshal helper in `combase.dll` that deserializes from an NDR wire buf
 
 | # | Parameter | Type | Dir | Size (x64/x86) | Description |
 | ---: | :--- | :--- | :---: | :---: | :--- |
-| 0 | `rpcFlags` | `std::uint32_t*` | `in` | `8/4B` | Bitmask or mode selector (`std::uint32_t*`) controlling rpc flags behavior. |
+| 0 | `oleFlags` | `std::uint32_t*` | `in` | `8/4B` | `std::uint32_t*` bitmask tested by `HPALETTE_UserUnmarshal64` to select OLE/COM execution options. |
 | 1 | `wireBuffer` | `std::uint8_t*` | `inout` | `8/4B` | Pointer (`std::uint8_t*`) referencing wire buffer storage. |
-| 2 | `userObject` | `HPALETTE*` | `in` | `8/4B` | Pointer (`HPALETTE*`) referencing user object storage. |
+| 2 | `oleDataPtr` | `HPALETTE*` | `in` | `8/4B` | `HPALETTE*` OLE/COM argument consumed by `HPALETTE_UserUnmarshal64` when dispatching through `HPALETTE_UserUnmarshal64`. |
 
 - **Returns:** `std::uint8_t*`: valid handle/pointer on success, or `nullptr` on failure.
 - **Possible Error / Status Codes:** `E_NOTIMPL`
@@ -7073,9 +7073,9 @@ MIDL user-marshal helper in `ole32.dll` that deserializes from an NDR wire buffe
 
 | # | Parameter | Type | Dir | Size (x64/x86) | Description |
 | ---: | :--- | :--- | :---: | :---: | :--- |
-| 0 | `rpcFlags` | `std::uint32_t*` | `in` | `8/4B` | Bitmask or mode selector (`std::uint32_t*`) controlling rpc flags behavior. |
+| 0 | `oleFlags` | `std::uint32_t*` | `in` | `8/4B` | `std::uint32_t*` bitmask tested by `HPALETTE_UserUnmarshalExt` to select OLE/COM execution options. |
 | 1 | `wireBuffer` | `std::uint8_t*` | `inout` | `8/4B` | Pointer (`std::uint8_t*`) referencing wire buffer storage. |
-| 2 | `userObject` | `void*` | `in` | `8/4B` | Pointer (`void*`) referencing user object storage. |
+| 2 | `oleBuffer` | `void*` | `in` | `8/4B` | `void*` OLE/COM argument consumed by `HPALETTE_UserUnmarshalExt` when dispatching through `HPALETTE_UserUnmarshal`. |
 
 - **Returns:** `std::uint8_t*`: valid handle/pointer on success, or `nullptr` on failure.
 - **Possible Error / Status Codes:** `E_NOTIMPL`
@@ -7097,8 +7097,8 @@ MIDL user-marshal helper in `combase.dll` that releases unmarshaled resources ow
 
 | # | Parameter | Type | Dir | Size (x64/x86) | Description |
 | ---: | :--- | :--- | :---: | :---: | :--- |
-| 0 | `rpcFlags` | `std::uint32_t*` | `in` | `8/4B` | Bitmask or mode selector (`std::uint32_t*`) controlling rpc flags behavior. |
-| 1 | `userObject` | `HRGN*` | `in` | `8/4B` | Pointer (`HRGN*`) referencing user object storage. |
+| 0 | `oleFlags` | `std::uint32_t*` | `in` | `8/4B` | `std::uint32_t*` bitmask tested by `HRGN_UserFree` to select OLE/COM execution options. |
+| 1 | `oleDataPtr` | `HRGN*` | `in` | `8/4B` | `HRGN*` OLE/COM argument consumed by `HRGN_UserFree` when dispatching through `HRGN_UserFree`. |
 
 - **Returns:** None (`void`); does not return a status value.
 - **Possible Error / Status Codes:** `E_NOTIMPL`
@@ -7119,9 +7119,9 @@ MIDL user-marshal helper in `combase.dll` that serializes into an NDR wire buffe
 
 | # | Parameter | Type | Dir | Size (x64/x86) | Description |
 | ---: | :--- | :--- | :---: | :---: | :--- |
-| 0 | `rpcFlags` | `std::uint32_t*` | `in` | `8/4B` | Bitmask or mode selector (`std::uint32_t*`) controlling rpc flags behavior. |
+| 0 | `oleFlags` | `std::uint32_t*` | `in` | `8/4B` | `std::uint32_t*` bitmask tested by `HRGN_UserMarshal` to select OLE/COM execution options. |
 | 1 | `wireBuffer` | `std::uint8_t*` | `inout` | `8/4B` | Pointer (`std::uint8_t*`) referencing wire buffer storage. |
-| 2 | `userObject` | `HRGN*` | `in` | `8/4B` | Pointer (`HRGN*`) referencing user object storage. |
+| 2 | `oleDataPtr` | `HRGN*` | `in` | `8/4B` | `HRGN*` OLE/COM argument consumed by `HRGN_UserMarshal` when dispatching through `HRGN_UserMarshal`. |
 
 - **Returns:** `std::uint8_t*`: valid handle/pointer on success, or `nullptr` on failure.
 - **Possible Error / Status Codes:** `E_NOTIMPL`
@@ -7143,9 +7143,9 @@ MIDL user-marshal helper in `combase.dll` that computes the NDR wire buffer size
 
 | # | Parameter | Type | Dir | Size (x64/x86) | Description |
 | ---: | :--- | :--- | :---: | :---: | :--- |
-| 0 | `rpcFlags` | `std::uint32_t*` | `in` | `8/4B` | Bitmask or mode selector (`std::uint32_t*`) controlling rpc flags behavior. |
+| 0 | `oleFlags` | `std::uint32_t*` | `in` | `8/4B` | `std::uint32_t*` bitmask tested by `HRGN_UserSize` to select OLE/COM execution options. |
 | 1 | `wireSize` | `std::uint32_t` | `in` | `4/4B` | Count or size value (`std::uint32_t`) specifying the extent of wire size. |
-| 2 | `userObject` | `HRGN*` | `in` | `8/4B` | Pointer (`HRGN*`) referencing user object storage. |
+| 2 | `oleDataPtr` | `HRGN*` | `in` | `8/4B` | `HRGN*` OLE/COM argument consumed by `HRGN_UserSize` when dispatching through `HRGN_UserSize`. |
 
 - **Returns:** Returns `std::uint32_t`.
 - **Possible Error / Status Codes:** `E_NOTIMPL`
@@ -7167,9 +7167,9 @@ MIDL user-marshal helper in `combase.dll` that deserializes from an NDR wire buf
 
 | # | Parameter | Type | Dir | Size (x64/x86) | Description |
 | ---: | :--- | :--- | :---: | :---: | :--- |
-| 0 | `rpcFlags` | `std::uint32_t*` | `in` | `8/4B` | Bitmask or mode selector (`std::uint32_t*`) controlling rpc flags behavior. |
+| 0 | `oleFlags` | `std::uint32_t*` | `in` | `8/4B` | `std::uint32_t*` bitmask tested by `HRGN_UserUnmarshal` to select OLE/COM execution options. |
 | 1 | `wireBuffer` | `std::uint8_t*` | `inout` | `8/4B` | Pointer (`std::uint8_t*`) referencing wire buffer storage. |
-| 2 | `userObject` | `HRGN*` | `in` | `8/4B` | Pointer (`HRGN*`) referencing user object storage. |
+| 2 | `oleDataPtr` | `HRGN*` | `in` | `8/4B` | `HRGN*` OLE/COM argument consumed by `HRGN_UserUnmarshal` when dispatching through `HRGN_UserUnmarshal`. |
 
 - **Returns:** `std::uint8_t*`: valid handle/pointer on success, or `nullptr` on failure.
 - **Possible Error / Status Codes:** `E_NOTIMPL`, `RPC_S_OK`, `RPC_S_INVALID_ARG`, `ERROR_INVALID_PARAMETER`, `ERROR_SUCCESS`, `ERROR_INVALID_USER_BUFFER`
@@ -7191,8 +7191,8 @@ MIDL user-marshal helper in `combase.dll` that releases unmarshaled resources ow
 
 | # | Parameter | Type | Dir | Size (x64/x86) | Description |
 | ---: | :--- | :--- | :---: | :---: | :--- |
-| 0 | `rpcFlags` | `std::uint32_t*` | `in` | `8/4B` | Bitmask or mode selector (`std::uint32_t*`) controlling rpc flags behavior. |
-| 1 | `userObject` | `HWND*` | `in` | `8/4B` | Pointer (`HWND*`) referencing user object storage. |
+| 0 | `oleFlags` | `std::uint32_t*` | `in` | `8/4B` | `std::uint32_t*` bitmask tested by `HWND_UserFree` to select OLE/COM execution options. |
+| 1 | `oleDataPtr` | `HWND*` | `in` | `8/4B` | `HWND*` OLE/COM argument consumed by `HWND_UserFree` when dispatching through `HWND_UserFree`. |
 
 - **Returns:** None (`void`); does not return a status value.
 - **Status and boundary behavior** None (void return; no error channel observed in Build 26340).
@@ -7213,8 +7213,8 @@ MIDL user-marshal helper in `combase.dll` that releases unmarshaled resources ow
 
 | # | Parameter | Type | Dir | Size (x64/x86) | Description |
 | ---: | :--- | :--- | :---: | :---: | :--- |
-| 0 | `rpcFlags` | `std::uint32_t*` | `in` | `8/4B` | Bitmask or mode selector (`std::uint32_t*`) controlling rpc flags behavior. |
-| 1 | `userObject` | `HWND*` | `in` | `8/4B` | Pointer (`HWND*`) referencing user object storage. |
+| 0 | `oleFlags` | `std::uint32_t*` | `in` | `8/4B` | `std::uint32_t*` bitmask tested by `HWND_UserFree64` to select OLE/COM execution options. |
+| 1 | `oleDataPtr` | `HWND*` | `in` | `8/4B` | `HWND*` OLE/COM argument consumed by `HWND_UserFree64` when dispatching through `HWND_UserFree64`. |
 
 - **Returns:** None (`void`); does not return a status value.
 - **Status and boundary behavior** None (void return; no error channel observed in Build 26340).
@@ -7227,7 +7227,7 @@ if (auto res = CbNt::Layers::Ole32::InvokeHWND_UserFree64(&rpcFlagsVal, nullptr)
 
 **Kind:** `Function` | **Ordinal:** `814` | **RVA:** `0xC6750` | **CC:** `stdcall`
 
-Executes OLE/COM runtime `hwnd user free64 ext` operation in `ole32.dll`; delegates to `combase!AsyncComClientCall::OnCancelRequestRequiringAcknowledgme`.
+Routine `HWND_UserFree64Ext` in the OLE and structured storage library (`ole32.dll`) implements user free 64 ext; invokes `combase!AsyncComClientCall::OnCancelRequestRequiringAcknowledgme`.
 
 - **Internal Behavior / Modes:** Straight-line execution (~7 decompiled lines, zero internal branches).
 - **Direct Callees:** `combase!AsyncComClientCall::OnCancelRequestRequiringAcknowledgme`
@@ -7235,7 +7235,7 @@ Executes OLE/COM runtime `hwnd user free64 ext` operation in `ole32.dll`; delega
 
 | # | Parameter | Type | Dir | Size (x64/x86) | Description |
 | ---: | :--- | :--- | :---: | :---: | :--- |
-| 0 | `rpcFlags` | `std::uint32_t*` | `in` | `8/4B` | Bitmask or mode selector (`std::uint32_t*`) controlling rpc flags behavior. |
+| 0 | `oleFlags` | `std::uint32_t*` | `in` | `8/4B` | `std::uint32_t*` bitmask tested by `HWND_UserFree64Ext` to select OLE/COM execution options. |
 | 1 | `hWND` | `void**` | `out` | `8/4B` | Address of a pointer variable (`void**`) that receives the returned wnd. |
 
 - **Returns:** None (`void`); does not return a status value.
@@ -7259,8 +7259,8 @@ MIDL user-marshal helper in `ole32.dll` that releases unmarshaled resources owne
 
 | # | Parameter | Type | Dir | Size (x64/x86) | Description |
 | ---: | :--- | :--- | :---: | :---: | :--- |
-| 0 | `rpcFlags` | `std::uint32_t*` | `in` | `8/4B` | Bitmask or mode selector (`std::uint32_t*`) controlling rpc flags behavior. |
-| 1 | `userObject` | `HWND*` | `in` | `8/4B` | Pointer (`HWND*`) referencing user object storage. |
+| 0 | `oleFlags` | `std::uint32_t*` | `in` | `8/4B` | `std::uint32_t*` bitmask tested by `HWND_UserFreeExt` to select OLE/COM execution options. |
+| 1 | `oleDataPtr` | `HWND*` | `in` | `8/4B` | `HWND*` OLE/COM argument consumed by `HWND_UserFreeExt` when dispatching through `AsyncComClientCall::OnCancelRequestRequiringAcknowledgme`. |
 
 - **Returns:** None (`void`); does not return a status value.
 - **Status and boundary behavior** None (void return; no error channel observed in Build 26340).
@@ -7281,9 +7281,9 @@ MIDL user-marshal helper in `combase.dll` that serializes into an NDR wire buffe
 
 | # | Parameter | Type | Dir | Size (x64/x86) | Description |
 | ---: | :--- | :--- | :---: | :---: | :--- |
-| 0 | `rpcFlags` | `std::uint32_t*` | `in` | `8/4B` | Bitmask or mode selector (`std::uint32_t*`) controlling rpc flags behavior. |
+| 0 | `oleFlags` | `std::uint32_t*` | `in` | `8/4B` | `std::uint32_t*` bitmask tested by `HWND_UserMarshal` to select OLE/COM execution options. |
 | 1 | `wireBuffer` | `std::uint8_t*` | `inout` | `8/4B` | Pointer (`std::uint8_t*`) referencing wire buffer storage. |
-| 2 | `userObject` | `HWND*` | `in` | `8/4B` | Pointer (`HWND*`) referencing user object storage. |
+| 2 | `oleDataPtr` | `HWND*` | `in` | `8/4B` | `HWND*` OLE/COM argument consumed by `HWND_UserMarshal` when dispatching through `HWND_UserMarshal`. |
 
 - **Returns:** `std::uint8_t*`: valid handle/pointer on success, or `nullptr` on failure.
 - **Possible Error / Status Codes:** `E_NOTIMPL`
@@ -7305,9 +7305,9 @@ MIDL user-marshal helper in `combase.dll` that serializes into an NDR wire buffe
 
 | # | Parameter | Type | Dir | Size (x64/x86) | Description |
 | ---: | :--- | :--- | :---: | :---: | :--- |
-| 0 | `rpcFlags` | `std::uint32_t*` | `in` | `8/4B` | Bitmask or mode selector (`std::uint32_t*`) controlling rpc flags behavior. |
+| 0 | `oleFlags` | `std::uint32_t*` | `in` | `8/4B` | `std::uint32_t*` bitmask tested by `HWND_UserMarshal64` to select OLE/COM execution options. |
 | 1 | `wireBuffer` | `std::uint8_t*` | `inout` | `8/4B` | Pointer (`std::uint8_t*`) referencing wire buffer storage. |
-| 2 | `userObject` | `HWND*` | `in` | `8/4B` | Pointer (`HWND*`) referencing user object storage. |
+| 2 | `oleDataPtr` | `HWND*` | `in` | `8/4B` | `HWND*` OLE/COM argument consumed by `HWND_UserMarshal64` when dispatching through `HWND_UserMarshal64`. |
 
 - **Returns:** `std::uint8_t*`: valid handle/pointer on success, or `nullptr` on failure.
 - **Possible Error / Status Codes:** `E_NOTIMPL`
@@ -7321,7 +7321,7 @@ if (res.has_value() && (*res != nullptr)) { /* consume *res */ }
 
 **Kind:** `Function` | **Ordinal:** `816` | **RVA:** `0xC6790` | **CC:** `stdcall`
 
-Executes OLE/COM runtime `hwnd user marshal64 ext` operation in `ole32.dll`; delegates to `combase!HWND_UserMarshal`.
+Routine `HWND_UserMarshal64Ext` in the OLE and structured storage library (`ole32.dll`) implements user marshal 64 ext; invokes `combase!HWND_UserMarshal`.
 
 - **Internal Behavior / Modes:** Thin forwarding/tail-call wrapper delegating directly to inner implementation.
 - **Direct Callees:** `combase!HWND_UserMarshal`
@@ -7329,7 +7329,7 @@ Executes OLE/COM runtime `hwnd user marshal64 ext` operation in `ole32.dll`; del
 
 | # | Parameter | Type | Dir | Size (x64/x86) | Description |
 | ---: | :--- | :--- | :---: | :---: | :--- |
-| 0 | `rpcFlags` | `std::uint32_t*` | `in` | `8/4B` | Bitmask or mode selector (`std::uint32_t*`) controlling rpc flags behavior. |
+| 0 | `oleFlags` | `std::uint32_t*` | `in` | `8/4B` | `std::uint32_t*` bitmask tested by `HWND_UserMarshal64Ext` to select OLE/COM execution options. |
 | 1 | `wireBuffer` | `std::uint8_t*` | `inout` | `8/4B` | Pointer (`std::uint8_t*`) referencing wire buffer storage. |
 | 2 | `hWND` | `void**` | `out` | `8/4B` | Address of a pointer variable (`void**`) that receives the returned wnd. |
 
@@ -7355,9 +7355,9 @@ MIDL user-marshal helper in `ole32.dll` that serializes into an NDR wire buffer 
 
 | # | Parameter | Type | Dir | Size (x64/x86) | Description |
 | ---: | :--- | :--- | :---: | :---: | :--- |
-| 0 | `rpcFlags` | `std::uint32_t*` | `in` | `8/4B` | Bitmask or mode selector (`std::uint32_t*`) controlling rpc flags behavior. |
+| 0 | `oleFlags` | `std::uint32_t*` | `in` | `8/4B` | `std::uint32_t*` bitmask tested by `HWND_UserMarshalExt` to select OLE/COM execution options. |
 | 1 | `wireBuffer` | `std::uint8_t*` | `inout` | `8/4B` | Pointer (`std::uint8_t*`) referencing wire buffer storage. |
-| 2 | `userObject` | `HWND*` | `in` | `8/4B` | Pointer (`HWND*`) referencing user object storage. |
+| 2 | `oleDataPtr` | `HWND*` | `in` | `8/4B` | `HWND*` OLE/COM argument consumed by `HWND_UserMarshalExt` when dispatching through `HWND_UserMarshal`. |
 
 - **Returns:** `std::uint8_t*`: valid handle/pointer on success, or `nullptr` on failure.
 - **Possible Error / Status Codes:** `E_NOTIMPL`
@@ -7379,9 +7379,9 @@ MIDL user-marshal helper in `combase.dll` that computes the NDR wire buffer size
 
 | # | Parameter | Type | Dir | Size (x64/x86) | Description |
 | ---: | :--- | :--- | :---: | :---: | :--- |
-| 0 | `rpcFlags` | `std::uint32_t*` | `in` | `8/4B` | Bitmask or mode selector (`std::uint32_t*`) controlling rpc flags behavior. |
+| 0 | `oleFlags` | `std::uint32_t*` | `in` | `8/4B` | `std::uint32_t*` bitmask tested by `HWND_UserSize` to select OLE/COM execution options. |
 | 1 | `wireSize` | `std::uint32_t` | `in` | `4/4B` | Count or size value (`std::uint32_t`) specifying the extent of wire size. |
-| 2 | `userObject` | `HWND*` | `in` | `8/4B` | Pointer (`HWND*`) referencing user object storage. |
+| 2 | `oleDataPtr` | `HWND*` | `in` | `8/4B` | `HWND*` OLE/COM argument consumed by `HWND_UserSize` when dispatching through `HWND_UserSize`. |
 
 - **Returns:** Returns `std::uint32_t`.
 - **Possible Error / Status Codes:** `E_NOTIMPL`
@@ -7403,9 +7403,9 @@ MIDL user-marshal helper in `combase.dll` that computes the NDR wire buffer size
 
 | # | Parameter | Type | Dir | Size (x64/x86) | Description |
 | ---: | :--- | :--- | :---: | :---: | :--- |
-| 0 | `rpcFlags` | `std::uint32_t*` | `in` | `8/4B` | Bitmask or mode selector (`std::uint32_t*`) controlling rpc flags behavior. |
+| 0 | `oleFlags` | `std::uint32_t*` | `in` | `8/4B` | `std::uint32_t*` bitmask tested by `HWND_UserSize64` to select OLE/COM execution options. |
 | 1 | `wireSize` | `std::uint32_t` | `in` | `4/4B` | Count or size value (`std::uint32_t`) specifying the extent of wire size. |
-| 2 | `userObject` | `HWND*` | `in` | `8/4B` | Pointer (`HWND*`) referencing user object storage. |
+| 2 | `oleDataPtr` | `HWND*` | `in` | `8/4B` | `HWND*` OLE/COM argument consumed by `HWND_UserSize64` when dispatching through `HWND_UserSize64`. |
 
 - **Returns:** Returns `std::uint32_t`.
 - **Possible Error / Status Codes:** `E_NOTIMPL`
@@ -7419,7 +7419,7 @@ if (res.has_value()) { /* consume *res */ }
 
 **Kind:** `Function` | **Ordinal:** `818` | **RVA:** `0xC67D0` | **CC:** `stdcall`
 
-Executes OLE/COM runtime `hwnd user size64 ext` operation in `ole32.dll`; delegates to `combase!HICON_UserSize64`.
+Routine `HWND_UserSize64Ext` in the OLE and structured storage library (`ole32.dll`) implements user size 64 ext; invokes `combase!HICON_UserSize64`.
 
 - **Internal Behavior / Modes:** Thin forwarding/tail-call wrapper delegating directly to inner implementation.
 - **Direct Callees:** `combase!HICON_UserSize64`
@@ -7427,7 +7427,7 @@ Executes OLE/COM runtime `hwnd user size64 ext` operation in `ole32.dll`; delega
 
 | # | Parameter | Type | Dir | Size (x64/x86) | Description |
 | ---: | :--- | :--- | :---: | :---: | :--- |
-| 0 | `rpcFlags` | `std::uint32_t*` | `in` | `8/4B` | Bitmask or mode selector (`std::uint32_t*`) controlling rpc flags behavior. |
+| 0 | `oleFlags` | `std::uint32_t*` | `in` | `8/4B` | `std::uint32_t*` bitmask tested by `HWND_UserSize64Ext` to select OLE/COM execution options. |
 | 1 | `wireSize` | `std::uint32_t` | `in` | `4/4B` | Count or size value (`std::uint32_t`) specifying the extent of wire size. |
 | 2 | `hWND` | `void**` | `out` | `8/4B` | Address of a pointer variable (`void**`) that receives the returned wnd. |
 
@@ -7453,9 +7453,9 @@ MIDL user-marshal helper in `ole32.dll` that computes the NDR wire buffer size r
 
 | # | Parameter | Type | Dir | Size (x64/x86) | Description |
 | ---: | :--- | :--- | :---: | :---: | :--- |
-| 0 | `rpcFlags` | `std::uint32_t*` | `in` | `8/4B` | Bitmask or mode selector (`std::uint32_t*`) controlling rpc flags behavior. |
+| 0 | `oleFlags` | `std::uint32_t*` | `in` | `8/4B` | `std::uint32_t*` bitmask tested by `HWND_UserSizeExt` to select OLE/COM execution options. |
 | 1 | `wireSize` | `std::uint32_t` | `in` | `4/4B` | Count or size value (`std::uint32_t`) specifying the extent of wire size. |
-| 2 | `userObject` | `HWND*` | `in` | `8/4B` | Pointer (`HWND*`) referencing user object storage. |
+| 2 | `oleDataPtr` | `HWND*` | `in` | `8/4B` | `HWND*` OLE/COM argument consumed by `HWND_UserSizeExt` when dispatching through `HICON_UserSize64`. |
 
 - **Returns:** Returns `std::uint32_t`.
 - **Possible Error / Status Codes:** `E_NOTIMPL`
@@ -7477,9 +7477,9 @@ MIDL user-marshal helper in `combase.dll` that deserializes from an NDR wire buf
 
 | # | Parameter | Type | Dir | Size (x64/x86) | Description |
 | ---: | :--- | :--- | :---: | :---: | :--- |
-| 0 | `rpcFlags` | `std::uint32_t*` | `in` | `8/4B` | Bitmask or mode selector (`std::uint32_t*`) controlling rpc flags behavior. |
+| 0 | `oleFlags` | `std::uint32_t*` | `in` | `8/4B` | `std::uint32_t*` bitmask tested by `HWND_UserUnmarshal` to select OLE/COM execution options. |
 | 1 | `wireBuffer` | `std::uint8_t*` | `inout` | `8/4B` | Pointer (`std::uint8_t*`) referencing wire buffer storage. |
-| 2 | `userObject` | `HWND*` | `in` | `8/4B` | Pointer (`HWND*`) referencing user object storage. |
+| 2 | `oleDataPtr` | `HWND*` | `in` | `8/4B` | `HWND*` OLE/COM argument consumed by `HWND_UserUnmarshal` when dispatching through `HWND_UserUnmarshal`. |
 
 - **Returns:** `std::uint8_t*`: valid handle/pointer on success, or `nullptr` on failure.
 - **Possible Error / Status Codes:** `E_NOTIMPL`, `RPC_S_OK`, `RPC_S_INVALID_ARG`, `ERROR_INVALID_PARAMETER`, `ERROR_SUCCESS`, `ERROR_INVALID_USER_BUFFER`
@@ -7501,9 +7501,9 @@ MIDL user-marshal helper in `combase.dll` that deserializes from an NDR wire buf
 
 | # | Parameter | Type | Dir | Size (x64/x86) | Description |
 | ---: | :--- | :--- | :---: | :---: | :--- |
-| 0 | `rpcFlags` | `std::uint32_t*` | `in` | `8/4B` | Bitmask or mode selector (`std::uint32_t*`) controlling rpc flags behavior. |
+| 0 | `oleFlags` | `std::uint32_t*` | `in` | `8/4B` | `std::uint32_t*` bitmask tested by `HWND_UserUnmarshal64` to select OLE/COM execution options. |
 | 1 | `wireBuffer` | `std::uint8_t*` | `inout` | `8/4B` | Pointer (`std::uint8_t*`) referencing wire buffer storage. |
-| 2 | `userObject` | `HWND*` | `in` | `8/4B` | Pointer (`HWND*`) referencing user object storage. |
+| 2 | `oleDataPtr` | `HWND*` | `in` | `8/4B` | `HWND*` OLE/COM argument consumed by `HWND_UserUnmarshal64` when dispatching through `HWND_UserUnmarshal64`. |
 
 - **Returns:** `std::uint8_t*`: valid handle/pointer on success, or `nullptr` on failure.
 - **Possible Error / Status Codes:** `E_NOTIMPL`, `RPC_S_OK`, `RPC_S_INVALID_ARG`, `ERROR_INVALID_PARAMETER`, `ERROR_SUCCESS`, `ERROR_INVALID_USER_BUFFER`
@@ -7517,7 +7517,7 @@ if (res.has_value() && (*res != nullptr)) { /* consume *res */ }
 
 **Kind:** `Function` | **Ordinal:** `824` | **RVA:** `0xC6810` | **CC:** `stdcall`
 
-Executes OLE/COM runtime `hwnd user unmarshal64 ext` operation in `ole32.dll`; delegates to `combase!HWND_UserUnmarshal64`.
+Routine `HWND_UserUnmarshal64Ext` in the OLE and structured storage library (`ole32.dll`) implements user unmarshal 64 ext; invokes `combase!HWND_UserUnmarshal64`.
 
 - **Internal Behavior / Modes:** Thin forwarding/tail-call wrapper delegating directly to inner implementation.
 - **Direct Callees:** `combase!HWND_UserUnmarshal64`
@@ -7525,7 +7525,7 @@ Executes OLE/COM runtime `hwnd user unmarshal64 ext` operation in `ole32.dll`; d
 
 | # | Parameter | Type | Dir | Size (x64/x86) | Description |
 | ---: | :--- | :--- | :---: | :---: | :--- |
-| 0 | `rpcFlags` | `std::uint32_t*` | `in` | `8/4B` | Bitmask or mode selector (`std::uint32_t*`) controlling rpc flags behavior. |
+| 0 | `oleFlags` | `std::uint32_t*` | `in` | `8/4B` | `std::uint32_t*` bitmask tested by `HWND_UserUnmarshal64Ext` to select OLE/COM execution options. |
 | 1 | `wireBuffer` | `std::uint8_t*` | `inout` | `8/4B` | Pointer (`std::uint8_t*`) referencing wire buffer storage. |
 | 2 | `hWND` | `void**` | `out` | `8/4B` | Address of a pointer variable (`void**`) that receives the returned wnd. |
 
@@ -7551,9 +7551,9 @@ MIDL user-marshal helper in `ole32.dll` that deserializes from an NDR wire buffe
 
 | # | Parameter | Type | Dir | Size (x64/x86) | Description |
 | ---: | :--- | :--- | :---: | :---: | :--- |
-| 0 | `rpcFlags` | `std::uint32_t*` | `in` | `8/4B` | Bitmask or mode selector (`std::uint32_t*`) controlling rpc flags behavior. |
+| 0 | `oleFlags` | `std::uint32_t*` | `in` | `8/4B` | `std::uint32_t*` bitmask tested by `HWND_UserUnmarshalExt` to select OLE/COM execution options. |
 | 1 | `wireBuffer` | `std::uint8_t*` | `inout` | `8/4B` | Pointer (`std::uint8_t*`) referencing wire buffer storage. |
-| 2 | `userObject` | `HWND*` | `in` | `8/4B` | Pointer (`HWND*`) referencing user object storage. |
+| 2 | `oleDataPtr` | `HWND*` | `in` | `8/4B` | `HWND*` OLE/COM argument consumed by `HWND_UserUnmarshalExt` when dispatching through `HWND_UserUnmarshal64`. |
 
 - **Returns:** `std::uint8_t*`: valid handle/pointer on success, or `nullptr` on failure.
 - **Possible Error / Status Codes:** `E_NOTIMPL`, `RPC_S_OK`, `RPC_S_INVALID_ARG`, `ERROR_INVALID_PARAMETER`, `ERROR_SUCCESS`, `ERROR_INVALID_USER_BUFFER`
@@ -7567,7 +7567,7 @@ if (res.has_value() && (*res != nullptr)) { /* consume *res */ }
 
 **Kind:** `Forwarded` | **Ordinal:** `1136` | **CC:** `stdcall` | **x86 stack:** `16B` | **Forwards to:** `api-ms-win-core-com-private-l1-1-1.HkOleRegisterObject`
 
-Executes Modern COM/WinRT runtime `hk ole register object` operation in `combase.dll`; operates directly in `combase.dll` with `4` parameter(s). (Forwarded directly from `ole32!HkOleRegisterObject` to `api-ms-win-core-com-private-l1-1-1.HkOleRegisterObject`.)
+Export `HkOleRegisterObject` in `ole32.dll` implements hk OLE register object; it resolves at load time via PE export forwarding to `api-ms-win-core-com-private-l1-1-1.HkOleRegisterObject`; reaches `combase!HkOleRegisterObject`.
 
 - **Internal Behavior / Modes:** PE export forwarder resolving to `combase!HkOleRegisterObject`; Validates nullable/required pointer parameter(s) before body execution.
 - **Direct Callees:** `combase!HkOleRegisterObject`
@@ -7662,7 +7662,7 @@ if (res.has_value() && (*res >= 0)) { /* consume *res */ }
 
 **Kind:** `Function` | **Ordinal:** `1140` | **RVA:** `0x57E00` | **CC:** `stdcall` | **x86 stack:** `4B`
 
-Tests whether ro initialize asta allowed in desktop within the OLE/COM runtime; delegates to `user32!GetShellWindow`, `user32!GetWindowThreadProcessId`, `kernel32!GetCurrentProcessId`; reaches syscall(s) `NtUserGetThreadState`, `NtAlertThreadByThreadIdEx`, `NtQueryVirtualMemory`.
+Routine `IsRoInitializeASTAAllowedInDesktop` in the OLE and structured storage library (`ole32.dll`) tests whether WinRT initialize ASTA allowed in desktop; invokes `user32!GetShellWindow`, `user32!GetWindowThreadProcessId`, `kernel32!GetCurrentProcessId`; reaches syscall(s) `NtUserGetThreadState`, `NtAlertThreadByThreadIdEx` and returns HRESULT.
 
 - **Internal Behavior / Modes:** Validates nullable/required pointer parameter(s) before body execution.
 - **Direct Callees:** `user32!GetShellWindow`, `user32!GetWindowThreadProcessId`, `kernel32!GetCurrentProcessId`
@@ -7672,7 +7672,7 @@ Tests whether ro initialize asta allowed in desktop within the OLE/COM runtime; 
 
 | # | Parameter | Type | Dir | Size (x64/x86) | Description |
 | ---: | :--- | :--- | :---: | :---: | :--- |
-| 0 | `outValue` | `std::uint32_t*` | `out` | `8/4B` | Pointer (`std::uint32_t*`) to caller-supplied storage receiving out value on output. |
+| 0 | `oleValueOut` | `std::uint32_t*` | `out` | `8/4B` | Writable `std::uint32_t*` destination populated by `IsRoInitializeASTAAllowedInDesktop` with OLE/COM output data. |
 
 - **Returns:** `HRESULT` / `SECURITY_STATUS` (`0` = `S_OK` / `ERROR_SUCCESS`; negative values indicate failure) or boolean/count per API convention.
 - **Possible Error / Status Codes:** `ERROR_INVALID_WINDOW_HANDLE`, `STATUS_STACK_BUFFER_OVERRUN`, `STATUS_INVALID_PARAMETER`, `STATUS_NOT_IMPLEMENTED`, `STATUS_RESOURCE_NOT_OWNED`, `STATUS_THREAD_IS_TERMINATING`, `STATUS_SUCCESS`, `STATUS_ACCESS_DENIED`, `STATUS_NOT_SUPPORTED`
@@ -7707,7 +7707,7 @@ if (res.has_value()) { /* consume *res */ }
 
 **Kind:** `Function` | **Ordinal:** `1142` | **RVA:** `0xC8D0` | **CC:** `stdcall` | **x86 stack:** `4B`
 
-Tests whether valid interface within the OLE/COM runtime; invoked by `ole32!CDAHolder::Advise`, `ole32!CDefObject::Advise`, `ole32!COAHolder::Advise`.
+Routine `IsValidInterface` in the OLE and structured storage library (`ole32.dll`) tests whether valid interface; is called by `ole32!CDAHolder::Advise`, `ole32!CDefObject::Advise` and returns HRESULT.
 
 - **Internal Behavior / Modes:** Straight-line execution (~7 decompiled lines, zero internal branches).
 - **Callers (152 across corpus):** `ole32!CDAHolder::Advise`, `ole32!CDefObject::Advise`, `ole32!COAHolder::Advise`, `ole32!CCompositeMoniker::BindToObject`, `ole32!CFileMoniker::BindToObject`, `ole32!CItemMoniker::BindToObject`
@@ -7715,7 +7715,7 @@ Tests whether valid interface within the OLE/COM runtime; invoked by `ole32!CDAH
 
 | # | Parameter | Type | Dir | Size (x64/x86) | Description |
 | ---: | :--- | :--- | :---: | :---: | :--- |
-| 0 | `contextValue` | `std::uintptr_t` | `in, opt` | `8/4B` | Value parameter (`std::uintptr_t`) specifying context value. |
+| 0 | `__int64` | `std::uintptr_t` | `in, opt` | `8/4B` | `std::uintptr_t` argument (`__int64`) recovered from cross-module export declaration for OLE/COM routine `IsValidInterface`. |
 
 - **Returns:** `HRESULT` / `SECURITY_STATUS` (`0` = `S_OK` / `ERROR_SUCCESS`; negative values indicate failure) or boolean/count per API convention.
 - **Status and boundary behavior** None observed in Build 26340 binary control flow (direct scalar/pointer return).
@@ -7823,7 +7823,7 @@ if (res.has_value() && (*res >= 0)) { /* consume *res */ }
 
 **Kind:** `Function` | **Ordinal:** `826` | **RVA:** `0xC6850` | **CC:** `stdcall` | **x86 stack:** `8B`
 
-Executes OLE/COM runtime `moniker load type lib` operation in `ole32.dll`; delegates to `ole32!CreateBindCtx`, `oleaut32!SysAllocString`, `ole32!MkParseDisplayName`, `oleaut32!SysFreeString`; reaches syscall(s) `NtAlertThreadByThreadIdEx`, `NtAllocateVirtualMemory`, `NtContinueEx`.
+Routine `MonikerLoadTypeLib` in the OLE and structured storage library (`ole32.dll`) implements moniker load type lib; invokes `ole32!CreateBindCtx`, `oleaut32!SysAllocString`, `ole32!MkParseDisplayName`; reaches syscall(s) `NtAlertThreadByThreadIdEx`, `NtAllocateVirtualMemory` and returns HRESULT.
 
 - **Internal Behavior / Modes:** Validates nullable/required pointer parameter(s) before body execution.
 - **Direct Callees:** `ole32!CreateBindCtx`, `oleaut32!SysAllocString`, `ole32!MkParseDisplayName`, `oleaut32!SysFreeString`
@@ -7873,7 +7873,7 @@ if (res.has_value() && (*res >= 0)) { /* consume *res */ }
 
 **Kind:** `Forwarded` | **Ordinal:** `1148` | **CC:** `stdcall` | **x86 stack:** `8B` | **Forwards to:** `api-ms-win-core-com-private-l1-1-1.NdrOleInitializeExtension`
 
-Executes RPC/NDR marshaling `ole initialize extension` operation in `combase.dll`; delegates to `combase!NdrLoadOleRoutines`, `combase!NdrOleInitializeImports`. (Forwarded directly from `ole32!NdrOleInitializeExtension` to `api-ms-win-core-com-private-l1-1-1.NdrOleInitializeExtension`.)
+Export `NdrOleInitializeExtension` in `ole32.dll` implements OLE initialize extension; it resolves at load time via PE export forwarding to `api-ms-win-core-com-private-l1-1-1.NdrOleInitializeExtension`; reaches `combase!NdrOleInitializeExtension`.
 
 - **Internal Behavior / Modes:** PE export forwarder resolving to `combase!NdrOleInitializeExtension`; Validates nullable/required pointer parameter(s) before body execution.
 - **Direct Callees:** `combase!NdrOleInitializeExtension`
@@ -9217,7 +9217,7 @@ if (entry && *entry != nullptr) {
 
 **Kind:** `Function` | **Ordinal:** `1209` | **RVA:** `0x39FD0` | **CC:** `stdcall` | **x86 stack:** `12B`
 
-Executes OLE compound/automation `32 dll get class object` operation in `ole32.dll`; delegates to `ole32!InternalDllGetClassObject`, `ole32!MonikerDllGetClassObject`, `ole32!Ole232DllGetClassObject`.
+Routine `Ole32DllGetClassObject` in the OLE and structured storage library (`ole32.dll`) implements OLE 32 dll get class object; invokes `ole32!InternalDllGetClassObject`, `ole32!MonikerDllGetClassObject`, `ole32!Ole232DllGetClassObject` and returns HRESULT.
 
 - **Internal Behavior / Modes:** Executes 2 conditional branch(es) and 0 loop(s) across ~17 decompiled lines.
 - **Direct Callees:** `ole32!InternalDllGetClassObject`, `ole32!MonikerDllGetClassObject`, `ole32!Ole232DllGetClassObject`
@@ -9330,7 +9330,7 @@ if (res.has_value() && (*res >= 0)) { /* consume *res */ }
 
 **Kind:** `Function` | **Ordinal:** `1214` | **RVA:** `0xAA570` | **CC:** `stdcall` | **x86 stack:** `24B`
 
-Converts olestream to i storage2 within the OLE compound/automation; delegates to `ole32!CGenericObject::CGenericObject`, `ole32!IsValidReadPtrIn`, `ole32!wConvertOLESTREAMToIStorage`, `ole32!GenericObjectToIStorage`.
+Routine `OleConvertOLESTREAMToIStorage2` in the OLE and structured storage library (`ole32.dll`) implements OLE convert OLESTREAM to i storage 2; invokes `ole32!CGenericObject::CGenericObject`, `ole32!IsValidReadPtrIn`, `ole32!wConvertOLESTREAMToIStorage` and returns HRESULT.
 
 - **Internal Behavior / Modes:** Validates nullable/required pointer parameter(s) before body execution.
 - **Direct Callees:** `ole32!CGenericObject::CGenericObject`, `ole32!IsValidReadPtrIn`, `ole32!wConvertOLESTREAMToIStorage`, `ole32!GenericObjectToIStorage`, `ole32!CGenericObject::~CGenericObject`
@@ -9388,7 +9388,7 @@ if (res.has_value() && (*res >= 0)) { /* consume *res */ }
 
 **Kind:** `Function` | **Ordinal:** `1216` | **RVA:** `0xAA690` | **CC:** `stdcall` | **x86 stack:** `40B`
 
-Converts olestream to i storage ex2 within the OLE compound/automation; delegates to `ole32!CGenericObject::CGenericObject`, `ole32!IsValidPtrOut`, `ole32!IsValidInterface`, `ole32!wConvertOLESTREAMToIStorage`; reaches syscall(s) `NtAlertThreadByThreadIdEx`, `NtAllocateVirtualMemory`, `NtContinueEx`.
+Routine `OleConvertOLESTREAMToIStorageEx2` in the OLE and structured storage library (`ole32.dll`) implements OLE convert OLESTREAM to i storage extended 2; invokes `ole32!CGenericObject::CGenericObject`, `ole32!IsValidPtrOut`, `ole32!IsValidInterface`; reaches syscall(s) `NtAlertThreadByThreadIdEx`, `NtAllocateVirtualMemory` and returns HRESULT.
 
 - **Internal Behavior / Modes:** Validates nullable/required pointer parameter(s) before body execution.
 - **Direct Callees:** `ole32!CGenericObject::CGenericObject`, `ole32!IsValidPtrOut`, `ole32!IsValidInterface`, `ole32!wConvertOLESTREAMToIStorage`, `ole32!GenericObjectToIStorage`, `user32!RegisterWindowMessageA`, `kernelbase!GlobalUnlock`, `ole32!CPres::`scalar deleting destructor'`, `ole32!CGenericObject::~CGenericObject`
@@ -9543,7 +9543,7 @@ if (res.has_value() && (*res >= 0)) { /* consume *res */ }
 
 **Kind:** `Function` | **Ordinal:** `1221` | **RVA:** `0xBBA80` | **CC:** `stdcall` | **x86 stack:** `12B`
 
-Creates font indirect ext within the OLE compound/automation; delegates to `ntdll!RtlAllocateHeap`, `ole32!CFont::CFont`, `ole32!CFont::ChkName`, `ucrtbase!_o_wcsncpy_s`; reaches syscall(s) `NtAlertThreadByThreadIdEx`, `NtAllocateVirtualMemory`, `NtContinueEx`.
+Routine `OleCreateFontIndirectExt` in the OLE and structured storage library (`ole32.dll`) implements OLE create font indirect ext; invokes `ntdll!RtlAllocateHeap`, `ole32!CFont::CFont`, `ole32!CFont::ChkName`; reaches syscall(s) `NtAlertThreadByThreadIdEx`, `NtAllocateVirtualMemory` and returns HRESULT.
 
 - **Internal Behavior / Modes:** Dynamically allocates temporary or output heap memory; Validates nullable/required pointer parameter(s) before body execution.
 - **Direct Callees:** `ntdll!RtlAllocateHeap`, `ole32!CFont::CFont`, `ole32!CFont::ChkName`, `ucrtbase!_o_wcsncpy_s`
@@ -9554,7 +9554,7 @@ Creates font indirect ext within the OLE compound/automation; delegates to `ntdl
 | # | Parameter | Type | Dir | Size (x64/x86) | Description |
 | ---: | :--- | :--- | :---: | :---: | :--- |
 | 0 | `context` | `void*` | `in, opt` | `8/4B` | Pointer (`void*`) referencing context storage. |
-| 1 | `contextValue` | `std::uintptr_t` | `in, opt` | `8/4B` | Value parameter (`std::uintptr_t`) specifying context value. |
+| 1 | `comAttribute` | `std::uintptr_t` | `in, opt` | `8/4B` | `std::uintptr_t` COM/WinRT activation or marshaling argument consumed by `OleCreateFontIndirectExt` when dispatching through `RtlAllocateHeap`. |
 | 2 | `outQword` | `std::uint64_t*` | `out` | `8/4B` | Pointer (`std::uint64_t*`) to caller-supplied storage receiving out qword on output. |
 
 - **Returns:** `HRESULT` / `SECURITY_STATUS` (`0` = `S_OK` / `ERROR_SUCCESS`; negative values indicate failure) or boolean/count per API convention.
@@ -9925,7 +9925,7 @@ if (res.has_value() && (*res != nullptr)) { /* consume *res */ }
 
 **Kind:** `Function` | **Ordinal:** `1233` | **RVA:** `0x2A9A0` | **CC:** `stdcall` | **x86 stack:** `16B`
 
-Creates picture indirect ext within the OLE compound/automation; delegates to `ntdll!RtlAllocateHeap`, `ole32!CPicture::CPicture`, `ole32!CGdiCustodian::Create`, `ole32!CGdiCustodian::AddObj`; reaches syscall(s) `NtAlertThreadByThreadIdEx`, `NtAllocateVirtualMemory`, `NtContinueEx`.
+Routine `OleCreatePictureIndirectExt` in the OLE and structured storage library (`ole32.dll`) implements OLE create picture indirect ext; invokes `ntdll!RtlAllocateHeap`, `ole32!CPicture::CPicture`, `ole32!CGdiCustodian::Create`; reaches syscall(s) `NtAlertThreadByThreadIdEx`, `NtAllocateVirtualMemory` and returns HRESULT.
 
 - **Internal Behavior / Modes:** Dynamically allocates temporary or output heap memory; Validates nullable/required pointer parameter(s) before body execution.
 - **Direct Callees:** `ntdll!RtlAllocateHeap`, `ole32!CPicture::CPicture`, `ole32!CGdiCustodian::Create`, `ole32!CGdiCustodian::AddObj`, `ole32!CPicture::PictSetSize`, `ole32!_FHbmpsOfHicon`
@@ -9935,7 +9935,7 @@ Creates picture indirect ext within the OLE compound/automation; delegates to `n
 
 | # | Parameter | Type | Dir | Size (x64/x86) | Description |
 | ---: | :--- | :--- | :---: | :---: | :--- |
-| 0 | `contextValue` | `std::uintptr_t` | `in, opt` | `8/4B` | Value parameter (`std::uintptr_t`) specifying context value. |
+| 0 | `comState` | `std::uintptr_t` | `in, opt` | `8/4B` | `std::uintptr_t` structure address dereferenced by `OleCreatePictureIndirectExt` to read COM/WinRT activation or marshaling fields. |
 | 1 | `context` | `void*` | `in, opt` | `8/4B` | Pointer (`void*`) referencing context storage. |
 | 2 | `value` | `std::int32_t` | `in` | `4/4B` | Value parameter (`std::int32_t`) specifying value. |
 | 3 | `outPointer` | `void**` | `out` | `8/4B` | Address of a pointer variable (`void**`) that receives the returned out pointer. |
@@ -9952,7 +9952,7 @@ if (res.has_value() && (*res >= 0)) { /* consume *res */ }
 
 **Kind:** `Function` | **Ordinal:** `1234` | **RVA:** `0xC17D0` | **CC:** `stdcall` | **x86 stack:** `4B`
 
-Creates property frame indirect ext within the OLE compound/automation; delegates to `ole32!COlePropertySheet::COlePropertySheet`, `ole32!COlePropertySheet::DoModal`, `ole32!COlePropertySheet::~COlePropertySheet`.
+Routine `OleCreatePropertyFrameIndirectExt` in the OLE and structured storage library (`ole32.dll`) implements OLE create property frame indirect ext; invokes `ole32!COlePropertySheet::COlePropertySheet`, `ole32!COlePropertySheet::DoModal`, `ole32!COlePropertySheet::~COlePropertySheet`; reports status codes such as `E_POINTER`, `E_INVALIDARG` and returns HRESULT.
 
 - **Internal Behavior / Modes:** Validates nullable/required pointer parameter(s) before body execution.
 - **Direct Callees:** `ole32!COlePropertySheet::COlePropertySheet`, `ole32!COlePropertySheet::DoModal`, `ole32!COlePropertySheet::~COlePropertySheet`
@@ -10246,7 +10246,7 @@ if (res.has_value()) { /* consume *res */ }
 
 **Kind:** `Function` | **Ordinal:** `802` | **RVA:** `0x89710` | **CC:** `stdcall` | **x86 stack:** `4B`
 
-Retrieves package clipboard owner within the OLE compound/automation; delegates to `user32!GetClipboardOwnerStub`, `ole32!GetPackagedPLMClipboardOwnerInternal`.
+Routine `OleGetPackageClipboardOwner` in the OLE and structured storage library (`ole32.dll`) implements OLE get package clipboard owner; invokes `user32!GetClipboardOwnerStub`, `ole32!GetPackagedPLMClipboardOwnerInternal` and returns HRESULT.
 
 - **Internal Behavior / Modes:** Straight-line execution (~12 decompiled lines, zero internal branches).
 - **Direct Callees:** `user32!GetClipboardOwnerStub`, `ole32!GetPackagedPLMClipboardOwnerInternal`
@@ -10268,7 +10268,7 @@ if (res.has_value() && (*res >= 0)) { /* consume *res */ }
 
 **Kind:** `Function` | **Ordinal:** `1246` | **RVA:** `0xBF500` | **CC:** `stdcall` | **x86 stack:** `8B`
 
-Executes OLE compound/automation `icon to cursor ext` operation in `ole32.dll`; delegates to `kernelbase!GetVersion`, `user32!GetSystemMetrics`, `user32!CopyImage`, `kernelbase!LockResource`; reaches syscall(s) `NtAllocateVirtualMemory`, `NtClose`, `NtQueryInformationToken`.
+Routine `OleIconToCursorExt` in the OLE and structured storage library (`ole32.dll`) implements OLE icon to cursor ext; invokes `kernelbase!GetVersion`, `user32!GetSystemMetrics`, `user32!CopyImage`; reaches syscall(s) `NtAllocateVirtualMemory`, `NtClose`.
 
 - **Internal Behavior / Modes:** Dynamically allocates temporary or output heap memory; Validates nullable/required pointer parameter(s) before body execution.
 - **Direct Callees:** `kernelbase!GetVersion`, `user32!GetSystemMetrics`, `user32!CopyImage`, `kernelbase!LockResource`, `user32!GetDC`, `gdi32!CreateCompatibleBitmapStub`, `ole32!SafeInt<long,SafeIntInternal::SafeIntExceptionHandler<..`, `gdi32!SetBitmapBitsStub`, `kernelbase!GlobalAlloc`, `kernelbase!GlobalLock`
@@ -10315,7 +10315,7 @@ if (res.has_value() && (*res >= 0)) { /* consume *res */ }
 
 **Kind:** `Function` | **Ordinal:** `1248` | **RVA:** `0x7D110` | **CC:** `stdcall` | **x86 stack:** `8B`
 
-Initializes wow within the OLE compound/automation; delegates to `ole32!UploadSQMData<enum Ole32SQMFlags>`, `ole32!OleInitializeEx`.
+Routine `OleInitializeWOW` in the OLE and structured storage library (`ole32.dll`) implements OLE initialize WoW64; invokes `ole32!UploadSQMData<enum Ole32SQMFlags>`, `ole32!OleInitializeEx` and returns HRESULT.
 
 - **Internal Behavior / Modes:** Thin forwarding/tail-call wrapper delegating directly to inner implementation.
 - **Direct Callees:** `ole32!UploadSQMData<enum Ole32SQMFlags>`, `ole32!OleInitializeEx`
@@ -10381,7 +10381,7 @@ if (res.has_value() && (*res >= 0)) { /* consume *res */ }
 
 **Kind:** `Function` | **Ordinal:** `1251` | **RVA:** `0x7BEA0` | **CC:** `stdcall` | **x86 stack:** `16B` | [Microsoft Learn](https://learn.microsoft.com/en-us/windows/win32/api/ole2/nf-ole2-oleload)
 
-Loads into memory an object nested within a specified storage object.
+Loads into memory an object nested across a specified storage object.
 
 - **Internal Behavior / Modes:** Accesses per-thread `TEB` state (`NtCurrentTeb()`); Validates nullable/required pointer parameter(s) before body execution.
 - **Direct Callees:** `combase!InternalTlsAllocData`, `ole32!COleTls::IsNULL`, `ole32!OleLoadWithoutBinding`, `ole32!wBindIfRunning`
@@ -10432,7 +10432,7 @@ if (res.has_value() && (*res >= 0)) { /* consume *res */ }
 
 **Kind:** `Function` | **Ordinal:** `1253` | **RVA:** `0x2A880` | **CC:** `stdcall` | **x86 stack:** `32B`
 
-Loads picture ext within the OLE compound/automation; delegates to `ntdll!RtlAllocateHeap`, `ole32!CPicture::CPicture`, `ole32!_PictLoadPicture`; reaches syscall(s) `NtAlertThreadByThreadIdEx`, `NtAllocateVirtualMemory`, `NtContinueEx`.
+Routine `OleLoadPictureExt` in the OLE and structured storage library (`ole32.dll`) implements OLE load picture ext; invokes `ntdll!RtlAllocateHeap`, `ole32!CPicture::CPicture`, `ole32!_PictLoadPicture`; reaches syscall(s) `NtAlertThreadByThreadIdEx`, `NtAllocateVirtualMemory` and returns HRESULT.
 
 - **Internal Behavior / Modes:** Dynamically allocates temporary or output heap memory; Validates nullable/required pointer parameter(s) before body execution.
 - **Direct Callees:** `ntdll!RtlAllocateHeap`, `ole32!CPicture::CPicture`, `ole32!_PictLoadPicture`
@@ -10463,7 +10463,7 @@ if (res.has_value() && (*res >= 0)) { /* consume *res */ }
 
 **Kind:** `Function` | **Ordinal:** `1254` | **RVA:** `0xC1F20` | **CC:** `stdcall` | **x86 stack:** `32B`
 
-Loads picture file ext within the OLE compound/automation; delegates to `oleaut32!VariantInit`, `oleaut32!VariantChangeType`, `ole32!CreateFileStream`, `ole32!OleLoadPictureExt`; reaches syscall(s) `NtAlertThreadByThreadIdEx`, `NtAllocateVirtualMemory`, `NtContinueEx`.
+Routine `OleLoadPictureFileExt` in the OLE and structured storage library (`ole32.dll`) implements OLE load picture file ext; invokes `oleaut32!VariantInit`, `oleaut32!VariantChangeType`, `ole32!CreateFileStream`; reaches syscall(s) `NtAlertThreadByThreadIdEx`, `NtAllocateVirtualMemory` and returns HRESULT.
 
 - **Internal Behavior / Modes:** Executes 4 conditional branch(es) and 0 loop(s) across ~44 decompiled lines.
 - **Direct Callees:** `oleaut32!VariantInit`, `oleaut32!VariantChangeType`, `ole32!CreateFileStream`, `ole32!OleLoadPictureExt`, `ole32!OleCreatePictureIndirectExt`, `oleaut32!VariantClear`
@@ -10491,7 +10491,7 @@ if (res.has_value() && (*res >= 0)) { /* consume *res */ }
 
 **Kind:** `Function` | **Ordinal:** `1255` | **RVA:** `0xBF9B0` | **CC:** `stdcall` | **x86 stack:** `24B`
 
-Loads picture path ext within the OLE compound/automation; delegates to `ole32!_PictLoadURL`.
+Routine `OleLoadPicturePathExt` in the OLE and structured storage library (`ole32.dll`) implements OLE load picture path ext; invokes `ole32!_PictLoadURL`; reports status codes such as `E_INVALIDARG` and returns HRESULT.
 
 - **Internal Behavior / Modes:** Validates nullable/required pointer parameter(s) before body execution.
 - **Direct Callees:** `ole32!_PictLoadURL`
@@ -10737,7 +10737,7 @@ if (res.has_value() && (*res >= 0)) { /* consume *res */ }
 
 **Kind:** `Function` | **Ordinal:** `1265` | **RVA:** `0x32990` | **CC:** `stdcall` | **x86 stack:** `0B`
 
-Releases enum verb cache within the OLE compound/automation; invoked by `combase!ProcessUninitialize`.
+Routine `OleReleaseEnumVerbCache` in the OLE and structured storage library (`ole32.dll`) implements OLE release enum verb cache; is called by `combase!ProcessUninitialize` and returns HRESULT.
 
 - **Internal Behavior / Modes:** Validates nullable/required pointer parameter(s) before body execution.
 - **Synchronization / Locks:** `Interlocked Atomic`
@@ -10801,7 +10801,7 @@ if (res.has_value() && (*res >= 0)) { /* consume *res */ }
 
 **Kind:** `Function` | **Ordinal:** `1268` | **RVA:** `0xC2060` | **CC:** `stdcall` | **x86 stack:** `8B`
 
-Saves picture file ext within the OLE compound/automation; delegates to `ole32!CreateFileStream`.
+Routine `OleSavePictureFileExt` in the OLE and structured storage library (`ole32.dll`) implements OLE save picture file ext; invokes `ole32!CreateFileStream`; reports status codes such as `S_OK` and returns HRESULT.
 
 - **Internal Behavior / Modes:** Validates nullable/required pointer parameter(s) before body execution.
 - **Direct Callees:** `ole32!CreateFileStream`
@@ -10970,7 +10970,7 @@ if (res.has_value() && (*res >= 0)) { /* consume *res */ }
 
 **Kind:** `Function` | **Ordinal:** `1275` | **RVA:** `0x31E70` | **CC:** `stdcall` | **x86 stack:** `12B`
 
-Translates color ext within the OLE compound/automation; delegates to `user32!GetSysColor`, `kernelbase!GetVersion`, `gdi32!GetPaletteEntriesStub`; reaches syscall(s) `NtAlertThreadByThreadIdEx`, `NtQueryVirtualMemory`, `NtSetInformationThread`.
+Routine `OleTranslateColorExt` in the OLE and structured storage library (`ole32.dll`) implements OLE translate color ext; invokes `user32!GetSysColor`, `kernelbase!GetVersion`, `gdi32!GetPaletteEntriesStub`; reaches syscall(s) `NtAlertThreadByThreadIdEx`, `NtQueryVirtualMemory` and returns HRESULT.
 
 - **Internal Behavior / Modes:** Checks flag/bitmask branch(es): `iStart & 0xFF000000`, `iStart & 0xFFFF0000`; Validates nullable/required pointer parameter(s) before body execution.
 - **Direct Callees:** `user32!GetSysColor`, `kernelbase!GetVersion`, `gdi32!GetPaletteEntriesStub`
@@ -10982,7 +10982,7 @@ Translates color ext within the OLE compound/automation; delegates to `user32!Ge
 | ---: | :--- | :--- | :---: | :---: | :--- |
 | 0 | `iStart` | `std::uint32_t` | `in` | `4/4B` | Value parameter (`std::uint32_t`) specifying start. |
 | 1 | `hpal` | `HPALETTE` | `in, opt` | `8/4B` | Value parameter (`HPALETTE`) specifying hpal. |
-| 2 | `outValue` | `std::uint32_t*` | `out` | `8/4B` | Pointer (`std::uint32_t*`) to caller-supplied storage receiving out value on output. |
+| 2 | `comValueOut` | `std::uint32_t*` | `out` | `8/4B` | Writable `std::uint32_t*` destination populated by `OleTranslateColorExt` with COM/WinRT activation or marshaling output data. |
 
 - **Returns:** `HRESULT` / `SECURITY_STATUS` (`0` = `S_OK` / `ERROR_SUCCESS`; negative values indicate failure) or boolean/count per API convention.
 - **Possible Error / Status Codes:** `E_INVALIDARG`, `S_OK`, `ERROR_INVALID_PARAMETER`, `STATUS_STACK_BUFFER_OVERRUN`, `STATUS_INVALID_PARAMETER`, `STATUS_NOT_IMPLEMENTED`, `STATUS_RESOURCE_NOT_OWNED`, `STATUS_THREAD_IS_TERMINATING`, `STATUS_SUCCESS`, `STATUS_ACCESS_DENIED`, `STATUS_NOT_SUPPORTED`
@@ -11014,7 +11014,7 @@ if (auto res = CbNt::Layers::Ole32::InvokeOleUninitialize(); !res.has_value()) {
 
 **Kind:** `Function` | **Ordinal:** `1277` | **RVA:** `0xAB5C0` | **CC:** `stdcall` | **x86 stack:** `12B`
 
-Opens a handle or reference to or create stream within the OLE/COM runtime; invoked by `ole32!CCacheNode::Save`, `ole32!StSave10NativeData`, `ole32!Ut10NativeStmToContentsStm`.
+Routine `OpenOrCreateStream` in the OLE and structured storage library (`ole32.dll`) opens or create stream; is called by `ole32!CCacheNode::Save`, `ole32!StSave10NativeData` and returns HRESULT.
 
 - **Internal Behavior / Modes:** Executes 1 conditional branch(es) and 0 loop(s) across ~21 decompiled lines.
 - **Callers (9 across corpus):** `ole32!CCacheNode::Save`, `ole32!StSave10NativeData`, `ole32!Ut10NativeStmToContentsStm`, `ole32!UtContentsStmTo10NativeStm`, `ole32!UtOlePresStmToContentsStm`, `ole32!GenObjToOLE2Stm`
@@ -11083,7 +11083,7 @@ if (res.has_value() && (*res >= 0)) { /* consume *res */ }
 
 **Kind:** `Function` | **Ordinal:** `1280` | **RVA:** `0x4B6C0` | **CC:** `stdcall`
 
-Executes COM property variant/storage `sys alloc string` operation in `ole32.dll`; delegates to `oleaut32!SysAllocString`.
+Routine `PropSysAllocString` in the OLE and structured storage library (`ole32.dll`) implements prop sys alloc string; invokes `oleaut32!SysAllocString`.
 
 - **Internal Behavior / Modes:** Thin forwarding/tail-call wrapper delegating directly to inner implementation.
 - **Direct Callees:** `oleaut32!SysAllocString`
@@ -11104,7 +11104,7 @@ if (res.has_value() && (*res != nullptr)) { /* consume *res */ }
 
 **Kind:** `Function` | **Ordinal:** `1281` | **RVA:** `0x4B6E0` | **CC:** `stdcall`
 
-Executes COM property variant/storage `sys free string` operation in `ole32.dll`; delegates to `oleaut32!SysFreeString`.
+Routine `PropSysFreeString` in the OLE and structured storage library (`ole32.dll`) implements prop sys free string; invokes `oleaut32!SysFreeString`.
 
 - **Internal Behavior / Modes:** Straight-line execution (~7 decompiled lines, zero internal branches).
 - **Direct Callees:** `oleaut32!SysFreeString`
@@ -11133,10 +11133,10 @@ Coerces a value stored as a PROPVARIANT structure to an equivalent value of a di
 
 | # | Parameter | Type | Dir | Size (x64/x86) | Description |
 | ---: | :--- | :--- | :---: | :---: | :--- |
-| 0 | `contextValue` | `std::uintptr_t` | `in, opt` | `8/4B` | Value parameter (`std::uintptr_t`) specifying context value. |
-| 1 | `contextValue2` | `std::uintptr_t` | `in, opt` | `8/4B` | Value parameter (`std::uintptr_t`) specifying context value2. |
-| 2 | `contextValue3` | `std::uintptr_t` | `in, opt` | `8/4B` | Value parameter (`std::uintptr_t`) specifying context value3. |
-| 3 | `contextValue4` | `std::uintptr_t` | `in, opt` | `8/4B` | Value parameter (`std::uintptr_t`) specifying context value4. |
+| 0 | `__int64` | `std::uintptr_t` | `in, opt` | `8/4B` | `std::uintptr_t` argument (`__int64`) recovered from cross-module export declaration for COM/WinRT activation or marshaling routine `PropVariantChangeType`. |
+| 1 | `__int64Primary` | `std::uintptr_t` | `in, opt` | `8/4B` | `std::uintptr_t` argument (`__int64Primary`) recovered from cross-module export declaration for COM/WinRT activation or marshaling routine `PropVariantChangeType`. |
+| 2 | `__int64Secondary` | `std::uintptr_t` | `in, opt` | `8/4B` | `std::uintptr_t` argument (`__int64Secondary`) recovered from cross-module export declaration for COM/WinRT activation or marshaling routine `PropVariantChangeType`. |
+| 3 | `__int64Tertiary` | `std::uintptr_t` | `in, opt` | `8/4B` | `std::uintptr_t` argument (`__int64Tertiary`) recovered from cross-module export declaration for COM/WinRT activation or marshaling routine `PropVariantChangeType`. |
 | 4 | `vt` | `std::uint16_t` | `in` | `2/2B` | Type: VARTYPE Specifies the new type for the value. See the tables below for recognized type names. |
 
 - **Returns:** Type: HRESULT Returns S_OK if successful, or a standard COM error value otherwise. If the requested coercion is not possible, an error is returned.
@@ -11264,7 +11264,7 @@ if (res.has_value() && (*res >= 0)) { /* consume *res */ }
 
 **Kind:** `Function` | **Ordinal:** `1288` | **RVA:** `0x7C840` | **CC:** `stdcall` | **x86 stack:** `24B`
 
-Reads ole stg within the OLE/COM runtime; delegates to `ole32!IsValidPtrOut`, `ole32!IsValidInterface`, `ole32!StRead`, `ole32!ReadMonikerStm`.
+Routine `ReadOleStg` in the OLE and structured storage library (`ole32.dll`) reads OLE stg; invokes `ole32!IsValidPtrOut`, `ole32!IsValidInterface`, `ole32!StRead`; reports status codes such as `E_INVALIDARG`, `S_OK` and returns HRESULT.
 
 - **Internal Behavior / Modes:** Validates nullable/required pointer parameter(s) before body execution.
 - **Direct Callees:** `ole32!IsValidPtrOut`, `ole32!IsValidInterface`, `ole32!StRead`, `ole32!ReadMonikerStm`, `ole32!SkipMonikerStm`
@@ -11274,9 +11274,9 @@ Reads ole stg within the OLE/COM runtime; delegates to `ole32!IsValidPtrOut`, `o
 | # | Parameter | Type | Dir | Size (x64/x86) | Description |
 | ---: | :--- | :--- | :---: | :---: | :--- |
 | 0 | `pv` | `void*` | `in` | `8/4B` | Pointer (`void*`) referencing pv storage. |
-| 1 | `outValue` | `std::uint32_t*` | `out` | `8/4B` | Pointer (`std::uint32_t*`) to caller-supplied storage receiving out value on output. |
-| 2 | `outValue2` | `std::uint32_t*` | `out` | `8/4B` | Pointer (`std::uint32_t*`) to caller-supplied storage receiving out value2 on output. |
-| 3 | `outValue3` | `std::uint32_t*` | `out` | `8/4B` | Pointer (`std::uint32_t*`) to caller-supplied storage receiving out value3 on output. |
+| 1 | `oleValueOut` | `std::uint32_t*` | `out` | `8/4B` | Writable `std::uint32_t*` destination populated by `ReadOleStg` with OLE/COM output data. |
+| 2 | `oleValueOutPrimary` | `std::uint32_t*` | `out` | `8/4B` | Writable `std::uint32_t*` destination populated by `ReadOleStg` with OLE/COM output data. |
+| 3 | `oleValueOutSecondary` | `std::uint32_t*` | `out` | `8/4B` | Writable `std::uint32_t*` destination populated by `ReadOleStg` with OLE/COM output data. |
 | 4 | `pva` | `void**` | `out, opt` | `8/4B` | Address of a pointer variable (`void**`) that receives the returned pva. |
 | 5 | `outPointer` | `void**` | `out` | `8/4B` | Address of a pointer variable (`void**`) that receives the returned out pointer. |
 
@@ -11296,7 +11296,7 @@ if (res.has_value() && (*res >= 0)) { /* consume *res */ }
 
 **Kind:** `Function` | **Ordinal:** `827` | **RVA:** `0x3DDD0` | **CC:** `stdcall` | **x86 stack:** `8B`
 
-Reads storage properties within the OLE/COM runtime; delegates to `coml2!ReadClassStg`.
+Routine `ReadStorageProperties` in the OLE and structured storage library (`ole32.dll`) reads storage properties; invokes `coml2!ReadClassStg` and returns HRESULT.
 
 - **Internal Behavior / Modes:** Thin forwarding/tail-call wrapper delegating directly to inner implementation.
 - **Direct Callees:** `coml2!ReadClassStg`
@@ -11319,7 +11319,7 @@ if (res.has_value() && (*res >= 0)) { /* consume *res */ }
 
 **Kind:** `Function` | **Ordinal:** `1289` | **RVA:** `0xAB640` | **CC:** `stdcall` | **x86 stack:** `8B`
 
-Reads string stream within the OLE/COM runtime; delegates to `ole32!CStmBufRead::Read`, `ole32!GetSafeAllocSize`, `combase!CoTaskMemAlloc`, `ole32!StringCbLengthW`; reaches syscall(s) `NtAlertThreadByThreadIdEx`, `NtAllocateVirtualMemory`, `NtContinueEx`.
+Routine `ReadStringStream` in the OLE and structured storage library (`ole32.dll`) reads string stream; invokes `ole32!CStmBufRead::Read`, `ole32!GetSafeAllocSize`, `combase!CoTaskMemAlloc`; reaches syscall(s) `NtAlertThreadByThreadIdEx`, `NtAllocateVirtualMemory` and returns HRESULT.
 
 - **Internal Behavior / Modes:** Dynamically allocates temporary or output heap memory; Validates nullable/required pointer parameter(s) before body execution.
 - **Direct Callees:** `ole32!CStmBufRead::Read`, `ole32!GetSafeAllocSize`, `combase!CoTaskMemAlloc`, `ole32!StringCbLengthW`, `combase!CoTaskMemFree`
@@ -11343,7 +11343,7 @@ if (res.has_value() && (*res >= 0)) { /* consume *res */ }
 
 **Kind:** `Function` | **Ordinal:** `1290` | **RVA:** `0x34B50` | **CC:** `stdcall` | **x86 stack:** `16B`
 
-Registers active object ext within the OLE/COM runtime; delegates to `ole32!CreateActiveObjectMoniker`, `combase!InternalIsApartmentInitialized`, `combase!InternalIsProcessInitialized`, `ole32!CRunningObjectTable::Create`.
+Routine `RegisterActiveObjectExt` in the OLE and structured storage library (`ole32.dll`) registers active object ext; invokes `ole32!CreateActiveObjectMoniker`, `combase!InternalIsApartmentInitialized`, `combase!InternalIsProcessInitialized`; reports status codes such as `CO_E_NOTINITIALIZED`, `S_OK` and returns HRESULT.
 
 - **Internal Behavior / Modes:** Validates nullable/required pointer parameter(s) before body execution.
 - **Direct Callees:** `ole32!CreateActiveObjectMoniker`, `combase!InternalIsApartmentInitialized`, `combase!InternalIsProcessInitialized`, `ole32!CRunningObjectTable::Create`
@@ -11352,10 +11352,10 @@ Registers active object ext within the OLE/COM runtime; delegates to `ole32!Crea
 
 | # | Parameter | Type | Dir | Size (x64/x86) | Description |
 | ---: | :--- | :--- | :---: | :---: | :--- |
-| 0 | `contextValue` | `std::uintptr_t` | `in, opt` | `8/4B` | Value parameter (`std::uintptr_t`) specifying context value. |
+| 0 | `registrySubject` | `std::uintptr_t` | `in, opt` | `8/4B` | `std::uintptr_t` registry key or value argument consumed by `RegisterActiveObjectExt` when dispatching through `CreateActiveObjectMoniker`. |
 | 1 | `rclsid` | `const void*` | `in` | `8/4B` | Read-only pointer (`const void*`) supplying rclsid input data. |
 | 2 | `flags` | `std::uint32_t` | `in` | `4/4B` | Bitmask or mode selector (`std::uint32_t`) controlling flags behavior. |
-| 3 | `contextValue2` | `std::uintptr_t` | `in, opt` | `8/4B` | Value parameter (`std::uintptr_t`) specifying context value2. |
+| 3 | `registryExtent` | `std::uintptr_t` | `in, opt` | `8/4B` | `std::uintptr_t` registry key or value argument consumed by `RegisterActiveObjectExt` when dispatching through `CreateActiveObjectMoniker`. |
 
 - **Returns:** `HRESULT` / `SECURITY_STATUS` (`0` = `S_OK` / `ERROR_SUCCESS`; negative values indicate failure) or boolean/count per API convention.
 - **Possible Error / Status Codes:** `CO_E_NOTINITIALIZED`, `S_OK`
@@ -11413,7 +11413,7 @@ if (auto res = CbNt::Layers::Ole32::InvokeReleaseStgMedium(nullptr); !res.has_va
 
 **Kind:** `Function` | **Ordinal:** `1293` | **RVA:** `0x32FF0` | **CC:** `stdcall` | **x86 stack:** `8B`
 
-Revokes active object ext within the OLE/COM runtime; delegates to `combase!InternalIsApartmentInitialized`, `combase!InternalIsProcessInitialized`, `ole32!CRunningObjectTable::Create`.
+Routine `RevokeActiveObjectExt` in the OLE and structured storage library (`ole32.dll`) revokes active object ext; invokes `combase!InternalIsApartmentInitialized`, `combase!InternalIsProcessInitialized`, `ole32!CRunningObjectTable::Create`; reports status codes such as `CO_E_NOTINITIALIZED`, `S_OK` and returns HRESULT.
 
 - **Internal Behavior / Modes:** Validates nullable/required pointer parameter(s) before body execution.
 - **Direct Callees:** `combase!InternalIsApartmentInitialized`, `combase!InternalIsProcessInitialized`, `ole32!CRunningObjectTable::Create`
@@ -11492,8 +11492,8 @@ MIDL user-marshal helper in `ole32.dll` that releases unmarshaled resources owne
 
 | # | Parameter | Type | Dir | Size (x64/x86) | Description |
 | ---: | :--- | :--- | :---: | :---: | :--- |
-| 0 | `rpcFlags` | `std::uint32_t*` | `in` | `8/4B` | Bitmask or mode selector (`std::uint32_t*`) controlling rpc flags behavior. |
-| 1 | `userObject` | `void*` | `in` | `8/4B` | Pointer (`void*`) referencing user object storage. |
+| 0 | `oleFlags` | `std::uint32_t*` | `in` | `8/4B` | `std::uint32_t*` argument forwarded by `SNB_UserFree` directly into `__imp_SNB_UserFree` (slot 0) during OLE/COM processing. |
+| 1 | `snb` | `void*` | `in` | `8/4B` | `void*` argument forwarded by `SNB_UserFree` directly into `__imp_SNB_UserFree` (slot 1) during OLE/COM processing. |
 
 - **Returns:** None (`void`); does not return a status value.
 - **Status and boundary behavior** None (void return; no error channel observed in Build 26340).
@@ -11514,8 +11514,8 @@ MIDL user-marshal helper in `ole32.dll` that releases unmarshaled resources owne
 
 | # | Parameter | Type | Dir | Size (x64/x86) | Description |
 | ---: | :--- | :--- | :---: | :---: | :--- |
-| 0 | `rpcFlags` | `std::uint32_t*` | `in` | `8/4B` | Bitmask or mode selector (`std::uint32_t*`) controlling rpc flags behavior. |
-| 1 | `userObject` | `void*` | `in` | `8/4B` | Pointer (`void*`) referencing user object storage. |
+| 0 | `oleFlags` | `std::uint32_t*` | `in` | `8/4B` | `std::uint32_t*` argument forwarded by `SNB_UserFree64` directly into `__imp_SNB_UserFree64` (slot 0) during OLE/COM processing. |
+| 1 | `snb` | `void*` | `in` | `8/4B` | `void*` argument forwarded by `SNB_UserFree64` directly into `__imp_SNB_UserFree64` (slot 1) during OLE/COM processing. |
 
 - **Returns:** None (`void`); does not return a status value.
 - **Status and boundary behavior** None (void return; no error channel observed in Build 26340).
@@ -11536,9 +11536,9 @@ MIDL user-marshal helper in `ole32.dll` that serializes into an NDR wire buffer 
 
 | # | Parameter | Type | Dir | Size (x64/x86) | Description |
 | ---: | :--- | :--- | :---: | :---: | :--- |
-| 0 | `rpcFlags` | `std::uint32_t*` | `in` | `8/4B` | Bitmask or mode selector (`std::uint32_t*`) controlling rpc flags behavior. |
+| 0 | `oleFlags` | `std::uint32_t*` | `in` | `8/4B` | `std::uint32_t*` argument forwarded by `SNB_UserMarshal` directly into `__imp_SNB_UserMarshal` (slot 0) during OLE/COM processing. |
 | 1 | `wireBuffer` | `std::uint8_t*` | `inout` | `8/4B` | Pointer (`std::uint8_t*`) referencing wire buffer storage. |
-| 2 | `userObject` | `void*` | `in` | `8/4B` | Pointer (`void*`) referencing user object storage. |
+| 2 | `snb` | `void*` | `in` | `8/4B` | `void*` argument forwarded by `SNB_UserMarshal` directly into `__imp_SNB_UserMarshal` (slot 2) during OLE/COM processing. |
 
 - **Returns:** `std::uint8_t*`: valid handle/pointer on success, or `nullptr` on failure.
 - **Status and boundary behavior** Propagates return/error status from invoked callee(s).
@@ -11560,9 +11560,9 @@ MIDL user-marshal helper in `ole32.dll` that serializes into an NDR wire buffer 
 
 | # | Parameter | Type | Dir | Size (x64/x86) | Description |
 | ---: | :--- | :--- | :---: | :---: | :--- |
-| 0 | `rpcFlags` | `std::uint32_t*` | `in` | `8/4B` | Bitmask or mode selector (`std::uint32_t*`) controlling rpc flags behavior. |
+| 0 | `oleFlags` | `std::uint32_t*` | `in` | `8/4B` | `std::uint32_t*` argument forwarded by `SNB_UserMarshal64` directly into `__imp_SNB_UserMarshal64` (slot 0) during OLE/COM processing. |
 | 1 | `wireBuffer` | `std::uint8_t*` | `inout` | `8/4B` | Pointer (`std::uint8_t*`) referencing wire buffer storage. |
-| 2 | `userObject` | `void*` | `in` | `8/4B` | Pointer (`void*`) referencing user object storage. |
+| 2 | `snb` | `void*` | `in` | `8/4B` | `void*` argument forwarded by `SNB_UserMarshal64` directly into `__imp_SNB_UserMarshal64` (slot 2) during OLE/COM processing. |
 
 - **Returns:** `std::uint8_t*`: valid handle/pointer on success, or `nullptr` on failure.
 - **Status and boundary behavior** Propagates return/error status from invoked callee(s).
@@ -11584,9 +11584,9 @@ MIDL user-marshal helper in `ole32.dll` that computes the NDR wire buffer size r
 
 | # | Parameter | Type | Dir | Size (x64/x86) | Description |
 | ---: | :--- | :--- | :---: | :---: | :--- |
-| 0 | `rpcFlags` | `std::uint32_t*` | `in` | `8/4B` | Bitmask or mode selector (`std::uint32_t*`) controlling rpc flags behavior. |
+| 0 | `oleFlags` | `std::uint32_t*` | `in` | `8/4B` | `std::uint32_t*` argument forwarded by `SNB_UserSize` directly into `__imp_SNB_UserSize` (slot 0) during OLE/COM processing. |
 | 1 | `wireSize` | `std::uint32_t` | `in` | `4/4B` | Count or size value (`std::uint32_t`) specifying the extent of wire size. |
-| 2 | `userObject` | `void*` | `in` | `8/4B` | Pointer (`void*`) referencing user object storage. |
+| 2 | `snb` | `void*` | `in` | `8/4B` | `void*` argument forwarded by `SNB_UserSize` directly into `__imp_SNB_UserSize` (slot 2) during OLE/COM processing. |
 
 - **Returns:** Returns `std::uint32_t`.
 - **Status and boundary behavior** Propagates return/error status from invoked callee(s).
@@ -11608,9 +11608,9 @@ MIDL user-marshal helper in `ole32.dll` that computes the NDR wire buffer size r
 
 | # | Parameter | Type | Dir | Size (x64/x86) | Description |
 | ---: | :--- | :--- | :---: | :---: | :--- |
-| 0 | `rpcFlags` | `std::uint32_t*` | `in` | `8/4B` | Bitmask or mode selector (`std::uint32_t*`) controlling rpc flags behavior. |
+| 0 | `oleFlags` | `std::uint32_t*` | `in` | `8/4B` | `std::uint32_t*` argument forwarded by `SNB_UserSize64` directly into `__imp_SNB_UserSize64` (slot 0) during OLE/COM processing. |
 | 1 | `wireSize` | `std::uint32_t` | `in` | `4/4B` | Count or size value (`std::uint32_t`) specifying the extent of wire size. |
-| 2 | `userObject` | `void*` | `in` | `8/4B` | Pointer (`void*`) referencing user object storage. |
+| 2 | `snb` | `void*` | `in` | `8/4B` | `void*` argument forwarded by `SNB_UserSize64` directly into `__imp_SNB_UserSize64` (slot 2) during OLE/COM processing. |
 
 - **Returns:** Returns `std::uint32_t`.
 - **Status and boundary behavior** Propagates return/error status from invoked callee(s).
@@ -11632,9 +11632,9 @@ MIDL user-marshal helper in `ole32.dll` that deserializes from an NDR wire buffe
 
 | # | Parameter | Type | Dir | Size (x64/x86) | Description |
 | ---: | :--- | :--- | :---: | :---: | :--- |
-| 0 | `rpcFlags` | `std::uint32_t*` | `in` | `8/4B` | Bitmask or mode selector (`std::uint32_t*`) controlling rpc flags behavior. |
+| 0 | `oleFlags` | `std::uint32_t*` | `in` | `8/4B` | `std::uint32_t*` argument forwarded by `SNB_UserUnmarshal` directly into `__imp_SNB_UserUnmarshal` (slot 0) during OLE/COM processing. |
 | 1 | `wireBuffer` | `std::uint8_t*` | `inout` | `8/4B` | Pointer (`std::uint8_t*`) referencing wire buffer storage. |
-| 2 | `userObject` | `void*` | `in` | `8/4B` | Pointer (`void*`) referencing user object storage. |
+| 2 | `snb` | `void*` | `in` | `8/4B` | `void*` argument forwarded by `SNB_UserUnmarshal` directly into `__imp_SNB_UserUnmarshal` (slot 2) during OLE/COM processing. |
 
 - **Returns:** `std::uint8_t*`: valid handle/pointer on success, or `nullptr` on failure.
 - **Status and boundary behavior** Propagates return/error status from invoked callee(s).
@@ -11656,9 +11656,9 @@ MIDL user-marshal helper in `ole32.dll` that deserializes from an NDR wire buffe
 
 | # | Parameter | Type | Dir | Size (x64/x86) | Description |
 | ---: | :--- | :--- | :---: | :---: | :--- |
-| 0 | `rpcFlags` | `std::uint32_t*` | `in` | `8/4B` | Bitmask or mode selector (`std::uint32_t*`) controlling rpc flags behavior. |
+| 0 | `oleFlags` | `std::uint32_t*` | `in` | `8/4B` | `std::uint32_t*` argument forwarded by `SNB_UserUnmarshal64` directly into `__imp_SNB_UserUnmarshal64` (slot 0) during OLE/COM processing. |
 | 1 | `wireBuffer` | `std::uint8_t*` | `inout` | `8/4B` | Pointer (`std::uint8_t*`) referencing wire buffer storage. |
-| 2 | `userObject` | `void*` | `in` | `8/4B` | Pointer (`void*`) referencing user object storage. |
+| 2 | `snb` | `void*` | `in` | `8/4B` | `void*` argument forwarded by `SNB_UserUnmarshal64` directly into `__imp_SNB_UserUnmarshal64` (slot 2) during OLE/COM processing. |
 
 - **Returns:** `std::uint8_t*`: valid handle/pointer on success, or `nullptr` on failure.
 - **Status and boundary behavior** Propagates return/error status from invoked callee(s).
@@ -11681,8 +11681,8 @@ MIDL user-marshal helper in `ole32.dll` that releases unmarshaled resources owne
 
 | # | Parameter | Type | Dir | Size (x64/x86) | Description |
 | ---: | :--- | :--- | :---: | :---: | :--- |
-| 0 | `rpcFlags` | `std::uint32_t*` | `in` | `8/4B` | Bitmask or mode selector (`std::uint32_t*`) controlling rpc flags behavior. |
-| 1 | `userObject` | `void*` | `in` | `8/4B` | Pointer (`void*`) referencing user object storage. |
+| 0 | `oleFlags` | `std::uint32_t*` | `in` | `8/4B` | `std::uint32_t*` argument forwarded by `STGMEDIUM_UserFree` directly into `__imp_STGMEDIUM_UserFree` (slot 0) during OLE/COM processing. |
+| 1 | `stgmedium` | `void*` | `in` | `8/4B` | `void*` argument forwarded by `STGMEDIUM_UserFree` directly into `__imp_STGMEDIUM_UserFree` (slot 1) during OLE/COM processing. |
 
 - **Returns:** None (`void`); does not return a status value.
 - **Status and boundary behavior** None (void return; no error channel observed in Build 26340).
@@ -11704,8 +11704,8 @@ MIDL user-marshal helper in `ole32.dll` that releases unmarshaled resources owne
 
 | # | Parameter | Type | Dir | Size (x64/x86) | Description |
 | ---: | :--- | :--- | :---: | :---: | :--- |
-| 0 | `rpcFlags` | `std::uint32_t*` | `in` | `8/4B` | Bitmask or mode selector (`std::uint32_t*`) controlling rpc flags behavior. |
-| 1 | `userObject` | `void*` | `in` | `8/4B` | Pointer (`void*`) referencing user object storage. |
+| 0 | `oleFlags` | `std::uint32_t*` | `in` | `8/4B` | `std::uint32_t*` argument forwarded by `STGMEDIUM_UserFree64` directly into `__imp_STGMEDIUM_UserFree64` (slot 0) during OLE/COM processing. |
+| 1 | `stgmedium` | `void*` | `in` | `8/4B` | `void*` argument forwarded by `STGMEDIUM_UserFree64` directly into `__imp_STGMEDIUM_UserFree64` (slot 1) during OLE/COM processing. |
 
 - **Returns:** None (`void`); does not return a status value.
 - **Status and boundary behavior** None (void return; no error channel observed in Build 26340).
@@ -11750,9 +11750,9 @@ MIDL user-marshal helper in `ole32.dll` that serializes into an NDR wire buffer 
 
 | # | Parameter | Type | Dir | Size (x64/x86) | Description |
 | ---: | :--- | :--- | :---: | :---: | :--- |
-| 0 | `rpcFlags` | `std::uint32_t*` | `in` | `8/4B` | Bitmask or mode selector (`std::uint32_t*`) controlling rpc flags behavior. |
+| 0 | `oleFlags` | `std::uint32_t*` | `in` | `8/4B` | `std::uint32_t*` argument forwarded by `STGMEDIUM_UserMarshal` directly into `__imp_STGMEDIUM_UserMarshal` (slot 0) during OLE/COM processing. |
 | 1 | `wireBuffer` | `std::uint8_t*` | `inout` | `8/4B` | Pointer (`std::uint8_t*`) referencing wire buffer storage. |
-| 2 | `userObject` | `void*` | `in` | `8/4B` | Pointer (`void*`) referencing user object storage. |
+| 2 | `stgmedium` | `void*` | `in` | `8/4B` | `void*` argument forwarded by `STGMEDIUM_UserMarshal` directly into `__imp_STGMEDIUM_UserMarshal` (slot 2) during OLE/COM processing. |
 
 - **Returns:** `std::uint8_t*`: valid handle/pointer on success, or `nullptr` on failure.
 - **Status and boundary behavior** Propagates return/error status from invoked callee(s).
@@ -11775,9 +11775,9 @@ MIDL user-marshal helper in `ole32.dll` that serializes into an NDR wire buffer 
 
 | # | Parameter | Type | Dir | Size (x64/x86) | Description |
 | ---: | :--- | :--- | :---: | :---: | :--- |
-| 0 | `rpcFlags` | `std::uint32_t*` | `in` | `8/4B` | Bitmask or mode selector (`std::uint32_t*`) controlling rpc flags behavior. |
+| 0 | `oleFlags` | `std::uint32_t*` | `in` | `8/4B` | `std::uint32_t*` argument forwarded by `STGMEDIUM_UserMarshal64` directly into `__imp_STGMEDIUM_UserMarshal64` (slot 0) during OLE/COM processing. |
 | 1 | `wireBuffer` | `std::uint8_t*` | `inout` | `8/4B` | Pointer (`std::uint8_t*`) referencing wire buffer storage. |
-| 2 | `userObject` | `void*` | `in` | `8/4B` | Pointer (`void*`) referencing user object storage. |
+| 2 | `stgmedium` | `void*` | `in` | `8/4B` | `void*` argument forwarded by `STGMEDIUM_UserMarshal64` directly into `__imp_STGMEDIUM_UserMarshal64` (slot 2) during OLE/COM processing. |
 
 - **Returns:** `std::uint8_t*`: valid handle/pointer on success, or `nullptr` on failure.
 - **Status and boundary behavior** Propagates return/error status from invoked callee(s).
@@ -11825,9 +11825,9 @@ MIDL user-marshal helper in `ole32.dll` that computes the NDR wire buffer size r
 
 | # | Parameter | Type | Dir | Size (x64/x86) | Description |
 | ---: | :--- | :--- | :---: | :---: | :--- |
-| 0 | `rpcFlags` | `std::uint32_t*` | `in` | `8/4B` | Bitmask or mode selector (`std::uint32_t*`) controlling rpc flags behavior. |
+| 0 | `oleFlags` | `std::uint32_t*` | `in` | `8/4B` | `std::uint32_t*` argument forwarded by `STGMEDIUM_UserSize` directly into `__imp_STGMEDIUM_UserSize` (slot 0) during OLE/COM processing. |
 | 1 | `wireSize` | `std::uint32_t` | `in` | `4/4B` | Count or size value (`std::uint32_t`) specifying the extent of wire size. |
-| 2 | `userObject` | `void*` | `in` | `8/4B` | Pointer (`void*`) referencing user object storage. |
+| 2 | `stgmedium` | `void*` | `in` | `8/4B` | `void*` argument forwarded by `STGMEDIUM_UserSize` directly into `__imp_STGMEDIUM_UserSize` (slot 2) during OLE/COM processing. |
 
 - **Returns:** Returns `std::uint32_t`.
 - **Status and boundary behavior** Propagates return/error status from invoked callee(s).
@@ -11850,9 +11850,9 @@ MIDL user-marshal helper in `ole32.dll` that computes the NDR wire buffer size r
 
 | # | Parameter | Type | Dir | Size (x64/x86) | Description |
 | ---: | :--- | :--- | :---: | :---: | :--- |
-| 0 | `rpcFlags` | `std::uint32_t*` | `in` | `8/4B` | Bitmask or mode selector (`std::uint32_t*`) controlling rpc flags behavior. |
+| 0 | `oleFlags` | `std::uint32_t*` | `in` | `8/4B` | `std::uint32_t*` argument forwarded by `STGMEDIUM_UserSize64` directly into `__imp_STGMEDIUM_UserSize64` (slot 0) during OLE/COM processing. |
 | 1 | `wireSize` | `std::uint32_t` | `in` | `4/4B` | Count or size value (`std::uint32_t`) specifying the extent of wire size. |
-| 2 | `userObject` | `void*` | `in` | `8/4B` | Pointer (`void*`) referencing user object storage. |
+| 2 | `stgmedium` | `void*` | `in` | `8/4B` | `void*` argument forwarded by `STGMEDIUM_UserSize64` directly into `__imp_STGMEDIUM_UserSize64` (slot 2) during OLE/COM processing. |
 
 - **Returns:** Returns `std::uint32_t`.
 - **Status and boundary behavior** Propagates return/error status from invoked callee(s).
@@ -11900,9 +11900,9 @@ MIDL user-marshal helper in `ole32.dll` that deserializes from an NDR wire buffe
 
 | # | Parameter | Type | Dir | Size (x64/x86) | Description |
 | ---: | :--- | :--- | :---: | :---: | :--- |
-| 0 | `rpcFlags` | `std::uint32_t*` | `in` | `8/4B` | Bitmask or mode selector (`std::uint32_t*`) controlling rpc flags behavior. |
+| 0 | `oleFlags` | `std::uint32_t*` | `in` | `8/4B` | `std::uint32_t*` argument forwarded by `STGMEDIUM_UserUnmarshal` directly into `__imp_STGMEDIUM_UserUnmarshal` (slot 0) during OLE/COM processing. |
 | 1 | `wireBuffer` | `std::uint8_t*` | `inout` | `8/4B` | Pointer (`std::uint8_t*`) referencing wire buffer storage. |
-| 2 | `userObject` | `void*` | `in` | `8/4B` | Pointer (`void*`) referencing user object storage. |
+| 2 | `stgmedium` | `void*` | `in` | `8/4B` | `void*` argument forwarded by `STGMEDIUM_UserUnmarshal` directly into `__imp_STGMEDIUM_UserUnmarshal` (slot 2) during OLE/COM processing. |
 
 - **Returns:** `std::uint8_t*`: valid handle/pointer on success, or `nullptr` on failure.
 - **Status and boundary behavior** Propagates return/error status from invoked callee(s).
@@ -11925,9 +11925,9 @@ MIDL user-marshal helper in `ole32.dll` that deserializes from an NDR wire buffe
 
 | # | Parameter | Type | Dir | Size (x64/x86) | Description |
 | ---: | :--- | :--- | :---: | :---: | :--- |
-| 0 | `rpcFlags` | `std::uint32_t*` | `in` | `8/4B` | Bitmask or mode selector (`std::uint32_t*`) controlling rpc flags behavior. |
+| 0 | `oleFlags` | `std::uint32_t*` | `in` | `8/4B` | `std::uint32_t*` argument forwarded by `STGMEDIUM_UserUnmarshal64` directly into `__imp_STGMEDIUM_UserUnmarshal64` (slot 0) during OLE/COM processing. |
 | 1 | `wireBuffer` | `std::uint8_t*` | `inout` | `8/4B` | Pointer (`std::uint8_t*`) referencing wire buffer storage. |
-| 2 | `userObject` | `void*` | `in` | `8/4B` | Pointer (`void*`) referencing user object storage. |
+| 2 | `stgmedium` | `void*` | `in` | `8/4B` | `void*` argument forwarded by `STGMEDIUM_UserUnmarshal64` directly into `__imp_STGMEDIUM_UserUnmarshal64` (slot 2) during OLE/COM processing. |
 
 - **Returns:** `std::uint8_t*`: valid handle/pointer on success, or `nullptr` on failure.
 - **Status and boundary behavior** Propagates return/error status from invoked callee(s).
@@ -11989,7 +11989,7 @@ if (res.has_value() && (*res >= 0)) { /* consume *res */ }
 
 **Kind:** `Function` | **Ordinal:** `1313` | **RVA:** `0x7C9E0` | **CC:** `stdcall` | **x86 stack:** `8B`
 
-Executes Security Reference Monitor `t document bit stg` operation in `ole32.dll`; delegates to `ole32!SetBitOleStg`.
+Routine `SetDocumentBitStg` in the OLE and structured storage library (`ole32.dll`) configures document bit stg; invokes `ole32!SetBitOleStg`; reports status codes such as `S_OK` and returns HRESULT.
 
 - **Internal Behavior / Modes:** Thin forwarding/tail-call wrapper delegating directly to inner implementation.
 - **Direct Callees:** `ole32!SetBitOleStg`
@@ -12034,7 +12034,7 @@ if (res.has_value() && (*res >= 0)) { /* consume *res */ }
 
 **Kind:** `Function` | **Ordinal:** `832` | **RVA:** `0x339A0` | **CC:** `stdcall` | **x86 stack:** `4B`
 
-Executes Security Reference Monitor `t oleaut module` operation in `ole32.dll`; invoked by `oleaut32!DllMain`.
+Routine `SetOleautModule` in the OLE and structured storage library (`ole32.dll`) configures oleaut module; is called by `oleaut32!DllMain`.
 
 - **Internal Behavior / Modes:** Straight-line execution (~7 decompiled lines, zero internal branches).
 - **Callers (1 across corpus):** `oleaut32!DllMain`
@@ -12054,7 +12054,7 @@ if (auto res = CbNt::Layers::Ole32::InvokeSetOleautModule(nullptr); !res.has_val
 
 **Kind:** `Function` | **Ordinal:** `1315` | **RVA:** `0x42D00` | **CC:** `stdcall` | **x86 stack:** `4B`
 
-Executes Security Reference Monitor `t wow thunk global ptr` operation in `ole32.dll`; invoked by `ole32!CAntiMoniker::`vector deleting destructor'`, `ole32!CBaseMoniker::`vector deleting destructor'`, `ole32!CDefLink::`vector deleting destructor'`.
+Routine `SetWOWThunkGlobalPtr` in the OLE and structured storage library (`ole32.dll`) configures WoW64 thunk global ptr; is called by `ole32!CAntiMoniker::`vector deleting destructor'`, `ole32!CBaseMoniker::`vector deleting destructor'`.
 
 - **Internal Behavior / Modes:** Straight-line execution (~9 decompiled lines, zero internal branches).
 - **Callers (21 across corpus):** `ole32!CAntiMoniker::`vector deleting destructor'`, `ole32!CBaseMoniker::`vector deleting destructor'`, `ole32!CDefLink::`vector deleting destructor'`, `ole32!CFileMoniker::`vector deleting destructor'`, `ole32!CFrameFilter::`vector deleting destructor'`, `ole32!CItemMoniker::`vector deleting destructor'`
@@ -12074,7 +12074,7 @@ if (auto res = CbNt::Layers::Ole32::InvokeSetWOWThunkGlobalPtr(nullptr); !res.ha
 
 **Kind:** `Function` | **Ordinal:** `833` | **RVA:** `0x41990` | **CC:** `stdcall` | **x86 stack:** `12B`
 
-Executes OLE/COM runtime `std types get class object` operation in `ole32.dll`; delegates to `ole32!CreateClassObj`.
+Routine `StdTypesGetClassObject` in the OLE and structured storage library (`ole32.dll`) implements std types get class object; invokes `ole32!CreateClassObj` and returns HRESULT.
 
 - **Internal Behavior / Modes:** Executes 3 conditional branch(es) and 0 loop(s) across ~22 decompiled lines.
 - **Direct Callees:** `ole32!CreateClassObj`
@@ -12099,7 +12099,7 @@ if (res.has_value() && (*res >= 0)) { /* consume *res */ }
 
 **Kind:** `Function` | **Ordinal:** `834` | **RVA:** `0xB8840` | **CC:** `stdcall` | **x86 stack:** `0B`
 
-Executes OLE/COM runtime `std types register server` operation in `ole32.dll`; delegates to `ole32!OpenClassesRootKeyExW`, `advapi32!RegOpenKeyW`, `ole32!RegisterClassW`, `kernelbase!RegCloseKey`; reaches syscall(s) `NtAlertThreadByThreadIdEx`, `NtTerminateProcess`, `NtWaitForAlertByThreadId`.
+Routine `StdTypesRegisterServer` in the OLE and structured storage library (`ole32.dll`) implements std types register server; invokes `ole32!OpenClassesRootKeyExW`, `advapi32!RegOpenKeyW`, `ole32!RegisterClassW`; reaches syscall(s) `NtAlertThreadByThreadIdEx`, `NtTerminateProcess` and returns HRESULT.
 
 - **Internal Behavior / Modes:** Executes 8 conditional branch(es) and 1 loop(s) across ~48 decompiled lines.
 - **Direct Callees:** `ole32!OpenClassesRootKeyExW`, `advapi32!RegOpenKeyW`, `ole32!RegisterClassW`, `kernelbase!RegCloseKey`, `kernelbase!RegFlushKey`
@@ -12504,7 +12504,7 @@ if (res.has_value() && (*res >= 0)) { /* consume *res */ }
 
 **Kind:** `Function` | **Ordinal:** `1331` | **RVA:** `0x4B8A0` | **CC:** `stdcall` | **x86 stack:** `24B`
 
-Opens a handle or reference to storage on handle within the COM structured storage; delegates to `coml2!StgOpenStorageOnHandle`.
+Routine `StgOpenStorageOnHandle` in the OLE and structured storage library (`ole32.dll`) implements stg open storage on handle; invokes `coml2!StgOpenStorageOnHandle` and returns HRESULT.
 
 - **Internal Behavior / Modes:** Straight-line execution (~13 decompiled lines, zero internal branches).
 - **Direct Callees:** `coml2!StgOpenStorageOnHandle`
@@ -12512,10 +12512,10 @@ Opens a handle or reference to storage on handle within the COM structured stora
 
 | # | Parameter | Type | Dir | Size (x64/x86) | Description |
 | ---: | :--- | :--- | :---: | :---: | :--- |
-| 0 | `contextValue` | `std::uintptr_t` | `in, opt` | `8/4B` | Value parameter (`std::uintptr_t`) specifying context value. |
-| 1 | `contextValue2` | `std::uintptr_t` | `in, opt` | `8/4B` | Value parameter (`std::uintptr_t`) specifying context value2. |
-| 2 | `contextValue3` | `std::uintptr_t` | `in, opt` | `8/4B` | Value parameter (`std::uintptr_t`) specifying context value3. |
-| 3 | `contextValue4` | `std::uintptr_t` | `in, opt` | `8/4B` | Value parameter (`std::uintptr_t`) specifying context value4. |
+| 0 | `__int64` | `std::uintptr_t` | `in, opt` | `8/4B` | `std::uintptr_t` argument (`__int64`) recovered from cross-module export declaration for COM/WinRT activation or marshaling routine `StgOpenStorageOnHandle`. |
+| 1 | `__int64Primary` | `std::uintptr_t` | `in, opt` | `8/4B` | `std::uintptr_t` argument (`__int64Primary`) recovered from cross-module export declaration for COM/WinRT activation or marshaling routine `StgOpenStorageOnHandle`. |
+| 2 | `__int64Secondary` | `std::uintptr_t` | `in, opt` | `8/4B` | `std::uintptr_t` argument (`__int64Secondary`) recovered from cross-module export declaration for COM/WinRT activation or marshaling routine `StgOpenStorageOnHandle`. |
+| 3 | `__int64Tertiary` | `std::uintptr_t` | `in, opt` | `8/4B` | `std::uintptr_t` argument (`__int64Tertiary`) recovered from cross-module export declaration for COM/WinRT activation or marshaling routine `StgOpenStorageOnHandle`. |
 | 4 | `riid` | `const void*` | `in` | `8/4B` | Read-only pointer (`const void*`) supplying riid input data. |
 | 5 | `ppObjectOpen` | `void**` | `out` | `8/4B` | Address of a pointer variable (`void**`) that receives the returned object open. |
 
@@ -12676,7 +12676,7 @@ if (res.has_value() && (*res >= 0)) { /* consume *res */ }
 
 **Kind:** `Forwarded` | **Ordinal:** `1338` | **CC:** `stdcall` | **x86 stack:** `0B` | **Forwards to:** `api-ms-win-core-com-private-l1-1-1.UpdateDCOMSettings`
 
-Updates dcom settings within the Modern COM/WinRT runtime; delegates to `combase!GetCatalogHelper`, `combase!CRpcResolver::GetConnection`, `rpcrt4!NdrClientCall2`, `combase!CRpcResolver::RetryRPC`. (Forwarded directly from `ole32!UpdateDCOMSettings` to `api-ms-win-core-com-private-l1-1-1.UpdateDCOMSettings`.)
+Export `UpdateDCOMSettings` in `ole32.dll` updates DCOM settings; it resolves at load time via PE export forwarding to `api-ms-win-core-com-private-l1-1-1.UpdateDCOMSettings`; reaches `combase!UpdateDCOMSettings`.
 
 - **Internal Behavior / Modes:** PE export forwarder resolving to `combase!UpdateDCOMSettings`; Marshals arguments over RPC client stub (`NdrClientCall*`).
 - **Direct Callees:** `combase!UpdateDCOMSettings`
@@ -12692,7 +12692,7 @@ if (auto res = CbNt::Layers::Ole32::InvokeUpdateDCOMSettings(); !res.has_value()
 
 **Kind:** `Forwarded` | **Ordinal:** `1339` | **CC:** `stdcall` | **x86 stack:** `8B` | **Forwards to:** `api-ms-win-core-com-private-l1-1-1.UpdateProcessTracing`
 
-Updates process tracing within the Modern COM/WinRT runtime; delegates to `combase!CRpcResolver::ControlTracingForProcess`. (Forwarded directly from `ole32!UpdateProcessTracing` to `api-ms-win-core-com-private-l1-1-1.UpdateProcessTracing`.)
+Export `UpdateProcessTracing` in `ole32.dll` updates process tracing; it resolves at load time via PE export forwarding to `api-ms-win-core-com-private-l1-1-1.UpdateProcessTracing`; reaches `combase!UpdateProcessTracing`.
 
 - **Internal Behavior / Modes:** PE export forwarder resolving to `combase!UpdateProcessTracing`; Thin forwarding/tail-call wrapper delegating directly to inner implementation.
 - **Direct Callees:** `combase!UpdateProcessTracing`
@@ -12714,7 +12714,7 @@ if (res.has_value() && (*res >= 0)) { /* consume *res */ }
 
 **Kind:** `Function` | **Ordinal:** `1340` | **RVA:** `0xAC6A0` | **CC:** `stdcall` | **x86 stack:** `12B`
 
-Executes OLE/COM runtime `ut convert dvtd16to dvtd32` operation in `ole32.dll`; delegates to `kernelbase!AreFileApisANSI`, `ucrtbase!memset`, `kernelbase!MultiByteToWideChar`, `ucrtbase!memmove`; reaches syscall(s) `NtAlertThreadByThreadIdEx`, `NtQueryVirtualMemory`, `NtSetInformationThread`.
+Routine `UtConvertDvtd16toDvtd32` in the OLE and structured storage library (`ole32.dll`) implements ut convert dvtd 16 to dvtd 32; invokes `kernelbase!AreFileApisANSI`, `ucrtbase!memset`, `kernelbase!MultiByteToWideChar`; reaches syscall(s) `NtAlertThreadByThreadIdEx`, `NtQueryVirtualMemory` and returns HRESULT.
 
 - **Internal Behavior / Modes:** Performs multi-byte / UTF-16 character encoding conversion; Validates nullable/required pointer parameter(s) before body execution.
 - **Direct Callees:** `kernelbase!AreFileApisANSI`, `ucrtbase!memset`, `kernelbase!MultiByteToWideChar`, `ucrtbase!memmove`
@@ -12741,7 +12741,7 @@ if (res.has_value() && (*res >= 0)) { /* consume *res */ }
 
 **Kind:** `Function` | **Ordinal:** `1341` | **RVA:** `0xAC910` | **CC:** `stdcall` | **x86 stack:** `12B`
 
-Executes OLE/COM runtime `ut convert dvtd32to dvtd16` operation in `ole32.dll`; delegates to `kernelbase!AreFileApisANSI`, `ucrtbase!memset`, `kernelbase!WideCharToMultiByte`, `ucrtbase!memmove`; reaches syscall(s) `NtAlertThreadByThreadIdEx`, `NtQueryVirtualMemory`, `NtSetInformationThread`.
+Routine `UtConvertDvtd32toDvtd16` in the OLE and structured storage library (`ole32.dll`) implements ut convert dvtd 32 to dvtd 16; invokes `kernelbase!AreFileApisANSI`, `ucrtbase!memset`, `kernelbase!WideCharToMultiByte`; reaches syscall(s) `NtAlertThreadByThreadIdEx`, `NtQueryVirtualMemory` and returns HRESULT.
 
 - **Internal Behavior / Modes:** Performs multi-byte / UTF-16 character encoding conversion; Validates nullable/required pointer parameter(s) before body execution.
 - **Direct Callees:** `kernelbase!AreFileApisANSI`, `ucrtbase!memset`, `kernelbase!WideCharToMultiByte`, `ucrtbase!memmove`
@@ -12768,7 +12768,7 @@ if (res.has_value() && (*res >= 0)) { /* consume *res */ }
 
 **Kind:** `Function` | **Ordinal:** `1342` | **RVA:** `0xACC20` | **CC:** `stdcall` | **x86 stack:** `8B`
 
-Executes OLE/COM runtime `ut get dvtd16 info` operation in `ole32.dll`; invoked by `ole32!Convert10TargetDevice`, `ole32!UtReadOlePresStmHeader`.
+Routine `UtGetDvtd16Info` in the OLE and structured storage library (`ole32.dll`) implements ut get dvtd 16 info; is called by `ole32!Convert10TargetDevice`, `ole32!UtReadOlePresStmHeader`; reports status codes such as `E_INVALIDARG`, `S_OK` and returns HRESULT.
 
 - **Internal Behavior / Modes:** Executes 10 conditional branch(es) and 3 loop(s) across ~98 decompiled lines.
 - **Callers (2 across corpus):** `ole32!Convert10TargetDevice`, `ole32!UtReadOlePresStmHeader`
@@ -12776,8 +12776,8 @@ Executes OLE/COM runtime `ut get dvtd16 info` operation in `ole32.dll`; invoked 
 
 | # | Parameter | Type | Dir | Size (x64/x86) | Description |
 | ---: | :--- | :--- | :---: | :---: | :--- |
-| 0 | `contextValue` | `std::uintptr_t` | `in, opt` | `8/4B` | Value parameter (`std::uintptr_t`) specifying context value. |
-| 1 | `outValue` | `std::uint32_t*` | `out` | `8/4B` | Pointer (`std::uint32_t*`) to caller-supplied storage receiving out value on output. |
+| 0 | `oleLength` | `std::uintptr_t` | `in, opt` | `8/4B` | `std::uintptr_t` structure address dereferenced by `UtGetDvtd16Info` to read OLE/COM fields. |
+| 1 | `oleValueOut` | `std::uint32_t*` | `out` | `8/4B` | Writable `std::uint32_t*` destination populated by `UtGetDvtd16Info` with OLE/COM output data. |
 
 - **Returns:** `HRESULT` / `SECURITY_STATUS` (`0` = `S_OK` / `ERROR_SUCCESS`; negative values indicate failure) or boolean/count per API convention.
 - **Possible Error / Status Codes:** `E_INVALIDARG`, `S_OK`
@@ -12791,7 +12791,7 @@ if (res.has_value() && (*res >= 0)) { /* consume *res */ }
 
 **Kind:** `Function` | **Ordinal:** `1343` | **RVA:** `0xACD90` | **CC:** `stdcall` | **x86 stack:** `8B`
 
-Executes OLE/COM runtime `ut get dvtd32 info` operation in `ole32.dll`; delegates to `ole32!safe_lstrlenW`.
+Routine `UtGetDvtd32Info` in the OLE and structured storage library (`ole32.dll`) implements ut get dvtd 32 info; invokes `ole32!safe_lstrlenW`; reports status codes such as `E_INVALIDARG`, `S_OK` and returns HRESULT.
 
 - **Internal Behavior / Modes:** Executes 10 conditional branch(es) and 0 loop(s) across ~94 decompiled lines.
 - **Direct Callees:** `ole32!safe_lstrlenW`
@@ -12801,7 +12801,7 @@ Executes OLE/COM runtime `ut get dvtd32 info` operation in `ole32.dll`; delegate
 | # | Parameter | Type | Dir | Size (x64/x86) | Description |
 | ---: | :--- | :--- | :---: | :---: | :--- |
 | 0 | `ptd` | `void*` | `in` | `8/4B` | Pointer (`void*`) referencing ptd storage. |
-| 1 | `outValue` | `std::uint32_t*` | `out` | `8/4B` | Pointer (`std::uint32_t*`) to caller-supplied storage receiving out value on output. |
+| 1 | `oleValueOut` | `std::uint32_t*` | `out` | `8/4B` | Writable `std::uint32_t*` destination populated by `UtGetDvtd32Info` with OLE/COM output data. |
 
 - **Returns:** `HRESULT` / `SECURITY_STATUS` (`0` = `S_OK` / `ERROR_SUCCESS`; negative values indicate failure) or boolean/count per API convention.
 - **Possible Error / Status Codes:** `E_INVALIDARG`, `S_OK`
@@ -12891,7 +12891,7 @@ MIDL user-marshal helper in `combase.dll` that serializes into an NDR wire buffe
 | ---: | :--- | :--- | :---: | :---: | :--- |
 | 0 | `uSER_MARSHAL_CB` | `void*` | `in` | `8/4B` | Pointer (`void*`) referencing ser marshal cb storage. |
 | 1 | `wireBuffer` | `std::uint32_t` | `in` | `4/4B` | Value parameter (`std::uint32_t`) specifying wire buffer. |
-| 2 | `userObject` | `std::uint8_t*` | `in` | `8/4B` | Pointer (`std::uint8_t*`) referencing user object storage. |
+| 2 | `pContext` | `std::uint8_t*` | `in` | `8/4B` | `std::uint8_t*` argument (`pContext`) recovered from cross-module export declaration for OLE/COM routine `WdtpInterfacePointer_UserMarshal64`. |
 | 3 | `iUnknown` | `void*` | `in` | `8/4B` | Pointer (`void*`) referencing unknown storage. |
 | 4 | `gUID` | `const void*` | `in` | `8/4B` | Read-only pointer (`const void*`) supplying g uid input data. |
 
@@ -12914,9 +12914,9 @@ MIDL user-marshal helper in `combase.dll` that computes the NDR wire buffer size
 
 | # | Parameter | Type | Dir | Size (x64/x86) | Description |
 | ---: | :--- | :--- | :---: | :---: | :--- |
-| 0 | `rpcFlags` | `std::uintptr_t` | `in` | `8/4B` | Bitmask or mode selector (`std::uintptr_t`) controlling rpc flags behavior. |
+| 0 | `oleFlags` | `std::uintptr_t` | `in` | `8/4B` | `std::uintptr_t` bitmask tested by `WdtpInterfacePointer_UserSize` to select OLE/COM execution options. |
 | 1 | `dwDestCtx` | `std::uint8_t` | `in` | `1/1B` | Value parameter (`std::uint8_t`) specifying dest ctx. |
-| 2 | `userObject` | `std::uint32_t` | `in` | `4/4B` | Value parameter (`std::uint32_t`) specifying user object. |
+| 2 | `oleObject` | `std::uint32_t` | `in` | `4/4B` | `std::uint32_t` OLE/COM argument consumed by `WdtpInterfacePointer_UserSize` when dispatching through `WdtpInterfacePointer_UserSize`. |
 | 3 | `pUnk` | `void*` | `in` | `8/4B` | Pointer (`void*`) referencing unk storage. |
 | 4 | `riid` | `void*` | `in` | `8/4B` | Pointer (`void*`) referencing riid storage. |
 
@@ -12941,7 +12941,7 @@ MIDL user-marshal helper in `combase.dll` that computes the NDR wire buffer size
 | ---: | :--- | :--- | :---: | :---: | :--- |
 | 0 | `uSER_MARSHAL_CB` | `void*` | `in` | `8/4B` | Pointer (`void*`) referencing ser marshal cb storage. |
 | 1 | `wireSize` | `std::uint32_t` | `in` | `4/4B` | Count or size value (`std::uint32_t`) specifying the extent of wire size. |
-| 2 | `userObject` | `std::uint32_t` | `in` | `4/4B` | Value parameter (`std::uint32_t`) specifying user object. |
+| 2 | `m_int` | `std::uint32_t` | `in` | `4/4B` | `std::uint32_t` argument (`m_int`) recovered from cross-module export declaration for OLE/COM routine `WdtpInterfacePointer_UserSize64`. |
 | 3 | `iUnknown` | `void*` | `in` | `8/4B` | Pointer (`void*`) referencing unknown storage. |
 | 4 | `gUID` | `const void*` | `in` | `8/4B` | Read-only pointer (`const void*`) supplying g uid input data. |
 
@@ -13078,7 +13078,7 @@ if (res.has_value() && (*res >= 0)) { /* consume *res */ }
 
 **Kind:** `Function` | **Ordinal:** `1355` | **RVA:** `0x7CE10` | **CC:** `stdcall` | **x86 stack:** `16B`
 
-Writes ole stg within the OLE/COM runtime; delegates to `ole32!IsValidPtrOut`, `ole32!IsValidInterface`, `ole32!WriteOleStgEx`.
+Routine `WriteOleStg` in the OLE and structured storage library (`ole32.dll`) writes OLE stg; invokes `ole32!IsValidPtrOut`, `ole32!IsValidInterface`, `ole32!WriteOleStgEx`; reports status codes such as `E_INVALIDARG` and returns HRESULT.
 
 - **Internal Behavior / Modes:** Executes 1 conditional branch(es) and 0 loop(s) across ~18 decompiled lines.
 - **Direct Callees:** `ole32!IsValidPtrOut`, `ole32!IsValidInterface`, `ole32!WriteOleStgEx`
@@ -13089,7 +13089,7 @@ Writes ole stg within the OLE/COM runtime; delegates to `ole32!IsValidPtrOut`, `
 | ---: | :--- | :--- | :---: | :---: | :--- |
 | 0 | `pstg` | `void*` | `in` | `8/4B` | Pointer (`void*`) referencing pstg storage. |
 | 1 | `pOleObj` | `void*` | `in` | `8/4B` | Pointer (`void*`) referencing ole obj storage. |
-| 2 | `contextValue` | `std::uintptr_t` | `in, opt` | `8/4B` | Value parameter (`std::uintptr_t`) specifying context value. |
+| 2 | `reservedAbiField` | `std::uintptr_t` | `in, opt` | `8/4B` | Reserved `std::uintptr_t` ABI slot not read by `WriteOleStg` in OLE/COM; callers should pass zero for calling-convention compatibility. |
 | 3 | `pv` | `void**` | `out` | `8/4B` | Address of a pointer variable (`void**`) that receives the returned pv. |
 
 - **Returns:** `HRESULT` / `SECURITY_STATUS` (`0` = `S_OK` / `ERROR_SUCCESS`; negative values indicate failure) or boolean/count per API convention.
@@ -13104,7 +13104,7 @@ if (res.has_value() && (*res >= 0)) { /* consume *res */ }
 
 **Kind:** `Function` | **Ordinal:** `835` | **RVA:** `0xC69B0` | **CC:** `stdcall` | **x86 stack:** `16B`
 
-Writes storage properties within the OLE/COM runtime; delegates to `coml2!WriteClassStg`, `ole32!WriteFmtUserTypeStg`; reaches syscall(s) `NtAlertThreadByThreadIdEx`, `NtAllocateVirtualMemory`, `NtContinueEx`.
+Routine `WriteStorageProperties` in the OLE and structured storage library (`ole32.dll`) writes storage properties; invokes `coml2!WriteClassStg`, `ole32!WriteFmtUserTypeStg`; reaches syscall(s) `NtAlertThreadByThreadIdEx`, `NtAllocateVirtualMemory` and returns HRESULT.
 
 - **Internal Behavior / Modes:** Executes 1 conditional branch(es) and 0 loop(s) across ~16 decompiled lines.
 - **Direct Callees:** `coml2!WriteClassStg`, `ole32!WriteFmtUserTypeStg`
@@ -13131,7 +13131,7 @@ if (res.has_value() && (*res >= 0)) { /* consume *res */ }
 
 **Kind:** `Function` | **Ordinal:** `1356` | **RVA:** `0x2EAC0` | **CC:** `stdcall` | **x86 stack:** `8B`
 
-Writes string stream within the OLE/COM runtime; delegates to `ole32!CStmBufWrite::Write`, `ole32!safe_lstrlenW`, `ucrtbase!memmove`.
+Routine `WriteStringStream` in the OLE and structured storage library (`ole32.dll`) writes string stream; invokes `ole32!CStmBufWrite::Write`, `ole32!safe_lstrlenW`, `ucrtbase!memmove`; reports status codes such as `S_OK` and returns HRESULT.
 
 - **Internal Behavior / Modes:** Validates nullable/required pointer parameter(s) before body execution.
 - **Direct Callees:** `ole32!CStmBufWrite::Write`, `ole32!safe_lstrlenW`, `ucrtbase!memmove`

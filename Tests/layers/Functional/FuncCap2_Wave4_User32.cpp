@@ -180,8 +180,8 @@ int ChildWave4User32Global()
 int ChildWave4User32RimFailFast()
 {
     ::SetErrorMode(SEM_FAILCRITICALERRORS | SEM_NOGPFAULTERRORBOX | SEM_NOOPENFILEERRORBOX);
-    static_cast<void>(U32::InvokeRIMRegisterForInput(0U, nullptr, 0U, nullptr, nullptr, nullptr, nullptr, nullptr, nullptr));
-    return 0;
+    const auto rRim = U32::InvokeRIMRegisterForInput(0U, nullptr, 0U, nullptr, nullptr, nullptr, nullptr, nullptr, nullptr);
+    return (rRim.has_value() && *rRim == 0) ? 99 : 0;
 }
 
 const Fix::ChildSpecRegistrar g_regWave4User32RimFailFast("wave4_user32_rim_failfast", &ChildWave4User32RimFailFast);
@@ -621,7 +621,7 @@ TEST(Func_Cap2_Wave4, User32OrdinalsBoundariesRestrictedAndChildren)
     CbNt::Testing::ExpectValEq(U32::InvokeOrdinal_2810(), 0ULL, "InvokeOrdinal_2810");
 
     // B. Non-mutating / invalid-handle / query / zero-count boundaries (safe on desktop!)
-    CbNt::Testing::ExpectVoidAbiCall(U32::InvokeAllowForegroundActivation(), "InvokeAllowForegroundActivation");
+    CbNt::Testing::ExpectVoidOk(U32::InvokeAllowForegroundActivation(), "InvokeAllowForegroundActivation");
     CbNt::Testing::ExpectBoolFlag(U32::InvokeAllowSetForegroundWindow(curPid), "InvokeAllowSetForegroundWindow");
     EXPECT_EQ(U32::InvokeAttachThreadInput(curTid, curTid, 0).value_or(1), 0);
     CbNt::Testing::ExpectBoolTrue(U32::InvokeCancelShutdown(), "InvokeCancelShutdown");

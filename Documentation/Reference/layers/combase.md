@@ -10,7 +10,7 @@ Bottom-up clean-room MSDN-style + Build `10.0.26340.10032` control-flow referenc
 
 **Kind:** `OrdinalOnly` | **Ordinal:** `1` | **RVA:** `0x1B4170` | **CC:** `stdcall` | **x86 stack:** `0B`
 
-Delivers notification for win rt activation store changed within the CRpcResolver (exported by ordinal `#1`; PDB symbol `CRpcResolver::NotifyWinRTActivationStoreChanged`); delegates to `combase!CRpcResolver::GetConnection`, `rpcrt4!NdrClientCall2`, `combase!CRpcResolver::RetryRPC`.
+By-ordinal export `CRpcResolver::NotifyWinRTActivationStoreChanged` (ordinal #1) in `combase.dll` dispatches notification for `CRpcResolver` win RT activation store changed; invokes `combase!CRpcResolver::GetConnection`, `rpcrt4!NdrClientCall2`, `combase!CRpcResolver::RetryRPC`.
 
 - **Internal Behavior / Modes:** Marshals arguments over RPC client stub (`NdrClientCall*`).
 - **Direct Callees:** `combase!CRpcResolver::GetConnection`, `rpcrt4!NdrClientCall2`, `combase!CRpcResolver::RetryRPC`
@@ -33,8 +33,8 @@ Retrieves string ref count within the Modern COM/WinRT runtime (exported by ordi
 
 | # | Parameter | Type | Dir | Size (x64/x86) | Description |
 | ---: | :--- | :--- | :---: | :---: | :--- |
-| 0 | `param` | `std::uintptr_t` | `in` | `8/4B` | Value parameter (`std::uintptr_t`) specifying param. |
-| 1 | `outValue` | `std::uint32_t*` | `out` | `8/4B` | Pointer (`std::uint32_t*`) to caller-supplied storage receiving out value on output. |
+| 0 | `comSubject` | `std::uintptr_t` | `in` | `8/4B` | `std::uintptr_t` COM/WinRT runtime argument supplied to `Ordinal_63` (slot 0). |
+| 1 | `comValueOut` | `std::uint32_t*` | `out` | `8/4B` | Writable `std::uint32_t*` destination populated by `Ordinal_63` with COM/WinRT runtime output data. |
 
 - **Returns:** `HRESULT` / `SECURITY_STATUS` (`0` = `S_OK` / `ERROR_SUCCESS`; negative values indicate failure) or boolean/count per API convention.
 - **Possible Error / Status Codes:** `E_FAIL`, `E_NOTIMPL`, `S_OK`
@@ -55,7 +55,7 @@ Build 26340 `Modern COM/WinRT runtime` constant-return stub for `get string coun
 
 | # | Parameter | Type | Dir | Size (x64/x86) | Description |
 | ---: | :--- | :--- | :---: | :---: | :--- |
-| 0 | `outValue` | `std::uint32_t*` | `out` | `8/4B` | Pointer (`std::uint32_t*`) to caller-supplied storage receiving out value on output. |
+| 0 | `comValueOut` | `std::uint32_t*` | `out` | `8/4B` | Writable `std::uint32_t*` destination populated by `Ordinal_64` with COM/WinRT runtime output data. |
 
 - **Returns:** Returns `std::uintptr_t`.
 - **Status and boundary behavior** None observed in Build 26340 binary control flow (direct scalar/pointer return).
@@ -69,7 +69,7 @@ if (res.has_value()) { /* consume *res */ }
 
 **Kind:** `OrdinalOnly` | **Ordinal:** `65` | **RVA:** `0x1553A0` | **CC:** `stdcall` | **x86 stack:** `16B`
 
-Retrieves extension registration within the Windows Runtime (WinRT) (exported by ordinal `#65`; PDB symbol `RoGetExtensionRegistration`); delegates to `combase!StringHasEmbeddedNull`, `combase!WindowsIsStringEmpty`, `combase!Microsoft::WRL::Wrappers::HString::Set`, `combase!CExtensionCatalog::VerifyIsValidPackageTypeByPackageFull`; reaches syscall(s) `NtAlertThreadByThreadIdEx`, `NtAllocateVirtualMemory`, `NtContinueEx`.
+By-ordinal export `RoGetExtensionRegistration` (ordinal #65) in `combase.dll` retrieves extension registration; invokes `combase!StringHasEmbeddedNull`, `combase!WindowsIsStringEmpty`, `combase!Microsoft::WRL::Wrappers::HString::Set`; reaches syscall(s) `NtAlertThreadByThreadIdEx`, `NtAllocateVirtualMemory` and returns HRESULT.
 
 - **Internal Behavior / Modes:** Validates nullable/required pointer parameter(s) before body execution.
 - **Direct Callees:** `combase!StringHasEmbeddedNull`, `combase!WindowsIsStringEmpty`, `combase!Microsoft::WRL::Wrappers::HString::Set`, `combase!CExtensionCatalog::VerifyIsValidPackageTypeByPackageFull`, `combase!CExtensionCatalog::GetExtensionRegistrationWithVerifiedM`, `combase!WindowsDeleteString`, `combase!wil::details::in1diag3::Return_Hr`, `combase!WindowsGetStringRawBuffer`, `combase!McTemplateU0zzz_EventWriteTransfer`, `combase!McTemplateU0dzzzt_EventWriteTransfer`
@@ -96,7 +96,7 @@ if (res.has_value() && (*res >= 0)) { /* consume *res */ }
 
 **Kind:** `OrdinalOnly` | **Ordinal:** `66` | **RVA:** `0x165390` | **CC:** `stdcall` | **x86 stack:** `4B`
 
-Retrieves shared service id within the COM runtime (exported by ordinal `#66`; PDB symbol `CoGetSharedServiceId`); delegates to `combase!CClassCache::Init`, `combase!CClassCache::GetServiceId`.
+By-ordinal export `CoGetSharedServiceId` (ordinal #66) in `combase.dll` retrieves shared service id; invokes `combase!CClassCache::Init`, `combase!CClassCache::GetServiceId` and returns HRESULT.
 
 - **Internal Behavior / Modes:** Thin forwarding/tail-call wrapper delegating directly to inner implementation.
 - **Direct Callees:** `combase!CClassCache::Init`, `combase!CClassCache::GetServiceId`
@@ -105,7 +105,7 @@ Retrieves shared service id within the COM runtime (exported by ordinal `#66`; P
 
 | # | Parameter | Type | Dir | Size (x64/x86) | Description |
 | ---: | :--- | :--- | :---: | :---: | :--- |
-| 0 | `outValue` | `std::uint32_t*` | `out` | `8/4B` | Pointer (`std::uint32_t*`) to caller-supplied storage receiving out value on output. |
+| 0 | `pulServiceId` | `std::uint32_t*` | `out` | `8/4B` | Writable `std::uint32_t*` destination populated by `Ordinal_66` with COM/WinRT runtime output data. |
 
 - **Returns:** `HRESULT` / `SECURITY_STATUS` (`0` = `S_OK` / `ERROR_SUCCESS`; negative values indicate failure) or boolean/count per API convention.
 - **Status and boundary behavior** Propagates return/error status from invoked callee(s).
@@ -119,7 +119,7 @@ if (res.has_value() && (*res >= 0)) { /* consume *res */ }
 
 **Kind:** `OrdinalOnly` | **Ordinal:** `67` | **RVA:** `0x12FDA0` | **CC:** `stdcall` | **x86 stack:** `4B`
 
-Adds ref shared service within the COM runtime (exported by ordinal `#67`; PDB symbol `CoAddRefSharedService`); delegates to `combase!CClassCache::AddRefSharedService`, `combase!CClassCache::Init`.
+By-ordinal export `CoAddRefSharedService` (ordinal #67) in `combase.dll` adds ref shared service; invokes `combase!CClassCache::AddRefSharedService`, `combase!CClassCache::Init`.
 
 - **Internal Behavior / Modes:** Thin forwarding/tail-call wrapper delegating directly to inner implementation.
 - **Direct Callees:** `combase!CClassCache::AddRefSharedService`, `combase!CClassCache::Init`
@@ -141,7 +141,7 @@ if (res.has_value()) { /* consume *res */ }
 
 **Kind:** `OrdinalOnly` | **Ordinal:** `68` | **RVA:** `0xD8E90` | **CC:** `stdcall` | **x86 stack:** `4B`
 
-Releases shared service within the COM runtime (exported by ordinal `#68`; PDB symbol `CoReleaseSharedService`); invoked by `aarsvc!Windows::Internal::SvcHostModule::DecrementObjectCou`, `appreadiness!AppReadiness::AppReadinessModule::DecrementObjectCou`, `audiosrv!Windows::Internal::SvcHostModule::DecrementObjectCou`.
+By-ordinal export `CoReleaseSharedService` (ordinal #68) in `combase.dll` releases shared service; is called by `aarsvc!Windows::Internal::SvcHostModule::DecrementObjectCou`, `appreadiness!AppReadiness::AppReadinessModule::DecrementObjectCou`.
 
 - **Internal Behavior / Modes:** Executes 1 conditional branch(es) and 0 loop(s) across ~10 decompiled lines.
 - **Callers (82 across corpus):** `aarsvc!Windows::Internal::SvcHostModule::DecrementObjectCou`, `appreadiness!AppReadiness::AppReadinessModule::DecrementObjectCou`, `audiosrv!Windows::Internal::SvcHostModule::DecrementObjectCou`, `bcastdvruserservice!Windows::Internal::SvcHostModule::DecrementObjectCou`, `btagservice!Microsoft::Bluetooth::Foundation::ComServiceModule::`, `bthavctpsvc!Microsoft::Bluetooth::Foundation::ComServiceModule::`
@@ -162,7 +162,7 @@ if (res.has_value()) { /* consume *res */ }
 
 **Kind:** `OrdinalOnly` | **Ordinal:** `69` | **RVA:** `0x161CC0` | **CC:** `stdcall` | **x86 stack:** `8B`
 
-Registers server shutdown delay within the COM runtime (exported by ordinal `#69`; PDB symbol `CoRegisterServerShutdownDelay`); delegates to `combase!CClassCache::Init`, `combase!CClassCache::RegisterServerShutdownDelay`.
+By-ordinal export `CoRegisterServerShutdownDelay` (ordinal #69) in `combase.dll` registers server shutdown delay; invokes `combase!CClassCache::Init`, `combase!CClassCache::RegisterServerShutdownDelay` and returns HRESULT.
 
 - **Internal Behavior / Modes:** Thin forwarding/tail-call wrapper delegating directly to inner implementation.
 - **Direct Callees:** `combase!CClassCache::Init`, `combase!CClassCache::RegisterServerShutdownDelay`
@@ -185,7 +185,7 @@ if (res.has_value() && (*res >= 0)) { /* consume *res */ }
 
 **Kind:** `OrdinalOnly` | **Ordinal:** `70` | **RVA:** `0x1AEDD0` | **CC:** `stdcall` | **x86 stack:** `0B`
 
-Retrieves mta usage info within the COM runtime (exported by ordinal `#70`; PDB symbol `CoGetMTAUsageInfo`); delegates to `combase!CoTaskMemAlloc` (allocates a block of task memory in the same way that IMalloc::Alloc does); reaches syscall(s) `NtAlertThreadByThreadIdEx`, `NtAllocateVirtualMemory`, `NtContinueEx`.
+By-ordinal export `CoGetMTAUsageInfo` (ordinal #70) in `combase.dll` retrieves MTA usage info; invokes `combase!CoTaskMemAlloc`; reaches syscall(s) `NtAlertThreadByThreadIdEx`, `NtAllocateVirtualMemory` and returns HRESULT.
 
 - **Internal Behavior / Modes:** Dynamically allocates temporary or output heap memory; Validates nullable/required pointer parameter(s) before body execution.
 - **Direct Callees:** `combase!CoTaskMemAlloc`
@@ -203,7 +203,7 @@ if (res.has_value() && (*res >= 0)) { /* consume *res */ }
 
 **Kind:** `OrdinalOnly` | **Ordinal:** `71` | **RVA:** `0x1AEF00` | **CC:** `stdcall` | **x86 stack:** `0B`
 
-Waits on mta completion within the COM runtime (exported by ordinal `#71`; PDB symbol `CoWaitMTACompletion`); delegates to `combase!COleStaticMutexSem::IsLockHeld`, `combase!MicrosoftTelemetryAssertTriggeredNoArgs`, `combase!COleStaticMutexSem::Request`, `combase!COleStaticMutexSem::Release`; reaches syscall(s) `NtAlertThreadByThreadIdEx`, `NtQueryVirtualMemory`, `NtSetInformationThread`; synchronizes via `WaitForSingleObject`.
+By-ordinal export `CoWaitMTACompletion` (ordinal #71) in `combase.dll` waits on MTA completion; invokes `combase!COleStaticMutexSem::IsLockHeld`, `combase!MicrosoftTelemetryAssertTriggeredNoArgs`, `combase!COleStaticMutexSem::Request`; reaches syscall(s) `NtAlertThreadByThreadIdEx`, `NtQueryVirtualMemory` and returns HRESULT.
 
 - **Internal Behavior / Modes:** Accesses per-thread `TEB` state (`NtCurrentTeb()`); Acquires synchronization primitive(s): `WaitForSingleObject`.
 - **Synchronization / Locks:** `WaitForSingleObject`, `Event / Wait`
@@ -222,7 +222,7 @@ if (res.has_value() && (*res >= 0)) { /* consume *res */ }
 
 **Kind:** `OrdinalOnly` | **Ordinal:** `79` | **RVA:** `0x223120` | **CC:** `stdcall` | **x86 stack:** `12B`
 
-Retrieves extension registration by extension id within the Windows Runtime (WinRT) (exported by ordinal `#79`; PDB symbol `RoGetExtensionRegistrationByExtensionId`); delegates to `combase!StringHasEmbeddedNull`, `combase!WindowsIsStringEmpty`, `combase!Microsoft::WRL::Wrappers::HString::Set`, `combase!wil::details::in1diag3::Return_Hr`; reaches syscall(s) `NtAlertThreadByThreadIdEx`, `NtAllocateVirtualMemory`, `NtContinueEx`.
+By-ordinal export `RoGetExtensionRegistrationByExtensionId` (ordinal #79) in `combase.dll` retrieves extension registration by extension id; invokes `combase!StringHasEmbeddedNull`, `combase!WindowsIsStringEmpty`, `combase!Microsoft::WRL::Wrappers::HString::Set`; reaches syscall(s) `NtAlertThreadByThreadIdEx`, `NtAllocateVirtualMemory` and returns HRESULT.
 
 - **Internal Behavior / Modes:** Executes 6 conditional branch(es) and 0 loop(s) across ~96 decompiled lines.
 - **Direct Callees:** `combase!StringHasEmbeddedNull`, `combase!WindowsIsStringEmpty`, `combase!Microsoft::WRL::Wrappers::HString::Set`, `combase!wil::details::in1diag3::Return_Hr`, `combase!WindowsDeleteString`, `combase!WindowsGetStringRawBuffer`, `combase!McTemplateU0zz_EventWriteTransfer`, `combase!CExtensionCatalog::GetExtensionRegistrationByExtensionId`, `combase!McTemplateU0dzzt_EventWriteTransfer`
@@ -248,7 +248,7 @@ if (res.has_value() && (*res >= 0)) { /* consume *res */ }
 
 **Kind:** `OrdinalOnly` | **Ordinal:** `80` | **RVA:** `0x2143E0` | **CC:** `stdcall` | **x86 stack:** `12B`
 
-Enables debugging for package within the Windows Runtime (WinRT) (exported by ordinal `#80`; PDB symbol `RoEnableDebuggingForPackage`); delegates to `combase!RoEnableDebuggingForPackageEx`, `combase!wil::details::in1diag3::Return_Hr`.
+By-ordinal export `RoEnableDebuggingForPackage` (ordinal #80) in `combase.dll` enables debugging for package; invokes `combase!RoEnableDebuggingForPackageEx`, `combase!wil::details::in1diag3::Return_Hr`.
 
 - **Internal Behavior / Modes:** Executes 1 conditional branch(es) and 0 loop(s) across ~22 decompiled lines.
 - **Direct Callees:** `combase!RoEnableDebuggingForPackageEx`, `combase!wil::details::in1diag3::Return_Hr`
@@ -273,7 +273,7 @@ if (res.has_value() && (*res >= 0)) { /* consume *res */ }
 
 **Kind:** `OrdinalOnly` | **Ordinal:** `81` | **RVA:** `0x214290` | **CC:** `stdcall` | **x86 stack:** `4B`
 
-Disables debugging for package within the Windows Runtime (WinRT) (exported by ordinal `#81`; PDB symbol `RoDisableDebuggingForPackage`); delegates to `combase!RoDisableDebuggingForPackageEx`, `combase!wil::details::in1diag3::Return_Hr`.
+By-ordinal export `RoDisableDebuggingForPackage` (ordinal #81) in `combase.dll` disables debugging for package; invokes `combase!RoDisableDebuggingForPackageEx`, `combase!wil::details::in1diag3::Return_Hr`.
 
 - **Internal Behavior / Modes:** Executes 1 conditional branch(es) and 0 loop(s) across ~14 decompiled lines.
 - **Direct Callees:** `combase!RoDisableDebuggingForPackageEx`, `combase!wil::details::in1diag3::Return_Hr`
@@ -369,7 +369,7 @@ const auto entry = CbNt::Layers::ComBase::ResolveOrdinal_88();
 
 **Kind:** `OrdinalOnly` | **Ordinal:** `90` | **RVA:** `0x3830` | **CC:** `stdcall` | **x86 stack:** `4B`
 
-Retrieves design mode within the Windows Runtime (WinRT) (exported by ordinal `#90`; PDB symbol `RoGetDesignMode`); delegates to `combase!GetTokenSecurityAttributeInformation`, `combase!IsClaimOrAttributePresentInToken`, `combase!ProcessToken::ComputeDesignModeState`, `ntdll!RtlFreeHeap`; reaches syscall(s) `NtAlertThreadByThreadIdEx`, `NtAllocateVirtualMemory`, `NtContinueEx`.
+By-ordinal export `RoGetDesignMode` (ordinal #90) in `combase.dll` retrieves design mode; invokes `combase!GetTokenSecurityAttributeInformation`, `combase!IsClaimOrAttributePresentInToken`, `combase!ProcessToken::ComputeDesignModeState`; reaches syscall(s) `NtAlertThreadByThreadIdEx`, `NtAllocateVirtualMemory` and returns HRESULT.
 
 - **Internal Behavior / Modes:** Accesses per-thread `TEB` state (`NtCurrentTeb()`); Validates nullable/required pointer parameter(s) before body execution.
 - **Direct Callees:** `combase!GetTokenSecurityAttributeInformation`, `combase!IsClaimOrAttributePresentInToken`, `combase!ProcessToken::ComputeDesignModeState`, `ntdll!RtlFreeHeap`
@@ -412,7 +412,7 @@ if (res.has_value()) { /* consume *res */ }
 
 **Kind:** `OrdinalOnly` | **Ordinal:** `93` | **RVA:** `0x1513A0` | **CC:** `stdcall` | **x86 stack:** `12B`
 
-Executes RPC/NDR marshaling `ole get com marshaling context attribute` operation in `combase.dll` (exported by ordinal `#93`; PDB symbol `NdrOleGetComMarshalingContextAttribute`); delegates to `combase!NdrpGetMarshalingContextAttributeFromChannel`.
+By-ordinal export `NdrOleGetComMarshalingContextAttribute` (ordinal #93) in `combase.dll` implements OLE get COM marshaling context attribute; invokes `combase!NdrpGetMarshalingContextAttributeFromChannel` and returns HRESULT.
 
 - **Internal Behavior / Modes:** Validates nullable/required pointer parameter(s) before body execution.
 - **Direct Callees:** `combase!NdrpGetMarshalingContextAttributeFromChannel`
@@ -421,7 +421,7 @@ Executes RPC/NDR marshaling `ole get com marshaling context attribute` operation
 
 | # | Parameter | Type | Dir | Size (x64/x86) | Description |
 | ---: | :--- | :--- | :---: | :---: | :--- |
-| 0 | `param` | `std::uintptr_t` | `in` | `8/4B` | Value parameter (`std::uintptr_t`) specifying param. |
+| 0 | `comSubject` | `std::uintptr_t` | `in` | `8/4B` | `std::uintptr_t` COM/WinRT runtime argument consumed by `Ordinal_93` when dispatching through `NdrpGetMarshalingContextAttributeFromChannel`. |
 | 1 | `flags` | `std::uint32_t` | `in` | `4/4B` | Bitmask or mode selector (`std::uint32_t`) controlling flags behavior. |
 | 2 | `outPointer` | `void**` | `out` | `8/4B` | Address of a pointer variable (`void**`) that receives the returned out pointer. |
 
@@ -437,7 +437,7 @@ if (res.has_value() && (*res >= 0)) { /* consume *res */ }
 
 **Kind:** `OrdinalOnly` | **Ordinal:** `95` | **RVA:** `0x1B01A0` | **CC:** `stdcall` | **x86 stack:** `0B`
 
-Signals pending git registration waits within the COM runtime (exported by ordinal `#95`; PDB symbol `CoSignalPendingGitRegistrationWaits`); delegates to `combase!CoVrfCheckDangerousThreadAndProcessStateForComApi`, `combase!EnableExtendedApartmentLifetime`, `combase!COleStaticMutexSem::Request`, `combase!tagTLSMapEntry::GetTls`; reaches syscall(s) `NtSetEvent`.
+By-ordinal export `CoSignalPendingGitRegistrationWaits` (ordinal #95) in `combase.dll` signals pending git registration waits; invokes `combase!CoVrfCheckDangerousThreadAndProcessStateForComApi`, `combase!EnableExtendedApartmentLifetime`, `combase!COleStaticMutexSem::Request`; reaches syscall(s) `NtSetEvent`.
 
 - **Internal Behavior / Modes:** Validates nullable/required pointer parameter(s) before body execution.
 - **Synchronization / Locks:** `Event / Wait`
@@ -456,7 +456,7 @@ if (auto res = CbNt::Layers::ComBase::InvokeOrdinal_95(); !res.has_value()) { /*
 
 **Kind:** `OrdinalOnly` | **Ordinal:** `96` | **RVA:** `0x1BBE90` | **CC:** `stdcall` | **x86 stack:** `0B`
 
-Enables asta call reentrancy guard for sta within the COM runtime (exported by ordinal `#96`; PDB symbol `CoEnableASTACallReentrancyGuardForSTA`); delegates to `combase!COleTls::TLSAllocData`, `combase!IsWppLevelEnabled`, `combase!ComTraceMessageT<long>`.
+By-ordinal export `CoEnableASTACallReentrancyGuardForSTA` (ordinal #96) in `combase.dll` enables ASTA call reentrancy guard for STA; invokes `combase!COleTls::TLSAllocData`, `combase!IsWppLevelEnabled`, `combase!ComTraceMessageT<long>`.
 
 - **Internal Behavior / Modes:** Accesses per-thread `TEB` state (`NtCurrentTeb()`).
 - **Direct Callees:** `combase!COleTls::TLSAllocData`, `combase!IsWppLevelEnabled`, `combase!ComTraceMessageT<long>`
@@ -681,7 +681,7 @@ if (res.has_value() && (*res >= 0)) { /* consume *res */ }
 
 **Kind:** `OrdinalOnly` | **Ordinal:** `120` | **RVA:** `0x12F980` | **CC:** `stdcall` | **x86 stack:** `12B`
 
-Registers for apartment shutdown within the COM runtime (exported by ordinal `#120`; PDB symbol `CoRegisterForApartmentShutdown`); delegates to `combase!CoGetApartmentIdentifier`, `combase!GetCurrentComApartment`, `combase!Microsoft::WRL::ComPtr<...>::InternalAddRef`, `combase!CComApartment::RegisterShutdownCallback`; reaches syscall(s) `NtClose`, `NtCreateSection`, `NtInitializeNlsFiles`.
+By-ordinal export `CoRegisterForApartmentShutdown` (ordinal #120) in `combase.dll` registers for apartment shutdown; invokes `combase!CoGetApartmentIdentifier`, `combase!GetCurrentComApartment`, `combase!Microsoft::WRL::ComPtr<...>::InternalAddRef`; reaches syscall(s) `NtClose`, `NtCreateSection` and returns HRESULT.
 
 - **Internal Behavior / Modes:** Accesses per-thread `TEB` state (`NtCurrentTeb()`); Maps `NTSTATUS` to Win32 error code via `RtlNtStatusToDosError`.
 - **Direct Callees:** `combase!CoGetApartmentIdentifier`, `combase!GetCurrentComApartment`, `combase!Microsoft::WRL::ComPtr<...>::InternalAddRef`, `combase!CComApartment::RegisterShutdownCallback`, `combase!ObjectLibrary::Details::AddComReferenceCounting_Standard`, `combase!COleTls::TLSAllocData`, `ntdll!RtlLoadString`, `ntdll!RtlNtStatusToDosError`, `combase!RoOriginateError`, `combase!RoOriginateErrorW`
@@ -708,7 +708,7 @@ if (res.has_value() && (*res >= 0)) { /* consume *res */ }
 
 **Kind:** `OrdinalOnly` | **Ordinal:** `121` | **RVA:** `0x19DCA0` | **CC:** `stdcall` | **x86 stack:** `4B`
 
-Unregisters for apartment shutdown within the COM runtime (exported by ordinal `#121`; PDB symbol `CoUnregisterForApartmentShutdown`); delegates to `ntdll!RtlDllShutdownInProgress`, `combase!COleTls::TLSAllocData`, `combase!LoadStringResource`, `combase!RoOriginateErrorW`.
+By-ordinal export `CoUnregisterForApartmentShutdown` (ordinal #121) in `combase.dll` unregisters for apartment shutdown; invokes `ntdll!RtlDllShutdownInProgress`, `combase!COleTls::TLSAllocData`, `combase!LoadStringResource` and returns HRESULT.
 
 - **Internal Behavior / Modes:** Accesses per-thread `TEB` state (`NtCurrentTeb()`); Validates nullable/required pointer parameter(s) before body execution.
 - **Direct Callees:** `ntdll!RtlDllShutdownInProgress`, `combase!COleTls::TLSAllocData`, `combase!LoadStringResource`, `combase!RoOriginateErrorW`, `combase!RoOriginateError`, `combase!GetCurrentComApartment`, `combase!CComApartment::UnregisterShutdownCallback`, `combase!ObjectLibrary::Details::AddComReferenceCounting_Standard`
@@ -730,7 +730,7 @@ if (res.has_value() && (*res >= 0)) { /* consume *res */ }
 
 **Kind:** `OrdinalOnly` | **Ordinal:** `122` | **RVA:** `0x12FB10` | **CC:** `stdcall` | **x86 stack:** `4B`
 
-Retrieves apartment identifier within the COM runtime (exported by ordinal `#122`; PDB symbol `CoGetApartmentIdentifier`); delegates to `combase!GetCurrentComApartment`, `combase!ObjectLibrary::Details::AddComReferenceCounting_Standard`.
+By-ordinal export `CoGetApartmentIdentifier` (ordinal #122) in `combase.dll` retrieves apartment identifier; invokes `combase!GetCurrentComApartment`, `combase!ObjectLibrary::Details::AddComReferenceCounting_Standard` and returns HRESULT.
 
 - **Internal Behavior / Modes:** Executes 1 conditional branch(es) and 0 loop(s) across ~20 decompiled lines.
 - **Direct Callees:** `combase!GetCurrentComApartment`, `combase!ObjectLibrary::Details::AddComReferenceCounting_Standard`
@@ -739,7 +739,7 @@ Retrieves apartment identifier within the COM runtime (exported by ordinal `#122
 
 | # | Parameter | Type | Dir | Size (x64/x86) | Description |
 | ---: | :--- | :--- | :---: | :---: | :--- |
-| 0 | `param` | `std::uint64_t*` | `in` | `8/4B` | Pointer (`std::uint64_t*`) referencing param storage. |
+| 0 | `comDataPtr` | `std::uint64_t*` | `in` | `8/4B` | `std::uint64_t*` COM/WinRT runtime argument consumed by `Ordinal_122` when dispatching through `GetCurrentComApartment`. |
 
 - **Returns:** `HRESULT` / `SECURITY_STATUS` (`0` = `S_OK` / `ERROR_SUCCESS`; negative values indicate failure) or boolean/count per API convention.
 - **Status and boundary behavior** Propagates return/error status from invoked callee(s).
@@ -892,7 +892,7 @@ if (res.has_value()) { /* consume *res */ }
 
 **Kind:** `OrdinalOnly` | **Ordinal:** `130` | **RVA:** `0x1C3040` | **CC:** `stdcall` | **x86 stack:** `4B`
 
-Updates or configures bulk update rate within the COM runtime (exported by ordinal `#130`; PDB symbol `CoSetBulkUpdateRate`); delegates to `combase!COleStaticMutexSem::Request`, `combase!GetBulkUpdateRate`, `combase!CacheCreateThread`, `combase!COleStaticMutexSem::Release`.
+By-ordinal export `CoSetBulkUpdateRate` (ordinal #130) in `combase.dll` configures bulk update rate; invokes `combase!COleStaticMutexSem::Request`, `combase!GetBulkUpdateRate`, `combase!CacheCreateThread`.
 
 - **Internal Behavior / Modes:** Executes 2 conditional branch(es) and 0 loop(s) across ~26 decompiled lines.
 - **Direct Callees:** `combase!COleStaticMutexSem::Request`, `combase!GetBulkUpdateRate`, `combase!CacheCreateThread`, `combase!COleStaticMutexSem::Release`
@@ -912,7 +912,7 @@ if (auto res = CbNt::Layers::ComBase::InvokeOrdinal_130(0U); !res.has_value()) {
 
 **Kind:** `OrdinalOnly` | **Ordinal:** `133` | **RVA:** `0xAEA90` | **CC:** `stdcall` | **x86 stack:** `4B`
 
-Tests whether asta work scheduled at priority or higher within the Windows Runtime (WinRT) (exported by ordinal `#133`; PDB symbol `RoIsASTAWorkScheduledAtPriorityOrHigher`); delegates to `combase!tagSOleTlsData::IsModernSTAThread`.
+By-ordinal export `RoIsASTAWorkScheduledAtPriorityOrHigher` (ordinal #133) in `combase.dll` tests whether ASTA work scheduled at priority or higher; invokes `combase!tagSOleTlsData::IsModernSTAThread` and returns HRESULT.
 
 - **Internal Behavior / Modes:** Accesses per-thread `TEB` state (`NtCurrentTeb()`); Validates nullable/required pointer parameter(s) before body execution.
 - **Direct Callees:** `combase!tagSOleTlsData::IsModernSTAThread`
@@ -934,7 +934,7 @@ if (res.has_value() && (*res >= 0)) { /* consume *res */ }
 
 **Kind:** `OrdinalOnly` | **Ordinal:** `134` | **RVA:** `0x1AE640` | **CC:** `stdcall` | **x86 stack:** `0B`
 
-Initializes asta within the Windows Runtime (WinRT) (exported by ordinal `#134`; PDB symbol `RoInitializeASTA`); delegates to `combase!CoVrfCheckDangerousThreadAndProcessStateForComApi`, `combase!wil::details::in1diag3::Return_Win32Msg`, `combase!IsOle32DllGetClassObjectPresent`, `combase!ProcessToken::IsSysAppIdAttributePresent`.
+By-ordinal export `RoInitializeASTA` (ordinal #134) in `combase.dll` initializes ASTA; invokes `combase!CoVrfCheckDangerousThreadAndProcessStateForComApi`, `combase!wil::details::in1diag3::Return_Win32Msg`, `combase!IsOle32DllGetClassObjectPresent`.
 
 - **Internal Behavior / Modes:** Validates nullable/required pointer parameter(s) before body execution.
 - **Direct Callees:** `combase!CoVrfCheckDangerousThreadAndProcessStateForComApi`, `combase!wil::details::in1diag3::Return_Win32Msg`, `combase!IsOle32DllGetClassObjectPresent`, `combase!ProcessToken::IsSysAppIdAttributePresent`, `ole32!IsRoInitializeASTAAllowedInDesktop`, `combase!wil::details::in1diag3::Return_Hr`, `combase!RoInitializeForApartmentType`, `combase!ExitProcessDiagnostics::ApiContext::~ApiContext`
@@ -952,7 +952,7 @@ if (res.has_value() && (*res >= 0)) { /* consume *res */ }
 
 **Kind:** `OrdinalOnly` | **Ordinal:** `135` | **RVA:** `0x1AE580` | **CC:** `stdcall` | **x86 stack:** `12B`
 
-Activates instance in package within the Windows Runtime (WinRT) (exported by ordinal `#135`; PDB symbol `RoActivateInstanceInPackage`); delegates to `combase!CoVrfCheckDangerousThreadAndProcessStateForComApi`, `combase!wil::details::in1diag3::Return_Win32Msg`, `combase!_RoActivateInstance`, `combase!wil::details::in1diag3::Return_Hr`.
+By-ordinal export `RoActivateInstanceInPackage` (ordinal #135) in `combase.dll` activates instance in package; invokes `combase!CoVrfCheckDangerousThreadAndProcessStateForComApi`, `combase!wil::details::in1diag3::Return_Win32Msg`, `combase!_RoActivateInstance`.
 
 - **Internal Behavior / Modes:** Executes 2 conditional branch(es) and 0 loop(s) across ~33 decompiled lines.
 - **Direct Callees:** `combase!CoVrfCheckDangerousThreadAndProcessStateForComApi`, `combase!wil::details::in1diag3::Return_Win32Msg`, `combase!_RoActivateInstance`, `combase!wil::details::in1diag3::Return_Hr`, `combase!ExitProcessDiagnostics::ApiContext::~ApiContext`
@@ -1032,7 +1032,7 @@ if (auto res = CbNt::Layers::ComBase::InvokeOrdinal_138(nullptr); !res.has_value
 
 **Kind:** `OrdinalOnly` | **Ordinal:** `139` | **RVA:** `0x173F00` | **CC:** `stdcall` | **x86 stack:** `4B`
 
-Retrieves machine global object table within the Windows Runtime (WinRT) (exported by ordinal `#139`; PDB symbol `RoGetMachineGlobalObjectTable`); delegates to `combase!CMgotCF_CreateInstance`, `combase!wil::details::in1diag3::Return_Hr`.
+By-ordinal export `RoGetMachineGlobalObjectTable` (ordinal #139) in `combase.dll` retrieves machine global object table; invokes `combase!CMgotCF_CreateInstance`, `combase!wil::details::in1diag3::Return_Hr`.
 
 - **Internal Behavior / Modes:** Executes 1 conditional branch(es) and 0 loop(s) across ~14 decompiled lines.
 - **Direct Callees:** `combase!CMgotCF_CreateInstance`, `combase!wil::details::in1diag3::Return_Hr`
@@ -1105,7 +1105,7 @@ Performs `AsyncComClientCall` `on cancel request requiring acknowledgment` opera
 
 | # | Parameter | Type | Dir | Size (x64/x86) | Description |
 | ---: | :--- | :--- | :---: | :---: | :--- |
-| 0 | `unused1` | `std::uintptr_t` | `in` | `8/4B` | Value parameter (`std::uintptr_t`) specifying unused1. |
+| 0 | `reservedAbiField` | `std::uintptr_t` | `in` | `8/4B` | Reserved `std::uintptr_t` ABI slot not read by `Ordinal_142` in COM/WinRT runtime; callers should pass zero for calling-convention compatibility. |
 
 - **Returns:** None (`void`); does not return a status value.
 - **Status and boundary behavior** None (void return; no error channel observed in Build 26340).
@@ -1126,7 +1126,7 @@ Performs `combase` `co get system security permissions test hook` operation in `
 | # | Parameter | Type | Dir | Size (x64/x86) | Description |
 | ---: | :--- | :--- | :---: | :---: | :--- |
 | 0 | `context` | `void*` | `in, opt` | `8/4B` | Pointer (`void*`) referencing context storage. |
-| 1 | `outValue` | `std::uint32_t*` | `out` | `8/4B` | Pointer (`std::uint32_t*`) to caller-supplied storage receiving out value on output. |
+| 1 | `pdwSDBlob` | `std::uint32_t*` | `out` | `8/4B` | Writable `std::uint32_t*` destination populated by `Ordinal_143` with COM/WinRT runtime output data. |
 | 2 | `context2` | `void*` | `in, opt` | `8/4B` | Pointer (`void*`) referencing context2 storage. |
 
 - **Returns:** `HRESULT` / `SECURITY_STATUS` (`0` = `S_OK` / `ERROR_SUCCESS`; negative values indicate failure) or boolean/count per API convention.
@@ -1141,7 +1141,7 @@ if (res.has_value() && (*res >= 0)) { /* consume *res */ }
 
 **Kind:** `OrdinalOnly` | **Ordinal:** `145` | **RVA:** `0x1DA8D0` | **CC:** `stdcall` | **x86 stack:** `0B`
 
-Executes COM runtime `vrf com verifier is enabled` operation in `combase.dll` (exported by ordinal `#145`; PDB symbol `CoVrfComVerifierIsEnabled`); operates directly in `combase.dll` with `0` parameter(s).
+By-ordinal export `CoVrfComVerifierIsEnabled` (ordinal #145) in `combase.dll` implements vrf COM verifier is enabled with 0 parameter(s) and returns HRESULT.
 
 - **Internal Behavior / Modes:** Straight-line execution (~7 decompiled lines, zero internal branches).
 - **Signature:** `std::int32_t CBNT_WINAPI Ordinal_145()`
@@ -1157,7 +1157,7 @@ if (res.has_value() && (*res >= 0)) { /* consume *res */ }
 
 **Kind:** `OrdinalOnly` | **Ordinal:** `146` | **RVA:** `0x1DA8F0` | **CC:** `stdcall` | **x86 stack:** `4B`
 
-Executes COM runtime `vrf set mock application verifier stop` operation in `combase.dll` (exported by ordinal `#146`; PDB symbol `CoVrfSetMockApplicationVerifierStop`); operates directly in `combase.dll` with `1` parameter(s).
+By-ordinal export `CoVrfSetMockApplicationVerifierStop` (ordinal #146) in `combase.dll` implements vrf set mock application verifier stop, taking 1 argument(s) including `context`.
 
 - **Internal Behavior / Modes:** Straight-line execution (~8 decompiled lines, zero internal branches).
 - **Signature:** `void CBNT_WINAPI Ordinal_146(void* context)`
@@ -1176,7 +1176,7 @@ if (auto res = CbNt::Layers::ComBase::InvokeOrdinal_146(nullptr); !res.has_value
 
 **Kind:** `OrdinalOnly` | **Ordinal:** `147` | **RVA:** `0x170BB0` | **CC:** `stdcall` | **x86 stack:** `16B`
 
-Activates instance as user within the Windows Runtime (WinRT) (exported by ordinal `#147`; PDB symbol `RoActivateInstanceAsUser`); delegates to `combase!CoVrfCheckDangerousThreadAndProcessStateForComApi`, `combase!_RoActivateInstance`, `combase!wil::details::in1diag3::Return_Hr`, `combase!wil::details::in1diag3::Return_Win32Msg`.
+By-ordinal export `RoActivateInstanceAsUser` (ordinal #147) in `combase.dll` activates instance as user; invokes `combase!CoVrfCheckDangerousThreadAndProcessStateForComApi`, `combase!_RoActivateInstance`, `combase!wil::details::in1diag3::Return_Hr`.
 
 - **Internal Behavior / Modes:** Executes 2 conditional branch(es) and 0 loop(s) across ~31 decompiled lines.
 - **Direct Callees:** `combase!CoVrfCheckDangerousThreadAndProcessStateForComApi`, `combase!_RoActivateInstance`, `combase!wil::details::in1diag3::Return_Hr`, `combase!wil::details::in1diag3::Return_Win32Msg`
@@ -1201,7 +1201,7 @@ if (res.has_value() && (*res >= 0)) { /* consume *res */ }
 
 **Kind:** `OrdinalOnly` | **Ordinal:** `148` | **RVA:** `0x173A70` | **CC:** `stdcall` | **x86 stack:** `20B`
 
-Retrieves activation factory as user within the Windows Runtime (WinRT) (exported by ordinal `#148`; PDB symbol `RoGetActivationFactoryAsUser`); delegates to `combase!_RoGetActivationFactory`, `combase!wil::details::in1diag3::Return_Hr`.
+By-ordinal export `RoGetActivationFactoryAsUser` (ordinal #148) in `combase.dll` retrieves activation factory as user; invokes `combase!_RoGetActivationFactory`, `combase!wil::details::in1diag3::Return_Hr`.
 
 - **Internal Behavior / Modes:** Executes 1 conditional branch(es) and 0 loop(s) across ~18 decompiled lines.
 - **Direct Callees:** `combase!_RoGetActivationFactory`, `combase!wil::details::in1diag3::Return_Hr`
@@ -1248,7 +1248,7 @@ if (auto res = CbNt::Layers::ComBase::InvokeOrdinal_149(nullptr, 0U, 0U); !res.h
 
 **Kind:** `OrdinalOnly` | **Ordinal:** `150` | **RVA:** `0x1BEB60` | **CC:** `stdcall` | **x86 stack:** `0B`
 
-Executes COM runtime `suppress exception reporting` operation in `combase.dll` (exported by ordinal `#150`; PDB symbol `CoSuppressExceptionReporting`); operates directly in `combase.dll` with `0` parameter(s).
+By-ordinal export `CoSuppressExceptionReporting` (ordinal #150) in `combase.dll` implements suppress exception reporting with no parameters and a `void` return.
 
 - **Internal Behavior / Modes:** Straight-line execution (~8 decompiled lines, zero internal branches).
 - **Signature:** `void CBNT_WINAPI Ordinal_150()`
@@ -1263,7 +1263,7 @@ if (auto res = CbNt::Layers::ComBase::InvokeOrdinal_150(); !res.has_value()) { /
 
 **Kind:** `OrdinalOnly` | **Ordinal:** `151` | **RVA:** `0x1AE2D0` | **CC:** `stdcall` | **x86 stack:** `0B`
 
-Releases cached runtime broker references within the COM runtime (exported by ordinal `#151`; PDB symbol `CoReleaseCachedRuntimeBrokerReferences`); delegates to `combase!CoVrfCheckDangerousThreadAndProcessStateForComApi`, `combase!wil::details::in1diag3::Return_Win32Msg`, `combase!ProcessToken::IsSysAppIdAttributePresent`, `combase!ReleaseAllCachedRuntimeBrokers`.
+By-ordinal export `CoReleaseCachedRuntimeBrokerReferences` (ordinal #151) in `combase.dll` releases cached runtime broker references; invokes `combase!CoVrfCheckDangerousThreadAndProcessStateForComApi`, `combase!wil::details::in1diag3::Return_Win32Msg`, `combase!ProcessToken::IsSysAppIdAttributePresent`.
 
 - **Internal Behavior / Modes:** Executes 2 conditional branch(es) and 0 loop(s) across ~15 decompiled lines.
 - **Direct Callees:** `combase!CoVrfCheckDangerousThreadAndProcessStateForComApi`, `combase!wil::details::in1diag3::Return_Win32Msg`, `combase!ProcessToken::IsSysAppIdAttributePresent`, `combase!ReleaseAllCachedRuntimeBrokers`
@@ -1300,7 +1300,7 @@ if (auto res = CbNt::Layers::ComBase::InvokeOrdinal_152(nullptr, 0U, 0U); !res.h
 
 **Kind:** `OrdinalOnly` | **Ordinal:** `153` | **RVA:** `0x30610` | **CC:** `stdcall` | **x86 stack:** `20B`
 
-Retrieves registration store context within the Windows Runtime (WinRT) (exported by ordinal `#153`; PDB symbol `RoGetRegistrationStoreContext`); delegates to `ntdll!RtlAllocateHeap`, `combase!Microsoft::WRL::RuntimeClass<Microsoft::WRL::RuntimeClas`, `combase!Microsoft::WRL::Details::SafeUnknownIncrementReference`, `combase!Microsoft::WRL::Details::RuntimeClassImpl<Microsoft::WRL`; reaches syscall(s) `NtAlertThreadByThreadIdEx`, `NtAllocateVirtualMemory`, `NtContinueEx`.
+By-ordinal export `RoGetRegistrationStoreContext` (ordinal #153) in `combase.dll` retrieves registration store context; invokes `ntdll!RtlAllocateHeap`, `combase!Microsoft::WRL::RuntimeClass<Microsoft::WRL::RuntimeClas`, `combase!Microsoft::WRL::Details::SafeUnknownIncrementReference`; reaches syscall(s) `NtAlertThreadByThreadIdEx`, `NtAllocateVirtualMemory` and returns HRESULT.
 
 - **Internal Behavior / Modes:** Dynamically allocates temporary or output heap memory; Validates nullable/required pointer parameter(s) before body execution.
 - **Direct Callees:** `ntdll!RtlAllocateHeap`, `combase!Microsoft::WRL::RuntimeClass<Microsoft::WRL::RuntimeClas`, `combase!Microsoft::WRL::Details::SafeUnknownIncrementReference`, `combase!Microsoft::WRL::Details::RuntimeClassImpl<Microsoft::WRL`, `combase!wil::details::in1diag3::Return_Hr`, `combase!Microsoft::WRL::Details::Make<...>`, `combase!Microsoft::WRL::ComPtr<Windows::Foundation::Collections:`
@@ -1328,7 +1328,7 @@ if (res.has_value() && (*res >= 0)) { /* consume *res */ }
 
 **Kind:** `OrdinalOnly` | **Ordinal:** `154` | **RVA:** `0xB5A20` | **CC:** `stdcall` | **x86 stack:** `28B`
 
-Creates instance as user within the COM runtime (exported by ordinal `#154`; PDB symbol `CoCreateInstanceAsUser`); delegates to `combase!ComEventActivity::ComEventActivity`, `combase!wil::details::in1diag3::Return_Hr`, `combase!ComEventActivity::~ComEventActivity`, `combase!CoVrfCheckDangerousThreadAndProcessStateForComApi`.
+By-ordinal export `CoCreateInstanceAsUser` (ordinal #154) in `combase.dll` creates instance as user; invokes `combase!ComEventActivity::ComEventActivity`, `combase!wil::details::in1diag3::Return_Hr`, `combase!ComEventActivity::~ComEventActivity`.
 
 - **Internal Behavior / Modes:** Accesses per-thread `TEB` state (`NtCurrentTeb()`); Consults Windows feature-staging gate (`Feature_*` / WIL).
 - **Direct Callees:** `combase!ComEventActivity::ComEventActivity`, `combase!wil::details::in1diag3::Return_Hr`, `combase!ComEventActivity::~ComEventActivity`, `combase!CoVrfCheckDangerousThreadAndProcessStateForComApi`, `combase!ActivationPropertiesIn::ActivationPropertiesIn`, `combase!wil::details::FeatureImpl<...>::__private_IsEnabled`, `combase!ActivationPropertiesIn::GetComWinRTActivationProperties`, `combase!CComActivator::DoCreateInstance`, `combase!COleTls::TLSAllocData`, `combase!wil::details::in1diag3::Return_Win32Msg`
@@ -1356,7 +1356,7 @@ if (res.has_value() && (*res >= 0)) { /* consume *res */ }
 
 **Kind:** `OrdinalOnly` | **Ordinal:** `155` | **RVA:** `0x1BEB50` | **CC:** `stdcall` | **x86 stack:** `0B`
 
-Tests whether exception reporting suppressed within the COM runtime (exported by ordinal `#155`; PDB symbol `CoIsExceptionReportingSuppressed`); invoked by `comsvcs!ComSvcsExceptionFilter`.
+By-ordinal export `CoIsExceptionReportingSuppressed` (ordinal #155) in `combase.dll` tests whether exception reporting suppressed; is called by `comsvcs!ComSvcsExceptionFilter` and returns HRESULT.
 
 - **Internal Behavior / Modes:** Straight-line execution (~7 decompiled lines, zero internal branches).
 - **Callers (1 across corpus):** `comsvcs!ComSvcsExceptionFilter`
@@ -1393,7 +1393,7 @@ if (auto res = CbNt::Layers::ComBase::InvokeOrdinal_156(0, 0U); !res.has_value()
 
 **Kind:** `OrdinalOnly` | **Ordinal:** `157` | **RVA:** `0x3990` | **CC:** `stdcall` | **x86 stack:** `4B`
 
-Retrieves design mode v2 within the Windows Runtime (WinRT) (exported by ordinal `#157`; PDB symbol `RoGetDesignModeV2`); delegates to `combase!IsClaimOrAttributePresentInToken`, `combase!ProcessToken::ComputeDesignModeState`.
+By-ordinal export `RoGetDesignModeV2` (ordinal #157) in `combase.dll` retrieves design mode 2; invokes `combase!IsClaimOrAttributePresentInToken`, `combase!ProcessToken::ComputeDesignModeState` and returns HRESULT.
 
 - **Internal Behavior / Modes:** Accesses per-thread `TEB` state (`NtCurrentTeb()`); Validates nullable/required pointer parameter(s) before body execution.
 - **Direct Callees:** `combase!IsClaimOrAttributePresentInToken`, `combase!ProcessToken::ComputeDesignModeState`
@@ -1415,7 +1415,7 @@ if (res.has_value() && (*res >= 0)) { /* consume *res */ }
 
 **Kind:** `OrdinalOnly` | **Ordinal:** `158` | **RVA:** `0x1C4190` | **CC:** `stdcall` | **x86 stack:** `4B`
 
-Tests issue rundown within the COM runtime (exported by ordinal `#158`; PDB symbol `CoTestIssueRundown`); delegates to `combase!InitChannelIfNecessary`, `combase!wil::details::in1diag3::Return_Hr`, `ucrtbase!memset`, `combase!ReadObjRef`.
+By-ordinal export `CoTestIssueRundown` (ordinal #158) in `combase.dll` implements test issue rundown; invokes `combase!InitChannelIfNecessary`, `combase!wil::details::in1diag3::Return_Hr`, `ucrtbase!memset`.
 
 - **Internal Behavior / Modes:** Dynamically allocates temporary or output heap memory; Consults Windows feature-staging gate (`Feature_*` / WIL).
 - **Direct Callees:** `combase!InitChannelIfNecessary`, `combase!wil::details::in1diag3::Return_Hr`, `ucrtbase!memset`, `combase!ReadObjRef`, `combase!FreeObjRef`, `combase!GetOXIDFromObjRef`, `combase!OXIDEntry::IsInLocalProcess`, `combase!GetCurrentApartmentNoFail`, `combase!Microsoft::WRL::ComPtr<Windows::Foundation::Collections:`, `combase!CoGetDefaultContext`
@@ -1449,7 +1449,7 @@ Retrieves extension registration for launch contracts within the Windows Runtime
 | 0 | `context` | `void*` | `in, opt` | `8/4B` | Pointer (`void*`) referencing context storage. |
 | 1 | `context2` | `void*` | `in, opt` | `8/4B` | Pointer (`void*`) referencing context2 storage. |
 | 2 | `flags` | `std::uint32_t` | `in` | `4/4B` | Bitmask or mode selector (`std::uint32_t`) controlling flags behavior. |
-| 3 | `param` | `std::uintptr_t` | `in` | `8/4B` | Value parameter (`std::uintptr_t`) specifying param. |
+| 3 | `comExtent` | `std::uintptr_t` | `in` | `8/4B` | `std::uintptr_t` COM/WinRT runtime argument consumed by `Ordinal_159` when dispatching through `CompareStringOrdinal`. |
 | 4 | `outPointer` | `void**` | `out` | `8/4B` | Address of a pointer variable (`void**`) that receives the returned out pointer. |
 
 - **Returns:** `HRESULT` / `SECURITY_STATUS` (`0` = `S_OK` / `ERROR_SUCCESS`; negative values indicate failure) or boolean/count per API convention.
@@ -1487,7 +1487,7 @@ if (res.has_value() && (*res >= 0)) { /* consume *res */ }
 
 **Kind:** `OrdinalOnly` | **Ordinal:** `161` | **RVA:** `0x1C47E0` | **CC:** `stdcall` | **x86 stack:** `0B`
 
-Tests wait for call tracing enabled within the COM runtime (exported by ordinal `#161`; PDB symbol `CoTestWaitForCallTracingEnabled`); delegates to `kernelbase!Sleep`, `combase!IsCallTracingEnabled`; reaches syscall(s) `NtAlertThreadByThreadIdEx`, `NtQueryVirtualMemory`, `NtSetInformationThread`.
+By-ordinal export `CoTestWaitForCallTracingEnabled` (ordinal #161) in `combase.dll` implements test wait for call tracing enabled; invokes `kernelbase!Sleep`, `combase!IsCallTracingEnabled`; reaches syscall(s) `NtAlertThreadByThreadIdEx`, `NtQueryVirtualMemory`.
 
 - **Internal Behavior / Modes:** Executes 1 conditional branch(es) and 1 loop(s) across ~16 decompiled lines.
 - **Direct Callees:** `kernelbase!Sleep`, `combase!IsCallTracingEnabled`
@@ -1504,7 +1504,7 @@ if (auto res = CbNt::Layers::ComBase::InvokeOrdinal_161(); !res.has_value()) { /
 
 **Kind:** `OrdinalOnly` | **Ordinal:** `162` | **RVA:** `0x1AE740` | **CC:** `stdcall` | **x86 stack:** `0B`
 
-Initializes bridge sta within the Windows Runtime (WinRT) (exported by ordinal `#162`; PDB symbol `RoInitializeBridgeSTA`); delegates to `combase!CoVrfCheckDangerousThreadAndProcessStateForComApi`, `combase!wil::details::in1diag3::Return_Win32Msg`, `combase!wil::details::in1diag3::Return_Hr`, `combase!RoInitializeForApartmentType`.
+By-ordinal export `RoInitializeBridgeSTA` (ordinal #162) in `combase.dll` initializes bridge STA; invokes `combase!CoVrfCheckDangerousThreadAndProcessStateForComApi`, `combase!wil::details::in1diag3::Return_Win32Msg`, `combase!wil::details::in1diag3::Return_Hr`.
 
 - **Internal Behavior / Modes:** Accesses per-thread `TEB` state (`NtCurrentTeb()`); Validates nullable/required pointer parameter(s) before body execution.
 - **Direct Callees:** `combase!CoVrfCheckDangerousThreadAndProcessStateForComApi`, `combase!wil::details::in1diag3::Return_Win32Msg`, `combase!wil::details::in1diag3::Return_Hr`, `combase!RoInitializeForApartmentType`, `combase!ExitProcessDiagnostics::ApiContext::~ApiContext`
@@ -1521,7 +1521,7 @@ if (res.has_value() && (*res >= 0)) { /* consume *res */ }
 
 **Kind:** `OrdinalOnly` | **Ordinal:** `163` | **RVA:** `0x1BC2B0` | **CC:** `stdcall` | **x86 stack:** `0B`
 
-Enables automatic client dependency creation within the COM runtime (exported by ordinal `#163`; PDB symbol `CoEnableAutomaticClientDependencyCreation`); delegates to `combase!wil::details::in1diag3::Return_Hr`.
+By-ordinal export `CoEnableAutomaticClientDependencyCreation` (ordinal #163) in `combase.dll` enables automatic client dependency creation; invokes `combase!wil::details::in1diag3::Return_Hr`.
 
 - **Internal Behavior / Modes:** Validates nullable/required pointer parameter(s) before body execution.
 - **Direct Callees:** `combase!wil::details::in1diag3::Return_Hr`
@@ -1537,7 +1537,7 @@ if (auto res = CbNt::Layers::ComBase::InvokeOrdinal_163(); !res.has_value()) { /
 
 **Kind:** `OrdinalOnly` | **Ordinal:** `164` | **RVA:** `0x1484B0` | **CC:** `stdcall` | **x86 stack:** `8B`
 
-Marshals restricted error from tls to extent within the RPC runtime (exported by ordinal `#164`; PDB symbol `RpcMarshalRestrictedErrorFromTlsToExtent`); delegates to `combase!TlsClearErrorInfo`, `combase!wil::details::in1diag3::_Log_Hr`, `combase!MIDL_user_allocate`, `ucrtbase!memset`; reaches syscall(s) `NtAlertThreadByThreadIdEx`, `NtAllocateVirtualMemory`, `NtContinueEx`.
+By-ordinal export `RpcMarshalRestrictedErrorFromTlsToExtent` (ordinal #164) in `combase.dll` marshals restricted error from TLS to extent; invokes `combase!TlsClearErrorInfo`, `combase!wil::details::in1diag3::_Log_Hr`, `combase!MIDL_user_allocate`; reaches syscall(s) `NtAlertThreadByThreadIdEx`, `NtAllocateVirtualMemory`.
 
 - **Internal Behavior / Modes:** Accesses per-thread `TEB` state (`NtCurrentTeb()`); Consults Windows feature-staging gate (`Feature_*` / WIL).
 - **Direct Callees:** `combase!TlsClearErrorInfo`, `combase!wil::details::in1diag3::_Log_Hr`, `combase!MIDL_user_allocate`, `ucrtbase!memset`, `combase!CBaseMarshalingStreamOnBuffer::CBaseMarshalingStreamOnBu`, `combase!RpcMarshalRestrictedErrorToStream`, `combase!wil::details::FeatureImpl<...>::__private_IsEnabled`, `ntdll!RtlFreeHeap`, `combase!wil::details::in1diag3::_Log_NullAlloc`
@@ -1547,7 +1547,7 @@ Marshals restricted error from tls to extent within the RPC runtime (exported by
 
 | # | Parameter | Type | Dir | Size (x64/x86) | Description |
 | ---: | :--- | :--- | :---: | :---: | :--- |
-| 0 | `param` | `std::uintptr_t` | `in` | `8/4B` | Value parameter (`std::uintptr_t`) specifying param. |
+| 0 | `__int64` | `std::uintptr_t` | `in` | `8/4B` | `std::uintptr_t` argument (`__int64`) recovered from cross-module export declaration for COM/WinRT runtime routine `Ordinal_164`. |
 | 1 | `outPointer` | `void**` | `out` | `8/4B` | Address of a pointer variable (`void**`) that receives the returned out pointer. |
 
 - **Returns:** `const char*`: valid handle/pointer on success, or `nullptr` on failure.
@@ -1562,7 +1562,7 @@ if (res.has_value() && (*res != nullptr)) { /* consume *res */ }
 
 **Kind:** `OrdinalOnly` | **Ordinal:** `165` | **RVA:** `0x175D50` | **CC:** `stdcall` | **x86 stack:** `8B`
 
-Marshals restricted error from tls within the RPC runtime (exported by ordinal `#165`; PDB symbol `RpcMarshalRestrictedErrorFromTls`); delegates to `combase!wil::details::in1diag3::_Log_Hr`, `combase!MIDL_user_allocate`, `ucrtbase!memset`, `combase!RpcMarshalRestrictedErrorToStream`.
+By-ordinal export `RpcMarshalRestrictedErrorFromTls` (ordinal #165) in `combase.dll` marshals restricted error from TLS; invokes `combase!wil::details::in1diag3::_Log_Hr`, `combase!MIDL_user_allocate`, `ucrtbase!memset` and returns HRESULT.
 
 - **Internal Behavior / Modes:** Accesses per-thread `TEB` state (`NtCurrentTeb()`); Validates nullable/required pointer parameter(s) before body execution.
 - **Direct Callees:** `combase!wil::details::in1diag3::_Log_Hr`, `combase!MIDL_user_allocate`, `ucrtbase!memset`, `combase!RpcMarshalRestrictedErrorToStream`, `combase!GenericStreamBase<...>::AssignSerializedInterface`, `combase!GenericStreamBase<...>::~GenericStreamBase<...>`, `combase!wil::com_ptr_t<...>::~com_ptr_t<...>`, `combase!TlsClearErrorInfo`
@@ -1571,7 +1571,7 @@ Marshals restricted error from tls within the RPC runtime (exported by ordinal `
 
 | # | Parameter | Type | Dir | Size (x64/x86) | Description |
 | ---: | :--- | :--- | :---: | :---: | :--- |
-| 0 | `param` | `std::uintptr_t` | `in` | `8/4B` | Value parameter (`std::uintptr_t`) specifying param. |
+| 0 | `comSubject` | `std::uintptr_t` | `in` | `8/4B` | `std::uintptr_t` COM/WinRT runtime argument consumed by `Ordinal_165` when dispatching through `wil::details::in1diag3::_Log_Hr`. |
 | 1 | `outPointer` | `void**` | `out` | `8/4B` | Address of a pointer variable (`void**`) that receives the returned out pointer. |
 
 - **Returns:** `HRESULT` / `SECURITY_STATUS` (`0` = `S_OK` / `ERROR_SUCCESS`; negative values indicate failure) or boolean/count per API convention.
@@ -1586,7 +1586,7 @@ if (res.has_value() && (*res >= 0)) { /* consume *res */ }
 
 **Kind:** `OrdinalOnly` | **Ordinal:** `166` | **RVA:** `0x126670` | **CC:** `stdcall` | **x86 stack:** `8B`
 
-Unmarshals restricted error to tls within the RPC runtime (exported by ordinal `#166`; PDB symbol `RpcUnmarshalRestrictedErrorToTls`); delegates to `combase!COleTls::TLSAllocData`, `combase!wil::details::in1diag3::Return_Hr`, `ntdll!RtlFreeHeap`, `combase!TlsClearErrorInfo`; reaches syscall(s) `NtAlertThreadByThreadIdEx`, `NtAllocateVirtualMemory`, `NtContinueEx`.
+By-ordinal export `RpcUnmarshalRestrictedErrorToTls` (ordinal #166) in `combase.dll` unmarshals restricted error to TLS; invokes `combase!COleTls::TLSAllocData`, `combase!wil::details::in1diag3::Return_Hr`, `ntdll!RtlFreeHeap`; reaches syscall(s) `NtAlertThreadByThreadIdEx`, `NtAllocateVirtualMemory`.
 
 - **Internal Behavior / Modes:** Accesses per-thread `TEB` state (`NtCurrentTeb()`); Validates nullable/required pointer parameter(s) before body execution.
 - **Direct Callees:** `combase!COleTls::TLSAllocData`, `combase!wil::details::in1diag3::Return_Hr`, `ntdll!RtlFreeHeap`, `combase!TlsClearErrorInfo`, `combase!GenericStream::GenericStream`, `combase!RpcUnmarshalRestrictedError`, `combase!GenericStreamBase<...>::~GenericStreamBase<...>`, `combase!MicrosoftTelemetryAssertTriggeredArgs`
@@ -1596,7 +1596,7 @@ Unmarshals restricted error to tls within the RPC runtime (exported by ordinal `
 
 | # | Parameter | Type | Dir | Size (x64/x86) | Description |
 | ---: | :--- | :--- | :---: | :---: | :--- |
-| 0 | `param` | `std::uintptr_t` | `in` | `8/4B` | Value parameter (`std::uintptr_t`) specifying param. |
+| 0 | `comSubject` | `std::uintptr_t` | `in` | `8/4B` | `std::uintptr_t` COM/WinRT runtime argument consumed by `Ordinal_166` when dispatching through `COleTls::TLSAllocData`. |
 | 1 | `context` | `void*` | `in, opt` | `8/4B` | Pointer (`void*`) referencing context storage. |
 
 - **Returns:** `HRESULT` / `SECURITY_STATUS` (`0` = `S_OK` / `ERROR_SUCCESS`; negative values indicate failure) or boolean/count per API convention.
@@ -1610,7 +1610,7 @@ if (res.has_value() && (*res >= 0)) { /* consume *res */ }
 
 **Kind:** `OrdinalOnly` | **Ordinal:** `167` | **RVA:** `0x76870` | **CC:** `stdcall` | **x86 stack:** `12B`
 
-Retrieves call context of object within the COM runtime (exported by ordinal `#167`; PDB symbol `CoGetCallContextOfObject`); delegates to `combase!Microsoft::WRL::ComPtr<Windows::Foundation::Collections:`, `combase!CServerSecurity::QueryInterface`, `combase!CServerSecurity::IsServerCallTarget`, `combase!CoGetCallContext`; reaches syscall(s) `NtAlertThreadByThreadIdEx`, `NtClose`, `NtCreateEvent`.
+By-ordinal export `CoGetCallContextOfObject` (ordinal #167) in `combase.dll` retrieves call context of object; invokes `combase!Microsoft::WRL::ComPtr<Windows::Foundation::Collections:`, `combase!CServerSecurity::QueryInterface`, `combase!CServerSecurity::IsServerCallTarget`; reaches syscall(s) `NtAlertThreadByThreadIdEx`, `NtClose` and returns HRESULT.
 
 - **Internal Behavior / Modes:** Accesses per-thread `TEB` state (`NtCurrentTeb()`); Validates nullable/required pointer parameter(s) before body execution.
 - **Direct Callees:** `combase!Microsoft::WRL::ComPtr<Windows::Foundation::Collections:`, `combase!CServerSecurity::QueryInterface`, `combase!CServerSecurity::IsServerCallTarget`, `combase!CoGetCallContext`, `combase!wil::details::in1diag3::Return_Hr`
@@ -1636,7 +1636,7 @@ if (res.has_value() && (*res >= 0)) { /* consume *res */ }
 
 **Kind:** `OrdinalOnly` | **Ordinal:** `168` | **RVA:** `0x784D0` | **CC:** `stdcall` | **x86 stack:** `8B`
 
-Impersonates client of object within the COM runtime (exported by ordinal `#168`; PDB symbol `CoImpersonateClientOfObject`); delegates to `combase!IID_PPV_ARGS_Helper<Microsoft::WRL::ComPtr<...> >`, `combase!CoGetCallContextOfObject`, `combase!CServerSecurity::ImpersonateClient`, `combase!wil::details::in1diag3::Return_Hr`.
+By-ordinal export `CoImpersonateClientOfObject` (ordinal #168) in `combase.dll` impersonates client of object; invokes `combase!IID_PPV_ARGS_Helper<Microsoft::WRL::ComPtr<...> >`, `combase!CoGetCallContextOfObject`, `combase!CServerSecurity::ImpersonateClient` and returns HRESULT.
 
 - **Internal Behavior / Modes:** Validates nullable/required pointer parameter(s) before body execution.
 - **Direct Callees:** `combase!IID_PPV_ARGS_Helper<Microsoft::WRL::ComPtr<...> >`, `combase!CoGetCallContextOfObject`, `combase!CServerSecurity::ImpersonateClient`, `combase!wil::details::in1diag3::Return_Hr`, `combase!Microsoft::WRL::ComPtr<Windows::Foundation::Collections:`
@@ -1646,7 +1646,7 @@ Impersonates client of object within the COM runtime (exported by ordinal `#168`
 | # | Parameter | Type | Dir | Size (x64/x86) | Description |
 | ---: | :--- | :--- | :---: | :---: | :--- |
 | 0 | `context` | `void*` | `in, opt` | `8/4B` | Pointer (`void*`) referencing context storage. |
-| 1 | `outValue` | `std::uint32_t*` | `out` | `8/4B` | Pointer (`std::uint32_t*`) to caller-supplied storage receiving out value on output. |
+| 1 | `comValueOut` | `std::uint32_t*` | `out` | `8/4B` | Writable `std::uint32_t*` destination populated by `Ordinal_168` with COM/WinRT runtime output data. |
 
 - **Returns:** `HRESULT` / `SECURITY_STATUS` (`0` = `S_OK` / `ERROR_SUCCESS`; negative values indicate failure) or boolean/count per API convention.
 - **Possible Error / Status Codes:** `S_OK`
@@ -1660,7 +1660,7 @@ if (res.has_value() && (*res >= 0)) { /* consume *res */ }
 
 **Kind:** `OrdinalOnly` | **Ordinal:** `169` | **RVA:** `0x214430` | **CC:** `stdcall` | **x86 stack:** `20B`
 
-Enables debugging for package ex within the Windows Runtime (WinRT) (exported by ordinal `#169`; PDB symbol `RoEnableDebuggingForPackageEx`); delegates to `combase!StringCchLengthW`, `combase!RegistrationStoreHelper::Initialize`, `combase!RegistrationStoreHelper::CreateDebugInformationEntriesFo`, `combase!wil::details::in1diag3::Return_Hr`.
+By-ordinal export `RoEnableDebuggingForPackageEx` (ordinal #169) in `combase.dll` enables debugging for package extended; invokes `combase!StringCchLengthW`, `combase!RegistrationStoreHelper::Initialize`, `combase!RegistrationStoreHelper::CreateDebugInformationEntriesFo` and returns HRESULT.
 
 - **Internal Behavior / Modes:** Validates nullable/required pointer parameter(s) before body execution.
 - **Direct Callees:** `combase!StringCchLengthW`, `combase!RegistrationStoreHelper::Initialize`, `combase!RegistrationStoreHelper::CreateDebugInformationEntriesFo`, `combase!wil::details::in1diag3::Return_Hr`, `combase!RegistrationStoreHelper::~RegistrationStoreHelper`
@@ -1689,7 +1689,7 @@ if (res.has_value() && (*res >= 0)) { /* consume *res */ }
 
 **Kind:** `OrdinalOnly` | **Ordinal:** `170` | **RVA:** `0x2142E0` | **CC:** `stdcall` | **x86 stack:** `12B`
 
-Disables debugging for package ex within the Windows Runtime (WinRT) (exported by ordinal `#170`; PDB symbol `RoDisableDebuggingForPackageEx`); delegates to `combase!wil::details::in1diag3::Return_Hr`, `combase!StringCchLengthW`, `combase!RegistrationStoreHelper::Initialize`, `combase!RegistrationStoreHelper::RemoveDebugInformationForPackag`.
+By-ordinal export `RoDisableDebuggingForPackageEx` (ordinal #170) in `combase.dll` disables debugging for package extended; invokes `combase!wil::details::in1diag3::Return_Hr`, `combase!StringCchLengthW`, `combase!RegistrationStoreHelper::Initialize`.
 
 - **Internal Behavior / Modes:** Validates nullable/required pointer parameter(s) before body execution.
 - **Direct Callees:** `combase!wil::details::in1diag3::Return_Hr`, `combase!StringCchLengthW`, `combase!RegistrationStoreHelper::Initialize`, `combase!RegistrationStoreHelper::RemoveDebugInformationForPackag`, `combase!RegistrationStoreHelper::~RegistrationStoreHelper`
@@ -1714,7 +1714,7 @@ if (res.has_value() && (*res >= 0)) { /* consume *res */ }
 
 **Kind:** `OrdinalOnly` | **Ordinal:** `171` | **RVA:** `0x1AE330` | **CC:** `stdcall` | **x86 stack:** `4B`
 
-Executes Security Reference Monitor `t runtime broker activation test hook` operation in `combase.dll` (exported by ordinal `#171`; PDB symbol `SetRuntimeBrokerActivationTestHook`); operates directly in `combase.dll` with `1` parameter(s).
+By-ordinal export `SetRuntimeBrokerActivationTestHook` (ordinal #171) in `combase.dll` configures runtime broker activation test hook, taking 1 argument(s) including `context`.
 
 - **Internal Behavior / Modes:** Validates nullable/required pointer parameter(s) before body execution.
 - **Signature:** `void* CBNT_WINAPI Ordinal_171(void* context)`
@@ -1734,7 +1734,7 @@ if (res.has_value() && (*res != nullptr)) { /* consume *res */ }
 
 **Kind:** `OrdinalOnly` | **Ordinal:** `172` | **RVA:** `0x1B7050` | **CC:** `stdcall` | **x86 stack:** `8B`
 
-Tests set request container passthrough data within the COM runtime (exported by ordinal `#172`; PDB symbol `CoTestSetRequestContainerPassthroughData`); delegates to `combase!ValidateAndCalculateSizeOfIncomingContainerThisWorker`, `combase!wil::details::in1diag3::Return_Hr`, `combase!COleTls::TLSAllocData`, `combase!MIDL_user_allocate`.
+By-ordinal export `CoTestSetRequestContainerPassthroughData` (ordinal #172) in `combase.dll` implements test set request container passthrough data; invokes `combase!ValidateAndCalculateSizeOfIncomingContainerThisWorker`, `combase!wil::details::in1diag3::Return_Hr`, `combase!COleTls::TLSAllocData`.
 
 - **Internal Behavior / Modes:** Accesses per-thread `TEB` state (`NtCurrentTeb()`); Validates nullable/required pointer parameter(s) before body execution.
 - **Direct Callees:** `combase!ValidateAndCalculateSizeOfIncomingContainerThisWorker`, `combase!wil::details::in1diag3::Return_Hr`, `combase!COleTls::TLSAllocData`, `combase!MIDL_user_allocate`, `ucrtbase!memmove`, `combase!TlsClearRequestContainerPassthroughData`, `combase!std::unique_ptr<...>::reset<...>`
@@ -1756,7 +1756,7 @@ if (res.has_value() && (*res >= 0)) { /* consume *res */ }
 
 **Kind:** `OrdinalOnly` | **Ordinal:** `173` | **RVA:** `0x1B6E60` | **CC:** `stdcall` | **x86 stack:** `8B`
 
-Tests get request container passthrough data within the COM runtime (exported by ordinal `#173`; PDB symbol `CoTestGetRequestContainerPassthroughData`); delegates to `combase!COleTls::TLSAllocData`, `combase!wil::details::in1diag3::Return_Hr`, `combase!CoTaskMemAlloc`, `ucrtbase!memmove`; reaches syscall(s) `NtAlertThreadByThreadIdEx`, `NtAllocateVirtualMemory`, `NtContinueEx`.
+By-ordinal export `CoTestGetRequestContainerPassthroughData` (ordinal #173) in `combase.dll` implements test get request container passthrough data; invokes `combase!COleTls::TLSAllocData`, `combase!wil::details::in1diag3::Return_Hr`, `combase!CoTaskMemAlloc`; reaches syscall(s) `NtAlertThreadByThreadIdEx`, `NtAllocateVirtualMemory`.
 
 - **Internal Behavior / Modes:** Accesses per-thread `TEB` state (`NtCurrentTeb()`); Dynamically allocates temporary or output heap memory.
 - **Direct Callees:** `combase!COleTls::TLSAllocData`, `combase!wil::details::in1diag3::Return_Hr`, `combase!CoTaskMemAlloc`, `ucrtbase!memmove`
@@ -1765,8 +1765,8 @@ Tests get request container passthrough data within the COM runtime (exported by
 
 | # | Parameter | Type | Dir | Size (x64/x86) | Description |
 | ---: | :--- | :--- | :---: | :---: | :--- |
-| 0 | `outValue` | `std::uint32_t*` | `out` | `8/4B` | Pointer (`std::uint32_t*`) to caller-supplied storage receiving out value on output. |
-| 1 | `param` | `std::uint64_t*` | `in` | `8/4B` | Pointer (`std::uint64_t*`) referencing param storage. |
+| 0 | `comValueOut` | `std::uint32_t*` | `out` | `8/4B` | Writable `std::uint32_t*` destination populated by `Ordinal_173` with COM/WinRT runtime output data. |
+| 1 | `comDataPtr` | `std::uint64_t*` | `in` | `8/4B` | `std::uint64_t*` COM/WinRT runtime argument consumed by `Ordinal_173` when dispatching through `COleTls::TLSAllocData`. |
 
 - **Returns:** `HRESULT` / `SECURITY_STATUS` (`0` = `S_OK` / `ERROR_SUCCESS`; negative values indicate failure) or boolean/count per API convention.
 - **Possible Error / Status Codes:** `E_OUTOFMEMORY`, `S_OK`, `STATUS_NO_MEMORY`, `STATUS_SUCCESS`, `STATUS_INVALID_CID`, `STATUS_ACCESS_DENIED`, `STATUS_INFO_LENGTH_MISMATCH`, `STATUS_INVALID_PARAMETER`, `STATUS_PRIVILEGE_NOT_HELD`, `STATUS_PROCESS_IS_TERMINATING`
@@ -1781,7 +1781,7 @@ if (res.has_value() && (*res >= 0)) { /* consume *res */ }
 
 **Kind:** `OrdinalOnly` | **Ordinal:** `174` | **RVA:** `0x1B7170` | **CC:** `stdcall` | **x86 stack:** `8B`
 
-Tests set response container passthrough data within the COM runtime (exported by ordinal `#174`; PDB symbol `CoTestSetResponseContainerPassthroughData`); delegates to `combase!ValidateAndCalculateSizeOfIncomingResponseContainerPasst`, `combase!wil::details::in1diag3::Return_Hr`, `combase!COleTls::TLSAllocData`, `combase!MIDL_user_allocate`.
+By-ordinal export `CoTestSetResponseContainerPassthroughData` (ordinal #174) in `combase.dll` implements test set response container passthrough data; invokes `combase!ValidateAndCalculateSizeOfIncomingResponseContainerPasst`, `combase!wil::details::in1diag3::Return_Hr`, `combase!COleTls::TLSAllocData`.
 
 - **Internal Behavior / Modes:** Accesses per-thread `TEB` state (`NtCurrentTeb()`); Validates nullable/required pointer parameter(s) before body execution.
 - **Direct Callees:** `combase!ValidateAndCalculateSizeOfIncomingResponseContainerPasst`, `combase!wil::details::in1diag3::Return_Hr`, `combase!COleTls::TLSAllocData`, `combase!MIDL_user_allocate`, `ucrtbase!memmove`, `combase!TlsClearResponseContainerPassthroughData`, `combase!std::unique_ptr<...>::reset<...>`
@@ -1803,7 +1803,7 @@ if (res.has_value() && (*res >= 0)) { /* consume *res */ }
 
 **Kind:** `OrdinalOnly` | **Ordinal:** `175` | **RVA:** `0x1B6F30` | **CC:** `stdcall` | **x86 stack:** `8B`
 
-Tests get response container passthrough data within the COM runtime (exported by ordinal `#175`; PDB symbol `CoTestGetResponseContainerPassthroughData`); delegates to `combase!COleTls::TLSAllocData`, `combase!wil::details::in1diag3::Return_Hr`, `combase!CoTaskMemAlloc`, `ucrtbase!memmove`; reaches syscall(s) `NtAlertThreadByThreadIdEx`, `NtAllocateVirtualMemory`, `NtContinueEx`.
+By-ordinal export `CoTestGetResponseContainerPassthroughData` (ordinal #175) in `combase.dll` implements test get response container passthrough data; invokes `combase!COleTls::TLSAllocData`, `combase!wil::details::in1diag3::Return_Hr`, `combase!CoTaskMemAlloc`; reaches syscall(s) `NtAlertThreadByThreadIdEx`, `NtAllocateVirtualMemory`.
 
 - **Internal Behavior / Modes:** Accesses per-thread `TEB` state (`NtCurrentTeb()`); Dynamically allocates temporary or output heap memory.
 - **Direct Callees:** `combase!COleTls::TLSAllocData`, `combase!wil::details::in1diag3::Return_Hr`, `combase!CoTaskMemAlloc`, `ucrtbase!memmove`
@@ -1812,8 +1812,8 @@ Tests get response container passthrough data within the COM runtime (exported b
 
 | # | Parameter | Type | Dir | Size (x64/x86) | Description |
 | ---: | :--- | :--- | :---: | :---: | :--- |
-| 0 | `outValue` | `std::uint32_t*` | `out` | `8/4B` | Pointer (`std::uint32_t*`) to caller-supplied storage receiving out value on output. |
-| 1 | `param` | `std::uint64_t*` | `in` | `8/4B` | Pointer (`std::uint64_t*`) referencing param storage. |
+| 0 | `comValueOut` | `std::uint32_t*` | `out` | `8/4B` | Writable `std::uint32_t*` destination populated by `Ordinal_175` with COM/WinRT runtime output data. |
+| 1 | `comDataPtr` | `std::uint64_t*` | `in` | `8/4B` | `std::uint64_t*` COM/WinRT runtime argument consumed by `Ordinal_175` when dispatching through `COleTls::TLSAllocData`. |
 
 - **Returns:** `HRESULT` / `SECURITY_STATUS` (`0` = `S_OK` / `ERROR_SUCCESS`; negative values indicate failure) or boolean/count per API convention.
 - **Possible Error / Status Codes:** `E_OUTOFMEMORY`, `S_OK`, `STATUS_NO_MEMORY`, `STATUS_SUCCESS`, `STATUS_INVALID_CID`, `STATUS_ACCESS_DENIED`, `STATUS_INFO_LENGTH_MISMATCH`, `STATUS_INVALID_PARAMETER`, `STATUS_PRIVILEGE_NOT_HELD`, `STATUS_PROCESS_IS_TERMINATING`
@@ -1828,7 +1828,7 @@ if (res.has_value() && (*res >= 0)) { /* consume *res */ }
 
 **Kind:** `OrdinalOnly` | **Ordinal:** `176` | **RVA:** `0xE8560` | **CC:** `stdcall` | **x86 stack:** `4B`
 
-Executes Modern COM/WinRT runtime `originate or transform error` operation in `combase.dll` (exported by ordinal `#176`; PDB symbol `OriginateOrTransformError`); delegates to `combase!GetRestrictedErrorInfo`, `combase!Microsoft::WRL::Details::RuntimeClassImpl<Microsoft::WRL`, `combase!Microsoft::WRL::Details::RuntimeClassImpl<Microsoft::WRL`, `combase!SetRestrictedErrorInfo`.
+By-ordinal export `OriginateOrTransformError` (ordinal #176) in `combase.dll` implements originate or transform error; invokes `combase!GetRestrictedErrorInfo`, `combase!Microsoft::WRL::Details::RuntimeClassImpl<Microsoft::WRL`, `combase!SetRestrictedErrorInfo` and returns HRESULT.
 
 - **Internal Behavior / Modes:** Accesses per-thread `TEB` state (`NtCurrentTeb()`); Validates nullable/required pointer parameter(s) before body execution.
 - **Direct Callees:** `combase!GetRestrictedErrorInfo`, `combase!Microsoft::WRL::Details::RuntimeClassImpl<Microsoft::WRL`, `combase!SetRestrictedErrorInfo`, `combase!RoTransformErrorImpl`, `combase!RoOriginateError`, `combase!Microsoft::WRL::Details::RuntimeClassBaseT<...>::AsIID<M`
@@ -1850,7 +1850,7 @@ if (res.has_value() && (*res >= 0)) { /* consume *res */ }
 
 **Kind:** `OrdinalOnly` | **Ordinal:** `177` | **RVA:** `0x1345E0` | **CC:** `stdcall` | **x86 stack:** `0B`
 
-Executes Security Reference Monitor `t chain restricted errors` operation in `combase.dll` (exported by ordinal `#177`; PDB symbol `SetChainRestrictedErrors`); delegates to `combase!COleTls::TLSAllocData`.
+By-ordinal export `SetChainRestrictedErrors` (ordinal #177) in `combase.dll` configures chain restricted errors; invokes `combase!COleTls::TLSAllocData`.
 
 - **Internal Behavior / Modes:** Accesses per-thread `TEB` state (`NtCurrentTeb()`); Validates nullable/required pointer parameter(s) before body execution.
 - **Direct Callees:** `combase!COleTls::TLSAllocData`
@@ -1867,7 +1867,7 @@ if (auto res = CbNt::Layers::ComBase::InvokeOrdinal_177(); !res.has_value()) { /
 
 **Kind:** `OrdinalOnly` | **Ordinal:** `178` | **RVA:** `0x13A7A0` | **CC:** `stdcall` | **x86 stack:** `0B`
 
-Clears chain restricted errors within the Modern COM/WinRT runtime (exported by ordinal `#178`; PDB symbol `ClearChainRestrictedErrors`); invoked by `rpcss!PerformScmStage`.
+By-ordinal export `ClearChainRestrictedErrors` (ordinal #178) in `combase.dll` clears chain restricted errors; is called by `rpcss!PerformScmStage`.
 
 - **Internal Behavior / Modes:** Accesses per-thread `TEB` state (`NtCurrentTeb()`); Validates nullable/required pointer parameter(s) before body execution.
 - **Callers (1 across corpus):** `rpcss!PerformScmStage`
@@ -1883,7 +1883,7 @@ if (auto res = CbNt::Layers::ComBase::InvokeOrdinal_178(); !res.has_value()) { /
 
 **Kind:** `OrdinalOnly` | **Ordinal:** `179` | **RVA:** `0xF8480` | **CC:** `stdcall` | **x86 stack:** `4B`
 
-Initializes strict within the Windows Runtime (WinRT) (exported by ordinal `#179`; PDB symbol `RoInitializeStrict`); delegates to `combase!CoVrfCheckDangerousThreadAndProcessStateForComApi`, `combase!RoInitializeForApartmentType`, `combase!wil::details::in1diag3::Return_Hr`, `combase!wil::details::in1diag3::Return_Win32Msg`.
+By-ordinal export `RoInitializeStrict` (ordinal #179) in `combase.dll` initializes strict; invokes `combase!CoVrfCheckDangerousThreadAndProcessStateForComApi`, `combase!RoInitializeForApartmentType`, `combase!wil::details::in1diag3::Return_Hr`.
 
 - **Internal Behavior / Modes:** Accesses per-thread `TEB` state (`NtCurrentTeb()`); Validates nullable/required pointer parameter(s) before body execution.
 - **Direct Callees:** `combase!CoVrfCheckDangerousThreadAndProcessStateForComApi`, `combase!RoInitializeForApartmentType`, `combase!wil::details::in1diag3::Return_Hr`, `combase!wil::details::in1diag3::Return_Win32Msg`, `combase!ExitProcessDiagnostics::ApiContext::~ApiContext`
@@ -1905,7 +1905,7 @@ if (res.has_value() && (*res >= 0)) { /* consume *res */ }
 
 **Kind:** `OrdinalOnly` | **Ordinal:** `180` | **RVA:** `0xBD680` | **CC:** `stdcall` | **x86 stack:** `4B`
 
-Executes COM runtime `does other side variant marshaling need trailing padding` operation in `combase.dll` (exported by ordinal `#180`; PDB symbol `CoDoesOtherSideVariantMarshalingNeedTrailingPadding`); delegates to `combase!GetPrivateChannelInterface`, `combase!CClientChannel::DoesOtherSideVariantMarshalingNeedTraili`, `combase!CServerChannel::DoesOtherSideVariantMarshalingNeedTraili`, `combase!CheckDcomProtocolVersionGreaterThanOrEqualForOleautFallb`.
+By-ordinal export `CoDoesOtherSideVariantMarshalingNeedTrailingPadding` (ordinal #180) in `combase.dll` implements does other side variant marshaling need trailing padding; invokes `combase!GetPrivateChannelInterface`, `combase!CClientChannel::DoesOtherSideVariantMarshalingNeedTraili`, `combase!CServerChannel::DoesOtherSideVariantMarshalingNeedTraili`.
 
 - **Internal Behavior / Modes:** Validates nullable/required pointer parameter(s) before body execution.
 - **Direct Callees:** `combase!GetPrivateChannelInterface`, `combase!CClientChannel::DoesOtherSideVariantMarshalingNeedTraili`, `combase!CServerChannel::DoesOtherSideVariantMarshalingNeedTraili`, `combase!CheckDcomProtocolVersionGreaterThanOrEqualForOleautFallb`, `combase!wil::com_ptr_t<...>::~com_ptr_t<...>`
@@ -1927,7 +1927,7 @@ if (res.has_value()) { /* consume *res */ }
 
 **Kind:** `OrdinalOnly` | **Ordinal:** `181` | **RVA:** `0xBCFB0` | **CC:** `stdcall` | **x86 stack:** `4B`
 
-Executes COM runtime `does other side support udt marshaling` operation in `combase.dll` (exported by ordinal `#181`; PDB symbol `CoDoesOtherSideSupportUDTMarshaling`); delegates to `combase!GetPrivateChannelInterface`, `combase!CClientChannel::DoesOtherSideSupportUDTMarshaling`, `combase!CServerChannel::DoesOtherSideSupportUDTMarshaling`, `combase!OXIDEntry::DoesOtherSideSupportUDTMarshaling`.
+By-ordinal export `CoDoesOtherSideSupportUDTMarshaling` (ordinal #181) in `combase.dll` implements does other side support UDT marshaling; invokes `combase!GetPrivateChannelInterface`, `combase!CClientChannel::DoesOtherSideSupportUDTMarshaling`, `combase!CServerChannel::DoesOtherSideSupportUDTMarshaling`.
 
 - **Internal Behavior / Modes:** Validates nullable/required pointer parameter(s) before body execution.
 - **Direct Callees:** `combase!GetPrivateChannelInterface`, `combase!CClientChannel::DoesOtherSideSupportUDTMarshaling`, `combase!CServerChannel::DoesOtherSideSupportUDTMarshaling`, `combase!OXIDEntry::DoesOtherSideSupportUDTMarshaling`, `combase!CheckDcomProtocolVersionGreaterThanOrEqualForOleautFallb`
@@ -1949,7 +1949,7 @@ if (res.has_value()) { /* consume *res */ }
 
 **Kind:** `OrdinalOnly` | **Ordinal:** `182` | **RVA:** `0x1B8CB0` | **CC:** `stdcall` | **x86 stack:** `0B`
 
-Tests set use container error information local propagation within the COM runtime (exported by ordinal `#182`; PDB symbol `CoTestSetUseContainerErrorInformationLocalPropagation`); delegates to `combase!GetTransportCallOfCurrentServerCall`.
+By-ordinal export `CoTestSetUseContainerErrorInformationLocalPropagation` (ordinal #182) in `combase.dll` implements test set use container error information local propagation; invokes `combase!GetTransportCallOfCurrentServerCall`.
 
 - **Internal Behavior / Modes:** Validates nullable/required pointer parameter(s) before body execution.
 - **Direct Callees:** `combase!GetTransportCallOfCurrentServerCall`
@@ -1979,7 +1979,7 @@ const auto address = CbNt::Layers::ComBase::ResolveOrdinal_183Data().value();
 
 **Kind:** `OrdinalOnly` | **Ordinal:** `184` | **RVA:** `0x78290` | **CC:** `stdcall` | **x86 stack:** `8B`
 
-Retrieves call locality within the COM runtime (exported by ordinal `#184`; PDB symbol `CoGetCallLocality`); delegates to `combase!Microsoft::WRL::ComPtr<Windows::Foundation::Collections:`, `combase!CServerSecurity::QueryInterface`, `combase!CServerSecurity::IsServerCallTarget`, `combase!CoGetCallContext`; reaches syscall(s) `NtAlertThreadByThreadIdEx`, `NtClose`, `NtCreateEvent`.
+By-ordinal export `CoGetCallLocality` (ordinal #184) in `combase.dll` retrieves call locality; invokes `combase!Microsoft::WRL::ComPtr<Windows::Foundation::Collections:`, `combase!CServerSecurity::QueryInterface`, `combase!CServerSecurity::IsServerCallTarget`; reaches syscall(s) `NtAlertThreadByThreadIdEx`, `NtClose` and returns HRESULT.
 
 - **Internal Behavior / Modes:** Accesses per-thread `TEB` state (`NtCurrentTeb()`); Validates nullable/required pointer parameter(s) before body execution.
 - **Direct Callees:** `combase!Microsoft::WRL::ComPtr<Windows::Foundation::Collections:`, `combase!CServerSecurity::QueryInterface`, `combase!CServerSecurity::IsServerCallTarget`, `combase!CoGetCallContext`, `combase!wil::details::in1diag3::Return_Hr`
@@ -2037,7 +2037,7 @@ MIDL user-marshal helper in `combase.dll` that serializes into an NDR wire buffe
 | # | Parameter | Type | Dir | Size (x64/x86) | Description |
 | ---: | :--- | :--- | :---: | :---: | :--- |
 | 0 | `outputData` | `std::uint8_t*` | `out` | `8/4B` | Pointer (`std::uint8_t*`) to caller-supplied storage receiving output data on output. |
-| 1 | `outValue` | `std::uint32_t*` | `out` | `8/4B` | Pointer (`std::uint32_t*`) to caller-supplied storage receiving out value on output. |
+| 1 | `comValueOut` | `std::uint32_t*` | `out` | `8/4B` | Writable `std::uint32_t*` destination populated by `Ordinal_186` with COM/WinRT runtime output data. |
 | 2 | `context` | `void*` | `in, opt` | `8/4B` | Pointer (`void*`) referencing context storage. |
 
 - **Returns:** `std::uint8_t*`: valid handle/pointer on success, or `nullptr` on failure.
@@ -2061,7 +2061,7 @@ MIDL user-marshal helper in `combase.dll` that deserializes from an NDR wire buf
 
 | # | Parameter | Type | Dir | Size (x64/x86) | Description |
 | ---: | :--- | :--- | :---: | :---: | :--- |
-| 0 | `outValue` | `std::uint32_t*` | `out` | `8/4B` | Pointer (`std::uint32_t*`) to caller-supplied storage receiving out value on output. |
+| 0 | `pFlags` | `std::uint32_t*` | `out` | `8/4B` | Writable `std::uint32_t*` destination populated by `Ordinal_187` with COM/WinRT runtime output data. |
 | 1 | `outputData` | `std::uint8_t*` | `out` | `8/4B` | Pointer (`std::uint8_t*`) to caller-supplied storage receiving output data on output. |
 | 2 | `outPointer` | `void**` | `out` | `8/4B` | Address of a pointer variable (`void**`) that receives the returned out pointer. |
 
@@ -2160,7 +2160,7 @@ MIDL user-marshal helper in `combase.dll` that deserializes from an NDR wire buf
 
 | # | Parameter | Type | Dir | Size (x64/x86) | Description |
 | ---: | :--- | :--- | :---: | :---: | :--- |
-| 0 | `outValue` | `std::uint32_t*` | `out` | `8/4B` | Pointer (`std::uint32_t*`) to caller-supplied storage receiving out value on output. |
+| 0 | `pFlags` | `std::uint32_t*` | `out` | `8/4B` | Writable `std::uint32_t*` destination populated by `Ordinal_191` with COM/WinRT runtime output data. |
 | 1 | `outputData` | `std::uint8_t*` | `out` | `8/4B` | Pointer (`std::uint8_t*`) to caller-supplied storage receiving output data on output. |
 | 2 | `outPointer` | `void**` | `out` | `8/4B` | Address of a pointer variable (`void**`) that receives the returned out pointer. |
 
@@ -2235,7 +2235,7 @@ MIDL user-marshal helper in `combase.dll` that serializes into an NDR wire buffe
 | # | Parameter | Type | Dir | Size (x64/x86) | Description |
 | ---: | :--- | :--- | :---: | :---: | :--- |
 | 0 | `outputData` | `std::uint8_t*` | `out` | `8/4B` | Pointer (`std::uint8_t*`) to caller-supplied storage receiving output data on output. |
-| 1 | `outValue` | `std::uint32_t*` | `out` | `8/4B` | Pointer (`std::uint32_t*`) to caller-supplied storage receiving out value on output. |
+| 1 | `comValueOut` | `std::uint32_t*` | `out` | `8/4B` | Writable `std::uint32_t*` destination populated by `Ordinal_194` with COM/WinRT runtime output data. |
 | 2 | `context` | `void*` | `in, opt` | `8/4B` | Pointer (`void*`) referencing context storage. |
 
 - **Returns:** `std::uint8_t*`: valid handle/pointer on success, or `nullptr` on failure.
@@ -2259,7 +2259,7 @@ MIDL user-marshal helper in `combase.dll` that deserializes from an NDR wire buf
 
 | # | Parameter | Type | Dir | Size (x64/x86) | Description |
 | ---: | :--- | :--- | :---: | :---: | :--- |
-| 0 | `outValue` | `std::uint32_t*` | `out` | `8/4B` | Pointer (`std::uint32_t*`) to caller-supplied storage receiving out value on output. |
+| 0 | `pFlags` | `std::uint32_t*` | `out` | `8/4B` | Writable `std::uint32_t*` destination populated by `Ordinal_195` with COM/WinRT runtime output data. |
 | 1 | `outputData` | `std::uint8_t*` | `out` | `8/4B` | Pointer (`std::uint8_t*`) to caller-supplied storage receiving output data on output. |
 | 2 | `context` | `void*` | `in, opt` | `8/4B` | Pointer (`void*`) referencing context storage. |
 
@@ -2307,7 +2307,7 @@ MIDL user-marshal helper in `combase.dll` that computes the NDR wire buffer size
 
 | # | Parameter | Type | Dir | Size (x64/x86) | Description |
 | ---: | :--- | :--- | :---: | :---: | :--- |
-| 0 | `outValue` | `std::uint32_t*` | `out` | `8/4B` | Pointer (`std::uint32_t*`) to caller-supplied storage receiving out value on output. |
+| 0 | `comValueOut` | `std::uint32_t*` | `out` | `8/4B` | Writable `std::uint32_t*` destination populated by `Ordinal_197` with COM/WinRT runtime output data. |
 | 1 | `flags` | `std::uint32_t` | `in` | `4/4B` | Bitmask or mode selector (`std::uint32_t`) controlling flags behavior. |
 | 2 | `context` | `void*` | `in, opt` | `8/4B` | Pointer (`void*`) referencing context storage. |
 
@@ -2332,7 +2332,7 @@ MIDL user-marshal helper in `combase.dll` that serializes into an NDR wire buffe
 
 | # | Parameter | Type | Dir | Size (x64/x86) | Description |
 | ---: | :--- | :--- | :---: | :---: | :--- |
-| 0 | `outValue` | `std::uint32_t*` | `out` | `8/4B` | Pointer (`std::uint32_t*`) to caller-supplied storage receiving out value on output. |
+| 0 | `comValueOut` | `std::uint32_t*` | `out` | `8/4B` | Writable `std::uint32_t*` destination populated by `Ordinal_198` with COM/WinRT runtime output data. |
 | 1 | `outputData` | `std::uint8_t*` | `out` | `8/4B` | Pointer (`std::uint8_t*`) to caller-supplied storage receiving output data on output. |
 | 2 | `context` | `void*` | `in, opt` | `8/4B` | Pointer (`void*`) referencing context storage. |
 
@@ -2357,7 +2357,7 @@ MIDL user-marshal helper in `combase.dll` that deserializes from an NDR wire buf
 
 | # | Parameter | Type | Dir | Size (x64/x86) | Description |
 | ---: | :--- | :--- | :---: | :---: | :--- |
-| 0 | `outValue` | `std::uint32_t*` | `out` | `8/4B` | Pointer (`std::uint32_t*`) to caller-supplied storage receiving out value on output. |
+| 0 | `comValueOut` | `std::uint32_t*` | `out` | `8/4B` | Writable `std::uint32_t*` destination populated by `Ordinal_199` with COM/WinRT runtime output data. |
 | 1 | `outputData` | `std::uint8_t*` | `out` | `8/4B` | Pointer (`std::uint8_t*`) to caller-supplied storage receiving output data on output. |
 | 2 | `context` | `void*` | `in, opt` | `8/4B` | Pointer (`void*`) referencing context storage. |
 
@@ -2382,7 +2382,7 @@ MIDL user-marshal helper in `combase.dll` that releases unmarshaled resources ow
 
 | # | Parameter | Type | Dir | Size (x64/x86) | Description |
 | ---: | :--- | :--- | :---: | :---: | :--- |
-| 0 | `outValue` | `std::uint32_t*` | `out` | `8/4B` | Pointer (`std::uint32_t*`) to caller-supplied storage receiving out value on output. |
+| 0 | `comValueOut` | `std::uint32_t*` | `out` | `8/4B` | Writable `std::uint32_t*` destination populated by `Ordinal_200` with COM/WinRT runtime output data. |
 | 1 | `context` | `void*` | `in, opt` | `8/4B` | Pointer (`void*`) referencing context storage. |
 
 - **Returns:** None (`void`); does not return a status value.
@@ -2406,7 +2406,7 @@ MIDL user-marshal helper in `combase.dll` that computes the NDR wire buffer size
 
 | # | Parameter | Type | Dir | Size (x64/x86) | Description |
 | ---: | :--- | :--- | :---: | :---: | :--- |
-| 0 | `outValue` | `std::uint32_t*` | `out` | `8/4B` | Pointer (`std::uint32_t*`) to caller-supplied storage receiving out value on output. |
+| 0 | `comValueOut` | `std::uint32_t*` | `out` | `8/4B` | Writable `std::uint32_t*` destination populated by `Ordinal_201` with COM/WinRT runtime output data. |
 | 1 | `flags` | `std::uint32_t` | `in` | `4/4B` | Bitmask or mode selector (`std::uint32_t`) controlling flags behavior. |
 | 2 | `context` | `void*` | `in, opt` | `8/4B` | Pointer (`void*`) referencing context storage. |
 
@@ -2432,7 +2432,7 @@ MIDL user-marshal helper in `combase.dll` that serializes into an NDR wire buffe
 
 | # | Parameter | Type | Dir | Size (x64/x86) | Description |
 | ---: | :--- | :--- | :---: | :---: | :--- |
-| 0 | `outValue` | `std::uint32_t*` | `out` | `8/4B` | Pointer (`std::uint32_t*`) to caller-supplied storage receiving out value on output. |
+| 0 | `comValueOut` | `std::uint32_t*` | `out` | `8/4B` | Writable `std::uint32_t*` destination populated by `Ordinal_202` with COM/WinRT runtime output data. |
 | 1 | `outputData` | `std::uint8_t*` | `out` | `8/4B` | Pointer (`std::uint8_t*`) to caller-supplied storage receiving output data on output. |
 | 2 | `context` | `void*` | `in, opt` | `8/4B` | Pointer (`void*`) referencing context storage. |
 
@@ -2457,7 +2457,7 @@ MIDL user-marshal helper in `combase.dll` that deserializes from an NDR wire buf
 
 | # | Parameter | Type | Dir | Size (x64/x86) | Description |
 | ---: | :--- | :--- | :---: | :---: | :--- |
-| 0 | `outValue` | `std::uint32_t*` | `out` | `8/4B` | Pointer (`std::uint32_t*`) to caller-supplied storage receiving out value on output. |
+| 0 | `comValueOut` | `std::uint32_t*` | `out` | `8/4B` | Writable `std::uint32_t*` destination populated by `Ordinal_203` with COM/WinRT runtime output data. |
 | 1 | `outputData` | `std::uint8_t*` | `out` | `8/4B` | Pointer (`std::uint8_t*`) to caller-supplied storage receiving output data on output. |
 | 2 | `context` | `void*` | `in, opt` | `8/4B` | Pointer (`void*`) referencing context storage. |
 
@@ -2482,7 +2482,7 @@ MIDL user-marshal helper in `combase.dll` that releases unmarshaled resources ow
 
 | # | Parameter | Type | Dir | Size (x64/x86) | Description |
 | ---: | :--- | :--- | :---: | :---: | :--- |
-| 0 | `outValue` | `std::uint32_t*` | `out` | `8/4B` | Pointer (`std::uint32_t*`) to caller-supplied storage receiving out value on output. |
+| 0 | `comValueOut` | `std::uint32_t*` | `out` | `8/4B` | Writable `std::uint32_t*` destination populated by `Ordinal_204` with COM/WinRT runtime output data. |
 | 1 | `context` | `void*` | `in, opt` | `8/4B` | Pointer (`void*`) referencing context storage. |
 
 - **Returns:** None (`void`); does not return a status value.
@@ -2991,7 +2991,7 @@ if (auto res = CbNt::Layers::ComBase::InvokeOrdinal_224(&flagsVal, nullptr); !re
 
 **Kind:** `OrdinalOnly` | **Ordinal:** `225` | **RVA:** `0x1E3000` | **CC:** `stdcall` | **x86 stack:** `4B`
 
-Executes Security Reference Monitor `t mock running in16 bit` operation in `combase.dll` (exported by ordinal `#225`; PDB symbol `SetMockRunningIn16Bit`); operates directly in `combase.dll` with `1` parameter(s).
+By-ordinal export `SetMockRunningIn16Bit` (ordinal #225) in `combase.dll` configures mock running in 16 bit, taking 1 argument(s) including `context`.
 
 - **Internal Behavior / Modes:** Straight-line execution (~7 decompiled lines, zero internal branches).
 - **Signature:** `void CBNT_WINAPI Ordinal_225(void* context)`
@@ -3010,7 +3010,7 @@ if (auto res = CbNt::Layers::ComBase::InvokeOrdinal_225(nullptr); !res.has_value
 
 **Kind:** `OrdinalOnly` | **Ordinal:** `226` | **RVA:** `0x1AF8B0` | **CC:** `stdcall` | **x86 stack:** `12B`
 
-Retrieves treat as class internal within the COM runtime (exported by ordinal `#226`; PDB symbol `CoGetTreatAsClassInternal`); delegates to `combase!CoGetTreatAsClassWorker`.
+By-ordinal export `CoGetTreatAsClassInternal` (ordinal #226) in `combase.dll` retrieves treat as class internal; invokes `combase!CoGetTreatAsClassWorker` and returns HRESULT.
 
 - **Internal Behavior / Modes:** Thin forwarding/tail-call wrapper delegating directly to inner implementation.
 - **Direct Callees:** `combase!CoGetTreatAsClassWorker`
@@ -3033,7 +3033,7 @@ if (res.has_value() && (*res >= 0)) { /* consume *res */ }
 
 **Kind:** `OrdinalOnly` | **Ordinal:** `227` | **RVA:** `0x1E0380` | **CC:** `stdcall` | **x86 stack:** `24B`
 
-Retrieves class object of packaged implementation class within the COM runtime (exported by ordinal `#227`; PDB symbol `CoGetClassObjectOfPackagedImplementationClass`); delegates to `combase!ComEventActivity::ComEventActivity`, `combase!MicrosoftTelemetryAssertTriggeredNoArgs`, `combase!IsClassPresent<PackagedInprocClassVirtualizationManager>`, `combase!wil::details::in1diag3::Return_Hr`.
+By-ordinal export `CoGetClassObjectOfPackagedImplementationClass` (ordinal #227) in `combase.dll` retrieves class object of packaged implementation class; invokes `combase!ComEventActivity::ComEventActivity`, `combase!MicrosoftTelemetryAssertTriggeredNoArgs`, `combase!IsClassPresent<PackagedInprocClassVirtualizationManager>` and returns HRESULT.
 
 - **Internal Behavior / Modes:** Consults Windows feature-staging gate (`Feature_*` / WIL); Validates nullable/required pointer parameter(s) before body execution.
 - **Synchronization / Locks:** `Interlocked Atomic`
@@ -3063,7 +3063,7 @@ if (res.has_value() && (*res >= 0)) { /* consume *res */ }
 
 **Kind:** `OrdinalOnly` | **Ordinal:** `228` | **RVA:** `0x1B8CA0` | **CC:** `stdcall` | **x86 stack:** `4B`
 
-Updates or configures extensions dest ctx override for activation within the combase (exported by ordinal `#228`; PDB symbol `SetExtensionsDestCtxOverrideForActivation`); delegates to `combase!GetTransportCallOfCurrentServerCall`.
+By-ordinal export `SetExtensionsDestCtxOverrideForActivation` (ordinal #228) in `combase.dll` configures extensions dest ctx override for activation; invokes `combase!GetTransportCallOfCurrentServerCall`.
 
 - **Internal Behavior / Modes:** Validates nullable/required pointer parameter(s) before body execution.
 - **Direct Callees:** `combase!GetTransportCallOfCurrentServerCall`
@@ -3098,7 +3098,7 @@ if (auto res = CbNt::Layers::ComBase::InvokeOrdinal_229(); !res.has_value()) { /
 
 **Kind:** `OrdinalOnly` | **Ordinal:** `230` | **RVA:** `0x1AE800` | **CC:** `stdcall` | **x86 stack:** `4B`
 
-Updates or configures activation redirection filter within the Windows Runtime (WinRT) (exported by ordinal `#230`; PDB symbol `RoSetActivationRedirectionFilter`); delegates to `combase!wil::details::in1diag3::_FailFast_Unexpected`, `combase!wil::details::in1diag3::Return_Hr`.
+By-ordinal export `RoSetActivationRedirectionFilter` (ordinal #230) in `combase.dll` configures activation redirection filter; invokes `combase!wil::details::in1diag3::_FailFast_Unexpected`, `combase!wil::details::in1diag3::Return_Hr`.
 
 - **Internal Behavior / Modes:** Validates nullable/required pointer parameter(s) before body execution.
 - **Synchronization / Locks:** `Interlocked Atomic`
@@ -3108,7 +3108,7 @@ Updates or configures activation redirection filter within the Windows Runtime (
 
 | # | Parameter | Type | Dir | Size (x64/x86) | Description |
 | ---: | :--- | :--- | :---: | :---: | :--- |
-| 0 | `param` | `std::uintptr_t` | `in` | `8/4B` | Value parameter (`std::uintptr_t`) specifying param. |
+| 0 | `comSubject` | `std::uintptr_t` | `in` | `8/4B` | `std::uintptr_t` COM/WinRT runtime argument consumed by `Ordinal_230` when dispatching through `wil::details::in1diag3::_FailFast_Unexpected`. |
 
 - **Returns:** `const char*`: valid handle/pointer on success, or `nullptr` on failure.
 - **Possible Error / Status Codes:** `CO_E_NOT_SUPPORTED`
@@ -3121,7 +3121,7 @@ if (res.has_value() && (*res != nullptr)) { /* consume *res */ }
 
 **Kind:** `OrdinalOnly` | **Ordinal:** `231` | **RVA:** `0x14E3E0` | **CC:** `stdcall` | **Min Build:** `26340`
 
-Retrieves internal source marshaling context attribute within the combase (exported by ordinal `#231`; PDB symbol `GetInternalSourceMarshalingContextAttribute`); delegates to `kernel32!GetCurrentProcessId`, `combase!ProcessToken::IsAppContainer`.
+By-ordinal export `GetInternalSourceMarshalingContextAttribute` (ordinal #231) in `combase.dll` retrieves internal source marshaling context attribute; invokes `kernel32!GetCurrentProcessId`, `combase!ProcessToken::IsAppContainer` and returns HRESULT.
 
 - **Internal Behavior / Modes:** Executes 2 conditional branch(es) and 0 loop(s) across ~24 decompiled lines.
 - **Direct Callees:** `kernel32!GetCurrentProcessId`, `combase!ProcessToken::IsAppContainer`
@@ -3145,7 +3145,7 @@ if (res.has_value() && (*res >= 0)) { /* consume *res */ }
 
 **Kind:** `OrdinalOnly` | **Ordinal:** `232` | **RVA:** `0x13A170` | **CC:** `stdcall` | **Min Build:** `26340`
 
-Searches for marshaling context attribute within the combase (exported by ordinal `#232`; PDB symbol `FindMarshalingContextAttribute`); invoked by `combase!CReadMInterfacePointerWithSourceAttributesMarshaling`, `ole32!CReadInterfaceDataWithSourceAttributesMarshalingStre`.
+By-ordinal export `FindMarshalingContextAttribute` (ordinal #232) in `combase.dll` searches for marshaling context attribute; is called by `combase!CReadMInterfacePointerWithSourceAttributesMarshaling`, `ole32!CReadInterfaceDataWithSourceAttributesMarshalingStre`.
 
 - **Internal Behavior / Modes:** Executes 2 conditional branch(es) and 1 loop(s) across ~22 decompiled lines.
 - **Callers (2 across corpus):** `combase!CReadMInterfacePointerWithSourceAttributesMarshaling`, `ole32!CReadInterfaceDataWithSourceAttributesMarshalingStre`
@@ -3252,9 +3252,9 @@ MIDL user-marshal helper in `combase.dll` that serializes into an NDR wire buffe
 
 | # | Parameter | Type | Dir | Size (x64/x86) | Description |
 | ---: | :--- | :--- | :---: | :---: | :--- |
-| 0 | `rpcFlags` | `std::uint32_t*` | `in` | `8/4B` | Bitmask or mode selector (`std::uint32_t*`) controlling rpc flags behavior. |
+| 0 | `comFlags` | `std::uint32_t*` | `in` | `8/4B` | `std::uint32_t*` argument forwarded by `CLIPFORMAT_UserMarshal64` directly into `marshalInfo` (slot 0) during COM/WinRT runtime processing. |
 | 1 | `wireBuffer` | `std::uint8_t*` | `inout` | `8/4B` | Pointer (`std::uint8_t*`) referencing wire buffer storage. |
-| 2 | `userObject` | `std::uint16_t*` | `in` | `8/4B` | Pointer to a writable UTF-16LE wide-character buffer for user object. |
+| 2 | `clipformat` | `std::uint16_t*` | `in` | `8/4B` | `std::uint16_t*` size or count bounds-checked by `CLIPFORMAT_UserMarshal64` before accessing COM/WinRT runtime storage. |
 
 - **Returns:** `std::uint8_t*`: valid handle/pointer on success, or `nullptr` on failure.
 - **Possible Error / Status Codes:** `E_NOTIMPL`
@@ -3278,9 +3278,9 @@ MIDL user-marshal helper in `combase.dll` that computes the NDR wire buffer size
 
 | # | Parameter | Type | Dir | Size (x64/x86) | Description |
 | ---: | :--- | :--- | :---: | :---: | :--- |
-| 0 | `rpcFlags` | `std::uint32_t*` | `in` | `8/4B` | Bitmask or mode selector (`std::uint32_t*`) controlling rpc flags behavior. |
+| 0 | `comFlags` | `std::uint32_t*` | `in` | `8/4B` | `std::uint32_t*` bitmask tested by `CLIPFORMAT_UserSize` to select COM/WinRT runtime execution options. |
 | 1 | `wireSize` | `std::uint32_t` | `in` | `4/4B` | Count or size value (`std::uint32_t`) specifying the extent of wire size. |
-| 2 | `userObject` | `std::uint16_t*` | `in` | `8/4B` | Pointer to a writable UTF-16LE wide-character buffer for user object. |
+| 2 | `clipformat` | `std::uint16_t*` | `in` | `8/4B` | `std::uint16_t*` size or count bounds-checked by `CLIPFORMAT_UserSize` before accessing COM/WinRT runtime storage. |
 
 - **Returns:** Returns `std::uint32_t`.
 - **Possible Error / Status Codes:** `E_NOTIMPL`
@@ -3304,9 +3304,9 @@ MIDL user-marshal helper in `combase.dll` that computes the NDR wire buffer size
 
 | # | Parameter | Type | Dir | Size (x64/x86) | Description |
 | ---: | :--- | :--- | :---: | :---: | :--- |
-| 0 | `rpcFlags` | `std::uint32_t*` | `in` | `8/4B` | Bitmask or mode selector (`std::uint32_t*`) controlling rpc flags behavior. |
+| 0 | `comFlags` | `std::uint32_t*` | `in` | `8/4B` | `std::uint32_t*` bitmask tested by `CLIPFORMAT_UserSize64` to select COM/WinRT runtime execution options. |
 | 1 | `wireSize` | `std::uint32_t` | `in` | `4/4B` | Count or size value (`std::uint32_t`) specifying the extent of wire size. |
-| 2 | `userObject` | `std::uint16_t*` | `in` | `8/4B` | Pointer to a writable UTF-16LE wide-character buffer for user object. |
+| 2 | `clipformat` | `std::uint16_t*` | `in` | `8/4B` | `std::uint16_t*` size or count bounds-checked by `CLIPFORMAT_UserSize64` before accessing COM/WinRT runtime storage. |
 
 - **Returns:** Returns `std::uint32_t`.
 - **Possible Error / Status Codes:** `E_NOTIMPL`
@@ -3330,9 +3330,9 @@ MIDL user-marshal helper in `combase.dll` that deserializes from an NDR wire buf
 
 | # | Parameter | Type | Dir | Size (x64/x86) | Description |
 | ---: | :--- | :--- | :---: | :---: | :--- |
-| 0 | `rpcFlags` | `std::uint32_t*` | `in` | `8/4B` | Bitmask or mode selector (`std::uint32_t*`) controlling rpc flags behavior. |
+| 0 | `comFlags` | `std::uint32_t*` | `in` | `8/4B` | `std::uint32_t*` argument forwarded by `CLIPFORMAT_UserUnmarshal` directly into `marshalInfo` (slot 0) during COM/WinRT runtime processing. |
 | 1 | `wireBuffer` | `std::uint8_t*` | `inout` | `8/4B` | Pointer (`std::uint8_t*`) referencing wire buffer storage. |
-| 2 | `userObject` | `std::uint16_t*` | `in` | `8/4B` | Pointer to a writable UTF-16LE wide-character buffer for user object. |
+| 2 | `clipformat` | `std::uint16_t*` | `out` | `8/4B` | Writable `std::uint16_t*` destination populated by `CLIPFORMAT_UserUnmarshal` with COM/WinRT runtime output data. |
 
 - **Returns:** `std::uint8_t*`: valid handle/pointer on success, or `nullptr` on failure.
 - **Possible Error / Status Codes:** `E_NOTIMPL`, `STATUS_BUFFER_OVERFLOW`
@@ -3356,9 +3356,9 @@ MIDL user-marshal helper in `combase.dll` that deserializes from an NDR wire buf
 
 | # | Parameter | Type | Dir | Size (x64/x86) | Description |
 | ---: | :--- | :--- | :---: | :---: | :--- |
-| 0 | `rpcFlags` | `std::uint32_t*` | `in` | `8/4B` | Bitmask or mode selector (`std::uint32_t*`) controlling rpc flags behavior. |
+| 0 | `pFlags` | `std::uint32_t*` | `in` | `8/4B` | `std::uint32_t*` argument forwarded by `CLIPFORMAT_UserUnmarshal64` directly into `NdrGetUserMarshalInfo` (slot 0) during COM/WinRT runtime processing. |
 | 1 | `wireBuffer` | `std::uint8_t*` | `inout` | `8/4B` | Pointer (`std::uint8_t*`) referencing wire buffer storage. |
-| 2 | `userObject` | `std::uint16_t*` | `in` | `8/4B` | Pointer to a writable UTF-16LE wide-character buffer for user object. |
+| 2 | `clipformat` | `std::uint16_t*` | `out` | `8/4B` | Writable `std::uint16_t*` destination populated by `CLIPFORMAT_UserUnmarshal64` with COM/WinRT runtime output data. |
 
 - **Returns:** `std::uint8_t*`: valid handle/pointer on success, or `nullptr` on failure.
 - **Possible Error / Status Codes:** `E_NOTIMPL`, `RPC_S_OK`, `RPC_S_INVALID_ARG`, `ERROR_INVALID_PARAMETER`, `ERROR_SUCCESS`, `ERROR_INVALID_USER_BUFFER`, `STATUS_BUFFER_OVERFLOW`
@@ -3372,7 +3372,7 @@ if (res.has_value() && (*res != nullptr)) { /* consume *res */ }
 
 **Kind:** `Function` | **Ordinal:** `109` | **RVA:** `0x162420` | **CC:** `stdcall` | **x86 stack:** `12B`
 
-Executes Modern COM/WinRT runtime `clsid from ole1 class` operation in `combase.dll`; delegates to `combase!wCLSIDFromOle1Class`.
+Routine `CLSIDFromOle1Class` in the COM and Windows Runtime core (`combase.dll`) implements CLSID from OLE 1 class; invokes `combase!wCLSIDFromOle1Class`; reports status codes such as `E_INVALIDARG`, `CO_E_CLASSSTRING` and returns HRESULT.
 
 - **Internal Behavior / Modes:** Validates nullable/required pointer parameter(s) before body execution.
 - **Direct Callees:** `combase!wCLSIDFromOle1Class`
@@ -3961,7 +3961,7 @@ if (res.has_value() && (*res >= 0)) { /* consume *res */ }
 
 **Kind:** `Function` | **Ordinal:** `248` | **RVA:** `0x15C8E0` | **CC:** `stdcall` | **x86 stack:** `0B`
 
-Cleans up coml2 state in all tls within the Modern COM/WinRT runtime; delegates to `combase!tagTLSMapEntry::GetTls`, `combase!CleanupTlsComl2State`.
+Routine `CleanupComl2StateInAllTls` in the COM and Windows Runtime core (`combase.dll`) cleans up coml 2 state in all TLS; invokes `combase!tagTLSMapEntry::GetTls`, `combase!CleanupTlsComl2State`.
 
 - **Internal Behavior / Modes:** Validates nullable/required pointer parameter(s) before body execution.
 - **Direct Callees:** `combase!tagTLSMapEntry::GetTls`, `combase!CleanupTlsComl2State`
@@ -3978,7 +3978,7 @@ if (auto res = CbNt::Layers::ComBase::InvokeCleanupComl2StateInAllTls(); !res.ha
 
 **Kind:** `Function` | **Ordinal:** `249` | **RVA:** `0x14F970` | **CC:** `stdcall` | **x86 stack:** `0B`
 
-Cleans up ole state in all tls within the Modern COM/WinRT runtime; delegates to `combase!tagTLSMapEntry::GetTls`, `combase!CleanupTlsOleState`.
+Routine `CleanupOleStateInAllTls` in the COM and Windows Runtime core (`combase.dll`) cleans up OLE state in all TLS; invokes `combase!tagTLSMapEntry::GetTls`, `combase!CleanupTlsOleState`.
 
 - **Internal Behavior / Modes:** Validates nullable/required pointer parameter(s) before body execution.
 - **Direct Callees:** `combase!tagTLSMapEntry::GetTls`, `combase!CleanupTlsOleState`
@@ -3995,7 +3995,7 @@ if (auto res = CbNt::Layers::ComBase::InvokeCleanupOleStateInAllTls(); !res.has_
 
 **Kind:** `Function` | **Ordinal:** `250` | **RVA:** `0x15C960` | **CC:** `stdcall` | **x86 stack:** `4B`
 
-Cleans up tls coml2 state within the Modern COM/WinRT runtime; invoked by `combase!CleanupComl2StateInAllTls`, `coml2!DllMain`.
+Routine `CleanupTlsComl2State` in the COM and Windows Runtime core (`combase.dll`) cleans up TLS coml 2 state; is called by `combase!CleanupComl2StateInAllTls`, `coml2!DllMain`.
 
 - **Internal Behavior / Modes:** Validates nullable/required pointer parameter(s) before body execution.
 - **Callers (2 across corpus):** `combase!CleanupComl2StateInAllTls`, `coml2!DllMain`
@@ -4016,7 +4016,7 @@ if (res.has_value()) { /* consume *res */ }
 
 **Kind:** `Function` | **Ordinal:** `251` | **RVA:** `0x14F9F0` | **CC:** `stdcall` | **x86 stack:** `4B`
 
-Cleans up tls ole state within the Modern COM/WinRT runtime; invoked by `combase!CleanupOleStateInAllTls`, `ole32!DllMain`.
+Routine `CleanupTlsOleState` in the COM and Windows Runtime core (`combase.dll`) cleans up TLS OLE state; is called by `combase!CleanupOleStateInAllTls`, `ole32!DllMain`.
 
 - **Internal Behavior / Modes:** Validates nullable/required pointer parameter(s) before body execution.
 - **Callers (2 across corpus):** `combase!CleanupOleStateInAllTls`, `ole32!DllMain`
@@ -4037,7 +4037,7 @@ if (res.has_value()) { /* consume *res */ }
 
 **Kind:** `Function` | **Ordinal:** `252` | **RVA:** `0x174190` | **CC:** `stdcall` | **x86 stack:** `4B`
 
-Clears cleanup flag within the Modern COM/WinRT runtime; invoked by `ole32!DeletePatternAndExtensionTables`, `ole32!DestroyRunningObjectTable`.
+Routine `ClearCleanupFlag` in the COM and Windows Runtime core (`combase.dll`) clears cleanup flag; is called by `ole32!DeletePatternAndExtensionTables`, `ole32!DestroyRunningObjectTable`.
 
 - **Internal Behavior / Modes:** Straight-line execution (~7 decompiled lines, zero internal branches).
 - **Callers (2 across corpus):** `ole32!DeletePatternAndExtensionTables`, `ole32!DestroyRunningObjectTable`
@@ -4057,7 +4057,7 @@ if (auto res = CbNt::Layers::ComBase::InvokeClearCleanupFlag(0); !res.has_value(
 
 **Kind:** `Function` | **Ordinal:** `253` | **RVA:** `0x1DFE60` | **CC:** `stdcall` | **x86 stack:** `4B`
 
-Adds com dependency on package within the COM runtime; delegates to `combase!wil::details::FeatureImpl<...>::__private_IsEnabled`, `combase!CoVrfCheckDangerousThreadAndProcessStateForComApi`, `combase!wil::details::in1diag3::Return_Win32Msg`, `kernelbase!VerifyPackageFamilyName`.
+Routine `CoAddComDependencyOnPackage` in the COM and Windows Runtime core (`combase.dll`) adds COM dependency on package; invokes `combase!wil::details::FeatureImpl<...>::__private_IsEnabled`, `combase!CoVrfCheckDangerousThreadAndProcessStateForComApi`, `combase!wil::details::in1diag3::Return_Win32Msg`; reports status codes such as `E_NOTIMPL`, `ERROR_POSSIBLE_DEADLOCK`.
 
 - **Internal Behavior / Modes:** Consults Windows feature-staging gate (`Feature_*` / WIL); Validates nullable/required pointer parameter(s) before body execution.
 - **Direct Callees:** `combase!wil::details::FeatureImpl<...>::__private_IsEnabled`, `combase!CoVrfCheckDangerousThreadAndProcessStateForComApi`, `combase!wil::details::in1diag3::Return_Win32Msg`, `kernelbase!VerifyPackageFamilyName`, `combase!wil::details::in1diag3::Return_Win32`, `combase!AddComDependencyOnPackage`, `combase!wil::details::in1diag3::Return_Hr`, `combase!ExitProcessDiagnostics::ApiContext::~ApiContext`
@@ -4165,7 +4165,7 @@ if (res.has_value() && (*res >= 0)) { /* consume *res */ }
 
 **Kind:** `Function` | **Ordinal:** `258` | **RVA:** `0x1457D0` | **CC:** `stdcall` | **x86 stack:** `4B`
 
-Creates error info within the COM runtime; delegates to `ntdll!RtlAllocateHeap` (the RtlAllocateHeap routine allocates a block of memory from a heap); reaches syscall(s) `NtAlertThreadByThreadIdEx`, `NtAllocateVirtualMemory`, `NtContinueEx`.
+Routine `CoCreateErrorInfo` in the COM and Windows Runtime core (`combase.dll`) creates error info; invokes `ntdll!RtlAllocateHeap`; reaches syscall(s) `NtAlertThreadByThreadIdEx`, `NtAllocateVirtualMemory` and returns HRESULT.
 
 - **Internal Behavior / Modes:** Dynamically allocates temporary or output heap memory; Validates nullable/required pointer parameter(s) before body execution.
 - **Direct Callees:** `ntdll!RtlAllocateHeap`
@@ -4289,7 +4289,7 @@ if (res.has_value() && (*res >= 0)) { /* consume *res */ }
 
 **Kind:** `Function` | **Ordinal:** `263` | **RVA:** `0x1DFF70` | **CC:** `stdcall` | **x86 stack:** `24B`
 
-Creates instance ex from package within the COM runtime; delegates to `combase!wil::details::FeatureImpl<...>::__private_IsEnabled`, `combase!CoCreateInstanceFromPackageWorker`, `combase!wil::details::in1diag3::Return_Hr`.
+Routine `CoCreateInstanceExFromPackage` in the COM and Windows Runtime core (`combase.dll`) creates instance extended from package; invokes `combase!wil::details::FeatureImpl<...>::__private_IsEnabled`, `combase!CoCreateInstanceFromPackageWorker`, `combase!wil::details::in1diag3::Return_Hr`; reports status codes such as `E_NOTIMPL`.
 
 - **Internal Behavior / Modes:** Consults Windows feature-staging gate (`Feature_*` / WIL).
 - **Direct Callees:** `combase!wil::details::FeatureImpl<...>::__private_IsEnabled`, `combase!CoCreateInstanceFromPackageWorker`, `combase!wil::details::in1diag3::Return_Hr`
@@ -4316,7 +4316,7 @@ if (res.has_value() && (*res >= 0)) { /* consume *res */ }
 
 **Kind:** `Function` | **Ordinal:** `264` | **RVA:** `0xB7870` | **CC:** `stdcall` | **x86 stack:** `24B` | [Microsoft Learn](https://learn.microsoft.com/en-us/windows/win32/api/combaseapi/nf-combaseapi-cocreateinstancefromapp)
 
-Creates an instance of a specific class on a specific computer from within an app container.
+Creates an instance of a specific class on a specific computer from across an app container.
 
 - **Internal Behavior / Modes:** Accesses per-thread `TEB` state (`NtCurrentTeb()`); Consults Windows feature-staging gate (`Feature_*` / WIL).
 - **Direct Callees:** `combase!ComEventActivity::ComEventActivity`, `combase!RoOriginateError`, `combase!wil::details::in1diag3::Return_Hr`, `combase!CoVrfCheckDangerousThreadAndProcessStateForComApi`, `combase!wil::details::in1diag3::Return_Win32Msg`, `combase!CoVrfAggressiveDllUnloadInSTA`, `combase!ExitProcessDiagnostics::ComActivationApiContext::HandleU`, `combase!COleTls::TLSAllocData`, `combase!wil::details::FeatureImpl<...>::__private_IsEnabled`, `combase!CComActivator::DoCreateInstance`
@@ -4343,7 +4343,7 @@ if (res.has_value() && (*res >= 0)) { /* consume *res */ }
 
 **Kind:** `Function` | **Ordinal:** `265` | **RVA:** `0x1E0020` | **CC:** `stdcall` | **x86 stack:** `24B`
 
-Creates instance from package within the COM runtime; delegates to `combase!wil::details::FeatureImpl<...>::__private_IsEnabled`, `combase!CoCreateInstanceFromPackageWorker`, `combase!wil::details::in1diag3::Return_Hr`.
+Routine `CoCreateInstanceFromPackage` in the COM and Windows Runtime core (`combase.dll`) creates instance from package; invokes `combase!wil::details::FeatureImpl<...>::__private_IsEnabled`, `combase!CoCreateInstanceFromPackageWorker`, `combase!wil::details::in1diag3::Return_Hr`; reports status codes such as `S_OK`, `E_NOTIMPL`.
 
 - **Internal Behavior / Modes:** Consults Windows feature-staging gate (`Feature_*` / WIL).
 - **Direct Callees:** `combase!wil::details::FeatureImpl<...>::__private_IsEnabled`, `combase!CoCreateInstanceFromPackageWorker`, `combase!wil::details::in1diag3::Return_Hr`
@@ -4371,7 +4371,7 @@ if (res.has_value() && (*res >= 0)) { /* consume *res */ }
 
 **Kind:** `Function` | **Ordinal:** `266` | **RVA:** `0x1BB750` | **CC:** `stdcall` | **x86 stack:** `16B`
 
-Creates object in context within the COM runtime; delegates to `combase!CStdWrapper::IsNotImplInterface`, `combase!InitChannelIfNecessary`, `combase!GetCurrentContext`, `combase!PerformCallback`.
+Routine `CoCreateObjectInContext` in the COM and Windows Runtime core (`combase.dll`) creates object in context; invokes `combase!CStdWrapper::IsNotImplInterface`, `combase!InitChannelIfNecessary`, `combase!GetCurrentContext`; reports status codes such as `E_NOINTERFACE`, `E_INVALIDARG` and returns HRESULT.
 
 - **Internal Behavior / Modes:** Executes 5 conditional branch(es) and 0 loop(s) across ~58 decompiled lines.
 - **Synchronization / Locks:** `Interlocked Atomic`
@@ -4381,7 +4381,7 @@ Creates object in context within the COM runtime; delegates to `combase!CStdWrap
 | # | Parameter | Type | Dir | Size (x64/x86) | Description |
 | ---: | :--- | :--- | :---: | :---: | :--- |
 | 0 | `context` | `void*` | `in, opt` | `8/4B` | Pointer (`void*`) referencing context storage. |
-| 1 | `contextValue` | `std::uintptr_t` | `in, opt` | `8/4B` | Value parameter (`std::uintptr_t`) specifying context value. |
+| 1 | `reservedAbiField` | `std::uintptr_t` | `in, opt` | `8/4B` | Reserved `std::uintptr_t` ABI slot not read by `CoCreateObjectInContext` in COM/WinRT activation or marshaling; callers should pass zero for calling-convention compatibility. |
 | 2 | `riid` | `const void*` | `in` | `8/4B` | Read-only pointer (`const void*`) supplying riid input data. |
 | 3 | `outPointer` | `void**` | `out` | `8/4B` | Address of a pointer variable (`void**`) that receives the returned out pointer. |
 
@@ -4397,7 +4397,7 @@ if (res.has_value() && (*res >= 0)) { /* consume *res */ }
 
 **Kind:** `Function` | **Ordinal:** `267` | **RVA:** `0x1BB9B0` | **CC:** `stdcall` | **x86 stack:** `8B`
 
-Deactivates object within the COM runtime; delegates to `combase!COleStaticMutexSem::Request`, `combase!GetCurrentContext`, `combase!CPIDTable::Lookup`, `combase!CIDObject::Deactivate`.
+Routine `CoDeactivateObject` in the COM and Windows Runtime core (`combase.dll`) deactivates object; invokes `combase!COleStaticMutexSem::Request`, `combase!GetCurrentContext`, `combase!CPIDTable::Lookup`; reports status codes such as `E_UNEXPECTED`, `CO_E_OBJNOTCONNECTED` and returns HRESULT.
 
 - **Internal Behavior / Modes:** Validates nullable/required pointer parameter(s) before body execution.
 - **Direct Callees:** `combase!COleStaticMutexSem::Request`, `combase!GetCurrentContext`, `combase!CPIDTable::Lookup`, `combase!CIDObject::Deactivate`, `combase!CIDObject::Release`, `combase!COleStaticMutexSem::Release`
@@ -4617,7 +4617,7 @@ if (auto res = CbNt::Layers::ComBase::InvokeCoFreeUnusedLibrariesEx(0U, 0U); !re
 
 **Kind:** `Function` | **Ordinal:** `277` | **RVA:** `0x1BBAB0` | **CC:** `stdcall` | **x86 stack:** `24B`
 
-Retrieves activation state within the COM runtime; delegates to `combase!CRpcResolver::QueryPIDForActivation`.
+Routine `CoGetActivationState` in the COM and Windows Runtime core (`combase.dll`) retrieves activation state; invokes `combase!CRpcResolver::QueryPIDForActivation`; reports status codes such as `E_INVALIDARG` and returns HRESULT.
 
 - **Internal Behavior / Modes:** Validates nullable/required pointer parameter(s) before body execution.
 - **Direct Callees:** `combase!CRpcResolver::QueryPIDForActivation`
@@ -4627,7 +4627,7 @@ Retrieves activation state within the COM runtime; delegates to `combase!CRpcRes
 | ---: | :--- | :--- | :---: | :---: | :--- |
 | 0 | `gUID` | `GUID` | `in` | `16/16B` | By-value 128-bit globally unique identifier (`GUID`, `g uid`, 16 bytes). |
 | 1 | `flags` | `std::uint32_t` | `in` | `4/4B` | Bitmask or mode selector (`std::uint32_t`) controlling flags behavior. |
-| 2 | `outValue` | `std::uint32_t*` | `out` | `8/4B` | Pointer (`std::uint32_t*`) to caller-supplied storage receiving out value on output. |
+| 2 | `pdwServerPid` | `std::uint32_t*` | `out` | `8/4B` | `std::uint32_t*` argument forwarded by `CoGetActivationState` directly into `QueryPIDForActivation` (slot 2) during COM/WinRT activation or marshaling processing. |
 
 - **Returns:** `HRESULT` / `SECURITY_STATUS` (`0` = `S_OK` / `ERROR_SUCCESS`; negative values indicate failure) or boolean/count per API convention.
 - **Possible Error / Status Codes:** `E_INVALIDARG`
@@ -4641,7 +4641,7 @@ if (res.has_value() && (*res >= 0)) { /* consume *res */ }
 
 **Kind:** `Function` | **Ordinal:** `278` | **RVA:** `0x1BDB40` | **CC:** `stdcall` | **x86 stack:** `8B`
 
-Retrieves apartment id within the COM runtime; delegates to `combase!IsApartmentInitialized`, `combase!GetCurrentContext`, `combase!GetEmptyContext`, `combase!CApartmentHashTable::GetOrCreateCOMActivatorForCurrentAp`.
+Routine `CoGetApartmentID` in the COM and Windows Runtime core (`combase.dll`) retrieves apartment ID; invokes `combase!IsApartmentInitialized`, `combase!GetCurrentContext`, `combase!GetEmptyContext`; reports status codes such as `E_INVALIDARG`, `E_NOTIMPL` and returns HRESULT.
 
 - **Internal Behavior / Modes:** Validates nullable/required pointer parameter(s) before body execution.
 - **Direct Callees:** `combase!IsApartmentInitialized`, `combase!GetCurrentContext`, `combase!GetEmptyContext`, `combase!CApartmentHashTable::GetOrCreateCOMActivatorForCurrentAp`
@@ -4721,7 +4721,7 @@ Retrieves call state within the COM runtime; operates directly in `combase.dll` 
 | # | Parameter | Type | Dir | Size (x64/x86) | Description |
 | ---: | :--- | :--- | :---: | :---: | :--- |
 | 0 | `flags` | `std::uint32_t` | `in` | `4/4B` | Bitmask or mode selector (`std::uint32_t`) controlling flags behavior. |
-| 1 | `outValue` | `std::uint32_t*` | `out` | `8/4B` | Pointer (`std::uint32_t*`) to caller-supplied storage receiving out value on output. |
+| 1 | `callState` | `std::uint32_t*` | `out` | `8/4B` | Writable `std::uint32_t*` destination populated by `CoGetCallState` with COM/WinRT activation or marshaling output data. |
 
 - **Returns:** `HRESULT` / `SECURITY_STATUS` (`0` = `S_OK` / `ERROR_SUCCESS`; negative values indicate failure) or boolean/count per API convention.
 - **Possible Error / Status Codes:** `E_INVALIDARG`, `S_OK`
@@ -4810,7 +4810,7 @@ if (res.has_value() && (*res >= 0)) { /* consume *res */ }
 
 **Kind:** `Function` | **Ordinal:** `285` | **RVA:** `0x1E0120` | **CC:** `stdcall` | **x86 stack:** `20B`
 
-Retrieves class object from package within the COM runtime; delegates to `combase!wil::details::FeatureImpl<...>::__private_IsEnabled`, `combase!ComEventActivity::ComEventActivity`, `combase!CoVrfCheckDangerousThreadAndProcessStateForComApi`, `combase!wil::details::in1diag3::Return_Win32Msg`.
+Routine `CoGetClassObjectFromPackage` in the COM and Windows Runtime core (`combase.dll`) retrieves class object from package; invokes `combase!wil::details::FeatureImpl<...>::__private_IsEnabled`, `combase!ComEventActivity::ComEventActivity`, `combase!CoVrfCheckDangerousThreadAndProcessStateForComApi`; reports status codes such as `ERROR_POSSIBLE_DEADLOCK`, `E_INVALIDARG` and returns HRESULT.
 
 - **Internal Behavior / Modes:** Accesses per-thread `TEB` state (`NtCurrentTeb()`); Consults Windows feature-staging gate (`Feature_*` / WIL).
 - **Direct Callees:** `combase!wil::details::FeatureImpl<...>::__private_IsEnabled`, `combase!ComEventActivity::ComEventActivity`, `combase!CoVrfCheckDangerousThreadAndProcessStateForComApi`, `combase!wil::details::in1diag3::Return_Win32Msg`, `combase!wil::details::in1diag3::Return_Hr`, `kernelbase!VerifyPackageFamilyName`, `combase!wil::details::in1diag3::Return_Win32`, `combase!LogIfNotMainPackageFamily<...>`, `combase!wistd::unique_ptr<...>::reset`, `combase!COleTls::TLSAllocData`
@@ -4820,7 +4820,7 @@ Retrieves class object from package within the COM runtime; delegates to `combas
 | ---: | :--- | :--- | :---: | :---: | :--- |
 | 0 | `rclsid` | `void*` | `in` | `8/4B` | Pointer (`void*`) referencing rclsid storage. |
 | 1 | `packageFamilyName` | `wchar_t*` | `in, opt` | `8/4B` | Pointer to a writable UTF-16LE wide-character buffer for package family name. |
-| 2 | `contextValue` | `std::uintptr_t` | `in, opt` | `8/4B` | Value parameter (`std::uintptr_t`) specifying context value. |
+| 2 | `mDwPreviousActivationType` | `std::uintptr_t` | `in, opt` | `8/4B` | `std::uintptr_t` argument (`mDwPreviousActivationType`) recovered from binary symbol analysis for COM/WinRT activation or marshaling routine `CoGetClassObjectFromPackage`. |
 | 3 | `riid` | `const void*` | `in` | `8/4B` | Read-only pointer (`const void*`) supplying riid input data. |
 | 4 | `ppvClassObj` | `void**` | `out` | `8/4B` | Address of a pointer variable (`void**`) that receives the returned ppv class obj. |
 
@@ -4837,7 +4837,7 @@ if (res.has_value() && (*res >= 0)) { /* consume *res */ }
 
 **Kind:** `Function` | **Ordinal:** `286` | **RVA:** `0x1AEC50` | **CC:** `stdcall` | **x86 stack:** `12B`
 
-Retrieves class version within the COM runtime; delegates to `combase!GetComCatalogObject`.
+Routine `CoGetClassVersion` in the COM and Windows Runtime core (`combase.dll`) retrieves class version; invokes `combase!GetComCatalogObject`; reports status codes such as `E_INVALIDARG` and returns HRESULT.
 
 - **Internal Behavior / Modes:** Validates nullable/required pointer parameter(s) before body execution.
 - **Direct Callees:** `combase!GetComCatalogObject`
@@ -4846,8 +4846,8 @@ Retrieves class version within the COM runtime; delegates to `combase!GetComCata
 | # | Parameter | Type | Dir | Size (x64/x86) | Description |
 | ---: | :--- | :--- | :---: | :---: | :--- |
 | 0 | `objectContext` | `void*` | `in, opt` | `8/4B` | Pointer (`void*`) referencing object context storage. |
-| 1 | `outValue` | `std::uint32_t*` | `out` | `8/4B` | Pointer (`std::uint32_t*`) to caller-supplied storage receiving out value on output. |
-| 2 | `outValue2` | `std::uint32_t*` | `out` | `8/4B` | Pointer (`std::uint32_t*`) to caller-supplied storage receiving out value2 on output. |
+| 1 | `comValueOut` | `std::uint32_t*` | `out` | `8/4B` | `std::uint32_t*` argument forwarded by `CoGetClassVersion` directly into `GetVersionNumber` (slot 0) during COM/WinRT activation or marshaling processing. |
+| 2 | `winRTActivationStoreCatalog` | `std::uint32_t*` | `out` | `8/4B` | `std::uint32_t*` argument forwarded by `CoGetClassVersion` directly into `GetComCatalogObject` (slot 2) during COM/WinRT activation or marshaling processing. |
 
 - **Returns:** `HRESULT` / `SECURITY_STATUS` (`0` = `S_OK` / `ERROR_SUCCESS`; negative values indicate failure) or boolean/count per API convention.
 - **Possible Error / Status Codes:** `E_INVALIDARG`
@@ -4950,7 +4950,7 @@ if (res.has_value() && (*res >= 0)) { /* consume *res */ }
 
 **Kind:** `Function` | **Ordinal:** `291` | **RVA:** `0xE8190` | **CC:** `stdcall` | **x86 stack:** `8B`
 
-Retrieves error info within the COM runtime; delegates to `combase!Microsoft::WRL::Details::RuntimeClassImpl<Microsoft::WRL`, `combase!Microsoft::WRL::Details::RuntimeClassImpl<Microsoft::WRL`, `combase!TlsClearErrorInfo`, `combase!COleTls::TLSAllocData`.
+Routine `CoGetErrorInfo` in the COM and Windows Runtime core (`combase.dll`) retrieves error info; invokes `combase!Microsoft::WRL::Details::RuntimeClassImpl<Microsoft::WRL`, `combase!TlsClearErrorInfo`, `combase!COleTls::TLSAllocData`; reports status codes such as `E_INVALIDARG`, `S_FALSE` and returns HRESULT.
 
 - **Internal Behavior / Modes:** Accesses per-thread `TEB` state (`NtCurrentTeb()`); Validates nullable/required pointer parameter(s) before body execution.
 - **Direct Callees:** `combase!Microsoft::WRL::Details::RuntimeClassImpl<Microsoft::WRL`, `combase!TlsClearErrorInfo`, `combase!COleTls::TLSAllocData`, `combase!CErrorObject::Release`
@@ -5106,7 +5106,7 @@ if (res.has_value() && (*res >= 0)) { /* consume *res */ }
 
 **Kind:** `Function` | **Ordinal:** `297` | **RVA:** `0xFE270` | **CC:** `stdcall` | **x86 stack:** `8B`
 
-Retrieves module architecture within the COM runtime; delegates to `kernelbase!CreateFileW`, `kernelbase!GetFileSizeEx`, `kernelbase!CreateFileMappingW`, `kernelbase!MapViewOfFile`; reaches syscall(s) `NtQueryInformationFile`, `NtCreateSection`, `NtAlertThreadByThreadIdEx`.
+Routine `CoGetModuleArchitecture` in the COM and Windows Runtime core (`combase.dll`) retrieves module architecture; invokes `kernelbase!CreateFileW`, `kernelbase!GetFileSizeEx`, `kernelbase!CreateFileMappingW`; reaches syscall(s) `NtQueryInformationFile`, `NtCreateSection` and returns HRESULT.
 
 - **Internal Behavior / Modes:** Contains WoW64 / 32-bit compatibility path; Maps `NTSTATUS` to Win32 error code via `RtlNtStatusToDosError`.
 - **Direct Callees:** `kernelbase!CreateFileW`, `kernelbase!GetFileSizeEx`, `kernelbase!CreateFileMappingW`, `kernelbase!MapViewOfFile`, `ntdll!RtlImageNtHeaderEx`, `ntdll!RtlWow64GetEquivalentMachineCHPE`, `ntdll!RtlNtStatusToDosError`, `combase!IsWppLevelEnabled`, `combase!ComTraceMessageT<unsigned short * __ptr64,long>`, `kernelbase!UnmapViewOfFile`
@@ -5131,7 +5131,7 @@ if (res.has_value() && (*res >= 0)) { /* consume *res */ }
 
 **Kind:** `Function` | **Ordinal:** `298` | **RVA:** `0x1EB260` | **CC:** `stdcall` | **x86 stack:** `8B`
 
-Retrieves module type within the COM runtime; delegates to `combase!CoGetModuleArchitecture`, `combase!IsWppLevelEnabled`, `combase!ComTraceMessageT<unsigned short * __ptr64,long>`; reaches syscall(s) `NtQueryInformationFile`, `NtCreateSection`, `NtAlertThreadByThreadIdEx`.
+Routine `CoGetModuleType` in the COM and Windows Runtime core (`combase.dll`) retrieves module type; invokes `combase!CoGetModuleArchitecture`, `combase!IsWppLevelEnabled`, `combase!ComTraceMessageT<unsigned short * __ptr64,long>`; reaches syscall(s) `NtQueryInformationFile`, `NtCreateSection` and returns HRESULT.
 
 - **Internal Behavior / Modes:** Validates nullable/required pointer parameter(s) before body execution.
 - **Direct Callees:** `combase!CoGetModuleArchitecture`, `combase!IsWppLevelEnabled`, `combase!ComTraceMessageT<unsigned short * __ptr64,long>`
@@ -5142,7 +5142,7 @@ Retrieves module type within the COM runtime; delegates to `combase!CoGetModuleA
 | # | Parameter | Type | Dir | Size (x64/x86) | Description |
 | ---: | :--- | :--- | :---: | :---: | :--- |
 | 0 | `fileName` | `wchar_t*` | `in` | `8/4B` | Pointer to a writable UTF-16LE wide-character buffer for file name. |
-| 1 | `outValue` | `std::uint32_t*` | `out` | `8/4B` | Pointer (`std::uint32_t*`) to caller-supplied storage receiving out value on output. |
+| 1 | `moduleType` | `std::uint32_t*` | `out` | `8/4B` | Writable `std::uint32_t*` destination populated by `CoGetModuleType` with COM/WinRT activation or marshaling output data. |
 
 - **Returns:** `HRESULT` / `SECURITY_STATUS` (`0` = `S_OK` / `ERROR_SUCCESS`; negative values indicate failure) or boolean/count per API convention.
 - **Possible Error / Status Codes:** `E_INVALIDARG`, `ERROR_BAD_EXE_FORMAT`, `S_OK`, `E_OUTOFMEMORY`, `ERROR_BAD_LENGTH`, `ERROR_NO_SYSTEM_RESOURCES`, `ERROR_IO_PENDING`, `ERROR_ALERTED`, `ERROR_USER_APC`, `STATUS_SUCCESS`, `STATUS_INFO_LENGTH_MISMATCH`, `STATUS_INSUFFICIENT_RESOURCES`, `STATUS_PENDING`, `STATUS_ALERTED`, `STATUS_USER_APC`, `STATUS_INVALID_INFO_CLASS`, `STATUS_FILE_HANDLE_REVOKED`
@@ -5205,7 +5205,7 @@ if (res.has_value() && (*res >= 0)) { /* consume *res */ }
 
 **Kind:** `Function` | **Ordinal:** `301` | **RVA:** `0x158360` | **CC:** `stdcall` | **x86 stack:** `4B`
 
-Retrieves process identifier within the COM runtime; invoked by `comsvcs!CMTSPackage::HandleTrackingInitialization`.
+Routine `CoGetProcessIdentifier` in the COM and Windows Runtime core (`combase.dll`) retrieves process identifier; is called by `comsvcs!CMTSPackage::HandleTrackingInitialization`; reports status codes such as `E_INVALIDARG`, `S_OK` and returns HRESULT.
 
 - **Internal Behavior / Modes:** Validates nullable/required pointer parameter(s) before body execution.
 - **Callers (1 across corpus):** `comsvcs!CMTSPackage::HandleTrackingInitialization`
@@ -5421,7 +5421,7 @@ if (res.has_value() && (*res >= 0)) { /* consume *res */ }
 
 **Kind:** `Function` | **Ordinal:** `310` | **RVA:** `0x1AEE70` | **CC:** `stdcall` | **x86 stack:** `8B`
 
-Initializes wow within the COM runtime; delegates to `combase!COleTls::TLSAllocData`, `ntdll!RtlEndStrongEnumerationHashTable`, `combase!CoInitializeEx`.
+Routine `CoInitializeWOW` in the COM and Windows Runtime core (`combase.dll`) initializes WoW64; invokes `combase!COleTls::TLSAllocData`, `ntdll!RtlEndStrongEnumerationHashTable`, `combase!CoInitializeEx`; reports status codes such as `CO_E_INIT_TLS` and returns HRESULT.
 
 - **Internal Behavior / Modes:** Accesses per-thread `TEB` state (`NtCurrentTeb()`); Validates nullable/required pointer parameter(s) before body execution.
 - **Direct Callees:** `combase!COleTls::TLSAllocData`, `ntdll!RtlEndStrongEnumerationHashTable`, `combase!CoInitializeEx`
@@ -5608,7 +5608,7 @@ if (res.has_value() && (*res >= 0)) { /* consume *res */ }
 
 **Kind:** `Function` | **Ordinal:** `318` | **RVA:** `0x1BFF20` | **CC:** `stdcall` | **x86 stack:** `4B`
 
-Pops service domain within the COM runtime; delegates to `combase!LeaveServiceDomain`.
+Routine `CoPopServiceDomain` in the COM and Windows Runtime core (`combase.dll`) pops service domain; invokes `combase!LeaveServiceDomain`; reports status codes such as `E_INVALIDARG` and returns HRESULT.
 
 - **Internal Behavior / Modes:** Validates nullable/required pointer parameter(s) before body execution.
 - **Direct Callees:** `combase!LeaveServiceDomain`
@@ -5631,7 +5631,7 @@ if (res.has_value() && (*res >= 0)) { /* consume *res */ }
 
 **Kind:** `Function` | **Ordinal:** `319` | **RVA:** `0x1BFF40` | **CC:** `stdcall` | **x86 stack:** `4B`
 
-Pushes service domain within the COM runtime; delegates to `combase!IsValidInterface`, `combase!IsApartmentInitialized`, `combase!CoVrfNotifyEnterServiceDomain`.
+Routine `CoPushServiceDomain` in the COM and Windows Runtime core (`combase.dll`) pushes service domain; invokes `combase!IsValidInterface`, `combase!IsApartmentInitialized`, `combase!CoVrfNotifyEnterServiceDomain`; reports status codes such as `E_INVALIDARG`, `CO_E_NOTINITIALIZED` and returns HRESULT.
 
 - **Internal Behavior / Modes:** Validates nullable/required pointer parameter(s) before body execution.
 - **Direct Callees:** `combase!IsValidInterface`, `combase!IsApartmentInitialized`, `combase!CoVrfNotifyEnterServiceDomain`
@@ -5640,7 +5640,7 @@ Pushes service domain within the COM runtime; delegates to `combase!IsValidInter
 
 | # | Parameter | Type | Dir | Size (x64/x86) | Description |
 | ---: | :--- | :--- | :---: | :---: | :--- |
-| 0 | `contextValue` | `std::uintptr_t` | `in, opt` | `8/4B` | Value parameter (`std::uintptr_t`) specifying context value. |
+| 0 | `comSubject` | `std::uintptr_t` | `in, opt` | `8/4B` | `std::uintptr_t` COM/WinRT activation or marshaling argument consumed by `CoPushServiceDomain` when dispatching through `IsValidInterface`. |
 
 - **Returns:** `HRESULT` / `SECURITY_STATUS` (`0` = `S_OK` / `ERROR_SUCCESS`; negative values indicate failure) or boolean/count per API convention.
 - **Possible Error / Status Codes:** `E_INVALIDARG`, `CO_E_NOTINITIALIZED`
@@ -5746,7 +5746,7 @@ if (res.has_value() && (*res >= 0)) { /* consume *res */ }
 
 **Kind:** `Function` | **Ordinal:** `323` | **RVA:** `0x1BBB40` | **CC:** `stdcall` | **x86 stack:** `8B`
 
-Executes COM runtime `reactivate object` operation in `combase.dll`; delegates to `combase!CIDObject::Reactivate`, `combase!CIDObject::Release`.
+Routine `CoReactivateObject` in the COM and Windows Runtime core (`combase.dll`) implements reactivate object; invokes `combase!CIDObject::Reactivate`, `combase!CIDObject::Release`; reports status codes such as `E_INVALIDARG`, `E_UNEXPECTED` and returns HRESULT.
 
 - **Internal Behavior / Modes:** Validates nullable/required pointer parameter(s) before body execution.
 - **Direct Callees:** `combase!CIDObject::Reactivate`, `combase!CIDObject::Release`
@@ -5818,7 +5818,7 @@ if (res.has_value() && (*res >= 0)) { /* consume *res */ }
 
 **Kind:** `Function` | **Ordinal:** `326` | **RVA:** `0x1B3FD0` | **CC:** `stdcall` | **x86 stack:** `16B`
 
-Registers console handles within the COM runtime; delegates to `combase!wil::details::in1diag3::Return_Hr`, `kernelbase!GetFileType`, `combase!CRpcResolver::RegisterConsoleHandles`; reaches syscall(s) `NtQueryVolumeInformationFile`, `NtAlertThreadByThreadIdEx`, `NtQueryVirtualMemory`.
+Routine `CoRegisterConsoleHandles` in the COM and Windows Runtime core (`combase.dll`) registers console handles; invokes `combase!wil::details::in1diag3::Return_Hr`, `kernelbase!GetFileType`, `combase!CRpcResolver::RegisterConsoleHandles`; reaches syscall(s) `NtQueryVolumeInformationFile`, `NtAlertThreadByThreadIdEx`.
 
 - **Internal Behavior / Modes:** Executes 6 conditional branch(es) and 0 loop(s) across ~47 decompiled lines.
 - **Direct Callees:** `combase!wil::details::in1diag3::Return_Hr`, `kernelbase!GetFileType`, `combase!CRpcResolver::RegisterConsoleHandles`
@@ -5844,7 +5844,7 @@ if (res.has_value() && (*res >= 0)) { /* consume *res */ }
 
 **Kind:** `Function` | **Ordinal:** `327` | **RVA:** `0xE1EE0` | **CC:** `stdcall` | **x86 stack:** `8B`
 
-Registers device catalog within the COM runtime; delegates to `combase!CComCatalog::InitializeCatalogIfNecessary`, `combase!wil::details::in1diag3::Return_Hr`, `combase!DeviceCatalogs::AddCatalog`, `combase!RegistrationChangeDetection::ForceRefresh`.
+Routine `CoRegisterDeviceCatalog` in the COM and Windows Runtime core (`combase.dll`) registers device catalog; invokes `combase!CComCatalog::InitializeCatalogIfNecessary`, `combase!wil::details::in1diag3::Return_Hr`, `combase!DeviceCatalogs::AddCatalog`; reports status codes such as `S_OK`.
 
 - **Internal Behavior / Modes:** Executes 2 conditional branch(es) and 0 loop(s) across ~30 decompiled lines.
 - **Direct Callees:** `combase!CComCatalog::InitializeCatalogIfNecessary`, `combase!wil::details::in1diag3::Return_Hr`, `combase!DeviceCatalogs::AddCatalog`, `combase!RegistrationChangeDetection::ForceRefresh`
@@ -5936,7 +5936,7 @@ if (res.has_value() && (*res >= 0)) { /* consume *res */ }
 
 **Kind:** `Function` | **Ordinal:** `331` | **RVA:** `0x157B90` | **CC:** `stdcall` | **x86 stack:** `8B` | [Microsoft Learn](https://learn.microsoft.com/en-us/windows/win32/api/combaseapi/nf-combaseapi-coregisterpsclsid)
 
-Enables a downloaded DLL to register its custom interfaces within its running process so that the marshaling code will be able to marshal those interfaces.
+Enables a downloaded DLL to register its custom interfaces across its running process so that the marshaling code will be able to marshal those interfaces.
 
 - **Internal Behavior / Modes:** Validates nullable/required pointer parameter(s) before body execution.
 - **Direct Callees:** `combase!InitChannelIfNecessary`, `combase!CRIFTable::RegisterPSClsid`
@@ -5959,7 +5959,7 @@ if (res.has_value() && (*res >= 0)) { /* consume *res */ }
 
 **Kind:** `Function` | **Ordinal:** `332` | **RVA:** `0x1B40D0` | **CC:** `stdcall` | **x86 stack:** `8B`
 
-Registers rac activation token within the COM runtime; delegates to `combase!wil::details::in1diag3::Return_Hr`, `combase!CRpcResolver::RegisterRacActivationToken`.
+Routine `CoRegisterRacActivationToken` in the COM and Windows Runtime core (`combase.dll`) registers rac activation token; invokes `combase!wil::details::in1diag3::Return_Hr`, `combase!CRpcResolver::RegisterRacActivationToken`; reports status codes such as `E_INVALIDARG`.
 
 - **Internal Behavior / Modes:** Validates nullable/required pointer parameter(s) before body execution.
 - **Direct Callees:** `combase!wil::details::in1diag3::Return_Hr`, `combase!CRpcResolver::RegisterRacActivationToken`
@@ -6004,7 +6004,7 @@ if (res.has_value() && (*res >= 0)) { /* consume *res */ }
 
 **Kind:** `Function` | **Ordinal:** `334` | **RVA:** `0xDE590` | **CC:** `stdcall` | **x86 stack:** `8B`
 
-Registers surrogate ex within the COM runtime; delegates to `combase!IsApartmentInitialized`, `ntdll!RtlAllocateHeap`, `combase!CSurrogateProcessActivator::CSurrogateProcessActivator`, `combase!CSurrogateProcessActivator::Initialize`; reaches syscall(s) `NtAlertThreadByThreadIdEx`, `NtAllocateVirtualMemory`, `NtContinueEx`.
+Routine `CoRegisterSurrogateEx` in the COM and Windows Runtime core (`combase.dll`) registers surrogate extended; invokes `combase!IsApartmentInitialized`, `ntdll!RtlAllocateHeap`, `combase!CSurrogateProcessActivator::CSurrogateProcessActivator`; reaches syscall(s) `NtAlertThreadByThreadIdEx`, `NtAllocateVirtualMemory` and returns HRESULT.
 
 - **Internal Behavior / Modes:** Dynamically allocates temporary or output heap memory; Validates nullable/required pointer parameter(s) before body execution.
 - **Direct Callees:** `combase!IsApartmentInitialized`, `ntdll!RtlAllocateHeap`, `combase!CSurrogateProcessActivator::CSurrogateProcessActivator`, `combase!CSurrogateProcessActivator::Initialize`, `combase!CSurrogateProcessActivator::OpenCatalog`, `combase!CSurrogateProcessActivator::StartNTServiceIfNecessary`, `combase!CSurrogateProcessActivator::SetupFusionContext`, `combase!CSurrogateProcessActivator::SetupSecurity`, `combase!CSurrogateProcessActivator::SetupSurrogateTimeout`, `combase!CSurrogateProcessActivator::CloseCatalog`
@@ -6084,7 +6084,7 @@ if (res.has_value() && (*res >= 0)) { /* consume *res */ }
 
 **Kind:** `Function` | **Ordinal:** `338` | **RVA:** `0x1BBC00` | **CC:** `stdcall` | **x86 stack:** `4B`
 
-Executes COM runtime `retire server` operation in `combase.dll`; delegates to `combase!CRpcResolver::RetireServer`.
+Routine `CoRetireServer` in the COM and Windows Runtime core (`combase.dll`) implements retire server; invokes `combase!CRpcResolver::RetireServer`; reports status codes such as `E_INVALIDARG` and returns HRESULT.
 
 - **Internal Behavior / Modes:** Validates nullable/required pointer parameter(s) before body execution.
 - **Direct Callees:** `combase!CRpcResolver::RetireServer`
@@ -6147,7 +6147,7 @@ if (res.has_value() && (*res >= 0)) { /* consume *res */ }
 
 **Kind:** `Function` | **Ordinal:** `341` | **RVA:** `0x1B4120` | **CC:** `stdcall` | **x86 stack:** `8B`
 
-Revokes console handles within the COM runtime; delegates to `combase!CRpcResolver::RevokeConsoleHandles`.
+Routine `CoRevokeConsoleHandles` in the COM and Windows Runtime core (`combase.dll`) revokes console handles; invokes `combase!CRpcResolver::RevokeConsoleHandles`; reports status codes such as `S_OK` and returns HRESULT.
 
 - **Internal Behavior / Modes:** Validates nullable/required pointer parameter(s) before body execution.
 - **Direct Callees:** `combase!CRpcResolver::RevokeConsoleHandles`
@@ -6168,7 +6168,7 @@ if (res.has_value() && (*res >= 0)) { /* consume *res */ }
 
 **Kind:** `Function` | **Ordinal:** `342` | **RVA:** `0xDFE00` | **CC:** `stdcall` | **x86 stack:** `4B`
 
-Revokes device catalog within the COM runtime; delegates to `combase!DeviceCatalogs::RemoveCatalog`, `combase!RegistrationChangeDetection::ForceRefresh`.
+Routine `CoRevokeDeviceCatalog` in the COM and Windows Runtime core (`combase.dll`) revokes device catalog; invokes `combase!DeviceCatalogs::RemoveCatalog`, `combase!RegistrationChangeDetection::ForceRefresh` and returns HRESULT.
 
 - **Internal Behavior / Modes:** Straight-line execution (~11 decompiled lines, zero internal branches).
 - **Direct Callees:** `combase!DeviceCatalogs::RemoveCatalog`, `combase!RegistrationChangeDetection::ForceRefresh`
@@ -6230,7 +6230,7 @@ if (res.has_value() && (*res >= 0)) { /* consume *res */ }
 
 **Kind:** `Function` | **Ordinal:** `345` | **RVA:** `0x1B4140` | **CC:** `stdcall` | **x86 stack:** `8B`
 
-Revokes rac activation token within the COM runtime; delegates to `combase!CRpcResolver::RevokeRacActivationToken`.
+Routine `CoRevokeRacActivationToken` in the COM and Windows Runtime core (`combase.dll`) revokes rac activation token; invokes `combase!CRpcResolver::RevokeRacActivationToken`; reports status codes such as `S_OK` and returns HRESULT.
 
 - **Internal Behavior / Modes:** Validates nullable/required pointer parameter(s) before body execution.
 - **Direct Callees:** `combase!CRpcResolver::RevokeRacActivationToken`
@@ -6273,7 +6273,7 @@ if (res.has_value() && (*res >= 0)) { /* consume *res */ }
 
 **Kind:** `Function` | **Ordinal:** `347` | **RVA:** `0xE99A0` | **CC:** `stdcall` | **x86 stack:** `8B`
 
-Updates or configures error info within the COM runtime; delegates to `combase!CErrorObject::AddRef`, `combase!COleTls::TLSAllocData`, `ntdll!RtlFreeHeap`; reaches syscall(s) `NtAlertThreadByThreadIdEx`, `NtAllocateVirtualMemory`, `NtContinueEx`.
+Routine `CoSetErrorInfo` in the COM and Windows Runtime core (`combase.dll`) configures error info; invokes `combase!CErrorObject::AddRef`, `combase!COleTls::TLSAllocData`, `ntdll!RtlFreeHeap`; reaches syscall(s) `NtAlertThreadByThreadIdEx`, `NtAllocateVirtualMemory` and returns HRESULT.
 
 - **Internal Behavior / Modes:** Accesses per-thread `TEB` state (`NtCurrentTeb()`); Validates nullable/required pointer parameter(s) before body execution.
 - **Direct Callees:** `combase!CErrorObject::AddRef`, `combase!COleTls::TLSAllocData`, `ntdll!RtlFreeHeap`
@@ -6297,7 +6297,7 @@ if (res.has_value() && (*res >= 0)) { /* consume *res */ }
 
 **Kind:** `Function` | **Ordinal:** `348` | **RVA:** `0x1930F0` | **CC:** `stdcall` | **x86 stack:** `8B`
 
-Updates or configures outgoing call state within the COM runtime; delegates to `combase!COleTls::TLSAllocData`, `combase!wil::details::in1diag3::Return_Hr`.
+Routine `CoSetOutgoingCallState` in the COM and Windows Runtime core (`combase.dll`) configures outgoing call state; invokes `combase!COleTls::TLSAllocData`, `combase!wil::details::in1diag3::Return_Hr`; reports status codes such as `S_OK`.
 
 - **Internal Behavior / Modes:** Accesses per-thread `TEB` state (`NtCurrentTeb()`); Validates nullable/required pointer parameter(s) before body execution.
 - **Direct Callees:** `combase!COleTls::TLSAllocData`, `combase!wil::details::in1diag3::Return_Hr`
@@ -6352,7 +6352,7 @@ if (res.has_value() && (*res >= 0)) { /* consume *res */ }
 
 **Kind:** `Function` | **Ordinal:** `350` | **RVA:** `0x175190` | **CC:** `stdcall` | **x86 stack:** `0B` | [Microsoft Learn](https://learn.microsoft.com/en-us/windows/win32/api/combaseapi/nf-combaseapi-cosuspendclassobjects)
 
-Prevents any new activation requests from the SCM on all class objects registered within the process.
+Prevents any new activation requests from the SCM on all class objects registered across the process.
 
 - **Internal Behavior / Modes:** Executes 1 conditional branch(es) and 0 loop(s) across ~10 decompiled lines.
 - **Direct Callees:** `combase!CClassCache::SuspendProcessClassObjects`
@@ -6519,7 +6519,7 @@ if (auto res = CbNt::Layers::ComBase::InvokeCoUninitialize(); !res.has_value()) 
 
 **Kind:** `Function` | **Ordinal:** `358` | **RVA:** `0x138F00` | **CC:** `stdcall` | **x86 stack:** `4B`
 
-Executes COM runtime `unloading wow` operation in `combase.dll`; invoked by `combase!RegistrationStore::Context::RemoveComRegistrationEnt`, `combase!HandleIncomingCall`, `combase!CServerChannel::IsConnected`.
+Routine `CoUnloadingWOW` in the COM and Windows Runtime core (`combase.dll`) implements unloading WoW64; is called by `combase!RegistrationStore::Context::RemoveComRegistrationEnt`, `combase!HandleIncomingCall` and returns HRESULT.
 
 - **Internal Behavior / Modes:** Straight-line execution (~9 decompiled lines, zero internal branches).
 - **Callers (5 across corpus):** `combase!RegistrationStore::Context::RemoveComRegistrationEnt`, `combase!HandleIncomingCall`, `combase!CServerChannel::IsConnected`, `ole32!CoUnloadingWOW`
@@ -6590,7 +6590,7 @@ if (res.has_value() && (*res >= 0)) { /* consume *res */ }
 
 **Kind:** `Function` | **Ordinal:** `361` | **RVA:** `0x1D9AC0` | **CC:** `stdcall` | **x86 stack:** `4B`
 
-Executes COM runtime `vrf check thread state` operation in `combase.dll`; delegates to `combase!ComVerifierSettings::VerifyThreadStateEnabled`, `combase!StringCchCopyA`, `combase!CoVrfFormatInitUninitMessagesWithStacks`, `ntdll!RtlApplicationVerifierStop`; reaches syscall(s) `NtContinue`, `NtContinueEx`, `NtProtectVirtualMemory`.
+Routine `CoVrfCheckThreadState` in the COM and Windows Runtime core (`combase.dll`) implements vrf check thread state; invokes `combase!ComVerifierSettings::VerifyThreadStateEnabled`, `combase!StringCchCopyA`, `combase!CoVrfFormatInitUninitMessagesWithStacks`; reaches syscall(s) `NtContinue`, `NtContinueEx` and returns HRESULT.
 
 - **Internal Behavior / Modes:** Accesses per-thread `TEB` state (`NtCurrentTeb()`); Validates nullable/required pointer parameter(s) before body execution.
 - **Direct Callees:** `combase!ComVerifierSettings::VerifyThreadStateEnabled`, `combase!StringCchCopyA`, `combase!CoVrfFormatInitUninitMessagesWithStacks`, `ntdll!RtlApplicationVerifierStop`
@@ -6612,7 +6612,7 @@ if (res.has_value() && (*res >= 0)) { /* consume *res */ }
 
 **Kind:** `Function` | **Ordinal:** `362` | **RVA:** `0x1DA0C0` | **CC:** `stdcall` | **x86 stack:** `4B`
 
-Executes COM runtime `vrf get thread state` operation in `combase.dll`; delegates to `combase!ComVerifierSettings::VerifyThreadStateEnabled`, `combase!COleTls::TLSAllocData`, `ntdll!RtlAllocateHeap`; reaches syscall(s) `NtAlertThreadByThreadIdEx`, `NtAllocateVirtualMemory`, `NtContinueEx`.
+Routine `CoVrfGetThreadState` in the COM and Windows Runtime core (`combase.dll`) implements vrf get thread state; invokes `combase!ComVerifierSettings::VerifyThreadStateEnabled`, `combase!COleTls::TLSAllocData`, `ntdll!RtlAllocateHeap`; reaches syscall(s) `NtAlertThreadByThreadIdEx`, `NtAllocateVirtualMemory` and returns HRESULT.
 
 - **Internal Behavior / Modes:** Accesses per-thread `TEB` state (`NtCurrentTeb()`); Dynamically allocates temporary or output heap memory.
 - **Direct Callees:** `combase!ComVerifierSettings::VerifyThreadStateEnabled`, `combase!COleTls::TLSAllocData`, `ntdll!RtlAllocateHeap`
@@ -6635,7 +6635,7 @@ if (res.has_value() && (*res >= 0)) { /* consume *res */ }
 
 **Kind:** `Function` | **Ordinal:** `363` | **RVA:** `0x1DA1A0` | **CC:** `stdcall` | **x86 stack:** `4B`
 
-Executes COM runtime `vrf release thread state` operation in `combase.dll`; delegates to `combase!operator delete`.
+Routine `CoVrfReleaseThreadState` in the COM and Windows Runtime core (`combase.dll`) implements vrf release thread state; invokes `combase!operator delete`.
 
 - **Internal Behavior / Modes:** Validates nullable/required pointer parameter(s) before body execution.
 - **Direct Callees:** `combase!operator delete`
@@ -6762,7 +6762,7 @@ if (res.has_value() && (*res >= 0)) { /* consume *res */ }
 
 **Kind:** `Function` | **Ordinal:** `368` | **RVA:** `0x16E8F0` | **CC:** `stdcall` | **x86 stack:** `12B`
 
-Executes Modern COM/WinRT runtime `dcom channel set h result` operation in `combase.dll`; delegates to `combase!ObjectLibrary::PolymorphicType<ObjectLibrary::OneOf<...>`, `combase!ObjectLibrary::PolymorphicType<ObjectLibrary::OneOf<...>`.
+Routine `DcomChannelSetHResult` in the COM and Windows Runtime core (`combase.dll`) implements dcom channel set h result; invokes `combase!ObjectLibrary::PolymorphicType<ObjectLibrary::OneOf<...>` and returns HRESULT.
 
 - **Internal Behavior / Modes:** Accesses per-thread `TEB` state (`NtCurrentTeb()`); Validates nullable/required pointer parameter(s) before body execution.
 - **Direct Callees:** `combase!ObjectLibrary::PolymorphicType<ObjectLibrary::OneOf<...>`
@@ -6786,7 +6786,7 @@ if (res.has_value() && (*res >= 0)) { /* consume *res */ }
 
 **Kind:** `Function` | **Ordinal:** `369` | **RVA:** `0x1C5560` | **CC:** `stdcall` | **x86 stack:** `8B`
 
-Executes Modern COM/WinRT runtime `dll debug object rpc hook` operation in `combase.dll`; operates directly in `combase.dll` with `2` parameter(s).
+Routine `DllDebugObjectRPCHook` in the COM and Windows Runtime core (`combase.dll`) implements dll debug object RPC hook, taking 2 argument(s) including `value`, `context`.
 
 - **Internal Behavior / Modes:** Straight-line execution (~9 decompiled lines, zero internal branches).
 - **Signature:** `std::uintptr_t CBNT_WINAPI DllDebugObjectRPCHook(std::int32_t value, void* context)`
@@ -6807,7 +6807,7 @@ if (res.has_value()) { /* consume *res */ }
 
 **Kind:** `Function` | **Ordinal:** `370` | **RVA:** `0x153380` | **CC:** `stdcall` | **x86 stack:** `8B`
 
-Executes Modern COM/WinRT runtime `dll get activation factory` operation in `combase.dll`; delegates to `combase!Microsoft::WRL::Module<1,Microsoft::WRL::Details::Defaul`, `combase!Microsoft::WRL::Details::GetActivationFactory<1>`.
+Routine `DllGetActivationFactory` in the COM and Windows Runtime core (`combase.dll`) implements dll get activation factory; invokes `combase!Microsoft::WRL::Module<1,Microsoft::WRL::Details::Defaul`, `combase!Microsoft::WRL::Details::GetActivationFactory<1>` and returns HRESULT.
 
 - **Internal Behavior / Modes:** Straight-line execution (~11 decompiled lines, zero internal branches).
 - **Direct Callees:** `combase!Microsoft::WRL::Module<1,Microsoft::WRL::Details::Defaul`, `combase!Microsoft::WRL::Details::GetActivationFactory<1>`
@@ -6859,7 +6859,7 @@ if (res.has_value() && (*res >= 0)) { /* consume *res */ }
 
 **Kind:** `Function` | **Ordinal:** `372` | **RVA:** `0x1AFED0` | **CC:** `stdcall` | **x86 stack:** `8B`
 
-Enables hook object within the Modern COM/WinRT runtime; delegates to `combase!HkFindAndLoadDll`.
+Routine `EnableHookObject` in the COM and Windows Runtime core (`combase.dll`) enables hook object; invokes `combase!HkFindAndLoadDll`; reports status codes such as `E_UNEXPECTED` and returns HRESULT.
 
 - **Internal Behavior / Modes:** Validates nullable/required pointer parameter(s) before body execution.
 - **Direct Callees:** `combase!HkFindAndLoadDll`
@@ -6905,7 +6905,7 @@ if (res.has_value() && (*res >= 0)) { /* consume *res */ }
 
 **Kind:** `Function` | **Ordinal:** `374` | **RVA:** `0x100A00` | **CC:** `stdcall` | **x86 stack:** `12B`
 
-Releases prop variant array worker within the Modern COM/WinRT runtime; delegates to `combase!PropVariantClearWorker`.
+Routine `FreePropVariantArrayWorker` in the COM and Windows Runtime core (`combase.dll`) frees prop variant array worker; invokes `combase!PropVariantClearWorker`; reports status codes such as `S_OK`, `E_INVALIDARG` and returns HRESULT.
 
 - **Internal Behavior / Modes:** Validates nullable/required pointer parameter(s) before body execution.
 - **Direct Callees:** `combase!PropVariantClearWorker`
@@ -6929,7 +6929,7 @@ if (res.has_value() && (*res >= 0)) { /* consume *res */ }
 
 **Kind:** `Function` | **Ordinal:** `375` | **RVA:** `0x146BC0` | **CC:** `stdcall` | **x86 stack:** `8B`
 
-Retrieves catalog helper within the Modern COM/WinRT runtime; delegates to `combase!CComCatalog::InitializeCatalogIfNecessary`, `combase!CComCatalog::QueryInterface`, `combase!wil::details::in1diag3::Return_Hr`.
+Routine `GetCatalogHelper` in the COM and Windows Runtime core (`combase.dll`) retrieves catalog helper; invokes `combase!CComCatalog::InitializeCatalogIfNecessary`, `combase!CComCatalog::QueryInterface`, `combase!wil::details::in1diag3::Return_Hr`; reports status codes such as `S_OK`.
 
 - **Internal Behavior / Modes:** Executes 2 conditional branch(es) and 0 loop(s) across ~26 decompiled lines.
 - **Direct Callees:** `combase!CComCatalog::InitializeCatalogIfNecessary`, `combase!CComCatalog::QueryInterface`, `combase!wil::details::in1diag3::Return_Hr`
@@ -6977,7 +6977,7 @@ if (res.has_value() && (*res >= 0)) { /* consume *res */ }
 
 **Kind:** `Function` | **Ordinal:** `377` | **RVA:** `0xD05C0` | **CC:** `stdcall` | **x86 stack:** `8B`
 
-Retrieves func descs within the Modern COM/WinRT runtime; delegates to `combase!GetFuncDescs`.
+Routine `GetFuncDescs` in the COM and Windows Runtime core (`combase.dll`) retrieves func descs; invokes `combase!GetFuncDescs`; reports status codes such as `S_OK`.
 
 - **Internal Behavior / Modes:** Validates nullable/required pointer parameter(s) before body execution.
 - **Direct Callees:** `combase!GetFuncDescs`
@@ -6987,7 +6987,7 @@ Retrieves func descs within the Modern COM/WinRT runtime; delegates to `combase!
 | # | Parameter | Type | Dir | Size (x64/x86) | Description |
 | ---: | :--- | :--- | :---: | :---: | :--- |
 | 0 | `pRefTypeInfo` | `void*` | `inout` | `8/4B` | Pointer (`void*`) referencing ref type info storage. |
-| 1 | `contextValue` | `std::uintptr_t` | `in, opt` | `8/4B` | Value parameter (`std::uintptr_t`) specifying context value. |
+| 1 | `__int64` | `std::uintptr_t` | `in, opt` | `8/4B` | `std::uintptr_t` argument forwarded by `GetFuncDescs` directly into `GetFuncDescs` (slot 1) during COM/WinRT runtime processing. |
 
 - **Returns:** Returns `std::uintptr_t`.
 - **Possible Error / Status Codes:** `S_OK`
@@ -7075,8 +7075,8 @@ MIDL user-marshal helper in `combase.dll` that releases unmarshaled resources ow
 
 | # | Parameter | Type | Dir | Size (x64/x86) | Description |
 | ---: | :--- | :--- | :---: | :---: | :--- |
-| 0 | `rpcFlags` | `std::uint32_t*` | `in` | `8/4B` | Bitmask or mode selector (`std::uint32_t*`) controlling rpc flags behavior. |
-| 1 | `userObject` | `HACCEL*` | `in` | `8/4B` | Pointer (`HACCEL*`) referencing user object storage. |
+| 0 | `comFlags` | `std::uint32_t*` | `in` | `8/4B` | `std::uint32_t*` bitmask tested by `HACCEL_UserFree` to select COM/WinRT runtime execution options. |
+| 1 | `comDataPtr` | `HACCEL*` | `in` | `8/4B` | `HACCEL*` COM/WinRT runtime argument supplied to `HACCEL_UserFree` (slot 1). |
 
 - **Returns:** None (`void`); does not return a status value.
 - **Status and boundary behavior** None (void return; no error channel observed in Build 26340).
@@ -7097,8 +7097,8 @@ MIDL user-marshal helper in `combase.dll` that releases unmarshaled resources ow
 
 | # | Parameter | Type | Dir | Size (x64/x86) | Description |
 | ---: | :--- | :--- | :---: | :---: | :--- |
-| 0 | `rpcFlags` | `std::uint32_t*` | `in` | `8/4B` | Bitmask or mode selector (`std::uint32_t*`) controlling rpc flags behavior. |
-| 1 | `userObject` | `HACCEL*` | `in` | `8/4B` | Pointer (`HACCEL*`) referencing user object storage. |
+| 0 | `comFlags` | `std::uint32_t*` | `in` | `8/4B` | `std::uint32_t*` bitmask tested by `HACCEL_UserFree64` to select COM/WinRT runtime execution options. |
+| 1 | `comDataPtr` | `HACCEL*` | `in` | `8/4B` | `HACCEL*` COM/WinRT runtime argument supplied to `HACCEL_UserFree64` (slot 1). |
 
 - **Returns:** None (`void`); does not return a status value.
 - **Status and boundary behavior** None (void return; no error channel observed in Build 26340).
@@ -7119,9 +7119,9 @@ MIDL user-marshal helper in `combase.dll` that serializes into an NDR wire buffe
 
 | # | Parameter | Type | Dir | Size (x64/x86) | Description |
 | ---: | :--- | :--- | :---: | :---: | :--- |
-| 0 | `rpcFlags` | `std::uint32_t*` | `in` | `8/4B` | Bitmask or mode selector (`std::uint32_t*`) controlling rpc flags behavior. |
+| 0 | `comFlags` | `std::uint32_t*` | `in` | `8/4B` | `std::uint32_t*` bitmask tested by `HACCEL_UserMarshal` to select COM/WinRT runtime execution options. |
 | 1 | `wireBuffer` | `std::uint8_t*` | `inout` | `8/4B` | Pointer (`std::uint8_t*`) referencing wire buffer storage. |
-| 2 | `userObject` | `HACCEL*` | `in` | `8/4B` | Pointer (`HACCEL*`) referencing user object storage. |
+| 2 | `comDataPtr` | `HACCEL*` | `in` | `8/4B` | `HACCEL*` COM/WinRT runtime argument consumed by `HACCEL_UserMarshal` when dispatching through `IsInSendMessageExPresent`. |
 
 - **Returns:** `std::uint8_t*`: valid handle/pointer on success, or `nullptr` on failure.
 - **Possible Error / Status Codes:** `E_NOTIMPL`
@@ -7143,9 +7143,9 @@ MIDL user-marshal helper in `combase.dll` that serializes into an NDR wire buffe
 
 | # | Parameter | Type | Dir | Size (x64/x86) | Description |
 | ---: | :--- | :--- | :---: | :---: | :--- |
-| 0 | `rpcFlags` | `std::uint32_t*` | `in` | `8/4B` | Bitmask or mode selector (`std::uint32_t*`) controlling rpc flags behavior. |
+| 0 | `comFlags` | `std::uint32_t*` | `in` | `8/4B` | `std::uint32_t*` bitmask tested by `HACCEL_UserMarshal64` to select COM/WinRT runtime execution options. |
 | 1 | `wireBuffer` | `std::uint8_t*` | `inout` | `8/4B` | Pointer (`std::uint8_t*`) referencing wire buffer storage. |
-| 2 | `userObject` | `HACCEL*` | `in` | `8/4B` | Pointer (`HACCEL*`) referencing user object storage. |
+| 2 | `comDataPtr` | `HACCEL*` | `in` | `8/4B` | `HACCEL*` COM/WinRT runtime argument consumed by `HACCEL_UserMarshal64` when dispatching through `IsInSendMessageExPresent`. |
 
 - **Returns:** `std::uint8_t*`: valid handle/pointer on success, or `nullptr` on failure.
 - **Possible Error / Status Codes:** `E_NOTIMPL`
@@ -7167,9 +7167,9 @@ MIDL user-marshal helper in `combase.dll` that computes the NDR wire buffer size
 
 | # | Parameter | Type | Dir | Size (x64/x86) | Description |
 | ---: | :--- | :--- | :---: | :---: | :--- |
-| 0 | `rpcFlags` | `std::uint32_t*` | `in` | `8/4B` | Bitmask or mode selector (`std::uint32_t*`) controlling rpc flags behavior. |
+| 0 | `comFlags` | `std::uint32_t*` | `in` | `8/4B` | `std::uint32_t*` bitmask tested by `HACCEL_UserSize` to select COM/WinRT runtime execution options. |
 | 1 | `wireSize` | `std::uint32_t` | `in` | `4/4B` | Count or size value (`std::uint32_t`) specifying the extent of wire size. |
-| 2 | `userObject` | `HACCEL*` | `in` | `8/4B` | Pointer (`HACCEL*`) referencing user object storage. |
+| 2 | `comDataPtr` | `HACCEL*` | `in` | `8/4B` | `HACCEL*` COM/WinRT runtime argument consumed by `HACCEL_UserSize` when dispatching through `IsInSendMessageExPresent`. |
 
 - **Returns:** Returns `std::uint32_t`.
 - **Possible Error / Status Codes:** `E_NOTIMPL`
@@ -7191,9 +7191,9 @@ MIDL user-marshal helper in `combase.dll` that computes the NDR wire buffer size
 
 | # | Parameter | Type | Dir | Size (x64/x86) | Description |
 | ---: | :--- | :--- | :---: | :---: | :--- |
-| 0 | `rpcFlags` | `std::uint32_t*` | `in` | `8/4B` | Bitmask or mode selector (`std::uint32_t*`) controlling rpc flags behavior. |
+| 0 | `comFlags` | `std::uint32_t*` | `in` | `8/4B` | `std::uint32_t*` bitmask tested by `HACCEL_UserSize64` to select COM/WinRT runtime execution options. |
 | 1 | `wireSize` | `std::uint32_t` | `in` | `4/4B` | Count or size value (`std::uint32_t`) specifying the extent of wire size. |
-| 2 | `userObject` | `HACCEL*` | `in` | `8/4B` | Pointer (`HACCEL*`) referencing user object storage. |
+| 2 | `comDataPtr` | `HACCEL*` | `in` | `8/4B` | `HACCEL*` COM/WinRT runtime argument consumed by `HACCEL_UserSize64` when dispatching through `IsInSendMessageExPresent`. |
 
 - **Returns:** Returns `std::uint32_t`.
 - **Possible Error / Status Codes:** `E_NOTIMPL`
@@ -7215,9 +7215,9 @@ MIDL user-marshal helper in `combase.dll` that deserializes from an NDR wire buf
 
 | # | Parameter | Type | Dir | Size (x64/x86) | Description |
 | ---: | :--- | :--- | :---: | :---: | :--- |
-| 0 | `rpcFlags` | `std::uint32_t*` | `in` | `8/4B` | Bitmask or mode selector (`std::uint32_t*`) controlling rpc flags behavior. |
+| 0 | `comFlags` | `std::uint32_t*` | `in` | `8/4B` | `std::uint32_t*` bitmask tested by `HACCEL_UserUnmarshal` to select COM/WinRT runtime execution options. |
 | 1 | `wireBuffer` | `std::uint8_t*` | `inout` | `8/4B` | Pointer (`std::uint8_t*`) referencing wire buffer storage. |
-| 2 | `userObject` | `HACCEL*` | `in` | `8/4B` | Pointer (`HACCEL*`) referencing user object storage. |
+| 2 | `comDataPtr` | `HACCEL*` | `in` | `8/4B` | `HACCEL*` COM/WinRT runtime argument consumed by `HACCEL_UserUnmarshal` when dispatching through `IsInSendMessageExPresent`. |
 
 - **Returns:** `std::uint8_t*`: valid handle/pointer on success, or `nullptr` on failure.
 - **Possible Error / Status Codes:** `E_NOTIMPL`, `RPC_S_OK`, `RPC_S_INVALID_ARG`, `ERROR_INVALID_PARAMETER`, `ERROR_SUCCESS`, `ERROR_INVALID_USER_BUFFER`
@@ -7239,9 +7239,9 @@ MIDL user-marshal helper in `combase.dll` that deserializes from an NDR wire buf
 
 | # | Parameter | Type | Dir | Size (x64/x86) | Description |
 | ---: | :--- | :--- | :---: | :---: | :--- |
-| 0 | `rpcFlags` | `std::uint32_t*` | `in` | `8/4B` | Bitmask or mode selector (`std::uint32_t*`) controlling rpc flags behavior. |
+| 0 | `comFlags` | `std::uint32_t*` | `in` | `8/4B` | `std::uint32_t*` bitmask tested by `HACCEL_UserUnmarshal64` to select COM/WinRT runtime execution options. |
 | 1 | `wireBuffer` | `std::uint8_t*` | `inout` | `8/4B` | Pointer (`std::uint8_t*`) referencing wire buffer storage. |
-| 2 | `userObject` | `HACCEL*` | `in` | `8/4B` | Pointer (`HACCEL*`) referencing user object storage. |
+| 2 | `comDataPtr` | `HACCEL*` | `in` | `8/4B` | `HACCEL*` COM/WinRT runtime argument consumed by `HACCEL_UserUnmarshal64` when dispatching through `IsInSendMessageExPresent`. |
 
 - **Returns:** `std::uint8_t*`: valid handle/pointer on success, or `nullptr` on failure.
 - **Possible Error / Status Codes:** `E_NOTIMPL`, `RPC_S_OK`, `RPC_S_INVALID_ARG`, `ERROR_INVALID_PARAMETER`, `ERROR_SUCCESS`, `ERROR_INVALID_USER_BUFFER`
@@ -7264,8 +7264,8 @@ MIDL user-marshal helper in `combase.dll` that releases unmarshaled resources ow
 
 | # | Parameter | Type | Dir | Size (x64/x86) | Description |
 | ---: | :--- | :--- | :---: | :---: | :--- |
-| 0 | `rpcFlags` | `std::uint32_t*` | `in` | `8/4B` | Bitmask or mode selector (`std::uint32_t*`) controlling rpc flags behavior. |
-| 1 | `userObject` | `HBITMAP*` | `in` | `8/4B` | Pointer (`HBITMAP*`) referencing user object storage. |
+| 0 | `comFlags` | `std::uint32_t*` | `in` | `8/4B` | `std::uint32_t*` bitmask tested by `HBITMAP_UserFree` to select COM/WinRT runtime execution options. |
+| 1 | `hbitmap` | `HBITMAP*` | `in` | `8/4B` | `HBITMAP*` argument (`hbitmap`) recovered from binary symbol analysis for COM/WinRT runtime routine `HBITMAP_UserFree`. |
 
 - **Returns:** None (`void`); does not return a status value.
 - **Possible Error / Status Codes:** `E_NOTIMPL`
@@ -7287,8 +7287,8 @@ MIDL user-marshal helper in `combase.dll` that releases unmarshaled resources ow
 
 | # | Parameter | Type | Dir | Size (x64/x86) | Description |
 | ---: | :--- | :--- | :---: | :---: | :--- |
-| 0 | `rpcFlags` | `std::uint32_t*` | `in` | `8/4B` | Bitmask or mode selector (`std::uint32_t*`) controlling rpc flags behavior. |
-| 1 | `userObject` | `HBITMAP*` | `in` | `8/4B` | Pointer (`HBITMAP*`) referencing user object storage. |
+| 0 | `comFlags` | `std::uint32_t*` | `in` | `8/4B` | `std::uint32_t*` bitmask tested by `HBITMAP_UserFree64` to select COM/WinRT runtime execution options. |
+| 1 | `hbitmap` | `HBITMAP*` | `in` | `8/4B` | `HBITMAP*` argument (`hbitmap`) recovered from binary symbol analysis for COM/WinRT runtime routine `HBITMAP_UserFree64`. |
 
 - **Returns:** None (`void`); does not return a status value.
 - **Possible Error / Status Codes:** `E_NOTIMPL`
@@ -7311,9 +7311,9 @@ MIDL user-marshal helper in `combase.dll` that serializes into an NDR wire buffe
 
 | # | Parameter | Type | Dir | Size (x64/x86) | Description |
 | ---: | :--- | :--- | :---: | :---: | :--- |
-| 0 | `rpcFlags` | `std::uint32_t*` | `in` | `8/4B` | Bitmask or mode selector (`std::uint32_t*`) controlling rpc flags behavior. |
+| 0 | `comFlags` | `std::uint32_t*` | `in` | `8/4B` | `std::uint32_t*` bitmask tested by `HBITMAP_UserMarshal` to select COM/WinRT runtime execution options. |
 | 1 | `wireBuffer` | `std::uint8_t*` | `inout` | `8/4B` | Pointer (`std::uint8_t*`) referencing wire buffer storage. |
-| 2 | `userObject` | `HBITMAP*` | `in` | `8/4B` | Pointer (`HBITMAP*`) referencing user object storage. |
+| 2 | `hbitmap` | `HBITMAP*` | `in` | `8/4B` | `HBITMAP*` argument (`hbitmap`) recovered from binary symbol analysis for COM/WinRT runtime routine `HBITMAP_UserMarshal`. |
 
 - **Returns:** `std::uint8_t*`: valid handle/pointer on success, or `nullptr` on failure.
 - **Possible Error / Status Codes:** `E_NOTIMPL`
@@ -7337,9 +7337,9 @@ MIDL user-marshal helper in `combase.dll` that serializes into an NDR wire buffe
 
 | # | Parameter | Type | Dir | Size (x64/x86) | Description |
 | ---: | :--- | :--- | :---: | :---: | :--- |
-| 0 | `rpcFlags` | `std::uint32_t*` | `in` | `8/4B` | Bitmask or mode selector (`std::uint32_t*`) controlling rpc flags behavior. |
+| 0 | `comFlags` | `std::uint32_t*` | `in` | `8/4B` | `std::uint32_t*` bitmask tested by `HBITMAP_UserMarshal64` to select COM/WinRT runtime execution options. |
 | 1 | `wireBuffer` | `std::uint8_t*` | `inout` | `8/4B` | Pointer (`std::uint8_t*`) referencing wire buffer storage. |
-| 2 | `userObject` | `HBITMAP*` | `in` | `8/4B` | Pointer (`HBITMAP*`) referencing user object storage. |
+| 2 | `hbitmap` | `HBITMAP*` | `in` | `8/4B` | `HBITMAP*` argument (`hbitmap`) recovered from binary symbol analysis for COM/WinRT runtime routine `HBITMAP_UserMarshal64`. |
 
 - **Returns:** `std::uint8_t*`: valid handle/pointer on success, or `nullptr` on failure.
 - **Possible Error / Status Codes:** `E_NOTIMPL`
@@ -7363,9 +7363,9 @@ MIDL user-marshal helper in `combase.dll` that computes the NDR wire buffer size
 
 | # | Parameter | Type | Dir | Size (x64/x86) | Description |
 | ---: | :--- | :--- | :---: | :---: | :--- |
-| 0 | `rpcFlags` | `std::uint32_t*` | `in` | `8/4B` | Bitmask or mode selector (`std::uint32_t*`) controlling rpc flags behavior. |
+| 0 | `comFlags` | `std::uint32_t*` | `in` | `8/4B` | `std::uint32_t*` bitmask tested by `HBITMAP_UserSize` to select COM/WinRT runtime execution options. |
 | 1 | `wireSize` | `std::uint32_t` | `in` | `4/4B` | Count or size value (`std::uint32_t`) specifying the extent of wire size. |
-| 2 | `userObject` | `HBITMAP*` | `in` | `8/4B` | Pointer (`HBITMAP*`) referencing user object storage. |
+| 2 | `hbitmap` | `HBITMAP*` | `in` | `8/4B` | `HBITMAP*` argument (`hbitmap`) recovered from binary symbol analysis for COM/WinRT runtime routine `HBITMAP_UserSize`. |
 
 - **Returns:** Returns `std::uint32_t`.
 - **Possible Error / Status Codes:** `E_NOTIMPL`
@@ -7389,9 +7389,9 @@ MIDL user-marshal helper in `combase.dll` that computes the NDR wire buffer size
 
 | # | Parameter | Type | Dir | Size (x64/x86) | Description |
 | ---: | :--- | :--- | :---: | :---: | :--- |
-| 0 | `rpcFlags` | `std::uint32_t*` | `in` | `8/4B` | Bitmask or mode selector (`std::uint32_t*`) controlling rpc flags behavior. |
+| 0 | `comFlags` | `std::uint32_t*` | `in` | `8/4B` | `std::uint32_t*` bitmask tested by `HBITMAP_UserSize64` to select COM/WinRT runtime execution options. |
 | 1 | `wireSize` | `std::uint32_t` | `in` | `4/4B` | Count or size value (`std::uint32_t`) specifying the extent of wire size. |
-| 2 | `userObject` | `HBITMAP*` | `in` | `8/4B` | Pointer (`HBITMAP*`) referencing user object storage. |
+| 2 | `hbitmap` | `HBITMAP*` | `in` | `8/4B` | `HBITMAP*` argument (`hbitmap`) recovered from binary symbol analysis for COM/WinRT runtime routine `HBITMAP_UserSize64`. |
 
 - **Returns:** Returns `std::uint32_t`.
 - **Possible Error / Status Codes:** `E_NOTIMPL`
@@ -7414,9 +7414,9 @@ MIDL user-marshal helper in `combase.dll` that deserializes from an NDR wire buf
 
 | # | Parameter | Type | Dir | Size (x64/x86) | Description |
 | ---: | :--- | :--- | :---: | :---: | :--- |
-| 0 | `rpcFlags` | `std::uint32_t*` | `in` | `8/4B` | Bitmask or mode selector (`std::uint32_t*`) controlling rpc flags behavior. |
+| 0 | `pFlags` | `std::uint32_t*` | `in` | `8/4B` | `std::uint32_t*` argument forwarded by `HBITMAP_UserUnmarshal` directly into `marshalInfo` (slot 0) during COM/WinRT runtime processing. |
 | 1 | `wireBuffer` | `std::uint8_t*` | `inout` | `8/4B` | Pointer (`std::uint8_t*`) referencing wire buffer storage. |
-| 2 | `userObject` | `HBITMAP*` | `in` | `8/4B` | Pointer (`HBITMAP*`) referencing user object storage. |
+| 2 | `pHBitmap` | `HBITMAP*` | `in` | `8/4B` | `HBITMAP*` argument (`pHBitmap`) recovered from binary symbol analysis for COM/WinRT runtime routine `HBITMAP_UserUnmarshal`. |
 
 - **Returns:** `std::uint8_t*`: valid handle/pointer on success, or `nullptr` on failure.
 - **Possible Error / Status Codes:** `E_NOTIMPL`
@@ -7439,9 +7439,9 @@ MIDL user-marshal helper in `combase.dll` that deserializes from an NDR wire buf
 
 | # | Parameter | Type | Dir | Size (x64/x86) | Description |
 | ---: | :--- | :--- | :---: | :---: | :--- |
-| 0 | `rpcFlags` | `std::uint32_t*` | `in` | `8/4B` | Bitmask or mode selector (`std::uint32_t*`) controlling rpc flags behavior. |
+| 0 | `pFlags` | `std::uint32_t*` | `in` | `8/4B` | `std::uint32_t*` argument forwarded by `HBITMAP_UserUnmarshal64` directly into `marshalInfo` (slot 0) during COM/WinRT runtime processing. |
 | 1 | `wireBuffer` | `std::uint8_t*` | `inout` | `8/4B` | Pointer (`std::uint8_t*`) referencing wire buffer storage. |
-| 2 | `userObject` | `HBITMAP*` | `in` | `8/4B` | Pointer (`HBITMAP*`) referencing user object storage. |
+| 2 | `hbitmap` | `HBITMAP*` | `in` | `8/4B` | `HBITMAP*` argument forwarded by `HBITMAP_UserUnmarshal64` directly into `HBITMAP_UserUnmarshalWorker64` (slot 2) during COM/WinRT runtime processing. |
 
 - **Returns:** `std::uint8_t*`: valid handle/pointer on success, or `nullptr` on failure.
 - **Possible Error / Status Codes:** `E_NOTIMPL`
@@ -7463,7 +7463,7 @@ MIDL user-marshal helper in `combase.dll` that releases unmarshaled resources ow
 
 | # | Parameter | Type | Dir | Size (x64/x86) | Description |
 | ---: | :--- | :--- | :---: | :---: | :--- |
-| 0 | `rpcFlags` | `std::uint32_t*` | `in` | `8/4B` | Bitmask or mode selector (`std::uint32_t*`) controlling rpc flags behavior. |
+| 0 | `comFlags` | `std::uint32_t*` | `in` | `8/4B` | `std::uint32_t*` bitmask tested by `HBRUSH_UserFree` to select COM/WinRT runtime execution options. |
 | 1 | `hBRUSH` | `void**` | `out` | `8/4B` | Address of a pointer variable (`void**`) that receives the returned brush. |
 
 - **Returns:** None (`void`); does not return a status value.
@@ -7486,7 +7486,7 @@ MIDL user-marshal helper in `combase.dll` that releases unmarshaled resources ow
 
 | # | Parameter | Type | Dir | Size (x64/x86) | Description |
 | ---: | :--- | :--- | :---: | :---: | :--- |
-| 0 | `rpcFlags` | `std::uint32_t*` | `in` | `8/4B` | Bitmask or mode selector (`std::uint32_t*`) controlling rpc flags behavior. |
+| 0 | `comFlags` | `std::uint32_t*` | `in` | `8/4B` | `std::uint32_t*` bitmask tested by `HBRUSH_UserFree64` to select COM/WinRT runtime execution options. |
 | 1 | `hBRUSH` | `void**` | `out` | `8/4B` | Address of a pointer variable (`void**`) that receives the returned brush. |
 
 - **Returns:** None (`void`); does not return a status value.
@@ -7509,9 +7509,9 @@ MIDL user-marshal helper in `combase.dll` that serializes into an NDR wire buffe
 
 | # | Parameter | Type | Dir | Size (x64/x86) | Description |
 | ---: | :--- | :--- | :---: | :---: | :--- |
-| 0 | `rpcFlags` | `std::uint32_t*` | `in` | `8/4B` | Bitmask or mode selector (`std::uint32_t*`) controlling rpc flags behavior. |
+| 0 | `comFlags` | `std::uint32_t*` | `in` | `8/4B` | `std::uint32_t*` bitmask tested by `HBRUSH_UserMarshal` to select COM/WinRT runtime execution options. |
 | 1 | `wireBuffer` | `std::uint8_t*` | `inout` | `8/4B` | Pointer (`std::uint8_t*`) referencing wire buffer storage. |
-| 2 | `userObject` | `HWND*` | `in` | `8/4B` | Pointer (`HWND*`) referencing user object storage. |
+| 2 | `comDataPtr` | `HWND*` | `in` | `8/4B` | `HWND*` COM/WinRT runtime argument consumed by `HBRUSH_UserMarshal` when dispatching through `IsInSendMessageExPresent`. |
 
 - **Returns:** `std::uint8_t*`: valid handle/pointer on success, or `nullptr` on failure.
 - **Possible Error / Status Codes:** `E_NOTIMPL`
@@ -7533,7 +7533,7 @@ MIDL user-marshal helper in `combase.dll` that serializes into an NDR wire buffe
 
 | # | Parameter | Type | Dir | Size (x64/x86) | Description |
 | ---: | :--- | :--- | :---: | :---: | :--- |
-| 0 | `rpcFlags` | `std::uint32_t*` | `in` | `8/4B` | Bitmask or mode selector (`std::uint32_t*`) controlling rpc flags behavior. |
+| 0 | `comFlags` | `std::uint32_t*` | `in` | `8/4B` | `std::uint32_t*` bitmask tested by `HBRUSH_UserMarshal64` to select COM/WinRT runtime execution options. |
 | 1 | `wireBuffer` | `std::uint8_t*` | `inout` | `8/4B` | Pointer (`std::uint8_t*`) referencing wire buffer storage. |
 | 2 | `hBRUSH` | `void**` | `out` | `8/4B` | Address of a pointer variable (`void**`) that receives the returned brush. |
 
@@ -7558,9 +7558,9 @@ MIDL user-marshal helper in `combase.dll` that computes the NDR wire buffer size
 
 | # | Parameter | Type | Dir | Size (x64/x86) | Description |
 | ---: | :--- | :--- | :---: | :---: | :--- |
-| 0 | `rpcFlags` | `std::uint32_t*` | `in` | `8/4B` | Bitmask or mode selector (`std::uint32_t*`) controlling rpc flags behavior. |
+| 0 | `comFlags` | `std::uint32_t*` | `in` | `8/4B` | `std::uint32_t*` bitmask tested by `HBRUSH_UserSize` to select COM/WinRT runtime execution options. |
 | 1 | `wireSize` | `std::uint32_t` | `in` | `4/4B` | Count or size value (`std::uint32_t`) specifying the extent of wire size. |
-| 2 | `userObject` | `void*` | `in` | `8/4B` | Pointer (`void*`) referencing user object storage. |
+| 2 | `comBuffer` | `void*` | `in` | `8/4B` | `void*` COM/WinRT runtime argument consumed by `HBRUSH_UserSize` when dispatching through `IsInSendMessageExPresent`. |
 
 - **Returns:** Returns `std::uint32_t`.
 - **Possible Error / Status Codes:** `E_NOTIMPL`
@@ -7582,7 +7582,7 @@ MIDL user-marshal helper in `combase.dll` that computes the NDR wire buffer size
 
 | # | Parameter | Type | Dir | Size (x64/x86) | Description |
 | ---: | :--- | :--- | :---: | :---: | :--- |
-| 0 | `rpcFlags` | `std::uint32_t*` | `in` | `8/4B` | Bitmask or mode selector (`std::uint32_t*`) controlling rpc flags behavior. |
+| 0 | `comFlags` | `std::uint32_t*` | `in` | `8/4B` | `std::uint32_t*` bitmask tested by `HBRUSH_UserSize64` to select COM/WinRT runtime execution options. |
 | 1 | `wireSize` | `std::uint32_t` | `in` | `4/4B` | Count or size value (`std::uint32_t`) specifying the extent of wire size. |
 | 2 | `hBRUSH` | `void**` | `out` | `8/4B` | Address of a pointer variable (`void**`) that receives the returned brush. |
 
@@ -7607,9 +7607,9 @@ MIDL user-marshal helper in `combase.dll` that deserializes from an NDR wire buf
 
 | # | Parameter | Type | Dir | Size (x64/x86) | Description |
 | ---: | :--- | :--- | :---: | :---: | :--- |
-| 0 | `rpcFlags` | `std::uint32_t*` | `in` | `8/4B` | Bitmask or mode selector (`std::uint32_t*`) controlling rpc flags behavior. |
+| 0 | `comFlags` | `std::uint32_t*` | `in` | `8/4B` | `std::uint32_t*` bitmask tested by `HBRUSH_UserUnmarshal` to select COM/WinRT runtime execution options. |
 | 1 | `wireBuffer` | `std::uint8_t*` | `inout` | `8/4B` | Pointer (`std::uint8_t*`) referencing wire buffer storage. |
-| 2 | `userObject` | `HWND*` | `in` | `8/4B` | Pointer (`HWND*`) referencing user object storage. |
+| 2 | `comDataPtr` | `HWND*` | `in` | `8/4B` | `HWND*` COM/WinRT runtime argument consumed by `HBRUSH_UserUnmarshal` when dispatching through `IsInSendMessageExPresent`. |
 
 - **Returns:** `std::uint8_t*`: valid handle/pointer on success, or `nullptr` on failure.
 - **Possible Error / Status Codes:** `E_NOTIMPL`, `RPC_S_OK`, `RPC_S_INVALID_ARG`, `ERROR_INVALID_PARAMETER`, `ERROR_SUCCESS`, `ERROR_INVALID_USER_BUFFER`
@@ -7631,7 +7631,7 @@ MIDL user-marshal helper in `combase.dll` that deserializes from an NDR wire buf
 
 | # | Parameter | Type | Dir | Size (x64/x86) | Description |
 | ---: | :--- | :--- | :---: | :---: | :--- |
-| 0 | `rpcFlags` | `std::uint32_t*` | `in` | `8/4B` | Bitmask or mode selector (`std::uint32_t*`) controlling rpc flags behavior. |
+| 0 | `comFlags` | `std::uint32_t*` | `in` | `8/4B` | `std::uint32_t*` bitmask tested by `HBRUSH_UserUnmarshal64` to select COM/WinRT runtime execution options. |
 | 1 | `wireBuffer` | `std::uint8_t*` | `inout` | `8/4B` | Pointer (`std::uint8_t*`) referencing wire buffer storage. |
 | 2 | `hBRUSH` | `void**` | `out` | `8/4B` | Address of a pointer variable (`void**`) that receives the returned brush. |
 
@@ -7657,8 +7657,8 @@ MIDL user-marshal helper in `combase.dll` that releases unmarshaled resources ow
 
 | # | Parameter | Type | Dir | Size (x64/x86) | Description |
 | ---: | :--- | :--- | :---: | :---: | :--- |
-| 0 | `rpcFlags` | `std::uint32_t*` | `in` | `8/4B` | Bitmask or mode selector (`std::uint32_t*`) controlling rpc flags behavior. |
-| 1 | `userObject` | `HDC*` | `in` | `8/4B` | Pointer (`HDC*`) referencing user object storage. |
+| 0 | `comFlags` | `std::uint32_t*` | `in` | `8/4B` | `std::uint32_t*` bitmask tested by `HDC_UserFree` to select COM/WinRT runtime execution options. |
+| 1 | `comDataPtr` | `HDC*` | `in` | `8/4B` | `HDC*` COM/WinRT runtime argument consumed by `HDC_UserFree` when dispatching through `IsInSendMessageExPresent`. |
 
 - **Returns:** None (`void`); does not return a status value.
 - **Possible Error / Status Codes:** `E_NOTIMPL`
@@ -7679,8 +7679,8 @@ MIDL user-marshal helper in `combase.dll` that releases unmarshaled resources ow
 
 | # | Parameter | Type | Dir | Size (x64/x86) | Description |
 | ---: | :--- | :--- | :---: | :---: | :--- |
-| 0 | `rpcFlags` | `std::uint32_t*` | `in` | `8/4B` | Bitmask or mode selector (`std::uint32_t*`) controlling rpc flags behavior. |
-| 1 | `userObject` | `HDC*` | `in` | `8/4B` | Pointer (`HDC*`) referencing user object storage. |
+| 0 | `comFlags` | `std::uint32_t*` | `in` | `8/4B` | `std::uint32_t*` bitmask tested by `HDC_UserFree64` to select COM/WinRT runtime execution options. |
+| 1 | `comDataPtr` | `HDC*` | `in` | `8/4B` | `HDC*` COM/WinRT runtime argument supplied to `HDC_UserFree64` (slot 1). |
 
 - **Returns:** None (`void`); does not return a status value.
 - **Status and boundary behavior** None (void return; no error channel observed in Build 26340).
@@ -7701,9 +7701,9 @@ MIDL user-marshal helper in `combase.dll` that serializes into an NDR wire buffe
 
 | # | Parameter | Type | Dir | Size (x64/x86) | Description |
 | ---: | :--- | :--- | :---: | :---: | :--- |
-| 0 | `rpcFlags` | `std::uint32_t*` | `in` | `8/4B` | Bitmask or mode selector (`std::uint32_t*`) controlling rpc flags behavior. |
+| 0 | `comFlags` | `std::uint32_t*` | `in` | `8/4B` | `std::uint32_t*` bitmask tested by `HDC_UserMarshal` to select COM/WinRT runtime execution options. |
 | 1 | `wireBuffer` | `std::uint8_t*` | `inout` | `8/4B` | Pointer (`std::uint8_t*`) referencing wire buffer storage. |
-| 2 | `userObject` | `HDC*` | `in` | `8/4B` | Pointer (`HDC*`) referencing user object storage. |
+| 2 | `comDataPtr` | `HDC*` | `in` | `8/4B` | `HDC*` COM/WinRT runtime argument consumed by `HDC_UserMarshal` when dispatching through `IsInSendMessageExPresent`. |
 
 - **Returns:** `std::uint8_t*`: valid handle/pointer on success, or `nullptr` on failure.
 - **Possible Error / Status Codes:** `E_NOTIMPL`
@@ -7725,9 +7725,9 @@ MIDL user-marshal helper in `combase.dll` that serializes into an NDR wire buffe
 
 | # | Parameter | Type | Dir | Size (x64/x86) | Description |
 | ---: | :--- | :--- | :---: | :---: | :--- |
-| 0 | `rpcFlags` | `std::uint32_t*` | `in` | `8/4B` | Bitmask or mode selector (`std::uint32_t*`) controlling rpc flags behavior. |
+| 0 | `comFlags` | `std::uint32_t*` | `in` | `8/4B` | `std::uint32_t*` bitmask tested by `HDC_UserMarshal64` to select COM/WinRT runtime execution options. |
 | 1 | `wireBuffer` | `std::uint8_t*` | `inout` | `8/4B` | Pointer (`std::uint8_t*`) referencing wire buffer storage. |
-| 2 | `userObject` | `HDC*` | `in` | `8/4B` | Pointer (`HDC*`) referencing user object storage. |
+| 2 | `comDataPtr` | `HDC*` | `in` | `8/4B` | `HDC*` COM/WinRT runtime argument consumed by `HDC_UserMarshal64` when dispatching through `IsInSendMessageExPresent`. |
 
 - **Returns:** `std::uint8_t*`: valid handle/pointer on success, or `nullptr` on failure.
 - **Possible Error / Status Codes:** `E_NOTIMPL`
@@ -7749,9 +7749,9 @@ MIDL user-marshal helper in `combase.dll` that computes the NDR wire buffer size
 
 | # | Parameter | Type | Dir | Size (x64/x86) | Description |
 | ---: | :--- | :--- | :---: | :---: | :--- |
-| 0 | `rpcFlags` | `std::uint32_t*` | `in` | `8/4B` | Bitmask or mode selector (`std::uint32_t*`) controlling rpc flags behavior. |
+| 0 | `comFlags` | `std::uint32_t*` | `in` | `8/4B` | `std::uint32_t*` bitmask tested by `HDC_UserSize` to select COM/WinRT runtime execution options. |
 | 1 | `wireSize` | `std::uint32_t` | `in` | `4/4B` | Count or size value (`std::uint32_t`) specifying the extent of wire size. |
-| 2 | `userObject` | `HDC*` | `in` | `8/4B` | Pointer (`HDC*`) referencing user object storage. |
+| 2 | `comDataPtr` | `HDC*` | `in` | `8/4B` | `HDC*` COM/WinRT runtime argument consumed by `HDC_UserSize` when dispatching through `IsInSendMessageExPresent`. |
 
 - **Returns:** Returns `std::uint32_t`.
 - **Possible Error / Status Codes:** `E_NOTIMPL`
@@ -7773,9 +7773,9 @@ MIDL user-marshal helper in `combase.dll` that computes the NDR wire buffer size
 
 | # | Parameter | Type | Dir | Size (x64/x86) | Description |
 | ---: | :--- | :--- | :---: | :---: | :--- |
-| 0 | `rpcFlags` | `std::uint32_t*` | `in` | `8/4B` | Bitmask or mode selector (`std::uint32_t*`) controlling rpc flags behavior. |
+| 0 | `comFlags` | `std::uint32_t*` | `in` | `8/4B` | `std::uint32_t*` bitmask tested by `HDC_UserSize64` to select COM/WinRT runtime execution options. |
 | 1 | `wireSize` | `std::uint32_t` | `in` | `4/4B` | Count or size value (`std::uint32_t`) specifying the extent of wire size. |
-| 2 | `userObject` | `HDC*` | `in` | `8/4B` | Pointer (`HDC*`) referencing user object storage. |
+| 2 | `comDataPtr` | `HDC*` | `in` | `8/4B` | `HDC*` COM/WinRT runtime argument consumed by `HDC_UserSize64` when dispatching through `IsInSendMessageExPresent`. |
 
 - **Returns:** Returns `std::uint32_t`.
 - **Possible Error / Status Codes:** `E_NOTIMPL`
@@ -7797,9 +7797,9 @@ MIDL user-marshal helper in `combase.dll` that deserializes from an NDR wire buf
 
 | # | Parameter | Type | Dir | Size (x64/x86) | Description |
 | ---: | :--- | :--- | :---: | :---: | :--- |
-| 0 | `rpcFlags` | `std::uint32_t*` | `in` | `8/4B` | Bitmask or mode selector (`std::uint32_t*`) controlling rpc flags behavior. |
+| 0 | `comFlags` | `std::uint32_t*` | `in` | `8/4B` | `std::uint32_t*` bitmask tested by `HDC_UserUnmarshal` to select COM/WinRT runtime execution options. |
 | 1 | `wireBuffer` | `std::uint8_t*` | `inout` | `8/4B` | Pointer (`std::uint8_t*`) referencing wire buffer storage. |
-| 2 | `userObject` | `HDC*` | `in` | `8/4B` | Pointer (`HDC*`) referencing user object storage. |
+| 2 | `comDataPtr` | `HDC*` | `in` | `8/4B` | `HDC*` COM/WinRT runtime argument consumed by `HDC_UserUnmarshal` when dispatching through `IsInSendMessageExPresent`. |
 
 - **Returns:** `std::uint8_t*`: valid handle/pointer on success, or `nullptr` on failure.
 - **Possible Error / Status Codes:** `E_NOTIMPL`, `RPC_S_OK`, `RPC_S_INVALID_ARG`, `ERROR_INVALID_PARAMETER`, `ERROR_SUCCESS`, `ERROR_INVALID_USER_BUFFER`
@@ -7821,9 +7821,9 @@ MIDL user-marshal helper in `combase.dll` that deserializes from an NDR wire buf
 
 | # | Parameter | Type | Dir | Size (x64/x86) | Description |
 | ---: | :--- | :--- | :---: | :---: | :--- |
-| 0 | `rpcFlags` | `std::uint32_t*` | `in` | `8/4B` | Bitmask or mode selector (`std::uint32_t*`) controlling rpc flags behavior. |
+| 0 | `comFlags` | `std::uint32_t*` | `in` | `8/4B` | `std::uint32_t*` bitmask tested by `HDC_UserUnmarshal64` to select COM/WinRT runtime execution options. |
 | 1 | `wireBuffer` | `std::uint8_t*` | `inout` | `8/4B` | Pointer (`std::uint8_t*`) referencing wire buffer storage. |
-| 2 | `userObject` | `HDC*` | `in` | `8/4B` | Pointer (`HDC*`) referencing user object storage. |
+| 2 | `comDataPtr` | `HDC*` | `in` | `8/4B` | `HDC*` COM/WinRT runtime argument consumed by `HDC_UserUnmarshal64` when dispatching through `IsInSendMessageExPresent`. |
 
 - **Returns:** `std::uint8_t*`: valid handle/pointer on success, or `nullptr` on failure.
 - **Possible Error / Status Codes:** `E_NOTIMPL`, `RPC_S_OK`, `RPC_S_INVALID_ARG`, `ERROR_INVALID_PARAMETER`, `ERROR_SUCCESS`, `ERROR_INVALID_USER_BUFFER`
@@ -7847,8 +7847,8 @@ MIDL user-marshal helper in `combase.dll` that releases unmarshaled resources ow
 
 | # | Parameter | Type | Dir | Size (x64/x86) | Description |
 | ---: | :--- | :--- | :---: | :---: | :--- |
-| 0 | `rpcFlags` | `std::uint32_t*` | `in` | `8/4B` | Bitmask or mode selector (`std::uint32_t*`) controlling rpc flags behavior. |
-| 1 | `userObject` | `HGLOBAL*` | `in` | `8/4B` | Pointer (`HGLOBAL*`) referencing user object storage. |
+| 0 | `comFlags` | `std::uint32_t*` | `in` | `8/4B` | `std::uint32_t*` bitmask tested by `HGLOBAL_UserFree` to select COM/WinRT runtime execution options. |
+| 1 | `hglobal` | `HGLOBAL*` | `in` | `8/4B` | `HGLOBAL*` argument (`hglobal`) recovered from binary symbol analysis for COM/WinRT runtime routine `HGLOBAL_UserFree`. |
 
 - **Returns:** None (`void`); does not return a status value.
 - **Possible Error / Status Codes:** `E_NOTIMPL`, `ERROR_INVALID_HANDLE`, `STATUS_INVALID_PARAMETER`, `STATUS_RETURN_ADDRESS_HIJACK_ATTEMPT`, `STATUS_NOT_SUPPORTED`, `STATUS_NOT_IMPLEMENTED`, `STATUS_RESOURCE_NOT_OWNED`, `STATUS_THREAD_IS_TERMINATING`, `STATUS_SUCCESS`, `STATUS_ACCESS_DENIED`
@@ -7871,8 +7871,8 @@ MIDL user-marshal helper in `combase.dll` that releases unmarshaled resources ow
 
 | # | Parameter | Type | Dir | Size (x64/x86) | Description |
 | ---: | :--- | :--- | :---: | :---: | :--- |
-| 0 | `rpcFlags` | `std::uint32_t*` | `in` | `8/4B` | Bitmask or mode selector (`std::uint32_t*`) controlling rpc flags behavior. |
-| 1 | `userObject` | `HGLOBAL*` | `in` | `8/4B` | Pointer (`HGLOBAL*`) referencing user object storage. |
+| 0 | `comFlags` | `std::uint32_t*` | `in` | `8/4B` | `std::uint32_t*` bitmask tested by `HGLOBAL_UserFree64` to select COM/WinRT runtime execution options. |
+| 1 | `comDataPtr` | `HGLOBAL*` | `in` | `8/4B` | `HGLOBAL*` COM/WinRT runtime argument consumed by `HGLOBAL_UserFree64` when dispatching through `IsInSendMessageExPresent`. |
 
 - **Returns:** None (`void`); does not return a status value.
 - **Possible Error / Status Codes:** `E_NOTIMPL`, `ERROR_INVALID_HANDLE`, `STATUS_INVALID_PARAMETER`, `STATUS_RETURN_ADDRESS_HIJACK_ATTEMPT`, `STATUS_NOT_SUPPORTED`, `STATUS_NOT_IMPLEMENTED`, `STATUS_RESOURCE_NOT_OWNED`, `STATUS_THREAD_IS_TERMINATING`, `STATUS_SUCCESS`, `STATUS_ACCESS_DENIED`
@@ -7895,9 +7895,9 @@ MIDL user-marshal helper in `combase.dll` that serializes into an NDR wire buffe
 
 | # | Parameter | Type | Dir | Size (x64/x86) | Description |
 | ---: | :--- | :--- | :---: | :---: | :--- |
-| 0 | `rpcFlags` | `std::uint32_t*` | `in` | `8/4B` | Bitmask or mode selector (`std::uint32_t*`) controlling rpc flags behavior. |
+| 0 | `comFlags` | `std::uint32_t*` | `in` | `8/4B` | `std::uint32_t*` bitmask tested by `HGLOBAL_UserMarshal` to select COM/WinRT runtime execution options. |
 | 1 | `wireBuffer` | `std::uint8_t*` | `inout` | `8/4B` | Pointer (`std::uint8_t*`) referencing wire buffer storage. |
-| 2 | `userObject` | `HGLOBAL*` | `in` | `8/4B` | Pointer (`HGLOBAL*`) referencing user object storage. |
+| 2 | `hglobal` | `HGLOBAL*` | `in` | `8/4B` | `HGLOBAL*` argument (`hglobal`) recovered from binary symbol analysis for COM/WinRT runtime routine `HGLOBAL_UserMarshal`. |
 
 - **Returns:** `std::uint8_t*`: valid handle/pointer on success, or `nullptr` on failure.
 - **Possible Error / Status Codes:** `E_NOTIMPL`, `ERROR_INVALID_HANDLE`, `ERROR_DISCARDED`, `NO_ERROR`, `ERROR_NOT_LOCKED`, `STATUS_SUCCESS`, `STATUS_INFO_LENGTH_MISMATCH`, `STATUS_INVALID_PARAMETER`, `STATUS_PRIVILEGE_NOT_HELD`, `STATUS_PROCESS_IS_TERMINATING`, `STATUS_BAD_TOKEN_TYPE`, `STATUS_NOT_IMPLEMENTED`, `STATUS_THREAD_IS_TERMINATING`
@@ -7921,9 +7921,9 @@ MIDL user-marshal helper in `combase.dll` that serializes into an NDR wire buffe
 
 | # | Parameter | Type | Dir | Size (x64/x86) | Description |
 | ---: | :--- | :--- | :---: | :---: | :--- |
-| 0 | `rpcFlags` | `std::uint32_t*` | `in` | `8/4B` | Bitmask or mode selector (`std::uint32_t*`) controlling rpc flags behavior. |
+| 0 | `comFlags` | `std::uint32_t*` | `in` | `8/4B` | `std::uint32_t*` bitmask tested by `HGLOBAL_UserMarshal64` to select COM/WinRT runtime execution options. |
 | 1 | `wireBuffer` | `std::uint8_t*` | `inout` | `8/4B` | Pointer (`std::uint8_t*`) referencing wire buffer storage. |
-| 2 | `userObject` | `HGLOBAL*` | `in` | `8/4B` | Pointer (`HGLOBAL*`) referencing user object storage. |
+| 2 | `hglobal` | `HGLOBAL*` | `in` | `8/4B` | `HGLOBAL*` argument (`hglobal`) recovered from binary symbol analysis for COM/WinRT runtime routine `HGLOBAL_UserMarshal64`. |
 
 - **Returns:** `std::uint8_t*`: valid handle/pointer on success, or `nullptr` on failure.
 - **Possible Error / Status Codes:** `E_NOTIMPL`, `ERROR_INVALID_HANDLE`, `ERROR_DISCARDED`, `NO_ERROR`, `ERROR_NOT_LOCKED`, `STATUS_SUCCESS`, `STATUS_INFO_LENGTH_MISMATCH`, `STATUS_INVALID_PARAMETER`, `STATUS_PRIVILEGE_NOT_HELD`, `STATUS_PROCESS_IS_TERMINATING`, `STATUS_BAD_TOKEN_TYPE`, `STATUS_NOT_IMPLEMENTED`, `STATUS_THREAD_IS_TERMINATING`
@@ -7947,9 +7947,9 @@ MIDL user-marshal helper in `combase.dll` that computes the NDR wire buffer size
 
 | # | Parameter | Type | Dir | Size (x64/x86) | Description |
 | ---: | :--- | :--- | :---: | :---: | :--- |
-| 0 | `rpcFlags` | `std::uint32_t*` | `in` | `8/4B` | Bitmask or mode selector (`std::uint32_t*`) controlling rpc flags behavior. |
+| 0 | `comFlags` | `std::uint32_t*` | `in` | `8/4B` | `std::uint32_t*` bitmask tested by `HGLOBAL_UserSize` to select COM/WinRT runtime execution options. |
 | 1 | `wireSize` | `std::uint32_t` | `in` | `4/4B` | Count or size value (`std::uint32_t`) specifying the extent of wire size. |
-| 2 | `userObject` | `HGLOBAL*` | `in` | `8/4B` | Pointer (`HGLOBAL*`) referencing user object storage. |
+| 2 | `hglobal` | `HGLOBAL*` | `in` | `8/4B` | `HGLOBAL*` argument (`hglobal`) recovered from binary symbol analysis for COM/WinRT runtime routine `HGLOBAL_UserSize`. |
 
 - **Returns:** Returns `std::uint32_t`.
 - **Possible Error / Status Codes:** `E_NOTIMPL`, `ERROR_INVALID_HANDLE`, `STATUS_SUCCESS`, `STATUS_INFO_LENGTH_MISMATCH`, `STATUS_INVALID_PARAMETER`, `STATUS_PRIVILEGE_NOT_HELD`, `STATUS_PROCESS_IS_TERMINATING`, `STATUS_BAD_TOKEN_TYPE`, `STATUS_NOT_IMPLEMENTED`, `STATUS_THREAD_IS_TERMINATING`
@@ -7973,9 +7973,9 @@ MIDL user-marshal helper in `combase.dll` that computes the NDR wire buffer size
 
 | # | Parameter | Type | Dir | Size (x64/x86) | Description |
 | ---: | :--- | :--- | :---: | :---: | :--- |
-| 0 | `rpcFlags` | `std::uint32_t*` | `in` | `8/4B` | Bitmask or mode selector (`std::uint32_t*`) controlling rpc flags behavior. |
+| 0 | `comFlags` | `std::uint32_t*` | `in` | `8/4B` | `std::uint32_t*` bitmask tested by `HGLOBAL_UserSize64` to select COM/WinRT runtime execution options. |
 | 1 | `wireSize` | `std::uint32_t` | `in` | `4/4B` | Count or size value (`std::uint32_t`) specifying the extent of wire size. |
-| 2 | `userObject` | `HGLOBAL*` | `in` | `8/4B` | Pointer (`HGLOBAL*`) referencing user object storage. |
+| 2 | `hglobal` | `HGLOBAL*` | `in` | `8/4B` | `HGLOBAL*` argument (`hglobal`) recovered from binary symbol analysis for COM/WinRT runtime routine `HGLOBAL_UserSize64`. |
 
 - **Returns:** Returns `std::uint32_t`.
 - **Possible Error / Status Codes:** `E_NOTIMPL`, `ERROR_INVALID_HANDLE`, `STATUS_SUCCESS`, `STATUS_INFO_LENGTH_MISMATCH`, `STATUS_INVALID_PARAMETER`, `STATUS_PRIVILEGE_NOT_HELD`, `STATUS_PROCESS_IS_TERMINATING`, `STATUS_BAD_TOKEN_TYPE`, `STATUS_NOT_IMPLEMENTED`, `STATUS_THREAD_IS_TERMINATING`
@@ -7998,9 +7998,9 @@ MIDL user-marshal helper in `combase.dll` that deserializes from an NDR wire buf
 
 | # | Parameter | Type | Dir | Size (x64/x86) | Description |
 | ---: | :--- | :--- | :---: | :---: | :--- |
-| 0 | `rpcFlags` | `std::uint32_t*` | `in` | `8/4B` | Bitmask or mode selector (`std::uint32_t*`) controlling rpc flags behavior. |
+| 0 | `pFlags` | `std::uint32_t*` | `in` | `8/4B` | `std::uint32_t*` argument forwarded by `HGLOBAL_UserUnmarshal` directly into `marshalInfo` (slot 0) during COM/WinRT runtime processing. |
 | 1 | `wireBuffer` | `std::uint8_t*` | `inout` | `8/4B` | Pointer (`std::uint8_t*`) referencing wire buffer storage. |
-| 2 | `userObject` | `HGLOBAL*` | `in` | `8/4B` | Pointer (`HGLOBAL*`) referencing user object storage. |
+| 2 | `pGlobal` | `HGLOBAL*` | `in` | `8/4B` | `HGLOBAL*` argument (`pGlobal`) recovered from binary symbol analysis for COM/WinRT runtime routine `HGLOBAL_UserUnmarshal`. |
 
 - **Returns:** `std::uint8_t*`: valid handle/pointer on success, or `nullptr` on failure.
 - **Possible Error / Status Codes:** `E_NOTIMPL`
@@ -8023,9 +8023,9 @@ MIDL user-marshal helper in `combase.dll` that deserializes from an NDR wire buf
 
 | # | Parameter | Type | Dir | Size (x64/x86) | Description |
 | ---: | :--- | :--- | :---: | :---: | :--- |
-| 0 | `rpcFlags` | `std::uint32_t*` | `in` | `8/4B` | Bitmask or mode selector (`std::uint32_t*`) controlling rpc flags behavior. |
+| 0 | `pFlags` | `std::uint32_t*` | `in` | `8/4B` | `std::uint32_t*` argument forwarded by `HGLOBAL_UserUnmarshal64` directly into `marshalInfo` (slot 0) during COM/WinRT runtime processing. |
 | 1 | `wireBuffer` | `std::uint8_t*` | `inout` | `8/4B` | Pointer (`std::uint8_t*`) referencing wire buffer storage. |
-| 2 | `userObject` | `HGLOBAL*` | `in` | `8/4B` | Pointer (`HGLOBAL*`) referencing user object storage. |
+| 2 | `pGlobal` | `HGLOBAL*` | `in` | `8/4B` | `HGLOBAL*` argument forwarded by `HGLOBAL_UserUnmarshal64` directly into `WdtpGlobalUnmarshal64` (slot 2) during COM/WinRT runtime processing. |
 
 - **Returns:** `std::uint8_t*`: valid handle/pointer on success, or `nullptr` on failure.
 - **Possible Error / Status Codes:** `E_NOTIMPL`
@@ -8047,8 +8047,8 @@ MIDL user-marshal helper in `combase.dll` that releases unmarshaled resources ow
 
 | # | Parameter | Type | Dir | Size (x64/x86) | Description |
 | ---: | :--- | :--- | :---: | :---: | :--- |
-| 0 | `rpcFlags` | `std::uint32_t*` | `in` | `8/4B` | Bitmask or mode selector (`std::uint32_t*`) controlling rpc flags behavior. |
-| 1 | `userObject` | `HICON*` | `in` | `8/4B` | Pointer (`HICON*`) referencing user object storage. |
+| 0 | `comFlags` | `std::uint32_t*` | `in` | `8/4B` | `std::uint32_t*` bitmask tested by `HICON_UserFree` to select COM/WinRT runtime execution options. |
+| 1 | `comDataPtr` | `HICON*` | `in` | `8/4B` | `HICON*` COM/WinRT runtime argument supplied to `HICON_UserFree` (slot 1). |
 
 - **Returns:** None (`void`); does not return a status value.
 - **Status and boundary behavior** None (void return; no error channel observed in Build 26340).
@@ -8069,8 +8069,8 @@ MIDL user-marshal helper in `combase.dll` that releases unmarshaled resources ow
 
 | # | Parameter | Type | Dir | Size (x64/x86) | Description |
 | ---: | :--- | :--- | :---: | :---: | :--- |
-| 0 | `rpcFlags` | `std::uint32_t*` | `in` | `8/4B` | Bitmask or mode selector (`std::uint32_t*`) controlling rpc flags behavior. |
-| 1 | `userObject` | `HICON*` | `in` | `8/4B` | Pointer (`HICON*`) referencing user object storage. |
+| 0 | `comFlags` | `std::uint32_t*` | `in` | `8/4B` | `std::uint32_t*` bitmask tested by `HICON_UserFree64` to select COM/WinRT runtime execution options. |
+| 1 | `comDataPtr` | `HICON*` | `in` | `8/4B` | `HICON*` COM/WinRT runtime argument supplied to `HICON_UserFree64` (slot 1). |
 
 - **Returns:** None (`void`); does not return a status value.
 - **Status and boundary behavior** None (void return; no error channel observed in Build 26340).
@@ -8091,9 +8091,9 @@ MIDL user-marshal helper in `combase.dll` that serializes into an NDR wire buffe
 
 | # | Parameter | Type | Dir | Size (x64/x86) | Description |
 | ---: | :--- | :--- | :---: | :---: | :--- |
-| 0 | `rpcFlags` | `std::uint32_t*` | `in` | `8/4B` | Bitmask or mode selector (`std::uint32_t*`) controlling rpc flags behavior. |
+| 0 | `comFlags` | `std::uint32_t*` | `in` | `8/4B` | `std::uint32_t*` bitmask tested by `HICON_UserMarshal` to select COM/WinRT runtime execution options. |
 | 1 | `wireBuffer` | `std::uint8_t*` | `inout` | `8/4B` | Pointer (`std::uint8_t*`) referencing wire buffer storage. |
-| 2 | `userObject` | `HICON*` | `in` | `8/4B` | Pointer (`HICON*`) referencing user object storage. |
+| 2 | `comDataPtr` | `HICON*` | `in` | `8/4B` | `HICON*` COM/WinRT runtime argument consumed by `HICON_UserMarshal` when dispatching through `IsInSendMessageExPresent`. |
 
 - **Returns:** `std::uint8_t*`: valid handle/pointer on success, or `nullptr` on failure.
 - **Possible Error / Status Codes:** `E_NOTIMPL`
@@ -8115,9 +8115,9 @@ MIDL user-marshal helper in `combase.dll` that serializes into an NDR wire buffe
 
 | # | Parameter | Type | Dir | Size (x64/x86) | Description |
 | ---: | :--- | :--- | :---: | :---: | :--- |
-| 0 | `rpcFlags` | `std::uint32_t*` | `in` | `8/4B` | Bitmask or mode selector (`std::uint32_t*`) controlling rpc flags behavior. |
+| 0 | `comFlags` | `std::uint32_t*` | `in` | `8/4B` | `std::uint32_t*` bitmask tested by `HICON_UserMarshal64` to select COM/WinRT runtime execution options. |
 | 1 | `wireBuffer` | `std::uint8_t*` | `inout` | `8/4B` | Pointer (`std::uint8_t*`) referencing wire buffer storage. |
-| 2 | `userObject` | `HICON*` | `in` | `8/4B` | Pointer (`HICON*`) referencing user object storage. |
+| 2 | `comDataPtr` | `HICON*` | `in` | `8/4B` | `HICON*` COM/WinRT runtime argument consumed by `HICON_UserMarshal64` when dispatching through `IsInSendMessageExPresent`. |
 
 - **Returns:** `std::uint8_t*`: valid handle/pointer on success, or `nullptr` on failure.
 - **Possible Error / Status Codes:** `E_NOTIMPL`
@@ -8139,9 +8139,9 @@ MIDL user-marshal helper in `combase.dll` that computes the NDR wire buffer size
 
 | # | Parameter | Type | Dir | Size (x64/x86) | Description |
 | ---: | :--- | :--- | :---: | :---: | :--- |
-| 0 | `rpcFlags` | `std::uint32_t*` | `in` | `8/4B` | Bitmask or mode selector (`std::uint32_t*`) controlling rpc flags behavior. |
+| 0 | `comFlags` | `std::uint32_t*` | `in` | `8/4B` | `std::uint32_t*` bitmask tested by `HICON_UserSize` to select COM/WinRT runtime execution options. |
 | 1 | `wireSize` | `std::uint32_t` | `in` | `4/4B` | Count or size value (`std::uint32_t`) specifying the extent of wire size. |
-| 2 | `userObject` | `HICON*` | `in` | `8/4B` | Pointer (`HICON*`) referencing user object storage. |
+| 2 | `comDataPtr` | `HICON*` | `in` | `8/4B` | `HICON*` COM/WinRT runtime argument consumed by `HICON_UserSize` when dispatching through `IsInSendMessageExPresent`. |
 
 - **Returns:** Returns `std::uint32_t`.
 - **Possible Error / Status Codes:** `E_NOTIMPL`
@@ -8163,9 +8163,9 @@ MIDL user-marshal helper in `combase.dll` that computes the NDR wire buffer size
 
 | # | Parameter | Type | Dir | Size (x64/x86) | Description |
 | ---: | :--- | :--- | :---: | :---: | :--- |
-| 0 | `rpcFlags` | `std::uint32_t*` | `in` | `8/4B` | Bitmask or mode selector (`std::uint32_t*`) controlling rpc flags behavior. |
+| 0 | `comFlags` | `std::uint32_t*` | `in` | `8/4B` | `std::uint32_t*` argument forwarded by `HICON_UserSize64` directly into `WdtpRemotableHandle_UserSize` (slot 0) during COM/WinRT runtime processing. |
 | 1 | `wireSize` | `std::uint32_t` | `in` | `4/4B` | Count or size value (`std::uint32_t`) specifying the extent of wire size. |
-| 2 | `userObject` | `HICON*` | `in` | `8/4B` | Pointer (`HICON*`) referencing user object storage. |
+| 2 | `hWnd` | `HICON*` | `in` | `8/4B` | `HICON*` argument forwarded by `HICON_UserSize64` directly into `WdtpRemotableHandle_UserSize` (slot 2) during COM/WinRT runtime processing. |
 
 - **Returns:** Returns `std::uint32_t`.
 - **Possible Error / Status Codes:** `E_NOTIMPL`
@@ -8187,9 +8187,9 @@ MIDL user-marshal helper in `combase.dll` that deserializes from an NDR wire buf
 
 | # | Parameter | Type | Dir | Size (x64/x86) | Description |
 | ---: | :--- | :--- | :---: | :---: | :--- |
-| 0 | `rpcFlags` | `std::uint32_t*` | `in` | `8/4B` | Bitmask or mode selector (`std::uint32_t*`) controlling rpc flags behavior. |
+| 0 | `comFlags` | `std::uint32_t*` | `in` | `8/4B` | `std::uint32_t*` bitmask tested by `HICON_UserUnmarshal` to select COM/WinRT runtime execution options. |
 | 1 | `wireBuffer` | `std::uint8_t*` | `inout` | `8/4B` | Pointer (`std::uint8_t*`) referencing wire buffer storage. |
-| 2 | `userObject` | `HICON*` | `in` | `8/4B` | Pointer (`HICON*`) referencing user object storage. |
+| 2 | `comDataPtr` | `HICON*` | `in` | `8/4B` | `HICON*` COM/WinRT runtime argument consumed by `HICON_UserUnmarshal` when dispatching through `IsInSendMessageExPresent`. |
 
 - **Returns:** `std::uint8_t*`: valid handle/pointer on success, or `nullptr` on failure.
 - **Possible Error / Status Codes:** `E_NOTIMPL`, `RPC_S_OK`, `RPC_S_INVALID_ARG`, `ERROR_INVALID_PARAMETER`, `ERROR_SUCCESS`, `ERROR_INVALID_USER_BUFFER`
@@ -8211,9 +8211,9 @@ MIDL user-marshal helper in `combase.dll` that deserializes from an NDR wire buf
 
 | # | Parameter | Type | Dir | Size (x64/x86) | Description |
 | ---: | :--- | :--- | :---: | :---: | :--- |
-| 0 | `rpcFlags` | `std::uint32_t*` | `in` | `8/4B` | Bitmask or mode selector (`std::uint32_t*`) controlling rpc flags behavior. |
+| 0 | `comFlags` | `std::uint32_t*` | `in` | `8/4B` | `std::uint32_t*` bitmask tested by `HICON_UserUnmarshal64` to select COM/WinRT runtime execution options. |
 | 1 | `wireBuffer` | `std::uint8_t*` | `inout` | `8/4B` | Pointer (`std::uint8_t*`) referencing wire buffer storage. |
-| 2 | `userObject` | `HICON*` | `in` | `8/4B` | Pointer (`HICON*`) referencing user object storage. |
+| 2 | `comDataPtr` | `HICON*` | `in` | `8/4B` | `HICON*` COM/WinRT runtime argument consumed by `HICON_UserUnmarshal64` when dispatching through `IsInSendMessageExPresent`. |
 
 - **Returns:** `std::uint8_t*`: valid handle/pointer on success, or `nullptr` on failure.
 - **Possible Error / Status Codes:** `E_NOTIMPL`, `RPC_S_OK`, `RPC_S_INVALID_ARG`, `ERROR_INVALID_PARAMETER`, `ERROR_SUCCESS`, `ERROR_INVALID_USER_BUFFER`
@@ -8235,8 +8235,8 @@ MIDL user-marshal helper in `combase.dll` that releases unmarshaled resources ow
 
 | # | Parameter | Type | Dir | Size (x64/x86) | Description |
 | ---: | :--- | :--- | :---: | :---: | :--- |
-| 0 | `rpcFlags` | `std::uint32_t*` | `in` | `8/4B` | Bitmask or mode selector (`std::uint32_t*`) controlling rpc flags behavior. |
-| 1 | `userObject` | `HMENU*` | `in` | `8/4B` | Pointer (`HMENU*`) referencing user object storage. |
+| 0 | `comFlags` | `std::uint32_t*` | `in` | `8/4B` | `std::uint32_t*` bitmask tested by `HMENU_UserFree` to select COM/WinRT runtime execution options. |
+| 1 | `comDataPtr` | `HMENU*` | `in` | `8/4B` | `HMENU*` COM/WinRT runtime argument supplied to `HMENU_UserFree` (slot 1). |
 
 - **Returns:** None (`void`); does not return a status value.
 - **Status and boundary behavior** None (void return; no error channel observed in Build 26340).
@@ -8257,8 +8257,8 @@ MIDL user-marshal helper in `combase.dll` that releases unmarshaled resources ow
 
 | # | Parameter | Type | Dir | Size (x64/x86) | Description |
 | ---: | :--- | :--- | :---: | :---: | :--- |
-| 0 | `rpcFlags` | `std::uint32_t*` | `in` | `8/4B` | Bitmask or mode selector (`std::uint32_t*`) controlling rpc flags behavior. |
-| 1 | `userObject` | `HMENU*` | `in` | `8/4B` | Pointer (`HMENU*`) referencing user object storage. |
+| 0 | `comFlags` | `std::uint32_t*` | `in` | `8/4B` | `std::uint32_t*` bitmask tested by `HMENU_UserFree64` to select COM/WinRT runtime execution options. |
+| 1 | `comDataPtr` | `HMENU*` | `in` | `8/4B` | `HMENU*` COM/WinRT runtime argument supplied to `HMENU_UserFree64` (slot 1). |
 
 - **Returns:** None (`void`); does not return a status value.
 - **Status and boundary behavior** None (void return; no error channel observed in Build 26340).
@@ -8279,9 +8279,9 @@ MIDL user-marshal helper in `combase.dll` that serializes into an NDR wire buffe
 
 | # | Parameter | Type | Dir | Size (x64/x86) | Description |
 | ---: | :--- | :--- | :---: | :---: | :--- |
-| 0 | `rpcFlags` | `std::uint32_t*` | `in` | `8/4B` | Bitmask or mode selector (`std::uint32_t*`) controlling rpc flags behavior. |
+| 0 | `comFlags` | `std::uint32_t*` | `in` | `8/4B` | `std::uint32_t*` bitmask tested by `HMENU_UserMarshal` to select COM/WinRT runtime execution options. |
 | 1 | `wireBuffer` | `std::uint8_t*` | `inout` | `8/4B` | Pointer (`std::uint8_t*`) referencing wire buffer storage. |
-| 2 | `userObject` | `HMENU*` | `in` | `8/4B` | Pointer (`HMENU*`) referencing user object storage. |
+| 2 | `comDataPtr` | `HMENU*` | `in` | `8/4B` | `HMENU*` COM/WinRT runtime argument consumed by `HMENU_UserMarshal` when dispatching through `IsInSendMessageExPresent`. |
 
 - **Returns:** `std::uint8_t*`: valid handle/pointer on success, or `nullptr` on failure.
 - **Possible Error / Status Codes:** `E_NOTIMPL`
@@ -8303,9 +8303,9 @@ MIDL user-marshal helper in `combase.dll` that serializes into an NDR wire buffe
 
 | # | Parameter | Type | Dir | Size (x64/x86) | Description |
 | ---: | :--- | :--- | :---: | :---: | :--- |
-| 0 | `rpcFlags` | `std::uint32_t*` | `in` | `8/4B` | Bitmask or mode selector (`std::uint32_t*`) controlling rpc flags behavior. |
+| 0 | `comFlags` | `std::uint32_t*` | `in` | `8/4B` | `std::uint32_t*` bitmask tested by `HMENU_UserMarshal64` to select COM/WinRT runtime execution options. |
 | 1 | `wireBuffer` | `std::uint8_t*` | `inout` | `8/4B` | Pointer (`std::uint8_t*`) referencing wire buffer storage. |
-| 2 | `userObject` | `HMENU*` | `in` | `8/4B` | Pointer (`HMENU*`) referencing user object storage. |
+| 2 | `comDataPtr` | `HMENU*` | `in` | `8/4B` | `HMENU*` COM/WinRT runtime argument consumed by `HMENU_UserMarshal64` when dispatching through `IsInSendMessageExPresent`. |
 
 - **Returns:** `std::uint8_t*`: valid handle/pointer on success, or `nullptr` on failure.
 - **Possible Error / Status Codes:** `E_NOTIMPL`
@@ -8327,9 +8327,9 @@ MIDL user-marshal helper in `combase.dll` that computes the NDR wire buffer size
 
 | # | Parameter | Type | Dir | Size (x64/x86) | Description |
 | ---: | :--- | :--- | :---: | :---: | :--- |
-| 0 | `rpcFlags` | `std::uint32_t*` | `in` | `8/4B` | Bitmask or mode selector (`std::uint32_t*`) controlling rpc flags behavior. |
+| 0 | `comFlags` | `std::uint32_t*` | `in` | `8/4B` | `std::uint32_t*` bitmask tested by `HMENU_UserSize` to select COM/WinRT runtime execution options. |
 | 1 | `wireSize` | `std::uint32_t` | `in` | `4/4B` | Count or size value (`std::uint32_t`) specifying the extent of wire size. |
-| 2 | `userObject` | `HMENU*` | `in` | `8/4B` | Pointer (`HMENU*`) referencing user object storage. |
+| 2 | `comDataPtr` | `HMENU*` | `in` | `8/4B` | `HMENU*` COM/WinRT runtime argument consumed by `HMENU_UserSize` when dispatching through `IsInSendMessageExPresent`. |
 
 - **Returns:** Returns `std::uint32_t`.
 - **Possible Error / Status Codes:** `E_NOTIMPL`
@@ -8351,9 +8351,9 @@ MIDL user-marshal helper in `combase.dll` that computes the NDR wire buffer size
 
 | # | Parameter | Type | Dir | Size (x64/x86) | Description |
 | ---: | :--- | :--- | :---: | :---: | :--- |
-| 0 | `rpcFlags` | `std::uint32_t*` | `in` | `8/4B` | Bitmask or mode selector (`std::uint32_t*`) controlling rpc flags behavior. |
+| 0 | `comFlags` | `std::uint32_t*` | `in` | `8/4B` | `std::uint32_t*` bitmask tested by `HMENU_UserSize64` to select COM/WinRT runtime execution options. |
 | 1 | `wireSize` | `std::uint32_t` | `in` | `4/4B` | Count or size value (`std::uint32_t`) specifying the extent of wire size. |
-| 2 | `userObject` | `HMENU*` | `in` | `8/4B` | Pointer (`HMENU*`) referencing user object storage. |
+| 2 | `comDataPtr` | `HMENU*` | `in` | `8/4B` | `HMENU*` COM/WinRT runtime argument consumed by `HMENU_UserSize64` when dispatching through `IsInSendMessageExPresent`. |
 
 - **Returns:** Returns `std::uint32_t`.
 - **Possible Error / Status Codes:** `E_NOTIMPL`
@@ -8375,9 +8375,9 @@ MIDL user-marshal helper in `combase.dll` that deserializes from an NDR wire buf
 
 | # | Parameter | Type | Dir | Size (x64/x86) | Description |
 | ---: | :--- | :--- | :---: | :---: | :--- |
-| 0 | `rpcFlags` | `std::uint32_t*` | `in` | `8/4B` | Bitmask or mode selector (`std::uint32_t*`) controlling rpc flags behavior. |
+| 0 | `comFlags` | `std::uint32_t*` | `in` | `8/4B` | `std::uint32_t*` bitmask tested by `HMENU_UserUnmarshal` to select COM/WinRT runtime execution options. |
 | 1 | `wireBuffer` | `std::uint8_t*` | `inout` | `8/4B` | Pointer (`std::uint8_t*`) referencing wire buffer storage. |
-| 2 | `userObject` | `HMENU*` | `in` | `8/4B` | Pointer (`HMENU*`) referencing user object storage. |
+| 2 | `comDataPtr` | `HMENU*` | `in` | `8/4B` | `HMENU*` COM/WinRT runtime argument consumed by `HMENU_UserUnmarshal` when dispatching through `IsInSendMessageExPresent`. |
 
 - **Returns:** `std::uint8_t*`: valid handle/pointer on success, or `nullptr` on failure.
 - **Possible Error / Status Codes:** `E_NOTIMPL`, `RPC_S_OK`, `RPC_S_INVALID_ARG`, `ERROR_INVALID_PARAMETER`, `ERROR_SUCCESS`, `ERROR_INVALID_USER_BUFFER`
@@ -8399,9 +8399,9 @@ MIDL user-marshal helper in `combase.dll` that deserializes from an NDR wire buf
 
 | # | Parameter | Type | Dir | Size (x64/x86) | Description |
 | ---: | :--- | :--- | :---: | :---: | :--- |
-| 0 | `rpcFlags` | `std::uint32_t*` | `in` | `8/4B` | Bitmask or mode selector (`std::uint32_t*`) controlling rpc flags behavior. |
+| 0 | `comFlags` | `std::uint32_t*` | `in` | `8/4B` | `std::uint32_t*` bitmask tested by `HMENU_UserUnmarshal64` to select COM/WinRT runtime execution options. |
 | 1 | `wireBuffer` | `std::uint8_t*` | `inout` | `8/4B` | Pointer (`std::uint8_t*`) referencing wire buffer storage. |
-| 2 | `userObject` | `HMENU*` | `in` | `8/4B` | Pointer (`HMENU*`) referencing user object storage. |
+| 2 | `comDataPtr` | `HMENU*` | `in` | `8/4B` | `HMENU*` COM/WinRT runtime argument consumed by `HMENU_UserUnmarshal64` when dispatching through `IsInSendMessageExPresent`. |
 
 - **Returns:** `std::uint8_t*`: valid handle/pointer on success, or `nullptr` on failure.
 - **Possible Error / Status Codes:** `E_NOTIMPL`, `RPC_S_OK`, `RPC_S_INVALID_ARG`, `ERROR_INVALID_PARAMETER`, `ERROR_SUCCESS`, `ERROR_INVALID_USER_BUFFER`
@@ -8423,8 +8423,8 @@ MIDL user-marshal helper in `combase.dll` that releases unmarshaled resources ow
 
 | # | Parameter | Type | Dir | Size (x64/x86) | Description |
 | ---: | :--- | :--- | :---: | :---: | :--- |
-| 0 | `rpcFlags` | `std::uint32_t*` | `in` | `8/4B` | Bitmask or mode selector (`std::uint32_t*`) controlling rpc flags behavior. |
-| 1 | `userObject` | `HMONITOR*` | `in` | `8/4B` | Pointer (`HMONITOR*`) referencing user object storage. |
+| 0 | `comFlags` | `std::uint32_t*` | `in` | `8/4B` | `std::uint32_t*` bitmask tested by `HMONITOR_UserFree` to select COM/WinRT runtime execution options. |
+| 1 | `comDataPtr` | `HMONITOR*` | `in` | `8/4B` | `HMONITOR*` COM/WinRT runtime argument supplied to `HMONITOR_UserFree` (slot 1). |
 
 - **Returns:** None (`void`); does not return a status value.
 - **Status and boundary behavior** None (void return; no error channel observed in Build 26340).
@@ -8445,8 +8445,8 @@ MIDL user-marshal helper in `combase.dll` that releases unmarshaled resources ow
 
 | # | Parameter | Type | Dir | Size (x64/x86) | Description |
 | ---: | :--- | :--- | :---: | :---: | :--- |
-| 0 | `rpcFlags` | `std::uint32_t*` | `in` | `8/4B` | Bitmask or mode selector (`std::uint32_t*`) controlling rpc flags behavior. |
-| 1 | `userObject` | `HMONITOR*` | `in` | `8/4B` | Pointer (`HMONITOR*`) referencing user object storage. |
+| 0 | `comFlags` | `std::uint32_t*` | `in` | `8/4B` | `std::uint32_t*` bitmask tested by `HMONITOR_UserFree64` to select COM/WinRT runtime execution options. |
+| 1 | `comDataPtr` | `HMONITOR*` | `in` | `8/4B` | `HMONITOR*` COM/WinRT runtime argument supplied to `HMONITOR_UserFree64` (slot 1). |
 
 - **Returns:** None (`void`); does not return a status value.
 - **Status and boundary behavior** None (void return; no error channel observed in Build 26340).
@@ -8467,9 +8467,9 @@ MIDL user-marshal helper in `combase.dll` that serializes into an NDR wire buffe
 
 | # | Parameter | Type | Dir | Size (x64/x86) | Description |
 | ---: | :--- | :--- | :---: | :---: | :--- |
-| 0 | `rpcFlags` | `std::uint32_t*` | `in` | `8/4B` | Bitmask or mode selector (`std::uint32_t*`) controlling rpc flags behavior. |
+| 0 | `comFlags` | `std::uint32_t*` | `in` | `8/4B` | `std::uint32_t*` bitmask tested by `HMONITOR_UserMarshal` to select COM/WinRT runtime execution options. |
 | 1 | `wireBuffer` | `std::uint8_t*` | `inout` | `8/4B` | Pointer (`std::uint8_t*`) referencing wire buffer storage. |
-| 2 | `userObject` | `HMONITOR*` | `in` | `8/4B` | Pointer (`HMONITOR*`) referencing user object storage. |
+| 2 | `comDataPtr` | `HMONITOR*` | `in` | `8/4B` | `HMONITOR*` COM/WinRT runtime argument consumed by `HMONITOR_UserMarshal` when dispatching through `IsInSendMessageExPresent`. |
 
 - **Returns:** `std::uint8_t*`: valid handle/pointer on success, or `nullptr` on failure.
 - **Possible Error / Status Codes:** `E_NOTIMPL`
@@ -8491,9 +8491,9 @@ MIDL user-marshal helper in `combase.dll` that serializes into an NDR wire buffe
 
 | # | Parameter | Type | Dir | Size (x64/x86) | Description |
 | ---: | :--- | :--- | :---: | :---: | :--- |
-| 0 | `rpcFlags` | `std::uint32_t*` | `in` | `8/4B` | Bitmask or mode selector (`std::uint32_t*`) controlling rpc flags behavior. |
+| 0 | `comFlags` | `std::uint32_t*` | `in` | `8/4B` | `std::uint32_t*` bitmask tested by `HMONITOR_UserMarshal64` to select COM/WinRT runtime execution options. |
 | 1 | `wireBuffer` | `std::uint8_t*` | `inout` | `8/4B` | Pointer (`std::uint8_t*`) referencing wire buffer storage. |
-| 2 | `userObject` | `HMONITOR*` | `in` | `8/4B` | Pointer (`HMONITOR*`) referencing user object storage. |
+| 2 | `comDataPtr` | `HMONITOR*` | `in` | `8/4B` | `HMONITOR*` COM/WinRT runtime argument consumed by `HMONITOR_UserMarshal64` when dispatching through `IsInSendMessageExPresent`. |
 
 - **Returns:** `std::uint8_t*`: valid handle/pointer on success, or `nullptr` on failure.
 - **Possible Error / Status Codes:** `E_NOTIMPL`
@@ -8515,9 +8515,9 @@ MIDL user-marshal helper in `combase.dll` that computes the NDR wire buffer size
 
 | # | Parameter | Type | Dir | Size (x64/x86) | Description |
 | ---: | :--- | :--- | :---: | :---: | :--- |
-| 0 | `rpcFlags` | `std::uint32_t*` | `in` | `8/4B` | Bitmask or mode selector (`std::uint32_t*`) controlling rpc flags behavior. |
+| 0 | `comFlags` | `std::uint32_t*` | `in` | `8/4B` | `std::uint32_t*` bitmask tested by `HMONITOR_UserSize` to select COM/WinRT runtime execution options. |
 | 1 | `wireSize` | `std::uint32_t` | `in` | `4/4B` | Count or size value (`std::uint32_t`) specifying the extent of wire size. |
-| 2 | `userObject` | `HMONITOR*` | `in` | `8/4B` | Pointer (`HMONITOR*`) referencing user object storage. |
+| 2 | `comDataPtr` | `HMONITOR*` | `in` | `8/4B` | `HMONITOR*` COM/WinRT runtime argument consumed by `HMONITOR_UserSize` when dispatching through `IsInSendMessageExPresent`. |
 
 - **Returns:** Returns `std::uint32_t`.
 - **Possible Error / Status Codes:** `E_NOTIMPL`
@@ -8539,9 +8539,9 @@ MIDL user-marshal helper in `combase.dll` that computes the NDR wire buffer size
 
 | # | Parameter | Type | Dir | Size (x64/x86) | Description |
 | ---: | :--- | :--- | :---: | :---: | :--- |
-| 0 | `rpcFlags` | `std::uint32_t*` | `in` | `8/4B` | Bitmask or mode selector (`std::uint32_t*`) controlling rpc flags behavior. |
+| 0 | `comFlags` | `std::uint32_t*` | `in` | `8/4B` | `std::uint32_t*` bitmask tested by `HMONITOR_UserSize64` to select COM/WinRT runtime execution options. |
 | 1 | `wireSize` | `std::uint32_t` | `in` | `4/4B` | Count or size value (`std::uint32_t`) specifying the extent of wire size. |
-| 2 | `userObject` | `HMONITOR*` | `in` | `8/4B` | Pointer (`HMONITOR*`) referencing user object storage. |
+| 2 | `comDataPtr` | `HMONITOR*` | `in` | `8/4B` | `HMONITOR*` COM/WinRT runtime argument consumed by `HMONITOR_UserSize64` when dispatching through `IsInSendMessageExPresent`. |
 
 - **Returns:** Returns `std::uint32_t`.
 - **Possible Error / Status Codes:** `E_NOTIMPL`
@@ -8563,9 +8563,9 @@ MIDL user-marshal helper in `combase.dll` that deserializes from an NDR wire buf
 
 | # | Parameter | Type | Dir | Size (x64/x86) | Description |
 | ---: | :--- | :--- | :---: | :---: | :--- |
-| 0 | `rpcFlags` | `std::uint32_t*` | `in` | `8/4B` | Bitmask or mode selector (`std::uint32_t*`) controlling rpc flags behavior. |
+| 0 | `comFlags` | `std::uint32_t*` | `in` | `8/4B` | `std::uint32_t*` bitmask tested by `HMONITOR_UserUnmarshal` to select COM/WinRT runtime execution options. |
 | 1 | `wireBuffer` | `std::uint8_t*` | `inout` | `8/4B` | Pointer (`std::uint8_t*`) referencing wire buffer storage. |
-| 2 | `userObject` | `HMONITOR*` | `in` | `8/4B` | Pointer (`HMONITOR*`) referencing user object storage. |
+| 2 | `comDataPtr` | `HMONITOR*` | `in` | `8/4B` | `HMONITOR*` COM/WinRT runtime argument consumed by `HMONITOR_UserUnmarshal` when dispatching through `IsInSendMessageExPresent`. |
 
 - **Returns:** `std::uint8_t*`: valid handle/pointer on success, or `nullptr` on failure.
 - **Possible Error / Status Codes:** `E_NOTIMPL`, `RPC_S_OK`, `RPC_S_INVALID_ARG`, `ERROR_INVALID_PARAMETER`, `ERROR_SUCCESS`, `ERROR_INVALID_USER_BUFFER`
@@ -8587,9 +8587,9 @@ MIDL user-marshal helper in `combase.dll` that deserializes from an NDR wire buf
 
 | # | Parameter | Type | Dir | Size (x64/x86) | Description |
 | ---: | :--- | :--- | :---: | :---: | :--- |
-| 0 | `rpcFlags` | `std::uint32_t*` | `in` | `8/4B` | Bitmask or mode selector (`std::uint32_t*`) controlling rpc flags behavior. |
+| 0 | `comFlags` | `std::uint32_t*` | `in` | `8/4B` | `std::uint32_t*` bitmask tested by `HMONITOR_UserUnmarshal64` to select COM/WinRT runtime execution options. |
 | 1 | `wireBuffer` | `std::uint8_t*` | `inout` | `8/4B` | Pointer (`std::uint8_t*`) referencing wire buffer storage. |
-| 2 | `userObject` | `HMONITOR*` | `in` | `8/4B` | Pointer (`HMONITOR*`) referencing user object storage. |
+| 2 | `comDataPtr` | `HMONITOR*` | `in` | `8/4B` | `HMONITOR*` COM/WinRT runtime argument consumed by `HMONITOR_UserUnmarshal64` when dispatching through `IsInSendMessageExPresent`. |
 
 - **Returns:** `std::uint8_t*`: valid handle/pointer on success, or `nullptr` on failure.
 - **Possible Error / Status Codes:** `E_NOTIMPL`, `RPC_S_OK`, `RPC_S_INVALID_ARG`, `ERROR_INVALID_PARAMETER`, `ERROR_SUCCESS`, `ERROR_INVALID_USER_BUFFER`
@@ -8612,8 +8612,8 @@ MIDL user-marshal helper in `combase.dll` that releases unmarshaled resources ow
 
 | # | Parameter | Type | Dir | Size (x64/x86) | Description |
 | ---: | :--- | :--- | :---: | :---: | :--- |
-| 0 | `rpcFlags` | `std::uint32_t*` | `in` | `8/4B` | Bitmask or mode selector (`std::uint32_t*`) controlling rpc flags behavior. |
-| 1 | `userObject` | `HPALETTE*` | `in` | `8/4B` | Pointer (`HPALETTE*`) referencing user object storage. |
+| 0 | `comFlags` | `std::uint32_t*` | `in` | `8/4B` | `std::uint32_t*` bitmask tested by `HPALETTE_UserFree` to select COM/WinRT runtime execution options. |
+| 1 | `comDataPtr` | `HPALETTE*` | `in` | `8/4B` | `HPALETTE*` COM/WinRT runtime argument consumed by `HPALETTE_UserFree` when dispatching through `IsInSendMessageExPresent`. |
 
 - **Returns:** None (`void`); does not return a status value.
 - **Possible Error / Status Codes:** `E_NOTIMPL`
@@ -8635,8 +8635,8 @@ MIDL user-marshal helper in `combase.dll` that releases unmarshaled resources ow
 
 | # | Parameter | Type | Dir | Size (x64/x86) | Description |
 | ---: | :--- | :--- | :---: | :---: | :--- |
-| 0 | `rpcFlags` | `std::uint32_t*` | `in` | `8/4B` | Bitmask or mode selector (`std::uint32_t*`) controlling rpc flags behavior. |
-| 1 | `userObject` | `HPALETTE*` | `in` | `8/4B` | Pointer (`HPALETTE*`) referencing user object storage. |
+| 0 | `comFlags` | `std::uint32_t*` | `in` | `8/4B` | `std::uint32_t*` bitmask tested by `HPALETTE_UserFree64` to select COM/WinRT runtime execution options. |
+| 1 | `hpalette` | `HPALETTE*` | `in` | `8/4B` | `HPALETTE*` argument (`hpalette`) recovered from binary symbol analysis for COM/WinRT runtime routine `HPALETTE_UserFree64`. |
 
 - **Returns:** None (`void`); does not return a status value.
 - **Possible Error / Status Codes:** `E_NOTIMPL`
@@ -8659,9 +8659,9 @@ MIDL user-marshal helper in `combase.dll` that serializes into an NDR wire buffe
 
 | # | Parameter | Type | Dir | Size (x64/x86) | Description |
 | ---: | :--- | :--- | :---: | :---: | :--- |
-| 0 | `rpcFlags` | `std::uint32_t*` | `in` | `8/4B` | Bitmask or mode selector (`std::uint32_t*`) controlling rpc flags behavior. |
+| 0 | `comFlags` | `std::uint32_t*` | `in` | `8/4B` | `std::uint32_t*` bitmask tested by `HPALETTE_UserMarshal` to select COM/WinRT runtime execution options. |
 | 1 | `wireBuffer` | `std::uint8_t*` | `inout` | `8/4B` | Pointer (`std::uint8_t*`) referencing wire buffer storage. |
-| 2 | `userObject` | `HPALETTE*` | `in` | `8/4B` | Pointer (`HPALETTE*`) referencing user object storage. |
+| 2 | `hpalette` | `HPALETTE*` | `in` | `8/4B` | `HPALETTE*` argument (`hpalette`) recovered from binary symbol analysis for COM/WinRT runtime routine `HPALETTE_UserMarshal`. |
 
 - **Returns:** `std::uint8_t*`: valid handle/pointer on success, or `nullptr` on failure.
 - **Possible Error / Status Codes:** `E_NOTIMPL`
@@ -8685,9 +8685,9 @@ MIDL user-marshal helper in `combase.dll` that serializes into an NDR wire buffe
 
 | # | Parameter | Type | Dir | Size (x64/x86) | Description |
 | ---: | :--- | :--- | :---: | :---: | :--- |
-| 0 | `rpcFlags` | `std::uint32_t*` | `in` | `8/4B` | Bitmask or mode selector (`std::uint32_t*`) controlling rpc flags behavior. |
+| 0 | `comFlags` | `std::uint32_t*` | `in` | `8/4B` | `std::uint32_t*` bitmask tested by `HPALETTE_UserMarshal64` to select COM/WinRT runtime execution options. |
 | 1 | `wireBuffer` | `std::uint8_t*` | `inout` | `8/4B` | Pointer (`std::uint8_t*`) referencing wire buffer storage. |
-| 2 | `userObject` | `HPALETTE*` | `in` | `8/4B` | Pointer (`HPALETTE*`) referencing user object storage. |
+| 2 | `hpalette` | `HPALETTE*` | `in` | `8/4B` | `HPALETTE*` argument (`hpalette`) recovered from binary symbol analysis for COM/WinRT runtime routine `HPALETTE_UserMarshal64`. |
 
 - **Returns:** `std::uint8_t*`: valid handle/pointer on success, or `nullptr` on failure.
 - **Possible Error / Status Codes:** `E_NOTIMPL`
@@ -8711,9 +8711,9 @@ MIDL user-marshal helper in `combase.dll` that computes the NDR wire buffer size
 
 | # | Parameter | Type | Dir | Size (x64/x86) | Description |
 | ---: | :--- | :--- | :---: | :---: | :--- |
-| 0 | `rpcFlags` | `std::uint32_t*` | `in` | `8/4B` | Bitmask or mode selector (`std::uint32_t*`) controlling rpc flags behavior. |
+| 0 | `comFlags` | `std::uint32_t*` | `in` | `8/4B` | `std::uint32_t*` bitmask tested by `HPALETTE_UserSize` to select COM/WinRT runtime execution options. |
 | 1 | `wireSize` | `std::uint32_t` | `in` | `4/4B` | Count or size value (`std::uint32_t`) specifying the extent of wire size. |
-| 2 | `userObject` | `HPALETTE*` | `in` | `8/4B` | Pointer (`HPALETTE*`) referencing user object storage. |
+| 2 | `hpalette` | `HPALETTE*` | `in` | `8/4B` | `HPALETTE*` argument (`hpalette`) recovered from binary symbol analysis for COM/WinRT runtime routine `HPALETTE_UserSize`. |
 
 - **Returns:** Returns `std::uint32_t`.
 - **Possible Error / Status Codes:** `E_NOTIMPL`
@@ -8737,9 +8737,9 @@ MIDL user-marshal helper in `combase.dll` that computes the NDR wire buffer size
 
 | # | Parameter | Type | Dir | Size (x64/x86) | Description |
 | ---: | :--- | :--- | :---: | :---: | :--- |
-| 0 | `rpcFlags` | `std::uint32_t*` | `in` | `8/4B` | Bitmask or mode selector (`std::uint32_t*`) controlling rpc flags behavior. |
+| 0 | `comFlags` | `std::uint32_t*` | `in` | `8/4B` | `std::uint32_t*` bitmask tested by `HPALETTE_UserSize64` to select COM/WinRT runtime execution options. |
 | 1 | `wireSize` | `std::uint32_t` | `in` | `4/4B` | Count or size value (`std::uint32_t`) specifying the extent of wire size. |
-| 2 | `userObject` | `HPALETTE*` | `in` | `8/4B` | Pointer (`HPALETTE*`) referencing user object storage. |
+| 2 | `hpalette` | `HPALETTE*` | `in` | `8/4B` | `HPALETTE*` argument (`hpalette`) recovered from binary symbol analysis for COM/WinRT runtime routine `HPALETTE_UserSize64`. |
 
 - **Returns:** Returns `std::uint32_t`.
 - **Possible Error / Status Codes:** `E_NOTIMPL`
@@ -8762,9 +8762,9 @@ MIDL user-marshal helper in `combase.dll` that deserializes from an NDR wire buf
 
 | # | Parameter | Type | Dir | Size (x64/x86) | Description |
 | ---: | :--- | :--- | :---: | :---: | :--- |
-| 0 | `rpcFlags` | `std::uint32_t*` | `in` | `8/4B` | Bitmask or mode selector (`std::uint32_t*`) controlling rpc flags behavior. |
+| 0 | `pFlags` | `std::uint32_t*` | `in` | `8/4B` | `std::uint32_t*` argument forwarded by `HPALETTE_UserUnmarshal` directly into `marshalInfo` (slot 0) during COM/WinRT runtime processing. |
 | 1 | `wireBuffer` | `std::uint8_t*` | `inout` | `8/4B` | Pointer (`std::uint8_t*`) referencing wire buffer storage. |
-| 2 | `userObject` | `HPALETTE*` | `in` | `8/4B` | Pointer (`HPALETTE*`) referencing user object storage. |
+| 2 | `pHPalette` | `HPALETTE*` | `in` | `8/4B` | `HPALETTE*` argument (`pHPalette`) recovered from binary symbol analysis for COM/WinRT runtime routine `HPALETTE_UserUnmarshal`. |
 
 - **Returns:** `std::uint8_t*`: valid handle/pointer on success, or `nullptr` on failure.
 - **Possible Error / Status Codes:** `E_NOTIMPL`
@@ -8786,9 +8786,9 @@ MIDL user-marshal helper in `combase.dll` that deserializes from an NDR wire buf
 
 | # | Parameter | Type | Dir | Size (x64/x86) | Description |
 | ---: | :--- | :--- | :---: | :---: | :--- |
-| 0 | `rpcFlags` | `std::uint32_t*` | `in` | `8/4B` | Bitmask or mode selector (`std::uint32_t*`) controlling rpc flags behavior. |
+| 0 | `pFlags` | `std::uint32_t*` | `in` | `8/4B` | `std::uint32_t*` argument forwarded by `HPALETTE_UserUnmarshal64` directly into `marshalInfo` (slot 0) during COM/WinRT runtime processing. |
 | 1 | `wireBuffer` | `std::uint8_t*` | `inout` | `8/4B` | Pointer (`std::uint8_t*`) referencing wire buffer storage. |
-| 2 | `userObject` | `HPALETTE*` | `in` | `8/4B` | Pointer (`HPALETTE*`) referencing user object storage. |
+| 2 | `pHPalette` | `HPALETTE*` | `in` | `8/4B` | `HPALETTE*` argument forwarded by `HPALETTE_UserUnmarshal64` directly into `HPALETTE_UserUnmarshalWorker64` (slot 2) during COM/WinRT runtime processing. |
 
 - **Returns:** `std::uint8_t*`: valid handle/pointer on success, or `nullptr` on failure.
 - **Possible Error / Status Codes:** `E_NOTIMPL`
@@ -8811,8 +8811,8 @@ MIDL user-marshal helper in `combase.dll` that releases unmarshaled resources ow
 
 | # | Parameter | Type | Dir | Size (x64/x86) | Description |
 | ---: | :--- | :--- | :---: | :---: | :--- |
-| 0 | `rpcFlags` | `std::uint32_t*` | `in` | `8/4B` | Bitmask or mode selector (`std::uint32_t*`) controlling rpc flags behavior. |
-| 1 | `userObject` | `HRGN*` | `in` | `8/4B` | Pointer (`HRGN*`) referencing user object storage. |
+| 0 | `comFlags` | `std::uint32_t*` | `in` | `8/4B` | `std::uint32_t*` bitmask tested by `HRGN_UserFree` to select COM/WinRT runtime execution options. |
+| 1 | `comDataPtr` | `HRGN*` | `in` | `8/4B` | `HRGN*` COM/WinRT runtime argument consumed by `HRGN_UserFree` when dispatching through `IsInSendMessageExPresent`. |
 
 - **Returns:** None (`void`); does not return a status value.
 - **Possible Error / Status Codes:** `E_NOTIMPL`
@@ -8833,8 +8833,8 @@ MIDL user-marshal helper in `combase.dll` that releases unmarshaled resources ow
 
 | # | Parameter | Type | Dir | Size (x64/x86) | Description |
 | ---: | :--- | :--- | :---: | :---: | :--- |
-| 0 | `rpcFlags` | `std::uint32_t*` | `in` | `8/4B` | Bitmask or mode selector (`std::uint32_t*`) controlling rpc flags behavior. |
-| 1 | `userObject` | `HRGN*` | `in` | `8/4B` | Pointer (`HRGN*`) referencing user object storage. |
+| 0 | `comFlags` | `std::uint32_t*` | `in` | `8/4B` | `std::uint32_t*` bitmask tested by `HRGN_UserFree64` to select COM/WinRT runtime execution options. |
+| 1 | `comDataPtr` | `HRGN*` | `in` | `8/4B` | `HRGN*` COM/WinRT runtime argument supplied to `HRGN_UserFree64` (slot 1). |
 
 - **Returns:** None (`void`); does not return a status value.
 - **Status and boundary behavior** None (void return; no error channel observed in Build 26340).
@@ -8855,9 +8855,9 @@ MIDL user-marshal helper in `combase.dll` that serializes into an NDR wire buffe
 
 | # | Parameter | Type | Dir | Size (x64/x86) | Description |
 | ---: | :--- | :--- | :---: | :---: | :--- |
-| 0 | `rpcFlags` | `std::uint32_t*` | `in` | `8/4B` | Bitmask or mode selector (`std::uint32_t*`) controlling rpc flags behavior. |
+| 0 | `comFlags` | `std::uint32_t*` | `in` | `8/4B` | `std::uint32_t*` bitmask tested by `HRGN_UserMarshal` to select COM/WinRT runtime execution options. |
 | 1 | `wireBuffer` | `std::uint8_t*` | `inout` | `8/4B` | Pointer (`std::uint8_t*`) referencing wire buffer storage. |
-| 2 | `userObject` | `HRGN*` | `in` | `8/4B` | Pointer (`HRGN*`) referencing user object storage. |
+| 2 | `comDataPtr` | `HRGN*` | `in` | `8/4B` | `HRGN*` COM/WinRT runtime argument consumed by `HRGN_UserMarshal` when dispatching through `IsInSendMessageExPresent`. |
 
 - **Returns:** `std::uint8_t*`: valid handle/pointer on success, or `nullptr` on failure.
 - **Possible Error / Status Codes:** `E_NOTIMPL`
@@ -8879,9 +8879,9 @@ MIDL user-marshal helper in `combase.dll` that serializes into an NDR wire buffe
 
 | # | Parameter | Type | Dir | Size (x64/x86) | Description |
 | ---: | :--- | :--- | :---: | :---: | :--- |
-| 0 | `rpcFlags` | `std::uint32_t*` | `in` | `8/4B` | Bitmask or mode selector (`std::uint32_t*`) controlling rpc flags behavior. |
+| 0 | `comFlags` | `std::uint32_t*` | `in` | `8/4B` | `std::uint32_t*` bitmask tested by `HRGN_UserMarshal64` to select COM/WinRT runtime execution options. |
 | 1 | `wireBuffer` | `std::uint8_t*` | `inout` | `8/4B` | Pointer (`std::uint8_t*`) referencing wire buffer storage. |
-| 2 | `userObject` | `HRGN*` | `in` | `8/4B` | Pointer (`HRGN*`) referencing user object storage. |
+| 2 | `comDataPtr` | `HRGN*` | `in` | `8/4B` | `HRGN*` COM/WinRT runtime argument consumed by `HRGN_UserMarshal64` when dispatching through `IsInSendMessageExPresent`. |
 
 - **Returns:** `std::uint8_t*`: valid handle/pointer on success, or `nullptr` on failure.
 - **Possible Error / Status Codes:** `E_NOTIMPL`
@@ -8903,9 +8903,9 @@ MIDL user-marshal helper in `combase.dll` that computes the NDR wire buffer size
 
 | # | Parameter | Type | Dir | Size (x64/x86) | Description |
 | ---: | :--- | :--- | :---: | :---: | :--- |
-| 0 | `rpcFlags` | `std::uint32_t*` | `in` | `8/4B` | Bitmask or mode selector (`std::uint32_t*`) controlling rpc flags behavior. |
+| 0 | `comFlags` | `std::uint32_t*` | `in` | `8/4B` | `std::uint32_t*` bitmask tested by `HRGN_UserSize` to select COM/WinRT runtime execution options. |
 | 1 | `wireSize` | `std::uint32_t` | `in` | `4/4B` | Count or size value (`std::uint32_t`) specifying the extent of wire size. |
-| 2 | `userObject` | `HRGN*` | `in` | `8/4B` | Pointer (`HRGN*`) referencing user object storage. |
+| 2 | `comDataPtr` | `HRGN*` | `in` | `8/4B` | `HRGN*` COM/WinRT runtime argument consumed by `HRGN_UserSize` when dispatching through `IsInSendMessageExPresent`. |
 
 - **Returns:** Returns `std::uint32_t`.
 - **Possible Error / Status Codes:** `E_NOTIMPL`
@@ -8927,9 +8927,9 @@ MIDL user-marshal helper in `combase.dll` that computes the NDR wire buffer size
 
 | # | Parameter | Type | Dir | Size (x64/x86) | Description |
 | ---: | :--- | :--- | :---: | :---: | :--- |
-| 0 | `rpcFlags` | `std::uint32_t*` | `in` | `8/4B` | Bitmask or mode selector (`std::uint32_t*`) controlling rpc flags behavior. |
+| 0 | `comFlags` | `std::uint32_t*` | `in` | `8/4B` | `std::uint32_t*` bitmask tested by `HRGN_UserSize64` to select COM/WinRT runtime execution options. |
 | 1 | `wireSize` | `std::uint32_t` | `in` | `4/4B` | Count or size value (`std::uint32_t`) specifying the extent of wire size. |
-| 2 | `userObject` | `HRGN*` | `in` | `8/4B` | Pointer (`HRGN*`) referencing user object storage. |
+| 2 | `comDataPtr` | `HRGN*` | `in` | `8/4B` | `HRGN*` COM/WinRT runtime argument consumed by `HRGN_UserSize64` when dispatching through `IsInSendMessageExPresent`. |
 
 - **Returns:** Returns `std::uint32_t`.
 - **Possible Error / Status Codes:** `E_NOTIMPL`
@@ -8951,9 +8951,9 @@ MIDL user-marshal helper in `combase.dll` that deserializes from an NDR wire buf
 
 | # | Parameter | Type | Dir | Size (x64/x86) | Description |
 | ---: | :--- | :--- | :---: | :---: | :--- |
-| 0 | `rpcFlags` | `std::uint32_t*` | `in` | `8/4B` | Bitmask or mode selector (`std::uint32_t*`) controlling rpc flags behavior. |
+| 0 | `comFlags` | `std::uint32_t*` | `in` | `8/4B` | `std::uint32_t*` bitmask tested by `HRGN_UserUnmarshal` to select COM/WinRT runtime execution options. |
 | 1 | `wireBuffer` | `std::uint8_t*` | `inout` | `8/4B` | Pointer (`std::uint8_t*`) referencing wire buffer storage. |
-| 2 | `userObject` | `HRGN*` | `in` | `8/4B` | Pointer (`HRGN*`) referencing user object storage. |
+| 2 | `comDataPtr` | `HRGN*` | `in` | `8/4B` | `HRGN*` COM/WinRT runtime argument consumed by `HRGN_UserUnmarshal` when dispatching through `IsInSendMessageExPresent`. |
 
 - **Returns:** `std::uint8_t*`: valid handle/pointer on success, or `nullptr` on failure.
 - **Possible Error / Status Codes:** `E_NOTIMPL`, `RPC_S_OK`, `RPC_S_INVALID_ARG`, `ERROR_INVALID_PARAMETER`, `ERROR_SUCCESS`, `ERROR_INVALID_USER_BUFFER`
@@ -8975,9 +8975,9 @@ MIDL user-marshal helper in `combase.dll` that deserializes from an NDR wire buf
 
 | # | Parameter | Type | Dir | Size (x64/x86) | Description |
 | ---: | :--- | :--- | :---: | :---: | :--- |
-| 0 | `rpcFlags` | `std::uint32_t*` | `in` | `8/4B` | Bitmask or mode selector (`std::uint32_t*`) controlling rpc flags behavior. |
+| 0 | `comFlags` | `std::uint32_t*` | `in` | `8/4B` | `std::uint32_t*` bitmask tested by `HRGN_UserUnmarshal64` to select COM/WinRT runtime execution options. |
 | 1 | `wireBuffer` | `std::uint8_t*` | `inout` | `8/4B` | Pointer (`std::uint8_t*`) referencing wire buffer storage. |
-| 2 | `userObject` | `HRGN*` | `in` | `8/4B` | Pointer (`HRGN*`) referencing user object storage. |
+| 2 | `comDataPtr` | `HRGN*` | `in` | `8/4B` | `HRGN*` COM/WinRT runtime argument consumed by `HRGN_UserUnmarshal64` when dispatching through `IsInSendMessageExPresent`. |
 
 - **Returns:** `std::uint8_t*`: valid handle/pointer on success, or `nullptr` on failure.
 - **Possible Error / Status Codes:** `E_NOTIMPL`, `RPC_S_OK`, `RPC_S_INVALID_ARG`, `ERROR_INVALID_PARAMETER`, `ERROR_SUCCESS`, `ERROR_INVALID_USER_BUFFER`
@@ -9199,8 +9199,8 @@ MIDL user-marshal helper in `combase.dll` that releases unmarshaled resources ow
 
 | # | Parameter | Type | Dir | Size (x64/x86) | Description |
 | ---: | :--- | :--- | :---: | :---: | :--- |
-| 0 | `rpcFlags` | `std::uint32_t*` | `in` | `8/4B` | Bitmask or mode selector (`std::uint32_t*`) controlling rpc flags behavior. |
-| 1 | `userObject` | `HWND*` | `in` | `8/4B` | Pointer (`HWND*`) referencing user object storage. |
+| 0 | `comFlags` | `std::uint32_t*` | `in` | `8/4B` | `std::uint32_t*` bitmask tested by `HWND_UserFree` to select COM/WinRT runtime execution options. |
+| 1 | `comDataPtr` | `HWND*` | `in` | `8/4B` | `HWND*` COM/WinRT runtime argument supplied to `HWND_UserFree` (slot 1). |
 
 - **Returns:** None (`void`); does not return a status value.
 - **Status and boundary behavior** None (void return; no error channel observed in Build 26340).
@@ -9221,8 +9221,8 @@ MIDL user-marshal helper in `combase.dll` that releases unmarshaled resources ow
 
 | # | Parameter | Type | Dir | Size (x64/x86) | Description |
 | ---: | :--- | :--- | :---: | :---: | :--- |
-| 0 | `rpcFlags` | `std::uint32_t*` | `in` | `8/4B` | Bitmask or mode selector (`std::uint32_t*`) controlling rpc flags behavior. |
-| 1 | `userObject` | `HWND*` | `in` | `8/4B` | Pointer (`HWND*`) referencing user object storage. |
+| 0 | `comFlags` | `std::uint32_t*` | `in` | `8/4B` | `std::uint32_t*` bitmask tested by `HWND_UserFree64` to select COM/WinRT runtime execution options. |
+| 1 | `comDataPtr` | `HWND*` | `in` | `8/4B` | `HWND*` COM/WinRT runtime argument supplied to `HWND_UserFree64` (slot 1). |
 
 - **Returns:** None (`void`); does not return a status value.
 - **Status and boundary behavior** None (void return; no error channel observed in Build 26340).
@@ -9243,9 +9243,9 @@ MIDL user-marshal helper in `combase.dll` that serializes into an NDR wire buffe
 
 | # | Parameter | Type | Dir | Size (x64/x86) | Description |
 | ---: | :--- | :--- | :---: | :---: | :--- |
-| 0 | `rpcFlags` | `std::uint32_t*` | `in` | `8/4B` | Bitmask or mode selector (`std::uint32_t*`) controlling rpc flags behavior. |
+| 0 | `comFlags` | `std::uint32_t*` | `in` | `8/4B` | `std::uint32_t*` argument forwarded by `HWND_UserMarshal` directly into `WdtpRemotableHandle_UserMarshal` (slot 0) during COM/WinRT runtime processing. |
 | 1 | `wireBuffer` | `std::uint8_t*` | `inout` | `8/4B` | Pointer (`std::uint8_t*`) referencing wire buffer storage. |
-| 2 | `userObject` | `HWND*` | `in` | `8/4B` | Pointer (`HWND*`) referencing user object storage. |
+| 2 | `hWnd` | `HWND*` | `in` | `8/4B` | `HWND*` argument forwarded by `HWND_UserMarshal` directly into `WdtpRemotableHandle_UserMarshal` (slot 2) during COM/WinRT runtime processing. |
 
 - **Returns:** `std::uint8_t*`: valid handle/pointer on success, or `nullptr` on failure.
 - **Possible Error / Status Codes:** `E_NOTIMPL`
@@ -9267,9 +9267,9 @@ MIDL user-marshal helper in `combase.dll` that serializes into an NDR wire buffe
 
 | # | Parameter | Type | Dir | Size (x64/x86) | Description |
 | ---: | :--- | :--- | :---: | :---: | :--- |
-| 0 | `rpcFlags` | `std::uint32_t*` | `in` | `8/4B` | Bitmask or mode selector (`std::uint32_t*`) controlling rpc flags behavior. |
+| 0 | `comFlags` | `std::uint32_t*` | `in` | `8/4B` | `std::uint32_t*` bitmask tested by `HWND_UserMarshal64` to select COM/WinRT runtime execution options. |
 | 1 | `wireBuffer` | `std::uint8_t*` | `inout` | `8/4B` | Pointer (`std::uint8_t*`) referencing wire buffer storage. |
-| 2 | `userObject` | `HWND*` | `in` | `8/4B` | Pointer (`HWND*`) referencing user object storage. |
+| 2 | `comDataPtr` | `HWND*` | `in` | `8/4B` | `HWND*` COM/WinRT runtime argument consumed by `HWND_UserMarshal64` when dispatching through `IsInSendMessageExPresent`. |
 
 - **Returns:** `std::uint8_t*`: valid handle/pointer on success, or `nullptr` on failure.
 - **Possible Error / Status Codes:** `E_NOTIMPL`
@@ -9291,9 +9291,9 @@ MIDL user-marshal helper in `combase.dll` that computes the NDR wire buffer size
 
 | # | Parameter | Type | Dir | Size (x64/x86) | Description |
 | ---: | :--- | :--- | :---: | :---: | :--- |
-| 0 | `rpcFlags` | `std::uint32_t*` | `in` | `8/4B` | Bitmask or mode selector (`std::uint32_t*`) controlling rpc flags behavior. |
+| 0 | `comFlags` | `std::uint32_t*` | `in` | `8/4B` | `std::uint32_t*` bitmask tested by `HWND_UserSize` to select COM/WinRT runtime execution options. |
 | 1 | `wireSize` | `std::uint32_t` | `in` | `4/4B` | Count or size value (`std::uint32_t`) specifying the extent of wire size. |
-| 2 | `userObject` | `HWND*` | `in` | `8/4B` | Pointer (`HWND*`) referencing user object storage. |
+| 2 | `comDataPtr` | `HWND*` | `in` | `8/4B` | `HWND*` COM/WinRT runtime argument consumed by `HWND_UserSize` when dispatching through `IsInSendMessageExPresent`. |
 
 - **Returns:** Returns `std::uint32_t`.
 - **Possible Error / Status Codes:** `E_NOTIMPL`
@@ -9315,9 +9315,9 @@ MIDL user-marshal helper in `combase.dll` that computes the NDR wire buffer size
 
 | # | Parameter | Type | Dir | Size (x64/x86) | Description |
 | ---: | :--- | :--- | :---: | :---: | :--- |
-| 0 | `rpcFlags` | `std::uint32_t*` | `in` | `8/4B` | Bitmask or mode selector (`std::uint32_t*`) controlling rpc flags behavior. |
+| 0 | `comFlags` | `std::uint32_t*` | `in` | `8/4B` | `std::uint32_t*` bitmask tested by `HWND_UserSize64` to select COM/WinRT runtime execution options. |
 | 1 | `wireSize` | `std::uint32_t` | `in` | `4/4B` | Count or size value (`std::uint32_t`) specifying the extent of wire size. |
-| 2 | `userObject` | `HWND*` | `in` | `8/4B` | Pointer (`HWND*`) referencing user object storage. |
+| 2 | `comDataPtr` | `HWND*` | `in` | `8/4B` | `HWND*` COM/WinRT runtime argument consumed by `HWND_UserSize64` when dispatching through `IsInSendMessageExPresent`. |
 
 - **Returns:** Returns `std::uint32_t`.
 - **Possible Error / Status Codes:** `E_NOTIMPL`
@@ -9339,9 +9339,9 @@ MIDL user-marshal helper in `combase.dll` that deserializes from an NDR wire buf
 
 | # | Parameter | Type | Dir | Size (x64/x86) | Description |
 | ---: | :--- | :--- | :---: | :---: | :--- |
-| 0 | `rpcFlags` | `std::uint32_t*` | `in` | `8/4B` | Bitmask or mode selector (`std::uint32_t*`) controlling rpc flags behavior. |
+| 0 | `comFlags` | `std::uint32_t*` | `in` | `8/4B` | `std::uint32_t*` bitmask tested by `HWND_UserUnmarshal` to select COM/WinRT runtime execution options. |
 | 1 | `wireBuffer` | `std::uint8_t*` | `inout` | `8/4B` | Pointer (`std::uint8_t*`) referencing wire buffer storage. |
-| 2 | `userObject` | `HWND*` | `in` | `8/4B` | Pointer (`HWND*`) referencing user object storage. |
+| 2 | `comDataPtr` | `HWND*` | `in` | `8/4B` | `HWND*` COM/WinRT runtime argument consumed by `HWND_UserUnmarshal` when dispatching through `IsInSendMessageExPresent`. |
 
 - **Returns:** `std::uint8_t*`: valid handle/pointer on success, or `nullptr` on failure.
 - **Possible Error / Status Codes:** `E_NOTIMPL`, `RPC_S_OK`, `RPC_S_INVALID_ARG`, `ERROR_INVALID_PARAMETER`, `ERROR_SUCCESS`, `ERROR_INVALID_USER_BUFFER`
@@ -9363,9 +9363,9 @@ MIDL user-marshal helper in `combase.dll` that deserializes from an NDR wire buf
 
 | # | Parameter | Type | Dir | Size (x64/x86) | Description |
 | ---: | :--- | :--- | :---: | :---: | :--- |
-| 0 | `rpcFlags` | `std::uint32_t*` | `in` | `8/4B` | Bitmask or mode selector (`std::uint32_t*`) controlling rpc flags behavior. |
+| 0 | `pFlags` | `std::uint32_t*` | `in` | `8/4B` | `std::uint32_t*` argument forwarded by `HWND_UserUnmarshal64` directly into `WdtpRemotableHandle_UserUnmarshal` (slot 0) during COM/WinRT runtime processing. |
 | 1 | `wireBuffer` | `std::uint8_t*` | `inout` | `8/4B` | Pointer (`std::uint8_t*`) referencing wire buffer storage. |
-| 2 | `userObject` | `HWND*` | `in` | `8/4B` | Pointer (`HWND*`) referencing user object storage. |
+| 2 | `hWnd` | `HWND*` | `in` | `8/4B` | `HWND*` argument forwarded by `HWND_UserUnmarshal64` directly into `WdtpRemotableHandle_UserUnmarshal` (slot 2) during COM/WinRT runtime processing. |
 
 - **Returns:** `std::uint8_t*`: valid handle/pointer on success, or `nullptr` on failure.
 - **Possible Error / Status Codes:** `E_NOTIMPL`, `RPC_S_OK`, `RPC_S_INVALID_ARG`, `ERROR_INVALID_PARAMETER`, `ERROR_SUCCESS`, `ERROR_INVALID_USER_BUFFER`
@@ -9379,7 +9379,7 @@ if (res.has_value() && (*res != nullptr)) { /* consume *res */ }
 
 **Kind:** `Function` | **Ordinal:** `469` | **RVA:** `0x1AFF50` | **CC:** `stdcall` | **x86 stack:** `16B`
 
-Executes Modern COM/WinRT runtime `hk ole register object` operation in `combase.dll`; operates directly in `combase.dll` with `4` parameter(s).
+Routine `HkOleRegisterObject` in the COM and Windows Runtime core (`combase.dll`) implements hk OLE register object; reports status codes such as `E_NOINTERFACE` and returns HRESULT.
 
 - **Internal Behavior / Modes:** Validates nullable/required pointer parameter(s) before body execution.
 - **Signature:** `std::int32_t CBNT_WINAPI HkOleRegisterObject(const void* inputBuffer, const void* inputBuffer2, void* context, std::int32_t value)`
@@ -9425,7 +9425,7 @@ if (res.has_value() && (*res >= 0)) { /* consume *res */ }
 
 **Kind:** `Function` | **Ordinal:** `471` | **RVA:** `0x1A5C80` | **CC:** `stdcall` | **x86 stack:** `16B`
 
-Executes Modern COM/WinRT runtime `internal app invoke exception filter` operation in `combase.dll`; delegates to `combase!AppInvokeExceptionFilterWithMethodAddress`.
+Routine `InternalAppInvokeExceptionFilter` in the COM and Windows Runtime core (`combase.dll`) implements internal app invoke exception filter; invokes `combase!AppInvokeExceptionFilterWithMethodAddress`.
 
 - **Internal Behavior / Modes:** Straight-line execution (~11 decompiled lines, zero internal branches).
 - **Direct Callees:** `combase!AppInvokeExceptionFilterWithMethodAddress`
@@ -9449,7 +9449,7 @@ if (res.has_value()) { /* consume *res */ }
 
 **Kind:** `Function` | **Ordinal:** `472` | **RVA:** `0x138440` | **CC:** `stdcall` | **x86 stack:** `4B`
 
-Executes Modern COM/WinRT runtime `internal c agg id release` operation in `combase.dll`; invoked by `ole32!CDefObject::Create`.
+Routine `InternalCAggIdRelease` in the COM and Windows Runtime core (`combase.dll`) implements internal c agg id release; is called by `ole32!CDefObject::Create`.
 
 - **Internal Behavior / Modes:** Straight-line execution (~7 decompiled lines, zero internal branches).
 - **Callers (1 across corpus):** `ole32!CDefObject::Create`
@@ -9469,7 +9469,7 @@ if (auto res = CbNt::Layers::ComBase::InvokeInternalCAggIdRelease(nullptr); !res
 
 **Kind:** `Function` | **Ordinal:** `473` | **RVA:** `0x1A5CB0` | **CC:** `stdcall` | **x86 stack:** `8B`
 
-Executes Modern COM/WinRT runtime `internal c agg id set handler` operation in `combase.dll`; invoked by `ole32!CDefObject::Create`.
+Routine `InternalCAggIdSetHandler` in the COM and Windows Runtime core (`combase.dll`) implements internal c agg id set handler; is called by `ole32!CDefObject::Create` and returns HRESULT.
 
 - **Internal Behavior / Modes:** Straight-line execution (~7 decompiled lines, zero internal branches).
 - **Callers (1 across corpus):** `ole32!CDefObject::Create`
@@ -9491,7 +9491,7 @@ if (res.has_value() && (*res >= 0)) { /* consume *res */ }
 
 **Kind:** `Function` | **Ordinal:** `474` | **RVA:** `0x1A5CD0` | **CC:** `stdcall` | **x86 stack:** `4B`
 
-Executes Modern COM/WinRT runtime `internal cc free unused` operation in `combase.dll`; delegates to `combase!ComVerifierSettings::AggressiveDllUnloadEnabled`, `combase!CClassCache::FreeUnused`.
+Routine `InternalCCFreeUnused` in the COM and Windows Runtime core (`combase.dll`) implements internal CC free unused; invokes `combase!ComVerifierSettings::AggressiveDllUnloadEnabled`, `combase!CClassCache::FreeUnused` and returns HRESULT.
 
 - **Internal Behavior / Modes:** Executes 2 conditional branch(es) and 0 loop(s) across ~19 decompiled lines.
 - **Direct Callees:** `combase!ComVerifierSettings::AggressiveDllUnloadEnabled`, `combase!CClassCache::FreeUnused`
@@ -9512,7 +9512,7 @@ if (res.has_value() && (*res >= 0)) { /* consume *res */ }
 
 **Kind:** `Function` | **Ordinal:** `475` | **RVA:** `0x1E42C0` | **CC:** `stdcall` | **x86 stack:** `8B`
 
-Executes Modern COM/WinRT runtime `internal cc get class information for dde` operation in `combase.dll`; delegates to `combase!CClassCache::GetClassInformationForDde`.
+Routine `InternalCCGetClassInformationForDde` in the COM and Windows Runtime core (`combase.dll`) implements internal CC get class information for DDE; invokes `combase!CClassCache::GetClassInformationForDde` and returns HRESULT.
 
 - **Internal Behavior / Modes:** Straight-line execution (~7 decompiled lines, zero internal branches).
 - **Direct Callees:** `combase!CClassCache::GetClassInformationForDde`
@@ -9535,7 +9535,7 @@ if (res.has_value() && (*res >= 0)) { /* consume *res */ }
 
 **Kind:** `Function` | **Ordinal:** `476` | **RVA:** `0x1E42E0` | **CC:** `stdcall` | **x86 stack:** `4B`
 
-Executes Modern COM/WinRT runtime `internal cc get class information from key` operation in `combase.dll`; delegates to `combase!CClassCache::GetClassInformationFromKey`.
+Routine `InternalCCGetClassInformationFromKey` in the COM and Windows Runtime core (`combase.dll`) implements internal CC get class information from key; invokes `combase!CClassCache::GetClassInformationFromKey` and returns HRESULT.
 
 - **Internal Behavior / Modes:** Straight-line execution (~7 decompiled lines, zero internal branches).
 - **Direct Callees:** `combase!CClassCache::GetClassInformationFromKey`
@@ -9557,7 +9557,7 @@ if (res.has_value() && (*res >= 0)) { /* consume *res */ }
 
 **Kind:** `Function` | **Ordinal:** `477` | **RVA:** `0x1E4300` | **CC:** `stdcall` | **x86 stack:** `8B`
 
-Executes Modern COM/WinRT runtime `internal cc set dde server window` operation in `combase.dll`; delegates to `combase!CRWLock::AcquireWriterLock`, `combase!CClassCache::CLSvrClassEntry::SafeCastFromDWORD`, `combase!CRWLock::ReleaseWriterLock`.
+Routine `InternalCCSetDdeServerWindow` in the COM and Windows Runtime core (`combase.dll`) implements internal CC set DDE server window; invokes `combase!CRWLock::AcquireWriterLock`, `combase!CClassCache::CLSvrClassEntry::SafeCastFromDWORD`, `combase!CRWLock::ReleaseWriterLock`.
 
 - **Internal Behavior / Modes:** Executes 2 conditional branch(es) and 0 loop(s) across ~28 decompiled lines.
 - **Direct Callees:** `combase!CRWLock::AcquireWriterLock`, `combase!CClassCache::CLSvrClassEntry::SafeCastFromDWORD`, `combase!CRWLock::ReleaseWriterLock`
@@ -9580,7 +9580,7 @@ if (res.has_value()) { /* consume *res */ }
 
 **Kind:** `Function` | **Ordinal:** `478` | **RVA:** `0x1A5CE0` | **CC:** `stdcall` | **x86 stack:** `16B`
 
-Executes Modern COM/WinRT runtime `internal cml send receive` operation in `combase.dll`; operates directly in `combase.dll` with `4` parameter(s).
+Routine `InternalCMLSendReceive` in the COM and Windows Runtime core (`combase.dll`) implements internal CML send receive, taking 4 argument(s) including `flags`, `context`, `comValueOut` and returns HRESULT.
 
 - **Internal Behavior / Modes:** Straight-line execution (~16 decompiled lines, zero internal branches).
 - **Signature:** `std::int32_t CBNT_WINAPI InternalCMLSendReceive(std::uint32_t flags, void* context, std::uint32_t* outValue, void* iInternalChannelBuffer)`
@@ -9589,7 +9589,7 @@ Executes Modern COM/WinRT runtime `internal cml send receive` operation in `comb
 | ---: | :--- | :--- | :---: | :---: | :--- |
 | 0 | `flags` | `std::uint32_t` | `in` | `4/4B` | Bitmask or mode selector (`std::uint32_t`) controlling flags behavior. |
 | 1 | `context` | `void*` | `in, opt` | `8/4B` | Pointer (`void*`) referencing context storage. |
-| 2 | `outValue` | `std::uint32_t*` | `out` | `8/4B` | Pointer (`std::uint32_t*`) to caller-supplied storage receiving out value on output. |
+| 2 | `comValueOut` | `std::uint32_t*` | `out` | `8/4B` | Writable `std::uint32_t*` destination populated by `InternalCMLSendReceive` with COM/WinRT runtime output data. |
 | 3 | `iInternalChannelBuffer` | `void*` | `inout` | `8/4B` | Pointer (`void*`) referencing internal channel buffer storage. |
 
 - **Returns:** `HRESULT` / `SECURITY_STATUS` (`0` = `S_OK` / `ERROR_SUCCESS`; negative values indicate failure) or boolean/count per API convention.
@@ -9604,7 +9604,7 @@ if (res.has_value() && (*res >= 0)) { /* consume *res */ }
 
 **Kind:** `Function` | **Ordinal:** `479` | **RVA:** `0x1BFCE0` | **CC:** `stdcall` | **x86 stack:** `12B`
 
-Executes Modern COM/WinRT runtime `internal cml send receive2` operation in `combase.dll`; delegates to `combase!CCliModalLoop::CCliModalLoop`, `combase!IsRetryResult`, `combase!CCliModalLoop::~CCliModalLoop`.
+Routine `InternalCMLSendReceive2` in the COM and Windows Runtime core (`combase.dll`) implements internal CML send receive 2; invokes `combase!CCliModalLoop::CCliModalLoop`, `combase!IsRetryResult`, `combase!CCliModalLoop::~CCliModalLoop`; reports status codes such as `S_FALSE`.
 
 - **Internal Behavior / Modes:** Executes 1 conditional branch(es) and 1 loop(s) across ~28 decompiled lines.
 - **Direct Callees:** `combase!CCliModalLoop::CCliModalLoop`, `combase!IsRetryResult`, `combase!CCliModalLoop::~CCliModalLoop`
@@ -9614,7 +9614,7 @@ Executes Modern COM/WinRT runtime `internal cml send receive2` operation in `com
 | # | Parameter | Type | Dir | Size (x64/x86) | Description |
 | ---: | :--- | :--- | :---: | :---: | :--- |
 | 0 | `inputBuffer` | `const void*` | `in` | `8/4B` | Read-only pointer (`const void*`) supplying input buffer input data. |
-| 1 | `contextValue` | `std::uintptr_t` | `in, opt` | `8/4B` | Value parameter (`std::uintptr_t`) specifying context value. |
+| 1 | `__int64` | `std::uintptr_t` | `in, opt` | `8/4B` | `std::uintptr_t` argument (`__int64`) recovered from cross-module export declaration for COM/WinRT runtime routine `InternalCMLSendReceive2`. |
 | 2 | `outInt64` | `std::int64_t*` | `out` | `8/4B` | Pointer (`std::int64_t*`) to caller-supplied storage receiving out int64 on output. |
 
 - **Returns:** Returns `std::uintptr_t`.
@@ -9629,7 +9629,7 @@ if (res.has_value()) { /* consume *res */ }
 
 **Kind:** `Function` | **Ordinal:** `480` | **RVA:** `0x42750` | **CC:** `stdcall` | **x86 stack:** `4B`
 
-Executes Modern COM/WinRT runtime `internal c std identity get i proxy manager` operation in `combase.dll`; invoked by `combase!NdrExtpProxyGetBuffer`, `combase!WinRT::Metadata::Marshaling::`dynamic initializer fo`, `combase!`dynamic initializer for 'CRpcResolver::_pdsaLocalRe`.
+Routine `InternalCStdIdentityGetIProxyManager` in the COM and Windows Runtime core (`combase.dll`) implements internal c std identity get i proxy manager; is called by `combase!NdrExtpProxyGetBuffer`, `combase!WinRT::Metadata::Marshaling::`dynamic initializer fo`.
 
 - **Internal Behavior / Modes:** Straight-line execution (~8 decompiled lines, zero internal branches).
 - **Callers (12 across corpus):** `combase!NdrExtpProxyGetBuffer`, `combase!WinRT::Metadata::Marshaling::`dynamic initializer fo`, `combase!`dynamic initializer for 'CRpcResolver::_pdsaLocalRe`, `combase!`dynamic initializer for 'WinRT::Metadata::Marshalin`, `combase!`dynamic initializer for 'g_callTracingIidsList''`, `combase!`dynamic initializer for 'g_coInitializeSecurityStac`
@@ -9650,7 +9650,7 @@ if (res.has_value() && (*res != nullptr)) { /* consume *res */ }
 
 **Kind:** `Function` | **Ordinal:** `481` | **RVA:** `0x1A5CF0` | **CC:** `stdcall` | **x86 stack:** `4B`
 
-Executes Modern COM/WinRT runtime `internal c std identity get internal unk` operation in `combase.dll`; invoked by `ole32!CreateRemoteHandler`.
+Routine `InternalCStdIdentityGetInternalUnk` in the COM and Windows Runtime core (`combase.dll`) implements internal c std identity get internal unk; is called by `ole32!CreateRemoteHandler`.
 
 - **Internal Behavior / Modes:** Straight-line execution (~7 decompiled lines, zero internal branches).
 - **Callers (1 across corpus):** `ole32!CreateRemoteHandler`
@@ -9658,7 +9658,7 @@ Executes Modern COM/WinRT runtime `internal c std identity get internal unk` ope
 
 | # | Parameter | Type | Dir | Size (x64/x86) | Description |
 | ---: | :--- | :--- | :---: | :---: | :--- |
-| 0 | `contextValue` | `std::uintptr_t` | `in, opt` | `8/4B` | Value parameter (`std::uintptr_t`) specifying context value. |
+| 0 | `comTarget` | `std::uintptr_t` | `in, opt` | `8/4B` | `std::uintptr_t` COM/WinRT runtime argument supplied to `InternalCStdIdentityGetInternalUnk` (slot 0). |
 
 - **Returns:** Returns `std::uintptr_t`.
 - **Status and boundary behavior** None observed in Build 26340 binary control flow (direct scalar/pointer return).
@@ -9671,7 +9671,7 @@ if (res.has_value()) { /* consume *res */ }
 
 **Kind:** `Function` | **Ordinal:** `482` | **RVA:** `0x1A5D00` | **CC:** `stdcall` | **x86 stack:** `8B`
 
-Executes Modern COM/WinRT runtime `internal c std identity update flags` operation in `combase.dll`; delegates to `combase!CStdIdentity::SetTheseStdIdFlags`, `combase!CStdIdentity::GetStdIdFlags`.
+Routine `InternalCStdIdentityUpdateFlags` in the COM and Windows Runtime core (`combase.dll`) implements internal c std identity update flags; invokes `combase!CStdIdentity::SetTheseStdIdFlags`, `combase!CStdIdentity::GetStdIdFlags`.
 
 - **Internal Behavior / Modes:** Straight-line execution (~16 decompiled lines, zero internal branches).
 - **Direct Callees:** `combase!CStdIdentity::SetTheseStdIdFlags`, `combase!CStdIdentity::GetStdIdFlags`
@@ -9694,7 +9694,7 @@ if (res.has_value()) { /* consume *res */ }
 
 **Kind:** `Function` | **Ordinal:** `483` | **RVA:** `0x1A5D30` | **CC:** `stdcall` | **x86 stack:** `4B`
 
-Executes Modern COM/WinRT runtime `internal call as proxy exception filter` operation in `combase.dll`; delegates to `rpcrt4!I_RpcExceptionFilter`, `kernelbase!IsDebuggerPresent`, `combase!BreakIntoDebugger`, `ntdll!RtlReportException`; reaches syscall(s) `NtClose`, `NtCreateEvent`, `NtCreateSection`.
+Routine `InternalCallAsProxyExceptionFilter` in the COM and Windows Runtime core (`combase.dll`) implements internal call as proxy exception filter; invokes `rpcrt4!I_RpcExceptionFilter`, `kernelbase!IsDebuggerPresent`, `combase!BreakIntoDebugger`; reaches syscall(s) `NtClose`, `NtCreateEvent` and returns HRESULT.
 
 - **Internal Behavior / Modes:** Accesses per-thread `TEB` state (`NtCurrentTeb()`).
 - **Direct Callees:** `rpcrt4!I_RpcExceptionFilter`, `kernelbase!IsDebuggerPresent`, `combase!BreakIntoDebugger`, `ntdll!RtlReportException`, `combase!IsWppLevelEnabled`, `combase!ComTraceMessageT<long,long>`, `ntdll!NtTerminateProcess`, `combase!SilentlyReportExceptions`
@@ -9716,7 +9716,7 @@ if (res.has_value() && (*res >= 0)) { /* consume *res */ }
 
 **Kind:** `Function` | **Ordinal:** `484` | **RVA:** `0x1A5D40` | **CC:** `stdcall` | **x86 stack:** `8B`
 
-Executes Modern COM/WinRT runtime `internal call frame exception filter` operation in `combase.dll`; delegates to `ntdll!RtlReportException`, `combase!IsWppLevelEnabled`, `combase!ComTraceMessageT<unsigned long,long>`, `kernelbase!IsDebuggerPresent`; reaches syscall(s) `NtClose`, `NtCreateEvent`, `NtCreateSection`.
+Routine `InternalCallFrameExceptionFilter` in the COM and Windows Runtime core (`combase.dll`) implements internal call frame exception filter; invokes `ntdll!RtlReportException`, `combase!IsWppLevelEnabled`, `combase!ComTraceMessageT<unsigned long,long>`; reaches syscall(s) `NtClose`, `NtCreateEvent` and returns HRESULT.
 
 - **Internal Behavior / Modes:** Validates nullable/required pointer parameter(s) before body execution.
 - **Direct Callees:** `ntdll!RtlReportException`, `combase!IsWppLevelEnabled`, `combase!ComTraceMessageT<unsigned long,long>`, `kernelbase!IsDebuggerPresent`, `ntdll!DbgPrint`, `combase!PrintFriendlyDebugMessage`, `combase!BreakIntoDebugger`, `combase!ServerExceptionFilter`
@@ -9740,7 +9740,7 @@ if (res.has_value() && (*res >= 0)) { /* consume *res */ }
 
 **Kind:** `Function` | **Ordinal:** `485` | **RVA:** `0x1A5D50` | **CC:** `stdcall` | **x86 stack:** `4B`
 
-Executes Modern COM/WinRT runtime `internal caller is app container` operation in `combase.dll`; delegates to `combase!GetTransportCallOfCurrentServerCall`, `combase!CMessageCall::IsClientAppContainer`.
+Routine `InternalCallerIsAppContainer` in the COM and Windows Runtime core (`combase.dll`) implements internal caller is app container; invokes `combase!GetTransportCallOfCurrentServerCall`, `combase!CMessageCall::IsClientAppContainer` and returns HRESULT.
 
 - **Internal Behavior / Modes:** Validates nullable/required pointer parameter(s) before body execution.
 - **Direct Callees:** `combase!GetTransportCallOfCurrentServerCall`, `combase!CMessageCall::IsClientAppContainer`
@@ -9762,7 +9762,7 @@ if (res.has_value() && (*res >= 0)) { /* consume *res */ }
 
 **Kind:** `Function` | **Ordinal:** `486` | **RVA:** `0x1A5CE0` | **CC:** `stdcall` | **x86 stack:** `4B`
 
-Executes Modern COM/WinRT runtime `internal can make out call` operation in `combase.dll`; operates directly in `combase.dll` with `1` parameter(s).
+Routine `InternalCanMakeOutCall` in the COM and Windows Runtime core (`combase.dll`) implements internal can make out call, taking 1 argument(s) including `value` and returns HRESULT.
 
 - **Internal Behavior / Modes:** Straight-line execution (~16 decompiled lines, zero internal branches).
 - **Signature:** `std::int32_t CBNT_WINAPI InternalCanMakeOutCall(std::int32_t value)`
@@ -9782,7 +9782,7 @@ if (res.has_value() && (*res >= 0)) { /* consume *res */ }
 
 **Kind:** `Function` | **Ordinal:** `487` | **RVA:** `0x1BFDD0` | **CC:** `stdcall` | **x86 stack:** `4B`
 
-Executes Modern COM/WinRT runtime `internal can make out call2` operation in `combase.dll`; delegates to `combase!ClassicSTAThreadCanMakeOutCall`.
+Routine `InternalCanMakeOutCall2` in the COM and Windows Runtime core (`combase.dll`) implements internal can make out call 2; invokes `combase!ClassicSTAThreadCanMakeOutCall` and returns HRESULT.
 
 - **Internal Behavior / Modes:** Thin forwarding/tail-call wrapper delegating directly to inner implementation.
 - **Direct Callees:** `combase!ClassicSTAThreadCanMakeOutCall`
@@ -9804,7 +9804,7 @@ if (res.has_value() && (*res >= 0)) { /* consume *res */ }
 
 **Kind:** `Function` | **Ordinal:** `488` | **RVA:** `0x1644C0` | **CC:** `stdcall` | **x86 stack:** `0B`
 
-Executes Modern COM/WinRT runtime `internal co is surrogate process` operation in `combase.dll`; operates directly in `combase.dll` with `0` parameter(s).
+Routine `InternalCoIsSurrogateProcess` in the COM and Windows Runtime core (`combase.dll`) implements internal co is surrogate process with 0 parameter(s) and returns HRESULT.
 
 - **Internal Behavior / Modes:** Straight-line execution (~7 decompiled lines, zero internal branches).
 - **Signature:** `std::int32_t CBNT_WINAPI InternalCoIsSurrogateProcess()`
@@ -9820,7 +9820,7 @@ if (res.has_value() && (*res >= 0)) { /* consume *res */ }
 
 **Kind:** `Function` | **Ordinal:** `489` | **RVA:** `0x175F20` | **CC:** `stdcall` | **x86 stack:** `20B`
 
-Executes Modern COM/WinRT runtime `internal co register disconnect callback` operation in `combase.dll`; delegates to `combase!CoGetStandardMarshal`, `combase!CStdMarshal::RegisterForDisconnect`, `combase!CStdIdentity::Release`; reaches syscall(s) `NtAlertThreadByThreadIdEx`, `NtContinue`, `NtContinueEx`.
+Routine `InternalCoRegisterDisconnectCallback` in the COM and Windows Runtime core (`combase.dll`) implements internal co register disconnect callback; invokes `combase!CoGetStandardMarshal`, `combase!CStdMarshal::RegisterForDisconnect`, `combase!CStdIdentity::Release`; reaches syscall(s) `NtAlertThreadByThreadIdEx`, `NtContinue` and returns HRESULT.
 
 - **Internal Behavior / Modes:** Executes 2 conditional branch(es) and 0 loop(s) across ~38 decompiled lines.
 - **Direct Callees:** `combase!CoGetStandardMarshal`, `combase!CStdMarshal::RegisterForDisconnect`, `combase!CStdIdentity::Release`
@@ -9847,7 +9847,7 @@ if (res.has_value() && (*res >= 0)) { /* consume *res */ }
 
 **Kind:** `Function` | **Ordinal:** `490` | **RVA:** `0x1733F0` | **CC:** `stdcall` | **x86 stack:** `4B`
 
-Executes Modern COM/WinRT runtime `internal co register surrogated object` operation in `combase.dll`; delegates to `ntdll!RtlAllocateHeap` (the RtlAllocateHeap routine allocates a block of memory from a heap); reaches syscall(s) `NtAlertThreadByThreadIdEx`, `NtAllocateVirtualMemory`, `NtContinueEx`.
+Routine `InternalCoRegisterSurrogatedObject` in the COM and Windows Runtime core (`combase.dll`) implements internal co register surrogated object; invokes `ntdll!RtlAllocateHeap`; reaches syscall(s) `NtAlertThreadByThreadIdEx`, `NtAllocateVirtualMemory` and returns HRESULT.
 
 - **Internal Behavior / Modes:** Accesses per-thread `TEB` state (`NtCurrentTeb()`); Dynamically allocates temporary or output heap memory.
 - **Direct Callees:** `ntdll!RtlAllocateHeap`
@@ -9869,7 +9869,7 @@ if (res.has_value() && (*res >= 0)) { /* consume *res */ }
 
 **Kind:** `Function` | **Ordinal:** `491` | **RVA:** `0x1A5D60` | **CC:** `stdcall` | **x86 stack:** `28B`
 
-Executes Modern COM/WinRT runtime `internal co std marshal object` operation in `combase.dll`; delegates to `combase!IUnknown::QueryInterface<INoMarshal>`, `combase!IsWppLevelEnabled`, `combase!ComTraceMessageT<>`, `combase!GetCurrentContext`.
+Routine `InternalCoStdMarshalObject` in the COM and Windows Runtime core (`combase.dll`) implements internal co std marshal object; invokes `combase!IUnknown::QueryInterface<INoMarshal>`, `combase!IsWppLevelEnabled`, `combase!ComTraceMessageT<>` and returns HRESULT.
 
 - **Internal Behavior / Modes:** Validates nullable/required pointer parameter(s) before body execution.
 - **Direct Callees:** `combase!IUnknown::QueryInterface<INoMarshal>`, `combase!IsWppLevelEnabled`, `combase!ComTraceMessageT<>`, `combase!GetCurrentContext`, `combase!StdMarshalObject`
@@ -9896,7 +9896,7 @@ if (res.has_value() && (*res >= 0)) { /* consume *res */ }
 
 **Kind:** `Function` | **Ordinal:** `492` | **RVA:** `0x16DCC0` | **CC:** `stdcall` | **x86 stack:** `4B`
 
-Executes Modern COM/WinRT runtime `internal co unregister disconnect callback` operation in `combase.dll`; delegates to `combase!COleStaticMutexSem::Request`, `combase!COleStaticMutexSem::Release`, `combase!operator delete`.
+Routine `InternalCoUnregisterDisconnectCallback` in the COM and Windows Runtime core (`combase.dll`) implements internal co unregister disconnect callback; invokes `combase!COleStaticMutexSem::Request`, `combase!COleStaticMutexSem::Release`, `combase!operator delete`; reports status codes such as `E_INVALIDARG`, `S_OK` and returns HRESULT.
 
 - **Internal Behavior / Modes:** Validates nullable/required pointer parameter(s) before body execution.
 - **Direct Callees:** `combase!COleStaticMutexSem::Request`, `combase!COleStaticMutexSem::Release`, `combase!operator delete`
@@ -9918,7 +9918,7 @@ if (res.has_value() && (*res >= 0)) { /* consume *res */ }
 
 **Kind:** `Function` | **Ordinal:** `493` | **RVA:** `0x1A5CE0` | **CC:** `stdcall` | **x86 stack:** `16B`
 
-Executes Modern COM/WinRT runtime `internal complete obj ref` operation in `combase.dll`; operates directly in `combase.dll` with `4` parameter(s).
+Routine `InternalCompleteObjRef` in the COM and Windows Runtime core (`combase.dll`) implements internal complete obj ref, taking 4 argument(s) including `objectContext`, `inputBuffer`, `gUID` and returns HRESULT.
 
 - **Internal Behavior / Modes:** Straight-line execution (~16 decompiled lines, zero internal branches).
 - **Signature:** `std::int32_t CBNT_WINAPI InternalCompleteObjRef(void* objectContext, const void* inputBuffer, const void* gUID, std::int32_t* outInt)`
@@ -9942,7 +9942,7 @@ if (res.has_value() && (*res >= 0)) { /* consume *res */ }
 
 **Kind:** `Function` | **Ordinal:** `494` | **RVA:** `0x1C5740` | **CC:** `stdcall` | **x86 stack:** `8B`
 
-Executes Modern COM/WinRT runtime `internal create c agg id` operation in `combase.dll`; delegates to `ntdll!RtlAllocateHeap`, `combase!EffectiveUnmarshalingPolicyForUnknownSource`, `combase!CAggId::CAggId`; reaches syscall(s) `NtAlertThreadByThreadIdEx`, `NtAllocateVirtualMemory`, `NtContinueEx`.
+Routine `InternalCreateCAggId` in the COM and Windows Runtime core (`combase.dll`) implements internal create c agg id; invokes `ntdll!RtlAllocateHeap`, `combase!EffectiveUnmarshalingPolicyForUnknownSource`, `combase!CAggId::CAggId`; reaches syscall(s) `NtAlertThreadByThreadIdEx`, `NtAllocateVirtualMemory` and returns HRESULT.
 
 - **Internal Behavior / Modes:** Dynamically allocates temporary or output heap memory; Validates nullable/required pointer parameter(s) before body execution.
 - **Direct Callees:** `ntdll!RtlAllocateHeap`, `combase!EffectiveUnmarshalingPolicyForUnknownSource`, `combase!CAggId::CAggId`
@@ -9967,7 +9967,7 @@ if (res.has_value() && (*res >= 0)) { /* consume *res */ }
 
 **Kind:** `Function` | **Ordinal:** `495` | **RVA:** `0x1C5E80` | **CC:** `stdcall` | **x86 stack:** `12B`
 
-Executes Modern COM/WinRT runtime `internal create identity handler` operation in `combase.dll`; delegates to `combase!GetCurrentApartmentId`, `combase!CreateIdentityHandler`.
+Routine `InternalCreateIdentityHandler` in the COM and Windows Runtime core (`combase.dll`) implements internal create identity handler; invokes `combase!GetCurrentApartmentId`, `combase!CreateIdentityHandler` and returns HRESULT.
 
 - **Internal Behavior / Modes:** Straight-line execution (~23 decompiled lines, zero internal branches).
 - **Direct Callees:** `combase!GetCurrentApartmentId`, `combase!CreateIdentityHandler`
@@ -9992,7 +9992,7 @@ if (res.has_value() && (*res >= 0)) { /* consume *res */ }
 
 **Kind:** `Function` | **Ordinal:** `496` | **RVA:** `0x1A5D70` | **CC:** `stdcall` | **x86 stack:** `16B`
 
-Executes Modern COM/WinRT runtime `internal do at class create` operation in `combase.dll`; delegates to `combase!CDllHost::GetApartmentActivators`, `combase!CDllHost::GetClassObject`.
+Routine `InternalDoATClassCreate` in the COM and Windows Runtime core (`combase.dll`) implements internal do AT class create; invokes `combase!CDllHost::GetApartmentActivators`, `combase!CDllHost::GetClassObject` and returns HRESULT.
 
 - **Internal Behavior / Modes:** Straight-line execution (~21 decompiled lines, zero internal branches).
 - **Direct Callees:** `combase!CDllHost::GetApartmentActivators`, `combase!CDllHost::GetClassObject`
@@ -10018,7 +10018,7 @@ if (res.has_value() && (*res >= 0)) { /* consume *res */ }
 
 **Kind:** `Function` | **Ordinal:** `497` | **RVA:** `0x1A5CE0` | **CC:** `stdcall` | **x86 stack:** `8B`
 
-Executes Modern COM/WinRT runtime `internal fill local oxid info` operation in `combase.dll`; operates directly in `combase.dll` with `2` parameter(s).
+Routine `InternalFillLocalOXIDInfo` in the COM and Windows Runtime core (`combase.dll`) implements internal fill local OXID info, taking 2 argument(s) including `inputBuffer`, `context` and returns HRESULT.
 
 - **Internal Behavior / Modes:** Straight-line execution (~16 decompiled lines, zero internal branches).
 - **Signature:** `std::int32_t CBNT_WINAPI InternalFillLocalOXIDInfo(const void* inputBuffer, void* context)`
@@ -10039,7 +10039,7 @@ if (res.has_value() && (*res >= 0)) { /* consume *res */ }
 
 **Kind:** `Function` | **Ordinal:** `498` | **RVA:** `0x3C7C0` | **CC:** `stdcall` | **x86 stack:** `4B`
 
-Executes Modern COM/WinRT runtime `internal free obj ref` operation in `combase.dll`; invoked by `acppage!HWND_UserFree64_0`, `acppage!HWND_UserFree_0`, `actioncenter!HWND_UserFree64_0`.
+Routine `InternalFreeObjRef` in the COM and Windows Runtime core (`combase.dll`) implements internal free obj ref; is called by `acppage!HWND_UserFree64_0`, `acppage!HWND_UserFree_0`.
 
 - **Internal Behavior / Modes:** Straight-line execution (~23 decompiled lines, zero internal branches).
 - **Callers (271 across corpus):** `acppage!HWND_UserFree64_0`, `acppage!HWND_UserFree_0`, `actioncenter!HWND_UserFree64_0`, `actioncenter!HWND_UserFree_0`, `actxprxy!HICON_UserFree64_0`, `actxprxy!HICON_UserFree_0`
@@ -10059,7 +10059,7 @@ if (auto res = CbNt::Layers::ComBase::InvokeInternalFreeObjRef(nullptr); !res.ha
 
 **Kind:** `Function` | **Ordinal:** `499` | **RVA:** `0x1A5CE0` | **CC:** `stdcall` | **x86 stack:** `20B`
 
-Executes Modern COM/WinRT runtime `internal get window prop interface` operation in `combase.dll`; operates directly in `combase.dll` with `5` parameter(s).
+Routine `InternalGetWindowPropInterface` in the COM and Windows Runtime core (`combase.dll`) implements internal get window prop interface, taking 5 argument(s) including `hWND`, `count`, `value` and returns HRESULT.
 
 - **Internal Behavior / Modes:** Straight-line execution (~16 decompiled lines, zero internal branches).
 - **Signature:** `std::int32_t CBNT_WINAPI InternalGetWindowPropInterface(void* hWND, std::size_t count, std::int32_t value, void* context, void* context2)`
@@ -10083,7 +10083,7 @@ if (res.has_value() && (*res >= 0)) { /* consume *res */ }
 
 **Kind:** `Function` | **Ordinal:** `500` | **RVA:** `0x14C060` | **CC:** `stdcall` | **x86 stack:** `24B`
 
-Executes Modern COM/WinRT runtime `internal get window prop interface2` operation in `combase.dll`; delegates to `ucrtbase!memset`, `combase!CRpcResolver::GetWindowPropInterface`, `combase!ClearOxidInfo`, `combase!CompleteObjRef`.
+Routine `InternalGetWindowPropInterface2` in the COM and Windows Runtime core (`combase.dll`) implements internal get window prop interface 2; invokes `ucrtbase!memset`, `combase!CRpcResolver::GetWindowPropInterface`, `combase!ClearOxidInfo` and returns HRESULT.
 
 - **Internal Behavior / Modes:** Validates nullable/required pointer parameter(s) before body execution.
 - **Direct Callees:** `ucrtbase!memset`, `combase!CRpcResolver::GetWindowPropInterface`, `combase!ClearOxidInfo`, `combase!CompleteObjRef`, `combase!EffectiveUnmarshalingPolicyForUnknownSource`, `combase!UnmarshalObjRef`, `combase!FreeObjRef`
@@ -10112,7 +10112,7 @@ if (res.has_value() && (*res >= 0)) { /* consume *res */ }
 
 **Kind:** `Function` | **Ordinal:** `501` | **RVA:** `0x174DE0` | **CC:** `stdcall` | **x86 stack:** `4B`
 
-Executes Modern COM/WinRT runtime `internal irot enum running` operation in `combase.dll`; invoked by `combase!StreamDataReaderWriter::get_UnicodeEncoding`.
+Routine `InternalIrotEnumRunning` in the COM and Windows Runtime core (`combase.dll`) implements internal irot enum running; is called by `combase!StreamDataReaderWriter::get_UnicodeEncoding` and returns HRESULT.
 
 - **Internal Behavior / Modes:** Straight-line execution (~14 decompiled lines, zero internal branches).
 - **Callers (1 across corpus):** `combase!StreamDataReaderWriter::get_UnicodeEncoding`
@@ -10134,7 +10134,7 @@ if (res.has_value() && (*res >= 0)) { /* consume *res */ }
 
 **Kind:** `Function` | **Ordinal:** `502` | **RVA:** `0x1A5DF0` | **CC:** `stdcall` | **x86 stack:** `8B`
 
-Executes Modern COM/WinRT runtime `internal irot enum running2` operation in `combase.dll`; delegates to `combase!CRpcResolver::IrotEnumRunning`.
+Routine `InternalIrotEnumRunning2` in the COM and Windows Runtime core (`combase.dll`) implements internal irot enum running 2; invokes `combase!CRpcResolver::IrotEnumRunning` and returns HRESULT.
 
 - **Internal Behavior / Modes:** Straight-line execution (~11 decompiled lines, zero internal branches).
 - **Direct Callees:** `combase!CRpcResolver::IrotEnumRunning`
@@ -10158,7 +10158,7 @@ if (res.has_value() && (*res >= 0)) { /* consume *res */ }
 
 **Kind:** `Function` | **Ordinal:** `503` | **RVA:** `0x174DE0` | **CC:** `stdcall` | **x86 stack:** `20B`
 
-Executes Modern COM/WinRT runtime `internal irot get object` operation in `combase.dll`; invoked by `combase!StreamDataReaderWriter::get_UnicodeEncoding`.
+Routine `InternalIrotGetObject` in the COM and Windows Runtime core (`combase.dll`) implements internal irot get object; is called by `combase!StreamDataReaderWriter::get_UnicodeEncoding` and returns HRESULT.
 
 - **Internal Behavior / Modes:** Straight-line execution (~14 decompiled lines, zero internal branches).
 - **Callers (1 across corpus):** `combase!StreamDataReaderWriter::get_UnicodeEncoding`
@@ -10185,7 +10185,7 @@ if (res.has_value() && (*res >= 0)) { /* consume *res */ }
 
 **Kind:** `Function` | **Ordinal:** `504` | **RVA:** `0x174DE0` | **CC:** `stdcall` | **x86 stack:** `24B`
 
-Executes Modern COM/WinRT runtime `internal irot get object2` operation in `combase.dll`; invoked by `combase!StreamDataReaderWriter::get_UnicodeEncoding`.
+Routine `InternalIrotGetObject2` in the COM and Windows Runtime core (`combase.dll`) implements internal irot get object 2; is called by `combase!StreamDataReaderWriter::get_UnicodeEncoding` and returns HRESULT.
 
 - **Internal Behavior / Modes:** Straight-line execution (~14 decompiled lines, zero internal branches).
 - **Callers (1 across corpus):** `combase!StreamDataReaderWriter::get_UnicodeEncoding`
@@ -10213,7 +10213,7 @@ if (res.has_value() && (*res >= 0)) { /* consume *res */ }
 
 **Kind:** `Function` | **Ordinal:** `505` | **RVA:** `0xA3F50` | **CC:** `stdcall` | **x86 stack:** `28B`
 
-Executes Modern COM/WinRT runtime `internal irot get object3` operation in `combase.dll`; delegates to `combase!CRpcResolver::IrotGetObject`.
+Routine `InternalIrotGetObject3` in the COM and Windows Runtime core (`combase.dll`) implements internal irot get object 3; invokes `combase!CRpcResolver::IrotGetObject` and returns HRESULT.
 
 - **Internal Behavior / Modes:** Straight-line execution (~22 decompiled lines, zero internal branches).
 - **Direct Callees:** `combase!CRpcResolver::IrotGetObject`
@@ -10244,7 +10244,7 @@ if (res.has_value() && (*res >= 0)) { /* consume *res */ }
 
 **Kind:** `Function` | **Ordinal:** `506` | **RVA:** `0x174DE0` | **CC:** `stdcall` | **x86 stack:** `8B`
 
-Executes Modern COM/WinRT runtime `internal irot get time of last change` operation in `combase.dll`; invoked by `combase!StreamDataReaderWriter::get_UnicodeEncoding`.
+Routine `InternalIrotGetTimeOfLastChange` in the COM and Windows Runtime core (`combase.dll`) implements internal irot get time of last change; is called by `combase!StreamDataReaderWriter::get_UnicodeEncoding` and returns HRESULT.
 
 - **Internal Behavior / Modes:** Straight-line execution (~14 decompiled lines, zero internal branches).
 - **Callers (1 across corpus):** `combase!StreamDataReaderWriter::get_UnicodeEncoding`
@@ -10266,7 +10266,7 @@ if (res.has_value() && (*res >= 0)) { /* consume *res */ }
 
 **Kind:** `Function` | **Ordinal:** `507` | **RVA:** `0x17A2A0` | **CC:** `stdcall` | **x86 stack:** `12B`
 
-Executes Modern COM/WinRT runtime `internal irot get time of last change2` operation in `combase.dll`; delegates to `combase!CRpcResolver::IrotGetTimeOfLastChange`.
+Routine `InternalIrotGetTimeOfLastChange2` in the COM and Windows Runtime core (`combase.dll`) implements internal irot get time of last change 2; invokes `combase!CRpcResolver::IrotGetTimeOfLastChange` and returns HRESULT.
 
 - **Internal Behavior / Modes:** Straight-line execution (~14 decompiled lines, zero internal branches).
 - **Direct Callees:** `combase!CRpcResolver::IrotGetTimeOfLastChange`
@@ -10290,7 +10290,7 @@ if (res.has_value() && (*res >= 0)) { /* consume *res */ }
 
 **Kind:** `Function` | **Ordinal:** `508` | **RVA:** `0x174DE0` | **CC:** `stdcall` | **x86 stack:** `4B`
 
-Executes Modern COM/WinRT runtime `internal irot is running` operation in `combase.dll`; invoked by `combase!StreamDataReaderWriter::get_UnicodeEncoding`.
+Routine `InternalIrotIsRunning` in the COM and Windows Runtime core (`combase.dll`) implements internal irot is running; is called by `combase!StreamDataReaderWriter::get_UnicodeEncoding` and returns HRESULT.
 
 - **Internal Behavior / Modes:** Straight-line execution (~14 decompiled lines, zero internal branches).
 - **Callers (1 across corpus):** `combase!StreamDataReaderWriter::get_UnicodeEncoding`
@@ -10311,7 +10311,7 @@ if (res.has_value() && (*res >= 0)) { /* consume *res */ }
 
 **Kind:** `Function` | **Ordinal:** `509` | **RVA:** `0x1755A0` | **CC:** `stdcall` | **x86 stack:** `8B`
 
-Executes Modern COM/WinRT runtime `internal irot is running2` operation in `combase.dll`; delegates to `combase!CRpcResolver::IrotIsRunning`.
+Routine `InternalIrotIsRunning2` in the COM and Windows Runtime core (`combase.dll`) implements internal irot is running 2; invokes `combase!CRpcResolver::IrotIsRunning` and returns HRESULT.
 
 - **Internal Behavior / Modes:** Straight-line execution (~11 decompiled lines, zero internal branches).
 - **Direct Callees:** `combase!CRpcResolver::IrotIsRunning`
@@ -10334,7 +10334,7 @@ if (res.has_value() && (*res >= 0)) { /* consume *res */ }
 
 **Kind:** `Function` | **Ordinal:** `510` | **RVA:** `0x174390` | **CC:** `stdcall` | **x86 stack:** `8B`
 
-Executes Modern COM/WinRT runtime `internal irot note change time` operation in `combase.dll`; delegates to `combase!CRpcResolver::IrotNoteChangeTime`.
+Routine `InternalIrotNoteChangeTime` in the COM and Windows Runtime core (`combase.dll`) implements internal irot note change time; invokes `combase!CRpcResolver::IrotNoteChangeTime` and returns HRESULT.
 
 - **Internal Behavior / Modes:** Straight-line execution (~11 decompiled lines, zero internal branches).
 - **Direct Callees:** `combase!CRpcResolver::IrotNoteChangeTime`
@@ -10357,7 +10357,7 @@ if (res.has_value() && (*res >= 0)) { /* consume *res */ }
 
 **Kind:** `Function` | **Ordinal:** `511` | **RVA:** `0x167DC0` | **CC:** `stdcall` | **x86 stack:** `28B`
 
-Executes Modern COM/WinRT runtime `internal irot register` operation in `combase.dll`; delegates to `combase!CRpcResolver::IrotRegister`.
+Routine `InternalIrotRegister` in the COM and Windows Runtime core (`combase.dll`) implements internal irot register; invokes `combase!CRpcResolver::IrotRegister` and returns HRESULT.
 
 - **Internal Behavior / Modes:** Straight-line execution (~22 decompiled lines, zero internal branches).
 - **Direct Callees:** `combase!CRpcResolver::IrotRegister`
@@ -10385,7 +10385,7 @@ if (res.has_value() && (*res >= 0)) { /* consume *res */ }
 
 **Kind:** `Function` | **Ordinal:** `512` | **RVA:** `0x168D50` | **CC:** `stdcall` | **x86 stack:** `16B`
 
-Executes Modern COM/WinRT runtime `internal irot revoke` operation in `combase.dll`; delegates to `combase!CRpcResolver::IrotRevoke`.
+Routine `InternalIrotRevoke` in the COM and Windows Runtime core (`combase.dll`) implements internal irot revoke; invokes `combase!CRpcResolver::IrotRevoke` and returns HRESULT.
 
 - **Internal Behavior / Modes:** Straight-line execution (~16 decompiled lines, zero internal branches).
 - **Direct Callees:** `combase!CRpcResolver::IrotRevoke`
@@ -10413,7 +10413,7 @@ if (res.has_value() && (*res >= 0)) { /* consume *res */ }
 
 **Kind:** `Function` | **Ordinal:** `513` | **RVA:** `0x1623F0` | **CC:** `stdcall` | **x86 stack:** `0B`
 
-Executes Modern COM/WinRT runtime `internal is apartment initialized` operation in `combase.dll`; delegates to `combase!IsThreadInNTA`, `kernel32!GetCurrentThreadId`, `combase!TLSPreallocateData`.
+Routine `InternalIsApartmentInitialized` in the COM and Windows Runtime core (`combase.dll`) implements internal is apartment initialized; invokes `combase!IsThreadInNTA`, `kernel32!GetCurrentThreadId`, `combase!TLSPreallocateData` and returns HRESULT.
 
 - **Internal Behavior / Modes:** Accesses per-thread `TEB` state (`NtCurrentTeb()`); Validates nullable/required pointer parameter(s) before body execution.
 - **Direct Callees:** `combase!IsThreadInNTA`, `kernel32!GetCurrentThreadId`, `combase!TLSPreallocateData`
@@ -10430,7 +10430,7 @@ if (res.has_value() && (*res >= 0)) { /* consume *res */ }
 
 **Kind:** `Function` | **Ordinal:** `514` | **RVA:** `0x170E70` | **CC:** `stdcall` | **x86 stack:** `0B`
 
-Executes Modern COM/WinRT runtime `internal is process initialized` operation in `combase.dll`; invoked by `ole32!CBindCtx::GetRunningObjectTable`, `ole32!GetRunningObjectTable`, `ole32!RegisterActiveObjectExt`.
+Routine `InternalIsProcessInitialized` in the COM and Windows Runtime core (`combase.dll`) implements internal is process initialized; is called by `ole32!CBindCtx::GetRunningObjectTable`, `ole32!GetRunningObjectTable` and returns HRESULT.
 
 - **Internal Behavior / Modes:** Straight-line execution (~7 decompiled lines, zero internal branches).
 - **Callers (4 across corpus):** `ole32!CBindCtx::GetRunningObjectTable`, `ole32!GetRunningObjectTable`, `ole32!RegisterActiveObjectExt`, `ole32!RevokeActiveObjectExt`
@@ -10447,7 +10447,7 @@ if (res.has_value() && (*res >= 0)) { /* consume *res */ }
 
 **Kind:** `Function` | **Ordinal:** `515` | **RVA:** `0x1A5CE0` | **CC:** `stdcall` | **x86 stack:** `24B`
 
-Executes Modern COM/WinRT runtime `internal marshal obj ref` operation in `combase.dll`; operates directly in `combase.dll` with `6` parameter(s).
+Routine `InternalMarshalObjRef` in the COM and Windows Runtime core (`combase.dll`) implements internal marshal obj ref, taking 6 argument(s) including `objectContext`, `gUID`, `context` and returns HRESULT.
 
 - **Internal Behavior / Modes:** Straight-line execution (~16 decompiled lines, zero internal branches).
 - **Signature:** `std::int32_t CBNT_WINAPI InternalMarshalObjRef(void* objectContext, const void* gUID, void* context, std::uint32_t flags, std::uint32_t flags2, void* context2)`
@@ -10472,7 +10472,7 @@ if (res.has_value() && (*res >= 0)) { /* consume *res */ }
 
 **Kind:** `Function` | **Ordinal:** `516` | **RVA:** `0x175160` | **CC:** `stdcall` | **x86 stack:** `4B`
 
-Executes Modern COM/WinRT runtime `internal notify dd start or stop` operation in `combase.dll`; delegates to `combase!CRpcResolver::NotifyDDStartOrStop`.
+Routine `InternalNotifyDDStartOrStop` in the COM and Windows Runtime core (`combase.dll`) implements internal notify DD start or stop; invokes `combase!CRpcResolver::NotifyDDStartOrStop` and returns HRESULT.
 
 - **Internal Behavior / Modes:** Thin forwarding/tail-call wrapper delegating directly to inner implementation.
 - **Direct Callees:** `combase!CRpcResolver::NotifyDDStartOrStop`
@@ -10494,7 +10494,7 @@ if (res.has_value() && (*res >= 0)) { /* consume *res */ }
 
 **Kind:** `Function` | **Ordinal:** `517` | **RVA:** `0x1A5E10` | **CC:** `stdcall` | **x86 stack:** `12B`
 
-Executes Modern COM/WinRT runtime `internal ole1 class from clsid2` operation in `combase.dll`; delegates to `combase!IsValidPtrOut`, `combase!wRegQueryClassValue`, `combase!Ole10_StringFromCLSID`.
+Routine `InternalOle1ClassFromCLSID2` in the COM and Windows Runtime core (`combase.dll`) implements internal OLE 1 class from 2; invokes `combase!IsValidPtrOut`, `combase!wRegQueryClassValue`, `combase!Ole10_StringFromCLSID` and returns HRESULT.
 
 - **Internal Behavior / Modes:** Validates nullable/required pointer parameter(s) before body execution.
 - **Direct Callees:** `combase!IsValidPtrOut`, `combase!wRegQueryClassValue`, `combase!Ole10_StringFromCLSID`
@@ -10518,7 +10518,7 @@ if (res.has_value() && (*res >= 0)) { /* consume *res */ }
 
 **Kind:** `Function` | **Ordinal:** `518` | **RVA:** `0x1BFDF0` | **CC:** `stdcall` | **x86 stack:** `0B`
 
-Executes Modern COM/WinRT runtime `internal ole modal loop block fn` operation in `combase.dll`; delegates to `combase!CCliModalLoop::BlockFn`.
+Routine `InternalOleModalLoopBlockFn` in the COM and Windows Runtime core (`combase.dll`) implements internal OLE modal loop block fn; invokes `combase!CCliModalLoop::BlockFn` and returns HRESULT.
 
 - **Internal Behavior / Modes:** Accesses per-thread `TEB` state (`NtCurrentTeb()`).
 - **Direct Callees:** `combase!CCliModalLoop::BlockFn`
@@ -10536,7 +10536,7 @@ if (res.has_value() && (*res >= 0)) { /* consume *res */ }
 
 **Kind:** `Function` | **Ordinal:** `519` | **RVA:** `0x1B9E0` | **CC:** `stdcall` | **x86 stack:** `12B`
 
-Executes Modern COM/WinRT runtime `internal reg open class key` operation in `combase.dll`; delegates to `combase!wStringFromUUID`, `combase!OpenClassesRootKeyExW`, `combase!wil::details::in1diag3::Return_Win32`.
+Routine `InternalRegOpenClassKey` in the COM and Windows Runtime core (`combase.dll`) implements internal reg open class key; invokes `combase!wStringFromUUID`, `combase!OpenClassesRootKeyExW`, `combase!wil::details::in1diag3::Return_Win32`; reports status codes such as `S_OK`, `E_UNEXPECTED`.
 
 - **Internal Behavior / Modes:** Validates nullable/required pointer parameter(s) before body execution.
 - **Direct Callees:** `combase!wStringFromUUID`, `combase!OpenClassesRootKeyExW`, `combase!wil::details::in1diag3::Return_Win32`
@@ -10561,7 +10561,7 @@ if (res.has_value() && (*res >= 0)) { /* consume *res */ }
 
 **Kind:** `Function` | **Ordinal:** `520` | **RVA:** `0x1A5CE0` | **CC:** `stdcall` | **x86 stack:** `20B`
 
-Executes Modern COM/WinRT runtime `internal register window prop interface` operation in `combase.dll`; operates directly in `combase.dll` with `5` parameter(s).
+Routine `InternalRegisterWindowPropInterface` in the COM and Windows Runtime core (`combase.dll`) implements internal register window prop interface, taking 5 argument(s) including `hWND`, `inputBuffer`, `inputBuffer2` and returns HRESULT.
 
 - **Internal Behavior / Modes:** Straight-line execution (~16 decompiled lines, zero internal branches).
 - **Signature:** `std::int32_t CBNT_WINAPI InternalRegisterWindowPropInterface(void* hWND, const void* inputBuffer, const void* inputBuffer2, std::int32_t value, std::uint64_t* outQword)`
@@ -10586,7 +10586,7 @@ if (res.has_value() && (*res >= 0)) { /* consume *res */ }
 
 **Kind:** `Function` | **Ordinal:** `521` | **RVA:** `0xA44F0` | **CC:** `stdcall` | **x86 stack:** `20B`
 
-Executes Modern COM/WinRT runtime `internal register window prop interface2` operation in `combase.dll`; delegates to `ucrtbase!memset`, `combase!MarshalObjRef`, `combase!OXIDEntry::FillOXID_INFO`, `combase!GetStringBindings`.
+Routine `InternalRegisterWindowPropInterface2` in the COM and Windows Runtime core (`combase.dll`) implements internal register window prop interface 2; invokes `ucrtbase!memset`, `combase!MarshalObjRef`, `combase!OXIDEntry::FillOXID_INFO` and returns HRESULT.
 
 - **Internal Behavior / Modes:** Executes 6 conditional branch(es) and 0 loop(s) across ~109 decompiled lines.
 - **Direct Callees:** `ucrtbase!memset`, `combase!MarshalObjRef`, `combase!OXIDEntry::FillOXID_INFO`, `combase!GetStringBindings`, `combase!wil::details::in1diag3::Return_Hr`, `combase!ClearOxidInfo`, `combase!CRpcResolver::RegisterWindowPropInterface`, `combase!OXIDEntry::DecRefCnt`, `combase!CObjectContext::InternalRelease`
@@ -10613,7 +10613,7 @@ if (res.has_value() && (*res >= 0)) { /* consume *res */ }
 
 **Kind:** `Function` | **Ordinal:** `522` | **RVA:** `0x1A5CE0` | **CC:** `stdcall` | **x86 stack:** `4B`
 
-Executes Modern COM/WinRT runtime `internal release marshal obj ref` operation in `combase.dll`; operates directly in `combase.dll` with `1` parameter(s).
+Routine `InternalReleaseMarshalObjRef` in the COM and Windows Runtime core (`combase.dll`) implements internal release marshal obj ref, taking 1 argument(s) including `targetObject` and returns HRESULT.
 
 - **Internal Behavior / Modes:** Straight-line execution (~16 decompiled lines, zero internal branches).
 - **Signature:** `std::int32_t CBNT_WINAPI InternalReleaseMarshalObjRef(void* targetObject)`
@@ -10633,7 +10633,7 @@ if (res.has_value() && (*res >= 0)) { /* consume *res */ }
 
 **Kind:** `Function` | **Ordinal:** `523` | **RVA:** `0x14C1B0` | **CC:** `stdcall` | **x86 stack:** `20B`
 
-Executes Modern COM/WinRT runtime `internal revoke window prop interface` operation in `combase.dll`; delegates to `ucrtbase!memset`, `combase!CRpcResolver::GetWindowPropInterface`, `combase!CompleteObjRef`, `combase!EffectiveUnmarshalingPolicyForUnknownSource`.
+Routine `InternalRevokeWindowPropInterface` in the COM and Windows Runtime core (`combase.dll`) implements internal revoke window prop interface; invokes `ucrtbase!memset`, `combase!CRpcResolver::GetWindowPropInterface`, `combase!CompleteObjRef` and returns HRESULT.
 
 - **Internal Behavior / Modes:** Executes 2 conditional branch(es) and 0 loop(s) across ~46 decompiled lines.
 - **Direct Callees:** `ucrtbase!memset`, `combase!CRpcResolver::GetWindowPropInterface`, `combase!CompleteObjRef`, `combase!EffectiveUnmarshalingPolicyForUnknownSource`, `combase!ReleaseMarshalObjRef`, `combase!FreeObjRef`, `combase!ClearOxidInfo`
@@ -10645,8 +10645,8 @@ Executes Modern COM/WinRT runtime `internal revoke window prop interface` operat
 | 0 | `hWnd` | `void*` | `in` | `8/4B` | Pointer (`void*`) referencing wnd storage. |
 | 1 | `dwCookie` | `std::uintptr_t` | `in` | `8/4B` | Value parameter (`std::uintptr_t`) specifying cookie. |
 | 2 | `iid` | `void*` | `in` | `8/4B` | Pointer (`void*`) referencing iid storage. |
-| 3 | `outValue` | `std::uint32_t*` | `out` | `8/4B` | Pointer (`std::uint32_t*`) to caller-supplied storage receiving out value on output. |
-| 4 | `outValue2` | `std::uint32_t*` | `out` | `8/4B` | Pointer (`std::uint32_t*`) to caller-supplied storage receiving out value2 on output. |
+| 3 | `comValueOut` | `std::uint32_t*` | `out` | `8/4B` | Writable `std::uint32_t*` destination populated by `InternalRevokeWindowPropInterface` with COM/WinRT runtime output data. |
+| 4 | `comValueOutPrimary` | `std::uint32_t*` | `out` | `8/4B` | Writable `std::uint32_t*` destination populated by `InternalRevokeWindowPropInterface` with COM/WinRT runtime output data. |
 
 - **Returns:** `HRESULT` / `SECURITY_STATUS` (`0` = `S_OK` / `ERROR_SUCCESS`; negative values indicate failure) or boolean/count per API convention.
 - **Status and boundary behavior** Propagates return/error status from invoked callee(s).
@@ -10661,7 +10661,7 @@ if (res.has_value() && (*res >= 0)) { /* consume *res */ }
 
 **Kind:** `Function` | **Ordinal:** `524` | **RVA:** `0x1A5E20` | **CC:** `stdcall` | **x86 stack:** `28B`
 
-Executes Modern COM/WinRT runtime `internal sta invoke` operation in `combase.dll`; delegates to `combase!DDEInvokeInApartment`.
+Routine `InternalSTAInvoke` in the COM and Windows Runtime core (`combase.dll`) implements internal STA invoke; invokes `combase!DDEInvokeInApartment` and returns HRESULT.
 
 - **Internal Behavior / Modes:** Straight-line execution (~14 decompiled lines, zero internal branches).
 - **Direct Callees:** `combase!DDEInvokeInApartment`
@@ -10690,7 +10690,7 @@ if (res.has_value() && (*res >= 0)) { /* consume *res */ }
 
 **Kind:** `Function` | **Ordinal:** `525` | **RVA:** `0x1A5D30` | **CC:** `stdcall` | **x86 stack:** `4B`
 
-Executes Modern COM/WinRT runtime `internal server exception filter` operation in `combase.dll`; delegates to `rpcrt4!I_RpcExceptionFilter`, `kernelbase!IsDebuggerPresent`, `combase!BreakIntoDebugger`, `ntdll!RtlReportException`; reaches syscall(s) `NtClose`, `NtCreateEvent`, `NtCreateSection`.
+Routine `InternalServerExceptionFilter` in the COM and Windows Runtime core (`combase.dll`) implements internal server exception filter; invokes `rpcrt4!I_RpcExceptionFilter`, `kernelbase!IsDebuggerPresent`, `combase!BreakIntoDebugger`; reaches syscall(s) `NtClose`, `NtCreateEvent` and returns HRESULT.
 
 - **Internal Behavior / Modes:** Accesses per-thread `TEB` state (`NtCurrentTeb()`).
 - **Direct Callees:** `rpcrt4!I_RpcExceptionFilter`, `kernelbase!IsDebuggerPresent`, `combase!BreakIntoDebugger`, `ntdll!RtlReportException`, `combase!IsWppLevelEnabled`, `combase!ComTraceMessageT<long,long>`, `ntdll!NtTerminateProcess`, `combase!SilentlyReportExceptions`
@@ -10712,7 +10712,7 @@ if (res.has_value() && (*res >= 0)) { /* consume *res */ }
 
 **Kind:** `Function` | **Ordinal:** `526` | **RVA:** `0x1BFE40` | **CC:** `stdcall` | **x86 stack:** `0B`
 
-Executes Modern COM/WinRT runtime `internal set apt call ctrl on tls if required` operation in `combase.dll`; delegates to `ntdll!RtlAllocateHeap`, `combase!CAptCallCtrl::CAptCallCtrl`; reaches syscall(s) `NtAlertThreadByThreadIdEx`, `NtAllocateVirtualMemory`, `NtContinueEx`.
+Routine `InternalSetAptCallCtrlOnTlsIfRequired` in the COM and Windows Runtime core (`combase.dll`) implements internal set apt call ctrl on TLS if required; invokes `ntdll!RtlAllocateHeap`, `combase!CAptCallCtrl::CAptCallCtrl`; reaches syscall(s) `NtAlertThreadByThreadIdEx`, `NtAllocateVirtualMemory` and returns HRESULT.
 
 - **Internal Behavior / Modes:** Accesses per-thread `TEB` state (`NtCurrentTeb()`); Dynamically allocates temporary or output heap memory.
 - **Direct Callees:** `ntdll!RtlAllocateHeap`, `combase!CAptCallCtrl::CAptCallCtrl`
@@ -10731,7 +10731,7 @@ if (res.has_value() && (*res >= 0)) { /* consume *res */ }
 
 **Kind:** `Function` | **Ordinal:** `527` | **RVA:** `0x3C7C0` | **CC:** `stdcall` | **x86 stack:** `4B`
 
-Executes Modern COM/WinRT runtime `internal set ole thunk wow ptr` operation in `combase.dll`; invoked by `acppage!HWND_UserFree64_0`, `acppage!HWND_UserFree_0`, `actioncenter!HWND_UserFree64_0`.
+Routine `InternalSetOleThunkWowPtr` in the COM and Windows Runtime core (`combase.dll`) implements internal set OLE thunk WoW64 ptr; is called by `acppage!HWND_UserFree64_0`, `acppage!HWND_UserFree_0`.
 
 - **Internal Behavior / Modes:** Straight-line execution (~23 decompiled lines, zero internal branches).
 - **Callers (271 across corpus):** `acppage!HWND_UserFree64_0`, `acppage!HWND_UserFree_0`, `actioncenter!HWND_UserFree64_0`, `actioncenter!HWND_UserFree_0`, `actxprxy!HICON_UserFree64_0`, `actxprxy!HICON_UserFree_0`
@@ -10751,7 +10751,7 @@ if (auto res = CbNt::Layers::ComBase::InvokeInternalSetOleThunkWowPtr(nullptr); 
 
 **Kind:** `Function` | **Ordinal:** `528` | **RVA:** `0x1A5CE0` | **CC:** `stdcall` | **x86 stack:** `24B`
 
-Executes Modern COM/WinRT runtime `internal stub invoke` operation in `combase.dll`; operates directly in `combase.dll` with `6` parameter(s).
+Routine `InternalStubInvoke` in the COM and Windows Runtime core (`combase.dll`) implements internal stub invoke, taking 6 argument(s) including `objectContext`, `cStdIdentity`, `iRpcStubBuffer` and returns HRESULT.
 
 - **Internal Behavior / Modes:** Straight-line execution (~16 decompiled lines, zero internal branches).
 - **Signature:** `std::int32_t CBNT_WINAPI InternalStubInvoke(void* objectContext, void* cStdIdentity, void* iRpcStubBuffer, void* iRpcChannelBuffer, void* context, std::uint32_t* outValue)`
@@ -10763,7 +10763,7 @@ Executes Modern COM/WinRT runtime `internal stub invoke` operation in `combase.d
 | 2 | `iRpcStubBuffer` | `void*` | `inout` | `8/4B` | Pointer (`void*`) referencing rpc stub buffer storage. |
 | 3 | `iRpcChannelBuffer` | `void*` | `inout` | `8/4B` | Pointer (`void*`) referencing rpc channel buffer storage. |
 | 4 | `context` | `void*` | `in, opt` | `8/4B` | Pointer (`void*`) referencing context storage. |
-| 5 | `outValue` | `std::uint32_t*` | `out` | `8/4B` | Pointer (`std::uint32_t*`) to caller-supplied storage receiving out value on output. |
+| 5 | `comValueOut` | `std::uint32_t*` | `out` | `8/4B` | Writable `std::uint32_t*` destination populated by `InternalStubInvoke` with COM/WinRT runtime output data. |
 
 - **Returns:** `HRESULT` / `SECURITY_STATUS` (`0` = `S_OK` / `ERROR_SUCCESS`; negative values indicate failure) or boolean/count per API convention.
 - **Status and boundary behavior** None observed in Build 26340 binary control flow (direct scalar/pointer return).
@@ -10777,7 +10777,7 @@ if (res.has_value() && (*res >= 0)) { /* consume *res */ }
 
 **Kind:** `Function` | **Ordinal:** `529` | **RVA:** `0x125D00` | **CC:** `stdcall` | **x86 stack:** `4B`
 
-Executes Modern COM/WinRT runtime `internal tls alloc data` operation in `combase.dll`; delegates to `kernel32!GetCurrentThreadId`, `combase!TLSPreallocateData`.
+Routine `InternalTlsAllocData` in the COM and Windows Runtime core (`combase.dll`) implements internal TLS alloc data; invokes `kernel32!GetCurrentThreadId`, `combase!TLSPreallocateData`; reports status codes such as `E_OUTOFMEMORY`, `S_OK` and returns HRESULT.
 
 - **Internal Behavior / Modes:** Accesses per-thread `TEB` state (`NtCurrentTeb()`); Validates nullable/required pointer parameter(s) before body execution.
 - **Direct Callees:** `kernel32!GetCurrentThreadId`, `combase!TLSPreallocateData`
@@ -10800,7 +10800,7 @@ if (res.has_value() && (*res >= 0)) { /* consume *res */ }
 
 **Kind:** `Function` | **Ordinal:** `530` | **RVA:** `0x1A5CE0` | **CC:** `stdcall` | **x86 stack:** `12B`
 
-Executes Modern COM/WinRT runtime `internal unmarshal obj ref` operation in `combase.dll`; operates directly in `combase.dll` with `3` parameter(s).
+Routine `InternalUnmarshalObjRef` in the COM and Windows Runtime core (`combase.dll`) implements internal unmarshal obj ref, taking 3 argument(s) including `objectContext`, `outPointer`, `value` and returns HRESULT.
 
 - **Internal Behavior / Modes:** Straight-line execution (~16 decompiled lines, zero internal branches).
 - **Signature:** `std::int32_t CBNT_WINAPI InternalUnmarshalObjRef(void* objectContext, void** outPointer, std::int32_t value)`
@@ -10891,7 +10891,7 @@ if (res.has_value()) { /* consume *res */ }
 
 **Kind:** `Function` | **Ordinal:** `534` | **RVA:** `0x116220` | **CC:** `stdcall` | **x86 stack:** `16B`
 
-Executes RPC/NDR marshaling `ext stub initialize` operation in `combase.dll`; delegates to `rpcrt4!NdrServerInitialize`, `rpcrt4!RpcRaiseException`.
+Routine `NdrExtStubInitialize` in the COM and Windows Runtime core (`combase.dll`) implements ext stub initialize; invokes `rpcrt4!NdrServerInitialize`, `rpcrt4!RpcRaiseException`.
 
 - **Internal Behavior / Modes:** Executes 1 conditional branch(es) and 0 loop(s) across ~21 decompiled lines.
 - **Direct Callees:** `rpcrt4!NdrServerInitialize`, `rpcrt4!RpcRaiseException`
@@ -10916,7 +10916,7 @@ if (res.has_value()) { /* consume *res */ }
 
 **Kind:** `Function` | **Ordinal:** `535` | **RVA:** `0xCF0E0` | **CC:** `stdcall` | **x86 stack:** `24B`
 
-Executes RPC/NDR marshaling `ole dll get class object` operation in `combase.dll`; delegates to `combase!NdrpInitializeProxyDll`, `ucrtbase!memcmp`.
+Routine `NdrOleDllGetClassObject` in the COM and Windows Runtime core (`combase.dll`) implements OLE dll get class object; invokes `combase!NdrpInitializeProxyDll`, `ucrtbase!memcmp`; reports status codes such as `S_OK`, `E_NOINTERFACE` and returns HRESULT.
 
 - **Internal Behavior / Modes:** Validates nullable/required pointer parameter(s) before body execution.
 - **Direct Callees:** `combase!NdrpInitializeProxyDll`, `ucrtbase!memcmp`
@@ -10946,7 +10946,7 @@ if (res.has_value() && (*res >= 0)) { /* consume *res */ }
 
 **Kind:** `Function` | **Ordinal:** `536` | **RVA:** `0x196BB0` | **CC:** `stdcall` | **x86 stack:** `8B`
 
-Executes RPC/NDR marshaling `ole initialize extension` operation in `combase.dll`; delegates to `combase!NdrLoadOleRoutines`, `combase!NdrOleInitializeImports`.
+Routine `NdrOleInitializeExtension` in the COM and Windows Runtime core (`combase.dll`) implements OLE initialize extension; invokes `combase!NdrLoadOleRoutines`, `combase!NdrOleInitializeImports`.
 
 - **Internal Behavior / Modes:** Validates nullable/required pointer parameter(s) before body execution.
 - **Direct Callees:** `combase!NdrLoadOleRoutines`, `combase!NdrOleInitializeImports`
@@ -11659,7 +11659,7 @@ if (entry && *entry != nullptr) {
 
 **Kind:** `Function` | **Ordinal:** `537` | **RVA:** `0x101520` | **CC:** `stdcall` | **x86 stack:** `16B`
 
-Executes Modern COM/WinRT runtime `ndrp find interface` operation in `combase.dll`; delegates to `ucrtbase!memcmp` (compares the first `count` bytes of two memory buffers lexicographically as unsigned bytes).
+Routine `NdrpFindInterface` in the COM and Windows Runtime core (`combase.dll`) searches for interface; invokes `ucrtbase!memcmp`.
 
 - **Internal Behavior / Modes:** Validates nullable/required pointer parameter(s) before body execution.
 - **Direct Callees:** `ucrtbase!memcmp`
@@ -12445,7 +12445,7 @@ if (res.has_value() && (*res >= 0)) { /* consume *res */ }
 
 **Kind:** `Function` | **Ordinal:** `541` | **RVA:** `0xD0740` | **CC:** `stdcall` | **x86 stack:** `8B`
 
-Releases func descs within the Modern COM/WinRT runtime; invoked by `combase!GetVtbl`, `ole32!TryGetNdrTypeInfo`.
+Routine `ReleaseFuncDescs` in the COM and Windows Runtime core (`combase.dll`) releases func descs; is called by `combase!GetVtbl`, `ole32!TryGetNdrTypeInfo`.
 
 - **Internal Behavior / Modes:** Validates nullable/required pointer parameter(s) before body execution.
 - **Callers (2 across corpus):** `combase!GetVtbl`, `ole32!TryGetNdrTypeInfo`
@@ -12454,7 +12454,7 @@ Releases func descs within the Modern COM/WinRT runtime; invoked by `combase!Get
 | # | Parameter | Type | Dir | Size (x64/x86) | Description |
 | ---: | :--- | :--- | :---: | :---: | :--- |
 | 0 | `numMethods` | `std::uint16_t` | `in` | `2/2B` | Value parameter (`std::uint16_t`) specifying num methods. |
-| 1 | `contextValue` | `std::uintptr_t` | `in, opt` | `8/4B` | Value parameter (`std::uintptr_t`) specifying context value. |
+| 1 | `comAttribute` | `std::uintptr_t` | `in, opt` | `8/4B` | `std::uintptr_t` COM/WinRT runtime argument supplied to `ReleaseFuncDescs` (slot 1). |
 
 - **Returns:** Returns `std::uintptr_t`.
 - **Status and boundary behavior** Propagates return/error status from invoked callee(s).
@@ -12552,7 +12552,7 @@ if (auto res = CbNt::Layers::ComBase::InvokeRoFailFastWithErrorContext(0); !res.
 
 **Kind:** `Function` | **Ordinal:** `83` | **RVA:** `0x20BBB0` | **CC:** `stdcall` | **x86 stack:** `12B`
 
-Executes Windows Runtime (WinRT) `fail fast with error context internal` operation in `combase.dll`; delegates to `ntdll!RtlAllocateHeap`, `combase!RoFailFastWithErrorContextInternal2`; reaches syscall(s) `NtAlertThreadByThreadIdEx`, `NtAllocateVirtualMemory`, `NtContinueEx`.
+Routine `RoFailFastWithErrorContextInternal` in the COM and Windows Runtime core (`combase.dll`) implements fail fast with error context internal; invokes `ntdll!RtlAllocateHeap`, `combase!RoFailFastWithErrorContextInternal2`; reaches syscall(s) `NtAlertThreadByThreadIdEx`, `NtAllocateVirtualMemory`.
 
 - **Internal Behavior / Modes:** Dynamically allocates temporary or output heap memory; Validates nullable/required pointer parameter(s) before body execution.
 - **Direct Callees:** `ntdll!RtlAllocateHeap`, `combase!RoFailFastWithErrorContextInternal2`
@@ -12576,7 +12576,7 @@ if (auto res = CbNt::Layers::ComBase::InvokeRoFailFastWithErrorContextInternal(0
 
 **Kind:** `Function` | **Ordinal:** `82` | **RVA:** `0xFBB50` | **CC:** `stdcall` | **x86 stack:** `12B`
 
-Executes Windows Runtime (WinRT) `fail fast with error context internal2` operation in `combase.dll`; delegates to `combase!LookUpTableFlushComplete`, `combase!Microsoft::WRL::ComPtr<Windows::Foundation::Collections:`, `combase!GetStowedExceptions`, `ntdll!RtlAllocateHeap`; reaches syscall(s) `NtAlertThreadByThreadIdEx`, `NtAllocateVirtualMemory`, `NtContinueEx`; synchronizes via `AcquireSRWLockExclusive`.
+Routine `RoFailFastWithErrorContextInternal2` in the COM and Windows Runtime core (`combase.dll`) implements fail fast with error context internal 2; invokes `combase!LookUpTableFlushComplete`, `combase!Microsoft::WRL::ComPtr<Windows::Foundation::Collections:`, `combase!GetStowedExceptions`; reaches syscall(s) `NtAlertThreadByThreadIdEx`, `NtAllocateVirtualMemory`.
 
 - **Internal Behavior / Modes:** Dynamically allocates temporary or output heap memory; Acquires synchronization primitive(s): `AcquireSRWLockExclusive`; Consults Windows feature-staging gate (`Feature_*` / WIL); Emits ETW / TraceLogging telemetry event(s).
 - **Synchronization / Locks:** `AcquireSRWLockExclusive`, `SRW Lock`
@@ -12745,7 +12745,7 @@ if (res.has_value() && (*res >= 0)) { /* consume *res */ }
 
 **Kind:** `Function` | **Ordinal:** `552` | **RVA:** `0x15F670` | **CC:** `stdcall` | **x86 stack:** `8B`
 
-Retrieves matching restricted error info within the Windows Runtime (WinRT); delegates to `combase!Microsoft::WRL::ComPtr<Windows::Foundation::Collections:`, `combase!GetRestrictedErrorInfo`, `combase!RoOriginateError`, `oleaut32!SysFreeString`.
+Routine `RoGetMatchingRestrictedErrorInfo` in the COM and Windows Runtime core (`combase.dll`) retrieves matching restricted error info; invokes `combase!Microsoft::WRL::ComPtr<Windows::Foundation::Collections:`, `combase!GetRestrictedErrorInfo`, `combase!RoOriginateError`; reports status codes such as `S_OK`, `E_UNEXPECTED` and returns HRESULT.
 
 - **Internal Behavior / Modes:** Validates nullable/required pointer parameter(s) before body execution.
 - **Direct Callees:** `combase!Microsoft::WRL::ComPtr<Windows::Foundation::Collections:`, `combase!GetRestrictedErrorInfo`, `combase!RoOriginateError`, `oleaut32!SysFreeString`
@@ -13044,7 +13044,7 @@ if (res.has_value() && (*res >= 0)) { /* consume *res */ }
 
 **Kind:** `Function` | **Ordinal:** `564` | **RVA:** `0x20BE80` | **CC:** `stdcall` | **x86 stack:** `16B`
 
-Reports capability check failure within the Windows Runtime (WinRT); delegates to `combase!SendReport`; reaches syscall(s) `NtAlertThreadByThreadIdEx`, `NtQueryVirtualMemory`, `NtSetInformationThread`; propagates failure codes via `SetLastError()`.
+Routine `RoReportCapabilityCheckFailure` in the COM and Windows Runtime core (`combase.dll`) reports capability check failure; invokes `ntdll!RtlSetLastWin32Error`, `combase!SendReport`; reaches syscall(s) `NtAlertThreadByThreadIdEx`, `NtQueryVirtualMemory` and returns HRESULT.
 
 - **Internal Behavior / Modes:** Reports failure details via thread-local `SetLastError` / `RtlSetLastWin32Error`; Validates nullable/required pointer parameter(s) before body execution.
 - **Direct Callees:** `ntdll!RtlSetLastWin32Error`, `combase!SendReport`
@@ -13270,7 +13270,7 @@ if (res.has_value() && (*res >= 0)) { /* consume *res */ }
 
 **Kind:** `Function` | **Ordinal:** `574` | **RVA:** `0x171D90` | **CC:** `stdcall` | **x86 stack:** `4B`
 
-Executes Security Reference Monitor `t cleanup flag` operation in `combase.dll`; invoked by `ole32!CRunningObjectTable::Create`, `ole32!wCoGetClassExt`, `ole32!wCoGetClassPattern`.
+Routine `SetCleanupFlag` in the COM and Windows Runtime core (`combase.dll`) configures cleanup flag; is called by `ole32!CRunningObjectTable::Create`, `ole32!wCoGetClassExt`.
 
 - **Internal Behavior / Modes:** Straight-line execution (~7 decompiled lines, zero internal branches).
 - **Callers (3 across corpus):** `ole32!CRunningObjectTable::Create`, `ole32!wCoGetClassExt`, `ole32!wCoGetClassPattern`
@@ -13407,7 +13407,7 @@ if (res.has_value() && (*res >= 0)) { /* consume *res */ }
 
 **Kind:** `Function` | **Ordinal:** `580` | **RVA:** `0x1B4160` | **CC:** `stdcall` | **x86 stack:** `0B`
 
-Updates dcom settings within the Modern COM/WinRT runtime; delegates to `combase!GetCatalogHelper`, `combase!CRpcResolver::GetConnection`, `rpcrt4!NdrClientCall2`, `combase!CRpcResolver::RetryRPC`.
+Routine `UpdateDCOMSettings` in the COM and Windows Runtime core (`combase.dll`) updates DCOM settings; invokes `combase!GetCatalogHelper`, `combase!CRpcResolver::GetConnection`, `rpcrt4!NdrClientCall2`.
 
 - **Internal Behavior / Modes:** Marshals arguments over RPC client stub (`NdrClientCall*`).
 - **Direct Callees:** `combase!GetCatalogHelper`, `combase!CRpcResolver::GetConnection`, `rpcrt4!NdrClientCall2`, `combase!CRpcResolver::RetryRPC`
@@ -13423,7 +13423,7 @@ if (auto res = CbNt::Layers::ComBase::InvokeUpdateDCOMSettings(); !res.has_value
 
 **Kind:** `Function` | **Ordinal:** `84` | **RVA:** `0x1B3F40` | **CC:** `stdcall` | **x86 stack:** `8B`
 
-Updates process tracing within the Modern COM/WinRT runtime; delegates to `combase!CRpcResolver::ControlTracingForProcess`.
+Routine `UpdateProcessTracing` in the COM and Windows Runtime core (`combase.dll`) updates process tracing; invokes `combase!CRpcResolver::ControlTracingForProcess` and returns HRESULT.
 
 - **Internal Behavior / Modes:** Thin forwarding/tail-call wrapper delegating directly to inner implementation.
 - **Direct Callees:** `combase!CRpcResolver::ControlTracingForProcess`
@@ -13523,7 +13523,7 @@ MIDL user-marshal helper in `combase.dll` that serializes into an NDR wire buffe
 | ---: | :--- | :--- | :---: | :---: | :--- |
 | 0 | `uSER_MARSHAL_CB` | `void*` | `in` | `8/4B` | Pointer (`void*`) referencing ser marshal cb storage. |
 | 1 | `wireBuffer` | `std::uint32_t` | `in` | `4/4B` | Value parameter (`std::uint32_t`) specifying wire buffer. |
-| 2 | `userObject` | `std::uint8_t*` | `in` | `8/4B` | Pointer (`std::uint8_t*`) referencing user object storage. |
+| 2 | `pContext` | `std::uint8_t*` | `in` | `8/4B` | `std::uint8_t*` argument forwarded by `WdtpInterfacePointer_UserMarshal64` directly into `CUserMarshalInfo` (slot 2) during COM/WinRT runtime processing. |
 | 3 | `iUnknown` | `void*` | `in` | `8/4B` | Pointer (`void*`) referencing unknown storage. |
 | 4 | `gUID` | `const void*` | `in` | `8/4B` | Read-only pointer (`const void*`) supplying g uid input data. |
 
@@ -13547,9 +13547,9 @@ MIDL user-marshal helper in `combase.dll` that computes the NDR wire buffer size
 
 | # | Parameter | Type | Dir | Size (x64/x86) | Description |
 | ---: | :--- | :--- | :---: | :---: | :--- |
-| 0 | `rpcFlags` | `std::uintptr_t` | `in` | `8/4B` | Bitmask or mode selector (`std::uintptr_t`) controlling rpc flags behavior. |
+| 0 | `comFlags` | `std::uintptr_t` | `in` | `8/4B` | `std::uintptr_t` bitmask tested by `WdtpInterfacePointer_UserSize` to select COM/WinRT runtime execution options. |
 | 1 | `dwDestCtx` | `std::uint8_t` | `in` | `1/1B` | Value parameter (`std::uint8_t`) specifying dest ctx. |
-| 2 | `userObject` | `std::uint32_t` | `in` | `4/4B` | Value parameter (`std::uint32_t`) specifying user object. |
+| 2 | `comObject` | `std::uint32_t` | `in` | `4/4B` | `std::uint32_t` COM/WinRT runtime argument consumed by `WdtpInterfacePointer_UserSize` when dispatching through `SafeIntExceptionHandler<...>::SafeIntOnOverflow`. |
 | 3 | `pUnk` | `void*` | `in, opt` | `8/4B` | Pointer (`void*`) referencing unk storage. |
 | 4 | `riid` | `void*` | `in` | `8/4B` | Pointer (`void*`) referencing riid storage. |
 
@@ -13575,7 +13575,7 @@ MIDL user-marshal helper in `combase.dll` that computes the NDR wire buffer size
 | ---: | :--- | :--- | :---: | :---: | :--- |
 | 0 | `uSER_MARSHAL_CB` | `void*` | `in` | `8/4B` | Pointer (`void*`) referencing ser marshal cb storage. |
 | 1 | `wireSize` | `std::uint32_t` | `in` | `4/4B` | Count or size value (`std::uint32_t`) specifying the extent of wire size. |
-| 2 | `userObject` | `std::uint32_t` | `in` | `4/4B` | Value parameter (`std::uint32_t`) specifying user object. |
+| 2 | `m_int` | `std::uint32_t` | `in` | `4/4B` | `std::uint32_t` argument (`m_int`) recovered from cross-module export declaration for COM/WinRT runtime routine `WdtpInterfacePointer_UserSize64`. |
 | 3 | `iUnknown` | `void*` | `in` | `8/4B` | Pointer (`void*`) referencing unknown storage. |
 | 4 | `gUID` | `const void*` | `in` | `8/4B` | Read-only pointer (`const void*`) supplying g uid input data. |
 

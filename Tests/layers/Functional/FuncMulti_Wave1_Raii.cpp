@@ -404,7 +404,7 @@ const Fix::ChildSpecRegistrar kRegWave1MultiIso{ "wave1_multi_raii_isolated", &C
 // ============================================================================
 // 1. BCrypt + NCrypt/SChannel + WinHttp RAII Multi-Mode Verification
 // ============================================================================
-TEST(FuncMulti_Wave1_Raii, BCryptNCryptAndWinHttpMultiMode)
+TEST(Func_Wave1_Raii, BCryptNCryptAndWinHttpMultiMode)
 {
     void* hAlg = nullptr;
     ExpectNtOk(BC::InvokeBCryptOpenAlgorithmProvider(&hAlg, L"SHA256", nullptr, 0U), "BCryptOpenAlgorithmProvider[raii_positive]");
@@ -472,7 +472,7 @@ TEST(FuncMulti_Wave1_Raii, BCryptNCryptAndWinHttpMultiMode)
 // ============================================================================
 // 2. Ws2_32 + DnsApi + SecHost + CfgMgr32 RAII Multi-Mode Verification
 // ============================================================================
-TEST(FuncMulti_Wave1_Raii, Ws2DnsSecHostCfgMgrMultiMode)
+TEST(Func_Wave1_Raii, Ws2DnsSecHostCfgMgrMultiMode)
 {
     Fix::ScopedWinsock wsa;
     ASSERT_TRUE(wsa.Valid());
@@ -740,7 +740,7 @@ TEST(FuncMulti_Wave1_Raii, Ws2DnsSecHostCfgMgrMultiMode)
 // ============================================================================
 // 3. DbgHelp RAII Multi-Mode Verification (21 targets)
 // ============================================================================
-TEST(FuncMulti_Wave1_Raii, DbgHelpMultiMode)
+TEST(Func_Wave1_Raii, DbgHelpMultiMode)
 {
     void* rmap = DBG::InvokeRangeMapCreate().value_or(nullptr);
     ASSERT_NE(rmap, nullptr);
@@ -786,7 +786,7 @@ TEST(FuncMulti_Wave1_Raii, DbgHelpMultiMode)
 // ============================================================================
 // 4. Crypt32 RAII Multi-Mode Verification (All 54 Crypt32 targets, pure CBNT SDK!)
 // ============================================================================
-TEST(FuncMulti_Wave1_Raii, Crypt32All54TargetsMultiMode)
+TEST(Func_Wave1_Raii, Crypt32All54TargetsMultiMode)
 {
     void* cm1 = C32::InvokeCryptMemAlloc(32U).value_or(nullptr);
     ASSERT_NE(cm1, nullptr);
@@ -1011,20 +1011,22 @@ TEST(FuncMulti_Wave1_Raii, Crypt32All54TargetsMultiMode)
     ExpectVoidOk(C32::InvokeI_CryptEnableLruOfEntries(hCache, nullptr), "I_CryptEnableLruOfEntries[w1]");
     ExpectVoidOk(C32::InvokeI_CryptAddRefLruEntry(static_cast<std::int32_t*>(hEntA)), "I_CryptAddRefLruEntry[w1]");
     ExpectPtrNull(C32::InvokeI_CryptEnumMatchingLruEntries(static_cast<void**>(hEntA)), "I_CryptEnumMatchingLruEntries[w1]");
-    ExpectVoidAbiCall(C32::InvokeI_CryptWalkAllLruCacheEntries(std::bit_cast<std::uintptr_t>(hCache), std::bit_cast<void*>(&W1LruWalk), 0U), "I_CryptWalkAllLruCacheEntries[w1]");
+    const auto rW1Walk = C32::InvokeI_CryptWalkAllLruCacheEntries(std::bit_cast<std::uintptr_t>(hCache), std::bit_cast<void*>(&W1LruWalk), 0U);
+    ASSERT_TRUE(rW1Walk.has_value());
+    EXPECT_NE(std::bit_cast<std::uintptr_t>(*rW1Walk), ~std::uintptr_t{ 0U });
     EXPECT_GE(g_w1LruWalks.load(std::memory_order_relaxed), 1U);
     ExpectVoidOk(C32::InvokeI_CryptReleaseLruEntry(static_cast<HLOCAL>(fH)), "I_CryptReleaseLruEntry[fH]");
     ExpectVoidOk(C32::InvokeI_CryptRemoveLruEntry(static_cast<void**>(hEntA), 0, nullptr), "I_CryptRemoveLruEntry[w1]");
     ExpectVoidOk(C32::InvokeI_CryptReleaseLruEntry(static_cast<HLOCAL>(hEntA)), "I_CryptReleaseLruEntry[hEntA]");
     ExpectVoidOk(C32::InvokeI_CryptFlushLruCache(std::bit_cast<std::uintptr_t>(hCache), 0, nullptr), "I_CryptFlushLruCache[w1]");
-    ExpectVoidAbiCall(C32::InvokeI_CryptFreeLruCache(hCache, 0, nullptr), "I_CryptFreeLruCache[w1]");
+    ExpectPtrNonNull(C32::InvokeI_CryptFreeLruCache(hCache, 0, nullptr), "I_CryptFreeLruCache[w1]");
     EXPECT_GE(g_w1LruRemovals.load(std::memory_order_relaxed), 1U);
 }
 
 // ============================================================================
 // 5. Child-Isolated Subprocess Verification for Wave 1 Global/Restricted Flows
 // ============================================================================
-TEST(FuncMulti_Wave1_Raii, ChildIsolatedMultiMode)
+TEST(Func_Wave1_Raii, ChildIsolatedMultiMode)
 {
     const auto rChild = Fix::RunSelfChildProbe("wave1_multi_raii_isolated", 15000U);
     ASSERT_TRUE(rChild.launched) << rChild.output;

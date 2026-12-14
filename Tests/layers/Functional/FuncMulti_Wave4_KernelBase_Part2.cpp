@@ -2408,8 +2408,8 @@ int ChildW4KbP2TerminateProcess()
     {
         return 251;
     }
-    static_cast<void>(KB::InvokeTerminateProcess(::GetCurrentProcess(), 48U));
-    return 250;
+    const auto rTerm = KB::InvokeTerminateProcess(::GetCurrentProcess(), 48U);
+    return (rTerm.has_value() && *rTerm != 0) ? 251 : 250;
 }
 
 int ChildW4KbP2TerminateOnOom()
@@ -2449,7 +2449,7 @@ static const Fix::ChildSpecRegistrar kRegW4KbP2InvParam("w4_kb_p2_invalid_param"
 // ============================================================================
 // Parent Test 1: Virtual Memory, Protection, Locking, Mapping, & BadMem RAII (18)
 // ============================================================================
-TEST(FuncMulti_Wave4_KernelBase_Part2, VirtualMemoryAndBadMemoryNotificationRaii)
+TEST(Func_Wave4_KernelBase_Part2, VirtualMemoryAndBadMemoryNotificationRaii)
 {
     Fix::ScopedHandleLeakGuard handleGuard;
     {
@@ -2640,7 +2640,7 @@ TEST(FuncMulti_Wave4_KernelBase_Part2, VirtualMemoryAndBadMemoryNotificationRaii
 // ============================================================================
 // Parent Test 2: Sync Primitives, Wait, Sleep, APC, WorkItem, & RegisterWait (21)
 // ============================================================================
-TEST(FuncMulti_Wave4_KernelBase_Part2, SyncWaitSleepApcAndWorkItemRaii)
+TEST(Func_Wave4_KernelBase_Part2, SyncWaitSleepApcAndWorkItemRaii)
 {
     const HANDLE kBad = BadHandle();
 
@@ -2865,7 +2865,7 @@ TEST(FuncMulti_Wave4_KernelBase_Part2, SyncWaitSleepApcAndWorkItemRaii)
 // ============================================================================
 // Parent Test 3: Threadpool Pool/Work/Timer/Wait/IO & Completion Callbacks (15)
 // ============================================================================
-TEST(FuncMulti_Wave4_KernelBase_Part2, ThreadpoolLifecycleAndCallbackCompletionRaii)
+TEST(Func_Wave4_KernelBase_Part2, ThreadpoolLifecycleAndCallbackCompletionRaii)
 {
     // 1. Private Threadpool configuration: SetThreadpoolThreadMaximum, Minimum, StackInformation
     {
@@ -3018,7 +3018,7 @@ TEST(FuncMulti_Wave4_KernelBase_Part2, ThreadpoolLifecycleAndCallbackCompletionR
 // ============================================================================
 // Parent Test 4: File I/O, Ex, Scatter/Gather, Locking, Dirs, Replace, Pipe (27)
 // ============================================================================
-TEST(FuncMulti_Wave4_KernelBase_Part2, FileIoScatterGatherLockingDirAndReplaceRaii)
+TEST(Func_Wave4_KernelBase_Part2, FileIoScatterGatherLockingDirAndReplaceRaii)
 {
     // Wait briefly for OS default threadpool idle worker creation from earlier threadpool tests to settle
     ::Sleep(25U);
@@ -3577,7 +3577,7 @@ static int VolatileRegistryWorker()
 
 static const Fix::ChildSpecRegistrar kRegistryState("w4_kb_p2_registry_state", &VolatileRegistryWorker);
 
-TEST(FuncMulti_Wave4_KernelBase_Part2, RegistryVolatileValuesSecurityAndMuiRaii)
+TEST(Func_Wave4_KernelBase_Part2, RegistryVolatileValuesSecurityAndMuiRaii)
 {
     // The leak guard counts the entire process. Keep handles opened by other
     // suites' asynchronous work outside this test's accounting interval.
@@ -3590,7 +3590,7 @@ TEST(FuncMulti_Wave4_KernelBase_Part2, RegistryVolatileValuesSecurityAndMuiRaii)
 // ============================================================================
 // Parent Test 6: Security Descriptors, ACLs, & Private Object Security RAII (9)
 // ============================================================================
-TEST(FuncMulti_Wave4_KernelBase_Part2, SecurityDescriptorsAclAndPrivateObjectRaii)
+TEST(Func_Wave4_KernelBase_Part2, SecurityDescriptorsAclAndPrivateObjectRaii)
 {
     Fix::ScopedHandleLeakGuard handleGuard;
     {
@@ -3689,7 +3689,7 @@ TEST(FuncMulti_Wave4_KernelBase_Part2, SecurityDescriptorsAclAndPrivateObjectRai
 // ============================================================================
 // Parent Test 7: Strings, VerQuery, PSM, Quirk, AppModel, Comm, Time, Misc (32)
 // ============================================================================
-TEST(FuncMulti_Wave4_KernelBase_Part2, StringsVersionPsmQuirkCommTimeAndMiscRaii)
+TEST(Func_Wave4_KernelBase_Part2, StringsVersionPsmQuirkCommTimeAndMiscRaii)
 {
     const HANDLE kBad = BadHandle();
 
@@ -3946,7 +3946,7 @@ TEST(FuncMulti_Wave4_KernelBase_Part2, StringsVersionPsmQuirkCommTimeAndMiscRaii
         ExpectHrErrOrNotFound(rDep1, "TryCreatePackageDependency[missing_family]");
         if (depId1 != nullptr)
         {
-            static_cast<void>(KB::InvokeDeletePackageDependency(depId1));
+            CbNt::Testing::ExpectHrOk(KB::InvokeDeletePackageDependency(depId1), "DeletePackageDependency[1]");
             ::HeapFree(::GetProcessHeap(), 0U, depId1);
         }
 
@@ -3956,7 +3956,7 @@ TEST(FuncMulti_Wave4_KernelBase_Part2, StringsVersionPsmQuirkCommTimeAndMiscRaii
         ExpectHrErrOrNotFound(rDep2, "TryCreatePackageDependency2[missing_family]");
         if (depId2 != nullptr)
         {
-            static_cast<void>(KB::InvokeDeletePackageDependency(depId2));
+            CbNt::Testing::ExpectHrOk(KB::InvokeDeletePackageDependency(depId2), "DeletePackageDependency[2]");
             ::HeapFree(::GetProcessHeap(), 0U, depId2);
         }
     }
@@ -4061,7 +4061,7 @@ TEST(FuncMulti_Wave4_KernelBase_Part2, StringsVersionPsmQuirkCommTimeAndMiscRaii
 // ============================================================================
 // Parent Test 8: Child-Isolated Console, WER, Proc/Thread/Env, Privileged, CRT
 // ============================================================================
-TEST(FuncMulti_Wave4_KernelBase_Part2, ChildIsolatedConsoleWerProcessThreadAndPrivilegedBoundaries)
+TEST(Func_Wave4_KernelBase_Part2, ChildIsolatedConsoleWerProcessThreadAndPrivilegedBoundaries)
 {
     constexpr std::array<const char*, 5> kSpecs{
         "w4_kb_p2_console_and_stdio",
@@ -4083,7 +4083,7 @@ TEST(FuncMulti_Wave4_KernelBase_Part2, ChildIsolatedConsoleWerProcessThreadAndPr
 // ============================================================================
 // Parent Test 9: Child-Isolated Terminating, OOM, FailFast, & InvalidParam
 // ============================================================================
-TEST(FuncMulti_Wave4_KernelBase_Part2, ChildIsolatedTerminatingAndFailFastExports)
+TEST(Func_Wave4_KernelBase_Part2, ChildIsolatedTerminatingAndFailFastExports)
 {
     struct ExactExitSpec
     {

@@ -81,8 +81,8 @@ int ChildNtRaiseException()
     CONTEXT ctx{};
     ctx.ContextFlags = CONTEXT_CONTROL;
     static_cast<void>(InvokeRtlCaptureContext(&ctx));
-    static_cast<void>(InvokeNtRaiseException(&er, &ctx, 0));
-    return 1;
+    const auto rNtEx = InvokeNtRaiseException(&er, &ctx, 0);
+    return (rNtEx.has_value() && *rNtEx == 0) ? 99 : 1;
 }
 
 int ChildZwRaiseException()
@@ -93,20 +93,22 @@ int ChildZwRaiseException()
     CONTEXT ctx{};
     ctx.ContextFlags = CONTEXT_CONTROL;
     static_cast<void>(InvokeRtlCaptureContext(&ctx));
-    static_cast<void>(InvokeZwRaiseException(&er, &ctx, 0));
-    return 1;
+    const auto rZwEx = InvokeZwRaiseException(&er, &ctx, 0);
+    return (rZwEx.has_value() && *rZwEx == 0) ? 99 : 1;
 }
 
 int ChildNtZwTerminateThread()
 {
     std::thread t1([]()
     {
-        static_cast<void>(InvokeNtTerminateThread(nullptr, 0U));
+        const auto rNtTt = InvokeNtTerminateThread(nullptr, 0U);
+        if (rNtTt.has_value() && *rNtTt == 0) ::ExitThread(99U);
     });
     t1.join();
     std::thread t2([]()
     {
-        static_cast<void>(InvokeZwTerminateThread(nullptr, 0U));
+        const auto rZwTt = InvokeZwTerminateThread(nullptr, 0U);
+        if (rZwTt.has_value() && *rZwTt == 0) ::ExitThread(99U);
     });
     t2.join();
     return 91;

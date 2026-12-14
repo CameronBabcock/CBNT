@@ -43,7 +43,7 @@ if (res.has_value() && (*res != 0)) { /* consume *res */ }
 
 **Kind:** `Function` | **Ordinal:** `5` | **RVA:** `0xCD6C0` | **CC:** `stdcall` | **x86 stack:** `44B`
 
-Checks access for check and audit alarm w within the Win32 Base subsystem (UTF-16 wide-character variant); delegates to `ntdll!RtlInitUnicodeString`, `ntdll!NtAccessCheckAndAuditAlarm`; reaches syscall(s) `NtAccessCheckAndAuditAlarm`; propagates failure codes via `SetLastError()`.
+Routine `AccessCheckAndAuditAlarmW` in the Win32 Base subsystem (`kernelbase.dll`) implements access check and audit alarm (UTF-16 wide-character variant); invokes `ntdll!RtlInitUnicodeString`, `ntdll!NtAccessCheckAndAuditAlarm`, `kernelbase!BaseSetLastNTError`; reaches syscall(s) `NtAccessCheckAndAuditAlarm`.
 
 - **Internal Behavior / Modes:** Translates failing `NTSTATUS` into Win32 `GetLastError()` via `BaseSetLastNTError`.
 - **Direct Callees:** `ntdll!RtlInitUnicodeString`, `ntdll!NtAccessCheckAndAuditAlarm`, `kernelbase!BaseSetLastNTError`
@@ -117,7 +117,7 @@ if (res.has_value() && (*res != 0)) { /* consume *res */ }
 
 **Kind:** `Function` | **Ordinal:** `7` | **RVA:** `0x181020` | **CC:** `stdcall` | **x86 stack:** `64B`
 
-Checks access for check by type and audit alarm w within the Win32 Base subsystem (UTF-16 wide-character variant); delegates to `ntdll!RtlInitUnicodeString`, `ntdll!NtAccessCheckByTypeAndAuditAlarm`; reaches syscall(s) `NtAccessCheckByTypeAndAuditAlarm`; propagates failure codes via `SetLastError()`.
+Routine `AccessCheckByTypeAndAuditAlarmW` in the Win32 Base subsystem (`kernelbase.dll`) implements access check by type and audit alarm (UTF-16 wide-character variant); invokes `ntdll!RtlInitUnicodeString`, `ntdll!NtAccessCheckByTypeAndAuditAlarm`, `kernelbase!BaseSetLastNTError`; reaches syscall(s) `NtAccessCheckByTypeAndAuditAlarm`.
 
 - **Internal Behavior / Modes:** Translates failing `NTSTATUS` into Win32 `GetLastError()` via `BaseSetLastNTError`.
 - **Direct Callees:** `ntdll!RtlInitUnicodeString`, `ntdll!NtAccessCheckByTypeAndAuditAlarm`, `kernelbase!BaseSetLastNTError`
@@ -194,7 +194,7 @@ if (res.has_value() && (*res != 0)) { /* consume *res */ }
 
 **Kind:** `Function` | **Ordinal:** `9` | **RVA:** `0x181240` | **CC:** `stdcall` | **x86 stack:** `68B`
 
-Checks access for check by type result list and audit alarm by handle w within the Win32 Base subsystem (UTF-16 wide-character variant); delegates to `ntdll!RtlInitUnicodeString`, `ntdll!NtAccessCheckByTypeResultListAndAuditAlarmByHandle`, `ntdll!RtlNtStatusToDosError`; reaches syscall(s) `NtAccessCheckByTypeResultListAndAuditAlarmByHandle`, `NtAlertThreadByThreadIdEx`, `NtAllocateVirtualMemory`; propagates failure codes via `SetLastError()`.
+Routine `AccessCheckByTypeResultListAndAuditAlarmByHandleW` in the Win32 Base subsystem (`kernelbase.dll`) implements access check by type result list and audit alarm by handle (UTF-16 wide-character variant); invokes `ntdll!RtlInitUnicodeString`, `ntdll!NtAccessCheckByTypeResultListAndAuditAlarmByHandle`, `kernelbase!BaseSetLastNTError`; reaches syscall(s) `NtAccessCheckByTypeResultListAndAuditAlarmByHandle`, `NtAlertThreadByThreadIdEx`.
 
 - **Internal Behavior / Modes:** Translates failing `NTSTATUS` into Win32 `GetLastError()` via `BaseSetLastNTError`; Validates nullable/required pointer parameter(s) before body execution.
 - **Direct Callees:** `ntdll!RtlInitUnicodeString`, `ntdll!NtAccessCheckByTypeResultListAndAuditAlarmByHandle`, `kernelbase!BaseSetLastNTError`, `ntdll!RtlNtStatusToDosError`
@@ -236,7 +236,7 @@ if (res.has_value() && (*res != 0)) { /* consume *res */ }
 
 **Kind:** `Function` | **Ordinal:** `10` | **RVA:** `0x1813C0` | **CC:** `stdcall` | **x86 stack:** `64B`
 
-Checks access for check by type result list and audit alarm w within the Win32 Base subsystem (UTF-16 wide-character variant); delegates to `ntdll!RtlInitUnicodeString`, `ntdll!NtAccessCheckByTypeResultListAndAuditAlarm`, `ntdll!RtlNtStatusToDosError`; reaches syscall(s) `NtAccessCheckByTypeResultListAndAuditAlarm`, `NtAlertThreadByThreadIdEx`, `NtAllocateVirtualMemory`; propagates failure codes via `SetLastError()`.
+Routine `AccessCheckByTypeResultListAndAuditAlarmW` in the Win32 Base subsystem (`kernelbase.dll`) implements access check by type result list and audit alarm (UTF-16 wide-character variant); invokes `ntdll!RtlInitUnicodeString`, `ntdll!NtAccessCheckByTypeResultListAndAuditAlarm`, `kernelbase!BaseSetLastNTError`; reaches syscall(s) `NtAccessCheckByTypeResultListAndAuditAlarm`, `NtAlertThreadByThreadIdEx`.
 
 - **Internal Behavior / Modes:** Translates failing `NTSTATUS` into Win32 `GetLastError()` via `BaseSetLastNTError`; Validates nullable/required pointer parameter(s) before body execution.
 - **Direct Callees:** `ntdll!RtlInitUnicodeString`, `ntdll!NtAccessCheckByTypeResultListAndAuditAlarm`, `kernelbase!BaseSetLastNTError`, `ntdll!RtlNtStatusToDosError`
@@ -319,7 +319,7 @@ if (auto res = CbNt::Layers::KernelBase::InvokeAcquireSRWLockShared(nullptr); !r
 
 **Kind:** `Function` | **Ordinal:** `13` | **RVA:** `0x10EA40` | **CC:** `stdcall` | **x86 stack:** `12B`
 
-Acquires state lock within the Win32 Base subsystem; delegates to `kernelbase!<lambda_2d2d99d07462886260c774614ead2742>::<lambda_2d2d9`, `kernelbase!<lambda_014a6352901e75734e31507ef9411272>::operator()`, `kernelbase!wil::details::in1diag3::Log_Hr`, `kernelbase!Logging::LogApiSetError`; reaches syscall(s) `NtAlertThreadByThreadIdEx`, `NtQueryVirtualMemory`, `NtSetInformationThread`; propagates failure codes via `SetLastError()`.
+Routine `AcquireStateLock` in the Win32 Base subsystem (`kernelbase.dll`) acquires state lock; invokes `kernelbase!<lambda_2d2d99d07462886260c774614ead2742>::<lambda_2d2d9`, `kernelbase!<lambda_014a6352901e75734e31507ef9411272>::operator()`, `ntdll!RtlSetLastWin32Error`; reaches syscall(s) `NtAlertThreadByThreadIdEx`, `NtQueryVirtualMemory`.
 
 - **Internal Behavior / Modes:** Checks flag/bitmask branch(es): `hr2 & 0x1FFF0000`; Reports failure details via thread-local `SetLastError` / `RtlSetLastWin32Error`; Consults Windows feature-staging gate (`Feature_*` / WIL).
 - **Direct Callees:** `kernelbase!<lambda_2d2d99d07462886260c774614ead2742>::<lambda_2d2d9`, `kernelbase!<lambda_014a6352901e75734e31507ef9411272>::operator()`, `ntdll!RtlSetLastWin32Error`, `kernelbase!wil::details::in1diag3::Log_Hr`, `kernelbase!Logging::LogApiSetError`, `kernelbase!wil::details::in1diag3::_Log_Hr`, `kernelbase!wil::details::in1diag3::FailFast_Hr`
@@ -329,7 +329,7 @@ Acquires state lock within the Win32 Base subsystem; delegates to `kernelbase!<l
 
 | # | Parameter | Type | Dir | Size (x64/x86) | Description |
 | ---: | :--- | :--- | :---: | :---: | :--- |
-| 0 | `contextValue` | `std::uintptr_t` | `in, opt` | `8/4B` | Value parameter (`std::uintptr_t`) specifying context value. |
+| 0 | `baseTarget` | `std::uintptr_t` | `in, opt` | `8/4B` | `std::uintptr_t` Win32 kernelbase argument consumed by `AcquireStateLock` when dispatching through `<lambda_2d2d99d07462886260c774614ead2742>::<lambda_2d2d9`. |
 | 1 | `value` | `std::int32_t` | `in` | `4/4B` | Value parameter (`std::int32_t`) specifying value. |
 | 2 | `value2` | `std::int32_t` | `in` | `4/4B` | Value parameter (`std::int32_t`) specifying value2. |
 
@@ -697,7 +697,7 @@ return result && *result != FALSE;
 
 **Kind:** `Function` | **Ordinal:** `27` | **RVA:** `0x11A0E0` | **CC:** `stdcall` | **x86 stack:** `16B`
 
-Adds dependency to process package graph within the Win32 Base subsystem; delegates to `kernelbase!tip2::details::tip_make_shared_nothrow<tip2::details::me`, `kernelbase!tip2::tip_test<tip2::details::merged_data<...> >::operat`, `kernelbase!IsTempProfilePBReminderSet`, `kernelbase!IsRunningOnLocalSystem`.
+Routine `AddDependencyToProcessPackageGraph` in the Win32 Base subsystem (`kernelbase.dll`) adds dependency to process package graph; invokes `kernelbase!tip2::details::tip_make_shared_nothrow<tip2::details::me`, `kernelbase!tip2::tip_test<tip2::details::merged_data<...> >::operat`, `kernelbase!IsTempProfilePBReminderSet`; coordinates access with internal synchronization locks.
 
 - **Internal Behavior / Modes:** Consults Windows feature-staging gate (`Feature_*` / WIL); Emits ETW / TraceLogging telemetry event(s).
 - **Synchronization / Locks:** `Critical Section`, `Interlocked Atomic`, `SRW Lock`
@@ -746,7 +746,7 @@ if (res.has_value() && (*res != nullptr)) { /* consume *res */ }
 
 **Kind:** `Function` | **Ordinal:** `29` | **RVA:** `0x451F0` | **CC:** `stdcall` | **x86 stack:** `16B`
 
-Adds extension prog id within the Win32 Base subsystem; delegates to `kernelbase!ARI::Identity::Convert<...>::PackageIdBasicFromFullName`, `kernelbase!wil::details::in1diag3::Return_Hr`, `kernelbase!Common::StateSeparation::GetPersistedRegKeyPath`, `kernelbase!Common::RegistryKey::Create`; reaches syscall(s) `NtAlertThreadByThreadIdEx`, `NtTerminateProcess`, `NtWaitForAlertByThreadId`; synchronizes via `RtlAcquireSRWLockExclusive`.
+Routine `AddExtensionProgId` in the Win32 Base subsystem (`kernelbase.dll`) adds extension prog id; invokes `ntdll!memset`, `kernelbase!ARI::Identity::Convert<...>::PackageIdBasicFromFullName`, `kernelbase!wil::details::in1diag3::Return_Hr`; reaches syscall(s) `NtAlertThreadByThreadIdEx`, `NtTerminateProcess`.
 
 - **Internal Behavior / Modes:** Handles standard pseudo-handle(s): `HKEY_LOCAL_MACHINE`; Acquires synchronization primitive(s): `RtlAcquireSRWLockExclusive`; Consults Windows feature-staging gate (`Feature_*` / WIL).
 - **Synchronization / Locks:** `RtlAcquireSRWLockExclusive`, `SRW Lock`
@@ -799,7 +799,7 @@ if (res.has_value() && (*res != 0)) { /* consume *res */ }
 
 **Kind:** `Function` | **Ordinal:** `31` | **RVA:** `0x112BC0` | **CC:** `stdcall` | **x86 stack:** `20B`
 
-Adds package dependency within the Win32 Base subsystem; delegates to `kernelbase!AddPackageDependency2`; reaches syscall(s) `NtAlertThreadByThreadIdEx`, `NtAllocateVirtualMemory`, `NtContinueEx`.
+Routine `AddPackageDependency` in the Win32 Base subsystem (`kernelbase.dll`) adds package dependency; invokes `kernelbase!AddPackageDependency2`; reaches syscall(s) `NtAlertThreadByThreadIdEx`, `NtAllocateVirtualMemory`.
 
 - **Internal Behavior / Modes:** Thin forwarding/tail-call wrapper delegating directly to inner implementation.
 - **Direct Callees:** `kernelbase!AddPackageDependency2`
@@ -827,7 +827,7 @@ if (res.has_value() && (*res != 0)) { /* consume *res */ }
 
 **Kind:** `Function` | **Ordinal:** `32` | **RVA:** `0x11AF40` | **CC:** `stdcall` | **x86 stack:** `20B`
 
-Adds package dependency2 within the Win32 Base subsystem; delegates to `kernelbase!wil::details::in1diag3::Return_Hr`, `windows.staterepositoryclient!SRAddPackageDependency`, `kernelbase!wil::details::out_param_t<wistd::unique_ptr<...> >::~out`, `kernelbase!FreeEnvironmentStringsW`; reaches syscall(s) `NtAlertThreadByThreadIdEx`, `NtAllocateVirtualMemory`, `NtContinueEx`; synchronizes via `AcquireSRWLockExclusive`.
+Routine `AddPackageDependency2` in the Win32 Base subsystem (`kernelbase.dll`) adds package dependency 2; invokes `kernelbase!wil::details::in1diag3::Return_Hr`, `windows.staterepositoryclient!SRAddPackageDependency`, `kernelbase!wil::details::out_param_t<wistd::unique_ptr<...> >::~out`; reaches syscall(s) `NtAlertThreadByThreadIdEx`, `NtAllocateVirtualMemory`.
 
 - **Internal Behavior / Modes:** Acquires synchronization primitive(s): `AcquireSRWLockExclusive`; Consults Windows feature-staging gate (`Feature_*` / WIL); Emits ETW / TraceLogging telemetry event(s).
 - **Synchronization / Locks:** `AcquireSRWLockExclusive`, `Interlocked Atomic`, `SRW Lock`
@@ -856,7 +856,7 @@ if (res.has_value() && (*res != 0)) { /* consume *res */ }
 
 **Kind:** `Function` | **Ordinal:** `33` | **RVA:** `0x14C010` | **CC:** `stdcall` | **x86 stack:** `12B`
 
-Adds package name aliases by package dependency within the Win32 Base subsystem; delegates to `kernelbase!wil::details::in1diag3::Return_Hr`, `kernelbase!wil::AcquireSRWLockShared`, `kernelbase!ARI::ProcessPackageGraphEntry::AddPackageNameAliases`, `kernelbase!wil::details::in1diag3::Return_HrMsg`; synchronizes via `AcquireSRWLockShared`.
+Routine `AddPackageNameAliasesByPackageDependency` in the Win32 Base subsystem (`kernelbase.dll`) adds package name aliases by package dependency; invokes `kernelbase!wil::details::in1diag3::Return_Hr`, `kernelbase!wil::AcquireSRWLockShared`, `kernelbase!ARI::ProcessPackageGraphEntry::AddPackageNameAliases`; coordinates access with internal synchronization locks.
 
 - **Internal Behavior / Modes:** Acquires synchronization primitive(s): `AcquireSRWLockShared`; Consults Windows feature-staging gate (`Feature_*` / WIL).
 - **Synchronization / Locks:** `AcquireSRWLockShared`, `SRW Lock`
@@ -882,7 +882,7 @@ if (res.has_value() && (*res != 0)) { /* consume *res */ }
 
 **Kind:** `Function` | **Ordinal:** `34` | **RVA:** `0xA54C0` | **CC:** `stdcall` | **x86 stack:** `12B`
 
-Adds package name aliases by package full name within the Win32 Base subsystem; delegates to `ntdll!RtlAcquireSRWLockShared`, `kernelbase!ARI::DependencyMiniRepository::_PACKAGE_IDENTITY::GetFul`, `kernelbase!CompareStringOrdinalNullTerminated`, `kernelbase!ARI::ProcessPackageGraphEntry::AddPackageNameAliases`; reaches syscall(s) `NtAlertThreadByThreadIdEx`, `NtTerminateProcess`, `NtWaitForAlertByThreadId`; synchronizes via `RtlAcquireSRWLockShared`.
+Routine `AddPackageNameAliasesByPackageFullName` in the Win32 Base subsystem (`kernelbase.dll`) adds package name aliases by package full name; invokes `ntdll!RtlAcquireSRWLockShared`, `kernelbase!ARI::DependencyMiniRepository::_PACKAGE_IDENTITY::GetFul`, `kernelbase!CompareStringOrdinalNullTerminated`; reaches syscall(s) `NtAlertThreadByThreadIdEx`, `NtTerminateProcess`.
 
 - **Internal Behavior / Modes:** Reports failure details via thread-local `SetLastError` / `RtlSetLastWin32Error`; Acquires synchronization primitive(s): `RtlAcquireSRWLockShared`; Consults Windows feature-staging gate (`Feature_*` / WIL).
 - **Synchronization / Locks:** `RtlAcquireSRWLockShared`, `SRW Lock`
@@ -1134,7 +1134,7 @@ return result && *result != FALSE;
 
 **Kind:** `Function` | **Ordinal:** `44` | **RVA:** `0x1164F0` | **CC:** `stdcall` | **x86 stack:** `8B`
 
-Allocates console with options within the Win32 Base subsystem; delegates to `ntdll!RtlEnterCriticalSection`, `kernelbase!ConsoleAllocate`, `kernelbase!ConsoleCommitState`, `ntdll!RtlLeaveCriticalSection`; reaches syscall(s) `NtAllocateVirtualMemory`, `NtClose`, `NtContinueEx`; synchronizes via `RtlEnterCriticalSection`.
+Routine `AllocConsoleWithOptions` in the Win32 Base subsystem (`kernelbase.dll`) allocates console with options; invokes `ntdll!RtlEnterCriticalSection`, `kernelbase!ConsoleAllocate`, `kernelbase!ConsoleCommitState`; reaches syscall(s) `NtAllocateVirtualMemory`, `NtClose`.
 
 - **Internal Behavior / Modes:** Acquires synchronization primitive(s): `RtlEnterCriticalSection`; Validates nullable/required pointer parameter(s) before body execution.
 - **Synchronization / Locks:** `RtlEnterCriticalSection`, `Critical Section`
@@ -1242,7 +1242,7 @@ if (res.has_value() && (*res != 0)) { /* consume *res */ }
 
 **Kind:** `Function` | **Ordinal:** `48` | **RVA:** `0x182150` | **CC:** `stdcall` | **x86 stack:** `20B`
 
-Allocates user physical pages2 within the Win32 Base subsystem; delegates to `ntdll!NtAllocateUserPhysicalPagesEx` (allocates user physical pages ex within the NT executive; delegates to `ntoskrnl!MiAllocateUserPhysicalPages`); reaches syscall(s) `NtAllocateUserPhysicalPagesEx`; propagates failure codes via `SetLastError()`.
+Routine `AllocateUserPhysicalPages2` in the Win32 Base subsystem (`kernelbase.dll`) allocates user physical pages 2; invokes `ntdll!NtAllocateUserPhysicalPagesEx`, `kernelbase!BaseSetLastNTError`; reaches syscall(s) `NtAllocateUserPhysicalPagesEx`.
 
 - **Internal Behavior / Modes:** Translates failing `NTSTATUS` into Win32 `GetLastError()` via `BaseSetLastNTError`; Validates nullable/required pointer parameter(s) before body execution.
 - **Direct Callees:** `ntdll!NtAllocateUserPhysicalPagesEx`, `kernelbase!BaseSetLastNTError`
@@ -1298,7 +1298,7 @@ if (res.has_value() && (*res != 0)) { /* consume *res */ }
 
 **Kind:** `Function` | **Ordinal:** `50` | **RVA:** `0x85FB0` | **CC:** `stdcall` | **x86 stack:** `8B`
 
-Executes Win32 Base subsystem `app container derive sid from moniker` operation in `kernelbase.dll`; delegates to `kernelbase!wil::details::in1diag3::Return_Hr`, `kernelbase!PackageSid::FamilyMonikerStringToSid`, `kernelbase!wil::details::in1diag3::_Log_Hr`, `kernelbase!wil::details::in1diag3::Return_HrMsg`.
+Routine `AppContainerDeriveSidFromMoniker` in the Win32 Base subsystem (`kernelbase.dll`) implements app container derive SID from moniker; invokes `kernelbase!wil::details::in1diag3::Return_Hr`, `kernelbase!PackageSid::FamilyMonikerStringToSid`, `kernelbase!wil::details::in1diag3::_Log_Hr`; reports status codes such as `E_INVALIDARG`, `S_OK`.
 
 - **Internal Behavior / Modes:** Consults Windows feature-staging gate (`Feature_*` / WIL); Validates nullable/required pointer parameter(s) before body execution.
 - **Direct Callees:** `kernelbase!wil::details::in1diag3::Return_Hr`, `kernelbase!PackageSid::FamilyMonikerStringToSid`, `kernelbase!wil::details::in1diag3::_Log_Hr`, `kernelbase!wil::details::in1diag3::Return_HrMsg`
@@ -1322,7 +1322,7 @@ if (res.has_value() && (*res != 0)) { /* consume *res */ }
 
 **Kind:** `Function` | **Ordinal:** `51` | **RVA:** `0x837C0` | **CC:** `stdcall` | **x86 stack:** `4B`
 
-Executes Win32 Base subsystem `app container free memory` operation in `kernelbase.dll`; delegates to `ntdll!RtlFreeHeap` (the RtlFreeHeap routine frees a memory block that was allocated from a heap by RtlAllocateHeap ); reaches syscall(s) `NtAlertThreadByThreadIdEx`, `NtAllocateVirtualMemory`, `NtContinueEx`.
+Routine `AppContainerFreeMemory` in the Win32 Base subsystem (`kernelbase.dll`) implements app container free memory; invokes `ntdll!RtlFreeHeap`; reaches syscall(s) `NtAlertThreadByThreadIdEx`, `NtAllocateVirtualMemory`.
 
 - **Internal Behavior / Modes:** Validates nullable/required pointer parameter(s) before body execution.
 - **Direct Callees:** `ntdll!RtlFreeHeap`
@@ -1343,7 +1343,7 @@ if (auto res = CbNt::Layers::KernelBase::InvokeAppContainerFreeMemory(nullptr); 
 
 **Kind:** `Function` | **Ordinal:** `52` | **RVA:** `0x106EC0` | **CC:** `stdcall` | **x86 stack:** `8B`
 
-Executes Win32 Base subsystem `app container lookup display name mrt reference` operation in `kernelbase.dll`; delegates to `kernelbase!wil::details::in1diag3::Return_Hr`, `kernelbase!AppContainerRegistration::LookupDisplayName`, `kernelbase!Common::GlobalHeap::Free`, `kernelbase!Common::StringBuffer::SetLength`.
+Routine `AppContainerLookupDisplayNameMrtReference` in the Win32 Base subsystem (`kernelbase.dll`) implements app container lookup display name mrt reference; invokes `kernelbase!wil::details::in1diag3::Return_Hr`, `kernelbase!AppContainerRegistration::LookupDisplayName`, `kernelbase!Common::GlobalHeap::Free`; reports status codes such as `E_INVALIDARG`, `S_OK`.
 
 - **Internal Behavior / Modes:** Consults Windows feature-staging gate (`Feature_*` / WIL); Validates nullable/required pointer parameter(s) before body execution.
 - **Direct Callees:** `kernelbase!wil::details::in1diag3::Return_Hr`, `kernelbase!AppContainerRegistration::LookupDisplayName`, `kernelbase!Common::GlobalHeap::Free`, `kernelbase!Common::StringBuffer::SetLength`, `kernelbase!Common::StringBuffer::~StringBuffer`
@@ -1367,7 +1367,7 @@ if (res.has_value() && (*res != 0)) { /* consume *res */ }
 
 **Kind:** `Function` | **Ordinal:** `53` | **RVA:** `0x102A10` | **CC:** `stdcall` | **x86 stack:** `8B`
 
-Executes Win32 Base subsystem `app container lookup moniker` operation in `kernelbase.dll`; delegates to `kernelbase!wil::details::in1diag3::Return_Hr`, `kernelbase!AppContainerRegistration::LookupMoniker`, `kernelbase!Common::StringBuffer::~StringBuffer`.
+Routine `AppContainerLookupMoniker` in the Win32 Base subsystem (`kernelbase.dll`) implements app container lookup moniker; invokes `kernelbase!wil::details::in1diag3::Return_Hr`, `kernelbase!AppContainerRegistration::LookupMoniker`, `kernelbase!Common::StringBuffer::~StringBuffer`; reports status codes such as `E_INVALIDARG`, `S_OK`.
 
 - **Internal Behavior / Modes:** Consults Windows feature-staging gate (`Feature_*` / WIL); Validates nullable/required pointer parameter(s) before body execution.
 - **Direct Callees:** `kernelbase!wil::details::in1diag3::Return_Hr`, `kernelbase!AppContainerRegistration::LookupMoniker`, `kernelbase!Common::StringBuffer::~StringBuffer`
@@ -1391,7 +1391,7 @@ if (res.has_value() && (*res != 0)) { /* consume *res */ }
 
 **Kind:** `Function` | **Ordinal:** `54` | **RVA:** `0xB40B0` | **CC:** `stdcall` | **x86 stack:** `12B`
 
-Executes Win32 Base subsystem `app container register sid` operation in `kernelbase.dll`; delegates to `kernelbase!wil::details::in1diag3::Return_Hr`, `kernelbase!AppContainerRegistration::RegisterSid`, `kernelbase!wil::details::in1diag3::Return_HrMsg`, `kernelbase!wil::details::in1diag3::_Log_Hr`.
+Routine `AppContainerRegisterSid` in the Win32 Base subsystem (`kernelbase.dll`) implements app container register SID; invokes `kernelbase!wil::details::in1diag3::Return_Hr`, `kernelbase!AppContainerRegistration::RegisterSid`, `kernelbase!wil::details::in1diag3::Return_HrMsg`; reports status codes such as `E_INVALIDARG`, `S_OK`.
 
 - **Internal Behavior / Modes:** Consults Windows feature-staging gate (`Feature_*` / WIL); Validates nullable/required pointer parameter(s) before body execution.
 - **Direct Callees:** `kernelbase!wil::details::in1diag3::Return_Hr`, `kernelbase!AppContainerRegistration::RegisterSid`, `kernelbase!wil::details::in1diag3::Return_HrMsg`, `kernelbase!wil::details::in1diag3::_Log_Hr`
@@ -1415,7 +1415,7 @@ if (res.has_value() && (*res != 0)) { /* consume *res */ }
 
 **Kind:** `Function` | **Ordinal:** `55` | **RVA:** `0x1124A0` | **CC:** `stdcall` | **x86 stack:** `4B`
 
-Executes Win32 Base subsystem `app container unregister sid` operation in `kernelbase.dll`; delegates to `kernelbase!wil::details::in1diag3::Return_Hr`, `kernelbase!AppContainerRegistration::UnregisterSid`.
+Routine `AppContainerUnregisterSid` in the Win32 Base subsystem (`kernelbase.dll`) implements app container unregister SID; invokes `kernelbase!wil::details::in1diag3::Return_Hr`, `kernelbase!AppContainerRegistration::UnregisterSid`; reports status codes such as `E_INVALIDARG`, `S_OK`.
 
 - **Internal Behavior / Modes:** Consults Windows feature-staging gate (`Feature_*` / WIL); Validates nullable/required pointer parameter(s) before body execution.
 - **Direct Callees:** `kernelbase!wil::details::in1diag3::Return_Hr`, `kernelbase!AppContainerRegistration::UnregisterSid`
@@ -1621,7 +1621,7 @@ if (res.has_value() && (*res != 0)) { /* consume *res */ }
 
 **Kind:** `Function` | **Ordinal:** `64` | **RVA:** `0x156F70` | **CC:** `stdcall` | **x86 stack:** `8B`
 
-Checks ppl support within the AppX package deployment; delegates to `wintrust!WinVerifyTrust`, `kernelbase!wil::details::CloseWintrustData`.
+Routine `AppXCheckPplSupport` in the Win32 Base subsystem (`kernelbase.dll`) implements app x check ppl support; invokes `ntdll!memset`, `wintrust!WinVerifyTrust`, `kernelbase!wil::details::CloseWintrustData`.
 
 - **Internal Behavior / Modes:** Consults Windows feature-staging gate (`Feature_*` / WIL).
 - **Direct Callees:** `ntdll!memset`, `wintrust!WinVerifyTrust`, `kernelbase!wil::details::CloseWintrustData`
@@ -1630,8 +1630,8 @@ Checks ppl support within the AppX package deployment; delegates to `wintrust!Wi
 
 | # | Parameter | Type | Dir | Size (x64/x86) | Description |
 | ---: | :--- | :--- | :---: | :---: | :--- |
-| 0 | `contextValue` | `std::uintptr_t` | `in, opt` | `8/4B` | Value parameter (`std::uintptr_t`) specifying context value. |
-| 1 | `outValue` | `std::uint32_t*` | `out` | `8/4B` | Pointer (`std::uint32_t*`) to caller-supplied storage receiving out value on output. |
+| 0 | `packageSubject` | `std::uintptr_t` | `in, opt` | `8/4B` | `std::uintptr_t` AppModel package or activation context argument consumed by `AppXCheckPplSupport` when dispatching through `memset`. |
+| 1 | `packageValueOut` | `std::uint32_t*` | `out` | `8/4B` | Writable `std::uint32_t*` destination populated by `AppXCheckPplSupport` with AppModel package or activation context output data. |
 
 - **Returns:** Returns `std::uintptr_t`.
 - **Status and boundary behavior** Propagates return/error status from invoked callee(s).
@@ -1645,7 +1645,7 @@ if (res.has_value()) { /* consume *res */ }
 
 **Kind:** `Function` | **Ordinal:** `65` | **RVA:** `0x837C0` | **CC:** `stdcall` | **x86 stack:** `4B`
 
-Releases memory within the AppX package deployment; delegates to `ntdll!RtlFreeHeap` (the RtlFreeHeap routine frees a memory block that was allocated from a heap by RtlAllocateHeap ); reaches syscall(s) `NtAlertThreadByThreadIdEx`, `NtAllocateVirtualMemory`, `NtContinueEx`.
+Routine `AppXFreeMemory` in the Win32 Base subsystem (`kernelbase.dll`) implements app x free memory; invokes `ntdll!RtlFreeHeap`; reaches syscall(s) `NtAlertThreadByThreadIdEx`, `NtAllocateVirtualMemory`.
 
 - **Internal Behavior / Modes:** Validates nullable/required pointer parameter(s) before body execution.
 - **Direct Callees:** `ntdll!RtlFreeHeap`
@@ -1666,7 +1666,7 @@ if (auto res = CbNt::Layers::KernelBase::InvokeAppXFreeMemory(nullptr); !res.has
 
 **Kind:** `Function` | **Ordinal:** `66` | **RVA:** `0x152240` | **CC:** `stdcall` | **x86 stack:** `32B`
 
-Retrieves application data within the AppX package deployment; delegates to `kernelbase!Common::String::InitializeCommonString`, `kernelbase!wil::details::in1diag3::_Log_Hr`, `kernelbase!AppXMiniRepository::Open`, `kernelbase!Common::AutoArray<unsigned short,&Common::AutoArrayDeall`.
+Routine `AppXGetApplicationData` in the Win32 Base subsystem (`kernelbase.dll`) implements app x get application data; invokes `kernelbase!Common::String::InitializeCommonString`, `kernelbase!wil::details::in1diag3::_Log_Hr`, `kernelbase!AppXMiniRepository::Open`; reports status codes such as `E_INVALIDARG`, `S_OK`.
 
 - **Internal Behavior / Modes:** Consults Windows feature-staging gate (`Feature_*` / WIL); Validates nullable/required pointer parameter(s) before body execution.
 - **Direct Callees:** `kernelbase!Common::String::InitializeCommonString`, `kernelbase!wil::details::in1diag3::_Log_Hr`, `kernelbase!AppXMiniRepository::Open`, `kernelbase!Common::AutoArray<unsigned short,&Common::AutoArrayDeall`, `kernelbase!AppXMiniRepository::GetApplicationData`, `kernelbase!Common::AutoPtrDeallocate<AppXMiniRepository>`
@@ -1682,7 +1682,7 @@ Retrieves application data within the AppX package deployment; delegates to `ker
 | 4 | `outQword3` | `std::uint64_t*` | `out` | `8/4B` | Pointer (`std::uint64_t*`) to caller-supplied storage receiving out qword3 on output. |
 | 5 | `outQword4` | `std::uint64_t*` | `out` | `8/4B` | Pointer (`std::uint64_t*`) to caller-supplied storage receiving out qword4 on output. |
 | 6 | `outPointer` | `void**` | `out` | `8/4B` | Address of a pointer variable (`void**`) that receives the returned out pointer. |
-| 7 | `outValue` | `std::uint32_t*` | `out` | `8/4B` | Pointer (`std::uint32_t*`) to caller-supplied storage receiving out value on output. |
+| 7 | `packageValueOut` | `std::uint32_t*` | `out` | `8/4B` | Writable `std::uint32_t*` destination populated by `AppXGetApplicationData` with AppModel package or activation context output data. |
 
 - **Returns:** Returns `std::int32_t`.
 - **Possible Error / Status Codes:** `E_INVALIDARG`, `S_OK`
@@ -1701,7 +1701,7 @@ if (res.has_value() && (*res != 0)) { /* consume *res */ }
 
 **Kind:** `Function` | **Ordinal:** `67` | **RVA:** `0x152440` | **CC:** `stdcall` | **x86 stack:** `8B`
 
-Retrieves development mode within the AppX package deployment; delegates to `windows.staterepositorycore!SRCacheManager_Open`, `kernelbase!wil::details::out_param_t<wistd::unique_ptr<...> >::~out`, `kernelbase!wil::details::in1diag3::Return_Hr`, `kernelbase!StateRepository::Cache::Entity::Package_NoThrow::GetIsDe`.
+Routine `AppXGetDevelopmentMode` in the Win32 Base subsystem (`kernelbase.dll`) implements app x get development mode; invokes `windows.staterepositorycore!SRCacheManager_Open`, `kernelbase!wil::details::out_param_t<wistd::unique_ptr<...> >::~out`, `kernelbase!wil::details::in1diag3::Return_Hr`; reports status codes such as `E_INVALIDARG`, `S_OK`.
 
 - **Internal Behavior / Modes:** Consults Windows feature-staging gate (`Feature_*` / WIL); Validates nullable/required pointer parameter(s) before body execution.
 - **Direct Callees:** `windows.staterepositorycore!SRCacheManager_Open`, `kernelbase!wil::details::out_param_t<wistd::unique_ptr<...> >::~out`, `kernelbase!wil::details::in1diag3::Return_Hr`, `kernelbase!StateRepository::Cache::Entity::Package_NoThrow::GetIsDe`, `kernelbase!wil::details::in1diag3::_Log_Hr`, `kernelbase!wistd::unique_ptr<...>::reset`
@@ -1711,7 +1711,7 @@ Retrieves development mode within the AppX package deployment; delegates to `win
 | # | Parameter | Type | Dir | Size (x64/x86) | Description |
 | ---: | :--- | :--- | :---: | :---: | :--- |
 | 0 | `inputWords` | `const std::uint16_t*` | `in` | `8/4B` | Pointer to a null-terminated UTF-16LE wide string specifying input words. |
-| 1 | `outValue` | `std::uint32_t*` | `out` | `8/4B` | Pointer (`std::uint32_t*`) to caller-supplied storage receiving out value on output. |
+| 1 | `packageValueOut` | `std::uint32_t*` | `out` | `8/4B` | Writable `std::uint32_t*` destination populated by `AppXGetDevelopmentMode` with AppModel package or activation context output data. |
 
 - **Returns:** Returns `std::int32_t`.
 - **Possible Error / Status Codes:** `E_INVALIDARG`, `S_OK`
@@ -1725,7 +1725,7 @@ if (res.has_value() && (*res != 0)) { /* consume *res */ }
 
 **Kind:** `Function` | **Ordinal:** `68` | **RVA:** `0x77860` | **CC:** `stdcall` | **x86 stack:** `8B`
 
-Retrieves os max version tested within the AppX package deployment; delegates to `windows.staterepositorycore!SRCacheManager_Open`, `windows.staterepositorycore!SRCacheManager_Close`, `kernelbase!wil::details::in1diag3::Return_Hr`, `kernelbase!wil::details::in1diag3::_Log_Hr`.
+Routine `AppXGetOSMaxVersionTested` in the Win32 Base subsystem (`kernelbase.dll`) implements app x get OS max version tested; invokes `windows.staterepositorycore!SRCacheManager_Open`, `windows.staterepositorycore!SRCacheManager_Close`, `kernelbase!wil::details::in1diag3::Return_Hr`; reports status codes such as `E_INVALIDARG`, `S_OK`.
 
 - **Internal Behavior / Modes:** Consults Windows feature-staging gate (`Feature_*` / WIL); Validates nullable/required pointer parameter(s) before body execution.
 - **Direct Callees:** `windows.staterepositorycore!SRCacheManager_Open`, `windows.staterepositorycore!SRCacheManager_Close`, `kernelbase!wil::details::in1diag3::Return_Hr`, `kernelbase!wil::details::in1diag3::_Log_Hr`, `kernelbase!wistd::unique_ptr<...>::reset`, `kernelbase!StateRepository::Cache::Entity::Package_NoThrow::GetByPa`, `kernelbase!StateRepository::Cache::Entity::Package_NoThrow::Get`, `kernelbase!StateRepository::Cache::Entity::Package_NoThrow::~Packag`
@@ -1770,7 +1770,7 @@ const auto entry = CbNt::Layers::KernelBase::ResolveAppXGetOSMinVersion();
 
 **Kind:** `Function` | **Ordinal:** `70` | **RVA:** `0xE3E60` | **CC:** `stdcall` | **x86 stack:** `16B`
 
-Retrieves package capabilities within the AppX package deployment; delegates to `kernelbase!Common::String::InitializeCommonString`, `kernelbase!wil::details::in1diag3::_Log_Hr`, `capauthz!QueryApplicationCapabilitiesEx`, `kernelbase!LocalFree`; reaches syscall(s) `NtAlertThreadByThreadIdEx`, `NtAllocateVirtualMemory`, `NtContinueEx`.
+Routine `AppXGetPackageCapabilities` in the Win32 Base subsystem (`kernelbase.dll`) implements app x get package capabilities; invokes `kernelbase!Common::String::InitializeCommonString`, `kernelbase!wil::details::in1diag3::_Log_Hr`, `capauthz!QueryApplicationCapabilitiesEx`; reaches syscall(s) `NtAlertThreadByThreadIdEx`, `NtAllocateVirtualMemory`.
 
 - **Internal Behavior / Modes:** Consults Windows feature-staging gate (`Feature_*` / WIL); Validates nullable/required pointer parameter(s) before body execution.
 - **Direct Callees:** `kernelbase!Common::String::InitializeCommonString`, `kernelbase!wil::details::in1diag3::_Log_Hr`, `capauthz!QueryApplicationCapabilitiesEx`, `kernelbase!LocalFree`, `kernelbase!Common::GlobalHeap::Free`, `kernelbase!ReservedForLocalUse::ReallocateCapabilityArray`, `kernelbase!ReservedForLocalUse::FreeSidsInSidArray`
@@ -1799,7 +1799,7 @@ if (res.has_value() && (*res != 0)) { /* consume *res */ }
 
 **Kind:** `Function` | **Ordinal:** `71` | **RVA:** `0x77480` | **CC:** `stdcall` | **x86 stack:** `8B`
 
-Retrieves package sid within the AppX package deployment; delegates to `kernelbase!wil::details::in1diag3::Return_Hr`, `kernelbase!StateRepository::Cache::Entity::Package_NoThrow::GetByPa`, `kernelbase!StateRepository::Cache::Entity::Package_NoThrow::Get`, `kernelbase!StateRepository::Cache::Entity::PackageFamily_NoThrow::O`; reaches syscall(s) `NtAlertThreadByThreadIdEx`, `NtQueryVirtualMemory`, `NtSetInformationThread`.
+Routine `AppXGetPackageSid` in the Win32 Base subsystem (`kernelbase.dll`) implements app x get package SID; invokes `kernelbase!wil::details::in1diag3::Return_Hr`, `kernelbase!StateRepository::Cache::Entity::Package_NoThrow::GetByPa`, `kernelbase!StateRepository::Cache::Entity::Package_NoThrow::Get`; reaches syscall(s) `NtAlertThreadByThreadIdEx`, `NtQueryVirtualMemory`.
 
 - **Internal Behavior / Modes:** Dynamically allocates temporary or output heap memory; Consults Windows feature-staging gate (`Feature_*` / WIL).
 - **Direct Callees:** `kernelbase!wil::details::in1diag3::Return_Hr`, `kernelbase!StateRepository::Cache::Entity::Package_NoThrow::GetByPa`, `kernelbase!StateRepository::Cache::Entity::Package_NoThrow::Get`, `ntdll!memset`, `kernelbase!StateRepository::Cache::Entity::PackageFamily_NoThrow::O`, `kernelbase!StateRepository::Cache::Entity::PackageFamily_NoThrow::C`, `windows.staterepositorycore!SRCacheContext_Close`, `kernelbase!GetLengthSid`, `kernelbase!ReservedForLocalUse::GetHeap`, `ntdll!RtlAllocateHeap`
@@ -1824,7 +1824,7 @@ if (res.has_value() && (*res != 0)) { /* consume *res */ }
 
 **Kind:** `Function` | **Ordinal:** `72` | **RVA:** `0x152540` | **CC:** `stdcall` | **x86 stack:** `8B`
 
-Looks up display name within the AppX package deployment; delegates to `kernelbase!AppContainerLookupDisplayNameMrtReference`, `kernelbase!AppXLookupPerMachineValue`, `kernelbase!wil::details::in1diag3::_Log_Hr`.
+Routine `AppXLookupDisplayName` in the Win32 Base subsystem (`kernelbase.dll`) implements app x lookup display name; invokes `kernelbase!AppContainerLookupDisplayNameMrtReference`, `kernelbase!AppXLookupPerMachineValue`, `kernelbase!wil::details::in1diag3::_Log_Hr`; reports status codes such as `E_INVALIDARG`, `S_OK`.
 
 - **Internal Behavior / Modes:** Consults Windows feature-staging gate (`Feature_*` / WIL); Validates nullable/required pointer parameter(s) before body execution.
 - **Direct Callees:** `kernelbase!AppContainerLookupDisplayNameMrtReference`, `kernelbase!AppXLookupPerMachineValue`, `kernelbase!wil::details::in1diag3::_Log_Hr`
@@ -1848,7 +1848,7 @@ if (res.has_value() && (*res != 0)) { /* consume *res */ }
 
 **Kind:** `Function` | **Ordinal:** `73` | **RVA:** `0x1525D0` | **CC:** `stdcall` | **x86 stack:** `8B`
 
-Looks up moniker within the AppX package deployment; delegates to `kernelbase!AppContainerLookupMoniker`, `kernelbase!AppXLookupPerMachineValue`, `kernelbase!wil::details::in1diag3::_Log_Hr`.
+Routine `AppXLookupMoniker` in the Win32 Base subsystem (`kernelbase.dll`) implements app x lookup moniker; invokes `kernelbase!AppContainerLookupMoniker`, `kernelbase!AppXLookupPerMachineValue`, `kernelbase!wil::details::in1diag3::_Log_Hr`; reports status codes such as `E_INVALIDARG`, `S_OK`.
 
 - **Internal Behavior / Modes:** Consults Windows feature-staging gate (`Feature_*` / WIL); Validates nullable/required pointer parameter(s) before body execution.
 - **Direct Callees:** `kernelbase!AppContainerLookupMoniker`, `kernelbase!AppXLookupPerMachineValue`, `kernelbase!wil::details::in1diag3::_Log_Hr`
@@ -1872,7 +1872,7 @@ if (res.has_value() && (*res != 0)) { /* consume *res */ }
 
 **Kind:** `Function` | **Ordinal:** `74` | **RVA:** `0xFFFB0` | **CC:** `stdcall` | **x86 stack:** `8B`
 
-Posts success extension within the AppX package deployment; delegates to `kernelbase!Common::GlobalHeap::Free`, `kernelbase!IsProtectedProcess`, `ntdll!NtMapViewOfSection`, `ntdll!NtClose`; reaches syscall(s) `NtMapViewOfSection`, `NtClose`, `NtDuplicateObject`.
+Routine `AppXPostSuccessExtension` in the Win32 Base subsystem (`kernelbase.dll`) implements app x post success extension; invokes `kernelbase!Common::GlobalHeap::Free`, `kernelbase!IsProtectedProcess`, `ntdll!NtMapViewOfSection`; reaches syscall(s) `NtMapViewOfSection`, `NtClose`.
 
 - **Internal Behavior / Modes:** Accesses per-thread `TEB` state (`NtCurrentTeb()`); Validates nullable/required pointer parameter(s) before body execution.
 - **Synchronization / Locks:** `Event / Wait`
@@ -1884,7 +1884,7 @@ Posts success extension within the AppX package deployment; delegates to `kernel
 | # | Parameter | Type | Dir | Size (x64/x86) | Description |
 | ---: | :--- | :--- | :---: | :---: | :--- |
 | 0 | `processHandle` | `HANDLE` | `in` | `8/4B` | Handle (`HANDLE`) identifying the target process handle. |
-| 1 | `contextValue` | `std::uintptr_t` | `in, opt` | `8/4B` | Value parameter (`std::uintptr_t`) specifying context value. |
+| 1 | `packageState` | `std::uintptr_t` | `in, opt` | `8/4B` | `std::uintptr_t` structure address dereferenced by `AppXPostSuccessExtension` to read AppModel package or activation context fields. |
 
 - **Returns:** Returns `std::int32_t`.
 - **Possible Error / Status Codes:** `ERROR_ACCESS_DENIED`, `ERROR_INVALID_HANDLE`, `ERROR_HANDLE_REVOKED`, `ERROR_NO_SYSTEM_RESOURCES`, `ERROR_INVALID_PARAMETER`, `STATUS_ACCESS_DENIED`, `STATUS_SUCCESS`, `STATUS_INVALID_PARAMETER`, `STATUS_OBJECT_NAME_EXISTS`, `STATUS_INVALID_PAGE_PROTECTION`, `STATUS_MAPPED_ALIGNMENT`, `STATUS_SECTION_PROTECTION`, `STATUS_INVALID_VIEW_SIZE`
@@ -1897,7 +1897,7 @@ if (res.has_value() && (*res != 0)) { /* consume *res */ }
 
 **Kind:** `Function` | **Ordinal:** `75` | **RVA:** `0x4A90` | **CC:** `stdcall` | **x86 stack:** `28B`
 
-Executes AppX package deployment `pre creation extension` operation in `kernelbase.dll`; delegates to `kernelbase!AppxCreateProcessExtensions::AppxCreateProcessExtensions`, `kernelbase!wil::details::static_lazy<...>::get`, `kernelbase!AppxCreateProcessExtensions::AppxCreateProcessExtensions`, `kernelbase!Common::StringBuilder::AppendChars`.
+Routine `AppXPreCreationExtension` in the Win32 Base subsystem (`kernelbase.dll`) implements app x pre creation extension; invokes `kernelbase!AppxCreateProcessExtensions::AppxCreateProcessExtensions`, `kernelbase!wil::details::static_lazy<...>::get`, `kernelbase!Common::StringBuilder::AppendChars`; reports status codes such as `STATUS_SUCCESS`, `ERROR_NEEDS_REMEDIATION`.
 
 - **Internal Behavior / Modes:** Consults Windows feature-staging gate (`Feature_*` / WIL); Validates nullable/required pointer parameter(s) before body execution.
 - **Direct Callees:** `kernelbase!AppxCreateProcessExtensions::AppxCreateProcessExtensions`, `kernelbase!wil::details::static_lazy<...>::get`, `kernelbase!Common::StringBuilder::AppendChars`, `kernelbase!CreateProcessExtensions::ErrorContext::LogError`, `kernelbase!Common::GlobalHeap::Free`, `kernelbase!ReservedForLocalUse::AutoReleaseAppXContext`, `kernelbase!CreateProcessExtensions::PreCreationExtension`, `kernelbase!IsAppxValidatePackagesPresent`, `kernelbase!AppIntegrityExtensions::AppxIntegrityCheck`, `kernelbase!IsAppxCreateSharedLocalFolderPresent`
@@ -1909,7 +1909,7 @@ Executes AppX package deployment `pre creation extension` operation in `kernelba
 | 0 | `tokenHandle` | `HANDLE` | `in, opt` | `8/4B` | Handle (`HANDLE`) identifying the target token handle. |
 | 1 | `outputWords` | `std::uint16_t*` | `out` | `8/4B` | Pointer to a writable UTF-16LE wide-character buffer for output words. |
 | 2 | `context` | `void*` | `in, opt` | `8/4B` | Pointer (`void*`) referencing context storage. |
-| 3 | `contextValue` | `std::uintptr_t` | `in, opt` | `8/4B` | Value parameter (`std::uintptr_t`) specifying context value. |
+| 3 | `reservedAbiField` | `std::uintptr_t` | `in, opt` | `8/4B` | Reserved `std::uintptr_t` ABI slot not read by `AppXPreCreationExtension` in AppModel package or activation context; callers should pass zero for calling-convention compatibility. |
 | 4 | `ch` | `char` | `in` | `1/1B` | Value parameter (`char`) specifying ch. |
 | 5 | `outPointer` | `void**` | `out` | `8/4B` | Address of a pointer variable (`void**`) that receives the returned out pointer. |
 | 6 | `outQword` | `std::uint64_t*` | `out` | `8/4B` | Pointer (`std::uint64_t*`) to caller-supplied storage receiving out qword on output. |
@@ -1927,7 +1927,7 @@ if (res.has_value() && (*res != 0)) { /* consume *res */ }
 
 **Kind:** `Function` | **Ordinal:** `76` | **RVA:** `0x107100` | **CC:** `stdcall` | **x86 stack:** `4B`
 
-Releases app x context within the AppX package deployment; delegates to `kernelbase!CreateProcessExtensions::ReleaseAppXContext`, `kernelbase!SetEvent`; reaches syscall(s) `NtSetEvent`.
+Routine `AppXReleaseAppXContext` in the Win32 Base subsystem (`kernelbase.dll`) implements app x release app x context; invokes `kernelbase!CreateProcessExtensions::ReleaseAppXContext`, `kernelbase!SetEvent`; reaches syscall(s) `NtSetEvent`.
 
 - **Internal Behavior / Modes:** Validates nullable/required pointer parameter(s) before body execution.
 - **Synchronization / Locks:** `Event / Wait`
@@ -1973,7 +1973,7 @@ const auto entry = CbNt::Layers::KernelBase::ResolveAppXUpdatePackageCapabilitie
 
 **Kind:** `Function` | **Ordinal:** `78` | **RVA:** `0x14E4F0` | **CC:** `stdcall` | **x86 stack:** `12B`
 
-Executes Win32 Base subsystem `application user model id from product id` operation in `kernelbase.dll`; invoked by `kernel.appcore!ApplicationUserModelIdFromProductId`, `kernel.appcore!PackageFullNameFromProductId`, `kernel.appcore!PackageIdFromProductId`.
+Routine `ApplicationUserModelIdFromProductId` in the Win32 Base subsystem (`kernelbase.dll`) implements application user model id from product id; is called by `kernel.appcore!ApplicationUserModelIdFromProductId`, `kernel.appcore!PackageFullNameFromProductId`.
 
 - **Internal Behavior / Modes:** Straight-line execution (~11 decompiled lines, zero internal branches).
 - **Callers (5 across corpus):** `kernel.appcore!ApplicationUserModelIdFromProductId`, `kernel.appcore!PackageFullNameFromProductId`, `kernel.appcore!PackageIdFromProductId`, `kernel.appcore!PackageRelativeApplicationIdFromProductId`, `kernel.appcore!ProductIdFromPackageFamilyName`
@@ -1981,9 +1981,9 @@ Executes Win32 Base subsystem `application user model id from product id` operat
 
 | # | Parameter | Type | Dir | Size (x64/x86) | Description |
 | ---: | :--- | :--- | :---: | :---: | :--- |
-| 0 | `unused1` | `std::uintptr_t` | `in` | `8/4B` | Value parameter (`std::uintptr_t`) specifying unused1. |
-| 1 | `unused2` | `std::uintptr_t` | `in` | `8/4B` | Value parameter (`std::uintptr_t`) specifying unused2. |
-| 2 | `unused3` | `std::uintptr_t` | `in` | `8/4B` | Value parameter (`std::uintptr_t`) specifying unused3. |
+| 0 | `reservedAbiField` | `std::uintptr_t` | `in` | `8/4B` | Reserved `std::uintptr_t` ABI slot not read by `ApplicationUserModelIdFromProductId` in Win32 kernelbase; callers should pass zero for calling-convention compatibility. |
+| 1 | `reservedAbiFieldPrimary` | `std::uintptr_t` | `in` | `8/4B` | Reserved `std::uintptr_t` ABI slot not read by `ApplicationUserModelIdFromProductId` in Win32 kernelbase; callers should pass zero for calling-convention compatibility. |
+| 2 | `reservedAbiFieldSecondary` | `std::uintptr_t` | `in` | `8/4B` | Reserved `std::uintptr_t` ABI slot not read by `ApplicationUserModelIdFromProductId` in Win32 kernelbase; callers should pass zero for calling-convention compatibility. |
 
 - **Returns:** Returns `std::int32_t`.
 - **Status and boundary behavior** None observed in Build 26340 binary control flow (direct scalar/pointer return).
@@ -2042,7 +2042,7 @@ if (res.has_value() && (*res != 0)) { /* consume *res */ }
 
 **Kind:** `Function` | **Ordinal:** `81` | **RVA:** `0x182A40` | **CC:** `stdcall` | **x86 stack:** `4B`
 
-Executes Win32 Base subsystem `are external feature dependencies enabled` operation in `kernelbase.dll`; delegates to `kernelbase!Feature_TestReadyFlag__private_IsEnabledNoReportingNoInl`, `kernelbase!IsFeatureTestReady`, `kernelbase!GetFeatureDescriptor`, `kernelbase!wil_details_AreDependenciesEnabled`.
+Routine `AreExternalFeatureDependenciesEnabled` in the Win32 Base subsystem (`kernelbase.dll`) implements are external feature dependencies enabled; invokes `kernelbase!Feature_TestReadyFlag__private_IsEnabledNoReportingNoInl`, `kernelbase!IsFeatureTestReady`, `kernelbase!GetFeatureDescriptor`.
 
 - **Internal Behavior / Modes:** Consults Windows feature-staging gate (`Feature_*` / WIL); Validates nullable/required pointer parameter(s) before body execution.
 - **Direct Callees:** `kernelbase!Feature_TestReadyFlag__private_IsEnabledNoReportingNoInl`, `kernelbase!IsFeatureTestReady`, `kernelbase!GetFeatureDescriptor`, `kernelbase!wil_details_AreDependenciesEnabled`
@@ -2104,7 +2104,7 @@ if (res.has_value() && (*res != 0)) { /* consume *res */ }
 
 **Kind:** `Function` | **Ordinal:** `84` | **RVA:** `0x12B5E0` | **CC:** `stdcall` | **x86 stack:** `4B`
 
-Executes Win32 Base subsystem `are there visible logoff scripts internal` operation in `kernelbase.dll`; delegates to `kernelbase!IsRsopLoggingEnabledInternalWorkerPresent`, `gpapi!AreThereVisibleLogoffScriptsInternalStub`; propagates failure codes via `SetLastError()`.
+Compatibility stub `AreThereVisibleLogoffScriptsInternal` in the Win32 Base subsystem (`kernelbase.dll`) preserves ABI entry-point presence for legacy callers and returns `STATUS_NOT_IMPLEMENTED` without modifying state.
 
 - **Internal Behavior / Modes:** Translates failing `NTSTATUS` into Win32 `GetLastError()` via `BaseSetLastNTError`.
 - **Direct Callees:** `kernelbase!IsRsopLoggingEnabledInternalWorkerPresent`, `gpapi!AreThereVisibleLogoffScriptsInternalStub`, `kernelbase!BaseSetLastNTError`
@@ -2113,7 +2113,7 @@ Executes Win32 Base subsystem `are there visible logoff scripts internal` operat
 
 | # | Parameter | Type | Dir | Size (x64/x86) | Description |
 | ---: | :--- | :--- | :---: | :---: | :--- |
-| 0 | `contextValue` | `std::uintptr_t` | `in, opt` | `8/4B` | Value parameter (`std::uintptr_t`) specifying context value. |
+| 0 | `baseSubject` | `std::uintptr_t` | `in, opt` | `8/4B` | `std::uintptr_t` Win32 kernelbase argument consumed by `AreThereVisibleLogoffScriptsInternal` when dispatching through `IsRsopLoggingEnabledInternalWorkerPresent`. |
 
 - **Returns:** `std::uintptr_t`: non-zero on success; `0` on failure with `GetLastError()` populated.
 - **Possible Error / Status Codes:** `ERROR_CALL_NOT_IMPLEMENTED`
@@ -2126,7 +2126,7 @@ if (res.has_value()) { /* consume *res */ }
 
 **Kind:** `Function` | **Ordinal:** `85` | **RVA:** `0x12B630` | **CC:** `stdcall` | **x86 stack:** `4B`
 
-Executes Win32 Base subsystem `are there visible shutdown scripts internal` operation in `kernelbase.dll`; delegates to `kernelbase!IsRsopLoggingEnabledInternalWorkerPresent`, `gpapi!AreThereVisibleShutdownScriptsInternalStub`; propagates failure codes via `SetLastError()`.
+Compatibility stub `AreThereVisibleShutdownScriptsInternal` in the Win32 Base subsystem (`kernelbase.dll`) preserves ABI entry-point presence for legacy callers and returns `STATUS_NOT_IMPLEMENTED` without modifying state.
 
 - **Internal Behavior / Modes:** Translates failing `NTSTATUS` into Win32 `GetLastError()` via `BaseSetLastNTError`.
 - **Direct Callees:** `kernelbase!IsRsopLoggingEnabledInternalWorkerPresent`, `gpapi!AreThereVisibleShutdownScriptsInternalStub`, `kernelbase!BaseSetLastNTError`
@@ -2135,7 +2135,7 @@ Executes Win32 Base subsystem `are there visible shutdown scripts internal` oper
 
 | # | Parameter | Type | Dir | Size (x64/x86) | Description |
 | ---: | :--- | :--- | :---: | :---: | :--- |
-| 0 | `contextValue` | `std::uintptr_t` | `in, opt` | `8/4B` | Value parameter (`std::uintptr_t`) specifying context value. |
+| 0 | `baseSubject` | `std::uintptr_t` | `in, opt` | `8/4B` | `std::uintptr_t` Win32 kernelbase argument consumed by `AreThereVisibleShutdownScriptsInternal` when dispatching through `IsRsopLoggingEnabledInternalWorkerPresent`. |
 
 - **Returns:** `std::uintptr_t`: non-zero on success; `0` on failure with `GetLastError()` populated.
 - **Possible Error / Status Codes:** `ERROR_CALL_NOT_IMPLEMENTED`
@@ -2148,7 +2148,7 @@ if (res.has_value()) { /* consume *res */ }
 
 **Kind:** `Function` | **Ordinal:** `86` | **RVA:** `0x64A30` | **CC:** `stdcall` | **x86 stack:** `0B`
 
-Executes Win32 Base subsystem `arm feature usage subscriber flush notification` operation in `kernelbase.dll`; delegates to `kernelbase!wil::ProcessShutdownInProgress`, `ntdll!RtlAcquireSRWLockExclusive`, `kernelbase!wil::details::EnsureCoalescedTimer<...>`, `ntdll!RtlReleaseSRWLockExclusive`; reaches syscall(s) `NtAlertThreadByThreadIdEx`, `NtTerminateProcess`, `NtWaitForAlertByThreadId`; synchronizes via `RtlAcquireSRWLockExclusive`.
+Routine `ArmFeatureUsageSubscriberFlushNotification` in the Win32 Base subsystem (`kernelbase.dll`) implements arm feature usage subscriber flush notification; invokes `kernelbase!wil::ProcessShutdownInProgress`, `ntdll!RtlAcquireSRWLockExclusive`, `kernelbase!wil::details::EnsureCoalescedTimer<...>`; reaches syscall(s) `NtAlertThreadByThreadIdEx`, `NtTerminateProcess`.
 
 - **Internal Behavior / Modes:** Acquires synchronization primitive(s): `RtlAcquireSRWLockExclusive`; Consults Windows feature-staging gate (`Feature_*` / WIL).
 - **Synchronization / Locks:** `RtlAcquireSRWLockExclusive`, `SRW Lock`
@@ -2166,7 +2166,7 @@ if (auto res = CbNt::Layers::KernelBase::InvokeArmFeatureUsageSubscriberFlushNot
 
 **Kind:** `Function` | **Ordinal:** `87` | **RVA:** `0xC0040` | **CC:** `stdcall` | **x86 stack:** `4B`
 
-Attaches console within the Win32 Base subsystem; delegates to `ntdll!RtlEnterCriticalSection`, `ntdll!RtlLeaveCriticalSection`, `kernelbase!ConsoleAttachOrAllocate`, `kernelbase!ConsoleCommitState`; reaches syscall(s) `NtAllocateVirtualMemory`, `NtClose`, `NtContinueEx`; synchronizes via `RtlEnterCriticalSection`.
+Routine `AttachConsole` in the Win32 Base subsystem (`kernelbase.dll`) attaches console; invokes `ntdll!RtlEnterCriticalSection`, `ntdll!RtlLeaveCriticalSection`, `ntdll!RtlSetLastWin32ErrorAndNtStatusFromNtStatus`; reaches syscall(s) `NtAllocateVirtualMemory`, `NtClose`.
 
 - **Internal Behavior / Modes:** Reports failure details via thread-local `SetLastError` / `RtlSetLastWin32Error`; Acquires synchronization primitive(s): `RtlEnterCriticalSection`.
 - **Synchronization / Locks:** `RtlEnterCriticalSection`, `Critical Section`
@@ -2190,7 +2190,7 @@ if (res.has_value() && (*res != 0)) { /* consume *res */ }
 
 **Kind:** `Function` | **Ordinal:** `88` | **RVA:** `0x12C4E0` | **CC:** `stdcall` | **x86 stack:** `16B`
 
-Checks appcompat cache within the Win32 Base subsystem; delegates to `kernelbase!IsBaseDumpAppcompatCacheWorkerPresent`, `kernel32!_purecall`.
+Routine `BaseCheckAppcompatCache` in the Win32 Base subsystem (`kernelbase.dll`) checks appcompat cache; invokes `kernelbase!IsBaseDumpAppcompatCacheWorkerPresent`, `kernel32!_purecall`.
 
 - **Internal Behavior / Modes:** Executes 1 conditional branch(es) and 0 loop(s) across ~10 decompiled lines.
 - **Direct Callees:** `kernelbase!IsBaseDumpAppcompatCacheWorkerPresent`, `kernel32!_purecall`
@@ -2199,10 +2199,10 @@ Checks appcompat cache within the Win32 Base subsystem; delegates to `kernelbase
 
 | # | Parameter | Type | Dir | Size (x64/x86) | Description |
 | ---: | :--- | :--- | :---: | :---: | :--- |
-| 0 | `contextValue` | `std::uintptr_t` | `in, opt` | `8/4B` | Value parameter (`std::uintptr_t`) specifying context value. |
-| 1 | `contextValue2` | `std::uintptr_t` | `in, opt` | `8/4B` | Value parameter (`std::uintptr_t`) specifying context value2. |
-| 2 | `contextValue3` | `std::uintptr_t` | `in, opt` | `8/4B` | Value parameter (`std::uintptr_t`) specifying context value3. |
-| 3 | `contextValue4` | `std::uintptr_t` | `in, opt` | `8/4B` | Value parameter (`std::uintptr_t`) specifying context value4. |
+| 0 | `baseSubject` | `std::uintptr_t` | `in, opt` | `8/4B` | `std::uintptr_t` Win32 kernelbase argument consumed by `BaseCheckAppcompatCache` when dispatching through `IsBaseDumpAppcompatCacheWorkerPresent`. |
+| 1 | `baseAttribute` | `std::uintptr_t` | `in, opt` | `8/4B` | `std::uintptr_t` Win32 kernelbase argument consumed by `BaseCheckAppcompatCache` when dispatching through `IsBaseDumpAppcompatCacheWorkerPresent`. |
+| 2 | `baseControl` | `std::uintptr_t` | `in, opt` | `8/4B` | `std::uintptr_t` Win32 kernelbase argument consumed by `BaseCheckAppcompatCache` when dispatching through `IsBaseDumpAppcompatCacheWorkerPresent`. |
+| 3 | `baseExtent` | `std::uintptr_t` | `in, opt` | `8/4B` | `std::uintptr_t` Win32 kernelbase argument consumed by `BaseCheckAppcompatCache` when dispatching through `IsBaseDumpAppcompatCacheWorkerPresent`. |
 
 - **Returns:** Returns `std::uintptr_t`.
 - **Status and boundary behavior** Propagates return/error status from invoked callee(s).
@@ -2215,7 +2215,7 @@ if (res.has_value()) { /* consume *res */ }
 
 **Kind:** `Function` | **Ordinal:** `89` | **RVA:** `0x12C550` | **CC:** `stdcall` | **x86 stack:** `36B`
 
-Checks appcompat cache ex within the Win32 Base subsystem; delegates to `kernelbase!IsBaseDumpAppcompatCacheWorkerPresent`, `kernel32!_purecall`.
+Routine `BaseCheckAppcompatCacheEx` in the Win32 Base subsystem (`kernelbase.dll`) checks appcompat cache extended; invokes `kernelbase!IsBaseDumpAppcompatCacheWorkerPresent`, `kernel32!_purecall`.
 
 - **Internal Behavior / Modes:** Executes 1 conditional branch(es) and 0 loop(s) across ~19 decompiled lines.
 - **Direct Callees:** `kernelbase!IsBaseDumpAppcompatCacheWorkerPresent`, `kernel32!_purecall`
@@ -2246,7 +2246,7 @@ if (res.has_value() && (*res != 0)) { /* consume *res */ }
 
 **Kind:** `Function` | **Ordinal:** `90` | **RVA:** `0x12C600` | **CC:** `stdcall` | **x86 stack:** `4B`
 
-Cleans up appcompat cache support within the Win32 Base subsystem; delegates to `kernelbase!IsBaseDumpAppcompatCacheWorkerPresent`, `kernel32!BaseCleanupAppcompatCacheSupportWorker`.
+Routine `BaseCleanupAppcompatCacheSupport` in the Win32 Base subsystem (`kernelbase.dll`) cleans up appcompat cache support; invokes `kernelbase!IsBaseDumpAppcompatCacheWorkerPresent`, `kernel32!BaseCleanupAppcompatCacheSupportWorker`.
 
 - **Internal Behavior / Modes:** Executes 1 conditional branch(es) and 0 loop(s) across ~10 decompiled lines.
 - **Direct Callees:** `kernelbase!IsBaseDumpAppcompatCacheWorkerPresent`, `kernel32!BaseCleanupAppcompatCacheSupportWorker`
@@ -2268,7 +2268,7 @@ if (res.has_value()) { /* consume *res */ }
 
 **Kind:** `Function` | **Ordinal:** `91` | **RVA:** `0x93920` | **CC:** `stdcall` | **x86 stack:** `4B`
 
-Executes Win32 Base subsystem `dll free resource id` operation in `kernelbase.dll`; delegates to `ntdll!RtlFreeHeap` (the RtlFreeHeap routine frees a memory block that was allocated from a heap by RtlAllocateHeap ); reaches syscall(s) `NtAlertThreadByThreadIdEx`, `NtAllocateVirtualMemory`, `NtContinueEx`.
+Routine `BaseDllFreeResourceId` in the Win32 Base subsystem (`kernelbase.dll`) implements dll free resource id; invokes `ntdll!RtlFreeHeap`; reaches syscall(s) `NtAlertThreadByThreadIdEx`, `NtAllocateVirtualMemory`.
 
 - **Internal Behavior / Modes:** Reads process state from `PEB` (`NtCurrentPeb()`).
 - **Direct Callees:** `ntdll!RtlFreeHeap`
@@ -2291,7 +2291,7 @@ if (res.has_value()) { /* consume *res */ }
 
 **Kind:** `Function` | **Ordinal:** `92` | **RVA:** `0x937B0` | **CC:** `stdcall` | **x86 stack:** `4B`
 
-Executes Win32 Base subsystem `dll map resource id w` operation in `kernelbase.dll` (UTF-16 wide-character variant); delegates to `ntdll!wcslen`, `ntdll!RtlAllocateHeap`, `ntdll!RtlUpcaseUnicodeChar`, `ntdll!RtlInitUnicodeString`; reaches syscall(s) `NtAlertThreadByThreadIdEx`, `NtAllocateVirtualMemory`, `NtContinueEx`; propagates failure codes via `SetLastError()`.
+Routine `BaseDllMapResourceIdW` in the Win32 Base subsystem (`kernelbase.dll`) implements dll map resource id (UTF-16 wide-character variant); invokes `ntdll!wcslen`, `ntdll!RtlAllocateHeap`, `ntdll!RtlUpcaseUnicodeChar`; reaches syscall(s) `NtAlertThreadByThreadIdEx`, `NtAllocateVirtualMemory` and returns object handle.
 
 - **Internal Behavior / Modes:** Reads process state from `PEB` (`NtCurrentPeb()`); Checks flag/bitmask branch(es): `Value & 0xFFFF0000`; Translates failing `NTSTATUS` into Win32 `GetLastError()` via `BaseSetLastNTError`; Dynamically allocates temporary or output heap memory.
 - **Direct Callees:** `ntdll!wcslen`, `ntdll!RtlAllocateHeap`, `ntdll!RtlUpcaseUnicodeChar`, `kernelbase!BaseSetLastNTError`, `ntdll!RtlInitUnicodeString`, `ntdll!RtlUnicodeStringToInteger`
@@ -2314,7 +2314,7 @@ if (res.has_value() && (*res != nullptr)) { /* consume *res */ }
 
 **Kind:** `Function` | **Ordinal:** `93` | **RVA:** `0x12C640` | **CC:** `stdcall` | **x86 stack:** `0B`
 
-Dumps appcompat cache within the Win32 Base subsystem; delegates to `kernelbase!IsBaseDumpAppcompatCacheWorkerPresent`, `kernel32!UTUnRegister`.
+Routine `BaseDumpAppcompatCache` in the Win32 Base subsystem (`kernelbase.dll`) dumps appcompat cache; invokes `kernelbase!IsBaseDumpAppcompatCacheWorkerPresent`, `kernel32!UTUnRegister`.
 
 - **Internal Behavior / Modes:** Executes 1 conditional branch(es) and 0 loop(s) across ~8 decompiled lines.
 - **Direct Callees:** `kernelbase!IsBaseDumpAppcompatCacheWorkerPresent`, `kernel32!UTUnRegister`
@@ -2331,7 +2331,7 @@ if (auto res = CbNt::Layers::KernelBase::InvokeBaseDumpAppcompatCache(); !res.ha
 
 **Kind:** `Function` | **Ordinal:** `94` | **RVA:** `0x12C670` | **CC:** `stdcall` | **x86 stack:** `0B`
 
-Flushes appcompat cache within the Win32 Base subsystem; delegates to `kernelbase!IsBaseDumpAppcompatCacheWorkerPresent`, `kernel32!BaseFlushAppcompatCacheWorker`.
+Routine `BaseFlushAppcompatCache` in the Win32 Base subsystem (`kernelbase.dll`) flushes appcompat cache; invokes `kernelbase!IsBaseDumpAppcompatCacheWorkerPresent`, `kernel32!BaseFlushAppcompatCacheWorker`.
 
 - **Internal Behavior / Modes:** Thin forwarding/tail-call wrapper delegating directly to inner implementation.
 - **Direct Callees:** `kernelbase!IsBaseDumpAppcompatCacheWorkerPresent`, `kernel32!BaseFlushAppcompatCacheWorker`
@@ -2349,7 +2349,7 @@ if (res.has_value() && (*res != 0)) { /* consume *res */ }
 
 **Kind:** `Function` | **Ordinal:** `95` | **RVA:** `0x66B80` | **CC:** `stdcall` | **x86 stack:** `16B`
 
-Formats object attributes within the Win32 Base subsystem; delegates to `ntdll!NtOpenProcessToken`, `kernelbase!BasepGetNamedObjectDirectoryForToken`, `ntdll!NtClose`, `ntdll!NtOpenThreadToken`; reaches syscall(s) `NtOpenProcessToken`, `NtClose`, `NtOpenThreadToken`.
+Routine `BaseFormatObjectAttributes` in the Win32 Base subsystem (`kernelbase.dll`) formats object attributes; invokes `ntdll!NtOpenProcessToken`, `kernelbase!BasepGetNamedObjectDirectoryForToken`, `ntdll!NtClose`; reaches syscall(s) `NtOpenProcessToken`, `NtClose`.
 
 - **Internal Behavior / Modes:** Handles standard pseudo-handle(s): `NtCurrentThread`, `NtCurrentProcess`; Accesses per-thread `TEB` state (`NtCurrentTeb()`).
 - **Synchronization / Locks:** `Interlocked Atomic`
@@ -2377,7 +2377,7 @@ if (res.has_value() && (*res != nullptr)) { /* consume *res */ }
 
 **Kind:** `Function` | **Ordinal:** `96` | **RVA:** `0x1051A0` | **CC:** `stdcall` | **x86 stack:** `4B`
 
-Releases app compat data for process within the Win32 Base subsystem; delegates to `kernelbase!IsBaseDumpAppcompatCacheWorkerPresent`, `kernel32!BaseConvertCharFree`.
+Routine `BaseFreeAppCompatDataForProcess` in the Win32 Base subsystem (`kernelbase.dll`) frees app compat data for process; invokes `kernelbase!IsBaseDumpAppcompatCacheWorkerPresent`, `kernel32!BaseConvertCharFree`.
 
 - **Internal Behavior / Modes:** Validates nullable/required pointer parameter(s) before body execution.
 - **Direct Callees:** `kernelbase!IsBaseDumpAppcompatCacheWorkerPresent`, `kernel32!BaseConvertCharFree`
@@ -2400,7 +2400,7 @@ if (res.has_value()) { /* consume *res */ }
 
 **Kind:** `Function` | **Ordinal:** `97` | **RVA:** `0x125AC0` | **CC:** `stdcall` | **x86 stack:** `0B`
 
-Retrieves console reference within the Win32 Base subsystem; invoked by `processmodel!BrokerSandboxedCreateProcess`, `processmodel!CreateProcessAsUserInsideSecurityEnvironment`, `processmodel!CreateProcessInSandboxInternal`.
+Routine `BaseGetConsoleReference` in the Win32 Base subsystem (`kernelbase.dll`) retrieves console reference; is called by `processmodel!BrokerSandboxedCreateProcess`, `processmodel!CreateProcessAsUserInsideSecurityEnvironment`.
 
 - **Internal Behavior / Modes:** Straight-line execution (~7 decompiled lines, zero internal branches).
 - **Callers (3 across corpus):** `processmodel!BrokerSandboxedCreateProcess`, `processmodel!CreateProcessAsUserInsideSecurityEnvironment`, `processmodel!CreateProcessInSandboxInternal`
@@ -2417,7 +2417,7 @@ if (res.has_value()) { /* consume *res */ }
 
 **Kind:** `Function` | **Ordinal:** `98` | **RVA:** `0x68840` | **CC:** `stdcall` | **x86 stack:** `4B`
 
-Retrieves named object directory within the Win32 Base subsystem; delegates to `ntdll!NtOpenProcessToken`, `kernelbase!BasepGetNamedObjectDirectoryForToken`, `ntdll!NtClose`, `ntdll!NtOpenThreadToken`; reaches syscall(s) `NtOpenProcessToken`, `NtClose`, `NtOpenThreadToken`.
+Routine `BaseGetNamedObjectDirectory` in the Win32 Base subsystem (`kernelbase.dll`) retrieves named object directory; invokes `ntdll!NtOpenProcessToken`, `kernelbase!BasepGetNamedObjectDirectoryForToken`, `ntdll!NtClose`; reaches syscall(s) `NtOpenProcessToken`, `NtClose`.
 
 - **Internal Behavior / Modes:** Handles standard pseudo-handle(s): `NtCurrentThread`, `NtCurrentProcess`; Accesses per-thread `TEB` state (`NtCurrentTeb()`).
 - **Synchronization / Locks:** `Interlocked Atomic`
@@ -2442,7 +2442,7 @@ if (res.has_value() && (*res != 0)) { /* consume *res */ }
 
 **Kind:** `Function` | **Ordinal:** `99` | **RVA:** `0x113080` | **CC:** `stdcall` | **x86 stack:** `0B`
 
-Initializes appcompat cache support within the Win32 Base subsystem; delegates to `kernelbase!IsBaseDumpAppcompatCacheWorkerPresent`, `kernel32!BaseCleanupAppcompatCacheSupportWorker`.
+Routine `BaseInitAppcompatCacheSupport` in the Win32 Base subsystem (`kernelbase.dll`) initializes appcompat cache support; invokes `kernelbase!IsBaseDumpAppcompatCacheWorkerPresent`, `kernel32!BaseCleanupAppcompatCacheSupportWorker`.
 
 - **Internal Behavior / Modes:** Executes 1 conditional branch(es) and 0 loop(s) across ~10 decompiled lines.
 - **Direct Callees:** `kernelbase!IsBaseDumpAppcompatCacheWorkerPresent`, `kernel32!BaseCleanupAppcompatCacheSupportWorker`
@@ -2460,7 +2460,7 @@ if (res.has_value()) { /* consume *res */ }
 
 **Kind:** `Function` | **Ordinal:** `100` | **RVA:** `0x10A850` | **CC:** `stdcall` | **x86 stack:** `0B`
 
-Tests whether appcompat infrastructure disabled within the Win32 Base subsystem; delegates to `kernelbase!IsBaseDumpAppcompatCacheWorkerPresent`, `kernel32!_purecall`.
+Routine `BaseIsAppcompatInfrastructureDisabled` in the Win32 Base subsystem (`kernelbase.dll`) tests whether appcompat infrastructure disabled; invokes `kernelbase!IsBaseDumpAppcompatCacheWorkerPresent`, `kernel32!_purecall`.
 
 - **Internal Behavior / Modes:** Thin forwarding/tail-call wrapper delegating directly to inner implementation.
 - **Direct Callees:** `kernelbase!IsBaseDumpAppcompatCacheWorkerPresent`, `kernel32!_purecall`
@@ -2478,7 +2478,7 @@ if (res.has_value() && (*res != 0)) { /* consume *res */ }
 
 **Kind:** `Function` | **Ordinal:** `101` | **RVA:** `0xD1E10` | **CC:** `stdcall` | **x86 stack:** `8B`
 
-Marks file for delete within the Win32 Base subsystem; delegates to `ntdll!NtQueryInformationFile`, `ntdll!NtSetInformationFile`; reaches syscall(s) `NtQueryInformationFile`, `NtSetInformationFile`.
+Routine `BaseMarkFileForDelete` in the Win32 Base subsystem (`kernelbase.dll`) implements mark file for delete; invokes `ntdll!NtQueryInformationFile`, `ntdll!NtSetInformationFile`; reaches syscall(s) `NtQueryInformationFile`, `NtSetInformationFile`.
 
 - **Internal Behavior / Modes:** Validates nullable/required pointer parameter(s) before body execution.
 - **Direct Callees:** `ntdll!NtQueryInformationFile`, `ntdll!NtSetInformationFile`
@@ -2502,7 +2502,7 @@ if (res.has_value() && (*res != 0)) { /* consume *res */ }
 
 **Kind:** `Function` | **Ordinal:** `102` | **RVA:** `0x10AEE0` | **CC:** `stdcall` | **x86 stack:** `12B`
 
-Reads app compat data for process within the Win32 Base subsystem; delegates to `kernelbase!IsBaseDumpAppcompatCacheWorkerPresent`, `kernel32!BaseReadAppCompatDataForProcessWorker`.
+Routine `BaseReadAppCompatDataForProcess` in the Win32 Base subsystem (`kernelbase.dll`) reads app compat data for process; invokes `kernelbase!IsBaseDumpAppcompatCacheWorkerPresent`, `kernel32!BaseReadAppCompatDataForProcessWorker`.
 
 - **Internal Behavior / Modes:** Executes 1 conditional branch(es) and 0 loop(s) across ~10 decompiled lines.
 - **Direct Callees:** `kernelbase!IsBaseDumpAppcompatCacheWorkerPresent`, `kernel32!BaseReadAppCompatDataForProcessWorker`
@@ -2528,7 +2528,7 @@ if (res.has_value()) { /* consume *res */ }
 
 **Kind:** `Function` | **Ordinal:** `103` | **RVA:** `0x12C6A0` | **CC:** `stdcall` | **x86 stack:** `12B`
 
-Updates appcompat cache within the Win32 Base subsystem; delegates to `kernelbase!IsBaseDumpAppcompatCacheWorkerPresent`, `kernel32!BaseUpdateAppcompatCacheWorker`.
+Routine `BaseUpdateAppcompatCache` in the Win32 Base subsystem (`kernelbase.dll`) updates appcompat cache; invokes `kernelbase!IsBaseDumpAppcompatCacheWorkerPresent`, `kernel32!BaseUpdateAppcompatCacheWorker`.
 
 - **Internal Behavior / Modes:** Thin forwarding/tail-call wrapper delegating directly to inner implementation.
 - **Direct Callees:** `kernelbase!IsBaseDumpAppcompatCacheWorkerPresent`, `kernel32!BaseUpdateAppcompatCacheWorker`
@@ -2553,7 +2553,7 @@ if (res.has_value() && (*res != 0)) { /* consume *res */ }
 
 **Kind:** `Function` | **Ordinal:** `104` | **RVA:** `0xBA800` | **CC:** `stdcall` | **x86 stack:** `4B`
 
-Adjusts object attributes for private namespace within the Win32 Base subsystem internal; delegates to `ntdll!RtlAcquireSRWLockShared`, `ntdll!RtlReleaseSRWLockShared`, `ntdll!RtlPrefixUnicodeString`; reaches syscall(s) `NtAlertThreadByThreadIdEx`, `NtTerminateProcess`, `NtWaitForAlertByThreadId`; synchronizes via `RtlAcquireSRWLockShared`.
+Routine `BasepAdjustObjectAttributesForPrivateNamespace` in the Win32 Base subsystem (`kernelbase.dll`) adjusts object attributes for private namespace; invokes `ntdll!RtlAcquireSRWLockShared`, `ntdll!RtlReleaseSRWLockShared`, `ntdll!RtlPrefixUnicodeString`; reaches syscall(s) `NtAlertThreadByThreadIdEx`, `NtTerminateProcess`.
 
 - **Internal Behavior / Modes:** Acquires synchronization primitive(s): `RtlAcquireSRWLockShared`; Validates nullable/required pointer parameter(s) before body execution.
 - **Synchronization / Locks:** `RtlAcquireSRWLockShared`, `SRW Lock`
@@ -2564,7 +2564,7 @@ Adjusts object attributes for private namespace within the Win32 Base subsystem 
 
 | # | Parameter | Type | Dir | Size (x64/x86) | Description |
 | ---: | :--- | :--- | :---: | :---: | :--- |
-| 0 | `contextValue` | `std::uintptr_t` | `in, opt` | `8/4B` | Value parameter (`std::uintptr_t`) specifying context value. |
+| 0 | `__int64` | `std::uintptr_t` | `in, opt` | `8/4B` | `std::uintptr_t` structure address dereferenced by `BasepAdjustObjectAttributesForPrivateNamespace` to read Win32 kernelbase fields. |
 
 - **Returns:** None (`void`); does not return a status value.
 - **Possible Error / Status Codes:** `STATUS_THREAD_IS_TERMINATING`, `STATUS_SUCCESS`, `STATUS_ACCESS_DENIED`, `STATUS_NOT_SUPPORTED`, `STATUS_WAIT_1`, `STATUS_OBJECT_NAME_EXISTS`, `STATUS_SERIAL_MORE_WRITES`, `STATUS_INVALID_HANDLE`
@@ -2576,7 +2576,7 @@ if (auto res = CbNt::Layers::KernelBase::InvokeBasepAdjustObjectAttributesForPri
 
 **Kind:** `Function` | **Ordinal:** `105` | **RVA:** `0xD1BB0` | **CC:** `stdcall` | **x86 stack:** `8B`
 
-Copies file callback within the Win32 Base subsystem internal; delegates to `kernelbase!BasepCopyFileCallbackNew`, `kernelbase!BasepCopyFileCallbackOld`.
+Routine `BasepCopyFileCallback` in the Win32 Base subsystem (`kernelbase.dll`) copies file callback; invokes `kernelbase!BasepCopyFileCallbackNew`, `kernelbase!BasepCopyFileCallbackOld`.
 
 - **Internal Behavior / Modes:** Validates nullable/required pointer parameter(s) before body execution.
 - **Direct Callees:** `kernelbase!BasepCopyFileCallbackNew`, `kernelbase!BasepCopyFileCallbackOld`
@@ -2586,7 +2586,7 @@ Copies file callback within the Win32 Base subsystem internal; delegates to `ker
 | # | Parameter | Type | Dir | Size (x64/x86) | Description |
 | ---: | :--- | :--- | :---: | :---: | :--- |
 | 0 | `value` | `std::int32_t` | `in` | `4/4B` | Value parameter (`std::int32_t`) specifying value. |
-| 1 | `contextValue` | `std::uintptr_t` | `in, opt` | `8/4B` | Value parameter (`std::uintptr_t`) specifying context value. |
+| 1 | `pValue` | `std::uintptr_t` | `in, opt` | `8/4B` | `std::uintptr_t` argument forwarded by `BasepCopyFileCallback` directly into `BasepCopyFileCallbackOld` (slot 2) during Win32 kernelbase processing. |
 
 - **Returns:** Returns `std::int32_t`.
 - **Status and boundary behavior** Propagates return/error status from invoked callee(s).
@@ -2599,7 +2599,7 @@ if (res.has_value() && (*res != 0)) { /* consume *res */ }
 
 **Kind:** `Function` | **Ordinal:** `106` | **RVA:** `0xCEA90` | **CC:** `stdcall` | **x86 stack:** `64B`
 
-Copies file ex w within the Win32 Base subsystem internal (UTF-16 wide-character variant); delegates to `ntdll!RtlGetCurrentTransaction`, `kernelbase!BasepCloudFileCopy`, `ntdll!RtlSetCurrentTransaction`, `kernelbase!BasepCopyCheckNoBuffering`; reaches syscall(s) `NtAlertThreadByThreadIdEx`, `NtClose`, `NtContinueEx`; synchronizes via `NtWaitForSingleObject`.
+Routine `BasepCopyFileExW` in the Win32 Base subsystem (`kernelbase.dll`) copies file extended (UTF-16 wide-character variant); invokes `ntdll!memset`, `kernelbase!BaseSetLastNTError`, `ntdll!RtlGetCurrentTransaction`; reaches syscall(s) `NtAlertThreadByThreadIdEx`, `NtClose`.
 
 - **Internal Behavior / Modes:** Reads process state from `PEB` (`NtCurrentPeb()`); Accesses per-thread `TEB` state (`NtCurrentTeb()`); Supports synchronous mode (waits via `NtWaitForSingleObject` on `STATUS_PENDING`) and asynchronous/overlapped I/O (`ERROR_IO_PENDING`); Checks flag/bitmask branch(es): `CreateDisposition & 0x411B0770`, `dwSize & 0xFFFFFFFC`, `Feature_BlockCloningInCopy__private_featureState & 0x10`, `CreateDisposition & 0x1000`; Translates failing `NTSTATUS` into Win32 `GetLastError()` via `BaseSetLastNTError`; Dynamically allocates temporary or output heap memory.
 - **Synchronization / Locks:** `NtWaitForSingleObject`, `Event / Wait`
@@ -2612,7 +2612,7 @@ Copies file ex w within the Win32 Base subsystem internal (UTF-16 wide-character
 | ---: | :--- | :--- | :---: | :---: | :--- |
 | 0 | `dosFileName` | `wchar_t*` | `in` | `8/4B` | Pointer to a writable UTF-16LE wide-character buffer for dos file name. |
 | 1 | `volumeMountPoint` | `const wchar_t*` | `in` | `8/4B` | Pointer to a null-terminated UTF-16LE wide string specifying volume mount point. |
-| 2 | `contextValue` | `std::uintptr_t` | `in, opt` | `8/4B` | Value parameter (`std::uintptr_t`) specifying context value. |
+| 2 | `baseControl` | `std::uintptr_t` | `in, opt` | `8/4B` | `std::uintptr_t` Win32 kernelbase argument consumed by `BasepCopyFileExW` when dispatching through `memset`. |
 | 3 | `data` | `std::uintptr_t` | `in` | `8/4B` | Value parameter (`std::uintptr_t`) specifying data. |
 | 4 | `pbCancel` | `std::int32_t*` | `in, opt` | `8/4B` | Pointer (`std::int32_t*`) referencing pb cancel storage. |
 | 5 | `eventHandle` | `HANDLE` | `in` | `8/4B` | Handle (`HANDLE`) identifying the target event handle. |
@@ -2644,7 +2644,7 @@ if (res.has_value() && (*res != 0)) { /* consume *res */ }
 
 **Kind:** `Function` | **Ordinal:** `107` | **RVA:** `0xD4D00` | **CC:** `stdcall` | **x86 stack:** `16B`
 
-Delivers notification for tracking service within the Win32 Base subsystem internal; delegates to `kernelbase!IsBasepGetComputerNameFromNtPathPresent`, `kernel32!BasepGetComputerNameFromNtPath`, `ntdll!RtlInitUnicodeString`, `ntdll!RtlUnicodeStringToOemString`; reaches syscall(s) `NtAlertThreadByThreadIdEx`, `NtProtectVirtualMemory`, `NtQueryInformationToken`.
+Routine `BasepNotifyTrackingService` in the Win32 Base subsystem (`kernelbase.dll`) dispatches notification for tracking service; invokes `kernelbase!IsBasepGetComputerNameFromNtPathPresent`, `kernel32!BasepGetComputerNameFromNtPath`, `ntdll!RtlInitUnicodeString`; reaches syscall(s) `NtAlertThreadByThreadIdEx`, `NtProtectVirtualMemory`.
 
 - **Internal Behavior / Modes:** Validates nullable/required pointer parameter(s) before body execution.
 - **Direct Callees:** `kernelbase!IsBasepGetComputerNameFromNtPathPresent`, `kernel32!BasepGetComputerNameFromNtPath`, `ntdll!RtlInitUnicodeString`, `ntdll!RtlUnicodeStringToOemString`, `ntdll!memmove`, `ntdll!NtSetInformationFile`, `kernelbase!CloseHandle`, `ntdll!NtOpenFile`, `ntdll!NtQueryInformationFile`, `ntdll!NtClose`
@@ -2695,7 +2695,7 @@ if (res.has_value() && (*res != 0)) { /* consume *res */ }
 
 **Kind:** `Function` | **Ordinal:** `109` | **RVA:** `0x132D20` | **CC:** `stdcall` | **x86 stack:** `20B`
 
-Constructs io ring cancel request within the Win32 Base subsystem; delegates to `kernelbase!`anonymous namespace'::VerifyValidIoRingHandle`, `kernelbase!ioring_impl::um_io_ring::IsOpcodeSupported`, `kernelbase!ioring_impl::um_io_ring::ValidateFileRef`, `kernelbase!ioring_impl::um_io_ring::AcquireSubmissionQueueEntry`.
+Routine `BuildIoRingCancelRequest` in the Win32 Base subsystem (`kernelbase.dll`) constructs I/O ring cancel request; invokes `kernelbase!`anonymous namespace'::VerifyValidIoRingHandle`, `kernelbase!ioring_impl::um_io_ring::IsOpcodeSupported`, `kernelbase!ioring_impl::um_io_ring::ValidateFileRef`; reports status codes such as `CO_E_NOT_SUPPORTED`, `S_OK`.
 
 - **Internal Behavior / Modes:** Executes 5 conditional branch(es) and 0 loop(s) across ~43 decompiled lines.
 - **Direct Callees:** `kernelbase!`anonymous namespace'::VerifyValidIoRingHandle`, `kernelbase!ioring_impl::um_io_ring::IsOpcodeSupported`, `kernelbase!ioring_impl::um_io_ring::ValidateFileRef`, `kernelbase!ioring_impl::um_io_ring::AcquireSubmissionQueueEntry`, `kernelbase!`anonymous namespace'::SetEntryFile`
@@ -2719,7 +2719,7 @@ if (res.has_value() && (*res != 0)) { /* consume *res */ }
 
 **Kind:** `Function` | **Ordinal:** `110` | **RVA:** `0x132DF0` | **CC:** `stdcall` | **x86 stack:** `24B`
 
-Constructs io ring flush file within the Win32 Base subsystem; delegates to `kernelbase!`anonymous namespace'::VerifyValidIoRingHandle`, `kernelbase!ioring_impl::um_io_ring::IsOpcodeSupported`, `kernelbase!ioring_impl::um_io_ring::ValidateSqeFlags`, `kernelbase!ioring_impl::um_io_ring::ValidateFileRef`.
+Routine `BuildIoRingFlushFile` in the Win32 Base subsystem (`kernelbase.dll`) constructs I/O ring flush file; invokes `kernelbase!`anonymous namespace'::VerifyValidIoRingHandle`, `kernelbase!ioring_impl::um_io_ring::IsOpcodeSupported`, `kernelbase!ioring_impl::um_io_ring::ValidateSqeFlags`; reports status codes such as `S_OK`, `CO_E_NOT_SUPPORTED`.
 
 - **Internal Behavior / Modes:** Validates nullable/required pointer parameter(s) before body execution.
 - **Direct Callees:** `kernelbase!`anonymous namespace'::VerifyValidIoRingHandle`, `kernelbase!ioring_impl::um_io_ring::IsOpcodeSupported`, `kernelbase!ioring_impl::um_io_ring::ValidateSqeFlags`, `kernelbase!ioring_impl::um_io_ring::ValidateFileRef`, `kernelbase!ioring_impl::um_io_ring::AcquireSubmissionQueueEntry`, `kernelbase!`anonymous namespace'::SetEntryFile`
@@ -2744,7 +2744,7 @@ if (res.has_value() && (*res != 0)) { /* consume *res */ }
 
 **Kind:** `Function` | **Ordinal:** `111` | **RVA:** `0x102CE0` | **CC:** `stdcall` | **x86 stack:** `44B`
 
-Constructs io ring read file within the Win32 Base subsystem; delegates to `kernelbase!`anonymous namespace'::VerifyValidIoRingHandle`, `kernelbase!ioring_impl::um_io_ring::IsOpcodeSupported`, `kernelbase!ioring_impl::um_io_ring::ValidateSqeFlags`, `kernelbase!ioring_impl::um_io_ring::AcquireSubmissionQueueEntry`.
+Routine `BuildIoRingReadFile` in the Win32 Base subsystem (`kernelbase.dll`) constructs I/O ring read file; invokes `kernelbase!`anonymous namespace'::VerifyValidIoRingHandle`, `kernelbase!ioring_impl::um_io_ring::IsOpcodeSupported`, `kernelbase!ioring_impl::um_io_ring::ValidateSqeFlags`; reports status codes such as `CO_E_NOT_SUPPORTED`, `E_INVALIDARG`.
 
 - **Internal Behavior / Modes:** Consults Windows feature-staging gate (`Feature_*` / WIL); Validates nullable/required pointer parameter(s) before body execution.
 - **Direct Callees:** `kernelbase!`anonymous namespace'::VerifyValidIoRingHandle`, `kernelbase!ioring_impl::um_io_ring::IsOpcodeSupported`, `kernelbase!ioring_impl::um_io_ring::ValidateSqeFlags`, `kernelbase!ioring_impl::um_io_ring::AcquireSubmissionQueueEntry`, `kernelbase!di::TelemetryAssert::AssertTriggeredNoArgs`, `kernelbase!wil::details::in1diag3::Return_Hr`
@@ -2771,7 +2771,7 @@ if (res.has_value() && (*res != 0)) { /* consume *res */ }
 
 **Kind:** `Function` | **Ordinal:** `112` | **RVA:** `0x132F20` | **CC:** `stdcall` | **x86 stack:** `40B`
 
-Constructs io ring read file scatter within the Win32 Base subsystem; delegates to `kernelbase!`anonymous namespace'::VerifyValidIoRingHandle`, `kernelbase!ioring_impl::um_io_ring::IsOpcodeSupported`, `kernelbase!ioring_impl::um_io_ring::ValidateSqeFlags`, `kernelbase!ioring_impl::um_io_ring::ValidateFileRef`.
+Routine `BuildIoRingReadFileScatter` in the Win32 Base subsystem (`kernelbase.dll`) constructs I/O ring read file scatter; invokes `kernelbase!`anonymous namespace'::VerifyValidIoRingHandle`, `kernelbase!ioring_impl::um_io_ring::IsOpcodeSupported`, `kernelbase!ioring_impl::um_io_ring::ValidateSqeFlags`; reports status codes such as `CO_E_NOT_SUPPORTED`, `S_OK`.
 
 - **Internal Behavior / Modes:** Executes 7 conditional branch(es) and 0 loop(s) across ~64 decompiled lines.
 - **Direct Callees:** `kernelbase!`anonymous namespace'::VerifyValidIoRingHandle`, `kernelbase!ioring_impl::um_io_ring::IsOpcodeSupported`, `kernelbase!ioring_impl::um_io_ring::ValidateSqeFlags`, `kernelbase!ioring_impl::um_io_ring::ValidateFileRef`, `kernelbase!ioring_impl::um_io_ring::ValidateSegmentArray`, `kernelbase!ioring_impl::um_io_ring::AcquireSubmissionQueueEntry`, `kernelbase!`anonymous namespace'::SetEntryFile`
@@ -2800,7 +2800,7 @@ if (res.has_value() && (*res != 0)) { /* consume *res */ }
 
 **Kind:** `Function` | **Ordinal:** `113` | **RVA:** `0x133040` | **CC:** `stdcall` | **x86 stack:** `16B`
 
-Constructs io ring register buffers within the Win32 Base subsystem; delegates to `kernelbase!`anonymous namespace'::VerifyValidIoRingHandle`, `kernelbase!ioring_impl::um_io_ring::IsOpcodeSupported`, `kernelbase!ioring_impl::um_io_ring::AcquireSubmissionQueueEntry`.
+Routine `BuildIoRingRegisterBuffers` in the Win32 Base subsystem (`kernelbase.dll`) constructs I/O ring register buffers; invokes `kernelbase!`anonymous namespace'::VerifyValidIoRingHandle`, `kernelbase!ioring_impl::um_io_ring::IsOpcodeSupported`, `kernelbase!ioring_impl::um_io_ring::AcquireSubmissionQueueEntry`; reports status codes such as `CO_E_NOT_SUPPORTED`, `S_OK`.
 
 - **Internal Behavior / Modes:** Executes 3 conditional branch(es) and 0 loop(s) across ~39 decompiled lines.
 - **Direct Callees:** `kernelbase!`anonymous namespace'::VerifyValidIoRingHandle`, `kernelbase!ioring_impl::um_io_ring::IsOpcodeSupported`, `kernelbase!ioring_impl::um_io_ring::AcquireSubmissionQueueEntry`
@@ -2824,7 +2824,7 @@ if (res.has_value() && (*res != 0)) { /* consume *res */ }
 
 **Kind:** `Function` | **Ordinal:** `114` | **RVA:** `0x1330F0` | **CC:** `stdcall` | **x86 stack:** `16B`
 
-Constructs io ring register file handles within the Win32 Base subsystem; delegates to `kernelbase!`anonymous namespace'::VerifyValidIoRingHandle`, `kernelbase!ioring_impl::um_io_ring::IsOpcodeSupported`, `kernelbase!ioring_impl::um_io_ring::AcquireSubmissionQueueEntry`, `kernelbase!wil::details::in1diag3::Return_Hr`.
+Routine `BuildIoRingRegisterFileHandles` in the Win32 Base subsystem (`kernelbase.dll`) constructs I/O ring register file handles; invokes `kernelbase!`anonymous namespace'::VerifyValidIoRingHandle`, `kernelbase!ioring_impl::um_io_ring::IsOpcodeSupported`, `kernelbase!ioring_impl::um_io_ring::AcquireSubmissionQueueEntry`; reports status codes such as `CO_E_NOT_SUPPORTED`, `S_OK`.
 
 - **Internal Behavior / Modes:** Consults Windows feature-staging gate (`Feature_*` / WIL).
 - **Direct Callees:** `kernelbase!`anonymous namespace'::VerifyValidIoRingHandle`, `kernelbase!ioring_impl::um_io_ring::IsOpcodeSupported`, `kernelbase!ioring_impl::um_io_ring::AcquireSubmissionQueueEntry`, `kernelbase!wil::details::in1diag3::Return_Hr`
@@ -2848,7 +2848,7 @@ if (res.has_value() && (*res != 0)) { /* consume *res */ }
 
 **Kind:** `Function` | **Ordinal:** `115` | **RVA:** `0x1331C0` | **CC:** `stdcall` | **x86 stack:** `48B`
 
-Constructs io ring write file within the Win32 Base subsystem; delegates to `kernelbase!`anonymous namespace'::VerifyValidIoRingHandle`, `kernelbase!ioring_impl::um_io_ring::IsOpcodeSupported`, `kernelbase!ioring_impl::um_io_ring::ValidateSqeFlags`, `kernelbase!ioring_impl::um_io_ring::ValidateFileRef`.
+Routine `BuildIoRingWriteFile` in the Win32 Base subsystem (`kernelbase.dll`) constructs I/O ring write file; invokes `kernelbase!`anonymous namespace'::VerifyValidIoRingHandle`, `kernelbase!ioring_impl::um_io_ring::IsOpcodeSupported`, `kernelbase!ioring_impl::um_io_ring::ValidateSqeFlags`; reports status codes such as `S_OK`, `CO_E_NOT_SUPPORTED`.
 
 - **Internal Behavior / Modes:** Executes 8 conditional branch(es) and 0 loop(s) across ~70 decompiled lines.
 - **Direct Callees:** `kernelbase!`anonymous namespace'::VerifyValidIoRingHandle`, `kernelbase!ioring_impl::um_io_ring::IsOpcodeSupported`, `kernelbase!ioring_impl::um_io_ring::ValidateSqeFlags`, `kernelbase!ioring_impl::um_io_ring::ValidateFileRef`, `kernelbase!ioring_impl::um_io_ring::ValidateBufferRef`, `kernelbase!ioring_impl::um_io_ring::AcquireSubmissionQueueEntry`, `kernelbase!`anonymous namespace'::SetEntryFile`, `kernelbase!`anonymous namespace'::SetEntryBuffer`
@@ -2876,7 +2876,7 @@ if (res.has_value() && (*res != 0)) { /* consume *res */ }
 
 **Kind:** `Function` | **Ordinal:** `116` | **RVA:** `0x133320` | **CC:** `stdcall` | **x86 stack:** `44B`
 
-Constructs io ring write file gather within the Win32 Base subsystem; delegates to `kernelbase!`anonymous namespace'::VerifyValidIoRingHandle`, `kernelbase!ioring_impl::um_io_ring::IsOpcodeSupported`, `kernelbase!ioring_impl::um_io_ring::ValidateSqeFlags`, `kernelbase!ioring_impl::um_io_ring::ValidateFileRef`.
+Routine `BuildIoRingWriteFileGather` in the Win32 Base subsystem (`kernelbase.dll`) constructs I/O ring write file gather; invokes `kernelbase!`anonymous namespace'::VerifyValidIoRingHandle`, `kernelbase!ioring_impl::um_io_ring::IsOpcodeSupported`, `kernelbase!ioring_impl::um_io_ring::ValidateSqeFlags`; reports status codes such as `S_OK`, `CO_E_NOT_SUPPORTED`.
 
 - **Internal Behavior / Modes:** Executes 8 conditional branch(es) and 0 loop(s) across ~71 decompiled lines.
 - **Direct Callees:** `kernelbase!`anonymous namespace'::VerifyValidIoRingHandle`, `kernelbase!ioring_impl::um_io_ring::IsOpcodeSupported`, `kernelbase!ioring_impl::um_io_ring::ValidateSqeFlags`, `kernelbase!ioring_impl::um_io_ring::ValidateFileRef`, `kernelbase!ioring_impl::um_io_ring::ValidateSegmentArray`, `kernelbase!ioring_impl::um_io_ring::AcquireSubmissionQueueEntry`, `kernelbase!`anonymous namespace'::SetEntryFile`
@@ -2906,7 +2906,7 @@ if (res.has_value() && (*res != 0)) { /* consume *res */ }
 
 **Kind:** `Function` | **Ordinal:** `117` | **RVA:** `0x4C340` | **CC:** `stdcall` | **x86 stack:** `8B`
 
-Executes Win32 Base subsystem `close local handle internal` operation in `kernelbase.dll`; delegates to `ntdll!RtlRunOnceExecuteOnce`, `ntdll!RtlEnterCriticalSection`, `ntdll!RtlLeaveCriticalSection`, `ntdll!NtClose`; reaches syscall(s) `NtAlertThreadByThreadId`, `NtWaitForAlertByThreadId`, `NtContinue`; synchronizes via `RtlEnterCriticalSection`, `RtlAcquireSRWLockExclusive`.
+Routine `CLOSE_LOCAL_HANDLE_INTERNAL` in the Win32 Base subsystem (`kernelbase.dll`) implements INTERNAL; invokes `ntdll!RtlRunOnceExecuteOnce`, `ntdll!RtlEnterCriticalSection`, `ntdll!RtlLeaveCriticalSection`; reaches syscall(s) `NtAlertThreadByThreadId`, `NtWaitForAlertByThreadId`.
 
 - **Internal Behavior / Modes:** Reads process state from `PEB` (`NtCurrentPeb()`); Maps `NTSTATUS` to Win32 error code via `RtlNtStatusToDosError`; Acquires synchronization primitive(s): `RtlEnterCriticalSection`, `RtlAcquireSRWLockExclusive`.
 - **Synchronization / Locks:** `RtlEnterCriticalSection`, `RtlAcquireSRWLockExclusive`, `Critical Section`, `InitOnce`, `SRW Lock`
@@ -2931,7 +2931,7 @@ if (auto res = CbNt::Layers::KernelBase::InvokeCLOSE_LOCAL_HANDLE_INTERNAL(nullp
 
 **Kind:** `Function` | **Ordinal:** `118` | **RVA:** `0xFD130` | **CC:** `stdcall` | **x86 stack:** `16B` | [Microsoft Learn](https://learn.microsoft.com/en-us/windows/win32/api/enclaveapi/nf-enclaveapi-callenclave)
 
-Calls a function within an enclave. CallEnclave can also be called within an enclave to call a function outside of the enclave.
+Calls a function across an enclave. CallEnclave can also be called across an enclave to call a function outside of the enclave.
 
 - **Internal Behavior / Modes:** Translates failing `NTSTATUS` into Win32 `GetLastError()` via `BaseSetLastNTError`.
 - **Direct Callees:** `ntdll!LdrCallEnclave`, `kernelbase!BaseSetLastNTError`, `ntdll!RtlSetLastWin32Error`
@@ -2958,7 +2958,7 @@ if (res.has_value() && (*res != 0)) { /* consume *res */ }
 
 **Kind:** `Function` | **Ordinal:** `119` | **RVA:** `0xF2410` | **CC:** `stdcall` | **x86 stack:** `28B`
 
-Calls named pipe w within the Win32 Base subsystem (UTF-16 wide-character variant); delegates to `kernelbase!CreateFileW`, `kernelbase!SetNamedPipeHandleState`, `kernelbase!TransactNamedPipe`, `kernelbase!CloseHandle`; reaches syscall(s) `NtSetInformationFile`, `NtQueryInformationFile`, `NtAlertThreadByThreadIdEx`.
+Routine `CallNamedPipeW` in the Win32 Base subsystem (`kernelbase.dll`) invokes named pipe (UTF-16 wide-character variant); invokes `kernelbase!CreateFileW`, `kernelbase!SetNamedPipeHandleState`, `kernelbase!TransactNamedPipe`; reaches syscall(s) `NtSetInformationFile`, `NtQueryInformationFile`.
 
 - **Internal Behavior / Modes:** Accesses per-thread `TEB` state (`NtCurrentTeb()`); Validates nullable/required pointer parameter(s) before body execution.
 - **Direct Callees:** `kernelbase!CreateFileW`, `kernelbase!SetNamedPipeHandleState`, `kernelbase!TransactNamedPipe`, `kernelbase!CloseHandle`, `kernelbase!WaitNamedPipeW`
@@ -3516,7 +3516,7 @@ const auto result = CbNt::Layers::KernelBase::InvokeCharUpperW(text).value();
 
 **Kind:** `Function` | **Ordinal:** `142` | **RVA:** `0x12CB60` | **CC:** `stdcall` | **x86 stack:** `0B`
 
-Checks allow decrypted remote destination policy within the Win32 Base subsystem; delegates to `ntdll!NtOpenKey`, `ntdll!NtQueryValueKey`, `ntdll!NtClose`; reaches syscall(s) `NtOpenKey`, `NtQueryValueKey`, `NtClose`.
+Routine `CheckAllowDecryptedRemoteDestinationPolicy` in the Win32 Base subsystem (`kernelbase.dll`) checks allow decrypted remote destination policy; invokes `ntdll!NtOpenKey`, `ntdll!NtQueryValueKey`, `ntdll!NtClose`; reaches syscall(s) `NtOpenKey`, `NtQueryValueKey`.
 
 - **Internal Behavior / Modes:** Validates nullable/required pointer parameter(s) before body execution.
 - **Direct Callees:** `ntdll!NtOpenKey`, `ntdll!NtQueryValueKey`, `ntdll!NtClose`
@@ -3535,7 +3535,7 @@ if (res.has_value()) { /* consume *res */ }
 
 **Kind:** `Function` | **Ordinal:** `143` | **RVA:** `0x56D80` | **CC:** `stdcall` | **x86 stack:** `8B`
 
-Checks group policy enabled within the Win32 Base subsystem; delegates to `kernelbase!StringCchCatW`, `ntdll!RtlInitUnicodeString`, `ntdll!NtOpenKey`, `kernelbase!OpenRegKey`; reaches syscall(s) `NtOpenKey`, `NtClose`, `NtCreateKey`.
+Routine `CheckGroupPolicyEnabled` in the Win32 Base subsystem (`kernelbase.dll`) checks group policy enabled; invokes `kernelbase!StringCchCatW`, `ntdll!RtlInitUnicodeString`, `ntdll!NtOpenKey`; reaches syscall(s) `NtOpenKey`, `NtClose`.
 
 - **Internal Behavior / Modes:** Validates nullable/required pointer parameter(s) before body execution.
 - **Direct Callees:** `kernelbase!StringCchCatW`, `ntdll!RtlInitUnicodeString`, `ntdll!NtOpenKey`, `kernelbase!OpenRegKey`, `kernelbase!QueryRegValue`, `ntdll!NtClose`
@@ -3559,7 +3559,7 @@ if (res.has_value()) { /* consume *res */ }
 
 **Kind:** `Function` | **Ordinal:** `144` | **RVA:** `0x111CE0` | **CC:** `stdcall` | **x86 stack:** `8B`
 
-Checks if state change notification exists within the Win32 Base subsystem; delegates to `kernelbase!wil::unique_any_array_ptr<unsigned short * __ptr64,wil::`, `kernelbase!<lambda_8ae9d767e1623b9a2407e46cbe3860e5>::operator()`, `kernelbase!Logging::LogApiSetError`, `kernelbase!wil::details::in1diag3::_Log_Hr`; reaches syscall(s) `NtAlertThreadByThreadIdEx`, `NtQueryVirtualMemory`, `NtSetInformationThread`; propagates failure codes via `SetLastError()`.
+Routine `CheckIfStateChangeNotificationExists` in the Win32 Base subsystem (`kernelbase.dll`) checks if state change notification exists; invokes `kernelbase!wil::unique_any_array_ptr<unsigned short * __ptr64,wil::`, `kernelbase!<lambda_8ae9d767e1623b9a2407e46cbe3860e5>::operator()`, `ntdll!RtlSetLastWin32Error`; reaches syscall(s) `NtAlertThreadByThreadIdEx`, `NtQueryVirtualMemory`.
 
 - **Internal Behavior / Modes:** Checks flag/bitmask branch(es): `hr & 0x1FFF0000`; Reports failure details via thread-local `SetLastError` / `RtlSetLastWin32Error`; Consults Windows feature-staging gate (`Feature_*` / WIL).
 - **Direct Callees:** `kernelbase!wil::unique_any_array_ptr<unsigned short * __ptr64,wil::`, `kernelbase!<lambda_8ae9d767e1623b9a2407e46cbe3860e5>::operator()`, `ntdll!RtlSetLastWin32Error`, `kernelbase!Logging::LogApiSetError`, `kernelbase!wil::details::in1diag3::_Log_Hr`, `kernelbase!wil::details::in1diag3::FailFast_Hr`
@@ -3570,7 +3570,7 @@ Checks if state change notification exists within the Win32 Base subsystem; dele
 | # | Parameter | Type | Dir | Size (x64/x86) | Description |
 | ---: | :--- | :--- | :---: | :---: | :--- |
 | 0 | `outputWords` | `std::uint16_t*` | `out` | `8/4B` | Pointer to a writable UTF-16LE wide-character buffer for output words. |
-| 1 | `contextValue` | `std::uintptr_t` | `in, opt` | `8/4B` | Value parameter (`std::uintptr_t`) specifying context value. |
+| 1 | `baseAttribute` | `std::uintptr_t` | `in, opt` | `8/4B` | `std::uintptr_t` Win32 kernelbase argument consumed by `CheckIfStateChangeNotificationExists` when dispatching through `wil::unique_any_array_ptr<unsigned short * __ptr64,wil::`. |
 
 - **Returns:** `std::int32_t`: non-zero on success; `0` on failure with `GetLastError()` populated.
 - **Possible Error / Status Codes:** `STATUS_STACK_BUFFER_OVERRUN`, `STATUS_INVALID_PARAMETER`, `STATUS_NOT_IMPLEMENTED`, `STATUS_RESOURCE_NOT_OWNED`, `STATUS_THREAD_IS_TERMINATING`, `STATUS_SUCCESS`, `STATUS_ACCESS_DENIED`, `STATUS_NOT_SUPPORTED`
@@ -3583,7 +3583,7 @@ if (res.has_value() && (*res != 0)) { /* consume *res */ }
 
 **Kind:** `Function` | **Ordinal:** `145` | **RVA:** `0x76A90` | **CC:** `stdcall` | **x86 stack:** `8B`
 
-Checks is msix package within the Win32 Base subsystem; delegates to `windows.staterepositorycore!SRCacheManager_Open`, `kernelbase!wistd::unique_ptr<...>::reset`, `kernelbase!wil::details::in1diag3::Return_Hr`, `kernelbase!StateRepository::Cache::Entity::Package_NoThrow::GetByPa`.
+Routine `CheckIsMSIXPackage` in the Win32 Base subsystem (`kernelbase.dll`) checks is MSIX package; invokes `windows.staterepositorycore!SRCacheManager_Open`, `kernelbase!wistd::unique_ptr<...>::reset`, `kernelbase!wil::details::in1diag3::Return_Hr`; reports status codes such as `S_OK`.
 
 - **Internal Behavior / Modes:** Consults Windows feature-staging gate (`Feature_*` / WIL); Validates nullable/required pointer parameter(s) before body execution.
 - **Direct Callees:** `windows.staterepositorycore!SRCacheManager_Open`, `kernelbase!wistd::unique_ptr<...>::reset`, `kernelbase!wil::details::in1diag3::Return_Hr`, `kernelbase!StateRepository::Cache::Entity::Package_NoThrow::GetByPa`, `kernelbase!StateRepository::Cache::Entity::Package_NoThrow::Get`, `kernelbase!StateRepository::Cache::Entity::Package_NoThrow::~Packag`
@@ -3835,7 +3835,7 @@ if (res.has_value() && (*res != 0)) { /* consume *res */ }
 
 **Kind:** `Function` | **Ordinal:** `155` | **RVA:** `0x133470` | **CC:** `stdcall` | **x86 stack:** `4B`
 
-Closes io ring within the Win32 Base subsystem; delegates to `kernelbase!`anonymous namespace'::VerifyValidIoRingHandle`, `kernelbase!ioring_impl::um_io_ring::InternalCleanup`, `kernelbase!utl::unique_ptr<ioring_impl::um_io_ring,utl::default_del`.
+Routine `CloseIoRing` in the Win32 Base subsystem (`kernelbase.dll`) closes I/O ring; invokes `kernelbase!`anonymous namespace'::VerifyValidIoRingHandle`, `kernelbase!ioring_impl::um_io_ring::InternalCleanup`, `kernelbase!utl::unique_ptr<ioring_impl::um_io_ring,utl::default_del`.
 
 - **Internal Behavior / Modes:** Executes 1 conditional branch(es) and 0 loop(s) across ~19 decompiled lines.
 - **Direct Callees:** `kernelbase!`anonymous namespace'::VerifyValidIoRingHandle`, `kernelbase!ioring_impl::um_io_ring::InternalCleanup`, `kernelbase!utl::unique_ptr<ioring_impl::um_io_ring,utl::default_del`
@@ -3903,7 +3903,7 @@ if (res.has_value()) { /* consume *res */ }
 
 **Kind:** `Function` | **Ordinal:** `158` | **RVA:** `0x15B9B0` | **CC:** `stdcall` | **x86 stack:** `4B`
 
-Closes pseudo console within the Win32 Base subsystem; delegates to `kernelbase!CloseHandle`, `ntdll!RtlFreeHeap`; reaches syscall(s) `NtAllocateVirtualMemory`, `NtClose`, `NtQueryInformationToken`.
+Routine `ClosePseudoConsole` in the Win32 Base subsystem (`kernelbase.dll`) closes pseudo console; invokes `kernelbase!CloseHandle`, `ntdll!RtlFreeHeap`; reaches syscall(s) `NtAllocateVirtualMemory`, `NtClose`.
 
 - **Internal Behavior / Modes:** Reads process state from `PEB` (`NtCurrentPeb()`); Validates nullable/required pointer parameter(s) before body execution.
 - **Direct Callees:** `kernelbase!CloseHandle`, `ntdll!RtlFreeHeap`
@@ -3924,7 +3924,7 @@ if (auto res = CbNt::Layers::KernelBase::InvokeClosePseudoConsole(nullptr); !res
 
 **Kind:** `Function` | **Ordinal:** `159` | **RVA:** `0xF4DB0` | **CC:** `stdcall` | **x86 stack:** `4B`
 
-Closes state within the Win32 Base subsystem; delegates to `kernelbase!<...>::<...>`, `kernelbase!<lambda_b21a9eca144859931c171f194846cd8c>::operator()`, `kernelbase!Logging::LogApiSetError`, `kernelbase!wil::details::in1diag3::_Log_Hr`; reaches syscall(s) `NtAlertThreadByThreadIdEx`, `NtQueryVirtualMemory`, `NtSetInformationThread`; propagates failure codes via `SetLastError()`.
+Routine `CloseState` in the Win32 Base subsystem (`kernelbase.dll`) closes state; invokes `kernelbase!<...>::<...>`, `kernelbase!<lambda_b21a9eca144859931c171f194846cd8c>::operator()`, `ntdll!RtlSetLastWin32Error`; reaches syscall(s) `NtAlertThreadByThreadIdEx`, `NtQueryVirtualMemory`.
 
 - **Internal Behavior / Modes:** Checks flag/bitmask branch(es): `hr & 0x1FFF0000`; Reports failure details via thread-local `SetLastError` / `RtlSetLastWin32Error`; Consults Windows feature-staging gate (`Feature_*` / WIL).
 - **Direct Callees:** `kernelbase!<...>::<...>`, `kernelbase!<lambda_b21a9eca144859931c171f194846cd8c>::operator()`, `ntdll!RtlSetLastWin32Error`, `kernelbase!Logging::LogApiSetError`, `kernelbase!wil::details::in1diag3::_Log_Hr`, `kernelbase!wil::details::in1diag3::FailFast_Hr`
@@ -3947,7 +3947,7 @@ if (res.has_value() && (*res != 0)) { /* consume *res */ }
 
 **Kind:** `Function` | **Ordinal:** `160` | **RVA:** `0xF7460` | **CC:** `stdcall` | **x86 stack:** `4B`
 
-Closes state atom within the Win32 Base subsystem; delegates to `kernelbase!<...>::<...>`, `kernelbase!<lambda_d4535266de1057aad428bfce4043930c>::operator()`, `kernelbase!Logging::LogApiSetError`, `kernelbase!wil::details::in1diag3::_Log_Hr`; reaches syscall(s) `NtAlertThreadByThreadIdEx`, `NtQueryVirtualMemory`, `NtSetInformationThread`; propagates failure codes via `SetLastError()`.
+Routine `CloseStateAtom` in the Win32 Base subsystem (`kernelbase.dll`) closes state atom; invokes `kernelbase!<...>::<...>`, `kernelbase!<lambda_d4535266de1057aad428bfce4043930c>::operator()`, `ntdll!RtlSetLastWin32Error`; reaches syscall(s) `NtAlertThreadByThreadIdEx`, `NtQueryVirtualMemory`.
 
 - **Internal Behavior / Modes:** Checks flag/bitmask branch(es): `hr & 0x1FFF0000`; Reports failure details via thread-local `SetLastError` / `RtlSetLastWin32Error`; Consults Windows feature-staging gate (`Feature_*` / WIL).
 - **Direct Callees:** `kernelbase!<...>::<...>`, `kernelbase!<lambda_d4535266de1057aad428bfce4043930c>::operator()`, `ntdll!RtlSetLastWin32Error`, `kernelbase!Logging::LogApiSetError`, `kernelbase!wil::details::in1diag3::_Log_Hr`, `kernelbase!wil::details::in1diag3::FailFast_Hr`
@@ -3970,7 +3970,7 @@ if (res.has_value() && (*res != 0)) { /* consume *res */ }
 
 **Kind:** `Function` | **Ordinal:** `161` | **RVA:** `0x10D730` | **CC:** `stdcall` | **x86 stack:** `4B`
 
-Closes state change notification within the Win32 Base subsystem; delegates to `kernelbase!<...>::<...>`, `kernelbase!<lambda_25df801eda8a5137b4bd76feb15720c3>::operator()`, `kernelbase!Logging::LogApiSetError`, `kernelbase!wil::details::in1diag3::_Log_Hr`; reaches syscall(s) `NtAlertThreadByThreadIdEx`, `NtQueryVirtualMemory`, `NtSetInformationThread`; propagates failure codes via `SetLastError()`.
+Routine `CloseStateChangeNotification` in the Win32 Base subsystem (`kernelbase.dll`) closes state change notification; invokes `kernelbase!<...>::<...>`, `kernelbase!<lambda_25df801eda8a5137b4bd76feb15720c3>::operator()`, `ntdll!RtlSetLastWin32Error`; reaches syscall(s) `NtAlertThreadByThreadIdEx`, `NtQueryVirtualMemory`.
 
 - **Internal Behavior / Modes:** Checks flag/bitmask branch(es): `hr & 0x1FFF0000`; Reports failure details via thread-local `SetLastError` / `RtlSetLastWin32Error`; Consults Windows feature-staging gate (`Feature_*` / WIL).
 - **Direct Callees:** `kernelbase!<...>::<...>`, `kernelbase!<lambda_25df801eda8a5137b4bd76feb15720c3>::operator()`, `ntdll!RtlSetLastWin32Error`, `kernelbase!Logging::LogApiSetError`, `kernelbase!wil::details::in1diag3::_Log_Hr`, `kernelbase!wil::details::in1diag3::FailFast_Hr`
@@ -3993,7 +3993,7 @@ if (res.has_value() && (*res != 0)) { /* consume *res */ }
 
 **Kind:** `Function` | **Ordinal:** `162` | **RVA:** `0xE6C10` | **CC:** `stdcall` | **x86 stack:** `4B`
 
-Closes state container within the Win32 Base subsystem; delegates to `kernelbase!<...>::<...>`, `kernelbase!<lambda_3d5144982d816277ce7ee1449ed25796>::operator()`, `kernelbase!Logging::LogApiSetError`, `kernelbase!wil::details::in1diag3::_Log_Hr`; reaches syscall(s) `NtAlertThreadByThreadIdEx`, `NtQueryVirtualMemory`, `NtSetInformationThread`; propagates failure codes via `SetLastError()`.
+Routine `CloseStateContainer` in the Win32 Base subsystem (`kernelbase.dll`) closes state container; invokes `kernelbase!<...>::<...>`, `kernelbase!<lambda_3d5144982d816277ce7ee1449ed25796>::operator()`, `ntdll!RtlSetLastWin32Error`; reaches syscall(s) `NtAlertThreadByThreadIdEx`, `NtQueryVirtualMemory`.
 
 - **Internal Behavior / Modes:** Checks flag/bitmask branch(es): `hr & 0x1FFF0000`; Reports failure details via thread-local `SetLastError` / `RtlSetLastWin32Error`; Consults Windows feature-staging gate (`Feature_*` / WIL).
 - **Direct Callees:** `kernelbase!<...>::<...>`, `kernelbase!<lambda_3d5144982d816277ce7ee1449ed25796>::operator()`, `ntdll!RtlSetLastWin32Error`, `kernelbase!Logging::LogApiSetError`, `kernelbase!wil::details::in1diag3::_Log_Hr`, `kernelbase!wil::details::in1diag3::FailFast_Hr`
@@ -4016,7 +4016,7 @@ if (res.has_value() && (*res != 0)) { /* consume *res */ }
 
 **Kind:** `Function` | **Ordinal:** `163` | **RVA:** `0x1111C0` | **CC:** `stdcall` | **x86 stack:** `4B`
 
-Closes state lock within the Win32 Base subsystem; delegates to `kernelbase!<...>::<...>`, `kernelbase!<lambda_1471edfe93632b88ecffc7c4b3e6c498>::operator()`, `kernelbase!Logging::LogApiSetError`, `kernelbase!wil::details::in1diag3::_Log_Hr`; reaches syscall(s) `NtAlertThreadByThreadIdEx`, `NtQueryVirtualMemory`, `NtSetInformationThread`; propagates failure codes via `SetLastError()`.
+Routine `CloseStateLock` in the Win32 Base subsystem (`kernelbase.dll`) closes state lock; invokes `kernelbase!<...>::<...>`, `kernelbase!<lambda_1471edfe93632b88ecffc7c4b3e6c498>::operator()`, `ntdll!RtlSetLastWin32Error`; reaches syscall(s) `NtAlertThreadByThreadIdEx`, `NtQueryVirtualMemory`.
 
 - **Internal Behavior / Modes:** Checks flag/bitmask branch(es): `hr & 0x1FFF0000`; Reports failure details via thread-local `SetLastError` / `RtlSetLastWin32Error`; Consults Windows feature-staging gate (`Feature_*` / WIL).
 - **Direct Callees:** `kernelbase!<...>::<...>`, `kernelbase!<lambda_1471edfe93632b88ecffc7c4b3e6c498>::operator()`, `ntdll!RtlSetLastWin32Error`, `kernelbase!Logging::LogApiSetError`, `kernelbase!wil::details::in1diag3::_Log_Hr`, `kernelbase!wil::details::in1diag3::FailFast_Hr`
@@ -4213,7 +4213,7 @@ if (res.has_value() && (*res != nullptr)) { /* consume *res */ }
 
 **Kind:** `Function` | **Ordinal:** `172` | **RVA:** `0x13EF30` | **CC:** `stdcall` | **x86 stack:** `12B`
 
-Executes COM runtime `mmit state atom` operation in `kernelbase.dll`; delegates to `kernelbase!Logging::LogEvent`, `kernelbase!wil::details::in1diag3::Return_HrMsg`, `kernelbase!<lambda_2d2d99d07462886260c774614ead2742>::<lambda_2d2d9`, `kernelbase!<lambda_a9b46eedc14d56c89682d937a244c581>::operator()`; reaches syscall(s) `NtAlertThreadByThreadIdEx`, `NtQueryVirtualMemory`, `NtSetInformationThread`; propagates failure codes via `SetLastError()`.
+Routine `CommitStateAtom` in the Win32 Base subsystem (`kernelbase.dll`) commits state atom; invokes `kernelbase!Logging::LogEvent`, `kernelbase!wil::details::in1diag3::Return_HrMsg`, `kernelbase!<lambda_2d2d99d07462886260c774614ead2742>::<lambda_2d2d9`; reaches syscall(s) `NtAlertThreadByThreadIdEx`, `NtQueryVirtualMemory`.
 
 - **Internal Behavior / Modes:** Checks flag/bitmask branch(es): `hr2 & 0x1FFF0000`; Reports failure details via thread-local `SetLastError` / `RtlSetLastWin32Error`; Consults Windows feature-staging gate (`Feature_*` / WIL).
 - **Direct Callees:** `kernelbase!Logging::LogEvent`, `kernelbase!wil::details::in1diag3::Return_HrMsg`, `kernelbase!<lambda_2d2d99d07462886260c774614ead2742>::<lambda_2d2d9`, `kernelbase!<lambda_a9b46eedc14d56c89682d937a244c581>::operator()`, `kernelbase!Logging::LogApiSetError`, `kernelbase!wil::details::in1diag3::_Log_Hr`, `kernelbase!wil::details::in1diag3::FailFast_Hr`, `ntdll!RtlSetLastWin32Error`
@@ -4223,9 +4223,9 @@ Executes COM runtime `mmit state atom` operation in `kernelbase.dll`; delegates 
 
 | # | Parameter | Type | Dir | Size (x64/x86) | Description |
 | ---: | :--- | :--- | :---: | :---: | :--- |
-| 0 | `contextValue` | `std::uintptr_t` | `in, opt` | `8/4B` | Value parameter (`std::uintptr_t`) specifying context value. |
-| 1 | `contextValue2` | `std::uintptr_t` | `in, opt` | `8/4B` | Value parameter (`std::uintptr_t`) specifying context value2. |
-| 2 | `contextValue3` | `std::uintptr_t` | `in, opt` | `8/4B` | Value parameter (`std::uintptr_t`) specifying context value3. |
+| 0 | `comSubject` | `std::uintptr_t` | `in, opt` | `8/4B` | `std::uintptr_t` COM/WinRT activation or marshaling argument consumed by `CommitStateAtom` when dispatching through `Logging::LogEvent`. |
+| 1 | `comAttribute` | `std::uintptr_t` | `in, opt` | `8/4B` | `std::uintptr_t` COM/WinRT activation or marshaling argument consumed by `CommitStateAtom` when dispatching through `Logging::LogEvent`. |
+| 2 | `comControl` | `std::uintptr_t` | `in, opt` | `8/4B` | `std::uintptr_t` COM/WinRT activation or marshaling argument consumed by `CommitStateAtom` when dispatching through `Logging::LogEvent`. |
 
 - **Returns:** `std::int32_t`: non-zero on success; `0` on failure with `GetLastError()` populated.
 - **Possible Error / Status Codes:** `STATUS_STACK_BUFFER_OVERRUN`, `STATUS_INVALID_PARAMETER`, `STATUS_NOT_IMPLEMENTED`, `STATUS_RESOURCE_NOT_OWNED`, `STATUS_THREAD_IS_TERMINATING`, `STATUS_SUCCESS`, `STATUS_ACCESS_DENIED`, `STATUS_NOT_SUPPORTED`
@@ -4802,7 +4802,7 @@ if (res.has_value() && (*res != 0)) { /* consume *res */ }
 
 **Kind:** `Function` | **Ordinal:** `195` | **RVA:** `0x100920` | **CC:** `stdcall` | **x86 stack:** `8B`
 
-Executes COM runtime `uld multi user apps behavior be possible for package` operation in `kernelbase.dll`; delegates to `ntdll!RtlIsMultiUsersInSessionSku`, `kernelbase!ARI::Identity::Convert<...>::PackageIdBasicFromFullName`, `kernelbase!wil::details::in1diag3::Return_Win32`.
+Routine `CouldMultiUserAppsBehaviorBePossibleForPackage` in the Win32 Base subsystem (`kernelbase.dll`) implements could multi user apps behavior be possible for package; invokes `ntdll!RtlIsMultiUsersInSessionSku`, `ntdll!memset`, `kernelbase!ARI::Identity::Convert<...>::PackageIdBasicFromFullName`; reports status codes such as `E_INVALIDARG`, `S_OK`.
 
 - **Internal Behavior / Modes:** Consults Windows feature-staging gate (`Feature_*` / WIL); Validates nullable/required pointer parameter(s) before body execution.
 - **Direct Callees:** `ntdll!RtlIsMultiUsersInSessionSku`, `ntdll!memset`, `kernelbase!ARI::Identity::Convert<...>::PackageIdBasicFromFullName`, `kernelbase!wil::details::in1diag3::Return_Win32`
@@ -4812,7 +4812,7 @@ Executes COM runtime `uld multi user apps behavior be possible for package` oper
 | # | Parameter | Type | Dir | Size (x64/x86) | Description |
 | ---: | :--- | :--- | :---: | :---: | :--- |
 | 0 | `outputWords` | `std::uint16_t*` | `out` | `8/4B` | Pointer to a writable UTF-16LE wide-character buffer for output words. |
-| 1 | `outValue` | `std::uint32_t*` | `out` | `8/4B` | Pointer (`std::uint32_t*`) to caller-supplied storage receiving out value on output. |
+| 1 | `comValueOut` | `std::uint32_t*` | `out` | `8/4B` | Writable `std::uint32_t*` destination populated by `CouldMultiUserAppsBehaviorBePossibleForPackage` with COM/WinRT activation or marshaling output data. |
 
 - **Returns:** Returns `std::int32_t`.
 - **Possible Error / Status Codes:** `E_INVALIDARG`, `S_OK`
@@ -4848,7 +4848,7 @@ if (res.has_value() && (*res != nullptr)) { /* consume *res */ }
 
 **Kind:** `Function` | **Ordinal:** `197` | **RVA:** `0x11DCC0` | **CC:** `stdcall` | **x86 stack:** `12B`
 
-Creates app container token within the Win32 Base subsystem; delegates to `kernelbase!Feature_DecoupleAppContainerAndIntegrityLevel__private_I`, `kernelbase!BasepCreateAppContainer`, `kernelbase!BasepCreateLowBox`; propagates failure codes via `SetLastError()`.
+Routine `CreateAppContainerToken` in the Win32 Base subsystem (`kernelbase.dll`) creates app container token; invokes `kernelbase!Feature_DecoupleAppContainerAndIntegrityLevel__private_I`, `kernelbase!BasepCreateAppContainer`, `kernelbase!BasepCreateLowBox`.
 
 - **Internal Behavior / Modes:** Translates failing `NTSTATUS` into Win32 `GetLastError()` via `BaseSetLastNTError`; Consults Windows feature-staging gate (`Feature_*` / WIL).
 - **Direct Callees:** `kernelbase!Feature_DecoupleAppContainerAndIntegrityLevel__private_I`, `kernelbase!BasepCreateAppContainer`, `kernelbase!BasepCreateLowBox`, `kernelbase!BaseSetLastNTError`
@@ -4858,7 +4858,7 @@ Creates app container token within the Win32 Base subsystem; delegates to `kerne
 | # | Parameter | Type | Dir | Size (x64/x86) | Description |
 | ---: | :--- | :--- | :---: | :---: | :--- |
 | 0 | `tokenHandle` | `HANDLE` | `in` | `8/4B` | Handle (`HANDLE`) identifying the target token handle. |
-| 1 | `contextValue` | `std::uintptr_t` | `in, opt` | `8/4B` | Value parameter (`std::uintptr_t`) specifying context value. |
+| 1 | `baseState` | `std::uintptr_t` | `in, opt` | `8/4B` | `std::uintptr_t` argument forwarded by `CreateAppContainerToken` directly into `BasepCreateLowBox` (slot 1) during Win32 kernelbase processing. |
 | 2 | `outHandle` | `HANDLE*` | `out` | `8/4B` | Pointer (`HANDLE*`) to caller-supplied storage receiving out handle on output. |
 
 - **Returns:** `std::int32_t`: non-zero on success; `0` on failure with `GetLastError()` populated.
@@ -4873,7 +4873,7 @@ if (res.has_value() && (*res != 0)) { /* consume *res */ }
 
 **Kind:** `Function` | **Ordinal:** `198` | **RVA:** `0x18F370` | **CC:** `stdcall` | **x86 stack:** `12B`
 
-Creates app silo token within the Win32 Base subsystem; delegates to `ntdll!NtOpenThreadToken`, `ntdll!NtOpenProcessToken`, `ntdll!RtlAllocateAndInitializeSid`, `ntdll!NtCreateLowBoxToken`; reaches syscall(s) `NtOpenThreadToken`, `NtOpenProcessToken`, `NtAlertThreadByThreadIdEx`; propagates failure codes via `SetLastError()`.
+Routine `CreateAppSiloToken` in the Win32 Base subsystem (`kernelbase.dll`) creates app silo token; invokes `ntdll!NtOpenThreadToken`, `ntdll!NtOpenProcessToken`, `ntdll!RtlAllocateAndInitializeSid`; reaches syscall(s) `NtOpenThreadToken`, `NtOpenProcessToken`.
 
 - **Internal Behavior / Modes:** Handles standard pseudo-handle(s): `NtCurrentThread`, `NtCurrentProcess`; Accesses per-thread `TEB` state (`NtCurrentTeb()`); Translates failing `NTSTATUS` into Win32 `GetLastError()` via `BaseSetLastNTError`.
 - **Direct Callees:** `ntdll!NtOpenThreadToken`, `ntdll!NtOpenProcessToken`, `ntdll!RtlAllocateAndInitializeSid`, `ntdll!NtCreateLowBoxToken`, `kernelbase!CloseHandle`, `ntdll!RtlFreeSid`, `kernelbase!BaseSetLastNTError`
@@ -4900,7 +4900,7 @@ if (res.has_value() && (*res != 0)) { /* consume *res */ }
 
 **Kind:** `Function` | **Ordinal:** `199` | **RVA:** `0xF3260` | **CC:** `stdcall` | **x86 stack:** `8B`
 
-Creates boundary descriptor w within the Win32 Base subsystem (UTF-16 wide-character variant); delegates to `ntdll!RtlInitUnicodeStringEx`, `ntdll!RtlCreateBoundaryDescriptor`; propagates failure codes via `SetLastError()`.
+Routine `CreateBoundaryDescriptorW` in the Win32 Base subsystem (`kernelbase.dll`) creates boundary descriptor (UTF-16 wide-character variant); invokes `ntdll!RtlInitUnicodeStringEx`, `ntdll!RtlCreateBoundaryDescriptor`, `kernelbase!BaseSetLastNTError` and returns object handle.
 
 - **Internal Behavior / Modes:** Translates failing `NTSTATUS` into Win32 `GetLastError()` via `BaseSetLastNTError`.
 - **Direct Callees:** `ntdll!RtlInitUnicodeStringEx`, `ntdll!RtlCreateBoundaryDescriptor`, `kernelbase!BaseSetLastNTError`
@@ -5103,7 +5103,7 @@ if (res.has_value() && (*res != 0)) { /* consume *res */ }
 
 **Kind:** `Function` | **Ordinal:** `207` | **RVA:** `0x113000` | **CC:** `stdcall` | **x86 stack:** `32B` | [Microsoft Learn](https://learn.microsoft.com/en-us/windows/win32/api/enclaveapi/nf-enclaveapi-createenclave)
 
-Creates a new uninitialized enclave. An enclave is an isolated region of code and data within the address space for an application. Only code that runs within the enclave can access data within the same enclave.
+Creates a new uninitialized enclave. An enclave is an isolated region of code and data across the address space for an application. Only code that runs across the enclave can access data across the same enclave.
 
 - **Internal Behavior / Modes:** Translates failing `NTSTATUS` into Win32 `GetLastError()` via `BaseSetLastNTError`.
 - **Direct Callees:** `ntdll!LdrCreateEnclave`, `kernelbase!BaseSetLastNTError`
@@ -5427,7 +5427,7 @@ if (res.has_value() && (*res != nullptr)) { /* consume *res */ }
 
 **Kind:** `Function` | **Ordinal:** `219` | **RVA:** `0x18F900` | **CC:** `stdcall` | **x86 stack:** `40B`
 
-Creates file mapping2 within the Win32 Base subsystem; delegates to `ntdll!RtlInitUnicodeString`, `kernelbase!BaseFormatObjectAttributes`, `ntdll!NtCreateSectionEx`, `ntdll!LdrAppxHandleIntegrityFailure`; reaches syscall(s) `NtOpenProcessToken`, `NtClose`, `NtOpenThreadToken`; propagates failure codes via `SetLastError()`.
+Routine `CreateFileMapping2` in the Win32 Base subsystem (`kernelbase.dll`) creates file mapping 2; invokes `kernelbase!BaseSetLastNTError`, `ntdll!RtlInitUnicodeString`, `kernelbase!BaseFormatObjectAttributes`; reaches syscall(s) `NtOpenProcessToken`, `NtClose` and returns object handle.
 
 - **Internal Behavior / Modes:** Checks flag/bitmask branch(es): `AllocationAttributes & 0x2271FFFF`, `allocationAttributes & 0x40000`; Translates failing `NTSTATUS` into Win32 `GetLastError()` via `BaseSetLastNTError`.
 - **Direct Callees:** `kernelbase!BaseSetLastNTError`, `ntdll!RtlInitUnicodeString`, `kernelbase!BaseFormatObjectAttributes`, `ntdll!NtCreateSectionEx`, `ntdll!LdrAppxHandleIntegrityFailure`, `ntdll!RtlSetLastWin32Error`
@@ -5645,7 +5645,7 @@ if (res.has_value() && (*res != nullptr)) { /* consume *res */ }
 
 **Kind:** `Function` | **Ordinal:** `227` | **RVA:** `0x1334B0` | **CC:** `stdcall` | **x86 stack:** `24B`
 
-Creates io ring within the Win32 Base subsystem; delegates to `kernelbase!Common::GlobalHeap::Alloc`, `kernelbase!ioring_impl::um_io_ring::um_io_ring`, `kernelbase!ioring_impl::um_io_ring::Setup`, `kernelbase!wil::details::in1diag3::Return_Hr`.
+Routine `CreateIoRing` in the Win32 Base subsystem (`kernelbase.dll`) creates I/O ring; invokes `kernelbase!Common::GlobalHeap::Alloc`, `ntdll!memset`, `kernelbase!ioring_impl::um_io_ring::um_io_ring`; reports status codes such as `E_POINTER`, `E_OUTOFMEMORY`.
 
 - **Internal Behavior / Modes:** Consults Windows feature-staging gate (`Feature_*` / WIL); Validates nullable/required pointer parameter(s) before body execution.
 - **Direct Callees:** `kernelbase!Common::GlobalHeap::Alloc`, `ntdll!memset`, `kernelbase!ioring_impl::um_io_ring::um_io_ring`, `kernelbase!ioring_impl::um_io_ring::Setup`, `kernelbase!wil::details::in1diag3::Return_Hr`, `kernelbase!utl::unique_ptr<ioring_impl::um_io_ring,utl::default_del`
@@ -5795,7 +5795,7 @@ if (res.has_value() && (*res != nullptr)) { /* consume *res */ }
 
 **Kind:** `Function` | **Ordinal:** `233` | **RVA:** `0xE9980` | **CC:** `stdcall` | **x86 stack:** `32B`
 
-Creates named pipe w within the Win32 Base subsystem (UTF-16 wide-character variant); delegates to `ntdll!RtlDosPathNameToNtPathName_U`, `ntdll!RtlDefaultNpAcl`, `ntdll!RtlCreateSecurityDescriptor`, `ntdll!RtlSetDaclSecurityDescriptor`; reaches syscall(s) `NtAlertThreadByThreadIdEx`, `NtClose`, `NtContinueEx`; propagates failure codes via `SetLastError()`.
+Routine `CreateNamedPipeW` in the Win32 Base subsystem (`kernelbase.dll`) creates named pipe (UTF-16 wide-character variant); invokes `ntdll!RtlDosPathNameToNtPathName_U`, `ntdll!RtlDefaultNpAcl`, `ntdll!RtlCreateSecurityDescriptor`; reaches syscall(s) `NtAlertThreadByThreadIdEx`, `NtClose` and returns object handle.
 
 - **Internal Behavior / Modes:** Reads process state from `PEB` (`NtCurrentPeb()`); Checks flag/bitmask branch(es): `dwOpenMode & 0x3EF3FFFC`, `dwPipeMode & 0xFFFFFFF0`, `dwOpenMode & 0x80000`; Translates failing `NTSTATUS` into Win32 `GetLastError()` via `BaseSetLastNTError`.
 - **Direct Callees:** `ntdll!RtlDosPathNameToNtPathName_U`, `ntdll!RtlDefaultNpAcl`, `ntdll!RtlCreateSecurityDescriptor`, `ntdll!RtlSetDaclSecurityDescriptor`, `ntdll!NtCreateNamedPipeFile`, `ntdll!RtlFreeHeap`, `ntdll!RtlSetLastWin32Error`, `kernelbase!BaseSetLastNTError`
@@ -5854,7 +5854,7 @@ if (res.has_value() && (*res != 0)) { /* consume *res */ }
 
 **Kind:** `Function` | **Ordinal:** `235` | **RVA:** `0xF0680` | **CC:** `stdcall` | **x86 stack:** `12B`
 
-Creates private namespace w within the Win32 Base subsystem (UTF-16 wide-character variant); delegates to `ntdll!RtlInitUnicodeStringEx`, `kernelbase!BaseFormatObjectAttributes`, `ntdll!NtCreatePrivateNamespace`, `kernelbase!BasepAddPrefixAlias`; reaches syscall(s) `NtOpenProcessToken`, `NtClose`, `NtOpenThreadToken`; propagates failure codes via `SetLastError()`.
+Routine `CreatePrivateNamespaceW` in the Win32 Base subsystem (`kernelbase.dll`) creates private namespace (UTF-16 wide-character variant); invokes `ntdll!RtlInitUnicodeStringEx`, `kernelbase!BaseFormatObjectAttributes`, `ntdll!NtCreatePrivateNamespace`; reaches syscall(s) `NtOpenProcessToken`, `NtClose` and returns object handle.
 
 - **Internal Behavior / Modes:** Translates failing `NTSTATUS` into Win32 `GetLastError()` via `BaseSetLastNTError`; Validates nullable/required pointer parameter(s) before body execution.
 - **Direct Callees:** `ntdll!RtlInitUnicodeStringEx`, `kernelbase!BaseFormatObjectAttributes`, `ntdll!NtCreatePrivateNamespace`, `kernelbase!BasepAddPrefixAlias`, `ntdll!NtDeletePrivateNamespace`, `ntdll!NtClose`, `kernelbase!BaseSetLastNTError`
@@ -6073,7 +6073,7 @@ if (res.has_value() && (*res != 0)) { /* consume *res */ }
 
 **Kind:** `Function` | **Ordinal:** `242` | **RVA:** `0x6B140` | **CC:** `stdcall` | **x86 stack:** `48B`
 
-Creates process internal a within the Win32 Base subsystem (ANSI narrow-character variant); delegates to `ntdll!RtlInitAnsiStringEx`, `ntdll!RtlxOemStringToUnicodeSize`, `ntdll!RtlAllocateHeap`, `ntdll!RtlAnsiStringToUnicodeString`; reaches syscall(s) `NtAlertThreadByThreadIdEx`, `NtAllocateVirtualMemory`, `NtContinueEx`; propagates failure codes via `SetLastError()`.
+Routine `CreateProcessInternalA` in the Win32 Base subsystem (`kernelbase.dll`) creates process internal (ANSI multi-byte variant); invokes `ntdll!memset`, `ntdll!RtlInitAnsiStringEx`, `ntdll!RtlxOemStringToUnicodeSize`; reaches syscall(s) `NtAlertThreadByThreadIdEx`, `NtAllocateVirtualMemory`.
 
 - **Internal Behavior / Modes:** Reads process state from `PEB` (`NtCurrentPeb()`); Checks flag/bitmask branch(es): `dwCreationFlags & 0x80000`; Converts narrow/ANSI string input to UTF-16 `UNICODE_STRING` before delegating to the wide implementation; Translates failing `NTSTATUS` into Win32 `GetLastError()` via `BaseSetLastNTError`; Dynamically allocates temporary or output heap memory.
 - **Direct Callees:** `ntdll!memset`, `ntdll!RtlInitAnsiStringEx`, `ntdll!RtlxOemStringToUnicodeSize`, `ntdll!RtlAllocateHeap`, `kernelbase!BaseSetLastNTError`, `ntdll!RtlAnsiStringToUnicodeString`, `kernelbase!Basep8BitStringToDynamicUnicodeString`, `kernelbase!CreateProcessInternalW`, `ntdll!RtlFreeAnsiString`, `ntdll!RtlFreeHeap`
@@ -6109,7 +6109,7 @@ if (res.has_value() && (*res != 0)) { /* consume *res */ }
 
 **Kind:** `Function` | **Ordinal:** `243` | **RVA:** `0x6B790` | **CC:** `stdcall` | **x86 stack:** `48B`
 
-Creates process internal w within the Win32 Base subsystem (UTF-16 wide-character variant); delegates to `ntdll!_alloca_probe`, `kernelbase!BasepIsRealtimeAllowed`, `ntdll!DbgUiConnectToDbg`, `ntdll!DbgUiGetThreadDebugObject`; reaches syscall(s) `NtAlertThreadByThreadIdEx`, `NtQueryVirtualMemory`, `NtSetInformationThread`.
+Routine `CreateProcessInternalW` in the Win32 Base subsystem (`kernelbase.dll`) creates process internal (UTF-16 wide-character variant); invokes `ntdll!memset`, `ntdll!RtlSetLastWin32Error`, `kernelbase!BasepIsRealtimeAllowed`; reaches syscall(s) `NtAlertThreadByThreadIdEx`, `NtQueryVirtualMemory`.
 
 - **Internal Behavior / Modes:** Straight-line execution (~1 decompiled lines, zero internal branches).
 - **Direct Callees:** `ntdll!memset`, `ntdll!RtlSetLastWin32Error`, `kernelbase!BasepIsRealtimeAllowed`, `ntdll!DbgUiConnectToDbg`, `ntdll!DbgUiGetThreadDebugObject`, `ntdll!RtlCreateEnvironmentEx`, `kernelbase!BaseSetLastNTError`, `ntdll!_local_unwind`, `kernelbase!Feature_DecoupleAppContainerAndIntegrityLevel__private_I`, `kernelbase!BasepConvertWin32AttributeList`
@@ -6178,7 +6178,7 @@ if (res.has_value() && (*res != 0)) { /* consume *res */ }
 
 **Kind:** `Function` | **Ordinal:** `245` | **RVA:** `0x124E00` | **CC:** `stdcall` | **x86 stack:** `20B`
 
-Creates pseudo console within the Win32 Base subsystem; delegates to `kernelbase!CreatePseudoConsoleAsUser`; reaches syscall(s) `NtAlertThreadByThreadIdEx`, `NtAllocateVirtualMemory`, `NtContinueEx`.
+Routine `CreatePseudoConsole` in the Win32 Base subsystem (`kernelbase.dll`) creates pseudo console; invokes `kernelbase!CreatePseudoConsoleAsUser`; reaches syscall(s) `NtAlertThreadByThreadIdEx`, `NtAllocateVirtualMemory`.
 
 - **Internal Behavior / Modes:** Thin forwarding/tail-call wrapper delegating directly to inner implementation.
 - **Direct Callees:** `kernelbase!CreatePseudoConsoleAsUser`
@@ -6205,7 +6205,7 @@ if (res.has_value() && (*res != 0)) { /* consume *res */ }
 
 **Kind:** `Function` | **Ordinal:** `246` | **RVA:** `0x124E30` | **CC:** `stdcall` | **x86 stack:** `24B`
 
-Creates pseudo console as user within the Win32 Base subsystem; delegates to `ntdll!RtlAllocateHeap`, `kernelbase!wil::details::in1diag3::Return_Hr`, `kernelbase!DuplicateHandle`, `kernelbase!wil::details::in1diag3::Return_GetLastError`; reaches syscall(s) `NtAlertThreadByThreadIdEx`, `NtAllocateVirtualMemory`, `NtContinueEx`.
+Routine `CreatePseudoConsoleAsUser` in the Win32 Base subsystem (`kernelbase.dll`) creates pseudo console as user; invokes `ntdll!RtlAllocateHeap`, `kernelbase!wil::details::in1diag3::Return_Hr`, `kernelbase!DuplicateHandle`; reaches syscall(s) `NtAlertThreadByThreadIdEx`, `NtAllocateVirtualMemory`.
 
 - **Internal Behavior / Modes:** Reads process state from `PEB` (`NtCurrentPeb()`); Dynamically allocates temporary or output heap memory; Consults Windows feature-staging gate (`Feature_*` / WIL).
 - **Direct Callees:** `ntdll!RtlAllocateHeap`, `kernelbase!wil::details::in1diag3::Return_Hr`, `kernelbase!DuplicateHandle`, `kernelbase!wil::details::in1diag3::Return_GetLastError`, `kernelbase!CloseHandle`, `kernelbase!wil::details::unique_storage<wil::details::handle_null_r`, `kernelbase!_CreatePseudoConsole`, `kernelbase!_ClosePseudoConsole`
@@ -6215,7 +6215,7 @@ Creates pseudo console as user within the Win32 Base subsystem; delegates to `nt
 
 | # | Parameter | Type | Dir | Size (x64/x86) | Description |
 | ---: | :--- | :--- | :---: | :---: | :--- |
-| 0 | `contextValue` | `std::uintptr_t` | `in, opt` | `8/4B` | Value parameter (`std::uintptr_t`) specifying context value. |
+| 0 | `size` | `std::uintptr_t` | `in, opt` | `8/4B` | `std::uintptr_t` argument forwarded by `CreatePseudoConsoleAsUser` directly into `CreatePseudoConsole` (slot 0) during Win32 kernelbase processing. |
 | 1 | `value` | `std::int32_t` | `in` | `4/4B` | Value parameter (`std::int32_t`) specifying value. |
 | 2 | `hSourceHandle` | `HANDLE` | `in` | `8/4B` | Handle (`HANDLE`) identifying the target source handle. |
 | 3 | `hOutput` | `HANDLE` | `in` | `8/4B` | Handle (`HANDLE`) identifying the target output. |
@@ -6380,7 +6380,7 @@ if (res.has_value() && (*res != nullptr)) { /* consume *res */ }
 
 **Kind:** `Function` | **Ordinal:** `252` | **RVA:** `0x102BE0` | **CC:** `stdcall` | **x86 stack:** `0B`
 
-Creates state atom within the Win32 Base subsystem; delegates to `kernelbase!<...>::<...>`, `kernelbase!<lambda_354844259878772fedb0c46f3cd226fb>::operator()`, `kernelbase!Logging::LogApiSetError`, `kernelbase!wil::details::in1diag3::FailFast_Hr`; reaches syscall(s) `NtAlertThreadByThreadIdEx`, `NtQueryVirtualMemory`, `NtSetInformationThread`; propagates failure codes via `SetLastError()`.
+Routine `CreateStateAtom` in the Win32 Base subsystem (`kernelbase.dll`) creates state atom; invokes `kernelbase!<...>::<...>`, `kernelbase!<lambda_354844259878772fedb0c46f3cd226fb>::operator()`, `ntdll!RtlSetLastWin32Error`; reaches syscall(s) `NtAlertThreadByThreadIdEx`, `NtQueryVirtualMemory` and returns object handle.
 
 - **Internal Behavior / Modes:** Checks flag/bitmask branch(es): `hr & 0x1FFF0000`; Reports failure details via thread-local `SetLastError` / `RtlSetLastWin32Error`; Consults Windows feature-staging gate (`Feature_*` / WIL).
 - **Direct Callees:** `kernelbase!<...>::<...>`, `kernelbase!<lambda_354844259878772fedb0c46f3cd226fb>::operator()`, `ntdll!RtlSetLastWin32Error`, `kernelbase!Logging::LogApiSetError`, `kernelbase!wil::details::in1diag3::FailFast_Hr`
@@ -6399,7 +6399,7 @@ if (res.has_value() && (*res != nullptr)) { /* consume *res */ }
 
 **Kind:** `Function` | **Ordinal:** `253` | **RVA:** `0x118870` | **CC:** `stdcall` | **x86 stack:** `4B`
 
-Creates state change notification within the Win32 Base subsystem; delegates to `kernelbase!Common::StringBuilder::AppendString`, `kernelbase!Common::StringBuilder::AppendChar`, `kernelbase!wil::details::ThreadFailureCallbackHolder::ThreadFailure`, `kernelbase!StateChangeNotification::Create`; reaches syscall(s) `NtAlertThreadByThreadIdEx`, `NtQueryVirtualMemory`, `NtSetInformationThread`; propagates failure codes via `SetLastError()`.
+Routine `CreateStateChangeNotification` in the Win32 Base subsystem (`kernelbase.dll`) creates state change notification; invokes `kernelbase!Common::StringBuilder::AppendString`, `kernelbase!Common::StringBuilder::AppendChar`, `kernelbase!wil::details::ThreadFailureCallbackHolder::ThreadFailure`; reaches syscall(s) `NtAlertThreadByThreadIdEx`, `NtQueryVirtualMemory`.
 
 - **Internal Behavior / Modes:** Checks flag/bitmask branch(es): `hr & 0x1FFF0000`; Reports failure details via thread-local `SetLastError` / `RtlSetLastWin32Error`; Consults Windows feature-staging gate (`Feature_*` / WIL).
 - **Direct Callees:** `kernelbase!Common::StringBuilder::AppendString`, `kernelbase!Common::StringBuilder::AppendChar`, `kernelbase!wil::details::ThreadFailureCallbackHolder::ThreadFailure`, `kernelbase!StateChangeNotification::Create`, `kernelbase!wil::details::in1diag3::Return_Hr`, `kernelbase!Logging::LogApiSetError`, `ntdll!RtlSetLastWin32Error`, `kernelbase!wil::details::ThreadFailureCallbackHolder::~ThreadFailur`, `kernelbase!Common::StringBuffer::~StringBuffer`, `kernelbase!wil::details::in1diag3::FailFast_Hr`
@@ -6422,7 +6422,7 @@ if (res.has_value() && (*res != nullptr)) { /* consume *res */ }
 
 **Kind:** `Function` | **Ordinal:** `254` | **RVA:** `0x1189B0` | **CC:** `stdcall` | **x86 stack:** `16B`
 
-Creates state container within the Win32 Base subsystem; delegates to `kernelbase!Common::StringBuilder::AppendString`, `kernelbase!Common::StringBuilder::AppendChar`, `kernelbase!wil::details::ThreadFailureCallbackHolder::ThreadFailure`, `kernelbase!<lambda_eb0d64eb273800acde1f5779cb477eaa>::operator()`; reaches syscall(s) `NtAlertThreadByThreadIdEx`, `NtQueryVirtualMemory`, `NtSetInformationThread`; propagates failure codes via `SetLastError()`.
+Routine `CreateStateContainer` in the Win32 Base subsystem (`kernelbase.dll`) creates state container; invokes `kernelbase!Common::StringBuilder::AppendString`, `kernelbase!Common::StringBuilder::AppendChar`, `kernelbase!wil::details::ThreadFailureCallbackHolder::ThreadFailure`; reaches syscall(s) `NtAlertThreadByThreadIdEx`, `NtQueryVirtualMemory` and returns object handle.
 
 - **Internal Behavior / Modes:** Checks flag/bitmask branch(es): `hr & 0x1FFF0000`; Reports failure details via thread-local `SetLastError` / `RtlSetLastWin32Error`; Consults Windows feature-staging gate (`Feature_*` / WIL).
 - **Direct Callees:** `kernelbase!Common::StringBuilder::AppendString`, `kernelbase!Common::StringBuilder::AppendChar`, `kernelbase!wil::details::ThreadFailureCallbackHolder::ThreadFailure`, `kernelbase!<lambda_eb0d64eb273800acde1f5779cb477eaa>::operator()`, `kernelbase!wil::details::in1diag3::Log_IfFailedMsg`, `kernelbase!Logging::LogApiSetError`, `ntdll!RtlSetLastWin32Error`, `kernelbase!wil::details::ThreadFailureCallbackHolder::~ThreadFailur`, `kernelbase!Common::StringBuffer::~StringBuffer`, `kernelbase!wil::details::in1diag3::FailFast_Hr`
@@ -6432,9 +6432,9 @@ Creates state container within the Win32 Base subsystem; delegates to `kernelbas
 
 | # | Parameter | Type | Dir | Size (x64/x86) | Description |
 | ---: | :--- | :--- | :---: | :---: | :--- |
-| 0 | `contextValue` | `std::uintptr_t` | `in, opt` | `8/4B` | Value parameter (`std::uintptr_t`) specifying context value. |
+| 0 | `__int64` | `std::uintptr_t` | `in, opt` | `8/4B` | `std::uintptr_t` argument (`__int64`) recovered from cross-module export declaration for Win32 kernelbase routine `CreateStateContainer`. |
 | 1 | `value` | `std::int32_t` | `in` | `4/4B` | Value parameter (`std::int32_t`) specifying value. |
-| 2 | `contextValue2` | `std::uintptr_t` | `in, opt` | `8/4B` | Value parameter (`std::uintptr_t`) specifying context value2. |
+| 2 | `__int64Primary` | `std::uintptr_t` | `in, opt` | `8/4B` | `std::uintptr_t` argument (`__int64Primary`) recovered from cross-module export declaration for Win32 kernelbase routine `CreateStateContainer`. |
 | 3 | `value2` | `std::int32_t` | `in` | `4/4B` | Value parameter (`std::int32_t`) specifying value2. |
 
 - **Returns:** `HKEY*`: valid handle/pointer on success; `nullptr` (or `INVALID_HANDLE_VALUE`) on failure with `GetLastError()` set.
@@ -6448,7 +6448,7 @@ if (res.has_value() && (*res != nullptr)) { /* consume *res */ }
 
 **Kind:** `Function` | **Ordinal:** `255` | **RVA:** `0x10EAE0` | **CC:** `stdcall` | **x86 stack:** `4B`
 
-Creates state lock within the Win32 Base subsystem; delegates to `kernelbase!wil::unique_any_array_ptr<unsigned short * __ptr64,wil::`, `kernelbase!<lambda_a83edfd92e17ad1f24f169fa8334b352>::operator()`, `kernelbase!Logging::LogApiSetError`, `kernelbase!wil::details::in1diag3::FailFast_Hr`; reaches syscall(s) `NtAlertThreadByThreadIdEx`, `NtQueryVirtualMemory`, `NtSetInformationThread`; propagates failure codes via `SetLastError()`.
+Routine `CreateStateLock` in the Win32 Base subsystem (`kernelbase.dll`) creates state lock; invokes `kernelbase!wil::unique_any_array_ptr<unsigned short * __ptr64,wil::`, `kernelbase!<lambda_a83edfd92e17ad1f24f169fa8334b352>::operator()`, `ntdll!RtlSetLastWin32Error`; reaches syscall(s) `NtAlertThreadByThreadIdEx`, `NtQueryVirtualMemory`.
 
 - **Internal Behavior / Modes:** Checks flag/bitmask branch(es): `hr & 0x1FFF0000`; Reports failure details via thread-local `SetLastError` / `RtlSetLastWin32Error`; Consults Windows feature-staging gate (`Feature_*` / WIL).
 - **Direct Callees:** `kernelbase!wil::unique_any_array_ptr<unsigned short * __ptr64,wil::`, `kernelbase!<lambda_a83edfd92e17ad1f24f169fa8334b352>::operator()`, `ntdll!RtlSetLastWin32Error`, `kernelbase!Logging::LogApiSetError`, `kernelbase!wil::details::in1diag3::FailFast_Hr`
@@ -6471,7 +6471,7 @@ if (res.has_value() && (*res != nullptr)) { /* consume *res */ }
 
 **Kind:** `Function` | **Ordinal:** `256` | **RVA:** `0x118B20` | **CC:** `stdcall` | **x86 stack:** `12B`
 
-Creates state subcontainer within the Win32 Base subsystem; delegates to `kernelbase!Common::StringBuilder::AppendString`, `kernelbase!Common::StringBuilder::AppendChar`, `kernelbase!wil::details::ThreadFailureCallbackHolder::ThreadFailure`, `kernelbase!<lambda_75327f82f97e78d0564a762e371de3f7>::operator()`; reaches syscall(s) `NtAlertThreadByThreadIdEx`, `NtQueryVirtualMemory`, `NtSetInformationThread`; propagates failure codes via `SetLastError()`.
+Routine `CreateStateSubcontainer` in the Win32 Base subsystem (`kernelbase.dll`) creates state subcontainer; invokes `kernelbase!Common::StringBuilder::AppendString`, `kernelbase!Common::StringBuilder::AppendChar`, `kernelbase!wil::details::ThreadFailureCallbackHolder::ThreadFailure`; reaches syscall(s) `NtAlertThreadByThreadIdEx`, `NtQueryVirtualMemory`.
 
 - **Internal Behavior / Modes:** Reports failure details via thread-local `SetLastError` / `RtlSetLastWin32Error`; Consults Windows feature-staging gate (`Feature_*` / WIL).
 - **Direct Callees:** `kernelbase!Common::StringBuilder::AppendString`, `kernelbase!Common::StringBuilder::AppendChar`, `kernelbase!wil::details::ThreadFailureCallbackHolder::ThreadFailure`, `kernelbase!<lambda_75327f82f97e78d0564a762e371de3f7>::operator()`, `kernelbase!wil::details::in1diag3::Log_IfFailedMsg`, `kernelbase!Logging::LogApiSetError`, `ntdll!RtlSetLastWin32Error`, `kernelbase!wil::details::ThreadFailureCallbackHolder::~ThreadFailur`, `kernelbase!Common::StringBuffer::~StringBuffer`, `kernelbase!wil::details::in1diag3::FailFast_Hr`
@@ -6481,7 +6481,7 @@ Creates state subcontainer within the Win32 Base subsystem; delegates to `kernel
 
 | # | Parameter | Type | Dir | Size (x64/x86) | Description |
 | ---: | :--- | :--- | :---: | :---: | :--- |
-| 0 | `contextValue` | `std::uintptr_t` | `in, opt` | `8/4B` | Value parameter (`std::uintptr_t`) specifying context value. |
+| 0 | `baseSubject` | `std::uintptr_t` | `in, opt` | `8/4B` | `std::uintptr_t` Win32 kernelbase argument consumed by `CreateStateSubcontainer` when dispatching through `Common::StringBuilder::AppendString`. |
 | 1 | `text` | `const char*` | `in` | `8/4B` | Pointer to a null-terminated narrow/ANSI/UTF-8 string specifying text. |
 | 2 | `value` | `std::int32_t` | `in` | `4/4B` | Value parameter (`std::int32_t`) specifying value. |
 
@@ -6819,7 +6819,7 @@ if (res.has_value() && (*res != 0)) { /* consume *res */ }
 
 **Kind:** `Function` | **Ordinal:** `270` | **RVA:** `0xC7980` | **CC:** `stdcall` | **x86 stack:** `4B`
 
-Executes Win32 Base subsystem `ctrl routine` operation in `kernelbase.dll`; delegates to `kernelbase!SetThreadPriority`, `ntdll!RtlExitUserProcess`, `ntdll!RtlEnterCriticalSection`, `ntdll!RtlDecodePointer`; reaches syscall(s) `NtSetInformationThread`, `NtQueryInformationThread`, `NtAlertThreadByThreadIdEx`; synchronizes via `RtlEnterCriticalSection`.
+Routine `CtrlRoutine` in the Win32 Base subsystem (`kernelbase.dll`) implements ctrl routine; invokes `ntdll!memset`, `kernelbase!SetThreadPriority`, `ntdll!RtlExitUserProcess`; reaches syscall(s) `NtSetInformationThread`, `NtQueryInformationThread`.
 
 - **Internal Behavior / Modes:** Reads process state from `PEB` (`NtCurrentPeb()`); Acquires synchronization primitive(s): `RtlEnterCriticalSection`.
 - **Synchronization / Locks:** `RtlEnterCriticalSection`, `Critical Section`
@@ -6951,7 +6951,7 @@ if (auto res = CbNt::Layers::KernelBase::InvokeDebugBreak(); !res.has_value()) {
 
 **Kind:** `Forwarded` | **Ordinal:** `276` | **CC:** `stdcall` | **x86 stack:** `4B` | **Forwards to:** `NTDLL.RtlDecodePointer`
 
-Decodes pointer within the NT runtime library; delegates to `ntdll!NtQueryInformationProcess`, `ntdll!RtlRaiseStatus`; reaches syscall(s) `NtQueryInformationProcess`. (Forwarded directly from `kernelbase!DecodePointer` to `NTDLL.RtlDecodePointer`.)
+Export `DecodePointer` in `kernelbase.dll` decodes pointer; it resolves at load time via PE export forwarding to `NTDLL.RtlDecodePointer`; reaches `ntdll!RtlDecodePointer` and transitions through `NtQueryInformationProcess`.
 
 - **Internal Behavior / Modes:** PE export forwarder resolving to `ntdll!RtlDecodePointer`; Handles standard pseudo-handle(s): `NtCurrentProcess`.
 - **Direct Callees:** `ntdll!RtlDecodePointer`
@@ -6973,7 +6973,7 @@ if (res.has_value() && (*res != nullptr)) { /* consume *res */ }
 
 **Kind:** `Forwarded` | **Ordinal:** `277` | **CC:** `stdcall` | **x86 stack:** `12B` | **Forwards to:** `NTDLL.RtlDecodeRemotePointer`
 
-Decodes remote pointer within the NT runtime library; delegates to `ntdll!NtQueryInformationProcess` (ntQueryInformationProcess may be altered or unavailable in future versions of Windows); reaches syscall(s) `NtQueryInformationProcess`. (Forwarded directly from `kernelbase!DecodeRemotePointer` to `NTDLL.RtlDecodeRemotePointer`.)
+Export `DecodeRemotePointer` in `kernelbase.dll` decodes remote pointer; it resolves at load time via PE export forwarding to `NTDLL.RtlDecodeRemotePointer`; reaches `ntdll!RtlDecodeRemotePointer` and transitions through `NtQueryInformationProcess`.
 
 - **Internal Behavior / Modes:** PE export forwarder resolving to `ntdll!RtlDecodeRemotePointer`; Executes 1 conditional branch(es) and 0 loop(s) across ~17 decompiled lines.
 - **Direct Callees:** `ntdll!RtlDecodeRemotePointer`
@@ -6998,7 +6998,7 @@ if (res.has_value() && (*res != 0)) { /* consume *res */ }
 
 **Kind:** `Forwarded` | **Ordinal:** `278` | **CC:** `stdcall` | **x86 stack:** `4B` | **Forwards to:** `NTDLL.RtlDecodeSystemPointer`
 
-Decodes system pointer within the NT runtime library; invoked by `cpfilters!sub_18000BBB8`, `cpfilters!sub_18000BC3C`, `cpfilters!sub_18000BD40`. (Forwarded directly from `kernelbase!DecodeSystemPointer` to `NTDLL.RtlDecodeSystemPointer`.)
+Export `DecodeSystemPointer` in `kernelbase.dll` decodes system pointer; it resolves at load time via PE export forwarding to `NTDLL.RtlDecodeSystemPointer`; reaches `ntdll!RtlDecodeSystemPointer`.
 
 - **Internal Behavior / Modes:** PE export forwarder resolving to `ntdll!RtlDecodeSystemPointer`; Straight-line execution (~7 decompiled lines, zero internal branches).
 - **Direct Callees:** `ntdll!RtlDecodeSystemPointer`
@@ -7044,7 +7044,7 @@ if (res.has_value() && (*res != 0)) { /* consume *res */ }
 
 **Kind:** `Function` | **Ordinal:** `280` | **RVA:** `0xEDB70` | **CC:** `stdcall` | **x86 stack:** `8B`
 
-Delays load failure hook within the Win32 Base subsystem; delegates to `kernelbase!DelayLoadFailureHookLookup`, `kernelbase!RaiseException`; reaches syscall(s) `NtAlertThreadByThreadIdEx`, `NtAllocateVirtualMemory`, `NtContinue`.
+Routine `DelayLoadFailureHook` in the Win32 Base subsystem (`kernelbase.dll`) implements delay load failure hook; invokes `kernelbase!DelayLoadFailureHookLookup`, `kernelbase!RaiseException`; reaches syscall(s) `NtAlertThreadByThreadIdEx`, `NtAllocateVirtualMemory`.
 
 - **Internal Behavior / Modes:** Validates nullable/required pointer parameter(s) before body execution.
 - **Direct Callees:** `kernelbase!DelayLoadFailureHookLookup`, `kernelbase!RaiseException`
@@ -7068,7 +7068,7 @@ if (res.has_value() && (*res != nullptr)) { /* consume *res */ }
 
 **Kind:** `Function` | **Ordinal:** `281` | **RVA:** `0xEDBD0` | **CC:** `stdcall` | **x86 stack:** `12B`
 
-Delays load failure hook lookup within the Win32 Base subsystem; delegates to `kernelbase!FindDll`, `kernelbase!LookupHandlerByName`, `kernelbase!LookupHandlerByOrdinal`.
+Routine `DelayLoadFailureHookLookup` in the Win32 Base subsystem (`kernelbase.dll`) implements delay load failure hook lookup; invokes `kernelbase!FindDll`, `kernelbase!LookupHandlerByName`, `kernelbase!LookupHandlerByOrdinal`.
 
 - **Internal Behavior / Modes:** Validates nullable/required pointer parameter(s) before body execution.
 - **Direct Callees:** `kernelbase!FindDll`, `kernelbase!LookupHandlerByName`, `kernelbase!LookupHandlerByOrdinal`
@@ -7319,7 +7319,7 @@ if (res.has_value() && (*res != 0)) { /* consume *res */ }
 
 **Kind:** `Function` | **Ordinal:** `292` | **RVA:** `0x14C110` | **CC:** `stdcall` | **x86 stack:** `4B`
 
-Deletes package dependency within the Win32 Base subsystem; delegates to `kernelbase!wil::details::in1diag3::Return_Hr`, `kernelbase!wil::AcquireSRWLockExclusive`, `kernelbase!EnsurePackageDependencyTransientContextListIsReady`, `kernelbase!wil::details::unique_storage<wil::details::resource_poli`; reaches syscall(s) `NtAlertThreadByThreadIdEx`, `NtQueryVirtualMemory`, `NtSetInformationThread`; synchronizes via `AcquireSRWLockExclusive`.
+Routine `DeletePackageDependency` in the Win32 Base subsystem (`kernelbase.dll`) deletes package dependency; invokes `kernelbase!wil::details::in1diag3::Return_Hr`, `kernelbase!wil::AcquireSRWLockExclusive`, `kernelbase!EnsurePackageDependencyTransientContextListIsReady`; reaches syscall(s) `NtAlertThreadByThreadIdEx`, `NtQueryVirtualMemory`.
 
 - **Internal Behavior / Modes:** Acquires synchronization primitive(s): `AcquireSRWLockExclusive`; Consults Windows feature-staging gate (`Feature_*` / WIL).
 - **Synchronization / Locks:** `AcquireSRWLockExclusive`, `SRW Lock`
@@ -7343,7 +7343,7 @@ if (res.has_value() && (*res != 0)) { /* consume *res */ }
 
 **Kind:** `Function` | **Ordinal:** `293` | **RVA:** `0x12D420` | **CC:** `stdcall` | **x86 stack:** `12B`
 
-Deletes persisted registry value within the Win32 Base subsystem; delegates to `kernelbase!GetPersistedRegistryLocationW`, `ntdll!RtlAllocateHeap`, `kernelbase!RegOpenKeyExInternalW`, `kernelbase!RegDeleteValueW`; reaches syscall(s) `NtAlertThreadByThreadIdEx`, `NtClose`, `NtOpenKey`.
+Routine `DeletePersistedRegistryValue` in the Win32 Base subsystem (`kernelbase.dll`) deletes persisted registry value; invokes `kernelbase!GetPersistedRegistryLocationW`, `ntdll!RtlAllocateHeap`, `kernelbase!RegOpenKeyExInternalW`; reaches syscall(s) `NtAlertThreadByThreadIdEx`, `NtClose`.
 
 - **Internal Behavior / Modes:** Handles standard pseudo-handle(s): `HKEY_LOCAL_MACHINE`; Reads process state from `PEB` (`NtCurrentPeb()`); Dynamically allocates temporary or output heap memory.
 - **Direct Callees:** `kernelbase!GetPersistedRegistryLocationW`, `ntdll!RtlAllocateHeap`, `kernelbase!RegOpenKeyExInternalW`, `kernelbase!RegDeleteValueW`, `kernelbase!RegCloseKey`, `ntdll!wcscpy_s`, `ntdll!wcscat_s`, `kernelbase!RegGetValueW`, `ntdll!RtlFreeHeap`
@@ -7388,7 +7388,7 @@ if (auto res = CbNt::Layers::KernelBase::InvokeDeleteProcThreadAttributeList(nul
 
 **Kind:** `Function` | **Ordinal:** `295` | **RVA:** `0xA49E0` | **CC:** `stdcall` | **x86 stack:** `8B`
 
-Deletes state atom value within the Win32 Base subsystem; delegates to `kernelbase!Logging::LogDeleteSettingInAtomStart`, `kernelbase!wil::unique_any_array_ptr<unsigned short * __ptr64,wil::`, `kernelbase!<lambda_85bc1a51b4846edbf6c6dc9859de70a3>::operator()`, `kernelbase!Logging::LogDeleteSettingInAtomStop`; reaches syscall(s) `NtAlertThreadByThreadIdEx`, `NtQueryVirtualMemory`, `NtSetInformationThread`; propagates failure codes via `SetLastError()`.
+Routine `DeleteStateAtomValue` in the Win32 Base subsystem (`kernelbase.dll`) deletes state atom value; invokes `kernelbase!Logging::LogDeleteSettingInAtomStart`, `kernelbase!wil::unique_any_array_ptr<unsigned short * __ptr64,wil::`, `kernelbase!<lambda_85bc1a51b4846edbf6c6dc9859de70a3>::operator()`; reaches syscall(s) `NtAlertThreadByThreadIdEx`, `NtQueryVirtualMemory`.
 
 - **Internal Behavior / Modes:** Checks flag/bitmask branch(es): `hr & 0x1FFF0000`; Reports failure details via thread-local `SetLastError` / `RtlSetLastWin32Error`; Consults Windows feature-staging gate (`Feature_*` / WIL).
 - **Direct Callees:** `kernelbase!Logging::LogDeleteSettingInAtomStart`, `kernelbase!wil::unique_any_array_ptr<unsigned short * __ptr64,wil::`, `kernelbase!<lambda_85bc1a51b4846edbf6c6dc9859de70a3>::operator()`, `kernelbase!Logging::LogDeleteSettingInAtomStop`, `ntdll!RtlSetLastWin32Error`, `kernelbase!Logging::LogApiSetError`, `kernelbase!wil::details::in1diag3::_Log_Hr`, `kernelbase!wil::details::in1diag3::FailFast_Hr`
@@ -7399,7 +7399,7 @@ Deletes state atom value within the Win32 Base subsystem; delegates to `kernelba
 | # | Parameter | Type | Dir | Size (x64/x86) | Description |
 | ---: | :--- | :--- | :---: | :---: | :--- |
 | 0 | `outputWords` | `std::uint16_t*` | `out` | `8/4B` | Pointer to a writable UTF-16LE wide-character buffer for output words. |
-| 1 | `contextValue` | `std::uintptr_t` | `in, opt` | `8/4B` | Value parameter (`std::uintptr_t`) specifying context value. |
+| 1 | `baseAttribute` | `std::uintptr_t` | `in, opt` | `8/4B` | `std::uintptr_t` Win32 kernelbase argument consumed by `DeleteStateAtomValue` when dispatching through `Logging::LogDeleteSettingInAtomStart`. |
 
 - **Returns:** `std::int32_t`: non-zero on success; `0` on failure with `GetLastError()` populated.
 - **Possible Error / Status Codes:** `STATUS_STACK_BUFFER_OVERRUN`, `STATUS_INVALID_PARAMETER`, `STATUS_NOT_IMPLEMENTED`, `STATUS_RESOURCE_NOT_OWNED`, `STATUS_THREAD_IS_TERMINATING`, `STATUS_SUCCESS`, `STATUS_ACCESS_DENIED`, `STATUS_NOT_SUPPORTED`
@@ -7412,7 +7412,7 @@ if (res.has_value() && (*res != 0)) { /* consume *res */ }
 
 **Kind:** `Function` | **Ordinal:** `296` | **RVA:** `0x1015A0` | **CC:** `stdcall` | **x86 stack:** `8B`
 
-Deletes state container within the Win32 Base subsystem; delegates to `kernelbase!wil::unique_any_array_ptr<unsigned short * __ptr64,wil::`, `kernelbase!<lambda_e1dd981266865e27feff80e637c4650d>::operator()`, `kernelbase!Logging::LogApiSetError`, `kernelbase!wil::details::in1diag3::_Log_Hr`; reaches syscall(s) `NtAlertThreadByThreadIdEx`, `NtQueryVirtualMemory`, `NtSetInformationThread`; propagates failure codes via `SetLastError()`.
+Routine `DeleteStateContainer` in the Win32 Base subsystem (`kernelbase.dll`) deletes state container; invokes `kernelbase!wil::unique_any_array_ptr<unsigned short * __ptr64,wil::`, `kernelbase!<lambda_e1dd981266865e27feff80e637c4650d>::operator()`, `kernelbase!Logging::LogApiSetError`; reaches syscall(s) `NtAlertThreadByThreadIdEx`, `NtQueryVirtualMemory`.
 
 - **Internal Behavior / Modes:** Checks flag/bitmask branch(es): `hr & 0x1FFF0000`; Reports failure details via thread-local `SetLastError` / `RtlSetLastWin32Error`; Consults Windows feature-staging gate (`Feature_*` / WIL).
 - **Direct Callees:** `kernelbase!wil::unique_any_array_ptr<unsigned short * __ptr64,wil::`, `kernelbase!<lambda_e1dd981266865e27feff80e637c4650d>::operator()`, `kernelbase!Logging::LogApiSetError`, `kernelbase!wil::details::in1diag3::_Log_Hr`, `kernelbase!wil::details::in1diag3::FailFast_Hr`, `ntdll!RtlSetLastWin32Error`
@@ -7423,7 +7423,7 @@ Deletes state container within the Win32 Base subsystem; delegates to `kernelbas
 | # | Parameter | Type | Dir | Size (x64/x86) | Description |
 | ---: | :--- | :--- | :---: | :---: | :--- |
 | 0 | `outputWords` | `std::uint16_t*` | `out` | `8/4B` | Pointer to a writable UTF-16LE wide-character buffer for output words. |
-| 1 | `contextValue` | `std::uintptr_t` | `in, opt` | `8/4B` | Value parameter (`std::uintptr_t`) specifying context value. |
+| 1 | `baseAttribute` | `std::uintptr_t` | `in, opt` | `8/4B` | `std::uintptr_t` Win32 kernelbase argument consumed by `DeleteStateContainer` when dispatching through `wil::unique_any_array_ptr<unsigned short * __ptr64,wil::`. |
 
 - **Returns:** `std::int32_t`: non-zero on success; `0` on failure with `GetLastError()` populated.
 - **Possible Error / Status Codes:** `STATUS_STACK_BUFFER_OVERRUN`, `STATUS_INVALID_PARAMETER`, `STATUS_NOT_IMPLEMENTED`, `STATUS_RESOURCE_NOT_OWNED`, `STATUS_THREAD_IS_TERMINATING`, `STATUS_SUCCESS`, `STATUS_ACCESS_DENIED`, `STATUS_NOT_SUPPORTED`
@@ -7436,7 +7436,7 @@ if (res.has_value() && (*res != 0)) { /* consume *res */ }
 
 **Kind:** `Function` | **Ordinal:** `297` | **RVA:** `0x118C90` | **CC:** `stdcall` | **x86 stack:** `8B`
 
-Deletes state container value within the Win32 Base subsystem; delegates to `kernelbase!Logging::LogEvent`, `kernelbase!wil::details::in1diag3::Return_HrMsg`, `kernelbase!<lambda_fc1fd5b08944a34bdae94b408390a009>::operator()`, `kernelbase!Logging::LogApiSetError`; reaches syscall(s) `NtAlertThreadByThreadIdEx`, `NtQueryVirtualMemory`, `NtSetInformationThread`; propagates failure codes via `SetLastError()`.
+Routine `DeleteStateContainerValue` in the Win32 Base subsystem (`kernelbase.dll`) deletes state container value; invokes `kernelbase!Logging::LogEvent`, `kernelbase!wil::details::in1diag3::Return_HrMsg`, `kernelbase!<lambda_fc1fd5b08944a34bdae94b408390a009>::operator()`; reaches syscall(s) `NtAlertThreadByThreadIdEx`, `NtQueryVirtualMemory`.
 
 - **Internal Behavior / Modes:** Checks flag/bitmask branch(es): `hr2 & 0x1FFF0000`; Reports failure details via thread-local `SetLastError` / `RtlSetLastWin32Error`; Consults Windows feature-staging gate (`Feature_*` / WIL).
 - **Direct Callees:** `kernelbase!Logging::LogEvent`, `kernelbase!wil::details::in1diag3::Return_HrMsg`, `kernelbase!<lambda_fc1fd5b08944a34bdae94b408390a009>::operator()`, `kernelbase!Logging::LogApiSetError`, `kernelbase!wil::details::in1diag3::_Log_Hr`, `ntdll!RtlSetLastWin32Error`, `kernelbase!wil::details::in1diag3::FailFast_Hr`
@@ -7446,8 +7446,8 @@ Deletes state container value within the Win32 Base subsystem; delegates to `ker
 
 | # | Parameter | Type | Dir | Size (x64/x86) | Description |
 | ---: | :--- | :--- | :---: | :---: | :--- |
-| 0 | `contextValue` | `std::uintptr_t` | `in, opt` | `8/4B` | Value parameter (`std::uintptr_t`) specifying context value. |
-| 1 | `contextValue2` | `std::uintptr_t` | `in, opt` | `8/4B` | Value parameter (`std::uintptr_t`) specifying context value2. |
+| 0 | `baseTarget` | `std::uintptr_t` | `in, opt` | `8/4B` | `std::uintptr_t` Win32 kernelbase argument consumed by `DeleteStateContainerValue` when dispatching through `Logging::LogEvent`. |
+| 1 | `baseAttribute` | `std::uintptr_t` | `in, opt` | `8/4B` | `std::uintptr_t` Win32 kernelbase argument consumed by `DeleteStateContainerValue` when dispatching through `Logging::LogEvent`. |
 
 - **Returns:** `std::int32_t`: non-zero on success; `0` on failure with `GetLastError()` populated.
 - **Possible Error / Status Codes:** `ERROR_OBJECT_NOT_FOUND`, `STATUS_STACK_BUFFER_OVERRUN`, `STATUS_INVALID_PARAMETER`, `STATUS_NOT_IMPLEMENTED`, `STATUS_RESOURCE_NOT_OWNED`, `STATUS_THREAD_IS_TERMINATING`, `STATUS_SUCCESS`, `STATUS_ACCESS_DENIED`, `STATUS_NOT_SUPPORTED`
@@ -7483,7 +7483,7 @@ if (res.has_value() && (*res != 0)) { /* consume *res */ }
 
 **Kind:** `Function` | **Ordinal:** `299` | **RVA:** `0x102990` | **CC:** `stdcall` | **x86 stack:** `4B`
 
-Deletes timer queue within the Win32 Base subsystem; delegates to `kernelbase!DeleteTimerQueueEx` (deletes a timer queue); reaches syscall(s) `NtAlertThreadByThreadId`, `NtAlertThreadByThreadIdEx`, `NtAllocateVirtualMemory`.
+Routine `DeleteTimerQueue` in the Win32 Base subsystem (`kernelbase.dll`) deletes timer queue; invokes `kernelbase!DeleteTimerQueueEx`; reaches syscall(s) `NtAlertThreadByThreadId`, `NtAlertThreadByThreadIdEx`.
 
 - **Internal Behavior / Modes:** Thin forwarding/tail-call wrapper delegating directly to inner implementation.
 - **Direct Callees:** `kernelbase!DeleteTimerQueueEx`
@@ -7664,7 +7664,7 @@ if (res.has_value() && (*res != 0)) { /* consume *res */ }
 
 **Kind:** `Function` | **Ordinal:** `306` | **RVA:** `0x87B40` | **CC:** `stdcall` | **x86 stack:** `4B`
 
-Disables predefined handle table internal within the Win32 Base subsystem; delegates to `ntdll!RtlAcquireSRWLockExclusive`, `kernelbase!MapPredefinedRegistryHandleToIndex`, `kernelbase!DisablePredefinedHandleTableForIndex`, `ntdll!RtlReleaseSRWLockExclusive`; reaches syscall(s) `NtAlertThreadByThreadIdEx`, `NtTerminateProcess`, `NtWaitForAlertByThreadId`; synchronizes via `RtlAcquireSRWLockExclusive`.
+Routine `DisablePredefinedHandleTableInternal` in the Win32 Base subsystem (`kernelbase.dll`) disables predefined handle table internal; invokes `ntdll!RtlAcquireSRWLockExclusive`, `kernelbase!MapPredefinedRegistryHandleToIndex`, `kernelbase!DisablePredefinedHandleTableForIndex`; reaches syscall(s) `NtAlertThreadByThreadIdEx`, `NtTerminateProcess`.
 
 - **Internal Behavior / Modes:** Acquires synchronization primitive(s): `RtlAcquireSRWLockExclusive`; Validates nullable/required pointer parameter(s) before body execution.
 - **Synchronization / Locks:** `RtlAcquireSRWLockExclusive`, `SRW Lock`
@@ -7779,7 +7779,7 @@ if (res.has_value() && (*res != 0)) { /* consume *res */ }
 
 **Kind:** `Function` | **Ordinal:** `311` | **RVA:** `0x1915C0` | **CC:** `stdcall` | **x86 stack:** `12B`
 
-Executes DNS client resolver `hostname to computer name ex w` operation in `kernelbase.dll` (UTF-16 wide-character variant); delegates to `kernelbase!RtlStringCchCopyNW`, `kernelbase!RtlStringCchLengthW`, `kernelbase!LCMapStringEx`, `kernelbase!RtlStringCchCopyW`; reaches syscall(s) `NtAlertThreadByThreadIdEx`, `NtQueryVirtualMemory`, `NtSetInformationThread`; propagates failure codes via `SetLastError()`.
+Routine `DnsHostnameToComputerNameExW` in the Win32 Base subsystem (`kernelbase.dll`) implements hostname to computer name extended (UTF-16 wide-character variant); invokes `kernelbase!RtlStringCchCopyNW`, `kernelbase!RtlStringCchLengthW`, `kernelbase!LCMapStringEx`; reaches syscall(s) `NtAlertThreadByThreadIdEx`, `NtQueryVirtualMemory`.
 
 - **Internal Behavior / Modes:** Translates failing `NTSTATUS` into Win32 `GetLastError()` via `BaseSetLastNTError`.
 - **Direct Callees:** `kernelbase!RtlStringCchCopyNW`, `kernelbase!RtlStringCchLengthW`, `kernelbase!LCMapStringEx`, `kernelbase!RtlStringCchCopyW`, `kernelbase!BaseSetLastNTError`
@@ -7906,7 +7906,7 @@ if (auto res = CbNt::Layers::KernelBase::InvokeDsFreeNameResultW(nullptr); !res.
 
 **Kind:** `Function` | **Ordinal:** `316` | **RVA:** `0x12C220` | **CC:** `stdcall` | **x86 stack:** `4B`
 
-Executes Win32 Base subsystem `ds free ngc key` operation in `kernelbase.dll`; delegates to `kernelbase!IsDsWriteNgcKeyWWorkerPresent`, `ntdsapi!MIDL_user_free`.
+Routine `DsFreeNgcKey` in the Win32 Base subsystem (`kernelbase.dll`) implements ds free ngc key; invokes `kernelbase!IsDsWriteNgcKeyWWorkerPresent`, `ntdsapi!MIDL_user_free`.
 
 - **Internal Behavior / Modes:** Executes 1 conditional branch(es) and 0 loop(s) across ~8 decompiled lines.
 - **Direct Callees:** `kernelbase!IsDsWriteNgcKeyWWorkerPresent`, `ntdsapi!MIDL_user_free`
@@ -8001,7 +8001,7 @@ if (res.has_value()) { /* consume *res */ }
 
 **Kind:** `Function` | **Ordinal:** `320` | **RVA:** `0x12C370` | **CC:** `stdcall` | **x86 stack:** `16B`
 
-Executes Win32 Base subsystem `ds read ngc key w` operation in `kernelbase.dll` (UTF-16 wide-character variant); delegates to `kernelbase!IsDsWriteNgcKeyWWorkerPresent`, `ntdsapi!DsReadNgcKeyWWorker`; propagates failure codes via `SetLastError()`.
+Compatibility stub `DsReadNgcKeyW` in the Win32 Base subsystem (`kernelbase.dll`) preserves ABI entry-point presence for legacy callers and returns `STATUS_NOT_IMPLEMENTED` without modifying state.
 
 - **Internal Behavior / Modes:** Translates failing `NTSTATUS` into Win32 `GetLastError()` via `BaseSetLastNTError`.
 - **Direct Callees:** `kernelbase!IsDsWriteNgcKeyWWorkerPresent`, `ntdsapi!DsReadNgcKeyWWorker`, `kernelbase!BaseSetLastNTError`
@@ -8010,9 +8010,9 @@ Executes Win32 Base subsystem `ds read ngc key w` operation in `kernelbase.dll` 
 
 | # | Parameter | Type | Dir | Size (x64/x86) | Description |
 | ---: | :--- | :--- | :---: | :---: | :--- |
-| 0 | `contextValue` | `std::uintptr_t` | `in, opt` | `8/4B` | Value parameter (`std::uintptr_t`) specifying context value. |
-| 1 | `contextValue2` | `std::uintptr_t` | `in, opt` | `8/4B` | Value parameter (`std::uintptr_t`) specifying context value2. |
-| 2 | `outValue` | `std::uint32_t*` | `out` | `8/4B` | Pointer (`std::uint32_t*`) to caller-supplied storage receiving out value on output. |
+| 0 | `__int64` | `std::uintptr_t` | `in, opt` | `8/4B` | `std::uintptr_t` argument (`__int64`) recovered from cross-module export declaration for Win32 kernelbase routine `DsReadNgcKeyW`. |
+| 1 | `__int64Primary` | `std::uintptr_t` | `in, opt` | `8/4B` | `std::uintptr_t` argument (`__int64Primary`) recovered from cross-module export declaration for Win32 kernelbase routine `DsReadNgcKeyW`. |
+| 2 | `baseValueOut` | `std::uint32_t*` | `out` | `8/4B` | Writable `std::uint32_t*` destination populated by `DsReadNgcKeyW` with Win32 kernelbase output data. |
 | 3 | `outQword` | `std::uint64_t*` | `out` | `8/4B` | Pointer (`std::uint64_t*`) to caller-supplied storage receiving out qword on output. |
 
 - **Returns:** `std::uint32_t`: non-zero on success; `0` on failure with `GetLastError()` populated.
@@ -8051,7 +8051,7 @@ if (res.has_value()) { /* consume *res */ }
 
 **Kind:** `Function` | **Ordinal:** `322` | **RVA:** `0x12C430` | **CC:** `stdcall` | **x86 stack:** `16B`
 
-Executes Win32 Base subsystem `ds write ngc key w` operation in `kernelbase.dll` (UTF-16 wide-character variant); delegates to `kernelbase!IsDsWriteNgcKeyWWorkerPresent`, `ntdsapi!DsWriteNgcKeyWWorker`; propagates failure codes via `SetLastError()`.
+Compatibility stub `DsWriteNgcKeyW` in the Win32 Base subsystem (`kernelbase.dll`) preserves ABI entry-point presence for legacy callers and returns `STATUS_NOT_IMPLEMENTED` without modifying state.
 
 - **Internal Behavior / Modes:** Translates failing `NTSTATUS` into Win32 `GetLastError()` via `BaseSetLastNTError`.
 - **Direct Callees:** `kernelbase!IsDsWriteNgcKeyWWorkerPresent`, `ntdsapi!DsWriteNgcKeyWWorker`, `kernelbase!BaseSetLastNTError`
@@ -8060,10 +8060,10 @@ Executes Win32 Base subsystem `ds write ngc key w` operation in `kernelbase.dll`
 
 | # | Parameter | Type | Dir | Size (x64/x86) | Description |
 | ---: | :--- | :--- | :---: | :---: | :--- |
-| 0 | `contextValue` | `std::uintptr_t` | `in, opt` | `8/4B` | Value parameter (`std::uintptr_t`) specifying context value. |
-| 1 | `contextValue2` | `std::uintptr_t` | `in, opt` | `8/4B` | Value parameter (`std::uintptr_t`) specifying context value2. |
+| 0 | `__int64` | `std::uintptr_t` | `in, opt` | `8/4B` | `std::uintptr_t` argument (`__int64`) recovered from cross-module export declaration for Win32 kernelbase routine `DsWriteNgcKeyW`. |
+| 1 | `__int64Primary` | `std::uintptr_t` | `in, opt` | `8/4B` | `std::uintptr_t` argument (`__int64Primary`) recovered from cross-module export declaration for Win32 kernelbase routine `DsWriteNgcKeyW`. |
 | 2 | `value` | `std::int32_t` | `in` | `4/4B` | Value parameter (`std::int32_t`) specifying value. |
-| 3 | `contextValue3` | `std::uintptr_t` | `in, opt` | `8/4B` | Value parameter (`std::uintptr_t`) specifying context value3. |
+| 3 | `__int64Secondary` | `std::uintptr_t` | `in, opt` | `8/4B` | `std::uintptr_t` argument (`__int64Secondary`) recovered from cross-module export declaration for Win32 kernelbase routine `DsWriteNgcKeyW`. |
 
 - **Returns:** `std::uint32_t`: non-zero on success; `0` on failure with `GetLastError()` populated.
 - **Possible Error / Status Codes:** `ERROR_CALL_NOT_IMPLEMENTED`
@@ -8106,7 +8106,7 @@ if (res.has_value() && (*res != 0)) { /* consume *res */ }
 
 **Kind:** `Function` | **Ordinal:** `324` | **RVA:** `0xF13D0` | **CC:** `stdcall` | **x86 stack:** `4B`
 
-Duplicates state container handle within the Win32 Base subsystem; delegates to `kernelbase!wil::unique_any_array_ptr<unsigned short * __ptr64,wil::`, `kernelbase!<lambda_2772e6d0e5497c1133280029e5036ae7>::operator()`, `kernelbase!wil::details::in1diag3::FailFast_Hr`; reaches syscall(s) `NtAlertThreadByThreadIdEx`, `NtQueryVirtualMemory`, `NtSetInformationThread`; propagates failure codes via `SetLastError()`.
+Routine `DuplicateStateContainerHandle` in the Win32 Base subsystem (`kernelbase.dll`) duplicates state container handle; invokes `kernelbase!wil::unique_any_array_ptr<unsigned short * __ptr64,wil::`, `kernelbase!<lambda_2772e6d0e5497c1133280029e5036ae7>::operator()`, `ntdll!RtlSetLastWin32Error`; reaches syscall(s) `NtAlertThreadByThreadIdEx`, `NtQueryVirtualMemory`.
 
 - **Internal Behavior / Modes:** Checks flag/bitmask branch(es): `hr & 0x1FFF0000`; Reports failure details via thread-local `SetLastError` / `RtlSetLastWin32Error`; Consults Windows feature-staging gate (`Feature_*` / WIL).
 - **Direct Callees:** `kernelbase!wil::unique_any_array_ptr<unsigned short * __ptr64,wil::`, `kernelbase!<lambda_2772e6d0e5497c1133280029e5036ae7>::operator()`, `ntdll!RtlSetLastWin32Error`, `kernelbase!wil::details::in1diag3::FailFast_Hr`
@@ -8207,7 +8207,7 @@ if (res.has_value() && (*res != 0)) { /* consume *res */ }
 
 **Kind:** `Function` | **Ordinal:** `328` | **RVA:** `0x12DA90` | **CC:** `stdcall` | **x86 stack:** `8B`
 
-Enables process optional x state features within the Win32 Base subsystem; delegates to `kernelbase!GetEnabledXStateFeatures`, `ntdll!NtSetInformationProcess`; reaches syscall(s) `NtSetInformationProcess`; propagates failure codes via `SetLastError()`.
+Routine `EnableProcessOptionalXStateFeatures` in the Win32 Base subsystem (`kernelbase.dll`) enables process optional x state features; invokes `kernelbase!GetEnabledXStateFeatures`, `kernelbase!BaseSetLastNTError`, `ntdll!NtSetInformationProcess`; reaches syscall(s) `NtSetInformationProcess`.
 
 - **Internal Behavior / Modes:** Handles standard pseudo-handle(s): `NtCurrentProcess`; Reads process state from `PEB` (`NtCurrentPeb()`); Translates failing `NTSTATUS` into Win32 `GetLastError()` via `BaseSetLastNTError`.
 - **Direct Callees:** `kernelbase!GetEnabledXStateFeatures`, `kernelbase!BaseSetLastNTError`, `ntdll!NtSetInformationProcess`
@@ -8230,7 +8230,7 @@ if (res.has_value() && (*res != 0)) { /* consume *res */ }
 
 **Kind:** `Forwarded` | **Ordinal:** `329` | **CC:** `stdcall` | **x86 stack:** `4B` | **Forwards to:** `NTDLL.RtlEncodePointer`
 
-Encodes pointer within the NT runtime library; delegates to `ntdll!NtQueryInformationProcess`, `ntdll!RtlRaiseStatus`; reaches syscall(s) `NtQueryInformationProcess`. (Forwarded directly from `kernelbase!EncodePointer` to `NTDLL.RtlEncodePointer`.)
+Export `EncodePointer` in `kernelbase.dll` encodes pointer; it resolves at load time via PE export forwarding to `NTDLL.RtlEncodePointer`; reaches `ntdll!RtlEncodePointer` and transitions through `NtQueryInformationProcess`.
 
 - **Internal Behavior / Modes:** PE export forwarder resolving to `ntdll!RtlEncodePointer`; Handles standard pseudo-handle(s): `NtCurrentProcess`.
 - **Direct Callees:** `ntdll!RtlEncodePointer`
@@ -8252,7 +8252,7 @@ if (res.has_value() && (*res != nullptr)) { /* consume *res */ }
 
 **Kind:** `Forwarded` | **Ordinal:** `330` | **CC:** `stdcall` | **x86 stack:** `12B` | **Forwards to:** `NTDLL.RtlEncodeRemotePointer`
 
-Encodes remote pointer within the NT runtime library; delegates to `ntdll!NtQueryInformationProcess` (ntQueryInformationProcess may be altered or unavailable in future versions of Windows); reaches syscall(s) `NtQueryInformationProcess`. (Forwarded directly from `kernelbase!EncodeRemotePointer` to `NTDLL.RtlEncodeRemotePointer`.)
+Export `EncodeRemotePointer` in `kernelbase.dll` encodes remote pointer; it resolves at load time via PE export forwarding to `NTDLL.RtlEncodeRemotePointer`; reaches `ntdll!RtlEncodeRemotePointer` and transitions through `NtQueryInformationProcess`.
 
 - **Internal Behavior / Modes:** PE export forwarder resolving to `ntdll!RtlEncodeRemotePointer`; Executes 1 conditional branch(es) and 0 loop(s) across ~17 decompiled lines.
 - **Direct Callees:** `ntdll!RtlEncodeRemotePointer`
@@ -8277,7 +8277,7 @@ if (res.has_value() && (*res != 0)) { /* consume *res */ }
 
 **Kind:** `Forwarded` | **Ordinal:** `331` | **CC:** `stdcall` | **x86 stack:** `4B` | **Forwards to:** `NTDLL.RtlEncodeSystemPointer`
 
-Encodes system pointer within the NT runtime library; invoked by `cpfilters!sub_18000C0D8`, `jscript9!Math::Rand`, `jscript9legacy!Math::Rand`. (Forwarded directly from `kernelbase!EncodeSystemPointer` to `NTDLL.RtlEncodeSystemPointer`.)
+Export `EncodeSystemPointer` in `kernelbase.dll` encodes system pointer; it resolves at load time via PE export forwarding to `NTDLL.RtlEncodeSystemPointer`; reaches `ntdll!RtlEncodeSystemPointer`.
 
 - **Internal Behavior / Modes:** PE export forwarder resolving to `ntdll!RtlEncodeSystemPointer`; Straight-line execution (~7 decompiled lines, zero internal branches).
 - **Direct Callees:** `ntdll!RtlEncodeSystemPointer`
@@ -8298,7 +8298,7 @@ if (res.has_value() && (*res != nullptr)) { /* consume *res */ }
 
 **Kind:** `Function` | **Ordinal:** `332` | **RVA:** `0x108D40` | **CC:** `stdcall` | **x86 stack:** `4B`
 
-Enters critical policy section internal within the Win32 Base subsystem; delegates to `kernelbase!IsRsopLoggingEnabledInternalWorkerPresent`, `gpapi!EnterCriticalPolicySectionInternalWorker`; propagates failure codes via `SetLastError()`.
+Compatibility stub `EnterCriticalPolicySectionInternal` in the Win32 Base subsystem (`kernelbase.dll`) preserves ABI entry-point presence for legacy callers and returns `STATUS_NOT_IMPLEMENTED` without modifying state.
 
 - **Internal Behavior / Modes:** Translates failing `NTSTATUS` into Win32 `GetLastError()` via `BaseSetLastNTError`.
 - **Direct Callees:** `kernelbase!IsRsopLoggingEnabledInternalWorkerPresent`, `gpapi!EnterCriticalPolicySectionInternalWorker`, `kernelbase!BaseSetLastNTError`
@@ -8787,7 +8787,7 @@ if (res.has_value() && (*res != 0)) { /* consume *res */ }
 
 **Kind:** `Function` | **Ordinal:** `351` | **RVA:** `0x181F30` | **CC:** `stdcall` | **x86 stack:** `16B`
 
-Enumerates resource names a within the Win32 Base subsystem (ANSI narrow-character variant); delegates to `kernelbase!EnumResourceNamesExA` (enumerates resources of a specified type that are associated with a specified binary module); reaches syscall(s) `NtAlertThreadByThreadIdEx`, `NtAllocateVirtualMemory`, `NtContinueEx`.
+Routine `EnumResourceNamesA` in the Win32 Base subsystem (`kernelbase.dll`) implements resource names (ANSI multi-byte variant); invokes `kernelbase!EnumResourceNamesExA`; reaches syscall(s) `NtAlertThreadByThreadIdEx`, `NtAllocateVirtualMemory`.
 
 - **Internal Behavior / Modes:** Thin forwarding/tail-call wrapper delegating directly to inner implementation.
 - **Direct Callees:** `kernelbase!EnumResourceNamesExA`
@@ -8868,7 +8868,7 @@ if (res.has_value() && (*res != 0)) { /* consume *res */ }
 
 **Kind:** `Function` | **Ordinal:** `354` | **RVA:** `0x91110` | **CC:** `stdcall` | **x86 stack:** `16B`
 
-Enumerates resource names w within the Win32 Base subsystem (UTF-16 wide-character variant); delegates to `kernelbase!EnumResourceNamesInternal`.
+Routine `EnumResourceNamesW` in the Win32 Base subsystem (`kernelbase.dll`) implements resource names (UTF-16 wide-character variant); invokes `kernelbase!EnumResourceNamesInternal`.
 
 - **Internal Behavior / Modes:** Thin forwarding/tail-call wrapper delegating directly to inner implementation.
 - **Direct Callees:** `kernelbase!EnumResourceNamesInternal`
@@ -9219,7 +9219,7 @@ if (res.has_value() && (*res != 0)) { /* consume *res */ }
 
 **Kind:** `Function` | **Ordinal:** `368` | **RVA:** `0x44100` | **CC:** `stdcall` | **x86 stack:** `24B`
 
-Enumerates extension names within the Win32 Base subsystem; delegates to `kernelbase!GetNormalizedExtensionCategory`, `kernelbase!ARI::Identity::Convert<...>::PackageIdBasicFromFullName`, `kernelbase!wil::details::in1diag3::Return_Hr`, `kernelbase!VerifyExtension`; reaches syscall(s) `NtAllocateVirtualMemory`, `NtClose`, `NtQueryInformationToken`.
+Routine `EnumerateExtensionNames` in the Win32 Base subsystem (`kernelbase.dll`) enumerates extension names; invokes `kernelbase!GetNormalizedExtensionCategory`, `ntdll!memset`, `kernelbase!ARI::Identity::Convert<...>::PackageIdBasicFromFullName`; reaches syscall(s) `NtAllocateVirtualMemory`, `NtClose`.
 
 - **Internal Behavior / Modes:** Handles standard pseudo-handle(s): `HKEY_LOCAL_MACHINE`; Consults Windows feature-staging gate (`Feature_*` / WIL).
 - **Direct Callees:** `kernelbase!GetNormalizedExtensionCategory`, `ntdll!memset`, `kernelbase!ARI::Identity::Convert<...>::PackageIdBasicFromFullName`, `kernelbase!wil::details::in1diag3::Return_Hr`, `kernelbase!VerifyExtension`, `kernelbase!GetExtensionRegPath`, `kernelbase!Common::RegistryKey::Open`, `kernelbase!Common::GlobalHeap::Free`, `kernelbase!Common::RegistryKey::EnumKey`, `kernelbase!StringCchCopyW`
@@ -9233,7 +9233,7 @@ Enumerates extension names within the Win32 Base subsystem; delegates to `kernel
 | 1 | `outputWords` | `std::uint16_t*` | `out` | `8/4B` | Pointer to a writable UTF-16LE wide-character buffer for output words. |
 | 2 | `context` | `void*` | `in, opt` | `8/4B` | Pointer (`void*`) referencing context storage. |
 | 3 | `outputWords2` | `std::uint16_t*` | `out` | `8/4B` | Pointer to a writable UTF-16LE wide-character buffer for output words2. |
-| 4 | `contextValue` | `std::uintptr_t` | `in, opt` | `8/4B` | Value parameter (`std::uintptr_t`) specifying context value. |
+| 4 | `cchDest` | `std::uintptr_t` | `in, opt` | `8/4B` | `std::uintptr_t` argument forwarded by `EnumerateExtensionNames` directly into `StringCchCopyW` (slot 1) during Win32 kernelbase processing. |
 | 5 | `outputWords3` | `std::uint16_t*` | `out` | `8/4B` | Pointer to a writable UTF-16LE wide-character buffer for output words3. |
 
 - **Returns:** Returns `std::int32_t`.
@@ -9247,7 +9247,7 @@ if (res.has_value() && (*res != 0)) { /* consume *res */ }
 
 **Kind:** `Function` | **Ordinal:** `369` | **RVA:** `0x118DC0` | **CC:** `stdcall` | **x86 stack:** `12B`
 
-Enumerates state atom values within the Win32 Base subsystem; delegates to `kernelbase!<lambda_5bd7bf6c6e88f50140dba92ca1fa07c3>::operator()`, `kernelbase!Logging::LogApiSetError`, `kernelbase!wil::details::in1diag3::_Log_Hr`, `kernelbase!wil::details::in1diag3::FailFast_Hr`; reaches syscall(s) `NtAlertThreadByThreadIdEx`, `NtQueryVirtualMemory`, `NtSetInformationThread`; propagates failure codes via `SetLastError()`.
+Routine `EnumerateStateAtomValues` in the Win32 Base subsystem (`kernelbase.dll`) enumerates state atom values; invokes `kernelbase!<lambda_5bd7bf6c6e88f50140dba92ca1fa07c3>::operator()`, `kernelbase!Logging::LogApiSetError`, `kernelbase!wil::details::in1diag3::_Log_Hr`; reaches syscall(s) `NtAlertThreadByThreadIdEx`, `NtQueryVirtualMemory`.
 
 - **Internal Behavior / Modes:** Checks flag/bitmask branch(es): `hr & 0x1FFF0000`; Reports failure details via thread-local `SetLastError` / `RtlSetLastWin32Error`; Consults Windows feature-staging gate (`Feature_*` / WIL).
 - **Direct Callees:** `kernelbase!<lambda_5bd7bf6c6e88f50140dba92ca1fa07c3>::operator()`, `kernelbase!Logging::LogApiSetError`, `kernelbase!wil::details::in1diag3::_Log_Hr`, `ntdll!RtlSetLastWin32Error`, `kernelbase!wil::details::in1diag3::FailFast_Hr`
@@ -9257,9 +9257,9 @@ Enumerates state atom values within the Win32 Base subsystem; delegates to `kern
 
 | # | Parameter | Type | Dir | Size (x64/x86) | Description |
 | ---: | :--- | :--- | :---: | :---: | :--- |
-| 0 | `contextValue` | `std::uintptr_t` | `in, opt` | `8/4B` | Value parameter (`std::uintptr_t`) specifying context value. |
-| 1 | `contextValue2` | `std::uintptr_t` | `in, opt` | `8/4B` | Value parameter (`std::uintptr_t`) specifying context value2. |
-| 2 | `contextValue3` | `std::uintptr_t` | `in, opt` | `8/4B` | Value parameter (`std::uintptr_t`) specifying context value3. |
+| 0 | `baseSubject` | `std::uintptr_t` | `in, opt` | `8/4B` | `std::uintptr_t` Win32 kernelbase argument consumed by `EnumerateStateAtomValues` when dispatching through `<lambda_5bd7bf6c6e88f50140dba92ca1fa07c3>::operator()`. |
+| 1 | `baseAttribute` | `std::uintptr_t` | `in, opt` | `8/4B` | `std::uintptr_t` Win32 kernelbase argument consumed by `EnumerateStateAtomValues` when dispatching through `<lambda_5bd7bf6c6e88f50140dba92ca1fa07c3>::operator()`. |
+| 2 | `baseControl` | `std::uintptr_t` | `in, opt` | `8/4B` | `std::uintptr_t` Win32 kernelbase argument consumed by `EnumerateStateAtomValues` when dispatching through `<lambda_5bd7bf6c6e88f50140dba92ca1fa07c3>::operator()`. |
 
 - **Returns:** `std::int32_t`: non-zero on success; `0` on failure with `GetLastError()` populated.
 - **Possible Error / Status Codes:** `STATUS_STACK_BUFFER_OVERRUN`, `STATUS_INVALID_PARAMETER`, `STATUS_NOT_IMPLEMENTED`, `STATUS_RESOURCE_NOT_OWNED`, `STATUS_THREAD_IS_TERMINATING`, `STATUS_SUCCESS`, `STATUS_ACCESS_DENIED`, `STATUS_NOT_SUPPORTED`
@@ -9272,7 +9272,7 @@ if (res.has_value() && (*res != 0)) { /* consume *res */ }
 
 **Kind:** `Function` | **Ordinal:** `370` | **RVA:** `0x118E80` | **CC:** `stdcall` | **x86 stack:** `16B`
 
-Enumerates state container items within the Win32 Base subsystem; delegates to `kernelbase!<lambda_253722370fa1676df8533048e1f6d38c>::operator()`, `kernelbase!Logging::LogApiSetError`, `kernelbase!wil::details::in1diag3::_Log_Hr`, `kernelbase!wil::details::in1diag3::FailFast_Hr`; reaches syscall(s) `NtAlertThreadByThreadIdEx`, `NtQueryVirtualMemory`, `NtSetInformationThread`; propagates failure codes via `SetLastError()`.
+Routine `EnumerateStateContainerItems` in the Win32 Base subsystem (`kernelbase.dll`) enumerates state container items; invokes `kernelbase!<lambda_253722370fa1676df8533048e1f6d38c>::operator()`, `kernelbase!Logging::LogApiSetError`, `kernelbase!wil::details::in1diag3::_Log_Hr`; reaches syscall(s) `NtAlertThreadByThreadIdEx`, `NtQueryVirtualMemory`.
 
 - **Internal Behavior / Modes:** Checks flag/bitmask branch(es): `hr & 0x1FFF0000`; Reports failure details via thread-local `SetLastError` / `RtlSetLastWin32Error`; Consults Windows feature-staging gate (`Feature_*` / WIL).
 - **Direct Callees:** `kernelbase!<lambda_253722370fa1676df8533048e1f6d38c>::operator()`, `kernelbase!Logging::LogApiSetError`, `kernelbase!wil::details::in1diag3::_Log_Hr`, `ntdll!RtlSetLastWin32Error`, `kernelbase!wil::details::in1diag3::FailFast_Hr`
@@ -10200,7 +10200,7 @@ if (res.has_value() && (*res != nullptr)) { /* consume *res */ }
 
 **Kind:** `Function` | **Ordinal:** `407` | **RVA:** `0x1051D0` | **CC:** `stdcall` | **x86 stack:** `24B`
 
-Searches for first file ex from app w within the Win32 Base subsystem (UTF-16 wide-character variant); delegates to `kernelbase!Win32::FileAPIs::ScopedDisableBrokering::ScopedDisableBr`, `kernelbase!FindFirstFileExW`, `kernelbase!Win32::FileAPIs::ScopedDisableBrokering::IsRequiredApiSe`, `kernelbase!`anonymous namespace'::ShouldBrokerFromAppApi`; reaches syscall(s) `NtAllocateVirtualMemory`, `NtClose`, `NtContinueEx`; propagates failure codes via `SetLastError()`.
+Routine `FindFirstFileExFromAppW` in the Win32 Base subsystem (`kernelbase.dll`) searches for first file extended from app (UTF-16 wide-character variant); invokes `kernelbase!Win32::FileAPIs::ScopedDisableBrokering::ScopedDisableBr`, `kernelbase!FindFirstFileExW`, `kernelbase!Win32::FileAPIs::ScopedDisableBrokering::IsRequiredApiSe`; reaches syscall(s) `NtAllocateVirtualMemory`, `NtClose` and returns object handle.
 
 - **Internal Behavior / Modes:** Accesses per-thread `TEB` state (`NtCurrentTeb()`); Reports failure details via thread-local `SetLastError` / `RtlSetLastWin32Error`.
 - **Direct Callees:** `kernelbase!Win32::FileAPIs::ScopedDisableBrokering::ScopedDisableBr`, `kernelbase!FindFirstFileExW`, `kernelbase!Win32::FileAPIs::ScopedDisableBrokering::IsRequiredApiSe`, `kernelbase!`anonymous namespace'::ShouldBrokerFromAppApi`, `kernelbase!FindClose`, `kernelbase!wil::last_error_context::~last_error_context`, `windows.storage.onecore!BrokeredFindFirstFileExW`, `ntdll!RtlSetLastWin32Error`
@@ -10593,7 +10593,7 @@ if (res.has_value() && (*res != 0)) { /* consume *res */ }
 
 **Kind:** `Function` | **Ordinal:** `422` | **RVA:** `0x14C260` | **CC:** `stdcall` | **x86 stack:** `12B`
 
-Searches for package dependency within the Win32 Base subsystem; delegates to `kernelbase!wil::details::in1diag3::Return_Hr`, `windows.staterepositoryclient!SRFindPackageDependency`.
+Routine `FindPackageDependency` in the Win32 Base subsystem (`kernelbase.dll`) searches for package dependency; invokes `kernelbase!wil::details::in1diag3::Return_Hr`, `windows.staterepositoryclient!SRFindPackageDependency`; reports status codes such as `E_INVALIDARG`, `S_OK`.
 
 - **Internal Behavior / Modes:** Consults Windows feature-staging gate (`Feature_*` / WIL); Validates nullable/required pointer parameter(s) before body execution.
 - **Direct Callees:** `kernelbase!wil::details::in1diag3::Return_Hr`, `windows.staterepositoryclient!SRFindPackageDependency`
@@ -10603,7 +10603,7 @@ Searches for package dependency within the Win32 Base subsystem; delegates to `k
 | # | Parameter | Type | Dir | Size (x64/x86) | Description |
 | ---: | :--- | :--- | :---: | :---: | :--- |
 | 0 | `outInt64` | `std::int64_t*` | `out` | `8/4B` | Pointer (`std::int64_t*`) to caller-supplied storage receiving out int64 on output. |
-| 1 | `outValue` | `std::uint32_t*` | `out` | `8/4B` | Pointer (`std::uint32_t*`) to caller-supplied storage receiving out value on output. |
+| 1 | `packageDependencyIdsCount` | `std::uint32_t*` | `out` | `8/4B` | `std::uint32_t*` argument forwarded by `FindPackageDependency` directly into `SRFindPackageDependency` (slot 1) during Win32 kernelbase processing. |
 | 2 | `outPointer` | `void**` | `out` | `8/4B` | Address of a pointer variable (`void**`) that receives the returned out pointer. |
 
 - **Returns:** Returns `std::int32_t`.
@@ -10652,7 +10652,7 @@ if (res.has_value() && (*res != 0)) { /* consume *res */ }
 
 **Kind:** `Function` | **Ordinal:** `424` | **RVA:** `0x93640` | **CC:** `stdcall` | **x86 stack:** `16B`
 
-Searches for resource ex w within the Win32 Base subsystem (UTF-16 wide-character variant); delegates to `kernelbase!BaseDllMapResourceIdW`, `ntdll!LdrFindResource_U`, `ntdll!RtlFreeHeap`; reaches syscall(s) `NtAlertThreadByThreadIdEx`, `NtAllocateVirtualMemory`, `NtContinueEx`; propagates failure codes via `SetLastError()`.
+Routine `FindResourceExW` in the Win32 Base subsystem (`kernelbase.dll`) searches for resource extended (UTF-16 wide-character variant); invokes `kernelbase!BaseDllMapResourceIdW`, `ntdll!LdrFindResource_U`, `ntdll!RtlFreeHeap`; reaches syscall(s) `NtAlertThreadByThreadIdEx`, `NtAllocateVirtualMemory`.
 
 - **Internal Behavior / Modes:** Reads process state from `PEB` (`NtCurrentPeb()`); Translates failing `NTSTATUS` into Win32 `GetLastError()` via `BaseSetLastNTError`.
 - **Direct Callees:** `kernelbase!BaseDllMapResourceIdW`, `ntdll!LdrFindResource_U`, `ntdll!RtlFreeHeap`, `kernelbase!BaseSetLastNTError`
@@ -10678,7 +10678,7 @@ if (res.has_value()) { /* consume *res */ }
 
 **Kind:** `Function` | **Ordinal:** `425` | **RVA:** `0xF0AB0` | **CC:** `stdcall` | **x86 stack:** `12B`
 
-Searches for resource w within the Win32 Base subsystem (UTF-16 wide-character variant); delegates to `kernelbase!FindResourceExW`; reaches syscall(s) `NtAlertThreadByThreadIdEx`, `NtAllocateVirtualMemory`, `NtContinueEx`.
+Routine `FindResourceW` in the Win32 Base subsystem (`kernelbase.dll`) searches for resource (UTF-16 wide-character variant); invokes `kernelbase!FindResourceExW`; reaches syscall(s) `NtAlertThreadByThreadIdEx`, `NtAllocateVirtualMemory`.
 
 - **Internal Behavior / Modes:** Thin forwarding/tail-call wrapper delegating directly to inner implementation.
 - **Direct Callees:** `kernelbase!FindResourceExW`
@@ -10822,7 +10822,7 @@ if (res.has_value() && (*res != nullptr)) { /* consume *res */ }
 
 **Kind:** `Forwarded` | **Ordinal:** `431` | **CC:** `stdcall` | **x86 stack:** `4B` | **Forwards to:** `NTDLL.RtlFlsGetValue2`
 
-Executes NT runtime library `fls get value2` operation in `ntdll.dll`. (Forwarded directly from `kernelbase!FlsGetValue2` to `NTDLL.RtlFlsGetValue2`.)
+Export `FlsGetValue2` in `kernelbase.dll` implements fls get value 2; it resolves at load time via PE export forwarding to `NTDLL.RtlFlsGetValue2`; reaches `ntdll!RtlFlsGetValue2`.
 
 - **Internal Behavior / Modes:** PE export forwarder resolving to `ntdll!RtlFlsGetValue2`; Accesses per-thread `TEB` state (`NtCurrentTeb()`); Validates nullable/required pointer parameter(s) before body execution.
 - **Direct Callees:** `ntdll!RtlFlsGetValue2`
@@ -11012,7 +11012,7 @@ const bool ok = result && *result == 4 && text[1] == '4' && !text[3];
 
 **Kind:** `Function` | **Ordinal:** `439` | **RVA:** `0x12B680` | **CC:** `stdcall` | **x86 stack:** `4B`
 
-Executes Win32 Base subsystem `force sync fg policy internal` operation in `kernelbase.dll`; delegates to `kernelbase!IsRsopLoggingEnabledInternalWorkerPresent`, `gpapi!ForceSyncFgPolicyInternalWorker`; propagates failure codes via `SetLastError()`.
+Compatibility stub `ForceSyncFgPolicyInternal` in the Win32 Base subsystem (`kernelbase.dll`) preserves ABI entry-point presence for legacy callers and returns `STATUS_NOT_IMPLEMENTED` without modifying state.
 
 - **Internal Behavior / Modes:** Translates failing `NTSTATUS` into Win32 `GetLastError()` via `BaseSetLastNTError`.
 - **Direct Callees:** `kernelbase!IsRsopLoggingEnabledInternalWorkerPresent`, `gpapi!ForceSyncFgPolicyInternalWorker`, `kernelbase!BaseSetLastNTError`
@@ -11221,7 +11221,7 @@ if (block) {
 
 **Kind:** `Function` | **Ordinal:** `447` | **RVA:** `0x12B6D0` | **CC:** `stdcall` | **x86 stack:** `4B`
 
-Releases gpo list internal a within the Win32 Base subsystem (ANSI narrow-character variant); delegates to `kernelbase!IsRsopLoggingEnabledInternalWorkerPresent`, `gpapi!FreeGPOListInternalAWorker`; propagates failure codes via `SetLastError()`.
+Compatibility stub `FreeGPOListInternalA` in the Win32 Base subsystem (`kernelbase.dll`) preserves ABI entry-point presence for legacy callers and returns `STATUS_NOT_IMPLEMENTED` without modifying state.
 
 - **Internal Behavior / Modes:** Translates failing `NTSTATUS` into Win32 `GetLastError()` via `BaseSetLastNTError`.
 - **Direct Callees:** `kernelbase!IsRsopLoggingEnabledInternalWorkerPresent`, `gpapi!FreeGPOListInternalAWorker`, `kernelbase!BaseSetLastNTError`
@@ -11243,7 +11243,7 @@ if (res.has_value() && (*res != 0)) { /* consume *res */ }
 
 **Kind:** `Function` | **Ordinal:** `448` | **RVA:** `0x12B710` | **CC:** `stdcall` | **x86 stack:** `4B`
 
-Releases gpo list internal w within the Win32 Base subsystem (UTF-16 wide-character variant); delegates to `kernelbase!IsRsopLoggingEnabledInternalWorkerPresent`, `gpapi!FreeGPOListInternalWWorker`; propagates failure codes via `SetLastError()`.
+Compatibility stub `FreeGPOListInternalW` in the Win32 Base subsystem (`kernelbase.dll`) preserves ABI entry-point presence for legacy callers and returns `STATUS_NOT_IMPLEMENTED` without modifying state.
 
 - **Internal Behavior / Modes:** Translates failing `NTSTATUS` into Win32 `GetLastError()` via `BaseSetLastNTError`.
 - **Direct Callees:** `kernelbase!IsRsopLoggingEnabledInternalWorkerPresent`, `gpapi!FreeGPOListInternalWWorker`, `kernelbase!BaseSetLastNTError`
@@ -11404,7 +11404,7 @@ if (res.has_value() && (*res != 0)) { /* consume *res */ }
 
 **Kind:** `Function` | **Ordinal:** `455` | **RVA:** `0x15BE80` | **CC:** `stdcall` | **x86 stack:** `8B`
 
-Generates console ctrl event within the Win32 Base subsystem; delegates to `ntdll!RtlNtStatusToDosError`, `kernelbase!ConsoleCallServer`; reaches syscall(s) `NtAlertThreadByThreadIdEx`, `NtAllocateVirtualMemory`, `NtContinue`; propagates failure codes via `SetLastError()`.
+Routine `GenerateConsoleCtrlEvent` in the Win32 Base subsystem (`kernelbase.dll`) implements generate console ctrl event; invokes `ntdll!memset`, `ntdll!RtlNtStatusToDosError`, `ntdll!RtlSetLastWin32Error`; reaches syscall(s) `NtAlertThreadByThreadIdEx`, `NtAllocateVirtualMemory`.
 
 - **Internal Behavior / Modes:** Maps `NTSTATUS` to Win32 error code via `RtlNtStatusToDosError`.
 - **Direct Callees:** `ntdll!memset`, `ntdll!RtlNtStatusToDosError`, `ntdll!RtlSetLastWin32Error`, `kernelbase!ConsoleCallServer`
@@ -11428,7 +11428,7 @@ if (res.has_value() && (*res != 0)) { /* consume *res */ }
 
 **Kind:** `Function` | **Ordinal:** `456` | **RVA:** `0x12B750` | **CC:** `stdcall` | **x86 stack:** `12B`
 
-Generates gp notification internal within the Win32 Base subsystem; delegates to `kernelbase!IsRsopLoggingEnabledInternalWorkerPresent`, `gpapi!GenerateGPNotificationInternalWorker`; propagates failure codes via `SetLastError()`.
+Compatibility stub `GenerateGPNotificationInternal` in the Win32 Base subsystem (`kernelbase.dll`) preserves ABI entry-point presence for legacy callers and returns `STATUS_NOT_IMPLEMENTED` without modifying state.
 
 - **Internal Behavior / Modes:** Translates failing `NTSTATUS` into Win32 `GetLastError()` via `BaseSetLastNTError`.
 - **Direct Callees:** `kernelbase!IsRsopLoggingEnabledInternalWorkerPresent`, `gpapi!GenerateGPNotificationInternalWorker`, `kernelbase!BaseSetLastNTError`
@@ -11599,8 +11599,8 @@ Build 26340 `Win32 Base subsystem` constant-return stub for `get alternate packa
 
 | # | Parameter | Type | Dir | Size (x64/x86) | Description |
 | ---: | :--- | :--- | :---: | :---: | :--- |
-| 0 | `unused1` | `std::uintptr_t` | `in` | `8/4B` | Value parameter (`std::uintptr_t`) specifying unused1. |
-| 1 | `unused2` | `std::uintptr_t` | `in` | `8/4B` | Value parameter (`std::uintptr_t`) specifying unused2. |
+| 0 | `reservedAbiField` | `std::uintptr_t` | `in` | `8/4B` | Reserved `std::uintptr_t` ABI slot not read by `GetAlternatePackageRoots` in Win32 kernelbase; callers should pass zero for calling-convention compatibility. |
+| 1 | `reservedAbiFieldPrimary` | `std::uintptr_t` | `in` | `8/4B` | Reserved `std::uintptr_t` ABI slot not read by `GetAlternatePackageRoots` in Win32 kernelbase; callers should pass zero for calling-convention compatibility. |
 
 - **Returns:** `std::int32_t`: non-zero on success; `0` on failure with `GetLastError()` populated.
 - **Possible Error / Status Codes:** `E_NOTIMPL`, `STATUS_STACK_BUFFER_OVERRUN`, `STATUS_INVALID_PARAMETER`, `STATUS_NOT_IMPLEMENTED`, `STATUS_RESOURCE_NOT_OWNED`, `STATUS_THREAD_IS_TERMINATING`, `STATUS_SUCCESS`, `STATUS_ACCESS_DENIED`, `STATUS_NOT_SUPPORTED`
@@ -11639,7 +11639,7 @@ if (res.has_value() && (*res != 0)) { /* consume *res */ }
 
 **Kind:** `Function` | **Ordinal:** `465` | **RVA:** `0xF4F80` | **CC:** `stdcall` | **x86 stack:** `16B`
 
-Retrieves app container ace within the Win32 Base subsystem; delegates to `kernelbase!IsValidAcl`, `ntdll!RtlGetAce`, `ntdll!RtlIsPackageSid`, `ntdll!RtlIsCapabilitySid`; reaches syscall(s) `NtAlertThreadByThreadIdEx`, `NtQueryVirtualMemory`, `NtSetInformationThread`; propagates failure codes via `SetLastError()`.
+Routine `GetAppContainerAce` in the Win32 Base subsystem (`kernelbase.dll`) retrieves app container ACE; invokes `kernelbase!IsValidAcl`, `ntdll!RtlGetAce`, `ntdll!RtlIsPackageSid`; reaches syscall(s) `NtAlertThreadByThreadIdEx`, `NtQueryVirtualMemory`.
 
 - **Internal Behavior / Modes:** Translates failing `NTSTATUS` into Win32 `GetLastError()` via `BaseSetLastNTError`; Validates nullable/required pointer parameter(s) before body execution.
 - **Direct Callees:** `kernelbase!IsValidAcl`, `ntdll!RtlGetAce`, `ntdll!RtlIsPackageSid`, `ntdll!RtlIsCapabilitySid`, `ntdll!RtlSetLastWin32Error`, `kernelbase!BaseSetLastNTError`
@@ -11696,7 +11696,7 @@ if (res.has_value() && (*res != 0)) { /* consume *res */ }
 
 **Kind:** `Function` | **Ordinal:** `467` | **RVA:** `0x118F50` | **CC:** `stdcall` | **x86 stack:** `12B`
 
-Retrieves app data folder within the Win32 Base subsystem; delegates to `kernelbase!<lambda_ecf083fd4602571f0512a7b3a4813d5a>::operator()`, `kernelbase!Logging::LogApiSetError`, `kernelbase!wil::details::in1diag3::_Log_Hr`, `kernelbase!wil::details::in1diag3::FailFast_Hr`; reaches syscall(s) `NtAlertThreadByThreadIdEx`, `NtQueryVirtualMemory`, `NtSetInformationThread`; propagates failure codes via `SetLastError()`.
+Routine `GetAppDataFolder` in the Win32 Base subsystem (`kernelbase.dll`) retrieves app data folder; invokes `kernelbase!<lambda_ecf083fd4602571f0512a7b3a4813d5a>::operator()`, `ntdll!RtlSetLastWin32Error`, `kernelbase!Logging::LogApiSetError`; reaches syscall(s) `NtAlertThreadByThreadIdEx`, `NtQueryVirtualMemory`.
 
 - **Internal Behavior / Modes:** Checks flag/bitmask branch(es): `hr & 0x1FFF0000`; Reports failure details via thread-local `SetLastError` / `RtlSetLastWin32Error`; Consults Windows feature-staging gate (`Feature_*` / WIL).
 - **Direct Callees:** `kernelbase!<lambda_ecf083fd4602571f0512a7b3a4813d5a>::operator()`, `ntdll!RtlSetLastWin32Error`, `kernelbase!Logging::LogApiSetError`, `kernelbase!wil::details::in1diag3::_Log_Hr`, `kernelbase!wil::details::in1diag3::FailFast_Hr`
@@ -11706,9 +11706,9 @@ Retrieves app data folder within the Win32 Base subsystem; delegates to `kernelb
 
 | # | Parameter | Type | Dir | Size (x64/x86) | Description |
 | ---: | :--- | :--- | :---: | :---: | :--- |
-| 0 | `contextValue` | `std::uintptr_t` | `in, opt` | `8/4B` | Value parameter (`std::uintptr_t`) specifying context value. |
-| 1 | `contextValue2` | `std::uintptr_t` | `in, opt` | `8/4B` | Value parameter (`std::uintptr_t`) specifying context value2. |
-| 2 | `contextValue3` | `std::uintptr_t` | `in, opt` | `8/4B` | Value parameter (`std::uintptr_t`) specifying context value3. |
+| 0 | `baseTarget` | `std::uintptr_t` | `in, opt` | `8/4B` | `std::uintptr_t` Win32 kernelbase argument consumed by `GetAppDataFolder` when dispatching through `<lambda_ecf083fd4602571f0512a7b3a4813d5a>::operator()`. |
+| 1 | `baseAttribute` | `std::uintptr_t` | `in, opt` | `8/4B` | `std::uintptr_t` Win32 kernelbase argument consumed by `GetAppDataFolder` when dispatching through `<lambda_ecf083fd4602571f0512a7b3a4813d5a>::operator()`. |
+| 2 | `baseControl` | `std::uintptr_t` | `in, opt` | `8/4B` | `std::uintptr_t` Win32 kernelbase argument consumed by `GetAppDataFolder` when dispatching through `<lambda_ecf083fd4602571f0512a7b3a4813d5a>::operator()`. |
 
 - **Returns:** `std::int32_t`: non-zero on success; `0` on failure with `GetLastError()` populated.
 - **Possible Error / Status Codes:** `STATUS_STACK_BUFFER_OVERRUN`, `STATUS_INVALID_PARAMETER`, `STATUS_NOT_IMPLEMENTED`, `STATUS_RESOURCE_NOT_OWNED`, `STATUS_THREAD_IS_TERMINATING`, `STATUS_SUCCESS`, `STATUS_ACCESS_DENIED`, `STATUS_NOT_SUPPORTED`
@@ -11721,7 +11721,7 @@ if (res.has_value() && (*res != 0)) { /* consume *res */ }
 
 **Kind:** `Function` | **Ordinal:** `468` | **RVA:** `0x14EC00` | **CC:** `stdcall` | **x86 stack:** `4B`
 
-Retrieves app model version within the Win32 Base subsystem; delegates to `kernelbase!Common::StateSeparation::GetStringRegValue`, `kernelbase!wil::details::in1diag3::Return_Hr`, `kernelbase!Common::AutoArray<unsigned short,&Common::AutoArrayDeall`.
+Routine `GetAppModelVersion` in the Win32 Base subsystem (`kernelbase.dll`) retrieves app model version; invokes `kernelbase!Common::StateSeparation::GetStringRegValue`, `kernelbase!wil::details::in1diag3::Return_Hr`, `kernelbase!Common::AutoArray<unsigned short,&Common::AutoArrayDeall`; reports status codes such as `S_OK`.
 
 - **Internal Behavior / Modes:** Consults Windows feature-staging gate (`Feature_*` / WIL); Validates nullable/required pointer parameter(s) before body execution.
 - **Synchronization / Locks:** `Interlocked Atomic`
@@ -11731,7 +11731,7 @@ Retrieves app model version within the Win32 Base subsystem; delegates to `kerne
 
 | # | Parameter | Type | Dir | Size (x64/x86) | Description |
 | ---: | :--- | :--- | :---: | :---: | :--- |
-| 0 | `param` | `std::int64_t*` | `in` | `8/4B` | Pointer (`std::int64_t*`) referencing param storage. |
+| 0 | `appModelVersion` | `std::int64_t*` | `out` | `8/4B` | Writable `std::int64_t*` destination populated by `GetAppModelVersion` with Win32 kernelbase output data. |
 
 - **Returns:** Returns `std::int32_t`.
 - **Possible Error / Status Codes:** `S_OK`
@@ -11854,7 +11854,7 @@ if (res.has_value() && (*res != 0)) { /* consume *res */ }
 
 **Kind:** `Function` | **Ordinal:** `473` | **RVA:** `0x12B7B0` | **CC:** `stdcall` | **x86 stack:** `20B`
 
-Retrieves applied gpo list internal a within the Win32 Base subsystem (ANSI narrow-character variant); delegates to `kernelbase!IsRsopLoggingEnabledInternalWorkerPresent`, `gpapi!GetAppliedGPOListInternalAWorker`; propagates failure codes via `SetLastError()`.
+Compatibility stub `GetAppliedGPOListInternalA` in the Win32 Base subsystem (`kernelbase.dll`) preserves ABI entry-point presence for legacy callers and returns `STATUS_NOT_IMPLEMENTED` without modifying state.
 
 - **Internal Behavior / Modes:** Translates failing `NTSTATUS` into Win32 `GetLastError()` via `BaseSetLastNTError`.
 - **Direct Callees:** `kernelbase!IsRsopLoggingEnabledInternalWorkerPresent`, `gpapi!GetAppliedGPOListInternalAWorker`, `kernelbase!BaseSetLastNTError`
@@ -11881,7 +11881,7 @@ if (res.has_value() && (*res != 0)) { /* consume *res */ }
 
 **Kind:** `Function` | **Ordinal:** `474` | **RVA:** `0x12B830` | **CC:** `stdcall` | **x86 stack:** `20B`
 
-Retrieves applied gpo list internal w within the Win32 Base subsystem (UTF-16 wide-character variant); delegates to `kernelbase!IsRsopLoggingEnabledInternalWorkerPresent`, `gpapi!GetAppliedGPOListInternalWWorker`; propagates failure codes via `SetLastError()`.
+Compatibility stub `GetAppliedGPOListInternalW` in the Win32 Base subsystem (`kernelbase.dll`) preserves ABI entry-point presence for legacy callers and returns `STATUS_NOT_IMPLEMENTED` without modifying state.
 
 - **Internal Behavior / Modes:** Translates failing `NTSTATUS` into Win32 `GetLastError()` via `BaseSetLastNTError`.
 - **Direct Callees:** `kernelbase!IsRsopLoggingEnabledInternalWorkerPresent`, `gpapi!GetAppliedGPOListInternalWWorker`, `kernelbase!BaseSetLastNTError`
@@ -11908,7 +11908,7 @@ if (res.has_value()) { /* consume *res */ }
 
 **Kind:** `Function` | **Ordinal:** `475` | **RVA:** `0x5CDE0` | **CC:** `stdcall` | **x86 stack:** `12B`
 
-Retrieves cp file name from registry within the Win32 Base subsystem; delegates to `kernelbase!NlsConvertIntegerToString`, `kernelbase!OpenCodePageKey`, `ntdll!RtlInitUnicodeString`, `ntdll!NtQueryValueKey`; reaches syscall(s) `NtQueryValueKey`.
+Routine `GetCPFileNameFromRegistry` in the Win32 Base subsystem (`kernelbase.dll`) retrieves CP file name from registry; invokes `kernelbase!NlsConvertIntegerToString`, `kernelbase!OpenCodePageKey`, `ntdll!RtlInitUnicodeString`; reaches syscall(s) `NtQueryValueKey`.
 
 - **Internal Behavior / Modes:** Executes 6 conditional branch(es) and 0 loop(s) across ~46 decompiled lines.
 - **Direct Callees:** `kernelbase!NlsConvertIntegerToString`, `kernelbase!OpenCodePageKey`, `ntdll!RtlInitUnicodeString`, `ntdll!memset`, `ntdll!NtQueryValueKey`, `kernelbase!StringCchCopyW`
@@ -11934,7 +11934,7 @@ if (res.has_value() && (*res != 0)) { /* consume *res */ }
 
 **Kind:** `Function` | **Ordinal:** `476` | **RVA:** `0x18A40` | **CC:** `fastcall` | **x86 stack:** `8B`
 
-Retrieves cp hash node within the Win32 Base subsystem; delegates to `kernelbase!CheckSpecialLocales`, `ntdll!RtlAcquireSRWLockExclusive`, `ntdll!RtlReleaseSRWLockExclusive`, `ntdll!RtlAllocateHeap`; reaches syscall(s) `NtAlertThreadByThreadIdEx`, `NtTerminateProcess`, `NtWaitForAlertByThreadId`; synchronizes via `RtlAcquireSRWLockExclusive`.
+Routine `GetCPHashNode` in the Win32 Base subsystem (`kernelbase.dll`) retrieves CP hash node; invokes `kernelbase!CheckSpecialLocales`, `ntdll!RtlAcquireSRWLockExclusive`, `ntdll!RtlReleaseSRWLockExclusive`; reaches syscall(s) `NtAlertThreadByThreadIdEx`, `NtTerminateProcess`.
 
 - **Internal Behavior / Modes:** Reads process state from `PEB` (`NtCurrentPeb()`); Accesses per-thread `TEB` state (`NtCurrentTeb()`); Dispatches `switch (Value)` across 3 case(s) (incl. `51949`, `38598`, `3`); Dynamically allocates temporary or output heap memory; Acquires synchronization primitive(s): `RtlAcquireSRWLockExclusive`.
 - **Synchronization / Locks:** `RtlAcquireSRWLockExclusive`, `SRW Lock`
@@ -12013,7 +12013,7 @@ const bool ok = result && *result && info.MaxCharSize == 4U;
 
 **Kind:** `Function` | **Ordinal:** `479` | **RVA:** `0x10E540` | **CC:** `stdcall` | **x86 stack:** `24B`
 
-Retrieves cached signing level within the Win32 Base subsystem; delegates to `ntdll!NtGetCachedSigningLevel`; reaches syscall(s) `NtGetCachedSigningLevel`; propagates failure codes via `SetLastError()`.
+Routine `GetCachedSigningLevel` in the Win32 Base subsystem (`kernelbase.dll`) retrieves cached signing level; invokes `ntdll!NtGetCachedSigningLevel`, `kernelbase!BaseSetLastNTError`; reaches syscall(s) `NtGetCachedSigningLevel`.
 
 - **Internal Behavior / Modes:** Translates failing `NTSTATUS` into Win32 `GetLastError()` via `BaseSetLastNTError`.
 - **Direct Callees:** `ntdll!NtGetCachedSigningLevel`, `kernelbase!BaseSetLastNTError`
@@ -12045,7 +12045,7 @@ if (res.has_value() && (*res != 0)) { /* consume *res */ }
 
 **Kind:** `Function` | **Ordinal:** `480` | **RVA:** `0x55B10` | **CC:** `stdcall` | **x86 stack:** `8B`
 
-Retrieves calendar within the Win32 Base subsystem; invoked by `kernel32!GetCalendarDateFormatEx`, `kernel32!GetDateFormatWWorker`, `kernel32!GetEraOffsets`.
+Routine `GetCalendar` in the Win32 Base subsystem (`kernelbase.dll`) retrieves calendar; is called by `kernel32!GetCalendarDateFormatEx`, `kernel32!GetDateFormatWWorker`.
 
 - **Internal Behavior / Modes:** Validates nullable/required pointer parameter(s) before body execution.
 - **Callers (9 across corpus):** `kernel32!GetCalendarDateFormatEx`, `kernel32!GetDateFormatWWorker`, `kernel32!GetEraOffsets`, `kernel32!GetJapaneseEraItems`, `kernel32!UpdateGregBasedYearAndEra`, `kernelbase!EnumDateTime`
@@ -12930,7 +12930,7 @@ return result && *result != FALSE;
 
 **Kind:** `Function` | **Ordinal:** `515` | **RVA:** `0x125FF0` | **CC:** `stdcall` | **x86 stack:** `8B`
 
-Retrieves console input exe name a within the Win32 Base subsystem (ANSI narrow-character variant); delegates to `kernelbase!GetConsoleInputExeNameW`, `ntdll!RtlInitUnicodeString`, `ntdll!RtlUnicodeStringToAnsiString`; reaches syscall(s) `NtAlertThreadByThreadIdEx`, `NtQueryVirtualMemory`, `NtSetInformationThread`; propagates failure codes via `SetLastError()`.
+Routine `GetConsoleInputExeNameA` in the Win32 Base subsystem (`kernelbase.dll`) retrieves console input exe name (ANSI multi-byte variant); invokes `kernelbase!GetConsoleInputExeNameW`, `ntdll!RtlInitUnicodeString`, `ntdll!RtlUnicodeStringToAnsiString`; reaches syscall(s) `NtAlertThreadByThreadIdEx`, `NtQueryVirtualMemory`.
 
 - **Internal Behavior / Modes:** Reports failure details via thread-local `SetLastError` / `RtlSetLastWin32Error`.
 - **Direct Callees:** `kernelbase!GetConsoleInputExeNameW`, `ntdll!RtlInitUnicodeString`, `ntdll!RtlUnicodeStringToAnsiString`, `ntdll!RtlSetLastWin32Error`
@@ -12954,7 +12954,7 @@ if (res.has_value() && (*res != 0)) { /* consume *res */ }
 
 **Kind:** `Function` | **Ordinal:** `516` | **RVA:** `0x1260E0` | **CC:** `stdcall` | **x86 stack:** `8B`
 
-Retrieves console input exe name w within the Win32 Base subsystem (UTF-16 wide-character variant); delegates to `ntdll!RtlAcquireSRWLockShared`, `ntdll!memmove`, `ntdll!RtlReleaseSRWLockShared`; reaches syscall(s) `NtAlertThreadByThreadIdEx`, `NtQueryVirtualMemory`, `NtSetInformationThread`; synchronizes via `RtlAcquireSRWLockShared`.
+Routine `GetConsoleInputExeNameW` in the Win32 Base subsystem (`kernelbase.dll`) retrieves console input exe name (UTF-16 wide-character variant); invokes `ntdll!RtlSetLastWin32Error`, `ntdll!RtlAcquireSRWLockShared`, `ntdll!memmove`; reaches syscall(s) `NtAlertThreadByThreadIdEx`, `NtQueryVirtualMemory`.
 
 - **Internal Behavior / Modes:** Reports failure details via thread-local `SetLastError` / `RtlSetLastWin32Error`; Acquires synchronization primitive(s): `RtlAcquireSRWLockShared`.
 - **Synchronization / Locks:** `RtlAcquireSRWLockShared`, `SRW Lock`
@@ -13008,7 +13008,7 @@ return result && *result != FALSE;
 
 **Kind:** `Function` | **Ordinal:** `518` | **RVA:** `0x15B7F0` | **CC:** `stdcall` | **x86 stack:** `8B`
 
-Retrieves console original title a within the Win32 Base subsystem (ANSI narrow-character variant); delegates to `kernelbase!GetConsoleTitleInternal2`.
+Routine `GetConsoleOriginalTitleA` in the Win32 Base subsystem (`kernelbase.dll`) retrieves console original title (ANSI multi-byte variant); invokes `kernelbase!GetConsoleTitleInternal2`.
 
 - **Internal Behavior / Modes:** Thin forwarding/tail-call wrapper delegating directly to inner implementation.
 - **Direct Callees:** `kernelbase!GetConsoleTitleInternal2`
@@ -13032,7 +13032,7 @@ if (res.has_value()) { /* consume *res */ }
 
 **Kind:** `Function` | **Ordinal:** `519` | **RVA:** `0x15B810` | **CC:** `stdcall` | **x86 stack:** `8B`
 
-Retrieves console original title w within the Win32 Base subsystem (UTF-16 wide-character variant); delegates to `kernelbase!GetConsoleTitleInternal2`.
+Routine `GetConsoleOriginalTitleW` in the Win32 Base subsystem (`kernelbase.dll`) retrieves console original title (UTF-16 wide-character variant); invokes `kernelbase!GetConsoleTitleInternal2`.
 
 - **Internal Behavior / Modes:** Thin forwarding/tail-call wrapper delegating directly to inner implementation.
 - **Direct Callees:** `kernelbase!GetConsoleTitleInternal2`
@@ -13476,7 +13476,7 @@ const auto result = CbNt::Layers::KernelBase::InvokeGetCurrentDirectoryW(0, null
 
 **Kind:** `Function` | **Ordinal:** `536` | **RVA:** `0x111E40` | **CC:** `stdcall` | **x86 stack:** `12B`
 
-Retrieves current package application context within the Win32 Base subsystem; delegates to `ntdll!RtlAcquireSRWLockShared`, `kernelbase!ReservedForLocalUse::GetPackageApplicationContextFromPac`, `ntdll!RtlReleaseSRWLockShared`, `kernelbase!wil::details::unique_storage<wil::details::resource_poli`; reaches syscall(s) `NtAlertThreadByThreadIdEx`, `NtTerminateProcess`, `NtWaitForAlertByThreadId`; synchronizes via `RtlAcquireSRWLockShared`.
+Routine `GetCurrentPackageApplicationContext` in the Win32 Base subsystem (`kernelbase.dll`) retrieves current package application context; invokes `ntdll!RtlAcquireSRWLockShared`, `kernelbase!ReservedForLocalUse::GetPackageApplicationContextFromPac`, `ntdll!RtlReleaseSRWLockShared`; reaches syscall(s) `NtAlertThreadByThreadIdEx`, `NtTerminateProcess`.
 
 - **Internal Behavior / Modes:** Acquires synchronization primitive(s): `RtlAcquireSRWLockShared`; Consults Windows feature-staging gate (`Feature_*` / WIL).
 - **Synchronization / Locks:** `RtlAcquireSRWLockShared`, `SRW Lock`
@@ -13488,8 +13488,8 @@ Retrieves current package application context within the Win32 Base subsystem; d
 | # | Parameter | Type | Dir | Size (x64/x86) | Description |
 | ---: | :--- | :--- | :---: | :---: | :--- |
 | 0 | `objectContext` | `void*` | `in, opt` | `8/4B` | Pointer (`void*`) referencing object context storage. |
-| 1 | `contextValue` | `std::uintptr_t` | `in, opt` | `8/4B` | Value parameter (`std::uintptr_t`) specifying context value. |
-| 2 | `contextValue2` | `std::uintptr_t` | `in, opt` | `8/4B` | Value parameter (`std::uintptr_t`) specifying context value2. |
+| 1 | `reservedAbiField` | `std::uintptr_t` | `in, opt` | `8/4B` | Reserved `std::uintptr_t` ABI slot not read by `GetCurrentPackageApplicationContext` in Win32 kernelbase; callers should pass zero for calling-convention compatibility. |
+| 2 | `baseControl` | `std::uintptr_t` | `in, opt` | `8/4B` | `std::uintptr_t` Win32 kernelbase argument consumed by `GetCurrentPackageApplicationContext` when dispatching through `RtlAcquireSRWLockShared`. |
 
 - **Returns:** Returns `std::uint32_t`.
 - **Possible Error / Status Codes:** `STATUS_THREAD_IS_TERMINATING`, `STATUS_SUCCESS`, `STATUS_ACCESS_DENIED`, `STATUS_NOT_SUPPORTED`, `STATUS_WAIT_1`, `STATUS_OBJECT_NAME_EXISTS`, `STATUS_SERIAL_MORE_WRITES`, `STATUS_INVALID_HANDLE`
@@ -13502,7 +13502,7 @@ if (res.has_value()) { /* consume *res */ }
 
 **Kind:** `Function` | **Ordinal:** `537` | **RVA:** `0x104080` | **CC:** `stdcall` | **x86 stack:** `12B`
 
-Retrieves current package application resources context within the Win32 Base subsystem; delegates to `ntdll!RtlAcquireSRWLockShared`, `ntdll!RtlReleaseSRWLockShared`; reaches syscall(s) `NtAlertThreadByThreadIdEx`, `NtTerminateProcess`, `NtWaitForAlertByThreadId`; synchronizes via `RtlAcquireSRWLockShared`.
+Routine `GetCurrentPackageApplicationResourcesContext` in the Win32 Base subsystem (`kernelbase.dll`) retrieves current package application resources context; invokes `ntdll!RtlAcquireSRWLockShared`, `ntdll!RtlReleaseSRWLockShared`; reaches syscall(s) `NtAlertThreadByThreadIdEx`, `NtTerminateProcess`.
 
 - **Internal Behavior / Modes:** Acquires synchronization primitive(s): `RtlAcquireSRWLockShared`; Validates nullable/required pointer parameter(s) before body execution.
 - **Synchronization / Locks:** `RtlAcquireSRWLockShared`, `SRW Lock`
@@ -13514,7 +13514,7 @@ Retrieves current package application resources context within the Win32 Base su
 | # | Parameter | Type | Dir | Size (x64/x86) | Description |
 | ---: | :--- | :--- | :---: | :---: | :--- |
 | 0 | `i` | `std::uint32_t` | `in, opt` | `4/4B` | Value parameter (`std::uint32_t`) specifying i. |
-| 1 | `contextValue` | `std::uintptr_t` | `in, opt` | `8/4B` | Value parameter (`std::uintptr_t`) specifying context value. |
+| 1 | `reservedAbiField` | `std::uintptr_t` | `in, opt` | `8/4B` | Reserved `std::uintptr_t` ABI slot not read by `GetCurrentPackageApplicationResourcesContext` in Win32 kernelbase; callers should pass zero for calling-convention compatibility. |
 | 2 | `outQword` | `std::uint64_t*` | `out` | `8/4B` | Pointer (`std::uint64_t*`) to caller-supplied storage receiving out qword on output. |
 
 - **Returns:** Returns `std::uint32_t`.
@@ -13529,7 +13529,7 @@ if (res.has_value()) { /* consume *res */ }
 
 **Kind:** `Function` | **Ordinal:** `538` | **RVA:** `0x115580` | **CC:** `stdcall` | **x86 stack:** `12B`
 
-Retrieves current package context within the Win32 Base subsystem; delegates to `kernelbase!wil::AcquireSRWLockShared`, `kernelbase!ARI::DependencyMiniRepository::_DEPENDENCY_GRAPH::GetNod`, `kernelbase!wil::details::unique_storage<wil::details::resource_poli`; synchronizes via `AcquireSRWLockShared`.
+Routine `GetCurrentPackageContext` in the Win32 Base subsystem (`kernelbase.dll`) retrieves current package context; invokes `kernelbase!wil::AcquireSRWLockShared`, `kernelbase!ARI::DependencyMiniRepository::_DEPENDENCY_GRAPH::GetNod`, `kernelbase!wil::details::unique_storage<wil::details::resource_poli`; coordinates access with internal synchronization locks.
 
 - **Internal Behavior / Modes:** Acquires synchronization primitive(s): `AcquireSRWLockShared`; Consults Windows feature-staging gate (`Feature_*` / WIL).
 - **Synchronization / Locks:** `AcquireSRWLockShared`, `SRW Lock`
@@ -13540,7 +13540,7 @@ Retrieves current package context within the Win32 Base subsystem; delegates to 
 | # | Parameter | Type | Dir | Size (x64/x86) | Description |
 | ---: | :--- | :--- | :---: | :---: | :--- |
 | 0 | `value` | `std::int32_t` | `in` | `4/4B` | Value parameter (`std::int32_t`) specifying value. |
-| 1 | `contextValue` | `std::uintptr_t` | `in, opt` | `8/4B` | Value parameter (`std::uintptr_t`) specifying context value. |
+| 1 | `reservedAbiField` | `std::uintptr_t` | `in, opt` | `8/4B` | Reserved `std::uintptr_t` ABI slot not read by `GetCurrentPackageContext` in Win32 kernelbase; callers should pass zero for calling-convention compatibility. |
 | 2 | `outPointer` | `void**` | `out` | `8/4B` | Address of a pointer variable (`void**`) that receives the returned out pointer. |
 
 - **Returns:** Returns `std::uint32_t`.
@@ -13609,7 +13609,7 @@ if (res.has_value() && (*res != 0)) { /* consume *res */ }
 
 **Kind:** `Function` | **Ordinal:** `541` | **RVA:** `0x102630` | **CC:** `stdcall` | **x86 stack:** `12B`
 
-Retrieves current package globalization context within the Win32 Base subsystem; delegates to `ntdll!RtlAcquireSRWLockShared`, `kernelbase!ARI::ProcessPackageGraphEntry::GetCurrentGlobalizationRe`, `ntdll!RtlReleaseSRWLockShared`; reaches syscall(s) `NtAlertThreadByThreadIdEx`, `NtTerminateProcess`, `NtWaitForAlertByThreadId`; synchronizes via `RtlAcquireSRWLockShared`.
+Routine `GetCurrentPackageGlobalizationContext` in the Win32 Base subsystem (`kernelbase.dll`) retrieves current package globalization context; invokes `ntdll!RtlAcquireSRWLockShared`, `kernelbase!ARI::ProcessPackageGraphEntry::GetCurrentGlobalizationRe`, `ntdll!RtlReleaseSRWLockShared`; reaches syscall(s) `NtAlertThreadByThreadIdEx`, `NtTerminateProcess`.
 
 - **Internal Behavior / Modes:** Acquires synchronization primitive(s): `RtlAcquireSRWLockShared`; Validates nullable/required pointer parameter(s) before body execution.
 - **Synchronization / Locks:** `RtlAcquireSRWLockShared`, `SRW Lock`
@@ -13621,7 +13621,7 @@ Retrieves current package globalization context within the Win32 Base subsystem;
 | # | Parameter | Type | Dir | Size (x64/x86) | Description |
 | ---: | :--- | :--- | :---: | :---: | :--- |
 | 0 | `flags` | `std::uint32_t` | `in` | `4/4B` | Bitmask or mode selector (`std::uint32_t`) controlling flags behavior. |
-| 1 | `contextValue` | `std::uintptr_t` | `in, opt` | `8/4B` | Value parameter (`std::uintptr_t`) specifying context value. |
+| 1 | `reservedAbiField` | `std::uintptr_t` | `in, opt` | `8/4B` | Reserved `std::uintptr_t` ABI slot not read by `GetCurrentPackageGlobalizationContext` in Win32 kernelbase; callers should pass zero for calling-convention compatibility. |
 | 2 | `outQword` | `std::uint64_t*` | `out` | `8/4B` | Pointer (`std::uint64_t*`) to caller-supplied storage receiving out qword on output. |
 
 - **Returns:** Returns `std::uint32_t`.
@@ -13690,7 +13690,7 @@ if (res.has_value() && (*res != 0)) { /* consume *res */ }
 
 **Kind:** `Function` | **Ordinal:** `544` | **RVA:** `0xC2AD0` | **CC:** `stdcall` | **x86 stack:** `20B`
 
-Retrieves current package info2 within the Win32 Base subsystem; delegates to `kernelbase!GetCurrentPackageInfo3`; reaches syscall(s) `NtAlertThreadByThreadIdEx`, `NtTerminateProcess`, `NtWaitForAlertByThreadId`.
+Routine `GetCurrentPackageInfo2` in the Win32 Base subsystem (`kernelbase.dll`) retrieves current package info 2; invokes `kernelbase!GetCurrentPackageInfo3`; reaches syscall(s) `NtAlertThreadByThreadIdEx`, `NtTerminateProcess`.
 
 - **Internal Behavior / Modes:** Checks flag/bitmask branch(es): `flags & 0x100000`.
 - **Direct Callees:** `kernelbase!GetCurrentPackageInfo3`
@@ -13719,7 +13719,7 @@ if (res.has_value() && (*res != 0)) { /* consume *res */ }
 
 **Kind:** `Function` | **Ordinal:** `545` | **RVA:** `0xC2B70` | **CC:** `stdcall` | **x86 stack:** `20B`
 
-Retrieves current package info3 within the Win32 Base subsystem; delegates to `ntdll!RtlAcquireSRWLockShared`, `ntdll!RtlReleaseSRWLockShared`, `kernelbase!wil::details::in1diag3::Return_Hr`, `kernelbase!GetPackageAliases`; reaches syscall(s) `NtAlertThreadByThreadIdEx`, `NtTerminateProcess`, `NtWaitForAlertByThreadId`; synchronizes via `RtlAcquireSRWLockShared`.
+Routine `GetCurrentPackageInfo3` in the Win32 Base subsystem (`kernelbase.dll`) retrieves current package info 3; invokes `ntdll!RtlAcquireSRWLockShared`, `ntdll!RtlReleaseSRWLockShared`, `kernelbase!wil::details::in1diag3::Return_Hr`; reaches syscall(s) `NtAlertThreadByThreadIdEx`, `NtTerminateProcess`.
 
 - **Internal Behavior / Modes:** Acquires synchronization primitive(s): `RtlAcquireSRWLockShared`; Consults Windows feature-staging gate (`Feature_*` / WIL).
 - **Synchronization / Locks:** `RtlAcquireSRWLockShared`, `SRW Lock`
@@ -13749,7 +13749,7 @@ if (res.has_value() && (*res != 0)) { /* consume *res */ }
 
 **Kind:** `Function` | **Ordinal:** `546` | **RVA:** `0x14C2F0` | **CC:** `stdcall` | **x86 stack:** `16B`
 
-Retrieves current package info package name aliases within the Win32 Base subsystem; delegates to `kernelbase!wil::details::in1diag3::Return_Hr`, `kernelbase!wil::AcquireSRWLockShared`, `kernelbase!GetPackageAliases`, `kernelbase!wil::details::unique_storage<wil::details::resource_poli`; synchronizes via `AcquireSRWLockShared`.
+Routine `GetCurrentPackageInfo_PackageNameAliases` in the Win32 Base subsystem (`kernelbase.dll`) retrieves current package info package name aliases; invokes `kernelbase!wil::details::in1diag3::Return_Hr`, `kernelbase!wil::AcquireSRWLockShared`, `kernelbase!GetPackageAliases`; coordinates access with internal synchronization locks.
 
 - **Internal Behavior / Modes:** Acquires synchronization primitive(s): `AcquireSRWLockShared`; Consults Windows feature-staging gate (`Feature_*` / WIL).
 - **Synchronization / Locks:** `AcquireSRWLockShared`, `SRW Lock`
@@ -13760,9 +13760,9 @@ Retrieves current package info package name aliases within the Win32 Base subsys
 | # | Parameter | Type | Dir | Size (x64/x86) | Description |
 | ---: | :--- | :--- | :---: | :---: | :--- |
 | 0 | `value` | `std::int32_t` | `in` | `4/4B` | Value parameter (`std::int32_t`) specifying value. |
-| 1 | `outValue` | `std::uint32_t*` | `out` | `8/4B` | Pointer (`std::uint32_t*`) to caller-supplied storage receiving out value on output. |
+| 1 | `baseValueOut` | `std::uint32_t*` | `out` | `8/4B` | `std::uint32_t*` argument forwarded by `GetCurrentPackageInfo_PackageNameAliases` directly into `GetPackageAliases` (slot 1) during Win32 kernelbase processing. |
 | 2 | `outQword` | `std::uint64_t*` | `out` | `8/4B` | Pointer (`std::uint64_t*`) to caller-supplied storage receiving out qword on output. |
-| 3 | `outValue2` | `std::uint32_t*` | `out` | `8/4B` | Pointer (`std::uint32_t*`) to caller-supplied storage receiving out value2 on output. |
+| 3 | `baseValueOutPrimary` | `std::uint32_t*` | `out` | `8/4B` | `std::uint32_t*` argument forwarded by `GetCurrentPackageInfo_PackageNameAliases` directly into `GetPackageAliases` (slot 3) during Win32 kernelbase processing. |
 
 - **Returns:** Returns `std::int32_t`.
 - **Possible Error / Status Codes:** `E_INVALIDARG`, `S_OK`
@@ -13804,7 +13804,7 @@ if (res.has_value() && (*res != 0)) { /* consume *res */ }
 
 **Kind:** `Function` | **Ordinal:** `548` | **RVA:** `0xB1900` | **CC:** `stdcall` | **x86 stack:** `12B`
 
-Retrieves current package path2 within the Win32 Base subsystem; delegates to `kernelbase!<lambda_357424f518318ef31004e033afaefdb2>::operator()`, `ntdll!EtwEventActivityIdControl`; reaches syscall(s) `NtContinue`, `NtContinueEx`, `NtProtectVirtualMemory`; synchronizes via `RtlAcquireSRWLockShared`.
+Routine `GetCurrentPackagePath2` in the Win32 Base subsystem (`kernelbase.dll`) retrieves current package path 2; invokes `kernelbase!_TlgActivityBase<TraceLoggingThreadActivity<...>,0,5>::z`, `kernelbase!<lambda_357424f518318ef31004e033afaefdb2>::operator()`, `ntdll!EtwEventActivityIdControl`; reaches syscall(s) `NtContinue`, `NtContinueEx`.
 
 - **Internal Behavior / Modes:** Acquires synchronization primitive(s): `RtlAcquireSRWLockShared`; Consults Windows feature-staging gate (`Feature_*` / WIL); Emits ETW / TraceLogging telemetry event(s).
 - **Synchronization / Locks:** `RtlAcquireSRWLockShared`
@@ -13831,7 +13831,7 @@ if (res.has_value() && (*res != 0)) { /* consume *res */ }
 
 **Kind:** `Function` | **Ordinal:** `549` | **RVA:** `0x1007D0` | **CC:** `stdcall` | **x86 stack:** `12B`
 
-Retrieves current package resources context within the Win32 Base subsystem; delegates to `ntdll!RtlAcquireSRWLockShared`, `ntdll!RtlReleaseSRWLockShared`; reaches syscall(s) `NtAlertThreadByThreadIdEx`, `NtTerminateProcess`, `NtWaitForAlertByThreadId`; synchronizes via `RtlAcquireSRWLockShared`.
+Routine `GetCurrentPackageResourcesContext` in the Win32 Base subsystem (`kernelbase.dll`) retrieves current package resources context; invokes `ntdll!RtlAcquireSRWLockShared`, `ntdll!RtlReleaseSRWLockShared`; reaches syscall(s) `NtAlertThreadByThreadIdEx`, `NtTerminateProcess`.
 
 - **Internal Behavior / Modes:** Acquires synchronization primitive(s): `RtlAcquireSRWLockShared`; Validates nullable/required pointer parameter(s) before body execution.
 - **Synchronization / Locks:** `RtlAcquireSRWLockShared`, `SRW Lock`
@@ -13843,7 +13843,7 @@ Retrieves current package resources context within the Win32 Base subsystem; del
 | # | Parameter | Type | Dir | Size (x64/x86) | Description |
 | ---: | :--- | :--- | :---: | :---: | :--- |
 | 0 | `flags` | `std::uint32_t` | `in` | `4/4B` | Bitmask or mode selector (`std::uint32_t`) controlling flags behavior. |
-| 1 | `contextValue` | `std::uintptr_t` | `in, opt` | `8/4B` | Value parameter (`std::uintptr_t`) specifying context value. |
+| 1 | `reservedAbiField` | `std::uintptr_t` | `in, opt` | `8/4B` | Reserved `std::uintptr_t` ABI slot not read by `GetCurrentPackageResourcesContext` in Win32 kernelbase; callers should pass zero for calling-convention compatibility. |
 | 2 | `outQword` | `std::uint64_t*` | `out` | `8/4B` | Pointer (`std::uint64_t*`) to caller-supplied storage receiving out qword on output. |
 
 - **Returns:** Returns `std::uint32_t`.
@@ -13858,7 +13858,7 @@ if (res.has_value()) { /* consume *res */ }
 
 **Kind:** `Function` | **Ordinal:** `550` | **RVA:** `0x14F590` | **CC:** `stdcall` | **x86 stack:** `8B`
 
-Retrieves current package security context within the Win32 Base subsystem; delegates to `kernelbase!wil::AcquireSRWLockShared`, `kernelbase!wil::details::unique_storage<wil::details::resource_poli`; synchronizes via `AcquireSRWLockShared`.
+Routine `GetCurrentPackageSecurityContext` in the Win32 Base subsystem (`kernelbase.dll`) retrieves current package security context; invokes `kernelbase!wil::AcquireSRWLockShared`, `kernelbase!wil::details::unique_storage<wil::details::resource_poli`; coordinates access with internal synchronization locks.
 
 - **Internal Behavior / Modes:** Acquires synchronization primitive(s): `AcquireSRWLockShared`; Consults Windows feature-staging gate (`Feature_*` / WIL).
 - **Synchronization / Locks:** `AcquireSRWLockShared`, `SRW Lock`
@@ -13868,7 +13868,7 @@ Retrieves current package security context within the Win32 Base subsystem; dele
 
 | # | Parameter | Type | Dir | Size (x64/x86) | Description |
 | ---: | :--- | :--- | :---: | :---: | :--- |
-| 0 | `contextValue` | `std::uintptr_t` | `in, opt` | `8/4B` | Value parameter (`std::uintptr_t`) specifying context value. |
+| 0 | `reservedAbiField` | `std::uintptr_t` | `in, opt` | `8/4B` | Reserved `std::uintptr_t` ABI slot not read by `GetCurrentPackageSecurityContext` in Win32 kernelbase; callers should pass zero for calling-convention compatibility. |
 | 1 | `outQword` | `std::uint64_t*` | `out` | `8/4B` | Pointer (`std::uint64_t*`) to caller-supplied storage receiving out qword on output. |
 
 - **Returns:** Returns `std::uint32_t`.
@@ -13956,7 +13956,7 @@ if (auto res = CbNt::Layers::KernelBase::InvokeGetCurrentProcessorNumberEx(nullp
 
 **Kind:** `Function` | **Ordinal:** `555` | **RVA:** `0x14F610` | **CC:** `stdcall` | **x86 stack:** `8B`
 
-Retrieves current target platform context within the Win32 Base subsystem; delegates to `kernelbase!wil::AcquireSRWLockShared`, `kernelbase!wil::details::unique_storage<wil::details::resource_poli`; synchronizes via `AcquireSRWLockShared`.
+Routine `GetCurrentTargetPlatformContext` in the Win32 Base subsystem (`kernelbase.dll`) retrieves current target platform context; invokes `kernelbase!wil::AcquireSRWLockShared`, `kernelbase!wil::details::unique_storage<wil::details::resource_poli`; coordinates access with internal synchronization locks.
 
 - **Internal Behavior / Modes:** Acquires synchronization primitive(s): `AcquireSRWLockShared`; Consults Windows feature-staging gate (`Feature_*` / WIL).
 - **Synchronization / Locks:** `AcquireSRWLockShared`, `SRW Lock`
@@ -13966,7 +13966,7 @@ Retrieves current target platform context within the Win32 Base subsystem; deleg
 
 | # | Parameter | Type | Dir | Size (x64/x86) | Description |
 | ---: | :--- | :--- | :---: | :---: | :--- |
-| 0 | `contextValue` | `std::uintptr_t` | `in, opt` | `8/4B` | Value parameter (`std::uintptr_t`) specifying context value. |
+| 0 | `reservedAbiField` | `std::uintptr_t` | `in, opt` | `8/4B` | Reserved `std::uintptr_t` ABI slot not read by `GetCurrentTargetPlatformContext` in Win32 kernelbase; callers should pass zero for calling-convention compatibility. |
 | 1 | `outQword` | `std::uint64_t*` | `out` | `8/4B` | Pointer (`std::uint64_t*`) to caller-supplied storage receiving out qword on output. |
 
 - **Returns:** Returns `std::uint32_t`.
@@ -14131,7 +14131,7 @@ const bool ok = result && *result == 11 && text[9] == '9' && !text[10];
 
 **Kind:** `Function` | **Ordinal:** `562` | **RVA:** `0x191D90` | **CC:** `stdcall` | **x86 stack:** `0B`
 
-Retrieves developer drive enablement state within the Win32 Base subsystem; delegates to `kernelbase!<lambda_03384131ed3804f2b3b15245a8483f81>::operator()`, `ntdll!RtlIsFeatureEnabledForEnterprise`; reaches syscall(s) `NtQueryLicenseValue`, `NtOpenKey`, `NtQueryInformationToken`; propagates failure codes via `SetLastError()`.
+Routine `GetDeveloperDriveEnablementState` in the Win32 Base subsystem (`kernelbase.dll`) retrieves developer drive enablement state; invokes `kernelbase!<lambda_03384131ed3804f2b3b15245a8483f81>::operator()`, `ntdll!RtlIsFeatureEnabledForEnterprise`, `ntdll!RtlSetLastWin32Error`; reaches syscall(s) `NtQueryLicenseValue`, `NtOpenKey`.
 
 - **Internal Behavior / Modes:** Reports failure details via thread-local `SetLastError` / `RtlSetLastWin32Error`; Validates nullable/required pointer parameter(s) before body execution.
 - **Direct Callees:** `kernelbase!<lambda_03384131ed3804f2b3b15245a8483f81>::operator()`, `ntdll!RtlIsFeatureEnabledForEnterprise`, `ntdll!RtlSetLastWin32Error`
@@ -14409,7 +14409,7 @@ if (res.has_value() && (*res != 0)) { /* consume *res */ }
 
 **Kind:** `Function` | **Ordinal:** `573` | **RVA:** `0x192470` | **CC:** `stdcall` | **x86 stack:** `16B`
 
-Retrieves disk space information wcos within the Win32 Base subsystem; delegates to `ntdll!RtlGetDeviceFamilyInfoEnum`, `kernelbase!CreateFileW`, `kernelbase!DeviceIoControl`, `kernelbase!CloseHandle`; reaches syscall(s) `NtClose`, `NtOpenKey`, `NtQueryLicenseValue`.
+Routine `GetDiskSpaceInformationWCOS` in the Win32 Base subsystem (`kernelbase.dll`) retrieves disk space information WCOS; invokes `ntdll!RtlGetDeviceFamilyInfoEnum`, `kernelbase!CreateFileW`, `kernelbase!DeviceIoControl`; reaches syscall(s) `NtClose`, `NtOpenKey`.
 
 - **Internal Behavior / Modes:** Accesses per-thread `TEB` state (`NtCurrentTeb()`); Validates nullable/required pointer parameter(s) before body execution.
 - **Direct Callees:** `ntdll!RtlGetDeviceFamilyInfoEnum`, `kernelbase!CreateFileW`, `kernelbase!DeviceIoControl`, `kernelbase!CloseHandle`, `ntdll!memset`, `ntdll!RtlInitUnicodeString`, `ntdll!RtlQueryEnvironmentVariable_U`, `kernelbase!GetDiskSpaceInformationW`
@@ -14566,7 +14566,7 @@ if (res.has_value()) { /* consume *res */ }
 
 **Kind:** `Function` | **Ordinal:** `579` | **RVA:** `0x248E0` | **CC:** `stdcall` | **x86 stack:** `12B`
 
-Retrieves effective package status for user within the Win32 Base subsystem; delegates to `kernelbase!ARI::Internal::GetStatus`, `kernelbase!GetPackageStatusForUser`; reaches syscall(s) `NtQueryInformationToken`, `NtAlertThreadByThreadIdEx`, `NtAllocateVirtualMemory`.
+Routine `GetEffectivePackageStatusForUser` in the Win32 Base subsystem (`kernelbase.dll`) retrieves effective package status for user; invokes `kernelbase!ARI::Internal::GetStatus`, `kernelbase!GetPackageStatusForUser`; reaches syscall(s) `NtQueryInformationToken`, `NtAlertThreadByThreadIdEx`.
 
 - **Internal Behavior / Modes:** Validates nullable/required pointer parameter(s) before body execution.
 - **Direct Callees:** `kernelbase!ARI::Internal::GetStatus`, `kernelbase!GetPackageStatusForUser`
@@ -14592,7 +14592,7 @@ if (res.has_value() && (*res != 0)) { /* consume *res */ }
 
 **Kind:** `Function` | **Ordinal:** `580` | **RVA:** `0xF1FD0` | **CC:** `stdcall` | **x86 stack:** `12B`
 
-Retrieves effective package status for user sid within the Win32 Base subsystem; delegates to `kernelbase!ARI::Internal::GetStatus`, `kernelbase!ARI::Internal::GetStatusForUser`.
+Routine `GetEffectivePackageStatusForUserSid` in the Win32 Base subsystem (`kernelbase.dll`) retrieves effective package status for user SID; invokes `kernelbase!ARI::Internal::GetStatus`, `kernelbase!ARI::Internal::GetStatusForUser`; reports status codes such as `S_OK`.
 
 - **Internal Behavior / Modes:** Validates nullable/required pointer parameter(s) before body execution.
 - **Direct Callees:** `kernelbase!ARI::Internal::GetStatus`, `kernelbase!ARI::Internal::GetStatusForUser`
@@ -14603,7 +14603,7 @@ Retrieves effective package status for user sid within the Win32 Base subsystem;
 | ---: | :--- | :--- | :---: | :---: | :--- |
 | 0 | `objectContext` | `void*` | `in, opt` | `8/4B` | Pointer (`void*`) referencing object context storage. |
 | 1 | `context` | `void*` | `in, opt` | `8/4B` | Pointer (`void*`) referencing context storage. |
-| 2 | `outValue` | `std::uint32_t*` | `out` | `8/4B` | Pointer (`std::uint32_t*`) to caller-supplied storage receiving out value on output. |
+| 2 | `effectivePackageStatus` | `std::uint32_t*` | `out` | `8/4B` | `std::uint32_t*` argument forwarded by `GetEffectivePackageStatusForUserSid` directly into `GetStatus` (slot 1) during Win32 kernelbase processing. |
 
 - **Returns:** Returns `std::int32_t`.
 - **Possible Error / Status Codes:** `S_OK`
@@ -14633,7 +14633,7 @@ if (res.has_value()) { /* consume *res */ }
 
 **Kind:** `Function` | **Ordinal:** `582` | **RVA:** `0x1021E0` | **CC:** `stdcall` | **x86 stack:** `0B`
 
-Retrieves eight bit string to unicode string routine within the Win32 Base subsystem; invoked by `kernel32!BaseDllCaptureIniFileParameters`, `kernel32!Basep8BitStringToDynamicUnicodeString`, `kernel32!CreateActCtxA`.
+Routine `GetEightBitStringToUnicodeStringRoutine` in the Win32 Base subsystem (`kernelbase.dll`) retrieves eight bit string to unicode string routine; is called by `kernel32!BaseDllCaptureIniFileParameters`, `kernel32!Basep8BitStringToDynamicUnicodeString`.
 
 - **Internal Behavior / Modes:** Straight-line execution (~7 decompiled lines, zero internal branches).
 - **Callers (4 across corpus):** `kernel32!BaseDllCaptureIniFileParameters`, `kernel32!Basep8BitStringToDynamicUnicodeString`, `kernel32!CreateActCtxA`, `kernel32!SetDllDirectoryA`
@@ -14787,7 +14787,7 @@ const auto result = CbNt::Layers::KernelBase::InvokeGetEnvironmentVariableW(L"Sy
 
 **Kind:** `Function` | **Ordinal:** `589` | **RVA:** `0x54E60` | **CC:** `stdcall` | **x86 stack:** `16B`
 
-Retrieves era name counted string within the Win32 Base subsystem; delegates to `kernelbase!GetStringFromArrayInPool`, `kernelbase!GetNamedLocaleHashNode`; reaches syscall(s) `NtAlertThreadByThreadIdEx`, `NtTerminateProcess`, `NtWaitForAlertByThreadId`.
+Routine `GetEraNameCountedString` in the Win32 Base subsystem (`kernelbase.dll`) retrieves era name counted string; invokes `kernelbase!GetStringFromArrayInPool`, `kernelbase!GetNamedLocaleHashNode`; reaches syscall(s) `NtAlertThreadByThreadIdEx`, `NtTerminateProcess`.
 
 - **Internal Behavior / Modes:** Validates nullable/required pointer parameter(s) before body execution.
 - **Direct Callees:** `kernelbase!GetStringFromArrayInPool`, `kernelbase!GetNamedLocaleHashNode`
@@ -14798,7 +14798,7 @@ Retrieves era name counted string within the Win32 Base subsystem; delegates to 
 | # | Parameter | Type | Dir | Size (x64/x86) | Description |
 | ---: | :--- | :--- | :---: | :---: | :--- |
 | 0 | `value` | `std::uint32_t` | `in` | `4/4B` | Value parameter (`std::uint32_t`) specifying value. |
-| 1 | `contextValue` | `std::uintptr_t` | `in, opt` | `8/4B` | Value parameter (`std::uintptr_t`) specifying context value. |
+| 1 | `__int64` | `std::uintptr_t` | `in, opt` | `8/4B` | `std::uintptr_t` structure address dereferenced by `GetEraNameCountedString` to read Win32 kernelbase fields. |
 | 2 | `value2` | `std::int32_t` | `in` | `4/4B` | Value parameter (`std::int32_t`) specifying value2. |
 | 3 | `flags` | `std::uint32_t` | `in` | `4/4B` | Bitmask or mode selector (`std::uint32_t`) controlling flags behavior. |
 
@@ -14882,7 +14882,7 @@ if (res.has_value() && (*res != 0)) { /* consume *res */ }
 
 **Kind:** `Function` | **Ordinal:** `593` | **RVA:** `0x43A50` | **CC:** `stdcall` | **x86 stack:** `20B`
 
-Retrieves extension application user model id within the Win32 Base subsystem; delegates to `kernelbase!GetNormalizedExtensionCategory`, `kernelbase!ARI::Identity::Convert<...>::PackageIdBasicFromFullName`, `kernelbase!VerifyExtension`, `kernelbase!GetExtensionRegPath`; reaches syscall(s) `NtAllocateVirtualMemory`, `NtClose`, `NtQueryInformationToken`.
+Routine `GetExtensionApplicationUserModelId` in the Win32 Base subsystem (`kernelbase.dll`) retrieves extension application user model id; invokes `kernelbase!GetNormalizedExtensionCategory`, `ntdll!memset`, `kernelbase!ARI::Identity::Convert<...>::PackageIdBasicFromFullName`; reaches syscall(s) `NtAllocateVirtualMemory`, `NtClose`.
 
 - **Internal Behavior / Modes:** Handles standard pseudo-handle(s): `HKEY_LOCAL_MACHINE`; Consults Windows feature-staging gate (`Feature_*` / WIL).
 - **Direct Callees:** `kernelbase!GetNormalizedExtensionCategory`, `ntdll!memset`, `kernelbase!ARI::Identity::Convert<...>::PackageIdBasicFromFullName`, `kernelbase!VerifyExtension`, `kernelbase!GetExtensionRegPath`, `kernelbase!wil::details::in1diag3::Return_Hr`, `kernelbase!Common::RegistryKey::Open`, `kernelbase!Common::RegistryKey::EnumKey`, `kernelbase!Common::GlobalHeap::Free`, `kernelbase!RegCloseKey`
@@ -14933,7 +14933,7 @@ const auto entry = CbNt::Layers::KernelBase::ResolveGetExtensionProgIds();
 
 **Kind:** `Function` | **Ordinal:** `595` | **RVA:** `0x44930` | **CC:** `stdcall` | **x86 stack:** `28B`
 
-Retrieves extension property within the Win32 Base subsystem; delegates to `kernelbase!GetNormalizedExtensionCategory`, `kernelbase!ARI::Identity::Convert<...>::PackageIdBasicFromFullName`, `kernelbase!wil::details::in1diag3::Return_Hr`, `kernelbase!ARI::Identity::Convert<...>::ParseApplicationUserModelId`; reaches syscall(s) `NtAllocateVirtualMemory`, `NtClose`, `NtQueryInformationToken`; propagates failure codes via `SetLastError()`.
+Routine `GetExtensionProperty` in the Win32 Base subsystem (`kernelbase.dll`) retrieves extension property; invokes `kernelbase!GetNormalizedExtensionCategory`, `ntdll!memset`, `kernelbase!ARI::Identity::Convert<...>::PackageIdBasicFromFullName`; reaches syscall(s) `NtAllocateVirtualMemory`, `NtClose`.
 
 - **Internal Behavior / Modes:** Handles standard pseudo-handle(s): `HKEY_LOCAL_MACHINE`; Reports failure details via thread-local `SetLastError` / `RtlSetLastWin32Error`; Consults Windows feature-staging gate (`Feature_*` / WIL).
 - **Direct Callees:** `kernelbase!GetNormalizedExtensionCategory`, `ntdll!memset`, `kernelbase!ARI::Identity::Convert<...>::PackageIdBasicFromFullName`, `kernelbase!wil::details::in1diag3::Return_Hr`, `kernelbase!ARI::Identity::Convert<...>::ParseApplicationUserModelId`, `kernelbase!CompareStringOrdinalNullTerminated`, `kernelbase!VerifyExtension`, `kernelbase!GetExtensionRegPath`, `kernelbase!Common::RegistryKey::Open`, `kernelbase!Common::RegistryKey::GetStringValue`
@@ -14943,7 +14943,7 @@ Retrieves extension property within the Win32 Base subsystem; delegates to `kern
 
 | # | Parameter | Type | Dir | Size (x64/x86) | Description |
 | ---: | :--- | :--- | :---: | :---: | :--- |
-| 0 | `param` | `std::uint16_t*` | `in` | `8/4B` | Pointer to a writable UTF-16LE wide-character buffer for param. |
+| 0 | `baseDataPtr` | `std::uint16_t*` | `in` | `8/4B` | `std::uint16_t*` argument forwarded by `GetExtensionProperty` directly into `GetExtensionRegPath` (slot 0) during Win32 kernelbase processing. |
 | 1 | `buffer` | `wchar_t*` | `inout` | `8/4B` | Pointer to a writable UTF-16LE wide-character buffer for buffer. |
 | 2 | `text` | `const wchar_t*` | `in` | `8/4B` | Pointer to a null-terminated UTF-16LE wide string specifying text. |
 | 3 | `context` | `void*` | `in, opt` | `8/4B` | Pointer (`void*`) referencing context storage. |
@@ -14963,7 +14963,7 @@ if (res.has_value() && (*res != 0)) { /* consume *res */ }
 
 **Kind:** `Function` | **Ordinal:** `596` | **RVA:** `0x443B0` | **CC:** `stdcall` | **x86 stack:** `32B`
 
-Retrieves extension property2 within the Win32 Base subsystem; delegates to `kernelbase!GetNormalizedExtensionCategory`, `kernelbase!ARI::Identity::Convert<...>::PackageIdBasicFromFullName`, `kernelbase!ARI::Identity::Convert<...>::ParseApplicationUserModelId`, `kernelbase!wil::details::in1diag3::Return_Hr`; reaches syscall(s) `NtAlertThreadByThreadIdEx`, `NtTerminateProcess`, `NtWaitForAlertByThreadId`.
+Routine `GetExtensionProperty2` in the Win32 Base subsystem (`kernelbase.dll`) retrieves extension property 2; invokes `kernelbase!GetNormalizedExtensionCategory`, `ntdll!memset`, `kernelbase!ARI::Identity::Convert<...>::PackageIdBasicFromFullName`; reaches syscall(s) `NtAlertThreadByThreadIdEx`, `NtTerminateProcess`.
 
 - **Internal Behavior / Modes:** Handles standard pseudo-handle(s): `HKEY_LOCAL_MACHINE`; Consults Windows feature-staging gate (`Feature_*` / WIL).
 - **Direct Callees:** `kernelbase!GetNormalizedExtensionCategory`, `ntdll!memset`, `kernelbase!ARI::Identity::Convert<...>::PackageIdBasicFromFullName`, `kernelbase!ARI::Identity::Convert<...>::ParseApplicationUserModelId`, `kernelbase!wil::details::in1diag3::Return_Hr`, `kernelbase!VerifyExtension`, `kernelbase!GetExtensionRegPath`, `kernelbase!RegGetValueW`, `kernelbase!wil::details::in1diag3::Return_Win32`, `kernelbase!Common::GlobalHeap::Free`
@@ -14973,14 +14973,14 @@ Retrieves extension property2 within the Win32 Base subsystem; delegates to `ker
 
 | # | Parameter | Type | Dir | Size (x64/x86) | Description |
 | ---: | :--- | :--- | :---: | :---: | :--- |
-| 0 | `param` | `std::uint16_t*` | `in` | `8/4B` | Pointer to a writable UTF-16LE wide-character buffer for param. |
+| 0 | `baseDataPtr` | `std::uint16_t*` | `in` | `8/4B` | `std::uint16_t*` argument forwarded by `GetExtensionProperty2` directly into `GetExtensionRegPath` (slot 0) during Win32 kernelbase processing. |
 | 1 | `buffer` | `wchar_t*` | `inout` | `8/4B` | Pointer to a writable UTF-16LE wide-character buffer for buffer. |
 | 2 | `text` | `const wchar_t*` | `in` | `8/4B` | Pointer to a null-terminated UTF-16LE wide string specifying text. |
 | 3 | `context` | `void*` | `in, opt` | `8/4B` | Pointer (`void*`) referencing context storage. |
 | 4 | `text2` | `const wchar_t*` | `in` | `8/4B` | Pointer to a null-terminated UTF-16LE wide string specifying text2. |
 | 5 | `value` | `std::int32_t` | `in` | `4/4B` | Value parameter (`std::int32_t`) specifying value. |
 | 6 | `context2` | `void*` | `in, opt` | `8/4B` | Pointer (`void*`) referencing context2 storage. |
-| 7 | `outValue` | `std::uint32_t*` | `out` | `8/4B` | Pointer (`std::uint32_t*`) to caller-supplied storage receiving out value on output. |
+| 7 | `extensionProperty` | `std::uint32_t*` | `out` | `8/4B` | Writable `std::uint32_t*` destination populated by `GetExtensionProperty2` with Win32 kernelbase output data. |
 
 - **Returns:** Returns `std::int32_t`.
 - **Possible Error / Status Codes:** `S_OK`, `E_INVALIDARG`, `E_POINTER`, `ERROR_SUCCESS`, `ERROR_MORE_DATA`, `ERROR_FILE_NOT_FOUND`, `ERROR_INVALID_PARAMETER`, `ERROR_NOACCESS`, `ERROR_NO_MORE_FILES`, `ERROR_WAKE_SYSTEM_DEBUGGER`, `ERROR_ACCESS_DENIED`, `STATUS_SINGLE_STEP`, `STATUS_GUARD_PAGE_VIOLATION`, `STATUS_DATATYPE_MISALIGNMENT`, `STATUS_BREAKPOINT`, `STATUS_BUFFER_OVERFLOW`, `STATUS_NO_MORE_FILES`, `STATUS_WAKE_SYSTEM_DEBUGGER`, `STATUS_THREAD_IS_TERMINATING`
@@ -14995,7 +14995,7 @@ if (res.has_value() && (*res != 0)) { /* consume *res */ }
 
 **Kind:** `Function` | **Ordinal:** `597` | **RVA:** `0xBAA90` | **CC:** `stdcall` | **x86 stack:** `4B`
 
-Retrieves fallback display name within the Win32 Base subsystem; delegates to `kernelbase!GetUserDefaultUILanguage` (returns the language identifier for the user UI language for the current user); reaches syscall(s) `NtAlertThreadByThreadIdEx`, `NtClose`, `NtEnumerateValueKey`.
+Routine `GetFallbackDisplayName` in the Win32 Base subsystem (`kernelbase.dll`) retrieves fallback display name; invokes `kernelbase!GetUserDefaultUILanguage`; reaches syscall(s) `NtAlertThreadByThreadIdEx`, `NtClose`.
 
 - **Internal Behavior / Modes:** Checks flag/bitmask branch(es): `UserDefaultUILanguage & 0x3FF`.
 - **Direct Callees:** `kernelbase!GetUserDefaultUILanguage`
@@ -15005,7 +15005,7 @@ Retrieves fallback display name within the Win32 Base subsystem; delegates to `k
 
 | # | Parameter | Type | Dir | Size (x64/x86) | Description |
 | ---: | :--- | :--- | :---: | :---: | :--- |
-| 0 | `outValue` | `std::uint32_t*` | `out` | `8/4B` | Pointer (`std::uint32_t*`) to caller-supplied storage receiving out value on output. |
+| 0 | `lcid` | `std::uint32_t*` | `out` | `8/4B` | Writable `std::uint32_t*` destination populated by `GetFallbackDisplayName` with Win32 kernelbase output data. |
 
 - **Returns:** Returns `std::uintptr_t`.
 - **Possible Error / Status Codes:** `STATUS_NO_MEMORY`, `STATUS_INVALID_PARAMETER_3`, `STATUS_INVALID_PARAMETER_2`, `STATUS_STACK_BUFFER_OVERRUN`, `STATUS_INVALID_PARAMETER`, `STATUS_NOT_IMPLEMENTED`, `STATUS_RESOURCE_NOT_OWNED`, `STATUS_THREAD_IS_TERMINATING`
@@ -15019,7 +15019,7 @@ if (res.has_value()) { /* consume *res */ }
 
 **Kind:** `Forwarded` | **Ordinal:** `598` | **CC:** `stdcall` | **x86 stack:** `16B` | **Forwards to:** `NTDLL.RtlGetFeatureToggleConfiguration`
 
-Retrieves feature toggle configuration within the NT runtime library; delegates to `ntdll!RtlAcquireSRWLockShared`, `ntdll!__ft_marker_array_lower_bound`, `ntdll!RtlReleaseSRWLockShared`, `ntdll!RtlpFtQueryConfiguration`; reaches syscall(s) `NtAlertThreadByThreadIdEx`, `NtClose`, `NtProtectVirtualMemory`; synchronizes via `RtlAcquireSRWLockShared`, `RtlAcquireSRWLockExclusive`. (Forwarded directly from `kernelbase!GetFeatureToggleConfiguration` to `NTDLL.RtlGetFeatureToggleConfiguration`.)
+Export `GetFeatureToggleConfiguration` in `kernelbase.dll` retrieves feature toggle configuration; it resolves at load time via PE export forwarding to `NTDLL.RtlGetFeatureToggleConfiguration`; reaches `ntdll!RtlGetFeatureToggleConfiguration` and transitions through `NtAlertThreadByThreadIdEx`, `NtClose`.
 
 - **Internal Behavior / Modes:** PE export forwarder resolving to `ntdll!RtlGetFeatureToggleConfiguration`; Checks flag/bitmask branch(es): `Configuration & 0x100`; Acquires synchronization primitive(s): `RtlAcquireSRWLockShared`, `RtlAcquireSRWLockExclusive`.
 - **Direct Callees:** `ntdll!RtlGetFeatureToggleConfiguration`
@@ -15108,7 +15108,7 @@ const auto result = CbNt::Layers::KernelBase::InvokeGetFileAttributesExA(".", Ge
 
 **Kind:** `Function` | **Ordinal:** `602` | **RVA:** `0x105310` | **CC:** `stdcall` | **x86 stack:** `12B`
 
-Retrieves file attributes ex from app w within the Win32 Base subsystem (UTF-16 wide-character variant); delegates to `kernelbase!`anonymous namespace'::CallUnbrokered<<lambda_e9a94c9576`, `kernelbase!`anonymous namespace'::ShouldBrokerFromAppApi`, `windows.storage.onecore!BrokeredGetFileAttributesExW`; reaches syscall(s) `NtAlertThreadByThreadIdEx`, `NtQueryVirtualMemory`, `NtSetInformationThread`; propagates failure codes via `SetLastError()`.
+Routine `GetFileAttributesExFromAppW` in the Win32 Base subsystem (`kernelbase.dll`) retrieves file attributes extended from app (UTF-16 wide-character variant); invokes `kernelbase!`anonymous namespace'::CallUnbrokered<<lambda_e9a94c9576`, `ntdll!RtlSetLastWin32Error`, `kernelbase!`anonymous namespace'::ShouldBrokerFromAppApi`; reaches syscall(s) `NtAlertThreadByThreadIdEx`, `NtQueryVirtualMemory`.
 
 - **Internal Behavior / Modes:** Accesses per-thread `TEB` state (`NtCurrentTeb()`); Reports failure details via thread-local `SetLastError` / `RtlSetLastWin32Error`.
 - **Direct Callees:** `kernelbase!`anonymous namespace'::CallUnbrokered<<lambda_e9a94c9576`, `ntdll!RtlSetLastWin32Error`, `kernelbase!`anonymous namespace'::ShouldBrokerFromAppApi`, `windows.storage.onecore!BrokeredGetFileAttributesExW`
@@ -15320,7 +15320,7 @@ if (res.has_value() && (*res != 0)) { /* consume *res */ }
 
 **Kind:** `Function` | **Ordinal:** `610` | **RVA:** `0xC5BE0` | **CC:** `stdcall` | **x86 stack:** `20B`
 
-Retrieves file security w within the Win32 Base subsystem (UTF-16 wide-character variant); delegates to `ntdll!RtlDosPathNameToRelativeNtPathName_U`, `ntdll!NtOpenFile`, `ntdll!RtlReleaseRelativeName`, `ntdll!RtlFreeHeap`; reaches syscall(s) `NtAlertThreadByThreadIdEx`, `NtClose`, `NtContinueEx`; propagates failure codes via `SetLastError()`.
+Routine `GetFileSecurityW` in the Win32 Base subsystem (`kernelbase.dll`) retrieves file security (UTF-16 wide-character variant); invokes `ntdll!RtlDosPathNameToRelativeNtPathName_U`, `ntdll!NtOpenFile`, `ntdll!RtlReleaseRelativeName`; reaches syscall(s) `NtAlertThreadByThreadIdEx`, `NtClose`.
 
 - **Internal Behavior / Modes:** Reads process state from `PEB` (`NtCurrentPeb()`); Checks flag/bitmask branch(es): `RequestedInformation & 0x10000`, `RequestedInformation & 0x17`, `RequestedInformation & 0x20`, `RequestedInformation & 0x40`; Translates failing `NTSTATUS` into Win32 `GetLastError()` via `BaseSetLastNTError`.
 - **Direct Callees:** `ntdll!RtlDosPathNameToRelativeNtPathName_U`, `ntdll!NtOpenFile`, `ntdll!RtlReleaseRelativeName`, `ntdll!RtlFreeHeap`, `ntdll!NtQuerySecurityObject`, `ntdll!NtClose`, `kernelbase!BaseSetLastNTError`
@@ -15472,7 +15472,7 @@ if (res.has_value() && (*res != 0)) { /* consume *res */ }
 
 **Kind:** `Function` | **Ordinal:** `616` | **RVA:** `0x6AA30` | **CC:** `stdcall` | **x86 stack:** `16B`
 
-Retrieves file version info by handle within the Win32 Base subsystem; delegates to `kernelbase!CreateFileMappingNumaW`, `kernelbase!MapViewOfFileExNuma`, `kernelbase!FindVersionResourceSafe`, `kernelbase!LocalAlloc`; reaches syscall(s) `NtCreateSection`, `NtAlertThreadByThreadIdEx`, `NtQueryVirtualMemory`; propagates failure codes via `SetLastError()`.
+Routine `GetFileVersionInfoByHandle` in the Win32 Base subsystem (`kernelbase.dll`) retrieves file version info by handle; invokes `kernelbase!CreateFileMappingNumaW`, `kernelbase!MapViewOfFileExNuma`, `kernelbase!FindVersionResourceSafe`; reaches syscall(s) `NtCreateSection`, `NtAlertThreadByThreadIdEx`.
 
 - **Internal Behavior / Modes:** Accesses per-thread `TEB` state (`NtCurrentTeb()`); Reports failure details via thread-local `SetLastError` / `RtlSetLastWin32Error`; Dynamically allocates temporary or output heap memory.
 - **Direct Callees:** `kernelbase!CreateFileMappingNumaW`, `kernelbase!MapViewOfFileExNuma`, `kernelbase!FindVersionResourceSafe`, `kernelbase!LocalAlloc`, `ntdll!memmove`, `kernelbase!MergeLNFixedVerInfo`, `ntdll!LdrResRelease`, `kernelbase!UnmapViewOfFile2`, `kernelbase!CloseHandle`, `kernelbase!_ExtractVersionResource16WByHandle`
@@ -15485,7 +15485,7 @@ Retrieves file version info by handle within the Win32 Base subsystem; delegates
 | 0 | `ch` | `char` | `in` | `1/1B` | Value parameter (`char`) specifying ch. |
 | 1 | `hFile` | `HANDLE` | `in` | `8/4B` | Handle (`HANDLE`) identifying the target file. |
 | 2 | `context` | `void*` | `in, opt` | `8/4B` | Pointer (`void*`) referencing context storage. |
-| 3 | `outValue` | `std::uint32_t*` | `out` | `8/4B` | Pointer (`std::uint32_t*`) to caller-supplied storage receiving out value on output. |
+| 3 | `baseValueOut` | `std::uint32_t*` | `out` | `8/4B` | Writable `std::uint32_t*` destination populated by `GetFileVersionInfoByHandle` with Win32 kernelbase output data. |
 
 - **Returns:** `std::uintptr_t`: non-zero on success; `0` on failure with `GetLastError()` populated.
 - **Possible Error / Status Codes:** `ERROR_ALREADY_EXISTS`, `ERROR_DISK_FULL`, `ERROR_INVALID_PARAMETER`, `ERROR_NEEDS_REMEDIATION`, `ERROR_OBJECT_NAME_EXISTS`, `ERROR_LOCK_VIOLATION`, `ERROR_BAD_EXE_FORMAT`, `ERROR_FILE_INVALID`, `ERROR_STACK_BUFFER_OVERRUN`, `ERROR_CALL_NOT_IMPLEMENTED`, `STATUS_NEEDS_REMEDIATION`, `STATUS_OBJECT_NAME_EXISTS`, `STATUS_SUCCESS`, `STATUS_INVALID_PARAMETER_6`, `STATUS_INVALID_PAGE_PROTECTION`, `STATUS_FILE_LOCK_CONFLICT`, `STATUS_INVALID_FILE_FOR_SECTION`, `STATUS_MAPPED_FILE_SIZE_ZERO`
@@ -15792,7 +15792,7 @@ const auto result = CbNt::Layers::KernelBase::InvokeGetFullPathNameW(L".", 0, nu
 
 **Kind:** `Function` | **Ordinal:** `628` | **RVA:** `0x12B8B0` | **CC:** `stdcall` | **x86 stack:** `24B`
 
-Retrieves gpo list internal a within the Win32 Base subsystem (ANSI narrow-character variant); delegates to `kernelbase!IsRsopLoggingEnabledInternalWorkerPresent`, `gpapi!GetGPOListInternalAWorker`; propagates failure codes via `SetLastError()`.
+Compatibility stub `GetGPOListInternalA` in the Win32 Base subsystem (`kernelbase.dll`) preserves ABI entry-point presence for legacy callers and returns `STATUS_NOT_IMPLEMENTED` without modifying state.
 
 - **Internal Behavior / Modes:** Translates failing `NTSTATUS` into Win32 `GetLastError()` via `BaseSetLastNTError`.
 - **Direct Callees:** `kernelbase!IsRsopLoggingEnabledInternalWorkerPresent`, `gpapi!GetGPOListInternalAWorker`, `kernelbase!BaseSetLastNTError`
@@ -15801,7 +15801,7 @@ Retrieves gpo list internal a within the Win32 Base subsystem (ANSI narrow-chara
 
 | # | Parameter | Type | Dir | Size (x64/x86) | Description |
 | ---: | :--- | :--- | :---: | :---: | :--- |
-| 0 | `contextValue` | `std::uintptr_t` | `in, opt` | `8/4B` | Value parameter (`std::uintptr_t`) specifying context value. |
+| 0 | `baseTarget` | `std::uintptr_t` | `in, opt` | `8/4B` | `std::uintptr_t` Win32 kernelbase argument consumed by `GetGPOListInternalA` when dispatching through `IsRsopLoggingEnabledInternalWorkerPresent`. |
 | 1 | `text` | `const char*` | `in` | `8/4B` | Pointer to a null-terminated narrow/ANSI/UTF-8 string specifying text. |
 | 2 | `text2` | `const char*` | `in` | `8/4B` | Pointer to a null-terminated narrow/ANSI/UTF-8 string specifying text2. |
 | 3 | `text3` | `const char*` | `in` | `8/4B` | Pointer to a null-terminated narrow/ANSI/UTF-8 string specifying text3. |
@@ -15820,7 +15820,7 @@ if (res.has_value() && (*res != 0)) { /* consume *res */ }
 
 **Kind:** `Function` | **Ordinal:** `629` | **RVA:** `0x12B930` | **CC:** `stdcall` | **x86 stack:** `24B`
 
-Retrieves gpo list internal w within the Win32 Base subsystem (UTF-16 wide-character variant); delegates to `kernelbase!IsRsopLoggingEnabledInternalWorkerPresent`, `gpapi!GetGPOListInternalWWorker`; propagates failure codes via `SetLastError()`.
+Compatibility stub `GetGPOListInternalW` in the Win32 Base subsystem (`kernelbase.dll`) preserves ABI entry-point presence for legacy callers and returns `STATUS_NOT_IMPLEMENTED` without modifying state.
 
 - **Internal Behavior / Modes:** Translates failing `NTSTATUS` into Win32 `GetLastError()` via `BaseSetLastNTError`.
 - **Direct Callees:** `kernelbase!IsRsopLoggingEnabledInternalWorkerPresent`, `gpapi!GetGPOListInternalWWorker`, `kernelbase!BaseSetLastNTError`
@@ -15954,7 +15954,7 @@ if (res.has_value() && (*res != 0)) { /* consume *res */ }
 
 **Kind:** `Function` | **Ordinal:** `634` | **RVA:** `0x119010` | **CC:** `stdcall` | **x86 stack:** `16B`
 
-Retrieves hive path within the Win32 Base subsystem; delegates to `kernelbase!<lambda_cf2cf4549ab2ef2e7c6652c98e0338db>::operator()`, `kernelbase!Logging::LogApiSetError`, `kernelbase!wil::details::in1diag3::_Log_Hr`, `kernelbase!wil::details::in1diag3::FailFast_Hr`; reaches syscall(s) `NtAlertThreadByThreadIdEx`, `NtQueryVirtualMemory`, `NtSetInformationThread`; propagates failure codes via `SetLastError()`.
+Routine `GetHivePath` in the Win32 Base subsystem (`kernelbase.dll`) retrieves hive path; invokes `kernelbase!<lambda_cf2cf4549ab2ef2e7c6652c98e0338db>::operator()`, `ntdll!RtlSetLastWin32Error`, `kernelbase!Logging::LogApiSetError`; reaches syscall(s) `NtAlertThreadByThreadIdEx`, `NtQueryVirtualMemory`.
 
 - **Internal Behavior / Modes:** Checks flag/bitmask branch(es): `hr & 0x1FFF0000`; Reports failure details via thread-local `SetLastError` / `RtlSetLastWin32Error`; Consults Windows feature-staging gate (`Feature_*` / WIL).
 - **Direct Callees:** `kernelbase!<lambda_cf2cf4549ab2ef2e7c6652c98e0338db>::operator()`, `ntdll!RtlSetLastWin32Error`, `kernelbase!Logging::LogApiSetError`, `kernelbase!wil::details::in1diag3::_Log_Hr`, `kernelbase!wil::details::in1diag3::FailFast_Hr`
@@ -15982,7 +15982,7 @@ if (res.has_value() && (*res != 0)) { /* consume *res */ }
 
 **Kind:** `Function` | **Ordinal:** `635` | **RVA:** `0x14C3D0` | **CC:** `stdcall` | **x86 stack:** `8B`
 
-Retrieves id for package dependency context within the Win32 Base subsystem; delegates to `kernelbase!wil::details::in1diag3::Return_Hr`, `windows.staterepositoryclient!SRGetIdForPackageDependencyContext`.
+Routine `GetIdForPackageDependencyContext` in the Win32 Base subsystem (`kernelbase.dll`) retrieves id for package dependency context; invokes `kernelbase!wil::details::in1diag3::Return_Hr`, `windows.staterepositoryclient!SRGetIdForPackageDependencyContext`; reports status codes such as `E_INVALIDARG`, `S_OK`.
 
 - **Internal Behavior / Modes:** Consults Windows feature-staging gate (`Feature_*` / WIL); Validates nullable/required pointer parameter(s) before body execution.
 - **Direct Callees:** `kernelbase!wil::details::in1diag3::Return_Hr`, `windows.staterepositoryclient!SRGetIdForPackageDependencyContext`
@@ -16028,7 +16028,7 @@ if (res.has_value() && (*res != 0)) { /* consume *res */ }
 
 **Kind:** `Function` | **Ordinal:** `637` | **RVA:** `0x1335B0` | **CC:** `stdcall` | **x86 stack:** `8B`
 
-Retrieves io ring info within the Win32 Base subsystem; delegates to `kernelbase!`anonymous namespace'::VerifyValidIoRingHandle`.
+Routine `GetIoRingInfo` in the Win32 Base subsystem (`kernelbase.dll`) retrieves I/O ring info; invokes `kernelbase!`anonymous namespace'::VerifyValidIoRingHandle`; reports status codes such as `S_OK`.
 
 - **Internal Behavior / Modes:** Executes 1 conditional branch(es) and 0 loop(s) across ~24 decompiled lines.
 - **Direct Callees:** `kernelbase!`anonymous namespace'::VerifyValidIoRingHandle`
@@ -16050,7 +16050,7 @@ if (res.has_value() && (*res != 0)) { /* consume *res */ }
 
 **Kind:** `Function` | **Ordinal:** `638` | **RVA:** `0xF3E90` | **CC:** `stdcall` | **x86 stack:** `0B`
 
-Retrieves is edp enabled within the Win32 Base subsystem; delegates to `ntdll!NtQueryWnfStateData`; reaches syscall(s) `NtQueryWnfStateData`.
+Routine `GetIsEdpEnabled` in the Win32 Base subsystem (`kernelbase.dll`) retrieves is edp enabled; invokes `ntdll!NtQueryWnfStateData`; reaches syscall(s) `NtQueryWnfStateData`.
 
 - **Internal Behavior / Modes:** Executes 1 conditional branch(es) and 0 loop(s) across ~22 decompiled lines.
 - **Direct Callees:** `ntdll!NtQueryWnfStateData`
@@ -16069,7 +16069,7 @@ if (res.has_value() && (*res != 0)) { /* consume *res */ }
 
 **Kind:** `Function` | **Ordinal:** `639` | **RVA:** `0x102890` | **CC:** `stdcall` | **x86 stack:** `0B`
 
-Retrieves is wdag enabled within the Win32 Base subsystem; delegates to `ntdll!NtQueryWnfStateData`; reaches syscall(s) `NtQueryWnfStateData`.
+Routine `GetIsWdagEnabled` in the Win32 Base subsystem (`kernelbase.dll`) retrieves is wdag enabled; invokes `ntdll!NtQueryWnfStateData`; reaches syscall(s) `NtQueryWnfStateData`.
 
 - **Internal Behavior / Modes:** Executes 1 conditional branch(es) and 0 loop(s) across ~22 decompiled lines.
 - **Direct Callees:** `ntdll!NtQueryWnfStateData`
@@ -16280,7 +16280,7 @@ const bool ok = result && *result == 3 && text[0] == 'e' && text[1] == 'n' && !t
 
 **Kind:** `Function` | **Ordinal:** `648` | **RVA:** `0x5F290` | **CC:** `stdcall` | **x86 stack:** `16B`
 
-Retrieves locale info helper within the Win32 Base subsystem; delegates to `ntdll!RtlAcquireSRWLockExclusive`, `ntdll!CsrAllocateCaptureBuffer`, `kernelbase!NlsUpdateCacheInfo`, `ntdll!NtClose`; reaches syscall(s) `NtAlertThreadByThreadIdEx`, `NtTerminateProcess`, `NtWaitForAlertByThreadId`.
+Routine `GetLocaleInfoHelper` in the Win32 Base subsystem (`kernelbase.dll`) retrieves locale info helper; invokes `ntdll!RtlAcquireSRWLockExclusive`, `ntdll!memset`, `ntdll!CsrAllocateCaptureBuffer`; reaches syscall(s) `NtAlertThreadByThreadIdEx`, `NtTerminateProcess`.
 
 - **Internal Behavior / Modes:** Straight-line execution (~1 decompiled lines, zero internal branches).
 - **Direct Callees:** `ntdll!RtlAcquireSRWLockExclusive`, `ntdll!memset`, `ntdll!CsrAllocateCaptureBuffer`, `kernelbase!NlsUpdateCacheInfo`, `ntdll!NtClose`, `kernelbase!GetNamedLocaleHashNode`, `kernelbase!MakeLocHashNode`, `kernelbase!MakeNamedLocaleHashNode`, `ntdll!RtlReleaseSRWLockExclusive`, `kernelbase!GetCurrentNlsCache`
@@ -16481,7 +16481,7 @@ const auto result = CbNt::Layers::KernelBase::InvokeGetLongPathNameW(L".", nullp
 
 **Kind:** `Function` | **Ordinal:** `656` | **RVA:** `0x10B470` | **CC:** `stdcall` | **x86 stack:** `8B`
 
-Retrieves machine type attributes within the Win32 Base subsystem; delegates to `ntdll!NtQuerySystemInformationEx`, `ntdll!_alloca_probe`; reaches syscall(s) `NtQuerySystemInformationEx`.
+Routine `GetMachineTypeAttributes` in the Win32 Base subsystem (`kernelbase.dll`) retrieves machine type attributes; invokes `ntdll!NtQuerySystemInformationEx`; reaches syscall(s) `NtQuerySystemInformationEx`.
 
 - **Internal Behavior / Modes:** Executes 7 conditional branch(es) and 1 loop(s) across ~56 decompiled lines.
 - **Direct Callees:** `ntdll!NtQuerySystemInformationEx`
@@ -16966,7 +16966,7 @@ const bool ok = result && *result && info.dwNLSVersion != 0U;
 
 **Kind:** `Function` | **Ordinal:** `675` | **RVA:** `0x13790` | **CC:** `fastcall` | **x86 stack:** `0B`
 
-Retrieves named locale hash node within the Win32 Base subsystem; delegates to `kernelbase!FindNamedLocaleHashNode`, `kernelbase!GetCurrentNlsCache`, `ntdll!RtlAcquireSRWLockExclusive`, `kernelbase!MakeNamedLocaleHashNode`; reaches syscall(s) `NtAlertThreadByThreadIdEx`, `NtTerminateProcess`, `NtWaitForAlertByThreadId`; synchronizes via `RtlAcquireSRWLockExclusive`.
+Routine `GetNamedLocaleHashNode` in the Win32 Base subsystem (`kernelbase.dll`) retrieves named locale hash node; invokes `kernelbase!FindNamedLocaleHashNode`, `kernelbase!GetCurrentNlsCache`, `ntdll!RtlAcquireSRWLockExclusive`; reaches syscall(s) `NtAlertThreadByThreadIdEx`, `NtTerminateProcess` and returns object handle.
 
 - **Internal Behavior / Modes:** Acquires synchronization primitive(s): `RtlAcquireSRWLockExclusive`; Validates nullable/required pointer parameter(s) before body execution.
 - **Synchronization / Locks:** `RtlAcquireSRWLockExclusive`, `SRW Lock`
@@ -16978,7 +16978,7 @@ Retrieves named locale hash node within the Win32 Base subsystem; delegates to `
 | # | Parameter | Type | Dir | Size (x64/x86) | Description |
 | ---: | :--- | :--- | :---: | :---: | :--- |
 | 0 | `localeName` | `const wchar_t*` | `in` | `8/4B` | Pointer to a null-terminated UTF-16LE wide string specifying locale name. |
-| 1 | `param` | `std::int16_t` | `in` | `2/2B` | Value parameter (`std::int16_t`) specifying param. |
+| 1 | `__int16` | `std::int16_t` | `in` | `2/2B` | `std::int16_t` argument (`__int16`) recovered from cross-module export declaration for Win32 kernelbase routine `GetNamedLocaleHashNode`. |
 
 - **Returns:** `HANDLE`: valid handle/pointer on success, or `nullptr` on failure.
 - **Possible Error / Status Codes:** `STATUS_THREAD_IS_TERMINATING`, `STATUS_SUCCESS`, `STATUS_ALERTED`, `STATUS_TIMEOUT`, `STATUS_KERNEL_APC`, `STATUS_USER_APC`, `STATUS_INVALID_CID`, `STATUS_ACCESS_DENIED`
@@ -16991,7 +16991,7 @@ if (res.has_value() && (*res != nullptr)) { /* consume *res */ }
 
 **Kind:** `Function` | **Ordinal:** `676` | **RVA:** `0xDE370` | **CC:** `stdcall` | **x86 stack:** `20B`
 
-Retrieves named pipe attribute within the Win32 Base subsystem; delegates to `kernelbase!GetTempIOEvent`, `ntdll!strlen`, `ntdll!NtFsControlFile`, `ntdll!NtWaitForSingleObject`; reaches syscall(s) `NtFsControlFile`, `NtWaitForSingleObject`, `NtClose`; synchronizes via `NtWaitForSingleObject`.
+Routine `GetNamedPipeAttribute` in the Win32 Base subsystem (`kernelbase.dll`) retrieves named pipe attribute; invokes `kernelbase!GetTempIOEvent`, `ntdll!strlen`, `ntdll!NtFsControlFile`; reaches syscall(s) `NtFsControlFile`, `NtWaitForSingleObject`.
 
 - **Internal Behavior / Modes:** Supports synchronous mode (waits via `NtWaitForSingleObject` on `STATUS_PENDING`) and asynchronous/overlapped I/O (`ERROR_IO_PENDING`); Translates failing `NTSTATUS` into Win32 `GetLastError()` via `BaseSetLastNTError`; Acquires synchronization primitive(s): `NtWaitForSingleObject`.
 - **Synchronization / Locks:** `NtWaitForSingleObject`, `Event / Wait`
@@ -17021,7 +17021,7 @@ if (res.has_value() && (*res != 0)) { /* consume *res */ }
 
 **Kind:** `Function` | **Ordinal:** `677` | **RVA:** `0xDE240` | **CC:** `stdcall` | **x86 stack:** `12B`
 
-Retrieves named pipe client computer name w within the Win32 Base subsystem (UTF-16 wide-character variant); delegates to `kernelbase!GetTempIOEvent`, `ntdll!strlen`, `ntdll!NtFsControlFile`, `ntdll!NtWaitForSingleObject`; reaches syscall(s) `NtFsControlFile`, `NtWaitForSingleObject`, `NtClose`; synchronizes via `NtWaitForSingleObject`.
+Routine `GetNamedPipeClientComputerNameW` in the Win32 Base subsystem (`kernelbase.dll`) retrieves named pipe client computer name (UTF-16 wide-character variant); invokes `kernelbase!GetTempIOEvent`, `ntdll!strlen`, `ntdll!NtFsControlFile`; reaches syscall(s) `NtFsControlFile`, `NtWaitForSingleObject`.
 
 - **Internal Behavior / Modes:** Accesses per-thread `TEB` state (`NtCurrentTeb()`); Supports synchronous mode (waits via `NtWaitForSingleObject` on `STATUS_PENDING`) and asynchronous/overlapped I/O (`ERROR_IO_PENDING`); Translates failing `NTSTATUS` into Win32 `GetLastError()` via `BaseSetLastNTError`; Acquires synchronization primitive(s): `NtWaitForSingleObject`.
 - **Synchronization / Locks:** `NtWaitForSingleObject`, `Event / Wait`
@@ -17048,7 +17048,7 @@ if (res.has_value() && (*res != 0)) { /* consume *res */ }
 
 **Kind:** `Function` | **Ordinal:** `678` | **RVA:** `0x1047E0` | **CC:** `stdcall` | **x86 stack:** `28B`
 
-Retrieves named pipe handle state w within the Win32 Base subsystem (UTF-16 wide-character variant); delegates to `ntdll!NtQueryInformationFile`, `advapi32!NpGetUserName`; reaches syscall(s) `NtQueryInformationFile`; propagates failure codes via `SetLastError()`.
+Routine `GetNamedPipeHandleStateW` in the Win32 Base subsystem (`kernelbase.dll`) retrieves named pipe handle state (UTF-16 wide-character variant); invokes `ntdll!NtQueryInformationFile`, `kernelbase!BaseSetLastNTError`, `advapi32!NpGetUserName`; reaches syscall(s) `NtQueryInformationFile`.
 
 - **Internal Behavior / Modes:** Translates failing `NTSTATUS` into Win32 `GetLastError()` via `BaseSetLastNTError`; Validates nullable/required pointer parameter(s) before body execution.
 - **Direct Callees:** `ntdll!NtQueryInformationFile`, `kernelbase!BaseSetLastNTError`, `advapi32!NpGetUserName`
@@ -17135,7 +17135,7 @@ if (auto res = CbNt::Layers::KernelBase::InvokeGetNativeSystemInfo(nullptr); !re
 
 **Kind:** `Function` | **Ordinal:** `681` | **RVA:** `0x12B9B0` | **CC:** `stdcall` | **x86 stack:** `8B`
 
-Retrieves next fg policy refresh info internal within the Win32 Base subsystem; delegates to `kernelbase!IsRsopLoggingEnabledInternalWorkerPresent`, `gpapi!GetNextFgPolicyRefreshInfoInternalWorker`; propagates failure codes via `SetLastError()`.
+Compatibility stub `GetNextFgPolicyRefreshInfoInternal` in the Win32 Base subsystem (`kernelbase.dll`) preserves ABI entry-point presence for legacy callers and returns `STATUS_NOT_IMPLEMENTED` without modifying state.
 
 - **Internal Behavior / Modes:** Translates failing `NTSTATUS` into Win32 `GetLastError()` via `BaseSetLastNTError`.
 - **Direct Callees:** `kernelbase!IsRsopLoggingEnabledInternalWorkerPresent`, `gpapi!GetNextFgPolicyRefreshInfoInternalWorker`, `kernelbase!BaseSetLastNTError`
@@ -17182,7 +17182,7 @@ if (res.has_value() && (*res != 0)) { /* consume *res */ }
 
 **Kind:** `Function` | **Ordinal:** `683` | **RVA:** `0x192790` | **CC:** `stdcall` | **x86 stack:** `16B`
 
-Retrieves numa node processor mask2 within the Win32 Base subsystem; delegates to `ntdll!NtQuerySystemInformation`, `ntdll!NtQuerySystemInformationEx`, `ntdll!RtlFreeHeap`, `ntdll!RtlAllocateHeap`; reaches syscall(s) `NtQuerySystemInformation`, `NtQuerySystemInformationEx`, `NtAlertThreadByThreadIdEx`; propagates failure codes via `SetLastError()`.
+Routine `GetNumaNodeProcessorMask2` in the Win32 Base subsystem (`kernelbase.dll`) retrieves numa node processor mask 2; invokes `ntdll!NtQuerySystemInformation`, `ntdll!NtQuerySystemInformationEx`, `ntdll!RtlFreeHeap`; reaches syscall(s) `NtQuerySystemInformation`, `NtQuerySystemInformationEx`.
 
 - **Internal Behavior / Modes:** Reads process state from `PEB` (`NtCurrentPeb()`); Translates failing `NTSTATUS` into Win32 `GetLastError()` via `BaseSetLastNTError`; Dynamically allocates temporary or output heap memory.
 - **Direct Callees:** `ntdll!NtQuerySystemInformation`, `ntdll!NtQuerySystemInformationEx`, `ntdll!RtlFreeHeap`, `ntdll!RtlAllocateHeap`, `ntdll!memmove`, `kernelbase!BaseSetLastNTError`
@@ -17389,7 +17389,7 @@ const bool ok = result && *result == info.CodePage && info.CodePage != 0U;
 
 **Kind:** `Function` | **Ordinal:** `691` | **RVA:** `0x138B40` | **CC:** `stdcall` | **x86 stack:** `4B`
 
-Retrieves os manufacturing mode within the Win32 Base subsystem; delegates to `ntdll!NtQuerySystemInformation`, `ntdll!RtlAllocateHeap`, `ntdll!RtlNtStatusToDosError`, `ntdll!RtlFreeHeap`; reaches syscall(s) `NtQuerySystemInformation`, `NtAlertThreadByThreadIdEx`, `NtAllocateVirtualMemory`; propagates failure codes via `SetLastError()`.
+Routine `GetOsManufacturingMode` in the Win32 Base subsystem (`kernelbase.dll`) retrieves os manufacturing mode; invokes `ntdll!NtQuerySystemInformation`, `ntdll!RtlAllocateHeap`, `ntdll!RtlNtStatusToDosError`; reaches syscall(s) `NtQuerySystemInformation`, `NtAlertThreadByThreadIdEx`.
 
 - **Internal Behavior / Modes:** Reads process state from `PEB` (`NtCurrentPeb()`); Maps `NTSTATUS` to Win32 error code via `RtlNtStatusToDosError`; Dynamically allocates temporary or output heap memory.
 - **Direct Callees:** `ntdll!NtQuerySystemInformation`, `ntdll!RtlAllocateHeap`, `ntdll!RtlNtStatusToDosError`, `ntdll!RtlFreeHeap`, `ntdll!RtlSetLastWin32Error`
@@ -17413,7 +17413,7 @@ if (res.has_value() && (*res != 0)) { /* consume *res */ }
 
 **Kind:** `Function` | **Ordinal:** `692` | **RVA:** `0x104190` | **CC:** `stdcall` | **x86 stack:** `4B`
 
-Retrieves os safe boot mode within the Win32 Base subsystem; delegates to `ntdll!NtOpenKey`, `ntdll!NtQueryValueKey`, `ntdll!NtClose`; reaches syscall(s) `NtOpenKey`, `NtQueryValueKey`, `NtClose`; propagates failure codes via `SetLastError()`.
+Routine `GetOsSafeBootMode` in the Win32 Base subsystem (`kernelbase.dll`) retrieves os safe boot mode; invokes `ntdll!NtOpenKey`, `kernelbase!BaseSetLastNTError`, `ntdll!NtQueryValueKey`; reaches syscall(s) `NtOpenKey`, `NtQueryValueKey`.
 
 - **Internal Behavior / Modes:** Translates failing `NTSTATUS` into Win32 `GetLastError()` via `BaseSetLastNTError`.
 - **Direct Callees:** `ntdll!NtOpenKey`, `kernelbase!BaseSetLastNTError`, `ntdll!NtQueryValueKey`, `ntdll!NtClose`
@@ -17494,7 +17494,7 @@ if (res.has_value() && (*res != 0)) { /* consume *res */ }
 
 **Kind:** `Function` | **Ordinal:** `695` | **RVA:** `0x14F690` | **CC:** `stdcall` | **x86 stack:** `16B`
 
-Retrieves package application context within the Win32 Base subsystem; invoked by `kernel.appcore!GetPackageApplicationContext`.
+Routine `GetPackageApplicationContext` in the Win32 Base subsystem (`kernelbase.dll`) retrieves package application context; is called by `kernel.appcore!GetPackageApplicationContext`.
 
 - **Internal Behavior / Modes:** Validates nullable/required pointer parameter(s) before body execution.
 - **Callers (1 across corpus):** `kernel.appcore!GetPackageApplicationContext`
@@ -17504,8 +17504,8 @@ Retrieves package application context within the Win32 Base subsystem; invoked b
 | ---: | :--- | :--- | :---: | :---: | :--- |
 | 0 | `objectContext` | `void*` | `in, opt` | `8/4B` | Pointer (`void*`) referencing object context storage. |
 | 1 | `inputBuffer` | `const void*` | `in` | `8/4B` | Read-only pointer (`const void*`) supplying input buffer input data. |
-| 2 | `contextValue` | `std::uintptr_t` | `in, opt` | `8/4B` | Value parameter (`std::uintptr_t`) specifying context value. |
-| 3 | `contextValue2` | `std::uintptr_t` | `in, opt` | `8/4B` | Value parameter (`std::uintptr_t`) specifying context value2. |
+| 2 | `reservedAbiField` | `std::uintptr_t` | `in, opt` | `8/4B` | Reserved `std::uintptr_t` ABI slot not read by `GetPackageApplicationContext` in Win32 kernelbase; callers should pass zero for calling-convention compatibility. |
+| 3 | `baseExtent` | `std::uintptr_t` | `in, opt` | `8/4B` | `std::uintptr_t` Win32 kernelbase argument supplied to `GetPackageApplicationContext` (slot 3). |
 
 - **Returns:** Returns `std::uint32_t`.
 - **Status and boundary behavior** None observed in Build 26340 binary control flow (direct scalar/pointer return).
@@ -17545,7 +17545,7 @@ if (res.has_value() && (*res != 0)) { /* consume *res */ }
 
 **Kind:** `Function` | **Ordinal:** `697` | **RVA:** `0x115FF0` | **CC:** `stdcall` | **x86 stack:** `16B`
 
-Retrieves package application property within the Win32 Base subsystem; delegates to `kernelbase!ReservedForLocalUse::GetDynamicApplicationContentUriRule`, `kernelbase!ARI::DependencyMiniRepository::_APPLICATION::GetContentU`, `ntdll!memmove`.
+Routine `GetPackageApplicationProperty` in the Win32 Base subsystem (`kernelbase.dll`) retrieves package application property; invokes `kernelbase!ReservedForLocalUse::GetDynamicApplicationContentUriRule`, `kernelbase!ARI::DependencyMiniRepository::_APPLICATION::GetContentU`, `ntdll!memmove`.
 
 - **Internal Behavior / Modes:** Validates nullable/required pointer parameter(s) before body execution.
 - **Direct Callees:** `kernelbase!ReservedForLocalUse::GetDynamicApplicationContentUriRule`, `kernelbase!ARI::DependencyMiniRepository::_APPLICATION::GetContentU`, `ntdll!memmove`
@@ -17571,7 +17571,7 @@ if (res.has_value()) { /* consume *res */ }
 
 **Kind:** `Function` | **Ordinal:** `698` | **RVA:** `0x1122D0` | **CC:** `stdcall` | **x86 stack:** `16B`
 
-Retrieves package application property string within the Win32 Base subsystem; delegates to `kernelbase!GetPackageApplicationProperty`.
+Routine `GetPackageApplicationPropertyString` in the Win32 Base subsystem (`kernelbase.dll`) retrieves package application property string; invokes `kernelbase!GetPackageApplicationProperty`.
 
 - **Internal Behavior / Modes:** Validates nullable/required pointer parameter(s) before body execution.
 - **Direct Callees:** `kernelbase!GetPackageApplicationProperty`
@@ -17582,8 +17582,8 @@ Retrieves package application property string within the Win32 Base subsystem; d
 | ---: | :--- | :--- | :---: | :---: | :--- |
 | 0 | `objectContext` | `void*` | `in, opt` | `8/4B` | Pointer (`void*`) referencing object context storage. |
 | 1 | `flags` | `std::uint32_t` | `in` | `4/4B` | Bitmask or mode selector (`std::uint32_t`) controlling flags behavior. |
-| 2 | `outValue` | `std::uint32_t*` | `out` | `8/4B` | Pointer (`std::uint32_t*`) to caller-supplied storage receiving out value on output. |
-| 3 | `outValue2` | `std::uint32_t*` | `out` | `8/4B` | Pointer (`std::uint32_t*`) to caller-supplied storage receiving out value2 on output. |
+| 2 | `baseValueOut` | `std::uint32_t*` | `out` | `8/4B` | Writable `std::uint32_t*` destination populated by `GetPackageApplicationPropertyString` with Win32 kernelbase output data. |
+| 3 | `dst` | `std::uint32_t*` | `out` | `8/4B` | `std::uint32_t*` argument forwarded by `GetPackageApplicationPropertyString` directly into `GetPackageApplicationProperty` (slot 3) during Win32 kernelbase processing. |
 
 - **Returns:** Returns `std::uint32_t`.
 - **Status and boundary behavior** Propagates return/error status from invoked callee(s).
@@ -17598,7 +17598,7 @@ if (res.has_value()) { /* consume *res */ }
 
 **Kind:** `Function` | **Ordinal:** `699` | **RVA:** `0x14F6B0` | **CC:** `stdcall` | **x86 stack:** `16B`
 
-Retrieves package application resources context within the Win32 Base subsystem; invoked by `kernel.appcore!GetPackageApplicationResourcesContext`.
+Routine `GetPackageApplicationResourcesContext` in the Win32 Base subsystem (`kernelbase.dll`) retrieves package application resources context; is called by `kernel.appcore!GetPackageApplicationResourcesContext`.
 
 - **Internal Behavior / Modes:** Validates nullable/required pointer parameter(s) before body execution.
 - **Callers (1 across corpus):** `kernel.appcore!GetPackageApplicationResourcesContext`
@@ -17606,9 +17606,9 @@ Retrieves package application resources context within the Win32 Base subsystem;
 
 | # | Parameter | Type | Dir | Size (x64/x86) | Description |
 | ---: | :--- | :--- | :---: | :---: | :--- |
-| 0 | `contextValue` | `std::uintptr_t` | `in, opt` | `8/4B` | Value parameter (`std::uintptr_t`) specifying context value. |
+| 0 | `baseState` | `std::uintptr_t` | `in, opt` | `8/4B` | `std::uintptr_t` structure address dereferenced by `GetPackageApplicationResourcesContext` to read Win32 kernelbase fields. |
 | 1 | `flags` | `std::uint32_t` | `in` | `4/4B` | Bitmask or mode selector (`std::uint32_t`) controlling flags behavior. |
-| 2 | `contextValue2` | `std::uintptr_t` | `in, opt` | `8/4B` | Value parameter (`std::uintptr_t`) specifying context value2. |
+| 2 | `reservedAbiField` | `std::uintptr_t` | `in, opt` | `8/4B` | Reserved `std::uintptr_t` ABI slot not read by `GetPackageApplicationResourcesContext` in Win32 kernelbase; callers should pass zero for calling-convention compatibility. |
 | 3 | `outQword` | `std::uint64_t*` | `out` | `8/4B` | Pointer (`std::uint64_t*`) to caller-supplied storage receiving out qword on output. |
 
 - **Returns:** Returns `std::uint32_t`.
@@ -17623,7 +17623,7 @@ if (res.has_value()) { /* consume *res */ }
 
 **Kind:** `Function` | **Ordinal:** `700` | **RVA:** `0x14F700` | **CC:** `stdcall` | **x86 stack:** `16B`
 
-Retrieves package context within the Win32 Base subsystem; delegates to `kernelbase!ARI::DependencyMiniRepository::_DEPENDENCY_GRAPH::GetNod`.
+Routine `GetPackageContext` in the Win32 Base subsystem (`kernelbase.dll`) retrieves package context; invokes `kernelbase!ARI::DependencyMiniRepository::_DEPENDENCY_GRAPH::GetNod`.
 
 - **Internal Behavior / Modes:** Validates nullable/required pointer parameter(s) before body execution.
 - **Direct Callees:** `kernelbase!ARI::DependencyMiniRepository::_DEPENDENCY_GRAPH::GetNod`
@@ -17632,10 +17632,10 @@ Retrieves package context within the Win32 Base subsystem; delegates to `kernelb
 
 | # | Parameter | Type | Dir | Size (x64/x86) | Description |
 | ---: | :--- | :--- | :---: | :---: | :--- |
-| 0 | `contextValue` | `std::uintptr_t` | `in, opt` | `8/4B` | Value parameter (`std::uintptr_t`) specifying context value. |
+| 0 | `baseState` | `std::uintptr_t` | `in, opt` | `8/4B` | `std::uintptr_t` structure address dereferenced by `GetPackageContext` to read Win32 kernelbase fields. |
 | 1 | `flags` | `std::uint32_t` | `in` | `4/4B` | Bitmask or mode selector (`std::uint32_t`) controlling flags behavior. |
-| 2 | `contextValue2` | `std::uintptr_t` | `in, opt` | `8/4B` | Value parameter (`std::uintptr_t`) specifying context value2. |
-| 3 | `contextValue3` | `std::uintptr_t` | `in, opt` | `8/4B` | Value parameter (`std::uintptr_t`) specifying context value3. |
+| 2 | `reservedAbiField` | `std::uintptr_t` | `in, opt` | `8/4B` | Reserved `std::uintptr_t` ABI slot not read by `GetPackageContext` in Win32 kernelbase; callers should pass zero for calling-convention compatibility. |
+| 3 | `baseExtent` | `std::uintptr_t` | `in, opt` | `8/4B` | `std::uintptr_t` Win32 kernelbase argument consumed by `GetPackageContext` when dispatching through `ARI::DependencyMiniRepository::_DEPENDENCY_GRAPH::GetNod`. |
 
 - **Returns:** Returns `std::uint32_t`.
 - **Status and boundary behavior** Propagates return/error status from invoked callee(s).
@@ -17648,7 +17648,7 @@ if (res.has_value()) { /* consume *res */ }
 
 **Kind:** `Function` | **Ordinal:** `701` | **RVA:** `0x14C440` | **CC:** `stdcall` | **x86 stack:** `36B`
 
-Retrieves package dependency information within the Win32 Base subsystem; delegates to `kernelbase!wil::details::in1diag3::Return_Hr`, `windows.staterepositoryclient!SRGetPackageDependencyInformation`.
+Routine `GetPackageDependencyInformation` in the Win32 Base subsystem (`kernelbase.dll`) retrieves package dependency information; invokes `kernelbase!wil::details::in1diag3::Return_Hr`, `windows.staterepositoryclient!SRGetPackageDependencyInformation`; reports status codes such as `E_INVALIDARG`, `S_OK`.
 
 - **Internal Behavior / Modes:** Consults Windows feature-staging gate (`Feature_*` / WIL); Validates nullable/required pointer parameter(s) before body execution.
 - **Direct Callees:** `kernelbase!wil::details::in1diag3::Return_Hr`, `windows.staterepositoryclient!SRGetPackageDependencyInformation`
@@ -17705,7 +17705,7 @@ if (res.has_value() && (*res != 0)) { /* consume *res */ }
 
 **Kind:** `Function` | **Ordinal:** `703` | **RVA:** `0x112750` | **CC:** `stdcall` | **x86 stack:** `12B`
 
-Retrieves package family name from file path within the Win32 Base subsystem; delegates to `kernelbase!ARI::PackageLocationInformation::GetPackageFamilyNameFro`, `kernelbase!wil::details::in1diag3::Return_Hr`.
+Routine `GetPackageFamilyNameFromFilePath` in the Win32 Base subsystem (`kernelbase.dll`) retrieves package family name from file path; invokes `kernelbase!ARI::PackageLocationInformation::GetPackageFamilyNameFro`, `kernelbase!wil::details::in1diag3::Return_Hr`; reports status codes such as `S_OK`.
 
 - **Internal Behavior / Modes:** Consults Windows feature-staging gate (`Feature_*` / WIL).
 - **Direct Callees:** `kernelbase!ARI::PackageLocationInformation::GetPackageFamilyNameFro`, `kernelbase!wil::details::in1diag3::Return_Hr`
@@ -17830,7 +17830,7 @@ if (res.has_value() && (*res != 0)) { /* consume *res */ }
 
 **Kind:** `Function` | **Ordinal:** `708` | **RVA:** `0x14F740` | **CC:** `stdcall` | **x86 stack:** `16B`
 
-Retrieves package globalization context within the Win32 Base subsystem; invoked by `kernel.appcore!GetPackageGlobalizationContext`.
+Routine `GetPackageGlobalizationContext` in the Win32 Base subsystem (`kernelbase.dll`) retrieves package globalization context; is called by `kernel.appcore!GetPackageGlobalizationContext`.
 
 - **Internal Behavior / Modes:** Validates nullable/required pointer parameter(s) before body execution.
 - **Callers (1 across corpus):** `kernel.appcore!GetPackageGlobalizationContext`
@@ -17838,9 +17838,9 @@ Retrieves package globalization context within the Win32 Base subsystem; invoked
 
 | # | Parameter | Type | Dir | Size (x64/x86) | Description |
 | ---: | :--- | :--- | :---: | :---: | :--- |
-| 0 | `contextValue` | `std::uintptr_t` | `in, opt` | `8/4B` | Value parameter (`std::uintptr_t`) specifying context value. |
+| 0 | `baseState` | `std::uintptr_t` | `in, opt` | `8/4B` | `std::uintptr_t` structure address dereferenced by `GetPackageGlobalizationContext` to read Win32 kernelbase fields. |
 | 1 | `flags` | `std::uint32_t` | `in` | `4/4B` | Bitmask or mode selector (`std::uint32_t`) controlling flags behavior. |
-| 2 | `contextValue2` | `std::uintptr_t` | `in, opt` | `8/4B` | Value parameter (`std::uintptr_t`) specifying context value2. |
+| 2 | `reservedAbiField` | `std::uintptr_t` | `in, opt` | `8/4B` | Reserved `std::uintptr_t` ABI slot not read by `GetPackageGlobalizationContext` in Win32 kernelbase; callers should pass zero for calling-convention compatibility. |
 | 3 | `outQword` | `std::uint64_t*` | `out` | `8/4B` | Pointer (`std::uint64_t*`) to caller-supplied storage receiving out qword on output. |
 
 - **Returns:** Returns `std::uint32_t`.
@@ -17855,7 +17855,7 @@ if (res.has_value()) { /* consume *res */ }
 
 **Kind:** `Function` | **Ordinal:** `709` | **RVA:** `0x1069B0` | **CC:** `stdcall` | **x86 stack:** `16B`
 
-Retrieves package globalization property within the Win32 Base subsystem; invoked by `kernel.appcore!GetPackageGlobalizationProperty`, `mrmcorer!Microsoft::Resources::UseWindowsDisplayLanguageFromA`.
+Routine `GetPackageGlobalizationProperty` in the Win32 Base subsystem (`kernelbase.dll`) retrieves package globalization property; invokes `ntdll!memset`.
 
 - **Internal Behavior / Modes:** Validates nullable/required pointer parameter(s) before body execution.
 - **Direct Callees:** `ntdll!memset`
@@ -17864,9 +17864,9 @@ Retrieves package globalization property within the Win32 Base subsystem; invoke
 
 | # | Parameter | Type | Dir | Size (x64/x86) | Description |
 | ---: | :--- | :--- | :---: | :---: | :--- |
-| 0 | `contextValue` | `std::uintptr_t` | `in, opt` | `8/4B` | Value parameter (`std::uintptr_t`) specifying context value. |
+| 0 | `baseState` | `std::uintptr_t` | `in, opt` | `8/4B` | `std::uintptr_t` structure address dereferenced by `GetPackageGlobalizationProperty` to read Win32 kernelbase fields. |
 | 1 | `value` | `std::int32_t` | `in` | `4/4B` | Value parameter (`std::int32_t`) specifying value. |
-| 2 | `outValue` | `std::uint32_t*` | `out` | `8/4B` | Pointer (`std::uint32_t*`) to caller-supplied storage receiving out value on output. |
+| 2 | `packageGlobalizationProperty` | `std::uint32_t*` | `out` | `8/4B` | Writable `std::uint32_t*` destination populated by `GetPackageGlobalizationProperty` with Win32 kernelbase output data. |
 | 3 | `dst` | `std::int32_t*` | `out` | `8/4B` | Pointer (`std::int32_t*`) to caller-supplied storage receiving dst on output. |
 
 - **Returns:** Returns `std::uint32_t`.
@@ -17882,7 +17882,7 @@ if (res.has_value()) { /* consume *res */ }
 
 **Kind:** `Function` | **Ordinal:** `710` | **RVA:** `0x14C550` | **CC:** `stdcall` | **x86 stack:** `0B`
 
-Retrieves package graph revision id within the Win32 Base subsystem; delegates to `kernelbase!wil::AcquireSRWLockShared`, `kernelbase!wil::details::unique_storage<wil::details::resource_poli`; synchronizes via `AcquireSRWLockShared`.
+Routine `GetPackageGraphRevisionId` in the Win32 Base subsystem (`kernelbase.dll`) retrieves package graph revision id; invokes `kernelbase!wil::AcquireSRWLockShared`, `kernelbase!wil::details::unique_storage<wil::details::resource_poli`; coordinates access with internal synchronization locks.
 
 - **Internal Behavior / Modes:** Acquires synchronization primitive(s): `AcquireSRWLockShared`; Consults Windows feature-staging gate (`Feature_*` / WIL).
 - **Synchronization / Locks:** `AcquireSRWLockShared`, `SRW Lock`
@@ -17954,7 +17954,7 @@ if (res.has_value() && (*res != 0)) { /* consume *res */ }
 
 **Kind:** `Function` | **Ordinal:** `713` | **RVA:** `0x8E580` | **CC:** `stdcall` | **x86 stack:** `24B`
 
-Retrieves package info2 within the Win32 Base subsystem; delegates to `kernelbase!GetPackageInfo3`.
+Routine `GetPackageInfo2` in the Win32 Base subsystem (`kernelbase.dll`) retrieves package info 2; invokes `kernelbase!GetPackageInfo3`.
 
 - **Internal Behavior / Modes:** Executes 1 conditional branch(es) and 0 loop(s) across ~18 decompiled lines.
 - **Direct Callees:** `kernelbase!GetPackageInfo3`
@@ -17983,7 +17983,7 @@ if (res.has_value() && (*res != 0)) { /* consume *res */ }
 
 **Kind:** `Function` | **Ordinal:** `714` | **RVA:** `0x8E770` | **CC:** `stdcall` | **x86 stack:** `24B`
 
-Retrieves package info3 within the Win32 Base subsystem; delegates to `kernelbase!ARI::DependencyMiniRepository::_DEPENDENCY_GRAPH::SizeAs`, `kernelbase!ARI::DependencyMiniRepository::_DEPENDENCY_GRAPH::Conver`, `kernelbase!wil::details::in1diag3::Return_Hr`.
+Routine `GetPackageInfo3` in the Win32 Base subsystem (`kernelbase.dll`) retrieves package info 3; invokes `kernelbase!ARI::DependencyMiniRepository::_DEPENDENCY_GRAPH::SizeAs`, `kernelbase!ARI::DependencyMiniRepository::_DEPENDENCY_GRAPH::Conver`, `kernelbase!wil::details::in1diag3::Return_Hr`; reports status codes such as `E_INVALIDARG`, `S_OK`.
 
 - **Internal Behavior / Modes:** Consults Windows feature-staging gate (`Feature_*` / WIL); Validates nullable/required pointer parameter(s) before body execution.
 - **Direct Callees:** `kernelbase!ARI::DependencyMiniRepository::_DEPENDENCY_GRAPH::SizeAs`, `kernelbase!ARI::DependencyMiniRepository::_DEPENDENCY_GRAPH::Conver`, `kernelbase!wil::details::in1diag3::Return_Hr`
@@ -18012,7 +18012,7 @@ if (res.has_value() && (*res != 0)) { /* consume *res */ }
 
 **Kind:** `Function` | **Ordinal:** `715` | **RVA:** `0x14C590` | **CC:** `stdcall` | **x86 stack:** `12B`
 
-Retrieves package name aliases by package full name within the Win32 Base subsystem; delegates to `kernelbase!wil::details::in1diag3::Return_Hr`, `kernelbase!wil::AcquireSRWLockShared`, `kernelbase!ARI::DependencyMiniRepository::_PACKAGE_IDENTITY::GetFul`, `kernelbase!CompareStringOrdinal`; reaches syscall(s) `NtAlertThreadByThreadIdEx`, `NtQueryVirtualMemory`, `NtSetInformationThread`; synchronizes via `AcquireSRWLockShared`.
+Routine `GetPackageNameAliasesByPackageFullName` in the Win32 Base subsystem (`kernelbase.dll`) retrieves package name aliases by package full name; invokes `kernelbase!wil::details::in1diag3::Return_Hr`, `kernelbase!wil::AcquireSRWLockShared`, `kernelbase!ARI::DependencyMiniRepository::_PACKAGE_IDENTITY::GetFul`; reaches syscall(s) `NtAlertThreadByThreadIdEx`, `NtQueryVirtualMemory`.
 
 - **Internal Behavior / Modes:** Acquires synchronization primitive(s): `AcquireSRWLockShared`; Consults Windows feature-staging gate (`Feature_*` / WIL).
 - **Synchronization / Locks:** `AcquireSRWLockShared`, `SRW Lock`
@@ -18025,7 +18025,7 @@ Retrieves package name aliases by package full name within the Win32 Base subsys
 | ---: | :--- | :--- | :---: | :---: | :--- |
 | 0 | `string2` | `const wchar_t*` | `in` | `8/4B` | Pointer to a null-terminated UTF-16LE wide string specifying string2. |
 | 1 | `outQword` | `std::uint64_t*` | `out` | `8/4B` | Pointer (`std::uint64_t*`) to caller-supplied storage receiving out qword on output. |
-| 2 | `outValue` | `std::uint32_t*` | `out` | `8/4B` | Pointer (`std::uint32_t*`) to caller-supplied storage receiving out value on output. |
+| 2 | `baseValueOut` | `std::uint32_t*` | `out` | `8/4B` | Writable `std::uint32_t*` destination populated by `GetPackageNameAliasesByPackageFullName` with Win32 kernelbase output data. |
 
 - **Returns:** Returns `std::int32_t`.
 - **Possible Error / Status Codes:** `S_OK`, `E_INVALIDARG`, `E_OUTOFMEMORY`, `ERROR_INVALID_PARAMETER`, `STATUS_STACK_BUFFER_OVERRUN`, `STATUS_INVALID_PARAMETER`, `STATUS_NOT_IMPLEMENTED`, `STATUS_RESOURCE_NOT_OWNED`, `STATUS_THREAD_IS_TERMINATING`, `STATUS_SUCCESS`, `STATUS_ACCESS_DENIED`, `STATUS_NOT_SUPPORTED`
@@ -18040,7 +18040,7 @@ if (res.has_value() && (*res != 0)) { /* consume *res */ }
 
 **Kind:** `Function` | **Ordinal:** `716` | **RVA:** `0x14F790` | **CC:** `stdcall` | **x86 stack:** `8B`
 
-Retrieves package os max version tested within the Win32 Base subsystem; invoked by `kernel.appcore!GetPackageOSMaxVersionTested`.
+Routine `GetPackageOSMaxVersionTested` in the Win32 Base subsystem (`kernelbase.dll`) retrieves package OS max version tested; is called by `kernel.appcore!GetPackageOSMaxVersionTested`.
 
 - **Internal Behavior / Modes:** Validates nullable/required pointer parameter(s) before body execution.
 - **Callers (1 across corpus):** `kernel.appcore!GetPackageOSMaxVersionTested`
@@ -18048,7 +18048,7 @@ Retrieves package os max version tested within the Win32 Base subsystem; invoked
 
 | # | Parameter | Type | Dir | Size (x64/x86) | Description |
 | ---: | :--- | :--- | :---: | :---: | :--- |
-| 0 | `contextValue` | `std::uintptr_t` | `in, opt` | `8/4B` | Value parameter (`std::uintptr_t`) specifying context value. |
+| 0 | `baseState` | `std::uintptr_t` | `in, opt` | `8/4B` | `std::uintptr_t` structure address dereferenced by `GetPackageOSMaxVersionTested` to read Win32 kernelbase fields. |
 | 1 | `outQword` | `std::uint64_t*` | `out` | `8/4B` | Pointer (`std::uint64_t*`) to caller-supplied storage receiving out qword on output. |
 
 - **Returns:** Returns `std::uint32_t`.
@@ -18116,7 +18116,7 @@ if (res.has_value() && (*res != 0)) { /* consume *res */ }
 
 **Kind:** `Function` | **Ordinal:** `719` | **RVA:** `0xB2490` | **CC:** `stdcall` | **x86 stack:** `16B`
 
-Retrieves package path by full name2 within the Win32 Base subsystem; delegates to `kernelbase!ARI::GetPackagePath_Internal_HRESULT`.
+Routine `GetPackagePathByFullName2` in the Win32 Base subsystem (`kernelbase.dll`) retrieves package path by full name 2; invokes `kernelbase!ARI::GetPackagePath_Internal_HRESULT`.
 
 - **Internal Behavior / Modes:** Validates nullable/required pointer parameter(s) before body execution.
 - **Direct Callees:** `kernelbase!ARI::GetPackagePath_Internal_HRESULT`
@@ -18143,7 +18143,7 @@ if (res.has_value() && (*res != 0)) { /* consume *res */ }
 
 **Kind:** `Function` | **Ordinal:** `720` | **RVA:** `0x150170` | **CC:** `stdcall` | **x86 stack:** `16B`
 
-Retrieves package path on volume within the Win32 Base subsystem; delegates to `kernelbase!ARI::Identity::Convert<...>::PackageIdBasicFromFullName`, `kernelbase!RtlStringCchLengthW`, `ntdll!RtlNtStatusToDosErrorNoTeb`, `kernelbase!GetPackageVolumeSisPath`; reaches syscall(s) `NtAlertThreadByThreadIdEx`, `NtAllocateVirtualMemory`, `NtContinue`.
+Routine `GetPackagePathOnVolume` in the Win32 Base subsystem (`kernelbase.dll`) retrieves package path on volume; invokes `ntdll!memset`, `kernelbase!ARI::Identity::Convert<...>::PackageIdBasicFromFullName`, `kernelbase!RtlStringCchLengthW`; reaches syscall(s) `NtAlertThreadByThreadIdEx`, `NtAllocateVirtualMemory`.
 
 - **Internal Behavior / Modes:** Maps `NTSTATUS` to Win32 error code via `RtlNtStatusToDosError`; Validates nullable/required pointer parameter(s) before body execution.
 - **Direct Callees:** `ntdll!memset`, `kernelbase!ARI::Identity::Convert<...>::PackageIdBasicFromFullName`, `kernelbase!RtlStringCchLengthW`, `ntdll!RtlNtStatusToDosErrorNoTeb`, `kernelbase!GetPackageVolumeSisPath`, `ntdll!memmove`
@@ -18155,7 +18155,7 @@ Retrieves package path on volume within the Win32 Base subsystem; delegates to `
 | ---: | :--- | :--- | :---: | :---: | :--- |
 | 0 | `flags` | `std::uint32_t` | `in` | `4/4B` | Bitmask or mode selector (`std::uint32_t`) controlling flags behavior. |
 | 1 | `inputWords` | `const std::uint16_t*` | `in` | `8/4B` | Pointer to a null-terminated UTF-16LE wide string specifying input words. |
-| 2 | `outValue` | `std::uint32_t*` | `out` | `8/4B` | Pointer (`std::uint32_t*`) to caller-supplied storage receiving out value on output. |
+| 2 | `packagePath` | `std::uint32_t*` | `out` | `8/4B` | Writable `std::uint32_t*` destination populated by `GetPackagePathOnVolume` with Win32 kernelbase output data. |
 | 3 | `data` | `std::uint8_t*` | `inout` | `8/4B` | Pointer (`std::uint8_t*`) referencing data storage. |
 
 - **Returns:** Returns `std::int32_t`.
@@ -18170,7 +18170,7 @@ if (res.has_value() && (*res != 0)) { /* consume *res */ }
 
 **Kind:** `Function` | **Ordinal:** `721` | **RVA:** `0x14F7D0` | **CC:** `stdcall` | **x86 stack:** `16B`
 
-Retrieves package property within the Win32 Base subsystem; delegates to `ntdll!memmove`, `kernelbase!ARI::DependencyMiniRepository::_PACKAGE_IDENTITY::GetPub`, `kernelbase!ARI::DependencyMiniRepository::_PACKAGE_IDENTITY::GetPub`, `kernelbase!ARI::DependencyMiniRepository::_PACKAGE_IDENTITY::GetRes`.
+Routine `GetPackageProperty` in the Win32 Base subsystem (`kernelbase.dll`) retrieves package property; invokes `ntdll!memmove`, `kernelbase!ARI::DependencyMiniRepository::_PACKAGE_IDENTITY::GetPub`, `kernelbase!ARI::DependencyMiniRepository::_PACKAGE_IDENTITY::GetRes`.
 
 - **Internal Behavior / Modes:** Consults Windows feature-staging gate (`Feature_*` / WIL); Validates nullable/required pointer parameter(s) before body execution.
 - **Direct Callees:** `ntdll!memmove`, `kernelbase!ARI::DependencyMiniRepository::_PACKAGE_IDENTITY::GetPub`, `kernelbase!ARI::DependencyMiniRepository::_PACKAGE_IDENTITY::GetRes`, `kernelbase!ARI::DependencyMiniRepository::_PACKAGE_IDENTITY::GetFul`, `kernelbase!wil::details::FeatureImpl<...>::__private_IsEnabled`, `kernelbase!ARI::DependencyMiniRepository::_DEPENDENCY_GRAPH_NODE::G`
@@ -18181,7 +18181,7 @@ Retrieves package property within the Win32 Base subsystem; delegates to `ntdll!
 | ---: | :--- | :--- | :---: | :---: | :--- |
 | 0 | `objectContext` | `void*` | `in, opt` | `8/4B` | Pointer (`void*`) referencing object context storage. |
 | 1 | `flags` | `std::uint32_t` | `in` | `4/4B` | Bitmask or mode selector (`std::uint32_t`) controlling flags behavior. |
-| 2 | `outValue` | `std::uint32_t*` | `out` | `8/4B` | Pointer (`std::uint32_t*`) to caller-supplied storage receiving out value on output. |
+| 2 | `packageProperty` | `std::uint32_t*` | `out` | `8/4B` | Writable `std::uint32_t*` destination populated by `GetPackageProperty` with Win32 kernelbase output data. |
 | 3 | `buffer` | `char*` | `inout` | `8/4B` | Pointer to a writable narrow character buffer for buffer. |
 
 - **Returns:** Returns `std::uint32_t`.
@@ -18197,7 +18197,7 @@ if (res.has_value()) { /* consume *res */ }
 
 **Kind:** `Function` | **Ordinal:** `722` | **RVA:** `0x14FAC0` | **CC:** `stdcall` | **x86 stack:** `16B`
 
-Retrieves package property string within the Win32 Base subsystem; delegates to `kernelbase!GetPackageProperty`.
+Routine `GetPackagePropertyString` in the Win32 Base subsystem (`kernelbase.dll`) retrieves package property string; invokes `kernelbase!GetPackageProperty`.
 
 - **Internal Behavior / Modes:** Validates nullable/required pointer parameter(s) before body execution.
 - **Direct Callees:** `kernelbase!GetPackageProperty`
@@ -18208,7 +18208,7 @@ Retrieves package property string within the Win32 Base subsystem; delegates to 
 | ---: | :--- | :--- | :---: | :---: | :--- |
 | 0 | `objectContext` | `void*` | `in, opt` | `8/4B` | Pointer (`void*`) referencing object context storage. |
 | 1 | `flags` | `std::uint32_t` | `in` | `4/4B` | Bitmask or mode selector (`std::uint32_t`) controlling flags behavior. |
-| 2 | `outValue` | `std::uint32_t*` | `out` | `8/4B` | Pointer (`std::uint32_t*`) to caller-supplied storage receiving out value on output. |
+| 2 | `packagePropertyString` | `std::uint32_t*` | `out` | `8/4B` | Writable `std::uint32_t*` destination populated by `GetPackagePropertyString` with Win32 kernelbase output data. |
 | 3 | `buffer` | `char*` | `inout` | `8/4B` | Pointer to a writable narrow character buffer for buffer. |
 
 - **Returns:** Returns `std::uint32_t`.
@@ -18224,7 +18224,7 @@ if (res.has_value()) { /* consume *res */ }
 
 **Kind:** `Function` | **Ordinal:** `723` | **RVA:** `0x14FB30` | **CC:** `stdcall` | **x86 stack:** `16B`
 
-Retrieves package resources context within the Win32 Base subsystem; invoked by `kernel.appcore!GetPackageResourcesContext`.
+Routine `GetPackageResourcesContext` in the Win32 Base subsystem (`kernelbase.dll`) retrieves package resources context; is called by `kernel.appcore!GetPackageResourcesContext`.
 
 - **Internal Behavior / Modes:** Validates nullable/required pointer parameter(s) before body execution.
 - **Callers (1 across corpus):** `kernel.appcore!GetPackageResourcesContext`
@@ -18232,9 +18232,9 @@ Retrieves package resources context within the Win32 Base subsystem; invoked by 
 
 | # | Parameter | Type | Dir | Size (x64/x86) | Description |
 | ---: | :--- | :--- | :---: | :---: | :--- |
-| 0 | `contextValue` | `std::uintptr_t` | `in, opt` | `8/4B` | Value parameter (`std::uintptr_t`) specifying context value. |
+| 0 | `baseState` | `std::uintptr_t` | `in, opt` | `8/4B` | `std::uintptr_t` structure address dereferenced by `GetPackageResourcesContext` to read Win32 kernelbase fields. |
 | 1 | `flags` | `std::uint32_t` | `in` | `4/4B` | Bitmask or mode selector (`std::uint32_t`) controlling flags behavior. |
-| 2 | `contextValue2` | `std::uintptr_t` | `in, opt` | `8/4B` | Value parameter (`std::uintptr_t`) specifying context value2. |
+| 2 | `reservedAbiField` | `std::uintptr_t` | `in, opt` | `8/4B` | Reserved `std::uintptr_t` ABI slot not read by `GetPackageResourcesContext` in Win32 kernelbase; callers should pass zero for calling-convention compatibility. |
 | 3 | `outQword` | `std::uint64_t*` | `out` | `8/4B` | Pointer (`std::uint64_t*`) to caller-supplied storage receiving out qword on output. |
 
 - **Returns:** Returns `std::uint32_t`.
@@ -18249,7 +18249,7 @@ if (res.has_value()) { /* consume *res */ }
 
 **Kind:** `Function` | **Ordinal:** `724` | **RVA:** `0x1050A0` | **CC:** `stdcall` | **x86 stack:** `20B`
 
-Retrieves package resources property within the Win32 Base subsystem; delegates to `ntdll!memmove` (copies `size` bytes between potentially overlapping source and destination buffers safely).
+Routine `GetPackageResourcesProperty` in the Win32 Base subsystem (`kernelbase.dll`) retrieves package resources property; invokes `ntdll!memmove`.
 
 - **Internal Behavior / Modes:** Validates nullable/required pointer parameter(s) before body execution.
 - **Direct Callees:** `ntdll!memmove`
@@ -18258,11 +18258,11 @@ Retrieves package resources property within the Win32 Base subsystem; delegates 
 
 | # | Parameter | Type | Dir | Size (x64/x86) | Description |
 | ---: | :--- | :--- | :---: | :---: | :--- |
-| 0 | `contextValue` | `std::uintptr_t` | `in, opt` | `8/4B` | Value parameter (`std::uintptr_t`) specifying context value. |
+| 0 | `baseState` | `std::uintptr_t` | `in, opt` | `8/4B` | `std::uintptr_t` structure address dereferenced by `GetPackageResourcesProperty` to read Win32 kernelbase fields. |
 | 1 | `value` | `std::int32_t` | `in` | `4/4B` | Value parameter (`std::int32_t`) specifying value. |
-| 2 | `outValue` | `std::uint32_t*` | `out` | `8/4B` | Pointer (`std::uint32_t*`) to caller-supplied storage receiving out value on output. |
+| 2 | `baseValueOut` | `std::uint32_t*` | `out` | `8/4B` | Writable `std::uint32_t*` destination populated by `GetPackageResourcesProperty` with Win32 kernelbase output data. |
 | 3 | `context` | `void*` | `in, opt` | `8/4B` | Pointer (`void*`) referencing context storage. |
-| 4 | `outValue2` | `std::uint32_t*` | `out` | `8/4B` | Pointer (`std::uint32_t*`) to caller-supplied storage receiving out value2 on output. |
+| 4 | `baseValueOutPrimary` | `std::uint32_t*` | `out` | `8/4B` | Writable `std::uint32_t*` destination populated by `GetPackageResourcesProperty` with Win32 kernelbase output data. |
 
 - **Returns:** Returns `std::uint32_t`.
 - **Status and boundary behavior** Propagates return/error status from invoked callee(s).
@@ -18277,7 +18277,7 @@ if (res.has_value()) { /* consume *res */ }
 
 **Kind:** `Function` | **Ordinal:** `725` | **RVA:** `0x10A630` | **CC:** `stdcall` | **x86 stack:** `12B`
 
-Retrieves package security context within the Win32 Base subsystem; invoked by `kernel.appcore!GetPackageSecurityContext`, `wininet!WxGetPackageSid`.
+Routine `GetPackageSecurityContext` in the Win32 Base subsystem (`kernelbase.dll`) retrieves package security context; is called by `kernel.appcore!GetPackageSecurityContext`, `wininet!WxGetPackageSid`.
 
 - **Internal Behavior / Modes:** Validates nullable/required pointer parameter(s) before body execution.
 - **Callers (2 across corpus):** `kernel.appcore!GetPackageSecurityContext`, `wininet!WxGetPackageSid`
@@ -18285,8 +18285,8 @@ Retrieves package security context within the Win32 Base subsystem; invoked by `
 
 | # | Parameter | Type | Dir | Size (x64/x86) | Description |
 | ---: | :--- | :--- | :---: | :---: | :--- |
-| 0 | `contextValue` | `std::uintptr_t` | `in, opt` | `8/4B` | Value parameter (`std::uintptr_t`) specifying context value. |
-| 1 | `contextValue2` | `std::uintptr_t` | `in, opt` | `8/4B` | Value parameter (`std::uintptr_t`) specifying context value2. |
+| 0 | `baseState` | `std::uintptr_t` | `in, opt` | `8/4B` | `std::uintptr_t` structure address dereferenced by `GetPackageSecurityContext` to read Win32 kernelbase fields. |
+| 1 | `reservedAbiField` | `std::uintptr_t` | `in, opt` | `8/4B` | Reserved `std::uintptr_t` ABI slot not read by `GetPackageSecurityContext` in Win32 kernelbase; callers should pass zero for calling-convention compatibility. |
 | 2 | `outQword` | `std::uint64_t*` | `out` | `8/4B` | Pointer (`std::uint64_t*`) to caller-supplied storage receiving out qword on output. |
 
 - **Returns:** Returns `std::uint32_t`.
@@ -18301,7 +18301,7 @@ if (res.has_value()) { /* consume *res */ }
 
 **Kind:** `Function` | **Ordinal:** `726` | **RVA:** `0xFF8B0` | **CC:** `stdcall` | **x86 stack:** `16B`
 
-Retrieves package security property within the Win32 Base subsystem; delegates to `ntdll!memmove` (copies `size` bytes between potentially overlapping source and destination buffers safely).
+Routine `GetPackageSecurityProperty` in the Win32 Base subsystem (`kernelbase.dll`) retrieves package security property; invokes `ntdll!memmove`.
 
 - **Internal Behavior / Modes:** Dispatches `switch (a2)` across 4 case(s) (incl. `1`, `2`, `3`, `4`); Validates nullable/required pointer parameter(s) before body execution.
 - **Direct Callees:** `ntdll!memmove`
@@ -18312,7 +18312,7 @@ Retrieves package security property within the Win32 Base subsystem; delegates t
 | ---: | :--- | :--- | :---: | :---: | :--- |
 | 0 | `outputWords` | `std::uint16_t*` | `out` | `8/4B` | Pointer to a writable UTF-16LE wide-character buffer for output words. |
 | 1 | `value` | `std::int32_t` | `in` | `4/4B` | Value parameter (`std::int32_t`) specifying value. |
-| 2 | `outValue` | `std::uint32_t*` | `out` | `8/4B` | Pointer (`std::uint32_t*`) to caller-supplied storage receiving out value on output. |
+| 2 | `packageSecurityProperty` | `std::uint32_t*` | `out` | `8/4B` | Writable `std::uint32_t*` destination populated by `GetPackageSecurityProperty` with Win32 kernelbase output data. |
 | 3 | `context` | `void*` | `in, opt` | `8/4B` | Pointer (`void*`) referencing context storage. |
 
 - **Returns:** Returns `std::uint32_t`.
@@ -18327,7 +18327,7 @@ if (res.has_value()) { /* consume *res */ }
 
 **Kind:** `Function` | **Ordinal:** `727` | **RVA:** `0x24960` | **CC:** `stdcall` | **x86 stack:** `8B`
 
-Retrieves package status within the Win32 Base subsystem; invoked by `kernel.appcore!GetPackageStatus`.
+Routine `GetPackageStatus` in the Win32 Base subsystem (`kernelbase.dll`) retrieves package status; is called by `kernel.appcore!GetPackageStatus`.
 
 - **Internal Behavior / Modes:** Validates nullable/required pointer parameter(s) before body execution.
 - **Callers (1 across corpus):** `kernel.appcore!GetPackageStatus`
@@ -18350,7 +18350,7 @@ if (res.has_value() && (*res != 0)) { /* consume *res */ }
 
 **Kind:** `Function` | **Ordinal:** `728` | **RVA:** `0xF2DA0` | **CC:** `stdcall` | **x86 stack:** `12B`
 
-Retrieves package status for user within the Win32 Base subsystem; delegates to `ntdll!NtQueryInformationToken`, `ntdll!RtlCopySid`, `ntdll!RtlLengthSid`, `windows.staterepositoryclient!SRGetPackageStatusForUserSid`; reaches syscall(s) `NtQueryInformationToken`, `NtAlertThreadByThreadIdEx`, `NtAllocateVirtualMemory`.
+Routine `GetPackageStatusForUser` in the Win32 Base subsystem (`kernelbase.dll`) retrieves package status for user; invokes `ntdll!NtQueryInformationToken`, `ntdll!RtlCopySid`, `ntdll!RtlLengthSid`; reaches syscall(s) `NtQueryInformationToken`, `NtAlertThreadByThreadIdEx`.
 
 - **Internal Behavior / Modes:** Maps `NTSTATUS` to Win32 error code via `RtlNtStatusToDosError`; Validates nullable/required pointer parameter(s) before body execution.
 - **Direct Callees:** `ntdll!NtQueryInformationToken`, `ntdll!RtlCopySid`, `ntdll!RtlLengthSid`, `windows.staterepositoryclient!SRGetPackageStatusForUserSid`, `kernelbase!Common::GlobalHeap::Free`, `ntdll!RtlNtStatusToDosErrorNoTeb`, `kernelbase!ARI::Internal::EtwGetPackageStatusForUserError`
@@ -18362,7 +18362,7 @@ Retrieves package status for user within the Win32 Base subsystem; delegates to 
 | ---: | :--- | :--- | :---: | :---: | :--- |
 | 0 | `tokenHandle` | `HANDLE` | `in, opt` | `8/4B` | Handle (`HANDLE`) identifying the target token handle. |
 | 1 | `packageFullName` | `void*` | `in, opt` | `8/4B` | Pointer (`void*`) referencing package full name storage. |
-| 2 | `contextValue` | `std::uintptr_t` | `in, opt` | `8/4B` | Value parameter (`std::uintptr_t`) specifying context value. |
+| 2 | `baseControl` | `std::uintptr_t` | `in, opt` | `8/4B` | `std::uintptr_t` argument forwarded by `GetPackageStatusForUser` directly into `SRGetPackageStatusForUserSid` (slot 2) during Win32 kernelbase processing. |
 
 - **Returns:** Returns `std::uint32_t`.
 - **Possible Error / Status Codes:** `ERROR_NOT_FOUND`, `ERROR_INVALID_PARAMETER`, `ERROR_ACCESS_DENIED`, `ERROR_CANT_OPEN_ANONYMOUS`, `ERROR_NO_TOKEN`, `ERROR_INSUFFICIENT_BUFFER`, `ERROR_IO_PENDING`, `ERROR_MORE_DATA`
@@ -18375,7 +18375,7 @@ if (res.has_value()) { /* consume *res */ }
 
 **Kind:** `Function` | **Ordinal:** `729` | **RVA:** `0xF1FA0` | **CC:** `stdcall` | **x86 stack:** `12B`
 
-Retrieves package status for user sid within the Win32 Base subsystem; invoked by `kernel.appcore!GetPackageStatusForUserSid`.
+Routine `GetPackageStatusForUserSid` in the Win32 Base subsystem (`kernelbase.dll`) retrieves package status for user SID; is called by `kernel.appcore!GetPackageStatusForUserSid`.
 
 - **Internal Behavior / Modes:** Validates nullable/required pointer parameter(s) before body execution.
 - **Callers (1 across corpus):** `kernel.appcore!GetPackageStatusForUserSid`
@@ -18385,7 +18385,7 @@ Retrieves package status for user sid within the Win32 Base subsystem; invoked b
 | ---: | :--- | :--- | :---: | :---: | :--- |
 | 0 | `context` | `void*` | `in, opt` | `8/4B` | Pointer (`void*`) referencing context storage. |
 | 1 | `context2` | `void*` | `in, opt` | `8/4B` | Pointer (`void*`) referencing context2 storage. |
-| 2 | `param` | `const std::uint16_t*` | `in` | `8/4B` | Pointer to a null-terminated UTF-16LE wide string specifying param. |
+| 2 | `baseDataPtr` | `const std::uint16_t*` | `in` | `8/4B` | `const std::uint16_t*` argument forwarded by `GetPackageStatusForUserSid` directly into `GetStatusForUser` (slot 0) during Win32 kernelbase processing. |
 
 - **Returns:** Returns `std::int32_t`.
 - **Status and boundary behavior** None observed in Build 26340 binary control flow (direct scalar/pointer return).
@@ -18398,7 +18398,7 @@ if (res.has_value() && (*res != 0)) { /* consume *res */ }
 
 **Kind:** `Function` | **Ordinal:** `730` | **RVA:** `0xF81D0` | **CC:** `stdcall` | **x86 stack:** `16B`
 
-Retrieves package target platform property within the Win32 Base subsystem; delegates to `ntdll!memmove` (copies `size` bytes between potentially overlapping source and destination buffers safely).
+Routine `GetPackageTargetPlatformProperty` in the Win32 Base subsystem (`kernelbase.dll`) retrieves package target platform property; invokes `ntdll!memmove`.
 
 - **Internal Behavior / Modes:** Validates nullable/required pointer parameter(s) before body execution.
 - **Direct Callees:** `ntdll!memmove`
@@ -18409,7 +18409,7 @@ Retrieves package target platform property within the Win32 Base subsystem; dele
 | ---: | :--- | :--- | :---: | :---: | :--- |
 | 0 | `objectContext` | `void*` | `in, opt` | `8/4B` | Pointer (`void*`) referencing object context storage. |
 | 1 | `value` | `std::int32_t` | `in` | `4/4B` | Value parameter (`std::int32_t`) specifying value. |
-| 2 | `outValue` | `std::uint32_t*` | `out` | `8/4B` | Pointer (`std::uint32_t*`) to caller-supplied storage receiving out value on output. |
+| 2 | `baseValueOut` | `std::uint32_t*` | `out` | `8/4B` | Writable `std::uint32_t*` destination populated by `GetPackageTargetPlatformProperty` with Win32 kernelbase output data. |
 | 3 | `context` | `void*` | `in, opt` | `8/4B` | Pointer (`void*`) referencing context storage. |
 
 - **Returns:** Returns `std::uint32_t`.
@@ -18424,7 +18424,7 @@ if (res.has_value()) { /* consume *res */ }
 
 **Kind:** `Function` | **Ordinal:** `731` | **RVA:** `0x2C080` | **CC:** `stdcall` | **x86 stack:** `12B`
 
-Retrieves package volume sis path within the Win32 Base subsystem; delegates to `kernelbase!Common::StateSeparation::GetPersistedRegKeyPath`, `kernelbase!RegOpenKeyExInternalW`, `kernelbase!RegQueryValueExW`, `kernelbase!RegCloseKey`; reaches syscall(s) `NtAlertThreadByThreadIdEx`, `NtTerminateProcess`, `NtWaitForAlertByThreadId`.
+Routine `GetPackageVolumeSisPath` in the Win32 Base subsystem (`kernelbase.dll`) retrieves package volume sis path; invokes `kernelbase!Common::StateSeparation::GetPersistedRegKeyPath`, `kernelbase!RegOpenKeyExInternalW`, `kernelbase!RegQueryValueExW`; reaches syscall(s) `NtAlertThreadByThreadIdEx`, `NtTerminateProcess`.
 
 - **Internal Behavior / Modes:** Handles standard pseudo-handle(s): `HKEY_LOCAL_MACHINE`; Consults Windows feature-staging gate (`Feature_*` / WIL).
 - **Direct Callees:** `kernelbase!Common::StateSeparation::GetPersistedRegKeyPath`, `kernelbase!RegOpenKeyExInternalW`, `kernelbase!RegQueryValueExW`, `kernelbase!RegCloseKey`, `kernelbase!Common::GlobalHeap::Free`, `kernelbase!wil::details::in1diag3::Return_Hr`, `kernelbase!Common::AutoArray<unsigned short,&Common::AutoArrayDeall`
@@ -18435,7 +18435,7 @@ Retrieves package volume sis path within the Win32 Base subsystem; delegates to 
 | # | Parameter | Type | Dir | Size (x64/x86) | Description |
 | ---: | :--- | :--- | :---: | :---: | :--- |
 | 0 | `flags` | `std::uint32_t` | `in` | `4/4B` | Bitmask or mode selector (`std::uint32_t`) controlling flags behavior. |
-| 1 | `outValue` | `std::uint32_t*` | `out` | `8/4B` | Pointer (`std::uint32_t*`) to caller-supplied storage receiving out value on output. |
+| 1 | `packageVolumeSisPath` | `std::uint32_t*` | `out` | `8/4B` | Writable `std::uint32_t*` destination populated by `GetPackageVolumeSisPath` with Win32 kernelbase output data. |
 | 2 | `data` | `std::uint8_t*` | `inout` | `8/4B` | Pointer (`std::uint8_t*`) referencing data storage. |
 
 - **Returns:** Returns `std::int32_t`.
@@ -18450,7 +18450,7 @@ if (res.has_value() && (*res != 0)) { /* consume *res */ }
 
 **Kind:** `Function` | **Ordinal:** `732` | **RVA:** `0x4810` | **CC:** `stdcall` | **x86 stack:** `16B`
 
-Retrieves packaged data for file within the Win32 Base subsystem; delegates to `kernelbase!AppxCreateProcessExtensions::AppxCreateProcessExtensions`, `kernelbase!wil::details::static_lazy<...>::get`, `kernelbase!AppxCreateProcessExtensions::AppxCreateProcessExtensions`, `kernelbase!wil::make_unique_nothrow<ExtendedPackagedAppContext>`.
+Routine `GetPackagedDataForFile` in the Win32 Base subsystem (`kernelbase.dll`) retrieves packaged data for file; invokes `kernelbase!AppxCreateProcessExtensions::AppxCreateProcessExtensions`, `kernelbase!wil::details::static_lazy<...>::get`, `kernelbase!wil::make_unique_nothrow<ExtendedPackagedAppContext>`; reports status codes such as `E_OUTOFMEMORY`, `S_OK`.
 
 - **Internal Behavior / Modes:** Consults Windows feature-staging gate (`Feature_*` / WIL); Validates nullable/required pointer parameter(s) before body execution.
 - **Direct Callees:** `kernelbase!AppxCreateProcessExtensions::AppxCreateProcessExtensions`, `kernelbase!wil::details::static_lazy<...>::get`, `kernelbase!wil::make_unique_nothrow<ExtendedPackagedAppContext>`, `kernelbase!ExtendedPackagedAppContext::GetPackagedDataForFile`, `kernelbase!wil::details::in1diag3::_Log_Hr`, `kernelbase!ExtendedPackagedAppContext::~ExtendedPackagedAppContext`, `kernelbase!Common::GlobalHeap::Free`
@@ -18529,7 +18529,7 @@ if (res.has_value() && (*res != 0)) { /* consume *res */ }
 
 **Kind:** `Function` | **Ordinal:** `735` | **RVA:** `0x1131A0` | **CC:** `stdcall` | **x86 stack:** `20B`
 
-Retrieves persisted file location w within the Win32 Base subsystem (UTF-16 wide-character variant); delegates to `ntdll!RtlGetPersistedStateLocation`, `ntdll!RtlNtStatusToDosError`; reaches syscall(s) `NtAlertThreadByThreadIdEx`, `NtClose`, `NtOpenKey`.
+Routine `GetPersistedFileLocationW` in the Win32 Base subsystem (`kernelbase.dll`) retrieves persisted file location (UTF-16 wide-character variant); invokes `ntdll!RtlGetPersistedStateLocation`, `ntdll!RtlNtStatusToDosError`; reaches syscall(s) `NtAlertThreadByThreadIdEx`, `NtClose`.
 
 - **Internal Behavior / Modes:** Maps `NTSTATUS` to Win32 error code via `RtlNtStatusToDosError`.
 - **Direct Callees:** `ntdll!RtlGetPersistedStateLocation`, `ntdll!RtlNtStatusToDosError`
@@ -18558,7 +18558,7 @@ if (res.has_value()) { /* consume *res */ }
 
 **Kind:** `Function` | **Ordinal:** `736` | **RVA:** `0xE6ED0` | **CC:** `stdcall` | **x86 stack:** `20B`
 
-Retrieves persisted registry location w within the Win32 Base subsystem (UTF-16 wide-character variant); delegates to `ntdll!RtlGetPersistedStateLocation`, `ntdll!RtlNtStatusToDosError`; reaches syscall(s) `NtAlertThreadByThreadIdEx`, `NtClose`, `NtOpenKey`.
+Routine `GetPersistedRegistryLocationW` in the Win32 Base subsystem (`kernelbase.dll`) retrieves persisted registry location (UTF-16 wide-character variant); invokes `ntdll!RtlGetPersistedStateLocation`, `ntdll!RtlNtStatusToDosError`; reaches syscall(s) `NtAlertThreadByThreadIdEx`, `NtClose`.
 
 - **Internal Behavior / Modes:** Maps `NTSTATUS` to Win32 error code via `RtlNtStatusToDosError`.
 - **Direct Callees:** `ntdll!RtlGetPersistedStateLocation`, `ntdll!RtlNtStatusToDosError`
@@ -18587,7 +18587,7 @@ if (res.has_value()) { /* consume *res */ }
 
 **Kind:** `Function` | **Ordinal:** `737` | **RVA:** `0xE2E50` | **CC:** `stdcall` | **x86 stack:** `32B`
 
-Retrieves persisted registry value w within the Win32 Base subsystem (UTF-16 wide-character variant); delegates to `ntdll!RtlGetPersistedStateLocation`, `ntdll!RtlNtStatusToDosError`, `kernelbase!RegGetValueW`, `ntdll!RtlAllocateHeap`; reaches syscall(s) `NtAlertThreadByThreadIdEx`, `NtClose`, `NtOpenKey`.
+Routine `GetPersistedRegistryValueW` in the Win32 Base subsystem (`kernelbase.dll`) retrieves persisted registry value (UTF-16 wide-character variant); invokes `ntdll!RtlGetPersistedStateLocation`, `ntdll!RtlNtStatusToDosError`, `kernelbase!RegGetValueW`; reaches syscall(s) `NtAlertThreadByThreadIdEx`, `NtClose`.
 
 - **Internal Behavior / Modes:** Handles standard pseudo-handle(s): `HKEY_LOCAL_MACHINE`; Reads process state from `PEB` (`NtCurrentPeb()`); Maps `NTSTATUS` to Win32 error code via `RtlNtStatusToDosError`; Dynamically allocates temporary or output heap memory.
 - **Direct Callees:** `ntdll!RtlGetPersistedStateLocation`, `ntdll!RtlNtStatusToDosError`, `kernelbase!RegGetValueW`, `ntdll!RtlAllocateHeap`, `ntdll!RtlFreeHeap`, `kernelbase!GetPersistedRegistryLocationW`
@@ -18604,7 +18604,7 @@ Retrieves persisted registry value w within the Win32 Base subsystem (UTF-16 wid
 | 4 | `pdwType` | `std::uint32_t*` | `in` | `8/4B` | Pointer (`std::uint32_t*`) referencing type storage. |
 | 5 | `pvData` | `void*` | `inout` | `8/4B` | Pointer (`void*`) referencing pv data storage. |
 | 6 | `flags` | `std::uint32_t` | `in` | `4/4B` | Bitmask or mode selector (`std::uint32_t`) controlling flags behavior. |
-| 7 | `outValue` | `std::uint32_t*` | `out` | `8/4B` | Pointer (`std::uint32_t*`) to caller-supplied storage receiving out value on output. |
+| 7 | `persistedRegistryValue` | `std::uint32_t*` | `out` | `8/4B` | Writable `std::uint32_t*` destination populated by `GetPersistedRegistryValueW` with Win32 kernelbase output data. |
 
 - **Returns:** Returns `std::int32_t`.
 - **Possible Error / Status Codes:** `ERROR_NOT_ENOUGH_MEMORY`, `ERROR_FILE_NOT_FOUND`, `ERROR_ARITHMETIC_OVERFLOW`, `ERROR_MORE_DATA`, `ERROR_INVALID_HANDLE`, `ERROR_INSUFFICIENT_BUFFER`, `ERROR_IO_PENDING`, `ERROR_NOACCESS`, `ERROR_NO_MORE_FILES`, `ERROR_WAKE_SYSTEM_DEBUGGER`, `ERROR_ACCESS_DENIED`, `ERROR_INVALID_PARAMETER`, `ERROR_SUCCESS`
@@ -18644,7 +18644,7 @@ if (res.has_value() && (*res != 0)) { /* consume *res */ }
 
 **Kind:** `Function` | **Ordinal:** `739` | **RVA:** `0x12BA00` | **CC:** `stdcall` | **x86 stack:** `8B`
 
-Retrieves previous fg policy refresh info internal within the Win32 Base subsystem; delegates to `kernelbase!IsRsopLoggingEnabledInternalWorkerPresent`, `gpapi!GetPreviousFgPolicyRefreshInfoInternalWorker`; propagates failure codes via `SetLastError()`.
+Compatibility stub `GetPreviousFgPolicyRefreshInfoInternal` in the Win32 Base subsystem (`kernelbase.dll`) preserves ABI entry-point presence for legacy callers and returns `STATUS_NOT_IMPLEMENTED` without modifying state.
 
 - **Internal Behavior / Modes:** Translates failing `NTSTATUS` into Win32 `GetLastError()` via `BaseSetLastNTError`.
 - **Direct Callees:** `kernelbase!IsRsopLoggingEnabledInternalWorkerPresent`, `gpapi!GetPreviousFgPolicyRefreshInfoInternalWorker`, `kernelbase!BaseSetLastNTError`
@@ -18741,7 +18741,7 @@ if (res.has_value() && (*res != nullptr)) { /* consume *res */ }
 
 **Kind:** `Function` | **Ordinal:** `743` | **RVA:** `0xB6F30` | **CC:** `stdcall` | **x86 stack:** `12B`
 
-Retrieves proc address for caller within the Win32 Base subsystem; delegates to `ntdll!RtlInitAnsiString`, `ntdll!LdrGetProcedureAddressForCaller`; reaches syscall(s) `NtAlertThreadByThreadIdEx`, `NtAllocateVirtualMemory`, `NtClose`; propagates failure codes via `SetLastError()`.
+Routine `GetProcAddressForCaller` in the Win32 Base subsystem (`kernelbase.dll`) retrieves proc address for caller; invokes `ntdll!RtlInitAnsiString`, `ntdll!LdrGetProcedureAddressForCaller`, `kernelbase!BaseSetLastNTError`; reaches syscall(s) `NtAlertThreadByThreadIdEx`, `NtAllocateVirtualMemory`.
 
 - **Internal Behavior / Modes:** Reads process state from `PEB` (`NtCurrentPeb()`); Translates failing `NTSTATUS` into Win32 `GetLastError()` via `BaseSetLastNTError`.
 - **Direct Callees:** `ntdll!RtlInitAnsiString`, `ntdll!LdrGetProcedureAddressForCaller`, `kernelbase!BaseSetLastNTError`
@@ -18766,7 +18766,7 @@ if (res.has_value() && (*res != nullptr)) { /* consume *res */ }
 
 **Kind:** `Function` | **Ordinal:** `744` | **RVA:** `0x190A30` | **CC:** `stdcall` | **x86 stack:** `16B`
 
-Retrieves process default cpu set masks within the Win32 Base subsystem; delegates to `ntdll!_alloca_probe`, `ntdll!NtQueryInformationProcess`, `kernelbase!BasepCpuSetMasksToGroupAffinities`; reaches syscall(s) `NtQueryInformationProcess`; propagates failure codes via `SetLastError()`.
+Routine `GetProcessDefaultCpuSetMasks` in the Win32 Base subsystem (`kernelbase.dll`) retrieves process default cpu set masks; invokes `ntdll!NtQueryInformationProcess`, `kernelbase!BaseSetLastNTError`, `kernelbase!BasepCpuSetMasksToGroupAffinities`; reaches syscall(s) `NtQueryInformationProcess`.
 
 - **Internal Behavior / Modes:** Translates failing `NTSTATUS` into Win32 `GetLastError()` via `BaseSetLastNTError`.
 - **Direct Callees:** `ntdll!NtQueryInformationProcess`, `kernelbase!BaseSetLastNTError`, `kernelbase!BasepCpuSetMasksToGroupAffinities`
@@ -18791,7 +18791,7 @@ if (res.has_value() && (*res != 0)) { /* consume *res */ }
 
 **Kind:** `Function` | **Ordinal:** `745` | **RVA:** `0x190B10` | **CC:** `stdcall` | **x86 stack:** `16B`
 
-Retrieves process default cpu sets within the Win32 Base subsystem; delegates to `ntdll!_alloca_probe`, `ntdll!NtQueryInformationProcess`, `kernelbase!BasepCpuSetMasksToIdList`; reaches syscall(s) `NtQueryInformationProcess`; propagates failure codes via `SetLastError()`.
+Routine `GetProcessDefaultCpuSets` in the Win32 Base subsystem (`kernelbase.dll`) retrieves process default cpu sets; invokes `ntdll!NtQueryInformationProcess`, `kernelbase!BasepCpuSetMasksToIdList`, `kernelbase!BaseSetLastNTError`; reaches syscall(s) `NtQueryInformationProcess`.
 
 - **Internal Behavior / Modes:** Translates failing `NTSTATUS` into Win32 `GetLastError()` via `BaseSetLastNTError`.
 - **Direct Callees:** `ntdll!NtQueryInformationProcess`, `kernelbase!BasepCpuSetMasksToIdList`, `kernelbase!BaseSetLastNTError`
@@ -19213,7 +19213,7 @@ if (res.has_value()) { /* consume *res */ }
 
 **Kind:** `Function` | **Ordinal:** `762` | **RVA:** `0xF8940` | **CC:** `stdcall` | **x86 stack:** `12B`
 
-Retrieves process working set size within the Win32 Base subsystem; delegates to `kernelbase!GetProcessWorkingSetSizeEx` (retrieves the minimum and maximum working set sizes of the specified process); reaches syscall(s) `NtQueryInformationProcess`.
+Routine `GetProcessWorkingSetSize` in the Win32 Base subsystem (`kernelbase.dll`) retrieves process working set size; invokes `kernelbase!GetProcessWorkingSetSizeEx`; reaches syscall(s) `NtQueryInformationProcess`.
 
 - **Internal Behavior / Modes:** Straight-line execution (~13 decompiled lines, zero internal branches).
 - **Direct Callees:** `kernelbase!GetProcessWorkingSetSizeEx`
@@ -19269,7 +19269,7 @@ if (res.has_value() && (*res != 0)) { /* consume *res */ }
 
 **Kind:** `Function` | **Ordinal:** `764` | **RVA:** `0x14C6F0` | **CC:** `stdcall` | **x86 stack:** `20B`
 
-Retrieves processes using package dependency within the Win32 Base subsystem; delegates to `kernelbase!wil::details::in1diag3::Return_Hr`, `windows.staterepositoryclient!SRGetProcessesUsingPackageDependency`.
+Routine `GetProcessesUsingPackageDependency` in the Win32 Base subsystem (`kernelbase.dll`) retrieves processes using package dependency; invokes `kernelbase!wil::details::in1diag3::Return_Hr`, `windows.staterepositoryclient!SRGetProcessesUsingPackageDependency`; reports status codes such as `E_INVALIDARG`, `S_OK`.
 
 - **Internal Behavior / Modes:** Consults Windows feature-staging gate (`Feature_*` / WIL); Validates nullable/required pointer parameter(s) before body execution.
 - **Direct Callees:** `kernelbase!wil::details::in1diag3::Return_Hr`, `windows.staterepositoryclient!SRGetProcessesUsingPackageDependency`
@@ -19278,10 +19278,10 @@ Retrieves processes using package dependency within the Win32 Base subsystem; de
 
 | # | Parameter | Type | Dir | Size (x64/x86) | Description |
 | ---: | :--- | :--- | :---: | :---: | :--- |
-| 0 | `contextValue` | `const wchar_t*` | `in, opt` | `8/4B` | Value parameter (`std::uintptr_t`) specifying context value. |
-| 1 | `contextValue2` | `std::uintptr_t` | `in, opt` | `8/4B` | Value parameter (`std::uintptr_t`) specifying context value2. |
+| 0 | `packageDependencyId` | `const wchar_t*` | `in, opt` | `8/4B` | `const wchar_t*` argument forwarded by `GetProcessesUsingPackageDependency` directly into `SRGetProcessesUsingPackageDependency` (slot 0) during Win32 kernelbase processing. |
+| 1 | `user` | `std::uintptr_t` | `in, opt` | `8/4B` | `std::uintptr_t` argument forwarded by `GetProcessesUsingPackageDependency` directly into `SRGetProcessesUsingPackageDependency` (slot 1) during Win32 kernelbase processing. |
 | 2 | `value` | `std::int32_t` | `in` | `4/4B` | Value parameter (`std::int32_t`) specifying value. |
-| 3 | `outValue` | `std::uint32_t*` | `out` | `8/4B` | Pointer (`std::uint32_t*`) to caller-supplied storage receiving out value on output. |
+| 3 | `processIdsCount` | `std::uint32_t*` | `out` | `8/4B` | `std::uint32_t*` argument forwarded by `GetProcessesUsingPackageDependency` directly into `SRGetProcessesUsingPackageDependency` (slot 3) during Win32 kernelbase processing. |
 | 4 | `outQword` | `std::uint64_t*` | `out` | `8/4B` | Pointer (`std::uint64_t*`) to caller-supplied storage receiving out qword on output. |
 
 - **Returns:** Returns `std::int32_t`.
@@ -19351,7 +19351,7 @@ if (res.has_value() && (*res != 0)) { /* consume *res */ }
 
 **Kind:** `Function` | **Ordinal:** `767` | **RVA:** `0x1502C0` | **CC:** `stdcall` | **x86 stack:** `16B`
 
-Retrieves protocol aumid within the Win32 Base subsystem; delegates to `kernelbase!GetExtensionApplicationUserModelId`; reaches syscall(s) `NtAllocateVirtualMemory`, `NtClose`, `NtQueryInformationToken`.
+Routine `GetProtocolAumid` in the Win32 Base subsystem (`kernelbase.dll`) retrieves protocol aumid; invokes `kernelbase!GetExtensionApplicationUserModelId`; reaches syscall(s) `NtAllocateVirtualMemory`, `NtClose`.
 
 - **Internal Behavior / Modes:** Straight-line execution (~11 decompiled lines, zero internal branches).
 - **Direct Callees:** `kernelbase!GetExtensionApplicationUserModelId`
@@ -19377,7 +19377,7 @@ if (res.has_value() && (*res != 0)) { /* consume *res */ }
 
 **Kind:** `Function` | **Ordinal:** `768` | **RVA:** `0x1502F0` | **CC:** `stdcall` | **x86 stack:** `24B`
 
-Retrieves protocol property within the Win32 Base subsystem; delegates to `kernelbase!GetExtensionProperty`; reaches syscall(s) `NtAllocateVirtualMemory`, `NtClose`, `NtQueryInformationToken`.
+Routine `GetProtocolProperty` in the Win32 Base subsystem (`kernelbase.dll`) retrieves protocol property; invokes `kernelbase!GetExtensionProperty`; reaches syscall(s) `NtAllocateVirtualMemory`, `NtClose`.
 
 - **Internal Behavior / Modes:** Straight-line execution (~13 decompiled lines, zero internal branches).
 - **Direct Callees:** `kernelbase!GetExtensionProperty`
@@ -19406,7 +19406,7 @@ if (res.has_value() && (*res != 0)) { /* consume *res */ }
 
 **Kind:** `Function` | **Ordinal:** `769` | **RVA:** `0x10E450` | **CC:** `stdcall` | **x86 stack:** `16B`
 
-Retrieves ptr cal data within the Win32 Base subsystem; invoked by `kernel32!GetCalendarYear`, `kernel32!GetEraOffsets`, `kernelbase!GetPtrCalDataByEra`.
+Routine `GetPtrCalData` in the Win32 Base subsystem (`kernelbase.dll`) retrieves ptr cal data; is called by `kernel32!GetCalendarYear`, `kernel32!GetEraOffsets`.
 
 - **Internal Behavior / Modes:** Executes 1 conditional branch(es) and 0 loop(s) across ~10 decompiled lines.
 - **Callers (3 across corpus):** `kernel32!GetCalendarYear`, `kernel32!GetEraOffsets`, `kernelbase!GetPtrCalDataByEra`
@@ -19415,8 +19415,8 @@ Retrieves ptr cal data within the Win32 Base subsystem; invoked by `kernel32!Get
 | # | Parameter | Type | Dir | Size (x64/x86) | Description |
 | ---: | :--- | :--- | :---: | :---: | :--- |
 | 0 | `flags` | `std::uint32_t` | `in` | `4/4B` | Bitmask or mode selector (`std::uint32_t`) controlling flags behavior. |
-| 1 | `contextValue` | `std::uintptr_t` | `in, opt` | `8/4B` | Value parameter (`std::uintptr_t`) specifying context value. |
-| 2 | `contextValue2` | `std::uintptr_t` | `in, opt` | `8/4B` | Value parameter (`std::uintptr_t`) specifying context value2. |
+| 1 | `__int64` | `std::uintptr_t` | `in, opt` | `8/4B` | `std::uintptr_t` argument (`__int64`) recovered from cross-module export declaration for Win32 kernelbase routine `GetPtrCalData`. |
+| 2 | `__int64Primary` | `std::uintptr_t` | `in, opt` | `8/4B` | `std::uintptr_t` argument (`__int64Primary`) recovered from cross-module export declaration for Win32 kernelbase routine `GetPtrCalData`. |
 | 3 | `codeUnit` | `std::uint16_t` | `in` | `2/2B` | Value parameter (`std::uint16_t`) specifying code unit. |
 
 - **Returns:** Returns `std::uintptr_t`.
@@ -19430,7 +19430,7 @@ if (res.has_value()) { /* consume *res */ }
 
 **Kind:** `Function` | **Ordinal:** `770` | **RVA:** `0x53C80` | **CC:** `stdcall` | **x86 stack:** `12B`
 
-Retrieves ptr cal data array within the Win32 Base subsystem; delegates to `kernelbase!InitJapaneseEraStruct`; reaches syscall(s) `NtAlertThreadByThreadIdEx`, `NtQueryVirtualMemory`, `NtSetInformationThread`; propagates failure codes via `SetLastError()`.
+Routine `GetPtrCalDataArray` in the Win32 Base subsystem (`kernelbase.dll`) retrieves ptr cal data array; invokes `kernelbase!InitJapaneseEraStruct`, `ntdll!RtlSetLastWin32Error`; reaches syscall(s) `NtAlertThreadByThreadIdEx`, `NtQueryVirtualMemory`.
 
 - **Internal Behavior / Modes:** Accesses per-thread `TEB` state (`NtCurrentTeb()`); Reports failure details via thread-local `SetLastError` / `RtlSetLastWin32Error`.
 - **Direct Callees:** `kernelbase!InitJapaneseEraStruct`, `ntdll!RtlSetLastWin32Error`
@@ -19441,7 +19441,7 @@ Retrieves ptr cal data array within the Win32 Base subsystem; delegates to `kern
 | # | Parameter | Type | Dir | Size (x64/x86) | Description |
 | ---: | :--- | :--- | :---: | :---: | :--- |
 | 0 | `flags` | `std::uint32_t` | `in` | `4/4B` | Bitmask or mode selector (`std::uint32_t`) controlling flags behavior. |
-| 1 | `contextValue` | `std::uintptr_t` | `in, opt` | `8/4B` | Value parameter (`std::uintptr_t`) specifying context value. |
+| 1 | `__int64` | `std::uintptr_t` | `in, opt` | `8/4B` | `std::uintptr_t` argument (`__int64`) recovered from cross-module export declaration for Win32 kernelbase routine `GetPtrCalDataArray`. |
 | 2 | `flags2` | `std::uint32_t` | `in` | `4/4B` | Bitmask or mode selector (`std::uint32_t`) controlling flags2 behavior. |
 
 - **Returns:** `std::uintptr_t`: non-zero on success; `0` on failure with `GetLastError()` populated.
@@ -19455,7 +19455,7 @@ if (res.has_value()) { /* consume *res */ }
 
 **Kind:** `Function` | **Ordinal:** `771` | **RVA:** `0x1190E0` | **CC:** `stdcall` | **x86 stack:** `16B`
 
-Retrieves publisher cache folder within the Win32 Base subsystem; delegates to `kernelbase!<lambda_bcde38c00bed89198f9276f7b6cf7bc5>::operator()`, `kernelbase!Logging::LogApiSetError`, `kernelbase!wil::details::in1diag3::_Log_Hr`, `kernelbase!wil::details::in1diag3::FailFast_Hr`; reaches syscall(s) `NtAlertThreadByThreadIdEx`, `NtQueryVirtualMemory`, `NtSetInformationThread`; propagates failure codes via `SetLastError()`.
+Routine `GetPublisherCacheFolder` in the Win32 Base subsystem (`kernelbase.dll`) retrieves publisher cache folder; invokes `kernelbase!<lambda_bcde38c00bed89198f9276f7b6cf7bc5>::operator()`, `ntdll!RtlSetLastWin32Error`, `kernelbase!Logging::LogApiSetError`; reaches syscall(s) `NtAlertThreadByThreadIdEx`, `NtQueryVirtualMemory`.
 
 - **Internal Behavior / Modes:** Checks flag/bitmask branch(es): `hr & 0x1FFF0000`; Reports failure details via thread-local `SetLastError` / `RtlSetLastWin32Error`; Consults Windows feature-staging gate (`Feature_*` / WIL).
 - **Direct Callees:** `kernelbase!<lambda_bcde38c00bed89198f9276f7b6cf7bc5>::operator()`, `ntdll!RtlSetLastWin32Error`, `kernelbase!Logging::LogApiSetError`, `kernelbase!wil::details::in1diag3::_Log_Hr`, `kernelbase!wil::details::in1diag3::FailFast_Hr`
@@ -19465,10 +19465,10 @@ Retrieves publisher cache folder within the Win32 Base subsystem; delegates to `
 
 | # | Parameter | Type | Dir | Size (x64/x86) | Description |
 | ---: | :--- | :--- | :---: | :---: | :--- |
-| 0 | `contextValue` | `std::uintptr_t` | `in, opt` | `8/4B` | Value parameter (`std::uintptr_t`) specifying context value. |
-| 1 | `contextValue2` | `std::uintptr_t` | `in, opt` | `8/4B` | Value parameter (`std::uintptr_t`) specifying context value2. |
-| 2 | `contextValue3` | `std::uintptr_t` | `in, opt` | `8/4B` | Value parameter (`std::uintptr_t`) specifying context value3. |
-| 3 | `contextValue4` | `std::uintptr_t` | `in, opt` | `8/4B` | Value parameter (`std::uintptr_t`) specifying context value4. |
+| 0 | `baseTarget` | `std::uintptr_t` | `in, opt` | `8/4B` | `std::uintptr_t` Win32 kernelbase argument consumed by `GetPublisherCacheFolder` when dispatching through `<lambda_bcde38c00bed89198f9276f7b6cf7bc5>::operator()`. |
+| 1 | `baseAttribute` | `std::uintptr_t` | `in, opt` | `8/4B` | `std::uintptr_t` Win32 kernelbase argument consumed by `GetPublisherCacheFolder` when dispatching through `<lambda_bcde38c00bed89198f9276f7b6cf7bc5>::operator()`. |
+| 2 | `baseControl` | `std::uintptr_t` | `in, opt` | `8/4B` | `std::uintptr_t` Win32 kernelbase argument consumed by `GetPublisherCacheFolder` when dispatching through `<lambda_bcde38c00bed89198f9276f7b6cf7bc5>::operator()`. |
+| 3 | `baseExtent` | `std::uintptr_t` | `in, opt` | `8/4B` | `std::uintptr_t` Win32 kernelbase argument consumed by `GetPublisherCacheFolder` when dispatching through `<lambda_bcde38c00bed89198f9276f7b6cf7bc5>::operator()`. |
 
 - **Returns:** `std::int32_t`: non-zero on success; `0` on failure with `GetLastError()` populated.
 - **Possible Error / Status Codes:** `STATUS_STACK_BUFFER_OVERRUN`, `STATUS_INVALID_PARAMETER`, `STATUS_NOT_IMPLEMENTED`, `STATUS_RESOURCE_NOT_OWNED`, `STATUS_THREAD_IS_TERMINATING`, `STATUS_SUCCESS`, `STATUS_ACCESS_DENIED`, `STATUS_NOT_SUPPORTED`
@@ -19481,7 +19481,7 @@ if (res.has_value() && (*res != 0)) { /* consume *res */ }
 
 **Kind:** `Function` | **Ordinal:** `772` | **RVA:** `0x1191B0` | **CC:** `stdcall` | **x86 stack:** `12B`
 
-Retrieves publisher root folder within the Win32 Base subsystem; delegates to `kernelbase!<lambda_9dd28d2413f9cb46648c58a127715fed>::operator()`, `kernelbase!Logging::LogApiSetError`, `kernelbase!wil::details::in1diag3::_Log_Hr`, `kernelbase!wil::details::in1diag3::FailFast_Hr`; reaches syscall(s) `NtAlertThreadByThreadIdEx`, `NtQueryVirtualMemory`, `NtSetInformationThread`; propagates failure codes via `SetLastError()`.
+Routine `GetPublisherRootFolder` in the Win32 Base subsystem (`kernelbase.dll`) retrieves publisher root folder; invokes `kernelbase!<lambda_9dd28d2413f9cb46648c58a127715fed>::operator()`, `ntdll!RtlSetLastWin32Error`, `kernelbase!Logging::LogApiSetError`; reaches syscall(s) `NtAlertThreadByThreadIdEx`, `NtQueryVirtualMemory`.
 
 - **Internal Behavior / Modes:** Checks flag/bitmask branch(es): `hr & 0x1FFF0000`; Reports failure details via thread-local `SetLastError` / `RtlSetLastWin32Error`; Consults Windows feature-staging gate (`Feature_*` / WIL).
 - **Direct Callees:** `kernelbase!<lambda_9dd28d2413f9cb46648c58a127715fed>::operator()`, `ntdll!RtlSetLastWin32Error`, `kernelbase!Logging::LogApiSetError`, `kernelbase!wil::details::in1diag3::_Log_Hr`, `kernelbase!wil::details::in1diag3::FailFast_Hr`
@@ -19491,9 +19491,9 @@ Retrieves publisher root folder within the Win32 Base subsystem; delegates to `k
 
 | # | Parameter | Type | Dir | Size (x64/x86) | Description |
 | ---: | :--- | :--- | :---: | :---: | :--- |
-| 0 | `contextValue` | `std::uintptr_t` | `in, opt` | `8/4B` | Value parameter (`std::uintptr_t`) specifying context value. |
-| 1 | `contextValue2` | `std::uintptr_t` | `in, opt` | `8/4B` | Value parameter (`std::uintptr_t`) specifying context value2. |
-| 2 | `contextValue3` | `std::uintptr_t` | `in, opt` | `8/4B` | Value parameter (`std::uintptr_t`) specifying context value3. |
+| 0 | `baseTarget` | `std::uintptr_t` | `in, opt` | `8/4B` | `std::uintptr_t` Win32 kernelbase argument consumed by `GetPublisherRootFolder` when dispatching through `<lambda_9dd28d2413f9cb46648c58a127715fed>::operator()`. |
+| 1 | `baseAttribute` | `std::uintptr_t` | `in, opt` | `8/4B` | `std::uintptr_t` Win32 kernelbase argument consumed by `GetPublisherRootFolder` when dispatching through `<lambda_9dd28d2413f9cb46648c58a127715fed>::operator()`. |
+| 2 | `baseControl` | `std::uintptr_t` | `in, opt` | `8/4B` | `std::uintptr_t` Win32 kernelbase argument consumed by `GetPublisherRootFolder` when dispatching through `<lambda_9dd28d2413f9cb46648c58a127715fed>::operator()`. |
 
 - **Returns:** `std::int32_t`: non-zero on success; `0` on failure with `GetLastError()` populated.
 - **Possible Error / Status Codes:** `STATUS_STACK_BUFFER_OVERRUN`, `STATUS_INVALID_PARAMETER`, `STATUS_NOT_IMPLEMENTED`, `STATUS_RESOURCE_NOT_OWNED`, `STATUS_THREAD_IS_TERMINATING`, `STATUS_SUCCESS`, `STATUS_ACCESS_DENIED`, `STATUS_NOT_SUPPORTED`
@@ -19564,7 +19564,7 @@ if (res.has_value() && (*res != 0)) { /* consume *res */ }
 
 **Kind:** `Function` | **Ordinal:** `775` | **RVA:** `0x13A690` | **CC:** `stdcall` | **x86 stack:** `4B`
 
-Retrieves registry extension flags within the Win32 Base subsystem; delegates to `ntdll!RtlInitUnicodeString`, `ntdll!NtOpenKey`, `ntdll!RtlAllocateHeap`, `ntdll!NtQueryValueKey`; reaches syscall(s) `NtOpenKey`, `NtAlertThreadByThreadIdEx`, `NtAllocateVirtualMemory`.
+Routine `GetRegistryExtensionFlags` in the Win32 Base subsystem (`kernelbase.dll`) retrieves registry extension flags; invokes `ntdll!RtlInitUnicodeString`, `ntdll!NtOpenKey`, `ntdll!RtlAllocateHeap`; reaches syscall(s) `NtOpenKey`, `NtAlertThreadByThreadIdEx`.
 
 - **Internal Behavior / Modes:** Reads process state from `PEB` (`NtCurrentPeb()`); Dynamically allocates temporary or output heap memory.
 - **Direct Callees:** `ntdll!RtlInitUnicodeString`, `ntdll!NtOpenKey`, `ntdll!RtlAllocateHeap`, `ntdll!NtQueryValueKey`, `ntdll!RtlFreeHeap`, `ntdll!NtClose`
@@ -19587,7 +19587,7 @@ if (res.has_value() && (*res != 0)) { /* consume *res */ }
 
 **Kind:** `Function` | **Ordinal:** `776` | **RVA:** `0xF6A30` | **CC:** `stdcall` | **x86 stack:** `40B`
 
-Retrieves registry value with fallback w within the Win32 Base subsystem (UTF-16 wide-character variant); delegates to `kernelbase!RegGetValueW` (retrieves the type and data for the specified registry value); reaches syscall(s) `NtAlertThreadByThreadIdEx`, `NtTerminateProcess`, `NtWaitForAlertByThreadId`.
+Routine `GetRegistryValueWithFallbackW` in the Win32 Base subsystem (`kernelbase.dll`) retrieves registry value with fallback (UTF-16 wide-character variant); invokes `kernelbase!RegGetValueW`; reaches syscall(s) `NtAlertThreadByThreadIdEx`, `NtTerminateProcess`.
 
 - **Internal Behavior / Modes:** Validates nullable/required pointer parameter(s) before body execution.
 - **Direct Callees:** `kernelbase!RegGetValueW`
@@ -19621,7 +19621,7 @@ if (res.has_value() && (*res != 0)) { /* consume *res */ }
 
 **Kind:** `Function` | **Ordinal:** `777` | **RVA:** `0x14C770` | **CC:** `stdcall` | **x86 stack:** `8B`
 
-Retrieves resolved package full name for package dependency within the Win32 Base subsystem; delegates to `kernelbase!wil::details::in1diag3::Return_Hr`, `windows.staterepositoryclient!SRGetResolvedPackageFullNameForPackageDependency`.
+Routine `GetResolvedPackageFullNameForPackageDependency` in the Win32 Base subsystem (`kernelbase.dll`) retrieves resolved package full name for package dependency; invokes `kernelbase!wil::details::in1diag3::Return_Hr`; reports status codes such as `E_INVALIDARG`, `S_OK`.
 
 - **Internal Behavior / Modes:** Consults Windows feature-staging gate (`Feature_*` / WIL); Validates nullable/required pointer parameter(s) before body execution.
 - **Direct Callees:** `kernelbase!wil::details::in1diag3::Return_Hr`, `windows.staterepositoryclient!SRGetResolvedPackageFullNameForPackageDependency`
@@ -19644,7 +19644,7 @@ if (res.has_value() && (*res != 0)) { /* consume *res */ }
 
 **Kind:** `Function` | **Ordinal:** `778` | **RVA:** `0x14C7E0` | **CC:** `stdcall` | **x86 stack:** `8B`
 
-Retrieves resolved package full name for package dependency2 within the Win32 Base subsystem; delegates to `kernelbase!wil::details::in1diag3::Return_Hr`, `windows.staterepositoryclient!SRGetResolvedPackageFullNameForPackageDependency2`.
+Routine `GetResolvedPackageFullNameForPackageDependency2` in the Win32 Base subsystem (`kernelbase.dll`) retrieves resolved package full name for package dependency 2; invokes `kernelbase!wil::details::in1diag3::Return_Hr`; reports status codes such as `E_INVALIDARG`, `S_OK`.
 
 - **Internal Behavior / Modes:** Consults Windows feature-staging gate (`Feature_*` / WIL); Validates nullable/required pointer parameter(s) before body execution.
 - **Direct Callees:** `kernelbase!wil::details::in1diag3::Return_Hr`, `windows.staterepositoryclient!SRGetResolvedPackageFullNameForPackageDependency2`
@@ -19667,7 +19667,7 @@ if (res.has_value() && (*res != 0)) { /* consume *res */ }
 
 **Kind:** `Function` | **Ordinal:** `779` | **RVA:** `0x13F080` | **CC:** `stdcall` | **x86 stack:** `8B`
 
-Retrieves roaming last observed change time within the Win32 Base subsystem; delegates to `kernelbase!wil::unique_any_array_ptr<unsigned short * __ptr64,wil::`, `kernelbase!<lambda_9c0d55d6918eabbb51ab026504452cfb>::operator()`, `kernelbase!Logging::LogApiSetError`, `kernelbase!wil::details::in1diag3::_Log_Hr`; reaches syscall(s) `NtAlertThreadByThreadIdEx`, `NtQueryVirtualMemory`, `NtSetInformationThread`; propagates failure codes via `SetLastError()`.
+Routine `GetRoamingLastObservedChangeTime` in the Win32 Base subsystem (`kernelbase.dll`) retrieves roaming last observed change time; invokes `kernelbase!wil::unique_any_array_ptr<unsigned short * __ptr64,wil::`, `kernelbase!<lambda_9c0d55d6918eabbb51ab026504452cfb>::operator()`, `kernelbase!Logging::LogApiSetError`; reaches syscall(s) `NtAlertThreadByThreadIdEx`, `NtQueryVirtualMemory`.
 
 - **Internal Behavior / Modes:** Checks flag/bitmask branch(es): `hr & 0x1FFF0000`; Reports failure details via thread-local `SetLastError` / `RtlSetLastWin32Error`; Consults Windows feature-staging gate (`Feature_*` / WIL).
 - **Direct Callees:** `kernelbase!wil::unique_any_array_ptr<unsigned short * __ptr64,wil::`, `kernelbase!<lambda_9c0d55d6918eabbb51ab026504452cfb>::operator()`, `kernelbase!Logging::LogApiSetError`, `kernelbase!wil::details::in1diag3::_Log_Hr`, `kernelbase!wil::details::in1diag3::FailFast_Hr`, `ntdll!RtlSetLastWin32Error`
@@ -19678,7 +19678,7 @@ Retrieves roaming last observed change time within the Win32 Base subsystem; del
 | # | Parameter | Type | Dir | Size (x64/x86) | Description |
 | ---: | :--- | :--- | :---: | :---: | :--- |
 | 0 | `outputWords` | `std::uint16_t*` | `out` | `8/4B` | Pointer to a writable UTF-16LE wide-character buffer for output words. |
-| 1 | `contextValue` | `std::uintptr_t` | `in, opt` | `8/4B` | Value parameter (`std::uintptr_t`) specifying context value. |
+| 1 | `baseAttribute` | `std::uintptr_t` | `in, opt` | `8/4B` | `std::uintptr_t` Win32 kernelbase argument consumed by `GetRoamingLastObservedChangeTime` when dispatching through `wil::unique_any_array_ptr<unsigned short * __ptr64,wil::`. |
 
 - **Returns:** `std::int32_t`: non-zero on success; `0` on failure with `GetLastError()` populated.
 - **Possible Error / Status Codes:** `STATUS_STACK_BUFFER_OVERRUN`, `STATUS_INVALID_PARAMETER`, `STATUS_NOT_IMPLEMENTED`, `STATUS_RESOURCE_NOT_OWNED`, `STATUS_THREAD_IS_TERMINATING`, `STATUS_SUCCESS`, `STATUS_ACCESS_DENIED`, `STATUS_NOT_SUPPORTED`
@@ -19691,7 +19691,7 @@ if (res.has_value() && (*res != 0)) { /* consume *res */ }
 
 **Kind:** `Function` | **Ordinal:** `780` | **RVA:** `0x190C90` | **CC:** `stdcall` | **Min Build:** `26340`
 
-Retrieves runtime attestation report within the Win32 Base subsystem; delegates to `ntdll!NtQuerySystemInformationEx`; reaches syscall(s) `NtAlertThreadByThreadIdEx`, `NtQueryVirtualMemory`, `NtSetInformationThread`; propagates failure codes via `SetLastError()`.
+Routine `GetRuntimeAttestationReport` in the Win32 Base subsystem (`kernelbase.dll`) retrieves runtime attestation report; invokes `ntdll!RtlSetLastWin32Error`, `ntdll!NtQuerySystemInformationEx`, `kernelbase!BaseSetLastNTError`; reaches syscall(s) `NtAlertThreadByThreadIdEx`, `NtQueryVirtualMemory`.
 
 - **Internal Behavior / Modes:** Translates failing `NTSTATUS` into Win32 `GetLastError()` via `BaseSetLastNTError`; Validates nullable/required pointer parameter(s) before body execution.
 - **Direct Callees:** `ntdll!RtlSetLastWin32Error`, `ntdll!NtQuerySystemInformationEx`, `kernelbase!BaseSetLastNTError`
@@ -19718,7 +19718,7 @@ if (res.has_value() && (*res != 0)) { /* consume *res */ }
 
 **Kind:** `Function` | **Ordinal:** `781` | **RVA:** `0x119270` | **CC:** `stdcall` | **x86 stack:** `12B`
 
-Retrieves secure system app data folder within the Win32 Base subsystem; delegates to `kernelbase!<lambda_5ed6a7349963d19d77c258e9e338ca55>::operator()`, `kernelbase!Logging::LogApiSetError`, `kernelbase!wil::details::in1diag3::_Log_Hr`, `kernelbase!wil::details::in1diag3::FailFast_Hr`; reaches syscall(s) `NtAlertThreadByThreadIdEx`, `NtQueryVirtualMemory`, `NtSetInformationThread`; propagates failure codes via `SetLastError()`.
+Routine `GetSecureSystemAppDataFolder` in the Win32 Base subsystem (`kernelbase.dll`) retrieves secure system app data folder; invokes `kernelbase!<lambda_5ed6a7349963d19d77c258e9e338ca55>::operator()`, `ntdll!RtlSetLastWin32Error`, `kernelbase!Logging::LogApiSetError`; reaches syscall(s) `NtAlertThreadByThreadIdEx`, `NtQueryVirtualMemory`.
 
 - **Internal Behavior / Modes:** Checks flag/bitmask branch(es): `hr & 0x1FFF0000`; Reports failure details via thread-local `SetLastError` / `RtlSetLastWin32Error`; Consults Windows feature-staging gate (`Feature_*` / WIL).
 - **Direct Callees:** `kernelbase!<lambda_5ed6a7349963d19d77c258e9e338ca55>::operator()`, `ntdll!RtlSetLastWin32Error`, `kernelbase!Logging::LogApiSetError`, `kernelbase!wil::details::in1diag3::_Log_Hr`, `kernelbase!wil::details::in1diag3::FailFast_Hr`
@@ -19728,9 +19728,9 @@ Retrieves secure system app data folder within the Win32 Base subsystem; delegat
 
 | # | Parameter | Type | Dir | Size (x64/x86) | Description |
 | ---: | :--- | :--- | :---: | :---: | :--- |
-| 0 | `contextValue` | `std::uintptr_t` | `in, opt` | `8/4B` | Value parameter (`std::uintptr_t`) specifying context value. |
-| 1 | `contextValue2` | `std::uintptr_t` | `in, opt` | `8/4B` | Value parameter (`std::uintptr_t`) specifying context value2. |
-| 2 | `contextValue3` | `std::uintptr_t` | `in, opt` | `8/4B` | Value parameter (`std::uintptr_t`) specifying context value3. |
+| 0 | `baseTarget` | `std::uintptr_t` | `in, opt` | `8/4B` | `std::uintptr_t` Win32 kernelbase argument consumed by `GetSecureSystemAppDataFolder` when dispatching through `<lambda_5ed6a7349963d19d77c258e9e338ca55>::operator()`. |
+| 1 | `baseAttribute` | `std::uintptr_t` | `in, opt` | `8/4B` | `std::uintptr_t` Win32 kernelbase argument consumed by `GetSecureSystemAppDataFolder` when dispatching through `<lambda_5ed6a7349963d19d77c258e9e338ca55>::operator()`. |
+| 2 | `baseControl` | `std::uintptr_t` | `in, opt` | `8/4B` | `std::uintptr_t` Win32 kernelbase argument consumed by `GetSecureSystemAppDataFolder` when dispatching through `<lambda_5ed6a7349963d19d77c258e9e338ca55>::operator()`. |
 
 - **Returns:** `std::int32_t`: non-zero on success; `0` on failure with `GetLastError()` populated.
 - **Possible Error / Status Codes:** `STATUS_STACK_BUFFER_OVERRUN`, `STATUS_INVALID_PARAMETER`, `STATUS_NOT_IMPLEMENTED`, `STATUS_RESOURCE_NOT_OWNED`, `STATUS_THREAD_IS_TERMINATING`, `STATUS_SUCCESS`, `STATUS_ACCESS_DENIED`, `STATUS_NOT_SUPPORTED`
@@ -19917,7 +19917,7 @@ if (res.has_value() && (*res != 0)) { /* consume *res */ }
 
 **Kind:** `Function` | **Ordinal:** `789` | **RVA:** `0x119330` | **CC:** `stdcall` | **x86 stack:** `12B`
 
-Retrieves serialized atom bytes within the Win32 Base subsystem; delegates to `kernelbase!<lambda_df6699723c9656a6ff316f3f9a32d401>::operator()`, `kernelbase!Logging::LogApiSetError`, `kernelbase!wil::details::in1diag3::_Log_Hr`, `kernelbase!wil::details::in1diag3::FailFast_Hr`; reaches syscall(s) `NtAlertThreadByThreadIdEx`, `NtQueryVirtualMemory`, `NtSetInformationThread`; propagates failure codes via `SetLastError()`.
+Routine `GetSerializedAtomBytes` in the Win32 Base subsystem (`kernelbase.dll`) retrieves serialized atom bytes; invokes `kernelbase!<lambda_df6699723c9656a6ff316f3f9a32d401>::operator()`, `ntdll!RtlSetLastWin32Error`, `kernelbase!Logging::LogApiSetError`; reaches syscall(s) `NtAlertThreadByThreadIdEx`, `NtQueryVirtualMemory`.
 
 - **Internal Behavior / Modes:** Checks flag/bitmask branch(es): `hr & 0x1FFF0000`; Reports failure details via thread-local `SetLastError` / `RtlSetLastWin32Error`; Consults Windows feature-staging gate (`Feature_*` / WIL).
 - **Direct Callees:** `kernelbase!<lambda_df6699723c9656a6ff316f3f9a32d401>::operator()`, `ntdll!RtlSetLastWin32Error`, `kernelbase!Logging::LogApiSetError`, `kernelbase!wil::details::in1diag3::_Log_Hr`, `kernelbase!wil::details::in1diag3::FailFast_Hr`
@@ -19927,9 +19927,9 @@ Retrieves serialized atom bytes within the Win32 Base subsystem; delegates to `k
 
 | # | Parameter | Type | Dir | Size (x64/x86) | Description |
 | ---: | :--- | :--- | :---: | :---: | :--- |
-| 0 | `contextValue` | `std::uintptr_t` | `in, opt` | `8/4B` | Value parameter (`std::uintptr_t`) specifying context value. |
-| 1 | `contextValue2` | `std::uintptr_t` | `in, opt` | `8/4B` | Value parameter (`std::uintptr_t`) specifying context value2. |
-| 2 | `contextValue3` | `std::uintptr_t` | `in, opt` | `8/4B` | Value parameter (`std::uintptr_t`) specifying context value3. |
+| 0 | `baseTarget` | `std::uintptr_t` | `in, opt` | `8/4B` | `std::uintptr_t` Win32 kernelbase argument consumed by `GetSerializedAtomBytes` when dispatching through `<lambda_df6699723c9656a6ff316f3f9a32d401>::operator()`. |
+| 1 | `baseAttribute` | `std::uintptr_t` | `in, opt` | `8/4B` | `std::uintptr_t` Win32 kernelbase argument consumed by `GetSerializedAtomBytes` when dispatching through `<lambda_df6699723c9656a6ff316f3f9a32d401>::operator()`. |
+| 2 | `baseControl` | `std::uintptr_t` | `in, opt` | `8/4B` | `std::uintptr_t` Win32 kernelbase argument consumed by `GetSerializedAtomBytes` when dispatching through `<lambda_df6699723c9656a6ff316f3f9a32d401>::operator()`. |
 
 - **Returns:** `std::int32_t`: non-zero on success; `0` on failure with `GetLastError()` populated.
 - **Possible Error / Status Codes:** `STATUS_STACK_BUFFER_OVERRUN`, `STATUS_INVALID_PARAMETER`, `STATUS_NOT_IMPLEMENTED`, `STATUS_RESOURCE_NOT_OWNED`, `STATUS_THREAD_IS_TERMINATING`, `STATUS_SUCCESS`, `STATUS_ACCESS_DENIED`, `STATUS_NOT_SUPPORTED`
@@ -19942,7 +19942,7 @@ if (res.has_value() && (*res != 0)) { /* consume *res */ }
 
 **Kind:** `Function` | **Ordinal:** `790` | **RVA:** `0x13F130` | **CC:** `stdcall` | **x86 stack:** `12B`
 
-Retrieves shared local folder within the Win32 Base subsystem; delegates to `kernelbase!<lambda_756cf2e32c01711b145fc07fcf4d8dbb>::operator()`, `kernelbase!Logging::LogApiSetError`, `kernelbase!wil::details::in1diag3::_Log_Hr`, `kernelbase!wil::details::in1diag3::FailFast_Hr`; reaches syscall(s) `NtAlertThreadByThreadIdEx`, `NtQueryVirtualMemory`, `NtSetInformationThread`; propagates failure codes via `SetLastError()`.
+Routine `GetSharedLocalFolder` in the Win32 Base subsystem (`kernelbase.dll`) retrieves shared local folder; invokes `kernelbase!<lambda_756cf2e32c01711b145fc07fcf4d8dbb>::operator()`, `ntdll!RtlSetLastWin32Error`, `kernelbase!Logging::LogApiSetError`; reaches syscall(s) `NtAlertThreadByThreadIdEx`, `NtQueryVirtualMemory`.
 
 - **Internal Behavior / Modes:** Checks flag/bitmask branch(es): `hr & 0x1FFF0000`; Reports failure details via thread-local `SetLastError` / `RtlSetLastWin32Error`; Consults Windows feature-staging gate (`Feature_*` / WIL).
 - **Direct Callees:** `kernelbase!<lambda_756cf2e32c01711b145fc07fcf4d8dbb>::operator()`, `ntdll!RtlSetLastWin32Error`, `kernelbase!Logging::LogApiSetError`, `kernelbase!wil::details::in1diag3::_Log_Hr`, `kernelbase!wil::details::in1diag3::FailFast_Hr`
@@ -19952,9 +19952,9 @@ Retrieves shared local folder within the Win32 Base subsystem; delegates to `ker
 
 | # | Parameter | Type | Dir | Size (x64/x86) | Description |
 | ---: | :--- | :--- | :---: | :---: | :--- |
-| 0 | `contextValue` | `std::uintptr_t` | `in, opt` | `8/4B` | Value parameter (`std::uintptr_t`) specifying context value. |
-| 1 | `contextValue2` | `std::uintptr_t` | `in, opt` | `8/4B` | Value parameter (`std::uintptr_t`) specifying context value2. |
-| 2 | `contextValue3` | `std::uintptr_t` | `in, opt` | `8/4B` | Value parameter (`std::uintptr_t`) specifying context value3. |
+| 0 | `baseTarget` | `std::uintptr_t` | `in, opt` | `8/4B` | `std::uintptr_t` Win32 kernelbase argument consumed by `GetSharedLocalFolder` when dispatching through `<lambda_756cf2e32c01711b145fc07fcf4d8dbb>::operator()`. |
+| 1 | `baseAttribute` | `std::uintptr_t` | `in, opt` | `8/4B` | `std::uintptr_t` Win32 kernelbase argument consumed by `GetSharedLocalFolder` when dispatching through `<lambda_756cf2e32c01711b145fc07fcf4d8dbb>::operator()`. |
+| 2 | `baseControl` | `std::uintptr_t` | `in, opt` | `8/4B` | `std::uintptr_t` Win32 kernelbase argument consumed by `GetSharedLocalFolder` when dispatching through `<lambda_756cf2e32c01711b145fc07fcf4d8dbb>::operator()`. |
 
 - **Returns:** `std::int32_t`: non-zero on success; `0` on failure with `GetLastError()` populated.
 - **Possible Error / Status Codes:** `STATUS_STACK_BUFFER_OVERRUN`, `STATUS_INVALID_PARAMETER`, `STATUS_NOT_IMPLEMENTED`, `STATUS_RESOURCE_NOT_OWNED`, `STATUS_THREAD_IS_TERMINATING`, `STATUS_SUCCESS`, `STATUS_ACCESS_DENIED`, `STATUS_NOT_SUPPORTED`
@@ -20107,7 +20107,7 @@ if (res.has_value() && (*res != 0)) { /* consume *res */ }
 
 **Kind:** `Function` | **Ordinal:** `797` | **RVA:** `0x14FD30` | **CC:** `stdcall` | **Min Build:** `26340`
 
-Retrieves staged package origin2 within the Win32 Base subsystem; delegates to `kernelbase!wil::details::FeatureImpl<...>::__private_IsEnabled`, `kernelbase!wil::details::in1diag3::Return_HrMsg`, `windows.staterepositorycore!SRCacheManager_Open`, `kernelbase!wil::details::out_param_t<wistd::unique_ptr<...> >::~out`.
+Routine `GetStagedPackageOrigin2` in the Win32 Base subsystem (`kernelbase.dll`) retrieves staged package origin 2; invokes `kernelbase!wil::details::FeatureImpl<...>::__private_IsEnabled`, `kernelbase!wil::details::in1diag3::Return_HrMsg`, `windows.staterepositorycore!SRCacheManager_Open`; reports status codes such as `E_NOTIMPL`, `E_INVALIDARG`.
 
 - **Internal Behavior / Modes:** Consults Windows feature-staging gate (`Feature_*` / WIL); Validates nullable/required pointer parameter(s) before body execution.
 - **Direct Callees:** `kernelbase!wil::details::FeatureImpl<...>::__private_IsEnabled`, `kernelbase!wil::details::in1diag3::Return_HrMsg`, `windows.staterepositorycore!SRCacheManager_Open`, `kernelbase!wil::details::out_param_t<wistd::unique_ptr<...> >::~out`, `kernelbase!wil::details::in1diag3::Return_Hr`, `kernelbase!StateRepository::Cache::Entity::Package_NoThrow::GetByPa`, `kernelbase!wil::details::in1diag3::Return_Win32`, `kernelbase!StateRepository::Cache::Entity::Package_NoThrow::~Packag`, `kernelbase!wistd::unique_ptr<...>::reset`
@@ -20117,7 +20117,7 @@ Retrieves staged package origin2 within the Win32 Base subsystem; delegates to `
 | # | Parameter | Type | Dir | Size (x64/x86) | Description |
 | ---: | :--- | :--- | :---: | :---: | :--- |
 | 0 | `packageFullName` | `const wchar_t*` | `in, opt` | `8/4B` | Pointer to a null-terminated UTF-16LE wide string specifying package full name. |
-| 1 | `outValue` | `std::uint32_t*` | `out` | `8/4B` | Pointer (`std::uint32_t*`) to caller-supplied storage receiving out value on output. |
+| 1 | `stagedPackageOrigin` | `std::uint32_t*` | `out` | `8/4B` | Writable `std::uint32_t*` destination populated by `GetStagedPackageOrigin2` with Win32 kernelbase output data. |
 
 - **Returns:** Returns `std::int32_t`.
 - **Possible Error / Status Codes:** `E_NOTIMPL`, `E_INVALIDARG`, `ERROR_APP_DATA_NOT_FOUND`, `S_OK`
@@ -20157,7 +20157,7 @@ if (res.has_value() && (*res != 0)) { /* consume *res */ }
 
 **Kind:** `Function` | **Ordinal:** `799` | **RVA:** `0xB2550` | **CC:** `stdcall` | **x86 stack:** `16B`
 
-Retrieves staged package path by full name2 within the Win32 Base subsystem; delegates to `kernelbase!ARI::GetPackagePath_Internal_HRESULT`, `kernelbase!wil::details::in1diag3::Log_Win32`.
+Routine `GetStagedPackagePathByFullName2` in the Win32 Base subsystem (`kernelbase.dll`) retrieves staged package path by full name 2; invokes `kernelbase!ARI::GetPackagePath_Internal_HRESULT`, `kernelbase!wil::details::in1diag3::Log_Win32`.
 
 - **Internal Behavior / Modes:** Consults Windows feature-staging gate (`Feature_*` / WIL); Validates nullable/required pointer parameter(s) before body execution.
 - **Direct Callees:** `kernelbase!ARI::GetPackagePath_Internal_HRESULT`, `kernelbase!wil::details::in1diag3::Log_Win32`
@@ -20204,7 +20204,7 @@ if (auto res = CbNt::Layers::KernelBase::InvokeGetStartupInfoW(nullptr); !res.ha
 
 **Kind:** `Function` | **Ordinal:** `801` | **RVA:** `0x13F1F0` | **CC:** `stdcall` | **x86 stack:** `8B`
 
-Retrieves state container depth within the Win32 Base subsystem; delegates to `kernelbase!wil::unique_any_array_ptr<unsigned short * __ptr64,wil::`, `kernelbase!<lambda_45eea4b60db102ddd3d94d026d2bfaba>::operator()`, `kernelbase!Logging::LogApiSetError`, `kernelbase!wil::details::in1diag3::_Log_Hr`; reaches syscall(s) `NtAlertThreadByThreadIdEx`, `NtQueryVirtualMemory`, `NtSetInformationThread`; propagates failure codes via `SetLastError()`.
+Routine `GetStateContainerDepth` in the Win32 Base subsystem (`kernelbase.dll`) retrieves state container depth; invokes `kernelbase!wil::unique_any_array_ptr<unsigned short * __ptr64,wil::`, `kernelbase!<lambda_45eea4b60db102ddd3d94d026d2bfaba>::operator()`, `kernelbase!Logging::LogApiSetError`; reaches syscall(s) `NtAlertThreadByThreadIdEx`, `NtQueryVirtualMemory`.
 
 - **Internal Behavior / Modes:** Checks flag/bitmask branch(es): `hr & 0x1FFF0000`; Reports failure details via thread-local `SetLastError` / `RtlSetLastWin32Error`; Consults Windows feature-staging gate (`Feature_*` / WIL).
 - **Direct Callees:** `kernelbase!wil::unique_any_array_ptr<unsigned short * __ptr64,wil::`, `kernelbase!<lambda_45eea4b60db102ddd3d94d026d2bfaba>::operator()`, `kernelbase!Logging::LogApiSetError`, `kernelbase!wil::details::in1diag3::_Log_Hr`, `kernelbase!wil::details::in1diag3::FailFast_Hr`, `ntdll!RtlSetLastWin32Error`
@@ -20215,7 +20215,7 @@ Retrieves state container depth within the Win32 Base subsystem; delegates to `k
 | # | Parameter | Type | Dir | Size (x64/x86) | Description |
 | ---: | :--- | :--- | :---: | :---: | :--- |
 | 0 | `outputWords` | `std::uint16_t*` | `out` | `8/4B` | Pointer to a writable UTF-16LE wide-character buffer for output words. |
-| 1 | `contextValue` | `std::uintptr_t` | `in, opt` | `8/4B` | Value parameter (`std::uintptr_t`) specifying context value. |
+| 1 | `baseAttribute` | `std::uintptr_t` | `in, opt` | `8/4B` | `std::uintptr_t` Win32 kernelbase argument consumed by `GetStateContainerDepth` when dispatching through `wil::unique_any_array_ptr<unsigned short * __ptr64,wil::`. |
 
 - **Returns:** `std::int32_t`: non-zero on success; `0` on failure with `GetLastError()` populated.
 - **Possible Error / Status Codes:** `STATUS_STACK_BUFFER_OVERRUN`, `STATUS_INVALID_PARAMETER`, `STATUS_NOT_IMPLEMENTED`, `STATUS_RESOURCE_NOT_OWNED`, `STATUS_THREAD_IS_TERMINATING`, `STATUS_SUCCESS`, `STATUS_ACCESS_DENIED`, `STATUS_NOT_SUPPORTED`
@@ -20228,7 +20228,7 @@ if (res.has_value() && (*res != 0)) { /* consume *res */ }
 
 **Kind:** `Function` | **Ordinal:** `802` | **RVA:** `0x1193F0` | **CC:** `stdcall` | **x86 stack:** `16B`
 
-Retrieves state folder within the Win32 Base subsystem; delegates to `kernelbase!<lambda_edf1b288f597d11a110e12f8606a15ee>::operator()`, `kernelbase!Logging::LogApiSetError`, `kernelbase!wil::details::in1diag3::_Log_Hr`, `kernelbase!wil::details::in1diag3::FailFast_Hr`; reaches syscall(s) `NtAlertThreadByThreadIdEx`, `NtQueryVirtualMemory`, `NtSetInformationThread`; propagates failure codes via `SetLastError()`.
+Routine `GetStateFolder` in the Win32 Base subsystem (`kernelbase.dll`) retrieves state folder; invokes `kernelbase!<lambda_edf1b288f597d11a110e12f8606a15ee>::operator()`, `ntdll!RtlSetLastWin32Error`, `kernelbase!Logging::LogApiSetError`; reaches syscall(s) `NtAlertThreadByThreadIdEx`, `NtQueryVirtualMemory`.
 
 - **Internal Behavior / Modes:** Checks flag/bitmask branch(es): `hr & 0x1FFF0000`; Reports failure details via thread-local `SetLastError` / `RtlSetLastWin32Error`; Consults Windows feature-staging gate (`Feature_*` / WIL).
 - **Direct Callees:** `kernelbase!<lambda_edf1b288f597d11a110e12f8606a15ee>::operator()`, `ntdll!RtlSetLastWin32Error`, `kernelbase!Logging::LogApiSetError`, `kernelbase!wil::details::in1diag3::_Log_Hr`, `kernelbase!wil::details::in1diag3::FailFast_Hr`
@@ -20256,7 +20256,7 @@ if (res.has_value() && (*res != 0)) { /* consume *res */ }
 
 **Kind:** `Function` | **Ordinal:** `803` | **RVA:** `0x1194C0` | **CC:** `stdcall` | **x86 stack:** `12B`
 
-Retrieves state root folder within the Win32 Base subsystem; delegates to `kernelbase!<lambda_db5ea3f79c811dd85e4ac9c02cdd8fc6>::operator()`, `kernelbase!Logging::LogApiSetError`, `kernelbase!wil::details::in1diag3::_Log_Hr`, `kernelbase!wil::details::in1diag3::FailFast_Hr`; reaches syscall(s) `NtAlertThreadByThreadIdEx`, `NtQueryVirtualMemory`, `NtSetInformationThread`; propagates failure codes via `SetLastError()`.
+Routine `GetStateRootFolder` in the Win32 Base subsystem (`kernelbase.dll`) retrieves state root folder; invokes `kernelbase!<lambda_db5ea3f79c811dd85e4ac9c02cdd8fc6>::operator()`, `ntdll!RtlSetLastWin32Error`, `kernelbase!Logging::LogApiSetError`; reaches syscall(s) `NtAlertThreadByThreadIdEx`, `NtQueryVirtualMemory`.
 
 - **Internal Behavior / Modes:** Checks flag/bitmask branch(es): `hr & 0x1FFF0000`; Reports failure details via thread-local `SetLastError` / `RtlSetLastWin32Error`; Consults Windows feature-staging gate (`Feature_*` / WIL).
 - **Direct Callees:** `kernelbase!<lambda_db5ea3f79c811dd85e4ac9c02cdd8fc6>::operator()`, `ntdll!RtlSetLastWin32Error`, `kernelbase!Logging::LogApiSetError`, `kernelbase!wil::details::in1diag3::_Log_Hr`, `kernelbase!wil::details::in1diag3::FailFast_Hr`
@@ -20266,9 +20266,9 @@ Retrieves state root folder within the Win32 Base subsystem; delegates to `kerne
 
 | # | Parameter | Type | Dir | Size (x64/x86) | Description |
 | ---: | :--- | :--- | :---: | :---: | :--- |
-| 0 | `contextValue` | `std::uintptr_t` | `in, opt` | `8/4B` | Value parameter (`std::uintptr_t`) specifying context value. |
-| 1 | `contextValue2` | `std::uintptr_t` | `in, opt` | `8/4B` | Value parameter (`std::uintptr_t`) specifying context value2. |
-| 2 | `contextValue3` | `std::uintptr_t` | `in, opt` | `8/4B` | Value parameter (`std::uintptr_t`) specifying context value3. |
+| 0 | `baseTarget` | `std::uintptr_t` | `in, opt` | `8/4B` | `std::uintptr_t` Win32 kernelbase argument consumed by `GetStateRootFolder` when dispatching through `<lambda_db5ea3f79c811dd85e4ac9c02cdd8fc6>::operator()`. |
+| 1 | `baseAttribute` | `std::uintptr_t` | `in, opt` | `8/4B` | `std::uintptr_t` Win32 kernelbase argument consumed by `GetStateRootFolder` when dispatching through `<lambda_db5ea3f79c811dd85e4ac9c02cdd8fc6>::operator()`. |
+| 2 | `baseControl` | `std::uintptr_t` | `in, opt` | `8/4B` | `std::uintptr_t` Win32 kernelbase argument consumed by `GetStateRootFolder` when dispatching through `<lambda_db5ea3f79c811dd85e4ac9c02cdd8fc6>::operator()`. |
 
 - **Returns:** `std::int32_t`: non-zero on success; `0` on failure with `GetLastError()` populated.
 - **Possible Error / Status Codes:** `STATUS_STACK_BUFFER_OVERRUN`, `STATUS_INVALID_PARAMETER`, `STATUS_NOT_IMPLEMENTED`, `STATUS_RESOURCE_NOT_OWNED`, `STATUS_THREAD_IS_TERMINATING`, `STATUS_SUCCESS`, `STATUS_ACCESS_DENIED`, `STATUS_NOT_SUPPORTED`
@@ -20281,7 +20281,7 @@ if (res.has_value() && (*res != 0)) { /* consume *res */ }
 
 **Kind:** `Function` | **Ordinal:** `804` | **RVA:** `0x119580` | **CC:** `stdcall` | **x86 stack:** `12B`
 
-Retrieves state root folder base within the Win32 Base subsystem; delegates to `kernelbase!<lambda_f474d54d3491b16a7998d4e2e885e438>::operator()`, `kernelbase!Logging::LogApiSetError`, `kernelbase!wil::details::in1diag3::_Log_Hr`, `kernelbase!wil::details::in1diag3::FailFast_Hr`; reaches syscall(s) `NtAlertThreadByThreadIdEx`, `NtQueryVirtualMemory`, `NtSetInformationThread`; propagates failure codes via `SetLastError()`.
+Routine `GetStateRootFolderBase` in the Win32 Base subsystem (`kernelbase.dll`) retrieves state root folder base; invokes `kernelbase!<lambda_f474d54d3491b16a7998d4e2e885e438>::operator()`, `ntdll!RtlSetLastWin32Error`, `kernelbase!Logging::LogApiSetError`; reaches syscall(s) `NtAlertThreadByThreadIdEx`, `NtQueryVirtualMemory`.
 
 - **Internal Behavior / Modes:** Checks flag/bitmask branch(es): `hr & 0x1FFF0000`; Reports failure details via thread-local `SetLastError` / `RtlSetLastWin32Error`; Consults Windows feature-staging gate (`Feature_*` / WIL).
 - **Direct Callees:** `kernelbase!<lambda_f474d54d3491b16a7998d4e2e885e438>::operator()`, `ntdll!RtlSetLastWin32Error`, `kernelbase!Logging::LogApiSetError`, `kernelbase!wil::details::in1diag3::_Log_Hr`, `kernelbase!wil::details::in1diag3::FailFast_Hr`
@@ -20291,9 +20291,9 @@ Retrieves state root folder base within the Win32 Base subsystem; delegates to `
 
 | # | Parameter | Type | Dir | Size (x64/x86) | Description |
 | ---: | :--- | :--- | :---: | :---: | :--- |
-| 0 | `contextValue` | `std::uintptr_t` | `in, opt` | `8/4B` | Value parameter (`std::uintptr_t`) specifying context value. |
-| 1 | `contextValue2` | `std::uintptr_t` | `in, opt` | `8/4B` | Value parameter (`std::uintptr_t`) specifying context value2. |
-| 2 | `contextValue3` | `std::uintptr_t` | `in, opt` | `8/4B` | Value parameter (`std::uintptr_t`) specifying context value3. |
+| 0 | `baseTarget` | `std::uintptr_t` | `in, opt` | `8/4B` | `std::uintptr_t` Win32 kernelbase argument consumed by `GetStateRootFolderBase` when dispatching through `<lambda_f474d54d3491b16a7998d4e2e885e438>::operator()`. |
+| 1 | `baseAttribute` | `std::uintptr_t` | `in, opt` | `8/4B` | `std::uintptr_t` Win32 kernelbase argument consumed by `GetStateRootFolderBase` when dispatching through `<lambda_f474d54d3491b16a7998d4e2e885e438>::operator()`. |
+| 2 | `baseControl` | `std::uintptr_t` | `in, opt` | `8/4B` | `std::uintptr_t` Win32 kernelbase argument consumed by `GetStateRootFolderBase` when dispatching through `<lambda_f474d54d3491b16a7998d4e2e885e438>::operator()`. |
 
 - **Returns:** `std::int32_t`: non-zero on success; `0` on failure with `GetLastError()` populated.
 - **Possible Error / Status Codes:** `STATUS_STACK_BUFFER_OVERRUN`, `STATUS_INVALID_PARAMETER`, `STATUS_NOT_IMPLEMENTED`, `STATUS_RESOURCE_NOT_OWNED`, `STATUS_THREAD_IS_TERMINATING`, `STATUS_SUCCESS`, `STATUS_ACCESS_DENIED`, `STATUS_NOT_SUPPORTED`
@@ -20306,7 +20306,7 @@ if (res.has_value() && (*res != 0)) { /* consume *res */ }
 
 **Kind:** `Function` | **Ordinal:** `805` | **RVA:** `0x13F2A0` | **CC:** `stdcall` | **x86 stack:** `12B`
 
-Retrieves state settings folder within the Win32 Base subsystem; delegates to `kernelbase!<lambda_ea30bc0cf33598448035a833b298997d>::operator()`, `kernelbase!Logging::LogApiSetError`, `kernelbase!wil::details::in1diag3::_Log_Hr`, `kernelbase!wil::details::in1diag3::FailFast_Hr`; reaches syscall(s) `NtAlertThreadByThreadIdEx`, `NtQueryVirtualMemory`, `NtSetInformationThread`; propagates failure codes via `SetLastError()`.
+Routine `GetStateSettingsFolder` in the Win32 Base subsystem (`kernelbase.dll`) retrieves state settings folder; invokes `kernelbase!<lambda_ea30bc0cf33598448035a833b298997d>::operator()`, `ntdll!RtlSetLastWin32Error`, `kernelbase!Logging::LogApiSetError`; reaches syscall(s) `NtAlertThreadByThreadIdEx`, `NtQueryVirtualMemory`.
 
 - **Internal Behavior / Modes:** Checks flag/bitmask branch(es): `hr & 0x1FFF0000`; Reports failure details via thread-local `SetLastError` / `RtlSetLastWin32Error`; Consults Windows feature-staging gate (`Feature_*` / WIL).
 - **Direct Callees:** `kernelbase!<lambda_ea30bc0cf33598448035a833b298997d>::operator()`, `ntdll!RtlSetLastWin32Error`, `kernelbase!Logging::LogApiSetError`, `kernelbase!wil::details::in1diag3::_Log_Hr`, `kernelbase!wil::details::in1diag3::FailFast_Hr`
@@ -20316,9 +20316,9 @@ Retrieves state settings folder within the Win32 Base subsystem; delegates to `k
 
 | # | Parameter | Type | Dir | Size (x64/x86) | Description |
 | ---: | :--- | :--- | :---: | :---: | :--- |
-| 0 | `contextValue` | `std::uintptr_t` | `in, opt` | `8/4B` | Value parameter (`std::uintptr_t`) specifying context value. |
-| 1 | `contextValue2` | `std::uintptr_t` | `in, opt` | `8/4B` | Value parameter (`std::uintptr_t`) specifying context value2. |
-| 2 | `contextValue3` | `std::uintptr_t` | `in, opt` | `8/4B` | Value parameter (`std::uintptr_t`) specifying context value3. |
+| 0 | `baseTarget` | `std::uintptr_t` | `in, opt` | `8/4B` | `std::uintptr_t` Win32 kernelbase argument consumed by `GetStateSettingsFolder` when dispatching through `<lambda_ea30bc0cf33598448035a833b298997d>::operator()`. |
+| 1 | `baseAttribute` | `std::uintptr_t` | `in, opt` | `8/4B` | `std::uintptr_t` Win32 kernelbase argument consumed by `GetStateSettingsFolder` when dispatching through `<lambda_ea30bc0cf33598448035a833b298997d>::operator()`. |
+| 2 | `baseControl` | `std::uintptr_t` | `in, opt` | `8/4B` | `std::uintptr_t` Win32 kernelbase argument consumed by `GetStateSettingsFolder` when dispatching through `<lambda_ea30bc0cf33598448035a833b298997d>::operator()`. |
 
 - **Returns:** `std::int32_t`: non-zero on success; `0` on failure with `GetLastError()` populated.
 - **Possible Error / Status Codes:** `STATUS_STACK_BUFFER_OVERRUN`, `STATUS_INVALID_PARAMETER`, `STATUS_NOT_IMPLEMENTED`, `STATUS_RESOURCE_NOT_OWNED`, `STATUS_THREAD_IS_TERMINATING`, `STATUS_SUCCESS`, `STATUS_ACCESS_DENIED`, `STATUS_NOT_SUPPORTED`
@@ -20331,7 +20331,7 @@ if (res.has_value() && (*res != 0)) { /* consume *res */ }
 
 **Kind:** `Function` | **Ordinal:** `806` | **RVA:** `0x13F360` | **CC:** `stdcall` | **x86 stack:** `12B`
 
-Retrieves state version within the Win32 Base subsystem; delegates to `kernelbase!Common::StringBuilder::AppendString`, `kernelbase!Common::StringBuilder::AppendChar`, `kernelbase!wil::details::ThreadFailureCallbackHolder::ThreadFailure`, `kernelbase!StateSpace::GetStateVersion`; reaches syscall(s) `NtAlertThreadByThreadIdEx`, `NtQueryVirtualMemory`, `NtSetInformationThread`; propagates failure codes via `SetLastError()`.
+Routine `GetStateVersion` in the Win32 Base subsystem (`kernelbase.dll`) retrieves state version; invokes `kernelbase!Common::StringBuilder::AppendString`, `kernelbase!Common::StringBuilder::AppendChar`, `kernelbase!wil::details::ThreadFailureCallbackHolder::ThreadFailure`; reaches syscall(s) `NtAlertThreadByThreadIdEx`, `NtQueryVirtualMemory`.
 
 - **Internal Behavior / Modes:** Checks flag/bitmask branch(es): `hr & 0x1FFF0000`; Reports failure details via thread-local `SetLastError` / `RtlSetLastWin32Error`; Consults Windows feature-staging gate (`Feature_*` / WIL).
 - **Direct Callees:** `kernelbase!Common::StringBuilder::AppendString`, `kernelbase!Common::StringBuilder::AppendChar`, `kernelbase!wil::details::ThreadFailureCallbackHolder::ThreadFailure`, `kernelbase!StateSpace::GetStateVersion`, `kernelbase!wil::details::in1diag3::Return_Hr`, `kernelbase!Logging::LogApiSetError`, `kernelbase!wil::details::in1diag3::_Log_Hr`, `ntdll!RtlSetLastWin32Error`, `kernelbase!wil::details::ThreadFailureCallbackHolder::~ThreadFailur`, `kernelbase!Common::StringBuffer::~StringBuffer`
@@ -20342,7 +20342,7 @@ Retrieves state version within the Win32 Base subsystem; delegates to `kernelbas
 | # | Parameter | Type | Dir | Size (x64/x86) | Description |
 | ---: | :--- | :--- | :---: | :---: | :--- |
 | 0 | `outPointer` | `void**` | `out` | `8/4B` | Address of a pointer variable (`void**`) that receives the returned out pointer. |
-| 1 | `outValue` | `std::uint32_t*` | `out` | `8/4B` | Pointer (`std::uint32_t*`) to caller-supplied storage receiving out value on output. |
+| 1 | `baseValueOut` | `std::uint32_t*` | `out` | `8/4B` | Writable `std::uint32_t*` destination populated by `GetStateVersion` with Win32 kernelbase output data. |
 | 2 | `outInt` | `std::int32_t*` | `out` | `8/4B` | Pointer (`std::int32_t*`) to caller-supplied storage receiving out int on output. |
 
 - **Returns:** `std::int32_t`: non-zero on success; `0` on failure with `GetLastError()` populated.
@@ -20359,7 +20359,7 @@ if (res.has_value() && (*res != 0)) { /* consume *res */ }
 
 **Kind:** `Function` | **Ordinal:** `807` | **RVA:** `0xEB3E0` | **CC:** `stdcall` | **x86 stack:** `4B`
 
-Retrieves std handle within the Win32 Base subsystem; propagates failure codes via `SetLastError()`.
+Routine `GetStdHandle` in the Win32 Base subsystem (`kernelbase.dll`) retrieves std handle; invokes `kernelbase!BaseSetLastNTError`; reports status codes such as `STATUS_INVALID_HANDLE` and returns object handle.
 
 - **Internal Behavior / Modes:** Handles standard pseudo-handle(s): `STD_INPUT_HANDLE`, `STD_OUTPUT_HANDLE`, `STD_ERROR_HANDLE`; Reads process state from `PEB` (`NtCurrentPeb()`); Dispatches `switch (nStdHandle)` across 3 case(s) (incl. `STD_INPUT_HANDLE`, `STD_OUTPUT_HANDLE`, `STD_ERROR_HANDLE`); Translates failing `NTSTATUS` into Win32 `GetLastError()` via `BaseSetLastNTError`.
 - **Direct Callees:** `kernelbase!BaseSetLastNTError`
@@ -20410,7 +20410,7 @@ const bool ok = result && *result == 6 && text[4] == ';' && !text[5];
 
 **Kind:** `Function` | **Ordinal:** `809` | **RVA:** `0x919A0` | **CC:** `stdcall` | **x86 stack:** `16B`
 
-Retrieves string table entry within the Win32 Base subsystem; delegates to `ntdll!RtlAcquireSRWLockExclusive`, `kernelbase!LoadLibraryExW`, `ntdll!RtlReleaseSRWLockExclusive`, `kernelbase!FindResourceExW`; reaches syscall(s) `NtAlertThreadByThreadIdEx`, `NtTerminateProcess`, `NtWaitForAlertByThreadId`; synchronizes via `RtlAcquireSRWLockExclusive`.
+Routine `GetStringTableEntry` in the Win32 Base subsystem (`kernelbase.dll`) retrieves string table entry; invokes `ntdll!RtlAcquireSRWLockExclusive`, `kernelbase!LoadLibraryExW`, `ntdll!RtlReleaseSRWLockExclusive`; reaches syscall(s) `NtAlertThreadByThreadIdEx`, `NtTerminateProcess`.
 
 - **Internal Behavior / Modes:** Acquires synchronization primitive(s): `RtlAcquireSRWLockExclusive`; Validates nullable/required pointer parameter(s) before body execution.
 - **Synchronization / Locks:** `RtlAcquireSRWLockExclusive`, `SRW Lock`
@@ -20525,7 +20525,7 @@ const bool ok = result && *result && classes[1] == C2_EUROPENUMBER;
 
 **Kind:** `Function` | **Ordinal:** `813` | **RVA:** `0x119640` | **CC:** `stdcall` | **x86 stack:** `12B`
 
-Retrieves system app data folder within the Win32 Base subsystem; delegates to `kernelbase!<lambda_0550b3f266bf3b52d3da59795698ada0>::operator()`, `kernelbase!Logging::LogApiSetError`, `kernelbase!wil::details::in1diag3::_Log_Hr`, `kernelbase!wil::details::in1diag3::FailFast_Hr`; reaches syscall(s) `NtAlertThreadByThreadIdEx`, `NtQueryVirtualMemory`, `NtSetInformationThread`; propagates failure codes via `SetLastError()`.
+Routine `GetSystemAppDataFolder` in the Win32 Base subsystem (`kernelbase.dll`) retrieves system app data folder; invokes `kernelbase!<lambda_0550b3f266bf3b52d3da59795698ada0>::operator()`, `ntdll!RtlSetLastWin32Error`, `kernelbase!Logging::LogApiSetError`; reaches syscall(s) `NtAlertThreadByThreadIdEx`, `NtQueryVirtualMemory`.
 
 - **Internal Behavior / Modes:** Checks flag/bitmask branch(es): `hr & 0x1FFF0000`; Reports failure details via thread-local `SetLastError` / `RtlSetLastWin32Error`; Consults Windows feature-staging gate (`Feature_*` / WIL).
 - **Direct Callees:** `kernelbase!<lambda_0550b3f266bf3b52d3da59795698ada0>::operator()`, `ntdll!RtlSetLastWin32Error`, `kernelbase!Logging::LogApiSetError`, `kernelbase!wil::details::in1diag3::_Log_Hr`, `kernelbase!wil::details::in1diag3::FailFast_Hr`
@@ -20535,9 +20535,9 @@ Retrieves system app data folder within the Win32 Base subsystem; delegates to `
 
 | # | Parameter | Type | Dir | Size (x64/x86) | Description |
 | ---: | :--- | :--- | :---: | :---: | :--- |
-| 0 | `contextValue` | `std::uintptr_t` | `in, opt` | `8/4B` | Value parameter (`std::uintptr_t`) specifying context value. |
-| 1 | `contextValue2` | `std::uintptr_t` | `in, opt` | `8/4B` | Value parameter (`std::uintptr_t`) specifying context value2. |
-| 2 | `contextValue3` | `std::uintptr_t` | `in, opt` | `8/4B` | Value parameter (`std::uintptr_t`) specifying context value3. |
+| 0 | `baseTarget` | `std::uintptr_t` | `in, opt` | `8/4B` | `std::uintptr_t` Win32 kernelbase argument consumed by `GetSystemAppDataFolder` when dispatching through `<lambda_0550b3f266bf3b52d3da59795698ada0>::operator()`. |
+| 1 | `baseAttribute` | `std::uintptr_t` | `in, opt` | `8/4B` | `std::uintptr_t` Win32 kernelbase argument consumed by `GetSystemAppDataFolder` when dispatching through `<lambda_0550b3f266bf3b52d3da59795698ada0>::operator()`. |
+| 2 | `baseControl` | `std::uintptr_t` | `in, opt` | `8/4B` | `std::uintptr_t` Win32 kernelbase argument consumed by `GetSystemAppDataFolder` when dispatching through `<lambda_0550b3f266bf3b52d3da59795698ada0>::operator()`. |
 
 - **Returns:** `std::int32_t`: non-zero on success; `0` on failure with `GetLastError()` populated.
 - **Possible Error / Status Codes:** `STATUS_STACK_BUFFER_OVERRUN`, `STATUS_INVALID_PARAMETER`, `STATUS_NOT_IMPLEMENTED`, `STATUS_RESOURCE_NOT_OWNED`, `STATUS_THREAD_IS_TERMINATING`, `STATUS_SUCCESS`, `STATUS_ACCESS_DENIED`, `STATUS_NOT_SUPPORTED`
@@ -20550,7 +20550,7 @@ if (res.has_value() && (*res != 0)) { /* consume *res */ }
 
 **Kind:** `Function` | **Ordinal:** `814` | **RVA:** `0x119700` | **CC:** `stdcall` | **x86 stack:** `16B`
 
-Retrieves system app data key within the Win32 Base subsystem; delegates to `kernelbase!<lambda_e52d146f58bd7f7358297cf859ffcdf8>::operator()`, `kernelbase!Logging::LogApiSetError`, `kernelbase!wil::details::in1diag3::_Log_Hr`, `kernelbase!wil::details::in1diag3::FailFast_Hr`; reaches syscall(s) `NtAlertThreadByThreadIdEx`, `NtQueryVirtualMemory`, `NtSetInformationThread`; propagates failure codes via `SetLastError()`.
+Routine `GetSystemAppDataKey` in the Win32 Base subsystem (`kernelbase.dll`) retrieves system app data key; invokes `kernelbase!<lambda_e52d146f58bd7f7358297cf859ffcdf8>::operator()`, `ntdll!RtlSetLastWin32Error`, `kernelbase!Logging::LogApiSetError`; reaches syscall(s) `NtAlertThreadByThreadIdEx`, `NtQueryVirtualMemory`.
 
 - **Internal Behavior / Modes:** Checks flag/bitmask branch(es): `hr & 0x1FFF0000`; Reports failure details via thread-local `SetLastError` / `RtlSetLastWin32Error`; Consults Windows feature-staging gate (`Feature_*` / WIL).
 - **Direct Callees:** `kernelbase!<lambda_e52d146f58bd7f7358297cf859ffcdf8>::operator()`, `ntdll!RtlSetLastWin32Error`, `kernelbase!Logging::LogApiSetError`, `kernelbase!wil::details::in1diag3::_Log_Hr`, `kernelbase!wil::details::in1diag3::FailFast_Hr`
@@ -20560,10 +20560,10 @@ Retrieves system app data key within the Win32 Base subsystem; delegates to `ker
 
 | # | Parameter | Type | Dir | Size (x64/x86) | Description |
 | ---: | :--- | :--- | :---: | :---: | :--- |
-| 0 | `contextValue` | `std::uintptr_t` | `in, opt` | `8/4B` | Value parameter (`std::uintptr_t`) specifying context value. |
-| 1 | `contextValue2` | `std::uintptr_t` | `in, opt` | `8/4B` | Value parameter (`std::uintptr_t`) specifying context value2. |
-| 2 | `contextValue3` | `std::uintptr_t` | `in, opt` | `8/4B` | Value parameter (`std::uintptr_t`) specifying context value3. |
-| 3 | `contextValue4` | `std::uintptr_t` | `in, opt` | `8/4B` | Value parameter (`std::uintptr_t`) specifying context value4. |
+| 0 | `baseTarget` | `std::uintptr_t` | `in, opt` | `8/4B` | `std::uintptr_t` Win32 kernelbase argument consumed by `GetSystemAppDataKey` when dispatching through `<lambda_e52d146f58bd7f7358297cf859ffcdf8>::operator()`. |
+| 1 | `baseAttribute` | `std::uintptr_t` | `in, opt` | `8/4B` | `std::uintptr_t` Win32 kernelbase argument consumed by `GetSystemAppDataKey` when dispatching through `<lambda_e52d146f58bd7f7358297cf859ffcdf8>::operator()`. |
+| 2 | `baseControl` | `std::uintptr_t` | `in, opt` | `8/4B` | `std::uintptr_t` Win32 kernelbase argument consumed by `GetSystemAppDataKey` when dispatching through `<lambda_e52d146f58bd7f7358297cf859ffcdf8>::operator()`. |
+| 3 | `baseExtent` | `std::uintptr_t` | `in, opt` | `8/4B` | `std::uintptr_t` Win32 kernelbase argument consumed by `GetSystemAppDataKey` when dispatching through `<lambda_e52d146f58bd7f7358297cf859ffcdf8>::operator()`. |
 
 - **Returns:** `std::int32_t`: non-zero on success; `0` on failure with `GetLastError()` populated.
 - **Possible Error / Status Codes:** `STATUS_STACK_BUFFER_OVERRUN`, `STATUS_INVALID_PARAMETER`, `STATUS_NOT_IMPLEMENTED`, `STATUS_RESOURCE_NOT_OWNED`, `STATUS_THREAD_IS_TERMINATING`, `STATUS_SUCCESS`, `STATUS_ACCESS_DENIED`, `STATUS_NOT_SUPPORTED`
@@ -20576,7 +20576,7 @@ if (res.has_value() && (*res != 0)) { /* consume *res */ }
 
 **Kind:** `Function` | **Ordinal:** `815` | **RVA:** `0x190D90` | **CC:** `stdcall` | **x86 stack:** `20B`
 
-Retrieves system cpu set information within the Win32 Base subsystem; delegates to `ntdll!NtQuerySystemInformationEx`; reaches syscall(s) `NtAlertThreadByThreadIdEx`, `NtQueryVirtualMemory`, `NtSetInformationThread`; propagates failure codes via `SetLastError()`.
+Routine `GetSystemCpuSetInformation` in the Win32 Base subsystem (`kernelbase.dll`) retrieves system cpu set information; invokes `ntdll!RtlSetLastWin32Error`, `ntdll!NtQuerySystemInformationEx`, `kernelbase!BaseSetLastNTError`; reaches syscall(s) `NtAlertThreadByThreadIdEx`, `NtQueryVirtualMemory`.
 
 - **Internal Behavior / Modes:** Translates failing `NTSTATUS` into Win32 `GetLastError()` via `BaseSetLastNTError`; Validates nullable/required pointer parameter(s) before body execution.
 - **Direct Callees:** `ntdll!RtlSetLastWin32Error`, `ntdll!NtQuerySystemInformationEx`, `kernelbase!BaseSetLastNTError`
@@ -20810,7 +20810,7 @@ if (auto res = CbNt::Layers::KernelBase::InvokeGetSystemInfo(nullptr); !res.has_
 
 **Kind:** `Function` | **Ordinal:** `825` | **RVA:** `0x18CF40` | **CC:** `stdcall` | **x86 stack:** `8B`
 
-Retrieves system leap second information within the Win32 Base subsystem; delegates to `ntdll!NtQuerySystemInformation` ([ NtQuerySystemInformation may be altered or unavailable in future versions of Windows); reaches syscall(s) `NtQuerySystemInformation`; propagates failure codes via `SetLastError()`.
+Routine `GetSystemLeapSecondInformation` in the Win32 Base subsystem (`kernelbase.dll`) retrieves system leap second information; invokes `ntdll!NtQuerySystemInformation`, `kernelbase!BaseSetLastNTError`; reaches syscall(s) `NtQuerySystemInformation`.
 
 - **Internal Behavior / Modes:** Translates failing `NTSTATUS` into Win32 `GetLastError()` via `BaseSetLastNTError`.
 - **Direct Callees:** `ntdll!NtQuerySystemInformation`, `kernelbase!BaseSetLastNTError`
@@ -20835,7 +20835,7 @@ if (res.has_value() && (*res != 0)) { /* consume *res */ }
 
 **Kind:** `Function` | **Ordinal:** `826` | **RVA:** `0x150330` | **CC:** `stdcall` | **x86 stack:** `8B`
 
-Retrieves system metadata path within the Win32 Base subsystem; delegates to `kernelbase!Common::StateSeparation::GetRegKeyContainingValue`, `kernelbase!RegQueryValueExW`, `kernelbase!CommonHeapReAllocDefault`, `ntdll!RtlFreeHeap`; reaches syscall(s) `NtAlertThreadByThreadIdEx`, `NtAllocateVirtualMemory`, `NtContinueEx`.
+Routine `GetSystemMetadataPath` in the Win32 Base subsystem (`kernelbase.dll`) retrieves system metadata path; invokes `kernelbase!Common::StateSeparation::GetRegKeyContainingValue`, `kernelbase!RegQueryValueExW`, `kernelbase!CommonHeapReAllocDefault`; reaches syscall(s) `NtAlertThreadByThreadIdEx`, `NtAllocateVirtualMemory`.
 
 - **Internal Behavior / Modes:** Consults Windows feature-staging gate (`Feature_*` / WIL); Validates nullable/required pointer parameter(s) before body execution.
 - **Direct Callees:** `kernelbase!Common::StateSeparation::GetRegKeyContainingValue`, `kernelbase!RegQueryValueExW`, `kernelbase!CommonHeapReAllocDefault`, `ntdll!RtlFreeHeap`, `kernelbase!RegCloseKey`, `kernelbase!wil::details::in1diag3::Return_Hr`, `kernelbase!Common::GlobalHeap::Free`, `kernelbase!Common::StringBuffer::SetCapacity`, `kernelbase!wil::details::in1diag3::_Log_Hr`, `kernelbase!Common::AutoArray<unsigned short,&Common::AutoArrayDeall`
@@ -20845,7 +20845,7 @@ Retrieves system metadata path within the Win32 Base subsystem; delegates to `ke
 | # | Parameter | Type | Dir | Size (x64/x86) | Description |
 | ---: | :--- | :--- | :---: | :---: | :--- |
 | 0 | `context` | `void*` | `in, opt` | `8/4B` | Pointer (`void*`) referencing context storage. |
-| 1 | `outValue` | `std::uint32_t*` | `out` | `8/4B` | Pointer (`std::uint32_t*`) to caller-supplied storage receiving out value on output. |
+| 1 | `baseValueOut` | `std::uint32_t*` | `out` | `8/4B` | Writable `std::uint32_t*` destination populated by `GetSystemMetadataPath` with Win32 kernelbase output data. |
 
 - **Returns:** Returns `std::int32_t`.
 - **Possible Error / Status Codes:** `HRESULT_FROM_WIN32(ERROR_SUCCESS)`, `RPC_E_NOT_REGISTERED`, `RPC_E_SERVER_CANTMARSHAL_DATA`, `S_OK`, `E_INVALIDARG`, `ERROR_SUCCESS`, `ERROR_STACK_BUFFER_OVERRUN`, `ERROR_INVALID_PARAMETER`, `ERROR_CALL_NOT_IMPLEMENTED`, `ERROR_NOT_OWNER`, `ERROR_ACCESS_DENIED`, `ERROR_NOT_SUPPORTED`, `ERROR_GEN_FAILURE`, `STATUS_INVALID_PARAMETER`, `STATUS_RETURN_ADDRESS_HIJACK_ATTEMPT`, `STATUS_NOT_SUPPORTED`, `STATUS_NOT_IMPLEMENTED`, `STATUS_RESOURCE_NOT_OWNED`, `STATUS_THREAD_IS_TERMINATING`, `STATUS_SUCCESS`, `STATUS_ACCESS_DENIED`
@@ -20859,7 +20859,7 @@ if (res.has_value() && (*res != 0)) { /* consume *res */ }
 
 **Kind:** `Function` | **Ordinal:** `827` | **RVA:** `0x24F50` | **CC:** `stdcall` | **x86 stack:** `12B`
 
-Retrieves system metadata path for package within the Win32 Base subsystem; delegates to `kernelbase!ARI::Identity::Convert<...>::PackageIdBasicFromFullName`, `kernelbase!ARI::Internal::GetSystemMetadataPath`, `ntdll!memmove`, `ntdll!RtlNtStatusToDosErrorNoTeb`; reaches syscall(s) `NtAlertThreadByThreadIdEx`, `NtAllocateVirtualMemory`, `NtContinue`.
+Routine `GetSystemMetadataPathForPackage` in the Win32 Base subsystem (`kernelbase.dll`) retrieves system metadata path for package; invokes `ntdll!memset`, `kernelbase!ARI::Identity::Convert<...>::PackageIdBasicFromFullName`, `kernelbase!ARI::Internal::GetSystemMetadataPath`; reaches syscall(s) `NtAlertThreadByThreadIdEx`, `NtAllocateVirtualMemory`.
 
 - **Internal Behavior / Modes:** Maps `NTSTATUS` to Win32 error code via `RtlNtStatusToDosError`; Validates nullable/required pointer parameter(s) before body execution.
 - **Direct Callees:** `ntdll!memset`, `kernelbase!ARI::Identity::Convert<...>::PackageIdBasicFromFullName`, `kernelbase!ARI::Internal::GetSystemMetadataPath`, `ntdll!memmove`, `ntdll!RtlNtStatusToDosErrorNoTeb`
@@ -20870,8 +20870,8 @@ Retrieves system metadata path for package within the Win32 Base subsystem; dele
 | # | Parameter | Type | Dir | Size (x64/x86) | Description |
 | ---: | :--- | :--- | :---: | :---: | :--- |
 | 0 | `outputWords` | `std::uint16_t*` | `out` | `8/4B` | Pointer to a writable UTF-16LE wide-character buffer for output words. |
-| 1 | `outValue` | `std::uint32_t*` | `out` | `8/4B` | Pointer (`std::uint32_t*`) to caller-supplied storage receiving out value on output. |
-| 2 | `outValue2` | `std::uint32_t*` | `out` | `8/4B` | Pointer (`std::uint32_t*`) to caller-supplied storage receiving out value2 on output. |
+| 1 | `systemMetadataPath` | `std::uint32_t*` | `out` | `8/4B` | Writable `std::uint32_t*` destination populated by `GetSystemMetadataPathForPackage` with Win32 kernelbase output data. |
+| 2 | `baseValueOut` | `std::uint32_t*` | `out` | `8/4B` | `std::uint32_t*` argument forwarded by `GetSystemMetadataPathForPackage` directly into `GetSystemMetadataPath` (slot 0) during Win32 kernelbase processing. |
 
 - **Returns:** Returns `std::int32_t`.
 - **Possible Error / Status Codes:** `S_OK`, `ERROR_INVALID_PARAMETER`, `ERROR_IO_PENDING`, `ERROR_MORE_DATA`
@@ -20886,7 +20886,7 @@ if (res.has_value() && (*res != 0)) { /* consume *res */ }
 
 **Kind:** `Function` | **Ordinal:** `828` | **RVA:** `0x1153B0` | **CC:** `stdcall` | **x86 stack:** `12B`
 
-Retrieves system metadata path for package family within the Win32 Base subsystem; delegates to `kernelbase!ARI::Identity::Convert<...>::PackageNameAndPublisherIdFr`, `kernelbase!ARI::Internal::GetSystemMetadataPath`, `ntdll!memmove`, `ntdll!RtlNtStatusToDosErrorNoTeb`; reaches syscall(s) `NtAlertThreadByThreadIdEx`, `NtAllocateVirtualMemory`, `NtContinue`.
+Routine `GetSystemMetadataPathForPackageFamily` in the Win32 Base subsystem (`kernelbase.dll`) retrieves system metadata path for package family; invokes `kernelbase!ARI::Identity::Convert<...>::PackageNameAndPublisherIdFr`, `kernelbase!ARI::Internal::GetSystemMetadataPath`, `ntdll!memmove`; reaches syscall(s) `NtAlertThreadByThreadIdEx`, `NtAllocateVirtualMemory`.
 
 - **Internal Behavior / Modes:** Maps `NTSTATUS` to Win32 error code via `RtlNtStatusToDosError`; Validates nullable/required pointer parameter(s) before body execution.
 - **Direct Callees:** `kernelbase!ARI::Identity::Convert<...>::PackageNameAndPublisherIdFr`, `kernelbase!ARI::Internal::GetSystemMetadataPath`, `ntdll!memmove`, `ntdll!RtlNtStatusToDosErrorNoTeb`
@@ -20896,8 +20896,8 @@ Retrieves system metadata path for package family within the Win32 Base subsyste
 | # | Parameter | Type | Dir | Size (x64/x86) | Description |
 | ---: | :--- | :--- | :---: | :---: | :--- |
 | 0 | `context` | `void*` | `in, opt` | `8/4B` | Pointer (`void*`) referencing context storage. |
-| 1 | `param` | `std::uint16_t*` | `in` | `8/4B` | Pointer to a writable UTF-16LE wide-character buffer for param. |
-| 2 | `outValue` | `std::uint32_t*` | `out` | `8/4B` | Pointer (`std::uint32_t*`) to caller-supplied storage receiving out value on output. |
+| 1 | `systemMetadataPath` | `std::uint16_t*` | `in` | `8/4B` | `std::uint16_t*` argument (`systemMetadataPath`) recovered from binary symbol analysis for Win32 kernelbase routine `GetSystemMetadataPathForPackageFamily`. |
+| 2 | `baseValueOut` | `std::uint32_t*` | `out` | `8/4B` | `std::uint32_t*` argument forwarded by `GetSystemMetadataPathForPackageFamily` directly into `GetSystemMetadataPathForPackageFamily` (slot 0) during Win32 kernelbase processing. |
 
 - **Returns:** Returns `std::int32_t`.
 - **Possible Error / Status Codes:** `S_OK`, `ERROR_INVALID_PARAMETER`, `ERROR_IO_PENDING`, `ERROR_MORE_DATA`
@@ -20949,9 +20949,9 @@ Build 26340 `Win32 Base subsystem` constant-return stub for `get system state ro
 
 | # | Parameter | Type | Dir | Size (x64/x86) | Description |
 | ---: | :--- | :--- | :---: | :---: | :--- |
-| 0 | `unused1` | `std::uintptr_t` | `in` | `8/4B` | Value parameter (`std::uintptr_t`) specifying unused1. |
-| 1 | `unused2` | `std::uintptr_t` | `in` | `8/4B` | Value parameter (`std::uintptr_t`) specifying unused2. |
-| 2 | `unused3` | `std::uintptr_t` | `in` | `8/4B` | Value parameter (`std::uintptr_t`) specifying unused3. |
+| 0 | `reservedAbiField` | `std::uintptr_t` | `in` | `8/4B` | Reserved `std::uintptr_t` ABI slot not read by `GetSystemStateRootFolder` in Win32 kernelbase; callers should pass zero for calling-convention compatibility. |
+| 1 | `reservedAbiFieldPrimary` | `std::uintptr_t` | `in` | `8/4B` | Reserved `std::uintptr_t` ABI slot not read by `GetSystemStateRootFolder` in Win32 kernelbase; callers should pass zero for calling-convention compatibility. |
+| 2 | `reservedAbiFieldSecondary` | `std::uintptr_t` | `in` | `8/4B` | Reserved `std::uintptr_t` ABI slot not read by `GetSystemStateRootFolder` in Win32 kernelbase; callers should pass zero for calling-convention compatibility. |
 
 - **Returns:** `std::int32_t`: non-zero on success; `0` on failure with `GetLastError()` populated.
 - **Possible Error / Status Codes:** `E_NOTIMPL`, `STATUS_STACK_BUFFER_OVERRUN`, `STATUS_INVALID_PARAMETER`, `STATUS_NOT_IMPLEMENTED`, `STATUS_RESOURCE_NOT_OWNED`, `STATUS_THREAD_IS_TERMINATING`, `STATUS_SUCCESS`, `STATUS_ACCESS_DENIED`, `STATUS_NOT_SUPPORTED`
@@ -21260,7 +21260,7 @@ const auto result = CbNt::Layers::KernelBase::InvokeGetSystemWow64DirectoryW(nul
 
 **Kind:** `Function` | **Ordinal:** `843` | **RVA:** `0xFAF30` | **CC:** `stdcall` | **x86 stack:** `12B`
 
-Retrieves target platform context within the Win32 Base subsystem; invoked by `kernel.appcore!GetTargetPlatformContext`, `kernel32!BasepGetTargetPlatformProperties`.
+Routine `GetTargetPlatformContext` in the Win32 Base subsystem (`kernelbase.dll`) retrieves target platform context; is called by `kernel.appcore!GetTargetPlatformContext`, `kernel32!BasepGetTargetPlatformProperties`.
 
 - **Internal Behavior / Modes:** Validates nullable/required pointer parameter(s) before body execution.
 - **Callers (2 across corpus):** `kernel.appcore!GetTargetPlatformContext`, `kernel32!BasepGetTargetPlatformProperties`
@@ -21268,8 +21268,8 @@ Retrieves target platform context within the Win32 Base subsystem; invoked by `k
 
 | # | Parameter | Type | Dir | Size (x64/x86) | Description |
 | ---: | :--- | :--- | :---: | :---: | :--- |
-| 0 | `contextValue` | `std::uintptr_t` | `in, opt` | `8/4B` | Value parameter (`std::uintptr_t`) specifying context value. |
-| 1 | `contextValue2` | `std::uintptr_t` | `in, opt` | `8/4B` | Value parameter (`std::uintptr_t`) specifying context value2. |
+| 0 | `baseState` | `std::uintptr_t` | `in, opt` | `8/4B` | `std::uintptr_t` structure address dereferenced by `GetTargetPlatformContext` to read Win32 kernelbase fields. |
+| 1 | `reservedAbiField` | `std::uintptr_t` | `in, opt` | `8/4B` | Reserved `std::uintptr_t` ABI slot not read by `GetTargetPlatformContext` in Win32 kernelbase; callers should pass zero for calling-convention compatibility. |
 | 2 | `outQword` | `std::uint64_t*` | `out` | `8/4B` | Pointer (`std::uint64_t*`) to caller-supplied storage receiving out qword on output. |
 
 - **Returns:** Returns `std::uint32_t`.
@@ -21480,7 +21480,7 @@ if (res.has_value() && (*res != 0)) { /* consume *res */ }
 
 **Kind:** `Function` | **Ordinal:** `852` | **RVA:** `0x12DB10` | **CC:** `stdcall` | **x86 stack:** `0B`
 
-Retrieves thread enabled x state features within the Win32 Base subsystem; delegates to `kernelbase!GetEnabledXStateFeatures` (gets a mask of enabled XState features on x86 or x64 processors).
+Routine `GetThreadEnabledXStateFeatures` in the Win32 Base subsystem (`kernelbase.dll`) retrieves thread enabled x state features; invokes `kernelbase!GetEnabledXStateFeatures`.
 
 - **Internal Behavior / Modes:** Accesses per-thread `TEB` state (`NtCurrentTeb()`).
 - **Direct Callees:** `kernelbase!GetEnabledXStateFeatures`
@@ -21732,7 +21732,7 @@ if (res.has_value() && (*res != 0)) { /* consume *res */ }
 
 **Kind:** `Function` | **Ordinal:** `863` | **RVA:** `0x18DAC0` | **CC:** `stdcall` | **x86 stack:** `16B`
 
-Retrieves thread selected cpu set masks within the Win32 Base subsystem; delegates to `ntdll!_alloca_probe`, `ntdll!NtQueryInformationThread`, `kernelbase!BasepCpuSetMasksToGroupAffinities`; reaches syscall(s) `NtQueryInformationThread`; propagates failure codes via `SetLastError()`.
+Routine `GetThreadSelectedCpuSetMasks` in the Win32 Base subsystem (`kernelbase.dll`) retrieves thread selected cpu set masks; invokes `ntdll!NtQueryInformationThread`, `kernelbase!BaseSetLastNTError`, `kernelbase!BasepCpuSetMasksToGroupAffinities`; reaches syscall(s) `NtQueryInformationThread`.
 
 - **Internal Behavior / Modes:** Translates failing `NTSTATUS` into Win32 `GetLastError()` via `BaseSetLastNTError`.
 - **Direct Callees:** `ntdll!NtQueryInformationThread`, `kernelbase!BaseSetLastNTError`, `kernelbase!BasepCpuSetMasksToGroupAffinities`
@@ -21757,7 +21757,7 @@ if (res.has_value() && (*res != 0)) { /* consume *res */ }
 
 **Kind:** `Function` | **Ordinal:** `864` | **RVA:** `0x18DBA0` | **CC:** `stdcall` | **x86 stack:** `16B`
 
-Retrieves thread selected cpu sets within the Win32 Base subsystem; delegates to `ntdll!_alloca_probe`, `ntdll!NtQueryInformationThread`, `kernelbase!BasepCpuSetMasksToIdList`; reaches syscall(s) `NtQueryInformationThread`; propagates failure codes via `SetLastError()`.
+Routine `GetThreadSelectedCpuSets` in the Win32 Base subsystem (`kernelbase.dll`) retrieves thread selected cpu sets; invokes `ntdll!NtQueryInformationThread`, `kernelbase!BasepCpuSetMasksToIdList`, `kernelbase!BaseSetLastNTError`; reaches syscall(s) `NtQueryInformationThread`.
 
 - **Internal Behavior / Modes:** Translates failing `NTSTATUS` into Win32 `GetLastError()` via `BaseSetLastNTError`.
 - **Direct Callees:** `ntdll!NtQueryInformationThread`, `kernelbase!BasepCpuSetMasksToIdList`, `kernelbase!BaseSetLastNTError`
@@ -22136,7 +22136,7 @@ const bool ok = result && *result && size && (attributes & MUI_FULL_LANGUAGE);
 
 **Kind:** `Function` | **Ordinal:** `879` | **RVA:** `0x115300` | **CC:** `stdcall` | **x86 stack:** `0B`
 
-Retrieves unicode string to eight bit size routine within the Win32 Base subsystem; invoked by `kernel32!GetDllDirectoryA`.
+Routine `GetUnicodeStringToEightBitSizeRoutine` in the Win32 Base subsystem (`kernelbase.dll`) retrieves unicode string to eight bit size routine; is called by `kernel32!GetDllDirectoryA`.
 
 - **Internal Behavior / Modes:** Straight-line execution (~7 decompiled lines, zero internal branches).
 - **Callers (1 across corpus):** `kernel32!GetDllDirectoryA`
@@ -22153,7 +22153,7 @@ if (res.has_value()) { /* consume *res */ }
 
 **Kind:** `Function` | **Ordinal:** `880` | **RVA:** `0x1046E0` | **CC:** `stdcall` | **x86 stack:** `0B`
 
-Retrieves unicode string to eight bit string routine within the Win32 Base subsystem; invoked by `kernel32!FindFirstVolumeA`, `kernel32!FindFirstVolumeMountPointA`, `kernel32!FindNextVolumeA`.
+Routine `GetUnicodeStringToEightBitStringRoutine` in the Win32 Base subsystem (`kernelbase.dll`) retrieves unicode string to eight bit string routine; is called by `kernel32!FindFirstVolumeA`, `kernel32!FindFirstVolumeMountPointA`.
 
 - **Internal Behavior / Modes:** Straight-line execution (~7 decompiled lines, zero internal branches).
 - **Callers (14 across corpus):** `kernel32!FindFirstVolumeA`, `kernel32!FindFirstVolumeMountPointA`, `kernel32!FindNextVolumeA`, `kernel32!FindNextVolumeMountPointA`, `kernel32!GetDllDirectoryA`, `kernel32!GetLongPathNameA`
@@ -22304,7 +22304,7 @@ const bool ok = result && *result == ::GetUserGeoID(GEOCLASS_NATION);
 
 **Kind:** `Function` | **Ordinal:** `887` | **RVA:** `0x133910` | **CC:** `stdcall` | **x86 stack:** `20B`
 
-Retrieves user info within the Win32 Base subsystem; delegates to `kernelbase!GetUserOverrideString`; reaches syscall(s) `NtAlertThreadByThreadIdEx`, `NtTerminateProcess`, `NtWaitForAlertByThreadId`.
+Routine `GetUserInfo` in the Win32 Base subsystem (`kernelbase.dll`) retrieves user info; invokes `kernelbase!GetUserOverrideString`; reaches syscall(s) `NtAlertThreadByThreadIdEx`, `NtTerminateProcess`.
 
 - **Internal Behavior / Modes:** Thin forwarding/tail-call wrapper delegating directly to inner implementation.
 - **Direct Callees:** `kernelbase!GetUserOverrideString`
@@ -22316,7 +22316,7 @@ Retrieves user info within the Win32 Base subsystem; delegates to `kernelbase!Ge
 | 0 | `objectContext` | `void*` | `in, opt` | `8/4B` | Pointer (`void*`) referencing object context storage. |
 | 1 | `keyHandle` | `HANDLE` | `in, opt` | `8/4B` | Handle (`HANDLE`) identifying the target key handle. |
 | 2 | `wideBuffer` | `wchar_t*` | `inout` | `8/4B` | Pointer to a writable UTF-16LE wide-character buffer for wide buffer. |
-| 3 | `contextValue` | `std::uintptr_t` | `in, opt` | `8/4B` | Value parameter (`std::uintptr_t`) specifying context value. |
+| 3 | `baseExtent` | `std::uintptr_t` | `in, opt` | `8/4B` | `std::uintptr_t` argument forwarded by `GetUserInfo` directly into `GetUserOverrideString` (slot 4) during Win32 kernelbase processing. |
 | 4 | `value` | `std::int32_t` | `in` | `4/4B` | Value parameter (`std::int32_t`) specifying value. |
 
 - **Returns:** Returns `std::int32_t`.
@@ -22331,7 +22331,7 @@ if (res.has_value() && (*res != 0)) { /* consume *res */ }
 
 **Kind:** `Function` | **Ordinal:** `888` | **RVA:** `0x133940` | **CC:** `stdcall` | **x86 stack:** `12B`
 
-Retrieves user info word within the Win32 Base subsystem; delegates to `kernelbase!GetUserOverrideWord`; reaches syscall(s) `NtClose`.
+Routine `GetUserInfoWord` in the Win32 Base subsystem (`kernelbase.dll`) retrieves user info word; invokes `kernelbase!GetUserOverrideWord`; reaches syscall(s) `NtClose`.
 
 - **Internal Behavior / Modes:** Thin forwarding/tail-call wrapper delegating directly to inner implementation.
 - **Direct Callees:** `kernelbase!GetUserOverrideWord`
@@ -22341,7 +22341,7 @@ Retrieves user info word within the Win32 Base subsystem; delegates to `kernelba
 | # | Parameter | Type | Dir | Size (x64/x86) | Description |
 | ---: | :--- | :--- | :---: | :---: | :--- |
 | 0 | `handle` | `HANDLE` | `in` | `8/4B` | Handle (`HANDLE`) identifying the target handle. |
-| 1 | `contextValue` | `std::uintptr_t` | `in, opt` | `8/4B` | Value parameter (`std::uintptr_t`) specifying context value. |
+| 1 | `baseAttribute` | `std::uintptr_t` | `in, opt` | `8/4B` | `std::uintptr_t` argument forwarded by `GetUserInfoWord` directly into `GetUserOverrideWord` (slot 2) during Win32 kernelbase processing. |
 | 2 | `outItem` | `std::int16_t*` | `out` | `8/4B` | Pointer (`std::int16_t*`) to caller-supplied storage receiving out item on output. |
 
 - **Returns:** Returns `std::uintptr_t`.
@@ -22355,7 +22355,7 @@ if (res.has_value()) { /* consume *res */ }
 
 **Kind:** `Function` | **Ordinal:** `889` | **RVA:** `0x3CD40` | **CC:** `stdcall` | **x86 stack:** `24B`
 
-Retrieves user override string within the Win32 Base subsystem; delegates to `ntdll!RtlAcquireSRWLockExclusive`, `ntdll!CsrAllocateCaptureBuffer`, `kernelbase!NlsUpdateCacheInfo`, `ntdll!NtClose`; reaches syscall(s) `NtAlertThreadByThreadIdEx`, `NtTerminateProcess`, `NtWaitForAlertByThreadId`; synchronizes via `RtlAcquireSRWLockExclusive`.
+Routine `GetUserOverrideString` in the Win32 Base subsystem (`kernelbase.dll`) retrieves user override string; invokes `ntdll!RtlAcquireSRWLockExclusive`, `ntdll!memset`, `ntdll!CsrAllocateCaptureBuffer`; reaches syscall(s) `NtAlertThreadByThreadIdEx`, `NtTerminateProcess`.
 
 - **Internal Behavior / Modes:** Accesses per-thread `TEB` state (`NtCurrentTeb()`); Reports failure details via thread-local `SetLastError` / `RtlSetLastWin32Error`; Acquires synchronization primitive(s): `RtlAcquireSRWLockExclusive`.
 - **Synchronization / Locks:** `RtlAcquireSRWLockExclusive`, `Interlocked Atomic`, `SRW Lock`
@@ -22367,10 +22367,10 @@ Retrieves user override string within the Win32 Base subsystem; delegates to `nt
 | # | Parameter | Type | Dir | Size (x64/x86) | Description |
 | ---: | :--- | :--- | :---: | :---: | :--- |
 | 0 | `namedLocaleHashNode` | `HANDLE` | `in` | `8/4B` | Handle (`HANDLE`) identifying the target named locale hash node. |
-| 1 | `contextValue` | `std::uintptr_t` | `in, opt` | `8/4B` | Value parameter (`std::uintptr_t`) specifying context value. |
+| 1 | `baseAttribute` | `std::uintptr_t` | `in, opt` | `8/4B` | `std::uintptr_t` Win32 kernelbase argument consumed by `GetUserOverrideString` when dispatching through `RtlAcquireSRWLockExclusive`. |
 | 2 | `keyHandle` | `HANDLE` | `in, opt` | `8/4B` | Handle (`HANDLE`) identifying the target key handle. |
 | 3 | `wideBuffer` | `wchar_t*` | `inout` | `8/4B` | Pointer to a writable UTF-16LE wide-character buffer for wide buffer. |
-| 4 | `contextValue2` | `std::uintptr_t` | `in, opt` | `8/4B` | Value parameter (`std::uintptr_t`) specifying context value2. |
+| 4 | `baseLength` | `std::uintptr_t` | `in, opt` | `8/4B` | `std::uintptr_t` size or count bounds-checked by `GetUserOverrideString` before accessing Win32 kernelbase storage. |
 | 5 | `value` | `std::int32_t` | `in` | `4/4B` | Value parameter (`std::int32_t`) specifying value. |
 
 - **Returns:** `std::int32_t`: non-zero on success; `0` on failure with `GetLastError()` populated.
@@ -22385,7 +22385,7 @@ if (res.has_value() && (*res != 0)) { /* consume *res */ }
 
 **Kind:** `Function` | **Ordinal:** `890` | **RVA:** `0x3D560` | **CC:** `stdcall` | **x86 stack:** `16B`
 
-Retrieves user override word within the Win32 Base subsystem; delegates to `kernelbase!GetCurrentNlsCache`, `kernelbase!OpenRegistryInternationalKey`, `kernelbase!NlsUpdateCacheInfo`, `ntdll!NtClose`; reaches syscall(s) `NtClose`.
+Routine `GetUserOverrideWord` in the Win32 Base subsystem (`kernelbase.dll`) retrieves user override word; invokes `kernelbase!GetCurrentNlsCache`, `kernelbase!OpenRegistryInternationalKey`, `kernelbase!NlsUpdateCacheInfo`; reaches syscall(s) `NtClose`.
 
 - **Internal Behavior / Modes:** Validates nullable/required pointer parameter(s) before body execution.
 - **Direct Callees:** `kernelbase!GetCurrentNlsCache`, `kernelbase!OpenRegistryInternationalKey`, `kernelbase!NlsUpdateCacheInfo`, `ntdll!NtClose`
@@ -22396,8 +22396,8 @@ Retrieves user override word within the Win32 Base subsystem; delegates to `kern
 | # | Parameter | Type | Dir | Size (x64/x86) | Description |
 | ---: | :--- | :--- | :---: | :---: | :--- |
 | 0 | `namedLocaleHashNode` | `HANDLE` | `in` | `8/4B` | Handle (`HANDLE`) identifying the target named locale hash node. |
-| 1 | `contextValue` | `std::uintptr_t` | `in, opt` | `8/4B` | Value parameter (`std::uintptr_t`) specifying context value. |
-| 2 | `contextValue2` | `std::uintptr_t` | `in, opt` | `8/4B` | Value parameter (`std::uintptr_t`) specifying context value2. |
+| 1 | `__int64` | `std::uintptr_t` | `in, opt` | `8/4B` | `std::uintptr_t` argument (`__int64`) recovered from cross-module export declaration for Win32 kernelbase routine `GetUserOverrideWord`. |
+| 2 | `__int64Primary` | `std::uintptr_t` | `in, opt` | `8/4B` | `std::uintptr_t` argument (`__int64Primary`) recovered from cross-module export declaration for Win32 kernelbase routine `GetUserOverrideWord`. |
 | 3 | `outItem` | `std::int16_t*` | `out` | `8/4B` | Pointer (`std::int16_t*`) to caller-supplied storage receiving out item on output. |
 
 - **Returns:** Returns `std::uintptr_t`.
@@ -23067,7 +23067,7 @@ if (res.has_value() && (*res != 0)) { /* consume *res */ }
 
 **Kind:** `Function` | **Ordinal:** `917` | **RVA:** `0x192C10` | **CC:** `stdcall` | **x86 stack:** `8B`
 
-Executes Win32 Base subsystem `guard check long jump target` operation in `kernelbase.dll`; delegates to `ntdll!RtlGuardCheckLongJumpTarget`; reaches syscall(s) `NtAlertThreadByThreadIdEx`, `NtQueryVirtualMemory`, `NtSetInformationThread`; propagates failure codes via `SetLastError()`.
+Routine `GuardCheckLongJumpTarget` in the Win32 Base subsystem (`kernelbase.dll`) implements guard check long jump target; invokes `ntdll!RtlSetLastWin32Error`, `ntdll!RtlGuardCheckLongJumpTarget`, `kernelbase!BaseSetLastNTError`; reaches syscall(s) `NtAlertThreadByThreadIdEx`, `NtQueryVirtualMemory`.
 
 - **Internal Behavior / Modes:** Checks flag/bitmask branch(es): `IsFastFail & 0xFFFFFFFE`; Translates failing `NTSTATUS` into Win32 `GetLastError()` via `BaseSetLastNTError`.
 - **Direct Callees:** `ntdll!RtlSetLastWin32Error`, `ntdll!RtlGuardCheckLongJumpTarget`, `kernelbase!BaseSetLastNTError`
@@ -23090,7 +23090,7 @@ if (res.has_value() && (*res != 0)) { /* consume *res */ }
 
 **Kind:** `Function` | **Ordinal:** `918` | **RVA:** `0x12BA50` | **CC:** `stdcall` | **x86 stack:** `20B`
 
-Tests whether policy foreground processing completed internal within the Win32 Base subsystem; delegates to `kernelbase!IsRsopLoggingEnabledInternalWorkerPresent`, `gpapi!HasPolicyForegroundProcessingCompletedInternalWorker`; propagates failure codes via `SetLastError()`.
+Compatibility stub `HasPolicyForegroundProcessingCompletedInternal` in the Win32 Base subsystem (`kernelbase.dll`) preserves ABI entry-point presence for legacy callers and returns `STATUS_NOT_IMPLEMENTED` without modifying state.
 
 - **Internal Behavior / Modes:** Translates failing `NTSTATUS` into Win32 `GetLastError()` via `BaseSetLastNTError`.
 - **Direct Callees:** `kernelbase!IsRsopLoggingEnabledInternalWorkerPresent`, `gpapi!HasPolicyForegroundProcessingCompletedInternalWorker`, `kernelbase!BaseSetLastNTError`
@@ -23102,7 +23102,7 @@ Tests whether policy foreground processing completed internal within the Win32 B
 | 0 | `flags` | `std::uint32_t` | `in` | `4/4B` | Bitmask or mode selector (`std::uint32_t`) controlling flags behavior. |
 | 1 | `context` | `void*` | `in, opt` | `8/4B` | Pointer (`void*`) referencing context storage. |
 | 2 | `outputWords` | `std::uint16_t*` | `out` | `8/4B` | Pointer to a writable UTF-16LE wide-character buffer for output words. |
-| 3 | `outValue` | `std::uint32_t*` | `out` | `8/4B` | Pointer (`std::uint32_t*`) to caller-supplied storage receiving out value on output. |
+| 3 | `baseValueOut` | `std::uint32_t*` | `out` | `8/4B` | Writable `std::uint32_t*` destination populated by `HasPolicyForegroundProcessingCompletedInternal` with Win32 kernelbase output data. |
 | 4 | `context2` | `void*` | `in, opt` | `8/4B` | Pointer (`void*`) referencing context2 storage. |
 
 - **Returns:** `std::uintptr_t`: non-zero on success; `0` on failure with `GetLastError()` populated.
@@ -23387,7 +23387,7 @@ if (res.has_value()) { /* consume *res */ }
 
 **Kind:** `Function` | **Ordinal:** `930` | **RVA:** `0x192B40` | **CC:** `stdcall` | **x86 stack:** `12B`
 
-Executes Win32 Base subsystem `heap summary` operation in `kernelbase.dll`; delegates to `ntdll!RtlQueryHeapInformation`; reaches syscall(s) `NtAlertThreadByThreadIdEx`, `NtQueryVirtualMemory`, `NtSetInformationThread`; propagates failure codes via `SetLastError()`.
+Routine `HeapSummary` in the Win32 Base subsystem (`kernelbase.dll`) implements heap summary; invokes `ntdll!RtlSetLastWin32Error`, `ntdll!memset`, `ntdll!RtlQueryHeapInformation`; reaches syscall(s) `NtAlertThreadByThreadIdEx`, `NtQueryVirtualMemory`.
 
 - **Internal Behavior / Modes:** Translates failing `NTSTATUS` into Win32 `GetLastError()` via `BaseSetLastNTError`.
 - **Direct Callees:** `ntdll!RtlSetLastWin32Error`, `ntdll!memset`, `ntdll!RtlQueryHeapInformation`, `kernelbase!BaseSetLastNTError`
@@ -23661,7 +23661,7 @@ if (res.has_value() && (*res != 0)) { /* consume *res */ }
 
 **Kind:** `Function` | **Ordinal:** `941` | **RVA:** `0x112DF0` | **CC:** `stdcall` | **x86 stack:** `0B`
 
-Increments package status version within the Win32 Base subsystem; delegates to `kernelbase!Common::StateSeparation::GetPersistedRegKeyPath`, `kernelbase!RegOpenKeyExInternalW`, `ntdll!RtlAcquireSRWLockExclusive`, `kernelbase!RegQueryValueExW`; reaches syscall(s) `NtAlertThreadByThreadIdEx`, `NtTerminateProcess`, `NtWaitForAlertByThreadId`; synchronizes via `RtlAcquireSRWLockExclusive`.
+Routine `IncrementPackageStatusVersion` in the Win32 Base subsystem (`kernelbase.dll`) implements increment package status version; invokes `kernelbase!Common::StateSeparation::GetPersistedRegKeyPath`, `kernelbase!RegOpenKeyExInternalW`, `ntdll!RtlAcquireSRWLockExclusive`; reaches syscall(s) `NtAlertThreadByThreadIdEx`, `NtTerminateProcess`.
 
 - **Internal Behavior / Modes:** Handles standard pseudo-handle(s): `HKEY_LOCAL_MACHINE`; Acquires synchronization primitive(s): `RtlAcquireSRWLockExclusive`; Consults Windows feature-staging gate (`Feature_*` / WIL).
 - **Synchronization / Locks:** `RtlAcquireSRWLockExclusive`, `SRW Lock`
@@ -23853,7 +23853,7 @@ if (res.has_value() && (*res != 0)) { /* consume *res */ }
 
 **Kind:** `Function` | **Ordinal:** `949` | **RVA:** `0x103420` | **CC:** `stdcall` | **x86 stack:** `24B`
 
-Initializes context2 within the Win32 Base subsystem; delegates to `ntdll!RtlGetEnabledExtendedFeatures`, `ntdll!RtlGetExtendedContextLength2`, `ntdll!RtlInitializeExtendedContext2`, `ntdll!RtlLocateLegacyContext`; reaches syscall(s) `NtAlertThreadByThreadIdEx`, `NtQueryVirtualMemory`, `NtSetInformationThread`; propagates failure codes via `SetLastError()`.
+Routine `InitializeContext2` in the Win32 Base subsystem (`kernelbase.dll`) initializes context 2; invokes `ntdll!RtlGetEnabledExtendedFeatures`, `ntdll!RtlGetExtendedContextLength2`, `ntdll!RtlInitializeExtendedContext2`; reaches syscall(s) `NtAlertThreadByThreadIdEx`, `NtQueryVirtualMemory`.
 
 - **Internal Behavior / Modes:** Checks flag/bitmask branch(es): `ContextFlags & 0x10000`, `ContextFlags & 0x100000`; Reports failure details via thread-local `SetLastError` / `RtlSetLastWin32Error`.
 - **Direct Callees:** `ntdll!RtlGetEnabledExtendedFeatures`, `ntdll!RtlGetExtendedContextLength2`, `ntdll!RtlInitializeExtendedContext2`, `ntdll!RtlLocateLegacyContext`, `ntdll!RtlSetLastWin32Error`, `ntdll!RtlSetLastWin32ErrorAndNtStatusFromNtStatus`
@@ -24230,7 +24230,7 @@ if (res.has_value() && (*res != nullptr)) { /* consume *res */ }
 
 **Kind:** `Forwarded` | **Ordinal:** `965` | **CC:** `fastcall` | **x86 stack:** `16B` | **Forwards to:** `NTDLL.RtlInterlockedPushListSList`
 
-Executes NT runtime library `interlocked push list s list` operation in `ntdll.dll`; invoked by `ntdll!LdrpInitializeProcess`, `ntdll!RtlInterlockedPushListSListEx`, `ntdll!RtlpLocalInfoAllocFromCache`. (Forwarded directly from `kernelbase!InterlockedPushListSList` to `NTDLL.RtlInterlockedPushListSList`.)
+Export `InterlockedPushListSList` in `kernelbase.dll` implements interlocked push list s list; it resolves at load time via PE export forwarding to `NTDLL.RtlInterlockedPushListSList`; reaches `ntdll!RtlInterlockedPushListSList`.
 
 - **Internal Behavior / Modes:** PE export forwarder resolving to `ntdll!RtlInterlockedPushListSList`; Executes 0 conditional branch(es) and 1 loop(s) across ~36 decompiled lines.
 - **Direct Callees:** `ntdll!RtlInterlockedPushListSList`
@@ -24278,7 +24278,7 @@ if (res.has_value() && (*res != nullptr)) { /* consume *res */ }
 
 **Kind:** `Function` | **Ordinal:** `967` | **RVA:** `0xBD30` | **CC:** `fastcall` | **x86 stack:** `8B`
 
-Executes Win32 Base subsystem `internal lcid to name` operation in `kernelbase.dll`; delegates to `ntdll!RtlAcquireSRWLockExclusive`, `kernelbase!MakeLocHashNode`, `kernelbase!MakeNamedLocaleHashNode`, `ntdll!RtlReleaseSRWLockExclusive`; reaches syscall(s) `NtAlertThreadByThreadIdEx`, `NtTerminateProcess`, `NtWaitForAlertByThreadId`; synchronizes via `RtlAcquireSRWLockExclusive`.
+Routine `InternalLcidToName` in the Win32 Base subsystem (`kernelbase.dll`) implements internal LCID to name; invokes `ntdll!RtlAcquireSRWLockExclusive`, `kernelbase!MakeLocHashNode`, `kernelbase!MakeNamedLocaleHashNode`; reaches syscall(s) `NtAlertThreadByThreadIdEx`, `NtTerminateProcess`.
 
 - **Internal Behavior / Modes:** Reads process state from `PEB` (`NtCurrentPeb()`); Accesses per-thread `TEB` state (`NtCurrentTeb()`); Checks flag/bitmask branch(es): `lcid & 0xFFF00000`, `lcid & 0xF0000`, `lcid & 0x3FF`; Reports failure details via thread-local `SetLastError` / `RtlSetLastWin32Error`; Dynamically allocates temporary or output heap memory; Acquires synchronization primitive(s): `RtlAcquireSRWLockExclusive`.
 - **Synchronization / Locks:** `RtlAcquireSRWLockExclusive`, `Interlocked Atomic`, `SRW Lock`
@@ -24303,7 +24303,7 @@ if (res.has_value() && (*res != 0)) { /* consume *res */ }
 
 **Kind:** `Function` | **Ordinal:** `968` | **RVA:** `0x53F20` | **CC:** `stdcall` | **x86 stack:** `32B`
 
-Executes Win32 Base subsystem `internal enum calendar info` operation in `kernelbase.dll`; delegates to `kernelbase!NlsIsUserDefaultLocale`, `kernelbase!GetLocaleInfoHelper`, `kernelbase!GetCalendar`, `kernelbase!ParseUIntDownTempBuffer`; reaches syscall(s) `NtAlertThreadByThreadIdEx`, `NtTerminateProcess`, `NtWaitForAlertByThreadId`; propagates failure codes via `SetLastError()`.
+Routine `Internal_EnumCalendarInfo` in the Win32 Base subsystem (`kernelbase.dll`) implements internal enum calendar info; invokes `kernelbase!NlsIsUserDefaultLocale`, `kernelbase!GetLocaleInfoHelper`, `kernelbase!GetCalendar`; reaches syscall(s) `NtAlertThreadByThreadIdEx`, `NtTerminateProcess`.
 
 - **Internal Behavior / Modes:** Checks flag/bitmask branch(es): `CalType & 0x10000000`; Reports failure details via thread-local `SetLastError` / `RtlSetLastWin32Error`.
 - **Direct Callees:** `kernelbase!NlsIsUserDefaultLocale`, `kernelbase!GetLocaleInfoHelper`, `kernelbase!GetCalendar`, `ntdll!RtlSetLastWin32Error`, `kernelbase!ParseUIntDownTempBuffer`, `kernelbase!GetLocaleNullStringFromArrayInPoolTestArray`, `kernelbase!GetLocaleNullStringFromArrayInPool`, `kernelbase!GetPtrCalDataArray`, `kernelbase!GetEraNameCountedString`, `kernelbase!NlsDispatchAnsiEnumProc`
@@ -24333,7 +24333,7 @@ if (res.has_value() && (*res != 0)) { /* consume *res */ }
 
 **Kind:** `Function` | **Ordinal:** `969` | **RVA:** `0x55210` | **CC:** `stdcall` | **x86 stack:** `28B`
 
-Executes Win32 Base subsystem `internal enum date formats` operation in `kernelbase.dll`; delegates to `kernelbase!EnumDateTime`; reaches syscall(s) `NtAlertThreadByThreadIdEx`, `NtQueryVirtualMemory`, `NtSetInformationThread`; propagates failure codes via `SetLastError()`.
+Routine `Internal_EnumDateFormats` in the Win32 Base subsystem (`kernelbase.dll`) implements internal enum date formats; invokes `kernelbase!EnumDateTime`, `ntdll!RtlSetLastWin32Error`; reaches syscall(s) `NtAlertThreadByThreadIdEx`, `NtQueryVirtualMemory`.
 
 - **Internal Behavior / Modes:** Checks flag/bitmask branch(es): `dwFlags & 0xBFFFFFFF`; Reports failure details via thread-local `SetLastError` / `RtlSetLastWin32Error`.
 - **Direct Callees:** `kernelbase!EnumDateTime`, `ntdll!RtlSetLastWin32Error`
@@ -24362,7 +24362,7 @@ if (res.has_value() && (*res != 0)) { /* consume *res */ }
 
 **Kind:** `Function` | **Ordinal:** `970` | **RVA:** `0x134470` | **CC:** `stdcall` | **x86 stack:** `20B`
 
-Executes Win32 Base subsystem `internal enum language group locales` operation in `kernelbase.dll`; delegates to `kernelbase!IsValidLanguageGroup`, `kernelbase!SetupSystemLocaleHashNode`, `kernelbase!OpenRegKey`, `ntdll!NtClose`; reaches syscall(s) `NtClose`, `NtOpenKey`, `NtCreateKey`; propagates failure codes via `SetLastError()`.
+Routine `Internal_EnumLanguageGroupLocales` in the Win32 Base subsystem (`kernelbase.dll`) implements internal enum language group locales; invokes `kernelbase!IsValidLanguageGroup`, `kernelbase!SetupSystemLocaleHashNode`, `kernelbase!OpenRegKey`; reaches syscall(s) `NtClose`, `NtOpenKey`.
 
 - **Internal Behavior / Modes:** Reports failure details via thread-local `SetLastError` / `RtlSetLastWin32Error`; Validates nullable/required pointer parameter(s) before body execution.
 - **Synchronization / Locks:** `Interlocked Atomic`
@@ -24391,7 +24391,7 @@ if (res.has_value() && (*res != 0)) { /* consume *res */ }
 
 **Kind:** `Function` | **Ordinal:** `971` | **RVA:** `0x1347F0` | **CC:** `stdcall` | **x86 stack:** `12B`
 
-Executes Win32 Base subsystem `internal enum system code pages` operation in `kernelbase.dll`; delegates to `kernelbase!SetupSystemLocaleHashNode`, `kernelbase!OpenCodePageKey`, `ntdll!NtEnumerateValueKey`, `kernelbase!NlsCompareLocaleNames`; reaches syscall(s) `NtEnumerateValueKey`, `NtAlertThreadByThreadIdEx`, `NtAllocateVirtualMemory`; propagates failure codes via `SetLastError()`.
+Routine `Internal_EnumSystemCodePages` in the Win32 Base subsystem (`kernelbase.dll`) implements internal enum system code pages; invokes `kernelbase!SetupSystemLocaleHashNode`, `kernelbase!OpenCodePageKey`, `ntdll!memset`; reaches syscall(s) `NtEnumerateValueKey`, `NtAlertThreadByThreadIdEx`.
 
 - **Internal Behavior / Modes:** Checks flag/bitmask branch(es): `dwFlags & 0xFFFFFFFC`; Reports failure details via thread-local `SetLastError` / `RtlSetLastWin32Error`.
 - **Direct Callees:** `kernelbase!SetupSystemLocaleHashNode`, `kernelbase!OpenCodePageKey`, `ntdll!memset`, `ntdll!NtEnumerateValueKey`, `kernelbase!NlsCompareLocaleNames`, `kernelbase!NlsDispatchAnsiEnumProc`, `ntdll!RtlSetLastWin32Error`
@@ -24416,7 +24416,7 @@ if (res.has_value() && (*res != 0)) { /* consume *res */ }
 
 **Kind:** `Function` | **Ordinal:** `972` | **RVA:** `0x134A70` | **CC:** `stdcall` | **x86 stack:** `16B`
 
-Executes Win32 Base subsystem `internal enum system language groups` operation in `kernelbase.dll`; delegates to `kernelbase!SetupSystemLocaleHashNode`, `kernelbase!GetStringTableEntry`, `ntdll!_itow_s`, `kernelbase!NlsDispatchAnsiEnumProc`; reaches syscall(s) `NtAlertThreadByThreadIdEx`, `NtTerminateProcess`, `NtWaitForAlertByThreadId`; propagates failure codes via `SetLastError()`.
+Routine `Internal_EnumSystemLanguageGroups` in the Win32 Base subsystem (`kernelbase.dll`) implements internal enum system language groups; invokes `kernelbase!SetupSystemLocaleHashNode`, `kernelbase!GetStringTableEntry`, `ntdll!_itow_s`; reaches syscall(s) `NtAlertThreadByThreadIdEx`, `NtTerminateProcess`.
 
 - **Internal Behavior / Modes:** Checks flag/bitmask branch(es): `dwFlags & 0xFFFFFFFC`; Reports failure details via thread-local `SetLastError` / `RtlSetLastWin32Error`.
 - **Direct Callees:** `kernelbase!SetupSystemLocaleHashNode`, `kernelbase!GetStringTableEntry`, `ntdll!_itow_s`, `kernelbase!NlsDispatchAnsiEnumProc`, `ntdll!RtlSetLastWin32Error`
@@ -24443,7 +24443,7 @@ if (res.has_value() && (*res != 0)) { /* consume *res */ }
 
 **Kind:** `Function` | **Ordinal:** `973` | **RVA:** `0x90280` | **CC:** `stdcall` | **x86 stack:** `24B`
 
-Executes Win32 Base subsystem `internal enum system locales` operation in `kernelbase.dll`; delegates to `kernelbase!GetUserDefaultLCID`, `kernelbase!OpenCustomLocaleKey`, `ntdll!NtEnumerateValueKey`, `kernelbase!OpenExtendedLocaleKey`; reaches syscall(s) `NtEnumerateValueKey`, `NtAlertThreadByThreadIdEx`, `NtTerminateProcess`; propagates failure codes via `SetLastError()`.
+Routine `Internal_EnumSystemLocales` in the Win32 Base subsystem (`kernelbase.dll`) implements internal enum system locales; invokes `kernelbase!GetUserDefaultLCID`, `kernelbase!OpenCustomLocaleKey`, `ntdll!NtEnumerateValueKey`; reaches syscall(s) `NtEnumerateValueKey`, `NtAlertThreadByThreadIdEx`.
 
 - **Internal Behavior / Modes:** Checks flag/bitmask branch(es): `dwFlags & 0xFFFFFFF8`; Reports failure details via thread-local `SetLastError` / `RtlSetLastWin32Error`; Consults Windows feature-staging gate (`Feature_*` / WIL).
 - **Direct Callees:** `kernelbase!GetUserDefaultLCID`, `kernelbase!OpenCustomLocaleKey`, `ntdll!NtEnumerateValueKey`, `kernelbase!OpenExtendedLocaleKey`, `ntdll!memset`, `kernelbase!FindNamedLocaleHashNode`, `kernelbase!NlsValidateLocale`, `kernelbase!Feature_NoTransientLocales__private_IsEnabledDeviceUsage`, `kernelbase!GetLocHashNode`, `kernelbase!GetCurrentNlsCache`
@@ -24471,7 +24471,7 @@ if (res.has_value() && (*res != 0)) { /* consume *res */ }
 
 **Kind:** `Function` | **Ordinal:** `974` | **RVA:** `0x55430` | **CC:** `stdcall` | **x86 stack:** `24B`
 
-Executes Win32 Base subsystem `internal enum time formats` operation in `kernelbase.dll`; delegates to `kernelbase!EnumDateTime`; reaches syscall(s) `NtAlertThreadByThreadIdEx`, `NtQueryVirtualMemory`, `NtSetInformationThread`; propagates failure codes via `SetLastError()`.
+Routine `Internal_EnumTimeFormats` in the Win32 Base subsystem (`kernelbase.dll`) implements internal enum time formats; invokes `kernelbase!EnumDateTime`, `ntdll!RtlSetLastWin32Error`; reaches syscall(s) `NtAlertThreadByThreadIdEx`, `NtQueryVirtualMemory`.
 
 - **Internal Behavior / Modes:** Checks flag/bitmask branch(es): `dwFlags & 0xBFFFFFFD`; Reports failure details via thread-local `SetLastError` / `RtlSetLastWin32Error`.
 - **Direct Callees:** `kernelbase!EnumDateTime`, `ntdll!RtlSetLastWin32Error`
@@ -24499,7 +24499,7 @@ if (res.has_value() && (*res != 0)) { /* consume *res */ }
 
 **Kind:** `Function` | **Ordinal:** `975` | **RVA:** `0x55C50` | **CC:** `stdcall` | **x86 stack:** `16B`
 
-Executes Win32 Base subsystem `internal enum ui languages` operation in `kernelbase.dll`; delegates to `ntdll!RtlFreeHeap`, `kernelbase!SetupSystemLocaleHashNode`, `ntdll!RtlpInitializeLangRegistryInfo`, `ntdll!NtQueryInstallUILanguage`; reaches syscall(s) `NtAlertThreadByThreadIdEx`, `NtQueryVirtualMemory`, `NtSetInformationThread`; propagates failure codes via `SetLastError()`.
+Routine `Internal_EnumUILanguages` in the Win32 Base subsystem (`kernelbase.dll`) implements internal enum UI languages; invokes `ntdll!RtlSetLastWin32Error`, `ntdll!RtlFreeHeap`, `kernelbase!SetupSystemLocaleHashNode`; reaches syscall(s) `NtAlertThreadByThreadIdEx`, `NtQueryVirtualMemory`.
 
 - **Internal Behavior / Modes:** Reads process state from `PEB` (`NtCurrentPeb()`); Checks flag/bitmask branch(es): `dwFlags & 0xFFFFFF03`, `dwFlags & 0x10`, `dwFlags & 0x20`, `dwFlags & 0x40`; Maps `NTSTATUS` to Win32 error code via `RtlNtStatusToDosError`; Dynamically allocates temporary or output heap memory.
 - **Direct Callees:** `ntdll!RtlSetLastWin32Error`, `ntdll!RtlFreeHeap`, `kernelbase!SetupSystemLocaleHashNode`, `ntdll!RtlpInitializeLangRegistryInfo`, `ntdll!NtQueryInstallUILanguage`, `ntdll!RtlLCIDToCultureName`, `ntdll!RtlAllocateHeap`, `ntdll!memset`, `ntdll!RtlpGetNameFromLangInfoNode`, `ntdll!RtlpGetLCIDFromLangInfoNode`
@@ -25062,7 +25062,7 @@ if (res.has_value() && (*res != 0)) { /* consume *res */ }
 
 **Kind:** `Function` | **Ordinal:** `1000` | **RVA:** `0xE26B0` | **CC:** `stdcall` | **x86 stack:** `4B`
 
-Tests whether developer mode enabled within the Win32 Base subsystem; delegates to `kernelbase!IsLockdownDeveloperModeEnabled`, `kernelbase!KIsDeveloperModeEnabled`, `ntdll!RtlNtStatusToDosError`, `kernelbase!wil::details::in1diag3::Return_Hr`; reaches syscall(s) `NtAlertThreadByThreadIdEx`, `NtAllocateVirtualMemory`, `NtContinue`.
+Routine `IsDeveloperModeEnabled` in the Win32 Base subsystem (`kernelbase.dll`) tests whether developer mode enabled; invokes `kernelbase!IsLockdownDeveloperModeEnabled`, `kernelbase!KIsDeveloperModeEnabled`, `ntdll!RtlNtStatusToDosError`; reaches syscall(s) `NtAlertThreadByThreadIdEx`, `NtAllocateVirtualMemory`.
 
 - **Internal Behavior / Modes:** Maps `NTSTATUS` to Win32 error code via `RtlNtStatusToDosError`; Consults Windows feature-staging gate (`Feature_*` / WIL).
 - **Direct Callees:** `kernelbase!IsLockdownDeveloperModeEnabled`, `kernelbase!KIsDeveloperModeEnabled`, `ntdll!RtlNtStatusToDosError`, `kernelbase!wil::details::in1diag3::Return_Hr`
@@ -25086,7 +25086,7 @@ if (res.has_value() && (*res != 0)) { /* consume *res */ }
 
 **Kind:** `Function` | **Ordinal:** `1001` | **RVA:** `0xE2DC0` | **CC:** `stdcall` | **x86 stack:** `4B`
 
-Tests whether developer mode policy applied within the Win32 Base subsystem; delegates to `kernelbase!GetPersistedRegistryValueW`; reaches syscall(s) `NtAlertThreadByThreadIdEx`, `NtClose`, `NtOpenKey`.
+Routine `IsDeveloperModePolicyApplied` in the Win32 Base subsystem (`kernelbase.dll`) tests whether developer mode policy applied; invokes `kernelbase!GetPersistedRegistryValueW`; reaches syscall(s) `NtAlertThreadByThreadIdEx`, `NtClose`.
 
 - **Internal Behavior / Modes:** Executes 3 conditional branch(es) and 0 loop(s) across ~38 decompiled lines.
 - **Direct Callees:** `kernelbase!GetPersistedRegistryValueW`
@@ -25096,7 +25096,7 @@ Tests whether developer mode policy applied within the Win32 Base subsystem; del
 
 | # | Parameter | Type | Dir | Size (x64/x86) | Description |
 | ---: | :--- | :--- | :---: | :---: | :--- |
-| 0 | `outValue` | `std::uint32_t*` | `out` | `8/4B` | Pointer (`std::uint32_t*`) to caller-supplied storage receiving out value on output. |
+| 0 | `isDeveloperModePolicyApplied` | `std::uint32_t*` | `out` | `8/4B` | Writable `std::uint32_t*` destination populated by `IsDeveloperModePolicyApplied` with Win32 kernelbase output data. |
 
 - **Returns:** Returns `std::int32_t`.
 - **Possible Error / Status Codes:** `ERROR_NOT_ENOUGH_MEMORY`, `ERROR_FILE_NOT_FOUND`, `ERROR_ARITHMETIC_OVERFLOW`, `ERROR_MORE_DATA`, `ERROR_INVALID_HANDLE`, `ERROR_INSUFFICIENT_BUFFER`, `ERROR_IO_PENDING`, `ERROR_NOACCESS`, `STATUS_INVALID_PARAMETER_3`, `STATUS_OBJECT_NAME_NOT_FOUND`, `STATUS_INTEGER_OVERFLOW`, `STATUS_NO_MEMORY`, `STATUS_BUFFER_OVERFLOW`, `STATUS_OBJECT_TYPE_MISMATCH`, `STATUS_BUFFER_TOO_SMALL`, `STATUS_SUCCESS`
@@ -25151,7 +25151,7 @@ if (res.has_value() && (*res != 0)) { /* consume *res */ }
 
 **Kind:** `Function` | **Ordinal:** `1004` | **RVA:** `0x133610` | **CC:** `stdcall` | **x86 stack:** `8B`
 
-Tests whether io ring op supported within the Win32 Base subsystem; delegates to `kernelbase!`anonymous namespace'::VerifyValidIoRingHandle`, `kernelbase!ioring_impl::um_io_ring::IsOpcodeSupported`.
+Routine `IsIoRingOpSupported` in the Win32 Base subsystem (`kernelbase.dll`) tests whether I/O ring op supported; invokes `kernelbase!`anonymous namespace'::VerifyValidIoRingHandle`, `kernelbase!ioring_impl::um_io_ring::IsOpcodeSupported`; reports status codes such as `S_OK`.
 
 - **Internal Behavior / Modes:** Straight-line execution (~8 decompiled lines, zero internal branches).
 - **Direct Callees:** `kernelbase!`anonymous namespace'::VerifyValidIoRingHandle`, `kernelbase!ioring_impl::um_io_ring::IsOpcodeSupported`
@@ -25173,7 +25173,7 @@ if (res.has_value() && (*res != 0)) { /* consume *res */ }
 
 **Kind:** `Function` | **Ordinal:** `1005` | **RVA:** `0x109B60` | **CC:** `stdcall` | **x86 stack:** `8B`
 
-Tests whether mrt resource redirection enabled within the Win32 Base subsystem; delegates to `windows.staterepositorycore!SRCacheManager_Open`, `kernelbase!wistd::unique_ptr<...>::reset`, `kernelbase!wil::details::in1diag3::Return_Hr`, `kernelbase!StateRepository::Cache::Entity::Package_NoThrow::GetByPa`.
+Routine `IsMrtResourceRedirectionEnabled` in the Win32 Base subsystem (`kernelbase.dll`) tests whether mrt resource redirection enabled; invokes `windows.staterepositorycore!SRCacheManager_Open`, `kernelbase!wistd::unique_ptr<...>::reset`, `kernelbase!wil::details::in1diag3::Return_Hr`; reports status codes such as `S_OK`.
 
 - **Internal Behavior / Modes:** Consults Windows feature-staging gate (`Feature_*` / WIL); Validates nullable/required pointer parameter(s) before body execution.
 - **Direct Callees:** `windows.staterepositorycore!SRCacheManager_Open`, `kernelbase!wistd::unique_ptr<...>::reset`, `kernelbase!wil::details::in1diag3::Return_Hr`, `kernelbase!StateRepository::Cache::Entity::Package_NoThrow::GetByPa`, `kernelbase!StateRepository::Cache::Entity::Package_NoThrow::Get`, `kernelbase!StateRepository::Cache::Entity::Package_NoThrow::GetAreM`, `kernelbase!StateRepository::Cache::Entity::Package_NoThrow::~Packag`
@@ -25183,7 +25183,7 @@ Tests whether mrt resource redirection enabled within the Win32 Base subsystem; 
 | # | Parameter | Type | Dir | Size (x64/x86) | Description |
 | ---: | :--- | :--- | :---: | :---: | :--- |
 | 0 | `inputWords` | `const std::uint16_t*` | `in` | `8/4B` | Pointer to a null-terminated UTF-16LE wide string specifying input words. |
-| 1 | `outValue` | `std::uint32_t*` | `out` | `8/4B` | Pointer (`std::uint32_t*`) to caller-supplied storage receiving out value on output. |
+| 1 | `baseValueOut` | `std::uint32_t*` | `out` | `8/4B` | Writable `std::uint32_t*` destination populated by `IsMrtResourceRedirectionEnabled` with Win32 kernelbase output data. |
 
 - **Returns:** Returns `std::int32_t`.
 - **Possible Error / Status Codes:** `S_OK`
@@ -25251,7 +25251,7 @@ const bool ok = result && *result == TRUE;
 
 **Kind:** `Function` | **Ordinal:** `1008` | **RVA:** `0x440A0` | **CC:** `stdcall` | **x86 stack:** `8B`
 
-Tests whether on demand registration supported for extension category within the Win32 Base subsystem; delegates to `kernelbase!wil::details::in1diag3::Return_Hr`, `kernelbase!GetNormalizedExtensionCategory`, `kernelbase!VerifyExtension`.
+Routine `IsOnDemandRegistrationSupportedForExtensionCategory` in the Win32 Base subsystem (`kernelbase.dll`) tests whether on demand registration supported for extension category; invokes `kernelbase!wil::details::in1diag3::Return_Hr`, `kernelbase!GetNormalizedExtensionCategory`, `kernelbase!VerifyExtension`; reports status codes such as `E_INVALIDARG`, `S_OK`.
 
 - **Internal Behavior / Modes:** Consults Windows feature-staging gate (`Feature_*` / WIL); Validates nullable/required pointer parameter(s) before body execution.
 - **Direct Callees:** `kernelbase!wil::details::in1diag3::Return_Hr`, `kernelbase!GetNormalizedExtensionCategory`, `kernelbase!VerifyExtension`
@@ -25274,7 +25274,7 @@ if (res.has_value() && (*res != 0)) { /* consume *res */ }
 
 **Kind:** `Function` | **Ordinal:** `1009` | **RVA:** `0x14FF20` | **CC:** `stdcall` | **Min Build:** `26340`
 
-Tests whether package feature supported within the Win32 Base subsystem; delegates to `kernelbase!wil::details::FeatureImpl<...>::__private_IsEnabled`.
+Routine `IsPackageFeatureSupported` in the Win32 Base subsystem (`kernelbase.dll`) tests whether package feature supported; invokes `kernelbase!wil::details::FeatureImpl<...>::__private_IsEnabled`.
 
 - **Internal Behavior / Modes:** Consults Windows feature-staging gate (`Feature_*` / WIL).
 - **Direct Callees:** `kernelbase!wil::details::FeatureImpl<...>::__private_IsEnabled`
@@ -25369,7 +25369,7 @@ if (res.has_value() && (*res != 0)) { /* consume *res */ }
 
 **Kind:** `Function` | **Ordinal:** `1013` | **RVA:** `0x15A110` | **CC:** `stdcall` | **x86 stack:** `4B`
 
-Tests whether sideloading enabled within the Win32 Base subsystem; delegates to `kernelbase!KIsSideloadingEnabled`, `ntdll!RtlNtStatusToDosError`; reaches syscall(s) `NtAlertThreadByThreadIdEx`, `NtAllocateVirtualMemory`, `NtContinue`.
+Routine `IsSideloadingEnabled` in the Win32 Base subsystem (`kernelbase.dll`) tests whether sideloading enabled; invokes `kernelbase!KIsSideloadingEnabled`, `ntdll!RtlNtStatusToDosError`; reaches syscall(s) `NtAlertThreadByThreadIdEx`, `NtAllocateVirtualMemory`.
 
 - **Internal Behavior / Modes:** Maps `NTSTATUS` to Win32 error code via `RtlNtStatusToDosError`; Validates nullable/required pointer parameter(s) before body execution.
 - **Direct Callees:** `kernelbase!KIsSideloadingEnabled`, `ntdll!RtlNtStatusToDosError`
@@ -25379,7 +25379,7 @@ Tests whether sideloading enabled within the Win32 Base subsystem; delegates to 
 
 | # | Parameter | Type | Dir | Size (x64/x86) | Description |
 | ---: | :--- | :--- | :---: | :---: | :--- |
-| 0 | `outValue` | `std::uint32_t*` | `out` | `8/4B` | Pointer (`std::uint32_t*`) to caller-supplied storage receiving out value on output. |
+| 0 | `isSideloadingEnabled` | `std::uint32_t*` | `out` | `8/4B` | Writable `std::uint32_t*` destination populated by `IsSideloadingEnabled` with Win32 kernelbase output data. |
 
 - **Returns:** Returns `std::int32_t`.
 - **Possible Error / Status Codes:** `E_POINTER`, `S_OK`, `ERROR_IO_PENDING`, `ERROR_MORE_DATA`
@@ -25393,7 +25393,7 @@ if (res.has_value() && (*res != 0)) { /* consume *res */ }
 
 **Kind:** `Function` | **Ordinal:** `1014` | **RVA:** `0x15A170` | **CC:** `stdcall` | **x86 stack:** `4B`
 
-Tests whether sideloading policy applied within the Win32 Base subsystem; delegates to `kernelbase!GetUnlockPolicyValue`.
+Routine `IsSideloadingPolicyApplied` in the Win32 Base subsystem (`kernelbase.dll`) tests whether sideloading policy applied; invokes `kernelbase!GetUnlockPolicyValue`.
 
 - **Internal Behavior / Modes:** Executes 1 conditional branch(es) and 0 loop(s) across ~19 decompiled lines.
 - **Direct Callees:** `kernelbase!GetUnlockPolicyValue`
@@ -25402,7 +25402,7 @@ Tests whether sideloading policy applied within the Win32 Base subsystem; delega
 
 | # | Parameter | Type | Dir | Size (x64/x86) | Description |
 | ---: | :--- | :--- | :---: | :---: | :--- |
-| 0 | `outValue` | `std::uint32_t*` | `out` | `8/4B` | Pointer (`std::uint32_t*`) to caller-supplied storage receiving out value on output. |
+| 0 | `isSideloadingPolicyApplied` | `std::uint32_t*` | `out` | `8/4B` | Writable `std::uint32_t*` destination populated by `IsSideloadingPolicyApplied` with Win32 kernelbase output data. |
 
 - **Returns:** Returns `std::uintptr_t`.
 - **Status and boundary behavior** Propagates return/error status from invoked callee(s).
@@ -25416,7 +25416,7 @@ if (res.has_value()) { /* consume *res */ }
 
 **Kind:** `Function` | **Ordinal:** `1015` | **RVA:** `0x12BAD0` | **CC:** `stdcall` | **x86 stack:** `12B`
 
-Tests whether sync foreground policy refresh within the Win32 Base subsystem; delegates to `kernelbase!IsRsopLoggingEnabledInternalWorkerPresent`, `gpapi!IsSyncForegroundPolicyRefreshWorker`.
+Routine `IsSyncForegroundPolicyRefresh` in the Win32 Base subsystem (`kernelbase.dll`) tests whether sync foreground policy refresh; invokes `kernelbase!IsRsopLoggingEnabledInternalWorkerPresent`, `gpapi!IsSyncForegroundPolicyRefreshWorker`.
 
 - **Internal Behavior / Modes:** Thin forwarding/tail-call wrapper delegating directly to inner implementation.
 - **Direct Callees:** `kernelbase!IsRsopLoggingEnabledInternalWorkerPresent`, `gpapi!IsSyncForegroundPolicyRefreshWorker`
@@ -25479,7 +25479,7 @@ if (res.has_value()) { /* consume *res */ }
 
 **Kind:** `Function` | **Ordinal:** `1018` | **RVA:** `0xC2F30` | **CC:** `stdcall` | **x86 stack:** `0B`
 
-Tests whether time zone redirection enabled within the Win32 Base subsystem; invoked by `settingshandlers_nt!CTimeZoneLogicSingleton::CanModifyTimeZone`.
+Routine `IsTimeZoneRedirectionEnabled` in the Win32 Base subsystem (`kernelbase.dll`) tests whether time zone redirection enabled; is called by `settingshandlers_nt!CTimeZoneLogicSingleton::CanModifyTimeZone`.
 
 - **Internal Behavior / Modes:** Straight-line execution (~7 decompiled lines, zero internal branches).
 - **Callers (1 across corpus):** `settingshandlers_nt!CTimeZoneLogicSingleton::CanModifyTimeZone`
@@ -25519,7 +25519,7 @@ if (res.has_value() && (*res != 0)) { /* consume *res */ }
 
 **Kind:** `Function` | **Ordinal:** `1020` | **RVA:** `0x10D280` | **CC:** `stdcall` | **x86 stack:** `4B`
 
-Tests whether user cet available in environment within the Win32 Base subsystem; delegates to `ntdll!NtQuerySystemInformation` ([ NtQuerySystemInformation may be altered or unavailable in future versions of Windows); reaches syscall(s) `NtQuerySystemInformation`.
+Routine `IsUserCetAvailableInEnvironment` in the Win32 Base subsystem (`kernelbase.dll`) tests whether user cet available in environment; invokes `ntdll!NtQuerySystemInformation`; reaches syscall(s) `NtQuerySystemInformation`.
 
 - **Internal Behavior / Modes:** Validates nullable/required pointer parameter(s) before body execution.
 - **Direct Callees:** `ntdll!NtQuerySystemInformation`
@@ -25690,7 +25690,7 @@ const bool ok = result && loaded && *result != 0U;
 
 **Kind:** `Function` | **Ordinal:** `1027` | **RVA:** `0x181AA0` | **CC:** `stdcall` | **x86 stack:** `12B`
 
-Tests whether valid relative security descriptor within the Win32 Base subsystem; delegates to `ntdll!RtlValidRelativeSecurityDescriptor` (the RtlValidRelativeSecurityDescriptor routine checks the validity of a self-relative security descriptor); propagates failure codes via `SetLastError()`.
+Routine `IsValidRelativeSecurityDescriptor` in the Win32 Base subsystem (`kernelbase.dll`) tests whether valid relative security descriptor; invokes `ntdll!RtlValidRelativeSecurityDescriptor`, `kernelbase!BaseSetLastNTError`; reports status codes such as `STATUS_INVALID_SECURITY_DESCR`.
 
 - **Internal Behavior / Modes:** Translates failing `NTSTATUS` into Win32 `GetLastError()` via `BaseSetLastNTError`.
 - **Direct Callees:** `ntdll!RtlValidRelativeSecurityDescriptor`, `kernelbase!BaseSetLastNTError`
@@ -25736,7 +25736,7 @@ if (res.has_value() && (*res != 0)) { /* consume *res */ }
 
 **Kind:** `Function` | **Ordinal:** `1029` | **RVA:** `0xC64D0` | **CC:** `stdcall` | **x86 stack:** `4B` | [Microsoft Learn](https://learn.microsoft.com/en-us/windows/win32/api/securitybaseapi/nf-securitybaseapi-isvalidsid)
 
-The IsValidSid function validates a security identifier (SID) by verifying that the revision number is within a known range, and that the number of subauthorities is less than the maximum.
+The IsValidSid function validates a security identifier (SID) by verifying that the revision number is across a known range, and that the number of subauthorities is less than the maximum.
 
 - **Internal Behavior / Modes:** Reports failure details via thread-local `SetLastError` / `RtlSetLastWin32Error`.
 - **Direct Callees:** `ntdll!RtlValidSid`, `ntdll!RtlSetLastWin32Error`
@@ -25858,7 +25858,7 @@ if (res.has_value() && (*res != 0)) { /* consume *res */ }
 
 **Kind:** `Function` | **Ordinal:** `1034` | **RVA:** `0x105A30` | **CC:** `stdcall` | **x86 stack:** `4B`
 
-Executes Win32 Base subsystem `k32 empty working set` operation in `kernelbase.dll`; delegates to `ntdll!NtQueryInformationProcess`, `ntdll!NtSetInformationProcess`, `ntdll!RtlNtStatusToDosError`; reaches syscall(s) `NtQueryInformationProcess`, `NtSetInformationProcess`, `NtAlertThreadByThreadIdEx`; propagates failure codes via `SetLastError()`.
+Routine `K32EmptyWorkingSet` in the Win32 Base subsystem (`kernelbase.dll`) implements 32 empty working set; invokes `ntdll!NtQueryInformationProcess`, `ntdll!NtSetInformationProcess`, `ntdll!RtlNtStatusToDosError`; reaches syscall(s) `NtQueryInformationProcess`, `NtSetInformationProcess`.
 
 - **Internal Behavior / Modes:** Maps `NTSTATUS` to Win32 error code via `RtlNtStatusToDosError`.
 - **Direct Callees:** `ntdll!NtQueryInformationProcess`, `ntdll!NtSetInformationProcess`, `ntdll!RtlNtStatusToDosError`, `ntdll!RtlSetLastWin32Error`
@@ -25881,7 +25881,7 @@ if (res.has_value() && (*res != 0)) { /* consume *res */ }
 
 **Kind:** `Function` | **Ordinal:** `1035` | **RVA:** `0x105E70` | **CC:** `stdcall` | **x86 stack:** `12B`
 
-Executes Win32 Base subsystem `k32 enum device drivers` operation in `kernelbase.dll`; delegates to `kernelbase!LocalAlloc`, `kernelbase!Feature_RestrictKernelAddressLeaks__private_IsEnabledDev`, `ntdll!NtQuerySystemInformation`, `kernelbase!LocalFree`; reaches syscall(s) `NtAlertThreadByThreadIdEx`, `NtAllocateVirtualMemory`, `NtContinueEx`; propagates failure codes via `SetLastError()`.
+Routine `K32EnumDeviceDrivers` in the Win32 Base subsystem (`kernelbase.dll`) implements 32 enum device drivers; invokes `kernelbase!LocalAlloc`, `kernelbase!Feature_RestrictKernelAddressLeaks__private_IsEnabledDev`, `ntdll!NtQuerySystemInformation`; reaches syscall(s) `NtAlertThreadByThreadIdEx`, `NtAllocateVirtualMemory`.
 
 - **Internal Behavior / Modes:** Maps `NTSTATUS` to Win32 error code via `RtlNtStatusToDosError`; Dynamically allocates temporary or output heap memory; Consults Windows feature-staging gate (`Feature_*` / WIL).
 - **Direct Callees:** `kernelbase!LocalAlloc`, `kernelbase!Feature_RestrictKernelAddressLeaks__private_IsEnabledDev`, `ntdll!NtQuerySystemInformation`, `kernelbase!LocalFree`, `ntdll!RtlNtStatusToDosError`, `ntdll!RtlSetLastWin32Error`, `ntdll!RtlAdjustPrivilege`
@@ -25907,7 +25907,7 @@ if (res.has_value() && (*res != 0)) { /* consume *res */ }
 
 **Kind:** `Function` | **Ordinal:** `1036` | **RVA:** `0x125110` | **CC:** `stdcall` | **x86 stack:** `8B`
 
-Executes Win32 Base subsystem `k32 enum page files a` operation in `kernelbase.dll` (ANSI narrow-character variant); delegates to `kernelbase!K32EnumPageFilesW`; reaches syscall(s) `NtAlertThreadByThreadIdEx`, `NtAllocateVirtualMemory`, `NtContinueEx`; propagates failure codes via `SetLastError()`.
+Routine `K32EnumPageFilesA` in the Win32 Base subsystem (`kernelbase.dll`) implements 32 enum page files (ANSI multi-byte variant); invokes `kernelbase!K32EnumPageFilesW`, `ntdll!RtlSetLastWin32Error`; reaches syscall(s) `NtAlertThreadByThreadIdEx`, `NtAllocateVirtualMemory`.
 
 - **Internal Behavior / Modes:** Reports failure details via thread-local `SetLastError` / `RtlSetLastWin32Error`.
 - **Direct Callees:** `kernelbase!K32EnumPageFilesW`, `ntdll!RtlSetLastWin32Error`
@@ -25931,7 +25931,7 @@ if (res.has_value() && (*res != 0)) { /* consume *res */ }
 
 **Kind:** `Function` | **Ordinal:** `1037` | **RVA:** `0x10E150` | **CC:** `stdcall` | **x86 stack:** `8B`
 
-Executes Win32 Base subsystem `k32 enum page files w` operation in `kernelbase.dll` (UTF-16 wide-character variant); delegates to `kernelbase!LocalAlloc`, `ntdll!NtQuerySystemInformation`, `ntdll!wcschr`, `kernelbase!LocalFree`; reaches syscall(s) `NtAlertThreadByThreadIdEx`, `NtAllocateVirtualMemory`, `NtContinueEx`; propagates failure codes via `SetLastError()`.
+Routine `K32EnumPageFilesW` in the Win32 Base subsystem (`kernelbase.dll`) implements 32 enum page files (UTF-16 wide-character variant); invokes `kernelbase!LocalAlloc`, `ntdll!NtQuerySystemInformation`, `ntdll!wcschr`; reaches syscall(s) `NtAlertThreadByThreadIdEx`, `NtAllocateVirtualMemory`.
 
 - **Internal Behavior / Modes:** Maps `NTSTATUS` to Win32 error code via `RtlNtStatusToDosError`; Dynamically allocates temporary or output heap memory.
 - **Direct Callees:** `kernelbase!LocalAlloc`, `ntdll!NtQuerySystemInformation`, `ntdll!wcschr`, `kernelbase!LocalFree`, `ntdll!RtlNtStatusToDosError`, `ntdll!RtlSetLastWin32Error`
@@ -25955,7 +25955,7 @@ if (res.has_value() && (*res != 0)) { /* consume *res */ }
 
 **Kind:** `Function` | **Ordinal:** `1038` | **RVA:** `0xBB940` | **CC:** `stdcall` | **x86 stack:** `16B`
 
-Executes Win32 Base subsystem `k32 enum process modules` operation in `kernelbase.dll`; delegates to `kernelbase!EnumProcessModulesInternal`.
+Routine `K32EnumProcessModules` in the Win32 Base subsystem (`kernelbase.dll`) implements 32 enum process modules; invokes `kernelbase!EnumProcessModulesInternal`.
 
 - **Internal Behavior / Modes:** Thin forwarding/tail-call wrapper delegating directly to inner implementation.
 - **Direct Callees:** `kernelbase!EnumProcessModulesInternal`
@@ -25981,7 +25981,7 @@ if (res.has_value() && (*res != 0)) { /* consume *res */ }
 
 **Kind:** `Function` | **Ordinal:** `1039` | **RVA:** `0xBB420` | **CC:** `stdcall` | **x86 stack:** `20B`
 
-Executes Win32 Base subsystem `k32 enum process modules ex` operation in `kernelbase.dll`; delegates to `kernelbase!Wow64EnumProcessModules`, `ntdll!NtQueryInformationProcess`, `kernelbase!EnumProcessModulesInternal`, `ntdll!RtlNtStatusToDosError`; reaches syscall(s) `NtQueryInformationProcess`, `NtAlertThreadByThreadIdEx`, `NtQueryVirtualMemory`; propagates failure codes via `SetLastError()`.
+Routine `K32EnumProcessModulesEx` in the Win32 Base subsystem (`kernelbase.dll`) implements 32 enum process modules extended; invokes `kernelbase!Wow64EnumProcessModules`, `ntdll!NtQueryInformationProcess`, `kernelbase!EnumProcessModulesInternal`; reaches syscall(s) `NtQueryInformationProcess`, `NtAlertThreadByThreadIdEx`.
 
 - **Internal Behavior / Modes:** Contains WoW64 / 32-bit compatibility path; Reports failure details via thread-local `SetLastError` / `RtlSetLastWin32Error`.
 - **Direct Callees:** `kernelbase!Wow64EnumProcessModules`, `ntdll!NtQueryInformationProcess`, `kernelbase!EnumProcessModulesInternal`, `ntdll!RtlSetLastWin32Error`, `ntdll!RtlNtStatusToDosError`
@@ -26009,7 +26009,7 @@ if (res.has_value() && (*res != 0)) { /* consume *res */ }
 
 **Kind:** `Function` | **Ordinal:** `1040` | **RVA:** `0x13C080` | **CC:** `stdcall` | **x86 stack:** `12B`
 
-Executes Win32 Base subsystem `k32 enum processes` operation in `kernelbase.dll`; delegates to `ntdll!NtQuerySystemInformation`, `ntdll!RtlFreeHeap`, `ntdll!RtlAllocateHeap`, `ntdll!RtlNtStatusToDosError`; reaches syscall(s) `NtQuerySystemInformation`, `NtAlertThreadByThreadIdEx`, `NtAllocateVirtualMemory`; propagates failure codes via `SetLastError()`.
+Routine `K32EnumProcesses` in the Win32 Base subsystem (`kernelbase.dll`) implements 32 enum processes; invokes `ntdll!NtQuerySystemInformation`, `ntdll!RtlFreeHeap`, `ntdll!RtlAllocateHeap`; reaches syscall(s) `NtQuerySystemInformation`, `NtAlertThreadByThreadIdEx`.
 
 - **Internal Behavior / Modes:** Reads process state from `PEB` (`NtCurrentPeb()`); Maps `NTSTATUS` to Win32 error code via `RtlNtStatusToDosError`; Dynamically allocates temporary or output heap memory.
 - **Direct Callees:** `ntdll!NtQuerySystemInformation`, `ntdll!RtlFreeHeap`, `ntdll!RtlAllocateHeap`, `ntdll!RtlNtStatusToDosError`, `ntdll!RtlSetLastWin32Error`
@@ -26036,7 +26036,7 @@ if (res.has_value() && (*res != 0)) { /* consume *res */ }
 
 **Kind:** `Function` | **Ordinal:** `1041` | **RVA:** `0xECF90` | **CC:** `stdcall` | **x86 stack:** `12B`
 
-Executes Win32 Base subsystem `k32 get device driver base name a` operation in `kernelbase.dll` (ANSI narrow-character variant); delegates to `kernelbase!FindDeviceDriver`, `ntdll!memmove`.
+Routine `K32GetDeviceDriverBaseNameA` in the Win32 Base subsystem (`kernelbase.dll`) implements 32 get device driver base name (ANSI multi-byte variant); invokes `ntdll!memset`, `kernelbase!FindDeviceDriver`, `ntdll!memmove`.
 
 - **Internal Behavior / Modes:** Executes 3 conditional branch(es) and 1 loop(s) across ~33 decompiled lines.
 - **Direct Callees:** `ntdll!memset`, `kernelbase!FindDeviceDriver`, `ntdll!memmove`
@@ -26061,7 +26061,7 @@ if (res.has_value()) { /* consume *res */ }
 
 **Kind:** `Function` | **Ordinal:** `1042` | **RVA:** `0xECE50` | **CC:** `stdcall` | **x86 stack:** `12B`
 
-Executes Win32 Base subsystem `k32 get device driver base name w` operation in `kernelbase.dll` (UTF-16 wide-character variant); delegates to `kernelbase!LocalAlloc`, `kernelbase!K32GetDeviceDriverBaseNameA`, `kernelbase!MultiByteToWideChar`, `kernelbase!LocalFree`; reaches syscall(s) `NtAlertThreadByThreadIdEx`, `NtAllocateVirtualMemory`, `NtContinueEx`.
+Routine `K32GetDeviceDriverBaseNameW` in the Win32 Base subsystem (`kernelbase.dll`) implements 32 get device driver base name (UTF-16 wide-character variant); invokes `kernelbase!LocalAlloc`, `kernelbase!K32GetDeviceDriverBaseNameA`, `kernelbase!MultiByteToWideChar`; reaches syscall(s) `NtAlertThreadByThreadIdEx`, `NtAllocateVirtualMemory`.
 
 - **Internal Behavior / Modes:** Performs multi-byte / UTF-16 character encoding conversion; Dynamically allocates temporary or output heap memory.
 - **Direct Callees:** `kernelbase!LocalAlloc`, `kernelbase!K32GetDeviceDriverBaseNameA`, `kernelbase!MultiByteToWideChar`, `kernelbase!LocalFree`
@@ -26087,7 +26087,7 @@ if (res.has_value()) { /* consume *res */ }
 
 **Kind:** `Function` | **Ordinal:** `1043` | **RVA:** `0xECEF0` | **CC:** `stdcall` | **x86 stack:** `12B`
 
-Executes Win32 Base subsystem `k32 get device driver file name a` operation in `kernelbase.dll` (ANSI narrow-character variant); delegates to `kernelbase!FindDeviceDriver`, `ntdll!memmove`.
+Routine `K32GetDeviceDriverFileNameA` in the Win32 Base subsystem (`kernelbase.dll`) implements 32 get device driver file name (ANSI multi-byte variant); invokes `ntdll!memset`, `kernelbase!FindDeviceDriver`, `ntdll!memmove`.
 
 - **Internal Behavior / Modes:** Executes 3 conditional branch(es) and 1 loop(s) across ~30 decompiled lines.
 - **Direct Callees:** `ntdll!memset`, `kernelbase!FindDeviceDriver`, `ntdll!memmove`
@@ -26112,7 +26112,7 @@ if (res.has_value()) { /* consume *res */ }
 
 **Kind:** `Function` | **Ordinal:** `1044` | **RVA:** `0xECDB0` | **CC:** `stdcall` | **x86 stack:** `12B`
 
-Executes Win32 Base subsystem `k32 get device driver file name w` operation in `kernelbase.dll` (UTF-16 wide-character variant); delegates to `kernelbase!LocalAlloc`, `kernelbase!K32GetDeviceDriverFileNameA`, `kernelbase!MultiByteToWideChar`, `kernelbase!LocalFree`; reaches syscall(s) `NtAlertThreadByThreadIdEx`, `NtAllocateVirtualMemory`, `NtContinueEx`.
+Routine `K32GetDeviceDriverFileNameW` in the Win32 Base subsystem (`kernelbase.dll`) implements 32 get device driver file name (UTF-16 wide-character variant); invokes `kernelbase!LocalAlloc`, `kernelbase!K32GetDeviceDriverFileNameA`, `kernelbase!MultiByteToWideChar`; reaches syscall(s) `NtAlertThreadByThreadIdEx`, `NtAllocateVirtualMemory`.
 
 - **Internal Behavior / Modes:** Performs multi-byte / UTF-16 character encoding conversion; Dynamically allocates temporary or output heap memory.
 - **Direct Callees:** `kernelbase!LocalAlloc`, `kernelbase!K32GetDeviceDriverFileNameA`, `kernelbase!MultiByteToWideChar`, `kernelbase!LocalFree`
@@ -26138,7 +26138,7 @@ if (res.has_value()) { /* consume *res */ }
 
 **Kind:** `Function` | **Ordinal:** `1045` | **RVA:** `0x13C300` | **CC:** `stdcall` | **x86 stack:** `16B`
 
-Executes Win32 Base subsystem `k32 get mapped file name a` operation in `kernelbase.dll` (ANSI narrow-character variant); delegates to `kernelbase!LocalAlloc`, `kernelbase!K32GetMappedFileNameW`, `kernelbase!LocalFree`, `kernelbase!WideCharToMultiByte`; reaches syscall(s) `NtAlertThreadByThreadIdEx`, `NtAllocateVirtualMemory`, `NtContinueEx`.
+Routine `K32GetMappedFileNameA` in the Win32 Base subsystem (`kernelbase.dll`) implements 32 get mapped file name (ANSI multi-byte variant); invokes `kernelbase!LocalAlloc`, `kernelbase!K32GetMappedFileNameW`, `kernelbase!LocalFree`; reaches syscall(s) `NtAlertThreadByThreadIdEx`, `NtAllocateVirtualMemory`.
 
 - **Internal Behavior / Modes:** Performs multi-byte / UTF-16 character encoding conversion; Dynamically allocates temporary or output heap memory.
 - **Direct Callees:** `kernelbase!LocalAlloc`, `kernelbase!K32GetMappedFileNameW`, `kernelbase!LocalFree`, `kernelbase!WideCharToMultiByte`
@@ -26165,7 +26165,7 @@ if (res.has_value()) { /* consume *res */ }
 
 **Kind:** `Function` | **Ordinal:** `1046` | **RVA:** `0xDF720` | **CC:** `stdcall` | **x86 stack:** `16B`
 
-Executes Win32 Base subsystem `k32 get mapped file name w` operation in `kernelbase.dll` (UTF-16 wide-character variant); delegates to `ntdll!NtQueryVirtualMemory`, `ntdll!memmove`, `ntdll!RtlNtStatusToDosError`; reaches syscall(s) `NtQueryVirtualMemory`, `NtAlertThreadByThreadIdEx`, `NtSetInformationThread`; propagates failure codes via `SetLastError()`.
+Routine `K32GetMappedFileNameW` in the Win32 Base subsystem (`kernelbase.dll`) implements 32 get mapped file name (UTF-16 wide-character variant); invokes `ntdll!memset`, `ntdll!NtQueryVirtualMemory`, `ntdll!RtlSetLastWin32Error`; reaches syscall(s) `NtQueryVirtualMemory`, `NtAlertThreadByThreadIdEx`.
 
 - **Internal Behavior / Modes:** Maps `NTSTATUS` to Win32 error code via `RtlNtStatusToDosError`; Validates nullable/required pointer parameter(s) before body execution.
 - **Direct Callees:** `ntdll!memset`, `ntdll!NtQueryVirtualMemory`, `ntdll!RtlSetLastWin32Error`, `ntdll!memmove`, `ntdll!RtlNtStatusToDosError`
@@ -26192,7 +26192,7 @@ if (res.has_value()) { /* consume *res */ }
 
 **Kind:** `Function` | **Ordinal:** `1047` | **RVA:** `0xB8DA0` | **CC:** `stdcall` | **x86 stack:** `16B`
 
-Executes Win32 Base subsystem `k32 get module base name a` operation in `kernelbase.dll` (ANSI narrow-character variant); delegates to `kernelbase!LocalAlloc`, `kernelbase!K32GetModuleBaseNameW`, `kernelbase!WideCharToMultiByte`, `kernelbase!LocalFree`; reaches syscall(s) `NtAlertThreadByThreadIdEx`, `NtAllocateVirtualMemory`, `NtContinueEx`.
+Routine `K32GetModuleBaseNameA` in the Win32 Base subsystem (`kernelbase.dll`) implements 32 get module base name (ANSI multi-byte variant); invokes `kernelbase!LocalAlloc`, `kernelbase!K32GetModuleBaseNameW`, `kernelbase!WideCharToMultiByte`; reaches syscall(s) `NtAlertThreadByThreadIdEx`, `NtAllocateVirtualMemory`.
 
 - **Internal Behavior / Modes:** Performs multi-byte / UTF-16 character encoding conversion; Dynamically allocates temporary or output heap memory.
 - **Direct Callees:** `kernelbase!LocalAlloc`, `kernelbase!K32GetModuleBaseNameW`, `kernelbase!WideCharToMultiByte`, `kernelbase!LocalFree`
@@ -26219,7 +26219,7 @@ if (res.has_value()) { /* consume *res */ }
 
 **Kind:** `Function` | **Ordinal:** `1048` | **RVA:** `0xB8E50` | **CC:** `stdcall` | **x86 stack:** `16B`
 
-Executes Win32 Base subsystem `k32 get module base name w` operation in `kernelbase.dll` (UTF-16 wide-character variant); delegates to `ntdll!NtQueryInformationProcess`, `ntdll!NtReadVirtualMemory`, `kernelbase!Wow64FindModuleEx`, `ntdll!RtlNtStatusToDosError`; reaches syscall(s) `NtQueryInformationProcess`, `NtReadVirtualMemory`, `NtAlertThreadByThreadIdEx`; propagates failure codes via `SetLastError()`.
+Routine `K32GetModuleBaseNameW` in the Win32 Base subsystem (`kernelbase.dll`) implements 32 get module base name (UTF-16 wide-character variant); invokes `ntdll!memset`, `ntdll!NtQueryInformationProcess`, `ntdll!NtReadVirtualMemory`; reaches syscall(s) `NtQueryInformationProcess`, `NtReadVirtualMemory`.
 
 - **Internal Behavior / Modes:** Contains WoW64 / 32-bit compatibility path; Translates failing `NTSTATUS` into Win32 `GetLastError()` via `BaseSetLastNTError`.
 - **Direct Callees:** `ntdll!memset`, `ntdll!NtQueryInformationProcess`, `ntdll!NtReadVirtualMemory`, `kernelbase!BaseSetLastNTError`, `kernelbase!Wow64FindModuleEx`, `ntdll!RtlNtStatusToDosError`, `ntdll!RtlSetLastWin32Error`
@@ -26246,7 +26246,7 @@ if (res.has_value()) { /* consume *res */ }
 
 **Kind:** `Function` | **Ordinal:** `1049` | **RVA:** `0xB90F0` | **CC:** `stdcall` | **x86 stack:** `16B`
 
-Executes Win32 Base subsystem `k32 get module file name ex a` operation in `kernelbase.dll` (ANSI narrow-character variant); delegates to `kernelbase!LocalAlloc`, `kernelbase!K32GetModuleFileNameExW`, `kernelbase!WideCharToMultiByte`, `kernelbase!LocalFree`; reaches syscall(s) `NtAlertThreadByThreadIdEx`, `NtAllocateVirtualMemory`, `NtContinueEx`.
+Routine `K32GetModuleFileNameExA` in the Win32 Base subsystem (`kernelbase.dll`) implements 32 get module file name extended (ANSI multi-byte variant); invokes `kernelbase!LocalAlloc`, `kernelbase!K32GetModuleFileNameExW`, `kernelbase!WideCharToMultiByte`; reaches syscall(s) `NtAlertThreadByThreadIdEx`, `NtAllocateVirtualMemory`.
 
 - **Internal Behavior / Modes:** Performs multi-byte / UTF-16 character encoding conversion; Dynamically allocates temporary or output heap memory.
 - **Direct Callees:** `kernelbase!LocalAlloc`, `kernelbase!K32GetModuleFileNameExW`, `kernelbase!WideCharToMultiByte`, `kernelbase!LocalFree`
@@ -26273,7 +26273,7 @@ if (res.has_value()) { /* consume *res */ }
 
 **Kind:** `Function` | **Ordinal:** `1050` | **RVA:** `0xB91B0` | **CC:** `stdcall` | **x86 stack:** `16B`
 
-Executes Win32 Base subsystem `k32 get module file name ex w` operation in `kernelbase.dll` (UTF-16 wide-character variant); delegates to `ntdll!NtQueryInformationProcess`, `ntdll!NtReadVirtualMemory`, `kernelbase!Wow64FindModuleEx`, `ntdll!RtlAllocateHeap`; reaches syscall(s) `NtQueryInformationProcess`, `NtReadVirtualMemory`, `NtAlertThreadByThreadIdEx`; propagates failure codes via `SetLastError()`.
+Routine `K32GetModuleFileNameExW` in the Win32 Base subsystem (`kernelbase.dll`) implements 32 get module file name extended (UTF-16 wide-character variant); invokes `ntdll!memset`, `ntdll!NtQueryInformationProcess`, `ntdll!NtReadVirtualMemory`; reaches syscall(s) `NtQueryInformationProcess`, `NtReadVirtualMemory`.
 
 - **Internal Behavior / Modes:** Reads process state from `PEB` (`NtCurrentPeb()`); Contains WoW64 / 32-bit compatibility path; Translates failing `NTSTATUS` into Win32 `GetLastError()` via `BaseSetLastNTError`; Dynamically allocates temporary or output heap memory.
 - **Direct Callees:** `ntdll!memset`, `ntdll!NtQueryInformationProcess`, `ntdll!NtReadVirtualMemory`, `kernelbase!Wow64FindModuleEx`, `ntdll!RtlAllocateHeap`, `ntdll!memmove`, `ntdll!RtlFreeHeap`, `kernelbase!BaseSetLastNTError`, `ntdll!RtlNtStatusToDosError`, `ntdll!RtlSetLastWin32Error`
@@ -26300,7 +26300,7 @@ if (res.has_value()) { /* consume *res */ }
 
 **Kind:** `Function` | **Ordinal:** `1051` | **RVA:** `0xB9620` | **CC:** `stdcall` | **x86 stack:** `16B`
 
-Executes Win32 Base subsystem `k32 get module information` operation in `kernelbase.dll`; delegates to `ntdll!NtQueryInformationProcess`, `ntdll!NtReadVirtualMemory`, `ntdll!RtlNtStatusToDosError`, `kernelbase!Wow64FindModuleEx`; reaches syscall(s) `NtQueryInformationProcess`, `NtReadVirtualMemory`, `NtAlertThreadByThreadIdEx`; propagates failure codes via `SetLastError()`.
+Routine `K32GetModuleInformation` in the Win32 Base subsystem (`kernelbase.dll`) implements 32 get module information; invokes `ntdll!memset`, `ntdll!NtQueryInformationProcess`, `ntdll!NtReadVirtualMemory`; reaches syscall(s) `NtQueryInformationProcess`, `NtReadVirtualMemory`.
 
 - **Internal Behavior / Modes:** Contains WoW64 / 32-bit compatibility path; Translates failing `NTSTATUS` into Win32 `GetLastError()` via `BaseSetLastNTError`.
 - **Direct Callees:** `ntdll!memset`, `ntdll!NtQueryInformationProcess`, `ntdll!NtReadVirtualMemory`, `ntdll!RtlNtStatusToDosError`, `ntdll!RtlSetLastWin32Error`, `kernelbase!Wow64FindModuleEx`, `kernelbase!BaseSetLastNTError`
@@ -26326,7 +26326,7 @@ if (res.has_value() && (*res != 0)) { /* consume *res */ }
 
 **Kind:** `Function` | **Ordinal:** `1052` | **RVA:** `0x118650` | **CC:** `stdcall` | **x86 stack:** `8B`
 
-Executes Win32 Base subsystem `k32 get performance info` operation in `kernelbase.dll`; delegates to `ntdll!RtlNtStatusToDosError`, `ntdll!NtQuerySystemInformation`; reaches syscall(s) `NtAlertThreadByThreadIdEx`, `NtAllocateVirtualMemory`, `NtContinue`; propagates failure codes via `SetLastError()`.
+Routine `K32GetPerformanceInfo` in the Win32 Base subsystem (`kernelbase.dll`) implements 32 get performance info; invokes `ntdll!memset`, `ntdll!RtlNtStatusToDosError`, `ntdll!RtlSetLastWin32Error`; reaches syscall(s) `NtAlertThreadByThreadIdEx`, `NtAllocateVirtualMemory`.
 
 - **Internal Behavior / Modes:** Maps `NTSTATUS` to Win32 error code via `RtlNtStatusToDosError`.
 - **Direct Callees:** `ntdll!memset`, `ntdll!RtlNtStatusToDosError`, `ntdll!RtlSetLastWin32Error`, `ntdll!NtQuerySystemInformation`
@@ -26350,7 +26350,7 @@ if (res.has_value() && (*res != 0)) { /* consume *res */ }
 
 **Kind:** `Function` | **Ordinal:** `1053` | **RVA:** `0xF6BA0` | **CC:** `stdcall` | **x86 stack:** `12B`
 
-Executes Win32 Base subsystem `k32 get process image file name a` operation in `kernelbase.dll` (ANSI narrow-character variant); delegates to `kernelbase!LocalAlloc`, `ntdll!NtQueryInformationProcess`, `kernelbase!WideCharToMultiByte`, `kernelbase!LocalFree`; reaches syscall(s) `NtAlertThreadByThreadIdEx`, `NtAllocateVirtualMemory`, `NtContinueEx`; propagates failure codes via `SetLastError()`.
+Routine `K32GetProcessImageFileNameA` in the Win32 Base subsystem (`kernelbase.dll`) implements 32 get process image file name (ANSI multi-byte variant); invokes `kernelbase!LocalAlloc`, `ntdll!NtQueryInformationProcess`, `kernelbase!WideCharToMultiByte`; reaches syscall(s) `NtAlertThreadByThreadIdEx`, `NtAllocateVirtualMemory`.
 
 - **Internal Behavior / Modes:** Performs multi-byte / UTF-16 character encoding conversion; Maps `NTSTATUS` to Win32 error code via `RtlNtStatusToDosError`; Dynamically allocates temporary or output heap memory.
 - **Direct Callees:** `kernelbase!LocalAlloc`, `ntdll!NtQueryInformationProcess`, `kernelbase!WideCharToMultiByte`, `kernelbase!LocalFree`, `ntdll!RtlNtStatusToDosError`, `ntdll!RtlSetLastWin32Error`
@@ -26376,7 +26376,7 @@ if (res.has_value()) { /* consume *res */ }
 
 **Kind:** `Function` | **Ordinal:** `1054` | **RVA:** `0xE5CD0` | **CC:** `stdcall` | **x86 stack:** `12B`
 
-Executes Win32 Base subsystem `k32 get process image file name w` operation in `kernelbase.dll` (UTF-16 wide-character variant); delegates to `kernelbase!LocalAlloc`, `ntdll!NtQueryInformationProcess`, `ntdll!memmove`, `kernelbase!LocalFree`; reaches syscall(s) `NtAlertThreadByThreadIdEx`, `NtAllocateVirtualMemory`, `NtContinueEx`; propagates failure codes via `SetLastError()`.
+Routine `K32GetProcessImageFileNameW` in the Win32 Base subsystem (`kernelbase.dll`) implements 32 get process image file name (UTF-16 wide-character variant); invokes `kernelbase!LocalAlloc`, `ntdll!NtQueryInformationProcess`, `ntdll!memmove`; reaches syscall(s) `NtAlertThreadByThreadIdEx`, `NtAllocateVirtualMemory`.
 
 - **Internal Behavior / Modes:** Maps `NTSTATUS` to Win32 error code via `RtlNtStatusToDosError`; Dynamically allocates temporary or output heap memory.
 - **Direct Callees:** `kernelbase!LocalAlloc`, `ntdll!NtQueryInformationProcess`, `ntdll!memmove`, `kernelbase!LocalFree`, `ntdll!RtlNtStatusToDosError`, `ntdll!RtlSetLastWin32Error`
@@ -26402,7 +26402,7 @@ if (res.has_value()) { /* consume *res */ }
 
 **Kind:** `Function` | **Ordinal:** `1055` | **RVA:** `0xC2190` | **CC:** `stdcall` | **x86 stack:** `12B`
 
-Executes Win32 Base subsystem `k32 get process memory info` operation in `kernelbase.dll`; delegates to `ntdll!NtQueryInformationProcess`, `ntdll!RtlNtStatusToDosError`; reaches syscall(s) `NtQueryInformationProcess`, `NtAlertThreadByThreadIdEx`, `NtAllocateVirtualMemory`; propagates failure codes via `SetLastError()`.
+Routine `K32GetProcessMemoryInfo` in the Win32 Base subsystem (`kernelbase.dll`) implements 32 get process memory info; invokes `ntdll!memset`, `ntdll!NtQueryInformationProcess`, `ntdll!RtlNtStatusToDosError`; reaches syscall(s) `NtQueryInformationProcess`, `NtAlertThreadByThreadIdEx`.
 
 - **Internal Behavior / Modes:** Maps `NTSTATUS` to Win32 error code via `RtlNtStatusToDosError`; Validates nullable/required pointer parameter(s) before body execution.
 - **Direct Callees:** `ntdll!memset`, `ntdll!NtQueryInformationProcess`, `ntdll!RtlNtStatusToDosError`, `ntdll!RtlSetLastWin32Error`
@@ -26427,7 +26427,7 @@ if (res.has_value() && (*res != 0)) { /* consume *res */ }
 
 **Kind:** `Function` | **Ordinal:** `1056` | **RVA:** `0x13C240` | **CC:** `stdcall` | **x86 stack:** `12B`
 
-Executes Win32 Base subsystem `k32 get ws changes` operation in `kernelbase.dll`; delegates to `kernelbase!GetWsChangesInternal`.
+Routine `K32GetWsChanges` in the Win32 Base subsystem (`kernelbase.dll`) implements 32 get ws changes; invokes `kernelbase!GetWsChangesInternal`.
 
 - **Internal Behavior / Modes:** Thin forwarding/tail-call wrapper delegating directly to inner implementation.
 - **Direct Callees:** `kernelbase!GetWsChangesInternal`
@@ -26451,7 +26451,7 @@ if (res.has_value() && (*res != 0)) { /* consume *res */ }
 
 **Kind:** `Function` | **Ordinal:** `1057` | **RVA:** `0x13C270` | **CC:** `stdcall` | **x86 stack:** `12B`
 
-Executes Win32 Base subsystem `k32 get ws changes ex` operation in `kernelbase.dll`; delegates to `kernelbase!GetWsChangesInternal`.
+Routine `K32GetWsChangesEx` in the Win32 Base subsystem (`kernelbase.dll`) implements 32 get ws changes extended; invokes `kernelbase!GetWsChangesInternal`.
 
 - **Internal Behavior / Modes:** Thin forwarding/tail-call wrapper delegating directly to inner implementation.
 - **Direct Callees:** `kernelbase!GetWsChangesInternal`
@@ -26476,7 +26476,7 @@ if (res.has_value() && (*res != 0)) { /* consume *res */ }
 
 **Kind:** `Function` | **Ordinal:** `1058` | **RVA:** `0x13C2A0` | **CC:** `stdcall` | **x86 stack:** `4B`
 
-Executes Win32 Base subsystem `k32 initialize process for ws watch` operation in `kernelbase.dll`; delegates to `ntdll!NtSetInformationProcess`, `ntdll!RtlNtStatusToDosError`; reaches syscall(s) `NtSetInformationProcess`, `NtAlertThreadByThreadIdEx`, `NtAllocateVirtualMemory`; propagates failure codes via `SetLastError()`.
+Routine `K32InitializeProcessForWsWatch` in the Win32 Base subsystem (`kernelbase.dll`) implements 32 initialize process for ws watch; invokes `ntdll!NtSetInformationProcess`, `ntdll!RtlNtStatusToDosError`, `ntdll!RtlSetLastWin32Error`; reaches syscall(s) `NtSetInformationProcess`, `NtAlertThreadByThreadIdEx`.
 
 - **Internal Behavior / Modes:** Maps `NTSTATUS` to Win32 error code via `RtlNtStatusToDosError`.
 - **Direct Callees:** `ntdll!NtSetInformationProcess`, `ntdll!RtlNtStatusToDosError`, `ntdll!RtlSetLastWin32Error`
@@ -26499,7 +26499,7 @@ if (res.has_value() && (*res != 0)) { /* consume *res */ }
 
 **Kind:** `Function` | **Ordinal:** `1059` | **RVA:** `0xFD010` | **CC:** `stdcall` | **x86 stack:** `12B`
 
-Executes Win32 Base subsystem `k32 query working set` operation in `kernelbase.dll`; delegates to `ntdll!NtQueryVirtualMemory`, `ntdll!RtlNtStatusToDosError`; reaches syscall(s) `NtQueryVirtualMemory`, `NtAlertThreadByThreadIdEx`, `NtAllocateVirtualMemory`; propagates failure codes via `SetLastError()`.
+Routine `K32QueryWorkingSet` in the Win32 Base subsystem (`kernelbase.dll`) implements 32 query working set; invokes `ntdll!NtQueryVirtualMemory`, `ntdll!RtlNtStatusToDosError`, `ntdll!RtlSetLastWin32Error`; reaches syscall(s) `NtQueryVirtualMemory`, `NtAlertThreadByThreadIdEx`.
 
 - **Internal Behavior / Modes:** Maps `NTSTATUS` to Win32 error code via `RtlNtStatusToDosError`.
 - **Direct Callees:** `ntdll!NtQueryVirtualMemory`, `ntdll!RtlNtStatusToDosError`, `ntdll!RtlSetLastWin32Error`
@@ -26524,7 +26524,7 @@ if (res.has_value() && (*res != 0)) { /* consume *res */ }
 
 **Kind:** `Function` | **Ordinal:** `1060` | **RVA:** `0xE7080` | **CC:** `stdcall` | **x86 stack:** `12B`
 
-Executes Win32 Base subsystem `k32 query working set ex` operation in `kernelbase.dll`; delegates to `ntdll!NtQueryVirtualMemory`, `ntdll!RtlNtStatusToDosError`; reaches syscall(s) `NtQueryVirtualMemory`, `NtAlertThreadByThreadIdEx`, `NtAllocateVirtualMemory`; propagates failure codes via `SetLastError()`.
+Routine `K32QueryWorkingSetEx` in the Win32 Base subsystem (`kernelbase.dll`) implements 32 query working set extended; invokes `ntdll!NtQueryVirtualMemory`, `ntdll!RtlNtStatusToDosError`, `ntdll!RtlSetLastWin32Error`; reaches syscall(s) `NtQueryVirtualMemory`, `NtAlertThreadByThreadIdEx`.
 
 - **Internal Behavior / Modes:** Maps `NTSTATUS` to Win32 error code via `RtlNtStatusToDosError`.
 - **Direct Callees:** `ntdll!NtQueryVirtualMemory`, `ntdll!RtlNtStatusToDosError`, `ntdll!RtlSetLastWin32Error`
@@ -26549,7 +26549,7 @@ if (res.has_value() && (*res != 0)) { /* consume *res */ }
 
 **Kind:** `Function` | **Ordinal:** `1061` | **RVA:** `0xE24E0` | **CC:** `stdcall` | **x86 stack:** `0B`
 
-Executes Kernel Core `rnel base get global data` operation in `kernelbase.dll`; invoked by `kernel32!PEWriteResource<_IMAGE_NT_HEADERS64>`, `kernel32!PEWriteResource<_IMAGE_NT_HEADERS>`, `kernel32!PatchDebug<_IMAGE_NT_HEADERS64>`.
+Routine `KernelBaseGetGlobalData` in the Win32 Base subsystem (`kernelbase.dll`) implements kernel base get global data; is called by `kernel32!PEWriteResource<_IMAGE_NT_HEADERS64>`, `kernel32!PEWriteResource<_IMAGE_NT_HEADERS>`.
 
 - **Internal Behavior / Modes:** Straight-line execution (~7 decompiled lines, zero internal branches).
 - **Callers (87 across corpus):** `kernel32!PEWriteResource<_IMAGE_NT_HEADERS64>`, `kernel32!PEWriteResource<_IMAGE_NT_HEADERS>`, `kernel32!PatchDebug<_IMAGE_NT_HEADERS64>`, `kernel32!PatchDebug<_IMAGE_NT_HEADERS>`, `kernel32!AddResource`, `kernel32!AddStringOrID`
@@ -26566,7 +26566,7 @@ if (res.has_value() && (*res != nullptr)) { /* consume *res */ }
 
 **Kind:** `Function` | **Ordinal:** `1062` | **RVA:** `0xF4A00` | **CC:** `fastcall` | **x86 stack:** `0B`
 
-Executes Kernel Core `rnelbase post init` operation in `kernelbase.dll`; delegates to `kernelbase!BasepGetLongPathAwareRegistryState`, `kernelbase!BasepIsProcessLongPathAwareByManifest`.
+Routine `KernelbasePostInit` in the Win32 Base subsystem (`kernelbase.dll`) implements kernelbase post init; invokes `kernelbase!BasepGetLongPathAwareRegistryState`, `kernelbase!BasepIsProcessLongPathAwareByManifest`.
 
 - **Internal Behavior / Modes:** Reads process state from `PEB` (`NtCurrentPeb()`); Validates nullable/required pointer parameter(s) before body execution.
 - **Direct Callees:** `kernelbase!BasepGetLongPathAwareRegistryState`, `kernelbase!BasepIsProcessLongPathAwareByManifest`
@@ -26706,7 +26706,7 @@ const bool ok = result && *result == 4 && text[1] == 'B' && !text[3];
 
 **Kind:** `Function` | **Ordinal:** `1067` | **RVA:** `0x10B430` | **CC:** `stdcall` | **x86 stack:** `4B`
 
-Leaves critical policy section internal within the Win32 Base subsystem; delegates to `kernelbase!IsRsopLoggingEnabledInternalWorkerPresent`, `gpapi!LeaveCriticalPolicySectionInternalWorker`; propagates failure codes via `SetLastError()`.
+Compatibility stub `LeaveCriticalPolicySectionInternal` in the Win32 Base subsystem (`kernelbase.dll`) preserves ABI entry-point presence for legacy callers and returns `STATUS_NOT_IMPLEMENTED` without modifying state.
 
 - **Internal Behavior / Modes:** Translates failing `NTSTATUS` into Win32 `GetLastError()` via `BaseSetLastNTError`.
 - **Direct Callees:** `kernelbase!IsRsopLoggingEnabledInternalWorkerPresent`, `gpapi!LeaveCriticalPolicySectionInternalWorker`, `kernelbase!BaseSetLastNTError`
@@ -26715,7 +26715,7 @@ Leaves critical policy section internal within the Win32 Base subsystem; delegat
 
 | # | Parameter | Type | Dir | Size (x64/x86) | Description |
 | ---: | :--- | :--- | :---: | :---: | :--- |
-| 0 | `contextValue` | `std::uintptr_t` | `in, opt` | `8/4B` | Value parameter (`std::uintptr_t`) specifying context value. |
+| 0 | `baseSubject` | `std::uintptr_t` | `in, opt` | `8/4B` | `std::uintptr_t` Win32 kernelbase argument consumed by `LeaveCriticalPolicySectionInternal` when dispatching through `IsRsopLoggingEnabledInternalWorkerPresent`. |
 
 - **Returns:** `std::int32_t`: non-zero on success; `0` on failure with `GetLastError()` populated.
 - **Possible Error / Status Codes:** `ERROR_CALL_NOT_IMPLEMENTED`
@@ -26775,7 +26775,7 @@ if (auto res = CbNt::Layers::KernelBase::InvokeLeaveCriticalSectionWhenCallbackR
 
 **Kind:** `Function` | **Ordinal:** `1070` | **RVA:** `0x11FE00` | **CC:** `stdcall` | **x86 stack:** `0B`
 
-Loads app init dlls within the Win32 Base subsystem; invoked by `accessibilitycpl!StartList::CreateBreakawayATProcess`, `appinfo!sub_180035FF0`, `authbroker!_CreateAuthHostProcess`.
+Routine `LoadAppInitDlls` in the Win32 Base subsystem (`kernelbase.dll`) loads app init dlls; is called by `accessibilitycpl!StartList::CreateBreakawayATProcess`, `appinfo!sub_180035FF0`.
 
 - **Internal Behavior / Modes:** Straight-line execution (~10 decompiled lines, zero internal branches).
 - **Callers (57 across corpus):** `accessibilitycpl!StartList::CreateBreakawayATProcess`, `appinfo!sub_180035FF0`, `authbroker!_CreateAuthHostProcess`, `d3d10warp!WARPJITOOPServerGetConnectionUUID2`, `desktopshellext!wil::details::lambda_call<<...> >::~lambda_call<<...`, `desktopshellext!ShellHostHelpers::CreateShellHostProcess`
@@ -26823,7 +26823,7 @@ if (res.has_value() && (*res != 0)) { /* consume *res */ }
 
 **Kind:** `Function` | **Ordinal:** `1072` | **RVA:** `0x18BA00` | **CC:** `stdcall` | **x86 stack:** `8B`
 
-Loads enclave image a within the Win32 Base subsystem (ANSI narrow-character variant); delegates to `kernelbase!Basep8BitStringToDynamicUnicodeString`, `kernelbase!LoadEnclaveImageW`, `ntdll!RtlFreeAnsiString`; reaches syscall(s) `NtAllocateVirtualMemory`, `NtClose`, `NtContinueEx`.
+Routine `LoadEnclaveImageA` in the Win32 Base subsystem (`kernelbase.dll`) loads enclave image (ANSI multi-byte variant); invokes `kernelbase!Basep8BitStringToDynamicUnicodeString`, `kernelbase!LoadEnclaveImageW`, `ntdll!RtlFreeAnsiString`; reaches syscall(s) `NtAllocateVirtualMemory`, `NtClose`.
 
 - **Internal Behavior / Modes:** Converts narrow/ANSI string input to UTF-16 `UNICODE_STRING` before delegating to the wide implementation.
 - **Direct Callees:** `kernelbase!Basep8BitStringToDynamicUnicodeString`, `kernelbase!LoadEnclaveImageW`, `ntdll!RtlFreeAnsiString`
@@ -27041,7 +27041,7 @@ if (res.has_value() && (*res != 0)) { /* consume *res */ }
 
 **Kind:** `Function` | **Ordinal:** `1081` | **RVA:** `0x19810` | **CC:** `stdcall` | **x86 stack:** `20B`
 
-Loads string base ex w within the Win32 Base subsystem (UTF-16 wide-character variant); delegates to `ntdll!RtlLoadString`, `ntdll!memmove`, `kernelbase!IsTermsrvDeleteKeyPresent`, `kernel32!WerpNotifyLoadStringResourceWorker`; reaches syscall(s) `NtClose`, `NtCreateSection`, `NtInitializeNlsFiles`; propagates failure codes via `SetLastError()`.
+Routine `LoadStringBaseExW` in the Win32 Base subsystem (`kernelbase.dll`) loads string base extended (UTF-16 wide-character variant); invokes `ntdll!RtlLoadString`, `ntdll!memmove`, `kernelbase!IsTermsrvDeleteKeyPresent`; reaches syscall(s) `NtClose`, `NtCreateSection`.
 
 - **Internal Behavior / Modes:** Reads process state from `PEB` (`NtCurrentPeb()`); Translates failing `NTSTATUS` into Win32 `GetLastError()` via `BaseSetLastNTError`.
 - **Direct Callees:** `ntdll!RtlLoadString`, `ntdll!memmove`, `kernelbase!IsTermsrvDeleteKeyPresent`, `kernel32!WerpNotifyLoadStringResourceWorker`, `kernelbase!BaseSetLastNTError`
@@ -27178,7 +27178,7 @@ const bool ok = result && *result && ::CompareFileTime(&utc, &back) == 0;
 
 **Kind:** `Function` | **Ordinal:** `1086` | **RVA:** `0x9C6E0` | **CC:** `stdcall` | **x86 stack:** `12B`
 
-Executes Win32 Base subsystem `local file time to local system time` operation in `kernelbase.dll`; delegates to `kernelbase!LocalFileTimeToLocalSystemTimeInternal`, `kernelbase!GetTzSpecificTimeBias`.
+Routine `LocalFileTimeToLocalSystemTime` in the Win32 Base subsystem (`kernelbase.dll`) implements local file time to local system time; invokes `kernelbase!LocalFileTimeToLocalSystemTimeInternal`, `kernelbase!GetTzSpecificTimeBias`.
 
 - **Internal Behavior / Modes:** Executes 1 conditional branch(es) and 0 loop(s) across ~23 decompiled lines.
 - **Direct Callees:** `kernelbase!LocalFileTimeToLocalSystemTimeInternal`, `kernelbase!GetTzSpecificTimeBias`
@@ -27319,7 +27319,7 @@ if (res.has_value()) { /* consume *res */ }
 
 **Kind:** `Function` | **Ordinal:** `1092` | **RVA:** `0x9C4E0` | **CC:** `stdcall` | **x86 stack:** `12B`
 
-Executes Win32 Base subsystem `local system time to local file time` operation in `kernelbase.dll`; delegates to `kernelbase!LocalSystemTimeToLocalFileTimeInternal`, `kernelbase!GetTzSpecificTimeBias`.
+Routine `LocalSystemTimeToLocalFileTime` in the Win32 Base subsystem (`kernelbase.dll`) implements local system time to local file time; invokes `kernelbase!LocalSystemTimeToLocalFileTimeInternal`, `kernelbase!GetTzSpecificTimeBias`.
 
 - **Internal Behavior / Modes:** Executes 2 conditional branch(es) and 0 loop(s) across ~29 decompiled lines.
 - **Direct Callees:** `kernelbase!LocalSystemTimeToLocalFileTimeInternal`, `kernelbase!GetTzSpecificTimeBias`
@@ -27493,7 +27493,7 @@ if (res.has_value() && (*res != nullptr)) { /* consume *res */ }
 
 **Kind:** `Function` | **Ordinal:** `1099` | **RVA:** `0x11FE00` | **CC:** `stdcall` | **Min Build:** `26340`
 
-Logs feature process usage within the Win32 Base subsystem; invoked by `accessibilitycpl!StartList::CreateBreakawayATProcess`, `appinfo!sub_180035FF0`, `authbroker!_CreateAuthHostProcess`.
+Routine `LogFeatureProcessUsage` in the Win32 Base subsystem (`kernelbase.dll`) records feature process usage; is called by `accessibilitycpl!StartList::CreateBreakawayATProcess`, `appinfo!sub_180035FF0`.
 
 - **Internal Behavior / Modes:** Straight-line execution (~10 decompiled lines, zero internal branches).
 - **Callers (57 across corpus):** `accessibilitycpl!StartList::CreateBreakawayATProcess`, `appinfo!sub_180035FF0`, `authbroker!_CreateAuthHostProcess`, `d3d10warp!WARPJITOOPServerGetConnectionUUID2`, `desktopshellext!wil::details::lambda_call<<...> >::~lambda_call<<...`, `desktopshellext!ShellHostHelpers::CreateShellHostProcess`
@@ -27509,7 +27509,7 @@ if (auto res = CbNt::Layers::KernelBase::InvokeLogFeatureProcessUsage(); !res.ha
 
 **Kind:** `Function` | **Ordinal:** `1100` | **RVA:** `0x9C060` | **CC:** `stdcall` | **x86 stack:** `12B`
 
-Logs staged feature usage within the Win32 Base subsystem; invoked by `kernelbase!wil_StagingConfig_LogStagedFeatureUsage`.
+Routine `LogStagedFeatureUsage` in the Win32 Base subsystem (`kernelbase.dll`) records staged feature usage; invokes `kernelbase!McTemplateU0qq_EtwEventWriteTransfer`.
 
 - **Internal Behavior / Modes:** Checks flag/bitmask branch(es): `Microsoft_Windows_FeatureConfigurationEnableBits & 0x40`, `Microsoft_Windows_FeatureConfigurationEnableBits & 0x10`, `Microsoft_Windows_FeatureConfigurationEnableBits & 0x20`; Emits ETW / TraceLogging telemetry event(s).
 - **Direct Callees:** `kernelbase!McTemplateU0qq_EtwEventWriteTransfer`
@@ -27570,7 +27570,7 @@ if (res.has_value() && (*res != 0)) { /* consume *res */ }
 
 **Kind:** `Function` | **Ordinal:** `1102` | **RVA:** `0x1127E0` | **CC:** `stdcall` | **x86 stack:** `8B`
 
-Constructs absolute sd2 within the Win32 Base subsystem; delegates to `ntdll!RtlSelfRelativeToAbsoluteSD2`; propagates failure codes via `SetLastError()`.
+Routine `MakeAbsoluteSD2` in the Win32 Base subsystem (`kernelbase.dll`) implements make absolute 2; invokes `ntdll!RtlSelfRelativeToAbsoluteSD2`, `kernelbase!BaseSetLastNTError`.
 
 - **Internal Behavior / Modes:** Translates failing `NTSTATUS` into Win32 `GetLastError()` via `BaseSetLastNTError`.
 - **Direct Callees:** `ntdll!RtlSelfRelativeToAbsoluteSD2`, `kernelbase!BaseSetLastNTError`
@@ -27642,7 +27642,7 @@ if (auto res = CbNt::Layers::KernelBase::InvokeMapGenericMask(&accessMaskVal, nu
 
 **Kind:** `Function` | **Ordinal:** `1105` | **RVA:** `0x4AB90` | **CC:** `stdcall` | **x86 stack:** `16B`
 
-Maps predefined handle internal within the Win32 Base subsystem; delegates to `ntdll!RtlGetCurrentTransaction`, `ntdll!RtlSetCurrentTransaction`, `ntdll!RtlAcquireSRWLockExclusive`, `ntdll!RtlReleaseSRWLockExclusive`; reaches syscall(s) `NtAlertThreadByThreadIdEx`, `NtTerminateProcess`, `NtWaitForAlertByThreadId`; synchronizes via `RtlAcquireSRWLockExclusive`.
+Routine `MapPredefinedHandleInternal` in the Win32 Base subsystem (`kernelbase.dll`) maps predefined handle internal; invokes `ntdll!RtlGetCurrentTransaction`, `ntdll!RtlSetCurrentTransaction`, `ntdll!RtlAcquireSRWLockExclusive`; reaches syscall(s) `NtAlertThreadByThreadIdEx`, `NtTerminateProcess`.
 
 - **Internal Behavior / Modes:** Accesses per-thread `TEB` state (`NtCurrentTeb()`); Dispatches `switch ((unsigned int)hKey)` across 8 case(s) (incl. `0x80000000`, `0x80000001`, `0x80000002`, `0x80000003`, `0x80000005`, `0x80000006`); Checks flag/bitmask branch(es): `hKey & 0x80000000`; Acquires synchronization primitive(s): `RtlAcquireSRWLockExclusive`.
 - **Synchronization / Locks:** `RtlAcquireSRWLockExclusive`, `SRW Lock`
@@ -27944,7 +27944,7 @@ if (res.has_value() && (*res != 0)) { /* consume *res */ }
 
 **Kind:** `Function` | **Ordinal:** `1116` | **RVA:** `0xEBD90` | **CC:** `stdcall` | **x86 stack:** `24B`
 
-Moves file with progress transacted w within the Win32 Base subsystem (UTF-16 wide-character variant); delegates to `ntdll!RtlIsDosDeviceName_U`, `ntdll!RtlDosPathNameToNtPathName_U`, `ntdll!NtOpenFile`, `ntdll!NtQueryInformationFile`; reaches syscall(s) `NtAlertThreadByThreadIdEx`, `NtClose`, `NtContinueEx`; propagates failure codes via `SetLastError()`.
+Routine `MoveFileWithProgressTransactedW` in the Win32 Base subsystem (`kernelbase.dll`) moves file with progress transacted (UTF-16 wide-character variant); invokes `ntdll!RtlIsDosDeviceName_U`, `ntdll!RtlDosPathNameToNtPathName_U`, `ntdll!NtOpenFile`; reaches syscall(s) `NtAlertThreadByThreadIdEx`, `NtClose`.
 
 - **Internal Behavior / Modes:** Reads process state from `PEB` (`NtCurrentPeb()`); Checks flag/bitmask branch(es): `dwFlags & 0x14`, `FileInformation & 0x400`, `dwFlags & 0x20`; Translates failing `NTSTATUS` into Win32 `GetLastError()` via `BaseSetLastNTError`; Dynamically allocates temporary or output heap memory.
 - **Direct Callees:** `ntdll!RtlIsDosDeviceName_U`, `ntdll!RtlDosPathNameToNtPathName_U`, `ntdll!NtOpenFile`, `ntdll!NtQueryInformationFile`, `ntdll!RtlAllocateHeap`, `ntdll!memmove`, `ntdll!NtSetInformationFile`, `ntdll!RtlFreeHeap`, `kernelbase!BaseSetLastNTError`, `kernelbase!AssembleRegistryString`
@@ -28021,7 +28021,7 @@ const auto entry = CbNt::Layers::KernelBase::ResolveMsixIsSystemPackageByAppUser
 
 **Kind:** `Function` | **Ordinal:** `2` | **RVA:** `0x1447F0` | **CC:** `stdcall` | **x86 stack:** `8B`
 
-Executes Win32 Base subsystem `msix is system package by package full name` operation in `kernelbase.dll`; delegates to `kernelbase!wil::details::in1diag3::Return_Hr`, `kernelbase!ARI::Identity::Convert<...>::PackageFamilyNameFromFullNa`, `kernelbase!wil::details::in1diag3::Return_Win32`, `kernelbase!ARI::Internal::Find`.
+Routine `MsixIsSystemPackageByPackageFullName` in the Win32 Base subsystem (`kernelbase.dll`) implements msix is system package by package full name; invokes `kernelbase!wil::details::in1diag3::Return_Hr`, `ntdll!memset`, `kernelbase!ARI::Identity::Convert<...>::PackageFamilyNameFromFullNa`.
 
 - **Internal Behavior / Modes:** Consults Windows feature-staging gate (`Feature_*` / WIL); Validates nullable/required pointer parameter(s) before body execution.
 - **Direct Callees:** `kernelbase!wil::details::in1diag3::Return_Hr`, `ntdll!memset`, `kernelbase!ARI::Identity::Convert<...>::PackageFamilyNameFromFullNa`, `kernelbase!wil::details::in1diag3::Return_Win32`, `kernelbase!ARI::Internal::Find`, `windows.staterepositorycore!SRCacheManager_Open`, `kernelbase!wil::details::out_param_t<wistd::unique_ptr<...> >::~out`, `kernelbase!StateRepository::Cache::Entity::Package_NoThrow::GetByPa`, `kernelbase!StateRepository::Cache::Entity::Package_NoThrow::~Packag`, `kernelbase!wistd::unique_ptr<...>::reset`
@@ -28098,7 +28098,7 @@ const bool ok = result && *result == 2 && text[1] == 0xE9;
 
 **Kind:** `Function` | **Ordinal:** `1120` | **RVA:** `0xDE140` | **CC:** `stdcall` | **x86 stack:** `12B`
 
-Executes Win32 Base subsystem `named pipe event enum` operation in `kernelbase.dll`; delegates to `kernelbase!GetTempIOEvent`, `ntdll!NtFsControlFile`, `ntdll!NtClose`, `ntdll!NtWaitForSingleObject`; reaches syscall(s) `NtFsControlFile`, `NtClose`, `NtWaitForSingleObject`; synchronizes via `NtWaitForSingleObject`.
+Routine `NamedPipeEventEnum` in the Win32 Base subsystem (`kernelbase.dll`) implements named pipe event enum; invokes `kernelbase!GetTempIOEvent`, `ntdll!NtFsControlFile`, `ntdll!NtClose`; reaches syscall(s) `NtFsControlFile`, `NtClose`.
 
 - **Internal Behavior / Modes:** Supports synchronous mode (waits via `NtWaitForSingleObject` on `STATUS_PENDING`) and asynchronous/overlapped I/O (`ERROR_IO_PENDING`); Translates failing `NTSTATUS` into Win32 `GetLastError()` via `BaseSetLastNTError`; Acquires synchronization primitive(s): `NtWaitForSingleObject`.
 - **Synchronization / Locks:** `NtWaitForSingleObject`, `Event / Wait`
@@ -28109,8 +28109,8 @@ Executes Win32 Base subsystem `named pipe event enum` operation in `kernelbase.d
 | # | Parameter | Type | Dir | Size (x64/x86) | Description |
 | ---: | :--- | :--- | :---: | :---: | :--- |
 | 0 | `fileHandle` | `HANDLE` | `in` | `8/4B` | Handle (`HANDLE`) identifying the target file handle. |
-| 1 | `outValue` | `std::uint32_t*` | `out` | `8/4B` | Pointer (`std::uint32_t*`) to caller-supplied storage receiving out value on output. |
-| 2 | `contextValue` | `std::uintptr_t` | `in, opt` | `8/4B` | Value parameter (`std::uintptr_t`) specifying context value. |
+| 1 | `baseCountOut` | `std::uint32_t*` | `out` | `8/4B` | Writable `std::uint32_t*` destination populated by `NamedPipeEventEnum` with Win32 kernelbase output data. |
+| 2 | `baseControl` | `std::uintptr_t` | `in, opt` | `8/4B` | `std::uintptr_t` Win32 kernelbase argument consumed by `NamedPipeEventEnum` when dispatching through `GetTempIOEvent`. |
 
 - **Returns:** `std::int32_t`: non-zero on success; `0` on failure with `GetLastError()` populated.
 - **Possible Error / Status Codes:** `ERROR_IO_PENDING`, `ERROR_ACCESS_DENIED`, `ERROR_INVALID_PARAMETER`, `ERROR_OFFLOAD_READ_FLT_NOT_SUPPORTED`, `ERROR_OFFLOAD_WRITE_FLT_NOT_SUPPORTED`, `ERROR_NO_SYSTEM_RESOURCES`, `ERROR_INVALID_HANDLE`, `WAIT_TIMEOUT`, `ERROR_ALERTED`, `ERROR_USER_APC`
@@ -28124,7 +28124,7 @@ if (res.has_value() && (*res != 0)) { /* consume *res */ }
 
 **Kind:** `Function` | **Ordinal:** `1121` | **RVA:** `0xDE030` | **CC:** `stdcall` | **x86 stack:** `12B`
 
-Executes Win32 Base subsystem `named pipe event select` operation in `kernelbase.dll`; delegates to `kernelbase!GetTempIOEvent`, `ntdll!NtFsControlFile`, `ntdll!NtWaitForSingleObject`, `ntdll!NtClose`; reaches syscall(s) `NtFsControlFile`, `NtWaitForSingleObject`, `NtClose`; synchronizes via `NtWaitForSingleObject`.
+Routine `NamedPipeEventSelect` in the Win32 Base subsystem (`kernelbase.dll`) implements named pipe event select; invokes `kernelbase!GetTempIOEvent`, `ntdll!NtFsControlFile`, `ntdll!NtWaitForSingleObject`; reaches syscall(s) `NtFsControlFile`, `NtWaitForSingleObject`.
 
 - **Internal Behavior / Modes:** Supports synchronous mode (waits via `NtWaitForSingleObject` on `STATUS_PENDING`) and asynchronous/overlapped I/O (`ERROR_IO_PENDING`); Translates failing `NTSTATUS` into Win32 `GetLastError()` via `BaseSetLastNTError`; Acquires synchronization primitive(s): `NtWaitForSingleObject`.
 - **Synchronization / Locks:** `NtWaitForSingleObject`, `Event / Wait`
@@ -28136,7 +28136,7 @@ Executes Win32 Base subsystem `named pipe event select` operation in `kernelbase
 | ---: | :--- | :--- | :---: | :---: | :--- |
 | 0 | `fileHandle` | `HANDLE` | `in` | `8/4B` | Handle (`HANDLE`) identifying the target file handle. |
 | 1 | `value` | `std::int32_t` | `in` | `4/4B` | Value parameter (`std::int32_t`) specifying value. |
-| 2 | `contextValue` | `std::uintptr_t` | `in, opt` | `8/4B` | Value parameter (`std::uintptr_t`) specifying context value. |
+| 2 | `reservedAbiField` | `std::uintptr_t` | `in, opt` | `8/4B` | Reserved `std::uintptr_t` ABI slot not read by `NamedPipeEventSelect` in Win32 kernelbase; callers should pass zero for calling-convention compatibility. |
 
 - **Returns:** `std::int32_t`: non-zero on success; `0` on failure with `GetLastError()` populated.
 - **Possible Error / Status Codes:** `ERROR_IO_PENDING`, `ERROR_ACCESS_DENIED`, `ERROR_INVALID_PARAMETER`, `ERROR_OFFLOAD_READ_FLT_NOT_SUPPORTED`, `ERROR_OFFLOAD_WRITE_FLT_NOT_SUPPORTED`, `ERROR_NO_SYSTEM_RESOURCES`, `ERROR_INVALID_HANDLE`, `WAIT_TIMEOUT`, `ERROR_ALERTED`, `ERROR_USER_APC`
@@ -28193,7 +28193,7 @@ if (res.has_value() && (*res != 0)) { /* consume *res */ }
 
 **Kind:** `Function` | **Ordinal:** `1124` | **RVA:** `0x1339A0` | **CC:** `stdcall` | **x86 stack:** `8B`
 
-Executes Win32 Base subsystem `nls check policy` operation in `kernelbase.dll`; delegates to `kernelbase!CheckGroupPolicyEnabled`; reaches syscall(s) `NtOpenKey`, `NtClose`, `NtCreateKey`.
+Routine `NlsCheckPolicy` in the Win32 Base subsystem (`kernelbase.dll`) implements NLS check policy; invokes `kernelbase!CheckGroupPolicyEnabled`; reaches syscall(s) `NtOpenKey`, `NtClose`.
 
 - **Internal Behavior / Modes:** Executes 2 conditional branch(es) and 0 loop(s) across ~11 decompiled lines.
 - **Direct Callees:** `kernelbase!CheckGroupPolicyEnabled`
@@ -28217,7 +28217,7 @@ if (res.has_value()) { /* consume *res */ }
 
 **Kind:** `Function` | **Ordinal:** `1125` | **RVA:** `0x54FF0` | **CC:** `stdcall` | **x86 stack:** `36B`
 
-Executes Win32 Base subsystem `nls dispatch ansi enum proc` operation in `kernelbase.dll`; delegates to `kernelbase!NlsGetCodePageFromLocale`, `kernelbase!NlsEnumUnicodeToAnsi`, `ntdll!RtlFreeHeap`; reaches syscall(s) `NtAlertThreadByThreadIdEx`, `NtAllocateVirtualMemory`, `NtContinueEx`.
+Routine `NlsDispatchAnsiEnumProc` in the Win32 Base subsystem (`kernelbase.dll`) implements NLS dispatch ANSI enum proc; invokes `kernelbase!NlsGetCodePageFromLocale`, `kernelbase!NlsEnumUnicodeToAnsi`, `ntdll!RtlFreeHeap`; reaches syscall(s) `NtAlertThreadByThreadIdEx`, `NtAllocateVirtualMemory`.
 
 - **Internal Behavior / Modes:** Reads process state from `PEB` (`NtCurrentPeb()`); Dispatches `switch (a9)` across 5 case(s) (incl. `0`, `1`, `2`, `3`, `4`).
 - **Direct Callees:** `kernelbase!NlsGetCodePageFromLocale`, `kernelbase!NlsEnumUnicodeToAnsi`, `ntdll!RtlFreeHeap`
@@ -28251,7 +28251,7 @@ if (res.has_value()) { /* consume *res */ }
 
 **Kind:** `Function` | **Ordinal:** `1126` | **RVA:** `0x1337A0` | **CC:** `stdcall` | **x86 stack:** `8B`
 
-Executes Win32 Base subsystem `nls get acp from locale` operation in `kernelbase.dll`; delegates to `kernelbase!NlsGetCodePageFromLocale`, `kernelbase!GetCPHashNode`; reaches syscall(s) `NtAlertThreadByThreadIdEx`, `NtTerminateProcess`, `NtWaitForAlertByThreadId`; propagates failure codes via `SetLastError()`.
+Routine `NlsGetACPFromLocale` in the Win32 Base subsystem (`kernelbase.dll`) implements NLS get ACP from locale; invokes `kernelbase!NlsGetCodePageFromLocale`, `kernelbase!GetCPHashNode`, `ntdll!RtlSetLastWin32Error`; reaches syscall(s) `NtAlertThreadByThreadIdEx`, `NtTerminateProcess`.
 
 - **Internal Behavior / Modes:** Checks flag/bitmask branch(es): `dwFlags & 0x60000000`; Reports failure details via thread-local `SetLastError` / `RtlSetLastWin32Error`.
 - **Direct Callees:** `kernelbase!NlsGetCodePageFromLocale`, `kernelbase!GetCPHashNode`, `ntdll!RtlSetLastWin32Error`
@@ -28274,7 +28274,7 @@ if (res.has_value() && (*res != 0)) { /* consume *res */ }
 
 **Kind:** `Function` | **Ordinal:** `1127` | **RVA:** `0xDE600` | **CC:** `stdcall` | **x86 stack:** `0B`
 
-Executes Win32 Base subsystem `nls get cache update count` operation in `kernelbase.dll`; invoked by `gdi32full!CheckUpdateNLSScriptSettings`, `gdi32full!EditCreateCaret`, `gdi32full!LpkCharsetDraw`.
+Routine `NlsGetCacheUpdateCount` in the Win32 Base subsystem (`kernelbase.dll`) implements NLS get cache update count; is called by `gdi32full!CheckUpdateNLSScriptSettings`, `gdi32full!EditCreateCaret`.
 
 - **Internal Behavior / Modes:** Straight-line execution (~7 decompiled lines, zero internal branches).
 - **Callers (14 across corpus):** `gdi32full!CheckUpdateNLSScriptSettings`, `gdi32full!EditCreateCaret`, `gdi32full!LpkCharsetDraw`, `gdi32full!LpkGetTextExtentExPoint`, `gdi32full!LpkStringAnalyse`, `gdi32full!LpkUseGDIWidthCache`
@@ -28291,7 +28291,7 @@ if (res.has_value()) { /* consume *res */ }
 
 **Kind:** `Function` | **Ordinal:** `1128` | **RVA:** `0x3D800` | **CC:** `stdcall` | **x86 stack:** `4B`
 
-Executes Win32 Base subsystem `nls is user default locale` operation in `kernelbase.dll`; delegates to `kernelbase!GetCurrentNlsCache`.
+Routine `NlsIsUserDefaultLocale` in the Win32 Base subsystem (`kernelbase.dll`) implements NLS is user default locale; invokes `kernelbase!GetCurrentNlsCache`.
 
 - **Internal Behavior / Modes:** Straight-line execution (~7 decompiled lines, zero internal branches).
 - **Direct Callees:** `kernelbase!GetCurrentNlsCache`
@@ -28313,7 +28313,7 @@ if (res.has_value() && (*res != 0)) { /* consume *res */ }
 
 **Kind:** `Function` | **Ordinal:** `1129` | **RVA:** `0xB5980` | **CC:** `stdcall` | **x86 stack:** `8B`
 
-Executes Win32 Base subsystem `nls update locale` operation in `kernelbase.dll`; delegates to `kernelbase!GetCurrentNlsCache`, `kernelbase!NlsSetUserLocale`, `kernelbase!IsUnspecifiedLcid`, `kernelbase!NlsIsInteractiveUserProcess`; reaches syscall(s) `NtSetDefaultLocale`, `NtAlertThreadByThreadIdEx`, `NtAllocateVirtualMemory`.
+Routine `NlsUpdateLocale` in the Win32 Base subsystem (`kernelbase.dll`) implements NLS update locale; invokes `kernelbase!GetCurrentNlsCache`, `kernelbase!NlsSetUserLocale`, `kernelbase!IsUnspecifiedLcid`; reaches syscall(s) `NtSetDefaultLocale`, `NtAlertThreadByThreadIdEx`.
 
 - **Internal Behavior / Modes:** Maps `NTSTATUS` to Win32 error code via `RtlNtStatusToDosError`; Validates nullable/required pointer parameter(s) before body execution.
 - **Direct Callees:** `kernelbase!GetCurrentNlsCache`, `kernelbase!NlsSetUserLocale`, `kernelbase!IsUnspecifiedLcid`, `kernelbase!NlsIsInteractiveUserProcess`, `ntdll!NtSetDefaultLocale`, `ntdll!RtlNtStatusToDosError`, `kernelbase!UpdateUserLocaleLcidRegistryKey`, `kernelbase!CsrBasepNlsUpdateCacheCount`, `ntdll!RtlPublishWnfStateData`, `kernelbase!NlsCompareLocaleNames`
@@ -28337,7 +28337,7 @@ if (res.has_value()) { /* consume *res */ }
 
 **Kind:** `Function` | **Ordinal:** `1130` | **RVA:** `0x1339F0` | **CC:** `stdcall` | **x86 stack:** `8B`
 
-Executes Win32 Base subsystem `nls update system locale` operation in `kernelbase.dll`; delegates to `ntdll!RtlLocaleNameToLcid`, `ntdll!NtSetDefaultLocale`, `kernelbase!SetupSystemLocaleHashNode`, `ntdll!RtlNtStatusToDosError`; reaches syscall(s) `NtClose`, `NtCreateSection`, `NtInitializeNlsFiles`.
+Routine `NlsUpdateSystemLocale` in the Win32 Base subsystem (`kernelbase.dll`) implements NLS update system locale; invokes `ntdll!RtlLocaleNameToLcid`, `ntdll!NtSetDefaultLocale`, `kernelbase!SetupSystemLocaleHashNode`; reaches syscall(s) `NtClose`, `NtCreateSection`.
 
 - **Internal Behavior / Modes:** Checks flag/bitmask branch(es): `DefaultLocaleId & 0x3FF`; Maps `NTSTATUS` to Win32 error code via `RtlNtStatusToDosError`.
 - **Direct Callees:** `ntdll!RtlLocaleNameToLcid`, `ntdll!NtSetDefaultLocale`, `kernelbase!SetupSystemLocaleHashNode`, `ntdll!RtlNtStatusToDosError`
@@ -28361,7 +28361,7 @@ if (res.has_value()) { /* consume *res */ }
 
 **Kind:** `Function` | **Ordinal:** `1131` | **RVA:** `0x406B0` | **CC:** `stdcall` | **x86 stack:** `8B`
 
-Executes Win32 Base subsystem `nls validate locale` operation in `kernelbase.dll`; delegates to `ntdll!RtlAcquireSRWLockExclusive`, `kernelbase!MakeLocHashNode`, `kernelbase!MakeNamedLocaleHashNode`, `ntdll!RtlReleaseSRWLockExclusive`; reaches syscall(s) `NtAlertThreadByThreadIdEx`, `NtTerminateProcess`, `NtWaitForAlertByThreadId`; synchronizes via `RtlAcquireSRWLockExclusive`.
+Routine `NlsValidateLocale` in the Win32 Base subsystem (`kernelbase.dll`) implements NLS validate locale; invokes `ntdll!RtlAcquireSRWLockExclusive`, `kernelbase!MakeLocHashNode`, `kernelbase!MakeNamedLocaleHashNode`; reaches syscall(s) `NtAlertThreadByThreadIdEx`, `NtTerminateProcess` and returns object handle.
 
 - **Internal Behavior / Modes:** Reads process state from `PEB` (`NtCurrentPeb()`); Accesses per-thread `TEB` state (`NtCurrentTeb()`); Reports failure details via thread-local `SetLastError` / `RtlSetLastWin32Error`; Dynamically allocates temporary or output heap memory; Acquires synchronization primitive(s): `RtlAcquireSRWLockExclusive`; Consults Windows feature-staging gate (`Feature_*` / WIL).
 - **Synchronization / Locks:** `RtlAcquireSRWLockExclusive`, `Interlocked Atomic`, `SRW Lock`
@@ -28372,7 +28372,7 @@ Executes Win32 Base subsystem `nls validate locale` operation in `kernelbase.dll
 
 | # | Parameter | Type | Dir | Size (x64/x86) | Description |
 | ---: | :--- | :--- | :---: | :---: | :--- |
-| 0 | `outValue` | `std::uint32_t*` | `out` | `8/4B` | Pointer (`std::uint32_t*`) to caller-supplied storage receiving out value on output. |
+| 0 | `lcid2` | `std::uint32_t*` | `out` | `8/4B` | Writable `std::uint32_t*` destination populated by `NlsValidateLocale` with NLS/MUI locale and collation output data. |
 | 1 | `value` | `std::int32_t` | `in` | `4/4B` | Value parameter (`std::int32_t`) specifying value. |
 
 - **Returns:** `std::uint32_t*`: valid handle/pointer on success; `nullptr` (or `INVALID_HANDLE_VALUE`) on failure with `GetLastError()` set.
@@ -28416,7 +28416,7 @@ const bool ok = result && *result == 2 && text[0] == 0xE9 && !text[1];
 
 **Kind:** `Forwarded` | **Ordinal:** `1133` | **CC:** `stdcall` | **x86 stack:** `16B` | **Forwards to:** `NTDLL.RtlNotifyFeatureToggleUsage`
 
-Delivers notification for feature toggle usage within the NT runtime library; delegates to `ntdll!__ft_record_impression`, `ntdll!RtlpFtQueryConfiguration`, `ntdll!__ft_has_proxy`, `ntdll!RtlpFtSendUsageNotification`; reaches syscall(s) `NtAlertThreadByThreadIdEx`, `NtClose`, `NtProtectVirtualMemory`. (Forwarded directly from `kernelbase!NotifyFeatureToggleUsage` to `NTDLL.RtlNotifyFeatureToggleUsage`.)
+Export `NotifyFeatureToggleUsage` in `kernelbase.dll` dispatches notification for feature toggle usage; it resolves at load time via PE export forwarding to `NTDLL.RtlNotifyFeatureToggleUsage`; reaches `ntdll!RtlNotifyFeatureToggleUsage` and transitions through `NtAlertThreadByThreadIdEx`, `NtClose`.
 
 - **Internal Behavior / Modes:** PE export forwarder resolving to `ntdll!RtlNotifyFeatureToggleUsage`; Validates nullable/required pointer parameter(s) before body execution.
 - **Direct Callees:** `ntdll!RtlNotifyFeatureToggleUsage`
@@ -28440,7 +28440,7 @@ if (res.has_value()) { /* consume *res */ }
 
 **Kind:** `Function` | **Ordinal:** `1134` | **RVA:** `0xF7CF0` | **CC:** `stdcall` | **x86 stack:** `12B`
 
-Delivers notification for mount mgr within the Win32 Base subsystem; delegates to `ntdll!RtlDosPathNameToNtPathName_U`, `ntdll!RtlInitUnicodeString`, `ntdll!RtlAllocateHeap`, `ntdll!memmove`; reaches syscall(s) `NtAlertThreadByThreadIdEx`, `NtClose`, `NtContinueEx`.
+Routine `NotifyMountMgr` in the Win32 Base subsystem (`kernelbase.dll`) dispatches notification for mount mgr; invokes `ntdll!RtlDosPathNameToNtPathName_U`, `ntdll!RtlInitUnicodeString`, `ntdll!RtlAllocateHeap`; reaches syscall(s) `NtAlertThreadByThreadIdEx`, `NtClose`.
 
 - **Internal Behavior / Modes:** Reads process state from `PEB` (`NtCurrentPeb()`); Dynamically allocates temporary or output heap memory.
 - **Direct Callees:** `ntdll!RtlDosPathNameToNtPathName_U`, `ntdll!RtlInitUnicodeString`, `ntdll!RtlAllocateHeap`, `ntdll!memmove`, `kernelbase!CreateFileW`, `kernelbase!DeviceIoControl`, `kernelbase!CloseHandle`, `ntdll!RtlFreeHeap`
@@ -28465,7 +28465,7 @@ if (res.has_value()) { /* consume *res */ }
 
 **Kind:** `Function` | **Ordinal:** `1135` | **RVA:** `0x10D2D0` | **CC:** `stdcall` | **x86 stack:** `4B`
 
-Delivers notification for redirected string change within the Win32 Base subsystem; delegates to `kernelbase!_LoadGlobalCacheGeneration`, `kernelbase!_SetGlobalCacheGeneration`, `kernelbase!RtlStringCchPrintfW`, `ntdll!RtlNtStatusToDosError`; reaches syscall(s) `NtAlertThreadByThreadIdEx`, `NtQueryVirtualMemory`, `NtSetInformationThread`; propagates failure codes via `SetLastError()`.
+Routine `NotifyRedirectedStringChange` in the Win32 Base subsystem (`kernelbase.dll`) dispatches notification for redirected string change; invokes `kernelbase!_LoadGlobalCacheGeneration`, `ntdll!RtlSetLastWin32Error`, `kernelbase!_SetGlobalCacheGeneration`; reaches syscall(s) `NtAlertThreadByThreadIdEx`, `NtQueryVirtualMemory`.
 
 - **Internal Behavior / Modes:** Maps `NTSTATUS` to Win32 error code via `RtlNtStatusToDosError`; Validates nullable/required pointer parameter(s) before body execution.
 - **Direct Callees:** `kernelbase!_LoadGlobalCacheGeneration`, `ntdll!RtlSetLastWin32Error`, `kernelbase!_SetGlobalCacheGeneration`, `kernelbase!RtlStringCchPrintfW`, `ntdll!RtlNtStatusToDosError`, `kernelbase!_RefreshCacheForUser`
@@ -28488,7 +28488,7 @@ if (res.has_value() && (*res != 0)) { /* consume *res */ }
 
 **Kind:** `Function` | **Ordinal:** `1136` | **RVA:** `0xFA430` | **CC:** `stdcall` | **x86 stack:** `12B`
 
-Executes Kernel Object Manager `ject close audit alarm w` operation in `kernelbase.dll` (UTF-16 wide-character variant); delegates to `ntdll!RtlInitUnicodeString`, `ntdll!NtCloseObjectAuditAlarm`; reaches syscall(s) `NtCloseObjectAuditAlarm`; propagates failure codes via `SetLastError()`.
+Routine `ObjectCloseAuditAlarmW` in the Win32 Base subsystem (`kernelbase.dll`) implements object close audit alarm (UTF-16 wide-character variant); invokes `ntdll!RtlInitUnicodeString`, `ntdll!NtCloseObjectAuditAlarm`, `kernelbase!BaseSetLastNTError`; reaches syscall(s) `NtCloseObjectAuditAlarm`.
 
 - **Internal Behavior / Modes:** Translates failing `NTSTATUS` into Win32 `GetLastError()` via `BaseSetLastNTError`.
 - **Direct Callees:** `ntdll!RtlInitUnicodeString`, `ntdll!NtCloseObjectAuditAlarm`, `kernelbase!BaseSetLastNTError`
@@ -28513,7 +28513,7 @@ if (res.has_value() && (*res != 0)) { /* consume *res */ }
 
 **Kind:** `Function` | **Ordinal:** `1137` | **RVA:** `0x181AE0` | **CC:** `stdcall` | **x86 stack:** `12B`
 
-Executes Kernel Object Manager `ject delete audit alarm w` operation in `kernelbase.dll` (UTF-16 wide-character variant); delegates to `ntdll!RtlInitUnicodeString`, `ntdll!NtDeleteObjectAuditAlarm`; reaches syscall(s) `NtDeleteObjectAuditAlarm`; propagates failure codes via `SetLastError()`.
+Routine `ObjectDeleteAuditAlarmW` in the Win32 Base subsystem (`kernelbase.dll`) implements object delete audit alarm (UTF-16 wide-character variant); invokes `ntdll!RtlInitUnicodeString`, `ntdll!NtDeleteObjectAuditAlarm`, `kernelbase!BaseSetLastNTError`; reaches syscall(s) `NtDeleteObjectAuditAlarm`.
 
 - **Internal Behavior / Modes:** Translates failing `NTSTATUS` into Win32 `GetLastError()` via `BaseSetLastNTError`.
 - **Direct Callees:** `ntdll!RtlInitUnicodeString`, `ntdll!NtDeleteObjectAuditAlarm`, `kernelbase!BaseSetLastNTError`
@@ -28538,7 +28538,7 @@ if (res.has_value() && (*res != 0)) { /* consume *res */ }
 
 **Kind:** `Function` | **Ordinal:** `1138` | **RVA:** `0xF4390` | **CC:** `stdcall` | **x86 stack:** `48B`
 
-Executes Kernel Object Manager `ject open audit alarm w` operation in `kernelbase.dll` (UTF-16 wide-character variant); delegates to `ntdll!RtlInitUnicodeString`, `ntdll!NtOpenObjectAuditAlarm`; reaches syscall(s) `NtOpenObjectAuditAlarm`; propagates failure codes via `SetLastError()`.
+Routine `ObjectOpenAuditAlarmW` in the Win32 Base subsystem (`kernelbase.dll`) implements object open audit alarm (UTF-16 wide-character variant); invokes `ntdll!RtlInitUnicodeString`, `ntdll!NtOpenObjectAuditAlarm`, `kernelbase!BaseSetLastNTError`; reaches syscall(s) `NtOpenObjectAuditAlarm`.
 
 - **Internal Behavior / Modes:** Translates failing `NTSTATUS` into Win32 `GetLastError()` via `BaseSetLastNTError`.
 - **Direct Callees:** `ntdll!RtlInitUnicodeString`, `ntdll!NtOpenObjectAuditAlarm`, `kernelbase!BaseSetLastNTError`
@@ -28575,7 +28575,7 @@ if (res.has_value() && (*res != 0)) { /* consume *res */ }
 
 **Kind:** `Function` | **Ordinal:** `1139` | **RVA:** `0x181B50` | **CC:** `stdcall` | **x86 stack:** `24B`
 
-Executes Kernel Object Manager `ject privilege audit alarm w` operation in `kernelbase.dll` (UTF-16 wide-character variant); delegates to `ntdll!RtlInitUnicodeString`, `ntdll!NtPrivilegeObjectAuditAlarm`; reaches syscall(s) `NtPrivilegeObjectAuditAlarm`; propagates failure codes via `SetLastError()`.
+Routine `ObjectPrivilegeAuditAlarmW` in the Win32 Base subsystem (`kernelbase.dll`) implements object privilege audit alarm (UTF-16 wide-character variant); invokes `ntdll!RtlInitUnicodeString`, `ntdll!NtPrivilegeObjectAuditAlarm`, `kernelbase!BaseSetLastNTError`; reaches syscall(s) `NtPrivilegeObjectAuditAlarm`.
 
 - **Internal Behavior / Modes:** Translates failing `NTSTATUS` into Win32 `GetLastError()` via `BaseSetLastNTError`.
 - **Direct Callees:** `ntdll!RtlInitUnicodeString`, `ntdll!NtPrivilegeObjectAuditAlarm`, `kernelbase!BaseSetLastNTError`
@@ -28650,7 +28650,7 @@ if (res.has_value() && (*res != nullptr)) { /* consume *res */ }
 
 **Kind:** `Function` | **Ordinal:** `1142` | **RVA:** `0x1824D0` | **CC:** `stdcall` | **x86 stack:** `20B`
 
-Opens a handle or reference to dedicated memory partition within the Win32 Base subsystem; delegates to `ntdll!NtManagePartition`; reaches syscall(s) `NtManagePartition`; propagates failure codes via `SetLastError()`.
+Routine `OpenDedicatedMemoryPartition` in the Win32 Base subsystem (`kernelbase.dll`) opens dedicated memory partition; invokes `ntdll!NtManagePartition`, `kernelbase!BaseSetLastNTError`; reaches syscall(s) `NtManagePartition` and returns object handle.
 
 - **Internal Behavior / Modes:** Translates failing `NTSTATUS` into Win32 `GetLastError()` via `BaseSetLastNTError`.
 - **Direct Callees:** `ntdll!NtManagePartition`, `kernelbase!BaseSetLastNTError`
@@ -28803,7 +28803,7 @@ if (res.has_value() && (*res != nullptr)) { /* consume *res */ }
 
 **Kind:** `Function` | **Ordinal:** `1148` | **RVA:** `0x88050` | **CC:** `stdcall` | **x86 stack:** `12B`
 
-Opens a handle or reference to globalization user settings key within the Win32 Base subsystem; delegates to `ntdll!RtlOpenCurrentUser`, `kernelbase!OpenGlobalizationUserSettingsKey_ForSingleUserModel`, `ntdll!RtlIsMultiSessionSku`, `kernelbase!OpenGlobalizationUserSettingsKey_ForMua`; reaches syscall(s) `NtOpenKey`.
+Routine `OpenGlobalizationUserSettingsKey` in the Win32 Base subsystem (`kernelbase.dll`) opens globalization user settings key; invokes `ntdll!RtlOpenCurrentUser`, `kernelbase!OpenGlobalizationUserSettingsKey_ForSingleUserModel`, `ntdll!RtlIsMultiSessionSku`; reaches syscall(s) `NtOpenKey`.
 
 - **Internal Behavior / Modes:** Validates nullable/required pointer parameter(s) before body execution.
 - **Direct Callees:** `ntdll!RtlOpenCurrentUser`, `kernelbase!OpenGlobalizationUserSettingsKey_ForSingleUserModel`, `ntdll!RtlIsMultiSessionSku`, `kernelbase!OpenGlobalizationUserSettingsKey_ForMua`, `ntdll!RtlIsMultiUsersInSessionSku`
@@ -28879,7 +28879,7 @@ if (res.has_value() && (*res != 0)) { /* consume *res */ }
 
 **Kind:** `Function` | **Ordinal:** `1151` | **RVA:** `0x100A80` | **CC:** `stdcall` | **x86 stack:** `12B`
 
-Opens a handle or reference to package info by full name for machine within the Win32 Base subsystem; delegates to `kernelbase!ARI::DependencyMiniRepository::BuildFilenameForPackage`, `kernelbase!ReservedForLocalUse::OpenPackageInfoByFile`, `kernelbase!AutoPtrRtlHeapDeallocate<tag_STATE_ENUM_ITEM>`.
+Routine `OpenPackageInfoByFullNameForMachine` in the Win32 Base subsystem (`kernelbase.dll`) opens package info by full name for machine; invokes `kernelbase!ARI::DependencyMiniRepository::BuildFilenameForPackage`, `kernelbase!ReservedForLocalUse::OpenPackageInfoByFile`, `kernelbase!AutoPtrRtlHeapDeallocate<tag_STATE_ENUM_ITEM>`.
 
 - **Internal Behavior / Modes:** Validates nullable/required pointer parameter(s) before body execution.
 - **Direct Callees:** `kernelbase!ARI::DependencyMiniRepository::BuildFilenameForPackage`, `kernelbase!ReservedForLocalUse::OpenPackageInfoByFile`, `kernelbase!AutoPtrRtlHeapDeallocate<tag_STATE_ENUM_ITEM>`
@@ -28889,7 +28889,7 @@ Opens a handle or reference to package info by full name for machine within the 
 | # | Parameter | Type | Dir | Size (x64/x86) | Description |
 | ---: | :--- | :--- | :---: | :---: | :--- |
 | 0 | `context` | `void*` | `in, opt` | `8/4B` | Pointer (`void*`) referencing context storage. |
-| 1 | `contextValue` | `std::uintptr_t` | `in, opt` | `8/4B` | Value parameter (`std::uintptr_t`) specifying context value. |
+| 1 | `reservedAbiField` | `std::uintptr_t` | `in, opt` | `8/4B` | Reserved `std::uintptr_t` ABI slot not read by `OpenPackageInfoByFullNameForMachine` in Win32 kernelbase; callers should pass zero for calling-convention compatibility. |
 | 2 | `context2` | `void*` | `in, opt` | `8/4B` | Pointer (`void*`) referencing context2 storage. |
 
 - **Returns:** Returns `std::int32_t`.
@@ -28903,7 +28903,7 @@ if (res.has_value() && (*res != 0)) { /* consume *res */ }
 
 **Kind:** `Function` | **Ordinal:** `1152` | **RVA:** `0x77AD0` | **CC:** `stdcall` | **x86 stack:** `16B`
 
-Opens a handle or reference to package info by full name for user within the Win32 Base subsystem; delegates to `kernelbase!ARI::DependencyMiniRepository::BuildFilenameForPackageFo`, `kernelbase!ReservedForLocalUse::OpenPackageInfoByFile`, `kernelbase!AutoPtrRtlHeapDeallocate<tag_STATE_ENUM_ITEM>`.
+Routine `OpenPackageInfoByFullNameForUser` in the Win32 Base subsystem (`kernelbase.dll`) opens package info by full name for user; invokes `kernelbase!ARI::DependencyMiniRepository::BuildFilenameForPackageFo`, `kernelbase!ReservedForLocalUse::OpenPackageInfoByFile`, `kernelbase!AutoPtrRtlHeapDeallocate<tag_STATE_ENUM_ITEM>`.
 
 - **Internal Behavior / Modes:** Validates nullable/required pointer parameter(s) before body execution.
 - **Direct Callees:** `kernelbase!ARI::DependencyMiniRepository::BuildFilenameForPackageFo`, `kernelbase!ReservedForLocalUse::OpenPackageInfoByFile`, `kernelbase!AutoPtrRtlHeapDeallocate<tag_STATE_ENUM_ITEM>`
@@ -28928,7 +28928,7 @@ if (res.has_value() && (*res != 0)) { /* consume *res */ }
 
 **Kind:** `Function` | **Ordinal:** `1153` | **RVA:** `0xF0790` | **CC:** `stdcall` | **x86 stack:** `8B`
 
-Opens a handle or reference to private namespace w within the Win32 Base subsystem (UTF-16 wide-character variant); delegates to `ntdll!RtlInitUnicodeStringEx`, `ntdll!NtOpenPrivateNamespace`, `kernelbase!BasepAddPrefixAlias`, `ntdll!NtClose`; reaches syscall(s) `NtOpenPrivateNamespace`, `NtClose`; propagates failure codes via `SetLastError()`.
+Routine `OpenPrivateNamespaceW` in the Win32 Base subsystem (`kernelbase.dll`) opens private namespace (UTF-16 wide-character variant); invokes `ntdll!RtlInitUnicodeStringEx`, `ntdll!NtOpenPrivateNamespace`, `kernelbase!BaseSetLastNTError`; reaches syscall(s) `NtOpenPrivateNamespace`, `NtClose` and returns object handle.
 
 - **Internal Behavior / Modes:** Translates failing `NTSTATUS` into Win32 `GetLastError()` via `BaseSetLastNTError`.
 - **Direct Callees:** `ntdll!RtlInitUnicodeStringEx`, `ntdll!NtOpenPrivateNamespace`, `kernelbase!BaseSetLastNTError`, `kernelbase!BasepAddPrefixAlias`, `ntdll!NtClose`
@@ -29003,7 +29003,7 @@ if (res.has_value() && (*res != 0)) { /* consume *res */ }
 
 **Kind:** `Function` | **Ordinal:** `1156` | **RVA:** `0x5C110` | **CC:** `stdcall` | **x86 stack:** `20B`
 
-Opens a handle or reference to reg key within the Win32 Base subsystem; delegates to `ntdll!NtClose`, `ntdll!RtlOpenCurrentUser`, `ntdll!RtlInitUnicodeString`, `ntdll!NtOpenKey`; reaches syscall(s) `NtClose`, `NtOpenKey`, `NtCreateKey`.
+Routine `OpenRegKey` in the Win32 Base subsystem (`kernelbase.dll`) opens reg key; invokes `ntdll!NtClose`, `ntdll!RtlOpenCurrentUser`, `ntdll!RtlInitUnicodeString`; reaches syscall(s) `NtClose`, `NtOpenKey`.
 
 - **Internal Behavior / Modes:** Validates nullable/required pointer parameter(s) before body execution.
 - **Direct Callees:** `ntdll!NtClose`, `ntdll!RtlOpenCurrentUser`, `ntdll!RtlInitUnicodeString`, `ntdll!NtOpenKey`, `ntdll!NtCreateKey`, `kernelbase!OpenGlobalizationUserSettingsKey_ForSingleUserModel`, `ntdll!RtlIsMultiSessionSku`, `kernelbase!OpenGlobalizationUserSettingsKey_ForMua`, `ntdll!RtlIsMultiUsersInSessionSku`
@@ -29056,7 +29056,7 @@ if (res.has_value() && (*res != nullptr)) { /* consume *res */ }
 
 **Kind:** `Function` | **Ordinal:** `1158` | **RVA:** `0x1197D0` | **CC:** `stdcall` | **x86 stack:** `0B`
 
-Opens a handle or reference to state within the Win32 Base subsystem; delegates to `kernelbase!Common::StringBuilder::AppendString`, `kernelbase!Common::StringBuilder::AppendChar`, `kernelbase!wil::details::ThreadFailureCallbackHolder::ThreadFailure`, `kernelbase!StateSpace::Create`; reaches syscall(s) `NtAlertThreadByThreadIdEx`, `NtQueryVirtualMemory`, `NtSetInformationThread`; propagates failure codes via `SetLastError()`.
+Routine `OpenState` in the Win32 Base subsystem (`kernelbase.dll`) opens state; invokes `kernelbase!Common::StringBuilder::AppendString`, `kernelbase!Common::StringBuilder::AppendChar`, `kernelbase!wil::details::ThreadFailureCallbackHolder::ThreadFailure`; reaches syscall(s) `NtAlertThreadByThreadIdEx`, `NtQueryVirtualMemory`.
 
 - **Internal Behavior / Modes:** Checks flag/bitmask branch(es): `hr & 0x1FFF0000`; Reports failure details via thread-local `SetLastError` / `RtlSetLastWin32Error`; Consults Windows feature-staging gate (`Feature_*` / WIL).
 - **Direct Callees:** `kernelbase!Common::StringBuilder::AppendString`, `kernelbase!Common::StringBuilder::AppendChar`, `kernelbase!wil::details::ThreadFailureCallbackHolder::ThreadFailure`, `kernelbase!StateSpace::Create`, `kernelbase!Logging::LogApiSetError`, `ntdll!RtlSetLastWin32Error`, `kernelbase!wil::details::ThreadFailureCallbackHolder::~ThreadFailur`, `kernelbase!Common::StringBuffer::~StringBuffer`, `kernelbase!wil::details::in1diag3::FailFast_Hr`
@@ -29075,7 +29075,7 @@ if (res.has_value() && (*res != nullptr)) { /* consume *res */ }
 
 **Kind:** `Function` | **Ordinal:** `1159` | **RVA:** `0xF6650` | **CC:** `stdcall` | **x86 stack:** `8B`
 
-Opens a handle or reference to state atom within the Win32 Base subsystem; delegates to `kernelbase!<lambda_2d2d99d07462886260c774614ead2742>::<lambda_2d2d9`, `kernelbase!<lambda_285a010f9e80a91ad37f30f1bee8a5ef>::operator()`, `kernelbase!Logging::LogApiSetError`, `kernelbase!wil::details::in1diag3::FailFast_Hr`; reaches syscall(s) `NtAlertThreadByThreadIdEx`, `NtQueryVirtualMemory`, `NtSetInformationThread`; propagates failure codes via `SetLastError()`.
+Routine `OpenStateAtom` in the Win32 Base subsystem (`kernelbase.dll`) opens state atom; invokes `kernelbase!<lambda_2d2d99d07462886260c774614ead2742>::<lambda_2d2d9`, `kernelbase!<lambda_285a010f9e80a91ad37f30f1bee8a5ef>::operator()`, `ntdll!RtlSetLastWin32Error`; reaches syscall(s) `NtAlertThreadByThreadIdEx`, `NtQueryVirtualMemory` and returns object handle.
 
 - **Internal Behavior / Modes:** Checks flag/bitmask branch(es): `hr & 0x1FFF0000`; Reports failure details via thread-local `SetLastError` / `RtlSetLastWin32Error`; Consults Windows feature-staging gate (`Feature_*` / WIL).
 - **Direct Callees:** `kernelbase!<lambda_2d2d99d07462886260c774614ead2742>::<lambda_2d2d9`, `kernelbase!<lambda_285a010f9e80a91ad37f30f1bee8a5ef>::operator()`, `ntdll!RtlSetLastWin32Error`, `kernelbase!Logging::LogApiSetError`, `kernelbase!wil::details::in1diag3::FailFast_Hr`
@@ -29100,7 +29100,7 @@ if (res.has_value() && (*res != nullptr)) { /* consume *res */ }
 
 **Kind:** `Function` | **Ordinal:** `1160` | **RVA:** `0x1198F0` | **CC:** `stdcall` | **x86 stack:** `8B`
 
-Opens a handle or reference to state explicit within the Win32 Base subsystem; delegates to `kernelbase!Common::StringBuilder::AppendString`, `kernelbase!Common::StringBuilder::AppendChar`, `kernelbase!wil::details::ThreadFailureCallbackHolder::ThreadFailure`, `kernelbase!<lambda_e5592f42e9dcd1e984d87ec8360f1d41>::operator()`; reaches syscall(s) `NtAlertThreadByThreadIdEx`, `NtQueryVirtualMemory`, `NtSetInformationThread`; propagates failure codes via `SetLastError()`.
+Routine `OpenStateExplicit` in the Win32 Base subsystem (`kernelbase.dll`) opens state explicit; invokes `kernelbase!Common::StringBuilder::AppendString`, `kernelbase!Common::StringBuilder::AppendChar`, `kernelbase!wil::details::ThreadFailureCallbackHolder::ThreadFailure`; reaches syscall(s) `NtAlertThreadByThreadIdEx`, `NtQueryVirtualMemory`.
 
 - **Internal Behavior / Modes:** Checks flag/bitmask branch(es): `hr & 0x1FFF0000`; Reports failure details via thread-local `SetLastError` / `RtlSetLastWin32Error`; Consults Windows feature-staging gate (`Feature_*` / WIL).
 - **Direct Callees:** `kernelbase!Common::StringBuilder::AppendString`, `kernelbase!Common::StringBuilder::AppendChar`, `kernelbase!wil::details::ThreadFailureCallbackHolder::ThreadFailure`, `kernelbase!<lambda_e5592f42e9dcd1e984d87ec8360f1d41>::operator()`, `kernelbase!Logging::LogApiSetError`, `ntdll!RtlSetLastWin32Error`, `kernelbase!wil::details::ThreadFailureCallbackHolder::~ThreadFailur`, `kernelbase!Common::StringBuffer::~StringBuffer`, `kernelbase!wil::details::in1diag3::FailFast_Hr`
@@ -29110,7 +29110,7 @@ Opens a handle or reference to state explicit within the Win32 Base subsystem; d
 
 | # | Parameter | Type | Dir | Size (x64/x86) | Description |
 | ---: | :--- | :--- | :---: | :---: | :--- |
-| 0 | `contextValue` | `std::uintptr_t` | `in, opt` | `8/4B` | Value parameter (`std::uintptr_t`) specifying context value. |
+| 0 | `__int64` | `std::uintptr_t` | `in, opt` | `8/4B` | `std::uintptr_t` argument (`__int64`) recovered from cross-module export declaration for Win32 kernelbase routine `OpenStateExplicit`. |
 | 1 | `wideBuffer` | `wchar_t*` | `inout` | `8/4B` | Pointer to a writable UTF-16LE wide-character buffer for wide buffer. |
 
 - **Returns:** `std::uintptr_t`: non-zero on success; `0` on failure with `GetLastError()` populated.
@@ -29125,7 +29125,7 @@ if (res.has_value()) { /* consume *res */ }
 
 **Kind:** `Function` | **Ordinal:** `1161` | **RVA:** `0x119A10` | **CC:** `stdcall` | **x86 stack:** `8B`
 
-Opens a handle or reference to state explicit for user sid within the Win32 Base subsystem; delegates to `kernelbase!Common::StringBuilder::AppendString`, `kernelbase!Common::StringBuilder::AppendChar`, `kernelbase!wil::details::ThreadFailureCallbackHolder::ThreadFailure`, `kernelbase!<lambda_5d61a185514c92d1ad1255d4e75f8ab8>::operator()`; reaches syscall(s) `NtAlertThreadByThreadIdEx`, `NtQueryVirtualMemory`, `NtSetInformationThread`; propagates failure codes via `SetLastError()`.
+Routine `OpenStateExplicitForUserSid` in the Win32 Base subsystem (`kernelbase.dll`) opens state explicit for user SID; invokes `kernelbase!Common::StringBuilder::AppendString`, `kernelbase!Common::StringBuilder::AppendChar`, `kernelbase!wil::details::ThreadFailureCallbackHolder::ThreadFailure`; reaches syscall(s) `NtAlertThreadByThreadIdEx`, `NtQueryVirtualMemory`.
 
 - **Internal Behavior / Modes:** Checks flag/bitmask branch(es): `hr & 0x1FFF0000`; Reports failure details via thread-local `SetLastError` / `RtlSetLastWin32Error`; Consults Windows feature-staging gate (`Feature_*` / WIL).
 - **Direct Callees:** `kernelbase!Common::StringBuilder::AppendString`, `kernelbase!Common::StringBuilder::AppendChar`, `kernelbase!wil::details::ThreadFailureCallbackHolder::ThreadFailure`, `kernelbase!<lambda_5d61a185514c92d1ad1255d4e75f8ab8>::operator()`, `kernelbase!Logging::LogApiSetError`, `ntdll!RtlSetLastWin32Error`, `kernelbase!wil::details::ThreadFailureCallbackHolder::~ThreadFailur`, `kernelbase!Common::StringBuffer::~StringBuffer`, `kernelbase!wil::details::in1diag3::FailFast_Hr`
@@ -29135,8 +29135,8 @@ Opens a handle or reference to state explicit for user sid within the Win32 Base
 
 | # | Parameter | Type | Dir | Size (x64/x86) | Description |
 | ---: | :--- | :--- | :---: | :---: | :--- |
-| 0 | `contextValue` | `std::uintptr_t` | `in, opt` | `8/4B` | Value parameter (`std::uintptr_t`) specifying context value. |
-| 1 | `contextValue2` | `std::uintptr_t` | `in, opt` | `8/4B` | Value parameter (`std::uintptr_t`) specifying context value2. |
+| 0 | `baseSubject` | `std::uintptr_t` | `in, opt` | `8/4B` | `std::uintptr_t` Win32 kernelbase argument consumed by `OpenStateExplicitForUserSid` when dispatching through `Common::StringBuilder::AppendString`. |
+| 1 | `baseAttribute` | `std::uintptr_t` | `in, opt` | `8/4B` | `std::uintptr_t` Win32 kernelbase argument consumed by `OpenStateExplicitForUserSid` when dispatching through `Common::StringBuilder::AppendString`. |
 
 - **Returns:** `std::uintptr_t`: non-zero on success; `0` on failure with `GetLastError()` populated.
 - **Possible Error / Status Codes:** `STATUS_STACK_BUFFER_OVERRUN`, `STATUS_INVALID_PARAMETER`, `STATUS_NOT_IMPLEMENTED`, `STATUS_RESOURCE_NOT_OWNED`, `STATUS_THREAD_IS_TERMINATING`, `STATUS_SUCCESS`, `STATUS_ACCESS_DENIED`, `STATUS_NOT_SUPPORTED`
@@ -29149,7 +29149,7 @@ if (res.has_value()) { /* consume *res */ }
 
 **Kind:** `Function` | **Ordinal:** `1162` | **RVA:** `0x119B30` | **CC:** `stdcall` | **x86 stack:** `8B`
 
-Opens a handle or reference to state explicit for user sid string within the Win32 Base subsystem; delegates to `kernelbase!Common::StringBuilder::AppendString`, `kernelbase!Common::StringBuilder::AppendChar`, `kernelbase!wil::details::ThreadFailureCallbackHolder::ThreadFailure`, `kernelbase!<lambda_87d0edfd12eef1d5a51b488e21cdc16d>::operator()`; reaches syscall(s) `NtAlertThreadByThreadIdEx`, `NtQueryVirtualMemory`, `NtSetInformationThread`; propagates failure codes via `SetLastError()`.
+Routine `OpenStateExplicitForUserSidString` in the Win32 Base subsystem (`kernelbase.dll`) opens state explicit for user SID string; invokes `kernelbase!Common::StringBuilder::AppendString`, `kernelbase!Common::StringBuilder::AppendChar`, `kernelbase!wil::details::ThreadFailureCallbackHolder::ThreadFailure`; reaches syscall(s) `NtAlertThreadByThreadIdEx`, `NtQueryVirtualMemory`.
 
 - **Internal Behavior / Modes:** Checks flag/bitmask branch(es): `hr & 0x1FFF0000`; Reports failure details via thread-local `SetLastError` / `RtlSetLastWin32Error`; Consults Windows feature-staging gate (`Feature_*` / WIL).
 - **Direct Callees:** `kernelbase!Common::StringBuilder::AppendString`, `kernelbase!Common::StringBuilder::AppendChar`, `kernelbase!wil::details::ThreadFailureCallbackHolder::ThreadFailure`, `kernelbase!<lambda_87d0edfd12eef1d5a51b488e21cdc16d>::operator()`, `kernelbase!Logging::LogApiSetError`, `ntdll!RtlSetLastWin32Error`, `kernelbase!wil::details::ThreadFailureCallbackHolder::~ThreadFailur`, `kernelbase!Common::StringBuffer::~StringBuffer`, `kernelbase!wil::details::in1diag3::FailFast_Hr`
@@ -29159,8 +29159,8 @@ Opens a handle or reference to state explicit for user sid string within the Win
 
 | # | Parameter | Type | Dir | Size (x64/x86) | Description |
 | ---: | :--- | :--- | :---: | :---: | :--- |
-| 0 | `contextValue` | `std::uintptr_t` | `in, opt` | `8/4B` | Value parameter (`std::uintptr_t`) specifying context value. |
-| 1 | `contextValue2` | `std::uintptr_t` | `in, opt` | `8/4B` | Value parameter (`std::uintptr_t`) specifying context value2. |
+| 0 | `baseSubject` | `std::uintptr_t` | `in, opt` | `8/4B` | `std::uintptr_t` Win32 kernelbase argument consumed by `OpenStateExplicitForUserSidString` when dispatching through `Common::StringBuilder::AppendString`. |
+| 1 | `baseAttribute` | `std::uintptr_t` | `in, opt` | `8/4B` | `std::uintptr_t` Win32 kernelbase argument consumed by `OpenStateExplicitForUserSidString` when dispatching through `Common::StringBuilder::AppendString`. |
 
 - **Returns:** `std::uintptr_t`: non-zero on success; `0` on failure with `GetLastError()` populated.
 - **Possible Error / Status Codes:** `STATUS_STACK_BUFFER_OVERRUN`, `STATUS_INVALID_PARAMETER`, `STATUS_NOT_IMPLEMENTED`, `STATUS_RESOURCE_NOT_OWNED`, `STATUS_THREAD_IS_TERMINATING`, `STATUS_SUCCESS`, `STATUS_ACCESS_DENIED`, `STATUS_NOT_SUPPORTED`
@@ -29294,7 +29294,7 @@ if (auto res = CbNt::Layers::KernelBase::InvokeOutputDebugStringW(L""); !res.has
 
 **Kind:** `Function` | **Ordinal:** `1168` | **RVA:** `0x13F4E0` | **CC:** `stdcall` | **x86 stack:** `16B`
 
-Executes Win32 Base subsystem `override roaming data modification times in range` operation in `kernelbase.dll`; delegates to `kernelbase!<lambda_9aa3add3aadc9a319c3c6f8c1b5514fa>::<lambda_9aa3a`, `kernelbase!<lambda_54c646300fbfb38def78e002145b292b>::operator()`, `kernelbase!Logging::LogApiSetError`, `kernelbase!wil::details::in1diag3::_Log_Hr`; reaches syscall(s) `NtAlertThreadByThreadIdEx`, `NtQueryVirtualMemory`, `NtSetInformationThread`; propagates failure codes via `SetLastError()`.
+Routine `OverrideRoamingDataModificationTimesInRange` in the Win32 Base subsystem (`kernelbase.dll`) implements override roaming data modification times in range; invokes `kernelbase!<lambda_9aa3add3aadc9a319c3c6f8c1b5514fa>::<lambda_9aa3a`, `kernelbase!<lambda_54c646300fbfb38def78e002145b292b>::operator()`, `kernelbase!Logging::LogApiSetError`; reaches syscall(s) `NtAlertThreadByThreadIdEx`, `NtQueryVirtualMemory`.
 
 - **Internal Behavior / Modes:** Checks flag/bitmask branch(es): `hr & 0x1FFF0000`; Reports failure details via thread-local `SetLastError` / `RtlSetLastWin32Error`; Consults Windows feature-staging gate (`Feature_*` / WIL).
 - **Direct Callees:** `kernelbase!<lambda_9aa3add3aadc9a319c3c6f8c1b5514fa>::<lambda_9aa3a`, `kernelbase!<lambda_54c646300fbfb38def78e002145b292b>::operator()`, `kernelbase!Logging::LogApiSetError`, `kernelbase!wil::details::in1diag3::_Log_Hr`, `kernelbase!wil::details::in1diag3::FailFast_Hr`, `ntdll!RtlSetLastWin32Error`
@@ -29304,9 +29304,9 @@ Executes Win32 Base subsystem `override roaming data modification times in range
 
 | # | Parameter | Type | Dir | Size (x64/x86) | Description |
 | ---: | :--- | :--- | :---: | :---: | :--- |
-| 0 | `contextValue` | `std::uintptr_t` | `in, opt` | `8/4B` | Value parameter (`std::uintptr_t`) specifying context value. |
-| 1 | `contextValue2` | `std::uintptr_t` | `in, opt` | `8/4B` | Value parameter (`std::uintptr_t`) specifying context value2. |
-| 2 | `contextValue3` | `std::uintptr_t` | `in, opt` | `8/4B` | Value parameter (`std::uintptr_t`) specifying context value3. |
+| 0 | `baseSubject` | `std::uintptr_t` | `in, opt` | `8/4B` | `std::uintptr_t` Win32 kernelbase argument consumed by `OverrideRoamingDataModificationTimesInRange` when dispatching through `<lambda_9aa3add3aadc9a319c3c6f8c1b5514fa>::<lambda_9aa3a`. |
+| 1 | `baseAttribute` | `std::uintptr_t` | `in, opt` | `8/4B` | `std::uintptr_t` Win32 kernelbase argument consumed by `OverrideRoamingDataModificationTimesInRange` when dispatching through `<lambda_9aa3add3aadc9a319c3c6f8c1b5514fa>::<lambda_9aa3a`. |
+| 2 | `baseControl` | `std::uintptr_t` | `in, opt` | `8/4B` | `std::uintptr_t` Win32 kernelbase argument consumed by `OverrideRoamingDataModificationTimesInRange` when dispatching through `<lambda_9aa3add3aadc9a319c3c6f8c1b5514fa>::<lambda_9aa3a`. |
 | 3 | `outPointer` | `void**` | `out` | `8/4B` | Address of a pointer variable (`void**`) that receives the returned out pointer. |
 
 - **Returns:** `std::int32_t`: non-zero on success; `0` on failure with `GetLastError()` populated.
@@ -29441,7 +29441,7 @@ const bool sized = status && *status == ERROR_INSUFFICIENT_BUFFER && packageFami
 
 **Kind:** `Function` | **Ordinal:** `1173` | **RVA:** `0x14E500` | **CC:** `stdcall` | **x86 stack:** `12B`
 
-Executes AppModel package `family name from product id` operation in `kernelbase.dll`; delegates to `kernelbase!ReservedForLocalUse::FormatPackageId`, `kernelbase!ARI::Identity::Convert<...>::PackageFamilyNameFromId`.
+Routine `PackageFamilyNameFromProductId` in the Win32 Base subsystem (`kernelbase.dll`) implements package family name from product id; invokes `kernelbase!ReservedForLocalUse::FormatPackageId`, `kernelbase!ARI::Identity::Convert<...>::PackageFamilyNameFromId`.
 
 - **Internal Behavior / Modes:** Validates nullable/required pointer parameter(s) before body execution.
 - **Direct Callees:** `kernelbase!ReservedForLocalUse::FormatPackageId`, `kernelbase!ARI::Identity::Convert<...>::PackageFamilyNameFromId`
@@ -29451,7 +29451,7 @@ Executes AppModel package `family name from product id` operation in `kernelbase
 | ---: | :--- | :--- | :---: | :---: | :--- |
 | 0 | `inputBuffer` | `const void*` | `in` | `8/4B` | Read-only pointer (`const void*`) supplying input buffer input data. |
 | 1 | `inputBuffer2` | `const void*` | `in` | `8/4B` | Read-only pointer (`const void*`) supplying input buffer2 input data. |
-| 2 | `param` | `std::uint16_t*` | `in` | `8/4B` | Pointer to a writable UTF-16LE wide-character buffer for param. |
+| 2 | `packageFamilyName` | `std::uint16_t*` | `in` | `8/4B` | `std::uint16_t*` argument forwarded by `PackageFamilyNameFromProductId` directly into `PackageFamilyNameFromProductId` (slot 0) during AppModel package or activation context processing. |
 
 - **Returns:** Returns `std::int32_t`.
 - **Possible Error / Status Codes:** `S_OK`
@@ -29529,7 +29529,7 @@ const bool sized = status && *status == ERROR_INSUFFICIENT_BUFFER && packageFull
 
 **Kind:** `Function` | **Ordinal:** `1176` | **RVA:** `0x14E4F0` | **CC:** `stdcall` | **x86 stack:** `20B`
 
-Executes AppModel package `full name from product id` operation in `kernelbase.dll`; invoked by `kernel.appcore!ApplicationUserModelIdFromProductId`, `kernel.appcore!PackageFullNameFromProductId`, `kernel.appcore!PackageIdFromProductId`.
+Routine `PackageFullNameFromProductId` in the Win32 Base subsystem (`kernelbase.dll`) implements package full name from product id; is called by `kernel.appcore!ApplicationUserModelIdFromProductId`, `kernel.appcore!PackageFullNameFromProductId`.
 
 - **Internal Behavior / Modes:** Straight-line execution (~11 decompiled lines, zero internal branches).
 - **Callers (5 across corpus):** `kernel.appcore!ApplicationUserModelIdFromProductId`, `kernel.appcore!PackageFullNameFromProductId`, `kernel.appcore!PackageIdFromProductId`, `kernel.appcore!PackageRelativeApplicationIdFromProductId`, `kernel.appcore!ProductIdFromPackageFamilyName`
@@ -29537,11 +29537,11 @@ Executes AppModel package `full name from product id` operation in `kernelbase.d
 
 | # | Parameter | Type | Dir | Size (x64/x86) | Description |
 | ---: | :--- | :--- | :---: | :---: | :--- |
-| 0 | `unused1` | `std::uintptr_t` | `in` | `8/4B` | Value parameter (`std::uintptr_t`) specifying unused1. |
-| 1 | `unused2` | `std::uintptr_t` | `in` | `8/4B` | Value parameter (`std::uintptr_t`) specifying unused2. |
-| 2 | `unused3` | `std::uintptr_t` | `in` | `8/4B` | Value parameter (`std::uintptr_t`) specifying unused3. |
-| 3 | `unused4` | `std::uintptr_t` | `in` | `8/4B` | Value parameter (`std::uintptr_t`) specifying unused4. |
-| 4 | `unused5` | `std::uintptr_t` | `in` | `8/4B` | Value parameter (`std::uintptr_t`) specifying unused5. |
+| 0 | `reservedAbiField` | `std::uintptr_t` | `in` | `8/4B` | Reserved `std::uintptr_t` ABI slot not read by `PackageFullNameFromProductId` in AppModel package or activation context; callers should pass zero for calling-convention compatibility. |
+| 1 | `reservedAbiFieldPrimary` | `std::uintptr_t` | `in` | `8/4B` | Reserved `std::uintptr_t` ABI slot not read by `PackageFullNameFromProductId` in AppModel package or activation context; callers should pass zero for calling-convention compatibility. |
+| 2 | `reservedAbiFieldSecondary` | `std::uintptr_t` | `in` | `8/4B` | Reserved `std::uintptr_t` ABI slot not read by `PackageFullNameFromProductId` in AppModel package or activation context; callers should pass zero for calling-convention compatibility. |
+| 3 | `reservedAbiFieldTertiary` | `std::uintptr_t` | `in` | `8/4B` | Reserved `std::uintptr_t` ABI slot not read by `PackageFullNameFromProductId` in AppModel package or activation context; callers should pass zero for calling-convention compatibility. |
+| 4 | `reservedAbiFieldQuaternary` | `std::uintptr_t` | `in` | `8/4B` | Reserved `std::uintptr_t` ABI slot not read by `PackageFullNameFromProductId` in AppModel package or activation context; callers should pass zero for calling-convention compatibility. |
 
 - **Returns:** Returns `std::int32_t`.
 - **Status and boundary behavior** None observed in Build 26340 binary control flow (direct scalar/pointer return).
@@ -29609,7 +29609,7 @@ const bool sized = status && *status == ERROR_INSUFFICIENT_BUFFER && bufferLengt
 
 **Kind:** `Function` | **Ordinal:** `1179` | **RVA:** `0x14E4F0` | **CC:** `stdcall` | **x86 stack:** `24B`
 
-Executes AppModel package `id from product id` operation in `kernelbase.dll`; invoked by `kernel.appcore!ApplicationUserModelIdFromProductId`, `kernel.appcore!PackageFullNameFromProductId`, `kernel.appcore!PackageIdFromProductId`.
+Routine `PackageIdFromProductId` in the Win32 Base subsystem (`kernelbase.dll`) implements package id from product id; is called by `kernel.appcore!ApplicationUserModelIdFromProductId`, `kernel.appcore!PackageFullNameFromProductId`.
 
 - **Internal Behavior / Modes:** Straight-line execution (~11 decompiled lines, zero internal branches).
 - **Callers (5 across corpus):** `kernel.appcore!ApplicationUserModelIdFromProductId`, `kernel.appcore!PackageFullNameFromProductId`, `kernel.appcore!PackageIdFromProductId`, `kernel.appcore!PackageRelativeApplicationIdFromProductId`, `kernel.appcore!ProductIdFromPackageFamilyName`
@@ -29617,12 +29617,12 @@ Executes AppModel package `id from product id` operation in `kernelbase.dll`; in
 
 | # | Parameter | Type | Dir | Size (x64/x86) | Description |
 | ---: | :--- | :--- | :---: | :---: | :--- |
-| 0 | `unused1` | `std::uintptr_t` | `in` | `8/4B` | Value parameter (`std::uintptr_t`) specifying unused1. |
-| 1 | `unused2` | `std::uintptr_t` | `in` | `8/4B` | Value parameter (`std::uintptr_t`) specifying unused2. |
-| 2 | `unused3` | `std::uintptr_t` | `in` | `8/4B` | Value parameter (`std::uintptr_t`) specifying unused3. |
-| 3 | `unused4` | `std::uintptr_t` | `in` | `8/4B` | Value parameter (`std::uintptr_t`) specifying unused4. |
-| 4 | `unused5` | `std::uintptr_t` | `in` | `8/4B` | Value parameter (`std::uintptr_t`) specifying unused5. |
-| 5 | `unused6` | `std::uintptr_t` | `in` | `8/4B` | Value parameter (`std::uintptr_t`) specifying unused6. |
+| 0 | `reservedAbiField` | `std::uintptr_t` | `in` | `8/4B` | Reserved `std::uintptr_t` ABI slot not read by `PackageIdFromProductId` in AppModel package or activation context; callers should pass zero for calling-convention compatibility. |
+| 1 | `reservedAbiFieldPrimary` | `std::uintptr_t` | `in` | `8/4B` | Reserved `std::uintptr_t` ABI slot not read by `PackageIdFromProductId` in AppModel package or activation context; callers should pass zero for calling-convention compatibility. |
+| 2 | `reservedAbiFieldSecondary` | `std::uintptr_t` | `in` | `8/4B` | Reserved `std::uintptr_t` ABI slot not read by `PackageIdFromProductId` in AppModel package or activation context; callers should pass zero for calling-convention compatibility. |
+| 3 | `reservedAbiFieldTertiary` | `std::uintptr_t` | `in` | `8/4B` | Reserved `std::uintptr_t` ABI slot not read by `PackageIdFromProductId` in AppModel package or activation context; callers should pass zero for calling-convention compatibility. |
+| 4 | `reservedAbiFieldQuaternary` | `std::uintptr_t` | `in` | `8/4B` | Reserved `std::uintptr_t` ABI slot not read by `PackageIdFromProductId` in AppModel package or activation context; callers should pass zero for calling-convention compatibility. |
+| 5 | `reservedAbiFieldExtra` | `std::uintptr_t` | `in` | `8/4B` | Reserved `std::uintptr_t` ABI slot not read by `PackageIdFromProductId` in AppModel package or activation context; callers should pass zero for calling-convention compatibility. |
 
 - **Returns:** Returns `std::int32_t`.
 - **Status and boundary behavior** None observed in Build 26340 binary control flow (direct scalar/pointer return).
@@ -29635,7 +29635,7 @@ if (res.has_value() && (*res != 0)) { /* consume *res */ }
 
 **Kind:** `Function` | **Ordinal:** `1180` | **RVA:** `0x14E690` | **CC:** `stdcall` | **x86 stack:** `8B`
 
-Tests whether effective supported users multiple within the AppModel package; delegates to `windows.staterepositorycore!SRCacheManager_Open`, `kernelbase!wil::details::out_param_t<wistd::unique_ptr<...> >::~out`, `kernelbase!wil::details::in1diag3::Return_Hr`, `kernelbase!StateRepository::Cache::Entity::Package_NoThrow::GetIsEf`.
+Routine `PackageIsEffectiveSupportedUsersMultiple` in the Win32 Base subsystem (`kernelbase.dll`) implements package is effective supported users multiple; invokes `windows.staterepositorycore!SRCacheManager_Open`, `kernelbase!wil::details::out_param_t<wistd::unique_ptr<...> >::~out`, `kernelbase!wil::details::in1diag3::Return_Hr`; reports status codes such as `E_INVALIDARG`, `S_OK`.
 
 - **Internal Behavior / Modes:** Consults Windows feature-staging gate (`Feature_*` / WIL); Validates nullable/required pointer parameter(s) before body execution.
 - **Direct Callees:** `windows.staterepositorycore!SRCacheManager_Open`, `kernelbase!wil::details::out_param_t<wistd::unique_ptr<...> >::~out`, `kernelbase!wil::details::in1diag3::Return_Hr`, `kernelbase!StateRepository::Cache::Entity::Package_NoThrow::GetIsEf`, `kernelbase!wistd::unique_ptr<...>::reset`
@@ -29645,7 +29645,7 @@ Tests whether effective supported users multiple within the AppModel package; de
 | # | Parameter | Type | Dir | Size (x64/x86) | Description |
 | ---: | :--- | :--- | :---: | :---: | :--- |
 | 0 | `outputWords` | `std::uint16_t*` | `out` | `8/4B` | Pointer to a writable UTF-16LE wide-character buffer for output words. |
-| 1 | `outValue` | `std::uint32_t*` | `out` | `8/4B` | Pointer (`std::uint32_t*`) to caller-supplied storage receiving out value on output. |
+| 1 | `packageValueOut` | `std::uint32_t*` | `out` | `8/4B` | Writable `std::uint32_t*` destination populated by `PackageIsEffectiveSupportedUsersMultiple` with AppModel package or activation context output data. |
 
 - **Returns:** Returns `std::int32_t`.
 - **Possible Error / Status Codes:** `E_INVALIDARG`, `S_OK`
@@ -29720,7 +29720,7 @@ const bool sized = status && *status == ERROR_INSUFFICIENT_BUFFER && packageName
 
 **Kind:** `Function` | **Ordinal:** `1183` | **RVA:** `0x14E880` | **CC:** `stdcall` | **x86 stack:** `12B`
 
-Executes AppModel package `publisher add user if necessary` operation in `kernelbase.dll`; delegates to `kernelbase!ARI::Identity::Convert<...>::VerifyPackagePublisher`, `kernelbase!wil::details::in1diag3::Return_Win32`, `kernelbase!wil::get_token_information_nothrow<_TOKEN_USER,0>`, `kernelbase!wil::details::in1diag3::Return_Hr`.
+Routine `PackagePublisherAddUserIfNecessary` in the Win32 Base subsystem (`kernelbase.dll`) implements package publisher add user if necessary; invokes `kernelbase!ARI::Identity::Convert<...>::VerifyPackagePublisher`, `kernelbase!wil::details::in1diag3::Return_Win32`, `kernelbase!wil::get_token_information_nothrow<_TOKEN_USER,0>`.
 
 - **Internal Behavior / Modes:** Consults Windows feature-staging gate (`Feature_*` / WIL); Validates nullable/required pointer parameter(s) before body execution.
 - **Direct Callees:** `kernelbase!ARI::Identity::Convert<...>::VerifyPackagePublisher`, `kernelbase!wil::details::in1diag3::Return_Win32`, `kernelbase!wil::get_token_information_nothrow<_TOKEN_USER,0>`, `kernelbase!wil::details::in1diag3::Return_Hr`, `kernelbase!wil::details::unique_storage<wil::details::resource_poli`, `sechost!ConvertSidToStringSidW`, `kernelbase!wil::details::in1diag3::Return_GetLastError`, `ntdll!wcsstr`, `kernelbase!Common::String::CaseInsensitiveEquals`, `ntdll!memset`
@@ -29744,7 +29744,7 @@ if (res.has_value() && (*res != 0)) { /* consume *res */ }
 
 **Kind:** `Function` | **Ordinal:** `1184` | **RVA:** `0x14E890` | **CC:** `stdcall` | **x86 stack:** `12B`
 
-Executes AppModel package `publisher id from publisher` operation in `kernelbase.dll`; delegates to `kernelbase!ReservedForLocalUse::IsPublisherValid<...>`, `kernelbase!ReservedForLocalUse::HashThePublisher<...>`.
+Routine `PackagePublisherIdFromPublisher` in the Win32 Base subsystem (`kernelbase.dll`) implements package publisher id from publisher; invokes `kernelbase!ReservedForLocalUse::IsPublisherValid<...>`, `kernelbase!ReservedForLocalUse::HashThePublisher<...>`.
 
 - **Internal Behavior / Modes:** Validates nullable/required pointer parameter(s) before body execution.
 - **Direct Callees:** `kernelbase!ReservedForLocalUse::IsPublisherValid<...>`, `kernelbase!ReservedForLocalUse::HashThePublisher<...>`
@@ -29753,8 +29753,8 @@ Executes AppModel package `publisher id from publisher` operation in `kernelbase
 | # | Parameter | Type | Dir | Size (x64/x86) | Description |
 | ---: | :--- | :--- | :---: | :---: | :--- |
 | 0 | `context` | `void*` | `in, opt` | `8/4B` | Pointer (`void*`) referencing context storage. |
-| 1 | `param` | `std::uint16_t*` | `in` | `8/4B` | Pointer to a writable UTF-16LE wide-character buffer for param. |
-| 2 | `outValue` | `std::uint32_t*` | `out` | `8/4B` | Pointer (`std::uint32_t*`) to caller-supplied storage receiving out value on output. |
+| 1 | `packageDataPtr` | `std::uint16_t*` | `in` | `8/4B` | `std::uint16_t*` AppModel package or activation context argument consumed by `PackagePublisherIdFromPublisher` when dispatching through `ReservedForLocalUse::IsPublisherValid<...>`. |
+| 2 | `packageValueOut` | `std::uint32_t*` | `out` | `8/4B` | `std::uint32_t*` argument forwarded by `PackagePublisherIdFromPublisher` directly into `PackagePublisherIdFromPublisher` (slot 0) during AppModel package or activation context processing. |
 
 - **Returns:** Returns `std::int32_t`.
 - **Possible Error / Status Codes:** `S_OK`
@@ -29768,7 +29768,7 @@ if (res.has_value() && (*res != 0)) { /* consume *res */ }
 
 **Kind:** `Function` | **Ordinal:** `1185` | **RVA:** `0x14E4F0` | **CC:** `stdcall` | **x86 stack:** `12B`
 
-Executes AppModel package `relative application id from product id` operation in `kernelbase.dll`; invoked by `kernel.appcore!ApplicationUserModelIdFromProductId`, `kernel.appcore!PackageFullNameFromProductId`, `kernel.appcore!PackageIdFromProductId`.
+Routine `PackageRelativeApplicationIdFromProductId` in the Win32 Base subsystem (`kernelbase.dll`) implements package relative application id from product id; is called by `kernel.appcore!ApplicationUserModelIdFromProductId`, `kernel.appcore!PackageFullNameFromProductId`.
 
 - **Internal Behavior / Modes:** Straight-line execution (~11 decompiled lines, zero internal branches).
 - **Callers (5 across corpus):** `kernel.appcore!ApplicationUserModelIdFromProductId`, `kernel.appcore!PackageFullNameFromProductId`, `kernel.appcore!PackageIdFromProductId`, `kernel.appcore!PackageRelativeApplicationIdFromProductId`, `kernel.appcore!ProductIdFromPackageFamilyName`
@@ -29776,9 +29776,9 @@ Executes AppModel package `relative application id from product id` operation in
 
 | # | Parameter | Type | Dir | Size (x64/x86) | Description |
 | ---: | :--- | :--- | :---: | :---: | :--- |
-| 0 | `unused1` | `std::uintptr_t` | `in` | `8/4B` | Value parameter (`std::uintptr_t`) specifying unused1. |
-| 1 | `unused2` | `std::uintptr_t` | `in` | `8/4B` | Value parameter (`std::uintptr_t`) specifying unused2. |
-| 2 | `unused3` | `std::uintptr_t` | `in` | `8/4B` | Value parameter (`std::uintptr_t`) specifying unused3. |
+| 0 | `reservedAbiField` | `std::uintptr_t` | `in` | `8/4B` | Reserved `std::uintptr_t` ABI slot not read by `PackageRelativeApplicationIdFromProductId` in AppModel package or activation context; callers should pass zero for calling-convention compatibility. |
+| 1 | `reservedAbiFieldPrimary` | `std::uintptr_t` | `in` | `8/4B` | Reserved `std::uintptr_t` ABI slot not read by `PackageRelativeApplicationIdFromProductId` in AppModel package or activation context; callers should pass zero for calling-convention compatibility. |
+| 2 | `reservedAbiFieldSecondary` | `std::uintptr_t` | `in` | `8/4B` | Reserved `std::uintptr_t` ABI slot not read by `PackageRelativeApplicationIdFromProductId` in AppModel package or activation context; callers should pass zero for calling-convention compatibility. |
 
 - **Returns:** Returns `std::int32_t`.
 - **Status and boundary behavior** None observed in Build 26340 binary control flow (direct scalar/pointer return).
@@ -29791,7 +29791,7 @@ if (res.has_value() && (*res != 0)) { /* consume *res */ }
 
 **Kind:** `Function` | **Ordinal:** `1186` | **RVA:** `0x114620` | **CC:** `stdcall` | **x86 stack:** `8B`
 
-Executes AppModel package `sid from family name` operation in `kernelbase.dll`; delegates to `kernelbase!ARI::Identity::Convert<...>::PackageNameAndPublisherIdFr`, `ntdll!RtlInitUnicodeString`, `ntdll!RtlDowncaseUnicodeString`, `kernelbase!Common::CryptoProvider::Create`; reaches syscall(s) `NtAlertThreadByThreadIdEx`, `NtContinueEx`, `NtProtectVirtualMemory`.
+Routine `PackageSidFromFamilyName` in the Win32 Base subsystem (`kernelbase.dll`) implements package SID from family name; invokes `kernelbase!ARI::Identity::Convert<...>::PackageNameAndPublisherIdFr`, `ntdll!RtlInitUnicodeString`, `ntdll!RtlDowncaseUnicodeString`; reaches syscall(s) `NtAlertThreadByThreadIdEx`, `NtContinueEx`.
 
 - **Internal Behavior / Modes:** Consults Windows feature-staging gate (`Feature_*` / WIL); Validates nullable/required pointer parameter(s) before body execution.
 - **Direct Callees:** `kernelbase!ARI::Identity::Convert<...>::PackageNameAndPublisherIdFr`, `ntdll!RtlInitUnicodeString`, `ntdll!RtlDowncaseUnicodeString`, `kernelbase!Common::CryptoProvider::Create`, `kernelbase!Common::CryptoProvider::StartDigest`, `kernelbase!wil::details::in1diag3::Return_NtStatus`, `kernelbase!Common::CryptoProvider::GetDigest`, `ntdll!memmove`, `ntdll!RtlAllocateAndInitializeSid`, `kernelbase!Common::AutoPtrDeallocate<Common::CryptoProvider>`
@@ -29800,7 +29800,7 @@ Executes AppModel package `sid from family name` operation in `kernelbase.dll`; 
 
 | # | Parameter | Type | Dir | Size (x64/x86) | Description |
 | ---: | :--- | :--- | :---: | :---: | :--- |
-| 0 | `param` | `std::uint16_t*` | `in` | `8/4B` | Pointer to a writable UTF-16LE wide-character buffer for param. |
+| 0 | `SourceString` | `std::uint16_t*` | `in` | `8/4B` | `std::uint16_t*` argument forwarded by `PackageSidFromFamilyName` directly into `PackageSidFromFamilyName` (slot 0) during AppModel package or activation context processing. |
 | 1 | `outputWords` | `std::uint16_t*` | `out` | `8/4B` | Pointer to a writable UTF-16LE wide-character buffer for output words. |
 
 - **Returns:** Returns `std::int32_t`.
@@ -29814,7 +29814,7 @@ if (res.has_value() && (*res != 0)) { /* consume *res */ }
 
 **Kind:** `Function` | **Ordinal:** `3` | **RVA:** `0x144D30` | **CC:** `stdcall` | **x86 stack:** `8B`
 
-Executes AppModel package `sid from product id` operation in `kernelbase.dll`; delegates to `kernelbase!ReservedForLocalUse::FormatProductId`, `ntdll!RtlInitUnicodeString`, `ntdll!RtlUpcaseUnicodeString`, `kernelbase!wil::details::in1diag3::Return_NtStatus`; reaches syscall(s) `NtAlertThreadByThreadIdEx`, `NtContinueEx`, `NtProtectVirtualMemory`.
+Routine `PackageSidFromProductId` in the Win32 Base subsystem (`kernelbase.dll`) implements package SID from product id; invokes `kernelbase!ReservedForLocalUse::FormatProductId`, `ntdll!RtlInitUnicodeString`, `ntdll!RtlUpcaseUnicodeString`; reaches syscall(s) `NtAlertThreadByThreadIdEx`, `NtContinueEx`.
 
 - **Internal Behavior / Modes:** Consults Windows feature-staging gate (`Feature_*` / WIL); Validates nullable/required pointer parameter(s) before body execution.
 - **Direct Callees:** `kernelbase!ReservedForLocalUse::FormatProductId`, `ntdll!RtlInitUnicodeString`, `ntdll!RtlUpcaseUnicodeString`, `kernelbase!wil::details::in1diag3::Return_NtStatus`, `kernelbase!Common::CryptoProvider::Create`, `kernelbase!wil::details::in1diag3::_Log_Hr`, `kernelbase!Common::AutoPtrDeallocate<Common::CryptoProvider>`, `ntdll!RtlFreeAnsiString`, `kernelbase!Common::CryptoProvider::StartDigest`, `kernelbase!Common::CryptoProvider::DigestData`
@@ -31646,7 +31646,7 @@ if (res.has_value() && (*res != 0)) { /* consume *res */ }
 
 **Kind:** `Function` | **Ordinal:** `1263` | **RVA:** `0xB7B50` | **CC:** `stdcall` | **x86 stack:** `8B`
 
-Tests whether valid char w within the Win32/Shell path utility (UTF-16 wide-character variant); invoked by `comdlg32!CAsyncParser::_ParseOneItem`, `shell32!FileName_MakeLegal`, `shell32!ValidPathSegment`.
+Routine `PathIsValidCharW` in the Win32 Base subsystem (`kernelbase.dll`) tests whether valid char (UTF-16 wide-character variant); is called by `comdlg32!CAsyncParser::_ParseOneItem`, `shell32!FileName_MakeLegal`.
 
 - **Internal Behavior / Modes:** Executes 2 conditional branch(es) and 0 loop(s) across ~59 decompiled lines.
 - **Callers (15 across corpus):** `comdlg32!CAsyncParser::_ParseOneItem`, `shell32!FileName_MakeLegal`, `shell32!ValidPathSegment`, `shell32!_DDE_EvaluateCommandLine`, `twinui!GetCacheLocationForImage`, `windows.storage!GetCacheLocationForImage`
@@ -32427,7 +32427,7 @@ if (res.has_value() && (*res != 0)) { /* consume *res */ }
 
 **Kind:** `Function` | **Ordinal:** `1296` | **RVA:** `0x9A2A0` | **CC:** `stdcall` | **x86 stack:** `36B`
 
-Executes Win32 Base subsystem `pcw add query item` operation in `kernelbase.dll`; delegates to `kernelbase!PcwpSendIoctl`.
+Routine `PcwAddQueryItem` in the Win32 Base subsystem (`kernelbase.dll`) implements pcw add query item; invokes `kernelbase!PcwpSendIoctl`; reports status codes such as `STATUS_SUCCESS`.
 
 - **Internal Behavior / Modes:** Executes 1 conditional branch(es) and 0 loop(s) across ~38 decompiled lines.
 - **Direct Callees:** `kernelbase!PcwpSendIoctl`
@@ -32457,7 +32457,7 @@ if (res.has_value() && (*res != 0)) { /* consume *res */ }
 
 **Kind:** `Function` | **Ordinal:** `1297` | **RVA:** `0x15A500` | **CC:** `stdcall` | **x86 stack:** `4B`
 
-Executes Win32 Base subsystem `pcw clear counter set security` operation in `kernelbase.dll`; delegates to `kernelbase!PcwpSendIoctl`.
+Routine `PcwClearCounterSetSecurity` in the Win32 Base subsystem (`kernelbase.dll`) implements pcw clear counter set security; invokes `kernelbase!PcwpSendIoctl`; reports status codes such as `STATUS_SUCCESS`.
 
 - **Internal Behavior / Modes:** Executes 1 conditional branch(es) and 0 loop(s) across ~26 decompiled lines.
 - **Direct Callees:** `kernelbase!PcwpSendIoctl`
@@ -32478,7 +32478,7 @@ if (res.has_value() && (*res != 0)) { /* consume *res */ }
 
 **Kind:** `Function` | **Ordinal:** `1298` | **RVA:** `0xF0420` | **CC:** `stdcall` | **x86 stack:** `16B`
 
-Executes Win32 Base subsystem `pcw collect data` operation in `kernelbase.dll`; delegates to `ntdll!NtDeviceIoControlFile`, `ntdll!NtOpenFile`, `ntdll!NtClose`; reaches syscall(s) `NtDeviceIoControlFile`, `NtOpenFile`, `NtClose`.
+Routine `PcwCollectData` in the Win32 Base subsystem (`kernelbase.dll`) implements pcw collect data; invokes `ntdll!NtDeviceIoControlFile`, `ntdll!NtOpenFile`, `ntdll!NtClose`; reaches syscall(s) `NtDeviceIoControlFile`, `NtOpenFile`.
 
 - **Internal Behavior / Modes:** Validates nullable/required pointer parameter(s) before body execution.
 - **Synchronization / Locks:** `Interlocked Atomic`
@@ -32489,10 +32489,10 @@ Executes Win32 Base subsystem `pcw collect data` operation in `kernelbase.dll`; 
 
 | # | Parameter | Type | Dir | Size (x64/x86) | Description |
 | ---: | :--- | :--- | :---: | :---: | :--- |
-| 0 | `contextValue` | `std::uintptr_t` | `in, opt` | `8/4B` | Value parameter (`std::uintptr_t`) specifying context value. |
+| 0 | `baseSubject` | `std::uintptr_t` | `in, opt` | `8/4B` | `std::uintptr_t` Win32 kernelbase argument consumed by `PcwCollectData` when dispatching through `NtDeviceIoControlFile`. |
 | 1 | `outputBuffer` | `void*` | `inout` | `8/4B` | Pointer (`void*`) to caller-supplied storage receiving output buffer on output. |
 | 2 | `outputBufferLength` | `std::uint32_t` | `in` | `4/4B` | Count or size value (`std::uint32_t`) specifying the extent of output buffer length. |
-| 3 | `outValue` | `std::uint32_t*` | `out` | `8/4B` | Pointer (`std::uint32_t*`) to caller-supplied storage receiving out value on output. |
+| 3 | `baseValueOut` | `std::uint32_t*` | `out` | `8/4B` | Writable `std::uint32_t*` destination populated by `PcwCollectData` with Win32 kernelbase output data. |
 
 - **Returns:** Returns `std::int32_t`.
 - **Possible Error / Status Codes:** `STATUS_SUCCESS`, `STATUS_ACCESS_DENIED`, `STATUS_INVALID_PARAMETER`, `STATUS_OFFLOAD_READ_FLT_NOT_SUPPORTED`, `STATUS_OFFLOAD_WRITE_FLT_NOT_SUPPORTED`, `STATUS_INSUFFICIENT_RESOURCES`, `STATUS_OBJECT_TYPE_MISMATCH`, `STATUS_IO_REPARSE_TAG_NOT_HANDLED`
@@ -32506,7 +32506,7 @@ if (res.has_value() && (*res != 0)) { /* consume *res */ }
 
 **Kind:** `Function` | **Ordinal:** `1299` | **RVA:** `0x9A510` | **CC:** `stdcall` | **x86 stack:** `20B`
 
-Executes Win32 Base subsystem `pcw complete notification` operation in `kernelbase.dll`; delegates to `kernelbase!PcwpSendIoctl`.
+Routine `PcwCompleteNotification` in the Win32 Base subsystem (`kernelbase.dll`) implements pcw complete notification; invokes `kernelbase!PcwpSendIoctl`; reports status codes such as `STATUS_SUCCESS`.
 
 - **Internal Behavior / Modes:** Executes 1 conditional branch(es) and 0 loop(s) across ~18 decompiled lines.
 - **Direct Callees:** `kernelbase!PcwpSendIoctl`
@@ -32515,9 +32515,9 @@ Executes Win32 Base subsystem `pcw complete notification` operation in `kernelba
 | # | Parameter | Type | Dir | Size (x64/x86) | Description |
 | ---: | :--- | :--- | :---: | :---: | :--- |
 | 0 | `outputBuffer` | `void*` | `inout` | `8/4B` | Pointer (`void*`) to caller-supplied storage receiving output buffer on output. |
-| 1 | `contextValue` | `std::uintptr_t` | `in, opt` | `8/4B` | Value parameter (`std::uintptr_t`) specifying context value. |
+| 1 | `baseAttribute` | `std::uintptr_t` | `in, opt` | `8/4B` | `std::uintptr_t` Win32 kernelbase argument consumed by `PcwCompleteNotification` when dispatching through `PcwpSendIoctl`. |
 | 2 | `value` | `std::int32_t` | `in` | `4/4B` | Value parameter (`std::int32_t`) specifying value. |
-| 3 | `contextValue2` | `std::uintptr_t` | `in, opt` | `8/4B` | Value parameter (`std::uintptr_t`) specifying context value2. |
+| 3 | `baseExtent` | `std::uintptr_t` | `in, opt` | `8/4B` | `std::uintptr_t` Win32 kernelbase argument consumed by `PcwCompleteNotification` when dispatching through `PcwpSendIoctl`. |
 | 4 | `value2` | `std::int32_t` | `in` | `4/4B` | Value parameter (`std::int32_t`) specifying value2. |
 
 - **Returns:** Returns `std::int32_t`.
@@ -32531,7 +32531,7 @@ if (res.has_value() && (*res != 0)) { /* consume *res */ }
 
 **Kind:** `Function` | **Ordinal:** `1300` | **RVA:** `0x9BD40` | **CC:** `stdcall` | **x86 stack:** `8B`
 
-Executes Win32 Base subsystem `pcw create notifier` operation in `kernelbase.dll`; delegates to `kernelbase!PcwpSendIoctl`.
+Routine `PcwCreateNotifier` in the Win32 Base subsystem (`kernelbase.dll`) implements pcw create notifier; invokes `kernelbase!PcwpSendIoctl`; reports status codes such as `STATUS_SUCCESS`.
 
 - **Internal Behavior / Modes:** Executes 1 conditional branch(es) and 0 loop(s) across ~20 decompiled lines.
 - **Direct Callees:** `kernelbase!PcwpSendIoctl`
@@ -32541,7 +32541,7 @@ Executes Win32 Base subsystem `pcw create notifier` operation in `kernelbase.dll
 | # | Parameter | Type | Dir | Size (x64/x86) | Description |
 | ---: | :--- | :--- | :---: | :---: | :--- |
 | 0 | `outputBuffer` | `void*` | `inout` | `8/4B` | Pointer (`void*`) to caller-supplied storage receiving output buffer on output. |
-| 1 | `contextValue` | `std::uintptr_t` | `in, opt` | `8/4B` | Value parameter (`std::uintptr_t`) specifying context value. |
+| 1 | `baseState` | `std::uintptr_t` | `in, opt` | `8/4B` | `std::uintptr_t` structure address dereferenced by `PcwCreateNotifier` to read Win32 kernelbase fields. |
 
 - **Returns:** Returns `std::int32_t`.
 - **Status and boundary behavior** Propagates return/error status from invoked callee(s).
@@ -32554,7 +32554,7 @@ if (res.has_value() && (*res != 0)) { /* consume *res */ }
 
 **Kind:** `Function` | **Ordinal:** `1301` | **RVA:** `0x9A870` | **CC:** `stdcall` | **x86 stack:** `8B`
 
-Executes Win32 Base subsystem `pcw create query` operation in `kernelbase.dll`; delegates to `kernelbase!PcwpSendIoctl`.
+Routine `PcwCreateQuery` in the Win32 Base subsystem (`kernelbase.dll`) implements pcw create query; invokes `kernelbase!PcwpSendIoctl`; reports status codes such as `STATUS_SUCCESS`.
 
 - **Internal Behavior / Modes:** Executes 1 conditional branch(es) and 0 loop(s) across ~17 decompiled lines.
 - **Direct Callees:** `kernelbase!PcwpSendIoctl`
@@ -32564,7 +32564,7 @@ Executes Win32 Base subsystem `pcw create query` operation in `kernelbase.dll`; 
 | # | Parameter | Type | Dir | Size (x64/x86) | Description |
 | ---: | :--- | :--- | :---: | :---: | :--- |
 | 0 | `outputBuffer` | `void*` | `inout` | `8/4B` | Pointer (`void*`) to caller-supplied storage receiving output buffer on output. |
-| 1 | `contextValue` | `std::uintptr_t` | `in, opt` | `8/4B` | Value parameter (`std::uintptr_t`) specifying context value. |
+| 1 | `baseAttribute` | `std::uintptr_t` | `in, opt` | `8/4B` | `std::uintptr_t` Win32 kernelbase argument consumed by `PcwCreateQuery` when dispatching through `PcwpSendIoctl`. |
 
 - **Returns:** Returns `std::int32_t`.
 - **Status and boundary behavior** Propagates return/error status from invoked callee(s).
@@ -32577,7 +32577,7 @@ if (res.has_value() && (*res != 0)) { /* consume *res */ }
 
 **Kind:** `Function` | **Ordinal:** `1302` | **RVA:** `0x9B080` | **CC:** `stdcall` | **x86 stack:** `8B`
 
-Executes Win32 Base subsystem `pcw disconnect counter set` operation in `kernelbase.dll`; delegates to `kernelbase!PcwpSendIoctl`.
+Routine `PcwDisconnectCounterSet` in the Win32 Base subsystem (`kernelbase.dll`) implements pcw disconnect counter set; invokes `kernelbase!PcwpSendIoctl`; reports status codes such as `STATUS_SUCCESS`.
 
 - **Internal Behavior / Modes:** Executes 1 conditional branch(es) and 0 loop(s) across ~17 decompiled lines.
 - **Direct Callees:** `kernelbase!PcwpSendIoctl`
@@ -32586,7 +32586,7 @@ Executes Win32 Base subsystem `pcw disconnect counter set` operation in `kernelb
 | # | Parameter | Type | Dir | Size (x64/x86) | Description |
 | ---: | :--- | :--- | :---: | :---: | :--- |
 | 0 | `outputBuffer` | `void*` | `inout` | `8/4B` | Pointer (`void*`) to caller-supplied storage receiving output buffer on output. |
-| 1 | `contextValue` | `std::uintptr_t` | `in, opt` | `8/4B` | Value parameter (`std::uintptr_t`) specifying context value. |
+| 1 | `baseAttribute` | `std::uintptr_t` | `in, opt` | `8/4B` | `std::uintptr_t` Win32 kernelbase argument consumed by `PcwDisconnectCounterSet` when dispatching through `PcwpSendIoctl`. |
 
 - **Returns:** Returns `std::int32_t`.
 - **Status and boundary behavior** Propagates return/error status from invoked callee(s).
@@ -32599,7 +32599,7 @@ if (res.has_value() && (*res != 0)) { /* consume *res */ }
 
 **Kind:** `Function` | **Ordinal:** `1303` | **RVA:** `0x9A390` | **CC:** `stdcall` | **x86 stack:** `24B`
 
-Executes Win32 Base subsystem `pcw enumerate instances` operation in `kernelbase.dll`; delegates to `kernelbase!PcwpSendIoctl`.
+Routine `PcwEnumerateInstances` in the Win32 Base subsystem (`kernelbase.dll`) implements pcw enumerate instances; invokes `kernelbase!PcwpSendIoctl`; reports status codes such as `STATUS_SUCCESS`.
 
 - **Internal Behavior / Modes:** Executes 1 conditional branch(es) and 0 loop(s) across ~28 decompiled lines.
 - **Direct Callees:** `kernelbase!PcwpSendIoctl`
@@ -32608,12 +32608,12 @@ Executes Win32 Base subsystem `pcw enumerate instances` operation in `kernelbase
 
 | # | Parameter | Type | Dir | Size (x64/x86) | Description |
 | ---: | :--- | :--- | :---: | :---: | :--- |
-| 0 | `contextValue` | `std::uintptr_t` | `in, opt` | `8/4B` | Value parameter (`std::uintptr_t`) specifying context value. |
-| 1 | `contextValue2` | `std::uintptr_t` | `in, opt` | `8/4B` | Value parameter (`std::uintptr_t`) specifying context value2. |
-| 2 | `contextValue3` | `std::uintptr_t` | `in, opt` | `8/4B` | Value parameter (`std::uintptr_t`) specifying context value3. |
+| 0 | `reservedAbiField` | `std::uintptr_t` | `in, opt` | `8/4B` | Reserved `std::uintptr_t` ABI slot not read by `PcwEnumerateInstances` in Win32 kernelbase; callers should pass zero for calling-convention compatibility. |
+| 1 | `baseAttribute` | `std::uintptr_t` | `in, opt` | `8/4B` | `std::uintptr_t` Win32 kernelbase argument consumed by `PcwEnumerateInstances` when dispatching through `PcwpSendIoctl`. |
+| 2 | `baseControl` | `std::uintptr_t` | `in, opt` | `8/4B` | `std::uintptr_t` Win32 kernelbase argument consumed by `PcwEnumerateInstances` when dispatching through `PcwpSendIoctl`. |
 | 3 | `outputBuffer` | `void*` | `inout` | `8/4B` | Pointer (`void*`) to caller-supplied storage receiving output buffer on output. |
 | 4 | `outputBufferLength` | `std::uint32_t` | `in` | `4/4B` | Count or size value (`std::uint32_t`) specifying the extent of output buffer length. |
-| 5 | `outValue` | `std::uint32_t*` | `out` | `8/4B` | Pointer (`std::uint32_t*`) to caller-supplied storage receiving out value on output. |
+| 5 | `baseCountOut` | `std::uint32_t*` | `out` | `8/4B` | `std::uint32_t*` argument forwarded by `PcwEnumerateInstances` directly into `PcwpSendIoctl` (slot 5) during Win32 kernelbase processing. |
 
 - **Returns:** Returns `std::int32_t`.
 - **Status and boundary behavior** Propagates return/error status from invoked callee(s).
@@ -32627,7 +32627,7 @@ if (res.has_value() && (*res != 0)) { /* consume *res */ }
 
 **Kind:** `Function` | **Ordinal:** `1304` | **RVA:** `0x15A560` | **CC:** `stdcall` | **x86 stack:** `12B`
 
-Executes Win32 Base subsystem `pcw is notifier alive` operation in `kernelbase.dll`; delegates to `kernelbase!PcwpSendIoctl`.
+Routine `PcwIsNotifierAlive` in the Win32 Base subsystem (`kernelbase.dll`) implements pcw is notifier alive; invokes `kernelbase!PcwpSendIoctl`; reports status codes such as `STATUS_SUCCESS`.
 
 - **Internal Behavior / Modes:** Executes 1 conditional branch(es) and 0 loop(s) across ~18 decompiled lines.
 - **Direct Callees:** `kernelbase!PcwpSendIoctl`
@@ -32637,7 +32637,7 @@ Executes Win32 Base subsystem `pcw is notifier alive` operation in `kernelbase.d
 | # | Parameter | Type | Dir | Size (x64/x86) | Description |
 | ---: | :--- | :--- | :---: | :---: | :--- |
 | 0 | `outputBuffer` | `void*` | `inout` | `8/4B` | Pointer (`void*`) to caller-supplied storage receiving output buffer on output. |
-| 1 | `contextValue` | `std::uintptr_t` | `in, opt` | `8/4B` | Value parameter (`std::uintptr_t`) specifying context value. |
+| 1 | `baseAttribute` | `std::uintptr_t` | `in, opt` | `8/4B` | `std::uintptr_t` Win32 kernelbase argument consumed by `PcwIsNotifierAlive` when dispatching through `PcwpSendIoctl`. |
 | 2 | `outQword` | `std::uint64_t*` | `out` | `8/4B` | Pointer (`std::uint64_t*`) to caller-supplied storage receiving out qword on output. |
 
 - **Returns:** Returns `std::int32_t`.
@@ -32652,7 +32652,7 @@ if (res.has_value() && (*res != 0)) { /* consume *res */ }
 
 **Kind:** `Function` | **Ordinal:** `1305` | **RVA:** `0x15A5B0` | **CC:** `stdcall` | **x86 stack:** `20B`
 
-Executes Win32 Base subsystem `pcw query counter set security` operation in `kernelbase.dll`; delegates to `kernelbase!PcwpSendIoctl`.
+Routine `PcwQueryCounterSetSecurity` in the Win32 Base subsystem (`kernelbase.dll`) implements pcw query counter set security; invokes `kernelbase!PcwpSendIoctl`; reports status codes such as `STATUS_SUCCESS`.
 
 - **Internal Behavior / Modes:** Executes 1 conditional branch(es) and 0 loop(s) across ~26 decompiled lines.
 - **Direct Callees:** `kernelbase!PcwpSendIoctl`
@@ -32664,7 +32664,7 @@ Executes Win32 Base subsystem `pcw query counter set security` operation in `ker
 | 1 | `value` | `std::int32_t` | `in` | `4/4B` | Value parameter (`std::int32_t`) specifying value. |
 | 2 | `outputBuffer` | `void*` | `inout` | `8/4B` | Pointer (`void*`) to caller-supplied storage receiving output buffer on output. |
 | 3 | `outputBufferLength` | `std::uint32_t` | `in` | `4/4B` | Count or size value (`std::uint32_t`) specifying the extent of output buffer length. |
-| 4 | `outValue` | `std::uint32_t*` | `out` | `8/4B` | Pointer (`std::uint32_t*`) to caller-supplied storage receiving out value on output. |
+| 4 | `baseCountOut` | `std::uint32_t*` | `out` | `8/4B` | `std::uint32_t*` argument forwarded by `PcwQueryCounterSetSecurity` directly into `PcwpSendIoctl` (slot 5) during Win32 kernelbase processing. |
 
 - **Returns:** Returns `std::int32_t`.
 - **Status and boundary behavior** Propagates return/error status from invoked callee(s).
@@ -32678,7 +32678,7 @@ if (res.has_value() && (*res != 0)) { /* consume *res */ }
 
 **Kind:** `Function` | **Ordinal:** `1306` | **RVA:** `0x9AB00` | **CC:** `stdcall` | **x86 stack:** `16B`
 
-Executes Win32 Base subsystem `pcw read notification data` operation in `kernelbase.dll`; delegates to `kernelbase!PcwpSendIoctl`.
+Routine `PcwReadNotificationData` in the Win32 Base subsystem (`kernelbase.dll`) implements pcw read notification data; invokes `kernelbase!PcwpSendIoctl`.
 
 - **Internal Behavior / Modes:** Thin forwarding/tail-call wrapper delegating directly to inner implementation.
 - **Direct Callees:** `kernelbase!PcwpSendIoctl`
@@ -32686,10 +32686,10 @@ Executes Win32 Base subsystem `pcw read notification data` operation in `kernelb
 
 | # | Parameter | Type | Dir | Size (x64/x86) | Description |
 | ---: | :--- | :--- | :---: | :---: | :--- |
-| 0 | `contextValue` | `std::uintptr_t` | `in, opt` | `8/4B` | Value parameter (`std::uintptr_t`) specifying context value. |
+| 0 | `baseSubject` | `std::uintptr_t` | `in, opt` | `8/4B` | `std::uintptr_t` Win32 kernelbase argument consumed by `PcwReadNotificationData` when dispatching through `PcwpSendIoctl`. |
 | 1 | `outputBuffer` | `void*` | `inout` | `8/4B` | Pointer (`void*`) to caller-supplied storage receiving output buffer on output. |
 | 2 | `outputBufferLength` | `std::uint32_t` | `in` | `4/4B` | Count or size value (`std::uint32_t`) specifying the extent of output buffer length. |
-| 3 | `outValue` | `std::uint32_t*` | `out` | `8/4B` | Pointer (`std::uint32_t*`) to caller-supplied storage receiving out value on output. |
+| 3 | `baseValueOut` | `std::uint32_t*` | `out` | `8/4B` | `std::uint32_t*` argument forwarded by `PcwReadNotificationData` directly into `PcwpSendIoctl` (slot 5) during Win32 kernelbase processing. |
 
 - **Returns:** Returns `std::int32_t`.
 - **Status and boundary behavior** Propagates return/error status from invoked callee(s).
@@ -32703,7 +32703,7 @@ if (res.has_value() && (*res != 0)) { /* consume *res */ }
 
 **Kind:** `Function` | **Ordinal:** `1307` | **RVA:** `0x9BBB0` | **CC:** `stdcall` | **x86 stack:** `12B`
 
-Executes Win32 Base subsystem `pcw register counter set` operation in `kernelbase.dll`; delegates to `kernelbase!PcwpSendIoctl`.
+Routine `PcwRegisterCounterSet` in the Win32 Base subsystem (`kernelbase.dll`) implements pcw register counter set; invokes `kernelbase!PcwpSendIoctl`; reports status codes such as `STATUS_SUCCESS`.
 
 - **Internal Behavior / Modes:** Executes 1 conditional branch(es) and 0 loop(s) across ~25 decompiled lines.
 - **Direct Callees:** `kernelbase!PcwpSendIoctl`
@@ -32727,7 +32727,7 @@ if (res.has_value() && (*res != 0)) { /* consume *res */ }
 
 **Kind:** `Function` | **Ordinal:** `1308` | **RVA:** `0x9BDA0` | **CC:** `stdcall` | **x86 stack:** `8B`
 
-Executes Win32 Base subsystem `pcw remove query item` operation in `kernelbase.dll`; delegates to `kernelbase!PcwpSendIoctl`.
+Routine `PcwRemoveQueryItem` in the Win32 Base subsystem (`kernelbase.dll`) implements pcw remove query item; invokes `kernelbase!PcwpSendIoctl`; reports status codes such as `STATUS_SUCCESS`.
 
 - **Internal Behavior / Modes:** Executes 1 conditional branch(es) and 0 loop(s) across ~18 decompiled lines.
 - **Direct Callees:** `kernelbase!PcwpSendIoctl`
@@ -32736,7 +32736,7 @@ Executes Win32 Base subsystem `pcw remove query item` operation in `kernelbase.d
 
 | # | Parameter | Type | Dir | Size (x64/x86) | Description |
 | ---: | :--- | :--- | :---: | :---: | :--- |
-| 0 | `contextValue` | `std::uintptr_t` | `in, opt` | `8/4B` | Value parameter (`std::uintptr_t`) specifying context value. |
+| 0 | `baseTarget` | `std::uintptr_t` | `in, opt` | `8/4B` | `std::uintptr_t` Win32 kernelbase argument consumed by `PcwRemoveQueryItem` when dispatching through `PcwpSendIoctl`. |
 | 1 | `flags` | `std::uint32_t` | `in` | `4/4B` | Bitmask or mode selector (`std::uint32_t`) controlling flags behavior. |
 
 - **Returns:** Returns `std::int32_t`.
@@ -32750,7 +32750,7 @@ if (res.has_value() && (*res != 0)) { /* consume *res */ }
 
 **Kind:** `Function` | **Ordinal:** `1309` | **RVA:** `0x9A490` | **CC:** `stdcall` | **x86 stack:** `32B`
 
-Executes Win32 Base subsystem `pcw send notification` operation in `kernelbase.dll`; delegates to `kernelbase!PcwpSendIoctl`.
+Routine `PcwSendNotification` in the Win32 Base subsystem (`kernelbase.dll`) implements pcw send notification; invokes `kernelbase!PcwpSendIoctl`.
 
 - **Internal Behavior / Modes:** Validates nullable/required pointer parameter(s) before body execution.
 - **Direct Callees:** `kernelbase!PcwpSendIoctl`
@@ -32759,14 +32759,14 @@ Executes Win32 Base subsystem `pcw send notification` operation in `kernelbase.d
 
 | # | Parameter | Type | Dir | Size (x64/x86) | Description |
 | ---: | :--- | :--- | :---: | :---: | :--- |
-| 0 | `contextValue` | `std::uintptr_t` | `in, opt` | `8/4B` | Value parameter (`std::uintptr_t`) specifying context value. |
+| 0 | `baseSubject` | `std::uintptr_t` | `in, opt` | `8/4B` | `std::uintptr_t` Win32 kernelbase argument consumed by `PcwSendNotification` when dispatching through `PcwpSendIoctl`. |
 | 1 | `value` | `std::int32_t` | `in` | `4/4B` | Value parameter (`std::int32_t`) specifying value. |
 | 2 | `outQword` | `std::uint64_t*` | `out` | `8/4B` | Pointer (`std::uint64_t*`) to caller-supplied storage receiving out qword on output. |
-| 3 | `contextValue2` | `std::uintptr_t` | `in, opt` | `8/4B` | Value parameter (`std::uintptr_t`) specifying context value2. |
+| 3 | `baseExtent` | `std::uintptr_t` | `in, opt` | `8/4B` | `std::uintptr_t` Win32 kernelbase argument consumed by `PcwSendNotification` when dispatching through `PcwpSendIoctl`. |
 | 4 | `value2` | `std::int32_t` | `in` | `4/4B` | Value parameter (`std::int32_t`) specifying value2. |
 | 5 | `outputBuffer` | `void*` | `inout` | `8/4B` | Pointer (`void*`) to caller-supplied storage receiving output buffer on output. |
 | 6 | `outputBufferLength` | `std::uint32_t` | `in` | `4/4B` | Count or size value (`std::uint32_t`) specifying the extent of output buffer length. |
-| 7 | `outValue` | `std::uint32_t*` | `out` | `8/4B` | Pointer (`std::uint32_t*`) to caller-supplied storage receiving out value on output. |
+| 7 | `baseValueOut` | `std::uint32_t*` | `out` | `8/4B` | `std::uint32_t*` argument forwarded by `PcwSendNotification` directly into `PcwpSendIoctl` (slot 5) during Win32 kernelbase processing. |
 
 - **Returns:** Returns `std::int32_t`.
 - **Status and boundary behavior** Propagates return/error status from invoked callee(s).
@@ -32781,7 +32781,7 @@ if (res.has_value() && (*res != 0)) { /* consume *res */ }
 
 **Kind:** `Function` | **Ordinal:** `1310` | **RVA:** `0x9A400` | **CC:** `stdcall` | **x86 stack:** `32B`
 
-Executes Win32 Base subsystem `pcw send stateless notification` operation in `kernelbase.dll`; delegates to `kernelbase!PcwpSendIoctl`.
+Routine `PcwSendStatelessNotification` in the Win32 Base subsystem (`kernelbase.dll`) implements pcw send stateless notification; invokes `kernelbase!PcwpSendIoctl`; reports status codes such as `STATUS_SUCCESS`.
 
 - **Internal Behavior / Modes:** Validates nullable/required pointer parameter(s) before body execution.
 - **Direct Callees:** `kernelbase!PcwpSendIoctl`
@@ -32793,11 +32793,11 @@ Executes Win32 Base subsystem `pcw send stateless notification` operation in `ke
 | 0 | `outItem` | `std::int16_t*` | `out` | `8/4B` | Pointer (`std::int16_t*`) to caller-supplied storage receiving out item on output. |
 | 1 | `value` | `std::int32_t` | `in` | `4/4B` | Value parameter (`std::int32_t`) specifying value. |
 | 2 | `outQword` | `std::uint64_t*` | `out` | `8/4B` | Pointer (`std::uint64_t*`) to caller-supplied storage receiving out qword on output. |
-| 3 | `contextValue` | `std::uintptr_t` | `in, opt` | `8/4B` | Value parameter (`std::uintptr_t`) specifying context value. |
+| 3 | `baseExtent` | `std::uintptr_t` | `in, opt` | `8/4B` | `std::uintptr_t` Win32 kernelbase argument consumed by `PcwSendStatelessNotification` when dispatching through `PcwpSendIoctl`. |
 | 4 | `value2` | `std::int32_t` | `in` | `4/4B` | Value parameter (`std::int32_t`) specifying value2. |
 | 5 | `outputBuffer` | `void*` | `inout` | `8/4B` | Pointer (`void*`) to caller-supplied storage receiving output buffer on output. |
 | 6 | `outputBufferLength` | `std::uint32_t` | `in` | `4/4B` | Count or size value (`std::uint32_t`) specifying the extent of output buffer length. |
-| 7 | `outValue` | `std::uint32_t*` | `out` | `8/4B` | Pointer (`std::uint32_t*`) to caller-supplied storage receiving out value on output. |
+| 7 | `baseValueOut` | `std::uint32_t*` | `out` | `8/4B` | `std::uint32_t*` argument forwarded by `PcwSendStatelessNotification` directly into `PcwpSendIoctl` (slot 5) during Win32 kernelbase processing. |
 
 - **Returns:** Returns `std::int32_t`.
 - **Status and boundary behavior** Propagates return/error status from invoked callee(s).
@@ -32812,7 +32812,7 @@ if (res.has_value() && (*res != 0)) { /* consume *res */ }
 
 **Kind:** `Function` | **Ordinal:** `1311` | **RVA:** `0x15A610` | **CC:** `stdcall` | **x86 stack:** `12B`
 
-Executes Win32 Base subsystem `pcw set counter set security` operation in `kernelbase.dll`; delegates to `kernelbase!PcwpSendIoctl`.
+Routine `PcwSetCounterSetSecurity` in the Win32 Base subsystem (`kernelbase.dll`) implements pcw set counter set security; invokes `kernelbase!PcwpSendIoctl`; reports status codes such as `STATUS_SUCCESS`.
 
 - **Internal Behavior / Modes:** Executes 1 conditional branch(es) and 0 loop(s) across ~22 decompiled lines.
 - **Direct Callees:** `kernelbase!PcwpSendIoctl`
@@ -32822,7 +32822,7 @@ Executes Win32 Base subsystem `pcw set counter set security` operation in `kerne
 | ---: | :--- | :--- | :---: | :---: | :--- |
 | 0 | `outItem` | `std::int16_t*` | `out` | `8/4B` | Pointer (`std::int16_t*`) to caller-supplied storage receiving out item on output. |
 | 1 | `value` | `std::int32_t` | `in` | `4/4B` | Value parameter (`std::int32_t`) specifying value. |
-| 2 | `contextValue` | `std::uintptr_t` | `in, opt` | `8/4B` | Value parameter (`std::uintptr_t`) specifying context value. |
+| 2 | `reservedAbiField` | `std::uintptr_t` | `in, opt` | `8/4B` | Reserved `std::uintptr_t` ABI slot not read by `PcwSetCounterSetSecurity` in Win32 kernelbase; callers should pass zero for calling-convention compatibility. |
 
 - **Returns:** Returns `std::int32_t`.
 - **Status and boundary behavior** Propagates return/error status from invoked callee(s).
@@ -32835,7 +32835,7 @@ if (res.has_value() && (*res != 0)) { /* consume *res */ }
 
 **Kind:** `Function` | **Ordinal:** `1312` | **RVA:** `0x9A340` | **CC:** `stdcall` | **x86 stack:** `12B`
 
-Executes Win32 Base subsystem `pcw set query item user data` operation in `kernelbase.dll`; delegates to `kernelbase!PcwpSendIoctl`.
+Routine `PcwSetQueryItemUserData` in the Win32 Base subsystem (`kernelbase.dll`) implements pcw set query item user data; invokes `kernelbase!PcwpSendIoctl`; reports status codes such as `STATUS_SUCCESS`.
 
 - **Internal Behavior / Modes:** Executes 1 conditional branch(es) and 0 loop(s) across ~19 decompiled lines.
 - **Direct Callees:** `kernelbase!PcwpSendIoctl`
@@ -32844,9 +32844,9 @@ Executes Win32 Base subsystem `pcw set query item user data` operation in `kerne
 
 | # | Parameter | Type | Dir | Size (x64/x86) | Description |
 | ---: | :--- | :--- | :---: | :---: | :--- |
-| 0 | `contextValue` | `std::uintptr_t` | `in, opt` | `8/4B` | Value parameter (`std::uintptr_t`) specifying context value. |
+| 0 | `baseTarget` | `std::uintptr_t` | `in, opt` | `8/4B` | `std::uintptr_t` Win32 kernelbase argument consumed by `PcwSetQueryItemUserData` when dispatching through `PcwpSendIoctl`. |
 | 1 | `flags` | `std::uint32_t` | `in` | `4/4B` | Bitmask or mode selector (`std::uint32_t`) controlling flags behavior. |
-| 2 | `contextValue2` | `std::uintptr_t` | `in, opt` | `8/4B` | Value parameter (`std::uintptr_t`) specifying context value2. |
+| 2 | `baseControl` | `std::uintptr_t` | `in, opt` | `8/4B` | `std::uintptr_t` Win32 kernelbase argument consumed by `PcwSetQueryItemUserData` when dispatching through `PcwpSendIoctl`. |
 
 - **Returns:** Returns `std::int32_t`.
 - **Status and boundary behavior** Propagates return/error status from invoked callee(s).
@@ -33299,7 +33299,7 @@ if (res.has_value()) { /* consume *res */ }
 
 **Kind:** `Function` | **Ordinal:** `1330` | **RVA:** `0xBC8A0` | **CC:** `stdcall` | **x86 stack:** `0B`
 
-Executes Kernel Power Manager `ol per app key state internal` operation in `kernelbase.dll`; delegates to `ntdll!RtlRunOnceExecuteOnce`, `ntdll!NtQueryEvent`, `ntdll!NtResetEvent`; reaches syscall(s) `NtAlertThreadByThreadId`, `NtWaitForAlertByThreadId`, `NtContinue`.
+Routine `PoolPerAppKeyStateInternal` in the Win32 Base subsystem (`kernelbase.dll`) implements pool per app key state internal; invokes `ntdll!RtlRunOnceExecuteOnce`, `ntdll!NtQueryEvent`, `ntdll!NtResetEvent`; reaches syscall(s) `NtAlertThreadByThreadId`, `NtWaitForAlertByThreadId`.
 
 - **Internal Behavior / Modes:** Validates nullable/required pointer parameter(s) before body execution.
 - **Synchronization / Locks:** `InitOnce`, `Interlocked Atomic`
@@ -33317,7 +33317,7 @@ if (auto res = CbNt::Layers::KernelBase::InvokePoolPerAppKeyStateInternal(); !re
 
 **Kind:** `Function` | **Ordinal:** `1331` | **RVA:** `0x103C60` | **CC:** `stdcall` | **x86 stack:** `8B`
 
-Executes Kernel Power Manager `io ring completion` operation in `kernelbase.dll`; delegates to `kernelbase!wil::details::in1diag3::Return_Hr`, `kernelbase!ioring_impl::um_io_ring::PopCompletion`.
+Routine `PopIoRingCompletion` in the Win32 Base subsystem (`kernelbase.dll`) pops I/O ring completion; invokes `kernelbase!wil::details::in1diag3::Return_Hr`, `kernelbase!ioring_impl::um_io_ring::PopCompletion`; reports status codes such as `E_POINTER`, `S_FALSE`.
 
 - **Internal Behavior / Modes:** Consults Windows feature-staging gate (`Feature_*` / WIL); Validates nullable/required pointer parameter(s) before body execution.
 - **Direct Callees:** `kernelbase!wil::details::in1diag3::Return_Hr`, `kernelbase!ioring_impl::um_io_ring::PopCompletion`
@@ -33391,7 +33391,7 @@ if (res.has_value() && (*res != 0)) { /* consume *res */ }
 
 **Kind:** `Function` | **Ordinal:** `1334` | **RVA:** `0xCE450` | **CC:** `stdcall` | **x86 stack:** `24B`
 
-Copies file ex w within the Win32 Base private helper (UTF-16 wide-character variant); delegates to `ntdll!RtlGetCurrentTransaction`, `ntdll!RtlSetCurrentTransaction`, `kernelbase!BasepCopyFileExW`, `ntdll!RtlDosPathNameToNtPathName_U`; reaches syscall(s) `NtAlertThreadByThreadIdEx`, `NtClose`, `NtContinueEx`; synchronizes via `NtWaitForSingleObject`.
+Routine `PrivCopyFileExW` in the Win32 Base subsystem (`kernelbase.dll`) implements priv copy file extended (UTF-16 wide-character variant); invokes `ntdll!RtlGetCurrentTransaction`, `ntdll!RtlSetCurrentTransaction`, `kernelbase!BasepCopyFileExW`; reaches syscall(s) `NtAlertThreadByThreadIdEx`, `NtClose`.
 
 - **Internal Behavior / Modes:** Supports synchronous mode (waits via `NtWaitForSingleObject` on `STATUS_PENDING`) and asynchronous/overlapped I/O (`ERROR_IO_PENDING`); Checks flag/bitmask branch(es): `ExistingFileName & 0x201`, `ExistingFileName & 0x20000`, `ExistingFileName & 0x8000`, `ExistingFileName & 0x40000000`; Translates failing `NTSTATUS` into Win32 `GetLastError()` via `BaseSetLastNTError`; Acquires synchronization primitive(s): `NtWaitForSingleObject`.
 - **Synchronization / Locks:** `NtWaitForSingleObject`, `Event / Wait`
@@ -33404,7 +33404,7 @@ Copies file ex w within the Win32 Base private helper (UTF-16 wide-character var
 | ---: | :--- | :--- | :---: | :---: | :--- |
 | 0 | `dosPathName` | `wchar_t*` | `in` | `8/4B` | Pointer to a writable UTF-16LE wide-character buffer for dos path name. |
 | 1 | `volumeMountPoint` | `const wchar_t*` | `in` | `8/4B` | Pointer to a null-terminated UTF-16LE wide string specifying volume mount point. |
-| 2 | `contextValue` | `std::uintptr_t` | `in, opt` | `8/4B` | Value parameter (`std::uintptr_t`) specifying context value. |
+| 2 | `baseControl` | `std::uintptr_t` | `in, opt` | `8/4B` | `std::uintptr_t` Win32 kernelbase argument consumed by `PrivCopyFileExW` when dispatching through `RtlGetCurrentTransaction`. |
 | 3 | `data` | `std::uintptr_t` | `in` | `8/4B` | Value parameter (`std::uintptr_t`) specifying data. |
 | 4 | `pbCancel` | `std::int32_t*` | `in` | `8/4B` | Pointer (`std::int32_t*`) referencing pb cancel storage. |
 | 5 | `existingFileName` | `const wchar_t*` | `in` | `8/4B` | Pointer to a null-terminated UTF-16LE wide string specifying existing file name. |
@@ -33448,7 +33448,7 @@ if (res.has_value() && (*res != 0)) { /* consume *res */ }
 
 **Kind:** `Function` | **Ordinal:** `1336` | **RVA:** `0x181BE0` | **CC:** `stdcall` | **x86 stack:** `20B`
 
-Executes Win32 Base subsystem `privileged service audit alarm w` operation in `kernelbase.dll` (UTF-16 wide-character variant); delegates to `ntdll!RtlInitUnicodeString`, `ntdll!NtPrivilegedServiceAuditAlarm`; reaches syscall(s) `NtPrivilegedServiceAuditAlarm`; propagates failure codes via `SetLastError()`.
+Routine `PrivilegedServiceAuditAlarmW` in the Win32 Base subsystem (`kernelbase.dll`) implements privileged service audit alarm (UTF-16 wide-character variant); invokes `ntdll!RtlInitUnicodeString`, `ntdll!NtPrivilegedServiceAuditAlarm`, `kernelbase!BaseSetLastNTError`; reaches syscall(s) `NtPrivilegedServiceAuditAlarm`.
 
 - **Internal Behavior / Modes:** Translates failing `NTSTATUS` into Win32 `GetLastError()` via `BaseSetLastNTError`.
 - **Direct Callees:** `ntdll!RtlInitUnicodeString`, `ntdll!NtPrivilegedServiceAuditAlarm`, `kernelbase!BaseSetLastNTError`
@@ -33500,7 +33500,7 @@ if (res.has_value() && (*res != 0)) { /* consume *res */ }
 
 **Kind:** `Function` | **Ordinal:** `1338` | **RVA:** `0x14E4F0` | **CC:** `stdcall` | **x86 stack:** `8B`
 
-Executes Win32 Base subsystem `product id from package family name` operation in `kernelbase.dll`; invoked by `kernel.appcore!ApplicationUserModelIdFromProductId`, `kernel.appcore!PackageFullNameFromProductId`, `kernel.appcore!PackageIdFromProductId`.
+Routine `ProductIdFromPackageFamilyName` in the Win32 Base subsystem (`kernelbase.dll`) implements product id from package family name; is called by `kernel.appcore!ApplicationUserModelIdFromProductId`, `kernel.appcore!PackageFullNameFromProductId`.
 
 - **Internal Behavior / Modes:** Straight-line execution (~11 decompiled lines, zero internal branches).
 - **Callers (5 across corpus):** `kernel.appcore!ApplicationUserModelIdFromProductId`, `kernel.appcore!PackageFullNameFromProductId`, `kernel.appcore!PackageIdFromProductId`, `kernel.appcore!PackageRelativeApplicationIdFromProductId`, `kernel.appcore!ProductIdFromPackageFamilyName`
@@ -33508,8 +33508,8 @@ Executes Win32 Base subsystem `product id from package family name` operation in
 
 | # | Parameter | Type | Dir | Size (x64/x86) | Description |
 | ---: | :--- | :--- | :---: | :---: | :--- |
-| 0 | `unused1` | `std::uintptr_t` | `in` | `8/4B` | Value parameter (`std::uintptr_t`) specifying unused1. |
-| 1 | `unused2` | `std::uintptr_t` | `in` | `8/4B` | Value parameter (`std::uintptr_t`) specifying unused2. |
+| 0 | `reservedAbiField` | `std::uintptr_t` | `in` | `8/4B` | Reserved `std::uintptr_t` ABI slot not read by `ProductIdFromPackageFamilyName` in Win32 kernelbase; callers should pass zero for calling-convention compatibility. |
+| 1 | `reservedAbiFieldPrimary` | `std::uintptr_t` | `in` | `8/4B` | Reserved `std::uintptr_t` ABI slot not read by `ProductIdFromPackageFamilyName` in Win32 kernelbase; callers should pass zero for calling-convention compatibility. |
 
 - **Returns:** Returns `std::int32_t`.
 - **Status and boundary behavior** None observed in Build 26340 binary control flow (direct scalar/pointer return).
@@ -33522,7 +33522,7 @@ if (res.has_value() && (*res != 0)) { /* consume *res */ }
 
 **Kind:** `Function` | **Ordinal:** `1339` | **RVA:** `0xE5A10` | **CC:** `stdcall` | **x86 stack:** `16B`
 
-Executes Kernel Process/Thread Manager `m create key` operation in `kernelbase.dll`; delegates to `kernelbase!RtlStringCbPrintfExW`.
+Routine `PsmCreateKey` in the Win32 Base subsystem (`kernelbase.dll`) implements psm create key; invokes `kernelbase!RtlStringCbPrintfExW`; reports status codes such as `STATUS_BUFFER_TOO_SMALL`, `STATUS_SUCCESS`.
 
 - **Internal Behavior / Modes:** Executes 1 conditional branch(es) and 2 loop(s) across ~30 decompiled lines.
 - **Direct Callees:** `kernelbase!RtlStringCbPrintfExW`
@@ -33532,9 +33532,9 @@ Executes Kernel Process/Thread Manager `m create key` operation in `kernelbase.d
 | # | Parameter | Type | Dir | Size (x64/x86) | Description |
 | ---: | :--- | :--- | :---: | :---: | :--- |
 | 0 | `args` | `std::uintptr_t` | `in` | `8/4B` | Value parameter (`std::uintptr_t`) specifying args. |
-| 1 | `contextValue` | `std::uintptr_t` | `in, opt` | `8/4B` | Value parameter (`std::uintptr_t`) specifying context value. |
+| 1 | `baseAttribute` | `std::uintptr_t` | `in, opt` | `8/4B` | `std::uintptr_t` argument forwarded by `PsmCreateKey` directly into `RtlStringCbPrintfExW` (slot 8) during Win32 kernelbase processing. |
 | 2 | `pszDest` | `wchar_t*` | `inout` | `8/4B` | Pointer to a writable UTF-16LE wide-character buffer for dest. |
-| 3 | `outValue` | `std::uint32_t*` | `out` | `8/4B` | Pointer (`std::uint32_t*`) to caller-supplied storage receiving out value on output. |
+| 3 | `baseValueOut` | `std::uint32_t*` | `out` | `8/4B` | Writable `std::uint32_t*` destination populated by `PsmCreateKey` with Win32 kernelbase output data. |
 
 - **Returns:** Returns `std::int32_t`.
 - **Possible Error / Status Codes:** `STATUS_BUFFER_TOO_SMALL`
@@ -33549,7 +33549,7 @@ if (res.has_value() && (*res != 0)) { /* consume *res */ }
 
 **Kind:** `Function` | **Ordinal:** `1340` | **RVA:** `0x13C3D0` | **CC:** `stdcall` | **x86 stack:** `20B`
 
-Executes Kernel Process/Thread Manager `m create key with dynamic id` operation in `kernelbase.dll`; delegates to `ntdll!RtlStringFromGUIDEx`, `kernelbase!RtlStringCbPrintfExW`; reaches syscall(s) `NtAlertThreadByThreadIdEx`, `NtQueryVirtualMemory`, `NtSetInformationThread`.
+Routine `PsmCreateKeyWithDynamicId` in the Win32 Base subsystem (`kernelbase.dll`) implements psm create key with dynamic id; invokes `ntdll!RtlStringFromGUIDEx`, `kernelbase!RtlStringCbPrintfExW`; reaches syscall(s) `NtAlertThreadByThreadIdEx`, `NtQueryVirtualMemory`.
 
 - **Internal Behavior / Modes:** Executes 1 conditional branch(es) and 2 loop(s) across ~49 decompiled lines.
 - **Direct Callees:** `ntdll!RtlStringFromGUIDEx`, `kernelbase!RtlStringCbPrintfExW`
@@ -33560,10 +33560,10 @@ Executes Kernel Process/Thread Manager `m create key with dynamic id` operation 
 | # | Parameter | Type | Dir | Size (x64/x86) | Description |
 | ---: | :--- | :--- | :---: | :---: | :--- |
 | 0 | `args` | `std::uintptr_t` | `in` | `8/4B` | Value parameter (`std::uintptr_t`) specifying args. |
-| 1 | `contextValue` | `std::uintptr_t` | `in, opt` | `8/4B` | Value parameter (`std::uintptr_t`) specifying context value. |
+| 1 | `baseAttribute` | `std::uintptr_t` | `in, opt` | `8/4B` | `std::uintptr_t` argument forwarded by `PsmCreateKeyWithDynamicId` directly into `RtlStringCbPrintfExW` (slot 8) during Win32 kernelbase processing. |
 | 2 | `guid` | `void*` | `in` | `8/4B` | Pointer (`void*`) referencing guid storage. |
 | 3 | `pszDest` | `wchar_t*` | `inout` | `8/4B` | Pointer to a writable UTF-16LE wide-character buffer for dest. |
-| 4 | `outValue` | `std::uint32_t*` | `out` | `8/4B` | Pointer (`std::uint32_t*`) to caller-supplied storage receiving out value on output. |
+| 4 | `baseValueOut` | `std::uint32_t*` | `out` | `8/4B` | Writable `std::uint32_t*` destination populated by `PsmCreateKeyWithDynamicId` with Win32 kernelbase output data. |
 
 - **Returns:** Returns `std::int32_t`.
 - **Possible Error / Status Codes:** `STATUS_BUFFER_TOO_SMALL`, `STATUS_NO_MEMORY`, `STATUS_INVALID_PARAMETER_4`, `STATUS_INVALID_PARAMETER`, `STATUS_SOME_NOT_MAPPED`, `STATUS_SUCCESS`, `STATUS_INVALID_CRUNTIME_PARAMETER`, `STATUS_NOT_IMPLEMENTED`
@@ -33578,7 +33578,7 @@ if (res.has_value() && (*res != 0)) { /* consume *res */ }
 
 **Kind:** `Function` | **Ordinal:** `1341` | **RVA:** `0x13C4E0` | **CC:** `stdcall` | **x86 stack:** `8B`
 
-Executes Kernel Process/Thread Manager `m equal application` operation in `kernelbase.dll`; delegates to `kernelbase!PsmGetPackageFullNameFromKey`, `ntdll!_wcsicmp`, `kernelbase!PsmGetApplicationNameFromKey`.
+Routine `PsmEqualApplication` in the Win32 Base subsystem (`kernelbase.dll`) implements psm equal application; invokes `kernelbase!PsmGetPackageFullNameFromKey`, `ntdll!_wcsicmp`, `kernelbase!PsmGetApplicationNameFromKey`.
 
 - **Internal Behavior / Modes:** Executes 1 conditional branch(es) and 0 loop(s) across ~23 decompiled lines.
 - **Direct Callees:** `kernelbase!PsmGetPackageFullNameFromKey`, `ntdll!_wcsicmp`, `kernelbase!PsmGetApplicationNameFromKey`
@@ -33601,7 +33601,7 @@ if (res.has_value()) { /* consume *res */ }
 
 **Kind:** `Function` | **Ordinal:** `1342` | **RVA:** `0x13C5D0` | **CC:** `stdcall` | **x86 stack:** `8B`
 
-Executes Kernel Process/Thread Manager `m equal package` operation in `kernelbase.dll`; delegates to `kernelbase!PsmGetPackageFullNameFromKey`, `ntdll!_wcsicmp`.
+Routine `PsmEqualPackage` in the Win32 Base subsystem (`kernelbase.dll`) implements psm equal package; invokes `kernelbase!PsmGetPackageFullNameFromKey`, `ntdll!_wcsicmp`.
 
 - **Internal Behavior / Modes:** Straight-line execution (~15 decompiled lines, zero internal branches).
 - **Direct Callees:** `kernelbase!PsmGetPackageFullNameFromKey`, `ntdll!_wcsicmp`
@@ -33623,7 +33623,7 @@ if (res.has_value()) { /* consume *res */ }
 
 **Kind:** `Function` | **Ordinal:** `1343` | **RVA:** `0xB77A0` | **CC:** `stdcall` | **x86 stack:** `12B`
 
-Executes Kernel Process/Thread Manager `m get application name from key` operation in `kernelbase.dll`; delegates to `ntdll!wcschr` (searches, tokenizes, or measures a null-terminated or multibyte string).
+Routine `PsmGetApplicationNameFromKey` in the Win32 Base subsystem (`kernelbase.dll`) implements psm get application name from key; invokes `ntdll!wcschr`; reports status codes such as `STATUS_SUCCESS`, `STATUS_BAD_KEY`.
 
 - **Internal Behavior / Modes:** Validates nullable/required pointer parameter(s) before body execution.
 - **Direct Callees:** `ntdll!wcschr`
@@ -33634,7 +33634,7 @@ Executes Kernel Process/Thread Manager `m get application name from key` operati
 | ---: | :--- | :--- | :---: | :---: | :--- |
 | 0 | `str` | `const wchar_t*` | `in` | `8/4B` | Pointer to a null-terminated UTF-16LE wide string specifying str. |
 | 1 | `buffer` | `char*` | `inout` | `8/4B` | Pointer to a writable narrow character buffer for buffer. |
-| 2 | `outValue` | `std::uint32_t*` | `out` | `8/4B` | Pointer (`std::uint32_t*`) to caller-supplied storage receiving out value on output. |
+| 2 | `baseValueOut` | `std::uint32_t*` | `out` | `8/4B` | Writable `std::uint32_t*` destination populated by `PsmGetApplicationNameFromKey` with Win32 kernelbase output data. |
 
 - **Returns:** Returns `std::int32_t`.
 - **Possible Error / Status Codes:** `STATUS_BAD_KEY`, `STATUS_BUFFER_TOO_SMALL`
@@ -33649,7 +33649,7 @@ if (res.has_value() && (*res != 0)) { /* consume *res */ }
 
 **Kind:** `Function` | **Ordinal:** `1344` | **RVA:** `0xB75F0` | **CC:** `stdcall` | **x86 stack:** `12B`
 
-Executes Kernel Process/Thread Manager `m get aumid from key` operation in `kernelbase.dll`; delegates to `kernelbase!PsmGetPackageFullNameFromKey`, `kernelbase!ARI::Identity::Convert<...>::PackageFamilyNameFromFullNa`, `kernelbase!PsmGetApplicationNameFromKey`, `kernelbase!ARI::Identity::Convert<...>::FormatApplicationUserModelI`.
+Routine `PsmGetAumidFromKey` in the Win32 Base subsystem (`kernelbase.dll`) implements psm get aumid from key; invokes `kernelbase!PsmGetPackageFullNameFromKey`, `kernelbase!ARI::Identity::Convert<...>::PackageFamilyNameFromFullNa`, `kernelbase!PsmGetApplicationNameFromKey`; reports status codes such as `S_OK`, `STATUS_INVALID_PARAMETER`.
 
 - **Internal Behavior / Modes:** Executes 3 conditional branch(es) and 0 loop(s) across ~40 decompiled lines.
 - **Direct Callees:** `kernelbase!PsmGetPackageFullNameFromKey`, `kernelbase!ARI::Identity::Convert<...>::PackageFamilyNameFromFullNa`, `kernelbase!PsmGetApplicationNameFromKey`, `kernelbase!ARI::Identity::Convert<...>::FormatApplicationUserModelI`
@@ -33674,7 +33674,7 @@ if (res.has_value() && (*res != 0)) { /* consume *res */ }
 
 **Kind:** `Function` | **Ordinal:** `1345` | **RVA:** `0xDC770` | **CC:** `stdcall` | **x86 stack:** `8B`
 
-Executes Kernel Process/Thread Manager `m get dynamic id from key` operation in `kernelbase.dll`; delegates to `kernelbase!PsmIsValidKey`, `ntdll!wcschr`, `ntdll!RtlInitUnicodeString`, `ntdll!RtlGUIDFromString`.
+Routine `PsmGetDynamicIdFromKey` in the Win32 Base subsystem (`kernelbase.dll`) implements psm get dynamic id from key; invokes `kernelbase!PsmIsValidKey`, `ntdll!wcschr`, `ntdll!RtlInitUnicodeString`; reports status codes such as `STATUS_BAD_KEY`, `STATUS_NOT_FOUND`.
 
 - **Internal Behavior / Modes:** Validates nullable/required pointer parameter(s) before body execution.
 - **Direct Callees:** `kernelbase!PsmIsValidKey`, `ntdll!wcschr`, `ntdll!RtlInitUnicodeString`, `ntdll!RtlGUIDFromString`
@@ -33698,7 +33698,7 @@ if (res.has_value() && (*res != 0)) { /* consume *res */ }
 
 **Kind:** `Function` | **Ordinal:** `1346` | **RVA:** `0xE57F0` | **CC:** `stdcall` | **x86 stack:** `16B`
 
-Executes Kernel Process/Thread Manager `m get key from process` operation in `kernelbase.dll`; delegates to `ntdll!NtOpenProcessTokenEx`, `kernelbase!PsmGetKeyFromToken`, `ntdll!NtClose`; reaches syscall(s) `NtOpenProcessTokenEx`, `NtQuerySecurityAttributesToken`, `NtAlertThreadByThreadIdEx`.
+Routine `PsmGetKeyFromProcess` in the Win32 Base subsystem (`kernelbase.dll`) implements psm get key from process; invokes `ntdll!NtOpenProcessTokenEx`, `kernelbase!PsmGetKeyFromToken`, `ntdll!NtClose`; reaches syscall(s) `NtOpenProcessTokenEx`, `NtQuerySecurityAttributesToken`.
 
 - **Internal Behavior / Modes:** Executes 1 conditional branch(es) and 0 loop(s) across ~19 decompiled lines.
 - **Direct Callees:** `ntdll!NtOpenProcessTokenEx`, `kernelbase!PsmGetKeyFromToken`, `ntdll!NtClose`
@@ -33710,7 +33710,7 @@ Executes Kernel Process/Thread Manager `m get key from process` operation in `ke
 | ---: | :--- | :--- | :---: | :---: | :--- |
 | 0 | `processHandle` | `HANDLE` | `in` | `8/4B` | Handle (`HANDLE`) identifying the target process handle. |
 | 1 | `pszDest` | `wchar_t*` | `inout` | `8/4B` | Pointer to a writable UTF-16LE wide-character buffer for dest. |
-| 2 | `outValue` | `std::uint32_t*` | `out` | `8/4B` | Pointer (`std::uint32_t*`) to caller-supplied storage receiving out value on output. |
+| 2 | `baseValueOut` | `std::uint32_t*` | `out` | `8/4B` | `std::uint32_t*` argument forwarded by `PsmGetKeyFromProcess` directly into `PsmGetKeyFromToken` (slot 2) during Win32 kernelbase processing. |
 | 3 | `outQword` | `std::uint64_t*` | `out` | `8/4B` | Pointer (`std::uint64_t*`) to caller-supplied storage receiving out qword on output. |
 
 - **Returns:** Returns `std::int32_t`.
@@ -33727,7 +33727,7 @@ if (res.has_value() && (*res != 0)) { /* consume *res */ }
 
 **Kind:** `Function` | **Ordinal:** `1347` | **RVA:** `0xE5870` | **CC:** `stdcall` | **x86 stack:** `16B`
 
-Executes Kernel Process/Thread Manager `m get key from token` operation in `kernelbase.dll`; delegates to `ntdll!RtlQueryPackageIdentityEx`, `ntdll!RtlStringFromGUIDEx`, `kernelbase!RtlStringCbPrintfExW`; reaches syscall(s) `NtQuerySecurityAttributesToken`, `NtAlertThreadByThreadIdEx`, `NtQueryVirtualMemory`.
+Routine `PsmGetKeyFromToken` in the Win32 Base subsystem (`kernelbase.dll`) implements psm get key from token; invokes `ntdll!RtlQueryPackageIdentityEx`, `ntdll!RtlStringFromGUIDEx`, `kernelbase!RtlStringCbPrintfExW`; reaches syscall(s) `NtQuerySecurityAttributesToken`, `NtAlertThreadByThreadIdEx`.
 
 - **Internal Behavior / Modes:** Validates nullable/required pointer parameter(s) before body execution.
 - **Direct Callees:** `ntdll!RtlQueryPackageIdentityEx`, `ntdll!RtlStringFromGUIDEx`, `kernelbase!RtlStringCbPrintfExW`
@@ -33739,7 +33739,7 @@ Executes Kernel Process/Thread Manager `m get key from token` operation in `kern
 | ---: | :--- | :--- | :---: | :---: | :--- |
 | 0 | `tokenHandle` | `HANDLE` | `in` | `8/4B` | Handle (`HANDLE`) identifying the target token handle. |
 | 1 | `pszDest` | `wchar_t*` | `inout` | `8/4B` | Pointer to a writable UTF-16LE wide-character buffer for dest. |
-| 2 | `outValue` | `std::uint32_t*` | `out` | `8/4B` | Pointer (`std::uint32_t*`) to caller-supplied storage receiving out value on output. |
+| 2 | `baseValueOut` | `std::uint32_t*` | `out` | `8/4B` | Writable `std::uint32_t*` destination populated by `PsmGetKeyFromToken` with Win32 kernelbase output data. |
 | 3 | `outQword` | `std::uint64_t*` | `out` | `8/4B` | Pointer (`std::uint64_t*`) to caller-supplied storage receiving out qword on output. |
 
 - **Returns:** Returns `std::int32_t`.
@@ -33756,7 +33756,7 @@ if (res.has_value() && (*res != 0)) { /* consume *res */ }
 
 **Kind:** `Function` | **Ordinal:** `1348` | **RVA:** `0xB76D0` | **CC:** `stdcall` | **x86 stack:** `12B`
 
-Executes Kernel Process/Thread Manager `m get package full name from key` operation in `kernelbase.dll`; delegates to `ntdll!wcschr` (searches, tokenizes, or measures a null-terminated or multibyte string).
+Routine `PsmGetPackageFullNameFromKey` in the Win32 Base subsystem (`kernelbase.dll`) implements psm get package full name from key; invokes `ntdll!wcschr`; reports status codes such as `STATUS_BAD_KEY`, `STATUS_BUFFER_TOO_SMALL`.
 
 - **Internal Behavior / Modes:** Validates nullable/required pointer parameter(s) before body execution.
 - **Direct Callees:** `ntdll!wcschr`
@@ -33767,7 +33767,7 @@ Executes Kernel Process/Thread Manager `m get package full name from key` operat
 | ---: | :--- | :--- | :---: | :---: | :--- |
 | 0 | `str` | `const wchar_t*` | `in` | `8/4B` | Pointer to a null-terminated UTF-16LE wide string specifying str. |
 | 1 | `buffer` | `char*` | `inout` | `8/4B` | Pointer to a writable narrow character buffer for buffer. |
-| 2 | `outValue` | `std::uint32_t*` | `out` | `8/4B` | Pointer (`std::uint32_t*`) to caller-supplied storage receiving out value on output. |
+| 2 | `baseValueOut` | `std::uint32_t*` | `out` | `8/4B` | Writable `std::uint32_t*` destination populated by `PsmGetPackageFullNameFromKey` with Win32 kernelbase output data. |
 
 - **Returns:** Returns `std::int32_t`.
 - **Possible Error / Status Codes:** `STATUS_BAD_KEY`, `STATUS_BUFFER_TOO_SMALL`
@@ -33782,7 +33782,7 @@ if (res.has_value() && (*res != 0)) { /* consume *res */ }
 
 **Kind:** `Function` | **Ordinal:** `1349` | **RVA:** `0x13C660` | **CC:** `stdcall` | **x86 stack:** `8B`
 
-Executes Kernel Process/Thread Manager `m is child key` operation in `kernelbase.dll`; delegates to `kernelbase!PsmEqualApplication`, `kernelbase!PsmIsDynamicKey`.
+Routine `PsmIsChildKey` in the Win32 Base subsystem (`kernelbase.dll`) implements psm is child key; invokes `kernelbase!PsmEqualApplication`, `kernelbase!PsmIsDynamicKey`.
 
 - **Internal Behavior / Modes:** Executes 1 conditional branch(es) and 0 loop(s) across ~12 decompiled lines.
 - **Direct Callees:** `kernelbase!PsmEqualApplication`, `kernelbase!PsmIsDynamicKey`
@@ -33804,7 +33804,7 @@ if (res.has_value()) { /* consume *res */ }
 
 **Kind:** `Function` | **Ordinal:** `1350` | **RVA:** `0x103FF0` | **CC:** `stdcall` | **x86 stack:** `4B`
 
-Executes Kernel Process/Thread Manager `m is dynamic key` operation in `kernelbase.dll`; delegates to `ntdll!wcschr` (searches, tokenizes, or measures a null-terminated or multibyte string).
+Routine `PsmIsDynamicKey` in the Win32 Base subsystem (`kernelbase.dll`) implements psm is dynamic key; invokes `ntdll!wcschr`.
 
 - **Internal Behavior / Modes:** Thin forwarding/tail-call wrapper delegating directly to inner implementation.
 - **Direct Callees:** `ntdll!wcschr`
@@ -33826,7 +33826,7 @@ if (res.has_value()) { /* consume *res */ }
 
 **Kind:** `Function` | **Ordinal:** `1351` | **RVA:** `0xDC800` | **CC:** `stdcall` | **x86 stack:** `4B`
 
-Executes Kernel Process/Thread Manager `m is valid key` operation in `kernelbase.dll`; invoked by `bisrv!RBiSrvIsApplicationTerminateSensitiveForUser`, `bisrv!RBiSrvTerminateApplicationHostForUser`, `kernelbase!PsmGetDynamicIdFromKey`.
+Routine `PsmIsValidKey` in the Win32 Base subsystem (`kernelbase.dll`) implements psm is valid key; is called by `bisrv!RBiSrvIsApplicationTerminateSensitiveForUser`, `bisrv!RBiSrvTerminateApplicationHostForUser`.
 
 - **Internal Behavior / Modes:** Validates nullable/required pointer parameter(s) before body execution.
 - **Callers (14 across corpus):** `bisrv!RBiSrvIsApplicationTerminateSensitiveForUser`, `bisrv!RBiSrvTerminateApplicationHostForUser`, `kernelbase!PsmGetDynamicIdFromKey`, `modernexecserver!HsHostInfoPopulate`, `modernexecserver!HspContextIssueStateChangeNotification`, `psmserviceexthost!HamSrvCreateActivity`
@@ -34095,7 +34095,7 @@ if (res.has_value()) { /* consume *res */ }
 
 **Kind:** `Function` | **Ordinal:** `1362` | **RVA:** `0x13F5A0` | **CC:** `stdcall` | **x86 stack:** `4B`
 
-Publishes state change notification within the Win32 Base subsystem; delegates to `kernelbase!<...>::<...>`, `kernelbase!<lambda_e9a03955deae5c7b7dea016f4b884667>::operator()`, `kernelbase!Logging::LogApiSetError`, `kernelbase!wil::details::in1diag3::_Log_Hr`; reaches syscall(s) `NtAlertThreadByThreadIdEx`, `NtQueryVirtualMemory`, `NtSetInformationThread`; propagates failure codes via `SetLastError()`.
+Routine `PublishStateChangeNotification` in the Win32 Base subsystem (`kernelbase.dll`) publishes state change notification; invokes `kernelbase!<...>::<...>`, `kernelbase!<lambda_e9a03955deae5c7b7dea016f4b884667>::operator()`, `kernelbase!Logging::LogApiSetError`; reaches syscall(s) `NtAlertThreadByThreadIdEx`, `NtQueryVirtualMemory`.
 
 - **Internal Behavior / Modes:** Checks flag/bitmask branch(es): `hr & 0x1FFF0000`; Reports failure details via thread-local `SetLastError` / `RtlSetLastWin32Error`; Consults Windows feature-staging gate (`Feature_*` / WIL).
 - **Direct Callees:** `kernelbase!<...>::<...>`, `kernelbase!<lambda_e9a03955deae5c7b7dea016f4b884667>::operator()`, `kernelbase!Logging::LogApiSetError`, `kernelbase!wil::details::in1diag3::_Log_Hr`, `kernelbase!wil::details::in1diag3::FailFast_Hr`, `ntdll!RtlSetLastWin32Error`
@@ -34118,7 +34118,7 @@ if (res.has_value() && (*res != 0)) { /* consume *res */ }
 
 **Kind:** `Function` | **Ordinal:** `1363` | **RVA:** `0x150340` | **CC:** `stdcall` | **x86 stack:** `12B`
 
-Executes Win32 Base subsystem `publisher from package full name` operation in `kernelbase.dll`; delegates to `windows.staterepositorycore!SRCacheManager_Open`, `kernelbase!wil::details::out_param_t<wistd::unique_ptr<...> >::~out`, `kernelbase!wil::details::in1diag3::Return_Hr`, `kernelbase!StateRepository::Cache::Entity::Package_NoThrow::GetByPa`.
+Routine `PublisherFromPackageFullName` in the Win32 Base subsystem (`kernelbase.dll`) implements publisher from package full name; invokes `windows.staterepositorycore!SRCacheManager_Open`, `kernelbase!wil::details::out_param_t<wistd::unique_ptr<...> >::~out`, `kernelbase!wil::details::in1diag3::Return_Hr`; reports status codes such as `S_OK`.
 
 - **Internal Behavior / Modes:** Consults Windows feature-staging gate (`Feature_*` / WIL).
 - **Direct Callees:** `windows.staterepositorycore!SRCacheManager_Open`, `kernelbase!wil::details::out_param_t<wistd::unique_ptr<...> >::~out`, `kernelbase!wil::details::in1diag3::Return_Hr`, `kernelbase!StateRepository::Cache::Entity::Package_NoThrow::GetByPa`, `kernelbase!StateRepository::Cache::Entity::Package_NoThrow::~Packag`, `ntdll!memset`, `kernelbase!StateRepository::Cache::Entity::PackageFamily_NoThrow::G`, `kernelbase!StateRepository::Cache::Entity::PackageFamily_NoThrow::~`, `kernelbase!StringCchCopyW`, `kernelbase!wistd::unique_ptr<...>::reset`
@@ -34128,7 +34128,7 @@ Executes Win32 Base subsystem `publisher from package full name` operation in `k
 | # | Parameter | Type | Dir | Size (x64/x86) | Description |
 | ---: | :--- | :--- | :---: | :---: | :--- |
 | 0 | `inputWords` | `const std::uint16_t*` | `in` | `8/4B` | Pointer to a null-terminated UTF-16LE wide string specifying input words. |
-| 1 | `outValue` | `std::uint32_t*` | `out` | `8/4B` | Pointer (`std::uint32_t*`) to caller-supplied storage receiving out value on output. |
+| 1 | `baseValueOut` | `std::uint32_t*` | `out` | `8/4B` | Writable `std::uint32_t*` destination populated by `PublisherFromPackageFullName` with Win32 kernelbase output data. |
 | 2 | `buffer` | `char*` | `inout` | `8/4B` | Pointer to a writable narrow character buffer for buffer. |
 
 - **Returns:** Returns `std::int32_t`.
@@ -34402,7 +34402,7 @@ if (res.has_value() && (*res != 0)) { /* consume *res */ }
 
 **Kind:** `Function` | **Ordinal:** `1374` | **RVA:** `0x138D30` | **CC:** `stdcall` | **x86 stack:** `8B`
 
-Queries globalization user settings status within the Win32 Base subsystem; delegates to `kernelbase!GetGlobalizationUserModelType`, `kernelbase!OpenGlobalizationUserSettingsKey_ForMua`, `ntdll!NtClose`; reaches syscall(s) `NtClose`.
+Routine `QueryGlobalizationUserSettingsStatus` in the Win32 Base subsystem (`kernelbase.dll`) implements globalization user settings status; invokes `kernelbase!GetGlobalizationUserModelType`, `kernelbase!OpenGlobalizationUserSettingsKey_ForMua`, `ntdll!NtClose`; reaches syscall(s) `NtClose`.
 
 - **Internal Behavior / Modes:** Dispatches `switch (GlobalizationUserModelType)` across 3 case(s) (incl. `1`, `2`, `3`).
 - **Direct Callees:** `kernelbase!GetGlobalizationUserModelType`, `kernelbase!OpenGlobalizationUserSettingsKey_ForMua`, `ntdll!NtClose`
@@ -34413,7 +34413,7 @@ Queries globalization user settings status within the Win32 Base subsystem; dele
 | # | Parameter | Type | Dir | Size (x64/x86) | Description |
 | ---: | :--- | :--- | :---: | :---: | :--- |
 | 0 | `sid` | `void*` | `in` | `8/4B` | Pointer (`void*`) referencing sid storage. |
-| 1 | `outValue` | `std::uint32_t*` | `out` | `8/4B` | Pointer (`std::uint32_t*`) to caller-supplied storage receiving out value on output. |
+| 1 | `baseStatusOut` | `std::uint32_t*` | `out` | `8/4B` | `std::uint32_t*` argument forwarded by `QueryGlobalizationUserSettingsStatus` directly into `OpenGlobalizationUserSettingsKey_ForMua` (slot 3) during Win32 kernelbase processing. |
 
 - **Returns:** Returns `std::int32_t`.
 - **Possible Error / Status Codes:** `STATUS_INTERNAL_ERROR`, `STATUS_SUCCESS`, `STATUS_INVALID_HANDLE`, `STATUS_HANDLE_NOT_CLOSABLE`
@@ -34528,7 +34528,7 @@ const bool ok = result && ticks > 0U;
 
 **Kind:** `Function` | **Ordinal:** `1379` | **RVA:** `0x133650` | **CC:** `stdcall` | **x86 stack:** `4B`
 
-Queries io ring capabilities within the Win32 Base subsystem; delegates to `kernelbase!InitOnceBeginInitialize`, `kernelbase!`anonymous namespace'::InitOnceCapabilities::Initializer`, `kernelbase!InitOnceComplete`; reaches syscall(s) `NtWaitForAlertByThreadId`, `NtAlertThreadByThreadId`.
+Routine `QueryIoRingCapabilities` in the Win32 Base subsystem (`kernelbase.dll`) implements I/O ring capabilities; invokes `kernelbase!InitOnceBeginInitialize`, `kernelbase!`anonymous namespace'::InitOnceCapabilities::Initializer`, `kernelbase!InitOnceComplete`; reaches syscall(s) `NtWaitForAlertByThreadId`, `NtAlertThreadByThreadId`.
 
 - **Internal Behavior / Modes:** Validates nullable/required pointer parameter(s) before body execution.
 - **Synchronization / Locks:** `InitOnce`
@@ -34602,7 +34602,7 @@ if (res.has_value() && (*res != 0)) { /* consume *res */ }
 
 **Kind:** `Function` | **Ordinal:** `1382` | **RVA:** `0x182540` | **CC:** `stdcall` | **x86 stack:** `16B`
 
-Queries partition information within the Win32 Base subsystem; delegates to `ntdll!NtManagePartition`; reaches syscall(s) `NtManagePartition`; propagates failure codes via `SetLastError()`.
+Routine `QueryPartitionInformation` in the Win32 Base subsystem (`kernelbase.dll`) implements partition information; invokes `ntdll!NtManagePartition`, `kernelbase!BaseSetLastNTError`; reaches syscall(s) `NtManagePartition`.
 
 - **Internal Behavior / Modes:** Translates failing `NTSTATUS` into Win32 `GetLastError()` via `BaseSetLastNTError`; Validates nullable/required pointer parameter(s) before body execution.
 - **Direct Callees:** `ntdll!NtManagePartition`, `kernelbase!BaseSetLastNTError`
@@ -34774,7 +34774,7 @@ if (auto res = CbNt::Layers::KernelBase::InvokeQuerySecurityAccessMask(0U, &desi
 
 **Kind:** `Function` | **Ordinal:** `1389` | **RVA:** `0x119C50` | **CC:** `stdcall` | **x86 stack:** `12B`
 
-Queries state atom value info within the Win32 Base subsystem; delegates to `kernelbase!<lambda_332b170e7b711aed1589a7d8abc083b3>::operator()`, `kernelbase!Logging::LogApiSetError`, `kernelbase!wil::details::in1diag3::_Log_Hr`, `kernelbase!wil::details::in1diag3::FailFast_Hr`; reaches syscall(s) `NtAlertThreadByThreadIdEx`, `NtQueryVirtualMemory`, `NtSetInformationThread`; propagates failure codes via `SetLastError()`.
+Routine `QueryStateAtomValueInfo` in the Win32 Base subsystem (`kernelbase.dll`) implements state atom value info; invokes `kernelbase!<lambda_332b170e7b711aed1589a7d8abc083b3>::operator()`, `kernelbase!Logging::LogApiSetError`, `kernelbase!wil::details::in1diag3::_Log_Hr`; reaches syscall(s) `NtAlertThreadByThreadIdEx`, `NtQueryVirtualMemory`.
 
 - **Internal Behavior / Modes:** Checks flag/bitmask branch(es): `hr & 0x1FFF0000`; Reports failure details via thread-local `SetLastError` / `RtlSetLastWin32Error`; Consults Windows feature-staging gate (`Feature_*` / WIL).
 - **Direct Callees:** `kernelbase!<lambda_332b170e7b711aed1589a7d8abc083b3>::operator()`, `kernelbase!Logging::LogApiSetError`, `kernelbase!wil::details::in1diag3::_Log_Hr`, `ntdll!RtlSetLastWin32Error`, `kernelbase!wil::details::in1diag3::FailFast_Hr`
@@ -34784,9 +34784,9 @@ Queries state atom value info within the Win32 Base subsystem; delegates to `ker
 
 | # | Parameter | Type | Dir | Size (x64/x86) | Description |
 | ---: | :--- | :--- | :---: | :---: | :--- |
-| 0 | `contextValue` | `std::uintptr_t` | `in, opt` | `8/4B` | Value parameter (`std::uintptr_t`) specifying context value. |
-| 1 | `contextValue2` | `std::uintptr_t` | `in, opt` | `8/4B` | Value parameter (`std::uintptr_t`) specifying context value2. |
-| 2 | `contextValue3` | `std::uintptr_t` | `in, opt` | `8/4B` | Value parameter (`std::uintptr_t`) specifying context value3. |
+| 0 | `baseTarget` | `std::uintptr_t` | `in, opt` | `8/4B` | `std::uintptr_t` Win32 kernelbase argument consumed by `QueryStateAtomValueInfo` when dispatching through `<lambda_332b170e7b711aed1589a7d8abc083b3>::operator()`. |
+| 1 | `baseAttribute` | `std::uintptr_t` | `in, opt` | `8/4B` | `std::uintptr_t` Win32 kernelbase argument consumed by `QueryStateAtomValueInfo` when dispatching through `<lambda_332b170e7b711aed1589a7d8abc083b3>::operator()`. |
+| 2 | `baseControl` | `std::uintptr_t` | `in, opt` | `8/4B` | `std::uintptr_t` Win32 kernelbase argument consumed by `QueryStateAtomValueInfo` when dispatching through `<lambda_332b170e7b711aed1589a7d8abc083b3>::operator()`. |
 
 - **Returns:** `std::int32_t`: non-zero on success; `0` on failure with `GetLastError()` populated.
 - **Possible Error / Status Codes:** `ERROR_OBJECT_NOT_FOUND`, `STATUS_STACK_BUFFER_OVERRUN`, `STATUS_INVALID_PARAMETER`, `STATUS_NOT_IMPLEMENTED`, `STATUS_RESOURCE_NOT_OWNED`, `STATUS_THREAD_IS_TERMINATING`, `STATUS_SUCCESS`, `STATUS_ACCESS_DENIED`, `STATUS_NOT_SUPPORTED`
@@ -34799,7 +34799,7 @@ if (res.has_value() && (*res != 0)) { /* consume *res */ }
 
 **Kind:** `Function` | **Ordinal:** `1390` | **RVA:** `0xED310` | **CC:** `stdcall` | **x86 stack:** `8B`
 
-Queries state container created new within the Win32 Base subsystem; delegates to `kernelbase!wil::unique_any_array_ptr<unsigned short * __ptr64,wil::`, `kernelbase!<lambda_809e63c067e52596e3a915c399065a3e>::operator()`, `kernelbase!Logging::LogApiSetError`, `kernelbase!wil::details::in1diag3::_Log_Hr`; reaches syscall(s) `NtAlertThreadByThreadIdEx`, `NtQueryVirtualMemory`, `NtSetInformationThread`; propagates failure codes via `SetLastError()`.
+Routine `QueryStateContainerCreatedNew` in the Win32 Base subsystem (`kernelbase.dll`) implements state container created new; invokes `kernelbase!wil::unique_any_array_ptr<unsigned short * __ptr64,wil::`, `kernelbase!<lambda_809e63c067e52596e3a915c399065a3e>::operator()`, `ntdll!RtlSetLastWin32Error`; reaches syscall(s) `NtAlertThreadByThreadIdEx`, `NtQueryVirtualMemory`.
 
 - **Internal Behavior / Modes:** Checks flag/bitmask branch(es): `hr & 0x1FFF0000`; Reports failure details via thread-local `SetLastError` / `RtlSetLastWin32Error`; Consults Windows feature-staging gate (`Feature_*` / WIL).
 - **Direct Callees:** `kernelbase!wil::unique_any_array_ptr<unsigned short * __ptr64,wil::`, `kernelbase!<lambda_809e63c067e52596e3a915c399065a3e>::operator()`, `ntdll!RtlSetLastWin32Error`, `kernelbase!Logging::LogApiSetError`, `kernelbase!wil::details::in1diag3::_Log_Hr`, `kernelbase!wil::details::in1diag3::FailFast_Hr`
@@ -34810,7 +34810,7 @@ Queries state container created new within the Win32 Base subsystem; delegates t
 | # | Parameter | Type | Dir | Size (x64/x86) | Description |
 | ---: | :--- | :--- | :---: | :---: | :--- |
 | 0 | `outputWords` | `std::uint16_t*` | `out` | `8/4B` | Pointer to a writable UTF-16LE wide-character buffer for output words. |
-| 1 | `contextValue` | `std::uintptr_t` | `in, opt` | `8/4B` | Value parameter (`std::uintptr_t`) specifying context value. |
+| 1 | `baseAttribute` | `std::uintptr_t` | `in, opt` | `8/4B` | `std::uintptr_t` Win32 kernelbase argument consumed by `QueryStateContainerCreatedNew` when dispatching through `wil::unique_any_array_ptr<unsigned short * __ptr64,wil::`. |
 
 - **Returns:** `std::int32_t`: non-zero on success; `0` on failure with `GetLastError()` populated.
 - **Possible Error / Status Codes:** `STATUS_STACK_BUFFER_OVERRUN`, `STATUS_INVALID_PARAMETER`, `STATUS_NOT_IMPLEMENTED`, `STATUS_RESOURCE_NOT_OWNED`, `STATUS_THREAD_IS_TERMINATING`, `STATUS_SUCCESS`, `STATUS_ACCESS_DENIED`, `STATUS_NOT_SUPPORTED`
@@ -34823,7 +34823,7 @@ if (res.has_value() && (*res != 0)) { /* consume *res */ }
 
 **Kind:** `Function` | **Ordinal:** `1391` | **RVA:** `0x119D10` | **CC:** `stdcall` | **x86 stack:** `12B`
 
-Queries state container item info within the Win32 Base subsystem; delegates to `kernelbase!wil::details::in1diag3::Return_Hr`, `kernelbase!StateContainer::QueryItemInfo`, `kernelbase!Logging::LogApiSetError`, `kernelbase!wil::details::in1diag3::FailFast_Hr`; reaches syscall(s) `NtAlertThreadByThreadIdEx`, `NtQueryVirtualMemory`, `NtSetInformationThread`; propagates failure codes via `SetLastError()`.
+Routine `QueryStateContainerItemInfo` in the Win32 Base subsystem (`kernelbase.dll`) implements state container item info; invokes `kernelbase!wil::details::in1diag3::Return_Hr`, `kernelbase!StateContainer::QueryItemInfo`, `kernelbase!Logging::LogApiSetError`; reaches syscall(s) `NtAlertThreadByThreadIdEx`, `NtQueryVirtualMemory`.
 
 - **Internal Behavior / Modes:** Checks flag/bitmask branch(es): `hr & 0x1FFF0000`; Reports failure details via thread-local `SetLastError` / `RtlSetLastWin32Error`; Consults Windows feature-staging gate (`Feature_*` / WIL).
 - **Direct Callees:** `kernelbase!wil::details::in1diag3::Return_Hr`, `kernelbase!StateContainer::QueryItemInfo`, `kernelbase!Logging::LogApiSetError`, `ntdll!RtlSetLastWin32Error`, `kernelbase!wil::details::in1diag3::FailFast_Hr`
@@ -34947,7 +34947,7 @@ const bool ok = result && ticks > 0U;
 
 **Kind:** `Function` | **Ordinal:** `1396` | **RVA:** `0x1825A0` | **CC:** `stdcall` | **x86 stack:** `24B` | [Microsoft Learn](https://learn.microsoft.com/en-us/windows/win32/api/memoryapi/nf-memoryapi-queryvirtualmemoryinformation)
 
-The QueryVirtualMemoryInformation function returns information about a page or a set of pages within the virtual address space of the specified process.
+The QueryVirtualMemoryInformation function returns information about a page or a set of pages across the virtual address space of the specified process.
 
 - **Internal Behavior / Modes:** Translates failing `NTSTATUS` into Win32 `GetLastError()` via `BaseSetLastNTError`.
 - **Direct Callees:** `ntdll!NtQueryVirtualMemory`, `kernelbase!BaseSetLastNTError`
@@ -35102,7 +35102,7 @@ if (res.has_value() && (*res != 0)) { /* consume *res */ }
 
 **Kind:** `Function` | **Ordinal:** `1402` | **RVA:** `0x12D970` | **CC:** `stdcall` | **x86 stack:** `8B`
 
-Executes Win32 Base subsystem `quirk get data` operation in `kernelbase.dll`; delegates to `kernelbase!IsQuirkIsEnabledForPackageWorkerPresent`, `kernel32!QuirkGetDataWorker`.
+Compatibility stub `QuirkGetData` in the Win32 Base subsystem (`kernelbase.dll`) preserves ABI entry-point presence for legacy callers and returns `E_NOTIMPL` without modifying state.
 
 - **Internal Behavior / Modes:** Executes 1 conditional branch(es) and 0 loop(s) across ~10 decompiled lines.
 - **Direct Callees:** `kernelbase!IsQuirkIsEnabledForPackageWorkerPresent`, `kernel32!QuirkGetDataWorker`
@@ -35111,7 +35111,7 @@ Executes Win32 Base subsystem `quirk get data` operation in `kernelbase.dll`; de
 | # | Parameter | Type | Dir | Size (x64/x86) | Description |
 | ---: | :--- | :--- | :---: | :---: | :--- |
 | 0 | `value` | `std::int32_t` | `in` | `4/4B` | Value parameter (`std::int32_t`) specifying value. |
-| 1 | `contextValue` | `std::uintptr_t` | `in, opt` | `8/4B` | Value parameter (`std::uintptr_t`) specifying context value. |
+| 1 | `__int64` | `std::uintptr_t` | `in, opt` | `8/4B` | `std::uintptr_t` argument (`__int64`) recovered from cross-module export declaration for Win32 kernelbase routine `QuirkGetData`. |
 
 - **Returns:** Returns `std::int32_t`.
 - **Possible Error / Status Codes:** `E_NOTIMPL`
@@ -35124,7 +35124,7 @@ if (res.has_value() && (*res != 0)) { /* consume *res */ }
 
 **Kind:** `Function` | **Ordinal:** `1403` | **RVA:** `0x12D9C0` | **CC:** `stdcall` | **x86 stack:** `8B`
 
-Executes Win32 Base subsystem `quirk get data2` operation in `kernelbase.dll`; delegates to `kernelbase!IsQuirkIsEnabledForPackageWorkerPresent`, `kernel32!QuirkGetData2Worker`.
+Compatibility stub `QuirkGetData2` in the Win32 Base subsystem (`kernelbase.dll`) preserves ABI entry-point presence for legacy callers and returns `E_NOTIMPL` without modifying state.
 
 - **Internal Behavior / Modes:** Executes 1 conditional branch(es) and 0 loop(s) across ~10 decompiled lines.
 - **Direct Callees:** `kernelbase!IsQuirkIsEnabledForPackageWorkerPresent`, `kernel32!QuirkGetData2Worker`
@@ -35133,7 +35133,7 @@ Executes Win32 Base subsystem `quirk get data2` operation in `kernelbase.dll`; d
 | # | Parameter | Type | Dir | Size (x64/x86) | Description |
 | ---: | :--- | :--- | :---: | :---: | :--- |
 | 0 | `wideText` | `const wchar_t*` | `in` | `8/4B` | Pointer to a null-terminated UTF-16LE wide string specifying wide text. |
-| 1 | `contextValue` | `std::uintptr_t` | `in, opt` | `8/4B` | Value parameter (`std::uintptr_t`) specifying context value. |
+| 1 | `__int64` | `std::uintptr_t` | `in, opt` | `8/4B` | `std::uintptr_t` argument (`__int64`) recovered from cross-module export declaration for Win32 kernelbase routine `QuirkGetData2`. |
 
 - **Returns:** Returns `std::int32_t`.
 - **Possible Error / Status Codes:** `E_NOTIMPL`
@@ -35146,7 +35146,7 @@ if (res.has_value() && (*res != 0)) { /* consume *res */ }
 
 **Kind:** `Function` | **Ordinal:** `1404` | **RVA:** `0xC6150` | **CC:** `stdcall` | **x86 stack:** `4B`
 
-Executes Win32 Base subsystem `quirk is enabled` operation in `kernelbase.dll`; delegates to `kernelbase!IsQuirkIsEnabledForPackageWorkerPresent`, `kernel32!QuirkIsEnabledWorker`.
+Routine `QuirkIsEnabled` in the Win32 Base subsystem (`kernelbase.dll`) implements quirk is enabled; invokes `kernelbase!IsQuirkIsEnabledForPackageWorkerPresent`, `kernel32!QuirkIsEnabledWorker`.
 
 - **Internal Behavior / Modes:** Executes 1 conditional branch(es) and 0 loop(s) across ~10 decompiled lines.
 - **Direct Callees:** `kernelbase!IsQuirkIsEnabledForPackageWorkerPresent`, `kernel32!QuirkIsEnabledWorker`
@@ -35168,7 +35168,7 @@ if (res.has_value()) { /* consume *res */ }
 
 **Kind:** `Function` | **Ordinal:** `1405` | **RVA:** `0x12DA10` | **CC:** `stdcall` | **x86 stack:** `12B`
 
-Executes Win32 Base subsystem `quirk is enabled2` operation in `kernelbase.dll`; delegates to `kernelbase!IsQuirkIsEnabledForPackageWorkerPresent`, `kernel32!QuirkIsEnabled2Worker`.
+Routine `QuirkIsEnabled2` in the Win32 Base subsystem (`kernelbase.dll`) implements quirk is enabled 2; invokes `kernelbase!IsQuirkIsEnabledForPackageWorkerPresent`, `kernel32!QuirkIsEnabled2Worker`.
 
 - **Internal Behavior / Modes:** Executes 1 conditional branch(es) and 0 loop(s) across ~10 decompiled lines.
 - **Direct Callees:** `kernelbase!IsQuirkIsEnabledForPackageWorkerPresent`, `kernel32!QuirkIsEnabled2Worker`
@@ -35192,7 +35192,7 @@ if (res.has_value() && (*res != 0)) { /* consume *res */ }
 
 **Kind:** `Function` | **Ordinal:** `1406` | **RVA:** `0xE3E20` | **CC:** `stdcall` | **x86 stack:** `8B`
 
-Executes Win32 Base subsystem `quirk is enabled3` operation in `kernelbase.dll`; delegates to `kernelbase!IsQuirkIsEnabledForPackageWorkerPresent`, `kernel32!QuirkIsEnabled3Worker`.
+Routine `QuirkIsEnabled3` in the Win32 Base subsystem (`kernelbase.dll`) implements quirk is enabled 3; invokes `kernelbase!IsQuirkIsEnabledForPackageWorkerPresent`, `kernel32!QuirkIsEnabled3Worker`.
 
 - **Internal Behavior / Modes:** Executes 1 conditional branch(es) and 0 loop(s) across ~10 decompiled lines.
 - **Direct Callees:** `kernelbase!IsQuirkIsEnabledForPackageWorkerPresent`, `kernel32!QuirkIsEnabled3Worker`
@@ -35214,7 +35214,7 @@ if (res.has_value()) { /* consume *res */ }
 
 **Kind:** `Function` | **Ordinal:** `1407` | **RVA:** `0x104620` | **CC:** `stdcall` | **x86 stack:** `16B`
 
-Executes Win32 Base subsystem `quirk is enabled for package` operation in `kernelbase.dll`; delegates to `kernelbase!IsQuirkIsEnabledForPackageWorkerPresent`, `kernel32!QuirkIsEnabledForPackageWorker`.
+Compatibility stub `QuirkIsEnabledForPackage` in the Win32 Base subsystem (`kernelbase.dll`) preserves ABI entry-point presence for legacy callers and returns `E_NOTIMPL` without modifying state.
 
 - **Internal Behavior / Modes:** Executes 1 conditional branch(es) and 0 loop(s) across ~10 decompiled lines.
 - **Direct Callees:** `kernelbase!IsQuirkIsEnabledForPackageWorkerPresent`, `kernel32!QuirkIsEnabledForPackageWorker`
@@ -35226,7 +35226,7 @@ Executes Win32 Base subsystem `quirk is enabled for package` operation in `kerne
 | 0 | `wideBuffer` | `wchar_t*` | `inout` | `8/4B` | Pointer to a writable UTF-16LE wide-character buffer for wide buffer. |
 | 1 | `wideBuffer2` | `wchar_t*` | `inout` | `8/4B` | Pointer to a writable UTF-16LE wide-character buffer for wide buffer2. |
 | 2 | `value` | `std::int32_t` | `in` | `4/4B` | Value parameter (`std::int32_t`) specifying value. |
-| 3 | `outValue` | `std::uint32_t*` | `out` | `8/4B` | Pointer (`std::uint32_t*`) to caller-supplied storage receiving out value on output. |
+| 3 | `baseValueOut` | `std::uint32_t*` | `out` | `8/4B` | Writable `std::uint32_t*` destination populated by `QuirkIsEnabledForPackage` with Win32 kernelbase output data. |
 
 - **Returns:** Returns `std::int32_t`.
 - **Possible Error / Status Codes:** `E_NOTIMPL`
@@ -35242,7 +35242,7 @@ if (res.has_value() && (*res != 0)) { /* consume *res */ }
 
 **Kind:** `Function` | **Ordinal:** `1408` | **RVA:** `0x10CB60` | **CC:** `stdcall` | **x86 stack:** `24B`
 
-Executes Win32 Base subsystem `quirk is enabled for package2` operation in `kernelbase.dll`; delegates to `kernelbase!IsQuirkIsEnabledForPackageWorkerPresent`, `kernel32!QuirkIsEnabledForPackage2Worker`.
+Compatibility stub `QuirkIsEnabledForPackage2` in the Win32 Base subsystem (`kernelbase.dll`) preserves ABI entry-point presence for legacy callers and returns `E_NOTIMPL` without modifying state.
 
 - **Internal Behavior / Modes:** Executes 1 conditional branch(es) and 0 loop(s) across ~10 decompiled lines.
 - **Direct Callees:** `kernelbase!IsQuirkIsEnabledForPackageWorkerPresent`, `kernel32!QuirkIsEnabledForPackage2Worker`
@@ -35269,7 +35269,7 @@ if (res.has_value() && (*res != 0)) { /* consume *res */ }
 
 **Kind:** `Function` | **Ordinal:** `1409` | **RVA:** `0xFFA10` | **CC:** `stdcall` | **x86 stack:** `20B`
 
-Executes Win32 Base subsystem `quirk is enabled for package3` operation in `kernelbase.dll`; delegates to `kernelbase!IsQuirkIsEnabledForPackage3WorkerPresent`, `kernel32!QuirkIsEnabledForPackage3Worker`.
+Compatibility stub `QuirkIsEnabledForPackage3` in the Win32 Base subsystem (`kernelbase.dll`) preserves ABI entry-point presence for legacy callers and returns `E_NOTIMPL` without modifying state.
 
 - **Internal Behavior / Modes:** Executes 1 conditional branch(es) and 0 loop(s) across ~10 decompiled lines.
 - **Direct Callees:** `kernelbase!IsQuirkIsEnabledForPackage3WorkerPresent`, `kernel32!QuirkIsEnabledForPackage3Worker`
@@ -35282,7 +35282,7 @@ Executes Win32 Base subsystem `quirk is enabled for package3` operation in `kern
 | 1 | `wideBuffer` | `wchar_t*` | `inout` | `8/4B` | Pointer to a writable UTF-16LE wide-character buffer for wide buffer. |
 | 2 | `wideBuffer2` | `wchar_t*` | `inout` | `8/4B` | Pointer to a writable UTF-16LE wide-character buffer for wide buffer2. |
 | 3 | `value` | `std::int32_t` | `in` | `4/4B` | Value parameter (`std::int32_t`) specifying value. |
-| 4 | `outValue` | `std::uint32_t*` | `out` | `8/4B` | Pointer (`std::uint32_t*`) to caller-supplied storage receiving out value on output. |
+| 4 | `baseValueOut` | `std::uint32_t*` | `out` | `8/4B` | Writable `std::uint32_t*` destination populated by `QuirkIsEnabledForPackage3` with Win32 kernelbase output data. |
 
 - **Returns:** Returns `std::int32_t`.
 - **Possible Error / Status Codes:** `E_NOTIMPL`
@@ -35298,7 +35298,7 @@ if (res.has_value() && (*res != 0)) { /* consume *res */ }
 
 **Kind:** `Function` | **Ordinal:** `1410` | **RVA:** `0x1063F0` | **CC:** `stdcall` | **x86 stack:** `20B`
 
-Executes Win32 Base subsystem `quirk is enabled for package4` operation in `kernelbase.dll`; delegates to `kernelbase!IsQuirkIsEnabledForPackage3WorkerPresent`, `kernel32!QuirkIsEnabledForPackage4Worker`.
+Compatibility stub `QuirkIsEnabledForPackage4` in the Win32 Base subsystem (`kernelbase.dll`) preserves ABI entry-point presence for legacy callers and returns `E_NOTIMPL` without modifying state.
 
 - **Internal Behavior / Modes:** Executes 1 conditional branch(es) and 0 loop(s) across ~10 decompiled lines.
 - **Direct Callees:** `kernelbase!IsQuirkIsEnabledForPackage3WorkerPresent`, `kernel32!QuirkIsEnabledForPackage4Worker`
@@ -35310,7 +35310,7 @@ Executes Win32 Base subsystem `quirk is enabled for package4` operation in `kern
 | 0 | `context` | `void*` | `in, opt` | `8/4B` | Pointer (`void*`) referencing context storage. |
 | 1 | `wideBuffer` | `wchar_t*` | `inout` | `8/4B` | Pointer to a writable UTF-16LE wide-character buffer for wide buffer. |
 | 2 | `wideBuffer2` | `wchar_t*` | `inout` | `8/4B` | Pointer to a writable UTF-16LE wide-character buffer for wide buffer2. |
-| 3 | `contextValue` | `std::uintptr_t` | `in, opt` | `8/4B` | Value parameter (`std::uintptr_t`) specifying context value. |
+| 3 | `baseExtent` | `std::uintptr_t` | `in, opt` | `8/4B` | `std::uintptr_t` Win32 kernelbase argument consumed by `QuirkIsEnabledForPackage4` when dispatching through `IsQuirkIsEnabledForPackage3WorkerPresent`. |
 | 4 | `flags` | `std::uint32_t` | `in` | `4/4B` | Bitmask or mode selector (`std::uint32_t`) controlling flags behavior. |
 
 - **Returns:** Returns `std::int32_t`.
@@ -35326,7 +35326,7 @@ if (res.has_value() && (*res != 0)) { /* consume *res */ }
 
 **Kind:** `Function` | **Ordinal:** `1411` | **RVA:** `0x111900` | **CC:** `stdcall` | **x86 stack:** `12B`
 
-Executes Win32 Base subsystem `quirk is enabled for process` operation in `kernelbase.dll`; delegates to `kernelbase!IsQuirkIsEnabledForPackageWorkerPresent`, `kernel32!QuirkIsEnabledForProcessWorker`.
+Compatibility stub `QuirkIsEnabledForProcess` in the Win32 Base subsystem (`kernelbase.dll`) preserves ABI entry-point presence for legacy callers and returns `E_NOTIMPL` without modifying state.
 
 - **Internal Behavior / Modes:** Executes 1 conditional branch(es) and 0 loop(s) across ~10 decompiled lines.
 - **Direct Callees:** `kernelbase!IsQuirkIsEnabledForPackageWorkerPresent`, `kernel32!QuirkIsEnabledForProcessWorker`
@@ -35351,7 +35351,7 @@ if (res.has_value() && (*res != 0)) { /* consume *res */ }
 
 **Kind:** `Function` | **Ordinal:** `1412` | **RVA:** `0x192CF0` | **CC:** `stdcall` | **x86 stack:** `4B`
 
-Raises custom system event trigger within the Win32 Base subsystem; delegates to `ntdll!RtlRaiseCustomSystemEventTrigger` (allows NT services and kernel-mode and user-mode drivers to raise a custom trigger for a device); reaches syscall(s) `NtAlertThreadByThreadIdEx`, `NtAllocateVirtualMemory`, `NtProtectVirtualMemory`.
+Routine `RaiseCustomSystemEventTrigger` in the Win32 Base subsystem (`kernelbase.dll`) implements raise custom system event trigger; invokes `ntdll!RtlRaiseCustomSystemEventTrigger`; reaches syscall(s) `NtAlertThreadByThreadIdEx`, `NtAllocateVirtualMemory`.
 
 - **Internal Behavior / Modes:** Thin forwarding/tail-call wrapper delegating directly to inner implementation.
 - **Direct Callees:** `ntdll!RtlRaiseCustomSystemEventTrigger`
@@ -35510,7 +35510,7 @@ return result && *result != FALSE;
 
 **Kind:** `Function` | **Ordinal:** `1418` | **RVA:** `0x15BB70` | **CC:** `stdcall` | **x86 stack:** `20B`
 
-Reads console input ex a within the Win32 Base subsystem (ANSI narrow-character variant); delegates to `kernelbase!GetConsoleInput`.
+Routine `ReadConsoleInputExA` in the Win32 Base subsystem (`kernelbase.dll`) reads console input extended (ANSI multi-byte variant); invokes `kernelbase!GetConsoleInput`.
 
 - **Internal Behavior / Modes:** Straight-line execution (~12 decompiled lines, zero internal branches).
 - **Direct Callees:** `kernelbase!GetConsoleInput`
@@ -35536,7 +35536,7 @@ if (res.has_value() && (*res != 0)) { /* consume *res */ }
 
 **Kind:** `Function` | **Ordinal:** `1419` | **RVA:** `0xEFC70` | **CC:** `stdcall` | **x86 stack:** `20B`
 
-Reads console input ex w within the Win32 Base subsystem (UTF-16 wide-character variant); delegates to `kernelbase!GetConsoleInput`.
+Routine `ReadConsoleInputExW` in the Win32 Base subsystem (`kernelbase.dll`) reads console input extended (UTF-16 wide-character variant); invokes `kernelbase!GetConsoleInput`.
 
 - **Internal Behavior / Modes:** Straight-line execution (~12 decompiled lines, zero internal branches).
 - **Direct Callees:** `kernelbase!GetConsoleInput`
@@ -35957,7 +35957,7 @@ if (res.has_value() && (*res != 0)) { /* consume *res */ }
 
 **Kind:** `Function` | **Ordinal:** `1433` | **RVA:** `0x119DD0` | **CC:** `stdcall` | **x86 stack:** `20B`
 
-Reads state atom value within the Win32 Base subsystem; delegates to `kernelbase!Logging::LogEvent`, `kernelbase!wil::details::in1diag3::Return_HrMsg`, `kernelbase!<lambda_b062b0b3cd9efb80da40b7a67570ecda>::operator()`, `kernelbase!Logging::LogReadSettingError`; reaches syscall(s) `NtAlertThreadByThreadIdEx`, `NtQueryVirtualMemory`, `NtSetInformationThread`; propagates failure codes via `SetLastError()`.
+Routine `ReadStateAtomValue` in the Win32 Base subsystem (`kernelbase.dll`) reads state atom value; invokes `kernelbase!Logging::LogEvent`, `kernelbase!wil::details::in1diag3::Return_HrMsg`, `kernelbase!<lambda_b062b0b3cd9efb80da40b7a67570ecda>::operator()`; reaches syscall(s) `NtAlertThreadByThreadIdEx`, `NtQueryVirtualMemory`.
 
 - **Internal Behavior / Modes:** Checks flag/bitmask branch(es): `hr2 & 0x1FFF0000`; Reports failure details via thread-local `SetLastError` / `RtlSetLastWin32Error`; Consults Windows feature-staging gate (`Feature_*` / WIL).
 - **Direct Callees:** `kernelbase!Logging::LogEvent`, `kernelbase!wil::details::in1diag3::Return_HrMsg`, `kernelbase!<lambda_b062b0b3cd9efb80da40b7a67570ecda>::operator()`, `kernelbase!Logging::LogReadSettingError`, `kernelbase!Logging::LogApiSetError`, `kernelbase!wil::details::in1diag3::_Log_Hr`, `ntdll!RtlSetLastWin32Error`, `kernelbase!wil::details::in1diag3::FailFast_Hr`
@@ -35967,10 +35967,10 @@ Reads state atom value within the Win32 Base subsystem; delegates to `kernelbase
 
 | # | Parameter | Type | Dir | Size (x64/x86) | Description |
 | ---: | :--- | :--- | :---: | :---: | :--- |
-| 0 | `contextValue` | `std::uintptr_t` | `in, opt` | `8/4B` | Value parameter (`std::uintptr_t`) specifying context value. |
-| 1 | `contextValue2` | `std::uintptr_t` | `in, opt` | `8/4B` | Value parameter (`std::uintptr_t`) specifying context value2. |
-| 2 | `contextValue3` | `std::uintptr_t` | `in, opt` | `8/4B` | Value parameter (`std::uintptr_t`) specifying context value3. |
-| 3 | `contextValue4` | `std::uintptr_t` | `in, opt` | `8/4B` | Value parameter (`std::uintptr_t`) specifying context value4. |
+| 0 | `baseSubject` | `std::uintptr_t` | `in, opt` | `8/4B` | `std::uintptr_t` Win32 kernelbase argument consumed by `ReadStateAtomValue` when dispatching through `Logging::LogEvent`. |
+| 1 | `baseAttribute` | `std::uintptr_t` | `in, opt` | `8/4B` | `std::uintptr_t` Win32 kernelbase argument consumed by `ReadStateAtomValue` when dispatching through `Logging::LogEvent`. |
+| 2 | `baseControl` | `std::uintptr_t` | `in, opt` | `8/4B` | `std::uintptr_t` Win32 kernelbase argument consumed by `ReadStateAtomValue` when dispatching through `Logging::LogEvent`. |
+| 3 | `baseExtent` | `std::uintptr_t` | `in, opt` | `8/4B` | `std::uintptr_t` Win32 kernelbase argument consumed by `ReadStateAtomValue` when dispatching through `Logging::LogEvent`. |
 | 4 | `ch` | `char` | `in` | `1/1B` | Value parameter (`char`) specifying ch. |
 
 - **Returns:** `std::int32_t`: non-zero on success; `0` on failure with `GetLastError()` populated.
@@ -35984,7 +35984,7 @@ if (res.has_value() && (*res != 0)) { /* consume *res */ }
 
 **Kind:** `Function` | **Ordinal:** `1434` | **RVA:** `0xA4B30` | **CC:** `stdcall` | **x86 stack:** `20B`
 
-Reads state container value within the Win32 Base subsystem; delegates to `kernelbase!Logging::LogReadSettingStart`, `kernelbase!wil::scope_exit<<lambda_7fe577f9b04e2cee25f82b8e2ce634de`, `kernelbase!<lambda_2f5d7658ec62ba543db52ed5a90b9564>::<lambda_2f5d7`, `kernelbase!<lambda_e0018aa6991928190e5b84fd7d506650>::operator()`; reaches syscall(s) `NtAlertThreadByThreadIdEx`, `NtQueryVirtualMemory`, `NtSetInformationThread`; propagates failure codes via `SetLastError()`.
+Routine `ReadStateContainerValue` in the Win32 Base subsystem (`kernelbase.dll`) reads state container value; invokes `kernelbase!Logging::LogReadSettingStart`, `kernelbase!wil::scope_exit<<lambda_7fe577f9b04e2cee25f82b8e2ce634de`, `kernelbase!<lambda_2f5d7658ec62ba543db52ed5a90b9564>::<lambda_2f5d7`; reaches syscall(s) `NtAlertThreadByThreadIdEx`, `NtQueryVirtualMemory`.
 
 - **Internal Behavior / Modes:** Checks flag/bitmask branch(es): `hr & 0x1FFF0000`; Reports failure details via thread-local `SetLastError` / `RtlSetLastWin32Error`; Consults Windows feature-staging gate (`Feature_*` / WIL).
 - **Direct Callees:** `kernelbase!Logging::LogReadSettingStart`, `kernelbase!wil::scope_exit<<lambda_7fe577f9b04e2cee25f82b8e2ce634de`, `kernelbase!<lambda_2f5d7658ec62ba543db52ed5a90b9564>::<lambda_2f5d7`, `kernelbase!<lambda_e0018aa6991928190e5b84fd7d506650>::operator()`, `ntdll!RtlSetLastWin32Error`, `kernelbase!wil::details::lambda_call<<lambda_3fea1148b4a7b592c77e11`, `kernelbase!Logging::LogApiSetError`, `kernelbase!wil::details::in1diag3::_Log_Hr`, `kernelbase!wil::details::in1diag3::FailFast_Hr`
@@ -35994,11 +35994,11 @@ Reads state container value within the Win32 Base subsystem; delegates to `kerne
 
 | # | Parameter | Type | Dir | Size (x64/x86) | Description |
 | ---: | :--- | :--- | :---: | :---: | :--- |
-| 0 | `contextValue` | `std::uintptr_t` | `in, opt` | `8/4B` | Value parameter (`std::uintptr_t`) specifying context value. |
+| 0 | `baseSubject` | `std::uintptr_t` | `in, opt` | `8/4B` | `std::uintptr_t` Win32 kernelbase argument consumed by `ReadStateContainerValue` when dispatching through `Logging::LogReadSettingStart`. |
 | 1 | `buffer` | `char*` | `inout` | `8/4B` | Pointer to a writable narrow character buffer for buffer. |
-| 2 | `contextValue2` | `std::uintptr_t` | `in, opt` | `8/4B` | Value parameter (`std::uintptr_t`) specifying context value2. |
-| 3 | `contextValue3` | `std::uintptr_t` | `in, opt` | `8/4B` | Value parameter (`std::uintptr_t`) specifying context value3. |
-| 4 | `contextValue4` | `std::uintptr_t` | `in, opt` | `8/4B` | Value parameter (`std::uintptr_t`) specifying context value4. |
+| 2 | `baseControl` | `std::uintptr_t` | `in, opt` | `8/4B` | `std::uintptr_t` Win32 kernelbase argument consumed by `ReadStateContainerValue` when dispatching through `Logging::LogReadSettingStart`. |
+| 3 | `baseExtent` | `std::uintptr_t` | `in, opt` | `8/4B` | `std::uintptr_t` Win32 kernelbase argument consumed by `ReadStateContainerValue` when dispatching through `Logging::LogReadSettingStart`. |
+| 4 | `baseContext` | `std::uintptr_t` | `in, opt` | `8/4B` | `std::uintptr_t` Win32 kernelbase argument consumed by `ReadStateContainerValue` when dispatching through `Logging::LogReadSettingStart`. |
 
 - **Returns:** `std::int32_t`: non-zero on success; `0` on failure with `GetLastError()` populated.
 - **Possible Error / Status Codes:** `ERROR_OBJECT_NOT_FOUND`, `STATUS_STACK_BUFFER_OVERRUN`, `STATUS_INVALID_PARAMETER`, `STATUS_NOT_IMPLEMENTED`, `STATUS_RESOURCE_NOT_OWNED`, `STATUS_THREAD_IS_TERMINATING`, `STATUS_SUCCESS`, `STATUS_ACCESS_DENIED`, `STATUS_NOT_SUPPORTED`
@@ -36035,7 +36035,7 @@ if (res.has_value()) { /* consume *res */ }
 
 **Kind:** `Function` | **Ordinal:** `1436` | **RVA:** `0x10D890` | **CC:** `stdcall` | **x86 stack:** `12B`
 
-Records feature usage2 within the Win32 Base subsystem; delegates to `kernelbase!wil::details::WilApiImpl_RecordFeatureUsage`.
+Routine `RecordFeatureUsage2` in the Win32 Base subsystem (`kernelbase.dll`) implements record feature usage 2; invokes `kernelbase!wil::details::WilApiImpl_RecordFeatureUsage`.
 
 - **Internal Behavior / Modes:** Consults Windows feature-staging gate (`Feature_*` / WIL).
 - **Direct Callees:** `kernelbase!wil::details::WilApiImpl_RecordFeatureUsage`
@@ -36057,7 +36057,7 @@ if (auto res = CbNt::Layers::KernelBase::InvokeRecordFeatureUsage2(nullptr, 0U, 
 
 **Kind:** `Function` | **Ordinal:** `1437` | **RVA:** `0x14C850` | **CC:** `stdcall` | **x86 stack:** `4B`
 
-Refreshes package info within the Win32 Base subsystem; delegates to `kernelbase!wil::AcquireSRWLockShared`, `kernelbase!ARI::DependencyMiniRepository::_DEPENDENCY_GRAPH::IsPack`, `kernelbase!wil::details::unique_storage<wil::details::resource_poli`, `kernelbase!GetCurrentPackageFullName`; reaches syscall(s) `NtAlertThreadByThreadIdEx`, `NtTerminateProcess`, `NtWaitForAlertByThreadId`; synchronizes via `AcquireSRWLockShared`, `AcquireSRWLockExclusive`.
+Routine `RefreshPackageInfo` in the Win32 Base subsystem (`kernelbase.dll`) implements refresh package info; invokes `kernelbase!wil::AcquireSRWLockShared`, `kernelbase!ARI::DependencyMiniRepository::_DEPENDENCY_GRAPH::IsPack`, `kernelbase!wil::details::unique_storage<wil::details::resource_poli`; reaches syscall(s) `NtAlertThreadByThreadIdEx`, `NtTerminateProcess`.
 
 - **Internal Behavior / Modes:** Acquires synchronization primitive(s): `AcquireSRWLockShared`, `AcquireSRWLockExclusive`; Consults Windows feature-staging gate (`Feature_*` / WIL); Emits ETW / TraceLogging telemetry event(s).
 - **Synchronization / Locks:** `AcquireSRWLockShared`, `AcquireSRWLockExclusive`, `Interlocked Atomic`, `SRW Lock`
@@ -36082,7 +36082,7 @@ if (res.has_value() && (*res != 0)) { /* consume *res */ }
 
 **Kind:** `Function` | **Ordinal:** `1438` | **RVA:** `0x12BB30` | **CC:** `stdcall` | **x86 stack:** `8B`
 
-Refreshes policy ex internal within the Win32 Base subsystem; delegates to `kernelbase!IsRsopLoggingEnabledInternalWorkerPresent`, `gpapi!RefreshPolicyExInternalWorker`; propagates failure codes via `SetLastError()`.
+Compatibility stub `RefreshPolicyExInternal` in the Win32 Base subsystem (`kernelbase.dll`) preserves ABI entry-point presence for legacy callers and returns `STATUS_NOT_IMPLEMENTED` without modifying state.
 
 - **Internal Behavior / Modes:** Translates failing `NTSTATUS` into Win32 `GetLastError()` via `BaseSetLastNTError`.
 - **Direct Callees:** `kernelbase!IsRsopLoggingEnabledInternalWorkerPresent`, `gpapi!RefreshPolicyExInternalWorker`, `kernelbase!BaseSetLastNTError`
@@ -36105,7 +36105,7 @@ if (res.has_value() && (*res != 0)) { /* consume *res */ }
 
 **Kind:** `Function` | **Ordinal:** `1439` | **RVA:** `0x12BB80` | **CC:** `stdcall` | **x86 stack:** `4B`
 
-Refreshes policy internal within the Win32 Base subsystem; delegates to `kernelbase!IsRsopLoggingEnabledInternalWorkerPresent`, `gpapi!RefreshPolicyInternalWorker`; propagates failure codes via `SetLastError()`.
+Compatibility stub `RefreshPolicyInternal` in the Win32 Base subsystem (`kernelbase.dll`) preserves ABI entry-point presence for legacy callers and returns `STATUS_NOT_IMPLEMENTED` without modifying state.
 
 - **Internal Behavior / Modes:** Translates failing `NTSTATUS` into Win32 `GetLastError()` via `BaseSetLastNTError`.
 - **Direct Callees:** `kernelbase!IsRsopLoggingEnabledInternalWorkerPresent`, `gpapi!RefreshPolicyInternalWorker`, `kernelbase!BaseSetLastNTError`
@@ -36209,7 +36209,7 @@ if (res.has_value() && (*res != 0)) { /* consume *res */ }
 
 **Kind:** `Function` | **Ordinal:** `1443` | **RVA:** `0x46BF0` | **CC:** `stdcall` | **x86 stack:** `40B`
 
-Creates key ex internal a within the Windows Registry (ANSI narrow-character variant); delegates to `kernelbase!MapPredefinedHandleInternal`, `ntdll!RtlCreateUnicodeStringFromAsciiz`, `kernelbase!BaseRegCreateKeyInternal`, `ntdll!RtlFreeAnsiString`; reaches syscall(s) `NtAlertThreadByThreadIdEx`, `NtTerminateProcess`, `NtWaitForAlertByThreadId`.
+Routine `RegCreateKeyExInternalA` in the Win32 Base subsystem (`kernelbase.dll`) creates key extended internal (ANSI multi-byte variant); invokes `kernelbase!MapPredefinedHandleInternal`, `ntdll!RtlCreateUnicodeStringFromAsciiz`, `kernelbase!BaseRegCreateKeyInternal`; reaches syscall(s) `NtAlertThreadByThreadIdEx`, `NtTerminateProcess`.
 
 - **Internal Behavior / Modes:** Handles standard pseudo-handle(s): `HKEY_PERFORMANCE_DATA`; Reads process state from `PEB` (`NtCurrentPeb()`); Converts narrow/ANSI string input to UTF-16 `UNICODE_STRING` before delegating to the wide implementation; Maps `NTSTATUS` to Win32 error code via `RtlNtStatusToDosError`.
 - **Direct Callees:** `kernelbase!MapPredefinedHandleInternal`, `ntdll!RtlCreateUnicodeStringFromAsciiz`, `kernelbase!BaseRegCreateKeyInternal`, `ntdll!RtlFreeAnsiString`, `kernelbase!CLOSE_LOCAL_HANDLE_INTERNAL`, `ntdll!RtlInitAnsiStringEx`, `ntdll!RtlAnsiStringToUnicodeString`, `kernelbase!MapSAToRpcSA`, `kernelbase!IsBaseRegCloseKeyPresent`, `advapi32!BaseRegCreateKey`
@@ -36243,7 +36243,7 @@ if (res.has_value()) { /* consume *res */ }
 
 **Kind:** `Function` | **Ordinal:** `1444` | **RVA:** `0x48FF0` | **CC:** `stdcall` | **x86 stack:** `40B`
 
-Creates key ex internal w within the Windows Registry (UTF-16 wide-character variant); delegates to `kernelbase!MapPredefinedHandleInternal`, `ntdll!RtlInitUnicodeStringEx`, `kernelbase!BaseRegCreateKeyInternal`, `ntdll!RtlFreeHeap`; reaches syscall(s) `NtAlertThreadByThreadIdEx`, `NtTerminateProcess`, `NtWaitForAlertByThreadId`; synchronizes via `RtlEnterCriticalSection`, `RtlAcquireSRWLockExclusive`.
+Routine `RegCreateKeyExInternalW` in the Win32 Base subsystem (`kernelbase.dll`) creates key extended internal (UTF-16 wide-character variant); invokes `kernelbase!MapPredefinedHandleInternal`, `ntdll!RtlInitUnicodeStringEx`, `kernelbase!BaseRegCreateKeyInternal`; reaches syscall(s) `NtAlertThreadByThreadIdEx`, `NtTerminateProcess`.
 
 - **Internal Behavior / Modes:** Handles standard pseudo-handle(s): `HKEY_PERFORMANCE_DATA`; Reads process state from `PEB` (`NtCurrentPeb()`); Maps `NTSTATUS` to Win32 error code via `RtlNtStatusToDosError`; Dynamically allocates temporary or output heap memory; Acquires synchronization primitive(s): `RtlEnterCriticalSection`, `RtlAcquireSRWLockExclusive`.
 - **Synchronization / Locks:** `RtlEnterCriticalSection`, `RtlAcquireSRWLockExclusive`, `Critical Section`, `InitOnce`, `SRW Lock`
@@ -36337,7 +36337,7 @@ if (res.has_value() && (*res != 0)) { /* consume *res */ }
 
 **Kind:** `Function` | **Ordinal:** `1447` | **RVA:** `0xA8A50` | **CC:** `stdcall` | **x86 stack:** `20B`
 
-Deletes key ex internal a within the Windows Registry (ANSI narrow-character variant); delegates to `ntdll!RtlCreateUnicodeStringFromAsciiz`, `kernelbase!RegDeleteKeyExInternalW`, `ntdll!RtlFreeAnsiString`, `ntdll!RtlNtStatusToDosError`; reaches syscall(s) `NtAlertThreadByThreadIdEx`, `NtTerminateProcess`, `NtWaitForAlertByThreadId`.
+Routine `RegDeleteKeyExInternalA` in the Win32 Base subsystem (`kernelbase.dll`) deletes key extended internal (ANSI multi-byte variant); invokes `ntdll!RtlCreateUnicodeStringFromAsciiz`, `kernelbase!RegDeleteKeyExInternalW`, `ntdll!RtlFreeAnsiString`; reaches syscall(s) `NtAlertThreadByThreadIdEx`, `NtTerminateProcess`.
 
 - **Internal Behavior / Modes:** Maps `NTSTATUS` to Win32 error code via `RtlNtStatusToDosError`; Validates nullable/required pointer parameter(s) before body execution.
 - **Direct Callees:** `ntdll!RtlCreateUnicodeStringFromAsciiz`, `kernelbase!RegDeleteKeyExInternalW`, `ntdll!RtlFreeAnsiString`, `ntdll!RtlNtStatusToDosError`
@@ -36364,7 +36364,7 @@ if (res.has_value()) { /* consume *res */ }
 
 **Kind:** `Function` | **Ordinal:** `1448` | **RVA:** `0xA9CD0` | **CC:** `stdcall` | **x86 stack:** `20B`
 
-Deletes key ex internal w within the Windows Registry (UTF-16 wide-character variant); delegates to `kernelbase!MapPredefinedHandleInternal`, `ntdll!RtlInitUnicodeStringEx`, `kernelbase!BaseRegDeleteKeyExInternal`, `kernelbase!CLOSE_LOCAL_HANDLE_INTERNAL`; reaches syscall(s) `NtAlertThreadByThreadIdEx`, `NtTerminateProcess`, `NtWaitForAlertByThreadId`.
+Routine `RegDeleteKeyExInternalW` in the Win32 Base subsystem (`kernelbase.dll`) deletes key extended internal (UTF-16 wide-character variant); invokes `kernelbase!MapPredefinedHandleInternal`, `ntdll!RtlInitUnicodeStringEx`, `kernelbase!BaseRegDeleteKeyExInternal`; reaches syscall(s) `NtAlertThreadByThreadIdEx`, `NtTerminateProcess`.
 
 - **Internal Behavior / Modes:** Handles standard pseudo-handle(s): `HKEY_PERFORMANCE_DATA`; Maps `NTSTATUS` to Win32 error code via `RtlNtStatusToDosError`.
 - **Direct Callees:** `kernelbase!MapPredefinedHandleInternal`, `ntdll!RtlInitUnicodeStringEx`, `kernelbase!BaseRegDeleteKeyExInternal`, `kernelbase!CLOSE_LOCAL_HANDLE_INTERNAL`, `ntdll!RtlNtStatusToDosError`, `kernelbase!IsBaseRegCloseKeyPresent`, `advapi32!BaseRegGetVersion`, `advapi32!BaseRegDeleteKeyEx`
@@ -36836,7 +36836,7 @@ if (res.has_value() && (*res != 0)) { /* consume *res */ }
 
 **Kind:** `Function` | **Ordinal:** `1465` | **RVA:** `0x13A810` | **CC:** `stdcall` | **x86 stack:** `0B`
 
-Executes Windows Registry `krn get app key event address internal` operation in `kernelbase.dll`; delegates to `ntdll!RtlRunOnceExecuteOnce` (the RtlRunOnceExecuteOnce performs a one-time initialization); reaches syscall(s) `NtAlertThreadByThreadId`, `NtWaitForAlertByThreadId`, `NtContinue`.
+Routine `RegKrnGetAppKeyEventAddressInternal` in the Win32 Base subsystem (`kernelbase.dll`) implements krn get app key event address internal; invokes `ntdll!RtlRunOnceExecuteOnce`; reaches syscall(s) `NtAlertThreadByThreadId`, `NtWaitForAlertByThreadId` and returns object handle.
 
 - **Internal Behavior / Modes:** Straight-line execution (~8 decompiled lines, zero internal branches).
 - **Synchronization / Locks:** `InitOnce`
@@ -36855,7 +36855,7 @@ if (res.has_value() && (*res != nullptr)) { /* consume *res */ }
 
 **Kind:** `Function` | **Ordinal:** `1466` | **RVA:** `0x13A850` | **CC:** `stdcall` | **x86 stack:** `0B`
 
-Executes Windows Registry `krn get app key loaded` operation in `kernelbase.dll`; operates directly in `kernelbase.dll` with `0` parameter(s).
+Routine `RegKrnGetAppKeyLoaded` in the Win32 Base subsystem (`kernelbase.dll`) implements krn get app key loaded with 0 parameter(s).
 
 - **Internal Behavior / Modes:** Straight-line execution (~7 decompiled lines, zero internal branches).
 - **Signature:** `std::uintptr_t CBNT_WINAPI RegKrnGetAppKeyLoaded()`
@@ -36871,7 +36871,7 @@ if (res.has_value()) { /* consume *res */ }
 
 **Kind:** `Function` | **Ordinal:** `1467` | **RVA:** `0xE0F80` | **CC:** `stdcall` | **x86 stack:** `0B`
 
-Executes Windows Registry `krn get classes enum table address internal` operation in `kernelbase.dll`; delegates to `ntdll!RtlRunOnceExecuteOnce` (the RtlRunOnceExecuteOnce performs a one-time initialization); reaches syscall(s) `NtAlertThreadByThreadId`, `NtWaitForAlertByThreadId`, `NtContinue`.
+Routine `RegKrnGetClassesEnumTableAddressInternal` in the Win32 Base subsystem (`kernelbase.dll`) implements krn get classes enum table address internal; invokes `ntdll!RtlRunOnceExecuteOnce`; reaches syscall(s) `NtAlertThreadByThreadId`, `NtWaitForAlertByThreadId`.
 
 - **Internal Behavior / Modes:** Straight-line execution (~8 decompiled lines, zero internal branches).
 - **Synchronization / Locks:** `InitOnce`
@@ -36891,7 +36891,7 @@ if (res.has_value() && (*res != nullptr)) { /* consume *res */ }
 
 **Kind:** `Function` | **Ordinal:** `1468` | **RVA:** `0x125A50` | **CC:** `stdcall` | **x86 stack:** `0B`
 
-Executes Windows Registry `krn get hkey classes root address` operation in `kernelbase.dll`; invoked by `advapi32!ExtractClassKey`.
+Routine `RegKrnGetHKEY_ClassesRootAddress` in the Win32 Base subsystem (`kernelbase.dll`) implements krn get classes root address; is called by `advapi32!ExtractClassKey` and returns object handle.
 
 - **Internal Behavior / Modes:** Straight-line execution (~7 decompiled lines, zero internal branches).
 - **Callers (1 across corpus):** `advapi32!ExtractClassKey`
@@ -36908,7 +36908,7 @@ if (res.has_value() && (*res != nullptr)) { /* consume *res */ }
 
 **Kind:** `Function` | **Ordinal:** `1469` | **RVA:** `0x101080` | **CC:** `stdcall` | **x86 stack:** `0B`
 
-Executes Windows Registry `krn get termsrv registry extension flags` operation in `kernelbase.dll`; invoked by `advapi32!BaseRegDeleteKeyExInternal`.
+Routine `RegKrnGetTermsrvRegistryExtensionFlags` in the Win32 Base subsystem (`kernelbase.dll`) implements krn get termsrv registry extension flags; is called by `advapi32!BaseRegDeleteKeyExInternal`.
 
 - **Internal Behavior / Modes:** Straight-line execution (~7 decompiled lines, zero internal branches).
 - **Callers (1 across corpus):** `advapi32!BaseRegDeleteKeyExInternal`
@@ -36925,7 +36925,7 @@ if (res.has_value()) { /* consume *res */ }
 
 **Kind:** `Function` | **Ordinal:** `1470` | **RVA:** `0x13A860` | **CC:** `stdcall` | **x86 stack:** `0B`
 
-Executes Windows Registry `krn reset app key loaded` operation in `kernelbase.dll`; operates directly in `kernelbase.dll` with `0` parameter(s).
+Routine `RegKrnResetAppKeyLoaded` in the Win32 Base subsystem (`kernelbase.dll`) implements krn reset app key loaded with 0 parameter(s).
 
 - **Internal Behavior / Modes:** Straight-line execution (~7 decompiled lines, zero internal branches).
 - **Synchronization / Locks:** `Interlocked Atomic`
@@ -36942,7 +36942,7 @@ if (res.has_value()) { /* consume *res */ }
 
 **Kind:** `Function` | **Ordinal:** `1471` | **RVA:** `0x101D50` | **CC:** `stdcall` | **x86 stack:** `4B`
 
-Executes Windows Registry `krn set dll has thread state global` operation in `kernelbase.dll`; operates directly in `kernelbase.dll` with `1` parameter(s).
+Routine `RegKrnSetDllHasThreadStateGlobal` in the Win32 Base subsystem (`kernelbase.dll`) implements krn set dll has thread state global, taking 1 argument(s) including `value`.
 
 - **Internal Behavior / Modes:** Straight-line execution (~7 decompiled lines, zero internal branches).
 - **Signature:** `void CBNT_WINAPI RegKrnSetDllHasThreadStateGlobal(std::int32_t value)`
@@ -36961,7 +36961,7 @@ if (auto res = CbNt::Layers::KernelBase::InvokeRegKrnSetDllHasThreadStateGlobal(
 
 **Kind:** `Function` | **Ordinal:** `1472` | **RVA:** `0x13A880` | **CC:** `stdcall` | **x86 stack:** `4B`
 
-Executes Windows Registry `krn set termsrv registry extension flags` operation in `kernelbase.dll`; operates directly in `kernelbase.dll` with `1` parameter(s).
+Routine `RegKrnSetTermsrvRegistryExtensionFlags` in the Win32 Base subsystem (`kernelbase.dll`) implements krn set termsrv registry extension flags, taking 1 argument(s) including `value`.
 
 - **Internal Behavior / Modes:** Straight-line execution (~7 decompiled lines, zero internal branches).
 - **Signature:** `void CBNT_WINAPI RegKrnSetTermsrvRegistryExtensionFlags(std::int32_t value)`
@@ -37223,7 +37223,7 @@ if (res.has_value() && (*res != 0)) { /* consume *res */ }
 
 **Kind:** `Function` | **Ordinal:** `1482` | **RVA:** `0x89430` | **CC:** `stdcall` | **x86 stack:** `24B`
 
-Opens a handle or reference to key ex internal a within the Windows Registry (ANSI narrow-character variant); delegates to `kernelbase!MapPredefinedHandleInternal`, `ntdll!RtlCreateUnicodeStringFromAsciiz`, `kernelbase!BaseRegOpenKeyInternal`, `ntdll!RtlFreeAnsiString`; reaches syscall(s) `NtAlertThreadByThreadIdEx`, `NtTerminateProcess`, `NtWaitForAlertByThreadId`; synchronizes via `RtlAcquireSRWLockExclusive`.
+Routine `RegOpenKeyExInternalA` in the Win32 Base subsystem (`kernelbase.dll`) opens key extended internal (ANSI multi-byte variant); invokes `kernelbase!MapPredefinedHandleInternal`, `ntdll!RtlCreateUnicodeStringFromAsciiz`, `kernelbase!BaseRegOpenKeyInternal`; reaches syscall(s) `NtAlertThreadByThreadIdEx`, `NtTerminateProcess`.
 
 - **Internal Behavior / Modes:** Handles standard pseudo-handle(s): `HKEY_PERFORMANCE_DATA`, `HKEY_CLASSES_ROOT`; Checks flag/bitmask branch(es): `DesiredAccess & 0x300`; Maps `NTSTATUS` to Win32 error code via `RtlNtStatusToDosError`; Acquires synchronization primitive(s): `RtlAcquireSRWLockExclusive`.
 - **Synchronization / Locks:** `RtlAcquireSRWLockExclusive`, `SRW Lock`
@@ -37253,7 +37253,7 @@ if (res.has_value() && (*res != 0)) { /* consume *res */ }
 
 **Kind:** `Function` | **Ordinal:** `1483` | **RVA:** `0x4A720` | **CC:** `stdcall` | **x86 stack:** `24B`
 
-Opens a handle or reference to key ex internal w within the Windows Registry (UTF-16 wide-character variant); delegates to `kernelbase!MapPredefinedHandleInternal`, `ntdll!RtlInitUnicodeStringEx`, `kernelbase!BaseRegOpenKeyInternal`, `ntdll!RtlRunOnceExecuteOnce`; reaches syscall(s) `NtAlertThreadByThreadIdEx`, `NtTerminateProcess`, `NtWaitForAlertByThreadId`; synchronizes via `RtlEnterCriticalSection`, `RtlAcquireSRWLockExclusive`.
+Routine `RegOpenKeyExInternalW` in the Win32 Base subsystem (`kernelbase.dll`) opens key extended internal (UTF-16 wide-character variant); invokes `kernelbase!MapPredefinedHandleInternal`, `ntdll!RtlInitUnicodeStringEx`, `kernelbase!BaseRegOpenKeyInternal`; reaches syscall(s) `NtAlertThreadByThreadIdEx`, `NtTerminateProcess`.
 
 - **Internal Behavior / Modes:** Handles standard pseudo-handle(s): `HKEY_PERFORMANCE_DATA`, `HKEY_CLASSES_ROOT`; Reads process state from `PEB` (`NtCurrentPeb()`); Checks flag/bitmask branch(es): `DesiredAccess & 0x300`; Maps `NTSTATUS` to Win32 error code via `RtlNtStatusToDosError`; Acquires synchronization primitive(s): `RtlEnterCriticalSection`, `RtlAcquireSRWLockExclusive`.
 - **Synchronization / Locks:** `RtlEnterCriticalSection`, `RtlAcquireSRWLockExclusive`, `Critical Section`, `InitOnce`, `SRW Lock`
@@ -37882,7 +37882,7 @@ if (res.has_value() && (*res != nullptr)) { /* consume *res */ }
 
 **Kind:** `Function` | **Ordinal:** `1505` | **RVA:** `0x103AA0` | **CC:** `stdcall` | **x86 stack:** `8B`
 
-Registers gp notification internal within the Win32 Base subsystem; delegates to `kernelbase!IsRsopLoggingEnabledInternalWorkerPresent`, `gpapi!RegisterGPNotificationInternalWorker`; propagates failure codes via `SetLastError()`.
+Compatibility stub `RegisterGPNotificationInternal` in the Win32 Base subsystem (`kernelbase.dll`) preserves ABI entry-point presence for legacy callers and returns `STATUS_NOT_IMPLEMENTED` without modifying state.
 
 - **Internal Behavior / Modes:** Translates failing `NTSTATUS` into Win32 `GetLastError()` via `BaseSetLastNTError`.
 - **Direct Callees:** `kernelbase!IsRsopLoggingEnabledInternalWorkerPresent`, `gpapi!RegisterGPNotificationInternalWorker`, `kernelbase!BaseSetLastNTError`
@@ -37891,7 +37891,7 @@ Registers gp notification internal within the Win32 Base subsystem; delegates to
 
 | # | Parameter | Type | Dir | Size (x64/x86) | Description |
 | ---: | :--- | :--- | :---: | :---: | :--- |
-| 0 | `contextValue` | `std::uintptr_t` | `in, opt` | `8/4B` | Value parameter (`std::uintptr_t`) specifying context value. |
+| 0 | `registrySubject` | `std::uintptr_t` | `in, opt` | `8/4B` | `std::uintptr_t` registry key or value argument consumed by `RegisterGPNotificationInternal` when dispatching through `IsRsopLoggingEnabledInternalWorkerPresent`. |
 | 1 | `flags` | `std::uint32_t` | `in` | `4/4B` | Bitmask or mode selector (`std::uint32_t`) controlling flags behavior. |
 
 - **Returns:** `std::int32_t`: non-zero on success; `0` on failure with `GetLastError()` populated.
@@ -37905,7 +37905,7 @@ if (res.has_value() && (*res != 0)) { /* consume *res */ }
 
 **Kind:** `Function` | **Ordinal:** `1506` | **RVA:** `0x103AF0` | **CC:** `stdcall` | **x86 stack:** `8B`
 
-Registers state change notification within the Win32 Base subsystem; delegates to `kernelbase!wil::unique_any_array_ptr<unsigned short * __ptr64,wil::`, `kernelbase!<lambda_3645dd680643f59919036ce523b33a05>::operator()`, `kernelbase!Logging::LogApiSetError`, `kernelbase!wil::details::in1diag3::_Log_Hr`; reaches syscall(s) `NtAlertThreadByThreadIdEx`, `NtQueryVirtualMemory`, `NtSetInformationThread`; propagates failure codes via `SetLastError()`.
+Routine `RegisterStateChangeNotification` in the Win32 Base subsystem (`kernelbase.dll`) registers state change notification; invokes `kernelbase!wil::unique_any_array_ptr<unsigned short * __ptr64,wil::`, `kernelbase!<lambda_3645dd680643f59919036ce523b33a05>::operator()`, `kernelbase!Logging::LogApiSetError`; reaches syscall(s) `NtAlertThreadByThreadIdEx`, `NtQueryVirtualMemory`.
 
 - **Internal Behavior / Modes:** Checks flag/bitmask branch(es): `hr & 0x1FFF0000`; Reports failure details via thread-local `SetLastError` / `RtlSetLastWin32Error`; Consults Windows feature-staging gate (`Feature_*` / WIL).
 - **Direct Callees:** `kernelbase!wil::unique_any_array_ptr<unsigned short * __ptr64,wil::`, `kernelbase!<lambda_3645dd680643f59919036ce523b33a05>::operator()`, `kernelbase!Logging::LogApiSetError`, `kernelbase!wil::details::in1diag3::_Log_Hr`, `kernelbase!wil::details::in1diag3::FailFast_Hr`, `ntdll!RtlSetLastWin32Error`
@@ -37916,7 +37916,7 @@ Registers state change notification within the Win32 Base subsystem; delegates t
 | # | Parameter | Type | Dir | Size (x64/x86) | Description |
 | ---: | :--- | :--- | :---: | :---: | :--- |
 | 0 | `outputWords` | `std::uint16_t*` | `out` | `8/4B` | Pointer to a writable UTF-16LE wide-character buffer for output words. |
-| 1 | `contextValue` | `std::uintptr_t` | `in, opt` | `8/4B` | Value parameter (`std::uintptr_t`) specifying context value. |
+| 1 | `registryAttribute` | `std::uintptr_t` | `in, opt` | `8/4B` | `std::uintptr_t` registry key or value argument consumed by `RegisterStateChangeNotification` when dispatching through `wil::unique_any_array_ptr<unsigned short * __ptr64,wil::`. |
 
 - **Returns:** `std::int32_t`: non-zero on success; `0` on failure with `GetLastError()` populated.
 - **Possible Error / Status Codes:** `STATUS_STACK_BUFFER_OVERRUN`, `STATUS_INVALID_PARAMETER`, `STATUS_NOT_IMPLEMENTED`, `STATUS_RESOURCE_NOT_OWNED`, `STATUS_THREAD_IS_TERMINATING`, `STATUS_SUCCESS`, `STATUS_ACCESS_DENIED`, `STATUS_NOT_SUPPORTED`
@@ -37929,7 +37929,7 @@ if (res.has_value() && (*res != 0)) { /* consume *res */ }
 
 **Kind:** `Function` | **Ordinal:** `1507` | **RVA:** `0x13F640` | **CC:** `stdcall` | **x86 stack:** `4B`
 
-Registers state lock within the Win32 Base subsystem; delegates to `kernelbase!<...>::<...>`, `kernelbase!<lambda_916d16f59adb49bb535c5ef06376697b>::operator()`, `kernelbase!Logging::LogApiSetError`, `kernelbase!wil::details::in1diag3::_Log_Hr`; reaches syscall(s) `NtAlertThreadByThreadIdEx`, `NtQueryVirtualMemory`, `NtSetInformationThread`; propagates failure codes via `SetLastError()`.
+Routine `RegisterStateLock` in the Win32 Base subsystem (`kernelbase.dll`) registers state lock; invokes `kernelbase!<...>::<...>`, `kernelbase!<lambda_916d16f59adb49bb535c5ef06376697b>::operator()`, `kernelbase!Logging::LogApiSetError`; reaches syscall(s) `NtAlertThreadByThreadIdEx`, `NtQueryVirtualMemory`.
 
 - **Internal Behavior / Modes:** Checks flag/bitmask branch(es): `hr & 0x1FFF0000`; Reports failure details via thread-local `SetLastError` / `RtlSetLastWin32Error`; Consults Windows feature-staging gate (`Feature_*` / WIL).
 - **Direct Callees:** `kernelbase!<...>::<...>`, `kernelbase!<lambda_916d16f59adb49bb535c5ef06376697b>::operator()`, `kernelbase!Logging::LogApiSetError`, `kernelbase!wil::details::in1diag3::_Log_Hr`, `kernelbase!wil::details::in1diag3::FailFast_Hr`, `ntdll!RtlSetLastWin32Error`
@@ -37982,7 +37982,7 @@ if (res.has_value()) { /* consume *res */ }
 
 **Kind:** `Function` | **Ordinal:** `1509` | **RVA:** `0xF6E50` | **CC:** `stdcall` | **x86 stack:** `20B`
 
-Registers wait for single object ex within the Win32 Base subsystem; delegates to `ntdll!RtlRegisterWait`; reaches syscall(s) `NtAlertThreadByThreadIdEx`, `NtAssociateWaitCompletionPacket`, `NtClose`; propagates failure codes via `SetLastError()`.
+Routine `RegisterWaitForSingleObjectEx` in the Win32 Base subsystem (`kernelbase.dll`) registers wait for single object extended; invokes `ntdll!RtlRegisterWait`, `kernelbase!BaseSetLastNTError`; reaches syscall(s) `NtAlertThreadByThreadIdEx`, `NtAssociateWaitCompletionPacket` and returns object handle.
 
 - **Internal Behavior / Modes:** Handles standard pseudo-handle(s): `STD_ERROR_HANDLE`, `STD_OUTPUT_HANDLE`, `STD_INPUT_HANDLE`; Reads process state from `PEB` (`NtCurrentPeb()`); Dispatches `switch ((UINT32)hObject)` across 3 case(s) (incl. `STD_ERROR_HANDLE`, `STD_OUTPUT_HANDLE`, `STD_INPUT_HANDLE`); Translates failing `NTSTATUS` into Win32 `GetLastError()` via `BaseSetLastNTError`.
 - **Synchronization / Locks:** `Event / Wait`
@@ -38076,7 +38076,7 @@ if (auto res = CbNt::Layers::KernelBase::InvokeReleaseMutexWhenCallbackReturns(0
 
 **Kind:** `Function` | **Ordinal:** `1513` | **RVA:** `0x159A20` | **CC:** `stdcall` | **x86 stack:** `4B`
 
-Releases packaged data for file within the Win32 Base subsystem; delegates to `kernelbase!ExtendedPackagedAppContext::~ExtendedPackagedAppContext`, `kernelbase!Common::GlobalHeap::Free`.
+Routine `ReleasePackagedDataForFile` in the Win32 Base subsystem (`kernelbase.dll`) releases packaged data for file; invokes `kernelbase!ExtendedPackagedAppContext::~ExtendedPackagedAppContext`, `kernelbase!Common::GlobalHeap::Free`.
 
 - **Internal Behavior / Modes:** Validates nullable/required pointer parameter(s) before body execution.
 - **Direct Callees:** `kernelbase!ExtendedPackagedAppContext::~ExtendedPackagedAppContext`, `kernelbase!Common::GlobalHeap::Free`
@@ -38097,7 +38097,7 @@ if (auto res = CbNt::Layers::KernelBase::InvokeReleasePackagedDataForFile(nullpt
 
 **Kind:** `Function` | **Ordinal:** `1514` | **RVA:** `0x1268F0` | **CC:** `stdcall` | **x86 stack:** `4B`
 
-Releases pseudo console within the Win32 Base subsystem; delegates to `kernelbase!CloseHandle` (closes an open object handle); reaches syscall(s) `NtAllocateVirtualMemory`, `NtClose`, `NtQueryInformationToken`.
+Routine `ReleasePseudoConsole` in the Win32 Base subsystem (`kernelbase.dll`) releases pseudo console; invokes `kernelbase!CloseHandle`; reaches syscall(s) `NtAllocateVirtualMemory`, `NtClose`.
 
 - **Internal Behavior / Modes:** Validates nullable/required pointer parameter(s) before body execution.
 - **Direct Callees:** `kernelbase!CloseHandle`
@@ -38211,7 +38211,7 @@ if (auto res = CbNt::Layers::KernelBase::InvokeReleaseSemaphoreWhenCallbackRetur
 
 **Kind:** `Function` | **Ordinal:** `1519` | **RVA:** `0x113440` | **CC:** `stdcall` | **x86 stack:** `4B`
 
-Releases state lock within the Win32 Base subsystem; delegates to `kernelbase!<...>::<...>`, `kernelbase!<lambda_96aa9f1a3f09481732375206f78bc76a>::operator()`, `kernelbase!Logging::LogApiSetError`, `kernelbase!wil::details::in1diag3::_Log_Hr`; reaches syscall(s) `NtAlertThreadByThreadIdEx`, `NtQueryVirtualMemory`, `NtSetInformationThread`; propagates failure codes via `SetLastError()`.
+Routine `ReleaseStateLock` in the Win32 Base subsystem (`kernelbase.dll`) releases state lock; invokes `kernelbase!<...>::<...>`, `kernelbase!<lambda_96aa9f1a3f09481732375206f78bc76a>::operator()`, `kernelbase!Logging::LogApiSetError`; reaches syscall(s) `NtAlertThreadByThreadIdEx`, `NtQueryVirtualMemory`.
 
 - **Internal Behavior / Modes:** Checks flag/bitmask branch(es): `hr & 0x1FFF0000`; Reports failure details via thread-local `SetLastError` / `RtlSetLastWin32Error`; Consults Windows feature-staging gate (`Feature_*` / WIL).
 - **Direct Callees:** `kernelbase!<...>::<...>`, `kernelbase!<lambda_96aa9f1a3f09481732375206f78bc76a>::operator()`, `kernelbase!Logging::LogApiSetError`, `kernelbase!wil::details::in1diag3::_Log_Hr`, `kernelbase!wil::details::in1diag3::FailFast_Hr`, `ntdll!RtlSetLastWin32Error`
@@ -38234,7 +38234,7 @@ if (res.has_value() && (*res != 0)) { /* consume *res */ }
 
 **Kind:** `Function` | **Ordinal:** `1520` | **RVA:** `0x13A500` | **CC:** `stdcall` | **x86 stack:** `8B`
 
-Remaps predefined handle internal within the Win32 Base subsystem; delegates to `kernelbase!MapPredefinedRegistryHandleToIndex`, `ntdll!NtDuplicateObject`, `kernelbase!AllocatePredefinedHandleUnit`, `ntdll!RtlAcquireSRWLockExclusive`; reaches syscall(s) `NtDuplicateObject`, `NtAlertThreadByThreadIdEx`, `NtTerminateProcess`; synchronizes via `RtlAcquireSRWLockExclusive`.
+Routine `RemapPredefinedHandleInternal` in the Win32 Base subsystem (`kernelbase.dll`) implements remap predefined handle internal; invokes `kernelbase!MapPredefinedRegistryHandleToIndex`, `ntdll!NtDuplicateObject`, `kernelbase!AllocatePredefinedHandleUnit`; reaches syscall(s) `NtDuplicateObject`, `NtAlertThreadByThreadIdEx`.
 
 - **Internal Behavior / Modes:** Handles standard pseudo-handle(s): `NtCurrentProcess`; Acquires synchronization primitive(s): `RtlAcquireSRWLockExclusive`.
 - **Synchronization / Locks:** `RtlAcquireSRWLockExclusive`, `SRW Lock`
@@ -38394,7 +38394,7 @@ if (res.has_value() && (*res != 0)) { /* consume *res */ }
 
 **Kind:** `Function` | **Ordinal:** `1527` | **RVA:** `0x14D6C0` | **CC:** `stdcall` | **x86 stack:** `4B`
 
-Removes extension prog ids within the Win32 Base subsystem; delegates to `kernelbase!ARI::Identity::Convert<...>::PackageIdBasicFromFullName`, `kernelbase!Common::StateSeparation::GetPersistedRegKeyPath`, `kernelbase!wil::details::in1diag3::Return_Hr`, `kernelbase!Common::RegistryKey::Open`; reaches syscall(s) `NtAlertThreadByThreadIdEx`, `NtQueryVirtualMemory`, `NtSetInformationThread`; synchronizes via `AcquireSRWLockExclusive`.
+Routine `RemoveExtensionProgIds` in the Win32 Base subsystem (`kernelbase.dll`) removes extension prog ids; invokes `ntdll!memset`, `kernelbase!ARI::Identity::Convert<...>::PackageIdBasicFromFullName`, `kernelbase!Common::StateSeparation::GetPersistedRegKeyPath`; reaches syscall(s) `NtAlertThreadByThreadIdEx`, `NtQueryVirtualMemory`.
 
 - **Internal Behavior / Modes:** Handles standard pseudo-handle(s): `HKEY_LOCAL_MACHINE`; Acquires synchronization primitive(s): `AcquireSRWLockExclusive`; Consults Windows feature-staging gate (`Feature_*` / WIL).
 - **Synchronization / Locks:** `AcquireSRWLockExclusive`, `SRW Lock`
@@ -38418,7 +38418,7 @@ if (res.has_value() && (*res != 0)) { /* consume *res */ }
 
 **Kind:** `Function` | **Ordinal:** `1528` | **RVA:** `0x11B630` | **CC:** `stdcall` | **x86 stack:** `4B`
 
-Removes package dependency within the Win32 Base subsystem; delegates to `kernelbase!wil::details::in1diag3::Return_Hr`, `kernelbase!wil::AcquireSRWLockExclusive`, `kernelbase!wil::details::unique_storage<wil::details::resource_poli`, `kernelbase!wil::make_unique_string_nothrow<wil::unique_any_t<wil::d`; synchronizes via `AcquireSRWLockExclusive`.
+Routine `RemovePackageDependency` in the Win32 Base subsystem (`kernelbase.dll`) removes package dependency; invokes `kernelbase!wil::details::in1diag3::Return_Hr`, `kernelbase!wil::AcquireSRWLockExclusive`, `kernelbase!wil::details::unique_storage<wil::details::resource_poli`; coordinates access with internal synchronization locks.
 
 - **Internal Behavior / Modes:** Acquires synchronization primitive(s): `AcquireSRWLockExclusive`; Consults Windows feature-staging gate (`Feature_*` / WIL); Emits ETW / TraceLogging telemetry event(s).
 - **Synchronization / Locks:** `AcquireSRWLockExclusive`, `Interlocked Atomic`, `SRW Lock`
@@ -38441,7 +38441,7 @@ if (res.has_value() && (*res != 0)) { /* consume *res */ }
 
 **Kind:** `Function` | **Ordinal:** `1529` | **RVA:** `0x115310` | **CC:** `stdcall` | **x86 stack:** `4B`
 
-Removes package status within the Win32 Base subsystem; delegates to `kernelbase!UpdatePackageStatus` (updates package status within the Win32 Base subsystem; delegates to `kernelbase!ARI::Internal::UpdateStatus`).
+Routine `RemovePackageStatus` in the Win32 Base subsystem (`kernelbase.dll`) removes package status; invokes `kernelbase!UpdatePackageStatus`.
 
 - **Internal Behavior / Modes:** Thin forwarding/tail-call wrapper delegating directly to inner implementation.
 - **Direct Callees:** `kernelbase!UpdatePackageStatus`
@@ -38463,7 +38463,7 @@ if (res.has_value() && (*res != 0)) { /* consume *res */ }
 
 **Kind:** `Function` | **Ordinal:** `1530` | **RVA:** `0x14FF50` | **CC:** `stdcall` | **x86 stack:** `8B`
 
-Removes package status for user within the Win32 Base subsystem; delegates to `kernelbase!UpdatePackageStatusForUser`; reaches syscall(s) `NtAlertThreadByThreadIdEx`, `NtAllocateVirtualMemory`, `NtContinue`.
+Routine `RemovePackageStatusForUser` in the Win32 Base subsystem (`kernelbase.dll`) removes package status for user; invokes `kernelbase!UpdatePackageStatusForUser`; reaches syscall(s) `NtAlertThreadByThreadIdEx`, `NtAllocateVirtualMemory`.
 
 - **Internal Behavior / Modes:** Thin forwarding/tail-call wrapper delegating directly to inner implementation.
 - **Direct Callees:** `kernelbase!UpdatePackageStatusForUser`
@@ -38473,7 +38473,7 @@ Removes package status for user within the Win32 Base subsystem; delegates to `k
 
 | # | Parameter | Type | Dir | Size (x64/x86) | Description |
 | ---: | :--- | :--- | :---: | :---: | :--- |
-| 0 | `contextValue` | `std::uintptr_t` | `in, opt` | `8/4B` | Value parameter (`std::uintptr_t`) specifying context value. |
+| 0 | `__int64` | `std::uintptr_t` | `in, opt` | `8/4B` | `std::uintptr_t` argument forwarded by `RemovePackageStatusForUser` directly into `UpdatePackageStatusForUser` (slot 0) during Win32 kernelbase processing. |
 | 1 | `wideBuffer` | `wchar_t*` | `inout` | `8/4B` | Pointer to a writable UTF-16LE wide-character buffer for wide buffer. |
 
 - **Returns:** Returns `std::int32_t`.
@@ -38528,7 +38528,7 @@ if (auto res = CbNt::Layers::KernelBase::InvokeRemoveVectoredExceptionHandler(nu
 
 **Kind:** `Function` | **Ordinal:** `1533` | **RVA:** `0xD2390` | **CC:** `stdcall` | **x86 stack:** `32B`
 
-Replaces file ex internal within the Win32 Base subsystem; delegates to `ntdll!RtlInitUnicodeString`, `ntdll!RtlDosPathNameToNtPathName_U`, `ntdll!NtOpenFile`, `ntdll!NtQueryInformationFile`; reaches syscall(s) `NtAlertThreadByThreadIdEx`, `NtClose`, `NtContinueEx`; propagates failure codes via `SetLastError()`.
+Routine `ReplaceFileExInternal` in the Win32 Base subsystem (`kernelbase.dll`) implements replace file extended internal; invokes `ntdll!memset`, `ntdll!RtlInitUnicodeString`, `ntdll!RtlDosPathNameToNtPathName_U`; reaches syscall(s) `NtAlertThreadByThreadIdEx`, `NtClose`.
 
 - **Internal Behavior / Modes:** Handles standard pseudo-handle(s): `STD_ERROR_HANDLE`, `STD_OUTPUT_HANDLE`, `STD_INPUT_HANDLE`, `NtCurrentProcess`; Reads process state from `PEB` (`NtCurrentPeb()`); Accesses per-thread `TEB` state (`NtCurrentTeb()`); Dispatches `switch ((UINT32)FileHandle)` across 3 case(s) (incl. `STD_ERROR_HANDLE`, `STD_OUTPUT_HANDLE`, `STD_INPUT_HANDLE`); Checks flag/bitmask branch(es): `dwReplaceFlags & 0xFFFFFFF8`, `desiredAccess & 0x1000000`; Translates failing `NTSTATUS` into Win32 `GetLastError()` via `BaseSetLastNTError`.
 - **Direct Callees:** `ntdll!memset`, `ntdll!RtlInitUnicodeString`, `ntdll!RtlDosPathNameToNtPathName_U`, `ntdll!NtOpenFile`, `ntdll!NtQueryInformationFile`, `ntdll!NtQueryVolumeInformationFile`, `kernelbase!BasepCopySecurityInformation`, `kernelbase!BasepCopyAlternateDataStreams`, `kernelbase!DeviceIoControl`, `ntdll!wcslen`
@@ -38637,7 +38637,7 @@ if (res.has_value() && (*res != 0)) { /* consume *res */ }
 
 **Kind:** `Function` | **Ordinal:** `1537` | **RVA:** `0x13F6E0` | **CC:** `stdcall` | **x86 stack:** `4B`
 
-Resets state within the Win32 Base subsystem; delegates to `kernelbase!<...>::<...>`, `kernelbase!<lambda_5b299f33a7a909d55322eda40bc42d3e>::operator()`, `kernelbase!Logging::LogApiSetError`, `kernelbase!wil::details::in1diag3::_Log_Hr`; reaches syscall(s) `NtAlertThreadByThreadIdEx`, `NtQueryVirtualMemory`, `NtSetInformationThread`; propagates failure codes via `SetLastError()`.
+Routine `ResetState` in the Win32 Base subsystem (`kernelbase.dll`) resets state; invokes `kernelbase!<...>::<...>`, `kernelbase!<lambda_5b299f33a7a909d55322eda40bc42d3e>::operator()`, `kernelbase!Logging::LogApiSetError`; reaches syscall(s) `NtAlertThreadByThreadIdEx`, `NtQueryVirtualMemory`.
 
 - **Internal Behavior / Modes:** Checks flag/bitmask branch(es): `hr & 0x1FFF0000`; Reports failure details via thread-local `SetLastError` / `RtlSetLastWin32Error`; Consults Windows feature-staging gate (`Feature_*` / WIL).
 - **Direct Callees:** `kernelbase!<...>::<...>`, `kernelbase!<lambda_5b299f33a7a909d55322eda40bc42d3e>::operator()`, `kernelbase!Logging::LogApiSetError`, `kernelbase!wil::details::in1diag3::_Log_Hr`, `kernelbase!wil::details::in1diag3::FailFast_Hr`, `ntdll!RtlSetLastWin32Error`
@@ -38684,7 +38684,7 @@ if (res.has_value()) { /* consume *res */ }
 
 **Kind:** `Function` | **Ordinal:** `1539` | **RVA:** `0x15B9C0` | **CC:** `stdcall` | **x86 stack:** `8B`
 
-Resizes pseudo console within the Win32 Base subsystem; delegates to `kernelbase!_ResizePseudoConsole`.
+Routine `ResizePseudoConsole` in the Win32 Base subsystem (`kernelbase.dll`) implements resize pseudo console; invokes `kernelbase!_ResizePseudoConsole`; reports status codes such as `E_INVALIDARG`.
 
 - **Internal Behavior / Modes:** Validates nullable/required pointer parameter(s) before body execution.
 - **Direct Callees:** `kernelbase!_ResizePseudoConsole`
@@ -38707,7 +38707,7 @@ if (res.has_value() && (*res != 0)) { /* consume *res */ }
 
 **Kind:** `Function` | **Ordinal:** `1540` | **RVA:** `0xFC180` | **CC:** `stdcall` | **x86 stack:** `24B`
 
-Resolves delay loaded api within the Win32 Base subsystem; delegates to `ntdll!LdrResolveDelayLoadedAPI`; reaches syscall(s) `NtAlertThreadByThreadIdEx`, `NtClose`, `NtCreateEvent`.
+Routine `ResolveDelayLoadedAPI` in the Win32 Base subsystem (`kernelbase.dll`) resolves delay loaded API; invokes `ntdll!LdrResolveDelayLoadedAPI`; reaches syscall(s) `NtAlertThreadByThreadIdEx`, `NtClose`.
 
 - **Internal Behavior / Modes:** Thin forwarding/tail-call wrapper delegating directly to inner implementation.
 - **Direct Callees:** `ntdll!LdrResolveDelayLoadedAPI`
@@ -38735,7 +38735,7 @@ if (res.has_value() && (*res != nullptr)) { /* consume *res */ }
 
 **Kind:** `Function` | **Ordinal:** `1541` | **RVA:** `0x182100` | **CC:** `stdcall` | **x86 stack:** `12B`
 
-Resolves delay loads from dll within the Win32 Base subsystem; delegates to `ntdll!LdrResolveDelayLoadsFromDll`; reaches syscall(s) `NtAlertThreadByThreadIdEx`, `NtClose`, `NtCreateEvent`.
+Routine `ResolveDelayLoadsFromDll` in the Win32 Base subsystem (`kernelbase.dll`) resolves delay loads from dll; invokes `ntdll!LdrResolveDelayLoadsFromDll`; reaches syscall(s) `NtAlertThreadByThreadIdEx`, `NtClose`.
 
 - **Internal Behavior / Modes:** Thin forwarding/tail-call wrapper delegating directly to inner implementation.
 - **Direct Callees:** `ntdll!LdrResolveDelayLoadsFromDll`
@@ -38788,7 +38788,7 @@ const bool ok = result && *result == 6 && text[0] == 'e' && text[4] == 'S';
 
 **Kind:** `Forwarded` | **Ordinal:** `1543` | **CC:** `stdcall` | **x86 stack:** `4B` | **Forwards to:** `NTDLL.RtlRestoreLastWin32Error`
 
-Restores last win32 error within the NT runtime library; delegates to `ntdll!RtlpLogSetLastWin32ErrorEvent`; reaches syscall(s) `NtAlertThreadByThreadIdEx`, `NtQueryVirtualMemory`, `NtSetInformationThread`; propagates failure codes via `SetLastError()`. (Forwarded directly from `kernelbase!RestoreLastError` to `NTDLL.RtlRestoreLastWin32Error`.)
+Export `RestoreLastError` in `kernelbase.dll` restores last error; it resolves at load time via PE export forwarding to `NTDLL.RtlRestoreLastWin32Error`; reaches `ntdll!RtlRestoreLastWin32Error` and transitions through `NtAlertThreadByThreadIdEx`, `NtQueryVirtualMemory`.
 
 - **Internal Behavior / Modes:** PE export forwarder resolving to `ntdll!RtlRestoreLastWin32Error`; Accesses per-thread `TEB` state (`NtCurrentTeb()`); Reports failure details via thread-local `SetLastError` / `RtlSetLastWin32Error`.
 - **Direct Callees:** `ntdll!RtlRestoreLastWin32Error`
@@ -38809,7 +38809,7 @@ if (auto res = CbNt::Layers::KernelBase::InvokeRestoreLastError(0U); !res.has_va
 
 **Kind:** `Function` | **Ordinal:** `1544` | **RVA:** `0xFCF70` | **CC:** `stdcall` | **x86 stack:** `4B`
 
-Restores thread preferred ui languages within the Win32 Base subsystem; delegates to `ntdll!RtlRestoreThreadPreferredUILanguages`; reaches syscall(s) `NtAlertThreadByThreadIdEx`, `NtAllocateVirtualMemory`, `NtContinue`.
+Routine `RestoreThreadPreferredUILanguages` in the Win32 Base subsystem (`kernelbase.dll`) restores thread preferred UI languages; invokes `ntdll!RtlRestoreThreadPreferredUILanguages`; reaches syscall(s) `NtAlertThreadByThreadIdEx`, `NtAllocateVirtualMemory`.
 
 - **Internal Behavior / Modes:** Validates nullable/required pointer parameter(s) before body execution.
 - **Direct Callees:** `ntdll!RtlRestoreThreadPreferredUILanguages`
@@ -38873,7 +38873,7 @@ if (res.has_value() && (*res != 0)) { /* consume *res */ }
 
 **Kind:** `Function` | **Ordinal:** `1547` | **RVA:** `0x112500` | **CC:** `stdcall` | **x86 stack:** `0B`
 
-Executes Win32 Base subsystem `rsop logging enabled internal` operation in `kernelbase.dll`; delegates to `kernelbase!IsRsopLoggingEnabledInternalWorkerPresent`, `gpapi!RsopLoggingEnabledInternalWorker`.
+Routine `RsopLoggingEnabledInternal` in the Win32 Base subsystem (`kernelbase.dll`) implements rsop logging enabled internal; invokes `kernelbase!IsRsopLoggingEnabledInternalWorkerPresent`, `gpapi!RsopLoggingEnabledInternalWorker`.
 
 - **Internal Behavior / Modes:** Executes 1 conditional branch(es) and 0 loop(s) across ~10 decompiled lines.
 - **Direct Callees:** `kernelbase!IsRsopLoggingEnabledInternalWorkerPresent`, `gpapi!RsopLoggingEnabledInternalWorker`
@@ -38918,7 +38918,7 @@ if (res.has_value() && (*res != 0)) { /* consume *res */ }
 
 **Kind:** `Function` | **Ordinal:** `1549` | **RVA:** `0x1395D0` | **CC:** `stdcall` | **x86 stack:** `12B`
 
-Expands environment strings a within the Windows Shell (ANSI narrow-character variant); delegates to `kernelbase!ExpandEnvironmentStringsA`, `kernelbase!SHTruncateString`, `kernelbase!StringCchCopyA`; reaches syscall(s) `NtAlertThreadByThreadIdEx`, `NtAllocateVirtualMemory`, `NtContinueEx`.
+Routine `SHExpandEnvironmentStringsA` in the Win32 Base subsystem (`kernelbase.dll`) expands environment strings (ANSI multi-byte variant); invokes `kernelbase!ExpandEnvironmentStringsA`, `kernelbase!SHTruncateString`, `kernelbase!StringCchCopyA`; reaches syscall(s) `NtAlertThreadByThreadIdEx`, `NtAllocateVirtualMemory`.
 
 - **Internal Behavior / Modes:** Validates nullable/required pointer parameter(s) before body execution.
 - **Direct Callees:** `kernelbase!ExpandEnvironmentStringsA`, `kernelbase!SHTruncateString`, `kernelbase!StringCchCopyA`
@@ -38944,7 +38944,7 @@ if (res.has_value()) { /* consume *res */ }
 
 **Kind:** `Function` | **Ordinal:** `1550` | **RVA:** `0xE1E80` | **CC:** `stdcall` | **x86 stack:** `12B`
 
-Expands environment strings w within the Windows Shell (UTF-16 wide-character variant); delegates to `ntdll!wcslen`, `ntdll!RtlExpandEnvironmentStrings`, `kernelbase!StringCchCopyW`; reaches syscall(s) `NtAlertThreadByThreadIdEx`, `NtProtectVirtualMemory`, `NtQueryPerformanceCounter`; propagates failure codes via `SetLastError()`.
+Routine `SHExpandEnvironmentStringsW` in the Win32 Base subsystem (`kernelbase.dll`) expands environment strings (UTF-16 wide-character variant); invokes `ntdll!wcslen`, `ntdll!RtlExpandEnvironmentStrings`, `kernelbase!BaseSetLastNTError`; reaches syscall(s) `NtAlertThreadByThreadIdEx`, `NtProtectVirtualMemory`.
 
 - **Internal Behavior / Modes:** Translates failing `NTSTATUS` into Win32 `GetLastError()` via `BaseSetLastNTError`; Validates nullable/required pointer parameter(s) before body execution.
 - **Direct Callees:** `ntdll!wcslen`, `ntdll!RtlExpandEnvironmentStrings`, `kernelbase!BaseSetLastNTError`, `kernelbase!StringCchCopyW`
@@ -38998,7 +38998,7 @@ if (res.has_value() && (*res != 0)) { /* consume *res */ }
 
 **Kind:** `Function` | **Ordinal:** `1552` | **RVA:** `0xB170` | **CC:** `stdcall` | **x86 stack:** `16B`
 
-Loads indirect string internal within the Windows Shell; delegates to `kernelbase!lstrlenW`, `kernelbase!LocalAlloc`, `kernelbase!CheckSpecialLocales`, `kernelbase!LoadStringByReference`; reaches syscall(s) `NtAlertThreadByThreadIdEx`, `NtAllocateVirtualMemory`, `NtContinueEx`; synchronizes via `RtlAcquireSRWLockExclusive`.
+Routine `SHLoadIndirectStringInternal` in the Win32 Base subsystem (`kernelbase.dll`) loads indirect string internal; invokes `kernelbase!lstrlenW`, `kernelbase!LocalAlloc`, `kernelbase!CheckSpecialLocales`; reaches syscall(s) `NtAlertThreadByThreadIdEx`, `NtAllocateVirtualMemory`.
 
 - **Internal Behavior / Modes:** Reports failure details via thread-local `SetLastError` / `RtlSetLastWin32Error`; Dynamically allocates temporary or output heap memory; Acquires synchronization primitive(s): `RtlAcquireSRWLockExclusive`.
 - **Synchronization / Locks:** `RtlAcquireSRWLockExclusive`, `Interlocked Atomic`, `SRW Lock`
@@ -39737,7 +39737,7 @@ if (res.has_value() && (*res != 0)) { /* consume *res */ }
 
 **Kind:** `Function` | **Ordinal:** `1578` | **RVA:** `0x139630` | **CC:** `stdcall` | **x86 stack:** `8B`
 
-Truncates string within the Windows Shell; delegates to `kernelbase!IsDBCSLeadByte` (determines if a specified character is a lead byte for the system default Windows ANSI code page ( CP_ACP )); reaches syscall(s) `NtAlertThreadByThreadIdEx`, `NtQueryVirtualMemory`, `NtSetInformationThread`.
+Routine `SHTruncateString` in the Win32 Base subsystem (`kernelbase.dll`) implements truncate string; invokes `kernelbase!IsDBCSLeadByte`; reaches syscall(s) `NtAlertThreadByThreadIdEx`, `NtQueryVirtualMemory`.
 
 - **Internal Behavior / Modes:** Validates nullable/required pointer parameter(s) before body execution.
 - **Direct Callees:** `kernelbase!IsDBCSLeadByte`
@@ -39794,8 +39794,8 @@ Build 26340 `Win32 Base subsystem` constant-return stub for `save state root fol
 
 | # | Parameter | Type | Dir | Size (x64/x86) | Description |
 | ---: | :--- | :--- | :---: | :---: | :--- |
-| 0 | `unused1` | `std::uintptr_t` | `in` | `8/4B` | Value parameter (`std::uintptr_t`) specifying unused1. |
-| 1 | `unused2` | `std::uintptr_t` | `in` | `8/4B` | Value parameter (`std::uintptr_t`) specifying unused2. |
+| 0 | `reservedAbiField` | `std::uintptr_t` | `in` | `8/4B` | Reserved `std::uintptr_t` ABI slot not read by `SaveStateRootFolderPath` in Win32 kernelbase; callers should pass zero for calling-convention compatibility. |
+| 1 | `reservedAbiFieldPrimary` | `std::uintptr_t` | `in` | `8/4B` | Reserved `std::uintptr_t` ABI slot not read by `SaveStateRootFolderPath` in Win32 kernelbase; callers should pass zero for calling-convention compatibility. |
 
 - **Returns:** `std::int32_t`: non-zero on success; `0` on failure with `GetLastError()` populated.
 - **Possible Error / Status Codes:** `E_NOTIMPL`, `STATUS_STACK_BUFFER_OVERRUN`, `STATUS_INVALID_PARAMETER`, `STATUS_NOT_IMPLEMENTED`, `STATUS_RESOURCE_NOT_OWNED`, `STATUS_THREAD_IS_TERMINATING`, `STATUS_SUCCESS`, `STATUS_ACCESS_DENIED`, `STATUS_NOT_SUPPORTED`
@@ -39955,7 +39955,7 @@ if (res.has_value() && (*res != 0)) { /* consume *res */ }
 
 **Kind:** `Function` | **Ordinal:** `1586` | **RVA:** `0x1112A0` | **CC:** `stdcall` | **x86 stack:** `16B`
 
-Executes Security Reference Monitor `t cached signing level` operation in `kernelbase.dll`; delegates to `ntdll!NtSetCachedSigningLevel` (updates or configures cached signing level within the NT executive; delegates to `ntoskrnl!NtSetCachedSigningLevel2`); reaches syscall(s) `NtSetCachedSigningLevel`; propagates failure codes via `SetLastError()`.
+Routine `SetCachedSigningLevel` in the Win32 Base subsystem (`kernelbase.dll`) configures cached signing level; invokes `ntdll!NtSetCachedSigningLevel`, `kernelbase!BaseSetLastNTError`; reaches syscall(s) `NtSetCachedSigningLevel`.
 
 - **Internal Behavior / Modes:** Translates failing `NTSTATUS` into Win32 `GetLastError()` via `BaseSetLastNTError`.
 - **Direct Callees:** `ntdll!NtSetCachedSigningLevel`, `kernelbase!BaseSetLastNTError`
@@ -40008,7 +40008,7 @@ if (res.has_value() && (*res != 0)) { /* consume *res */ }
 
 **Kind:** `Function` | **Ordinal:** `1588` | **RVA:** `0xA0F60` | **CC:** `stdcall` | **x86 stack:** `4B`
 
-Executes Security Reference Monitor `t client dynamic time zone information` operation in `kernelbase.dll`; delegates to `kernelbase!DTZItoRTL_DTZI`, `kernelbase!RtlSetClientDynamicTimeZoneInformation`.
+Routine `SetClientDynamicTimeZoneInformation` in the Win32 Base subsystem (`kernelbase.dll`) configures client dynamic time zone information; invokes `ntdll!memset`, `kernelbase!DTZItoRTL_DTZI`, `kernelbase!RtlSetClientDynamicTimeZoneInformation`.
 
 - **Internal Behavior / Modes:** Straight-line execution (~11 decompiled lines, zero internal branches).
 - **Direct Callees:** `ntdll!memset`, `kernelbase!DTZItoRTL_DTZI`, `kernelbase!RtlSetClientDynamicTimeZoneInformation`
@@ -40030,7 +40030,7 @@ if (res.has_value() && (*res != 0)) { /* consume *res */ }
 
 **Kind:** `Function` | **Ordinal:** `1589` | **RVA:** `0x18D0B0` | **CC:** `stdcall` | **x86 stack:** `4B`
 
-Executes Security Reference Monitor `t client time zone information` operation in `kernelbase.dll`; delegates to `kernelbase!RtlSetClientDynamicTimeZoneInformation`.
+Routine `SetClientTimeZoneInformation` in the Win32 Base subsystem (`kernelbase.dll`) configures client time zone information; invokes `ntdll!memset`, `kernelbase!RtlSetClientDynamicTimeZoneInformation`.
 
 - **Internal Behavior / Modes:** Straight-line execution (~67 decompiled lines, zero internal branches).
 - **Direct Callees:** `ntdll!memset`, `kernelbase!RtlSetClientDynamicTimeZoneInformation`
@@ -40200,7 +40200,7 @@ if (res.has_value() && (*res != 0)) { /* consume *res */ }
 
 **Kind:** `Function` | **Ordinal:** `1596` | **RVA:** `0x1917E0` | **CC:** `stdcall` | **x86 stack:** `12B`
 
-Executes Security Reference Monitor `t computer name ex2 w` operation in `kernelbase.dll`; delegates to `ntdll!wcslen`, `ntdll!wcscspn`, `kernelbase!BaseValidateDns`, `kernelbase!BaseSetDnsDomain`; reaches syscall(s) `NtAlertThreadByThreadIdEx`, `NtQueryVirtualMemory`, `NtSetInformationThread`; propagates failure codes via `SetLastError()`.
+Routine `SetComputerNameEx2W` in the Win32 Base subsystem (`kernelbase.dll`) configures computer name extended 2 (UTF-16); invokes `ntdll!wcslen`, `ntdll!wcscspn`, `kernelbase!BaseValidateDns`; reaches syscall(s) `NtAlertThreadByThreadIdEx`, `NtQueryVirtualMemory`.
 
 - **Internal Behavior / Modes:** Dispatches `switch (NameType)` across 3 case(s) (incl. `ComputerNamePhysicalNetBIOS`, `ComputerNamePhysicalDnsHostname`, `ComputerNamePhysicalDnsDomain`); Checks flag/bitmask branch(es): `Flags & 0xFFFFFFFE`; Reports failure details via thread-local `SetLastError` / `RtlSetLastWin32Error`.
 - **Direct Callees:** `ntdll!wcslen`, `ntdll!wcscspn`, `kernelbase!BaseValidateDns`, `kernelbase!BaseSetDnsDomain`, `kernelbase!BaseSetDnsName`, `kernelbase!BaseSetNetbiosName`, `ntdll!RtlSetLastWin32Error`
@@ -40348,7 +40348,7 @@ return result && *result != FALSE;
 
 **Kind:** `Function` | **Ordinal:** `1602` | **RVA:** `0xFB3C0` | **CC:** `stdcall` | **x86 stack:** `8B`
 
-Executes Security Reference Monitor `t console ctrl handler` operation in `kernelbase.dll`; delegates to `ntdll!RtlEnterCriticalSection`, `ntdll!RtlEncodePointer`, `kernelbase!SetCtrlHandler`, `ntdll!RtlLeaveCriticalSection`; reaches syscall(s) `NtAllocateVirtualMemory`, `NtClose`, `NtContinueEx`; synchronizes via `RtlEnterCriticalSection`.
+Routine `SetConsoleCtrlHandler` in the Win32 Base subsystem (`kernelbase.dll`) configures console ctrl handler; invokes `ntdll!RtlEnterCriticalSection`, `ntdll!RtlEncodePointer`, `kernelbase!SetCtrlHandler`; reaches syscall(s) `NtAllocateVirtualMemory`, `NtClose`.
 
 - **Internal Behavior / Modes:** Reads process state from `PEB` (`NtCurrentPeb()`); Acquires synchronization primitive(s): `RtlEnterCriticalSection`.
 - **Synchronization / Locks:** `RtlEnterCriticalSection`, `Critical Section`
@@ -40428,7 +40428,7 @@ return result && *result != FALSE;
 
 **Kind:** `Function` | **Ordinal:** `1605` | **RVA:** `0x15C200` | **CC:** `stdcall` | **x86 stack:** `12B`
 
-Executes Security Reference Monitor `t console display mode` operation in `kernelbase.dll`; delegates to `kernelbase!ConsoleCallServer`, `ntdll!RtlNtStatusToDosError`; reaches syscall(s) `NtAlertThreadByThreadIdEx`, `NtAllocateVirtualMemory`, `NtContinue`; propagates failure codes via `SetLastError()`.
+Routine `SetConsoleDisplayMode` in the Win32 Base subsystem (`kernelbase.dll`) configures console display mode; invokes `ntdll!memset`, `kernelbase!ConsoleCallServer`, `ntdll!RtlNtStatusToDosError`; reaches syscall(s) `NtAlertThreadByThreadIdEx`, `NtAllocateVirtualMemory`.
 
 - **Internal Behavior / Modes:** Maps `NTSTATUS` to Win32 error code via `RtlNtStatusToDosError`; Validates nullable/required pointer parameter(s) before body execution.
 - **Direct Callees:** `ntdll!memset`, `kernelbase!ConsoleCallServer`, `ntdll!RtlNtStatusToDosError`, `ntdll!RtlSetLastWin32Error`
@@ -40479,7 +40479,7 @@ return result && *result != FALSE;
 
 **Kind:** `Function` | **Ordinal:** `1607` | **RVA:** `0x1261F0` | **CC:** `stdcall` | **x86 stack:** `4B`
 
-Executes Security Reference Monitor `t console input exe name a` operation in `kernelbase.dll` (ANSI narrow-character variant); delegates to `ntdll!RtlInitAnsiString`, `ntdll!RtlAnsiStringToUnicodeString`, `kernelbase!SetConsoleInputExeNameW`, `ntdll!RtlFreeAnsiString`; reaches syscall(s) `NtAlertThreadByThreadIdEx`, `NtQueryVirtualMemory`, `NtSetInformationThread`; propagates failure codes via `SetLastError()`.
+Routine `SetConsoleInputExeNameA` in the Win32 Base subsystem (`kernelbase.dll`) configures console input exe name (ANSI multi-byte variant); invokes `ntdll!RtlInitAnsiString`, `ntdll!RtlAnsiStringToUnicodeString`, `ntdll!RtlSetLastWin32Error`; reaches syscall(s) `NtAlertThreadByThreadIdEx`, `NtQueryVirtualMemory`.
 
 - **Internal Behavior / Modes:** Converts narrow/ANSI string input to UTF-16 `UNICODE_STRING` before delegating to the wide implementation; Reports failure details via thread-local `SetLastError` / `RtlSetLastWin32Error`.
 - **Direct Callees:** `ntdll!RtlInitAnsiString`, `ntdll!RtlAnsiStringToUnicodeString`, `ntdll!RtlSetLastWin32Error`, `kernelbase!SetConsoleInputExeNameW`, `ntdll!RtlFreeAnsiString`
@@ -40501,7 +40501,7 @@ if (res.has_value() && (*res != 0)) { /* consume *res */ }
 
 **Kind:** `Function` | **Ordinal:** `1608` | **RVA:** `0x106E20` | **CC:** `stdcall` | **x86 stack:** `4B`
 
-Executes Security Reference Monitor `t console input exe name w` operation in `kernelbase.dll` (UTF-16 wide-character variant); delegates to `ntdll!RtlAcquireSRWLockExclusive`, `ntdll!memmove`, `ntdll!RtlReleaseSRWLockExclusive`; reaches syscall(s) `NtAlertThreadByThreadIdEx`, `NtQueryVirtualMemory`, `NtSetInformationThread`; synchronizes via `RtlAcquireSRWLockExclusive`.
+Routine `SetConsoleInputExeNameW` in the Win32 Base subsystem (`kernelbase.dll`) configures console input exe name (UTF-16 wide-character variant); invokes `ntdll!RtlSetLastWin32Error`, `ntdll!RtlAcquireSRWLockExclusive`, `ntdll!memmove`; reaches syscall(s) `NtAlertThreadByThreadIdEx`, `NtQueryVirtualMemory`.
 
 - **Internal Behavior / Modes:** Reports failure details via thread-local `SetLastError` / `RtlSetLastWin32Error`; Acquires synchronization primitive(s): `RtlAcquireSRWLockExclusive`.
 - **Synchronization / Locks:** `RtlAcquireSRWLockExclusive`, `SRW Lock`
@@ -40813,7 +40813,7 @@ if (res.has_value() && (*res != 0)) { /* consume *res */ }
 
 **Kind:** `Function` | **Ordinal:** `1620` | **RVA:** `0xBFAA0` | **CC:** `stdcall` | **x86 stack:** `12B`
 
-Executes Security Reference Monitor `t current console font ex` operation in `kernelbase.dll`; delegates to `kernelbase!RtlStringCchCopyW`, `kernelbase!ConsoleCallServer`, `ntdll!RtlNtStatusToDosError`; reaches syscall(s) `NtAlertThreadByThreadIdEx`, `NtAllocateVirtualMemory`, `NtContinue`; propagates failure codes via `SetLastError()`.
+Routine `SetCurrentConsoleFontEx` in the Win32 Base subsystem (`kernelbase.dll`) configures current console font extended; invokes `ntdll!memset`, `kernelbase!RtlStringCchCopyW`, `kernelbase!ConsoleCallServer`; reaches syscall(s) `NtAlertThreadByThreadIdEx`, `NtAllocateVirtualMemory`.
 
 - **Internal Behavior / Modes:** Maps `NTSTATUS` to Win32 error code via `RtlNtStatusToDosError`.
 - **Direct Callees:** `ntdll!memset`, `kernelbase!RtlStringCchCopyW`, `kernelbase!ConsoleCallServer`, `ntdll!RtlNtStatusToDosError`, `ntdll!RtlSetLastWin32Error`
@@ -40958,7 +40958,7 @@ if (res.has_value() && (*res != 0)) { /* consume *res */ }
 
 **Kind:** `Function` | **Ordinal:** `1626` | **RVA:** `0x1110F0` | **CC:** `stdcall` | **x86 stack:** `4B`
 
-Executes Security Reference Monitor `t environment strings w` operation in `kernelbase.dll` (UTF-16 wide-character variant); delegates to `ntdll!wcslen`, `ntdll!wcschr`, `ntdll!RtlSetEnvironmentStrings`; reaches syscall(s) `NtAlertThreadByThreadIdEx`, `NtContinueEx`, `NtProtectVirtualMemory`; propagates failure codes via `SetLastError()`.
+Routine `SetEnvironmentStringsW` in the Win32 Base subsystem (`kernelbase.dll`) configures environment strings (UTF-16 wide-character variant); invokes `ntdll!wcslen`, `ntdll!wcschr`, `ntdll!RtlSetEnvironmentStrings`; reaches syscall(s) `NtAlertThreadByThreadIdEx`, `NtContinueEx`.
 
 - **Internal Behavior / Modes:** Translates failing `NTSTATUS` into Win32 `GetLastError()` via `BaseSetLastNTError`; Validates nullable/required pointer parameter(s) before body execution.
 - **Direct Callees:** `ntdll!wcslen`, `ntdll!wcschr`, `ntdll!RtlSetEnvironmentStrings`, `kernelbase!BaseSetLastNTError`
@@ -41105,7 +41105,7 @@ if (auto res = CbNt::Layers::KernelBase::InvokeSetEventWhenCallbackReturns(nullp
 
 **Kind:** `Function` | **Ordinal:** `1632` | **RVA:** `0x44670` | **CC:** `stdcall` | **x86 stack:** `24B`
 
-Executes Security Reference Monitor `t extension property` operation in `kernelbase.dll`; delegates to `kernelbase!GetNormalizedExtensionCategory`, `kernelbase!ARI::Identity::Convert<...>::PackageIdBasicFromFullName`, `kernelbase!wil::details::in1diag3::Return_Hr`, `kernelbase!ARI::Identity::Convert<...>::ParseApplicationUserModelId`; reaches syscall(s) `NtAllocateVirtualMemory`, `NtClose`, `NtQueryInformationToken`.
+Routine `SetExtensionProperty` in the Win32 Base subsystem (`kernelbase.dll`) configures extension property; invokes `kernelbase!GetNormalizedExtensionCategory`, `ntdll!memset`, `kernelbase!ARI::Identity::Convert<...>::PackageIdBasicFromFullName`; reaches syscall(s) `NtAllocateVirtualMemory`, `NtClose`.
 
 - **Internal Behavior / Modes:** Handles standard pseudo-handle(s): `HKEY_LOCAL_MACHINE`; Consults Windows feature-staging gate (`Feature_*` / WIL).
 - **Direct Callees:** `kernelbase!GetNormalizedExtensionCategory`, `ntdll!memset`, `kernelbase!ARI::Identity::Convert<...>::PackageIdBasicFromFullName`, `kernelbase!wil::details::in1diag3::Return_Hr`, `kernelbase!ARI::Identity::Convert<...>::ParseApplicationUserModelId`, `kernelbase!VerifyExtension`, `kernelbase!GetExtensionRegPath`, `kernelbase!Common::RegistryKey::Create`, `kernelbase!Common::RegistryKey::SetStringValue`, `kernelbase!Common::GlobalHeap::Free`
@@ -41339,7 +41339,7 @@ if (res.has_value() && (*res != 0)) { /* consume *res */ }
 
 **Kind:** `Function` | **Ordinal:** `1642` | **RVA:** `0xFC770` | **CC:** `stdcall` | **x86 stack:** `12B`
 
-Executes Security Reference Monitor `t file security w` operation in `kernelbase.dll` (UTF-16 wide-character variant); delegates to `kernelbase!SetSecurityAccessMask`, `ntdll!RtlDosPathNameToRelativeNtPathName_U`, `ntdll!NtOpenFile`, `ntdll!RtlReleaseRelativeName`; reaches syscall(s) `NtAlertThreadByThreadIdEx`, `NtClose`, `NtContinueEx`; propagates failure codes via `SetLastError()`.
+Routine `SetFileSecurityW` in the Win32 Base subsystem (`kernelbase.dll`) configures file security (UTF-16 wide-character variant); invokes `kernelbase!SetSecurityAccessMask`, `ntdll!RtlDosPathNameToRelativeNtPathName_U`, `ntdll!NtOpenFile`; reaches syscall(s) `NtAlertThreadByThreadIdEx`, `NtClose`.
 
 - **Internal Behavior / Modes:** Reads process state from `PEB` (`NtCurrentPeb()`); Translates failing `NTSTATUS` into Win32 `GetLastError()` via `BaseSetLastNTError`.
 - **Direct Callees:** `kernelbase!SetSecurityAccessMask`, `ntdll!RtlDosPathNameToRelativeNtPathName_U`, `ntdll!NtOpenFile`, `ntdll!RtlReleaseRelativeName`, `ntdll!RtlFreeHeap`, `ntdll!NtSetSecurityObject`, `ntdll!NtClose`, `kernelbase!BaseSetLastNTError`
@@ -41414,7 +41414,7 @@ if (res.has_value() && (*res != 0)) { /* consume *res */ }
 
 **Kind:** `Function` | **Ordinal:** `1645` | **RVA:** `0x125A40` | **CC:** `stdcall` | **x86 stack:** `4B`
 
-Executes Security Reference Monitor `t handle count` operation in `kernelbase.dll`; invoked by `kernelbase!std::basic_string<unsigned short,std::char_traits<..`, `kernelbase!std::vector<_GUID,tip2::details_abi::allocator<...> `, `kernelbase!std::vector<unsigned __int64,tip2::details_abi::allo`.
+Routine `SetHandleCount` in the Win32 Base subsystem (`kernelbase.dll`) configures handle count; is called by `kernelbase!std::basic_string<unsigned short,std::char_traits<..`, `kernelbase!std::vector<_GUID,tip2::details_abi::allocator<...>`.
 
 - **Internal Behavior / Modes:** Straight-line execution (~7 decompiled lines, zero internal branches).
 - **Callers (5 across corpus):** `kernelbase!std::basic_string<unsigned short,std::char_traits<..`, `kernelbase!std::vector<_GUID,tip2::details_abi::allocator<...> `, `kernelbase!std::vector<unsigned __int64,tip2::details_abi::allo`
@@ -41460,7 +41460,7 @@ if (res.has_value() && (*res != 0)) { /* consume *res */ }
 
 **Kind:** `Function` | **Ordinal:** `1647` | **RVA:** `0x1336F0` | **CC:** `stdcall` | **x86 stack:** `8B`
 
-Executes Security Reference Monitor `t io ring completion event` operation in `kernelbase.dll`; delegates to `kernelbase!`anonymous namespace'::VerifyValidIoRingHandle`, `ntdll!NtSetInformationIoRing`, `kernelbase!ioring_impl::HRESULT_FROM_NTSTATUS`, `kernelbase!wil::details::in1diag3::Return_Hr`; reaches syscall(s) `NtSetInformationIoRing`.
+Routine `SetIoRingCompletionEvent` in the Win32 Base subsystem (`kernelbase.dll`) configures I/O ring completion event; invokes `kernelbase!`anonymous namespace'::VerifyValidIoRingHandle`, `ntdll!NtSetInformationIoRing`, `kernelbase!ioring_impl::HRESULT_FROM_NTSTATUS`; reaches syscall(s) `NtSetInformationIoRing`.
 
 - **Internal Behavior / Modes:** Consults Windows feature-staging gate (`Feature_*` / WIL).
 - **Direct Callees:** `kernelbase!`anonymous namespace'::VerifyValidIoRingHandle`, `ntdll!NtSetInformationIoRing`, `kernelbase!ioring_impl::HRESULT_FROM_NTSTATUS`, `kernelbase!wil::details::in1diag3::Return_Hr`
@@ -41483,7 +41483,7 @@ if (res.has_value() && (*res != 0)) { /* consume *res */ }
 
 **Kind:** `Function` | **Ordinal:** `1648` | **RVA:** `0x15A1B0` | **CC:** `stdcall` | **x86 stack:** `4B`
 
-Executes Security Reference Monitor `t is developer mode enabled` operation in `kernelbase.dll`; delegates to `kernelbase!KSetIsUnlockSettingEnabled`, `ntdll!RtlNtStatusToDosError`; reaches syscall(s) `NtAlertThreadByThreadIdEx`, `NtAllocateVirtualMemory`, `NtContinue`.
+Routine `SetIsDeveloperModeEnabled` in the Win32 Base subsystem (`kernelbase.dll`) configures is developer mode enabled; invokes `kernelbase!KSetIsUnlockSettingEnabled`, `ntdll!RtlNtStatusToDosError`; reaches syscall(s) `NtAlertThreadByThreadIdEx`, `NtAllocateVirtualMemory`.
 
 - **Internal Behavior / Modes:** Maps `NTSTATUS` to Win32 error code via `RtlNtStatusToDosError`.
 - **Direct Callees:** `kernelbase!KSetIsUnlockSettingEnabled`, `ntdll!RtlNtStatusToDosError`
@@ -41506,7 +41506,7 @@ if (res.has_value() && (*res != 0)) { /* consume *res */ }
 
 **Kind:** `Function` | **Ordinal:** `1649` | **RVA:** `0x15A200` | **CC:** `stdcall` | **x86 stack:** `4B`
 
-Executes Security Reference Monitor `t is sideloading enabled` operation in `kernelbase.dll`; delegates to `kernelbase!KSetIsUnlockSettingEnabled`, `ntdll!RtlNtStatusToDosError`; reaches syscall(s) `NtAlertThreadByThreadIdEx`, `NtAllocateVirtualMemory`, `NtContinue`.
+Routine `SetIsSideloadingEnabled` in the Win32 Base subsystem (`kernelbase.dll`) configures is sideloading enabled; invokes `kernelbase!KSetIsUnlockSettingEnabled`, `ntdll!RtlNtStatusToDosError`; reaches syscall(s) `NtAlertThreadByThreadIdEx`, `NtAllocateVirtualMemory`.
 
 - **Internal Behavior / Modes:** Maps `NTSTATUS` to Win32 error code via `RtlNtStatusToDosError`.
 - **Direct Callees:** `kernelbase!KSetIsUnlockSettingEnabled`, `ntdll!RtlNtStatusToDosError`
@@ -41554,7 +41554,7 @@ if (res.has_value() && (*res != 0)) { /* consume *res */ }
 
 **Kind:** `Function` | **Ordinal:** `1651` | **RVA:** `0x15BDD0` | **CC:** `stdcall` | **x86 stack:** `0B`
 
-Executes Security Reference Monitor `t last console event active` operation in `kernelbase.dll`; delegates to `kernelbase!ConsoleCallServer`.
+Routine `SetLastConsoleEventActive` in the Win32 Base subsystem (`kernelbase.dll`) configures last console event active; invokes `kernelbase!ConsoleCallServer`.
 
 - **Internal Behavior / Modes:** Straight-line execution (~11 decompiled lines, zero internal branches).
 - **Direct Callees:** `kernelbase!ConsoleCallServer`
@@ -41669,7 +41669,7 @@ if (res.has_value() && (*res != 0)) { /* consume *res */ }
 
 **Kind:** `Function` | **Ordinal:** `1656` | **RVA:** `0x12D650` | **CC:** `stdcall` | **x86 stack:** `16B`
 
-Executes Security Reference Monitor `t persisted registry bool` operation in `kernelbase.dll`; delegates to `kernelbase!SetPersistedRegistryValue`; reaches syscall(s) `NtAlertThreadByThreadIdEx`, `NtClose`, `NtOpenKey`.
+Routine `SetPersistedRegistryBOOL` in the Win32 Base subsystem (`kernelbase.dll`) configures persisted registry BOOL; invokes `kernelbase!SetPersistedRegistryValue`; reaches syscall(s) `NtAlertThreadByThreadIdEx`, `NtClose`.
 
 - **Internal Behavior / Modes:** Straight-line execution (~15 decompiled lines, zero internal branches).
 - **Direct Callees:** `kernelbase!SetPersistedRegistryValue`
@@ -41696,7 +41696,7 @@ if (res.has_value() && (*res != 0)) { /* consume *res */ }
 
 **Kind:** `Function` | **Ordinal:** `1657` | **RVA:** `0x12D650` | **CC:** `stdcall` | **x86 stack:** `16B`
 
-Executes Security Reference Monitor `t persisted registry dword` operation in `kernelbase.dll`; delegates to `kernelbase!SetPersistedRegistryValue`; reaches syscall(s) `NtAlertThreadByThreadIdEx`, `NtClose`, `NtOpenKey`.
+Routine `SetPersistedRegistryDWORD` in the Win32 Base subsystem (`kernelbase.dll`) configures persisted registry DWORD; invokes `kernelbase!SetPersistedRegistryValue`; reaches syscall(s) `NtAlertThreadByThreadIdEx`, `NtClose`.
 
 - **Internal Behavior / Modes:** Straight-line execution (~15 decompiled lines, zero internal branches).
 - **Direct Callees:** `kernelbase!SetPersistedRegistryValue`
@@ -41723,7 +41723,7 @@ if (res.has_value() && (*res != 0)) { /* consume *res */ }
 
 **Kind:** `Function` | **Ordinal:** `1658` | **RVA:** `0x12D680` | **CC:** `stdcall` | **x86 stack:** `16B`
 
-Executes Security Reference Monitor `t persisted registry string` operation in `kernelbase.dll`; delegates to `ntdll!wcslen`, `kernelbase!SetPersistedRegistryValue`; reaches syscall(s) `NtAlertThreadByThreadIdEx`, `NtClose`, `NtOpenKey`.
+Routine `SetPersistedRegistryString` in the Win32 Base subsystem (`kernelbase.dll`) configures persisted registry string; invokes `ntdll!wcslen`, `kernelbase!SetPersistedRegistryValue`; reaches syscall(s) `NtAlertThreadByThreadIdEx`, `NtClose`.
 
 - **Internal Behavior / Modes:** Straight-line execution (~14 decompiled lines, zero internal branches).
 - **Direct Callees:** `ntdll!wcslen`, `kernelbase!SetPersistedRegistryValue`
@@ -41751,7 +41751,7 @@ if (res.has_value() && (*res != 0)) { /* consume *res */ }
 
 **Kind:** `Function` | **Ordinal:** `1659` | **RVA:** `0x12D6F0` | **CC:** `stdcall` | **x86 stack:** `24B`
 
-Executes Security Reference Monitor `t persisted registry value` operation in `kernelbase.dll`; delegates to `kernelbase!GetPersistedRegistryLocationW`, `ntdll!RtlAllocateHeap`, `kernelbase!RegOpenKeyExInternalW`, `kernelbase!RegSetValueExW`; reaches syscall(s) `NtAlertThreadByThreadIdEx`, `NtClose`, `NtOpenKey`.
+Routine `SetPersistedRegistryValue` in the Win32 Base subsystem (`kernelbase.dll`) configures persisted registry value; invokes `kernelbase!GetPersistedRegistryLocationW`, `ntdll!RtlAllocateHeap`, `kernelbase!RegOpenKeyExInternalW`; reaches syscall(s) `NtAlertThreadByThreadIdEx`, `NtClose`.
 
 - **Internal Behavior / Modes:** Handles standard pseudo-handle(s): `HKEY_LOCAL_MACHINE`; Reads process state from `PEB` (`NtCurrentPeb()`); Dynamically allocates temporary or output heap memory.
 - **Direct Callees:** `kernelbase!GetPersistedRegistryLocationW`, `ntdll!RtlAllocateHeap`, `kernelbase!RegOpenKeyExInternalW`, `kernelbase!RegSetValueExW`, `kernelbase!RegCloseKey`, `ntdll!wcscpy_s`, `ntdll!wcscat_s`, `kernelbase!RegGetValueW`, `kernelbase!RegCreateKeyExInternalW`, `ntdll!RtlFreeHeap`
@@ -41886,7 +41886,7 @@ if (res.has_value() && (*res != 0)) { /* consume *res */ }
 
 **Kind:** `Function` | **Ordinal:** `1664` | **RVA:** `0x191040` | **CC:** `stdcall` | **x86 stack:** `12B`
 
-Executes Security Reference Monitor `t process default cpu set masks` operation in `kernelbase.dll`; delegates to `ntdll!_alloca_probe`, `kernelbase!BasepCpuSetGroupAffinitiesToMasks`, `ntdll!NtSetInformationProcess`; reaches syscall(s) `NtSetInformationProcess`; propagates failure codes via `SetLastError()`.
+Routine `SetProcessDefaultCpuSetMasks` in the Win32 Base subsystem (`kernelbase.dll`) configures process default cpu set masks; invokes `kernelbase!BasepCpuSetGroupAffinitiesToMasks`, `ntdll!NtSetInformationProcess`, `kernelbase!BaseSetLastNTError`; reaches syscall(s) `NtSetInformationProcess`.
 
 - **Internal Behavior / Modes:** Translates failing `NTSTATUS` into Win32 `GetLastError()` via `BaseSetLastNTError`.
 - **Direct Callees:** `kernelbase!BasepCpuSetGroupAffinitiesToMasks`, `ntdll!NtSetInformationProcess`, `kernelbase!BaseSetLastNTError`
@@ -41910,7 +41910,7 @@ if (res.has_value() && (*res != 0)) { /* consume *res */ }
 
 **Kind:** `Function` | **Ordinal:** `1665` | **RVA:** `0x191120` | **CC:** `stdcall` | **x86 stack:** `12B`
 
-Executes Security Reference Monitor `t process default cpu sets` operation in `kernelbase.dll`; delegates to `ntdll!_alloca_probe`, `kernelbase!BasepCpuSetIdListToMasks`, `ntdll!NtSetInformationProcess`; reaches syscall(s) `NtSetInformationProcess`; propagates failure codes via `SetLastError()`.
+Routine `SetProcessDefaultCpuSets` in the Win32 Base subsystem (`kernelbase.dll`) configures process default cpu sets; invokes `kernelbase!BasepCpuSetIdListToMasks`, `ntdll!NtSetInformationProcess`, `kernelbase!BaseSetLastNTError`; reaches syscall(s) `NtSetInformationProcess`.
 
 - **Internal Behavior / Modes:** Translates failing `NTSTATUS` into Win32 `GetLastError()` via `BaseSetLastNTError`.
 - **Direct Callees:** `kernelbase!BasepCpuSetIdListToMasks`, `ntdll!NtSetInformationProcess`, `kernelbase!BaseSetLastNTError`
@@ -41934,7 +41934,7 @@ if (res.has_value() && (*res != 0)) { /* consume *res */ }
 
 **Kind:** `Function` | **Ordinal:** `1666` | **RVA:** `0x191200` | **CC:** `stdcall` | **x86 stack:** `12B`
 
-Executes Security Reference Monitor `t process dynamic eh continuation targets` operation in `kernelbase.dll`; delegates to `ntdll!NtSetInformationProcess`; reaches syscall(s) `NtSetInformationProcess`; propagates failure codes via `SetLastError()`.
+Routine `SetProcessDynamicEHContinuationTargets` in the Win32 Base subsystem (`kernelbase.dll`) configures process dynamic exception handling continuation targets; invokes `ntdll!NtSetInformationProcess`, `kernelbase!BaseSetLastNTError`; reaches syscall(s) `NtSetInformationProcess`.
 
 - **Internal Behavior / Modes:** Translates failing `NTSTATUS` into Win32 `GetLastError()` via `BaseSetLastNTError`.
 - **Direct Callees:** `ntdll!NtSetInformationProcess`, `kernelbase!BaseSetLastNTError`
@@ -41958,7 +41958,7 @@ if (res.has_value() && (*res != 0)) { /* consume *res */ }
 
 **Kind:** `Function` | **Ordinal:** `1667` | **RVA:** `0x191250` | **CC:** `stdcall` | **x86 stack:** `12B`
 
-Executes Security Reference Monitor `t process dynamic enforced cet compatible ranges` operation in `kernelbase.dll`; delegates to `ntdll!NtSetInformationProcess`; reaches syscall(s) `NtSetInformationProcess`; propagates failure codes via `SetLastError()`.
+Routine `SetProcessDynamicEnforcedCetCompatibleRanges` in the Win32 Base subsystem (`kernelbase.dll`) configures process dynamic enforced cet compatible ranges; invokes `ntdll!NtSetInformationProcess`, `kernelbase!BaseSetLastNTError`; reaches syscall(s) `NtSetInformationProcess`.
 
 - **Internal Behavior / Modes:** Translates failing `NTSTATUS` into Win32 `GetLastError()` via `BaseSetLastNTError`.
 - **Direct Callees:** `ntdll!NtSetInformationProcess`, `kernelbase!BaseSetLastNTError`
@@ -41982,7 +41982,7 @@ if (res.has_value() && (*res != 0)) { /* consume *res */ }
 
 **Kind:** `Function` | **Ordinal:** `1668` | **RVA:** `0x112F50` | **CC:** `stdcall` | **x86 stack:** `12B`
 
-Executes Security Reference Monitor `t process group affinity` operation in `kernelbase.dll`; delegates to `ntdll!NtQueryInformationProcess`, `ntdll!NtSetInformationProcess`; reaches syscall(s) `NtQueryInformationProcess`, `NtSetInformationProcess`; propagates failure codes via `SetLastError()`.
+Routine `SetProcessGroupAffinity` in the Win32 Base subsystem (`kernelbase.dll`) configures process group affinity; invokes `ntdll!NtQueryInformationProcess`, `kernelbase!BaseSetLastNTError`, `ntdll!NtSetInformationProcess`; reaches syscall(s) `NtQueryInformationProcess`, `NtSetInformationProcess`.
 
 - **Internal Behavior / Modes:** Translates failing `NTSTATUS` into Win32 `GetLastError()` via `BaseSetLastNTError`; Validates nullable/required pointer parameter(s) before body execution.
 - **Direct Callees:** `ntdll!NtQueryInformationProcess`, `kernelbase!BaseSetLastNTError`, `ntdll!NtSetInformationProcess`
@@ -42158,7 +42158,7 @@ if (res.has_value() && (*res != 0)) { /* consume *res */ }
 
 **Kind:** `Function` | **Ordinal:** `1675` | **RVA:** `0x1827C0` | **CC:** `stdcall` | **x86 stack:** `32B`
 
-Executes Security Reference Monitor `t process valid call targets for mapped view` operation in `kernelbase.dll`; delegates to `kernelbase!SetProcessValidCallTargetsSection`; propagates failure codes via `SetLastError()`.
+Routine `SetProcessValidCallTargetsForMappedView` in the Win32 Base subsystem (`kernelbase.dll`) configures process valid call targets for mapped view; invokes `kernelbase!BaseSetLastNTError`, `kernelbase!SetProcessValidCallTargetsSection`.
 
 - **Internal Behavior / Modes:** Translates failing `NTSTATUS` into Win32 `GetLastError()` via `BaseSetLastNTError`; Validates nullable/required pointer parameter(s) before body execution.
 - **Direct Callees:** `kernelbase!BaseSetLastNTError`, `kernelbase!SetProcessValidCallTargetsSection`
@@ -42185,7 +42185,7 @@ if (res.has_value() && (*res != 0)) { /* consume *res */ }
 
 **Kind:** `Function` | **Ordinal:** `1676` | **RVA:** `0x112370` | **CC:** `stdcall` | **x86 stack:** `12B`
 
-Executes Security Reference Monitor `t process working set size` operation in `kernelbase.dll`; delegates to `kernelbase!SetProcessWorkingSetSizeEx` (sets the minimum and maximum working set sizes for the specified process); reaches syscall(s) `NtAdjustPrivilegesToken`, `NtAlertThreadByThreadIdEx`, `NtClose`.
+Routine `SetProcessWorkingSetSize` in the Win32 Base subsystem (`kernelbase.dll`) configures process working set size; invokes `kernelbase!SetProcessWorkingSetSizeEx`; reaches syscall(s) `NtAdjustPrivilegesToken`, `NtAlertThreadByThreadIdEx`.
 
 - **Internal Behavior / Modes:** Straight-line execution (~10 decompiled lines, zero internal branches).
 - **Direct Callees:** `kernelbase!SetProcessWorkingSetSizeEx`
@@ -42262,7 +42262,7 @@ if (res.has_value() && (*res != 0)) { /* consume *res */ }
 
 **Kind:** `Function` | **Ordinal:** `1679` | **RVA:** `0x43FE0` | **CC:** `stdcall` | **x86 stack:** `20B`
 
-Executes Security Reference Monitor `t protocol property` operation in `kernelbase.dll`; delegates to `kernelbase!SetExtensionProperty`; reaches syscall(s) `NtAllocateVirtualMemory`, `NtClose`, `NtQueryInformationToken`.
+Routine `SetProtocolProperty` in the Win32 Base subsystem (`kernelbase.dll`) configures protocol property; invokes `kernelbase!SetExtensionProperty`; reaches syscall(s) `NtAllocateVirtualMemory`, `NtClose`.
 
 - **Internal Behavior / Modes:** Straight-line execution (~12 decompiled lines, zero internal branches).
 - **Direct Callees:** `kernelbase!SetExtensionProperty`
@@ -42290,7 +42290,7 @@ if (res.has_value() && (*res != 0)) { /* consume *res */ }
 
 **Kind:** `Function` | **Ordinal:** `1680` | **RVA:** `0x13F780` | **CC:** `stdcall` | **x86 stack:** `8B`
 
-Executes Security Reference Monitor `t roaming last observed change time` operation in `kernelbase.dll`; delegates to `kernelbase!wil::unique_any_array_ptr<unsigned short * __ptr64,wil::`, `kernelbase!<lambda_feda0f9d6d32f19f1e53020b0a406d37>::operator()`, `kernelbase!Logging::LogApiSetError`, `kernelbase!wil::details::in1diag3::_Log_Hr`; reaches syscall(s) `NtAlertThreadByThreadIdEx`, `NtQueryVirtualMemory`, `NtSetInformationThread`; propagates failure codes via `SetLastError()`.
+Routine `SetRoamingLastObservedChangeTime` in the Win32 Base subsystem (`kernelbase.dll`) configures roaming last observed change time; invokes `kernelbase!wil::unique_any_array_ptr<unsigned short * __ptr64,wil::`, `kernelbase!<lambda_feda0f9d6d32f19f1e53020b0a406d37>::operator()`, `kernelbase!Logging::LogApiSetError`; reaches syscall(s) `NtAlertThreadByThreadIdEx`, `NtQueryVirtualMemory`.
 
 - **Internal Behavior / Modes:** Checks flag/bitmask branch(es): `hr & 0x1FFF0000`; Reports failure details via thread-local `SetLastError` / `RtlSetLastWin32Error`; Consults Windows feature-staging gate (`Feature_*` / WIL).
 - **Direct Callees:** `kernelbase!wil::unique_any_array_ptr<unsigned short * __ptr64,wil::`, `kernelbase!<lambda_feda0f9d6d32f19f1e53020b0a406d37>::operator()`, `kernelbase!Logging::LogApiSetError`, `kernelbase!wil::details::in1diag3::_Log_Hr`, `kernelbase!wil::details::in1diag3::FailFast_Hr`, `ntdll!RtlSetLastWin32Error`
@@ -42301,7 +42301,7 @@ Executes Security Reference Monitor `t roaming last observed change time` operat
 | # | Parameter | Type | Dir | Size (x64/x86) | Description |
 | ---: | :--- | :--- | :---: | :---: | :--- |
 | 0 | `outputWords` | `std::uint16_t*` | `out` | `8/4B` | Pointer to a writable UTF-16LE wide-character buffer for output words. |
-| 1 | `contextValue` | `std::uintptr_t` | `in, opt` | `8/4B` | Value parameter (`std::uintptr_t`) specifying context value. |
+| 1 | `baseAttribute` | `std::uintptr_t` | `in, opt` | `8/4B` | `std::uintptr_t` Win32 kernelbase argument consumed by `SetRoamingLastObservedChangeTime` when dispatching through `wil::unique_any_array_ptr<unsigned short * __ptr64,wil::`. |
 
 - **Returns:** `std::int32_t`: non-zero on success; `0` on failure with `GetLastError()` populated.
 - **Possible Error / Status Codes:** `STATUS_STACK_BUFFER_OVERRUN`, `STATUS_INVALID_PARAMETER`, `STATUS_NOT_IMPLEMENTED`, `STATUS_RESOURCE_NOT_OWNED`, `STATUS_THREAD_IS_TERMINATING`, `STATUS_SUCCESS`, `STATUS_ACCESS_DENIED`, `STATUS_NOT_SUPPORTED`
@@ -42481,7 +42481,7 @@ if (res.has_value() && (*res != 0)) { /* consume *res */ }
 
 **Kind:** `Function` | **Ordinal:** `1688` | **RVA:** `0x13F830` | **CC:** `stdcall` | **x86 stack:** `8B`
 
-Executes Security Reference Monitor `t state version` operation in `kernelbase.dll`; delegates to `kernelbase!Common::StringBuilder::AppendString`, `kernelbase!Common::StringBuilder::AppendChar`, `kernelbase!wil::details::ThreadFailureCallbackHolder::ThreadFailure`, `kernelbase!<lambda_a0c45b57733a06d1a24b812e863410ec>::operator()`; reaches syscall(s) `NtAlertThreadByThreadIdEx`, `NtQueryVirtualMemory`, `NtSetInformationThread`; propagates failure codes via `SetLastError()`.
+Routine `SetStateVersion` in the Win32 Base subsystem (`kernelbase.dll`) configures state version; invokes `kernelbase!Common::StringBuilder::AppendString`, `kernelbase!Common::StringBuilder::AppendChar`, `kernelbase!wil::details::ThreadFailureCallbackHolder::ThreadFailure`; reaches syscall(s) `NtAlertThreadByThreadIdEx`, `NtQueryVirtualMemory`.
 
 - **Internal Behavior / Modes:** Checks flag/bitmask branch(es): `hr & 0x1FFF0000`; Reports failure details via thread-local `SetLastError` / `RtlSetLastWin32Error`; Consults Windows feature-staging gate (`Feature_*` / WIL).
 - **Direct Callees:** `kernelbase!Common::StringBuilder::AppendString`, `kernelbase!Common::StringBuilder::AppendChar`, `kernelbase!wil::details::ThreadFailureCallbackHolder::ThreadFailure`, `kernelbase!<lambda_a0c45b57733a06d1a24b812e863410ec>::operator()`, `kernelbase!Logging::LogApiSetError`, `kernelbase!wil::details::in1diag3::_Log_Hr`, `ntdll!RtlSetLastWin32Error`, `kernelbase!wil::details::ThreadFailureCallbackHolder::~ThreadFailur`, `kernelbase!Common::StringBuffer::~StringBuffer`, `kernelbase!wil::details::in1diag3::FailFast_Hr`
@@ -42491,7 +42491,7 @@ Executes Security Reference Monitor `t state version` operation in `kernelbase.d
 
 | # | Parameter | Type | Dir | Size (x64/x86) | Description |
 | ---: | :--- | :--- | :---: | :---: | :--- |
-| 0 | `contextValue` | `std::uintptr_t` | `in, opt` | `8/4B` | Value parameter (`std::uintptr_t`) specifying context value. |
+| 0 | `baseTarget` | `std::uintptr_t` | `in, opt` | `8/4B` | `std::uintptr_t` Win32 kernelbase argument consumed by `SetStateVersion` when dispatching through `Common::StringBuilder::AppendString`. |
 | 1 | `value` | `std::int32_t` | `in` | `4/4B` | Value parameter (`std::int32_t`) specifying value. |
 
 - **Returns:** `std::int32_t`: non-zero on success; `0` on failure with `GetLastError()` populated.
@@ -42505,7 +42505,7 @@ if (res.has_value() && (*res != 0)) { /* consume *res */ }
 
 **Kind:** `Function` | **Ordinal:** `1689` | **RVA:** `0x107760` | **CC:** `stdcall` | **x86 stack:** `8B`
 
-Executes Security Reference Monitor `t std handle` operation in `kernelbase.dll`; propagates failure codes via `SetLastError()`.
+Routine `SetStdHandle` in the Win32 Base subsystem (`kernelbase.dll`) configures std handle; invokes `kernelbase!BaseSetLastNTError`; reports status codes such as `STATUS_INVALID_HANDLE`.
 
 - **Internal Behavior / Modes:** Handles standard pseudo-handle(s): `STD_OUTPUT_HANDLE`, `STD_ERROR_HANDLE`, `STD_INPUT_HANDLE`; Reads process state from `PEB` (`NtCurrentPeb()`); Dispatches `switch (nStdHandle)` across 3 case(s) (incl. `STD_OUTPUT_HANDLE`, `STD_ERROR_HANDLE`, `STD_INPUT_HANDLE`); Translates failing `NTSTATUS` into Win32 `GetLastError()` via `BaseSetLastNTError`.
 - **Direct Callees:** `kernelbase!BaseSetLastNTError`
@@ -42528,7 +42528,7 @@ if (res.has_value() && (*res != 0)) { /* consume *res */ }
 
 **Kind:** `Function` | **Ordinal:** `1690` | **RVA:** `0xF46E0` | **CC:** `stdcall` | **x86 stack:** `12B`
 
-Executes Security Reference Monitor `t std handle ex` operation in `kernelbase.dll`; propagates failure codes via `SetLastError()`.
+Routine `SetStdHandleEx` in the Win32 Base subsystem (`kernelbase.dll`) configures std handle extended; invokes `kernelbase!BaseSetLastNTError`; reports status codes such as `STATUS_INVALID_HANDLE`.
 
 - **Internal Behavior / Modes:** Handles standard pseudo-handle(s): `STD_INPUT_HANDLE`, `STD_ERROR_HANDLE`, `STD_OUTPUT_HANDLE`; Reads process state from `PEB` (`NtCurrentPeb()`); Dispatches `switch (nStdHandle)` across 3 case(s) (incl. `STD_INPUT_HANDLE`, `STD_ERROR_HANDLE`, `STD_OUTPUT_HANDLE`); Translates failing `NTSTATUS` into Win32 `GetLastError()` via `BaseSetLastNTError`.
 - **Direct Callees:** `kernelbase!BaseSetLastNTError`
@@ -42872,7 +42872,7 @@ const bool ok = result && !*result && ::GetLastError() == ERROR_INVALID_PARAMETE
 
 **Kind:** `Function` | **Ordinal:** `1704` | **RVA:** `0xBAB70` | **CC:** `stdcall` | **x86 stack:** `16B`
 
-Executes Security Reference Monitor `t thread preferred ui languages2` operation in `kernelbase.dll`; delegates to `kernelbase!GetConsoleOutputCP`, `ntdll!RtlSetThreadPreferredUILanguages2`, `ntdll!RtlNtStatusToDosError`; reaches syscall(s) `NtDeviceIoControlFile`, `NtAlertThreadByThreadIdEx`, `NtAllocateVirtualMemory`; propagates failure codes via `SetLastError()`.
+Routine `SetThreadPreferredUILanguages2` in the Win32 Base subsystem (`kernelbase.dll`) configures thread preferred UI languages 2; invokes `kernelbase!GetConsoleOutputCP`, `ntdll!RtlSetThreadPreferredUILanguages2`, `ntdll!RtlNtStatusToDosError`; reaches syscall(s) `NtDeviceIoControlFile`, `NtAlertThreadByThreadIdEx`.
 
 - **Internal Behavior / Modes:** Checks flag/bitmask branch(es): `param1 & 0x300`; Maps `NTSTATUS` to Win32 error code via `RtlNtStatusToDosError`.
 - **Direct Callees:** `kernelbase!GetConsoleOutputCP`, `ntdll!RtlSetThreadPreferredUILanguages2`, `ntdll!RtlNtStatusToDosError`, `ntdll!RtlSetLastWin32Error`
@@ -42948,7 +42948,7 @@ if (res.has_value() && (*res != 0)) { /* consume *res */ }
 
 **Kind:** `Function` | **Ordinal:** `1707` | **RVA:** `0x18DC80` | **CC:** `stdcall` | **x86 stack:** `12B`
 
-Executes Security Reference Monitor `t thread selected cpu set masks` operation in `kernelbase.dll`; delegates to `ntdll!_alloca_probe`, `kernelbase!BasepCpuSetGroupAffinitiesToMasks`, `ntdll!NtSetInformationThread`; reaches syscall(s) `NtSetInformationThread`; propagates failure codes via `SetLastError()`.
+Routine `SetThreadSelectedCpuSetMasks` in the Win32 Base subsystem (`kernelbase.dll`) configures thread selected cpu set masks; invokes `kernelbase!BasepCpuSetGroupAffinitiesToMasks`, `ntdll!NtSetInformationThread`, `kernelbase!BaseSetLastNTError`; reaches syscall(s) `NtSetInformationThread`.
 
 - **Internal Behavior / Modes:** Translates failing `NTSTATUS` into Win32 `GetLastError()` via `BaseSetLastNTError`.
 - **Direct Callees:** `kernelbase!BasepCpuSetGroupAffinitiesToMasks`, `ntdll!NtSetInformationThread`, `kernelbase!BaseSetLastNTError`
@@ -42972,7 +42972,7 @@ if (res.has_value() && (*res != 0)) { /* consume *res */ }
 
 **Kind:** `Function` | **Ordinal:** `1708` | **RVA:** `0x18DD60` | **CC:** `stdcall` | **x86 stack:** `12B`
 
-Executes Security Reference Monitor `t thread selected cpu sets` operation in `kernelbase.dll`; delegates to `ntdll!_alloca_probe`, `kernelbase!BasepCpuSetIdListToMasks`, `ntdll!NtSetInformationThread`; reaches syscall(s) `NtSetInformationThread`; propagates failure codes via `SetLastError()`.
+Routine `SetThreadSelectedCpuSets` in the Win32 Base subsystem (`kernelbase.dll`) configures thread selected cpu sets; invokes `kernelbase!BasepCpuSetIdListToMasks`, `ntdll!NtSetInformationThread`, `kernelbase!BaseSetLastNTError`; reaches syscall(s) `NtSetInformationThread`.
 
 - **Internal Behavior / Modes:** Translates failing `NTSTATUS` into Win32 `GetLastError()` via `BaseSetLastNTError`.
 - **Direct Callees:** `kernelbase!BasepCpuSetIdListToMasks`, `ntdll!NtSetInformationThread`, `kernelbase!BaseSetLastNTError`
@@ -43461,7 +43461,7 @@ if (res.has_value() && (*res != 0)) { /* consume *res */ }
 
 **Kind:** `Function` | **Ordinal:** `1728` | **RVA:** `0x5260` | **CC:** `stdcall` | **x86 stack:** `4B`
 
-Executes Win32 Base subsystem `shared local is enabled` operation in `kernelbase.dll`; delegates to `kernelbase!Policy::SharedLocalIsEnabled`, `kernelbase!Logging::LogApiSetError`; reaches syscall(s) `NtAlertThreadByThreadIdEx`, `NtQueryVirtualMemory`, `NtSetInformationThread`; propagates failure codes via `SetLastError()`.
+Routine `SharedLocalIsEnabled` in the Win32 Base subsystem (`kernelbase.dll`) implements shared local is enabled; invokes `kernelbase!Policy::SharedLocalIsEnabled`, `kernelbase!Logging::LogApiSetError`, `ntdll!RtlSetLastWin32Error`; reaches syscall(s) `NtAlertThreadByThreadIdEx`, `NtQueryVirtualMemory`.
 
 - **Internal Behavior / Modes:** Reports failure details via thread-local `SetLastError` / `RtlSetLastWin32Error`; Consults Windows feature-staging gate (`Feature_*` / WIL).
 - **Direct Callees:** `kernelbase!Policy::SharedLocalIsEnabled`, `kernelbase!Logging::LogApiSetError`, `ntdll!RtlSetLastWin32Error`
@@ -43471,7 +43471,7 @@ Executes Win32 Base subsystem `shared local is enabled` operation in `kernelbase
 
 | # | Parameter | Type | Dir | Size (x64/x86) | Description |
 | ---: | :--- | :--- | :---: | :---: | :--- |
-| 0 | `outValue` | `std::uint32_t*` | `out` | `8/4B` | Pointer (`std::uint32_t*`) to caller-supplied storage receiving out value on output. |
+| 0 | `baseValueOut` | `std::uint32_t*` | `out` | `8/4B` | Writable `std::uint32_t*` destination populated by `SharedLocalIsEnabled` with Win32 kernelbase output data. |
 
 - **Returns:** `std::uintptr_t`: non-zero on success; `0` on failure with `GetLastError()` populated.
 - **Possible Error / Status Codes:** `STATUS_STACK_BUFFER_OVERRUN`, `STATUS_INVALID_PARAMETER`, `STATUS_NOT_IMPLEMENTED`, `STATUS_RESOURCE_NOT_OWNED`, `STATUS_THREAD_IS_TERMINATING`, `STATUS_SUCCESS`, `STATUS_ACCESS_DENIED`, `STATUS_NOT_SUPPORTED`
@@ -43633,7 +43633,7 @@ if (res.has_value()) { /* consume *res */ }
 
 **Kind:** `Function` | **Ordinal:** `1735` | **RVA:** `0x111470` | **CC:** `stdcall` | **x86 stack:** `24B`
 
-Executes Win32 Base subsystem `special mb to wc` operation in `kernelbase.dll`; invoked by `audiohandlers!sub_180089D78`, `auditnativesnapin!sub_180001C20`, `cloudexperiencehostcommon!CloudExperienceHostAPI::Speech::SpeechRecognition::P`.
+Routine `SpecialMBToWC` in the Win32 Base subsystem (`kernelbase.dll`) implements special MB to WC; is called by `audiohandlers!sub_180089D78`, `auditnativesnapin!sub_180001C20`.
 
 - **Internal Behavior / Modes:** Straight-line execution (~13 decompiled lines, zero internal branches).
 - **Callers (68 across corpus):** `audiohandlers!sub_180089D78`, `auditnativesnapin!sub_180001C20`, `cloudexperiencehostcommon!CloudExperienceHostAPI::Speech::SpeechRecognition::P`, `comdlg32!CFileOpenSave::_GetDialogTemplate`, `crypt32!I_FreeLockedResource`, `crypt32!I_GetLockedResource`
@@ -43641,12 +43641,12 @@ Executes Win32 Base subsystem `special mb to wc` operation in `kernelbase.dll`; 
 
 | # | Parameter | Type | Dir | Size (x64/x86) | Description |
 | ---: | :--- | :--- | :---: | :---: | :--- |
-| 0 | `unused1` | `std::uintptr_t` | `in` | `8/4B` | Value parameter (`std::uintptr_t`) specifying unused1. |
-| 1 | `unused2` | `std::uintptr_t` | `in` | `8/4B` | Value parameter (`std::uintptr_t`) specifying unused2. |
-| 2 | `unused3` | `std::uintptr_t` | `in` | `8/4B` | Value parameter (`std::uintptr_t`) specifying unused3. |
-| 3 | `unused4` | `std::uintptr_t` | `in` | `8/4B` | Value parameter (`std::uintptr_t`) specifying unused4. |
-| 4 | `unused5` | `std::uintptr_t` | `in` | `8/4B` | Value parameter (`std::uintptr_t`) specifying unused5. |
-| 5 | `unused6` | `std::uintptr_t` | `in` | `8/4B` | Value parameter (`std::uintptr_t`) specifying unused6. |
+| 0 | `reservedAbiField` | `std::uintptr_t` | `in` | `8/4B` | Reserved `std::uintptr_t` ABI slot not read by `SpecialMBToWC` in Win32 kernelbase; callers should pass zero for calling-convention compatibility. |
+| 1 | `reservedAbiFieldPrimary` | `std::uintptr_t` | `in` | `8/4B` | Reserved `std::uintptr_t` ABI slot not read by `SpecialMBToWC` in Win32 kernelbase; callers should pass zero for calling-convention compatibility. |
+| 2 | `reservedAbiFieldSecondary` | `std::uintptr_t` | `in` | `8/4B` | Reserved `std::uintptr_t` ABI slot not read by `SpecialMBToWC` in Win32 kernelbase; callers should pass zero for calling-convention compatibility. |
+| 3 | `reservedAbiFieldTertiary` | `std::uintptr_t` | `in` | `8/4B` | Reserved `std::uintptr_t` ABI slot not read by `SpecialMBToWC` in Win32 kernelbase; callers should pass zero for calling-convention compatibility. |
+| 4 | `reservedAbiFieldQuaternary` | `std::uintptr_t` | `in` | `8/4B` | Reserved `std::uintptr_t` ABI slot not read by `SpecialMBToWC` in Win32 kernelbase; callers should pass zero for calling-convention compatibility. |
+| 5 | `reservedAbiFieldExtra` | `std::uintptr_t` | `in` | `8/4B` | Reserved `std::uintptr_t` ABI slot not read by `SpecialMBToWC` in Win32 kernelbase; callers should pass zero for calling-convention compatibility. |
 
 - **Returns:** Returns `std::int32_t`.
 - **Status and boundary behavior** None observed in Build 26340 binary control flow (direct scalar/pointer return).
@@ -45123,7 +45123,7 @@ if (res.has_value() && (*res != 0)) { /* consume *res */ }
 
 **Kind:** `Function` | **Ordinal:** `1797` | **RVA:** `0x102C60` | **CC:** `stdcall` | **x86 stack:** `16B`
 
-Submits io ring within the Win32 Base subsystem; delegates to `kernelbase!`anonymous namespace'::VerifyValidIoRingHandle`, `kernelbase!ioring_impl::um_io_ring::Submit`, `kernelbase!wil::details::in1diag3::Return_Hr`.
+Routine `SubmitIoRing` in the Win32 Base subsystem (`kernelbase.dll`) implements submit I/O ring; invokes `kernelbase!`anonymous namespace'::VerifyValidIoRingHandle`, `kernelbase!ioring_impl::um_io_ring::Submit`, `kernelbase!wil::details::in1diag3::Return_Hr`; reports status codes such as `S_OK`.
 
 - **Internal Behavior / Modes:** Consults Windows feature-staging gate (`Feature_*` / WIL).
 - **Direct Callees:** `kernelbase!`anonymous namespace'::VerifyValidIoRingHandle`, `kernelbase!ioring_impl::um_io_ring::Submit`, `kernelbase!wil::details::in1diag3::Return_Hr`
@@ -45169,7 +45169,7 @@ if (auto res = CbNt::Layers::KernelBase::InvokeSubmitThreadpoolWork(nullptr); !r
 
 **Kind:** `Function` | **Ordinal:** `1799` | **RVA:** `0x1020F0` | **CC:** `stdcall` | **x86 stack:** `12B`
 
-Subscribes to edp enabled state change within the Win32 Base subsystem; delegates to `ntdll!RtlAllocateHeap`, `ntdll!RtlSubscribeWnfStateChangeNotification`, `ntdll!RtlFreeHeap`; reaches syscall(s) `NtAlertThreadByThreadIdEx`, `NtAllocateVirtualMemory`, `NtContinueEx`.
+Routine `SubscribeEdpEnabledStateChange` in the Win32 Base subsystem (`kernelbase.dll`) subscribes to edp enabled state change; invokes `ntdll!RtlAllocateHeap`, `ntdll!RtlSubscribeWnfStateChangeNotification`, `ntdll!RtlFreeHeap`; reaches syscall(s) `NtAlertThreadByThreadIdEx`, `NtAllocateVirtualMemory`.
 
 - **Internal Behavior / Modes:** Reads process state from `PEB` (`NtCurrentPeb()`); Dynamically allocates temporary or output heap memory.
 - **Direct Callees:** `ntdll!RtlAllocateHeap`, `ntdll!RtlSubscribeWnfStateChangeNotification`, `ntdll!RtlFreeHeap`
@@ -45179,8 +45179,8 @@ Subscribes to edp enabled state change within the Win32 Base subsystem; delegate
 
 | # | Parameter | Type | Dir | Size (x64/x86) | Description |
 | ---: | :--- | :--- | :---: | :---: | :--- |
-| 0 | `contextValue` | `std::uintptr_t` | `in, opt` | `8/4B` | Value parameter (`std::uintptr_t`) specifying context value. |
-| 1 | `contextValue2` | `std::uintptr_t` | `in, opt` | `8/4B` | Value parameter (`std::uintptr_t`) specifying context value2. |
+| 0 | `baseSubject` | `std::uintptr_t` | `in, opt` | `8/4B` | `std::uintptr_t` Win32 kernelbase argument consumed by `SubscribeEdpEnabledStateChange` when dispatching through `RtlAllocateHeap`. |
+| 1 | `baseAttribute` | `std::uintptr_t` | `in, opt` | `8/4B` | `std::uintptr_t` Win32 kernelbase argument consumed by `SubscribeEdpEnabledStateChange` when dispatching through `RtlAllocateHeap`. |
 | 2 | `outQword` | `std::uint64_t*` | `out` | `8/4B` | Pointer (`std::uint64_t*`) to caller-supplied storage receiving out qword on output. |
 
 - **Returns:** Returns `std::int32_t`.
@@ -45195,7 +45195,7 @@ if (res.has_value() && (*res != 0)) { /* consume *res */ }
 
 **Kind:** `Function` | **Ordinal:** `1800` | **RVA:** `0x1084E0` | **CC:** `stdcall` | **x86 stack:** `8B`
 
-Subscribes to feature usage flush within the Win32 Base subsystem; delegates to `kernelbase!wil::details::FeatureStateManager::SubscribeToUsageFlush`.
+Routine `SubscribeFeatureUsageFlush` in the Win32 Base subsystem (`kernelbase.dll`) subscribes to feature usage flush; invokes `kernelbase!wil::details::FeatureStateManager::SubscribeToUsageFlush`.
 
 - **Internal Behavior / Modes:** Consults Windows feature-staging gate (`Feature_*` / WIL).
 - **Direct Callees:** `kernelbase!wil::details::FeatureStateManager::SubscribeToUsageFlush`
@@ -45217,7 +45217,7 @@ if (auto res = CbNt::Layers::KernelBase::InvokeSubscribeFeatureUsageFlush(&outPo
 
 **Kind:** `Function` | **Ordinal:** `1801` | **RVA:** `0x105C90` | **CC:** `stdcall` | **x86 stack:** `12B`
 
-Subscribes to state change notification within the Win32 Base subsystem; delegates to `kernelbase!<lambda_2d2d99d07462886260c774614ead2742>::<lambda_2d2d9`, `kernelbase!<lambda_dbced4c15dafe7052edd556e69d9a153>::operator()`, `kernelbase!Logging::LogApiSetError`, `kernelbase!wil::details::in1diag3::_Log_Hr`; reaches syscall(s) `NtAlertThreadByThreadIdEx`, `NtQueryVirtualMemory`, `NtSetInformationThread`; propagates failure codes via `SetLastError()`.
+Routine `SubscribeStateChangeNotification` in the Win32 Base subsystem (`kernelbase.dll`) subscribes to state change notification; invokes `kernelbase!<lambda_2d2d99d07462886260c774614ead2742>::<lambda_2d2d9`, `kernelbase!<lambda_dbced4c15dafe7052edd556e69d9a153>::operator()`, `ntdll!RtlSetLastWin32Error`; reaches syscall(s) `NtAlertThreadByThreadIdEx`, `NtQueryVirtualMemory`.
 
 - **Internal Behavior / Modes:** Checks flag/bitmask branch(es): `hr & 0x1FFF0000`; Reports failure details via thread-local `SetLastError` / `RtlSetLastWin32Error`; Consults Windows feature-staging gate (`Feature_*` / WIL).
 - **Direct Callees:** `kernelbase!<lambda_2d2d99d07462886260c774614ead2742>::<lambda_2d2d9`, `kernelbase!<lambda_dbced4c15dafe7052edd556e69d9a153>::operator()`, `ntdll!RtlSetLastWin32Error`, `kernelbase!Logging::LogApiSetError`, `kernelbase!wil::details::in1diag3::_Log_Hr`, `kernelbase!wil::details::in1diag3::FailFast_Hr`
@@ -45227,9 +45227,9 @@ Subscribes to state change notification within the Win32 Base subsystem; delegat
 
 | # | Parameter | Type | Dir | Size (x64/x86) | Description |
 | ---: | :--- | :--- | :---: | :---: | :--- |
-| 0 | `contextValue` | `std::uintptr_t` | `in, opt` | `8/4B` | Value parameter (`std::uintptr_t`) specifying context value. |
-| 1 | `contextValue2` | `std::uintptr_t` | `in, opt` | `8/4B` | Value parameter (`std::uintptr_t`) specifying context value2. |
-| 2 | `contextValue3` | `std::uintptr_t` | `in, opt` | `8/4B` | Value parameter (`std::uintptr_t`) specifying context value3. |
+| 0 | `baseSubject` | `std::uintptr_t` | `in, opt` | `8/4B` | `std::uintptr_t` Win32 kernelbase argument consumed by `SubscribeStateChangeNotification` when dispatching through `<lambda_2d2d99d07462886260c774614ead2742>::<lambda_2d2d9`. |
+| 1 | `baseAttribute` | `std::uintptr_t` | `in, opt` | `8/4B` | `std::uintptr_t` Win32 kernelbase argument consumed by `SubscribeStateChangeNotification` when dispatching through `<lambda_2d2d99d07462886260c774614ead2742>::<lambda_2d2d9`. |
+| 2 | `baseControl` | `std::uintptr_t` | `in, opt` | `8/4B` | `std::uintptr_t` Win32 kernelbase argument consumed by `SubscribeStateChangeNotification` when dispatching through `<lambda_2d2d99d07462886260c774614ead2742>::<lambda_2d2d9`. |
 
 - **Returns:** `std::int32_t`: non-zero on success; `0` on failure with `GetLastError()` populated.
 - **Possible Error / Status Codes:** `STATUS_STACK_BUFFER_OVERRUN`, `STATUS_INVALID_PARAMETER`, `STATUS_NOT_IMPLEMENTED`, `STATUS_RESOURCE_NOT_OWNED`, `STATUS_THREAD_IS_TERMINATING`, `STATUS_SUCCESS`, `STATUS_ACCESS_DENIED`, `STATUS_NOT_SUPPORTED`
@@ -45242,7 +45242,7 @@ if (res.has_value() && (*res != 0)) { /* consume *res */ }
 
 **Kind:** `Function` | **Ordinal:** `1802` | **RVA:** `0x101DC0` | **CC:** `stdcall` | **x86 stack:** `12B`
 
-Subscribes to wdag enabled state change within the Win32 Base subsystem; delegates to `ntdll!RtlAllocateHeap`, `ntdll!RtlSubscribeWnfStateChangeNotification`, `ntdll!RtlFreeHeap`; reaches syscall(s) `NtAlertThreadByThreadIdEx`, `NtAllocateVirtualMemory`, `NtContinueEx`.
+Routine `SubscribeWdagEnabledStateChange` in the Win32 Base subsystem (`kernelbase.dll`) subscribes to wdag enabled state change; invokes `ntdll!RtlAllocateHeap`, `ntdll!RtlSubscribeWnfStateChangeNotification`, `ntdll!RtlFreeHeap`; reaches syscall(s) `NtAlertThreadByThreadIdEx`, `NtAllocateVirtualMemory`.
 
 - **Internal Behavior / Modes:** Reads process state from `PEB` (`NtCurrentPeb()`); Dynamically allocates temporary or output heap memory.
 - **Direct Callees:** `ntdll!RtlAllocateHeap`, `ntdll!RtlSubscribeWnfStateChangeNotification`, `ntdll!RtlFreeHeap`
@@ -45252,8 +45252,8 @@ Subscribes to wdag enabled state change within the Win32 Base subsystem; delegat
 
 | # | Parameter | Type | Dir | Size (x64/x86) | Description |
 | ---: | :--- | :--- | :---: | :---: | :--- |
-| 0 | `contextValue` | `std::uintptr_t` | `in, opt` | `8/4B` | Value parameter (`std::uintptr_t`) specifying context value. |
-| 1 | `contextValue2` | `std::uintptr_t` | `in, opt` | `8/4B` | Value parameter (`std::uintptr_t`) specifying context value2. |
+| 0 | `baseSubject` | `std::uintptr_t` | `in, opt` | `8/4B` | `std::uintptr_t` Win32 kernelbase argument consumed by `SubscribeWdagEnabledStateChange` when dispatching through `RtlAllocateHeap`. |
+| 1 | `baseAttribute` | `std::uintptr_t` | `in, opt` | `8/4B` | `std::uintptr_t` Win32 kernelbase argument consumed by `SubscribeWdagEnabledStateChange` when dispatching through `RtlAllocateHeap`. |
 | 2 | `outQword` | `std::uint64_t*` | `out` | `8/4B` | Pointer (`std::uint64_t*`) to caller-supplied storage receiving out qword on output. |
 
 - **Returns:** Returns `std::int32_t`.
@@ -45418,7 +45418,7 @@ const bool ok = result && *result && fields.wHour == 23 && fields.wMilliseconds 
 
 **Kind:** `Function` | **Ordinal:** `1809` | **RVA:** `0x18BA50` | **CC:** `stdcall` | **x86 stack:** `8B` | [Microsoft Learn](https://learn.microsoft.com/en-us/windows/win32/api/enclaveapi/nf-enclaveapi-terminateenclave)
 
-Ends the execution of the threads that are running within an enclave.
+Ends the execution of the threads that are running across an enclave.
 
 - **Internal Behavior / Modes:** Handles asynchronous pending completion (`STATUS_PENDING`); Translates failing `NTSTATUS` into Win32 `GetLastError()` via `BaseSetLastNTError`.
 - **Direct Callees:** `ntdll!NtTerminateEnclave`, `kernelbase!BaseSetLastNTError`
@@ -45466,7 +45466,7 @@ if (res.has_value() && (*res != 0)) { /* consume *res */ }
 
 **Kind:** `Function` | **Ordinal:** `1811` | **RVA:** `0x192D60` | **CC:** `stdcall` | **x86 stack:** `4B`
 
-Terminates process on memory exhaustion within the Win32 Base subsystem; delegates to `ntdll!NtQueryInformationJobObject`, `ntdll!NtQueryInformationProcess`, `kernelbase!RaiseFailFastException`; reaches syscall(s) `NtQueryInformationJobObject`, `NtQueryInformationProcess`, `NtQuerySystemInformation`.
+Routine `TerminateProcessOnMemoryExhaustion` in the Win32 Base subsystem (`kernelbase.dll`) terminates process on memory exhaustion; invokes `ntdll!memset`, `ntdll!NtQueryInformationJobObject`, `ntdll!NtQueryInformationProcess`; reaches syscall(s) `NtQueryInformationJobObject`, `NtQueryInformationProcess`.
 
 - **Internal Behavior / Modes:** Handles standard pseudo-handle(s): `NtCurrentProcess`.
 - **Direct Callees:** `ntdll!memset`, `ntdll!NtQueryInformationJobObject`, `ntdll!NtQueryInformationProcess`, `kernelbase!RaiseFailFastException`
@@ -45513,7 +45513,7 @@ if (res.has_value() && (*res != 0)) { /* consume *res */ }
 
 **Kind:** `Function` | **Ordinal:** `1813` | **RVA:** `0x84CA0` | **CC:** `stdcall` | **x86 stack:** `4B`
 
-Tests close within the Win32 Base subsystem; delegates to `ntdll!RtlAcquireSRWLockExclusive`, `kernelbase!tip2::details::ProcessTestManager::ReleaseTestHandle`, `ntdll!RtlReleaseSRWLockExclusive`, `kernelbase!tip2::details::DurableTestManager<...>::TestClose`; reaches syscall(s) `NtAlertThreadByThreadIdEx`, `NtTerminateProcess`, `NtWaitForAlertByThreadId`; synchronizes via `RtlAcquireSRWLockExclusive`.
+Routine `TestClose` in the Win32 Base subsystem (`kernelbase.dll`) implements test close; invokes `ntdll!RtlAcquireSRWLockExclusive`, `kernelbase!tip2::details::ProcessTestManager::ReleaseTestHandle`, `ntdll!RtlReleaseSRWLockExclusive`; reaches syscall(s) `NtAlertThreadByThreadIdEx`, `NtTerminateProcess`.
 
 - **Internal Behavior / Modes:** Acquires synchronization primitive(s): `RtlAcquireSRWLockExclusive`; Validates nullable/required pointer parameter(s) before body execution.
 - **Synchronization / Locks:** `RtlAcquireSRWLockExclusive`, `SRW Lock`
@@ -45536,7 +45536,7 @@ if (auto res = CbNt::Layers::KernelBase::InvokeTestClose(nullptr); !res.has_valu
 
 **Kind:** `Function` | **Ordinal:** `1814` | **RVA:** `0x112E00` | **CC:** `stdcall` | **x86 stack:** `4B`
 
-Tests control reporting within the Win32 Base subsystem; delegates to `kernelbase!wil::details::in1diag3::FailFast_IfMsg`, `kernelbase!tip2::details::ShutdownTestReporter::SaveCachedResults`.
+Routine `TestControlReporting` in the Win32 Base subsystem (`kernelbase.dll`) implements test control reporting; invokes `kernelbase!wil::details::in1diag3::FailFast_IfMsg`, `kernelbase!tip2::details::ShutdownTestReporter::SaveCachedResults`.
 
 - **Internal Behavior / Modes:** Consults Windows feature-staging gate (`Feature_*` / WIL); Validates nullable/required pointer parameter(s) before body execution.
 - **Synchronization / Locks:** `Interlocked Atomic`
@@ -45557,7 +45557,7 @@ if (auto res = CbNt::Layers::KernelBase::InvokeTestControlReporting(nullptr); !r
 
 **Kind:** `Function` | **Ordinal:** `1815` | **RVA:** `0x65170` | **CC:** `stdcall` | **x86 stack:** `24B`
 
-Tests create within the Win32 Base subsystem; delegates to `kernelbase!TipHookProcessLifecycle`, `kernelbase!tip2::details::TestExpirationTimer::StartTimer`, `kernelbase!tip2::details::ProcessTestManager::TestCreate`, `kernelbase!tip2::details::DurableTestManager<...>::TestCreate`.
+Routine `TestCreate` in the Win32 Base subsystem (`kernelbase.dll`) implements test create; invokes `kernelbase!TipHookProcessLifecycle`, `kernelbase!tip2::details::TestExpirationTimer::StartTimer`, `kernelbase!tip2::details::ProcessTestManager::TestCreate`.
 
 - **Internal Behavior / Modes:** Consults Windows feature-staging gate (`Feature_*` / WIL).
 - **Direct Callees:** `kernelbase!TipHookProcessLifecycle`, `kernelbase!tip2::details::TestExpirationTimer::StartTimer`, `kernelbase!tip2::details::ProcessTestManager::TestCreate`, `kernelbase!tip2::details::DurableTestManager<...>::TestCreate`
@@ -45584,7 +45584,7 @@ if (res.has_value() && (*res != nullptr)) { /* consume *res */ }
 
 **Kind:** `Function` | **Ordinal:** `1816` | **RVA:** `0x64F10` | **CC:** `stdcall` | **x86 stack:** `20B`
 
-Tests open within the Win32 Base subsystem; delegates to `kernelbase!wil::ProcessShutdownInProgress`, `kernelbase!TipHookProcessLifecycle`, `kernelbase!tip2::details::TestExpirationTimer::StartTimer`, `kernelbase!tip2::details::ProcessTestManager::TestOpen`.
+Routine `TestOpen` in the Win32 Base subsystem (`kernelbase.dll`) implements test open; invokes `kernelbase!wil::ProcessShutdownInProgress`, `kernelbase!TipHookProcessLifecycle`, `kernelbase!tip2::details::TestExpirationTimer::StartTimer`.
 
 - **Internal Behavior / Modes:** Executes 4 conditional branch(es) and 0 loop(s) across ~39 decompiled lines.
 - **Direct Callees:** `kernelbase!wil::ProcessShutdownInProgress`, `kernelbase!TipHookProcessLifecycle`, `kernelbase!tip2::details::TestExpirationTimer::StartTimer`, `kernelbase!tip2::details::ProcessTestManager::TestOpen`, `kernelbase!tip2::details::DurableTestManager<...>::TestOpen`
@@ -45610,7 +45610,7 @@ if (res.has_value() && (*res != nullptr)) { /* consume *res */ }
 
 **Kind:** `Function` | **Ordinal:** `1817` | **RVA:** `0x83A20` | **CC:** `stdcall` | **x86 stack:** `16B`
 
-Tests query data within the Win32 Base subsystem; delegates to `ntdll!RtlAcquireSRWLockExclusive`, `ntdll!RtlReleaseSRWLockExclusive`, `kernelbase!tip2::details::ProcessTestManager::ReleaseTestHandle`, `kernelbase!tip2::details::duplicate_string`; reaches syscall(s) `NtAlertThreadByThreadIdEx`, `NtTerminateProcess`, `NtWaitForAlertByThreadId`; synchronizes via `RtlAcquireSRWLockExclusive`.
+Routine `TestQueryData` in the Win32 Base subsystem (`kernelbase.dll`) implements test query data; invokes `ntdll!RtlAcquireSRWLockExclusive`, `ntdll!RtlReleaseSRWLockExclusive`, `ntdll!RtlSetLastWin32Error`; reaches syscall(s) `NtAlertThreadByThreadIdEx`, `NtTerminateProcess`.
 
 - **Internal Behavior / Modes:** Accesses per-thread `TEB` state (`NtCurrentTeb()`); Reports failure details via thread-local `SetLastError` / `RtlSetLastWin32Error`; Acquires synchronization primitive(s): `RtlAcquireSRWLockExclusive`; Consults Windows feature-staging gate (`Feature_*` / WIL).
 - **Synchronization / Locks:** `RtlAcquireSRWLockExclusive`, `SRW Lock`
@@ -45637,7 +45637,7 @@ if (res.has_value() && (*res != 0)) { /* consume *res */ }
 
 **Kind:** `Function` | **Ordinal:** `1818` | **RVA:** `0x177910` | **CC:** `stdcall` | **x86 stack:** `4B`
 
-Tests recover results within the Win32 Base subsystem; delegates to `kernelbase!wil::details::in1diag3::Return_Hr`, `kernelbase!ReadProcessMemory`, `kernelbase!tip2::details::recover_vector<tip2::AggregateReport>`, `kernelbase!tip2::vector_nothrow<unsigned int>::clear`; reaches syscall(s) `NtReadVirtualMemory`, `NtAlertThreadByThreadIdEx`, `NtAllocateVirtualMemory`.
+Routine `TestRecoverResults` in the Win32 Base subsystem (`kernelbase.dll`) implements test recover results; invokes `kernelbase!wil::details::in1diag3::Return_Hr`, `kernelbase!ReadProcessMemory`, `kernelbase!tip2::details::recover_vector<tip2::AggregateReport>`; reaches syscall(s) `NtReadVirtualMemory`, `NtAlertThreadByThreadIdEx`.
 
 - **Internal Behavior / Modes:** Reads process state from `PEB` (`NtCurrentPeb()`); Consults Windows feature-staging gate (`Feature_*` / WIL).
 - **Direct Callees:** `kernelbase!wil::details::in1diag3::Return_Hr`, `kernelbase!ReadProcessMemory`, `kernelbase!tip2::details::recover_vector<tip2::AggregateReport>`, `kernelbase!tip2::vector_nothrow<unsigned int>::clear`, `kernelbase!tip2::details::SaveLatestAggregateResults<...>`, `kernelbase!tip2::details::recover_vector<...>`, `kernelbase!tip2::details::recover_test_data`, `kernelbase!wil::details::unique_storage<wil::details::resource_poli`, `ntdll!RtlFreeHeap`, `kernelbase!TestOpen`
@@ -45660,7 +45660,7 @@ if (res.has_value() && (*res != 0)) { /* consume *res */ }
 
 **Kind:** `Function` | **Ordinal:** `1819` | **RVA:** `0x11D7A0` | **CC:** `stdcall` | **x86 stack:** `4B`
 
-Tests report within the Win32 Base subsystem; delegates to `kernelbase!tip2::details::ShutdownTestReporter::SaveCachedResults`, `ntdll!RtlQueryPerformanceCounter`, `kernelbase!tip2::details::TestReportingCache::TestReport`, `kernelbase!tip2::details::TipTelemetryReporter::ReportTestResult`; reaches syscall(s) `NtQueryPerformanceCounter`.
+Routine `TestReport` in the Win32 Base subsystem (`kernelbase.dll`) implements test report; invokes `kernelbase!tip2::details::ShutdownTestReporter::SaveCachedResults`, `ntdll!RtlQueryPerformanceCounter`, `kernelbase!tip2::details::TestReportingCache::TestReport`; reaches syscall(s) `NtQueryPerformanceCounter`.
 
 - **Internal Behavior / Modes:** Validates nullable/required pointer parameter(s) before body execution.
 - **Direct Callees:** `kernelbase!tip2::details::ShutdownTestReporter::SaveCachedResults`, `ntdll!RtlQueryPerformanceCounter`, `kernelbase!tip2::details::TestReportingCache::TestReport`, `kernelbase!tip2::details::TipTelemetryReporter::ReportTestResult`
@@ -45682,7 +45682,7 @@ if (auto res = CbNt::Layers::KernelBase::InvokeTestReport(nullptr); !res.has_val
 
 **Kind:** `Function` | **Ordinal:** `1820` | **RVA:** `0xDDB00` | **CC:** `stdcall` | **x86 stack:** `16B`
 
-Tests unlock data within the Win32 Base subsystem; delegates to `kernelbase!tip2::details::ProcessTestManager::TestUnlockData`, `kernelbase!tip2::details::DurableTestManager<...>::TestUnlockData`.
+Routine `TestUnlockData` in the Win32 Base subsystem (`kernelbase.dll`) implements test unlock data; invokes `kernelbase!tip2::details::ProcessTestManager::TestUnlockData`, `kernelbase!tip2::details::DurableTestManager<...>::TestUnlockData`.
 
 - **Internal Behavior / Modes:** Validates nullable/required pointer parameter(s) before body execution.
 - **Direct Callees:** `kernelbase!tip2::details::ProcessTestManager::TestUnlockData`, `kernelbase!tip2::details::DurableTestManager<...>::TestUnlockData`
@@ -45989,7 +45989,7 @@ if (res.has_value()) { /* consume *res */ }
 
 **Kind:** `Function` | **Ordinal:** `1833` | **RVA:** `0x739E0` | **CC:** `stdcall` | **x86 stack:** `36B`
 
-Attempts to create package dependency within the Win32 Base subsystem; delegates to `kernelbase!TryCreatePackageDependency2`, `kernelbase!wil::details::in1diag3::Return_Hr`; reaches syscall(s) `NtAlertThreadByThreadIdEx`, `NtTerminateProcess`, `NtWaitForAlertByThreadId`.
+Routine `TryCreatePackageDependency` in the Win32 Base subsystem (`kernelbase.dll`) implements try create package dependency; invokes `kernelbase!TryCreatePackageDependency2`, `kernelbase!wil::details::in1diag3::Return_Hr`; reaches syscall(s) `NtAlertThreadByThreadIdEx`, `NtTerminateProcess`.
 
 - **Internal Behavior / Modes:** Consults Windows feature-staging gate (`Feature_*` / WIL).
 - **Direct Callees:** `kernelbase!TryCreatePackageDependency2`, `kernelbase!wil::details::in1diag3::Return_Hr`
@@ -46020,7 +46020,7 @@ if (res.has_value() && (*res != 0)) { /* consume *res */ }
 
 **Kind:** `Function` | **Ordinal:** `1834` | **RVA:** `0x73AF0` | **CC:** `stdcall` | **x86 stack:** `40B`
 
-Attempts to create package dependency2 within the Win32 Base subsystem; delegates to `windows.staterepositoryclient!SRTryCreatePackageDependency2`, `ntdll!RtlAcquireSRWLockExclusive`, `kernelbase!EnsurePackageDependencyTransientContextListIsReady`, `kernelbase!ARI::PackageDependency::TransientContextList::Add`; reaches syscall(s) `NtAlertThreadByThreadIdEx`, `NtTerminateProcess`, `NtWaitForAlertByThreadId`; synchronizes via `RtlAcquireSRWLockExclusive`.
+Routine `TryCreatePackageDependency2` in the Win32 Base subsystem (`kernelbase.dll`) implements try create package dependency 2; invokes `windows.staterepositoryclient!SRTryCreatePackageDependency2`, `ntdll!RtlAcquireSRWLockExclusive`, `kernelbase!EnsurePackageDependencyTransientContextListIsReady`; reaches syscall(s) `NtAlertThreadByThreadIdEx`, `NtTerminateProcess`.
 
 - **Internal Behavior / Modes:** Acquires synchronization primitive(s): `RtlAcquireSRWLockExclusive`; Consults Windows feature-staging gate (`Feature_*` / WIL).
 - **Synchronization / Locks:** `RtlAcquireSRWLockExclusive`, `SRW Lock`
@@ -46352,7 +46352,7 @@ if (res.has_value() && (*res != 0)) { /* consume *res */ }
 
 **Kind:** `Function` | **Ordinal:** `1847` | **RVA:** `0x1068F0` | **CC:** `stdcall` | **x86 stack:** `4B`
 
-Unregisters gp notification internal within the Win32 Base subsystem; delegates to `kernelbase!IsRsopLoggingEnabledInternalWorkerPresent`, `gpapi!UnregisterGPNotificationInternalWorker`; propagates failure codes via `SetLastError()`.
+Compatibility stub `UnregisterGPNotificationInternal` in the Win32 Base subsystem (`kernelbase.dll`) preserves ABI entry-point presence for legacy callers and returns `STATUS_NOT_IMPLEMENTED` without modifying state.
 
 - **Internal Behavior / Modes:** Translates failing `NTSTATUS` into Win32 `GetLastError()` via `BaseSetLastNTError`.
 - **Direct Callees:** `kernelbase!IsRsopLoggingEnabledInternalWorkerPresent`, `gpapi!UnregisterGPNotificationInternalWorker`, `kernelbase!BaseSetLastNTError`
@@ -46361,7 +46361,7 @@ Unregisters gp notification internal within the Win32 Base subsystem; delegates 
 
 | # | Parameter | Type | Dir | Size (x64/x86) | Description |
 | ---: | :--- | :--- | :---: | :---: | :--- |
-| 0 | `contextValue` | `std::uintptr_t` | `in, opt` | `8/4B` | Value parameter (`std::uintptr_t`) specifying context value. |
+| 0 | `baseSubject` | `std::uintptr_t` | `in, opt` | `8/4B` | `std::uintptr_t` Win32 kernelbase argument consumed by `UnregisterGPNotificationInternal` when dispatching through `IsRsopLoggingEnabledInternalWorkerPresent`. |
 
 - **Returns:** `std::int32_t`: non-zero on success; `0` on failure with `GetLastError()` populated.
 - **Possible Error / Status Codes:** `ERROR_CALL_NOT_IMPLEMENTED`
@@ -46374,7 +46374,7 @@ if (res.has_value() && (*res != 0)) { /* consume *res */ }
 
 **Kind:** `Function` | **Ordinal:** `1848` | **RVA:** `0x13F980` | **CC:** `stdcall` | **x86 stack:** `4B`
 
-Unregisters state change notification within the Win32 Base subsystem; delegates to `kernelbase!<...>::<...>`, `kernelbase!<lambda_138142c4c1ee32383e55ecfbe1e882e5>::operator()`, `kernelbase!Logging::LogApiSetError`, `kernelbase!wil::details::in1diag3::_Log_Hr`; reaches syscall(s) `NtAlertThreadByThreadIdEx`, `NtQueryVirtualMemory`, `NtSetInformationThread`; propagates failure codes via `SetLastError()`.
+Routine `UnregisterStateChangeNotification` in the Win32 Base subsystem (`kernelbase.dll`) unregisters state change notification; invokes `kernelbase!<...>::<...>`, `kernelbase!<lambda_138142c4c1ee32383e55ecfbe1e882e5>::operator()`, `kernelbase!Logging::LogApiSetError`; reaches syscall(s) `NtAlertThreadByThreadIdEx`, `NtQueryVirtualMemory`.
 
 - **Internal Behavior / Modes:** Checks flag/bitmask branch(es): `hr & 0x1FFF0000`; Reports failure details via thread-local `SetLastError` / `RtlSetLastWin32Error`; Consults Windows feature-staging gate (`Feature_*` / WIL).
 - **Direct Callees:** `kernelbase!<...>::<...>`, `kernelbase!<lambda_138142c4c1ee32383e55ecfbe1e882e5>::operator()`, `kernelbase!Logging::LogApiSetError`, `kernelbase!wil::details::in1diag3::_Log_Hr`, `kernelbase!wil::details::in1diag3::FailFast_Hr`, `ntdll!RtlSetLastWin32Error`
@@ -46397,7 +46397,7 @@ if (res.has_value() && (*res != 0)) { /* consume *res */ }
 
 **Kind:** `Function` | **Ordinal:** `1849` | **RVA:** `0x13FA20` | **CC:** `stdcall` | **x86 stack:** `8B`
 
-Unregisters state lock within the Win32 Base subsystem; delegates to `kernelbase!wil::unique_any_array_ptr<unsigned short * __ptr64,wil::`, `kernelbase!<lambda_cb16bad1d80489b6a7452927edf917a9>::operator()`, `kernelbase!Logging::LogApiSetError`, `kernelbase!wil::details::in1diag3::_Log_Hr`; reaches syscall(s) `NtAlertThreadByThreadIdEx`, `NtQueryVirtualMemory`, `NtSetInformationThread`; propagates failure codes via `SetLastError()`.
+Routine `UnregisterStateLock` in the Win32 Base subsystem (`kernelbase.dll`) unregisters state lock; invokes `kernelbase!wil::unique_any_array_ptr<unsigned short * __ptr64,wil::`, `kernelbase!<lambda_cb16bad1d80489b6a7452927edf917a9>::operator()`, `kernelbase!Logging::LogApiSetError`; reaches syscall(s) `NtAlertThreadByThreadIdEx`, `NtQueryVirtualMemory`.
 
 - **Internal Behavior / Modes:** Checks flag/bitmask branch(es): `hr & 0x1FFF0000`; Reports failure details via thread-local `SetLastError` / `RtlSetLastWin32Error`; Consults Windows feature-staging gate (`Feature_*` / WIL).
 - **Direct Callees:** `kernelbase!wil::unique_any_array_ptr<unsigned short * __ptr64,wil::`, `kernelbase!<lambda_cb16bad1d80489b6a7452927edf917a9>::operator()`, `kernelbase!Logging::LogApiSetError`, `kernelbase!wil::details::in1diag3::_Log_Hr`, `kernelbase!wil::details::in1diag3::FailFast_Hr`, `ntdll!RtlSetLastWin32Error`
@@ -46467,7 +46467,7 @@ if (res.has_value() && (*res != 0)) { /* consume *res */ }
 
 **Kind:** `Function` | **Ordinal:** `1852` | **RVA:** `0x10AE30` | **CC:** `stdcall` | **x86 stack:** `4B`
 
-Unsubscribes from edp enabled state change within the Win32 Base subsystem; delegates to `ntdll!RtlUnsubscribeWnfNotificationWaitForCompletion`, `ntdll!RtlFreeHeap`; reaches syscall(s) `NtAlertThreadByThreadIdEx`, `NtProtectVirtualMemory`, `NtQueryPerformanceCounter`.
+Routine `UnsubscribeEdpEnabledStateChange` in the Win32 Base subsystem (`kernelbase.dll`) unsubscribes from edp enabled state change; invokes `ntdll!RtlUnsubscribeWnfNotificationWaitForCompletion`, `ntdll!RtlFreeHeap`; reaches syscall(s) `NtAlertThreadByThreadIdEx`, `NtProtectVirtualMemory`.
 
 - **Internal Behavior / Modes:** Reads process state from `PEB` (`NtCurrentPeb()`).
 - **Direct Callees:** `ntdll!RtlUnsubscribeWnfNotificationWaitForCompletion`, `ntdll!RtlFreeHeap`
@@ -46491,7 +46491,7 @@ if (res.has_value() && (*res != 0)) { /* consume *res */ }
 
 **Kind:** `Function` | **Ordinal:** `1853` | **RVA:** `0x112790` | **CC:** `stdcall` | **x86 stack:** `4B`
 
-Unsubscribes from feature usage flush within the Win32 Base subsystem; delegates to `kernelbase!wil::details_abi::SubscriptionList::Unsubscribe`.
+Routine `UnsubscribeFeatureUsageFlush` in the Win32 Base subsystem (`kernelbase.dll`) unsubscribes from feature usage flush; invokes `kernelbase!wil::details_abi::SubscriptionList::Unsubscribe`.
 
 - **Internal Behavior / Modes:** Checks flag/bitmask branch(es): `this & 0x80000000`; Consults Windows feature-staging gate (`Feature_*` / WIL).
 - **Direct Callees:** `kernelbase!wil::details_abi::SubscriptionList::Unsubscribe`
@@ -46499,7 +46499,7 @@ Unsubscribes from feature usage flush within the Win32 Base subsystem; delegates
 
 | # | Parameter | Type | Dir | Size (x64/x86) | Description |
 | ---: | :--- | :--- | :---: | :---: | :--- |
-| 0 | `param` | `std::uintptr_t` | `in` | `8/4B` | Value parameter (`std::uintptr_t`) specifying param. |
+| 0 | `reservedAbiField` | `std::uintptr_t` | `in` | `8/4B` | Reserved `std::uintptr_t` ABI slot not read by `UnsubscribeFeatureUsageFlush` in Win32 kernelbase; callers should pass zero for calling-convention compatibility. |
 
 - **Returns:** None (`void`); does not return a status value.
 - **Status and boundary behavior** None (void return; no error channel observed in Build 26340).
@@ -46511,7 +46511,7 @@ if (auto res = CbNt::Layers::KernelBase::InvokeUnsubscribeFeatureUsageFlush(0ULL
 
 **Kind:** `Function` | **Ordinal:** `1854` | **RVA:** `0x10CD50` | **CC:** `stdcall` | **x86 stack:** `4B`
 
-Unsubscribes from state change notification within the Win32 Base subsystem; delegates to `kernelbase!<...>::<...>`, `kernelbase!<lambda_230d3627a5a4e3fb4fedd74abfd5a98b>::operator()`, `kernelbase!Logging::LogApiSetError`, `kernelbase!wil::details::in1diag3::_Log_Hr`; reaches syscall(s) `NtAlertThreadByThreadIdEx`, `NtQueryVirtualMemory`, `NtSetInformationThread`; propagates failure codes via `SetLastError()`.
+Routine `UnsubscribeStateChangeNotification` in the Win32 Base subsystem (`kernelbase.dll`) unsubscribes from state change notification; invokes `kernelbase!<...>::<...>`, `kernelbase!<lambda_230d3627a5a4e3fb4fedd74abfd5a98b>::operator()`, `ntdll!RtlSetLastWin32Error`; reaches syscall(s) `NtAlertThreadByThreadIdEx`, `NtQueryVirtualMemory`.
 
 - **Internal Behavior / Modes:** Checks flag/bitmask branch(es): `hr & 0x1FFF0000`; Reports failure details via thread-local `SetLastError` / `RtlSetLastWin32Error`; Consults Windows feature-staging gate (`Feature_*` / WIL).
 - **Direct Callees:** `kernelbase!<...>::<...>`, `kernelbase!<lambda_230d3627a5a4e3fb4fedd74abfd5a98b>::operator()`, `ntdll!RtlSetLastWin32Error`, `kernelbase!Logging::LogApiSetError`, `kernelbase!wil::details::in1diag3::_Log_Hr`, `kernelbase!wil::details::in1diag3::FailFast_Hr`
@@ -46534,7 +46534,7 @@ if (res.has_value() && (*res != 0)) { /* consume *res */ }
 
 **Kind:** `Function` | **Ordinal:** `1855` | **RVA:** `0x10AE30` | **CC:** `stdcall` | **x86 stack:** `4B`
 
-Unsubscribes from wdag enabled state change within the Win32 Base subsystem; delegates to `ntdll!RtlUnsubscribeWnfNotificationWaitForCompletion`, `ntdll!RtlFreeHeap`; reaches syscall(s) `NtAlertThreadByThreadIdEx`, `NtProtectVirtualMemory`, `NtQueryPerformanceCounter`.
+Routine `UnsubscribeWdagEnabledStateChange` in the Win32 Base subsystem (`kernelbase.dll`) unsubscribes from wdag enabled state change; invokes `ntdll!RtlUnsubscribeWnfNotificationWaitForCompletion`, `ntdll!RtlFreeHeap`; reaches syscall(s) `NtAlertThreadByThreadIdEx`, `NtProtectVirtualMemory`.
 
 - **Internal Behavior / Modes:** Reads process state from `PEB` (`NtCurrentPeb()`).
 - **Direct Callees:** `ntdll!RtlUnsubscribeWnfNotificationWaitForCompletion`, `ntdll!RtlFreeHeap`
@@ -46558,7 +46558,7 @@ if (res.has_value() && (*res != 0)) { /* consume *res */ }
 
 **Kind:** `Function` | **Ordinal:** `1856` | **RVA:** `0x10E5A0` | **CC:** `stdcall` | **x86 stack:** `12B`
 
-Updates package status within the Win32 Base subsystem; delegates to `kernelbase!ARI::Internal::UpdateStatus`.
+Routine `UpdatePackageStatus` in the Win32 Base subsystem (`kernelbase.dll`) updates package status; invokes `kernelbase!ARI::Internal::UpdateStatus`.
 
 - **Internal Behavior / Modes:** Validates nullable/required pointer parameter(s) before body execution.
 - **Direct Callees:** `kernelbase!ARI::Internal::UpdateStatus`
@@ -46582,7 +46582,7 @@ if (res.has_value() && (*res != 0)) { /* consume *res */ }
 
 **Kind:** `Function` | **Ordinal:** `1857` | **RVA:** `0x14FF70` | **CC:** `stdcall` | **x86 stack:** `16B`
 
-Updates package status for user within the Win32 Base subsystem; delegates to `kernelbase!Common::Security::NtGetUserSid`, `ntdll!RtlNtStatusToDosErrorNoTeb`, `kernelbase!ARI::Internal::EtwUpdatePackageStatusForUserError`, `kernelbase!ARI::Internal::UpdateStatusForUser`; reaches syscall(s) `NtAlertThreadByThreadIdEx`, `NtAllocateVirtualMemory`, `NtContinue`.
+Routine `UpdatePackageStatusForUser` in the Win32 Base subsystem (`kernelbase.dll`) updates package status for user; invokes `kernelbase!Common::Security::NtGetUserSid`, `ntdll!RtlNtStatusToDosErrorNoTeb`, `kernelbase!ARI::Internal::EtwUpdatePackageStatusForUserError`; reaches syscall(s) `NtAlertThreadByThreadIdEx`, `NtAllocateVirtualMemory`.
 
 - **Internal Behavior / Modes:** Maps `NTSTATUS` to Win32 error code via `RtlNtStatusToDosError`; Validates nullable/required pointer parameter(s) before body execution.
 - **Direct Callees:** `kernelbase!Common::Security::NtGetUserSid`, `ntdll!RtlNtStatusToDosErrorNoTeb`, `kernelbase!ARI::Internal::EtwUpdatePackageStatusForUserError`, `kernelbase!ARI::Internal::UpdateStatusForUser`
@@ -46592,7 +46592,7 @@ Updates package status for user within the Win32 Base subsystem; delegates to `k
 
 | # | Parameter | Type | Dir | Size (x64/x86) | Description |
 | ---: | :--- | :--- | :---: | :---: | :--- |
-| 0 | `contextValue` | `std::uintptr_t` | `in, opt` | `8/4B` | Value parameter (`std::uintptr_t`) specifying context value. |
+| 0 | `__int64` | `std::uintptr_t` | `in, opt` | `8/4B` | `std::uintptr_t` argument (`__int64`) recovered from cross-module export declaration for Win32 kernelbase routine `UpdatePackageStatusForUser`. |
 | 1 | `wideBuffer` | `wchar_t*` | `inout` | `8/4B` | Pointer to a writable UTF-16LE wide-character buffer for wide buffer. |
 | 2 | `flags` | `std::uint32_t` | `in` | `4/4B` | Bitmask or mode selector (`std::uint32_t`) controlling flags behavior. |
 | 3 | `context` | `void*` | `in, opt` | `8/4B` | Pointer (`void*`) referencing context storage. |
@@ -46609,7 +46609,7 @@ if (res.has_value() && (*res != 0)) { /* consume *res */ }
 
 **Kind:** `Function` | **Ordinal:** `1858` | **RVA:** `0x150040` | **CC:** `stdcall` | **x86 stack:** `16B`
 
-Updates package status for user sid within the Win32 Base subsystem; invoked by `kernel.appcore!UpdatePackageStatusForUserSid`.
+Routine `UpdatePackageStatusForUserSid` in the Win32 Base subsystem (`kernelbase.dll`) updates package status for user SID; is called by `kernel.appcore!UpdatePackageStatusForUserSid`.
 
 - **Internal Behavior / Modes:** Validates nullable/required pointer parameter(s) before body execution.
 - **Callers (1 across corpus):** `kernel.appcore!UpdatePackageStatusForUserSid`
@@ -47808,7 +47808,7 @@ const bool accepted = status && *status == ERROR_SUCCESS;
 
 **Kind:** `Function` | **Ordinal:** `1904` | **RVA:** `0x1129D0` | **CC:** `stdcall` | **x86 stack:** `8B`
 
-Verifies package publisher within the Win32 Base subsystem; delegates to `kernelbase!ReservedForLocalUse::StringContains<...>`.
+Routine `VerifyPackagePublisher` in the Win32 Base subsystem (`kernelbase.dll`) verifies package publisher; invokes `kernelbase!ReservedForLocalUse::StringContains<...>`.
 
 - **Internal Behavior / Modes:** Validates nullable/required pointer parameter(s) before body execution.
 - **Direct Callees:** `kernelbase!ReservedForLocalUse::StringContains<...>`
@@ -47830,7 +47830,7 @@ if (res.has_value()) { /* consume *res */ }
 
 **Kind:** `Function` | **Ordinal:** `1905` | **RVA:** `0x14EB70` | **CC:** `stdcall` | **x86 stack:** `8B`
 
-Verifies package publisher a within the Win32 Base subsystem (ANSI narrow-character variant); delegates to `kernelbase!ReservedForLocalUse::IsPublisherValid<...>`, `ntdll!strncmp`.
+Routine `VerifyPackagePublisherA` in the Win32 Base subsystem (`kernelbase.dll`) verifies package publisher (ANSI multi-byte variant); invokes `kernelbase!ReservedForLocalUse::IsPublisherValid<...>`, `ntdll!strncmp`.
 
 - **Internal Behavior / Modes:** Validates nullable/required pointer parameter(s) before body execution.
 - **Direct Callees:** `kernelbase!ReservedForLocalUse::IsPublisherValid<...>`, `ntdll!strncmp`
@@ -47950,7 +47950,7 @@ if (res.has_value() && (*res != nullptr)) { /* consume *res */ }
 
 **Kind:** `Function` | **Ordinal:** `1910` | **RVA:** `0xEA150` | **CC:** `stdcall` | **x86 stack:** `28B` | [Microsoft Learn](https://learn.microsoft.com/en-us/windows/win32/api/memoryapi/nf-memoryapi-virtualalloc2)
 
-Reserves, commits, or changes the state of a region of memory within the virtual address space of a specified process (allocated memory is initialized to zero).
+Reserves, commits, or changes the state of a region of memory across the virtual address space of a specified process (allocated memory is initialized to zero).
 
 - **Internal Behavior / Modes:** Translates failing `NTSTATUS` into Win32 `GetLastError()` via `BaseSetLastNTError`; Validates nullable/required pointer parameter(s) before body execution.
 - **Direct Callees:** `ntdll!NtAllocateVirtualMemoryEx`, `kernelbase!BaseSetLastNTError`
@@ -48034,7 +48034,7 @@ if (res.has_value() && (*res != nullptr)) { /* consume *res */ }
 
 **Kind:** `Function` | **Ordinal:** `1913` | **RVA:** `0xBA720` | **CC:** `stdcall` | **x86 stack:** `24B` | [Microsoft Learn](https://learn.microsoft.com/en-us/windows/win32/api/memoryapi/nf-memoryapi-virtualallocexnuma)
 
-Reserves, commits, or changes the state of a region of memory within the virtual address space of the specified process, and specifies the NUMA node for the physical memory.
+Reserves, commits, or changes the state of a region of memory across the virtual address space of the specified process, and specifies the NUMA node for the physical memory.
 
 - **Internal Behavior / Modes:** Translates failing `NTSTATUS` into Win32 `GetLastError()` via `BaseSetLastNTError`; Validates nullable/required pointer parameter(s) before body execution.
 - **Direct Callees:** `ntdll!NtAllocateVirtualMemory`, `ntdll!RtlSetLastWin32Error`, `kernelbase!BaseSetLastNTError`
@@ -48112,7 +48112,7 @@ if (res.has_value() && (*res != 0)) { /* consume *res */ }
 
 **Kind:** `Function` | **Ordinal:** `1916` | **RVA:** `0x8D5C0` | **CC:** `stdcall` | **x86 stack:** `16B` | [Microsoft Learn](https://learn.microsoft.com/en-us/windows/win32/api/memoryapi/nf-memoryapi-virtualfreeex)
 
-Releases, decommits, or releases and decommits a region of memory within the virtual address space of a specified process.
+Releases, decommits, or releases and decommits a region of memory across the virtual address space of a specified process.
 
 - **Internal Behavior / Modes:** Handles standard pseudo-handle(s): `NtCurrentProcess`; Checks flag/bitmask branch(es): `dwFreeType & 0xFFFF3FFC`, `dwFreeType & 0x8003`; Translates failing `NTSTATUS` into Win32 `GetLastError()` via `BaseSetLastNTError`.
 - **Direct Callees:** `ntdll!NtFreeVirtualMemory`, `kernelbase!BaseSetLastNTError`, `ntdll!RtlFlushSecureMemoryCache`
@@ -48268,7 +48268,7 @@ if (res.has_value()) { /* consume *res */ }
 
 **Kind:** `Function` | **Ordinal:** `1922` | **RVA:** `0xCDA40` | **CC:** `stdcall` | **x86 stack:** `16B` | [Microsoft Learn](https://learn.microsoft.com/en-us/windows/win32/api/memoryapi/nf-memoryapi-virtualqueryex)
 
-Retrieves information about a range of pages within the virtual address space of a specified process.
+Retrieves information about a range of pages across the virtual address space of a specified process.
 
 - **Internal Behavior / Modes:** Translates failing `NTSTATUS` into Win32 `GetLastError()` via `BaseSetLastNTError`.
 - **Direct Callees:** `ntdll!NtQueryVirtualMemory`, `kernelbase!BaseSetLastNTError`
@@ -48318,7 +48318,7 @@ if (res.has_value() && (*res != 0)) { /* consume *res */ }
 
 **Kind:** `Function` | **Ordinal:** `1924` | **RVA:** `0x1829F0` | **CC:** `stdcall` | **x86 stack:** `12B`
 
-Executes Win32 Base subsystem `virtual unlock ex` operation in `kernelbase.dll`; delegates to `ntdll!NtUnlockVirtualMemory`; reaches syscall(s) `NtUnlockVirtualMemory`; propagates failure codes via `SetLastError()`.
+Routine `VirtualUnlockEx` in the Win32 Base subsystem (`kernelbase.dll`) implements virtual unlock extended; invokes `ntdll!NtUnlockVirtualMemory`, `kernelbase!BaseSetLastNTError`; reaches syscall(s) `NtUnlockVirtualMemory`.
 
 - **Internal Behavior / Modes:** Translates failing `NTSTATUS` into Win32 `GetLastError()` via `BaseSetLastNTError`.
 - **Direct Callees:** `ntdll!NtUnlockVirtualMemory`, `kernelbase!BaseSetLastNTError`
@@ -48343,7 +48343,7 @@ if (res.has_value() && (*res != 0)) { /* consume *res */ }
 
 **Kind:** `Function` | **Ordinal:** `1925` | **RVA:** `0xFD850` | **CC:** `stdcall` | **x86 stack:** `0B`
 
-Executes Win32 Base subsystem `wts get service session id` operation in `kernelbase.dll`; delegates to `ntdll!RtlGetCurrentServiceSessionId`.
+Routine `WTSGetServiceSessionId` in the Win32 Base subsystem (`kernelbase.dll`) implements WTS get service session id; invokes `ntdll!RtlGetCurrentServiceSessionId`.
 
 - **Internal Behavior / Modes:** Thin forwarding/tail-call wrapper delegating directly to inner implementation.
 - **Direct Callees:** `ntdll!RtlGetCurrentServiceSessionId`
@@ -48361,7 +48361,7 @@ if (res.has_value()) { /* consume *res */ }
 
 **Kind:** `Function` | **Ordinal:** `1926` | **RVA:** `0xFBC40` | **CC:** `stdcall` | **x86 stack:** `0B`
 
-Executes Win32 Base subsystem `wts is server container` operation in `kernelbase.dll`; delegates to `ntdll!RtlGetCurrentServiceSessionId`.
+Routine `WTSIsServerContainer` in the Win32 Base subsystem (`kernelbase.dll`) implements WTS is server container; invokes `ntdll!RtlGetCurrentServiceSessionId`.
 
 - **Internal Behavior / Modes:** Thin forwarding/tail-call wrapper delegating directly to inner implementation.
 - **Direct Callees:** `ntdll!RtlGetCurrentServiceSessionId`
@@ -48679,7 +48679,7 @@ const auto entry = CbNt::Layers::KernelBase::ResolveWaitForUserPolicyForegroundP
 
 **Kind:** `Function` | **Ordinal:** `1940` | **RVA:** `0x1C810` | **CC:** `stdcall` | **x86 stack:** `8B`
 
-Waits on named pipe w within the Win32 Base subsystem (UTF-16 wide-character variant); delegates to `ntdll!RtlCreateUnicodeString`, `ntdll!RtlDetermineDosPathNameType_U`, `ntdll!RtlInitUnicodeString`, `ntdll!RtlPrefixString`; reaches syscall(s) `NtOpenFile`, `NtAlertThreadByThreadIdEx`, `NtAllocateVirtualMemory`; propagates failure codes via `SetLastError()`.
+Routine `WaitNamedPipeW` in the Win32 Base subsystem (`kernelbase.dll`) waits on named pipe (UTF-16 wide-character variant); invokes `ntdll!RtlCreateUnicodeString`, `ntdll!RtlDetermineDosPathNameType_U`, `ntdll!RtlInitUnicodeString`; reaches syscall(s) `NtOpenFile`, `NtAlertThreadByThreadIdEx`.
 
 - **Internal Behavior / Modes:** Reads process state from `PEB` (`NtCurrentPeb()`); Translates failing `NTSTATUS` into Win32 `GetLastError()` via `BaseSetLastNTError`; Dynamically allocates temporary or output heap memory.
 - **Direct Callees:** `ntdll!RtlCreateUnicodeString`, `ntdll!RtlDetermineDosPathNameType_U`, `ntdll!RtlInitUnicodeString`, `ntdll!RtlPrefixString`, `ntdll!NtOpenFile`, `ntdll!RtlFreeHeap`, `ntdll!RtlAllocateHeap`, `ntdll!memmove`, `ntdll!RtlFreeAnsiString`, `ntdll!NtFsControlFile`
@@ -48837,7 +48837,7 @@ if (res.has_value() && (*res != 0)) { /* consume *res */ }
 
 **Kind:** `Function` | **Ordinal:** `1947` | **RVA:** `0x12C7C0` | **CC:** `stdcall` | **x86 stack:** `8B` | [Microsoft Learn](https://learn.microsoft.com/en-us/windows/win32/api/werapi/nf-werapi-werregisteradditionalprocess)
 
-Registers a process to be included in the Windows Error Reporting (WER) report along with the main application process. Optionally specifies a thread within that registered process to get additional data from.
+Registers a process to be included in the Windows Error Reporting (WER) report along with the main application process. Optionally specifies a thread across that registered process to get additional data from.
 
 - **Internal Behavior / Modes:** Reads process state from `PEB` (`NtCurrentPeb()`); Accesses per-thread `TEB` state (`NtCurrentTeb()`); Dynamically allocates temporary or output heap memory.
 - **Direct Callees:** `kernelbase!WerpCheckOkToRegister`, `ntdll!DbgPrintEx`, `kernelbase!WerpInitPEBStore`, `kernelbase!WerpUnregisterDumpCollection`, `kernelbase!WerpGetHeapHandle`, `kernelbase!WerpHeapAlloc`, `kernelbase!WerpAddDumpCollectionToPEB`, `kernelbase!WerpHeapFree`
@@ -49020,7 +49020,7 @@ if (res.has_value() && (*res != 0)) { /* consume *res */ }
 
 **Kind:** `Function` | **Ordinal:** `1955` | **RVA:** `0x1157E0` | **CC:** `stdcall` | **x86 stack:** `4B`
 
-Updates or configures max process hold milliseconds within the Windows Error Reporting; delegates to `kernelbase!WerpCurrentPeb`, `kernelbase!WerpInitPEBStore`, `kernelbase!WerpAcquirePebLock`, `kernelbase!WerpValidatePebHeader`; reaches syscall(s) `NtContinue`, `NtContinueEx`, `NtProtectVirtualMemory`.
+Routine `WerSetMaxProcessHoldMilliseconds` in the Win32 Base subsystem (`kernelbase.dll`) implements Windows Error Reporting set max process hold milliseconds; invokes `kernelbase!WerpCurrentPeb`, `kernelbase!WerpInitPEBStore`, `kernelbase!WerpAcquirePebLock`; reaches syscall(s) `NtContinue`, `NtContinueEx`.
 
 - **Internal Behavior / Modes:** Reads process state from `PEB` (`NtCurrentPeb()`); Accesses per-thread `TEB` state (`NtCurrentTeb()`).
 - **Direct Callees:** `kernelbase!WerpCurrentPeb`, `kernelbase!WerpInitPEBStore`, `kernelbase!WerpAcquirePebLock`, `kernelbase!WerpValidatePebHeader`, `ntdll!DbgPrintEx`, `ntdll!RtlReleasePebLock`
@@ -49267,7 +49267,7 @@ const bool ok = result && *result == 4;
 
 **Kind:** `Function` | **Ordinal:** `1966` | **RVA:** `0xB0390` | **CC:** `stdcall` | **x86 stack:** `12B`
 
-Executes Win32 Base subsystem `wil failure notify watchers` operation in `kernelbase.dll`; delegates to `kernelbase!GetCurrentThreadId`, `kernelbase!wil::details::failure_subscription_manager::notify`.
+Routine `WilFailureNotifyWatchers` in the Win32 Base subsystem (`kernelbase.dll`) implements WIL failure notify watchers; invokes `kernelbase!GetCurrentThreadId`, `kernelbase!wil::details::failure_subscription_manager::notify`.
 
 - **Internal Behavior / Modes:** Consults Windows feature-staging gate (`Feature_*` / WIL); Validates nullable/required pointer parameter(s) before body execution.
 - **Direct Callees:** `kernelbase!GetCurrentThreadId`, `kernelbase!wil::details::failure_subscription_manager::notify`
@@ -49275,8 +49275,8 @@ Executes Win32 Base subsystem `wil failure notify watchers` operation in `kernel
 
 | # | Parameter | Type | Dir | Size (x64/x86) | Description |
 | ---: | :--- | :--- | :---: | :---: | :--- |
-| 0 | `contextValue` | `std::uintptr_t` | `in, opt` | `8/4B` | Value parameter (`std::uintptr_t`) specifying context value. |
-| 1 | `contextValue2` | `std::uintptr_t` | `in, opt` | `8/4B` | Value parameter (`std::uintptr_t`) specifying context value2. |
+| 0 | `__int64` | `std::uintptr_t` | `in, opt` | `8/4B` | Reserved `std::uintptr_t` ABI slot not read by `WilFailureNotifyWatchers` in Win32 kernelbase; callers should pass zero for calling-convention compatibility. |
+| 1 | `__int64Primary` | `std::uintptr_t` | `in, opt` | `8/4B` | `std::uintptr_t` argument forwarded by `WilFailureNotifyWatchers` directly into `notify` (slot 3) during Win32 kernelbase processing. |
 | 2 | `outQword` | `std::uint64_t*` | `out` | `8/4B` | Pointer (`std::uint64_t*`) to caller-supplied storage receiving out qword on output. |
 
 - **Returns:** None (`void`); does not return a status value.
@@ -49290,7 +49290,7 @@ if (auto res = CbNt::Layers::KernelBase::InvokeWilFailureNotifyWatchers(0ULL, 0U
 
 **Kind:** `Function` | **Ordinal:** `1967` | **RVA:** `0x1321E0` | **CC:** `stdcall` | **x86 stack:** `4B`
 
-Executes Win32 Base subsystem `wil failure watcher resume` operation in `kernelbase.dll`; delegates to `kernelbase!GetCurrentThreadId`, `kernelbase!wil::details::failure_subscription_manager::resume`.
+Routine `WilFailureWatcherResume` in the Win32 Base subsystem (`kernelbase.dll`) implements WIL failure watcher resume; invokes `kernelbase!GetCurrentThreadId`, `kernelbase!wil::details::failure_subscription_manager::resume`.
 
 - **Internal Behavior / Modes:** Consults Windows feature-staging gate (`Feature_*` / WIL).
 - **Direct Callees:** `kernelbase!GetCurrentThreadId`, `kernelbase!wil::details::failure_subscription_manager::resume`
@@ -49310,7 +49310,7 @@ if (auto res = CbNt::Layers::KernelBase::InvokeWilFailureWatcherResume(nullptr);
 
 **Kind:** `Function` | **Ordinal:** `1968` | **RVA:** `0xE07F0` | **CC:** `stdcall` | **x86 stack:** `16B`
 
-Executes Win32 Base subsystem `wil failure watcher subscribe` operation in `kernelbase.dll`; delegates to `kernelbase!GetCurrentThreadId`, `kernelbase!wil::details::failure_subscription_manager::subscribe`.
+Routine `WilFailureWatcherSubscribe` in the Win32 Base subsystem (`kernelbase.dll`) implements WIL failure watcher subscribe; invokes `kernelbase!GetCurrentThreadId`, `kernelbase!wil::details::failure_subscription_manager::subscribe`.
 
 - **Internal Behavior / Modes:** Consults Windows feature-staging gate (`Feature_*` / WIL).
 - **Direct Callees:** `kernelbase!GetCurrentThreadId`, `kernelbase!wil::details::failure_subscription_manager::subscribe`
@@ -49319,7 +49319,7 @@ Executes Win32 Base subsystem `wil failure watcher subscribe` operation in `kern
 
 | # | Parameter | Type | Dir | Size (x64/x86) | Description |
 | ---: | :--- | :--- | :---: | :---: | :--- |
-| 0 | `contextValue` | `std::uintptr_t` | `in, opt` | `8/4B` | Value parameter (`std::uintptr_t`) specifying context value. |
+| 0 | `__int64` | `std::uintptr_t` | `in, opt` | `8/4B` | Reserved `std::uintptr_t` ABI slot not read by `WilFailureWatcherSubscribe` in Win32 kernelbase; callers should pass zero for calling-convention compatibility. |
 | 1 | `callback2` | `void*` | `in` | `8/4B` | Pointer (`void*`) referencing callback2 storage. |
 | 2 | `context` | `void*` | `in, opt` | `8/4B` | Pointer (`void*`) referencing context storage. |
 | 3 | `inputBuffer` | `const void*` | `in` | `8/4B` | Read-only pointer (`const void*`) supplying input buffer input data. |
@@ -49335,7 +49335,7 @@ if (res.has_value() && (*res != nullptr)) { /* consume *res */ }
 
 **Kind:** `Function` | **Ordinal:** `1969` | **RVA:** `0x132210` | **CC:** `stdcall` | **x86 stack:** `4B`
 
-Executes Win32 Base subsystem `wil failure watcher suspend` operation in `kernelbase.dll`; delegates to `kernelbase!GetCurrentThreadId`, `kernelbase!wil::details::failure_subscription_manager::suspend`.
+Routine `WilFailureWatcherSuspend` in the Win32 Base subsystem (`kernelbase.dll`) implements WIL failure watcher suspend; invokes `kernelbase!GetCurrentThreadId`, `kernelbase!wil::details::failure_subscription_manager::suspend`.
 
 - **Internal Behavior / Modes:** Consults Windows feature-staging gate (`Feature_*` / WIL).
 - **Direct Callees:** `kernelbase!GetCurrentThreadId`, `kernelbase!wil::details::failure_subscription_manager::suspend`
@@ -49355,7 +49355,7 @@ if (auto res = CbNt::Layers::KernelBase::InvokeWilFailureWatcherSuspend(nullptr)
 
 **Kind:** `Function` | **Ordinal:** `1970` | **RVA:** `0xAE710` | **CC:** `stdcall` | **x86 stack:** `4B`
 
-Executes Win32 Base subsystem `wil failure watcher unsubscribe` operation in `kernelbase.dll`; delegates to `kernelbase!GetCurrentThreadId`, `kernelbase!wil::details::failure_subscription_manager::unsubscribe`.
+Routine `WilFailureWatcherUnsubscribe` in the Win32 Base subsystem (`kernelbase.dll`) implements WIL failure watcher unsubscribe; invokes `kernelbase!GetCurrentThreadId`, `kernelbase!wil::details::failure_subscription_manager::unsubscribe`.
 
 - **Internal Behavior / Modes:** Consults Windows feature-staging gate (`Feature_*` / WIL); Validates nullable/required pointer parameter(s) before body execution.
 - **Direct Callees:** `kernelbase!GetCurrentThreadId`, `kernelbase!wil::details::failure_subscription_manager::unsubscribe`
@@ -49399,7 +49399,7 @@ if (res.has_value() && (*res != 0)) { /* consume *res */ }
 
 **Kind:** `Function` | **Ordinal:** `1972` | **RVA:** `0x1107E0` | **CC:** `stdcall` | **x86 stack:** `4B`
 
-Executes Win32 Base subsystem `wow64 enable wow64 fs redirection` operation in `kernelbase.dll`; delegates to `ntdll!RtlWow64CallFunction64`; propagates failure codes via `SetLastError()`.
+Routine `Wow64EnableWow64FsRedirection` in the Win32 Base subsystem (`kernelbase.dll`) implements WoW64 64 enable WoW64 64 filesystem redirection; invokes `ntdll!RtlWow64CallFunction64`, `kernelbase!BaseSetLastNTError`.
 
 - **Internal Behavior / Modes:** Contains WoW64 / 32-bit compatibility path; Translates failing `NTSTATUS` into Win32 `GetLastError()` via `BaseSetLastNTError`.
 - **Direct Callees:** `ntdll!RtlWow64CallFunction64`, `kernelbase!BaseSetLastNTError`
@@ -49421,7 +49421,7 @@ if (res.has_value()) { /* consume *res */ }
 
 **Kind:** `Function` | **Ordinal:** `1973` | **RVA:** `0x1134F0` | **CC:** `stdcall` | **x86 stack:** `8B`
 
-Executes Win32 Base subsystem `wow64 get thread context` operation in `kernelbase.dll`; delegates to `ntdll!RtlWow64GetThreadContext`; reaches syscall(s) `NtQueryInformationThread`; propagates failure codes via `SetLastError()`.
+Routine `Wow64GetThreadContext` in the Win32 Base subsystem (`kernelbase.dll`) implements WoW64 64 get thread context; invokes `ntdll!RtlWow64GetThreadContext`, `kernelbase!BaseSetLastNTError`; reaches syscall(s) `NtQueryInformationThread`.
 
 - **Internal Behavior / Modes:** Contains WoW64 / 32-bit compatibility path; Translates failing `NTSTATUS` into Win32 `GetLastError()` via `BaseSetLastNTError`.
 - **Direct Callees:** `ntdll!RtlWow64GetThreadContext`, `kernelbase!BaseSetLastNTError`
@@ -49467,7 +49467,7 @@ if (res.has_value() && (*res != 0)) { /* consume *res */ }
 
 **Kind:** `Function` | **Ordinal:** `1975` | **RVA:** `0x18DE40` | **CC:** `stdcall` | **x86 stack:** `8B`
 
-Executes Win32 Base subsystem `wow64 set thread context` operation in `kernelbase.dll`; delegates to `ntdll!RtlWow64SetThreadContext`; reaches syscall(s) `NtSetInformationThread`; propagates failure codes via `SetLastError()`.
+Routine `Wow64SetThreadContext` in the Win32 Base subsystem (`kernelbase.dll`) implements WoW64 64 set thread context; invokes `ntdll!RtlWow64SetThreadContext`, `kernelbase!BaseSetLastNTError`; reaches syscall(s) `NtSetInformationThread`.
 
 - **Internal Behavior / Modes:** Contains WoW64 / 32-bit compatibility path; Translates failing `NTSTATUS` into Win32 `GetLastError()` via `BaseSetLastNTError`.
 - **Direct Callees:** `ntdll!RtlWow64SetThreadContext`, `kernelbase!BaseSetLastNTError`
@@ -49491,7 +49491,7 @@ if (res.has_value() && (*res != 0)) { /* consume *res */ }
 
 **Kind:** `Function` | **Ordinal:** `1976` | **RVA:** `0xC6670` | **CC:** `stdcall` | **x86 stack:** `4B`
 
-Executes Win32 Base subsystem `wow64 set thread default guest machine` operation in `kernelbase.dll`; delegates to `kernelbase!Wow64DetermineEnvironment`, `kernelbase!Wow64DetectMachineTypeInternal`.
+Routine `Wow64SetThreadDefaultGuestMachine` in the Win32 Base subsystem (`kernelbase.dll`) implements WoW64 64 set thread default guest machine; invokes `kernelbase!Wow64DetermineEnvironment`, `kernelbase!Wow64DetectMachineTypeInternal`.
 
 - **Internal Behavior / Modes:** Accesses per-thread `TEB` state (`NtCurrentTeb()`); Contains WoW64 / 32-bit compatibility path.
 - **Direct Callees:** `kernelbase!Wow64DetermineEnvironment`, `kernelbase!Wow64DetectMachineTypeInternal`
@@ -49513,7 +49513,7 @@ if (res.has_value()) { /* consume *res */ }
 
 **Kind:** `Function` | **Ordinal:** `1977` | **RVA:** `0x1127A0` | **CC:** `stdcall` | **x86 stack:** `4B`
 
-Executes Win32 Base subsystem `wow64 suspend thread` operation in `kernelbase.dll`; delegates to `ntdll!RtlWow64SuspendThread`; reaches syscall(s) `NtClose`, `NtCreateThreadEx`, `NtDuplicateObject`; propagates failure codes via `SetLastError()`.
+Routine `Wow64SuspendThread` in the Win32 Base subsystem (`kernelbase.dll`) implements WoW64 64 suspend thread; invokes `ntdll!RtlWow64SuspendThread`, `kernelbase!BaseSetLastNTError`; reaches syscall(s) `NtClose`, `NtCreateThreadEx`.
 
 - **Internal Behavior / Modes:** Contains WoW64 / 32-bit compatibility path; Translates failing `NTSTATUS` into Win32 `GetLastError()` via `BaseSetLastNTError`.
 - **Direct Callees:** `ntdll!RtlWow64SuspendThread`, `kernelbase!BaseSetLastNTError`
@@ -49936,7 +49936,7 @@ if (res.has_value() && (*res != 0)) { /* consume *res */ }
 
 **Kind:** `Function` | **Ordinal:** `1991` | **RVA:** `0xA4900` | **CC:** `stdcall` | **x86 stack:** `20B`
 
-Writes state atom value within the Win32 Base subsystem; delegates to `kernelbase!Logging::LogWriteSettingInAtomStart`, `kernelbase!wil::scope_exit<<lambda_7fe577f9b04e2cee25f82b8e2ce634de`, `kernelbase!<lambda_2f5d7658ec62ba543db52ed5a90b9564>::<lambda_2f5d7`, `kernelbase!<lambda_77bd485fc79900291150c2bd45a8d27c>::operator()`; reaches syscall(s) `NtAlertThreadByThreadIdEx`, `NtQueryVirtualMemory`, `NtSetInformationThread`; propagates failure codes via `SetLastError()`.
+Routine `WriteStateAtomValue` in the Win32 Base subsystem (`kernelbase.dll`) writes state atom value; invokes `kernelbase!Logging::LogWriteSettingInAtomStart`, `kernelbase!wil::scope_exit<<lambda_7fe577f9b04e2cee25f82b8e2ce634de`, `kernelbase!<lambda_2f5d7658ec62ba543db52ed5a90b9564>::<lambda_2f5d7`; reaches syscall(s) `NtAlertThreadByThreadIdEx`, `NtQueryVirtualMemory`.
 
 - **Internal Behavior / Modes:** Checks flag/bitmask branch(es): `hr & 0x1FFF0000`; Reports failure details via thread-local `SetLastError` / `RtlSetLastWin32Error`; Consults Windows feature-staging gate (`Feature_*` / WIL).
 - **Direct Callees:** `kernelbase!Logging::LogWriteSettingInAtomStart`, `kernelbase!wil::scope_exit<<lambda_7fe577f9b04e2cee25f82b8e2ce634de`, `kernelbase!<lambda_2f5d7658ec62ba543db52ed5a90b9564>::<lambda_2f5d7`, `kernelbase!<lambda_77bd485fc79900291150c2bd45a8d27c>::operator()`, `ntdll!RtlSetLastWin32Error`, `kernelbase!wil::details::lambda_call<<lambda_f87a3ea7458f3f252b1abc`, `kernelbase!Logging::LogApiSetError`, `kernelbase!Logging::LogWriteSettingError`, `kernelbase!wil::details::in1diag3::_Log_Hr`, `kernelbase!wil::details::in1diag3::FailFast_Hr`
@@ -49963,7 +49963,7 @@ if (res.has_value() && (*res != 0)) { /* consume *res */ }
 
 **Kind:** `Function` | **Ordinal:** `1992` | **RVA:** `0xAEC60` | **CC:** `stdcall` | **x86 stack:** `24B`
 
-Writes state container value within the Win32 Base subsystem; delegates to `kernelbase!Logging::LogWriteSettingStart`, `kernelbase!<lambda_f8ea6686f021c3d6896bb9c6d40305e8>::<lambda_f8ea6`, `kernelbase!<lambda_7fefb8fffe26604a62b93522a67951a7>::operator()`, `kernelbase!Logging::LogApiSetError`; reaches syscall(s) `NtAlertThreadByThreadIdEx`, `NtQueryVirtualMemory`, `NtSetInformationThread`; propagates failure codes via `SetLastError()`.
+Routine `WriteStateContainerValue` in the Win32 Base subsystem (`kernelbase.dll`) writes state container value; invokes `kernelbase!Logging::LogWriteSettingStart`, `kernelbase!<lambda_f8ea6686f021c3d6896bb9c6d40305e8>::<lambda_f8ea6`, `kernelbase!<lambda_7fefb8fffe26604a62b93522a67951a7>::operator()`; reaches syscall(s) `NtAlertThreadByThreadIdEx`, `NtQueryVirtualMemory`.
 
 - **Internal Behavior / Modes:** Checks flag/bitmask branch(es): `hr & 0x1FFF0000`; Reports failure details via thread-local `SetLastError` / `RtlSetLastWin32Error`; Consults Windows feature-staging gate (`Feature_*` / WIL).
 - **Direct Callees:** `kernelbase!Logging::LogWriteSettingStart`, `kernelbase!<lambda_f8ea6686f021c3d6896bb9c6d40305e8>::<lambda_f8ea6`, `kernelbase!<lambda_7fefb8fffe26604a62b93522a67951a7>::operator()`, `kernelbase!Logging::LogApiSetError`, `kernelbase!Logging::LogWriteSettingStop`, `kernelbase!wil::details::in1diag3::_Log_Hr`, `kernelbase!wil::details::in1diag3::FailFast_Hr`, `ntdll!RtlSetLastWin32Error`
@@ -50013,7 +50013,7 @@ if (res.has_value() && (*res != 0)) { /* consume *res */ }
 
 **Kind:** `Function` | **Ordinal:** `1994` | **RVA:** `0x584D0` | **CC:** `stdcall` | **x86 stack:** `16B`
 
-Executes Win32 Base subsystem `add mui string to cache` operation in `kernelbase.dll`; delegates to `kernelbase!SetRegValue`.
+Routine `_AddMUIStringToCache` in the Win32 Base subsystem (`kernelbase.dll`) adds MUI string to cache; invokes `kernelbase!SetRegValue`.
 
 - **Internal Behavior / Modes:** Validates nullable/required pointer parameter(s) before body execution.
 - **Direct Callees:** `kernelbase!SetRegValue`
@@ -50039,7 +50039,7 @@ if (res.has_value() && (*res != 0)) { /* consume *res */ }
 
 **Kind:** `Function` | **Ordinal:** `1995` | **RVA:** `0x5B5A0` | **CC:** `stdcall` | **x86 stack:** `24B`
 
-Executes Win32 Base subsystem `get mui string from cache` operation in `kernelbase.dll`; delegates to `ntdll!RtlAllocateHeap`, `ntdll!RtlInitUnicodeString`, `ntdll!NtQueryValueKey`, `ntdll!memmove`; reaches syscall(s) `NtAlertThreadByThreadIdEx`, `NtAllocateVirtualMemory`, `NtContinueEx`.
+Routine `_GetMUIStringFromCache` in the Win32 Base subsystem (`kernelbase.dll`) retrieves MUI string from cache; invokes `ntdll!RtlAllocateHeap`, `ntdll!RtlInitUnicodeString`, `ntdll!memset`; reaches syscall(s) `NtAlertThreadByThreadIdEx`, `NtAllocateVirtualMemory`.
 
 - **Internal Behavior / Modes:** Reads process state from `PEB` (`NtCurrentPeb()`); Maps `NTSTATUS` to Win32 error code via `RtlNtStatusToDosError`; Dynamically allocates temporary or output heap memory.
 - **Direct Callees:** `ntdll!RtlAllocateHeap`, `ntdll!RtlInitUnicodeString`, `ntdll!memset`, `ntdll!NtQueryValueKey`, `ntdll!memmove`, `ntdll!RtlFreeHeap`, `ntdll!RtlNtStatusToDosError`
@@ -50054,7 +50054,7 @@ Executes Win32 Base subsystem `get mui string from cache` operation in `kernelba
 | 2 | `value` | `std::int32_t` | `in` | `4/4B` | Value parameter (`std::int32_t`) specifying value. |
 | 3 | `buffer` | `wchar_t*` | `inout, opt` | `8/4B` | Pointer to a writable UTF-16LE wide-character buffer for buffer. |
 | 4 | `cchBuffer` | `std::uint32_t` | `in` | `4/4B` | Count or size value (`std::uint32_t`) specifying the extent of buffer. |
-| 5 | `outValue` | `std::uint32_t*` | `out` | `8/4B` | Pointer (`std::uint32_t*`) to caller-supplied storage receiving out value on output. |
+| 5 | `muiString` | `std::uint32_t*` | `out` | `8/4B` | Writable `std::uint32_t*` destination populated by `_GetMUIStringFromCache` with Win32 kernelbase output data. |
 
 - **Returns:** Returns `std::uint32_t`.
 - **Possible Error / Status Codes:** `ERROR_INVALID_PARAMETER`, `ERROR_MORE_DATA`, `ERROR_BADDB`, `ERROR_NOT_ENOUGH_MEMORY`, `ERROR_ACCESS_DENIED`, `ERROR_BAD_LENGTH`, `ERROR_PRIVILEGE_NOT_HELD`, `ERROR_WRITE_PROTECT`, `ERROR_NO_SYSTEM_RESOURCES`, `ERROR_NOT_READY`, `ERROR_INSUFFICIENT_BUFFER`, `ERROR_FILE_NOT_FOUND`
@@ -50069,7 +50069,7 @@ if (res.has_value()) { /* consume *res */ }
 
 **Kind:** `Function` | **Ordinal:** `1996` | **RVA:** `0x59CF0` | **CC:** `stdcall` | **x86 stack:** `24B`
 
-Executes Win32 Base subsystem `open mui string cache` operation in `kernelbase.dll`; delegates to `kernelbase!RtlStringCchPrintfW`, `ntdll!RtlOpenCurrentUser`, `ntdll!NtClose`, `ntdll!RtlInitUnicodeString`; reaches syscall(s) `NtOpenKey`, `NtClose`, `NtCreateKey`.
+Routine `_OpenMuiStringCache` in the Win32 Base subsystem (`kernelbase.dll`) opens MUI string cache; invokes `ntdll!memset`, `kernelbase!RtlStringCchPrintfW`, `ntdll!RtlOpenCurrentUser`; reaches syscall(s) `NtOpenKey`, `NtClose`.
 
 - **Internal Behavior / Modes:** Maps `NTSTATUS` to Win32 error code via `RtlNtStatusToDosError`; Validates nullable/required pointer parameter(s) before body execution.
 - **Direct Callees:** `ntdll!memset`, `kernelbase!RtlStringCchPrintfW`, `ntdll!RtlOpenCurrentUser`, `ntdll!NtClose`, `ntdll!RtlInitUnicodeString`, `ntdll!NtOpenKey`, `ntdll!NtCreateKey`, `kernelbase!_RefreshCacheForUser`, `kernelbase!OpenRegKey`, `ntdll!RtlNtStatusToDosError`
@@ -50121,7 +50121,7 @@ if (res.has_value()) { /* consume *res */ }
 
 **Kind:** `Function` | **Ordinal:** `1998` | **RVA:** `0x180E00` | **CC:** `stdcall` | **x86 stack:** `12B`
 
-Executes Win32 Base subsystem `fc query config` operation in `kernelbase.dll`; delegates to `kernelbase!fc::config_api<fc::registry_store>::query_config`.
+Compatibility stub `__FC_Query_Config` in the Win32 Base subsystem (`kernelbase.dll`) preserves ABI entry-point presence for legacy callers and returns `E_NOTIMPL` without modifying state.
 
 - **Internal Behavior / Modes:** Executes 1 conditional branch(es) and 0 loop(s) across ~10 decompiled lines.
 - **Direct Callees:** `kernelbase!fc::config_api<fc::registry_store>::query_config`
@@ -50144,7 +50144,7 @@ if (res.has_value() && (*res != 0)) { /* consume *res */ }
 
 **Kind:** `Function` | **Ordinal:** `1999` | **RVA:** `0x180E30` | **CC:** `stdcall` | **x86 stack:** `0B`
 
-Executes Win32 Base subsystem `fc query system` operation in `kernelbase.dll`; operates directly in `kernelbase.dll` with `0` parameter(s).
+Routine `__FC_Query_System` in the Win32 Base subsystem (`kernelbase.dll`) implements query system with no parameters and a `void` return.
 
 - **Internal Behavior / Modes:** Executes 1 conditional branch(es) and 0 loop(s) across ~12 decompiled lines.
 - **Signature:** `void* CBNT_WINAPI __FC_Query_System()`
@@ -50160,7 +50160,7 @@ if (res.has_value() && (*res != nullptr)) { /* consume *res */ }
 
 **Kind:** `Function` | **Ordinal:** `2000` | **RVA:** `0x180E50` | **CC:** `stdcall` | **x86 stack:** `24B`
 
-Executes Win32 Base subsystem `fc report` operation in `kernelbase.dll`; delegates to `kernelbase!wistd::function<long __cdecl(fc::vector_nothrow<...> & _`, `kernelbase!wistd::function<void __cdecl(unsigned int,enum __FC_Repo`.
+Routine `__FC_Report` in the Win32 Base subsystem (`kernelbase.dll`) implements report; invokes `kernelbase!wistd::function<long __cdecl(fc::vector_nothrow<...> & _`, `kernelbase!wistd::function<void __cdecl(unsigned int,enum __FC_Repo`.
 
 - **Internal Behavior / Modes:** Executes 2 conditional branch(es) and 0 loop(s) across ~35 decompiled lines.
 - **Direct Callees:** `kernelbase!wistd::function<long __cdecl(fc::vector_nothrow<...> & _`, `kernelbase!wistd::function<void __cdecl(unsigned int,enum __FC_Repo`
@@ -50171,9 +50171,9 @@ Executes Win32 Base subsystem `fc report` operation in `kernelbase.dll`; delegat
 | 0 | `value` | `std::int32_t` | `in` | `4/4B` | Value parameter (`std::int32_t`) specifying value. |
 | 1 | `value2` | `std::int32_t` | `in` | `4/4B` | Value parameter (`std::int32_t`) specifying value2. |
 | 2 | `value3` | `std::int32_t` | `in` | `4/4B` | Value parameter (`std::int32_t`) specifying value3. |
-| 3 | `contextValue` | `std::uintptr_t` | `in, opt` | `8/4B` | Value parameter (`std::uintptr_t`) specifying context value. |
+| 3 | `__int64` | `std::uintptr_t` | `in, opt` | `8/4B` | `std::uintptr_t` argument (`__int64`) recovered from cross-module export declaration for Win32 kernelbase routine `__FC_Report`. |
 | 4 | `ch` | `char` | `in` | `1/1B` | Value parameter (`char`) specifying ch. |
-| 5 | `contextValue2` | `std::uintptr_t` | `in, opt` | `8/4B` | Value parameter (`std::uintptr_t`) specifying context value2. |
+| 5 | `__int64Primary` | `std::uintptr_t` | `in, opt` | `8/4B` | `std::uintptr_t` argument (`__int64Primary`) recovered from cross-module export declaration for Win32 kernelbase routine `__FC_Report`. |
 
 - **Returns:** None (`void`); does not return a status value.
 - **Status and boundary behavior** None (void return; no error channel observed in Build 26340).
@@ -50185,7 +50185,7 @@ if (auto res = CbNt::Layers::KernelBase::Invoke_FC_Report(0, 0, 0, 0ULL, char{},
 
 **Kind:** `Function` | **Ordinal:** `2001` | **RVA:** `0x180F00` | **CC:** `stdcall` | **x86 stack:** `16B`
 
-Executes Win32 Base subsystem `fc subscribe` operation in `kernelbase.dll`; delegates to `kernelbase!fc::config_api<fc::registry_store>::subscribe`.
+Routine `__FC_Subscribe` in the Win32 Base subsystem (`kernelbase.dll`) implements subscribe; invokes `kernelbase!fc::config_api<fc::registry_store>::subscribe`.
 
 - **Internal Behavior / Modes:** Executes 1 conditional branch(es) and 0 loop(s) across ~14 decompiled lines.
 - **Direct Callees:** `kernelbase!fc::config_api<fc::registry_store>::subscribe`
@@ -50209,7 +50209,7 @@ if (res.has_value() && (*res != nullptr)) { /* consume *res */ }
 
 **Kind:** `Function` | **Ordinal:** `2002` | **RVA:** `0x180F40` | **CC:** `stdcall` | **x86 stack:** `4B`
 
-Executes Win32 Base subsystem `fc unsubscribe` operation in `kernelbase.dll`; delegates to `kernelbase!fc::config_api<fc::registry_store>::unsubscribe`.
+Routine `__FC_Unsubscribe` in the Win32 Base subsystem (`kernelbase.dll`) implements unsubscribe; invokes `kernelbase!fc::config_api<fc::registry_store>::unsubscribe`.
 
 - **Internal Behavior / Modes:** Executes 1 conditional branch(es) and 0 loop(s) across ~8 decompiled lines.
 - **Direct Callees:** `kernelbase!fc::config_api<fc::registry_store>::unsubscribe`
@@ -50243,7 +50243,7 @@ const auto address = CbNt::Layers::KernelBase::Resolve_argcData().value();
 
 **Kind:** `Forwarded` | **Ordinal:** `2004` | **CC:** `stdcall` | **Forwards to:** `NTDLL.__chkstk`
 
-Executes NtCrt `chkstk` operation in `ntdll.dll`; invoked by `apphelp!AslLogDebugVPrintf`, `apphelp!__chkstk_0`, `bcrypt!BCryptDecrypt`. (Forwarded directly from `kernelbase!__chkstk` to `NTDLL.__chkstk`.)
+Export `__chkstk` in `kernelbase.dll` implements chkstk; it resolves at load time via PE export forwarding to `NTDLL.__chkstk` with 0 parameter(s).
 
 - **Internal Behavior / Modes:** PE export forwarder resolving to `ntdll!__chkstk`; Accesses per-thread `TEB` state (`NtCurrentTeb()`).
 - **Signature:** `std::uintptr_t CBNT_WINAPI __chkstk()`
@@ -50259,7 +50259,7 @@ if (res.has_value()) { /* consume *res */ }
 
 **Kind:** `Function` | **Ordinal:** `2005` | **RVA:** `0xB0F50` | **CC:** `cdecl` | **x86 stack:** `0B`
 
-Executes Win32 Base subsystem `dllonexit3` operation in `kernelbase.dll`; delegates to `ntdll!RtlEnterCriticalSection`, `kernelbase!_dllonexit3_nolock`, `ntdll!RtlLeaveCriticalSection`; reaches syscall(s) `NtAllocateVirtualMemory`, `NtClose`, `NtContinueEx`; synchronizes via `RtlEnterCriticalSection`.
+Routine `__dllonexit3` in the Win32 Base subsystem (`kernelbase.dll`) implements dllonexit 3; invokes `ntdll!RtlEnterCriticalSection`, `kernelbase!_dllonexit3_nolock`, `ntdll!RtlLeaveCriticalSection`; reaches syscall(s) `NtAllocateVirtualMemory`, `NtClose`.
 
 - **Internal Behavior / Modes:** Acquires synchronization primitive(s): `RtlEnterCriticalSection`.
 - **Synchronization / Locks:** `RtlEnterCriticalSection`, `Critical Section`
@@ -50287,7 +50287,7 @@ if (res.has_value() && (*res != nullptr)) { /* consume *res */ }
 
 **Kind:** `Forwarded` | **Ordinal:** `2006` | **CC:** `stdcall` | **Forwards to:** `NTDLL.__misaligned_access`
 
-Executes NtCrt `misaligned access` operation in `ntdll.dll`; invoked by `accessibilitycpl!HubPage::DashboardActions`, `accessibilitycpl!BitGatherVisitor::Finish`, `accessibilitycpl!CountingVisitor::Finish`. (Forwarded directly from `kernelbase!__misaligned_access` to `NTDLL.__misaligned_access`.)
+Export `__misaligned_access` in `kernelbase.dll` implements misaligned access; it resolves at load time via PE export forwarding to `NTDLL.__misaligned_access`; reaches `ntdll!__misaligned_access`.
 
 - **Internal Behavior / Modes:** PE export forwarder resolving to `ntdll!__misaligned_access`; Straight-line execution (~29 decompiled lines, zero internal branches).
 - **Direct Callees:** `ntdll!__misaligned_access`
@@ -50295,8 +50295,8 @@ Executes NtCrt `misaligned access` operation in `ntdll.dll`; invoked by `accessi
 
 | # | Parameter | Type | Dir | Size (x64/x86) | Description |
 | ---: | :--- | :--- | :---: | :---: | :--- |
-| 0 | `contextValue` | `std::uintptr_t` | `in, opt` | `8/4B` | Value parameter (`std::uintptr_t`) specifying context value. |
-| 1 | `parameter` | `std::uintptr_t` | `in` | `8/4B` | Value parameter (`std::uintptr_t`) specifying parameter. |
+| 0 | `HashTable` | `std::uintptr_t` | `in, opt` | `8/4B` | `std::uintptr_t` argument (`HashTable`) recovered from cross-module export declaration for Win32 kernelbase routine `__misaligned_access`. |
+| 1 | `Enumerator` | `std::uintptr_t` | `in` | `8/4B` | `std::uintptr_t` argument (`Enumerator`) recovered from cross-module export declaration for Win32 kernelbase routine `__misaligned_access`. |
 
 - **Returns:** None (`void`); does not return a status value.
 - **Status and boundary behavior** None (void return; no error channel observed in Build 26340).
@@ -50322,7 +50322,7 @@ const auto address = CbNt::Layers::KernelBase::Resolve_wargvData().value();
 
 **Kind:** `Function` | **Ordinal:** `2008` | **RVA:** `0x108E10` | **CC:** `cdecl` | **x86 stack:** `0B`
 
-Executes Win32 Base subsystem `wgetmainargs` operation in `kernelbase.dll`; delegates to `kernelbase!_wsetargv`, `ntdll!RtlExitUserProcess`; reaches syscall(s) `NtAlpcConnectPort`, `NtAlpcSendWaitReceivePort`, `NtClose`.
+Routine `__wgetmainargs` in the Win32 Base subsystem (`kernelbase.dll`) implements wgetmainargs; invokes `kernelbase!_wsetargv`, `ntdll!RtlExitUserProcess`; reaches syscall(s) `NtAlpcConnectPort`, `NtAlpcSendWaitReceivePort`.
 
 - **Internal Behavior / Modes:** Executes 1 conditional branch(es) and 0 loop(s) across ~17 decompiled lines.
 - **Direct Callees:** `kernelbase!_wsetargv`, `ntdll!RtlExitUserProcess`
@@ -50351,7 +50351,7 @@ if (res.has_value() && (*res != 0)) { /* consume *res */ }
 
 **Kind:** `Function` | **Ordinal:** `2009` | **RVA:** `0x11FE00` | **CC:** `cdecl` | **x86 stack:** `0B`
 
-Executes Win32 Base subsystem `amsg exit` operation in `kernelbase.dll`; invoked by `accessibilitycpl!StartList::CreateBreakawayATProcess`, `appinfo!sub_180035FF0`, `authbroker!_CreateAuthHostProcess`.
+Routine `_amsg_exit` in the Win32 Base subsystem (`kernelbase.dll`) implements amsg exit; is called by `accessibilitycpl!StartList::CreateBreakawayATProcess`, `appinfo!sub_180035FF0`.
 
 - **Internal Behavior / Modes:** Straight-line execution (~10 decompiled lines, zero internal branches).
 - **Callers (57 across corpus):** `accessibilitycpl!StartList::CreateBreakawayATProcess`, `appinfo!sub_180035FF0`, `authbroker!_CreateAuthHostProcess`, `d3d10warp!WARPJITOOPServerGetConnectionUUID2`, `desktopshellext!wil::details::lambda_call<<...> >::~lambda_call<<...`, `desktopshellext!ShellHostHelpers::CreateShellHostProcess`
@@ -50371,7 +50371,7 @@ if (auto res = CbNt::Layers::KernelBase::Invoke_amsg_exit(0); !res.has_value()) 
 
 **Kind:** `Function` | **Ordinal:** `2010` | **RVA:** `0x138DC0` | **CC:** `cdecl` | **x86 stack:** `0B`
 
-Executes Win32 Base subsystem `c exit` operation in `kernelbase.dll`; delegates to `kernelbase!doexit`.
+Routine `_c_exit` in the Win32 Base subsystem (`kernelbase.dll`) implements c exit; invokes `kernelbase!doexit`; reports status codes such as `STATUS_SUCCESS`.
 
 - **Internal Behavior / Modes:** Straight-line execution (~7 decompiled lines, zero internal branches).
 - **Direct Callees:** `kernelbase!doexit`
@@ -50387,7 +50387,7 @@ if (auto res = CbNt::Layers::KernelBase::Invoke_c_exit(); !res.has_value()) { /*
 
 **Kind:** `Function` | **Ordinal:** `2011` | **RVA:** `0x138DE0` | **CC:** `cdecl` | **x86 stack:** `0B`
 
-Executes Win32 Base subsystem `cexit` operation in `kernelbase.dll`; delegates to `kernelbase!doexit`.
+Routine `_cexit` in the Win32 Base subsystem (`kernelbase.dll`) implements cexit; invokes `kernelbase!doexit`; reports status codes such as `STATUS_SUCCESS`.
 
 - **Internal Behavior / Modes:** Straight-line execution (~7 decompiled lines, zero internal branches).
 - **Direct Callees:** `kernelbase!doexit`
@@ -50403,7 +50403,7 @@ if (auto res = CbNt::Layers::KernelBase::Invoke_cexit(); !res.has_value()) { /* 
 
 **Kind:** `Function` | **Ordinal:** `2012` | **RVA:** `0x138E00` | **CC:** `cdecl` | **x86 stack:** `0B`
 
-Executes Win32 Base subsystem `exit` operation in `kernelbase.dll`; delegates to `kernelbase!doexit`.
+Routine `_exit` in the Win32 Base subsystem (`kernelbase.dll`) implements exit; invokes `kernelbase!doexit`.
 
 - **Internal Behavior / Modes:** Straight-line execution (~7 decompiled lines, zero internal branches).
 - **Direct Callees:** `kernelbase!doexit`
@@ -50423,7 +50423,7 @@ if (auto res = CbNt::Layers::KernelBase::Invoke_exit(0); !res.has_value()) { /* 
 
 **Kind:** `Function` | **Ordinal:** `2013` | **RVA:** `0xF42C0` | **CC:** `cdecl` | **x86 stack:** `0B`
 
-Executes Win32 Base subsystem `initterm` operation in `kernelbase.dll`; invoked by `cfgmgr32!_CRT_INIT`, `cfgmgr32!_initterm_0`, `fdproxy!_initterm`.
+Routine `_initterm` in the Win32 Base subsystem (`kernelbase.dll`) implements initterm; is called by `cfgmgr32!_CRT_INIT`, `cfgmgr32!_initterm_0`.
 
 - **Internal Behavior / Modes:** Executes 2 conditional branch(es) and 1 loop(s) across ~16 decompiled lines.
 - **Callers (44 across corpus):** `cfgmgr32!_CRT_INIT`, `cfgmgr32!_initterm_0`, `fdproxy!_initterm`, `fdproxy!sub_180001008`, `fontgroupsoverride!_initterm`, `fontgroupsoverride!sub_180001058`
@@ -50444,7 +50444,7 @@ if (auto res = CbNt::Layers::KernelBase::Invoke_initterm(nullptr, nullptr); !res
 
 **Kind:** `Function` | **Ordinal:** `2014` | **RVA:** `0xF6600` | **CC:** `cdecl` | **x86 stack:** `0B`
 
-Executes Win32 Base subsystem `initterm e` operation in `kernelbase.dll`; invoked by `cfgmgr32!_CRT_INIT`, `cfgmgr32!_initterm_e_0`, `fdproxy!_initterm_e`.
+Routine `_initterm_e` in the Win32 Base subsystem (`kernelbase.dll`) implements initterm e; is called by `cfgmgr32!_CRT_INIT`, `cfgmgr32!_initterm_e_0`.
 
 - **Internal Behavior / Modes:** Validates nullable/required pointer parameter(s) before body execution.
 - **Callers (44 across corpus):** `cfgmgr32!_CRT_INIT`, `cfgmgr32!_initterm_e_0`, `fdproxy!_initterm_e`, `fdproxy!sub_180001008`, `fontgroupsoverride!_initterm_e`, `fontgroupsoverride!sub_180001058`
@@ -50466,7 +50466,7 @@ if (res.has_value() && (*res != 0)) { /* consume *res */ }
 
 **Kind:** `Function` | **Ordinal:** `2015` | **RVA:** `0x126CC0` | **CC:** `cdecl` | **x86 stack:** `0B`
 
-Executes Win32 Base subsystem `invalid parameter` operation in `kernelbase.dll`; delegates to `ntdll!RtlCaptureContext`, `ntdll!RtlLookupFunctionEntry`, `ntdll!RtlVirtualUnwind`, `ntdll!DbgPrint`; reaches syscall(s) `NtAlertThreadByThreadIdEx`, `NtQueryVirtualMemory`, `NtSetInformationThread`.
+Routine `_invalid_parameter` in the Win32 Base subsystem (`kernelbase.dll`) implements invalid parameter; invokes `ntdll!RtlCaptureContext`, `ntdll!RtlLookupFunctionEntry`, `ntdll!RtlVirtualUnwind`; reaches syscall(s) `NtAlertThreadByThreadIdEx`, `NtQueryVirtualMemory`.
 
 - **Internal Behavior / Modes:** Validates nullable/required pointer parameter(s) before body execution.
 - **Direct Callees:** `ntdll!RtlCaptureContext`, `ntdll!RtlLookupFunctionEntry`, `ntdll!RtlVirtualUnwind`, `ntdll!memset`, `ntdll!DbgPrint`
@@ -50491,7 +50491,7 @@ if (auto res = CbNt::Layers::KernelBase::Invoke_invalid_parameter(L"", L"", L"",
 
 **Kind:** `Forwarded` | **Ordinal:** `2016` | **CC:** `stdcall` | **Forwards to:** `NTDLL._local_unwind`
 
-Executes NtCrt `local unwind` operation in `ntdll.dll`; delegates to `ntdll!RtlUnwind` (initiates an unwind of procedure call frames); reaches syscall(s) `NtAlertThreadByThreadIdEx`, `NtContinue`, `NtContinueEx`. (Forwarded directly from `kernelbase!_local_unwind` to `NTDLL._local_unwind`.)
+Export `_local_unwind` in `kernelbase.dll` implements local unwind; it resolves at load time via PE export forwarding to `NTDLL._local_unwind`; reaches `ntdll!_local_unwind` and transitions through `NtAlertThreadByThreadIdEx`, `NtContinue`.
 
 - **Internal Behavior / Modes:** PE export forwarder resolving to `ntdll!_local_unwind`; Straight-line execution (~7 decompiled lines, zero internal branches).
 - **Direct Callees:** `ntdll!_local_unwind`
@@ -50513,7 +50513,7 @@ if (auto res = CbNt::Layers::KernelBase::Invoke_local_unwind(nullptr, nullptr); 
 
 **Kind:** `Function` | **Ordinal:** `2017` | **RVA:** `0xAF740` | **CC:** `cdecl` | **x86 stack:** `0B`
 
-Executes Win32 Base subsystem `onexit` operation in `kernelbase.dll`; delegates to `ntdll!RtlEnterCriticalSection`, `kernelbase!_dllonexit3_nolock`, `ntdll!RtlLeaveCriticalSection`; reaches syscall(s) `NtAllocateVirtualMemory`, `NtClose`, `NtContinueEx`; synchronizes via `RtlEnterCriticalSection`.
+Routine `_onexit` in the Win32 Base subsystem (`kernelbase.dll`) implements onexit; invokes `ntdll!RtlEnterCriticalSection`, `kernelbase!_dllonexit3_nolock`, `ntdll!RtlLeaveCriticalSection`; reaches syscall(s) `NtAllocateVirtualMemory`, `NtClose`.
 
 - **Internal Behavior / Modes:** Acquires synchronization primitive(s): `RtlEnterCriticalSection`.
 - **Synchronization / Locks:** `RtlEnterCriticalSection`, `Critical Section`
@@ -50537,7 +50537,7 @@ if (res.has_value() && (*res != nullptr)) { /* consume *res */ }
 
 **Kind:** `Function` | **Ordinal:** `2018` | **RVA:** `0x126F10` | **CC:** `cdecl` | **x86 stack:** `0B`
 
-Executes Win32 Base subsystem `purecall` operation in `kernelbase.dll`; delegates to `kernelbase!RaiseException` (raises an exception in the calling thread); reaches syscall(s) `NtAlertThreadByThreadIdEx`, `NtAllocateVirtualMemory`, `NtContinue`.
+Compatibility stub `_purecall` in the Win32 Base subsystem (`kernelbase.dll`) preserves ABI entry-point presence for legacy callers and returns `STATUS_NOT_IMPLEMENTED` without modifying state.
 
 - **Internal Behavior / Modes:** Straight-line execution (~7 decompiled lines, zero internal branches).
 - **Direct Callees:** `kernelbase!RaiseException`
@@ -50556,7 +50556,7 @@ if (res.has_value() && (*res != 0)) { /* consume *res */ }
 
 **Kind:** `Function` | **Ordinal:** `2019` | **RVA:** `0x126F30` | **CC:** `cdecl` | **x86 stack:** `0B`
 
-Executes Win32 Base subsystem `time64` operation in `kernelbase.dll`; delegates to `kernelbase!GetSystemTimeAsFileTime` (retrieves the current system date and time).
+Routine `_time64` in the Win32 Base subsystem (`kernelbase.dll`) implements time 64; invokes `kernelbase!GetSystemTimeAsFileTime`.
 
 - **Internal Behavior / Modes:** Validates nullable/required pointer parameter(s) before body execution.
 - **Direct Callees:** `kernelbase!GetSystemTimeAsFileTime`
@@ -50579,7 +50579,7 @@ if (res.has_value()) { /* consume *res */ }
 
 **Kind:** `Function` | **Ordinal:** `2020` | **RVA:** `0xAF630` | **CC:** `cdecl` | **x86 stack:** `0B`
 
-Executes Win32 Base subsystem `atexit` operation in `kernelbase.dll`; delegates to `kernelbase!_onexit`; reaches syscall(s) `NtAllocateVirtualMemory`, `NtClose`, `NtContinueEx`.
+Routine `atexit` in the Win32 Base subsystem (`kernelbase.dll`) implements atexit; invokes `kernelbase!_onexit`; reaches syscall(s) `NtAllocateVirtualMemory`, `NtClose`.
 
 - **Internal Behavior / Modes:** Straight-line execution (~7 decompiled lines, zero internal branches).
 - **Direct Callees:** `kernelbase!_onexit`
@@ -50602,7 +50602,7 @@ if (res.has_value() && (*res != 0)) { /* consume *res */ }
 
 **Kind:** `Function` | **Ordinal:** `2021` | **RVA:** `0x117E40` | **CC:** `cdecl` | **x86 stack:** `0B`
 
-Executes Win32 Base subsystem `exit` operation in `kernelbase.dll`; delegates to `kernelbase!doexit`.
+Routine `exit` in the Win32 Base subsystem (`kernelbase.dll`) implements exit; invokes `kernelbase!doexit`.
 
 - **Internal Behavior / Modes:** Straight-line execution (~7 decompiled lines, zero internal branches).
 - **Direct Callees:** `kernelbase!doexit`
@@ -50622,7 +50622,7 @@ if (auto res = CbNt::Layers::KernelBase::Invokeexit(0); !res.has_value()) { /* h
 
 **Kind:** `Function` | **Ordinal:** `2022` | **RVA:** `0xE46E0` | **CC:** `cdecl` | **x86 stack:** `0B`
 
-Executes Win32 Base subsystem `hgets` operation in `kernelbase.dll`; delegates to `ntdll!NtQueryInformationFile`, `ntdll!NtSetInformationFile`, `kernelbase!ReadFile`, `kernelbase!SetFilePointerEx`; reaches syscall(s) `NtQueryInformationFile`, `NtSetInformationFile`, `NtReadFile`; propagates failure codes via `SetLastError()`.
+Routine `hgets` in the Win32 Base subsystem (`kernelbase.dll`) implements hgets; invokes `ntdll!NtQueryInformationFile`, `ntdll!NtSetInformationFile`, `kernelbase!ReadFile`; reaches syscall(s) `NtQueryInformationFile`, `NtSetInformationFile` and returns object handle.
 
 - **Internal Behavior / Modes:** Translates failing `NTSTATUS` into Win32 `GetLastError()` via `BaseSetLastNTError`; Validates nullable/required pointer parameter(s) before body execution.
 - **Direct Callees:** `ntdll!NtQueryInformationFile`, `ntdll!NtSetInformationFile`, `kernelbase!ReadFile`, `kernelbase!SetFilePointerEx`, `kernelbase!BaseSetLastNTError`, `ntdll!RtlSetLastWin32Error`
@@ -50647,7 +50647,7 @@ if (res.has_value() && (*res != nullptr)) { /* consume *res */ }
 
 **Kind:** `Function` | **Ordinal:** `2023` | **RVA:** `0x138E20` | **CC:** `cdecl` | **x86 stack:** `0B`
 
-Executes Win32 Base subsystem `hwprintf` operation in `kernelbase.dll`; delegates to `kernelbase!vhwprintf_s`.
+Routine `hwprintf` in the Win32 Base subsystem (`kernelbase.dll`) implements hwprintf; invokes `kernelbase!vhwprintf_s`.
 
 - **Internal Behavior / Modes:** Thin forwarding/tail-call wrapper delegating directly to inner implementation.
 - **Direct Callees:** `kernelbase!vhwprintf_s`
@@ -50957,7 +50957,7 @@ const auto result = CbNt::Layers::KernelBase::InvokelstrlenW(L"Q2x").value();
 
 **Kind:** `Function` | **Ordinal:** `2036` | **RVA:** `0x126FA0` | **CC:** `cdecl` | **x86 stack:** `0B`
 
-Executes Win32 Base subsystem `time` operation in `kernelbase.dll`; delegates to `kernelbase!GetSystemTimeAsFileTime` (retrieves the current system date and time).
+Routine `time` in the Win32 Base subsystem (`kernelbase.dll`) implements time; invokes `kernelbase!GetSystemTimeAsFileTime`.
 
 - **Internal Behavior / Modes:** Validates nullable/required pointer parameter(s) before body execution.
 - **Direct Callees:** `kernelbase!GetSystemTimeAsFileTime`
@@ -50980,7 +50980,7 @@ if (res.has_value()) { /* consume *res */ }
 
 **Kind:** `Function` | **Ordinal:** `2037` | **RVA:** `0x139030` | **CC:** `cdecl` | **x86 stack:** `0B`
 
-Executes Win32 Base subsystem `wprintf` operation in `kernelbase.dll`; delegates to `kernelbase!vhwprintf_s`.
+Routine `wprintf` in the Win32 Base subsystem (`kernelbase.dll`) implements wprintf; invokes `kernelbase!vhwprintf_s`.
 
 - **Internal Behavior / Modes:** Thin forwarding/tail-call wrapper delegating directly to inner implementation.
 - **Direct Callees:** `kernelbase!vhwprintf_s`

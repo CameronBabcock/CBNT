@@ -18,20 +18,11 @@ Project("{2150E333-8FDC-42A3-9474-1A3956D46DE8}") = "04. Solution Items", "04. S
 		Build\Dependencies.props = Build\Dependencies.props
 		Build\TestSettings.props = Build\TestSettings.props
 		.clang-format = .clang-format
-		NOTICE.md = NOTICE.md
-		CONTRIBUTING.md = CONTRIBUTING.md
-		SECURITY.md = SECURITY.md
-		Documentation\SDK_Guide.md = Documentation\SDK_Guide.md
-		Documentation\Reference\INDEX.md = Documentation\Reference\INDEX.md
-		Audit\AUDIT_REPORT.md = Audit\AUDIT_REPORT.md
-		Audit\TEST_COVERAGE_CHECKLIST.md = Audit\TEST_COVERAGE_CHECKLIST.md
-		Audit\cbnt_audit_summary.json = Audit\cbnt_audit_summary.json
-		ports\cbnt\vcpkg.json = ports\cbnt\vcpkg.json
-		ports\cbnt\portfile.cmake = ports\cbnt\portfile.cmake
-		Packaging\cbnt.nuspec = Packaging\cbnt.nuspec
-		Tools\cbnt_doc.py = Tools\cbnt_doc.py
-		Tools\diff_api_baselines.py = Tools\diff_api_baselines.py
-		Tools\update_gtest_baselines.py = Tools\update_gtest_baselines.py
+		PLAN.md = PLAN.md
+		ARCHITECTURE.md = ARCHITECTURE.md
+		PROGRESS.md = PROGRESS.md
+		COVERAGE.md = COVERAGE.md
+		BLOCKERS.md = BLOCKERS.md
 	EndProjectSection
 EndProject
 Project("{8BC9CEB8-8B4A-11D0-8D11-00A0C91BC942}") = "CBNT.Headers", "Projects\CBNT.Headers\CBNT.Headers.vcxproj", "{62288589-D740-5AD4-8C10-D5600BDD673F}"

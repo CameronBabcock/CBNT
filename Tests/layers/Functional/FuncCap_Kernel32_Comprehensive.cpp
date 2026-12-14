@@ -89,8 +89,8 @@ int ChildK32ExitProcess()
 
 int ChildK32TerminateProcess()
 {
-    static_cast<void>(K32::InvokeTerminateProcess(::GetCurrentProcess(), 82U));
-    return 1;
+    const auto rTerm = K32::InvokeTerminateProcess(::GetCurrentProcess(), 82U);
+    return (rTerm.has_value() && *rTerm != 0) ? 99 : 1;
 }
 
 int ChildK32FatalExit()

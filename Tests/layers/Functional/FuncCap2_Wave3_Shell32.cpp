@@ -572,7 +572,7 @@ int ChildWave3Shell32Isolated()
     void* hDeskNull = nullptr;
     DWORD deskEx = 0U;
     if (!RunSh32Seh([&] { hDeskNull = SH32::InvokeOrdinal_200(nullptr).value_or(nullptr); }, &deskEx)) return 92;
-    if (deskEx == 0U && hDeskNull != nullptr) static_cast<void>(SH32::InvokeOrdinal_206(hDeskNull));
+    if (deskEx == 0U && hDeskNull != nullptr) { const auto rRel206 = SH32::InvokeOrdinal_206(hDeskNull); childVerify.VerifyCond(rRel206.has_value() && *rRel206 < 0x1000U, "InvokeOrdinal_206"); }
     childVerify.VerifyEq(SH32::InvokeOrdinal_201(nullptr), 0ULL, "InvokeOrdinal_201");         // SHDesktopMessageLoop(null)
     childVerify.VerifyEq(SH32::InvokeOrdinal_201(nullptr), 0ULL, "InvokeOrdinal_201[repeat]");
     if (hDesk != nullptr)

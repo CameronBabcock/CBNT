@@ -46,14 +46,14 @@ ObjectAttributes MakeOa(UnicodeString* name, std::uint32_t attrs = 0x00000040UL,
 
 int ChildNtTerm55()
 {
-    static_cast<void>(InvokeNtTerminateProcess(std::bit_cast<NtHandle>(static_cast<std::intptr_t>(-1)), static_cast<NtStatus>(55U)));
-    return 1;
+    const auto rNt = InvokeNtTerminateProcess(std::bit_cast<NtHandle>(static_cast<std::intptr_t>(-1)), static_cast<NtStatus>(55U));
+    return (rNt.has_value() && *rNt == 0) ? 99 : 1;
 }
 
 int ChildZwTerm56()
 {
-    static_cast<void>(InvokeZwTerminateProcess(std::bit_cast<NtHandle>(static_cast<std::intptr_t>(-1)), static_cast<NtStatus>(56U)));
-    return 1;
+    const auto rZw = InvokeZwTerminateProcess(std::bit_cast<NtHandle>(static_cast<std::intptr_t>(-1)), static_cast<NtStatus>(56U));
+    return (rZw.has_value() && *rZw == 0) ? 99 : 1;
 }
 
 const ChildSpecRegistrar kRegNt55("ntdll_term_55", &ChildNtTerm55);

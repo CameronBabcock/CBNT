@@ -2013,7 +2013,7 @@ static const Fix::ChildSpecRegistrar kRegCrossHostSession1DesktopAndShell(
 // 1. Kernel32 & KernelBase Host-Dependent Queries (Portable Across Hosts/OS)
 // ============================================================================
 
-TEST(FuncMulti_CrossHost_PortableRaii, Kernel32AndKernelBaseHostQueries)
+TEST(Func_CrossHost_PortableRaii, Kernel32AndKernelBaseHostQueries)
 {
     Fix::ScopedHandleLeakGuard handleGuard;
     {
@@ -2463,7 +2463,7 @@ TEST(FuncMulti_CrossHost_PortableRaii, Kernel32AndKernelBaseHostQueries)
 // 2. Kernel32/KernelBase Beep, Werp, Display, AppModel, Directory Services & GPO
 // ============================================================================
 
-TEST(FuncMulti_CrossHost_PortableRaii, KernelSubsystemWerpDisplayAppModelDsAndGpo)
+TEST(Func_CrossHost_PortableRaii, KernelSubsystemWerpDisplayAppModelDsAndGpo)
 {
     // A. Beep (0ms silent no-op; placed outside handle-delta snapshot since AudioSrv may cache lazy handles)
     {
@@ -2525,7 +2525,7 @@ TEST(FuncMulti_CrossHost_PortableRaii, KernelSubsystemWerpDisplayAppModelDsAndGp
                 depCtx = 0ULL;
                 if (ctxPtr != nullptr)
                 {
-                    static_cast<void>(KernelBase::InvokeRemovePackageDependency(ctxPtr));
+                    CbNt::Testing::ExpectStatusZeroOrNeg(KernelBase::InvokeRemovePackageDependency(ctxPtr), "RemovePackageDependency");
                 }
             }
             if (fullName != nullptr)
@@ -2588,7 +2588,7 @@ TEST(FuncMulti_CrossHost_PortableRaii, KernelSubsystemWerpDisplayAppModelDsAndGp
         ExpectBoolFlag(rGpo, "GetGPOListInternalA[valid_out]");
         if (pGpoList != nullptr)
         {
-            static_cast<void>(KernelBase::InvokeFreeGPOListInternalA(pGpoList));
+            CbNt::Testing::ExpectBoolFlag(KernelBase::InvokeFreeGPOListInternalA(pGpoList), "FreeGPOListInternalA");
         }
     }
 }
@@ -2597,7 +2597,7 @@ TEST(FuncMulti_CrossHost_PortableRaii, KernelSubsystemWerpDisplayAppModelDsAndGp
 // 3. UcrtBase Low-I/O & Drives (Real ScopedTempFile + RAII fd + Invalid fd)
 // ============================================================================
 
-TEST(FuncMulti_CrossHost_PortableRaii, UcrtBaseLowIoAndDrives)
+TEST(Func_CrossHost_PortableRaii, UcrtBaseLowIoAndDrives)
 {
     const auto rWarmDrv = UcrtBase::Invoke_o_getdrives();
     ASSERT_TRUE(rWarmDrv.has_value());
@@ -2725,7 +2725,7 @@ TEST(FuncMulti_CrossHost_PortableRaii, UcrtBaseLowIoAndDrives)
 // 4. Gdi32Full & User32 Portable RAII (Metafile, VariationStore, Icons, MSG)
 // ============================================================================
 
-TEST(FuncMulti_CrossHost_PortableRaii, Gdi32FullAndUser32PortableRaii)
+TEST(Func_CrossHost_PortableRaii, Gdi32FullAndUser32PortableRaii)
 {
     const std::wstring user32Path = System32FilePathW(L"user32.dll");
     ASSERT_FALSE(user32Path.empty());
@@ -2939,7 +2939,7 @@ TEST(FuncMulti_CrossHost_PortableRaii, Gdi32FullAndUser32PortableRaii)
 // 5. Shell32 & ShlwApi Portable RAII (Executables, Cabinet, Commands, Ordinals)
 // ============================================================================
 
-TEST(FuncMulti_CrossHost_PortableRaii, Shell32AndShlwApiPortableRaii)
+TEST(Func_CrossHost_PortableRaii, Shell32AndShlwApiPortableRaii)
 {
     const std::wstring cmdPathW = System32FilePathW(L"cmd.exe");
     const std::string cmdPathA = WideToAnsi(cmdPathW);
@@ -3281,7 +3281,7 @@ TEST(FuncMulti_CrossHost_PortableRaii, Shell32AndShlwApiPortableRaii)
 // 6. AdvApi32, CfgMgr32, ComBase, NCrypt, RpcRt4, SecHost & Ws2_32 Read-Only Flows
 // ============================================================================
 
-TEST(FuncMulti_CrossHost_PortableRaii, AdvApi32CfgMgr32ComBaseNCryptRpcAndWs2ReadOnly)
+TEST(Func_CrossHost_PortableRaii, AdvApi32CfgMgr32ComBaseNCryptRpcAndWs2ReadOnly)
 {
     // A. AdvApi32::GetLocalManagedApplications (RAII LocalFree)
     {
@@ -3476,7 +3476,7 @@ TEST(FuncMulti_CrossHost_PortableRaii, AdvApi32CfgMgr32ComBaseNCryptRpcAndWs2Rea
 // 7. DnsApi Read-Only Cache, Legacy NetInfo & Zero-Trust DNS Queries
 // ============================================================================
 
-TEST(FuncMulti_CrossHost_PortableRaii, DnsApiReadOnlyCacheAndZeroTrustQueries)
+TEST(Func_CrossHost_PortableRaii, DnsApiReadOnlyCacheAndZeroTrustQueries)
 {
     // A. DnsAcquireContextHandle_A & DnsAcquireContextHandle_W (RAII DnsReleaseContextHandle)
     {
@@ -3764,7 +3764,7 @@ TEST(FuncMulti_CrossHost_PortableRaii, DnsApiReadOnlyCacheAndZeroTrustQueries)
 // 8. Child-Isolated Privileged, Thread-State & Stateful DnsApi Probes
 // ============================================================================
 
-TEST(FuncMulti_CrossHost_PortableRaii, ChildIsolatedPrivilegedAndStatefulApis)
+TEST(Func_CrossHost_PortableRaii, ChildIsolatedPrivilegedAndStatefulApis)
 {
     auto runOkChild = [](const char* const spec) {
         const auto r = Fix::RunSelfChildProbe(spec, 20000U);
@@ -3786,7 +3786,7 @@ TEST(FuncMulti_CrossHost_PortableRaii, ChildIsolatedPrivilegedAndStatefulApis)
 // 9. Server 2025 / Session-1 / Azure VM Portable RAII & Callback-Safe Suite
 // ============================================================================
 
-TEST(FuncMulti_CrossHost_PortableRaii, CiServer2025PortableAndCallbackSafeRaii)
+TEST(Func_CrossHost_PortableRaii, CiServer2025PortableAndCallbackSafeRaii)
 {
     // Compare cold-start results with the subsequent calls inside the leak checks.
     std::int32_t firstEsc{};

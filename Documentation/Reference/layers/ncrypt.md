@@ -35,7 +35,7 @@ if (res.has_value() && (*res >= 0)) { /* consume *res */ }
 
 **Kind:** `Forwarded` | **Ordinal:** `2` | **CC:** `stdcall` | **x86 stack:** `24B` | **Forwards to:** `BCRYPT.BCryptAddContextFunctionProvider`
 
-Adds context function provider within the CNG cryptographic; delegates to `bcrypt!ValidateTableId`, `bcrypt!ValidateInterfaceId`, `bcrypt!IoPack_Configuration_ParamBlock`, `bcrypt!SafeAllocaAllocateFromHeap`. (Forwarded directly from `ncrypt!BCryptAddContextFunctionProvider` to `BCRYPT.BCryptAddContextFunctionProvider`.)
+Export `BCryptAddContextFunctionProvider` in `ncrypt.dll` adds context function provider; it resolves at load time via PE export forwarding to `BCRYPT.BCryptAddContextFunctionProvider`; reaches `bcrypt!BCryptAddContextFunctionProvider`.
 
 - **Internal Behavior / Modes:** PE export forwarder resolving to `bcrypt!BCryptAddContextFunctionProvider`; Validates nullable/required pointer parameter(s) before body execution.
 - **Direct Callees:** `bcrypt!BCryptAddContextFunctionProvider`
@@ -1240,7 +1240,7 @@ if (res.has_value() && (*res >= 0)) { /* consume *res */ }
 
 **Kind:** `Forwarded` | **Ordinal:** `49` | **CC:** `stdcall` | **x86 stack:** `12B` | **Forwards to:** `BCRYPT.BCryptRegisterProvider`
 
-Registers provider within the CNG cryptographic; delegates to `bcrypt!BcpIsValidString`, `bcrypt!BcpIsValidProviderReg`, `bcrypt!IoPack_Registration_ParamBlock`, `bcrypt!SafeAllocaAllocateFromHeap`. (Forwarded directly from `ncrypt!BCryptRegisterProvider` to `BCRYPT.BCryptRegisterProvider`.)
+Export `BCryptRegisterProvider` in `ncrypt.dll` registers provider; it resolves at load time via PE export forwarding to `BCRYPT.BCryptRegisterProvider`; reaches `bcrypt!BCryptRegisterProvider`.
 
 - **Internal Behavior / Modes:** PE export forwarder resolving to `bcrypt!BCryptRegisterProvider`; Validates nullable/required pointer parameter(s) before body execution.
 - **Direct Callees:** `bcrypt!BCryptRegisterProvider`
@@ -1287,7 +1287,7 @@ if (res.has_value() && (*res >= 0)) { /* consume *res */ }
 
 **Kind:** `Forwarded` | **Ordinal:** `51` | **CC:** `stdcall` | **x86 stack:** `20B` | **Forwards to:** `BCRYPT.BCryptRemoveContextFunctionProvider`
 
-Removes context function provider within the CNG cryptographic; delegates to `bcrypt!ValidateTableId`, `bcrypt!ValidateInterfaceId`, `bcrypt!IoPack_Configuration_ParamBlock`, `bcrypt!SafeAllocaAllocateFromHeap`. (Forwarded directly from `ncrypt!BCryptRemoveContextFunctionProvider` to `BCRYPT.BCryptRemoveContextFunctionProvider`.)
+Export `BCryptRemoveContextFunctionProvider` in `ncrypt.dll` removes context function provider; it resolves at load time via PE export forwarding to `BCRYPT.BCryptRemoveContextFunctionProvider`; reaches `bcrypt!BCryptRemoveContextFunctionProvider`.
 
 - **Internal Behavior / Modes:** PE export forwarder resolving to `bcrypt!BCryptRemoveContextFunctionProvider`; Validates nullable/required pointer parameter(s) before body execution.
 - **Direct Callees:** `bcrypt!BCryptRemoveContextFunctionProvider`
@@ -1367,7 +1367,7 @@ if (res.has_value() && (*res >= 0)) { /* consume *res */ }
 
 **Kind:** `Forwarded` | **Ordinal:** `54` | **CC:** `stdcall` | **x86 stack:** `4B` | **Forwards to:** `BCRYPT.BCryptSetAuditingInterface`
 
-Updates or configures auditing interface within the CNG cryptographic; delegates to `kernel32!GetCurrentProcess`, `kernelbase!OpenProcessToken`, `kernelbase!GetLastError`, `kernelbase!PrivilegeCheck`; reaches syscall(s) `NtOpenProcessToken`, `NtPrivilegeCheck`, `NtAllocateVirtualMemory`. (Forwarded directly from `ncrypt!BCryptSetAuditingInterface` to `BCRYPT.BCryptSetAuditingInterface`.)
+Export `BCryptSetAuditingInterface` in `ncrypt.dll` configures auditing interface; it resolves at load time via PE export forwarding to `BCRYPT.BCryptSetAuditingInterface`; reaches `bcrypt!BCryptSetAuditingInterface` and transitions through `NtOpenProcessToken`, `NtPrivilegeCheck`.
 
 - **Internal Behavior / Modes:** PE export forwarder resolving to `bcrypt!BCryptSetAuditingInterface`; Validates nullable/required pointer parameter(s) before body execution.
 - **Direct Callees:** `bcrypt!BCryptSetAuditingInterface`
@@ -1492,7 +1492,7 @@ if (res.has_value() && (*res >= 0)) { /* consume *res */ }
 
 **Kind:** `Forwarded` | **Ordinal:** `59` | **CC:** `stdcall` | **x86 stack:** `4B` | **Forwards to:** `BCRYPT.BCryptUnregisterProvider`
 
-Unregisters provider within the CNG cryptographic; delegates to `bcrypt!IoPack_Registration_ParamBlock`, `bcrypt!SafeAllocaAllocateFromHeap`, `bcrypt!IoCallKernelDriver`, `bcrypt!WinErrorToNtStatus`. (Forwarded directly from `ncrypt!BCryptUnregisterProvider` to `BCRYPT.BCryptUnregisterProvider`.)
+Export `BCryptUnregisterProvider` in `ncrypt.dll` unregisters provider; it resolves at load time via PE export forwarding to `BCRYPT.BCryptUnregisterProvider`; reaches `bcrypt!BCryptUnregisterProvider`.
 
 - **Internal Behavior / Modes:** PE export forwarder resolving to `bcrypt!BCryptUnregisterProvider`; Validates nullable/required pointer parameter(s) before body execution.
 - **Direct Callees:** `bcrypt!BCryptUnregisterProvider`
@@ -1547,9 +1547,9 @@ Retrieves isolation server interface within the CNG key storage; operates direct
 
 | # | Parameter | Type | Dir | Size (x64/x86) | Description |
 | ---: | :--- | :--- | :---: | :---: | :--- |
-| 0 | `unused1` | `std::uintptr_t` | `in` | `8/4B` | Value parameter (`std::uintptr_t`) specifying unused1. |
-| 1 | `unused2` | `std::uintptr_t` | `in` | `8/4B` | Value parameter (`std::uintptr_t`) specifying unused2. |
-| 2 | `unused3` | `std::uintptr_t` | `in` | `8/4B` | Value parameter (`std::uintptr_t`) specifying unused3. |
+| 0 | `reservedAbiField` | `std::uintptr_t` | `in` | `8/4B` | Reserved `std::uintptr_t` ABI slot not read by `GetIsolationServerInterface` in CNG key storage; callers should pass zero for calling-convention compatibility. |
+| 1 | `reservedAbiFieldPrimary` | `std::uintptr_t` | `in` | `8/4B` | Reserved `std::uintptr_t` ABI slot not read by `GetIsolationServerInterface` in CNG key storage; callers should pass zero for calling-convention compatibility. |
+| 2 | `reservedAbiFieldSecondary` | `std::uintptr_t` | `in` | `8/4B` | Reserved `std::uintptr_t` ABI slot not read by `GetIsolationServerInterface` in CNG key storage; callers should pass zero for calling-convention compatibility. |
 
 - **Returns:** `HRESULT` / `SECURITY_STATUS` (`0` = `S_OK` / `ERROR_SUCCESS`; negative values indicate failure) or boolean/count per API convention.
 - **Possible Error / Status Codes:** `ERROR_PROC_NOT_FOUND`
@@ -1569,9 +1569,9 @@ Retrieves key storage interface within the CNG key storage; operates directly in
 
 | # | Parameter | Type | Dir | Size (x64/x86) | Description |
 | ---: | :--- | :--- | :---: | :---: | :--- |
-| 0 | `unused1` | `std::uintptr_t` | `in` | `8/4B` | Value parameter (`std::uintptr_t`) specifying unused1. |
-| 1 | `unused2` | `std::uintptr_t` | `in` | `8/4B` | Value parameter (`std::uintptr_t`) specifying unused2. |
-| 2 | `unused3` | `std::uintptr_t` | `in` | `8/4B` | Value parameter (`std::uintptr_t`) specifying unused3. |
+| 0 | `reservedAbiField` | `std::uintptr_t` | `in` | `8/4B` | Reserved `std::uintptr_t` ABI slot not read by `GetKeyStorageInterface` in CNG key storage; callers should pass zero for calling-convention compatibility. |
+| 1 | `reservedAbiFieldPrimary` | `std::uintptr_t` | `in` | `8/4B` | Reserved `std::uintptr_t` ABI slot not read by `GetKeyStorageInterface` in CNG key storage; callers should pass zero for calling-convention compatibility. |
+| 2 | `reservedAbiFieldSecondary` | `std::uintptr_t` | `in` | `8/4B` | Reserved `std::uintptr_t` ABI slot not read by `GetKeyStorageInterface` in CNG key storage; callers should pass zero for calling-convention compatibility. |
 
 - **Returns:** `HRESULT` / `SECURITY_STATUS` (`0` = `S_OK` / `ERROR_SUCCESS`; negative values indicate failure) or boolean/count per API convention.
 - **Possible Error / Status Codes:** `ERROR_PROC_NOT_FOUND`
@@ -1591,9 +1591,9 @@ Retrieves s channel interface within the CNG key storage; operates directly in `
 
 | # | Parameter | Type | Dir | Size (x64/x86) | Description |
 | ---: | :--- | :--- | :---: | :---: | :--- |
-| 0 | `unused1` | `std::uintptr_t` | `in` | `8/4B` | Value parameter (`std::uintptr_t`) specifying unused1. |
-| 1 | `unused2` | `std::uintptr_t` | `in` | `8/4B` | Value parameter (`std::uintptr_t`) specifying unused2. |
-| 2 | `unused3` | `std::uintptr_t` | `in` | `8/4B` | Value parameter (`std::uintptr_t`) specifying unused3. |
+| 0 | `reservedAbiField` | `std::uintptr_t` | `in` | `8/4B` | Reserved `std::uintptr_t` ABI slot not read by `GetSChannelInterface` in CNG key storage; callers should pass zero for calling-convention compatibility. |
+| 1 | `reservedAbiFieldPrimary` | `std::uintptr_t` | `in` | `8/4B` | Reserved `std::uintptr_t` ABI slot not read by `GetSChannelInterface` in CNG key storage; callers should pass zero for calling-convention compatibility. |
+| 2 | `reservedAbiFieldSecondary` | `std::uintptr_t` | `in` | `8/4B` | Reserved `std::uintptr_t` ABI slot not read by `GetSChannelInterface` in CNG key storage; callers should pass zero for calling-convention compatibility. |
 
 - **Returns:** `HRESULT` / `SECURITY_STATUS` (`0` = `S_OK` / `ERROR_SUCCESS`; negative values indicate failure) or boolean/count per API convention.
 - **Possible Error / Status Codes:** `ERROR_PROC_NOT_FOUND`
@@ -1606,7 +1606,7 @@ if (res.has_value() && (*res >= 0)) { /* consume *res */ }
 
 **Kind:** `Function` | **Ordinal:** `64` | **RVA:** `0xA180` | **CC:** `stdcall` | **x86 stack:** `4B`
 
-Closes key protector within the CNG key storage; delegates to `ncrypt!UnloadProvider`, `ncrypt!MSCryptFree`.
+Routine `NCryptCloseKeyProtector` in the CNG key storage provider library (`ncrypt.dll`) closes key protector; invokes `ncrypt!UnloadProvider`, `ncrypt!MSCryptFree`, `ncrypt!WPP_SF_sDsd`; reports status codes such as `NTE_INVALID_HANDLE` and returns HRESULT.
 
 - **Internal Behavior / Modes:** Validates nullable/required pointer parameter(s) before body execution.
 - **Synchronization / Locks:** `Interlocked Atomic`
@@ -1734,7 +1734,7 @@ const auto entry = CbNt::Layers::NCrypt::ResolveNCryptCreateProtectionDescriptor
 
 **Kind:** `Function` | **Ordinal:** `69` | **RVA:** `0x1AC50` | **CC:** `stdcall` | **Min Build:** `26340`
 
-Executes CNG key storage `decapsulate` operation in `ncrypt.dll`; delegates to `ncrypt!ValidateClientKeyHandle`, `ncrypt!DebugTraceError`, `ncrypt!EtwLogNCryptOperationFailed`, `ncrypt!NormalizeNteStatus`.
+Routine `NCryptDecapsulate` in the CNG key storage provider library (`ncrypt.dll`) implements decapsulate; invokes `ncrypt!WPP_SF_PD`, `ncrypt!ValidateClientKeyHandle`, `ncrypt!DebugTraceError`; reports status codes such as `NTE_INVALID_PARAMETER`, `NTE_INVALID_HANDLE` and returns HRESULT.
 
 - **Internal Behavior / Modes:** Checks flag/bitmask branch(es): `dwFlags & 0x40`; Validates nullable/required pointer parameter(s) before body execution.
 - **Direct Callees:** `ncrypt!WPP_SF_PD`, `ncrypt!ValidateClientKeyHandle`, `ncrypt!DebugTraceError`, `ncrypt!EtwLogNCryptOperationFailed`, `ncrypt!NormalizeNteStatus`
@@ -1845,7 +1845,7 @@ if (res.has_value() && (*res >= 0)) { /* consume *res */ }
 
 **Kind:** `Function` | **Ordinal:** `73` | **RVA:** `0x1BF60` | **CC:** `stdcall` | **x86 stack:** `12B`
 
-Duplicates key protector handle within the CNG key storage; delegates to `ncrypt!DebugTraceError`.
+Routine `NCryptDuplicateKeyProtectorHandle` in the CNG key storage provider library (`ncrypt.dll`) duplicates key protector handle; invokes `ncrypt!WPP_SF_qD`, `ncrypt!DebugTraceError`.
 
 - **Internal Behavior / Modes:** Validates nullable/required pointer parameter(s) before body execution.
 - **Synchronization / Locks:** `Interlocked Atomic`
@@ -1855,9 +1855,9 @@ Duplicates key protector handle within the CNG key storage; delegates to `ncrypt
 
 | # | Parameter | Type | Dir | Size (x64/x86) | Description |
 | ---: | :--- | :--- | :---: | :---: | :--- |
-| 0 | `contextValue` | `std::uintptr_t` | `in, opt` | `8/4B` | Value parameter (`std::uintptr_t`) specifying context value. |
+| 0 | `__int64` | `std::uintptr_t` | `in, opt` | `8/4B` | `std::uintptr_t` argument forwarded by `NCryptDuplicateKeyProtectorHandle` directly into `WPP_SF_qD` (slot 3) during CNG key or cryptographic provider processing. |
 | 1 | `outInt64` | `std::int64_t*` | `out` | `8/4B` | Pointer (`std::int64_t*`) to caller-supplied storage receiving out int64 on output. |
-| 2 | `contextValue2` | `std::uintptr_t` | `in, opt` | `8/4B` | Value parameter (`std::uintptr_t`) specifying context value2. |
+| 2 | `__int64Primary` | `std::uintptr_t` | `in, opt` | `8/4B` | `std::uintptr_t` argument (`__int64Primary`) recovered from cross-module export declaration for CNG key or cryptographic provider routine `NCryptDuplicateKeyProtectorHandle`. |
 
 - **Returns:** Returns `std::uint32_t`.
 - **Possible Error / Status Codes:** `NTE_INVALID_PARAMETER`
@@ -1871,7 +1871,7 @@ if (res.has_value()) { /* consume *res */ }
 
 **Kind:** `Function` | **Ordinal:** `74` | **RVA:** `0x1AE40` | **CC:** `stdcall` | **Min Build:** `26340`
 
-Executes CNG key storage `encapsulate` operation in `ncrypt.dll`; delegates to `ncrypt!ValidateClientKeyHandle`, `ncrypt!DebugTraceError`, `ncrypt!EtwLogNCryptOperationFailed`, `ncrypt!NormalizeNteStatus`.
+Routine `NCryptEncapsulate` in the CNG key storage provider library (`ncrypt.dll`) implements encapsulate; invokes `ncrypt!WPP_SF_PD`, `ncrypt!ValidateClientKeyHandle`, `ncrypt!DebugTraceError`; reports status codes such as `NTE_INVALID_PARAMETER`, `NTE_INVALID_HANDLE` and returns HRESULT.
 
 - **Internal Behavior / Modes:** Checks flag/bitmask branch(es): `dwFlags & 0x40`; Validates nullable/required pointer parameter(s) before body execution.
 - **Direct Callees:** `ncrypt!WPP_SF_PD`, `ncrypt!ValidateClientKeyHandle`, `ncrypt!DebugTraceError`, `ncrypt!EtwLogNCryptOperationFailed`, `ncrypt!NormalizeNteStatus`
@@ -2324,7 +2324,7 @@ if (res.has_value() && (*res >= 0)) { /* consume *res */ }
 
 **Kind:** `Function` | **Ordinal:** `91` | **RVA:** `0x17ED0` | **CC:** `stdcall` | **x86 stack:** `12B`
 
-Opens a handle or reference to key protector within the CNG key storage; delegates to `ncrypt!Feature_1025999162__private_IsEnabledDeviceUsageNoInline`, `ncrypt!DebugTraceError`, `bcrypt!BCryptResolveProviders`, `ncrypt!SafeAllocaAllocateFromHeap`; reaches syscall(s) `NtAlertThreadByThreadIdEx`, `NtAllocateVirtualMemory`, `NtContinueEx`.
+Routine `NCryptOpenKeyProtector` in the CNG key storage provider library (`ncrypt.dll`) opens key protector; invokes `ntdll!memset`, `ncrypt!WPP_SF_qSD`, `ncrypt!Feature_1025999162__private_IsEnabledDeviceUsageNoInline`; reaches syscall(s) `NtAlertThreadByThreadIdEx`, `NtAllocateVirtualMemory` and returns HRESULT.
 
 - **Internal Behavior / Modes:** Consults Windows feature-staging gate (`Feature_*` / WIL); Validates nullable/required pointer parameter(s) before body execution.
 - **Direct Callees:** `ntdll!memset`, `ncrypt!WPP_SF_qSD`, `ncrypt!Feature_1025999162__private_IsEnabledDeviceUsageNoInline`, `ncrypt!DebugTraceError`, `bcrypt!BCryptResolveProviders`, `ncrypt!SafeAllocaAllocateFromHeap`, `ntdll!memmove`, `ncrypt!LoadProviderEx`, `ncrypt!NCryptCloseKeyProtector`, `bcrypt!BCryptFreeBuffer`
@@ -2375,7 +2375,7 @@ if (res.has_value() && (*res >= 0)) { /* consume *res */ }
 
 **Kind:** `Function` | **Ordinal:** `93` | **RVA:** `0x13A00` | **CC:** `stdcall` | **x86 stack:** `32B`
 
-Changes protection for key within the CNG key storage; delegates to `ncrypt!EtwLogNCryptProtectKeyFailed`.
+Routine `NCryptProtectKey` in the CNG key storage provider library (`ncrypt.dll`) updates protection on key; invokes `ncrypt!WPP_SF_qD`, `ncrypt!WPP_SF_sDsd`, `ncrypt!EtwLogNCryptProtectKeyFailed`; reports status codes such as `NTE_INVALID_HANDLE`.
 
 - **Internal Behavior / Modes:** Validates nullable/required pointer parameter(s) before body execution.
 - **Direct Callees:** `ncrypt!WPP_SF_qD`, `ncrypt!WPP_SF_sDsd`, `ncrypt!EtwLogNCryptProtectKeyFailed`
@@ -2384,13 +2384,13 @@ Changes protection for key within the CNG key storage; delegates to `ncrypt!EtwL
 
 | # | Parameter | Type | Dir | Size (x64/x86) | Description |
 | ---: | :--- | :--- | :---: | :---: | :--- |
-| 0 | `contextValue` | `std::uintptr_t` | `in, opt` | `8/4B` | Value parameter (`std::uintptr_t`) specifying context value. |
+| 0 | `__int64` | `std::uintptr_t` | `in, opt` | `8/4B` | `std::uintptr_t` argument forwarded by `NCryptProtectKey` directly into `WPP_SF_qD` (slot 3) during CNG key or cryptographic provider processing. |
 | 1 | `outWideText` | `const wchar_t**` | `out` | `8/4B` | Address of a pointer variable (`const wchar_t**`) that receives the returned out wide text. |
 | 2 | `outputBytes` | `std::uint8_t*` | `out` | `8/4B` | Pointer (`std::uint8_t*`) to caller-supplied storage receiving output bytes on output. |
 | 3 | `flags` | `std::uint32_t` | `in` | `4/4B` | Bitmask or mode selector (`std::uint32_t`) controlling flags behavior. |
 | 4 | `pMemPara` | `void*` | `in, opt` | `8/4B` | Pointer (`void*`) referencing mem para storage. |
 | 5 | `hWnd` | `HWND` | `in` | `8/4B` | Handle (`HWND`) identifying the target wnd. |
-| 6 | `contextValue2` | `std::uintptr_t` | `in, opt` | `8/4B` | Value parameter (`std::uintptr_t`) specifying context value2. |
+| 6 | `__int64Primary` | `std::uintptr_t` | `in, opt` | `8/4B` | `std::uintptr_t` argument (`__int64Primary`) recovered from cross-module export declaration for CNG key or cryptographic provider routine `NCryptProtectKey`. |
 | 7 | `dwFlags` | `std::uint32_t` | `in` | `4/4B` | Bitmask or mode selector (`std::uint32_t`) controlling flags behavior. |
 
 - **Returns:** Returns `std::uint32_t`.
@@ -2514,7 +2514,7 @@ if (res.has_value() && (*res >= 0)) { /* consume *res */ }
 
 **Kind:** `Function` | **Ordinal:** `98` | **RVA:** `0x1A920` | **CC:** `stdcall` | **x86 stack:** `4B`
 
-Updates or configures auditing interface within the CNG key storage; delegates to `kernel32!GetCurrentProcess`, `kernelbase!OpenProcessToken`, `kernelbase!GetLastError`, `ncrypt!DebugTraceError`; reaches syscall(s) `NtOpenProcessToken`, `NtPrivilegeCheck`, `NtAllocateVirtualMemory`.
+Routine `NCryptSetAuditingInterface` in the CNG key storage provider library (`ncrypt.dll`) configures auditing interface; invokes `kernel32!GetCurrentProcess`, `kernelbase!OpenProcessToken`, `kernelbase!GetLastError`; reaches syscall(s) `NtOpenProcessToken`, `NtPrivilegeCheck`.
 
 - **Internal Behavior / Modes:** Validates nullable/required pointer parameter(s) before body execution.
 - **Direct Callees:** `kernel32!GetCurrentProcess`, `kernelbase!OpenProcessToken`, `kernelbase!GetLastError`, `ncrypt!DebugTraceError`, `kernelbase!PrivilegeCheck`, `kernelbase!CloseHandle`
@@ -2744,7 +2744,7 @@ if (res.has_value() && (*res >= 0)) { /* consume *res */ }
 
 **Kind:** `Function` | **Ordinal:** `107` | **RVA:** `0x13BA0` | **CC:** `stdcall` | **x86 stack:** `28B`
 
-Removes protection from key within the CNG key storage; delegates to `ncrypt!DebugTraceError`, `ncrypt!EtwLogNCryptUnprotectKeyFailed`.
+Routine `NCryptUnprotectKey` in the CNG key storage provider library (`ncrypt.dll`) implements unprotect key; invokes `ncrypt!WPP_SF_qD`, `ncrypt!WPP_SF_sDsd`, `ncrypt!DebugTraceError`; reports status codes such as `NTE_INVALID_HANDLE`.
 
 - **Internal Behavior / Modes:** Validates nullable/required pointer parameter(s) before body execution.
 - **Direct Callees:** `ncrypt!WPP_SF_qD`, `ncrypt!WPP_SF_sDsd`, `ncrypt!DebugTraceError`, `ncrypt!EtwLogNCryptUnprotectKeyFailed`
@@ -2753,12 +2753,12 @@ Removes protection from key within the CNG key storage; delegates to `ncrypt!Deb
 
 | # | Parameter | Type | Dir | Size (x64/x86) | Description |
 | ---: | :--- | :--- | :---: | :---: | :--- |
-| 0 | `contextValue` | `std::uintptr_t` | `in, opt` | `8/4B` | Value parameter (`std::uintptr_t`) specifying context value. |
-| 1 | `contextValue2` | `std::uintptr_t` | `in, opt` | `8/4B` | Value parameter (`std::uintptr_t`) specifying context value2. |
+| 0 | `keyState` | `std::uintptr_t` | `in, opt` | `8/4B` | `std::uintptr_t` argument forwarded by `NCryptUnprotectKey` directly into `WPP_SF_qD` (slot 3) during CNG key or cryptographic provider processing. |
+| 1 | `keyAttribute` | `std::uintptr_t` | `in, opt` | `8/4B` | `std::uintptr_t` argument forwarded by `NCryptUnprotectKey` directly into `EtwLogNCryptUnprotectKeyFailed` (slot 1) during CNG key or cryptographic provider processing. |
 | 2 | `context` | `void*` | `in, opt` | `8/4B` | Pointer (`void*`) referencing context storage. |
 | 3 | `window` | `HWND` | `in` | `8/4B` | Handle (`HWND`) identifying the target window. |
-| 4 | `contextValue3` | `std::uintptr_t` | `in, opt` | `8/4B` | Value parameter (`std::uintptr_t`) specifying context value3. |
-| 5 | `contextValue4` | `std::uintptr_t` | `in, opt` | `8/4B` | Value parameter (`std::uintptr_t`) specifying context value4. |
+| 4 | `keyContext` | `std::uintptr_t` | `in, opt` | `8/4B` | `std::uintptr_t` CNG key or cryptographic provider argument consumed by `NCryptUnprotectKey` when dispatching through `WPP_SF_qD`. |
+| 5 | `keyAuxData` | `std::uintptr_t` | `in, opt` | `8/4B` | `std::uintptr_t` CNG key or cryptographic provider argument consumed by `NCryptUnprotectKey` when dispatching through `WPP_SF_qD`. |
 | 6 | `value` | `std::int32_t` | `in` | `4/4B` | Value parameter (`std::int32_t`) specifying value. |
 
 - **Returns:** Returns `std::uint32_t`.
@@ -2878,7 +2878,7 @@ static_assert(std::is_same_v<CbNt::Layers::NCrypt::TFnSslChangeNotify, ProviderF
 
 **Kind:** `Function` | **Ordinal:** `112` | **RVA:** `0x19750` | **CC:** `stdcall` | **Min Build:** `26340`
 
-Combines keys within the Schannel/CNG TLS; delegates to `ncrypt!ValidateSslProvHandle`, `ncrypt!DebugTraceError`, `ncrypt!ValidateSslKeyHandle`, `ncrypt!SafeAllocaAllocateFromHeap`.
+Routine `SslCombineKeys` in the CNG key storage provider library (`ncrypt.dll`) implements SSL combine keys; invokes `ncrypt!ValidateSslProvHandle`, `ncrypt!DebugTraceError`, `ncrypt!ValidateSslKeyHandle`; reports status codes such as `NTE_NOT_SUPPORTED`, `STATUS_DEVICE_PAPER_EMPTY` and returns HRESULT.
 
 - **Internal Behavior / Modes:** Validates nullable/required pointer parameter(s) before body execution.
 - **Synchronization / Locks:** `Interlocked Atomic`
@@ -2888,10 +2888,10 @@ Combines keys within the Schannel/CNG TLS; delegates to `ncrypt!ValidateSslProvH
 
 | # | Parameter | Type | Dir | Size (x64/x86) | Description |
 | ---: | :--- | :--- | :---: | :---: | :--- |
-| 0 | `outValue` | `std::uint32_t*` | `out` | `8/4B` | Pointer (`std::uint32_t*`) to caller-supplied storage receiving out value on output. |
+| 0 | `result2` | `std::uint32_t*` | `out` | `8/4B` | `std::uint32_t*` argument forwarded by `SslCombineKeys` directly into `ValidateSslProvHandle` (slot 0) during CNG key or cryptographic provider processing. |
 | 1 | `wordValue` | `std::uint16_t` | `in` | `2/2B` | Value parameter (`std::uint16_t`) specifying word value. |
-| 2 | `param` | `std::uintptr_t` | `in` | `8/4B` | Value parameter (`std::uintptr_t`) specifying param. |
-| 3 | `contextValue` | `std::uintptr_t` | `in, opt` | `8/4B` | Value parameter (`std::uintptr_t`) specifying context value. |
+| 2 | `__int64` | `std::uintptr_t` | `in` | `8/4B` | Reserved `std::uintptr_t` ABI slot not read by `SslCombineKeys` in CNG key or cryptographic provider; callers should pass zero for calling-convention compatibility. |
+| 3 | `__int64Primary` | `std::uintptr_t` | `in, opt` | `8/4B` | Reserved `std::uintptr_t` ABI slot not read by `SslCombineKeys` in CNG key or cryptographic provider; callers should pass zero for calling-convention compatibility. |
 | 4 | `context` | `void*` | `in, opt` | `8/4B` | Pointer (`void*`) referencing context storage. |
 | 5 | `value` | `std::int32_t` | `in` | `4/4B` | Value parameter (`std::int32_t`) specifying value. |
 
@@ -2992,7 +2992,7 @@ static_assert(std::is_same_v<CbNt::Layers::NCrypt::TFnSslComputeFinishedHash, Pr
 
 **Kind:** `Function` | **Ordinal:** `116` | **RVA:** `0x9840` | **CC:** `stdcall` | **x86 stack:** `28B`
 
-Computes session hash within the Schannel/CNG TLS; delegates to `ncrypt!NormalizeNteStatus`, `ncrypt!DebugTraceError`.
+Routine `SslComputeSessionHash` in the CNG key storage provider library (`ncrypt.dll`) implements SSL compute session hash; invokes `ncrypt!WPP_SF_sDsd`, `ncrypt!NormalizeNteStatus`, `ncrypt!DebugTraceError`; reports status codes such as `NTE_NOT_SUPPORTED`, `STATUS_LONGJUMP` and returns HRESULT.
 
 - **Internal Behavior / Modes:** Validates nullable/required pointer parameter(s) before body execution.
 - **Direct Callees:** `ncrypt!WPP_SF_sDsd`, `ncrypt!NormalizeNteStatus`, `ncrypt!DebugTraceError`
@@ -3163,7 +3163,7 @@ static_assert(std::is_same_v<CbNt::Layers::NCrypt::TFnSslDecryptPacket, Provider
 
 **Kind:** `Function` | **Ordinal:** `122` | **RVA:** `0x199B0` | **CC:** `stdcall` | **x86 stack:** `32B`
 
-Derives session ticket key within the Schannel/CNG TLS; delegates to `ncrypt!ValidateSslProvHandle`, `ncrypt!DebugTraceError`, `ncrypt!SafeAllocaAllocateFromHeap`, `ncrypt!MSCryptFree`.
+Routine `SslDeriveSessionTicketKey` in the CNG key storage provider library (`ncrypt.dll`) implements SSL derive session ticket key; invokes `ncrypt!ValidateSslProvHandle`, `ncrypt!DebugTraceError`, `ncrypt!SafeAllocaAllocateFromHeap`; reports status codes such as `NTE_NOT_SUPPORTED`, `STATUS_WAIT_2` and returns HRESULT.
 
 - **Internal Behavior / Modes:** Validates nullable/required pointer parameter(s) before body execution.
 - **Synchronization / Locks:** `Interlocked Atomic`
@@ -3173,11 +3173,11 @@ Derives session ticket key within the Schannel/CNG TLS; delegates to `ncrypt!Val
 
 | # | Parameter | Type | Dir | Size (x64/x86) | Description |
 | ---: | :--- | :--- | :---: | :---: | :--- |
-| 0 | `outValue` | `std::uint32_t*` | `out` | `8/4B` | Pointer (`std::uint32_t*`) to caller-supplied storage receiving out value on output. |
+| 0 | `result2` | `std::uint32_t*` | `out` | `8/4B` | `std::uint32_t*` argument forwarded by `SslDeriveSessionTicketKey` directly into `ValidateSslProvHandle` (slot 0) during CNG key or cryptographic provider processing. |
 | 1 | `flags` | `std::uint32_t` | `in` | `4/4B` | Bitmask or mode selector (`std::uint32_t`) controlling flags behavior. |
-| 2 | `contextValue` | `std::uintptr_t` | `in, opt` | `8/4B` | Value parameter (`std::uintptr_t`) specifying context value. |
+| 2 | `__int64` | `std::uintptr_t` | `in, opt` | `8/4B` | `std::uintptr_t` argument (`__int64`) recovered from cross-module export declaration for CNG key or cryptographic provider routine `SslDeriveSessionTicketKey`. |
 | 3 | `flags2` | `std::uint32_t` | `in` | `4/4B` | Bitmask or mode selector (`std::uint32_t`) controlling flags2 behavior. |
-| 4 | `contextValue2` | `std::uintptr_t` | `in, opt` | `8/4B` | Value parameter (`std::uintptr_t`) specifying context value2. |
+| 4 | `__int64Primary` | `std::uintptr_t` | `in, opt` | `8/4B` | `std::uintptr_t` argument (`__int64Primary`) recovered from cross-module export declaration for CNG key or cryptographic provider routine `SslDeriveSessionTicketKey`. |
 | 5 | `value` | `std::int32_t` | `in` | `4/4B` | Value parameter (`std::int32_t`) specifying value. |
 | 6 | `context` | `void*` | `in, opt` | `8/4B` | Pointer (`void*`) referencing context storage. |
 | 7 | `value2` | `std::int32_t` | `in` | `4/4B` | Value parameter (`std::int32_t`) specifying value2. |
@@ -3194,7 +3194,7 @@ if (res.has_value() && (*res >= 0)) { /* consume *res */ }
 
 **Kind:** `Function` | **Ordinal:** `123` | **RVA:** `0x19B20` | **CC:** `stdcall` | **x86 stack:** `16B`
 
-Duplicates transcript hash within the Schannel/CNG TLS; delegates to `ncrypt!ValidateSslProvHandle`, `ncrypt!ValidateSslHashHandle`, `ncrypt!DebugTraceError`, `ncrypt!SafeAllocaAllocateFromHeap`.
+Routine `SslDuplicateTranscriptHash` in the CNG key storage provider library (`ncrypt.dll`) implements SSL duplicate transcript hash; invokes `ncrypt!ValidateSslProvHandle`, `ncrypt!ValidateSslHashHandle`, `ncrypt!DebugTraceError`; reports status codes such as `STATUS_LONGJUMP`, `STATUS_WAIT_2` and returns HRESULT.
 
 - **Internal Behavior / Modes:** Validates nullable/required pointer parameter(s) before body execution.
 - **Synchronization / Locks:** `Interlocked Atomic`
@@ -3279,7 +3279,7 @@ static_assert(std::is_same_v<CbNt::Layers::NCrypt::TFnSslEnumCipherSuites, Provi
 
 **Kind:** `Function` | **Ordinal:** `126` | **RVA:** `0x2000` | **CC:** `stdcall` | **x86 stack:** `20B`
 
-Enumerates cipher suites ex within the Schannel/CNG TLS; delegates to `ncrypt!ValidateSslProvHandle`, `ncrypt!SafeAllocaAllocateFromHeap`, `ncrypt!MSCryptAddMemoryBuffer`, `ncrypt!NormalizeNteStatus`.
+Routine `SslEnumCipherSuitesEx` in the CNG key storage provider library (`ncrypt.dll`) implements SSL enum cipher suites extended; invokes `ncrypt!ValidateSslProvHandle`, `ncrypt!SafeAllocaAllocateFromHeap`, `ncrypt!MSCryptAddMemoryBuffer`; reports status codes such as `STATUS_LONGJUMP`, `NTE_INVALID_HANDLE` and returns HRESULT.
 
 - **Internal Behavior / Modes:** Validates nullable/required pointer parameter(s) before body execution.
 - **Synchronization / Locks:** `Interlocked Atomic`
@@ -3289,8 +3289,8 @@ Enumerates cipher suites ex within the Schannel/CNG TLS; delegates to `ncrypt!Va
 
 | # | Parameter | Type | Dir | Size (x64/x86) | Description |
 | ---: | :--- | :--- | :---: | :---: | :--- |
-| 0 | `outValue` | `std::uint32_t*` | `out` | `8/4B` | Pointer (`std::uint32_t*`) to caller-supplied storage receiving out value on output. |
-| 1 | `contextValue` | `std::uintptr_t` | `in, opt` | `8/4B` | Value parameter (`std::uintptr_t`) specifying context value. |
+| 0 | `result2` | `std::uint32_t*` | `out` | `8/4B` | `std::uint32_t*` argument forwarded by `SslEnumCipherSuitesEx` directly into `ValidateSslProvHandle` (slot 0) during CNG key or cryptographic provider processing. |
+| 1 | `__int64` | `std::uintptr_t` | `in, opt` | `8/4B` | Reserved `std::uintptr_t` ABI slot not read by `SslEnumCipherSuitesEx` in CNG key or cryptographic provider; callers should pass zero for calling-convention compatibility. |
 | 2 | `outQword` | `std::uint64_t*` | `out` | `8/4B` | Pointer (`std::uint64_t*`) to caller-supplied storage receiving out qword on output. |
 | 3 | `outQword2` | `std::uint64_t*` | `out` | `8/4B` | Pointer (`std::uint64_t*`) to caller-supplied storage receiving out qword2 on output. |
 | 4 | `value` | `std::int32_t` | `in` | `4/4B` | Value parameter (`std::int32_t`) specifying value. |
@@ -3309,7 +3309,7 @@ if (res.has_value() && (*res >= 0)) { /* consume *res */ }
 
 **Kind:** `Function` | **Ordinal:** `127` | **RVA:** `0x1010` | **CC:** `stdcall` | **x86 stack:** `16B`
 
-Enumerates ecc curves within the Schannel/CNG TLS; delegates to `ncrypt!ValidateSslProvHandle`, `ncrypt!SafeAllocaAllocateFromHeap`, `ncrypt!MSCryptAddMemoryBuffer`, `ncrypt!DebugTraceError`.
+Routine `SslEnumEccCurves` in the CNG key storage provider library (`ncrypt.dll`) implements SSL enum ecc curves; invokes `ncrypt!ValidateSslProvHandle`, `ncrypt!WPP_SF_sDsd`, `ncrypt!SafeAllocaAllocateFromHeap`; reports status codes such as `STATUS_SUCCESS`, `STATUS_DEVICE_PAPER_EMPTY` and returns HRESULT.
 
 - **Internal Behavior / Modes:** Validates nullable/required pointer parameter(s) before body execution.
 - **Synchronization / Locks:** `Interlocked Atomic`
@@ -3337,7 +3337,7 @@ if (res.has_value() && (*res >= 0)) { /* consume *res */ }
 
 **Kind:** `Function` | **Ordinal:** `128` | **RVA:** `0x19C90` | **CC:** `stdcall` | **Min Build:** `26340`
 
-Enumerates groups within the Schannel/CNG TLS; delegates to `ncrypt!ValidateSslProvHandle`, `ncrypt!DebugTraceError`, `ncrypt!NormalizeNteStatus`.
+Routine `SslEnumGroups` in the CNG key storage provider library (`ncrypt.dll`) implements SSL enum groups; invokes `ncrypt!ValidateSslProvHandle`, `ncrypt!DebugTraceError`, `ncrypt!NormalizeNteStatus`; reports status codes such as `NTE_INVALID_HANDLE`, `NTE_INVALID_PARAMETER` and returns HRESULT.
 
 - **Internal Behavior / Modes:** Validates nullable/required pointer parameter(s) before body execution.
 - **Direct Callees:** `ncrypt!ValidateSslProvHandle`, `ncrypt!DebugTraceError`, `ncrypt!NormalizeNteStatus`
@@ -3389,7 +3389,7 @@ static_assert(std::is_same_v<CbNt::Layers::NCrypt::TFnSslEnumProtocolProviders, 
 
 **Kind:** `Function` | **Ordinal:** `130` | **RVA:** `0x129B0` | **CC:** `stdcall` | **x86 stack:** `20B`
 
-Expands binder key within the Schannel/CNG TLS; delegates to `ntdll!RtlAllocateHeap`, `ncrypt!NormalizeNteStatus`, `ncrypt!DebugTraceError`, `ncrypt!MSCryptFree`; reaches syscall(s) `NtAlertThreadByThreadIdEx`, `NtAllocateVirtualMemory`, `NtContinueEx`.
+Routine `SslExpandBinderKey` in the CNG key storage provider library (`ncrypt.dll`) implements SSL expand binder key; invokes `ntdll!RtlAllocateHeap`, `ncrypt!NormalizeNteStatus`, `ncrypt!WPP_SF_sDsd`; reaches syscall(s) `NtAlertThreadByThreadIdEx`, `NtAllocateVirtualMemory` and returns HRESULT.
 
 - **Internal Behavior / Modes:** Reads process state from `PEB` (`NtCurrentPeb()`); Dynamically allocates temporary or output heap memory.
 - **Synchronization / Locks:** `Interlocked Atomic`
@@ -3400,10 +3400,10 @@ Expands binder key within the Schannel/CNG TLS; delegates to `ntdll!RtlAllocateH
 
 | # | Parameter | Type | Dir | Size (x64/x86) | Description |
 | ---: | :--- | :--- | :---: | :---: | :--- |
-| 0 | `outValue` | `std::uint32_t*` | `out` | `8/4B` | Pointer (`std::uint32_t*`) to caller-supplied storage receiving out value on output. |
-| 1 | `outValue2` | `std::uint32_t*` | `out` | `8/4B` | Pointer (`std::uint32_t*`) to caller-supplied storage receiving out value2 on output. |
+| 0 | `keyLength` | `std::uint32_t*` | `out` | `8/4B` | Writable `std::uint32_t*` destination populated by `SslExpandBinderKey` with CNG key or cryptographic provider output data. |
+| 1 | `keyLengthPrimary` | `std::uint32_t*` | `out` | `8/4B` | `std::uint32_t*` argument forwarded by `SslExpandBinderKey` directly into `WPP_SF_sDsd` (slot 1) during CNG key or cryptographic provider processing. |
 | 2 | `outQword` | `std::uint64_t*` | `out` | `8/4B` | Pointer (`std::uint64_t*`) to caller-supplied storage receiving out qword on output. |
-| 3 | `contextValue` | `std::uintptr_t` | `in, opt` | `8/4B` | Value parameter (`std::uintptr_t`) specifying context value. |
+| 3 | `__int64` | `std::uintptr_t` | `in, opt` | `8/4B` | `std::uintptr_t` argument (`__int64`) recovered from cross-module export declaration for CNG key or cryptographic provider routine `SslExpandBinderKey`. |
 | 4 | `value` | `std::int32_t` | `in` | `4/4B` | Value parameter (`std::int32_t`) specifying value. |
 
 - **Returns:** `HRESULT` / `SECURITY_STATUS` (`0` = `S_OK` / `ERROR_SUCCESS`; negative values indicate failure) or boolean/count per API convention.
@@ -3420,7 +3420,7 @@ if (res.has_value() && (*res >= 0)) { /* consume *res */ }
 
 **Kind:** `Function` | **Ordinal:** `131` | **RVA:** `0x11930` | **CC:** `stdcall` | **x86 stack:** `24B`
 
-Expands exporter master key within the Schannel/CNG TLS; delegates to `ntdll!RtlAllocateHeap`, `ncrypt!NormalizeNteStatus`, `ncrypt!DebugTraceError`, `ncrypt!MSCryptFree`; reaches syscall(s) `NtAlertThreadByThreadIdEx`, `NtAllocateVirtualMemory`, `NtContinueEx`.
+Routine `SslExpandExporterMasterKey` in the CNG key storage provider library (`ncrypt.dll`) implements SSL expand exporter master key; invokes `ntdll!RtlAllocateHeap`, `ncrypt!NormalizeNteStatus`, `ncrypt!WPP_SF_sDsd`; reaches syscall(s) `NtAlertThreadByThreadIdEx`, `NtAllocateVirtualMemory` and returns HRESULT.
 
 - **Internal Behavior / Modes:** Reads process state from `PEB` (`NtCurrentPeb()`); Dynamically allocates temporary or output heap memory.
 - **Synchronization / Locks:** `Interlocked Atomic`
@@ -3431,11 +3431,11 @@ Expands exporter master key within the Schannel/CNG TLS; delegates to `ntdll!Rtl
 
 | # | Parameter | Type | Dir | Size (x64/x86) | Description |
 | ---: | :--- | :--- | :---: | :---: | :--- |
-| 0 | `outValue` | `std::uint32_t*` | `out` | `8/4B` | Pointer (`std::uint32_t*`) to caller-supplied storage receiving out value on output. |
-| 1 | `outValue2` | `std::uint32_t*` | `out` | `8/4B` | Pointer (`std::uint32_t*`) to caller-supplied storage receiving out value2 on output. |
-| 2 | `outValue3` | `std::uint32_t*` | `out` | `8/4B` | Pointer (`std::uint32_t*`) to caller-supplied storage receiving out value3 on output. |
+| 0 | `keyLength` | `std::uint32_t*` | `out` | `8/4B` | Writable `std::uint32_t*` destination populated by `SslExpandExporterMasterKey` with CNG key or cryptographic provider output data. |
+| 1 | `keyLengthPrimary` | `std::uint32_t*` | `out` | `8/4B` | `std::uint32_t*` argument forwarded by `SslExpandExporterMasterKey` directly into `WPP_SF_sDsd` (slot 1) during CNG key or cryptographic provider processing. |
+| 2 | `keyLengthSecondary` | `std::uint32_t*` | `out` | `8/4B` | `std::uint32_t*` argument forwarded by `SslExpandExporterMasterKey` directly into `WPP_SF_sDsd` (slot 2) during CNG key or cryptographic provider processing. |
 | 3 | `outQword` | `std::uint64_t*` | `out` | `8/4B` | Pointer (`std::uint64_t*`) to caller-supplied storage receiving out qword on output. |
-| 4 | `contextValue` | `std::uintptr_t` | `in, opt` | `8/4B` | Value parameter (`std::uintptr_t`) specifying context value. |
+| 4 | `__int64` | `std::uintptr_t` | `in, opt` | `8/4B` | `std::uintptr_t` argument (`__int64`) recovered from cross-module export declaration for CNG key or cryptographic provider routine `SslExpandExporterMasterKey`. |
 | 5 | `value` | `std::int32_t` | `in` | `4/4B` | Value parameter (`std::int32_t`) specifying value. |
 
 - **Returns:** `HRESULT` / `SECURITY_STATUS` (`0` = `S_OK` / `ERROR_SUCCESS`; negative values indicate failure) or boolean/count per API convention.
@@ -3453,7 +3453,7 @@ if (res.has_value() && (*res >= 0)) { /* consume *res */ }
 
 **Kind:** `Function` | **Ordinal:** `132` | **RVA:** `0x19DB0` | **CC:** `stdcall` | **x86 stack:** `20B`
 
-Expands next gen traffic key within the Schannel/CNG TLS; delegates to `ncrypt!ValidateSslProvHandle`, `ncrypt!ValidateSslKeyHandle`, `ncrypt!DebugTraceError`, `ncrypt!SafeAllocaAllocateFromHeap`.
+Routine `SslExpandNextGenTrafficKey` in the CNG key storage provider library (`ncrypt.dll`) implements SSL expand next gen traffic key; invokes `ncrypt!ValidateSslProvHandle`, `ncrypt!ValidateSslKeyHandle`, `ncrypt!DebugTraceError`; reports status codes such as `STATUS_LONGJUMP`, `NTE_NOT_SUPPORTED` and returns HRESULT.
 
 - **Internal Behavior / Modes:** Validates nullable/required pointer parameter(s) before body execution.
 - **Synchronization / Locks:** `Interlocked Atomic`
@@ -3463,10 +3463,10 @@ Expands next gen traffic key within the Schannel/CNG TLS; delegates to `ncrypt!V
 
 | # | Parameter | Type | Dir | Size (x64/x86) | Description |
 | ---: | :--- | :--- | :---: | :---: | :--- |
-| 0 | `outValue` | `std::uint32_t*` | `out` | `8/4B` | Pointer (`std::uint32_t*`) to caller-supplied storage receiving out value on output. |
-| 1 | `contextValue` | `std::uintptr_t` | `in, opt` | `8/4B` | Value parameter (`std::uintptr_t`) specifying context value. |
+| 0 | `result2` | `std::uint32_t*` | `out` | `8/4B` | `std::uint32_t*` argument forwarded by `SslExpandNextGenTrafficKey` directly into `ValidateSslProvHandle` (slot 0) during CNG key or cryptographic provider processing. |
+| 1 | `__int64` | `std::uintptr_t` | `in, opt` | `8/4B` | Reserved `std::uintptr_t` ABI slot not read by `SslExpandNextGenTrafficKey` in CNG key or cryptographic provider; callers should pass zero for calling-convention compatibility. |
 | 2 | `context` | `void*` | `in, opt` | `8/4B` | Pointer (`void*`) referencing context storage. |
-| 3 | `contextValue2` | `std::uintptr_t` | `in, opt` | `8/4B` | Value parameter (`std::uintptr_t`) specifying context value2. |
+| 3 | `__int64Primary` | `std::uintptr_t` | `in, opt` | `8/4B` | `std::uintptr_t` argument (`__int64Primary`) recovered from cross-module export declaration for CNG key or cryptographic provider routine `SslExpandNextGenTrafficKey`. |
 | 4 | `value` | `std::int32_t` | `in` | `4/4B` | Value parameter (`std::int32_t`) specifying value. |
 
 - **Returns:** `HRESULT` / `SECURITY_STATUS` (`0` = `S_OK` / `ERROR_SUCCESS`; negative values indicate failure) or boolean/count per API convention.
@@ -3481,7 +3481,7 @@ if (res.has_value() && (*res >= 0)) { /* consume *res */ }
 
 **Kind:** `Function` | **Ordinal:** `133` | **RVA:** `0x90C0` | **CC:** `stdcall` | **x86 stack:** `28B`
 
-Expands pre shared key within the Schannel/CNG TLS; delegates to `ntdll!RtlAllocateHeap`, `ncrypt!NormalizeNteStatus`, `ncrypt!DebugTraceError`, `ncrypt!MSCryptFree`; reaches syscall(s) `NtAlertThreadByThreadIdEx`, `NtAllocateVirtualMemory`, `NtContinueEx`.
+Routine `SslExpandPreSharedKey` in the CNG key storage provider library (`ncrypt.dll`) implements SSL expand pre shared key; invokes `ntdll!RtlAllocateHeap`, `ncrypt!NormalizeNteStatus`, `ncrypt!WPP_SF_sDsd`; reaches syscall(s) `NtAlertThreadByThreadIdEx`, `NtAllocateVirtualMemory` and returns HRESULT.
 
 - **Internal Behavior / Modes:** Reads process state from `PEB` (`NtCurrentPeb()`); Dynamically allocates temporary or output heap memory.
 - **Synchronization / Locks:** `Interlocked Atomic`
@@ -3492,12 +3492,12 @@ Expands pre shared key within the Schannel/CNG TLS; delegates to `ntdll!RtlAlloc
 
 | # | Parameter | Type | Dir | Size (x64/x86) | Description |
 | ---: | :--- | :--- | :---: | :---: | :--- |
-| 0 | `outValue` | `std::uint32_t*` | `out` | `8/4B` | Pointer (`std::uint32_t*`) to caller-supplied storage receiving out value on output. |
-| 1 | `outValue2` | `std::uint32_t*` | `out` | `8/4B` | Pointer (`std::uint32_t*`) to caller-supplied storage receiving out value2 on output. |
-| 2 | `contextValue` | `std::uintptr_t` | `in, opt` | `8/4B` | Value parameter (`std::uintptr_t`) specifying context value. |
+| 0 | `keyLength` | `std::uint32_t*` | `out` | `8/4B` | Writable `std::uint32_t*` destination populated by `SslExpandPreSharedKey` with CNG key or cryptographic provider output data. |
+| 1 | `keyLengthPrimary` | `std::uint32_t*` | `out` | `8/4B` | `std::uint32_t*` argument forwarded by `SslExpandPreSharedKey` directly into `WPP_SF_sDsd` (slot 1) during CNG key or cryptographic provider processing. |
+| 2 | `__int64` | `std::uintptr_t` | `in, opt` | `8/4B` | `std::uintptr_t` argument forwarded by `SslExpandPreSharedKey` directly into `WPP_SF_sDsd` (slot 2) during CNG key or cryptographic provider processing. |
 | 3 | `flags` | `std::uint32_t` | `in` | `4/4B` | Bitmask or mode selector (`std::uint32_t`) controlling flags behavior. |
 | 4 | `outQword` | `std::uint64_t*` | `out` | `8/4B` | Pointer (`std::uint64_t*`) to caller-supplied storage receiving out qword on output. |
-| 5 | `contextValue2` | `std::uintptr_t` | `in, opt` | `8/4B` | Value parameter (`std::uintptr_t`) specifying context value2. |
+| 5 | `__int64Primary` | `std::uintptr_t` | `in, opt` | `8/4B` | `std::uintptr_t` argument (`__int64Primary`) recovered from cross-module export declaration for CNG key or cryptographic provider routine `SslExpandPreSharedKey`. |
 | 6 | `value` | `std::int32_t` | `in` | `4/4B` | Value parameter (`std::int32_t`) specifying value. |
 
 - **Returns:** `HRESULT` / `SECURITY_STATUS` (`0` = `S_OK` / `ERROR_SUCCESS`; negative values indicate failure) or boolean/count per API convention.
@@ -3514,7 +3514,7 @@ if (res.has_value() && (*res >= 0)) { /* consume *res */ }
 
 **Kind:** `Function` | **Ordinal:** `134` | **RVA:** `0x11B80` | **CC:** `stdcall` | **x86 stack:** `24B`
 
-Expands resumption master key within the Schannel/CNG TLS; delegates to `ntdll!RtlAllocateHeap`, `ncrypt!NormalizeNteStatus`, `ncrypt!MSCryptFree`, `ncrypt!DebugTraceError`; reaches syscall(s) `NtAlertThreadByThreadIdEx`, `NtAllocateVirtualMemory`, `NtContinueEx`.
+Routine `SslExpandResumptionMasterKey` in the CNG key storage provider library (`ncrypt.dll`) implements SSL expand resumption master key; invokes `ntdll!RtlAllocateHeap`, `ncrypt!NormalizeNteStatus`, `ncrypt!WPP_SF_sDsd`; reaches syscall(s) `NtAlertThreadByThreadIdEx`, `NtAllocateVirtualMemory` and returns HRESULT.
 
 - **Internal Behavior / Modes:** Reads process state from `PEB` (`NtCurrentPeb()`); Dynamically allocates temporary or output heap memory.
 - **Synchronization / Locks:** `Interlocked Atomic`
@@ -3525,11 +3525,11 @@ Expands resumption master key within the Schannel/CNG TLS; delegates to `ntdll!R
 
 | # | Parameter | Type | Dir | Size (x64/x86) | Description |
 | ---: | :--- | :--- | :---: | :---: | :--- |
-| 0 | `outValue` | `std::uint32_t*` | `out` | `8/4B` | Pointer (`std::uint32_t*`) to caller-supplied storage receiving out value on output. |
-| 1 | `outValue2` | `std::uint32_t*` | `out` | `8/4B` | Pointer (`std::uint32_t*`) to caller-supplied storage receiving out value2 on output. |
-| 2 | `outValue3` | `std::uint32_t*` | `out` | `8/4B` | Pointer (`std::uint32_t*`) to caller-supplied storage receiving out value3 on output. |
+| 0 | `keyLength` | `std::uint32_t*` | `out` | `8/4B` | Writable `std::uint32_t*` destination populated by `SslExpandResumptionMasterKey` with CNG key or cryptographic provider output data. |
+| 1 | `keyLengthPrimary` | `std::uint32_t*` | `out` | `8/4B` | `std::uint32_t*` argument forwarded by `SslExpandResumptionMasterKey` directly into `WPP_SF_sDsd` (slot 1) during CNG key or cryptographic provider processing. |
+| 2 | `keyLengthSecondary` | `std::uint32_t*` | `out` | `8/4B` | `std::uint32_t*` argument forwarded by `SslExpandResumptionMasterKey` directly into `WPP_SF_sDsd` (slot 2) during CNG key or cryptographic provider processing. |
 | 3 | `outQword` | `std::uint64_t*` | `out` | `8/4B` | Pointer (`std::uint64_t*`) to caller-supplied storage receiving out qword on output. |
-| 4 | `contextValue` | `std::uintptr_t` | `in, opt` | `8/4B` | Value parameter (`std::uintptr_t`) specifying context value. |
+| 4 | `__int64` | `std::uintptr_t` | `in, opt` | `8/4B` | `std::uintptr_t` argument (`__int64`) recovered from cross-module export declaration for CNG key or cryptographic provider routine `SslExpandResumptionMasterKey`. |
 | 5 | `value` | `std::int32_t` | `in` | `4/4B` | Value parameter (`std::int32_t`) specifying value. |
 
 - **Returns:** `HRESULT` / `SECURITY_STATUS` (`0` = `S_OK` / `ERROR_SUCCESS`; negative values indicate failure) or boolean/count per API convention.
@@ -3547,7 +3547,7 @@ if (res.has_value() && (*res >= 0)) { /* consume *res */ }
 
 **Kind:** `Function` | **Ordinal:** `135` | **RVA:** `0x9E30` | **CC:** `stdcall` | **x86 stack:** `28B`
 
-Expands traffic keys within the Schannel/CNG TLS; delegates to `ntdll!RtlAllocateHeap`, `ncrypt!NormalizeNteStatus`, `ncrypt!DebugTraceError`, `ncrypt!MSCryptFree`; reaches syscall(s) `NtAlertThreadByThreadIdEx`, `NtAllocateVirtualMemory`, `NtContinueEx`.
+Routine `SslExpandTrafficKeys` in the CNG key storage provider library (`ncrypt.dll`) implements SSL expand traffic keys; invokes `ntdll!RtlAllocateHeap`, `ncrypt!NormalizeNteStatus`, `ncrypt!WPP_SF_sDsd`; reaches syscall(s) `NtAlertThreadByThreadIdEx`, `NtAllocateVirtualMemory` and returns HRESULT.
 
 - **Internal Behavior / Modes:** Reads process state from `PEB` (`NtCurrentPeb()`); Dynamically allocates temporary or output heap memory.
 - **Synchronization / Locks:** `Interlocked Atomic`
@@ -3558,12 +3558,12 @@ Expands traffic keys within the Schannel/CNG TLS; delegates to `ntdll!RtlAllocat
 
 | # | Parameter | Type | Dir | Size (x64/x86) | Description |
 | ---: | :--- | :--- | :---: | :---: | :--- |
-| 0 | `outValue` | `std::uint32_t*` | `out` | `8/4B` | Pointer (`std::uint32_t*`) to caller-supplied storage receiving out value on output. |
-| 1 | `outValue2` | `std::uint32_t*` | `out` | `8/4B` | Pointer (`std::uint32_t*`) to caller-supplied storage receiving out value2 on output. |
-| 2 | `outValue3` | `std::uint32_t*` | `out` | `8/4B` | Pointer (`std::uint32_t*`) to caller-supplied storage receiving out value3 on output. |
+| 0 | `keyLength` | `std::uint32_t*` | `out` | `8/4B` | Writable `std::uint32_t*` destination populated by `SslExpandTrafficKeys` with CNG key or cryptographic provider output data. |
+| 1 | `keyLengthPrimary` | `std::uint32_t*` | `out` | `8/4B` | Writable `std::uint32_t*` destination populated by `SslExpandTrafficKeys` with CNG key or cryptographic provider output data. |
+| 2 | `keyLengthSecondary` | `std::uint32_t*` | `out` | `8/4B` | Writable `std::uint32_t*` destination populated by `SslExpandTrafficKeys` with CNG key or cryptographic provider output data. |
 | 3 | `outQword` | `std::uint64_t*` | `out` | `8/4B` | Pointer (`std::uint64_t*`) to caller-supplied storage receiving out qword on output. |
 | 4 | `outQword2` | `std::uint64_t*` | `out` | `8/4B` | Pointer (`std::uint64_t*`) to caller-supplied storage receiving out qword2 on output. |
-| 5 | `contextValue` | `std::uintptr_t` | `in, opt` | `8/4B` | Value parameter (`std::uintptr_t`) specifying context value. |
+| 5 | `__int64` | `std::uintptr_t` | `in, opt` | `8/4B` | `std::uintptr_t` argument (`__int64`) recovered from cross-module export declaration for CNG key or cryptographic provider routine `SslExpandTrafficKeys`. |
 | 6 | `value` | `std::int32_t` | `in` | `4/4B` | Value parameter (`std::int32_t`) specifying value. |
 
 - **Returns:** `HRESULT` / `SECURITY_STATUS` (`0` = `S_OK` / `ERROR_SUCCESS`; negative values indicate failure) or boolean/count per API convention.
@@ -3582,7 +3582,7 @@ if (res.has_value() && (*res >= 0)) { /* consume *res */ }
 
 **Kind:** `Function` | **Ordinal:** `136` | **RVA:** `0x10180` | **CC:** `stdcall` | **x86 stack:** `20B`
 
-Expands write key within the Schannel/CNG TLS; delegates to `ntdll!RtlAllocateHeap`, `ncrypt!NormalizeNteStatus`, `ncrypt!MSCryptFree`, `ncrypt!DebugTraceError`; reaches syscall(s) `NtAlertThreadByThreadIdEx`, `NtAllocateVirtualMemory`, `NtContinueEx`.
+Routine `SslExpandWriteKey` in the CNG key storage provider library (`ncrypt.dll`) implements SSL expand write key; invokes `ntdll!RtlAllocateHeap`, `ncrypt!NormalizeNteStatus`, `ncrypt!WPP_SF_sDsd`; reaches syscall(s) `NtAlertThreadByThreadIdEx`, `NtAllocateVirtualMemory` and returns HRESULT.
 
 - **Internal Behavior / Modes:** Reads process state from `PEB` (`NtCurrentPeb()`); Dynamically allocates temporary or output heap memory.
 - **Synchronization / Locks:** `Interlocked Atomic`
@@ -3593,10 +3593,10 @@ Expands write key within the Schannel/CNG TLS; delegates to `ntdll!RtlAllocateHe
 
 | # | Parameter | Type | Dir | Size (x64/x86) | Description |
 | ---: | :--- | :--- | :---: | :---: | :--- |
-| 0 | `outValue` | `std::uint32_t*` | `out` | `8/4B` | Pointer (`std::uint32_t*`) to caller-supplied storage receiving out value on output. |
-| 1 | `outValue2` | `std::uint32_t*` | `out` | `8/4B` | Pointer (`std::uint32_t*`) to caller-supplied storage receiving out value2 on output. |
+| 0 | `keyLength` | `std::uint32_t*` | `out` | `8/4B` | Writable `std::uint32_t*` destination populated by `SslExpandWriteKey` with CNG key or cryptographic provider output data. |
+| 1 | `keyLengthPrimary` | `std::uint32_t*` | `out` | `8/4B` | `std::uint32_t*` argument forwarded by `SslExpandWriteKey` directly into `WPP_SF_sDsd` (slot 1) during CNG key or cryptographic provider processing. |
 | 2 | `outQword` | `std::uint64_t*` | `out` | `8/4B` | Pointer (`std::uint64_t*`) to caller-supplied storage receiving out qword on output. |
-| 3 | `contextValue` | `std::uintptr_t` | `in, opt` | `8/4B` | Value parameter (`std::uintptr_t`) specifying context value. |
+| 3 | `__int64` | `std::uintptr_t` | `in, opt` | `8/4B` | `std::uintptr_t` argument (`__int64`) recovered from cross-module export declaration for CNG key or cryptographic provider routine `SslExpandWriteKey`. |
 | 4 | `value` | `std::int32_t` | `in` | `4/4B` | Value parameter (`std::int32_t`) specifying value. |
 
 - **Returns:** `HRESULT` / `SECURITY_STATUS` (`0` = `S_OK` / `ERROR_SUCCESS`; negative values indicate failure) or boolean/count per API convention.
@@ -3672,7 +3672,7 @@ static_assert(std::is_same_v<CbNt::Layers::NCrypt::TFnSslExportKeyingMaterial, P
 
 **Kind:** `Function` | **Ordinal:** `139` | **RVA:** `0x11690` | **CC:** `stdcall` | **x86 stack:** `28B`
 
-Executes Schannel/CNG TLS `extract early key` operation in `ncrypt.dll`; delegates to `ntdll!RtlAllocateHeap`, `ncrypt!NormalizeNteStatus`, `ncrypt!MSCryptFree`, `ncrypt!DebugTraceError`; reaches syscall(s) `NtAlertThreadByThreadIdEx`, `NtAllocateVirtualMemory`, `NtContinueEx`.
+Routine `SslExtractEarlyKey` in the CNG key storage provider library (`ncrypt.dll`) implements SSL extract early key; invokes `ntdll!RtlAllocateHeap`, `ncrypt!NormalizeNteStatus`, `ncrypt!WPP_SF_sDsd`; reaches syscall(s) `NtAlertThreadByThreadIdEx`, `NtAllocateVirtualMemory` and returns HRESULT.
 
 - **Internal Behavior / Modes:** Reads process state from `PEB` (`NtCurrentPeb()`); Dynamically allocates temporary or output heap memory.
 - **Synchronization / Locks:** `Interlocked Atomic`
@@ -3683,12 +3683,12 @@ Executes Schannel/CNG TLS `extract early key` operation in `ncrypt.dll`; delegat
 
 | # | Parameter | Type | Dir | Size (x64/x86) | Description |
 | ---: | :--- | :--- | :---: | :---: | :--- |
-| 0 | `outValue` | `std::uint32_t*` | `out` | `8/4B` | Pointer (`std::uint32_t*`) to caller-supplied storage receiving out value on output. |
-| 1 | `outValue2` | `std::uint32_t*` | `out` | `8/4B` | Pointer (`std::uint32_t*`) to caller-supplied storage receiving out value2 on output. |
+| 0 | `keyLength` | `std::uint32_t*` | `out` | `8/4B` | Writable `std::uint32_t*` destination populated by `SslExtractEarlyKey` with CNG key or cryptographic provider output data. |
+| 1 | `keyLengthPrimary` | `std::uint32_t*` | `out` | `8/4B` | `std::uint32_t*` argument forwarded by `SslExtractEarlyKey` directly into `WPP_SF_sDsd` (slot 1) during CNG key or cryptographic provider processing. |
 | 2 | `outQword` | `std::uint64_t*` | `out` | `8/4B` | Pointer (`std::uint64_t*`) to caller-supplied storage receiving out qword on output. |
 | 3 | `flags` | `std::uint32_t` | `in` | `4/4B` | Bitmask or mode selector (`std::uint32_t`) controlling flags behavior. |
 | 4 | `outputBytes` | `std::uint8_t*` | `out` | `8/4B` | Pointer (`std::uint8_t*`) to caller-supplied storage receiving output bytes on output. |
-| 5 | `contextValue` | `std::uintptr_t` | `in, opt` | `8/4B` | Value parameter (`std::uintptr_t`) specifying context value. |
+| 5 | `__int64` | `std::uintptr_t` | `in, opt` | `8/4B` | `std::uintptr_t` argument (`__int64`) recovered from cross-module export declaration for CNG key or cryptographic provider routine `SslExtractEarlyKey`. |
 | 6 | `value` | `std::int32_t` | `in` | `4/4B` | Value parameter (`std::int32_t`) specifying value. |
 
 - **Returns:** `HRESULT` / `SECURITY_STATUS` (`0` = `S_OK` / `ERROR_SUCCESS`; negative values indicate failure) or boolean/count per API convention.
@@ -3705,7 +3705,7 @@ if (res.has_value() && (*res >= 0)) { /* consume *res */ }
 
 **Kind:** `Function` | **Ordinal:** `140` | **RVA:** `0x11320` | **CC:** `stdcall` | **x86 stack:** `28B`
 
-Executes Schannel/CNG TLS `extract handshake key` operation in `ncrypt.dll`; delegates to `ntdll!RtlAllocateHeap`, `ncrypt!NormalizeNteStatus`, `ncrypt!DebugTraceError`, `ncrypt!MSCryptFree`; reaches syscall(s) `NtAlertThreadByThreadIdEx`, `NtAllocateVirtualMemory`, `NtContinueEx`.
+Routine `SslExtractHandshakeKey` in the CNG key storage provider library (`ncrypt.dll`) implements SSL extract handshake key; invokes `ntdll!RtlAllocateHeap`, `ncrypt!NormalizeNteStatus`, `ncrypt!DebugTraceError`; reaches syscall(s) `NtAlertThreadByThreadIdEx`, `NtAllocateVirtualMemory` and returns HRESULT.
 
 - **Internal Behavior / Modes:** Reads process state from `PEB` (`NtCurrentPeb()`); Dynamically allocates temporary or output heap memory.
 - **Synchronization / Locks:** `Interlocked Atomic`
@@ -3716,12 +3716,12 @@ Executes Schannel/CNG TLS `extract handshake key` operation in `ncrypt.dll`; del
 
 | # | Parameter | Type | Dir | Size (x64/x86) | Description |
 | ---: | :--- | :--- | :---: | :---: | :--- |
-| 0 | `outValue` | `std::uint32_t*` | `out` | `8/4B` | Pointer (`std::uint32_t*`) to caller-supplied storage receiving out value on output. |
-| 1 | `outValue2` | `std::uint32_t*` | `out` | `8/4B` | Pointer (`std::uint32_t*`) to caller-supplied storage receiving out value2 on output. |
-| 2 | `outValue3` | `std::uint32_t*` | `out` | `8/4B` | Pointer (`std::uint32_t*`) to caller-supplied storage receiving out value3 on output. |
-| 3 | `outValue4` | `std::uint32_t*` | `out` | `8/4B` | Pointer (`std::uint32_t*`) to caller-supplied storage receiving out value4 on output. |
+| 0 | `keyLength` | `std::uint32_t*` | `out` | `8/4B` | Writable `std::uint32_t*` destination populated by `SslExtractHandshakeKey` with CNG key or cryptographic provider output data. |
+| 1 | `keyLengthPrimary` | `std::uint32_t*` | `out` | `8/4B` | Writable `std::uint32_t*` destination populated by `SslExtractHandshakeKey` with CNG key or cryptographic provider output data. |
+| 2 | `keyLengthSecondary` | `std::uint32_t*` | `out` | `8/4B` | Writable `std::uint32_t*` destination populated by `SslExtractHandshakeKey` with CNG key or cryptographic provider output data. |
+| 3 | `keyLengthTertiary` | `std::uint32_t*` | `out` | `8/4B` | Writable `std::uint32_t*` destination populated by `SslExtractHandshakeKey` with CNG key or cryptographic provider output data. |
 | 4 | `outQword` | `std::uint64_t*` | `out` | `8/4B` | Pointer (`std::uint64_t*`) to caller-supplied storage receiving out qword on output. |
-| 5 | `contextValue` | `std::uintptr_t` | `in, opt` | `8/4B` | Value parameter (`std::uintptr_t`) specifying context value. |
+| 5 | `__int64` | `std::uintptr_t` | `in, opt` | `8/4B` | `std::uintptr_t` argument (`__int64`) recovered from cross-module export declaration for CNG key or cryptographic provider routine `SslExtractHandshakeKey`. |
 | 6 | `value` | `std::int32_t` | `in` | `4/4B` | Value parameter (`std::int32_t`) specifying value. |
 
 - **Returns:** `HRESULT` / `SECURITY_STATUS` (`0` = `S_OK` / `ERROR_SUCCESS`; negative values indicate failure) or boolean/count per API convention.
@@ -3740,7 +3740,7 @@ if (res.has_value() && (*res >= 0)) { /* consume *res */ }
 
 **Kind:** `Function` | **Ordinal:** `141` | **RVA:** `0x12640` | **CC:** `stdcall` | **x86 stack:** `20B`
 
-Executes Schannel/CNG TLS `extract master key` operation in `ncrypt.dll`; delegates to `ntdll!RtlAllocateHeap`, `ncrypt!NormalizeNteStatus`, `ncrypt!DebugTraceError`, `ncrypt!MSCryptFree`; reaches syscall(s) `NtAlertThreadByThreadIdEx`, `NtAllocateVirtualMemory`, `NtContinueEx`.
+Routine `SslExtractMasterKey` in the CNG key storage provider library (`ncrypt.dll`) implements SSL extract master key; invokes `ntdll!RtlAllocateHeap`, `ncrypt!NormalizeNteStatus`, `ncrypt!WPP_SF_sDsd`; reaches syscall(s) `NtAlertThreadByThreadIdEx`, `NtAllocateVirtualMemory` and returns HRESULT.
 
 - **Internal Behavior / Modes:** Reads process state from `PEB` (`NtCurrentPeb()`); Dynamically allocates temporary or output heap memory.
 - **Synchronization / Locks:** `Interlocked Atomic`
@@ -3751,10 +3751,10 @@ Executes Schannel/CNG TLS `extract master key` operation in `ncrypt.dll`; delega
 
 | # | Parameter | Type | Dir | Size (x64/x86) | Description |
 | ---: | :--- | :--- | :---: | :---: | :--- |
-| 0 | `outValue` | `std::uint32_t*` | `out` | `8/4B` | Pointer (`std::uint32_t*`) to caller-supplied storage receiving out value on output. |
-| 1 | `outValue2` | `std::uint32_t*` | `out` | `8/4B` | Pointer (`std::uint32_t*`) to caller-supplied storage receiving out value2 on output. |
+| 0 | `keyLength` | `std::uint32_t*` | `out` | `8/4B` | Writable `std::uint32_t*` destination populated by `SslExtractMasterKey` with CNG key or cryptographic provider output data. |
+| 1 | `keyLengthPrimary` | `std::uint32_t*` | `out` | `8/4B` | `std::uint32_t*` argument forwarded by `SslExtractMasterKey` directly into `WPP_SF_sDsd` (slot 1) during CNG key or cryptographic provider processing. |
 | 2 | `outQword` | `std::uint64_t*` | `out` | `8/4B` | Pointer (`std::uint64_t*`) to caller-supplied storage receiving out qword on output. |
-| 3 | `contextValue` | `std::uintptr_t` | `in, opt` | `8/4B` | Value parameter (`std::uintptr_t`) specifying context value. |
+| 3 | `__int64` | `std::uintptr_t` | `in, opt` | `8/4B` | `std::uintptr_t` argument (`__int64`) recovered from cross-module export declaration for CNG key or cryptographic provider routine `SslExtractMasterKey`. |
 | 4 | `value` | `std::int32_t` | `in` | `4/4B` | Value parameter (`std::int32_t`) specifying value. |
 
 - **Returns:** `HRESULT` / `SECURITY_STATUS` (`0` = `S_OK` / `ERROR_SUCCESS`; negative values indicate failure) or boolean/count per API convention.
@@ -3853,7 +3853,7 @@ static_assert(std::is_same_v<CbNt::Layers::NCrypt::TFnSslGenerateMasterKey, Prov
 
 **Kind:** `Function` | **Ordinal:** `145` | **RVA:** `0x1A020` | **CC:** `stdcall` | **x86 stack:** `40B`
 
-Generates pre master key within the Schannel/CNG TLS; delegates to `ncrypt!ValidateSslProvHandle`, `ncrypt!DebugTraceError`, `ncrypt!SafeAllocaAllocateFromHeap`, `ncrypt!MSCryptFree`.
+Routine `SslGeneratePreMasterKey` in the CNG key storage provider library (`ncrypt.dll`) implements SSL generate pre master key; invokes `ncrypt!ValidateSslProvHandle`, `ncrypt!DebugTraceError`, `ncrypt!SafeAllocaAllocateFromHeap`; reports status codes such as `STATUS_LONGJUMP`, `STATUS_WAIT_2` and returns HRESULT.
 
 - **Internal Behavior / Modes:** Validates nullable/required pointer parameter(s) before body execution.
 - **Synchronization / Locks:** `Interlocked Atomic`
@@ -3863,15 +3863,15 @@ Generates pre master key within the Schannel/CNG TLS; delegates to `ncrypt!Valid
 
 | # | Parameter | Type | Dir | Size (x64/x86) | Description |
 | ---: | :--- | :--- | :---: | :---: | :--- |
-| 0 | `outValue` | `std::uint32_t*` | `out` | `8/4B` | Pointer (`std::uint32_t*`) to caller-supplied storage receiving out value on output. |
-| 1 | `contextValue` | `std::uintptr_t` | `in, opt` | `8/4B` | Value parameter (`std::uintptr_t`) specifying context value. |
+| 0 | `result2` | `std::uint32_t*` | `out` | `8/4B` | `std::uint32_t*` argument forwarded by `SslGeneratePreMasterKey` directly into `ValidateSslProvHandle` (slot 0) during CNG key or cryptographic provider processing. |
+| 1 | `__int64` | `std::uintptr_t` | `in, opt` | `8/4B` | `std::uintptr_t` argument (`__int64`) recovered from cross-module export declaration for CNG key or cryptographic provider routine `SslGeneratePreMasterKey`. |
 | 2 | `context` | `void*` | `in, opt` | `8/4B` | Pointer (`void*`) referencing context storage. |
 | 3 | `flags` | `std::uint32_t` | `in` | `4/4B` | Bitmask or mode selector (`std::uint32_t`) controlling flags behavior. |
 | 4 | `outputBytes` | `std::uint8_t*` | `out` | `8/4B` | Pointer (`std::uint8_t*`) to caller-supplied storage receiving output bytes on output. |
-| 5 | `contextValue2` | `std::uintptr_t` | `in, opt` | `8/4B` | Value parameter (`std::uintptr_t`) specifying context value2. |
-| 6 | `contextValue3` | `std::uintptr_t` | `in, opt` | `8/4B` | Value parameter (`std::uintptr_t`) specifying context value3. |
+| 5 | `__int64Primary` | `std::uintptr_t` | `in, opt` | `8/4B` | `std::uintptr_t` argument (`__int64Primary`) recovered from cross-module export declaration for CNG key or cryptographic provider routine `SslGeneratePreMasterKey`. |
+| 6 | `__int64Secondary` | `std::uintptr_t` | `in, opt` | `8/4B` | `std::uintptr_t` argument (`__int64Secondary`) recovered from cross-module export declaration for CNG key or cryptographic provider routine `SslGeneratePreMasterKey`. |
 | 7 | `value` | `std::int32_t` | `in` | `4/4B` | Value parameter (`std::int32_t`) specifying value. |
-| 8 | `contextValue4` | `std::uintptr_t` | `in, opt` | `8/4B` | Value parameter (`std::uintptr_t`) specifying context value4. |
+| 8 | `__int64Tertiary` | `std::uintptr_t` | `in, opt` | `8/4B` | `std::uintptr_t` argument (`__int64Tertiary`) recovered from cross-module export declaration for CNG key or cryptographic provider routine `SslGeneratePreMasterKey`. |
 | 9 | `value2` | `std::int32_t` | `in` | `4/4B` | Value parameter (`std::int32_t`) specifying value2. |
 
 - **Returns:** `HRESULT` / `SECURITY_STATUS` (`0` = `S_OK` / `ERROR_SUCCESS`; negative values indicate failure) or boolean/count per API convention.
@@ -3994,7 +3994,7 @@ static_assert(std::is_same_v<CbNt::Layers::NCrypt::TFnSslGetProviderProperty, Pr
 
 **Kind:** `Function` | **Ordinal:** `150` | **RVA:** `0x1A3A0` | **CC:** `stdcall` | **x86 stack:** `16B`
 
-Retrieves session ticket protection header size within the Schannel/CNG TLS; delegates to `ncrypt!ValidateSslProvHandle`, `ncrypt!DebugTraceError`, `ncrypt!NormalizeNteStatus`.
+Routine `SslGetSessionTicketProtectionHeaderSize` in the CNG key storage provider library (`ncrypt.dll`) implements SSL get session ticket protection header size; invokes `ncrypt!ValidateSslProvHandle`, `ncrypt!DebugTraceError`, `ncrypt!NormalizeNteStatus`; reports status codes such as `NTE_NOT_SUPPORTED` and returns HRESULT.
 
 - **Internal Behavior / Modes:** Executes 2 conditional branch(es) and 0 loop(s) across ~28 decompiled lines.
 - **Direct Callees:** `ncrypt!ValidateSslProvHandle`, `ncrypt!DebugTraceError`, `ncrypt!NormalizeNteStatus`
@@ -4234,7 +4234,7 @@ static_assert(std::is_same_v<CbNt::Layers::NCrypt::TFnSslOpenProvider, ProviderF
 
 **Kind:** `Function` | **Ordinal:** `159` | **RVA:** `0x1A410` | **CC:** `stdcall` | **x86 stack:** `28B`
 
-Changes protection for session ticket within the Schannel/CNG TLS; delegates to `ncrypt!ValidateSslProvHandle`, `ncrypt!ValidateSslKeyHandle`, `ncrypt!DebugTraceError`, `ncrypt!NormalizeNteStatus`.
+Routine `SslProtectSessionTicket` in the CNG key storage provider library (`ncrypt.dll`) implements SSL protect session ticket; invokes `ncrypt!ValidateSslProvHandle`, `ncrypt!ValidateSslKeyHandle`, `ncrypt!DebugTraceError`; reports status codes such as `NTE_NOT_SUPPORTED`, `STATUS_LONGJUMP` and returns HRESULT.
 
 - **Internal Behavior / Modes:** Validates nullable/required pointer parameter(s) before body execution.
 - **Direct Callees:** `ncrypt!ValidateSslProvHandle`, `ncrypt!ValidateSslKeyHandle`, `ncrypt!DebugTraceError`, `ncrypt!NormalizeNteStatus`
@@ -4292,7 +4292,7 @@ static_assert(std::is_same_v<CbNt::Layers::NCrypt::TFnSslSignHash, ProviderFunct
 
 **Kind:** `Function` | **Ordinal:** `161` | **RVA:** `0x1A4D0` | **CC:** `stdcall` | **x86 stack:** `28B`
 
-Removes protection from session ticket within the Schannel/CNG TLS; delegates to `ncrypt!ValidateSslProvHandle`, `ncrypt!ValidateSslKeyHandle`, `ncrypt!DebugTraceError`, `ncrypt!NormalizeNteStatus`.
+Routine `SslUnprotectSessionTicket` in the CNG key storage provider library (`ncrypt.dll`) implements SSL unprotect session ticket; invokes `ncrypt!ValidateSslProvHandle`, `ncrypt!ValidateSslKeyHandle`, `ncrypt!DebugTraceError`; reports status codes such as `NTE_NOT_SUPPORTED`, `STATUS_LONGJUMP` and returns HRESULT.
 
 - **Internal Behavior / Modes:** Validates nullable/required pointer parameter(s) before body execution.
 - **Direct Callees:** `ncrypt!ValidateSslProvHandle`, `ncrypt!ValidateSslKeyHandle`, `ncrypt!DebugTraceError`, `ncrypt!NormalizeNteStatus`

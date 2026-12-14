@@ -238,6 +238,7 @@ TEST(Func_Cap2_Wave2, SecHostCompleteRemaining)
             std::bit_cast<wchar_t*>(static_cast<std::uintptr_t>(sizeof(marshaledBlobSrc))),
             &marshaledBlobOut);
         ASSERT_TRUE(rEncBlob.has_value());
+        EXPECT_TRUE(*rEncBlob == 0 || *rEncBlob < 0 || static_cast<std::uint32_t>(*rEncBlob) < 0x10000U);
         if (marshaledBlobOut != nullptr)
         {
             static_cast<void>(ADV::InvokeCredFree(marshaledBlobOut));
@@ -260,6 +261,7 @@ TEST(Func_Cap2_Wave2, SecHostCompleteRemaining)
         std::uint32_t guidBytes = 0U;
         const auto rSize = SH::InvokeEnumerateTraceGuidsEx(0U /*TraceGuidQueryList*/, nullptr, 0U, nullptr, 0U, &guidBytes);
         ASSERT_TRUE(rSize.has_value());
+        EXPECT_TRUE(*rSize == ERROR_SUCCESS || *rSize == ERROR_INSUFFICIENT_BUFFER || *rSize == ERROR_MORE_DATA || *rSize == ERROR_ACCESS_DENIED);
         if (guidBytes > 0U && guidBytes < 4U * 1024U * 1024U)
         {
             std::vector<std::uint8_t> guidBuf(guidBytes);
@@ -359,6 +361,7 @@ TEST(Func_Cap2_Wave2, SecHostCompleteRemaining)
         std::uint64_t idpCtx = 0ULL;
         const auto rIdp = SH::InvokeEnumerateIdentityProviders(&idpCtx, 0U, nullptr);
         ASSERT_TRUE(rIdp.has_value());
+        EXPECT_LT(static_cast<std::uint32_t>(*rIdp), 0x10000U);
         EXPECT_TRUE(SH::InvokeReleaseIdentityProviderEnumContext(static_cast<std::uintptr_t>(idpCtx)).has_value());
         std::array<std::uint64_t, 8> emptyContainer{};
         EXPECT_EQ(SH::InvokeFreeContainer(emptyContainer.data()).value_or(1U), 0U);

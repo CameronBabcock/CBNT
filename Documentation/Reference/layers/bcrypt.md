@@ -36,7 +36,7 @@ if (res.has_value() && (*res != 0)) { /* consume *res */ }
 
 **Kind:** `Function` | **Ordinal:** `2` | **RVA:** `0x138F0` | **CC:** `stdcall` | **x86 stack:** `24B`
 
-Adds context function provider within the CNG cryptographic; delegates to `bcrypt!ValidateTableId`, `bcrypt!ValidateInterfaceId`, `bcrypt!IoPack_Configuration_ParamBlock`, `bcrypt!SafeAllocaAllocateFromHeap`.
+Routine `BCryptAddContextFunctionProvider` in the CNG cryptographic primitives library (`bcrypt.dll`) adds context function provider; invokes `bcrypt!ValidateTableId`, `bcrypt!ValidateInterfaceId`, `bcrypt!IoPack_Configuration_ParamBlock`; reports status codes such as `STATUS_SUCCESS` and returns NTSTATUS.
 
 - **Internal Behavior / Modes:** Validates nullable/required pointer parameter(s) before body execution.
 - **Direct Callees:** `bcrypt!ValidateTableId`, `bcrypt!ValidateInterfaceId`, `bcrypt!IoPack_Configuration_ParamBlock`, `bcrypt!SafeAllocaAllocateFromHeap`, `bcrypt!IoCallKernelDriver`, `bcrypt!WinErrorToNtStatus`, `bcrypt!BCryptFree`
@@ -1288,7 +1288,7 @@ if (res.has_value() && (*res != 0)) { /* consume *res */ }
 
 **Kind:** `Function` | **Ordinal:** `49` | **RVA:** `0x12BF0` | **CC:** `stdcall` | **x86 stack:** `12B`
 
-Registers provider within the CNG cryptographic; delegates to `bcrypt!BcpIsValidString`, `bcrypt!BcpIsValidProviderReg`, `bcrypt!IoPack_Registration_ParamBlock`, `bcrypt!SafeAllocaAllocateFromHeap`.
+Routine `BCryptRegisterProvider` in the CNG cryptographic primitives library (`bcrypt.dll`) registers provider; invokes `bcrypt!BcpIsValidString`, `bcrypt!BcpIsValidProviderReg`, `bcrypt!IoPack_Registration_ParamBlock`; reports status codes such as `STATUS_SUCCESS`, `STATUS_REPARSE_GLOBAL` and returns NTSTATUS.
 
 - **Internal Behavior / Modes:** Validates nullable/required pointer parameter(s) before body execution.
 - **Direct Callees:** `bcrypt!BcpIsValidString`, `bcrypt!BcpIsValidProviderReg`, `bcrypt!IoPack_Registration_ParamBlock`, `bcrypt!SafeAllocaAllocateFromHeap`, `bcrypt!IoCallKernelDriver`, `bcrypt!WinErrorToNtStatus`, `bcrypt!BCryptFree`
@@ -1337,7 +1337,7 @@ if (res.has_value() && (*res != 0)) { /* consume *res */ }
 
 **Kind:** `Function` | **Ordinal:** `51` | **RVA:** `0x19F10` | **CC:** `stdcall` | **x86 stack:** `20B`
 
-Removes context function provider within the CNG cryptographic; delegates to `bcrypt!ValidateTableId`, `bcrypt!ValidateInterfaceId`, `bcrypt!IoPack_Configuration_ParamBlock`, `bcrypt!SafeAllocaAllocateFromHeap`.
+Routine `BCryptRemoveContextFunctionProvider` in the CNG cryptographic primitives library (`bcrypt.dll`) removes context function provider; invokes `bcrypt!ValidateTableId`, `bcrypt!ValidateInterfaceId`, `bcrypt!IoPack_Configuration_ParamBlock`; reports status codes such as `STATUS_SUCCESS` and returns NTSTATUS.
 
 - **Internal Behavior / Modes:** Validates nullable/required pointer parameter(s) before body execution.
 - **Direct Callees:** `bcrypt!ValidateTableId`, `bcrypt!ValidateInterfaceId`, `bcrypt!IoPack_Configuration_ParamBlock`, `bcrypt!SafeAllocaAllocateFromHeap`, `bcrypt!IoCallKernelDriver`, `bcrypt!WinErrorToNtStatus`, `bcrypt!BCryptFree`
@@ -1421,7 +1421,7 @@ if (res.has_value() && (*res != 0)) { /* consume *res */ }
 
 **Kind:** `Function` | **Ordinal:** `54` | **RVA:** `0x14F00` | **CC:** `stdcall` | **x86 stack:** `4B`
 
-Updates or configures auditing interface within the CNG cryptographic; delegates to `kernel32!GetCurrentProcess`, `kernelbase!OpenProcessToken`, `kernelbase!GetLastError`, `kernelbase!PrivilegeCheck`; reaches syscall(s) `NtOpenProcessToken`, `NtPrivilegeCheck`, `NtAllocateVirtualMemory`.
+Routine `BCryptSetAuditingInterface` in the CNG cryptographic primitives library (`bcrypt.dll`) configures auditing interface; invokes `kernel32!GetCurrentProcess`, `kernelbase!OpenProcessToken`, `kernelbase!GetLastError`; reaches syscall(s) `NtOpenProcessToken`, `NtPrivilegeCheck` and returns NTSTATUS.
 
 - **Internal Behavior / Modes:** Validates nullable/required pointer parameter(s) before body execution.
 - **Direct Callees:** `kernel32!GetCurrentProcess`, `kernelbase!OpenProcessToken`, `kernelbase!GetLastError`, `bcrypt!WPP_SF_sDsd`, `kernelbase!PrivilegeCheck`, `bcrypt!DebugTraceError`, `kernelbase!CloseHandle`
@@ -1549,7 +1549,7 @@ if (res.has_value() && (*res != 0)) { /* consume *res */ }
 
 **Kind:** `Function` | **Ordinal:** `59` | **RVA:** `0x1A1B0` | **CC:** `stdcall` | **x86 stack:** `4B`
 
-Unregisters provider within the CNG cryptographic; delegates to `bcrypt!IoPack_Registration_ParamBlock`, `bcrypt!SafeAllocaAllocateFromHeap`, `bcrypt!IoCallKernelDriver`, `bcrypt!WinErrorToNtStatus`.
+Routine `BCryptUnregisterProvider` in the CNG cryptographic primitives library (`bcrypt.dll`) unregisters provider; invokes `bcrypt!IoPack_Registration_ParamBlock`, `bcrypt!SafeAllocaAllocateFromHeap`, `bcrypt!IoCallKernelDriver`; reports status codes such as `STATUS_SUCCESS` and returns NTSTATUS.
 
 - **Internal Behavior / Modes:** Validates nullable/required pointer parameter(s) before body execution.
 - **Direct Callees:** `bcrypt!IoPack_Registration_ParamBlock`, `bcrypt!SafeAllocaAllocateFromHeap`, `bcrypt!IoCallKernelDriver`, `bcrypt!WinErrorToNtStatus`, `bcrypt!BCryptFree`

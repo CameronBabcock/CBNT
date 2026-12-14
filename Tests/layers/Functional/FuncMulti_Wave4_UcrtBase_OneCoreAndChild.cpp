@@ -1433,7 +1433,7 @@ const Fix::ChildSpecRegistrar kRegWave4ThreadsSpawnExec{ "wave4_ucrt_child_threa
 // ============================================================================
 // Parent Test 1: OneCore Heap, Aligned Heap, Dup Strings, and C++ Runtime RAII
 // ============================================================================
-TEST(FuncMulti_Wave4_UcrtBase_OneCoreAndChild, OneCoreHeapAndRuntimeRaii)
+TEST(Func_Wave4_UcrtBase_OneCoreAndChild, OneCoreHeapAndRuntimeRaii)
 {
     // A. Base heap lifecycle: _o__calloc_base -> _o__msize -> _o__expand -> _o__realloc_base -> _o_realloc -> _o__recalloc -> _o__free_base
     {
@@ -1546,7 +1546,7 @@ TEST(FuncMulti_Wave4_UcrtBase_OneCoreAndChild, OneCoreHeapAndRuntimeRaii)
 // ============================================================================
 // Parent Test 2: Pure OneCore Strings, Conversions, Time, Sort/Search, Locale
 // ============================================================================
-TEST(FuncMulti_Wave4_UcrtBase_OneCoreAndChild, OneCorePureStringsSortConvertAndTime)
+TEST(Func_Wave4_UcrtBase_OneCoreAndChild, OneCorePureStringsSortConvertAndTime)
 {
     // A. Locale handles (_o__create_locale, _o__wcreate_locale, _wcreate_locale, _o__free_locale)
     const auto locA = UCRT::Invoke_o_create_locale(LC_ALL, "C");
@@ -1750,7 +1750,7 @@ TEST(FuncMulti_Wave4_UcrtBase_OneCoreAndChild, OneCorePureStringsSortConvertAndT
 // ============================================================================
 // Parent Test 3: OneCore MBCS & Locale Character/String Wrappers (76 symbols)
 // ============================================================================
-TEST(FuncMulti_Wave4_UcrtBase_OneCoreAndChild, OneCoreMbcsAndLocaleWrappers)
+TEST(Func_Wave4_UcrtBase_OneCoreAndChild, OneCoreMbcsAndLocaleWrappers)
 {
     const auto locRes = UCRT::Invoke_o_create_locale(LC_ALL, "C");
     ASSERT_TRUE(locRes.has_value());
@@ -1938,7 +1938,7 @@ TEST(FuncMulti_Wave4_UcrtBase_OneCoreAndChild, OneCoreMbcsAndLocaleWrappers)
 // ============================================================================
 // Parent Test 4: OneCore __stdio_common_v* (18) + File Stream RAII (37)
 // ============================================================================
-TEST(FuncMulti_Wave4_UcrtBase_OneCoreAndChild, OneCoreStdioCommonAndFileStreamsRaii)
+TEST(Func_Wave4_UcrtBase_OneCoreAndChild, OneCoreStdioCommonAndFileStreamsRaii)
 {
     Fix::ScopedTempDir dir(L"w4_fstr");
     ASSERT_TRUE(dir.Valid());
@@ -2200,7 +2200,7 @@ TEST(FuncMulti_Wave4_UcrtBase_OneCoreAndChild, OneCoreStdioCommonAndFileStreamsR
 // ============================================================================
 // Parent Test 5: OneCore LowIO, Filesystem, Stat, Utime, and Find RAII (62)
 // ============================================================================
-TEST(FuncMulti_Wave4_UcrtBase_OneCoreAndChild, OneCoreLowIoFilesystemStatUtimeFindRaii)
+TEST(Func_Wave4_UcrtBase_OneCoreAndChild, OneCoreLowIoFilesystemStatUtimeFindRaii)
 {
     Fix::ScopedTempDir dir(L"w4_lowio");
     ASSERT_TRUE(dir.Valid());
@@ -2488,7 +2488,7 @@ TEST(FuncMulti_Wave4_UcrtBase_OneCoreAndChild, OneCoreLowIoFilesystemStatUtimeFi
 // ============================================================================
 // Parent Test 6: Child-Isolated Global Mutators, Streams, Conio, and Processes
 // ============================================================================
-TEST(FuncMulti_Wave4_UcrtBase_OneCoreAndChild, ChildIsolatedStateStreamsConioAndProcesses)
+TEST(Func_Wave4_UcrtBase_OneCoreAndChild, ChildIsolatedStateStreamsConioAndProcesses)
 {
     constexpr std::array<const char*, 5> kSpecs{
         "wave4_ucrt_child_crt_state_fp_locale",
@@ -2510,7 +2510,7 @@ TEST(FuncMulti_Wave4_UcrtBase_OneCoreAndChild, ChildIsolatedStateStreamsConioAnd
 // ============================================================================
 // Parent Test 7: Child-Isolated Terminating / Assert / Watson Exports
 // ============================================================================
-TEST(FuncMulti_Wave4_UcrtBase_OneCoreAndChild, ChildIsolatedTerminatingExports)
+TEST(Func_Wave4_UcrtBase_OneCoreAndChild, ChildIsolatedTerminatingExports)
 {
     struct ExactExitCase
     {

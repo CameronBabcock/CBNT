@@ -204,7 +204,7 @@ if (res.has_value()) { /* consume *res */ }
 
 **Kind:** `Function` | **Ordinal:** `10` | **RVA:** `0xAE550` | **CC:** `cdecl` | **x86 stack:** `0B`
 
-Executes Universal C Runtime (UCRT) `find and unlink frame` operation in `ucrtbase.dll`; delegates to `ucrtbase!__vcrt_getptd`, `ucrtbase!abort`; reaches syscall(s) `NtAllocateVirtualMemory`, `NtClose`, `NtContinueEx`.
+Routine `_FindAndUnlinkFrame` in the Universal C Runtime (`ucrtbase.dll`) searches for and unlink frame; invokes `ucrtbase!__vcrt_getptd`, `ucrtbase!abort`; reaches syscall(s) `NtAllocateVirtualMemory`, `NtClose`.
 
 - **Internal Behavior / Modes:** Validates nullable/required pointer parameter(s) before body execution.
 - **Direct Callees:** `ucrtbase!__vcrt_getptd`, `ucrtbase!abort`
@@ -226,7 +226,7 @@ if (auto res = CbNt::Layers::UcrtBase::Invoke_FindAndUnlinkFrame(nullptr); !res.
 
 **Kind:** `Function` | **Ordinal:** `11` | **RVA:** `0xAE5B0` | **CC:** `cdecl`
 
-Executes Universal C Runtime (UCRT) `get image base` operation in `ucrtbase.dll`; delegates to `ucrtbase!__vcrt_getptd`.
+Routine `_GetImageBase` in the Universal C Runtime (`ucrtbase.dll`) retrieves image base; invokes `ucrtbase!__vcrt_getptd`.
 
 - **Internal Behavior / Modes:** Straight-line execution (~7 decompiled lines, zero internal branches).
 - **Direct Callees:** `ucrtbase!__vcrt_getptd`
@@ -244,7 +244,7 @@ if (res.has_value()) { /* consume *res */ }
 
 **Kind:** `Function` | **Ordinal:** `12` | **RVA:** `0xAE5D0` | **CC:** `cdecl`
 
-Executes Universal C Runtime (UCRT) `get throw image base` operation in `ucrtbase.dll`; delegates to `ucrtbase!__vcrt_getptd`.
+Routine `_GetThrowImageBase` in the Universal C Runtime (`ucrtbase.dll`) retrieves throw image base; invokes `ucrtbase!__vcrt_getptd`.
 
 - **Internal Behavior / Modes:** Straight-line execution (~7 decompiled lines, zero internal branches).
 - **Direct Callees:** `ucrtbase!__vcrt_getptd`
@@ -315,7 +315,7 @@ if (res.has_value() && (*res != nullptr)) { /* consume *res */ }
 
 **Kind:** `Function` | **Ordinal:** `16` | **RVA:** `0xAE8D0` | **CC:** `cdecl` | **x86 stack:** `0B`
 
-Executes Universal C Runtime (UCRT) `is exception object to be destroyed` operation in `ucrtbase.dll`; delegates to `ucrtbase!__vcrt_getptd`.
+Routine `_IsExceptionObjectToBeDestroyed` in the Universal C Runtime (`ucrtbase.dll`) tests whether exception object to be destroyed; invokes `ucrtbase!__vcrt_getptd`.
 
 - **Internal Behavior / Modes:** Validates nullable/required pointer parameter(s) before body execution.
 - **Direct Callees:** `ucrtbase!__vcrt_getptd`
@@ -400,7 +400,7 @@ if (res.has_value()) { /* consume *res */ }
 
 **Kind:** `Function` | **Ordinal:** `20` | **RVA:** `0xAE5F0` | **CC:** `cdecl`
 
-Executes Universal C Runtime (UCRT) `set image base` operation in `ucrtbase.dll`; delegates to `ucrtbase!__vcrt_getptd`.
+Routine `_SetImageBase` in the Universal C Runtime (`ucrtbase.dll`) configures image base; invokes `ucrtbase!__vcrt_getptd`.
 
 - **Internal Behavior / Modes:** Straight-line execution (~11 decompiled lines, zero internal branches).
 - **Direct Callees:** `ucrtbase!__vcrt_getptd`
@@ -421,7 +421,7 @@ if (auto res = CbNt::Layers::UcrtBase::Invoke_SetImageBase(0ULL); !res.has_value
 
 **Kind:** `Function` | **Ordinal:** `21` | **RVA:** `0xAE610` | **CC:** `cdecl`
 
-Executes Universal C Runtime (UCRT) `set throw image base` operation in `ucrtbase.dll`; delegates to `ucrtbase!__vcrt_getptd`.
+Routine `_SetThrowImageBase` in the Universal C Runtime (`ucrtbase.dll`) configures throw image base; invokes `ucrtbase!__vcrt_getptd`.
 
 - **Internal Behavior / Modes:** Straight-line execution (~11 decompiled lines, zero internal branches).
 - **Direct Callees:** `ucrtbase!__vcrt_getptd`
@@ -442,7 +442,7 @@ if (auto res = CbNt::Layers::UcrtBase::Invoke_SetThrowImageBase(0ULL); !res.has_
 
 **Kind:** `Function` | **Ordinal:** `22` | **RVA:** `0xAE910` | **CC:** `cdecl` | **x86 stack:** `0B`
 
-Executes Universal C Runtime (UCRT) `set win rt out of memory exception callback` operation in `ucrtbase.dll`; operates directly in `ucrtbase.dll` with `1` parameter(s).
+Routine `_SetWinRTOutOfMemoryExceptionCallback` in the Universal C Runtime (`ucrtbase.dll`) configures win RT out of memory exception callback, taking 1 argument(s) including `objectContext`.
 
 - **Internal Behavior / Modes:** Straight-line execution (~7 decompiled lines, zero internal branches).
 - **Signature:** `void __cdecl _SetWinRTOutOfMemoryExceptionCallback(void* objectContext)`
@@ -572,7 +572,7 @@ if (res.has_value()) { /* consume *res */ }
 
 **Kind:** `Function` | **Ordinal:** `28` | **RVA:** `0xAE920` | **CC:** `cdecl` | **x86 stack:** `0B`
 
-Executes Universal C Runtime (UCRT) `adjust pointer` operation in `ucrtbase.dll`; invoked by `computestorage!`anonymous namespace'::_CopyExceptionObject`, `constraintindex.search!`anonymous namespace'::_CopyExceptionObject`, `msvcp_win!`anonymous namespace'::_CopyExceptionObject`.
+Routine `__AdjustPointer` in the Universal C Runtime (`ucrtbase.dll`) adjusts pointer; is called by `computestorage!`anonymous namespace'::_CopyExceptionObject`, `constraintindex.search!`anonymous namespace'::_CopyExceptionObject`.
 
 - **Internal Behavior / Modes:** Executes 1 conditional branch(es) and 0 loop(s) across ~12 decompiled lines.
 - **Callers (8 across corpus):** `computestorage!`anonymous namespace'::_CopyExceptionObject`, `constraintindex.search!`anonymous namespace'::_CopyExceptionObject`, `msvcp_win!`anonymous namespace'::_CopyExceptionObject`, `securityhealthagent!`anonymous namespace'::_CopyExceptionObject`, `ucrtbase!BuildCatchObjectHelperInternal<__FrameHandler3>`, `ucrtbase!BuildCatchObjectHelperInternal<__FrameHandler4>`
@@ -594,7 +594,7 @@ if (res.has_value() && (*res != nullptr)) { /* consume *res */ }
 
 **Kind:** `Function` | **Ordinal:** `29` | **RVA:** `0xB1C50` | **CC:** `cdecl` | **x86 stack:** `0B`
 
-Executes Universal C Runtime (UCRT) `build catch object` operation in `ucrtbase.dll`; delegates to `ucrtbase!BuildCatchObjectHelperInternal<__FrameHandler3>`, `ucrtbase!__AdjustPointer`, `ucrtbase!_GetThrowImageBase`, `ucrtbase!_CallMemberFunction2`.
+Routine `__BuildCatchObject` in the Universal C Runtime (`ucrtbase.dll`) constructs catch object; invokes `ucrtbase!BuildCatchObjectHelperInternal<__FrameHandler3>`, `ucrtbase!__AdjustPointer`, `ucrtbase!_GetThrowImageBase`.
 
 - **Internal Behavior / Modes:** Validates nullable/required pointer parameter(s) before body execution.
 - **Direct Callees:** `ucrtbase!BuildCatchObjectHelperInternal<__FrameHandler3>`, `ucrtbase!__AdjustPointer`, `ucrtbase!_GetThrowImageBase`, `ucrtbase!_CallMemberFunction2`, `ucrtbase!_CallMemberFunction1`, `ucrtbase!abort`
@@ -617,7 +617,7 @@ if (auto res = CbNt::Layers::UcrtBase::Invoke_BuildCatchObject(nullptr, nullptr,
 
 **Kind:** `Function` | **Ordinal:** `30` | **RVA:** `0xB1C60` | **CC:** `cdecl` | **x86 stack:** `0B`
 
-Executes Universal C Runtime (UCRT) `build catch object helper` operation in `ucrtbase.dll`; delegates to `ucrtbase!_GetImageBase`, `ucrtbase!memmove`, `ucrtbase!__AdjustPointer`, `ucrtbase!_GetThrowImageBase`.
+Routine `__BuildCatchObjectHelper` in the Universal C Runtime (`ucrtbase.dll`) constructs catch object helper; invokes `ucrtbase!_GetImageBase`, `ucrtbase!memmove`, `ucrtbase!__AdjustPointer`.
 
 - **Internal Behavior / Modes:** Validates nullable/required pointer parameter(s) before body execution.
 - **Direct Callees:** `ucrtbase!_GetImageBase`, `ucrtbase!memmove`, `ucrtbase!__AdjustPointer`, `ucrtbase!_GetThrowImageBase`, `ucrtbase!abort`
@@ -693,7 +693,7 @@ if (res.has_value()) { /* consume *res */ }
 
 **Kind:** `Function` | **Ordinal:** `33` | **RVA:** `0xB1F00` | **CC:** `cdecl` | **x86 stack:** `0B`
 
-Executes Universal C Runtime (UCRT) `cxx detect rethrow` operation in `ucrtbase.dll`; delegates to `ucrtbase!__vcrt_getptd`.
+Routine `__CxxDetectRethrow` in the Universal C Runtime (`ucrtbase.dll`) implements cxx detect rethrow; invokes `ucrtbase!__vcrt_getptd`.
 
 - **Internal Behavior / Modes:** Validates nullable/required pointer parameter(s) before body execution.
 - **Direct Callees:** `ucrtbase!__vcrt_getptd`
@@ -714,7 +714,7 @@ if (res.has_value() && (*res != 0)) { /* consume *res */ }
 
 **Kind:** `Function` | **Ordinal:** `34` | **RVA:** `0xB1F50` | **CC:** `cdecl` | **x86 stack:** `0B`
 
-Executes Universal C Runtime (UCRT) `cxx exception filter` operation in `ucrtbase.dll`; delegates to `ucrtbase!__vcrt_getptd`, `ucrtbase!_SetThrowImageBase`, `ucrtbase!_GetImageBase`, `ntdll!RtlPcToFileHeader`; reaches syscall(s) `NtAlertThreadByThreadIdEx`, `NtQueryVirtualMemory`, `NtSetInformationThread`.
+Routine `__CxxExceptionFilter` in the Universal C Runtime (`ucrtbase.dll`) implements cxx exception filter; invokes `ucrtbase!__vcrt_getptd`, `ucrtbase!_SetThrowImageBase`, `ucrtbase!_GetImageBase`; reaches syscall(s) `NtAlertThreadByThreadIdEx`, `NtQueryVirtualMemory`.
 
 - **Internal Behavior / Modes:** Checks flag/bitmask branch(es): `adjectives & 0x40`; Validates nullable/required pointer parameter(s) before body execution.
 - **Direct Callees:** `ucrtbase!__vcrt_getptd`, `ucrtbase!_SetThrowImageBase`, `ucrtbase!_GetImageBase`, `ntdll!RtlPcToFileHeader`, `ucrtbase!_SetImageBase`, `ucrtbase!_GetThrowImageBase`, `ucrtbase!__TypeMatch`, `ucrtbase!__BuildCatchObject`
@@ -739,7 +739,7 @@ if (res.has_value() && (*res != 0)) { /* consume *res */ }
 
 **Kind:** `Function` | **Ordinal:** `35` | **RVA:** `0xAE630` | **CC:** `cdecl` | **x86 stack:** `0B`
 
-Executes Universal C Runtime (UCRT) `cxx frame handler` operation in `ucrtbase.dll`; delegates to `ucrtbase!__vcrt_getptd`, `ucrtbase!__InternalCxxFrameHandlerWrapper<__FrameHandler3>`.
+Routine `__CxxFrameHandler` in the Universal C Runtime (`ucrtbase.dll`) implements cxx frame handler; invokes `ucrtbase!__vcrt_getptd`, `ucrtbase!__InternalCxxFrameHandlerWrapper<__FrameHandler3>`.
 
 - **Internal Behavior / Modes:** Straight-line execution (~30 decompiled lines, zero internal branches).
 - **Direct Callees:** `ucrtbase!__vcrt_getptd`, `ucrtbase!__InternalCxxFrameHandlerWrapper<__FrameHandler3>`
@@ -764,7 +764,7 @@ if (res.has_value() && (*res != 0)) { /* consume *res */ }
 
 **Kind:** `Function` | **Ordinal:** `36` | **RVA:** `0xAE630` | **CC:** `cdecl` | **x86 stack:** `0B`
 
-Executes Universal C Runtime (UCRT) `cxx frame handler2` operation in `ucrtbase.dll`; delegates to `ucrtbase!__vcrt_getptd`, `ucrtbase!__InternalCxxFrameHandlerWrapper<__FrameHandler3>`.
+Routine `__CxxFrameHandler2` in the Universal C Runtime (`ucrtbase.dll`) implements cxx frame handler 2; invokes `ucrtbase!__vcrt_getptd`, `ucrtbase!__InternalCxxFrameHandlerWrapper<__FrameHandler3>`.
 
 - **Internal Behavior / Modes:** Straight-line execution (~30 decompiled lines, zero internal branches).
 - **Direct Callees:** `ucrtbase!__vcrt_getptd`, `ucrtbase!__InternalCxxFrameHandlerWrapper<__FrameHandler3>`
@@ -789,7 +789,7 @@ if (res.has_value() && (*res != 0)) { /* consume *res */ }
 
 **Kind:** `Function` | **Ordinal:** `37` | **RVA:** `0xAE640` | **CC:** `cdecl` | **x86 stack:** `0B`
 
-Executes Universal C Runtime (UCRT) `cxx frame handler3` operation in `ucrtbase.dll`; delegates to `ucrtbase!__vcrt_getptd`, `ucrtbase!__InternalCxxFrameHandlerWrapper<__FrameHandler3>`.
+Routine `__CxxFrameHandler3` in the Universal C Runtime (`ucrtbase.dll`) implements cxx frame handler 3; invokes `ucrtbase!__vcrt_getptd`, `ucrtbase!__InternalCxxFrameHandlerWrapper<__FrameHandler3>`.
 
 - **Internal Behavior / Modes:** Straight-line execution (~30 decompiled lines, zero internal branches).
 - **Direct Callees:** `ucrtbase!__vcrt_getptd`, `ucrtbase!__InternalCxxFrameHandlerWrapper<__FrameHandler3>`
@@ -814,7 +814,7 @@ if (res.has_value() && (*res != 0)) { /* consume *res */ }
 
 **Kind:** `Function` | **Ordinal:** `38` | **RVA:** `0xAE6D0` | **CC:** `cdecl`
 
-Executes Universal C Runtime (UCRT) `cxx frame handler4` operation in `ucrtbase.dll`; delegates to `ucrtbase!__vcrt_getptd`, `ucrtbase!FH4::DecompFuncInfo`, `ucrtbase!__InternalCxxFrameHandlerWrapper<__FrameHandler4>`.
+Routine `__CxxFrameHandler4` in the Universal C Runtime (`ucrtbase.dll`) implements cxx frame handler 4; invokes `ucrtbase!__vcrt_getptd`, `ucrtbase!FH4::DecompFuncInfo`, `ucrtbase!__InternalCxxFrameHandlerWrapper<__FrameHandler4>`.
 
 - **Internal Behavior / Modes:** Straight-line execution (~35 decompiled lines, zero internal branches).
 - **Direct Callees:** `ucrtbase!__vcrt_getptd`, `ucrtbase!FH4::DecompFuncInfo`, `ucrtbase!__InternalCxxFrameHandlerWrapper<__FrameHandler4>`
@@ -839,7 +839,7 @@ if (res.has_value() && (*res != 0)) { /* consume *res */ }
 
 **Kind:** `Function` | **Ordinal:** `39` | **RVA:** `0xB2150` | **CC:** `cdecl` | **x86 stack:** `0B`
 
-Executes Universal C Runtime (UCRT) `cxx query exception size` operation in `ucrtbase.dll`; operates directly in `ucrtbase.dll` with `0` parameter(s).
+Routine `__CxxQueryExceptionSize` in the Universal C Runtime (`ucrtbase.dll`) implements cxx query exception size with 0 parameter(s).
 
 - **Internal Behavior / Modes:** Straight-line execution (~7 decompiled lines, zero internal branches).
 - **Signature:** `std::int32_t __cdecl __CxxQueryExceptionSize()`
@@ -855,7 +855,7 @@ if (res.has_value() && (*res != 0)) { /* consume *res */ }
 
 **Kind:** `Function` | **Ordinal:** `40` | **RVA:** `0xB2160` | **CC:** `cdecl` | **x86 stack:** `0B`
 
-Executes Universal C Runtime (UCRT) `cxx register exception object` operation in `ucrtbase.dll`; delegates to `ucrtbase!__vcrt_getptd`, `ucrtbase!_CreateFrameInfo`.
+Routine `__CxxRegisterExceptionObject` in the Universal C Runtime (`ucrtbase.dll`) implements cxx register exception object; invokes `ucrtbase!__vcrt_getptd`, `ucrtbase!_CreateFrameInfo`.
 
 - **Internal Behavior / Modes:** Validates nullable/required pointer parameter(s) before body execution.
 - **Direct Callees:** `ucrtbase!__vcrt_getptd`, `ucrtbase!_CreateFrameInfo`
@@ -877,7 +877,7 @@ if (res.has_value() && (*res != 0)) { /* consume *res */ }
 
 **Kind:** `Function` | **Ordinal:** `41` | **RVA:** `0xB2220` | **CC:** `cdecl` | **x86 stack:** `0B`
 
-Executes Universal C Runtime (UCRT) `cxx unregister exception object` operation in `ucrtbase.dll`; delegates to `ucrtbase!_FindAndUnlinkFrame`, `ucrtbase!__vcrt_getptd`, `ucrtbase!_IsExceptionObjectToBeDestroyed`, `ucrtbase!__DestructExceptionObject`; reaches syscall(s) `NtAllocateVirtualMemory`, `NtClose`, `NtContinueEx`.
+Routine `__CxxUnregisterExceptionObject` in the Universal C Runtime (`ucrtbase.dll`) implements cxx unregister exception object; invokes `ucrtbase!_FindAndUnlinkFrame`, `ucrtbase!__vcrt_getptd`, `ucrtbase!_IsExceptionObjectToBeDestroyed`; reaches syscall(s) `NtAllocateVirtualMemory`, `NtClose`.
 
 - **Internal Behavior / Modes:** Validates nullable/required pointer parameter(s) before body execution.
 - **Direct Callees:** `ucrtbase!_FindAndUnlinkFrame`, `ucrtbase!__vcrt_getptd`, `ucrtbase!_IsExceptionObjectToBeDestroyed`, `ucrtbase!__DestructExceptionObject`
@@ -899,7 +899,7 @@ if (auto res = CbNt::Layers::UcrtBase::Invoke_CxxUnregisterExceptionObject(nullp
 
 **Kind:** `Function` | **Ordinal:** `42` | **RVA:** `0xAE850` | **CC:** `cdecl` | **x86 stack:** `0B`
 
-Executes Universal C Runtime (UCRT) `destruct exception object` operation in `ucrtbase.dll`; delegates to `ucrtbase!_CallMemberFunction0`.
+Routine `__DestructExceptionObject` in the Universal C Runtime (`ucrtbase.dll`) implements destruct exception object; invokes `ucrtbase!_CallMemberFunction0`.
 
 - **Internal Behavior / Modes:** Validates nullable/required pointer parameter(s) before body execution.
 - **Direct Callees:** `ucrtbase!_CallMemberFunction0`
@@ -921,7 +921,7 @@ if (auto res = CbNt::Layers::UcrtBase::Invoke_DestructExceptionObject(nullptr, 0
 
 **Kind:** `Function` | **Ordinal:** `43` | **RVA:** `0xAE950` | **CC:** `cdecl` | **x86 stack:** `0B`
 
-Executes Universal C Runtime (UCRT) `frame unwind filter` operation in `ucrtbase.dll`; delegates to `ucrtbase!__vcrt_getptd`, `ucrtbase!terminate`; reaches syscall(s) `NtAllocateVirtualMemory`, `NtClose`, `NtContinueEx`.
+Routine `__FrameUnwindFilter` in the Universal C Runtime (`ucrtbase.dll`) implements frame unwind filter; invokes `ucrtbase!__vcrt_getptd`, `ucrtbase!terminate`; reaches syscall(s) `NtAllocateVirtualMemory`, `NtClose`.
 
 - **Internal Behavior / Modes:** Executes 3 conditional branch(es) and 0 loop(s) across ~27 decompiled lines.
 - **Direct Callees:** `ucrtbase!__vcrt_getptd`, `ucrtbase!terminate`
@@ -944,7 +944,7 @@ if (res.has_value() && (*res != 0)) { /* consume *res */ }
 
 **Kind:** `Function` | **Ordinal:** `44` | **RVA:** `0xAE9C0` | **CC:** `cdecl` | **x86 stack:** `0B`
 
-Executes Universal C Runtime (UCRT) `get platform exception info` operation in `ucrtbase.dll`; delegates to `ucrtbase!__vcrt_getptd`, `ucrtbase!_is_exception_typeof`; reaches syscall(s) `NtAllocateVirtualMemory`, `NtClose`, `NtContinueEx`.
+Routine `__GetPlatformExceptionInfo` in the Universal C Runtime (`ucrtbase.dll`) retrieves platform exception info; invokes `ucrtbase!__vcrt_getptd`, `ucrtbase!_is_exception_typeof`; reaches syscall(s) `NtAllocateVirtualMemory`, `NtClose`.
 
 - **Internal Behavior / Modes:** Validates nullable/required pointer parameter(s) before body execution.
 - **Direct Callees:** `ucrtbase!__vcrt_getptd`, `ucrtbase!_is_exception_typeof`
@@ -968,7 +968,7 @@ if (res.has_value() && (*res != nullptr)) { /* consume *res */ }
 
 **Kind:** `Function` | **Ordinal:** `45` | **RVA:** `0xB2380` | **CC:** `cdecl`
 
-Executes Universal C Runtime (UCRT) `nlg dispatch2` operation in `ucrtbase.dll`; invoked by `ucrtbase!_NLG_Notify`.
+Routine `__NLG_Dispatch2` in the Universal C Runtime (`ucrtbase.dll`) implements dispatch 2; is called by `ucrtbase!_NLG_Notify`.
 
 - **Internal Behavior / Modes:** Straight-line execution (~7 decompiled lines, zero internal branches).
 - **Callers (1 across corpus):** `ucrtbase!_NLG_Notify`
@@ -990,7 +990,7 @@ if (auto res = CbNt::Layers::UcrtBase::Invoke_NLG_Dispatch2(nullptr, nullptr, 0U
 
 **Kind:** `Function` | **Ordinal:** `46` | **RVA:** `0xB2390` | **CC:** `cdecl`
 
-Executes Universal C Runtime (UCRT) `nlg return2` operation in `ucrtbase.dll`; invoked by `ucrtbase!_CallSettingFrame`, `ucrtbase!_CallSettingFrameEncoded`, `ucrtbase!_CallSettingFrame_LookupContinuationIndex`.
+Routine `__NLG_Return2` in the Universal C Runtime (`ucrtbase.dll`) implements return 2; is called by `ucrtbase!_CallSettingFrame`, `ucrtbase!_CallSettingFrameEncoded`.
 
 - **Internal Behavior / Modes:** Straight-line execution (~7 decompiled lines, zero internal branches).
 - **Callers (4 across corpus):** `ucrtbase!_CallSettingFrame`, `ucrtbase!_CallSettingFrameEncoded`, `ucrtbase!_CallSettingFrame_LookupContinuationIndex`, `ucrtbase!__C_specific_handler`
@@ -1006,7 +1006,7 @@ if (auto res = CbNt::Layers::UcrtBase::Invoke_NLG_Return2(); !res.has_value()) {
 
 **Kind:** `Function` | **Ordinal:** `47` | **RVA:** `0xB29B0` | **CC:** `cdecl` | **x86 stack:** `0B`
 
-Executes Universal C Runtime (UCRT) `rt cast to void` operation in `ucrtbase.dll`; delegates to `ucrtbase!std::__non_rtti_object::__construct_from_string_literal`, `ucrtbase!_CxxThrowException`; reaches syscall(s) `NtAlertThreadByThreadIdEx`, `NtQueryVirtualMemory`, `NtSetInformationThread`.
+Routine `__RTCastToVoid` in the Universal C Runtime (`ucrtbase.dll`) implements RT cast to void; invokes `ucrtbase!std::__non_rtti_object::__construct_from_string_literal`, `ucrtbase!_CxxThrowException`; reaches syscall(s) `NtAlertThreadByThreadIdEx`, `NtQueryVirtualMemory`.
 
 - **Internal Behavior / Modes:** Validates nullable/required pointer parameter(s) before body execution.
 - **Direct Callees:** `ucrtbase!std::__non_rtti_object::__construct_from_string_literal`, `ucrtbase!_CxxThrowException`
@@ -1028,7 +1028,7 @@ if (res.has_value() && (*res != nullptr)) { /* consume *res */ }
 
 **Kind:** `Function` | **Ordinal:** `48` | **RVA:** `0xB2A20` | **CC:** `cdecl` | **x86 stack:** `0B`
 
-Executes Universal C Runtime (UCRT) `rt dynamic cast` operation in `ucrtbase.dll`; delegates to `ntdll!RtlPcToFileHeader`, `ucrtbase!FindSITargetTypeInstance`, `ucrtbase!FindMITargetTypeInstance`, `ucrtbase!FindVITargetTypeInstance`; reaches syscall(s) `NtAlertThreadByThreadIdEx`, `NtQueryVirtualMemory`, `NtSetInformationThread`.
+Routine `__RTDynamicCast` in the Universal C Runtime (`ucrtbase.dll`) implements RT dynamic cast; invokes `ntdll!RtlPcToFileHeader`, `ucrtbase!FindSITargetTypeInstance`, `ucrtbase!FindMITargetTypeInstance`; reaches syscall(s) `NtAlertThreadByThreadIdEx`, `NtQueryVirtualMemory`.
 
 - **Internal Behavior / Modes:** Validates nullable/required pointer parameter(s) before body execution.
 - **Direct Callees:** `ntdll!RtlPcToFileHeader`, `ucrtbase!FindSITargetTypeInstance`, `ucrtbase!FindMITargetTypeInstance`, `ucrtbase!FindVITargetTypeInstance`, `ucrtbase!std::__non_rtti_object::__construct_from_string_literal`, `ucrtbase!_CxxThrowException`, `ucrtbase!std::bad_cast::__construct_from_string_literal`
@@ -1055,7 +1055,7 @@ if (res.has_value() && (*res != nullptr)) { /* consume *res */ }
 
 **Kind:** `Function` | **Ordinal:** `49` | **RVA:** `0xB2BA0` | **CC:** `cdecl` | **x86 stack:** `0B`
 
-Executes Universal C Runtime (UCRT) `r ttypeid` operation in `ucrtbase.dll`; delegates to `ntdll!RtlPcToFileHeader`, `ucrtbase!std::bad_typeid::__construct_from_string_literal`, `ucrtbase!_CxxThrowException`, `ucrtbase!std::__non_rtti_object::__construct_from_string_literal`; reaches syscall(s) `NtAlertThreadByThreadIdEx`, `NtQueryVirtualMemory`, `NtSetInformationThread`.
+Routine `__RTtypeid` in the Universal C Runtime (`ucrtbase.dll`) implements r ttypeid; invokes `ntdll!RtlPcToFileHeader`, `ucrtbase!std::bad_typeid::__construct_from_string_literal`, `ucrtbase!_CxxThrowException`; reaches syscall(s) `NtAlertThreadByThreadIdEx`, `NtQueryVirtualMemory`.
 
 - **Internal Behavior / Modes:** Validates nullable/required pointer parameter(s) before body execution.
 - **Direct Callees:** `ntdll!RtlPcToFileHeader`, `ucrtbase!std::bad_typeid::__construct_from_string_literal`, `ucrtbase!_CxxThrowException`, `ucrtbase!std::__non_rtti_object::__construct_from_string_literal`
@@ -1078,7 +1078,7 @@ if (res.has_value() && (*res != nullptr)) { /* consume *res */ }
 
 **Kind:** `Function` | **Ordinal:** `50` | **RVA:** `0xB1C70` | **CC:** `cdecl` | **x86 stack:** `0B`
 
-Executes Universal C Runtime (UCRT) `type match` operation in `ucrtbase.dll`; delegates to `ucrtbase!_GetImageBase`, `ucrtbase!_GetThrowImageBase`.
+Routine `__TypeMatch` in the Universal C Runtime (`ucrtbase.dll`) implements type match; invokes `ucrtbase!_GetImageBase`, `ucrtbase!_GetThrowImageBase`.
 
 - **Internal Behavior / Modes:** Validates nullable/required pointer parameter(s) before body execution.
 - **Direct Callees:** `ucrtbase!_GetImageBase`, `ucrtbase!_GetThrowImageBase`
@@ -1405,7 +1405,7 @@ const auto formatFunction = CbNt::Layers::UcrtBase::Resolve_conio_common_vcwscan
 
 **Kind:** `Function` | **Ordinal:** `65` | **RVA:** `0xAEA30` | **CC:** `cdecl` | **x86 stack:** `0B`
 
-Executes Universal C Runtime (UCRT) `current exception` operation in `ucrtbase.dll`; delegates to `ucrtbase!__vcrt_getptd`.
+Routine `__current_exception` in the Universal C Runtime (`ucrtbase.dll`) implements current exception; invokes `ucrtbase!__vcrt_getptd`.
 
 - **Internal Behavior / Modes:** Straight-line execution (~7 decompiled lines, zero internal branches).
 - **Direct Callees:** `ucrtbase!__vcrt_getptd`
@@ -1423,7 +1423,7 @@ if (res.has_value() && (*res != nullptr)) { /* consume *res */ }
 
 **Kind:** `Function` | **Ordinal:** `66` | **RVA:** `0xAEA50` | **CC:** `cdecl` | **x86 stack:** `0B`
 
-Executes Universal C Runtime (UCRT) `current exception context` operation in `ucrtbase.dll`; delegates to `ucrtbase!__vcrt_getptd`.
+Routine `__current_exception_context` in the Universal C Runtime (`ucrtbase.dll`) implements current exception context; invokes `ucrtbase!__vcrt_getptd`.
 
 - **Internal Behavior / Modes:** Straight-line execution (~7 decompiled lines, zero internal branches).
 - **Direct Callees:** `ucrtbase!__vcrt_getptd`
@@ -1441,7 +1441,7 @@ if (res.has_value() && (*res != nullptr)) { /* consume *res */ }
 
 **Kind:** `Function` | **Ordinal:** `67` | **RVA:** `0x885E0` | **CC:** `cdecl` | **x86 stack:** `0B`
 
-Executes Universal C Runtime (UCRT) `daylight` operation in `ucrtbase.dll`; delegates to `ucrtbase!__crt_state_management::get_current_state_index`.
+Routine `__daylight` in the Universal C Runtime (`ucrtbase.dll`) implements daylight; invokes `ucrtbase!__crt_state_management::get_current_state_index`.
 
 - **Internal Behavior / Modes:** Straight-line execution (~9 decompiled lines, zero internal branches).
 - **Direct Callees:** `ucrtbase!__crt_state_management::get_current_state_index`
@@ -1458,7 +1458,7 @@ if (res.has_value() && (*res != nullptr)) { /* consume *res */ }
 
 **Kind:** `Function` | **Ordinal:** `68` | **RVA:** `0x639F0` | **CC:** `cdecl` | **x86 stack:** `0B`
 
-Executes Universal C Runtime (UCRT) `dcrt get wide environment from os` operation in `ucrtbase.dll`; delegates to `kernelbase!GetEnvironmentStringsW`, `ucrtbase!find_end_of_double_null_terminated_sequence`, `ucrtbase!_malloc_base`, `ucrtbase!memmove`; reaches syscall(s) `NtAlertThreadByThreadIdEx`, `NtAllocateVirtualMemory`, `NtContinueEx`.
+Routine `__dcrt_get_wide_environment_from_os` in the Universal C Runtime (`ucrtbase.dll`) implements dcrt get wide environment from os; invokes `kernelbase!GetEnvironmentStringsW`, `ucrtbase!find_end_of_double_null_terminated_sequence`, `ucrtbase!_malloc_base`; reaches syscall(s) `NtAlertThreadByThreadIdEx`, `NtAllocateVirtualMemory`.
 
 - **Internal Behavior / Modes:** Validates nullable/required pointer parameter(s) before body execution.
 - **Direct Callees:** `kernelbase!GetEnvironmentStringsW`, `ucrtbase!find_end_of_double_null_terminated_sequence`, `ucrtbase!_malloc_base`, `ucrtbase!memmove`, `ucrtbase!_free_base`, `kernelbase!FreeEnvironmentStringsW`
@@ -1509,7 +1509,7 @@ if (res.has_value() && (*res != nullptr)) { /* consume *res */ }
 
 **Kind:** `Function` | **Ordinal:** `71` | **RVA:** `0x88300` | **CC:** `cdecl` | **x86 stack:** `0B`
 
-Executes Universal C Runtime (UCRT) `dstbias` operation in `ucrtbase.dll`; delegates to `ucrtbase!__crt_state_management::get_current_state_index`.
+Routine `__dstbias` in the Universal C Runtime (`ucrtbase.dll`) implements dstbias; invokes `ucrtbase!__crt_state_management::get_current_state_index`.
 
 - **Internal Behavior / Modes:** Straight-line execution (~9 decompiled lines, zero internal branches).
 - **Direct Callees:** `ucrtbase!__crt_state_management::get_current_state_index`
@@ -1526,7 +1526,7 @@ if (res.has_value() && (*res != nullptr)) { /* consume *res */ }
 
 **Kind:** `Function` | **Ordinal:** `72` | **RVA:** `0x567E0` | **CC:** `cdecl` | **x86 stack:** `0B`
 
-Executes Universal C Runtime (UCRT) `fpe flt rounds` operation in `ucrtbase.dll`; delegates to `ucrtbase!fegetround` (queries or configures IEEE-754 floating-point environment, rounding mode, exception flags, or classification).
+Routine `__fpe_flt_rounds` in the Universal C Runtime (`ucrtbase.dll`) implements fpe flt rounds; invokes `ucrtbase!fegetround`.
 
 - **Internal Behavior / Modes:** Dispatches `switch (v0)` across 3 case(s) (incl. `0`, `256`, `512`).
 - **Direct Callees:** `ucrtbase!fegetround`
@@ -1543,7 +1543,7 @@ if (res.has_value() && (*res != 0)) { /* consume *res */ }
 
 **Kind:** `Function` | **Ordinal:** `73` | **RVA:** `0xC1F20` | **CC:** `cdecl` | **x86 stack:** `0B`
 
-Executes Universal C Runtime (UCRT) `fpecode` operation in `ucrtbase.dll`; delegates to `ucrtbase!__acrt_getptd`.
+Routine `__fpecode` in the Universal C Runtime (`ucrtbase.dll`) implements fpecode; invokes `ucrtbase!__acrt_getptd`.
 
 - **Internal Behavior / Modes:** Straight-line execution (~7 decompiled lines, zero internal branches).
 - **Direct Callees:** `ucrtbase!__acrt_getptd`
@@ -1577,7 +1577,7 @@ if (res.has_value() && (*res != 0)) { /* consume *res */ }
 
 **Kind:** `Function` | **Ordinal:** `75` | **RVA:** `0xED430` | **CC:** `cdecl` | **x86 stack:** `0B`
 
-Executes Universal C Runtime (UCRT) `intrinsic setjmp` operation in `ucrtbase.dll`; invoked by `bingmaps!_setjmp`, `bingmaps!gray_convert_glyph_inner`, `bingmaps!tt_face_build_cmaps`.
+Routine `__intrinsic_setjmp` in the Universal C Runtime (`ucrtbase.dll`) implements intrinsic setjmp; is called by `bingmaps!_setjmp`, `bingmaps!gray_convert_glyph_inner`.
 
 - **Internal Behavior / Modes:** Straight-line execution (~50 decompiled lines, zero internal branches).
 - **Callers (22 across corpus):** `bingmaps!_setjmp`, `bingmaps!gray_convert_glyph_inner`, `bingmaps!tt_face_build_cmaps`, `d3d10warp!CProgram::Build`, `d3d10warp!Task_Dispatch`, `d3d10warp!_setjmp`
@@ -1599,7 +1599,7 @@ if (res.has_value() && (*res != 0)) { /* consume *res */ }
 
 **Kind:** `Function` | **Ordinal:** `76` | **RVA:** `0xED4F0` | **CC:** `cdecl`
 
-Executes Universal C Runtime (UCRT) `intrinsic setjmpex` operation in `ucrtbase.dll`; operates directly in `ucrtbase.dll` with `2` parameter(s).
+Routine `__intrinsic_setjmpex` in the Universal C Runtime (`ucrtbase.dll`) implements intrinsic setjmpex, taking 2 argument(s) including `buf`, `frame`.
 
 - **Internal Behavior / Modes:** Straight-line execution (~50 decompiled lines, zero internal branches).
 - **Signature:** `std::int32_t __cdecl __intrinsic_setjmpex(void* buf, void* frame)`
@@ -1961,7 +1961,7 @@ if (res.has_value() && (*res != nullptr)) { /* consume *res */ }
 
 **Kind:** `Function` | **Ordinal:** `96` | **RVA:** `0xAEA70` | **CC:** `cdecl` | **x86 stack:** `0B`
 
-Executes Universal C Runtime (UCRT) `processing throw` operation in `ucrtbase.dll`; delegates to `ucrtbase!__vcrt_getptd`.
+Routine `__processing_throw` in the Universal C Runtime (`ucrtbase.dll`) implements processing throw; invokes `ucrtbase!__vcrt_getptd`.
 
 - **Internal Behavior / Modes:** Straight-line execution (~7 decompiled lines, zero internal branches).
 - **Direct Callees:** `ucrtbase!__vcrt_getptd`
@@ -1994,7 +1994,7 @@ if (res.has_value() && (*res != nullptr)) { /* consume *res */ }
 
 **Kind:** `Function` | **Ordinal:** `98` | **RVA:** `0xC1F40` | **CC:** `cdecl` | **x86 stack:** `0B`
 
-Executes Universal C Runtime (UCRT) `pxcptinfoptrs` operation in `ucrtbase.dll`; delegates to `ucrtbase!__acrt_getptd`.
+Routine `__pxcptinfoptrs` in the Universal C Runtime (`ucrtbase.dll`) implements pxcptinfoptrs; invokes `ucrtbase!__acrt_getptd`.
 
 - **Internal Behavior / Modes:** Straight-line execution (~7 decompiled lines, zero internal branches).
 - **Direct Callees:** `ucrtbase!__acrt_getptd`
@@ -2011,7 +2011,7 @@ if (res.has_value() && (*res != nullptr)) { /* consume *res */ }
 
 **Kind:** `Function` | **Ordinal:** `99` | **RVA:** `0xB3B50` | **CC:** `cdecl` | **x86 stack:** `0B`
 
-Executes Universal C Runtime (UCRT) `report gsfailure` operation in `ucrtbase.dll`; delegates to `kernel32!IsProcessorFeaturePresentStub`, `ucrtbase!capture_previous_context`, `ucrtbase!__raise_securityfailure`.
+Routine `__report_gsfailure` in the Universal C Runtime (`ucrtbase.dll`) implements report gsfailure; invokes `kernel32!IsProcessorFeaturePresentStub`, `ucrtbase!capture_previous_context`, `ucrtbase!__raise_securityfailure`; reports status codes such as `STATUS_STACK_BUFFER_OVERRUN`.
 
 - **Internal Behavior / Modes:** Executes 1 conditional branch(es) and 0 loop(s) across ~22 decompiled lines.
 - **Direct Callees:** `kernel32!IsProcessorFeaturePresentStub`, `ucrtbase!capture_previous_context`, `ucrtbase!__raise_securityfailure`
@@ -2032,7 +2032,7 @@ if (auto res = CbNt::Layers::UcrtBase::Invoke_report_gsfailure(0ULL); !res.has_v
 
 **Kind:** `Function` | **Ordinal:** `100` | **RVA:** `0xD0390` | **CC:** `cdecl` | **x86 stack:** `0B`
 
-Executes Universal C Runtime (UCRT) `setusermatherr` operation in `ucrtbase.dll`; delegates to `ucrtbase!__crt_state_management::get_current_state_index`.
+Routine `__setusermatherr` in the Universal C Runtime (`ucrtbase.dll`) implements setusermatherr; invokes `ucrtbase!__crt_state_management::get_current_state_index`.
 
 - **Internal Behavior / Modes:** Straight-line execution (~12 decompiled lines, zero internal branches).
 - **Direct Callees:** `ucrtbase!__crt_state_management::get_current_state_index`
@@ -2052,7 +2052,7 @@ if (auto res = CbNt::Layers::UcrtBase::Invoke_setusermatherr(nullptr); !res.has_
 
 **Kind:** `Function` | **Ordinal:** `101` | **RVA:** `0xB2C70` | **CC:** `cdecl` | **x86 stack:** `0B`
 
-Executes Universal C Runtime (UCRT) `std exception copy` operation in `ucrtbase.dll`; delegates to `ucrtbase!malloc`, `ucrtbase!strcpy_s`, `ucrtbase!free`; reaches syscall(s) `NtAlertThreadByThreadIdEx`, `NtAllocateVirtualMemory`, `NtContinueEx`.
+Routine `__std_exception_copy` in the Universal C Runtime (`ucrtbase.dll`) implements std exception copy; invokes `ucrtbase!malloc`, `ucrtbase!strcpy_s`, `ucrtbase!free`; reaches syscall(s) `NtAlertThreadByThreadIdEx`, `NtAllocateVirtualMemory`.
 
 - **Internal Behavior / Modes:** Validates nullable/required pointer parameter(s) before body execution.
 - **Direct Callees:** `ucrtbase!malloc`, `ucrtbase!strcpy_s`, `ucrtbase!free`
@@ -2075,7 +2075,7 @@ if (auto res = CbNt::Layers::UcrtBase::Invoke_std_exception_copy(nullptr, nullpt
 
 **Kind:** `Function` | **Ordinal:** `102` | **RVA:** `0xB2D10` | **CC:** `cdecl` | **x86 stack:** `0B`
 
-Executes Universal C Runtime (UCRT) `std exception destroy` operation in `ucrtbase.dll`; delegates to `ucrtbase!free` (releases a heap memory block previously returned by `malloc`, `calloc`, or `realloc` (no-op for `nullptr`)); reaches syscall(s) `NtAlertThreadByThreadIdEx`, `NtAllocateVirtualMemory`, `NtContinueEx`.
+Routine `__std_exception_destroy` in the Universal C Runtime (`ucrtbase.dll`) implements std exception destroy; invokes `ucrtbase!free`; reaches syscall(s) `NtAlertThreadByThreadIdEx`, `NtAllocateVirtualMemory`.
 
 - **Internal Behavior / Modes:** Executes 1 conditional branch(es) and 0 loop(s) across ~10 decompiled lines.
 - **Direct Callees:** `ucrtbase!free`
@@ -2097,7 +2097,7 @@ if (auto res = CbNt::Layers::UcrtBase::Invoke_std_exception_destroy(nullptr); !r
 
 **Kind:** `Function` | **Ordinal:** `103` | **RVA:** `0xAEA90` | **CC:** `cdecl` | **x86 stack:** `0B`
 
-Executes Universal C Runtime (UCRT) `std terminate` operation in `ucrtbase.dll`; delegates to `ucrtbase!terminate`; reaches syscall(s) `NtAllocateVirtualMemory`, `NtClose`, `NtContinueEx`.
+Routine `__std_terminate` in the Universal C Runtime (`ucrtbase.dll`) implements std terminate; invokes `ucrtbase!terminate`; reaches syscall(s) `NtAllocateVirtualMemory`, `NtClose`.
 
 - **Internal Behavior / Modes:** Straight-line execution (~7 decompiled lines, zero internal branches).
 - **Direct Callees:** `ucrtbase!terminate`
@@ -2115,7 +2115,7 @@ if (auto res = CbNt::Layers::UcrtBase::Invoke_std_terminate(); !res.has_value())
 
 **Kind:** `Function` | **Ordinal:** `104` | **RVA:** `0xB2D60` | **CC:** `cdecl` | **x86 stack:** `0B`
 
-Executes Universal C Runtime (UCRT) `std type info compare` operation in `ucrtbase.dll`; invoked by `aboutsettingshandlers!sub_180041BE0`, `aboutsettingshandlers!sub_180045380`, `agentactivationruntime!type_info::operator==`.
+Routine `__std_type_info_compare` in the Universal C Runtime (`ucrtbase.dll`) implements std type info compare; is called by `aboutsettingshandlers!sub_180041BE0`, `aboutsettingshandlers!sub_180045380`.
 
 - **Internal Behavior / Modes:** Validates nullable/required pointer parameter(s) before body execution.
 - **Callers (830 across corpus):** `aboutsettingshandlers!sub_180041BE0`, `aboutsettingshandlers!sub_180045380`, `agentactivationruntime!type_info::operator==`, `agentactivationruntime!std::for_each<std::_Vector_iterator<std::_Vector_val`, `apmon!type_info::operator==`, `appraiser!std::_Ref_count_resource<...>::_Get_deleter`
@@ -2137,7 +2137,7 @@ if (res.has_value() && (*res != 0)) { /* consume *res */ }
 
 **Kind:** `Function` | **Ordinal:** `105` | **RVA:** `0xB2D90` | **CC:** `cdecl` | **x86 stack:** `0B`
 
-Executes Universal C Runtime (UCRT) `std type info destroy list` operation in `ucrtbase.dll`; delegates to `ntdll!RtlInterlockedFlushSList`, `ucrtbase!_free_base`; reaches syscall(s) `NtAlertThreadByThreadIdEx`, `NtAllocateVirtualMemory`, `NtContinueEx`.
+Routine `__std_type_info_destroy_list` in the Universal C Runtime (`ucrtbase.dll`) implements std type info destroy list; invokes `ntdll!RtlInterlockedFlushSList`, `ucrtbase!_free_base`; reaches syscall(s) `NtAlertThreadByThreadIdEx`, `NtAllocateVirtualMemory`.
 
 - **Internal Behavior / Modes:** Validates nullable/required pointer parameter(s) before body execution.
 - **Direct Callees:** `ntdll!RtlInterlockedFlushSList`, `ucrtbase!_free_base`
@@ -2159,7 +2159,7 @@ if (auto res = CbNt::Layers::UcrtBase::Invoke_std_type_info_destroy_list(nullptr
 
 **Kind:** `Function` | **Ordinal:** `106` | **RVA:** `0xB2DC0` | **CC:** `cdecl` | **x86 stack:** `0B`
 
-Executes Universal C Runtime (UCRT) `std type info hash` operation in `ucrtbase.dll`; invoked by `dwmscene!sub_180010808`, `dwmscene!sub_180015BD4`, `dwmscene!sub_1800233AC`.
+Routine `__std_type_info_hash` in the Universal C Runtime (`ucrtbase.dll`) implements std type info hash; is called by `dwmscene!sub_180010808`, `dwmscene!sub_180015BD4`.
 
 - **Internal Behavior / Modes:** Executes 0 conditional branch(es) and 1 loop(s) across ~13 decompiled lines.
 - **Callers (56 across corpus):** `dwmscene!sub_180010808`, `dwmscene!sub_180015BD4`, `dwmscene!sub_1800233AC`, `dwmscene!sub_180023608`, `dwmscene!sub_18004E8A0`, `dwmscene!sub_18004E98C`
@@ -2180,7 +2180,7 @@ if (res.has_value()) { /* consume *res */ }
 
 **Kind:** `Function` | **Ordinal:** `107` | **RVA:** `0xB2E00` | **CC:** `cdecl` | **x86 stack:** `0B`
 
-Executes Universal C Runtime (UCRT) `std type info name` operation in `ucrtbase.dll`; delegates to `ucrtbase!__unDName`, `ucrtbase!_malloc_base`, `ucrtbase!strcpy_s`, `ntdll!RtlInterlockedPushEntrySList`; reaches syscall(s) `NtAlertThreadByThreadIdEx`, `NtAllocateVirtualMemory`, `NtContinueEx`.
+Routine `__std_type_info_name` in the Universal C Runtime (`ucrtbase.dll`) implements std type info name; invokes `ucrtbase!__unDName`, `ucrtbase!_malloc_base`, `ucrtbase!strcpy_s`; reaches syscall(s) `NtAlertThreadByThreadIdEx`, `NtAllocateVirtualMemory`.
 
 - **Internal Behavior / Modes:** Validates nullable/required pointer parameter(s) before body execution.
 - **Synchronization / Locks:** `Interlocked Atomic`
@@ -2683,7 +2683,7 @@ const auto formatFunction = CbNt::Layers::UcrtBase::Resolve_stdio_common_vswscan
 
 **Kind:** `Function` | **Ordinal:** `126` | **RVA:** `0x73870` | **CC:** `cdecl` | **x86 stack:** `0B`
 
-Executes Universal C Runtime (UCRT) `strncnt` operation in `ucrtbase.dll`; invoked by `acmigration!__crtLCMapStringA`, `aeinv!__crtLCMapStringA`, `apisampling!__crtLCMapStringA`.
+Routine `__strncnt` in the Universal C Runtime (`ucrtbase.dll`) implements strncnt; is called by `acmigration!__crtLCMapStringA`, `aeinv!__crtLCMapStringA`.
 
 - **Internal Behavior / Modes:** Executes 2 conditional branch(es) and 1 loop(s) across ~20 decompiled lines.
 - **Callers (16 across corpus):** `acmigration!__crtLCMapStringA`, `aeinv!__crtLCMapStringA`, `apisampling!__crtLCMapStringA`, `constraintindex.search!__crtCompareStringA`, `constraintindex.search!__crtLCMapStringA`, `directml!__crtCompareStringA`
@@ -2808,7 +2808,7 @@ const auto result = CbNt::Layers::UcrtBase::Invoke_toascii(0xC1).value();
 
 **Kind:** `Function` | **Ordinal:** `133` | **RVA:** `0x84450` | **CC:** `cdecl` | **x86 stack:** `0B`
 
-Executes Universal C Runtime (UCRT) `tzname` operation in `ucrtbase.dll`; delegates to `ucrtbase!__crt_state_management::get_current_state_index`.
+Routine `__tzname` in the Universal C Runtime (`ucrtbase.dll`) implements tzname; invokes `ucrtbase!__crt_state_management::get_current_state_index`.
 
 - **Internal Behavior / Modes:** Straight-line execution (~9 decompiled lines, zero internal branches).
 - **Direct Callees:** `ucrtbase!__crt_state_management::get_current_state_index`
@@ -2825,7 +2825,7 @@ if (res.has_value() && (*res != nullptr)) { /* consume *res */ }
 
 **Kind:** `Function` | **Ordinal:** `134` | **RVA:** `0x7D4E0` | **CC:** `cdecl` | **x86 stack:** `0B`
 
-Executes Universal C Runtime (UCRT) `un d name` operation in `ucrtbase.dll`; delegates to `ucrtbase!__unDNameEx`.
+Routine `__unDName` in the Universal C Runtime (`ucrtbase.dll`) implements un d name; invokes `ucrtbase!__unDNameEx`.
 
 - **Internal Behavior / Modes:** Thin forwarding/tail-call wrapper delegating directly to inner implementation.
 - **Direct Callees:** `ucrtbase!__unDNameEx`
@@ -2853,7 +2853,7 @@ if (res.has_value() && (*res != nullptr)) { /* consume *res */ }
 
 **Kind:** `Function` | **Ordinal:** `135` | **RVA:** `0x7D510` | **CC:** `cdecl` | **x86 stack:** `0B`
 
-Executes Universal C Runtime (UCRT) `un d name ex` operation in `ucrtbase.dll`; delegates to `ucrtbase!__vcrt_lock`, `ucrtbase!UnDecorator::UnDecorator`, `ucrtbase!UnDecorator::getUndecoratedName`, `ucrtbase!_HeapManager::Destructor`.
+Routine `__unDNameEx` in the Universal C Runtime (`ucrtbase.dll`) implements un d name extended; invokes `ucrtbase!__vcrt_lock`, `ucrtbase!UnDecorator::UnDecorator`, `ucrtbase!UnDecorator::getUndecoratedName`.
 
 - **Internal Behavior / Modes:** Validates nullable/required pointer parameter(s) before body execution.
 - **Direct Callees:** `ucrtbase!__vcrt_lock`, `ucrtbase!UnDecorator::UnDecorator`, `ucrtbase!UnDecorator::getUndecoratedName`, `ucrtbase!_HeapManager::Destructor`, `ucrtbase!__vcrt_unlock`
@@ -2882,7 +2882,7 @@ if (res.has_value() && (*res != nullptr)) { /* consume *res */ }
 
 **Kind:** `Function` | **Ordinal:** `136` | **RVA:** `0xB2F20` | **CC:** `cdecl` | **x86 stack:** `0B`
 
-Executes Universal C Runtime (UCRT) `uncaught exception` operation in `ucrtbase.dll`; delegates to `ucrtbase!__vcrt_getptd_noinit`.
+Routine `__uncaught_exception` in the Universal C Runtime (`ucrtbase.dll`) implements uncaught exception; invokes `ucrtbase!__vcrt_getptd_noinit`.
 
 - **Internal Behavior / Modes:** Validates nullable/required pointer parameter(s) before body execution.
 - **Direct Callees:** `ucrtbase!__vcrt_getptd_noinit`
@@ -2900,7 +2900,7 @@ if (res.has_value()) { /* consume *res */ }
 
 **Kind:** `Function` | **Ordinal:** `137` | **RVA:** `0xB2F50` | **CC:** `cdecl` | **x86 stack:** `0B`
 
-Executes Universal C Runtime (UCRT) `uncaught exceptions` operation in `ucrtbase.dll`; delegates to `ucrtbase!__vcrt_getptd_noinit`.
+Routine `__uncaught_exceptions` in the Universal C Runtime (`ucrtbase.dll`) implements uncaught exceptions; invokes `ucrtbase!__vcrt_getptd_noinit`.
 
 - **Internal Behavior / Modes:** Validates nullable/required pointer parameter(s) before body execution.
 - **Direct Callees:** `ucrtbase!__vcrt_getptd_noinit`
@@ -3122,7 +3122,7 @@ if (res.has_value()) { /* consume *res */ }
 
 **Kind:** `Function` | **Ordinal:** `147` | **RVA:** `0x6ADD0` | **CC:** `cdecl` | **x86 stack:** `0B`
 
-Executes Universal C Runtime (UCRT) `aligned offset malloc` operation in `ucrtbase.dll`; delegates to `ucrtbase!malloc`, `ucrtbase!_errno`, `ucrtbase!_invalid_parameter_noinfo`; reaches syscall(s) `NtAlertThreadByThreadIdEx`, `NtAllocateVirtualMemory`, `NtContinueEx`.
+Routine `_aligned_offset_malloc` in the Universal C Runtime (`ucrtbase.dll`) implements aligned offset malloc; invokes `ucrtbase!malloc`, `ucrtbase!_errno`, `ucrtbase!_invalid_parameter_noinfo`; reaches syscall(s) `NtAlertThreadByThreadIdEx`, `NtAllocateVirtualMemory`.
 
 - **Internal Behavior / Modes:** Validates nullable/required pointer parameter(s) before body execution.
 - **Direct Callees:** `ucrtbase!malloc`, `ucrtbase!_errno`, `ucrtbase!_invalid_parameter_noinfo`
@@ -3147,7 +3147,7 @@ if (res.has_value() && (*res != nullptr)) { /* consume *res */ }
 
 **Kind:** `Function` | **Ordinal:** `148` | **RVA:** `0xA36B0` | **CC:** `cdecl` | **x86 stack:** `0B`
 
-Executes Universal C Runtime (UCRT) `aligned offset realloc` operation in `ucrtbase.dll`; delegates to `ucrtbase!malloc`, `ucrtbase!free`, `ucrtbase!_msize_base`, `ucrtbase!_errno`; reaches syscall(s) `NtAlertThreadByThreadIdEx`, `NtAllocateVirtualMemory`, `NtContinueEx`.
+Routine `_aligned_offset_realloc` in the Universal C Runtime (`ucrtbase.dll`) implements aligned offset realloc; invokes `ucrtbase!malloc`, `ucrtbase!free`, `ucrtbase!_msize_base`; reaches syscall(s) `NtAlertThreadByThreadIdEx`, `NtAllocateVirtualMemory`.
 
 - **Internal Behavior / Modes:** Validates nullable/required pointer parameter(s) before body execution.
 - **Direct Callees:** `ucrtbase!malloc`, `ucrtbase!free`, `ucrtbase!_msize_base`, `ucrtbase!_errno`, `ucrtbase!_expand`, `ucrtbase!memmove`, `ucrtbase!_invalid_parameter_noinfo`
@@ -3172,7 +3172,7 @@ if (res.has_value() && (*res != nullptr)) { /* consume *res */ }
 
 **Kind:** `Function` | **Ordinal:** `149` | **RVA:** `0xA3910` | **CC:** `cdecl` | **x86 stack:** `0B`
 
-Executes Universal C Runtime (UCRT) `aligned offset recalloc` operation in `ucrtbase.dll`; delegates to `ucrtbase!_errno`, `ucrtbase!_msize_base`, `ucrtbase!free`, `ucrtbase!malloc`; reaches syscall(s) `NtAlertThreadByThreadIdEx`, `NtQueryVirtualMemory`, `NtSetInformationThread`.
+Routine `_aligned_offset_recalloc` in the Universal C Runtime (`ucrtbase.dll`) implements aligned offset recalloc; invokes `ucrtbase!_errno`, `ucrtbase!_msize_base`, `ucrtbase!free`; reaches syscall(s) `NtAlertThreadByThreadIdEx`, `NtQueryVirtualMemory`.
 
 - **Internal Behavior / Modes:** Validates nullable/required pointer parameter(s) before body execution.
 - **Direct Callees:** `ucrtbase!_errno`, `ucrtbase!_msize_base`, `ucrtbase!free`, `ucrtbase!malloc`, `ucrtbase!_expand`, `ucrtbase!memmove`, `ucrtbase!_invalid_parameter_noinfo`, `ucrtbase!memset`
@@ -3248,7 +3248,7 @@ if (res.has_value() && (*res != nullptr)) { /* consume *res */ }
 
 **Kind:** `Function` | **Ordinal:** `152` | **RVA:** `0xC3220` | **CC:** `cdecl` | **x86 stack:** `0B`
 
-Executes Universal C Runtime (UCRT) `assert` operation in `ucrtbase.dll`; delegates to `ucrtbase!_set_error_mode`, `ucrtbase!common_assert_to_message_box<char>`, `ucrtbase!common_assert_to_stderr<char>`; reaches syscall(s) `NtAlertThreadByThreadIdEx`, `NtQueryVirtualMemory`, `NtSetInformationThread`.
+Routine `_assert` in the Universal C Runtime (`ucrtbase.dll`) implements assert; invokes `ucrtbase!_set_error_mode`, `ucrtbase!common_assert_to_message_box<char>`, `ucrtbase!common_assert_to_stderr<char>`; reaches syscall(s) `NtAlertThreadByThreadIdEx`, `NtQueryVirtualMemory`.
 
 - **Internal Behavior / Modes:** Executes 1 conditional branch(es) and 0 loop(s) across ~13 decompiled lines.
 - **Direct Callees:** `ucrtbase!_set_error_mode`, `ucrtbase!common_assert_to_message_box<char>`, `ucrtbase!common_assert_to_stderr<char>`
@@ -3736,7 +3736,7 @@ if (res.has_value()) { /* consume *res */ }
 
 **Kind:** `Function` | **Ordinal:** `173` | **RVA:** `0x5240` | **CC:** `cdecl` | **x86 stack:** `0B`
 
-Performs UCRT buffered I/O, formatting, scanning, or runtime support operations in `ucrtbase.dll`.
+Routine `_callnewh` in the Universal C Runtime (`ucrtbase.dll`) implements callnewh; invokes `ucrtbase!_query_new_handler`; reaches syscall(s) `NtAllocateVirtualMemory`, `NtClose`.
 
 - **Internal Behavior / Modes:** Validates nullable/required pointer parameter(s) before body execution.
 - **Direct Callees:** `ucrtbase!_query_new_handler`
@@ -3851,7 +3851,7 @@ if (res.has_value() && (*res != 0)) { /* consume *res */ }
 
 **Kind:** `Function` | **Ordinal:** `178` | **RVA:** `0xD1590` | **CC:** `cdecl` | **x86 stack:** `0B`
 
-Performs UCRT buffered I/O, formatting, scanning, or runtime support operations in `ucrtbase.dll`.
+Routine `_cgetws` in the Universal C Runtime (`ucrtbase.dll`) implements cgetws; invokes `ucrtbase!__doserrno`, `ucrtbase!_errno`, `ucrtbase!_invalid_parameter_noinfo`; reaches syscall(s) `NtAlertThreadByThreadIdEx`, `NtQueryVirtualMemory`.
 
 - **Internal Behavior / Modes:** Validates nullable/required pointer parameter(s) before body execution.
 - **Direct Callees:** `ucrtbase!__doserrno`, `ucrtbase!_errno`, `ucrtbase!_invalid_parameter_noinfo`, `ucrtbase!_cgetws_s`
@@ -3874,7 +3874,7 @@ if (res.has_value() && (*res != nullptr)) { /* consume *res */ }
 
 **Kind:** `Function` | **Ordinal:** `179` | **RVA:** `0xD1610` | **CC:** `cdecl` | **x86 stack:** `0B`
 
-Performs UCRT buffered I/O, formatting, scanning, or runtime support operations in `ucrtbase.dll`.
+Routine `_cgetws_s` in the Universal C Runtime (`ucrtbase.dll`) implements cgetws s; invokes `ucrtbase!__doserrno`, `ucrtbase!_errno`, `ucrtbase!_invalid_parameter_noinfo`; reaches syscall(s) `NtAlertThreadByThreadIdEx`, `NtQueryVirtualMemory`.
 
 - **Internal Behavior / Modes:** Acquires synchronization primitive(s): `EnterCriticalSection`; Validates nullable/required pointer parameter(s) before body execution.
 - **Synchronization / Locks:** `EnterCriticalSection`, `Critical Section`
@@ -3923,7 +3923,7 @@ if (res.has_value() && (*res != 0)) { /* consume *res */ }
 
 **Kind:** `Function` | **Ordinal:** `181` | **RVA:** `0xA7110` | **CC:** `cdecl` | **x86 stack:** `0B`
 
-Performs UCRT buffered I/O, formatting, scanning, or runtime support operations in `ucrtbase.dll`.
+Routine `_chdrive` in the Universal C Runtime (`ucrtbase.dll`) implements chdrive; invokes `ucrtbase!__doserrno`, `ucrtbase!_errno`, `ucrtbase!_invalid_parameter_noinfo`; reaches syscall(s) `NtAlertThreadByThreadIdEx`, `NtQueryVirtualMemory`.
 
 - **Internal Behavior / Modes:** Executes 2 conditional branch(es) and 0 loop(s) across ~26 decompiled lines.
 - **Direct Callees:** `ucrtbase!__doserrno`, `ucrtbase!_errno`, `ucrtbase!_invalid_parameter_noinfo`, `kernelbase!SetCurrentDirectoryW`, `kernelbase!GetLastError`, `ucrtbase!__acrt_errno_map_os_error`
@@ -4313,7 +4313,7 @@ if (res.has_value() && (*res != 0)) { /* consume *res */ }
 
 **Kind:** `Function` | **Ordinal:** `199` | **RVA:** `0x87690` | **CC:** `cdecl` | **x86 stack:** `0B`
 
-Performs UCRT buffered I/O, formatting, scanning, or runtime support operations in `ucrtbase.dll`.
+Routine `_cputws` in the Universal C Runtime (`ucrtbase.dll`) implements cputws; invokes `ucrtbase!__dcrt_lowio_ensure_console_output_initialized`, `ntdll!RtlEnterCriticalSection`, `ucrtbase!__dcrt_write_console`; reaches syscall(s) `NtAllocateVirtualMemory`, `NtClose`.
 
 - **Internal Behavior / Modes:** Acquires synchronization primitive(s): `EnterCriticalSection`; Validates nullable/required pointer parameter(s) before body execution.
 - **Synchronization / Locks:** `EnterCriticalSection`, `Critical Section`
@@ -4585,7 +4585,7 @@ const auto result = CbNt::Layers::UcrtBase::Invoke_dclass(0.0).value();
 
 **Kind:** `Function` | **Ordinal:** `211` | **RVA:** `0xE7CC0` | **CC:** `cdecl` | **x86 stack:** `0B`
 
-Executes Universal C Runtime (UCRT) `dexp` operation in `ucrtbase.dll`; delegates to `ucrtbase!_fperrraise`, `ucrtbase!_dnorm`.
+Routine `_dexp` in the Universal C Runtime (`ucrtbase.dll`) implements dexp; invokes `ucrtbase!_fperrraise`, `ucrtbase!_dnorm`.
 
 - **Internal Behavior / Modes:** Validates nullable/required pointer parameter(s) before body execution.
 - **Direct Callees:** `ucrtbase!_fperrraise`, `ucrtbase!_dnorm`
@@ -4657,7 +4657,7 @@ if (res.has_value()) { /* consume *res */ }
 
 **Kind:** `Function` | **Ordinal:** `214` | **RVA:** `0x54750` | **CC:** `cdecl` | **x86 stack:** `0B`
 
-Executes Universal C Runtime (UCRT) `dlog` operation in `ucrtbase.dll`; delegates to `ucrtbase!_fperrraise`, `ucrtbase!_dnorm`.
+Routine `_dlog` in the Universal C Runtime (`ucrtbase.dll`) implements dlog; invokes `ucrtbase!_fperrraise`, `ucrtbase!_dnorm`.
 
 - **Internal Behavior / Modes:** Validates nullable/required pointer parameter(s) before body execution.
 - **Direct Callees:** `ucrtbase!_fperrraise`, `ucrtbase!_dnorm`
@@ -4679,7 +4679,7 @@ if (res.has_value()) { /* consume *res */ }
 
 **Kind:** `Function` | **Ordinal:** `215` | **RVA:** `0x53E00` | **CC:** `cdecl` | **x86 stack:** `0B`
 
-Executes Universal C Runtime (UCRT) `dnorm` operation in `ucrtbase.dll`; invoked by `ucrtbase!__crt_state_management::wrapped_invoke<...>`, `ucrtbase!_Hypot`, `ucrtbase!_LHypot`.
+Routine `_dnorm` in the Universal C Runtime (`ucrtbase.dll`) implements dnorm; is called by `ucrtbase!__crt_state_management::wrapped_invoke<...>`, `ucrtbase!_Hypot`.
 
 - **Internal Behavior / Modes:** Validates nullable/required pointer parameter(s) before body execution.
 - **Callers (47 across corpus):** `ucrtbase!__crt_state_management::wrapped_invoke<...>`, `ucrtbase!_Hypot`, `ucrtbase!_LHypot`, `ucrtbase!_dexp`, `ucrtbase!_dlog`, `ucrtbase!_dpow`
@@ -4721,7 +4721,7 @@ const auto result = CbNt::Layers::UcrtBase::Invoke_dpcomp(-1.0, 1.0).value();
 
 **Kind:** `Function` | **Ordinal:** `217` | **RVA:** `0x84CA0` | **CC:** `cdecl` | **x86 stack:** `0B`
 
-Executes Universal C Runtime (UCRT) `dpoly` operation in `ucrtbase.dll`; invoked by `ucrtbase!__crt_state_management::wrapped_invoke<...>`.
+Routine `_dpoly` in the Universal C Runtime (`ucrtbase.dll`) implements dpoly; is called by `ucrtbase!__crt_state_management::wrapped_invoke<...>`.
 
 - **Internal Behavior / Modes:** Executes 0 conditional branch(es) and 1 loop(s) across ~11 decompiled lines.
 - **Callers (1 across corpus):** `ucrtbase!__crt_state_management::wrapped_invoke<...>`
@@ -4744,7 +4744,7 @@ if (res.has_value()) { /* consume *res */ }
 
 **Kind:** `Function` | **Ordinal:** `218` | **RVA:** `0x53CB0` | **CC:** `cdecl` | **x86 stack:** `0B`
 
-Executes Universal C Runtime (UCRT) `dscale` operation in `ucrtbase.dll`; delegates to `ucrtbase!_dnorm`.
+Routine `_dscale` in the Universal C Runtime (`ucrtbase.dll`) implements dscale; invokes `ucrtbase!_dnorm`.
 
 - **Internal Behavior / Modes:** Validates nullable/required pointer parameter(s) before body execution.
 - **Direct Callees:** `ucrtbase!_dnorm`
@@ -4787,7 +4787,7 @@ const auto result = CbNt::Layers::UcrtBase::Invoke_dsign(0.0).value();
 
 **Kind:** `Function` | **Ordinal:** `220` | **RVA:** `0xCEA70` | **CC:** `cdecl` | **x86 stack:** `0B`
 
-Executes Universal C Runtime (UCRT) `dsin` operation in `ucrtbase.dll`; delegates to `ucrtbase!_fperrraise`, `ucrtbase!_dquad`.
+Routine `_dsin` in the Universal C Runtime (`ucrtbase.dll`) implements dsin; invokes `ucrtbase!_fperrraise`, `ucrtbase!_dquad`.
 
 - **Internal Behavior / Modes:** Executes 9 conditional branch(es) and 0 loop(s) across ~65 decompiled lines.
 - **Direct Callees:** `ucrtbase!_fperrraise`, `ucrtbase!_dquad`
@@ -4831,7 +4831,7 @@ if (res.has_value()) { /* consume *res */ }
 
 **Kind:** `Function` | **Ordinal:** `222` | **RVA:** `0x533D0` | **CC:** `cdecl` | **x86 stack:** `0B`
 
-Executes Universal C Runtime (UCRT) `dunscale` operation in `ucrtbase.dll`; delegates to `ucrtbase!_dnorm`.
+Routine `_dunscale` in the Universal C Runtime (`ucrtbase.dll`) implements dunscale; invokes `ucrtbase!_dnorm`.
 
 - **Internal Behavior / Modes:** Validates nullable/required pointer parameter(s) before body execution.
 - **Direct Callees:** `ucrtbase!_dnorm`
@@ -5056,7 +5056,7 @@ const auto result = CbNt::Layers::UcrtBase::Invoke_errno().value();
 
 **Kind:** `Function` | **Ordinal:** `232` | **RVA:** `0x4FA10` | **CC:** `cdecl` | **x86 stack:** `0B`
 
-Executes Universal C Runtime (UCRT) `except1` operation in `ucrtbase.dll`; delegates to `ucrtbase!_handle_exc`, `ucrtbase!memset`, `ucrtbase!_raise_exc_ex`, `ucrtbase!_errcode`.
+Routine `_except1` in the Universal C Runtime (`ucrtbase.dll`) implements except 1; invokes `ucrtbase!_handle_exc`, `ucrtbase!memset`, `ucrtbase!_raise_exc_ex`.
 
 - **Internal Behavior / Modes:** Executes 2 conditional branch(es) and 0 loop(s) across ~30 decompiled lines.
 - **Direct Callees:** `ucrtbase!_handle_exc`, `ucrtbase!memset`, `ucrtbase!_raise_exc_ex`, `ucrtbase!_errcode`, `ucrtbase!__acrt_has_user_matherr`, `ucrtbase!_set_errno_from_matherr`, `ucrtbase!_ctrlfp`, `ucrtbase!_umatherr`
@@ -5481,7 +5481,7 @@ const auto result = CbNt::Layers::UcrtBase::Invoke_fdclass(0.0F).value();
 
 **Kind:** `Function` | **Ordinal:** `250` | **RVA:** `0xE8130` | **CC:** `cdecl` | **x86 stack:** `0B`
 
-Performs UCRT buffered I/O, formatting, scanning, or runtime support operations in `ucrtbase.dll`.
+Routine `_fdexp` in the Universal C Runtime (`ucrtbase.dll`) implements fdexp; invokes `ucrtbase!_fperrraise`, `ucrtbase!_fdnorm`.
 
 - **Internal Behavior / Modes:** Validates nullable/required pointer parameter(s) before body execution.
 - **Direct Callees:** `ucrtbase!_fperrraise`, `ucrtbase!_fdnorm`
@@ -5505,7 +5505,7 @@ if (res.has_value()) { /* consume *res */ }
 
 **Kind:** `Function` | **Ordinal:** `251` | **RVA:** `0x55240` | **CC:** `cdecl` | **x86 stack:** `0B`
 
-Performs UCRT buffered I/O, formatting, scanning, or runtime support operations in `ucrtbase.dll`.
+Routine `_fdlog` in the Universal C Runtime (`ucrtbase.dll`) implements fdlog; invokes `ucrtbase!_fdnorm`, `ucrtbase!_fperrraise`.
 
 - **Internal Behavior / Modes:** Validates nullable/required pointer parameter(s) before body execution.
 - **Direct Callees:** `ucrtbase!_fdnorm`, `ucrtbase!_fperrraise`
@@ -5527,7 +5527,7 @@ if (res.has_value()) { /* consume *res */ }
 
 **Kind:** `Function` | **Ordinal:** `252` | **RVA:** `0x55460` | **CC:** `cdecl` | **x86 stack:** `0B`
 
-Performs UCRT buffered I/O, formatting, scanning, or runtime support operations in `ucrtbase.dll`.
+Routine `_fdnorm` in the Universal C Runtime (`ucrtbase.dll`) implements fdnorm; is called by `ucrtbase!_FHypot`, `ucrtbase!_fdexp`.
 
 - **Internal Behavior / Modes:** Validates nullable/required pointer parameter(s) before body execution.
 - **Callers (25 across corpus):** `ucrtbase!_FHypot`, `ucrtbase!_fdexp`, `ucrtbase!_fdlog`, `ucrtbase!_fdpow`, `ucrtbase!_fdpow_fma`, `ucrtbase!_fdquad`
@@ -5593,7 +5593,7 @@ const auto result = CbNt::Layers::UcrtBase::Invoke_fdpcomp(-1.0F, 1.0F).value();
 
 **Kind:** `Function` | **Ordinal:** `255` | **RVA:** `0xA4B50` | **CC:** `cdecl` | **x86 stack:** `0B`
 
-Performs UCRT buffered I/O, formatting, scanning, or runtime support operations in `ucrtbase.dll`.
+Routine `_fdpoly` in the Universal C Runtime (`ucrtbase.dll`) implements fdpoly; is called by `ucrtbase!__crt_state_management::wrapped_invoke<...>`.
 
 - **Internal Behavior / Modes:** Executes 0 conditional branch(es) and 1 loop(s) across ~11 decompiled lines.
 - **Callers (1 across corpus):** `ucrtbase!__crt_state_management::wrapped_invoke<...>`
@@ -5616,7 +5616,7 @@ if (res.has_value()) { /* consume *res */ }
 
 **Kind:** `Function` | **Ordinal:** `256` | **RVA:** `0x54DA0` | **CC:** `cdecl` | **x86 stack:** `0B`
 
-Performs UCRT buffered I/O, formatting, scanning, or runtime support operations in `ucrtbase.dll`.
+Routine `_fdscale` in the Universal C Runtime (`ucrtbase.dll`) implements fdscale; invokes `ucrtbase!_fdnorm`.
 
 - **Internal Behavior / Modes:** Executes 9 conditional branch(es) and 0 loop(s) across ~60 decompiled lines.
 - **Direct Callees:** `ucrtbase!_fdnorm`
@@ -5659,7 +5659,7 @@ const auto result = CbNt::Layers::UcrtBase::Invoke_fdsign(0.0F).value();
 
 **Kind:** `Function` | **Ordinal:** `258` | **RVA:** `0xA2B60` | **CC:** `cdecl` | **x86 stack:** `0B`
 
-Performs UCRT buffered I/O, formatting, scanning, or runtime support operations in `ucrtbase.dll`.
+Routine `_fdsin` in the Universal C Runtime (`ucrtbase.dll`) implements fdsin; invokes `ucrtbase!_fperrraise`, `ucrtbase!_fdquad`.
 
 - **Internal Behavior / Modes:** Executes 9 conditional branch(es) and 0 loop(s) across ~53 decompiled lines.
 - **Direct Callees:** `ucrtbase!_fperrraise`, `ucrtbase!_fdquad`
@@ -5702,7 +5702,7 @@ if (res.has_value()) { /* consume *res */ }
 
 **Kind:** `Function` | **Ordinal:** `260` | **RVA:** `0x56A20` | **CC:** `cdecl` | **x86 stack:** `0B`
 
-Performs UCRT buffered I/O, formatting, scanning, or runtime support operations in `ucrtbase.dll`.
+Routine `_fdunscale` in the Universal C Runtime (`ucrtbase.dll`) implements fdunscale; invokes `ucrtbase!_fdnorm`.
 
 - **Internal Behavior / Modes:** Executes 3 conditional branch(es) and 0 loop(s) across ~34 decompiled lines.
 - **Direct Callees:** `ucrtbase!_fdnorm`
@@ -6143,7 +6143,7 @@ const auto result = CbNt::Layers::UcrtBase::Invoke_finitef(0.0F).value();
 
 **Kind:** `Function` | **Ordinal:** `280` | **RVA:** `0x91DD0` | **CC:** `cdecl` | **x86 stack:** `0B`
 
-Performs UCRT buffered I/O, formatting, scanning, or runtime support operations in `ucrtbase.dll`.
+Routine `_flushall` in the Universal C Runtime (`ucrtbase.dll`) implements flushall; invokes `ucrtbase!common_flush_all`.
 
 - **Internal Behavior / Modes:** Thin forwarding/tail-call wrapper delegating directly to inner implementation.
 - **Direct Callees:** `ucrtbase!common_flush_all`
@@ -6200,7 +6200,7 @@ const auto result = CbNt::Layers::UcrtBase::Invoke_fpclassf(0.0F).value();
 
 **Kind:** `Function` | **Ordinal:** `283` | **RVA:** `0xDFC80` | **CC:** `cdecl` | **x86 stack:** `0B`
 
-Performs UCRT buffered I/O, formatting, scanning, or runtime support operations in `ucrtbase.dll`.
+Routine `_fpieee_flt` in the Universal C Runtime (`ucrtbase.dll`) implements fpieee flt; invokes `ucrtbase!_fpieee_flt_simd`; reports status codes such as `STATUS_FLOAT_DIVIDE_BY_ZERO`, `STATUS_FLOAT_INEXACT_RESULT`.
 
 - **Internal Behavior / Modes:** Executes 1 conditional branch(es) and 0 loop(s) across ~21 decompiled lines.
 - **Direct Callees:** `ucrtbase!_fpieee_flt_simd`
@@ -6496,7 +6496,7 @@ if (res.has_value() && (*res != 0)) { /* consume *res */ }
 
 **Kind:** `Function` | **Ordinal:** `296` | **RVA:** `0x8E780` | **CC:** `cdecl` | **x86 stack:** `0B`
 
-Performs UCRT buffered I/O, formatting, scanning, or runtime support operations in `ucrtbase.dll`.
+Routine `_fsopen` in the Universal C Runtime (`ucrtbase.dll`) implements fsopen; invokes `ucrtbase!__acrt_stdio_allocate_stream`, `ucrtbase!_errno`, `ucrtbase!common_openfile<char>`; reaches syscall(s) `NtAlertThreadByThreadIdEx`, `NtQueryVirtualMemory`.
 
 - **Internal Behavior / Modes:** Validates nullable/required pointer parameter(s) before body execution.
 - **Synchronization / Locks:** `Critical Section`, `Interlocked Atomic`
@@ -7397,7 +7397,7 @@ if (res.has_value() && (*res != 0)) { /* consume *res */ }
 
 **Kind:** `Function` | **Ordinal:** `338` | **RVA:** `0x7200` | **CC:** `cdecl` | **x86 stack:** `0B`
 
-Executes Universal C Runtime (UCRT) `getc nolock` operation in `ucrtbase.dll`; delegates to `ucrtbase!_errno`, `ucrtbase!_invalid_parameter_noinfo`, `ucrtbase!common_refill_and_read_nolock<char>`; reaches syscall(s) `NtAlertThreadByThreadIdEx`, `NtQueryVirtualMemory`, `NtSetInformationThread`.
+Routine `_getc_nolock` in the Universal C Runtime (`ucrtbase.dll`) implements getc nolock; invokes `ucrtbase!_errno`, `ucrtbase!_invalid_parameter_noinfo`, `ucrtbase!common_refill_and_read_nolock<char>`; reaches syscall(s) `NtAlertThreadByThreadIdEx`, `NtQueryVirtualMemory`.
 
 - **Internal Behavior / Modes:** Validates nullable/required pointer parameter(s) before body execution.
 - **Direct Callees:** `ucrtbase!_errno`, `ucrtbase!_invalid_parameter_noinfo`, `ucrtbase!common_refill_and_read_nolock<char>`
@@ -7541,7 +7541,7 @@ if (res.has_value() && (*res != nullptr)) { /* consume *res */ }
 
 **Kind:** `Function` | **Ordinal:** `345` | **RVA:** `0xA49C0` | **CC:** `cdecl` | **x86 stack:** `0B`
 
-Executes Universal C Runtime (UCRT) `getdiskfree` operation in `ucrtbase.dll`; delegates to `ucrtbase!_errno`, `ucrtbase!_invalid_parameter_noinfo`, `kernelbase!GetDiskFreeSpaceW`, `kernelbase!GetLastError`; reaches syscall(s) `NtAlertThreadByThreadIdEx`, `NtQueryVirtualMemory`, `NtSetInformationThread`.
+Routine `_getdiskfree` in the Universal C Runtime (`ucrtbase.dll`) implements getdiskfree; invokes `ucrtbase!_errno`, `ucrtbase!_invalid_parameter_noinfo`, `kernelbase!GetDiskFreeSpaceW`; reaches syscall(s) `NtAlertThreadByThreadIdEx`, `NtQueryVirtualMemory`.
 
 - **Internal Behavior / Modes:** Validates nullable/required pointer parameter(s) before body execution.
 - **Direct Callees:** `ucrtbase!_errno`, `ucrtbase!_invalid_parameter_noinfo`, `kernelbase!GetDiskFreeSpaceW`, `kernelbase!GetLastError`, `ucrtbase!__acrt_errno_from_os_error`
@@ -7565,7 +7565,7 @@ if (res.has_value()) { /* consume *res */ }
 
 **Kind:** `Function` | **Ordinal:** `346` | **RVA:** `0xDA570` | **CC:** `cdecl` | **x86 stack:** `0B`
 
-Executes Universal C Runtime (UCRT) `getdllprocaddr` operation in `ucrtbase.dll`; delegates to `kernelbase!GetProcAddress`.
+Routine `_getdllprocaddr` in the Universal C Runtime (`ucrtbase.dll`) implements getdllprocaddr; invokes `kernelbase!GetProcAddress`.
 
 - **Internal Behavior / Modes:** Validates nullable/required pointer parameter(s) before body execution.
 - **Direct Callees:** `kernelbase!GetProcAddress`
@@ -7590,7 +7590,7 @@ if (res.has_value() && (*res != nullptr)) { /* consume *res */ }
 
 **Kind:** `Function` | **Ordinal:** `347` | **RVA:** `0x2E090` | **CC:** `cdecl` | **x86 stack:** `0B`
 
-Executes Universal C Runtime (UCRT) `getdrive` operation in `ucrtbase.dll`; delegates to `ucrtbase!memset`, `kernelbase!GetCurrentDirectoryW`, `ucrtbase!_calloc_base`, `ucrtbase!_errno`; reaches syscall(s) `NtAlertThreadByThreadIdEx`, `NtAllocateVirtualMemory`, `NtContinueEx`.
+Routine `_getdrive` in the Universal C Runtime (`ucrtbase.dll`) implements getdrive; invokes `ucrtbase!memset`, `kernelbase!GetCurrentDirectoryW`, `ucrtbase!_calloc_base`; reaches syscall(s) `NtAlertThreadByThreadIdEx`, `NtAllocateVirtualMemory`.
 
 - **Internal Behavior / Modes:** Validates nullable/required pointer parameter(s) before body execution.
 - **Direct Callees:** `ucrtbase!memset`, `kernelbase!GetCurrentDirectoryW`, `ucrtbase!_calloc_base`, `ucrtbase!_errno`, `ucrtbase!_free_base`, `ucrtbase!get_drive_number_from_path_0`
@@ -7626,7 +7626,7 @@ if (res.has_value()) { /* consume *res */ }
 
 **Kind:** `Function` | **Ordinal:** `349` | **RVA:** `0xC64C0` | **CC:** `cdecl` | **x86 stack:** `0B`
 
-Executes Universal C Runtime (UCRT) `getmaxstdio` operation in `ucrtbase.dll`; delegates to `ucrtbase!__crt_seh_guarded_call<int>::operator()<<lambda_1c6ca64d`.
+Routine `_getmaxstdio` in the Universal C Runtime (`ucrtbase.dll`) implements getmaxstdio; invokes `ucrtbase!__crt_seh_guarded_call<int>::operator()<<lambda_1c6ca64d`.
 
 - **Internal Behavior / Modes:** Straight-line execution (~18 decompiled lines, zero internal branches).
 - **Direct Callees:** `ucrtbase!__crt_seh_guarded_call<int>::operator()<<lambda_1c6ca64d`
@@ -7643,7 +7643,7 @@ if (res.has_value() && (*res != 0)) { /* consume *res */ }
 
 **Kind:** `Function` | **Ordinal:** `350` | **RVA:** `0xC1D40` | **CC:** `cdecl` | **x86 stack:** `0B`
 
-Executes Universal C Runtime (UCRT) `getmbcp` operation in `ucrtbase.dll`; delegates to `ucrtbase!_LocaleUpdate::_LocaleUpdate`.
+Routine `_getmbcp` in the Universal C Runtime (`ucrtbase.dll`) implements getmbcp; invokes `ucrtbase!_LocaleUpdate::_LocaleUpdate`.
 
 - **Internal Behavior / Modes:** Reads active CRT thread/global locale (`_LocaleUpdate`); Validates nullable/required pointer parameter(s) before body execution.
 - **Direct Callees:** `ucrtbase!_LocaleUpdate::_LocaleUpdate`
@@ -7701,7 +7701,7 @@ if (res.has_value()) { /* consume *res */ }
 
 **Kind:** `Function` | **Ordinal:** `353` | **RVA:** `0xC3C20` | **CC:** `cdecl` | **x86 stack:** `0B`
 
-Executes Universal C Runtime (UCRT) `getw` operation in `ucrtbase.dll`; delegates to `ucrtbase!_errno`, `ucrtbase!_invalid_parameter_noinfo`, `ntdll!RtlEnterCriticalSection`, `ucrtbase!_fgetc_nolock`; reaches syscall(s) `NtAlertThreadByThreadIdEx`, `NtQueryVirtualMemory`, `NtSetInformationThread`; synchronizes via `EnterCriticalSection`.
+Routine `_getw` in the Universal C Runtime (`ucrtbase.dll`) implements getw; invokes `ucrtbase!_errno`, `ucrtbase!_invalid_parameter_noinfo`, `ntdll!RtlEnterCriticalSection`; reaches syscall(s) `NtAlertThreadByThreadIdEx`, `NtQueryVirtualMemory`.
 
 - **Internal Behavior / Modes:** Acquires synchronization primitive(s): `EnterCriticalSection`; Validates nullable/required pointer parameter(s) before body execution.
 - **Synchronization / Locks:** `EnterCriticalSection`, `Critical Section`
@@ -7724,7 +7724,7 @@ if (res.has_value() && (*res != 0)) { /* consume *res */ }
 
 **Kind:** `Function` | **Ordinal:** `354` | **RVA:** `0x85B70` | **CC:** `cdecl` | **x86 stack:** `0B`
 
-Executes Universal C Runtime (UCRT) `getwc nolock` operation in `ucrtbase.dll`; delegates to `ucrtbase!_fileno`, `ucrtbase!_fgetc_nolock`, `ucrtbase!__pctype_func`, `ucrtbase!_mbtowc_internal`; reaches syscall(s) `NtAlertThreadByThreadIdEx`, `NtQueryVirtualMemory`, `NtSetInformationThread`.
+Routine `_getwc_nolock` in the Universal C Runtime (`ucrtbase.dll`) implements getwc nolock; invokes `ucrtbase!_fileno`, `ucrtbase!_fgetc_nolock`, `ucrtbase!__pctype_func`; reaches syscall(s) `NtAlertThreadByThreadIdEx`, `NtQueryVirtualMemory`.
 
 - **Internal Behavior / Modes:** Validates nullable/required pointer parameter(s) before body execution.
 - **Direct Callees:** `ucrtbase!_fileno`, `ucrtbase!_fgetc_nolock`, `ucrtbase!__pctype_func`, `ucrtbase!_mbtowc_internal`, `ucrtbase!__crt_cached_ptd_host::~__crt_cached_ptd_host`, `ucrtbase!ungetc`, `ucrtbase!common_refill_and_read_nolock<wchar_t>`, `ucrtbase!_errno`
@@ -7821,7 +7821,7 @@ if (res.has_value()) { /* consume *res */ }
 
 **Kind:** `Function` | **Ordinal:** `359` | **RVA:** `0xC3BC0` | **CC:** `cdecl` | **x86 stack:** `0B`
 
-Executes Universal C Runtime (UCRT) `getws` operation in `ucrtbase.dll`; delegates to `ucrtbase!common_gets<wchar_t>`.
+Routine `_getws` in the Universal C Runtime (`ucrtbase.dll`) implements getws; invokes `ucrtbase!common_gets<wchar_t>`.
 
 - **Internal Behavior / Modes:** Straight-line execution (~7 decompiled lines, zero internal branches).
 - **Direct Callees:** `ucrtbase!common_gets<wchar_t>`
@@ -7843,7 +7843,7 @@ if (res.has_value() && (*res != nullptr)) { /* consume *res */ }
 
 **Kind:** `Function` | **Ordinal:** `360` | **RVA:** `0xC3BE0` | **CC:** `cdecl` | **x86 stack:** `0B`
 
-Executes Universal C Runtime (UCRT) `getws s` operation in `ucrtbase.dll`; delegates to `ucrtbase!common_gets<wchar_t>`.
+Routine `_getws_s` in the Universal C Runtime (`ucrtbase.dll`) implements getws s; invokes `ucrtbase!common_gets<wchar_t>`.
 
 - **Internal Behavior / Modes:** Straight-line execution (~7 decompiled lines, zero internal branches).
 - **Direct Callees:** `ucrtbase!common_gets<wchar_t>`
@@ -10776,7 +10776,7 @@ if (res.has_value()) { /* consume *res */ }
 
 **Kind:** `Function` | **Ordinal:** `489` | **RVA:** `0x571A0` | **CC:** `cdecl` | **x86 stack:** `0B`
 
-Executes Universal C Runtime (UCRT) `ldlog` operation in `ucrtbase.dll`; delegates to `ucrtbase!_fperrraise`, `ucrtbase!_dnorm`.
+Routine `_ldlog` in the Universal C Runtime (`ucrtbase.dll`) implements ldlog; invokes `ucrtbase!_fperrraise`, `ucrtbase!_dnorm`.
 
 - **Internal Behavior / Modes:** Validates nullable/required pointer parameter(s) before body execution.
 - **Direct Callees:** `ucrtbase!_fperrraise`, `ucrtbase!_dnorm`
@@ -10820,7 +10820,7 @@ const auto result = CbNt::Layers::UcrtBase::Invoke_ldpcomp(-1.0, 1.0).value();
 
 **Kind:** `Function` | **Ordinal:** `491` | **RVA:** `0x880B0` | **CC:** `cdecl` | **x86 stack:** `0B`
 
-Executes Universal C Runtime (UCRT) `ldpoly` operation in `ucrtbase.dll`; invoked by `ucrtbase!__crt_state_management::wrapped_invoke<...>`.
+Routine `_ldpoly` in the Universal C Runtime (`ucrtbase.dll`) implements ldpoly; is called by `ucrtbase!__crt_state_management::wrapped_invoke<...>`.
 
 - **Internal Behavior / Modes:** Executes 0 conditional branch(es) and 1 loop(s) across ~11 decompiled lines.
 - **Callers (1 across corpus):** `ucrtbase!__crt_state_management::wrapped_invoke<...>`
@@ -10843,7 +10843,7 @@ if (res.has_value()) { /* consume *res */ }
 
 **Kind:** `Function` | **Ordinal:** `492` | **RVA:** `0x52CA0` | **CC:** `cdecl` | **x86 stack:** `0B`
 
-Executes Universal C Runtime (UCRT) `ldscale` operation in `ucrtbase.dll`; delegates to `ucrtbase!_dnorm`.
+Routine `_ldscale` in the Universal C Runtime (`ucrtbase.dll`) implements ldscale; invokes `ucrtbase!_dnorm`.
 
 - **Internal Behavior / Modes:** Validates nullable/required pointer parameter(s) before body execution.
 - **Direct Callees:** `ucrtbase!_dnorm`
@@ -10886,7 +10886,7 @@ const auto result = CbNt::Layers::UcrtBase::Invoke_ldsign(0.0).value();
 
 **Kind:** `Function` | **Ordinal:** `494` | **RVA:** `0xCFDB0` | **CC:** `cdecl` | **x86 stack:** `0B`
 
-Executes Universal C Runtime (UCRT) `ldsin` operation in `ucrtbase.dll`; delegates to `ucrtbase!_fperrraise`, `ucrtbase!_ldquad`.
+Routine `_ldsin` in the Universal C Runtime (`ucrtbase.dll`) implements ldsin; invokes `ucrtbase!_fperrraise`, `ucrtbase!_ldquad`.
 
 - **Internal Behavior / Modes:** Executes 9 conditional branch(es) and 0 loop(s) across ~65 decompiled lines.
 - **Direct Callees:** `ucrtbase!_fperrraise`, `ucrtbase!_ldquad`
@@ -10930,7 +10930,7 @@ if (res.has_value()) { /* consume *res */ }
 
 **Kind:** `Function` | **Ordinal:** `496` | **RVA:** `0x884B0` | **CC:** `cdecl` | **x86 stack:** `0B`
 
-Executes Universal C Runtime (UCRT) `ldunscale` operation in `ucrtbase.dll`; delegates to `ucrtbase!_dnorm`.
+Routine `_ldunscale` in the Universal C Runtime (`ucrtbase.dll`) implements ldunscale; invokes `ucrtbase!_dnorm`.
 
 - **Internal Behavior / Modes:** Validates nullable/required pointer parameter(s) before body execution.
 - **Direct Callees:** `ucrtbase!_dnorm`
@@ -11010,7 +11010,7 @@ if (res.has_value() && (*res != nullptr)) { /* consume *res */ }
 
 **Kind:** `Function` | **Ordinal:** `499` | **RVA:** `0xDA5A0` | **CC:** `cdecl` | **x86 stack:** `0B`
 
-Executes Universal C Runtime (UCRT) `loaddll` operation in `ucrtbase.dll`; delegates to `ucrtbase!__acrt_get_utf8_acp_compatibility_codepage`, `ucrtbase!__acrt_convert_wcs_mbs_cp<char,wchar_t,<...>,__crt_win32`, `kernelbase!LoadLibraryExW`, `ucrtbase!__crt_win32_buffer<...>::_deallocate`.
+Routine `_loaddll` in the Universal C Runtime (`ucrtbase.dll`) implements loaddll; invokes `ucrtbase!__acrt_get_utf8_acp_compatibility_codepage`, `ucrtbase!__acrt_convert_wcs_mbs_cp<char,wchar_t,<...>,__crt_win32`, `kernelbase!LoadLibraryExW`.
 
 - **Internal Behavior / Modes:** Executes 1 conditional branch(es) and 0 loop(s) across ~31 decompiled lines.
 - **Direct Callees:** `ucrtbase!__acrt_get_utf8_acp_compatibility_codepage`, `ucrtbase!__acrt_convert_wcs_mbs_cp<char,wchar_t,<...>,__crt_win32`, `kernelbase!LoadLibraryExW`, `ucrtbase!__crt_win32_buffer<...>::_deallocate`
@@ -11033,7 +11033,7 @@ if (res.has_value()) { /* consume *res */ }
 
 **Kind:** `Function` | **Ordinal:** `500` | **RVA:** `0xB3070` | **CC:** `cdecl`
 
-Executes Universal C Runtime (UCRT) `local unwind` operation in `ucrtbase.dll`; delegates to `ntdll!RtlUnwind` (initiates an unwind of procedure call frames); reaches syscall(s) `NtAlertThreadByThreadIdEx`, `NtContinue`, `NtContinueEx`.
+Routine `_local_unwind` in the Universal C Runtime (`ucrtbase.dll`) implements local unwind; invokes `ntdll!RtlUnwind`; reaches syscall(s) `NtAlertThreadByThreadIdEx`, `NtContinue`.
 
 - **Internal Behavior / Modes:** Straight-line execution (~7 decompiled lines, zero internal branches).
 - **Direct Callees:** `ntdll!RtlUnwind`
@@ -11167,7 +11167,7 @@ if (auto res = CbNt::Layers::UcrtBase::Invoke_lock_file(nullptr); !res.has_value
 
 **Kind:** `Function` | **Ordinal:** `506` | **RVA:** `0x3E640` | **CC:** `cdecl` | **x86 stack:** `0B`
 
-Executes Universal C Runtime (UCRT) `lock locales` operation in `ucrtbase.dll`; delegates to `ntdll!RtlEnterCriticalSection`, `ucrtbase!try_get_function_slow`; reaches syscall(s) `NtAllocateVirtualMemory`, `NtClose`, `NtContinueEx`; synchronizes via `EnterCriticalSection`.
+Routine `_lock_locales` in the Universal C Runtime (`ucrtbase.dll`) implements lock locales; invokes `ntdll!RtlEnterCriticalSection`, `ucrtbase!try_get_function_slow`; reaches syscall(s) `NtAllocateVirtualMemory`, `NtClose`.
 
 - **Internal Behavior / Modes:** Acquires synchronization primitive(s): `EnterCriticalSection`; Validates nullable/required pointer parameter(s) before body execution.
 - **Synchronization / Locks:** `EnterCriticalSection`, `Critical Section`
@@ -11252,7 +11252,7 @@ const auto result = CbNt::Layers::UcrtBase::Invoke_logbf(8.0F).value();
 
 **Kind:** `Function` | **Ordinal:** `510` | **RVA:** `0x74320` | **CC:** `cdecl` | **x86 stack:** `0B`
 
-Executes Universal C Runtime (UCRT) `lrotl` operation in `ucrtbase.dll`; operates directly in `ucrtbase.dll` with `2` parameter(s).
+Routine `_lrotl` in the Universal C Runtime (`ucrtbase.dll`) implements lrotl, taking 2 argument(s) including `value`, `shift`.
 
 - **Internal Behavior / Modes:** Thin forwarding/tail-call wrapper delegating directly to inner implementation.
 - **Signature:** `std::uint32_t __cdecl _lrotl(std::uint32_t value, std::int32_t shift)`
@@ -11273,7 +11273,7 @@ if (res.has_value()) { /* consume *res */ }
 
 **Kind:** `Function` | **Ordinal:** `511` | **RVA:** `0x78970` | **CC:** `cdecl` | **x86 stack:** `0B`
 
-Executes Universal C Runtime (UCRT) `lrotr` operation in `ucrtbase.dll`; operates directly in `ucrtbase.dll` with `2` parameter(s).
+Routine `_lrotr` in the Universal C Runtime (`ucrtbase.dll`) implements lrotr, taking 2 argument(s) including `value`, `shift`.
 
 - **Internal Behavior / Modes:** Thin forwarding/tail-call wrapper delegating directly to inner implementation.
 - **Signature:** `std::uint32_t __cdecl _lrotr(std::uint32_t value, std::int32_t shift)`
@@ -14042,9 +14042,9 @@ if (res.has_value()) { /* consume *res */ }
 
 **Kind:** `Function` | **Ordinal:** `623` | **RVA:** `0xDCCF0` | **CC:** `cdecl` | **x86 stack:** `0B` | [Microsoft Learn](https://learn.microsoft.com/en-us/cpp/c-runtime-library/reference/strnlen-strnlen-s)
 
-Counts multibyte characters within a byte limit. A null locale uses the current CRT setting. Returns the character count before null, or the bound if no null is found within it.
+Counts multibyte characters up to a byte limit. A null locale uses the current CRT setting. Returns the character count before null, or the bound if no null is found before that limit.
 
-- **Internal Behavior / Modes:** Returns the character count before null, or the bound if no null is found within it.; The count does not validate that every code-page sequence is legal..
+- **Internal Behavior / Modes:** Returns the character count before null, or the bound if no null is found before that limit.; The count does not validate that every code-page sequence is legal..
 - **Direct Callees:** `ucrtbase!_LocaleUpdate::_LocaleUpdate`
 - **Callers (1 across corpus):** `ucrtbase!_mbsnlen`
 - **Signature:** `std::size_t __cdecl _mbsnlen_l(const unsigned char* text, std::size_t byteLimit, _locale_t locale)`
@@ -14055,7 +14055,7 @@ Counts multibyte characters within a byte limit. A null locale uses the current 
 | 1 | `byteLimit` | `std::size_t` | `in` | `8/4B` | Maximum bytes to examine, including any null inside the range. |
 | 2 | `locale` | `_locale_t` | `in, opt` | `8/4B` | Borrowed CRT locale. Pass null to select the current CRT locale for this call. |
 
-- **Returns:** Returns the character count before null, or the bound if no null is found within it.
+- **Returns:** Returns the character count before null, or the bound if no null is found before that limit.
 - **Status and boundary behavior** The count does not validate that every code-page sequence is legal.
 ```cpp
 const unsigned char text[] = "Ab,12";
@@ -14789,9 +14789,9 @@ if (res.has_value()) { /* consume *res */ }
 
 **Kind:** `Function` | **Ordinal:** `653` | **RVA:** `0xC0CF0` | **CC:** `cdecl` | **x86 stack:** `0B` | [Microsoft Learn](https://learn.microsoft.com/en-us/cpp/c-runtime-library/reference/strnlen-strnlen-s)
 
-Validates and counts multibyte characters within a byte limit. A null locale uses the current CRT setting. Returns the character count before null, or the bound if no null is found within it.
+Validates and counts multibyte characters up to a byte limit. A null locale uses the current CRT setting. Returns the character count before null, or the bound if no null is found before that limit.
 
-- **Internal Behavior / Modes:** Returns the character count before null, or the bound if no null is found within it.; An invalid sequence returns (size_t)-1 and sets errno to EILSEQ..
+- **Internal Behavior / Modes:** Returns the character count before null, or the bound if no null is found before that limit.; An invalid sequence returns (size_t)-1 and sets errno to EILSEQ..
 - **Direct Callees:** `ucrtbase!_errno`, `ucrtbase!_invalid_parameter_noinfo`, `ucrtbase!common_mbstrlen_l`
 - **Syscall Reach:** `NtAlertThreadByThreadIdEx`, `NtQueryVirtualMemory`, `NtSetInformationThread`, `NtTerminateProcess`, `NtWaitForAlertByThreadId`, `NtRaiseException`, `NtContinue`, `NtContinueEx`
 - **Callers (2 across corpus):** `ucrtbase!__crt_state_management::wrapped_invoke<...>`, `ucrtbase!_mbstrnlen`
@@ -14803,7 +14803,7 @@ Validates and counts multibyte characters within a byte limit. A null locale use
 | 1 | `byteLimit` | `std::size_t` | `in` | `8/4B` | Maximum bytes to examine, including any null inside the range. |
 | 2 | `locale` | `_locale_t` | `in, opt` | `8/4B` | Borrowed CRT locale. Pass null to select the current CRT locale for this call. |
 
-- **Returns:** Returns the character count before null, or the bound if no null is found within it.
+- **Returns:** Returns the character count before null, or the bound if no null is found before that limit.
 - **Status and boundary behavior** An invalid sequence returns (size_t)-1 and sets errno to EILSEQ.
 ```cpp
 const auto result = CbNt::Layers::UcrtBase::Invoke_mbstrnlen_l("Ab,12", 2U, nullptr).value();
@@ -14932,7 +14932,7 @@ const auto result = CbNt::Layers::UcrtBase::Invoke_mbtowc_l(destination, "Ab", 2
 
 **Kind:** `Function` | **Ordinal:** `659` | **RVA:** `0x8DC60` | **CC:** `cdecl` | **x86 stack:** `0B`
 
-Executes Universal C Runtime (UCRT) `memccpy` operation in `ucrtbase.dll`; operates directly in `ucrtbase.dll` with `4` parameter(s).
+Routine `_memccpy` in the Universal C Runtime (`ucrtbase.dll`) implements memccpy, taking 4 argument(s) including `dst`, `src`, `val`.
 
 - **Internal Behavior / Modes:** Validates nullable/required pointer parameter(s) before body execution.
 - **Signature:** `void* __cdecl _memccpy(void* dst, const void* src, std::int32_t val, std::size_t maxCount)`
@@ -14955,7 +14955,7 @@ if (res.has_value() && (*res != nullptr)) { /* consume *res */ }
 
 **Kind:** `Function` | **Ordinal:** `660` | **RVA:** `0x79870` | **CC:** `cdecl` | **x86 stack:** `0B`
 
-Executes Universal C Runtime (UCRT) `memicmp` operation in `ucrtbase.dll`; delegates to `ucrtbase!_memicmp_l`, `ucrtbase!_errno`, `ucrtbase!_invalid_parameter_noinfo`; reaches syscall(s) `NtAlertThreadByThreadIdEx`, `NtQueryVirtualMemory`, `NtSetInformationThread`.
+Routine `_memicmp` in the Universal C Runtime (`ucrtbase.dll`) implements memicmp; invokes `ucrtbase!_memicmp_l`, `ucrtbase!_errno`, `ucrtbase!_invalid_parameter_noinfo`; reaches syscall(s) `NtAlertThreadByThreadIdEx`, `NtQueryVirtualMemory`.
 
 - **Internal Behavior / Modes:** Validates nullable/required pointer parameter(s) before body execution.
 - **Direct Callees:** `ucrtbase!_memicmp_l`, `ucrtbase!_errno`, `ucrtbase!_invalid_parameter_noinfo`
@@ -15676,7 +15676,7 @@ const auto formatFunction = CbNt::Layers::UcrtBase::Resolve_o_conio_common_vcwsc
 
 **Kind:** `Function` | **Ordinal:** `693` | **RVA:** `0xB9D00` | **CC:** `cdecl` | **x86 stack:** `0B`
 
-Executes Universal C Runtime (UCRT) `daylight` operation in `ucrtbase.dll`; delegates to `ucrtbase!__crt_state_management::get_current_state_index`. (OneCore isolated UCRT alias delegating directly to `ucrtbase!__daylight`.)
+Routine `_o___daylight` in the Universal C Runtime (`ucrtbase.dll`) implements daylight; invokes `ucrtbase!__crt_state_management::wrapped_invoke<...>`.
 
 - **Internal Behavior / Modes:** Straight-line execution (~9 decompiled lines, zero internal branches).
 - **Direct Callees:** `ucrtbase!__crt_state_management::wrapped_invoke<...>`
@@ -15693,7 +15693,7 @@ if (res.has_value() && (*res != nullptr)) { /* consume *res */ }
 
 **Kind:** `Function` | **Ordinal:** `694` | **RVA:** `0xB9D20` | **CC:** `cdecl` | **x86 stack:** `0B`
 
-Executes Universal C Runtime (UCRT) `dstbias` operation in `ucrtbase.dll`; delegates to `ucrtbase!__crt_state_management::get_current_state_index`. (OneCore isolated UCRT alias delegating directly to `ucrtbase!__dstbias`.)
+Routine `_o___dstbias` in the Universal C Runtime (`ucrtbase.dll`) implements dstbias; invokes `ucrtbase!__crt_state_management::wrapped_invoke<...>`.
 
 - **Internal Behavior / Modes:** Straight-line execution (~9 decompiled lines, zero internal branches).
 - **Direct Callees:** `ucrtbase!__crt_state_management::wrapped_invoke<...>`
@@ -15710,7 +15710,7 @@ if (res.has_value() && (*res != nullptr)) { /* consume *res */ }
 
 **Kind:** `Function` | **Ordinal:** `695` | **RVA:** `0xB9D40` | **CC:** `cdecl` | **x86 stack:** `0B`
 
-Executes Universal C Runtime (UCRT) `fpe flt rounds` operation in `ucrtbase.dll`; delegates to `ucrtbase!fegetround` (queries or configures IEEE-754 floating-point environment, rounding mode, exception flags, or classification). (OneCore isolated UCRT alias delegating directly to `ucrtbase!__fpe_flt_rounds`.)
+Routine `_o___fpe_flt_rounds` in the Universal C Runtime (`ucrtbase.dll`) implements fpe flt rounds; invokes `ucrtbase!__crt_state_management::wrapped_invoke<...>`.
 
 - **Internal Behavior / Modes:** Straight-line execution (~7 decompiled lines, zero internal branches).
 - **Direct Callees:** `ucrtbase!__crt_state_management::wrapped_invoke<...>`
@@ -15983,7 +15983,7 @@ if (res.has_value() && (*res != nullptr)) { /* consume *res */ }
 
 **Kind:** `Function` | **Ordinal:** `711` | **RVA:** `0x85C20` | **CC:** `cdecl` | **x86 stack:** `0B`
 
-Executes Universal C Runtime (UCRT) `std exception copy` operation in `ucrtbase.dll`; delegates to `ucrtbase!malloc`, `ucrtbase!strcpy_s`, `ucrtbase!free`; reaches syscall(s) `NtAlertThreadByThreadIdEx`, `NtAllocateVirtualMemory`, `NtContinueEx`. (OneCore isolated UCRT alias delegating directly to `ucrtbase!__std_exception_copy`.)
+Routine `_o___std_exception_copy` in the Universal C Runtime (`ucrtbase.dll`) implements std exception copy; invokes `ucrtbase!__crt_state_management::wrapped_invoke<...>`; reaches syscall(s) `NtAlertThreadByThreadIdEx`, `NtAllocateVirtualMemory`.
 
 - **Internal Behavior / Modes:** Straight-line execution (~15 decompiled lines, zero internal branches).
 - **Direct Callees:** `ucrtbase!__crt_state_management::wrapped_invoke<...>`
@@ -16006,7 +16006,7 @@ if (auto res = CbNt::Layers::UcrtBase::Invoke_o_std_exception_copy(nullptr, null
 
 **Kind:** `Function` | **Ordinal:** `712` | **RVA:** `0x858C0` | **CC:** `cdecl` | **x86 stack:** `0B`
 
-Executes Universal C Runtime (UCRT) `std exception destroy` operation in `ucrtbase.dll`; delegates to `ucrtbase!free` (releases a heap memory block previously returned by `malloc`, `calloc`, or `realloc` (no-op for `nullptr`)); reaches syscall(s) `NtAlertThreadByThreadIdEx`, `NtAllocateVirtualMemory`, `NtContinueEx`. (OneCore isolated UCRT alias delegating directly to `ucrtbase!__std_exception_destroy`.)
+Routine `_o___std_exception_destroy` in the Universal C Runtime (`ucrtbase.dll`) implements std exception destroy; invokes `ucrtbase!__crt_state_management::wrapped_invoke<...>`; reaches syscall(s) `NtAlertThreadByThreadIdEx`, `NtAllocateVirtualMemory`.
 
 - **Internal Behavior / Modes:** Straight-line execution (~10 decompiled lines, zero internal branches).
 - **Direct Callees:** `ucrtbase!__crt_state_management::wrapped_invoke<...>`
@@ -16028,7 +16028,7 @@ if (auto res = CbNt::Layers::UcrtBase::Invoke_o_std_exception_destroy(nullptr); 
 
 **Kind:** `Function` | **Ordinal:** `713` | **RVA:** `0x843C0` | **CC:** `cdecl` | **x86 stack:** `0B`
 
-Executes Universal C Runtime (UCRT) `std type info destroy list` operation in `ucrtbase.dll`; delegates to `ntdll!RtlInterlockedFlushSList`, `ucrtbase!_free_base`; reaches syscall(s) `NtAlertThreadByThreadIdEx`, `NtAllocateVirtualMemory`, `NtContinueEx`. (OneCore isolated UCRT alias delegating directly to `ucrtbase!__std_type_info_destroy_list`.)
+Routine `_o___std_type_info_destroy_list` in the Universal C Runtime (`ucrtbase.dll`) implements std type info destroy list; invokes `ucrtbase!__crt_state_management::wrapped_invoke<...>`; reaches syscall(s) `NtAlertThreadByThreadIdEx`, `NtAllocateVirtualMemory`.
 
 - **Internal Behavior / Modes:** Straight-line execution (~10 decompiled lines, zero internal branches).
 - **Direct Callees:** `ucrtbase!__crt_state_management::wrapped_invoke<...>`
@@ -16050,7 +16050,7 @@ if (auto res = CbNt::Layers::UcrtBase::Invoke_o_std_type_info_destroy_list(nullp
 
 **Kind:** `Function` | **Ordinal:** `714` | **RVA:** `0x85BC0` | **CC:** `cdecl` | **x86 stack:** `0B`
 
-Executes Universal C Runtime (UCRT) `std type info name` operation in `ucrtbase.dll`; delegates to `ucrtbase!__unDName`, `ucrtbase!_malloc_base`, `ucrtbase!strcpy_s`, `ntdll!RtlInterlockedPushEntrySList`; reaches syscall(s) `NtAlertThreadByThreadIdEx`, `NtAllocateVirtualMemory`, `NtContinueEx`. (OneCore isolated UCRT alias delegating directly to `ucrtbase!__std_type_info_name`.)
+Routine `_o___std_type_info_name` in the Universal C Runtime (`ucrtbase.dll`) implements std type info name; invokes `ucrtbase!__crt_state_management::wrapped_invoke<...>`; reaches syscall(s) `NtAlertThreadByThreadIdEx`, `NtAllocateVirtualMemory`.
 
 - **Internal Behavior / Modes:** Straight-line execution (~15 decompiled lines, zero internal branches).
 - **Direct Callees:** `ucrtbase!__crt_state_management::wrapped_invoke<...>`
@@ -16574,7 +16574,7 @@ if (res.has_value() && (*res != nullptr)) { /* consume *res */ }
 
 **Kind:** `Function` | **Ordinal:** `734` | **RVA:** `0xB9FE0` | **CC:** `cdecl` | **x86 stack:** `0B`
 
-Executes Universal C Runtime (UCRT) `tzname` operation in `ucrtbase.dll`; delegates to `ucrtbase!__crt_state_management::get_current_state_index`. (OneCore isolated UCRT alias delegating directly to `ucrtbase!__tzname`.)
+Routine `_o___tzname` in the Universal C Runtime (`ucrtbase.dll`) implements tzname; invokes `ucrtbase!__crt_state_management::wrapped_invoke<...>`.
 
 - **Internal Behavior / Modes:** Straight-line execution (~9 decompiled lines, zero internal branches).
 - **Direct Callees:** `ucrtbase!__crt_state_management::wrapped_invoke<...>`
@@ -16729,7 +16729,7 @@ if (res.has_value()) { /* consume *res */ }
 
 **Kind:** `Function` | **Ordinal:** `741` | **RVA:** `0x80840` | **CC:** `cdecl` | **x86 stack:** `0B`
 
-Executes Universal C Runtime (UCRT) `aligned offset malloc` operation in `ucrtbase.dll`; delegates to `ucrtbase!malloc`, `ucrtbase!_errno`, `ucrtbase!_invalid_parameter_noinfo`; reaches syscall(s) `NtAlertThreadByThreadIdEx`, `NtAllocateVirtualMemory`, `NtContinueEx`. (OneCore isolated UCRT alias delegating directly to `ucrtbase!_aligned_offset_malloc`.)
+Routine `_o__aligned_offset_malloc` in the Universal C Runtime (`ucrtbase.dll`) implements aligned offset malloc; invokes `ucrtbase!__crt_state_management::wrapped_invoke<...>`; reaches syscall(s) `NtAlertThreadByThreadIdEx`, `NtAllocateVirtualMemory`.
 
 - **Internal Behavior / Modes:** Straight-line execution (~11 decompiled lines, zero internal branches).
 - **Direct Callees:** `ucrtbase!__crt_state_management::wrapped_invoke<...>`
@@ -16754,7 +16754,7 @@ if (res.has_value() && (*res != nullptr)) { /* consume *res */ }
 
 **Kind:** `Function` | **Ordinal:** `742` | **RVA:** `0xBA080` | **CC:** `cdecl` | **x86 stack:** `0B`
 
-Executes Universal C Runtime (UCRT) `aligned offset realloc` operation in `ucrtbase.dll`; delegates to `ucrtbase!malloc`, `ucrtbase!free`, `ucrtbase!_msize_base`, `ucrtbase!_errno`; reaches syscall(s) `NtAlertThreadByThreadIdEx`, `NtAllocateVirtualMemory`, `NtContinueEx`. (OneCore isolated UCRT alias delegating directly to `ucrtbase!_aligned_offset_realloc`.)
+Routine `_o__aligned_offset_realloc` in the Universal C Runtime (`ucrtbase.dll`) implements aligned offset realloc; invokes `ucrtbase!__crt_state_management::wrapped_invoke<...>`; reaches syscall(s) `NtAlertThreadByThreadIdEx`, `NtAllocateVirtualMemory`.
 
 - **Internal Behavior / Modes:** Straight-line execution (~16 decompiled lines, zero internal branches).
 - **Direct Callees:** `ucrtbase!__crt_state_management::wrapped_invoke<...>`
@@ -16779,7 +16779,7 @@ if (res.has_value() && (*res != nullptr)) { /* consume *res */ }
 
 **Kind:** `Function` | **Ordinal:** `743` | **RVA:** `0xBA0B0` | **CC:** `cdecl` | **x86 stack:** `0B`
 
-Executes Universal C Runtime (UCRT) `aligned offset recalloc` operation in `ucrtbase.dll`; delegates to `ucrtbase!_errno`, `ucrtbase!_msize_base`, `ucrtbase!free`, `ucrtbase!malloc`; reaches syscall(s) `NtAlertThreadByThreadIdEx`, `NtQueryVirtualMemory`, `NtSetInformationThread`. (OneCore isolated UCRT alias delegating directly to `ucrtbase!_aligned_offset_recalloc`.)
+Routine `_o__aligned_offset_recalloc` in the Universal C Runtime (`ucrtbase.dll`) implements aligned offset recalloc; invokes `ucrtbase!__crt_state_management::wrapped_invoke<...>`; reaches syscall(s) `NtAlertThreadByThreadIdEx`, `NtQueryVirtualMemory`.
 
 - **Internal Behavior / Modes:** Straight-line execution (~18 decompiled lines, zero internal branches).
 - **Direct Callees:** `ucrtbase!__crt_state_management::wrapped_invoke<...>`
@@ -17238,7 +17238,7 @@ if (res.has_value()) { /* consume *res */ }
 
 **Kind:** `Function` | **Ordinal:** `762` | **RVA:** `0xBA2B0` | **CC:** `cdecl` | **x86 stack:** `0B`
 
-Performs UCRT buffered I/O, formatting, scanning, or runtime support operations in `ucrtbase.dll`. (OneCore isolated UCRT alias delegating directly to `ucrtbase!_callnewh`.)
+Routine `_o__callnewh` in the Universal C Runtime (`ucrtbase.dll`) implements callnewh; invokes `ucrtbase!__crt_state_management::wrapped_invoke<...>`; reaches syscall(s) `NtAllocateVirtualMemory`, `NtClose`.
 
 - **Internal Behavior / Modes:** Straight-line execution (~9 decompiled lines, zero internal branches).
 - **Direct Callees:** `ucrtbase!__crt_state_management::wrapped_invoke<...>`
@@ -17351,7 +17351,7 @@ if (res.has_value() && (*res != 0)) { /* consume *res */ }
 
 **Kind:** `Function` | **Ordinal:** `767` | **RVA:** `0xBA320` | **CC:** `cdecl` | **x86 stack:** `0B`
 
-Performs UCRT buffered I/O, formatting, scanning, or runtime support operations in `ucrtbase.dll`. (OneCore isolated UCRT alias delegating directly to `ucrtbase!_cgetws`.)
+Routine `_o__cgetws` in the Universal C Runtime (`ucrtbase.dll`) implements cgetws; invokes `ucrtbase!__crt_state_management::wrapped_invoke<...>`; reaches syscall(s) `NtAlertThreadByThreadIdEx`, `NtQueryVirtualMemory`.
 
 - **Internal Behavior / Modes:** Straight-line execution (~10 decompiled lines, zero internal branches).
 - **Direct Callees:** `ucrtbase!__crt_state_management::wrapped_invoke<...>`
@@ -17374,7 +17374,7 @@ if (res.has_value() && (*res != nullptr)) { /* consume *res */ }
 
 **Kind:** `Function` | **Ordinal:** `768` | **RVA:** `0xBA340` | **CC:** `cdecl` | **x86 stack:** `0B`
 
-Performs UCRT buffered I/O, formatting, scanning, or runtime support operations in `ucrtbase.dll`. (OneCore isolated UCRT alias delegating directly to `ucrtbase!_cgetws_s`.)
+Routine `_o__cgetws_s` in the Universal C Runtime (`ucrtbase.dll`) implements cgetws s; invokes `ucrtbase!__crt_state_management::wrapped_invoke<...>`; reaches syscall(s) `NtAlertThreadByThreadIdEx`, `NtQueryVirtualMemory`.
 
 - **Internal Behavior / Modes:** Straight-line execution (~11 decompiled lines, zero internal branches).
 - **Direct Callees:** `ucrtbase!__crt_state_management::wrapped_invoke<...>`
@@ -17421,7 +17421,7 @@ if (res.has_value() && (*res != 0)) { /* consume *res */ }
 
 **Kind:** `Function` | **Ordinal:** `770` | **RVA:** `0xBA380` | **CC:** `cdecl` | **x86 stack:** `0B`
 
-Performs UCRT buffered I/O, formatting, scanning, or runtime support operations in `ucrtbase.dll`. (OneCore isolated UCRT alias delegating directly to `ucrtbase!_chdrive`.)
+Routine `_o__chdrive` in the Universal C Runtime (`ucrtbase.dll`) implements chdrive; invokes `ucrtbase!__crt_state_management::wrapped_invoke<...>`; reaches syscall(s) `NtAlertThreadByThreadIdEx`, `NtQueryVirtualMemory`.
 
 - **Internal Behavior / Modes:** Straight-line execution (~9 decompiled lines, zero internal branches).
 - **Direct Callees:** `ucrtbase!__crt_state_management::wrapped_invoke<...>`
@@ -17669,7 +17669,7 @@ if (res.has_value() && (*res != 0)) { /* consume *res */ }
 
 **Kind:** `Function` | **Ordinal:** `781` | **RVA:** `0xBA400` | **CC:** `cdecl` | **x86 stack:** `0B`
 
-Performs UCRT buffered I/O, formatting, scanning, or runtime support operations in `ucrtbase.dll`. (OneCore isolated UCRT alias delegating directly to `ucrtbase!_cputws`.)
+Routine `_o__cputws` in the Universal C Runtime (`ucrtbase.dll`) implements cputws; invokes `ucrtbase!__crt_state_management::wrapped_invoke<...>`; reaches syscall(s) `NtAllocateVirtualMemory`, `NtClose`.
 
 - **Internal Behavior / Modes:** Straight-line execution (~10 decompiled lines, zero internal branches).
 - **Direct Callees:** `ucrtbase!__crt_state_management::wrapped_invoke<...>`
@@ -17923,7 +17923,7 @@ if (res.has_value()) { /* consume *res */ }
 
 **Kind:** `Function` | **Ordinal:** `792` | **RVA:** `0xBA4C0` | **CC:** `cdecl` | **x86 stack:** `0B`
 
-Executes Universal C Runtime (UCRT) `dlog` operation in `ucrtbase.dll`; delegates to `ucrtbase!_fperrraise`, `ucrtbase!_dnorm`. (OneCore isolated UCRT alias delegating directly to `ucrtbase!_dlog`.)
+Routine `_o__dlog` in the Universal C Runtime (`ucrtbase.dll`) implements dlog; invokes `ucrtbase!__crt_state_management::wrapped_invoke<...>`.
 
 - **Internal Behavior / Modes:** Straight-line execution (~10 decompiled lines, zero internal branches).
 - **Direct Callees:** `ucrtbase!__crt_state_management::wrapped_invoke<...>`
@@ -17945,7 +17945,7 @@ if (res.has_value()) { /* consume *res */ }
 
 **Kind:** `Function` | **Ordinal:** `793` | **RVA:** `0xBA4E0` | **CC:** `cdecl` | **x86 stack:** `0B`
 
-Executes Universal C Runtime (UCRT) `dnorm` operation in `ucrtbase.dll`; invoked by `ucrtbase!__crt_state_management::wrapped_invoke<...>`, `ucrtbase!_Hypot`, `ucrtbase!_LHypot`. (OneCore isolated UCRT alias delegating directly to `ucrtbase!_dnorm`.)
+Routine `_o__dnorm` in the Universal C Runtime (`ucrtbase.dll`) implements dnorm; invokes `ucrtbase!__crt_state_management::wrapped_invoke<...>`.
 
 - **Internal Behavior / Modes:** Straight-line execution (~10 decompiled lines, zero internal branches).
 - **Direct Callees:** `ucrtbase!__crt_state_management::wrapped_invoke<...>`
@@ -17987,7 +17987,7 @@ const auto result = CbNt::Layers::UcrtBase::Invoke_o_dpcomp(-1.0, 1.0).value();
 
 **Kind:** `Function` | **Ordinal:** `795` | **RVA:** `0xBA510` | **CC:** `cdecl` | **x86 stack:** `0B`
 
-Executes Universal C Runtime (UCRT) `dpoly` operation in `ucrtbase.dll`; invoked by `ucrtbase!__crt_state_management::wrapped_invoke<...>`. (OneCore isolated UCRT alias delegating directly to `ucrtbase!_dpoly`.)
+Routine `_o__dpoly` in the Universal C Runtime (`ucrtbase.dll`) implements dpoly; invokes `ucrtbase!__crt_state_management::wrapped_invoke<...>`.
 
 - **Internal Behavior / Modes:** Straight-line execution (~13 decompiled lines, zero internal branches).
 - **Direct Callees:** `ucrtbase!__crt_state_management::wrapped_invoke<...>`
@@ -18010,7 +18010,7 @@ if (res.has_value()) { /* consume *res */ }
 
 **Kind:** `Function` | **Ordinal:** `796` | **RVA:** `0xBA530` | **CC:** `cdecl` | **x86 stack:** `0B`
 
-Executes Universal C Runtime (UCRT) `dscale` operation in `ucrtbase.dll`; delegates to `ucrtbase!_dnorm`. (OneCore isolated UCRT alias delegating directly to `ucrtbase!_dscale`.)
+Routine `_o__dscale` in the Universal C Runtime (`ucrtbase.dll`) implements dscale; invokes `ucrtbase!__crt_state_management::wrapped_invoke<...>`.
 
 - **Internal Behavior / Modes:** Straight-line execution (~10 decompiled lines, zero internal branches).
 - **Direct Callees:** `ucrtbase!__crt_state_management::wrapped_invoke<...>`
@@ -18053,7 +18053,7 @@ const auto result = CbNt::Layers::UcrtBase::Invoke_o_dsign(0.0).value();
 
 **Kind:** `Function` | **Ordinal:** `798` | **RVA:** `0xBA550` | **CC:** `cdecl` | **x86 stack:** `0B`
 
-Executes Universal C Runtime (UCRT) `dsin` operation in `ucrtbase.dll`; delegates to `ucrtbase!_fperrraise`, `ucrtbase!_dquad`. (OneCore isolated UCRT alias delegating directly to `ucrtbase!_dsin`.)
+Routine `_o__dsin` in the Universal C Runtime (`ucrtbase.dll`) implements dsin; invokes `ucrtbase!__crt_state_management::wrapped_invoke<...>`.
 
 - **Internal Behavior / Modes:** Straight-line execution (~10 decompiled lines, zero internal branches).
 - **Direct Callees:** `ucrtbase!__crt_state_management::wrapped_invoke<...>`
@@ -18096,7 +18096,7 @@ if (res.has_value()) { /* consume *res */ }
 
 **Kind:** `Function` | **Ordinal:** `800` | **RVA:** `0xBA580` | **CC:** `cdecl` | **x86 stack:** `0B`
 
-Executes Universal C Runtime (UCRT) `dunscale` operation in `ucrtbase.dll`; delegates to `ucrtbase!_dnorm`. (OneCore isolated UCRT alias delegating directly to `ucrtbase!_dunscale`.)
+Routine `_o__dunscale` in the Universal C Runtime (`ucrtbase.dll`) implements dunscale; invokes `ucrtbase!__crt_state_management::wrapped_invoke<...>`.
 
 - **Internal Behavior / Modes:** Straight-line execution (~11 decompiled lines, zero internal branches).
 - **Direct Callees:** `ucrtbase!__crt_state_management::wrapped_invoke<...>`
@@ -18323,7 +18323,7 @@ const auto result = CbNt::Layers::UcrtBase::Invoke_o_errno().value();
 
 **Kind:** `Function` | **Ordinal:** `810` | **RVA:** `0xBA630` | **CC:** `cdecl` | **x86 stack:** `0B`
 
-Executes Universal C Runtime (UCRT) `except1` operation in `ucrtbase.dll`; delegates to `ucrtbase!_handle_exc`, `ucrtbase!memset`, `ucrtbase!_raise_exc_ex`, `ucrtbase!_errcode`. (OneCore isolated UCRT alias delegating directly to `ucrtbase!_except1`.)
+Routine `_o__except1` in the Universal C Runtime (`ucrtbase.dll`) implements except 1; invokes `ucrtbase!__crt_state_management::wrapped_invoke<...>`.
 
 - **Internal Behavior / Modes:** Uses SEH (`__try`/`__except`) around user-mode memory access.
 - **Direct Callees:** `ucrtbase!__crt_state_management::wrapped_invoke<...>`
@@ -18649,7 +18649,7 @@ const auto result = CbNt::Layers::UcrtBase::Invoke_o_fdclass(0.0F).value();
 
 **Kind:** `Function` | **Ordinal:** `824` | **RVA:** `0xBA7F0` | **CC:** `cdecl` | **x86 stack:** `0B`
 
-Performs UCRT buffered I/O, formatting, scanning, or runtime support operations in `ucrtbase.dll`. (OneCore isolated UCRT alias delegating directly to `ucrtbase!_fdexp`.)
+Routine `_o__fdexp` in the Universal C Runtime (`ucrtbase.dll`) implements fdexp; invokes `ucrtbase!__crt_state_management::wrapped_invoke<...>`.
 
 - **Internal Behavior / Modes:** Straight-line execution (~11 decompiled lines, zero internal branches).
 - **Direct Callees:** `ucrtbase!__crt_state_management::wrapped_invoke<...>`
@@ -18672,7 +18672,7 @@ if (res.has_value()) { /* consume *res */ }
 
 **Kind:** `Function` | **Ordinal:** `825` | **RVA:** `0xBA810` | **CC:** `cdecl` | **x86 stack:** `0B`
 
-Performs UCRT buffered I/O, formatting, scanning, or runtime support operations in `ucrtbase.dll`. (OneCore isolated UCRT alias delegating directly to `ucrtbase!_fdlog`.)
+Routine `_o__fdlog` in the Universal C Runtime (`ucrtbase.dll`) implements fdlog; invokes `ucrtbase!__crt_state_management::wrapped_invoke<...>`.
 
 - **Internal Behavior / Modes:** Straight-line execution (~10 decompiled lines, zero internal branches).
 - **Direct Callees:** `ucrtbase!__crt_state_management::wrapped_invoke<...>`
@@ -18739,7 +18739,7 @@ const auto result = CbNt::Layers::UcrtBase::Invoke_o_fdpcomp(-1.0F, 1.0F).value(
 
 **Kind:** `Function` | **Ordinal:** `828` | **RVA:** `0xBA860` | **CC:** `cdecl` | **x86 stack:** `0B`
 
-Performs UCRT buffered I/O, formatting, scanning, or runtime support operations in `ucrtbase.dll`. (OneCore isolated UCRT alias delegating directly to `ucrtbase!_fdpoly`.)
+Routine `_o__fdpoly` in the Universal C Runtime (`ucrtbase.dll`) implements fdpoly; invokes `ucrtbase!__crt_state_management::wrapped_invoke<...>`.
 
 - **Internal Behavior / Modes:** Straight-line execution (~13 decompiled lines, zero internal branches).
 - **Direct Callees:** `ucrtbase!__crt_state_management::wrapped_invoke<...>`
@@ -18762,7 +18762,7 @@ if (res.has_value()) { /* consume *res */ }
 
 **Kind:** `Function` | **Ordinal:** `829` | **RVA:** `0xBA880` | **CC:** `cdecl` | **x86 stack:** `0B`
 
-Performs UCRT buffered I/O, formatting, scanning, or runtime support operations in `ucrtbase.dll`. (OneCore isolated UCRT alias delegating directly to `ucrtbase!_fdscale`.)
+Routine `_o__fdscale` in the Universal C Runtime (`ucrtbase.dll`) implements fdscale; invokes `ucrtbase!__crt_state_management::wrapped_invoke<...>`.
 
 - **Internal Behavior / Modes:** Straight-line execution (~10 decompiled lines, zero internal branches).
 - **Direct Callees:** `ucrtbase!__crt_state_management::wrapped_invoke<...>`
@@ -18805,7 +18805,7 @@ const auto result = CbNt::Layers::UcrtBase::Invoke_o_fdsign(0.0F).value();
 
 **Kind:** `Function` | **Ordinal:** `831` | **RVA:** `0xBA8C0` | **CC:** `cdecl` | **x86 stack:** `0B`
 
-Performs UCRT buffered I/O, formatting, scanning, or runtime support operations in `ucrtbase.dll`. (OneCore isolated UCRT alias delegating directly to `ucrtbase!_fdsin`.)
+Routine `_o__fdsin` in the Universal C Runtime (`ucrtbase.dll`) implements fdsin; invokes `ucrtbase!__crt_state_management::wrapped_invoke<...>`.
 
 - **Internal Behavior / Modes:** Straight-line execution (~7 decompiled lines, zero internal branches).
 - **Direct Callees:** `ucrtbase!__crt_state_management::wrapped_invoke<...>`
@@ -19196,7 +19196,7 @@ if (res.has_value() && (*res != 0)) { /* consume *res */ }
 
 **Kind:** `Function` | **Ordinal:** `849` | **RVA:** `0xBAAC0` | **CC:** `cdecl` | **x86 stack:** `0B`
 
-Performs UCRT buffered I/O, formatting, scanning, or runtime support operations in `ucrtbase.dll`. (OneCore isolated UCRT alias delegating directly to `ucrtbase!_flushall`.)
+Routine `_o__flushall` in the Universal C Runtime (`ucrtbase.dll`) implements flushall; invokes `ucrtbase!__crt_state_management::wrapped_invoke<...>`.
 
 - **Internal Behavior / Modes:** Straight-line execution (~7 decompiled lines, zero internal branches).
 - **Direct Callees:** `ucrtbase!__crt_state_management::wrapped_invoke<...>`
@@ -19506,7 +19506,7 @@ if (res.has_value() && (*res != 0)) { /* consume *res */ }
 
 **Kind:** `Function` | **Ordinal:** `863` | **RVA:** `0xBAC30` | **CC:** `cdecl` | **x86 stack:** `0B`
 
-Performs UCRT buffered I/O, formatting, scanning, or runtime support operations in `ucrtbase.dll`. (OneCore isolated UCRT alias delegating directly to `ucrtbase!_fsopen`.)
+Routine `_o__fsopen` in the Universal C Runtime (`ucrtbase.dll`) implements fsopen; invokes `ucrtbase!__crt_state_management::wrapped_invoke<...>`; reaches syscall(s) `NtAlertThreadByThreadIdEx`, `NtQueryVirtualMemory`.
 
 - **Internal Behavior / Modes:** Straight-line execution (~11 decompiled lines, zero internal branches).
 - **Direct Callees:** `ucrtbase!__crt_state_management::wrapped_invoke<...>`
@@ -20323,7 +20323,7 @@ if (res.has_value() && (*res != 0)) { /* consume *res */ }
 
 **Kind:** `Function` | **Ordinal:** `900` | **RVA:** `0xBAEE0` | **CC:** `cdecl` | **x86 stack:** `0B`
 
-Executes Universal C Runtime (UCRT) `getc nolock` operation in `ucrtbase.dll`; delegates to `ucrtbase!_errno`, `ucrtbase!_invalid_parameter_noinfo`, `ucrtbase!common_refill_and_read_nolock<char>`; reaches syscall(s) `NtAlertThreadByThreadIdEx`, `NtQueryVirtualMemory`, `NtSetInformationThread`. (OneCore isolated UCRT alias delegating directly to `ucrtbase!_getc_nolock`.)
+Routine `_o__getc_nolock` in the Universal C Runtime (`ucrtbase.dll`) implements getc nolock; invokes `ucrtbase!__crt_state_management::wrapped_invoke<...>`; reaches syscall(s) `NtAlertThreadByThreadIdEx`, `NtQueryVirtualMemory`.
 
 - **Internal Behavior / Modes:** Straight-line execution (~10 decompiled lines, zero internal branches).
 - **Direct Callees:** `ucrtbase!__crt_state_management::wrapped_invoke<...>`
@@ -20462,7 +20462,7 @@ if (res.has_value() && (*res != nullptr)) { /* consume *res */ }
 
 **Kind:** `Function` | **Ordinal:** `907` | **RVA:** `0xBAFC0` | **CC:** `cdecl` | **x86 stack:** `0B`
 
-Executes Universal C Runtime (UCRT) `getdiskfree` operation in `ucrtbase.dll`; delegates to `ucrtbase!_errno`, `ucrtbase!_invalid_parameter_noinfo`, `kernelbase!GetDiskFreeSpaceW`, `kernelbase!GetLastError`; reaches syscall(s) `NtAlertThreadByThreadIdEx`, `NtQueryVirtualMemory`, `NtSetInformationThread`. (OneCore isolated UCRT alias delegating directly to `ucrtbase!_getdiskfree`.)
+Routine `_o__getdiskfree` in the Universal C Runtime (`ucrtbase.dll`) implements getdiskfree; invokes `ucrtbase!__crt_state_management::wrapped_invoke<...>`; reaches syscall(s) `NtAlertThreadByThreadIdEx`, `NtQueryVirtualMemory`.
 
 - **Internal Behavior / Modes:** Straight-line execution (~11 decompiled lines, zero internal branches).
 - **Direct Callees:** `ucrtbase!__crt_state_management::wrapped_invoke<...>`
@@ -20485,7 +20485,7 @@ if (res.has_value()) { /* consume *res */ }
 
 **Kind:** `Function` | **Ordinal:** `908` | **RVA:** `0xBAFD0` | **CC:** `cdecl` | **x86 stack:** `0B`
 
-Executes Universal C Runtime (UCRT) `getdllprocaddr` operation in `ucrtbase.dll`; delegates to `kernelbase!GetProcAddress`. (OneCore isolated UCRT alias delegating directly to `ucrtbase!_getdllprocaddr`.)
+Routine `_o__getdllprocaddr` in the Universal C Runtime (`ucrtbase.dll`) implements getdllprocaddr; invokes `ucrtbase!__crt_state_management::wrapped_invoke<...>`.
 
 - **Internal Behavior / Modes:** Straight-line execution (~11 decompiled lines, zero internal branches).
 - **Direct Callees:** `ucrtbase!__crt_state_management::wrapped_invoke<...>`
@@ -20509,7 +20509,7 @@ if (res.has_value() && (*res != nullptr)) { /* consume *res */ }
 
 **Kind:** `Function` | **Ordinal:** `909` | **RVA:** `0xBAFF0` | **CC:** `cdecl` | **x86 stack:** `0B`
 
-Executes Universal C Runtime (UCRT) `getdrive` operation in `ucrtbase.dll`; delegates to `ucrtbase!memset`, `kernelbase!GetCurrentDirectoryW`, `ucrtbase!_calloc_base`, `ucrtbase!_errno`; reaches syscall(s) `NtAlertThreadByThreadIdEx`, `NtAllocateVirtualMemory`, `NtContinueEx`. (OneCore isolated UCRT alias delegating directly to `ucrtbase!_getdrive`.)
+Routine `_o__getdrive` in the Universal C Runtime (`ucrtbase.dll`) implements getdrive; invokes `ucrtbase!__crt_state_management::wrapped_invoke<...>`; reaches syscall(s) `NtAlertThreadByThreadIdEx`, `NtAllocateVirtualMemory`.
 
 - **Internal Behavior / Modes:** Straight-line execution (~7 decompiled lines, zero internal branches).
 - **Direct Callees:** `ucrtbase!__crt_state_management::wrapped_invoke<...>`
@@ -20545,7 +20545,7 @@ if (res.has_value()) { /* consume *res */ }
 
 **Kind:** `Function` | **Ordinal:** `911` | **RVA:** `0xBB020` | **CC:** `cdecl` | **x86 stack:** `0B`
 
-Executes Universal C Runtime (UCRT) `getmbcp` operation in `ucrtbase.dll`; delegates to `ucrtbase!_LocaleUpdate::_LocaleUpdate`. (OneCore isolated UCRT alias delegating directly to `ucrtbase!_getmbcp`.)
+Routine `_o__getmbcp` in the Universal C Runtime (`ucrtbase.dll`) implements getmbcp; invokes `ucrtbase!__crt_state_management::wrapped_invoke<...>`.
 
 - **Internal Behavior / Modes:** Straight-line execution (~7 decompiled lines, zero internal branches).
 - **Direct Callees:** `ucrtbase!__crt_state_management::wrapped_invoke<...>`
@@ -20584,7 +20584,7 @@ if (res.has_value()) { /* consume *res */ }
 
 **Kind:** `Function` | **Ordinal:** `913` | **RVA:** `0xBB050` | **CC:** `cdecl` | **x86 stack:** `0B`
 
-Executes Universal C Runtime (UCRT) `getw` operation in `ucrtbase.dll`; delegates to `ucrtbase!_errno`, `ucrtbase!_invalid_parameter_noinfo`, `ntdll!RtlEnterCriticalSection`, `ucrtbase!_fgetc_nolock`; reaches syscall(s) `NtAlertThreadByThreadIdEx`, `NtQueryVirtualMemory`, `NtSetInformationThread`; synchronizes via `EnterCriticalSection`. (OneCore isolated UCRT alias delegating directly to `ucrtbase!_getw`.)
+Routine `_o__getw` in the Universal C Runtime (`ucrtbase.dll`) implements getw; invokes `ucrtbase!__crt_state_management::wrapped_invoke<...>`; reaches syscall(s) `NtAlertThreadByThreadIdEx`, `NtQueryVirtualMemory`.
 
 - **Internal Behavior / Modes:** Straight-line execution (~7 decompiled lines, zero internal branches).
 - **Direct Callees:** `ucrtbase!__crt_state_management::wrapped_invoke<...>`
@@ -20606,7 +20606,7 @@ if (res.has_value() && (*res != 0)) { /* consume *res */ }
 
 **Kind:** `Function` | **Ordinal:** `914` | **RVA:** `0xBB070` | **CC:** `cdecl` | **x86 stack:** `0B`
 
-Executes Universal C Runtime (UCRT) `getwc nolock` operation in `ucrtbase.dll`; delegates to `ucrtbase!_fileno`, `ucrtbase!_fgetc_nolock`, `ucrtbase!__pctype_func`, `ucrtbase!_mbtowc_internal`; reaches syscall(s) `NtAlertThreadByThreadIdEx`, `NtQueryVirtualMemory`, `NtSetInformationThread`. (OneCore isolated UCRT alias delegating directly to `ucrtbase!_getwc_nolock`.)
+Routine `_o__getwc_nolock` in the Universal C Runtime (`ucrtbase.dll`) implements getwc nolock; invokes `ucrtbase!__crt_state_management::wrapped_invoke<...>`; reaches syscall(s) `NtAlertThreadByThreadIdEx`, `NtQueryVirtualMemory`.
 
 - **Internal Behavior / Modes:** Straight-line execution (~10 decompiled lines, zero internal branches).
 - **Direct Callees:** `ucrtbase!__crt_state_management::wrapped_invoke<...>`
@@ -20698,7 +20698,7 @@ if (res.has_value()) { /* consume *res */ }
 
 **Kind:** `Function` | **Ordinal:** `919` | **RVA:** `0xBB110` | **CC:** `cdecl` | **x86 stack:** `0B`
 
-Executes Universal C Runtime (UCRT) `getws` operation in `ucrtbase.dll`; delegates to `ucrtbase!common_gets<wchar_t>`. (OneCore isolated UCRT alias delegating directly to `ucrtbase!_getws`.)
+Routine `_o__getws` in the Universal C Runtime (`ucrtbase.dll`) implements getws; invokes `ucrtbase!__crt_state_management::wrapped_invoke<...>`.
 
 - **Internal Behavior / Modes:** Straight-line execution (~10 decompiled lines, zero internal branches).
 - **Direct Callees:** `ucrtbase!__crt_state_management::wrapped_invoke<...>`
@@ -20720,7 +20720,7 @@ if (res.has_value() && (*res != nullptr)) { /* consume *res */ }
 
 **Kind:** `Function` | **Ordinal:** `920` | **RVA:** `0xBB130` | **CC:** `cdecl` | **x86 stack:** `0B`
 
-Executes Universal C Runtime (UCRT) `getws s` operation in `ucrtbase.dll`; delegates to `ucrtbase!common_gets<wchar_t>`. (OneCore isolated UCRT alias delegating directly to `ucrtbase!_getws_s`.)
+Routine `_o__getws_s` in the Universal C Runtime (`ucrtbase.dll`) implements getws s; invokes `ucrtbase!__crt_state_management::wrapped_invoke<...>`.
 
 - **Internal Behavior / Modes:** Straight-line execution (~10 decompiled lines, zero internal branches).
 - **Direct Callees:** `ucrtbase!__crt_state_management::wrapped_invoke<...>`
@@ -22897,7 +22897,7 @@ if (res.has_value()) { /* consume *res */ }
 
 **Kind:** `Function` | **Ordinal:** `1016` | **RVA:** `0xBBB70` | **CC:** `cdecl` | **x86 stack:** `0B`
 
-Executes Universal C Runtime (UCRT) `ldlog` operation in `ucrtbase.dll`; delegates to `ucrtbase!_fperrraise`, `ucrtbase!_dnorm`. (OneCore isolated UCRT alias delegating directly to `ucrtbase!_ldlog`.)
+Routine `_o__ldlog` in the Universal C Runtime (`ucrtbase.dll`) implements ldlog; invokes `ucrtbase!__crt_state_management::wrapped_invoke<...>`.
 
 - **Internal Behavior / Modes:** Straight-line execution (~10 decompiled lines, zero internal branches).
 - **Direct Callees:** `ucrtbase!__crt_state_management::wrapped_invoke<...>`
@@ -22940,7 +22940,7 @@ const auto result = CbNt::Layers::UcrtBase::Invoke_o_ldpcomp(-1.0, 1.0).value();
 
 **Kind:** `Function` | **Ordinal:** `1018` | **RVA:** `0xBBBB0` | **CC:** `cdecl` | **x86 stack:** `0B`
 
-Executes Universal C Runtime (UCRT) `ldpoly` operation in `ucrtbase.dll`; invoked by `ucrtbase!__crt_state_management::wrapped_invoke<...>`. (OneCore isolated UCRT alias delegating directly to `ucrtbase!_ldpoly`.)
+Routine `_o__ldpoly` in the Universal C Runtime (`ucrtbase.dll`) implements ldpoly; invokes `ucrtbase!__crt_state_management::wrapped_invoke<...>`.
 
 - **Internal Behavior / Modes:** Straight-line execution (~16 decompiled lines, zero internal branches).
 - **Direct Callees:** `ucrtbase!__crt_state_management::wrapped_invoke<...>`
@@ -22963,7 +22963,7 @@ if (res.has_value()) { /* consume *res */ }
 
 **Kind:** `Function` | **Ordinal:** `1019` | **RVA:** `0xBBBD0` | **CC:** `cdecl` | **x86 stack:** `0B`
 
-Executes Universal C Runtime (UCRT) `ldscale` operation in `ucrtbase.dll`; delegates to `ucrtbase!_dnorm`. (OneCore isolated UCRT alias delegating directly to `ucrtbase!_ldscale`.)
+Routine `_o__ldscale` in the Universal C Runtime (`ucrtbase.dll`) implements ldscale; invokes `ucrtbase!__crt_state_management::wrapped_invoke<...>`.
 
 - **Internal Behavior / Modes:** Straight-line execution (~10 decompiled lines, zero internal branches).
 - **Direct Callees:** `ucrtbase!__crt_state_management::wrapped_invoke<...>`
@@ -23006,7 +23006,7 @@ const auto result = CbNt::Layers::UcrtBase::Invoke_o_ldsign(0.0).value();
 
 **Kind:** `Function` | **Ordinal:** `1021` | **RVA:** `0xBBC00` | **CC:** `cdecl` | **x86 stack:** `0B`
 
-Executes Universal C Runtime (UCRT) `ldsin` operation in `ucrtbase.dll`; delegates to `ucrtbase!_fperrraise`, `ucrtbase!_ldquad`. (OneCore isolated UCRT alias delegating directly to `ucrtbase!_ldsin`.)
+Routine `_o__ldsin` in the Universal C Runtime (`ucrtbase.dll`) implements ldsin; invokes `ucrtbase!__crt_state_management::wrapped_invoke<...>`.
 
 - **Internal Behavior / Modes:** Straight-line execution (~10 decompiled lines, zero internal branches).
 - **Direct Callees:** `ucrtbase!__crt_state_management::wrapped_invoke<...>`
@@ -23049,7 +23049,7 @@ if (res.has_value()) { /* consume *res */ }
 
 **Kind:** `Function` | **Ordinal:** `1023` | **RVA:** `0xBBC20` | **CC:** `cdecl` | **x86 stack:** `0B`
 
-Executes Universal C Runtime (UCRT) `ldunscale` operation in `ucrtbase.dll`; delegates to `ucrtbase!_dnorm`. (OneCore isolated UCRT alias delegating directly to `ucrtbase!_ldunscale`.)
+Routine `_o__ldunscale` in the Universal C Runtime (`ucrtbase.dll`) implements ldunscale; invokes `ucrtbase!__crt_state_management::wrapped_invoke<...>`.
 
 - **Internal Behavior / Modes:** Straight-line execution (~11 decompiled lines, zero internal branches).
 - **Direct Callees:** `ucrtbase!__crt_state_management::wrapped_invoke<...>`
@@ -23126,7 +23126,7 @@ if (res.has_value() && (*res != nullptr)) { /* consume *res */ }
 
 **Kind:** `Function` | **Ordinal:** `1026` | **RVA:** `0xBBCB0` | **CC:** `cdecl` | **x86 stack:** `0B`
 
-Executes Universal C Runtime (UCRT) `loaddll` operation in `ucrtbase.dll`; delegates to `ucrtbase!__acrt_get_utf8_acp_compatibility_codepage`, `ucrtbase!__acrt_convert_wcs_mbs_cp<char,wchar_t,<...>,__crt_win32`, `kernelbase!LoadLibraryExW`, `ucrtbase!__crt_win32_buffer<...>::_deallocate`. (OneCore isolated UCRT alias delegating directly to `ucrtbase!_loaddll`.)
+Routine `_o__loaddll` in the Universal C Runtime (`ucrtbase.dll`) implements loaddll; invokes `ucrtbase!__crt_state_management::wrapped_invoke<...>`.
 
 - **Internal Behavior / Modes:** Straight-line execution (~7 decompiled lines, zero internal branches).
 - **Direct Callees:** `ucrtbase!__crt_state_management::wrapped_invoke<...>`
@@ -25974,9 +25974,9 @@ if (res.has_value()) { /* consume *res */ }
 
 **Kind:** `Function` | **Ordinal:** `1144` | **RVA:** `0xBCBE0` | **CC:** `cdecl` | **x86 stack:** `0B`
 
-Counts multibyte characters within a byte limit. A null locale uses the current CRT setting. The OneCore entry selects CRT state and dispatches to _mbsnlen_l on build 26340. Returns the character count before null, or the bound if no null is found within it.
+Counts multibyte characters up to a byte limit. A null locale uses the current CRT setting. The OneCore entry selects CRT state and dispatches to _mbsnlen_l on build 26340. Returns the character count before null, or the bound if no null is found before that limit.
 
-- **Internal Behavior / Modes:** Returns the character count before null, or the bound if no null is found within it.; The count does not validate that every code-page sequence is legal..
+- **Internal Behavior / Modes:** Returns the character count before null, or the bound if no null is found before that limit.; The count does not validate that every code-page sequence is legal..
 - **Direct Callees:** `ucrtbase!__crt_state_management::wrapped_invoke<...>`
 - **Signature:** `std::size_t __cdecl _o__mbsnlen_l(const unsigned char* text, std::size_t byteLimit, _locale_t locale)`
 
@@ -25986,7 +25986,7 @@ Counts multibyte characters within a byte limit. A null locale uses the current 
 | 1 | `byteLimit` | `std::size_t` | `in` | `8/4B` | Maximum bytes to examine, including any null inside the range. |
 | 2 | `locale` | `_locale_t` | `in, opt` | `8/4B` | Borrowed CRT locale. Pass null to select the current CRT locale for this call. |
 
-- **Returns:** Returns the character count before null, or the bound if no null is found within it.
+- **Returns:** Returns the character count before null, or the bound if no null is found before that limit.
 - **Status and boundary behavior** The count does not validate that every code-page sequence is legal.
 ```cpp
 const unsigned char text[] = "Ab,12";
@@ -26697,9 +26697,9 @@ if (res.has_value()) { /* consume *res */ }
 
 **Kind:** `Function` | **Ordinal:** `1174` | **RVA:** `0xBCFD0` | **CC:** `cdecl` | **x86 stack:** `0B`
 
-Validates and counts multibyte characters within a byte limit. A null locale uses the current CRT setting. The OneCore entry selects CRT state and dispatches to _mbstrnlen_l on build 26340. Returns the character count before null, or the bound if no null is found within it.
+Validates and counts multibyte characters up to a byte limit. A null locale uses the current CRT setting. The OneCore entry selects CRT state and dispatches to _mbstrnlen_l on build 26340. Returns the character count before null, or the bound if no null is found before that limit.
 
-- **Internal Behavior / Modes:** Returns the character count before null, or the bound if no null is found within it.; An invalid sequence returns (size_t)-1 and sets errno to EILSEQ..
+- **Internal Behavior / Modes:** Returns the character count before null, or the bound if no null is found before that limit.; An invalid sequence returns (size_t)-1 and sets errno to EILSEQ..
 - **Direct Callees:** `ucrtbase!__crt_state_management::wrapped_invoke<...>`
 - **Syscall Reach:** `NtAlertThreadByThreadIdEx`, `NtQueryVirtualMemory`, `NtSetInformationThread`, `NtTerminateProcess`, `NtWaitForAlertByThreadId`, `NtRaiseException`, `NtContinue`, `NtContinueEx`
 - **Signature:** `std::size_t __cdecl _o__mbstrnlen_l(const char* text, std::size_t byteLimit, _locale_t locale)`
@@ -26710,7 +26710,7 @@ Validates and counts multibyte characters within a byte limit. A null locale use
 | 1 | `byteLimit` | `std::size_t` | `in` | `8/4B` | Maximum bytes to examine, including any null inside the range. |
 | 2 | `locale` | `_locale_t` | `in, opt` | `8/4B` | Borrowed CRT locale. Pass null to select the current CRT locale for this call. |
 
-- **Returns:** Returns the character count before null, or the bound if no null is found within it.
+- **Returns:** Returns the character count before null, or the bound if no null is found before that limit.
 - **Status and boundary behavior** An invalid sequence returns (size_t)-1 and sets errno to EILSEQ.
 ```cpp
 const auto result = CbNt::Layers::UcrtBase::Invoke_o_mbstrnlen_l("Ab,12", 2U, nullptr).value();
@@ -26837,7 +26837,7 @@ const auto result = CbNt::Layers::UcrtBase::Invoke_o_mbtowc_l(destination, "Ab",
 
 **Kind:** `Function` | **Ordinal:** `1180` | **RVA:** `0x89770` | **CC:** `cdecl` | **x86 stack:** `0B`
 
-Executes Universal C Runtime (UCRT) `memicmp` operation in `ucrtbase.dll`; delegates to `ucrtbase!_memicmp_l`, `ucrtbase!_errno`, `ucrtbase!_invalid_parameter_noinfo`; reaches syscall(s) `NtAlertThreadByThreadIdEx`, `NtQueryVirtualMemory`, `NtSetInformationThread`. (OneCore isolated UCRT alias delegating directly to `ucrtbase!_memicmp`.)
+Routine `_o__memicmp` in the Universal C Runtime (`ucrtbase.dll`) implements memicmp; invokes `ucrtbase!__crt_state_management::wrapped_invoke<...>`; reaches syscall(s) `NtAlertThreadByThreadIdEx`, `NtQueryVirtualMemory`.
 
 - **Internal Behavior / Modes:** Straight-line execution (~11 decompiled lines, zero internal branches).
 - **Direct Callees:** `ucrtbase!__crt_state_management::wrapped_invoke<...>`
@@ -27205,7 +27205,7 @@ if (res.has_value() && (*res != nullptr)) { /* consume *res */ }
 
 **Kind:** `Function` | **Ordinal:** `1196` | **RVA:** `0xBD1D0` | **CC:** `cdecl` | **x86 stack:** `0B`
 
-Executes Universal C Runtime (UCRT) `purecall` operation in `ucrtbase.dll`; delegates to `ucrtbase!_get_purecall_handler`, `ucrtbase!abort`; reaches syscall(s) `NtAllocateVirtualMemory`, `NtClose`, `NtContinueEx`. (OneCore isolated UCRT alias delegating directly to `ucrtbase!_purecall`.)
+Routine `_o__purecall` in the Universal C Runtime (`ucrtbase.dll`) implements purecall; invokes `ucrtbase!__crt_state_management::wrapped_invoke<...>`; reaches syscall(s) `NtAllocateVirtualMemory`, `NtClose`.
 
 - **Internal Behavior / Modes:** Straight-line execution (~7 decompiled lines, zero internal branches).
 - **Direct Callees:** `ucrtbase!__crt_state_management::wrapped_invoke<...>`
@@ -27224,7 +27224,7 @@ if (res.has_value() && (*res != 0)) { /* consume *res */ }
 
 **Kind:** `Function` | **Ordinal:** `1197` | **RVA:** `0xBD1F0` | **CC:** `cdecl` | **x86 stack:** `0B`
 
-Executes Universal C Runtime (UCRT) `putc nolock` operation in `ucrtbase.dll`; delegates to `ucrtbase!__crt_cached_ptd_host::__crt_cached_ptd_host`, `ucrtbase!_fputc_nolock_internal`, `ucrtbase!__crt_cached_ptd_host::~__crt_cached_ptd_host`. (OneCore isolated UCRT alias delegating directly to `ucrtbase!_putc_nolock`.)
+Routine `_o__putc_nolock` in the Universal C Runtime (`ucrtbase.dll`) implements putc nolock; invokes `ucrtbase!__crt_state_management::wrapped_invoke<...>`.
 
 - **Internal Behavior / Modes:** Straight-line execution (~15 decompiled lines, zero internal branches).
 - **Direct Callees:** `ucrtbase!__crt_state_management::wrapped_invoke<...>`
@@ -27334,7 +27334,7 @@ if (res.has_value() && (*res != 0)) { /* consume *res */ }
 
 **Kind:** `Function` | **Ordinal:** `1202` | **RVA:** `0xBD290` | **CC:** `cdecl` | **x86 stack:** `0B`
 
-Executes Universal C Runtime (UCRT) `putw` operation in `ucrtbase.dll`; delegates to `ucrtbase!_errno`, `ucrtbase!_invalid_parameter_noinfo`, `ntdll!RtlEnterCriticalSection`, `ucrtbase!_fputc_nolock`; reaches syscall(s) `NtAlertThreadByThreadIdEx`, `NtQueryVirtualMemory`, `NtSetInformationThread`; synchronizes via `EnterCriticalSection`. (OneCore isolated UCRT alias delegating directly to `ucrtbase!_putw`.)
+Routine `_o__putw` in the Universal C Runtime (`ucrtbase.dll`) implements putw; invokes `ucrtbase!__crt_state_management::wrapped_invoke<...>`; reaches syscall(s) `NtAlertThreadByThreadIdEx`, `NtQueryVirtualMemory`.
 
 - **Internal Behavior / Modes:** Straight-line execution (~15 decompiled lines, zero internal branches).
 - **Direct Callees:** `ucrtbase!__crt_state_management::wrapped_invoke<...>`
@@ -27357,7 +27357,7 @@ if (res.has_value() && (*res != 0)) { /* consume *res */ }
 
 **Kind:** `Function` | **Ordinal:** `1203` | **RVA:** `0xBD2B0` | **CC:** `cdecl` | **x86 stack:** `0B`
 
-Executes Universal C Runtime (UCRT) `putwc nolock` operation in `ucrtbase.dll`; delegates to `ucrtbase!__crt_cached_ptd_host::__crt_cached_ptd_host`, `ucrtbase!_fputwc_nolock_internal`, `ucrtbase!__crt_cached_ptd_host::~__crt_cached_ptd_host`. (OneCore isolated UCRT alias delegating directly to `ucrtbase!_putwc_nolock`.)
+Routine `_o__putwc_nolock` in the Universal C Runtime (`ucrtbase.dll`) implements putwc nolock; invokes `ucrtbase!__crt_state_management::wrapped_invoke<...>`.
 
 - **Internal Behavior / Modes:** Straight-line execution (~11 decompiled lines, zero internal branches).
 - **Direct Callees:** `ucrtbase!__crt_state_management::wrapped_invoke<...>`
@@ -27421,7 +27421,7 @@ if (res.has_value()) { /* consume *res */ }
 
 **Kind:** `Function` | **Ordinal:** `1206` | **RVA:** `0xBD310` | **CC:** `cdecl` | **x86 stack:** `0B`
 
-Executes Universal C Runtime (UCRT) `putws` operation in `ucrtbase.dll`; delegates to `ucrtbase!__crt_cached_ptd_host::__crt_cached_ptd_host`, `ucrtbase!_invalid_parameter_internal`, `ucrtbase!__crt_seh_guarded_call<int>::operator()<<lambda_fc238266`, `ucrtbase!__crt_cached_ptd_host::~__crt_cached_ptd_host`; synchronizes via `EnterCriticalSection`. (OneCore isolated UCRT alias delegating directly to `ucrtbase!_putws`.)
+Routine `_o__putws` in the Universal C Runtime (`ucrtbase.dll`) implements putws; invokes `ucrtbase!__crt_state_management::wrapped_invoke<...>`.
 
 - **Internal Behavior / Modes:** Straight-line execution (~10 decompiled lines, zero internal branches).
 - **Direct Callees:** `ucrtbase!__crt_state_management::wrapped_invoke<...>`
@@ -27539,7 +27539,7 @@ if (res.has_value() && (*res != 0)) { /* consume *res */ }
 
 **Kind:** `Function` | **Ordinal:** `1211` | **RVA:** `0xBD350` | **CC:** `cdecl` | **x86 stack:** `0B`
 
-Executes Universal C Runtime (UCRT) `resetstkoflw` operation in `ucrtbase.dll`; delegates to `kernelbase!VirtualQuery`, `kernelbase!GetSystemInfo`, `ucrtbase!try_get_function_slow`, `kernelbase!VirtualAlloc`. (OneCore isolated UCRT alias delegating directly to `ucrtbase!_resetstkoflw`.)
+Routine `_o__resetstkoflw` in the Universal C Runtime (`ucrtbase.dll`) implements resetstkoflw; invokes `ucrtbase!__crt_state_management::wrapped_invoke<...>`.
 
 - **Internal Behavior / Modes:** Straight-line execution (~7 decompiled lines, zero internal branches).
 - **Direct Callees:** `ucrtbase!__crt_state_management::wrapped_invoke<...>`
@@ -27579,7 +27579,7 @@ if (res.has_value() && (*res != 0)) { /* consume *res */ }
 
 **Kind:** `Function` | **Ordinal:** `1213` | **RVA:** `0xBD390` | **CC:** `cdecl` | **x86 stack:** `0B`
 
-Executes Universal C Runtime (UCRT) `rmtmp` operation in `ucrtbase.dll`; delegates to `ntdll!RtlEnterCriticalSection`, `ucrtbase!_fclose_nolock`, `ntdll!RtlLeaveCriticalSection`; reaches syscall(s) `NtAllocateVirtualMemory`, `NtClose`, `NtContinueEx`; synchronizes via `EnterCriticalSection`. (OneCore isolated UCRT alias delegating directly to `ucrtbase!_rmtmp`.)
+Routine `_o__rmtmp` in the Universal C Runtime (`ucrtbase.dll`) implements rmtmp; invokes `ucrtbase!__crt_state_management::wrapped_invoke<...>`; reaches syscall(s) `NtAllocateVirtualMemory`, `NtClose`.
 
 - **Internal Behavior / Modes:** Straight-line execution (~7 decompiled lines, zero internal branches).
 - **Direct Callees:** `ucrtbase!__crt_state_management::wrapped_invoke<...>`
@@ -27958,7 +27958,7 @@ if (auto res = CbNt::Layers::UcrtBase::Invoke_o_seterrormode(0); !res.has_value(
 
 **Kind:** `Function` | **Ordinal:** `1230` | **RVA:** `0xBD4E0` | **CC:** `cdecl` | **x86 stack:** `0B`
 
-Performs UCRT buffered I/O, formatting, scanning, or runtime support operations in `ucrtbase.dll`. (OneCore isolated UCRT alias delegating directly to `ucrtbase!_setmbcp`.)
+Routine `_o__setmbcp` in the Universal C Runtime (`ucrtbase.dll`) implements setmbcp; invokes `ucrtbase!__crt_state_management::wrapped_invoke<...>`.
 
 - **Internal Behavior / Modes:** Straight-line execution (~9 decompiled lines, zero internal branches).
 - **Direct Callees:** `ucrtbase!__crt_state_management::wrapped_invoke<...>`
@@ -28025,7 +28025,7 @@ if (res.has_value()) { /* consume *res */ }
 
 **Kind:** `Function` | **Ordinal:** `1233` | **RVA:** `0xBD520` | **CC:** `cdecl` | **x86 stack:** `0B`
 
-Performs UCRT buffered I/O, formatting, scanning, or runtime support operations in `ucrtbase.dll`. (OneCore isolated UCRT alias delegating directly to `ucrtbase!_sleep`.)
+Routine `_o__sleep` in the Universal C Runtime (`ucrtbase.dll`) implements sleep; invokes `ucrtbase!__crt_state_management::wrapped_invoke<...>`.
 
 - **Internal Behavior / Modes:** Straight-line execution (~9 decompiled lines, zero internal branches).
 - **Direct Callees:** `ucrtbase!__crt_state_management::wrapped_invoke<...>`
@@ -29878,7 +29878,7 @@ const bool ok = result && *result == 0 && digits[0] == L'z' && digits[1] == L'\0
 
 **Kind:** `Function` | **Ordinal:** `1308` | **RVA:** `0xBDC80` | **CC:** `cdecl` | **x86 stack:** `0B`
 
-Executes Universal C Runtime (UCRT) `umask` operation in `ucrtbase.dll`; operates directly in `ucrtbase.dll` with `1` parameter(s). (OneCore isolated UCRT alias delegating directly to `ucrtbase!_umask`.)
+Routine `_o__umask` in the Universal C Runtime (`ucrtbase.dll`) implements umask; invokes `ucrtbase!__crt_state_management::wrapped_invoke<...>`.
 
 - **Internal Behavior / Modes:** Straight-line execution (~9 decompiled lines, zero internal branches).
 - **Direct Callees:** `ucrtbase!__crt_state_management::wrapped_invoke<...>`
@@ -29900,7 +29900,7 @@ if (res.has_value() && (*res != 0)) { /* consume *res */ }
 
 **Kind:** `Function` | **Ordinal:** `1309` | **RVA:** `0xA7690` | **CC:** `cdecl` | **x86 stack:** `0B`
 
-Executes Universal C Runtime (UCRT) `umask s` operation in `ucrtbase.dll`; delegates to `ucrtbase!_errno`, `ucrtbase!_invalid_parameter_noinfo`; reaches syscall(s) `NtAlertThreadByThreadIdEx`, `NtQueryVirtualMemory`, `NtSetInformationThread`. (OneCore isolated UCRT alias delegating directly to `ucrtbase!_umask_s`.)
+Routine `_o__umask_s` in the Universal C Runtime (`ucrtbase.dll`) implements umask s; invokes `ucrtbase!__crt_state_management::wrapped_invoke<...>`; reaches syscall(s) `NtAlertThreadByThreadIdEx`, `NtQueryVirtualMemory`.
 
 - **Internal Behavior / Modes:** Straight-line execution (~11 decompiled lines, zero internal branches).
 - **Direct Callees:** `ucrtbase!__crt_state_management::wrapped_invoke<...>`
@@ -30078,7 +30078,7 @@ if (res.has_value() && (*res != 0)) { /* consume *res */ }
 
 **Kind:** `Function` | **Ordinal:** `1317` | **RVA:** `0xBDD80` | **CC:** `cdecl` | **x86 stack:** `0B`
 
-Executes Universal C Runtime (UCRT) `unloaddll` operation in `ucrtbase.dll`; delegates to `kernelbase!FreeLibrary`, `kernelbase!GetLastError`. (OneCore isolated UCRT alias delegating directly to `ucrtbase!_unloaddll`.)
+Routine `_o__unloaddll` in the Universal C Runtime (`ucrtbase.dll`) implements unloaddll; invokes `ucrtbase!__crt_state_management::wrapped_invoke<...>`.
 
 - **Internal Behavior / Modes:** Straight-line execution (~7 decompiled lines, zero internal branches).
 - **Direct Callees:** `ucrtbase!__crt_state_management::wrapped_invoke<...>`
@@ -31625,7 +31625,7 @@ if (res.has_value()) { /* consume *res */ }
 
 **Kind:** `Function` | **Ordinal:** `1381` | **RVA:** `0xBE360` | **CC:** `cdecl` | **x86 stack:** `0B`
 
-Performs UCRT buffered I/O, formatting, scanning, or runtime support operations in `ucrtbase.dll`. (OneCore isolated UCRT alias delegating directly to `ucrtbase!_wfdopen`.)
+Routine `_o__wfdopen` in the Universal C Runtime (`ucrtbase.dll`) implements wfdopen; invokes `ucrtbase!__crt_state_management::wrapped_invoke<...>`; reaches syscall(s) `NtAlertThreadByThreadIdEx`, `NtClose`.
 
 - **Internal Behavior / Modes:** Straight-line execution (~11 decompiled lines, zero internal branches).
 - **Direct Callees:** `ucrtbase!__crt_state_management::wrapped_invoke<...>`
@@ -31873,7 +31873,7 @@ if (res.has_value() && (*res != 0)) { /* consume *res */ }
 
 **Kind:** `Function` | **Ordinal:** `1392` | **RVA:** `0xBE4B0` | **CC:** `cdecl` | **x86 stack:** `0B`
 
-Performs UCRT buffered I/O, formatting, scanning, or runtime support operations in `ucrtbase.dll`. (OneCore isolated UCRT alias delegating directly to `ucrtbase!_wfreopen`.)
+Routine `_o__wfreopen` in the Universal C Runtime (`ucrtbase.dll`) implements wfreopen; invokes `ucrtbase!__crt_state_management::wrapped_invoke<...>`.
 
 - **Internal Behavior / Modes:** Straight-line execution (~11 decompiled lines, zero internal branches).
 - **Direct Callees:** `ucrtbase!__crt_state_management::wrapped_invoke<...>`
@@ -31896,7 +31896,7 @@ if (res.has_value() && (*res != nullptr)) { /* consume *res */ }
 
 **Kind:** `Function` | **Ordinal:** `1393` | **RVA:** `0xBE4D0` | **CC:** `cdecl` | **x86 stack:** `0B`
 
-Performs UCRT buffered I/O, formatting, scanning, or runtime support operations in `ucrtbase.dll`. (OneCore isolated UCRT alias delegating directly to `ucrtbase!_wfreopen_s`.)
+Routine `_o__wfreopen_s` in the Universal C Runtime (`ucrtbase.dll`) implements wfreopen s; invokes `ucrtbase!__crt_state_management::wrapped_invoke<...>`.
 
 - **Internal Behavior / Modes:** Straight-line execution (~12 decompiled lines, zero internal branches).
 - **Direct Callees:** `ucrtbase!__crt_state_management::wrapped_invoke<...>`
@@ -31921,7 +31921,7 @@ if (res.has_value() && (*res != 0)) { /* consume *res */ }
 
 **Kind:** `Function` | **Ordinal:** `1394` | **RVA:** `0x8CEE0` | **CC:** `cdecl` | **x86 stack:** `0B`
 
-Performs UCRT buffered I/O, formatting, scanning, or runtime support operations in `ucrtbase.dll`. (OneCore isolated UCRT alias delegating directly to `ucrtbase!_wfsopen`.)
+Routine `_o__wfsopen` in the Universal C Runtime (`ucrtbase.dll`) implements wfsopen; invokes `ucrtbase!__crt_state_management::wrapped_invoke<...>`; reaches syscall(s) `NtAlertThreadByThreadIdEx`, `NtClose`.
 
 - **Internal Behavior / Modes:** Straight-line execution (~11 decompiled lines, zero internal branches).
 - **Direct Callees:** `ucrtbase!__crt_state_management::wrapped_invoke<...>`
@@ -32861,7 +32861,7 @@ if (res.has_value() && (*res != 0)) { /* consume *res */ }
 
 **Kind:** `Function` | **Ordinal:** `1433` | **RVA:** `0xBE8F0` | **CC:** `cdecl` | **x86 stack:** `0B`
 
-Executes Universal C Runtime (UCRT) `wtmpnam s` operation in `ucrtbase.dll`; delegates to `ucrtbase!_errno`, `ucrtbase!_invalid_parameter_noinfo`, `ucrtbase!common_tmpnam<wchar_t>`; reaches syscall(s) `NtAlertThreadByThreadIdEx`, `NtQueryVirtualMemory`, `NtSetInformationThread`. (OneCore isolated UCRT alias delegating directly to `ucrtbase!_wtmpnam_s`.)
+Routine `_o__wtmpnam_s` in the Universal C Runtime (`ucrtbase.dll`) implements wtmpnam s; invokes `ucrtbase!__crt_state_management::wrapped_invoke<...>`; reaches syscall(s) `NtAlertThreadByThreadIdEx`, `NtQueryVirtualMemory`.
 
 - **Internal Behavior / Modes:** Straight-line execution (~10 decompiled lines, zero internal branches).
 - **Direct Callees:** `ucrtbase!__crt_state_management::wrapped_invoke<...>`
@@ -35083,7 +35083,7 @@ if (res.has_value()) { /* consume *res */ }
 
 **Kind:** `Function` | **Ordinal:** `1533` | **RVA:** `0xBEEF0` | **CC:** `cdecl` | **x86 stack:** `0B`
 
-Executes Universal C Runtime (UCRT) `getc` operation in `ucrtbase.dll`; delegates to `ntdll!RtlEnterCriticalSection`, `ucrtbase!common_refill_and_read_nolock<char>`, `ucrtbase!_errno`, `ucrtbase!_invalid_parameter_noinfo`; reaches syscall(s) `NtAllocateVirtualMemory`, `NtClose`, `NtContinueEx`; synchronizes via `EnterCriticalSection`. (OneCore isolated UCRT alias delegating directly to `ucrtbase!getc`.)
+Routine `_o_getc` in the Universal C Runtime (`ucrtbase.dll`) implements getc; invokes `ucrtbase!__crt_state_management::wrapped_invoke<...>`; reaches syscall(s) `NtAllocateVirtualMemory`, `NtClose`.
 
 - **Internal Behavior / Modes:** Straight-line execution (~7 decompiled lines, zero internal branches).
 - **Direct Callees:** `ucrtbase!__crt_state_management::wrapped_invoke<...>`
@@ -35221,7 +35221,7 @@ if (res.has_value() && (*res != nullptr)) { /* consume *res */ }
 
 **Kind:** `Function` | **Ordinal:** `1539` | **RVA:** `0xBEF50` | **CC:** `cdecl` | **x86 stack:** `0B`
 
-Executes Universal C Runtime (UCRT) `getwc` operation in `ucrtbase.dll`; delegates to `ntdll!RtlEnterCriticalSection`, `ucrtbase!_fgetwc_nolock`, `ntdll!RtlLeaveCriticalSection`, `ucrtbase!_errno`; reaches syscall(s) `NtAllocateVirtualMemory`, `NtClose`, `NtContinueEx`; synchronizes via `EnterCriticalSection`. (OneCore isolated UCRT alias delegating directly to `ucrtbase!getwc`.)
+Routine `_o_getwc` in the Universal C Runtime (`ucrtbase.dll`) implements getwc; invokes `ucrtbase!__crt_state_management::wrapped_invoke<...>`; reaches syscall(s) `NtAllocateVirtualMemory`, `NtClose`.
 
 - **Internal Behavior / Modes:** Straight-line execution (~10 decompiled lines, zero internal branches).
 - **Direct Callees:** `ucrtbase!__crt_state_management::wrapped_invoke<...>`
@@ -37179,7 +37179,7 @@ const auto result = CbNt::Layers::UcrtBase::Invoke_o_powf(2.0F, 3.0F).value();
 
 **Kind:** `Function` | **Ordinal:** `1629` | **RVA:** `0xBF4B0` | **CC:** `cdecl` | **x86 stack:** `0B`
 
-Executes Universal C Runtime (UCRT) `putc` operation in `ucrtbase.dll`; delegates to `ucrtbase!_fputc_internal`, `ucrtbase!__crt_cached_ptd_host::~__crt_cached_ptd_host`. (OneCore isolated UCRT alias delegating directly to `ucrtbase!putc`.)
+Routine `_o_putc` in the Universal C Runtime (`ucrtbase.dll`) implements putc; invokes `ucrtbase!__crt_state_management::wrapped_invoke<...>`.
 
 - **Internal Behavior / Modes:** Straight-line execution (~15 decompiled lines, zero internal branches).
 - **Direct Callees:** `ucrtbase!__crt_state_management::wrapped_invoke<...>`
@@ -37246,7 +37246,7 @@ if (res.has_value() && (*res != 0)) { /* consume *res */ }
 
 **Kind:** `Function` | **Ordinal:** `1632` | **RVA:** `0xBF510` | **CC:** `cdecl` | **x86 stack:** `0B`
 
-Executes Universal C Runtime (UCRT) `putwc` operation in `ucrtbase.dll`; delegates to `ucrtbase!_fputwc_internal`, `ucrtbase!__crt_cached_ptd_host::~__crt_cached_ptd_host`. (OneCore isolated UCRT alias delegating directly to `ucrtbase!putwc`.)
+Routine `_o_putwc` in the Universal C Runtime (`ucrtbase.dll`) implements putwc; invokes `ucrtbase!__crt_state_management::wrapped_invoke<...>`.
 
 - **Internal Behavior / Modes:** Straight-line execution (~11 decompiled lines, zero internal branches).
 - **Direct Callees:** `ucrtbase!__crt_state_management::wrapped_invoke<...>`
@@ -37884,7 +37884,7 @@ const auto result = CbNt::Layers::UcrtBase::Invoke_o_scalbnl(1.5, 3).value();
 
 **Kind:** `Function` | **Ordinal:** `1661` | **RVA:** `0x9B3D0` | **CC:** `cdecl` | **x86 stack:** `0B`
 
-Executes Universal C Runtime (UCRT) `set terminate` operation in `ucrtbase.dll`; delegates to `ucrtbase!__acrt_getptd`. (OneCore isolated UCRT alias delegating directly to `ucrtbase!set_terminate`.)
+Routine `_o_set_terminate` in the Universal C Runtime (`ucrtbase.dll`) implements set terminate; invokes `ucrtbase!__crt_state_management::wrapped_invoke<...>`.
 
 - **Internal Behavior / Modes:** Straight-line execution (~9 decompiled lines, zero internal branches).
 - **Direct Callees:** `ucrtbase!__crt_state_management::wrapped_invoke<...>`
@@ -38662,7 +38662,7 @@ const auto result = CbNt::Layers::UcrtBase::Invoke_o_tanhf(0.0F).value();
 
 **Kind:** `Function` | **Ordinal:** `1694` | **RVA:** `0xBF870` | **CC:** `cdecl` | **x86 stack:** `0B`
 
-Executes Universal C Runtime (UCRT) `terminate` operation in `ucrtbase.dll`; delegates to `ucrtbase!__acrt_getptd`, `ucrtbase!abort`; reaches syscall(s) `NtAllocateVirtualMemory`, `NtClose`, `NtContinueEx`. (OneCore isolated UCRT alias delegating directly to `ucrtbase!terminate`.)
+Routine `_o_terminate` in the Universal C Runtime (`ucrtbase.dll`) implements terminate; invokes `ucrtbase!__crt_state_management::enter_os_call`, `ucrtbase!terminate`, `ucrtbase!__crt_state_management::leave_os_call`; reaches syscall(s) `NtAllocateVirtualMemory`, `NtClose`.
 
 - **Internal Behavior / Modes:** Straight-line execution (~9 decompiled lines, zero internal branches).
 - **Direct Callees:** `ucrtbase!__crt_state_management::enter_os_call`, `ucrtbase!terminate`, `ucrtbase!__crt_state_management::leave_os_call`
@@ -38761,7 +38761,7 @@ if (res.has_value() && (*res != 0)) { /* consume *res */ }
 
 **Kind:** `Function` | **Ordinal:** `1699` | **RVA:** `0xBF8F0` | **CC:** `cdecl` | **x86 stack:** `0B`
 
-Executes Universal C Runtime (UCRT) `tmpnam s` operation in `ucrtbase.dll`; delegates to `ucrtbase!common_tmpnam<char>`, `ucrtbase!_errno`, `ucrtbase!_invalid_parameter_noinfo`; reaches syscall(s) `NtAlertThreadByThreadIdEx`, `NtQueryVirtualMemory`, `NtSetInformationThread`. (OneCore isolated UCRT alias delegating directly to `ucrtbase!tmpnam_s`.)
+Routine `_o_tmpnam_s` in the Universal C Runtime (`ucrtbase.dll`) implements tmpnam s; invokes `ucrtbase!__crt_state_management::wrapped_invoke<...>`; reaches syscall(s) `NtAlertThreadByThreadIdEx`, `NtQueryVirtualMemory`.
 
 - **Internal Behavior / Modes:** Straight-line execution (~15 decompiled lines, zero internal branches).
 - **Direct Callees:** `ucrtbase!__crt_state_management::wrapped_invoke<...>`
@@ -39565,7 +39565,7 @@ if (res.has_value() && (*res != 0)) { /* consume *res */ }
 
 **Kind:** `Function` | **Ordinal:** `1731` | **RVA:** `0x33A60` | **CC:** `cdecl` | **x86 stack:** `0B`
 
-Executes Universal C Runtime (UCRT) `wmemcpy s` operation in `ucrtbase.dll`; delegates to `ucrtbase!memmove`, `ucrtbase!_errno`, `ucrtbase!_invalid_parameter_noinfo`; reaches syscall(s) `NtAlertThreadByThreadIdEx`, `NtQueryVirtualMemory`, `NtSetInformationThread`. (OneCore isolated UCRT alias delegating directly to `ucrtbase!wmemcpy_s`.)
+Routine `_o_wmemcpy_s` in the Universal C Runtime (`ucrtbase.dll`) implements wmemcpy s; invokes `ucrtbase!__crt_state_management::wrapped_invoke<...>`; reaches syscall(s) `NtAlertThreadByThreadIdEx`, `NtQueryVirtualMemory`.
 
 - **Internal Behavior / Modes:** Straight-line execution (~12 decompiled lines, zero internal branches).
 - **Direct Callees:** `ucrtbase!__crt_state_management::wrapped_invoke<...>`
@@ -39592,7 +39592,7 @@ if (res.has_value() && (*res != 0)) { /* consume *res */ }
 
 **Kind:** `Function` | **Ordinal:** `1732` | **RVA:** `0x32C70` | **CC:** `cdecl` | **x86 stack:** `0B`
 
-Executes Universal C Runtime (UCRT) `wmemmove s` operation in `ucrtbase.dll`; delegates to `ucrtbase!_errno`, `ucrtbase!_invalid_parameter_noinfo`, `ucrtbase!memmove`; reaches syscall(s) `NtAlertThreadByThreadIdEx`, `NtQueryVirtualMemory`, `NtSetInformationThread`. (OneCore isolated UCRT alias delegating directly to `ucrtbase!wmemmove_s`.)
+Routine `_o_wmemmove_s` in the Universal C Runtime (`ucrtbase.dll`) implements wmemmove s; invokes `ucrtbase!__crt_state_management::wrapped_invoke<...>`; reaches syscall(s) `NtAlertThreadByThreadIdEx`, `NtQueryVirtualMemory`.
 
 - **Internal Behavior / Modes:** Straight-line execution (~12 decompiled lines, zero internal branches).
 - **Direct Callees:** `ucrtbase!__crt_state_management::wrapped_invoke<...>`
@@ -39743,7 +39743,7 @@ if (res.has_value() && (*res != nullptr)) { /* consume *res */ }
 
 **Kind:** `Function` | **Ordinal:** `1738` | **RVA:** `0xB2F90` | **CC:** `cdecl` | **x86 stack:** `0B`
 
-Executes Universal C Runtime (UCRT) `purecall` operation in `ucrtbase.dll`; delegates to `ucrtbase!_get_purecall_handler`, `ucrtbase!abort`; reaches syscall(s) `NtAllocateVirtualMemory`, `NtClose`, `NtContinueEx`.
+Routine `_purecall` in the Universal C Runtime (`ucrtbase.dll`) implements purecall; invokes `ucrtbase!_get_purecall_handler`, `ucrtbase!abort`; reaches syscall(s) `NtAllocateVirtualMemory`, `NtClose`.
 
 - **Internal Behavior / Modes:** Validates nullable/required pointer parameter(s) before body execution.
 - **Direct Callees:** `ucrtbase!_get_purecall_handler`, `ucrtbase!abort`
@@ -39762,7 +39762,7 @@ if (res.has_value() && (*res != 0)) { /* consume *res */ }
 
 **Kind:** `Function` | **Ordinal:** `1739` | **RVA:** `0xC3540` | **CC:** `cdecl` | **x86 stack:** `0B`
 
-Executes Universal C Runtime (UCRT) `putc nolock` operation in `ucrtbase.dll`; delegates to `ucrtbase!__crt_cached_ptd_host::__crt_cached_ptd_host`, `ucrtbase!_fputc_nolock_internal`, `ucrtbase!__crt_cached_ptd_host::~__crt_cached_ptd_host`.
+Routine `_putc_nolock` in the Universal C Runtime (`ucrtbase.dll`) implements putc nolock; invokes `ucrtbase!__crt_cached_ptd_host::__crt_cached_ptd_host`, `ucrtbase!_fputc_nolock_internal`, `ucrtbase!__crt_cached_ptd_host::~__crt_cached_ptd_host`.
 
 - **Internal Behavior / Modes:** Straight-line execution (~15 decompiled lines, zero internal branches).
 - **Direct Callees:** `ucrtbase!__crt_cached_ptd_host::__crt_cached_ptd_host`, `ucrtbase!_fputc_nolock_internal`, `ucrtbase!__crt_cached_ptd_host::~__crt_cached_ptd_host`
@@ -39873,7 +39873,7 @@ if (res.has_value() && (*res != 0)) { /* consume *res */ }
 
 **Kind:** `Function` | **Ordinal:** `1744` | **RVA:** `0xC6090` | **CC:** `cdecl` | **x86 stack:** `0B`
 
-Executes Universal C Runtime (UCRT) `putw` operation in `ucrtbase.dll`; delegates to `ucrtbase!_errno`, `ucrtbase!_invalid_parameter_noinfo`, `ntdll!RtlEnterCriticalSection`, `ucrtbase!_fputc_nolock`; reaches syscall(s) `NtAlertThreadByThreadIdEx`, `NtQueryVirtualMemory`, `NtSetInformationThread`; synchronizes via `EnterCriticalSection`.
+Routine `_putw` in the Universal C Runtime (`ucrtbase.dll`) implements putw; invokes `ucrtbase!_errno`, `ucrtbase!_invalid_parameter_noinfo`, `ntdll!RtlEnterCriticalSection`; reaches syscall(s) `NtAlertThreadByThreadIdEx`, `NtQueryVirtualMemory`.
 
 - **Internal Behavior / Modes:** Acquires synchronization primitive(s): `EnterCriticalSection`; Validates nullable/required pointer parameter(s) before body execution.
 - **Synchronization / Locks:** `EnterCriticalSection`, `Critical Section`
@@ -39897,7 +39897,7 @@ if (res.has_value() && (*res != 0)) { /* consume *res */ }
 
 **Kind:** `Function` | **Ordinal:** `1745` | **RVA:** `0xC35D0` | **CC:** `cdecl` | **x86 stack:** `0B`
 
-Executes Universal C Runtime (UCRT) `putwc nolock` operation in `ucrtbase.dll`; delegates to `ucrtbase!__crt_cached_ptd_host::__crt_cached_ptd_host`, `ucrtbase!_fputwc_nolock_internal`, `ucrtbase!__crt_cached_ptd_host::~__crt_cached_ptd_host`.
+Routine `_putwc_nolock` in the Universal C Runtime (`ucrtbase.dll`) implements putwc nolock; invokes `ucrtbase!__crt_cached_ptd_host::__crt_cached_ptd_host`, `ucrtbase!_fputwc_nolock_internal`, `ucrtbase!__crt_cached_ptd_host::~__crt_cached_ptd_host`.
 
 - **Internal Behavior / Modes:** Straight-line execution (~15 decompiled lines, zero internal branches).
 - **Direct Callees:** `ucrtbase!__crt_cached_ptd_host::__crt_cached_ptd_host`, `ucrtbase!_fputwc_nolock_internal`, `ucrtbase!__crt_cached_ptd_host::~__crt_cached_ptd_host`
@@ -39963,7 +39963,7 @@ if (res.has_value()) { /* consume *res */ }
 
 **Kind:** `Function` | **Ordinal:** `1748` | **RVA:** `0xC6290` | **CC:** `cdecl` | **x86 stack:** `0B`
 
-Executes Universal C Runtime (UCRT) `putws` operation in `ucrtbase.dll`; delegates to `ucrtbase!__crt_cached_ptd_host::__crt_cached_ptd_host`, `ucrtbase!_invalid_parameter_internal`, `ucrtbase!__crt_seh_guarded_call<int>::operator()<<lambda_fc238266`, `ucrtbase!__crt_cached_ptd_host::~__crt_cached_ptd_host`; synchronizes via `EnterCriticalSection`.
+Routine `_putws` in the Universal C Runtime (`ucrtbase.dll`) implements putws; invokes `ucrtbase!__crt_cached_ptd_host::__crt_cached_ptd_host`, `ucrtbase!_invalid_parameter_internal`, `ucrtbase!__crt_seh_guarded_call<int>::operator()<<lambda_fc238266`.
 
 - **Internal Behavior / Modes:** Acquires synchronization primitive(s): `EnterCriticalSection`; Validates nullable/required pointer parameter(s) before body execution.
 - **Synchronization / Locks:** `EnterCriticalSection`
@@ -40136,7 +40136,7 @@ if (res.has_value() && (*res != 0)) { /* consume *res */ }
 
 **Kind:** `Function` | **Ordinal:** `1756` | **RVA:** `0x92170` | **CC:** `cdecl` | **x86 stack:** `0B`
 
-Executes Universal C Runtime (UCRT) `register thread local exe atexit callback` operation in `ucrtbase.dll`; delegates to `ucrtbase!terminate`; reaches syscall(s) `NtAllocateVirtualMemory`, `NtClose`, `NtContinueEx`.
+Routine `_register_thread_local_exe_atexit_callback` in the Universal C Runtime (`ucrtbase.dll`) implements register thread local exe atexit callback; invokes `ucrtbase!terminate`; reaches syscall(s) `NtAllocateVirtualMemory`, `NtClose`.
 
 - **Internal Behavior / Modes:** Executes 1 conditional branch(es) and 0 loop(s) across ~9 decompiled lines.
 - **Direct Callees:** `ucrtbase!terminate`
@@ -40157,7 +40157,7 @@ if (auto res = CbNt::Layers::UcrtBase::Invoke_register_thread_local_exe_atexit_c
 
 **Kind:** `Function` | **Ordinal:** `1757` | **RVA:** `0xDF250` | **CC:** `cdecl` | **x86 stack:** `0B`
 
-Executes Universal C Runtime (UCRT) `resetstkoflw` operation in `ucrtbase.dll`; delegates to `kernelbase!VirtualQuery`, `kernelbase!GetSystemInfo`, `ucrtbase!try_get_function_slow`, `kernelbase!VirtualAlloc`.
+Routine `_resetstkoflw` in the Universal C Runtime (`ucrtbase.dll`) implements resetstkoflw; invokes `kernelbase!VirtualQuery`, `kernelbase!GetSystemInfo`, `ucrtbase!try_get_function_slow`.
 
 - **Internal Behavior / Modes:** Executes 5 conditional branch(es) and 0 loop(s) across ~63 decompiled lines.
 - **Direct Callees:** `kernelbase!VirtualQuery`, `kernelbase!GetSystemInfo`, `ucrtbase!try_get_function_slow`, `kernelbase!VirtualAlloc`, `kernelbase!VirtualProtect`
@@ -40197,7 +40197,7 @@ if (res.has_value() && (*res != 0)) { /* consume *res */ }
 
 **Kind:** `Function` | **Ordinal:** `1759` | **RVA:** `0x60090` | **CC:** `cdecl` | **x86 stack:** `0B`
 
-Executes Universal C Runtime (UCRT) `rmtmp` operation in `ucrtbase.dll`; delegates to `ntdll!RtlEnterCriticalSection`, `ucrtbase!_fclose_nolock`, `ntdll!RtlLeaveCriticalSection`; reaches syscall(s) `NtAllocateVirtualMemory`, `NtClose`, `NtContinueEx`; synchronizes via `EnterCriticalSection`.
+Routine `_rmtmp` in the Universal C Runtime (`ucrtbase.dll`) implements rmtmp; invokes `ntdll!RtlEnterCriticalSection`, `ucrtbase!_fclose_nolock`, `ntdll!RtlLeaveCriticalSection`; reaches syscall(s) `NtAllocateVirtualMemory`, `NtClose`.
 
 - **Internal Behavior / Modes:** Acquires synchronization primitive(s): `EnterCriticalSection`; Validates nullable/required pointer parameter(s) before body execution.
 - **Synchronization / Locks:** `EnterCriticalSection`, `Critical Section`
@@ -40793,7 +40793,7 @@ if (auto res = CbNt::Layers::UcrtBase::Invoke_seterrormode(0); !res.has_value())
 
 **Kind:** `Function` | **Ordinal:** `1786` | **RVA:** `0xC64F0` | **CC:** `cdecl` | **x86 stack:** `0B`
 
-Performs UCRT buffered I/O, formatting, scanning, or runtime support operations in `ucrtbase.dll`.
+Routine `_setmaxstdio` in the Universal C Runtime (`ucrtbase.dll`) implements setmaxstdio; invokes `ucrtbase!_errno`, `ucrtbase!_invalid_parameter_noinfo`, `ucrtbase!__crt_seh_guarded_call<int>::operator()<<lambda_d265a56f`; reaches syscall(s) `NtAlertThreadByThreadIdEx`, `NtQueryVirtualMemory`.
 
 - **Internal Behavior / Modes:** Executes 1 conditional branch(es) and 0 loop(s) across ~29 decompiled lines.
 - **Direct Callees:** `ucrtbase!_errno`, `ucrtbase!_invalid_parameter_noinfo`, `ucrtbase!__crt_seh_guarded_call<int>::operator()<<lambda_d265a56f`
@@ -40815,7 +40815,7 @@ if (res.has_value() && (*res != 0)) { /* consume *res */ }
 
 **Kind:** `Function` | **Ordinal:** `1787` | **RVA:** `0x9B260` | **CC:** `cdecl` | **x86 stack:** `0B`
 
-Performs UCRT buffered I/O, formatting, scanning, or runtime support operations in `ucrtbase.dll`.
+Routine `_setmbcp` in the Universal C Runtime (`ucrtbase.dll`) implements setmbcp; invokes `ucrtbase!__crt_state_management::get_current_state_index`, `ucrtbase!__acrt_getptd`, `ucrtbase!setmbcp_internal`.
 
 - **Internal Behavior / Modes:** Straight-line execution (~13 decompiled lines, zero internal branches).
 - **Direct Callees:** `ucrtbase!__crt_state_management::get_current_state_index`, `ucrtbase!__acrt_getptd`, `ucrtbase!setmbcp_internal`
@@ -40884,7 +40884,7 @@ if (res.has_value()) { /* consume *res */ }
 
 **Kind:** `Function` | **Ordinal:** `1790` | **RVA:** `0x8D540` | **CC:** `cdecl` | **x86 stack:** `0B`
 
-Performs UCRT buffered I/O, formatting, scanning, or runtime support operations in `ucrtbase.dll`.
+Routine `_sleep` in the Universal C Runtime (`ucrtbase.dll`) implements sleep; invokes `kernelbase!Sleep`.
 
 - **Internal Behavior / Modes:** Validates nullable/required pointer parameter(s) before body execution.
 - **Direct Callees:** `kernelbase!Sleep`
@@ -43040,7 +43040,7 @@ const bool ok = result && *result == 0 && digits[0] == L'z' && digits[1] == L'\0
 
 **Kind:** `Function` | **Ordinal:** `1878` | **RVA:** `0x8ED50` | **CC:** `cdecl` | **x86 stack:** `0B`
 
-Executes Universal C Runtime (UCRT) `umask` operation in `ucrtbase.dll`; operates directly in `ucrtbase.dll` with `1` parameter(s).
+Routine `_umask` in the Universal C Runtime (`ucrtbase.dll`) implements umask, taking 1 argument(s) including `mode`.
 
 - **Internal Behavior / Modes:** Straight-line execution (~11 decompiled lines, zero internal branches).
 - **Signature:** `std::int32_t __cdecl _umask(std::int32_t mode)`
@@ -43060,7 +43060,7 @@ if (res.has_value() && (*res != 0)) { /* consume *res */ }
 
 **Kind:** `Function` | **Ordinal:** `1879` | **RVA:** `0x89560` | **CC:** `cdecl` | **x86 stack:** `0B`
 
-Executes Universal C Runtime (UCRT) `umask s` operation in `ucrtbase.dll`; delegates to `ucrtbase!_errno`, `ucrtbase!_invalid_parameter_noinfo`; reaches syscall(s) `NtAlertThreadByThreadIdEx`, `NtQueryVirtualMemory`, `NtSetInformationThread`.
+Routine `_umask_s` in the Universal C Runtime (`ucrtbase.dll`) implements umask s; invokes `ucrtbase!_errno`, `ucrtbase!_invalid_parameter_noinfo`; reaches syscall(s) `NtAlertThreadByThreadIdEx`, `NtQueryVirtualMemory`.
 
 - **Internal Behavior / Modes:** Checks flag/bitmask branch(es): `NewMode & 0xFFFFFE7F`; Validates nullable/required pointer parameter(s) before body execution.
 - **Direct Callees:** `ucrtbase!_errno`, `ucrtbase!_invalid_parameter_noinfo`
@@ -43244,7 +43244,7 @@ if (res.has_value() && (*res != 0)) { /* consume *res */ }
 
 **Kind:** `Function` | **Ordinal:** `1887` | **RVA:** `0xDA620` | **CC:** `cdecl` | **x86 stack:** `0B`
 
-Executes Universal C Runtime (UCRT) `unloaddll` operation in `ucrtbase.dll`; delegates to `kernelbase!FreeLibrary`, `kernelbase!GetLastError`.
+Routine `_unloaddll` in the Universal C Runtime (`ucrtbase.dll`) implements unloaddll; invokes `kernelbase!FreeLibrary`, `kernelbase!GetLastError`.
 
 - **Internal Behavior / Modes:** Executes 1 conditional branch(es) and 0 loop(s) across ~10 decompiled lines.
 - **Direct Callees:** `kernelbase!FreeLibrary`, `kernelbase!GetLastError`
@@ -43288,7 +43288,7 @@ if (auto res = CbNt::Layers::UcrtBase::Invoke_unlock_file(nullptr); !res.has_val
 
 **Kind:** `Function` | **Ordinal:** `1889` | **RVA:** `0x6BB70` | **CC:** `cdecl` | **x86 stack:** `0B`
 
-Executes Universal C Runtime (UCRT) `unlock locales` operation in `ucrtbase.dll`; delegates to `ntdll!RtlLeaveCriticalSection`; reaches syscall(s) `NtAlertThreadByThreadIdEx`, `NtClose`, `NtContinue`.
+Routine `_unlock_locales` in the Universal C Runtime (`ucrtbase.dll`) implements unlock locales; invokes `ntdll!RtlLeaveCriticalSection`; reaches syscall(s) `NtAlertThreadByThreadIdEx`, `NtClose`.
 
 - **Internal Behavior / Modes:** Straight-line execution (~7 decompiled lines, zero internal branches).
 - **Synchronization / Locks:** `Critical Section`
@@ -43445,7 +43445,7 @@ if (res.has_value() && (*res != 0)) { /* consume *res */ }
 
 **Kind:** `Function` | **Ordinal:** `1896` | **RVA:** `0xC32A0` | **CC:** `cdecl` | **x86 stack:** `0B`
 
-Executes Universal C Runtime (UCRT) `wassert` operation in `ucrtbase.dll`; delegates to `ucrtbase!_set_error_mode`, `ucrtbase!common_assert_to_message_box<wchar_t>`, `ucrtbase!common_assert_to_stderr<wchar_t>`; reaches syscall(s) `NtAlertThreadByThreadIdEx`, `NtQueryVirtualMemory`, `NtSetInformationThread`.
+Routine `_wassert` in the Universal C Runtime (`ucrtbase.dll`) implements wassert; invokes `ucrtbase!_set_error_mode`, `ucrtbase!common_assert_to_message_box<wchar_t>`, `ucrtbase!common_assert_to_stderr<wchar_t>`; reaches syscall(s) `NtAlertThreadByThreadIdEx`, `NtQueryVirtualMemory`.
 
 - **Internal Behavior / Modes:** Executes 1 conditional branch(es) and 0 loop(s) across ~13 decompiled lines.
 - **Direct Callees:** `ucrtbase!_set_error_mode`, `ucrtbase!common_assert_to_message_box<wchar_t>`, `ucrtbase!common_assert_to_stderr<wchar_t>`
@@ -45028,7 +45028,7 @@ if (res.has_value()) { /* consume *res */ }
 
 **Kind:** `Function` | **Ordinal:** `1961` | **RVA:** `0xA3110` | **CC:** `cdecl` | **x86 stack:** `0B`
 
-Performs UCRT buffered I/O, formatting, scanning, or runtime support operations in `ucrtbase.dll`.
+Routine `_wfdopen` in the Universal C Runtime (`ucrtbase.dll`) implements wfdopen; invokes `ucrtbase!__acrt_stdio_parse_mode<wchar_t>`, `ucrtbase!__acrt_stdio_allocate_stream`, `ucrtbase!_errno`; reaches syscall(s) `NtAlertThreadByThreadIdEx`, `NtClose`.
 
 - **Internal Behavior / Modes:** Checks flag/bitmask branch(es): `FileHandle & 0x3F`; Validates nullable/required pointer parameter(s) before body execution.
 - **Synchronization / Locks:** `Critical Section`
@@ -45277,7 +45277,7 @@ if (res.has_value() && (*res != 0)) { /* consume *res */ }
 
 **Kind:** `Function` | **Ordinal:** `1972` | **RVA:** `0xC3710` | **CC:** `cdecl` | **x86 stack:** `0B`
 
-Performs UCRT buffered I/O, formatting, scanning, or runtime support operations in `ucrtbase.dll`.
+Routine `_wfreopen` in the Universal C Runtime (`ucrtbase.dll`) implements wfreopen; invokes `ucrtbase!common_freopen<wchar_t>`.
 
 - **Internal Behavior / Modes:** Straight-line execution (~11 decompiled lines, zero internal branches).
 - **Direct Callees:** `ucrtbase!common_freopen<wchar_t>`
@@ -45301,7 +45301,7 @@ if (res.has_value() && (*res != nullptr)) { /* consume *res */ }
 
 **Kind:** `Function` | **Ordinal:** `1973` | **RVA:** `0xC3750` | **CC:** `cdecl` | **x86 stack:** `0B`
 
-Performs UCRT buffered I/O, formatting, scanning, or runtime support operations in `ucrtbase.dll`.
+Routine `_wfreopen_s` in the Universal C Runtime (`ucrtbase.dll`) implements wfreopen s; invokes `ucrtbase!common_freopen<wchar_t>`.
 
 - **Internal Behavior / Modes:** Straight-line execution (~7 decompiled lines, zero internal branches).
 - **Direct Callees:** `ucrtbase!common_freopen<wchar_t>`
@@ -45327,7 +45327,7 @@ if (res.has_value() && (*res != 0)) { /* consume *res */ }
 
 **Kind:** `Function` | **Ordinal:** `1974` | **RVA:** `0x85240` | **CC:** `cdecl` | **x86 stack:** `0B`
 
-Performs UCRT buffered I/O, formatting, scanning, or runtime support operations in `ucrtbase.dll`.
+Routine `_wfsopen` in the Universal C Runtime (`ucrtbase.dll`) implements wfsopen; invokes `ucrtbase!__acrt_stdio_allocate_stream`, `ucrtbase!common_openfile<wchar_t>`, `ntdll!RtlLeaveCriticalSection`; reaches syscall(s) `NtAlertThreadByThreadIdEx`, `NtClose`.
 
 - **Internal Behavior / Modes:** Validates nullable/required pointer parameter(s) before body execution.
 - **Synchronization / Locks:** `Critical Section`, `Interlocked Atomic`
@@ -46441,7 +46441,7 @@ if (res.has_value() && (*res != nullptr)) { /* consume *res */ }
 
 **Kind:** `Function` | **Ordinal:** `2020` | **RVA:** `0xC7200` | **CC:** `cdecl` | **x86 stack:** `0B`
 
-Executes Universal C Runtime (UCRT) `wtmpnam` operation in `ucrtbase.dll`; delegates to `ucrtbase!common_tmpnam<wchar_t>`.
+Routine `_wtmpnam` in the Universal C Runtime (`ucrtbase.dll`) implements wtmpnam; invokes `ucrtbase!common_tmpnam<wchar_t>`.
 
 - **Internal Behavior / Modes:** Straight-line execution (~11 decompiled lines, zero internal branches).
 - **Direct Callees:** `ucrtbase!common_tmpnam<wchar_t>`
@@ -46463,7 +46463,7 @@ if (res.has_value() && (*res != nullptr)) { /* consume *res */ }
 
 **Kind:** `Function` | **Ordinal:** `2021` | **RVA:** `0xC7230` | **CC:** `cdecl` | **x86 stack:** `0B`
 
-Executes Universal C Runtime (UCRT) `wtmpnam s` operation in `ucrtbase.dll`; delegates to `ucrtbase!_errno`, `ucrtbase!_invalid_parameter_noinfo`, `ucrtbase!common_tmpnam<wchar_t>`; reaches syscall(s) `NtAlertThreadByThreadIdEx`, `NtQueryVirtualMemory`, `NtSetInformationThread`.
+Routine `_wtmpnam_s` in the Universal C Runtime (`ucrtbase.dll`) implements wtmpnam s; invokes `ucrtbase!_errno`, `ucrtbase!_invalid_parameter_noinfo`, `ucrtbase!common_tmpnam<wchar_t>`; reaches syscall(s) `NtAlertThreadByThreadIdEx`, `NtQueryVirtualMemory`.
 
 - **Internal Behavior / Modes:** Validates nullable/required pointer parameter(s) before body execution.
 - **Direct Callees:** `ucrtbase!_errno`, `ucrtbase!_invalid_parameter_noinfo`, `ucrtbase!common_tmpnam<wchar_t>`
@@ -50789,7 +50789,7 @@ if (res.has_value()) { /* consume *res */ }
 
 **Kind:** `Function` | **Ordinal:** `2220` | **RVA:** `0x810A0` | **CC:** `cdecl` | **x86 stack:** `0B`
 
-Executes Universal C Runtime (UCRT) `getc` operation in `ucrtbase.dll`; delegates to `ntdll!RtlEnterCriticalSection`, `ucrtbase!common_refill_and_read_nolock<char>`, `ucrtbase!_errno`, `ucrtbase!_invalid_parameter_noinfo`; reaches syscall(s) `NtAllocateVirtualMemory`, `NtClose`, `NtContinueEx`; synchronizes via `EnterCriticalSection`.
+Routine `getc` in the Universal C Runtime (`ucrtbase.dll`) implements getc; invokes `ntdll!RtlEnterCriticalSection`, `ucrtbase!common_refill_and_read_nolock<char>`, `ucrtbase!_errno`; reaches syscall(s) `NtAllocateVirtualMemory`, `NtClose`.
 
 - **Internal Behavior / Modes:** Checks flag/bitmask branch(es): `flag & 0x3F`; Acquires synchronization primitive(s): `EnterCriticalSection`.
 - **Synchronization / Locks:** `EnterCriticalSection`, `Critical Section`
@@ -50928,7 +50928,7 @@ if (res.has_value() && (*res != nullptr)) { /* consume *res */ }
 
 **Kind:** `Function` | **Ordinal:** `2226` | **RVA:** `0x94B70` | **CC:** `cdecl` | **x86 stack:** `0B`
 
-Executes Universal C Runtime (UCRT) `getwc` operation in `ucrtbase.dll`; delegates to `ntdll!RtlEnterCriticalSection`, `ucrtbase!_fgetwc_nolock`, `ntdll!RtlLeaveCriticalSection`, `ucrtbase!_errno`; reaches syscall(s) `NtAllocateVirtualMemory`, `NtClose`, `NtContinueEx`; synchronizes via `EnterCriticalSection`.
+Routine `getwc` in the Universal C Runtime (`ucrtbase.dll`) implements getwc; invokes `ntdll!RtlEnterCriticalSection`, `ucrtbase!_fgetwc_nolock`, `ntdll!RtlLeaveCriticalSection`; reaches syscall(s) `NtAllocateVirtualMemory`, `NtClose`.
 
 - **Internal Behavior / Modes:** Acquires synchronization primitive(s): `EnterCriticalSection`; Validates nullable/required pointer parameter(s) before body execution.
 - **Synchronization / Locks:** `EnterCriticalSection`, `Critical Section`
@@ -52282,7 +52282,7 @@ const auto result = CbNt::Layers::UcrtBase::Invokelogf(1.0F).value();
 
 **Kind:** `Function` | **Ordinal:** `2290` | **RVA:** `0xB30F0` | **CC:** `cdecl` | **x86 stack:** `0B`
 
-Executes Universal C Runtime (UCRT) `longjmp` operation in `ucrtbase.dll`; delegates to `ucrtbase!__except_validate_jump_buffer`, `ucrtbase!__longjmp_internal`.
+Routine `longjmp` in the Universal C Runtime (`ucrtbase.dll`) implements longjmp; invokes `ucrtbase!__except_validate_jump_buffer`, `ucrtbase!__longjmp_internal`.
 
 - **Internal Behavior / Modes:** Straight-line execution (~8 decompiled lines, zero internal branches).
 - **Direct Callees:** `ucrtbase!__except_validate_jump_buffer`, `ucrtbase!__longjmp_internal`
@@ -52827,7 +52827,7 @@ if (res.has_value() && (*res != nullptr)) { /* consume *res */ }
 
 **Kind:** `Function` | **Ordinal:** `2313` | **RVA:** `0x7AB20` | **CC:** `cdecl` | **x86 stack:** `0B`
 
-Executes Universal C Runtime (UCRT) `memmove s` operation in `ucrtbase.dll`; delegates to `ucrtbase!_errno`, `ucrtbase!_invalid_parameter_noinfo`, `ucrtbase!memmove`; reaches syscall(s) `NtAlertThreadByThreadIdEx`, `NtQueryVirtualMemory`, `NtSetInformationThread`.
+Routine `memmove_s` in the Universal C Runtime (`ucrtbase.dll`) implements memmove s; invokes `ucrtbase!_errno`, `ucrtbase!_invalid_parameter_noinfo`, `ucrtbase!memmove`; reaches syscall(s) `NtAlertThreadByThreadIdEx`, `NtQueryVirtualMemory`.
 
 - **Internal Behavior / Modes:** Validates nullable/required pointer parameter(s) before body execution.
 - **Direct Callees:** `ucrtbase!_errno`, `ucrtbase!_invalid_parameter_noinfo`, `ucrtbase!memmove`
@@ -53171,7 +53171,7 @@ const auto result = CbNt::Layers::UcrtBase::Invokenexttowardl(1.0, 2.0).value();
 
 **Kind:** `Function` | **Ordinal:** `2329` | **RVA:** `0xD0480` | **CC:** `cdecl` | **x86 stack:** `0B`
 
-Executes Universal C Runtime (UCRT) `norm` operation in `ucrtbase.dll`; operates directly in `ucrtbase.dll` with `1` parameter(s).
+Routine `norm` in the Universal C Runtime (`ucrtbase.dll`) implements norm, taking 1 argument(s) including `zValue`.
 
 - **Internal Behavior / Modes:** Straight-line execution (~8 decompiled lines, zero internal branches).
 - **Signature:** `double __cdecl norm(DComplex zValue)`
@@ -53191,7 +53191,7 @@ if (res.has_value()) { /* consume *res */ }
 
 **Kind:** `Function` | **Ordinal:** `2330` | **RVA:** `0xD04A0` | **CC:** `cdecl` | **x86 stack:** `0B`
 
-Executes Universal C Runtime (UCRT) `normf` operation in `ucrtbase.dll`; operates directly in `ucrtbase.dll` with `1` parameter(s).
+Routine `normf` in the Universal C Runtime (`ucrtbase.dll`) implements normf, taking 1 argument(s) including `zValue`.
 
 - **Internal Behavior / Modes:** Straight-line execution (~7 decompiled lines, zero internal branches).
 - **Signature:** `float __cdecl normf(FComplex zValue)`
@@ -53211,7 +53211,7 @@ if (res.has_value()) { /* consume *res */ }
 
 **Kind:** `Function` | **Ordinal:** `2331` | **RVA:** `0xD0480` | **CC:** `cdecl` | **x86 stack:** `0B`
 
-Executes Universal C Runtime (UCRT) `norml` operation in `ucrtbase.dll`; operates directly in `ucrtbase.dll` with `1` parameter(s).
+Routine `norml` in the Universal C Runtime (`ucrtbase.dll`) implements norml, taking 1 argument(s) including `zValue`.
 
 - **Internal Behavior / Modes:** Straight-line execution (~8 decompiled lines, zero internal branches).
 - **Signature:** `double __cdecl norml(LComplex zValue)`
@@ -53296,7 +53296,7 @@ const auto result = CbNt::Layers::UcrtBase::Invokepowf(2.0F, 3.0F).value();
 
 **Kind:** `Function` | **Ordinal:** `2335` | **RVA:** `0x83170` | **CC:** `cdecl` | **x86 stack:** `0B`
 
-Executes Universal C Runtime (UCRT) `putc` operation in `ucrtbase.dll`; delegates to `ucrtbase!_fputc_internal`, `ucrtbase!__crt_cached_ptd_host::~__crt_cached_ptd_host`.
+Routine `putc` in the Universal C Runtime (`ucrtbase.dll`) implements putc; invokes `ucrtbase!_fputc_internal`, `ucrtbase!__crt_cached_ptd_host::~__crt_cached_ptd_host`.
 
 - **Internal Behavior / Modes:** Validates nullable/required pointer parameter(s) before body execution.
 - **Direct Callees:** `ucrtbase!_fputc_internal`, `ucrtbase!__crt_cached_ptd_host::~__crt_cached_ptd_host`
@@ -53365,7 +53365,7 @@ if (res.has_value() && (*res != 0)) { /* consume *res */ }
 
 **Kind:** `Function` | **Ordinal:** `2338` | **RVA:** `0xC35E0` | **CC:** `cdecl` | **x86 stack:** `0B`
 
-Executes Universal C Runtime (UCRT) `putwc` operation in `ucrtbase.dll`; delegates to `ucrtbase!_fputwc_internal`, `ucrtbase!__crt_cached_ptd_host::~__crt_cached_ptd_host`.
+Routine `putwc` in the Universal C Runtime (`ucrtbase.dll`) implements putwc; invokes `ucrtbase!_fputwc_internal`, `ucrtbase!__crt_cached_ptd_host::~__crt_cached_ptd_host`.
 
 - **Internal Behavior / Modes:** Validates nullable/required pointer parameter(s) before body execution.
 - **Direct Callees:** `ucrtbase!_fputwc_internal`, `ucrtbase!__crt_cached_ptd_host::~__crt_cached_ptd_host`
@@ -54020,7 +54020,7 @@ const auto result = CbNt::Layers::UcrtBase::Invokescalbnl(1.5, 3).value();
 
 **Kind:** `Function` | **Ordinal:** `2368` | **RVA:** `0x8C210` | **CC:** `cdecl` | **x86 stack:** `0B`
 
-Executes Universal C Runtime (UCRT) `set terminate` operation in `ucrtbase.dll`; delegates to `ucrtbase!__acrt_getptd`.
+Routine `set_terminate` in the Universal C Runtime (`ucrtbase.dll`) implements set terminate; invokes `ucrtbase!__acrt_getptd`.
 
 - **Internal Behavior / Modes:** Executes 1 conditional branch(es) and 0 loop(s) across ~15 decompiled lines.
 - **Direct Callees:** `ucrtbase!__acrt_getptd`
@@ -54042,7 +54042,7 @@ if (res.has_value() && (*res != nullptr)) { /* consume *res */ }
 
 **Kind:** `Function` | **Ordinal:** `2369` | **RVA:** `0xB3000` | **CC:** `cdecl` | **x86 stack:** `0B`
 
-Executes Universal C Runtime (UCRT) `set unexpected` operation in `ucrtbase.dll`; delegates to `ucrtbase!__vcrt_getptd`.
+Routine `set_unexpected` in the Universal C Runtime (`ucrtbase.dll`) implements set unexpected; invokes `ucrtbase!__vcrt_getptd`.
 
 - **Internal Behavior / Modes:** Executes 1 conditional branch(es) and 0 loop(s) across ~15 decompiled lines.
 - **Direct Callees:** `ucrtbase!__vcrt_getptd`
@@ -54086,7 +54086,7 @@ if (auto res = CbNt::Layers::UcrtBase::Invokesetbuf(nullptr, bufferBuf); !res.ha
 
 **Kind:** `Function` | **Ordinal:** `2371` | **RVA:** `0xED4D0` | **CC:** `cdecl`
 
-Executes Universal C Runtime (UCRT) `setjmp` operation in `ucrtbase.dll`; invoked by `bingmaps!_setjmp`, `bingmaps!gray_convert_glyph_inner`, `bingmaps!tt_face_build_cmaps`.
+Routine `setjmp` in the Universal C Runtime (`ucrtbase.dll`) implements setjmp; is called by `bingmaps!_setjmp`, `bingmaps!gray_convert_glyph_inner`.
 
 - **Internal Behavior / Modes:** Straight-line execution (~50 decompiled lines, zero internal branches).
 - **Callers (22 across corpus):** `bingmaps!_setjmp`, `bingmaps!gray_convert_glyph_inner`, `bingmaps!tt_face_build_cmaps`, `d3d10warp!CProgram::Build`, `d3d10warp!Task_Dispatch`, `d3d10warp!_setjmp`
@@ -55250,7 +55250,7 @@ const auto result = CbNt::Layers::UcrtBase::Invoketanhf(0.0F).value();
 
 **Kind:** `Function` | **Ordinal:** `2421` | **RVA:** `0xC2170` | **CC:** `cdecl` | **x86 stack:** `0B`
 
-Executes Universal C Runtime (UCRT) `terminate` operation in `ucrtbase.dll`; delegates to `ucrtbase!__acrt_getptd`, `ucrtbase!abort`; reaches syscall(s) `NtAllocateVirtualMemory`, `NtClose`, `NtContinueEx`.
+Routine `terminate` in the Universal C Runtime (`ucrtbase.dll`) implements terminate; invokes `ucrtbase!__acrt_getptd`, `ucrtbase!abort`; reaches syscall(s) `NtAllocateVirtualMemory`, `NtClose`.
 
 - **Internal Behavior / Modes:** Validates nullable/required pointer parameter(s) before body execution.
 - **Direct Callees:** `ucrtbase!__acrt_getptd`, `ucrtbase!abort`
@@ -55369,7 +55369,7 @@ if (res.has_value() && (*res != 0)) { /* consume *res */ }
 
 **Kind:** `Function` | **Ordinal:** `2427` | **RVA:** `0xC72C0` | **CC:** `cdecl` | **x86 stack:** `0B`
 
-Executes Universal C Runtime (UCRT) `tmpnam` operation in `ucrtbase.dll`; delegates to `ucrtbase!common_tmpnam<char>`.
+Routine `tmpnam` in the Universal C Runtime (`ucrtbase.dll`) implements tmpnam; invokes `ucrtbase!common_tmpnam<char>`.
 
 - **Internal Behavior / Modes:** Straight-line execution (~11 decompiled lines, zero internal branches).
 - **Direct Callees:** `ucrtbase!common_tmpnam<char>`
@@ -55392,7 +55392,7 @@ if (res.has_value() && (*res != nullptr)) { /* consume *res */ }
 
 **Kind:** `Function` | **Ordinal:** `2428` | **RVA:** `0x626E0` | **CC:** `cdecl` | **x86 stack:** `0B`
 
-Executes Universal C Runtime (UCRT) `tmpnam s` operation in `ucrtbase.dll`; delegates to `ucrtbase!common_tmpnam<char>`, `ucrtbase!_errno`, `ucrtbase!_invalid_parameter_noinfo`; reaches syscall(s) `NtAlertThreadByThreadIdEx`, `NtQueryVirtualMemory`, `NtSetInformationThread`.
+Routine `tmpnam_s` in the Universal C Runtime (`ucrtbase.dll`) implements tmpnam s; invokes `ucrtbase!common_tmpnam<char>`, `ucrtbase!_errno`, `ucrtbase!_invalid_parameter_noinfo`; reaches syscall(s) `NtAlertThreadByThreadIdEx`, `NtQueryVirtualMemory`.
 
 - **Internal Behavior / Modes:** Validates nullable/required pointer parameter(s) before body execution.
 - **Direct Callees:** `ucrtbase!common_tmpnam<char>`, `ucrtbase!_errno`, `ucrtbase!_invalid_parameter_noinfo`
@@ -55589,7 +55589,7 @@ const auto result = CbNt::Layers::UcrtBase::Invoketruncl(-2.25).value();
 
 **Kind:** `Function` | **Ordinal:** `2437` | **RVA:** `0xB3040` | **CC:** `cdecl` | **x86 stack:** `0B`
 
-Executes Universal C Runtime (UCRT) `unexpected` operation in `ucrtbase.dll`; delegates to `ucrtbase!__vcrt_getptd`, `ucrtbase!terminate`; reaches syscall(s) `NtAllocateVirtualMemory`, `NtClose`, `NtContinueEx`.
+Routine `unexpected` in the Universal C Runtime (`ucrtbase.dll`) implements unexpected; invokes `ucrtbase!__vcrt_getptd`, `ucrtbase!terminate`; reaches syscall(s) `NtAllocateVirtualMemory`, `NtClose`.
 
 - **Internal Behavior / Modes:** Validates nullable/required pointer parameter(s) before body execution.
 - **Direct Callees:** `ucrtbase!__vcrt_getptd`, `ucrtbase!terminate`
@@ -56707,7 +56707,7 @@ const auto result = CbNt::Layers::UcrtBase::Invokewctype("upper").value();
 
 **Kind:** `Function` | **Ordinal:** `2483` | **RVA:** `0x33C80` | **CC:** `cdecl` | **x86 stack:** `0B`
 
-Executes Universal C Runtime (UCRT) `wmemcpy s` operation in `ucrtbase.dll`; delegates to `ucrtbase!memmove`, `ucrtbase!_errno`, `ucrtbase!_invalid_parameter_noinfo`; reaches syscall(s) `NtAlertThreadByThreadIdEx`, `NtQueryVirtualMemory`, `NtSetInformationThread`.
+Routine `wmemcpy_s` in the Universal C Runtime (`ucrtbase.dll`) implements wmemcpy s; invokes `ucrtbase!memmove`, `ucrtbase!_errno`, `ucrtbase!_invalid_parameter_noinfo`; reaches syscall(s) `NtAlertThreadByThreadIdEx`, `NtQueryVirtualMemory`.
 
 - **Internal Behavior / Modes:** Validates nullable/required pointer parameter(s) before body execution.
 - **Direct Callees:** `ucrtbase!memmove`, `ucrtbase!_errno`, `ucrtbase!_invalid_parameter_noinfo`
@@ -56734,7 +56734,7 @@ if (res.has_value() && (*res != 0)) { /* consume *res */ }
 
 **Kind:** `Function` | **Ordinal:** `2484` | **RVA:** `0x939E0` | **CC:** `cdecl` | **x86 stack:** `0B`
 
-Executes Universal C Runtime (UCRT) `wmemmove s` operation in `ucrtbase.dll`; delegates to `ucrtbase!_errno`, `ucrtbase!_invalid_parameter_noinfo`, `ucrtbase!memmove`; reaches syscall(s) `NtAlertThreadByThreadIdEx`, `NtQueryVirtualMemory`, `NtSetInformationThread`.
+Routine `wmemmove_s` in the Universal C Runtime (`ucrtbase.dll`) implements wmemmove s; invokes `ucrtbase!_errno`, `ucrtbase!_invalid_parameter_noinfo`, `ucrtbase!memmove`; reaches syscall(s) `NtAlertThreadByThreadIdEx`, `NtQueryVirtualMemory`.
 
 - **Internal Behavior / Modes:** Validates nullable/required pointer parameter(s) before body execution.
 - **Direct Callees:** `ucrtbase!_errno`, `ucrtbase!_invalid_parameter_noinfo`, `ucrtbase!memmove`

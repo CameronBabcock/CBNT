@@ -10,7 +10,7 @@ Bottom-up clean-room MSDN-style + Build `10.0.26340.10032` control-flow referenc
 
 **Kind:** `OrdinalOnly` | **Ordinal:** `1000` | **RVA:** `0x36C00` | **CC:** `stdcall` | **x86 stack:** `8B`
 
-Executes Win32 Advanced Security/Registry `saferi register extension dll` operation in `advapi32.dll` (exported by ordinal `#1000`; PDB symbol `SaferiRegisterExtensionDll`); invoked by `appidapi!DllMain`.
+By-ordinal export `SaferiRegisterExtensionDll` (ordinal #1000) in `advapi32.dll` implements saferi register extension dll; is called by `appidapi!DllMain`.
 
 - **Internal Behavior / Modes:** Validates nullable/required pointer parameter(s) before body execution.
 - **Callers (1 across corpus):** `appidapi!DllMain`
@@ -18,7 +18,7 @@ Executes Win32 Advanced Security/Registry `saferi register extension dll` operat
 
 | # | Parameter | Type | Dir | Size (x64/x86) | Description |
 | ---: | :--- | :--- | :---: | :---: | :--- |
-| 0 | `param` | `std::uintptr_t` | `in` | `8/4B` | Value parameter (`std::uintptr_t`) specifying param. |
+| 0 | `secSubject` | `std::uintptr_t` | `in` | `8/4B` | `std::uintptr_t` security and registry argument supplied to `Ordinal_1000` (slot 0). |
 | 1 | `value` | `std::int32_t` | `in` | `4/4B` | Value parameter (`std::int32_t`) specifying value. |
 
 - **Returns:** `std::uint32_t`: Win32/RPC/DNS status code (`0` = `ERROR_SUCCESS`) or boolean/count.
@@ -226,7 +226,7 @@ if (res.has_value() && (*res != 0)) { /* consume *res */ }
 
 **Kind:** `Function` | **Ordinal:** `1009` | **RVA:** `0x42320` | **CC:** `stdcall` | **x86 stack:** `44B`
 
-Checks access for check and audit alarm w within the Win32 Advanced Security/Registry (UTF-16 wide-character variant); delegates to `kernelbase!AccessCheckAndAuditAlarmW`; reaches syscall(s) `NtAccessCheckAndAuditAlarm`.
+Routine `AccessCheckAndAuditAlarmW` in the Win32 security, registry, and services library (`advapi32.dll`) implements access check and audit alarm (UTF-16 wide-character variant); invokes `kernelbase!AccessCheckAndAuditAlarmW`; reaches syscall(s) `NtAccessCheckAndAuditAlarm`.
 
 - **Internal Behavior / Modes:** Straight-line execution (~29 decompiled lines, zero internal branches).
 - **Direct Callees:** `kernelbase!AccessCheckAndAuditAlarmW`
@@ -338,7 +338,7 @@ if (res.has_value() && (*res != 0)) { /* consume *res */ }
 
 **Kind:** `Function` | **Ordinal:** `1012` | **RVA:** `0x423A0` | **CC:** `stdcall` | **x86 stack:** `64B`
 
-Checks access for check by type and audit alarm w within the Win32 Advanced Security/Registry (UTF-16 wide-character variant); delegates to `kernelbase!AccessCheckByTypeAndAuditAlarmW`; reaches syscall(s) `NtAccessCheckByTypeAndAuditAlarm`.
+Routine `AccessCheckByTypeAndAuditAlarmW` in the Win32 security, registry, and services library (`advapi32.dll`) implements access check by type and audit alarm (UTF-16 wide-character variant); invokes `kernelbase!AccessCheckByTypeAndAuditAlarmW`; reaches syscall(s) `NtAccessCheckByTypeAndAuditAlarm`.
 
 - **Internal Behavior / Modes:** Straight-line execution (~39 decompiled lines, zero internal branches).
 - **Direct Callees:** `kernelbase!AccessCheckByTypeAndAuditAlarmW`
@@ -494,7 +494,7 @@ if (res.has_value() && (*res != 0)) { /* consume *res */ }
 
 **Kind:** `Function` | **Ordinal:** `1016` | **RVA:** `0x42450` | **CC:** `stdcall` | **x86 stack:** `68B`
 
-Checks access for check by type result list and audit alarm by handle w within the Win32 Advanced Security/Registry (UTF-16 wide-character variant); delegates to `kernelbase!AccessCheckByTypeResultListAndAuditAlarmByHandleW`; reaches syscall(s) `NtAccessCheckByTypeResultListAndAuditAlarmByHandle`, `NtAlertThreadByThreadIdEx`, `NtAllocateVirtualMemory`.
+Routine `AccessCheckByTypeResultListAndAuditAlarmByHandleW` in the Win32 security, registry, and services library (`advapi32.dll`) implements access check by type result list and audit alarm by handle (UTF-16 wide-character variant); invokes `kernelbase!AccessCheckByTypeResultListAndAuditAlarmByHandleW`; reaches syscall(s) `NtAccessCheckByTypeResultListAndAuditAlarmByHandle`, `NtAlertThreadByThreadIdEx`.
 
 - **Internal Behavior / Modes:** Straight-line execution (~41 decompiled lines, zero internal branches).
 - **Direct Callees:** `kernelbase!AccessCheckByTypeResultListAndAuditAlarmByHandleW`
@@ -535,7 +535,7 @@ if (res.has_value() && (*res != 0)) { /* consume *res */ }
 
 **Kind:** `Function` | **Ordinal:** `1017` | **RVA:** `0x42510` | **CC:** `stdcall` | **x86 stack:** `64B`
 
-Checks access for check by type result list and audit alarm w within the Win32 Advanced Security/Registry (UTF-16 wide-character variant); delegates to `kernelbase!AccessCheckByTypeResultListAndAuditAlarmW`; reaches syscall(s) `NtAccessCheckByTypeResultListAndAuditAlarm`, `NtAlertThreadByThreadIdEx`, `NtAllocateVirtualMemory`.
+Routine `AccessCheckByTypeResultListAndAuditAlarmW` in the Win32 security, registry, and services library (`advapi32.dll`) implements access check by type result list and audit alarm (UTF-16 wide-character variant); invokes `kernelbase!AccessCheckByTypeResultListAndAuditAlarmW`; reaches syscall(s) `NtAccessCheckByTypeResultListAndAuditAlarm`, `NtAlertThreadByThreadIdEx`.
 
 - **Internal Behavior / Modes:** Straight-line execution (~39 decompiled lines, zero internal branches).
 - **Direct Callees:** `kernelbase!AccessCheckByTypeResultListAndAuditAlarmW`
@@ -926,7 +926,7 @@ if (res.has_value()) { /* consume *res */ }
 
 **Kind:** `Function` | **Ordinal:** `1031` | **RVA:** `0x41750` | **CC:** `stdcall` | **x86 stack:** `16B`
 
-Adds users to encrypted file ex within the Win32 Advanced Security/Registry; delegates to `advapi32!LoadAndInitFeClient`, `kernel32!GetLastError`.
+Routine `AddUsersToEncryptedFileEx` in the Win32 security, registry, and services library (`advapi32.dll`) adds users to encrypted file extended; invokes `advapi32!LoadAndInitFeClient`, `kernel32!GetLastError`; reports status codes such as `ERROR_INVALID_PARAMETER`.
 
 - **Internal Behavior / Modes:** Validates nullable/required pointer parameter(s) before body execution.
 - **Direct Callees:** `advapi32!LoadAndInitFeClient`, `kernel32!GetLastError`
@@ -934,10 +934,10 @@ Adds users to encrypted file ex within the Win32 Advanced Security/Registry; del
 
 | # | Parameter | Type | Dir | Size (x64/x86) | Description |
 | ---: | :--- | :--- | :---: | :---: | :--- |
-| 0 | `contextValue` | `std::uintptr_t` | `in, opt` | `8/4B` | Value parameter (`std::uintptr_t`) specifying context value. |
-| 1 | `contextValue2` | `std::uintptr_t` | `in, opt` | `8/4B` | Value parameter (`std::uintptr_t`) specifying context value2. |
+| 0 | `__int64` | `std::uintptr_t` | `in, opt` | `8/4B` | `std::uintptr_t` argument (`__int64`) recovered from cross-module export declaration for security and registry routine `AddUsersToEncryptedFileEx`. |
+| 1 | `__int64Primary` | `std::uintptr_t` | `in, opt` | `8/4B` | `std::uintptr_t` argument (`__int64Primary`) recovered from cross-module export declaration for security and registry routine `AddUsersToEncryptedFileEx`. |
 | 2 | `flags` | `std::uint32_t` | `in` | `4/4B` | Bitmask or mode selector (`std::uint32_t`) controlling flags behavior. |
-| 3 | `contextValue3` | `std::uintptr_t` | `in, opt` | `8/4B` | Value parameter (`std::uintptr_t`) specifying context value3. |
+| 3 | `__int64Secondary` | `std::uintptr_t` | `in, opt` | `8/4B` | `std::uintptr_t` argument (`__int64Secondary`) recovered from cross-module export declaration for security and registry routine `AddUsersToEncryptedFileEx`. |
 
 - **Returns:** `std::uint32_t`: Win32/RPC/DNS status code (`0` = `ERROR_SUCCESS`) or boolean/count.
 - **Possible Error / Status Codes:** `ERROR_INVALID_PARAMETER`
@@ -1675,7 +1675,7 @@ if (res.has_value() && (*res != 0)) { /* consume *res */ }
 
 **Kind:** `Function` | **Ordinal:** `1062` | **RVA:** `0x3D6D0` | **CC:** `stdcall` | **x86 stack:** `4B`
 
-Executes Win32 Base subsystem `reg close key` operation in `advapi32.dll`; delegates to `rpcrt4!NdrClientCall3`.
+Routine `BaseRegCloseKey` in the Win32 security, registry, and services library (`advapi32.dll`) implements reg close key; invokes `rpcrt4!NdrClientCall3`.
 
 - **Internal Behavior / Modes:** Marshals arguments over RPC client stub (`NdrClientCall*`); Thin forwarding/tail-call wrapper delegating directly to inner implementation.
 - **Direct Callees:** `rpcrt4!NdrClientCall3`
@@ -1697,7 +1697,7 @@ if (res.has_value()) { /* consume *res */ }
 
 **Kind:** `Function` | **Ordinal:** `1063` | **RVA:** `0x54730` | **CC:** `stdcall` | **x86 stack:** `32B`
 
-Executes Win32 Base subsystem `reg create key` operation in `advapi32.dll`; delegates to `rpcrt4!NdrClientCall3`.
+Routine `BaseRegCreateKey` in the Win32 security, registry, and services library (`advapi32.dll`) implements reg create key; invokes `rpcrt4!NdrClientCall3`.
 
 - **Internal Behavior / Modes:** Marshals arguments over RPC client stub (`NdrClientCall*`).
 - **Direct Callees:** `rpcrt4!NdrClientCall3`
@@ -1706,14 +1706,14 @@ Executes Win32 Base subsystem `reg create key` operation in `advapi32.dll`; dele
 
 | # | Parameter | Type | Dir | Size (x64/x86) | Description |
 | ---: | :--- | :--- | :---: | :---: | :--- |
-| 0 | `contextValue` | `std::uintptr_t` | `in, opt` | `8/4B` | Value parameter (`std::uintptr_t`) specifying context value. |
-| 1 | `contextValue2` | `std::uintptr_t` | `in, opt` | `8/4B` | Value parameter (`std::uintptr_t`) specifying context value2. |
-| 2 | `contextValue3` | `std::uintptr_t` | `in, opt` | `8/4B` | Value parameter (`std::uintptr_t`) specifying context value3. |
+| 0 | `__int64` | `std::uintptr_t` | `in, opt` | `8/4B` | `std::uintptr_t` argument forwarded by `BaseRegCreateKey` directly into `NdrClientCall3` (slot 3) during registry key or value processing. |
+| 1 | `__int64Primary` | `std::uintptr_t` | `in, opt` | `8/4B` | `std::uintptr_t` argument forwarded by `BaseRegCreateKey` directly into `NdrClientCall3` (slot 4) during registry key or value processing. |
+| 2 | `__int64Secondary` | `std::uintptr_t` | `in, opt` | `8/4B` | `std::uintptr_t` argument forwarded by `BaseRegCreateKey` directly into `NdrClientCall3` (slot 5) during registry key or value processing. |
 | 3 | `value` | `std::int32_t` | `in` | `4/4B` | Value parameter (`std::int32_t`) specifying value. |
 | 4 | `value2` | `std::int32_t` | `in` | `4/4B` | Value parameter (`std::int32_t`) specifying value2. |
-| 5 | `contextValue4` | `std::uintptr_t` | `in, opt` | `8/4B` | Value parameter (`std::uintptr_t`) specifying context value4. |
-| 6 | `contextValue5` | `std::uintptr_t` | `in, opt` | `8/4B` | Value parameter (`std::uintptr_t`) specifying context value5. |
-| 7 | `contextValue6` | `std::uintptr_t` | `in, opt` | `8/4B` | Value parameter (`std::uintptr_t`) specifying context value6. |
+| 5 | `__int64Tertiary` | `std::uintptr_t` | `in, opt` | `8/4B` | `std::uintptr_t` argument forwarded by `BaseRegCreateKey` directly into `NdrClientCall3` (slot 8) during registry key or value processing. |
+| 6 | `__int64Quaternary` | `std::uintptr_t` | `in, opt` | `8/4B` | `std::uintptr_t` argument forwarded by `BaseRegCreateKey` directly into `NdrClientCall3` (slot 9) during registry key or value processing. |
+| 7 | `__int64Extra` | `std::uintptr_t` | `in, opt` | `8/4B` | `std::uintptr_t` argument forwarded by `BaseRegCreateKey` directly into `NdrClientCall3` (slot 10) during registry key or value processing. |
 
 - **Returns:** Returns `std::intptr_t`.
 - **Status and boundary behavior** Propagates return/error status from invoked callee(s).
@@ -1726,7 +1726,7 @@ if (res.has_value()) { /* consume *res */ }
 
 **Kind:** `Function` | **Ordinal:** `1064` | **RVA:** `0x547A0` | **CC:** `stdcall` | **x86 stack:** `16B`
 
-Executes Win32 Base subsystem `reg delete key ex` operation in `advapi32.dll`; delegates to `rpcrt4!NdrClientCall3`.
+Routine `BaseRegDeleteKeyEx` in the Win32 security, registry, and services library (`advapi32.dll`) implements reg delete key extended; invokes `rpcrt4!NdrClientCall3`.
 
 - **Internal Behavior / Modes:** Marshals arguments over RPC client stub (`NdrClientCall*`); Thin forwarding/tail-call wrapper delegating directly to inner implementation.
 - **Direct Callees:** `rpcrt4!NdrClientCall3`
@@ -1735,8 +1735,8 @@ Executes Win32 Base subsystem `reg delete key ex` operation in `advapi32.dll`; d
 
 | # | Parameter | Type | Dir | Size (x64/x86) | Description |
 | ---: | :--- | :--- | :---: | :---: | :--- |
-| 0 | `contextValue` | `std::uintptr_t` | `in, opt` | `8/4B` | Value parameter (`std::uintptr_t`) specifying context value. |
-| 1 | `contextValue2` | `std::uintptr_t` | `in, opt` | `8/4B` | Value parameter (`std::uintptr_t`) specifying context value2. |
+| 0 | `__int64` | `std::uintptr_t` | `in, opt` | `8/4B` | `std::uintptr_t` argument forwarded by `BaseRegDeleteKeyEx` directly into `NdrClientCall3` (slot 3) during registry key or value processing. |
+| 1 | `__int64Primary` | `std::uintptr_t` | `in, opt` | `8/4B` | `std::uintptr_t` argument forwarded by `BaseRegDeleteKeyEx` directly into `NdrClientCall3` (slot 4) during registry key or value processing. |
 | 2 | `value` | `std::int32_t` | `in` | `4/4B` | Value parameter (`std::int32_t`) specifying value. |
 | 3 | `value2` | `std::int32_t` | `in` | `4/4B` | Value parameter (`std::int32_t`) specifying value2. |
 
@@ -1751,7 +1751,7 @@ if (res.has_value()) { /* consume *res */ }
 
 **Kind:** `Function` | **Ordinal:** `1065` | **RVA:** `0x547E0` | **CC:** `stdcall` | **x86 stack:** `8B`
 
-Executes Win32 Base subsystem `reg delete value` operation in `advapi32.dll`; delegates to `rpcrt4!NdrClientCall3`.
+Routine `BaseRegDeleteValue` in the Win32 security, registry, and services library (`advapi32.dll`) implements reg delete value; invokes `rpcrt4!NdrClientCall3`.
 
 - **Internal Behavior / Modes:** Marshals arguments over RPC client stub (`NdrClientCall*`); Thin forwarding/tail-call wrapper delegating directly to inner implementation.
 - **Direct Callees:** `rpcrt4!NdrClientCall3`
@@ -1760,8 +1760,8 @@ Executes Win32 Base subsystem `reg delete value` operation in `advapi32.dll`; de
 
 | # | Parameter | Type | Dir | Size (x64/x86) | Description |
 | ---: | :--- | :--- | :---: | :---: | :--- |
-| 0 | `contextValue` | `std::uintptr_t` | `in, opt` | `8/4B` | Value parameter (`std::uintptr_t`) specifying context value. |
-| 1 | `contextValue2` | `std::uintptr_t` | `in, opt` | `8/4B` | Value parameter (`std::uintptr_t`) specifying context value2. |
+| 0 | `__int64` | `std::uintptr_t` | `in, opt` | `8/4B` | `std::uintptr_t` argument forwarded by `BaseRegDeleteValue` directly into `NdrClientCall3` (slot 3) during registry key or value processing. |
+| 1 | `__int64Primary` | `std::uintptr_t` | `in, opt` | `8/4B` | `std::uintptr_t` argument forwarded by `BaseRegDeleteValue` directly into `NdrClientCall3` (slot 4) during registry key or value processing. |
 
 - **Returns:** Returns `std::intptr_t`.
 - **Status and boundary behavior** Propagates return/error status from invoked callee(s).
@@ -1774,7 +1774,7 @@ if (res.has_value()) { /* consume *res */ }
 
 **Kind:** `Function` | **Ordinal:** `1066` | **RVA:** `0x54820` | **CC:** `stdcall` | **x86 stack:** `4B`
 
-Executes Win32 Base subsystem `reg flush key` operation in `advapi32.dll`; delegates to `rpcrt4!NdrClientCall3`.
+Routine `BaseRegFlushKey` in the Win32 security, registry, and services library (`advapi32.dll`) implements reg flush key; invokes `rpcrt4!NdrClientCall3`.
 
 - **Internal Behavior / Modes:** Marshals arguments over RPC client stub (`NdrClientCall*`); Thin forwarding/tail-call wrapper delegating directly to inner implementation.
 - **Direct Callees:** `rpcrt4!NdrClientCall3`
@@ -1783,7 +1783,7 @@ Executes Win32 Base subsystem `reg flush key` operation in `advapi32.dll`; deleg
 
 | # | Parameter | Type | Dir | Size (x64/x86) | Description |
 | ---: | :--- | :--- | :---: | :---: | :--- |
-| 0 | `contextValue` | `std::uintptr_t` | `in, opt` | `8/4B` | Value parameter (`std::uintptr_t`) specifying context value. |
+| 0 | `__int64` | `std::uintptr_t` | `in, opt` | `8/4B` | `std::uintptr_t` argument forwarded by `BaseRegFlushKey` directly into `NdrClientCall3` (slot 3) during registry key or value processing. |
 
 - **Returns:** Returns `std::intptr_t`.
 - **Status and boundary behavior** Propagates return/error status from invoked callee(s).
@@ -1796,7 +1796,7 @@ if (res.has_value()) { /* consume *res */ }
 
 **Kind:** `Function` | **Ordinal:** `1067` | **RVA:** `0x54850` | **CC:** `stdcall` | **x86 stack:** `8B`
 
-Executes Win32 Base subsystem `reg get version` operation in `advapi32.dll`; delegates to `rpcrt4!NdrClientCall3`.
+Routine `BaseRegGetVersion` in the Win32 security, registry, and services library (`advapi32.dll`) implements reg get version; invokes `rpcrt4!NdrClientCall3`.
 
 - **Internal Behavior / Modes:** Marshals arguments over RPC client stub (`NdrClientCall*`); Thin forwarding/tail-call wrapper delegating directly to inner implementation.
 - **Direct Callees:** `rpcrt4!NdrClientCall3`
@@ -1805,8 +1805,8 @@ Executes Win32 Base subsystem `reg get version` operation in `advapi32.dll`; del
 
 | # | Parameter | Type | Dir | Size (x64/x86) | Description |
 | ---: | :--- | :--- | :---: | :---: | :--- |
-| 0 | `contextValue` | `std::uintptr_t` | `in, opt` | `8/4B` | Value parameter (`std::uintptr_t`) specifying context value. |
-| 1 | `contextValue2` | `std::uintptr_t` | `in, opt` | `8/4B` | Value parameter (`std::uintptr_t`) specifying context value2. |
+| 0 | `__int64` | `std::uintptr_t` | `in, opt` | `8/4B` | `std::uintptr_t` argument forwarded by `BaseRegGetVersion` directly into `NdrClientCall3` (slot 3) during registry key or value processing. |
+| 1 | `__int64Primary` | `std::uintptr_t` | `in, opt` | `8/4B` | `std::uintptr_t` argument forwarded by `BaseRegGetVersion` directly into `NdrClientCall3` (slot 4) during registry key or value processing. |
 
 - **Returns:** Returns `std::intptr_t`.
 - **Status and boundary behavior** Propagates return/error status from invoked callee(s).
@@ -1819,7 +1819,7 @@ if (res.has_value()) { /* consume *res */ }
 
 **Kind:** `Function` | **Ordinal:** `1068` | **RVA:** `0x54890` | **CC:** `stdcall` | **x86 stack:** `12B`
 
-Executes Win32 Base subsystem `reg load key` operation in `advapi32.dll`; delegates to `rpcrt4!NdrClientCall3`.
+Routine `BaseRegLoadKey` in the Win32 security, registry, and services library (`advapi32.dll`) implements reg load key; invokes `rpcrt4!NdrClientCall3`.
 
 - **Internal Behavior / Modes:** Marshals arguments over RPC client stub (`NdrClientCall*`); Thin forwarding/tail-call wrapper delegating directly to inner implementation.
 - **Direct Callees:** `rpcrt4!NdrClientCall3`
@@ -1828,9 +1828,9 @@ Executes Win32 Base subsystem `reg load key` operation in `advapi32.dll`; delega
 
 | # | Parameter | Type | Dir | Size (x64/x86) | Description |
 | ---: | :--- | :--- | :---: | :---: | :--- |
-| 0 | `contextValue` | `std::uintptr_t` | `in, opt` | `8/4B` | Value parameter (`std::uintptr_t`) specifying context value. |
-| 1 | `contextValue2` | `std::uintptr_t` | `in, opt` | `8/4B` | Value parameter (`std::uintptr_t`) specifying context value2. |
-| 2 | `contextValue3` | `std::uintptr_t` | `in, opt` | `8/4B` | Value parameter (`std::uintptr_t`) specifying context value3. |
+| 0 | `__int64` | `std::uintptr_t` | `in, opt` | `8/4B` | `std::uintptr_t` argument forwarded by `BaseRegLoadKey` directly into `NdrClientCall3` (slot 3) during registry key or value processing. |
+| 1 | `__int64Primary` | `std::uintptr_t` | `in, opt` | `8/4B` | `std::uintptr_t` argument forwarded by `BaseRegLoadKey` directly into `NdrClientCall3` (slot 4) during registry key or value processing. |
+| 2 | `__int64Secondary` | `std::uintptr_t` | `in, opt` | `8/4B` | `std::uintptr_t` argument forwarded by `BaseRegLoadKey` directly into `NdrClientCall3` (slot 5) during registry key or value processing. |
 
 - **Returns:** Returns `std::intptr_t`.
 - **Status and boundary behavior** Propagates return/error status from invoked callee(s).
@@ -1843,7 +1843,7 @@ if (res.has_value()) { /* consume *res */ }
 
 **Kind:** `Function` | **Ordinal:** `1069` | **RVA:** `0x548D0` | **CC:** `stdcall` | **x86 stack:** `20B`
 
-Executes Win32 Base subsystem `reg open key` operation in `advapi32.dll`; delegates to `rpcrt4!NdrClientCall3`.
+Routine `BaseRegOpenKey` in the Win32 security, registry, and services library (`advapi32.dll`) implements reg open key; invokes `rpcrt4!NdrClientCall3`.
 
 - **Internal Behavior / Modes:** Marshals arguments over RPC client stub (`NdrClientCall*`); Thin forwarding/tail-call wrapper delegating directly to inner implementation.
 - **Direct Callees:** `rpcrt4!NdrClientCall3`
@@ -1852,11 +1852,11 @@ Executes Win32 Base subsystem `reg open key` operation in `advapi32.dll`; delega
 
 | # | Parameter | Type | Dir | Size (x64/x86) | Description |
 | ---: | :--- | :--- | :---: | :---: | :--- |
-| 0 | `contextValue` | `std::uintptr_t` | `in, opt` | `8/4B` | Value parameter (`std::uintptr_t`) specifying context value. |
-| 1 | `contextValue2` | `std::uintptr_t` | `in, opt` | `8/4B` | Value parameter (`std::uintptr_t`) specifying context value2. |
+| 0 | `__int64` | `std::uintptr_t` | `in, opt` | `8/4B` | `std::uintptr_t` argument forwarded by `BaseRegOpenKey` directly into `NdrClientCall3` (slot 3) during registry key or value processing. |
+| 1 | `__int64Primary` | `std::uintptr_t` | `in, opt` | `8/4B` | `std::uintptr_t` argument forwarded by `BaseRegOpenKey` directly into `NdrClientCall3` (slot 4) during registry key or value processing. |
 | 2 | `value` | `std::int32_t` | `in` | `4/4B` | Value parameter (`std::int32_t`) specifying value. |
 | 3 | `value2` | `std::int32_t` | `in` | `4/4B` | Value parameter (`std::int32_t`) specifying value2. |
-| 4 | `contextValue3` | `std::uintptr_t` | `in, opt` | `8/4B` | Value parameter (`std::uintptr_t`) specifying context value3. |
+| 4 | `__int64Secondary` | `std::uintptr_t` | `in, opt` | `8/4B` | `std::uintptr_t` argument forwarded by `BaseRegOpenKey` directly into `NdrClientCall3` (slot 7) during registry key or value processing. |
 
 - **Returns:** Returns `std::intptr_t`.
 - **Status and boundary behavior** Propagates return/error status from invoked callee(s).
@@ -1869,7 +1869,7 @@ if (res.has_value()) { /* consume *res */ }
 
 **Kind:** `Function` | **Ordinal:** `1070` | **RVA:** `0x54960` | **CC:** `stdcall` | **x86 stack:** `12B`
 
-Executes Win32 Base subsystem `reg restore key` operation in `advapi32.dll`; delegates to `rpcrt4!NdrClientCall3`.
+Routine `BaseRegRestoreKey` in the Win32 security, registry, and services library (`advapi32.dll`) implements reg restore key; invokes `rpcrt4!NdrClientCall3`.
 
 - **Internal Behavior / Modes:** Marshals arguments over RPC client stub (`NdrClientCall*`); Thin forwarding/tail-call wrapper delegating directly to inner implementation.
 - **Direct Callees:** `rpcrt4!NdrClientCall3`
@@ -1878,8 +1878,8 @@ Executes Win32 Base subsystem `reg restore key` operation in `advapi32.dll`; del
 
 | # | Parameter | Type | Dir | Size (x64/x86) | Description |
 | ---: | :--- | :--- | :---: | :---: | :--- |
-| 0 | `contextValue` | `std::uintptr_t` | `in, opt` | `8/4B` | Value parameter (`std::uintptr_t`) specifying context value. |
-| 1 | `contextValue2` | `std::uintptr_t` | `in, opt` | `8/4B` | Value parameter (`std::uintptr_t`) specifying context value2. |
+| 0 | `__int64` | `std::uintptr_t` | `in, opt` | `8/4B` | `std::uintptr_t` argument forwarded by `BaseRegRestoreKey` directly into `NdrClientCall3` (slot 3) during registry key or value processing. |
+| 1 | `__int64Primary` | `std::uintptr_t` | `in, opt` | `8/4B` | `std::uintptr_t` argument forwarded by `BaseRegRestoreKey` directly into `NdrClientCall3` (slot 4) during registry key or value processing. |
 | 2 | `value` | `std::int32_t` | `in` | `4/4B` | Value parameter (`std::int32_t`) specifying value. |
 
 - **Returns:** Returns `std::intptr_t`.
@@ -1893,7 +1893,7 @@ if (res.has_value()) { /* consume *res */ }
 
 **Kind:** `Function` | **Ordinal:** `1071` | **RVA:** `0x549D0` | **CC:** `stdcall` | **x86 stack:** `16B`
 
-Executes Win32 Base subsystem `reg save key ex` operation in `advapi32.dll`; delegates to `rpcrt4!NdrClientCall3`.
+Routine `BaseRegSaveKeyEx` in the Win32 security, registry, and services library (`advapi32.dll`) implements reg save key extended; invokes `rpcrt4!NdrClientCall3`.
 
 - **Internal Behavior / Modes:** Marshals arguments over RPC client stub (`NdrClientCall*`); Thin forwarding/tail-call wrapper delegating directly to inner implementation.
 - **Direct Callees:** `rpcrt4!NdrClientCall3`
@@ -1902,9 +1902,9 @@ Executes Win32 Base subsystem `reg save key ex` operation in `advapi32.dll`; del
 
 | # | Parameter | Type | Dir | Size (x64/x86) | Description |
 | ---: | :--- | :--- | :---: | :---: | :--- |
-| 0 | `contextValue` | `std::uintptr_t` | `in, opt` | `8/4B` | Value parameter (`std::uintptr_t`) specifying context value. |
-| 1 | `contextValue2` | `std::uintptr_t` | `in, opt` | `8/4B` | Value parameter (`std::uintptr_t`) specifying context value2. |
-| 2 | `contextValue3` | `std::uintptr_t` | `in, opt` | `8/4B` | Value parameter (`std::uintptr_t`) specifying context value3. |
+| 0 | `__int64` | `std::uintptr_t` | `in, opt` | `8/4B` | `std::uintptr_t` argument forwarded by `BaseRegSaveKeyEx` directly into `NdrClientCall3` (slot 3) during registry key or value processing. |
+| 1 | `__int64Primary` | `std::uintptr_t` | `in, opt` | `8/4B` | `std::uintptr_t` argument forwarded by `BaseRegSaveKeyEx` directly into `NdrClientCall3` (slot 4) during registry key or value processing. |
+| 2 | `__int64Secondary` | `std::uintptr_t` | `in, opt` | `8/4B` | `std::uintptr_t` argument forwarded by `BaseRegSaveKeyEx` directly into `NdrClientCall3` (slot 5) during registry key or value processing. |
 | 3 | `value` | `std::int32_t` | `in` | `4/4B` | Value parameter (`std::int32_t`) specifying value. |
 
 - **Returns:** Returns `std::intptr_t`.
@@ -1918,7 +1918,7 @@ if (res.has_value()) { /* consume *res */ }
 
 **Kind:** `Function` | **Ordinal:** `1072` | **RVA:** `0x54A10` | **CC:** `stdcall` | **x86 stack:** `12B`
 
-Executes Win32 Base subsystem `reg set key security` operation in `advapi32.dll`; delegates to `rpcrt4!NdrClientCall3`.
+Routine `BaseRegSetKeySecurity` in the Win32 security, registry, and services library (`advapi32.dll`) implements reg set key security; invokes `rpcrt4!NdrClientCall3`.
 
 - **Internal Behavior / Modes:** Marshals arguments over RPC client stub (`NdrClientCall*`); Thin forwarding/tail-call wrapper delegating directly to inner implementation.
 - **Direct Callees:** `rpcrt4!NdrClientCall3`
@@ -1927,9 +1927,9 @@ Executes Win32 Base subsystem `reg set key security` operation in `advapi32.dll`
 
 | # | Parameter | Type | Dir | Size (x64/x86) | Description |
 | ---: | :--- | :--- | :---: | :---: | :--- |
-| 0 | `contextValue` | `std::uintptr_t` | `in, opt` | `8/4B` | Value parameter (`std::uintptr_t`) specifying context value. |
+| 0 | `__int64` | `std::uintptr_t` | `in, opt` | `8/4B` | `std::uintptr_t` argument forwarded by `BaseRegSetKeySecurity` directly into `NdrClientCall3` (slot 3) during registry key or value processing. |
 | 1 | `value` | `std::int32_t` | `in` | `4/4B` | Value parameter (`std::int32_t`) specifying value. |
-| 2 | `contextValue2` | `std::uintptr_t` | `in, opt` | `8/4B` | Value parameter (`std::uintptr_t`) specifying context value2. |
+| 2 | `__int64Primary` | `std::uintptr_t` | `in, opt` | `8/4B` | `std::uintptr_t` argument forwarded by `BaseRegSetKeySecurity` directly into `NdrClientCall3` (slot 5) during registry key or value processing. |
 
 - **Returns:** Returns `std::intptr_t`.
 - **Status and boundary behavior** Propagates return/error status from invoked callee(s).
@@ -1942,7 +1942,7 @@ if (res.has_value()) { /* consume *res */ }
 
 **Kind:** `Function` | **Ordinal:** `1073` | **RVA:** `0x54A50` | **CC:** `stdcall` | **x86 stack:** `20B`
 
-Executes Win32 Base subsystem `reg set value` operation in `advapi32.dll`; delegates to `rpcrt4!NdrClientCall3`.
+Routine `BaseRegSetValue` in the Win32 security, registry, and services library (`advapi32.dll`) implements reg set value; invokes `rpcrt4!NdrClientCall3`.
 
 - **Internal Behavior / Modes:** Marshals arguments over RPC client stub (`NdrClientCall*`); Thin forwarding/tail-call wrapper delegating directly to inner implementation.
 - **Direct Callees:** `rpcrt4!NdrClientCall3`
@@ -1951,10 +1951,10 @@ Executes Win32 Base subsystem `reg set value` operation in `advapi32.dll`; deleg
 
 | # | Parameter | Type | Dir | Size (x64/x86) | Description |
 | ---: | :--- | :--- | :---: | :---: | :--- |
-| 0 | `contextValue` | `std::uintptr_t` | `in, opt` | `8/4B` | Value parameter (`std::uintptr_t`) specifying context value. |
-| 1 | `contextValue2` | `std::uintptr_t` | `in, opt` | `8/4B` | Value parameter (`std::uintptr_t`) specifying context value2. |
+| 0 | `__int64` | `std::uintptr_t` | `in, opt` | `8/4B` | `std::uintptr_t` argument forwarded by `BaseRegSetValue` directly into `NdrClientCall3` (slot 3) during registry key or value processing. |
+| 1 | `__int64Primary` | `std::uintptr_t` | `in, opt` | `8/4B` | `std::uintptr_t` argument forwarded by `BaseRegSetValue` directly into `NdrClientCall3` (slot 4) during registry key or value processing. |
 | 2 | `value` | `std::int32_t` | `in` | `4/4B` | Value parameter (`std::int32_t`) specifying value. |
-| 3 | `contextValue3` | `std::uintptr_t` | `in, opt` | `8/4B` | Value parameter (`std::uintptr_t`) specifying context value3. |
+| 3 | `__int64Secondary` | `std::uintptr_t` | `in, opt` | `8/4B` | `std::uintptr_t` argument forwarded by `BaseRegSetValue` directly into `NdrClientCall3` (slot 6) during registry key or value processing. |
 | 4 | `value2` | `std::int32_t` | `in` | `4/4B` | Value parameter (`std::int32_t`) specifying value2. |
 
 - **Returns:** Returns `std::intptr_t`.
@@ -1968,7 +1968,7 @@ if (res.has_value()) { /* consume *res */ }
 
 **Kind:** `Function` | **Ordinal:** `1074` | **RVA:** `0x54AA0` | **CC:** `stdcall` | **x86 stack:** `8B`
 
-Executes Win32 Base subsystem `reg un load key` operation in `advapi32.dll`; delegates to `rpcrt4!NdrClientCall3`.
+Routine `BaseRegUnLoadKey` in the Win32 security, registry, and services library (`advapi32.dll`) implements reg un load key; invokes `rpcrt4!NdrClientCall3`.
 
 - **Internal Behavior / Modes:** Marshals arguments over RPC client stub (`NdrClientCall*`); Thin forwarding/tail-call wrapper delegating directly to inner implementation.
 - **Direct Callees:** `rpcrt4!NdrClientCall3`
@@ -1977,8 +1977,8 @@ Executes Win32 Base subsystem `reg un load key` operation in `advapi32.dll`; del
 
 | # | Parameter | Type | Dir | Size (x64/x86) | Description |
 | ---: | :--- | :--- | :---: | :---: | :--- |
-| 0 | `contextValue` | `std::uintptr_t` | `in, opt` | `8/4B` | Value parameter (`std::uintptr_t`) specifying context value. |
-| 1 | `contextValue2` | `std::uintptr_t` | `in, opt` | `8/4B` | Value parameter (`std::uintptr_t`) specifying context value2. |
+| 0 | `__int64` | `std::uintptr_t` | `in, opt` | `8/4B` | `std::uintptr_t` argument forwarded by `BaseRegUnLoadKey` directly into `NdrClientCall3` (slot 3) during registry key or value processing. |
+| 1 | `__int64Primary` | `std::uintptr_t` | `in, opt` | `8/4B` | `std::uintptr_t` argument forwarded by `BaseRegUnLoadKey` directly into `NdrClientCall3` (slot 4) during registry key or value processing. |
 
 - **Returns:** Returns `std::intptr_t`.
 - **Status and boundary behavior** Propagates return/error status from invoked callee(s).
@@ -2091,7 +2091,7 @@ if (auto res = CbNt::Layers::AdvApi32::InvokeBuildImpersonateExplicitAccessWithN
 
 **Kind:** `Function` | **Ordinal:** `1079` | **RVA:** `0x4FCC0` | **CC:** `stdcall` | **x86 stack:** `8B`
 
-Constructs impersonate trustee a within the Win32 Advanced Security/Registry (ANSI narrow-character variant); invoked by `ntmarta!MartaFillExplicitEntries`.
+Routine `BuildImpersonateTrusteeA` in the Win32 security, registry, and services library (`advapi32.dll`) constructs impersonate trustee (ANSI multi-byte variant); is called by `ntmarta!MartaFillExplicitEntries`.
 
 - **Internal Behavior / Modes:** Straight-line execution (~9 decompiled lines, zero internal branches).
 - **Callers (1 across corpus):** `ntmarta!MartaFillExplicitEntries`
@@ -2112,7 +2112,7 @@ if (auto res = CbNt::Layers::AdvApi32::InvokeBuildImpersonateTrusteeA(nullptr, n
 
 **Kind:** `Function` | **Ordinal:** `1080` | **RVA:** `0x4FCC0` | **CC:** `stdcall` | **x86 stack:** `8B`
 
-Constructs impersonate trustee w within the Win32 Advanced Security/Registry (UTF-16 wide-character variant); invoked by `ntmarta!MartaFillExplicitEntries`.
+Routine `BuildImpersonateTrusteeW` in the Win32 security, registry, and services library (`advapi32.dll`) constructs impersonate trustee (UTF-16 wide-character variant); is called by `ntmarta!MartaFillExplicitEntries`.
 
 - **Internal Behavior / Modes:** Straight-line execution (~9 decompiled lines, zero internal branches).
 - **Callers (1 across corpus):** `ntmarta!MartaFillExplicitEntries`
@@ -2384,7 +2384,7 @@ if (auto res = CbNt::Layers::AdvApi32::InvokeBuildTrusteeWithSidW(nullptr, nullp
 
 **Kind:** `Function` | **Ordinal:** `1091` | **RVA:** `0x50460` | **CC:** `stdcall` | **x86 stack:** `4B`
 
-Cancels overlapped access within the Win32 Advanced Security/Registry; delegates to `advapi32!AccProvpInitProviders`.
+Routine `CancelOverlappedAccess` in the Win32 security, registry, and services library (`advapi32.dll`) cancels overlapped access; invokes `advapi32!AccProvpInitProviders`; reports status codes such as `ERROR_INVALID_PARAMETER`, `ERROR_SUCCESS`.
 
 - **Internal Behavior / Modes:** Validates nullable/required pointer parameter(s) before body execution.
 - **Direct Callees:** `advapi32!AccProvpInitProviders`
@@ -2522,7 +2522,7 @@ if (res.has_value() && (*res != 0)) { /* consume *res */ }
 
 **Kind:** `Function` | **Ordinal:** `1096` | **RVA:** `0x315B0` | **CC:** `stdcall` | **x86 stack:** `8B`
 
-Checks for hiberboot within the Win32 Advanced Security/Registry; delegates to `advapi32!WsdpCheckForHiberboot`, `kernel32!SetLastErrorStub`; propagates failure codes via `SetLastError()`.
+Routine `CheckForHiberboot` in the Win32 security, registry, and services library (`advapi32.dll`) checks for hiberboot; invokes `advapi32!WsdpCheckForHiberboot`, `kernel32!SetLastErrorStub`.
 
 - **Internal Behavior / Modes:** Reports failure details via thread-local `SetLastError` / `RtlSetLastWin32Error`; Validates nullable/required pointer parameter(s) before body execution.
 - **Direct Callees:** `advapi32!WsdpCheckForHiberboot`, `kernel32!SetLastErrorStub`
@@ -2617,7 +2617,7 @@ if (res.has_value() && (*res != 0)) { /* consume *res */ }
 
 **Kind:** `Function` | **Ordinal:** `1100` | **RVA:** `0x31E50` | **CC:** `stdcall` | **x86 stack:** `4B`
 
-Closes code authz level within the Win32 Advanced Security/Registry; delegates to `advapi32!CodeAuthzCloseLevelHandle`; reaches syscall(s) `NtAlertThreadByThreadIdEx`, `NtAllocateVirtualMemory`, `NtContinue`; propagates failure codes via `SetLastError()`.
+Routine `CloseCodeAuthzLevel` in the Win32 security, registry, and services library (`advapi32.dll`) closes code authz level; invokes `advapi32!CodeAuthzCloseLevelHandle`, `kernel32!BaseSetLastNTError`; reaches syscall(s) `NtAlertThreadByThreadIdEx`, `NtAllocateVirtualMemory`.
 
 - **Internal Behavior / Modes:** Translates failing `NTSTATUS` into Win32 `GetLastError()` via `BaseSetLastNTError`.
 - **Direct Callees:** `advapi32!CodeAuthzCloseLevelHandle`, `kernel32!BaseSetLastNTError`
@@ -2750,7 +2750,7 @@ if (res.has_value()) { /* consume *res */ }
 
 **Kind:** `Function` | **Ordinal:** `1106` | **RVA:** `0x328F0` | **CC:** `stdcall` | **x86 stack:** `12B`
 
-Executes COM runtime `mmand line from msi descriptor` operation in `advapi32.dll`; delegates to `advapi32!LoadUser32Funcs`, `kernelbase!lstrcmpW`, `kernelbase!RegOpenKeyExW`, `advapi32!_DebugMsg`; reaches syscall(s) `NtAlertThreadByThreadIdEx`, `NtQueryVirtualMemory`, `NtSetInformationThread`.
+Routine `CommandLineFromMsiDescriptor` in the Win32 security, registry, and services library (`advapi32.dll`) implements command line from msi descriptor; invokes `advapi32!LoadUser32Funcs`, `kernelbase!lstrcmpW`, `kernelbase!RegOpenKeyExW`; reaches syscall(s) `NtAlertThreadByThreadIdEx`, `NtQueryVirtualMemory`.
 
 - **Internal Behavior / Modes:** Handles standard pseudo-handle(s): `HKEY_CURRENT_USER`; Dynamically allocates temporary or output heap memory.
 - **Direct Callees:** `advapi32!LoadUser32Funcs`, `kernelbase!lstrcmpW`, `kernelbase!RegOpenKeyExW`, `advapi32!_DebugMsg`, `kernelbase!LocalAlloc`, `advapi32!CLoadMsi::CLoadMsi`, `advapi32!CLoadMsi::~CLoadMsi`, `kernel32!LocalFreeStub`, `kernel32!GetLastError`, `kernelbase!RegQueryValueExW`
@@ -2778,7 +2778,7 @@ if (res.has_value()) { /* consume *res */ }
 
 **Kind:** `Function` | **Ordinal:** `1107` | **RVA:** `0x160E0` | **CC:** `stdcall` | **x86 stack:** `20B`
 
-Executes COM runtime `mpute access token from code authz level` operation in `advapi32.dll`; delegates to `advapi32!IsSaferDisabled`, `ntdll!RtlEnterCriticalSection`, `advapi32!CodeAuthzHandleToLevelStruct`, `advapi32!CodeAuthzLevelObjpLookupByLevelId`; reaches syscall(s) `NtAllocateVirtualMemory`, `NtClose`, `NtContinueEx`; synchronizes via `RtlEnterCriticalSection`.
+Routine `ComputeAccessTokenFromCodeAuthzLevel` in the Win32 security, registry, and services library (`advapi32.dll`) computes access token from code authz level; invokes `advapi32!IsSaferDisabled`, `ntdll!RtlEnterCriticalSection`, `advapi32!CodeAuthzHandleToLevelStruct`; reaches syscall(s) `NtAllocateVirtualMemory`, `NtClose`.
 
 - **Internal Behavior / Modes:** Translates failing `NTSTATUS` into Win32 `GetLastError()` via `BaseSetLastNTError`; Acquires synchronization primitive(s): `RtlEnterCriticalSection`.
 - **Synchronization / Locks:** `RtlEnterCriticalSection`, `Critical Section`
@@ -2934,7 +2934,7 @@ if (res.has_value()) { /* consume *res */ }
 
 **Kind:** `Function` | **Ordinal:** `1113` | **RVA:** `0x504D0` | **CC:** `stdcall` | **x86 stack:** `20B`
 
-Executes COM runtime `nvert access to security descriptor a` operation in `advapi32.dll` (ANSI narrow-character variant); delegates to `advapi32!AccProvpInitProviders`, `advapi32!ConvertStringAToStringW`, `advapi32!ConvertAListAToNamedBasedW`, `kernel32!LocalFreeStub`.
+Routine `ConvertAccessToSecurityDescriptorA` in the Win32 security, registry, and services library (`advapi32.dll`) converts access to security descriptor (ANSI multi-byte variant); invokes `advapi32!AccProvpInitProviders`, `advapi32!ConvertStringAToStringW`, `advapi32!ConvertAListAToNamedBasedW`; reports status codes such as `ERROR_INVALID_PARAMETER`.
 
 - **Internal Behavior / Modes:** Validates nullable/required pointer parameter(s) before body execution.
 - **Direct Callees:** `advapi32!AccProvpInitProviders`, `advapi32!ConvertStringAToStringW`, `advapi32!ConvertAListAToNamedBasedW`, `kernel32!LocalFreeStub`, `advapi32!CSList::~CSList`
@@ -2946,7 +2946,7 @@ Executes COM runtime `nvert access to security descriptor a` operation in `advap
 | 1 | `context2` | `void*` | `in, opt` | `8/4B` | Pointer (`void*`) referencing context2 storage. |
 | 2 | `multiByteString` | `char*` | `in` | `8/4B` | Pointer to a writable narrow character buffer for multi byte string. |
 | 3 | `buffer` | `char*` | `inout` | `8/4B` | Pointer to a writable narrow character buffer for buffer. |
-| 4 | `contextValue` | `std::uintptr_t` | `in, opt` | `8/4B` | Value parameter (`std::uintptr_t`) specifying context value. |
+| 4 | `__int64` | `std::uintptr_t` | `in, opt` | `8/4B` | `std::uintptr_t` argument (`__int64`) recovered from cross-module export declaration for COM/WinRT activation or marshaling routine `ConvertAccessToSecurityDescriptorA`. |
 
 - **Returns:** `std::int32_t`: Win32/RPC/DNS status code (`0` = `ERROR_SUCCESS`) or boolean/count.
 - **Possible Error / Status Codes:** `ERROR_INVALID_PARAMETER`
@@ -2961,7 +2961,7 @@ if (res.has_value() && (*res != 0)) { /* consume *res */ }
 
 **Kind:** `Function` | **Ordinal:** `1114` | **RVA:** `0x50650` | **CC:** `stdcall` | **x86 stack:** `20B`
 
-Executes COM runtime `nvert access to security descriptor w` operation in `advapi32.dll` (UTF-16 wide-character variant); delegates to `advapi32!AccProvpInitProviders`.
+Routine `ConvertAccessToSecurityDescriptorW` in the Win32 security, registry, and services library (`advapi32.dll`) converts access to security descriptor (UTF-16 wide-character variant); invokes `advapi32!AccProvpInitProviders`; reports status codes such as `ERROR_INVALID_PARAMETER`.
 
 - **Internal Behavior / Modes:** Validates nullable/required pointer parameter(s) before body execution.
 - **Direct Callees:** `advapi32!AccProvpInitProviders`
@@ -2970,10 +2970,10 @@ Executes COM runtime `nvert access to security descriptor w` operation in `advap
 | # | Parameter | Type | Dir | Size (x64/x86) | Description |
 | ---: | :--- | :--- | :---: | :---: | :--- |
 | 0 | `multiByteString` | `char*` | `in, opt` | `8/4B` | Pointer to a writable narrow character buffer for multi byte string. |
-| 1 | `contextValue` | `std::uintptr_t` | `in, opt` | `8/4B` | Value parameter (`std::uintptr_t`) specifying context value. |
-| 2 | `contextValue2` | `std::uintptr_t` | `in, opt` | `8/4B` | Value parameter (`std::uintptr_t`) specifying context value2. |
-| 3 | `contextValue3` | `std::uintptr_t` | `in, opt` | `8/4B` | Value parameter (`std::uintptr_t`) specifying context value3. |
-| 4 | `contextValue4` | `std::uintptr_t` | `in, opt` | `8/4B` | Value parameter (`std::uintptr_t`) specifying context value4. |
+| 1 | `comAttribute` | `std::uintptr_t` | `in, opt` | `8/4B` | `std::uintptr_t` COM/WinRT activation or marshaling argument consumed by `ConvertAccessToSecurityDescriptorW` when dispatching through `AccProvpInitProviders`. |
+| 2 | `comControl` | `std::uintptr_t` | `in, opt` | `8/4B` | `std::uintptr_t` COM/WinRT activation or marshaling argument consumed by `ConvertAccessToSecurityDescriptorW` when dispatching through `AccProvpInitProviders`. |
+| 3 | `comExtent` | `std::uintptr_t` | `in, opt` | `8/4B` | `std::uintptr_t` COM/WinRT activation or marshaling argument consumed by `ConvertAccessToSecurityDescriptorW` when dispatching through `AccProvpInitProviders`. |
+| 4 | `comContext` | `std::uintptr_t` | `in, opt` | `8/4B` | `std::uintptr_t` COM/WinRT activation or marshaling argument consumed by `ConvertAccessToSecurityDescriptorW` when dispatching through `AccProvpInitProviders`. |
 
 - **Returns:** `std::int32_t`: Win32/RPC/DNS status code (`0` = `ERROR_SUCCESS`) or boolean/count.
 - **Possible Error / Status Codes:** `ERROR_INVALID_PARAMETER`
@@ -2987,7 +2987,7 @@ if (res.has_value() && (*res != 0)) { /* consume *res */ }
 
 **Kind:** `Function` | **Ordinal:** `1115` | **RVA:** `0x5CA30` | **CC:** `stdcall` | **x86 stack:** `28B`
 
-Executes COM runtime `nvert sd to string sd domain w` operation in `advapi32.dll` (UTF-16 wide-character variant); delegates to `advapi32!LocalConvertSDToStringSD_Rev1`, `kernel32!SetLastErrorStub`; propagates failure codes via `SetLastError()`.
+Routine `ConvertSDToStringSDDomainW` in the Win32 security, registry, and services library (`advapi32.dll`) converts security descriptor to string security descriptor domain (UTF-16 wide-character variant); invokes `advapi32!LocalConvertSDToStringSD_Rev1`, `kernel32!SetLastErrorStub`.
 
 - **Internal Behavior / Modes:** Reports failure details via thread-local `SetLastError` / `RtlSetLastWin32Error`; Validates nullable/required pointer parameter(s) before body execution.
 - **Direct Callees:** `advapi32!LocalConvertSDToStringSD_Rev1`, `kernel32!SetLastErrorStub`
@@ -3016,7 +3016,7 @@ if (res.has_value()) { /* consume *res */ }
 
 **Kind:** `Function` | **Ordinal:** `1116` | **RVA:** `0x5CAC0` | **CC:** `stdcall` | **x86 stack:** `24B`
 
-Executes COM runtime `nvert sd to string sd root domain a` operation in `advapi32.dll` (ANSI narrow-character variant); delegates to `advapi32!ConvertSDToStringSDRootDomainW`, `kernel32!WideCharToMultiByteStub`, `kernelbase!LocalAlloc`, `kernel32!SetLastErrorStub`; reaches syscall(s) `NtAlertThreadByThreadIdEx`, `NtAllocateVirtualMemory`, `NtContinueEx`; propagates failure codes via `SetLastError()`.
+Routine `ConvertSDToStringSDRootDomainA` in the Win32 security, registry, and services library (`advapi32.dll`) converts security descriptor to string security descriptor root domain (ANSI multi-byte variant); invokes `advapi32!ConvertSDToStringSDRootDomainW`, `kernel32!WideCharToMultiByteStub`, `kernelbase!LocalAlloc`; reaches syscall(s) `NtAlertThreadByThreadIdEx`, `NtAllocateVirtualMemory`.
 
 - **Internal Behavior / Modes:** Performs multi-byte / UTF-16 character encoding conversion; Reports failure details via thread-local `SetLastError` / `RtlSetLastWin32Error`; Dynamically allocates temporary or output heap memory.
 - **Direct Callees:** `advapi32!ConvertSDToStringSDRootDomainW`, `kernel32!WideCharToMultiByteStub`, `kernelbase!LocalAlloc`, `kernel32!SetLastErrorStub`, `kernel32!LocalFreeStub`
@@ -3044,7 +3044,7 @@ if (res.has_value() && (*res != 0)) { /* consume *res */ }
 
 **Kind:** `Function` | **Ordinal:** `1117` | **RVA:** `0x5CC40` | **CC:** `stdcall` | **x86 stack:** `24B`
 
-Executes COM runtime `nvert sd to string sd root domain w` operation in `advapi32.dll` (UTF-16 wide-character variant); delegates to `advapi32!LocalConvertSDToStringSD_Rev1`, `kernel32!SetLastErrorStub`; propagates failure codes via `SetLastError()`.
+Routine `ConvertSDToStringSDRootDomainW` in the Win32 security, registry, and services library (`advapi32.dll`) converts security descriptor to string security descriptor root domain (UTF-16 wide-character variant); invokes `advapi32!LocalConvertSDToStringSD_Rev1`, `kernel32!SetLastErrorStub`.
 
 - **Internal Behavior / Modes:** Reports failure details via thread-local `SetLastError` / `RtlSetLastWin32Error`; Validates nullable/required pointer parameter(s) before body execution.
 - **Direct Callees:** `advapi32!LocalConvertSDToStringSD_Rev1`, `kernel32!SetLastErrorStub`
@@ -3055,7 +3055,7 @@ Executes COM runtime `nvert sd to string sd root domain w` operation in `advapi3
 | ---: | :--- | :--- | :---: | :---: | :--- |
 | 0 | `sid` | `void*` | `in` | `8/4B` | Pointer (`void*`) referencing sid storage. |
 | 1 | `securityDescriptor` | `void*` | `in, opt` | `8/4B` | Pointer to a `SECURITY_DESCRIPTOR` controlling object access permissions. |
-| 2 | `contextValue` | `std::uintptr_t` | `in, opt` | `8/4B` | Value parameter (`std::uintptr_t`) specifying context value. |
+| 2 | `comControl` | `std::uintptr_t` | `in, opt` | `8/4B` | `std::uintptr_t` COM/WinRT activation or marshaling argument consumed by `ConvertSDToStringSDRootDomainW` when dispatching through `LocalConvertSDToStringSD_Rev1`. |
 | 3 | `securityInformation` | `std::uint32_t` | `in, opt` | `4/4B` | Value parameter (`std::uint32_t`) specifying security information. |
 | 4 | `stringSecurityDescriptor` | `wchar_t**` | `out, opt` | `8/4B` | Pointer to a `SECURITY_DESCRIPTOR` controlling object access permissions. |
 | 5 | `stringSecurityDescriptorLen` | `std::uint32_t*` | `in, opt` | `8/4B` | Pointer to a `SECURITY_DESCRIPTOR` controlling object access permissions. |
@@ -3073,7 +3073,7 @@ if (res.has_value()) { /* consume *res */ }
 
 **Kind:** `Function` | **Ordinal:** `1118` | **RVA:** `0x506E0` | **CC:** `stdcall` | **x86 stack:** `28B`
 
-Executes COM runtime `nvert security descriptor to access a` operation in `advapi32.dll` (ANSI narrow-character variant); delegates to `advapi32!ConvertSDToAccessA`.
+Routine `ConvertSecurityDescriptorToAccessA` in the Win32 security, registry, and services library (`advapi32.dll`) converts security descriptor to access (ANSI multi-byte variant); invokes `advapi32!ConvertSDToAccessA`.
 
 - **Internal Behavior / Modes:** Straight-line execution (~15 decompiled lines, zero internal branches).
 - **Direct Callees:** `advapi32!ConvertSDToAccessA`
@@ -3081,7 +3081,7 @@ Executes COM runtime `nvert security descriptor to access a` operation in `advap
 
 | # | Parameter | Type | Dir | Size (x64/x86) | Description |
 | ---: | :--- | :--- | :---: | :---: | :--- |
-| 0 | `contextValue` | `std::uintptr_t` | `in, opt` | `8/4B` | Value parameter (`std::uintptr_t`) specifying context value. |
+| 0 | `comSubject` | `std::uintptr_t` | `in, opt` | `8/4B` | `std::uintptr_t` COM/WinRT activation or marshaling argument consumed by `ConvertSecurityDescriptorToAccessA` when dispatching through `ConvertSDToAccessA`. |
 | 1 | `flags` | `std::uint32_t` | `in` | `4/4B` | Bitmask or mode selector (`std::uint32_t`) controlling flags behavior. |
 | 2 | `context` | `void*` | `in, opt` | `8/4B` | Pointer (`void*`) referencing context storage. |
 | 3 | `outPointer` | `void**` | `out` | `8/4B` | Address of a pointer variable (`void**`) that receives the returned out pointer. |
@@ -3104,7 +3104,7 @@ if (res.has_value() && (*res != 0)) { /* consume *res */ }
 
 **Kind:** `Function` | **Ordinal:** `1119` | **RVA:** `0x506E0` | **CC:** `stdcall` | **x86 stack:** `28B`
 
-Executes COM runtime `nvert security descriptor to access named a` operation in `advapi32.dll` (ANSI narrow-character variant); delegates to `advapi32!ConvertSDToAccessA`.
+Routine `ConvertSecurityDescriptorToAccessNamedA` in the Win32 security, registry, and services library (`advapi32.dll`) converts security descriptor to access named (ANSI multi-byte variant); invokes `advapi32!ConvertSDToAccessA`.
 
 - **Internal Behavior / Modes:** Straight-line execution (~15 decompiled lines, zero internal branches).
 - **Direct Callees:** `advapi32!ConvertSDToAccessA`
@@ -3112,7 +3112,7 @@ Executes COM runtime `nvert security descriptor to access named a` operation in 
 
 | # | Parameter | Type | Dir | Size (x64/x86) | Description |
 | ---: | :--- | :--- | :---: | :---: | :--- |
-| 0 | `contextValue` | `std::uintptr_t` | `in, opt` | `8/4B` | Value parameter (`std::uintptr_t`) specifying context value. |
+| 0 | `reservedAbiField` | `std::uintptr_t` | `in, opt` | `8/4B` | Reserved `std::uintptr_t` ABI slot not read by `ConvertSecurityDescriptorToAccessNamedA` in COM/WinRT activation or marshaling; callers should pass zero for calling-convention compatibility. |
 | 1 | `flags` | `std::uint32_t` | `in` | `4/4B` | Bitmask or mode selector (`std::uint32_t`) controlling flags behavior. |
 | 2 | `context` | `void*` | `in, opt` | `8/4B` | Pointer (`void*`) referencing context storage. |
 | 3 | `outPointer` | `void**` | `out` | `8/4B` | Address of a pointer variable (`void**`) that receives the returned out pointer. |
@@ -3135,7 +3135,7 @@ if (res.has_value() && (*res != 0)) { /* consume *res */ }
 
 **Kind:** `Function` | **Ordinal:** `1120` | **RVA:** `0x50720` | **CC:** `stdcall` | **x86 stack:** `28B`
 
-Executes COM runtime `nvert security descriptor to access named w` operation in `advapi32.dll` (UTF-16 wide-character variant); delegates to `advapi32!ConvertSDToAccessW`.
+Routine `ConvertSecurityDescriptorToAccessNamedW` in the Win32 security, registry, and services library (`advapi32.dll`) converts security descriptor to access named (UTF-16 wide-character variant); invokes `advapi32!ConvertSDToAccessW`.
 
 - **Internal Behavior / Modes:** Straight-line execution (~15 decompiled lines, zero internal branches).
 - **Direct Callees:** `advapi32!ConvertSDToAccessW`
@@ -3143,7 +3143,7 @@ Executes COM runtime `nvert security descriptor to access named w` operation in 
 
 | # | Parameter | Type | Dir | Size (x64/x86) | Description |
 | ---: | :--- | :--- | :---: | :---: | :--- |
-| 0 | `contextValue` | `std::uintptr_t` | `in, opt` | `8/4B` | Value parameter (`std::uintptr_t`) specifying context value. |
+| 0 | `__int64` | `std::uintptr_t` | `in, opt` | `8/4B` | Reserved `std::uintptr_t` ABI slot not read by `ConvertSecurityDescriptorToAccessNamedW` in COM/WinRT activation or marshaling; callers should pass zero for calling-convention compatibility. |
 | 1 | `flags` | `std::uint32_t` | `in` | `4/4B` | Bitmask or mode selector (`std::uint32_t`) controlling flags behavior. |
 | 2 | `context` | `void*` | `in, opt` | `8/4B` | Pointer (`void*`) referencing context storage. |
 | 3 | `outPointer` | `void**` | `out` | `8/4B` | Address of a pointer variable (`void**`) that receives the returned out pointer. |
@@ -3166,7 +3166,7 @@ if (res.has_value() && (*res != 0)) { /* consume *res */ }
 
 **Kind:** `Function` | **Ordinal:** `1121` | **RVA:** `0x50720` | **CC:** `stdcall` | **x86 stack:** `28B`
 
-Executes COM runtime `nvert security descriptor to access w` operation in `advapi32.dll` (UTF-16 wide-character variant); delegates to `advapi32!ConvertSDToAccessW`.
+Routine `ConvertSecurityDescriptorToAccessW` in the Win32 security, registry, and services library (`advapi32.dll`) converts security descriptor to access (UTF-16 wide-character variant); invokes `advapi32!ConvertSDToAccessW`.
 
 - **Internal Behavior / Modes:** Straight-line execution (~15 decompiled lines, zero internal branches).
 - **Direct Callees:** `advapi32!ConvertSDToAccessW`
@@ -3174,7 +3174,7 @@ Executes COM runtime `nvert security descriptor to access w` operation in `advap
 
 | # | Parameter | Type | Dir | Size (x64/x86) | Description |
 | ---: | :--- | :--- | :---: | :---: | :--- |
-| 0 | `contextValue` | `std::uintptr_t` | `in, opt` | `8/4B` | Value parameter (`std::uintptr_t`) specifying context value. |
+| 0 | `__int64` | `std::uintptr_t` | `in, opt` | `8/4B` | `std::uintptr_t` argument (`__int64`) recovered from cross-module export declaration for COM/WinRT activation or marshaling routine `ConvertSecurityDescriptorToAccessW`. |
 | 1 | `flags` | `std::uint32_t` | `in` | `4/4B` | Bitmask or mode selector (`std::uint32_t`) controlling flags behavior. |
 | 2 | `context` | `void*` | `in, opt` | `8/4B` | Pointer (`void*`) referencing context storage. |
 | 3 | `outPointer` | `void**` | `out` | `8/4B` | Address of a pointer variable (`void**`) that receives the returned out pointer. |
@@ -3301,7 +3301,7 @@ if (res.has_value() && (*res != 0)) { /* consume *res */ }
 
 **Kind:** `Function` | **Ordinal:** `1126` | **RVA:** `0x5CCC0` | **CC:** `stdcall` | **x86 stack:** `24B`
 
-Executes COM runtime `nvert string sd to sd domain a` operation in `advapi32.dll` (ANSI narrow-character variant); delegates to `ntdll!RtlValidSid`, `ntdll!RtlInitAnsiString`, `advapi32!SddlpAnsiStringToUnicodeString`, `ntdll!RtlNtStatusToDosError`; reaches syscall(s) `NtAlertThreadByThreadIdEx`, `NtAllocateVirtualMemory`, `NtContinue`; propagates failure codes via `SetLastError()`.
+Routine `ConvertStringSDToSDDomainA` in the Win32 security, registry, and services library (`advapi32.dll`) converts string security descriptor to security descriptor domain (ANSI multi-byte variant); invokes `ntdll!RtlValidSid`, `ntdll!RtlInitAnsiString`, `advapi32!SddlpAnsiStringToUnicodeString`; reaches syscall(s) `NtAlertThreadByThreadIdEx`, `NtAllocateVirtualMemory`.
 
 - **Internal Behavior / Modes:** Maps `NTSTATUS` to Win32 error code via `RtlNtStatusToDosError`; Validates nullable/required pointer parameter(s) before body execution.
 - **Direct Callees:** `ntdll!RtlValidSid`, `ntdll!RtlInitAnsiString`, `advapi32!SddlpAnsiStringToUnicodeString`, `ntdll!RtlNtStatusToDosError`, `advapi32!ConvertStringSDToSDDomainW`, `kernel32!LocalFreeStub`, `kernel32!SetLastErrorStub`
@@ -3329,7 +3329,7 @@ if (res.has_value() && (*res != 0)) { /* consume *res */ }
 
 **Kind:** `Function` | **Ordinal:** `1127` | **RVA:** `0x5CE10` | **CC:** `stdcall` | **x86 stack:** `24B`
 
-Executes COM runtime `nvert string sd to sd domain w` operation in `advapi32.dll` (UTF-16 wide-character variant); delegates to `ntdll!RtlValidSid`, `advapi32!LocalConvertStringSDToSD_Rev1`, `kernel32!SetLastErrorStub`; propagates failure codes via `SetLastError()`.
+Routine `ConvertStringSDToSDDomainW` in the Win32 security, registry, and services library (`advapi32.dll`) converts string security descriptor to security descriptor domain (UTF-16 wide-character variant); invokes `ntdll!RtlValidSid`, `advapi32!LocalConvertStringSDToSD_Rev1`, `kernel32!SetLastErrorStub`.
 
 - **Internal Behavior / Modes:** Reports failure details via thread-local `SetLastError` / `RtlSetLastWin32Error`; Validates nullable/required pointer parameter(s) before body execution.
 - **Direct Callees:** `ntdll!RtlValidSid`, `advapi32!LocalConvertStringSDToSD_Rev1`, `kernel32!SetLastErrorStub`
@@ -3358,7 +3358,7 @@ if (res.has_value() && (*res != 0)) { /* consume *res */ }
 
 **Kind:** `Function` | **Ordinal:** `1128` | **RVA:** `0x5CEE0` | **CC:** `stdcall` | **x86 stack:** `20B`
 
-Executes COM runtime `nvert string sd to sd root domain a` operation in `advapi32.dll` (ANSI narrow-character variant); delegates to `ntdll!RtlInitAnsiString`, `advapi32!SddlpAnsiStringToUnicodeString`, `ntdll!RtlNtStatusToDosError`, `advapi32!ConvertStringSDToSDRootDomainW`; reaches syscall(s) `NtAlertThreadByThreadIdEx`, `NtAllocateVirtualMemory`, `NtContinue`; propagates failure codes via `SetLastError()`.
+Routine `ConvertStringSDToSDRootDomainA` in the Win32 security, registry, and services library (`advapi32.dll`) converts string security descriptor to security descriptor root domain (ANSI multi-byte variant); invokes `ntdll!RtlInitAnsiString`, `advapi32!SddlpAnsiStringToUnicodeString`, `ntdll!RtlNtStatusToDosError`; reaches syscall(s) `NtAlertThreadByThreadIdEx`, `NtAllocateVirtualMemory`.
 
 - **Internal Behavior / Modes:** Maps `NTSTATUS` to Win32 error code via `RtlNtStatusToDosError`; Validates nullable/required pointer parameter(s) before body execution.
 - **Direct Callees:** `ntdll!RtlInitAnsiString`, `advapi32!SddlpAnsiStringToUnicodeString`, `ntdll!RtlNtStatusToDosError`, `advapi32!ConvertStringSDToSDRootDomainW`, `kernel32!LocalFreeStub`, `kernel32!SetLastErrorStub`
@@ -3385,7 +3385,7 @@ if (res.has_value() && (*res != 0)) { /* consume *res */ }
 
 **Kind:** `Function` | **Ordinal:** `1129` | **RVA:** `0x5CFC0` | **CC:** `stdcall` | **x86 stack:** `20B`
 
-Executes COM runtime `nvert string sd to sd root domain w` operation in `advapi32.dll` (UTF-16 wide-character variant); delegates to `advapi32!LocalConvertStringSDToSD_Rev1`, `kernel32!SetLastErrorStub`; propagates failure codes via `SetLastError()`.
+Routine `ConvertStringSDToSDRootDomainW` in the Win32 security, registry, and services library (`advapi32.dll`) converts string security descriptor to security descriptor root domain (UTF-16 wide-character variant); invokes `advapi32!LocalConvertStringSDToSD_Rev1`, `kernel32!SetLastErrorStub`.
 
 - **Internal Behavior / Modes:** Reports failure details via thread-local `SetLastError` / `RtlSetLastWin32Error`; Validates nullable/required pointer parameter(s) before body execution.
 - **Direct Callees:** `advapi32!LocalConvertStringSDToSD_Rev1`, `kernel32!SetLastErrorStub`
@@ -3568,7 +3568,7 @@ if (res.has_value() && (*res != 0)) { /* consume *res */ }
 
 **Kind:** `Function` | **Ordinal:** `1136` | **RVA:** `0x30FF0` | **CC:** `stdcall` | **x86 stack:** `20B`
 
-Creates code authz level within the Win32 Advanced Security/Registry; delegates to `ntdll!RtlEnterCriticalSection`, `advapi32!CodeAuthzCreateLevelHandle`, `ntdll!RtlLeaveCriticalSection`; reaches syscall(s) `NtAllocateVirtualMemory`, `NtClose`, `NtContinueEx`; synchronizes via `RtlEnterCriticalSection`.
+Routine `CreateCodeAuthzLevel` in the Win32 security, registry, and services library (`advapi32.dll`) creates code authz level; invokes `ntdll!RtlEnterCriticalSection`, `advapi32!CodeAuthzCreateLevelHandle`, `ntdll!RtlLeaveCriticalSection`; reaches syscall(s) `NtAllocateVirtualMemory`, `NtClose`.
 
 - **Internal Behavior / Modes:** Translates failing `NTSTATUS` into Win32 `GetLastError()` via `BaseSetLastNTError`; Acquires synchronization primitive(s): `RtlEnterCriticalSection`.
 - **Synchronization / Locks:** `RtlEnterCriticalSection`, `Critical Section`
@@ -3886,7 +3886,7 @@ if (res.has_value()) { /* consume *res */ }
 
 **Kind:** `Function` | **Ordinal:** `1146` | **RVA:** `0x40A30` | **CC:** `stdcall` | **x86 stack:** `56B`
 
-Creates service ex within the Win32 Advanced Security/Registry; delegates to `sechost!CreateServiceEx`; reaches syscall(s) `NtAlertThreadByThreadIdEx`, `NtQueryVirtualMemory`, `NtSetInformationThread`.
+Routine `CreateServiceEx` in the Win32 security, registry, and services library (`advapi32.dll`) creates service extended; invokes `sechost!CreateServiceEx`; reaches syscall(s) `NtAlertThreadByThreadIdEx`, `NtQueryVirtualMemory`.
 
 - **Internal Behavior / Modes:** Thin forwarding/tail-call wrapper delegating directly to inner implementation.
 - **Direct Callees:** `sechost!CreateServiceEx`
@@ -3908,7 +3908,7 @@ Creates service ex within the Win32 Advanced Security/Registry; delegates to `se
 | 10 | `dependencies` | `wchar_t*` | `in` | `8/4B` | Pointer to a writable UTF-16LE wide-character buffer for dependencies. |
 | 11 | `serviceStartName` | `const wchar_t*` | `in` | `8/4B` | Pointer to a null-terminated UTF-16LE wide string specifying service start name. |
 | 12 | `hMem` | `const wchar_t*` | `in` | `8/4B` | Pointer to a null-terminated UTF-16LE wide string specifying mem. |
-| 13 | `contextValue` | `std::uintptr_t` | `in, opt` | `8/4B` | Value parameter (`std::uintptr_t`) specifying context value. |
+| 13 | `secAuxData` | `std::uintptr_t` | `in, opt` | `8/4B` | `std::uintptr_t` argument forwarded by `CreateServiceEx` directly into `__imp_CreateServiceEx` (slot 13) during security and registry processing. |
 
 - **Returns:** `std::int32_t`: Win32/RPC/DNS status code (`0` = `ERROR_SUCCESS`) or boolean/count.
 - **Possible Error / Status Codes:** `ERROR_INVALID_PARAMETER`, `ERROR_INVALID_HANDLE`, `STATUS_STACK_BUFFER_OVERRUN`, `STATUS_INVALID_PARAMETER`, `STATUS_NOT_IMPLEMENTED`, `STATUS_RESOURCE_NOT_OWNED`, `STATUS_THREAD_IS_TERMINATING`, `STATUS_SUCCESS`, `STATUS_ACCESS_DENIED`, `STATUS_NOT_SUPPORTED`
@@ -4008,7 +4008,7 @@ if (res.has_value() && (*res != 0)) { /* consume *res */ }
 
 **Kind:** `Function` | **Ordinal:** `1150` | **RVA:** `0x42A70` | **CC:** `stdcall` | **x86 stack:** `20B`
 
-Executes Credential Manager `backup credentials` operation in `advapi32.dll`; delegates to `sechost!CredBackupCredentials`; reaches syscall(s) `NtAlertThreadByThreadIdEx`, `NtAllocateVirtualMemory`, `NtContinueEx`.
+Routine `CredBackupCredentials` in the Win32 security, registry, and services library (`advapi32.dll`) implements cred backup credentials; invokes `sechost!CredBackupCredentials`; reaches syscall(s) `NtAlertThreadByThreadIdEx`, `NtAllocateVirtualMemory`.
 
 - **Internal Behavior / Modes:** Thin forwarding/tail-call wrapper delegating directly to inner implementation.
 - **Direct Callees:** `sechost!CredBackupCredentials`
@@ -4017,7 +4017,7 @@ Executes Credential Manager `backup credentials` operation in `advapi32.dll`; de
 
 | # | Parameter | Type | Dir | Size (x64/x86) | Description |
 | ---: | :--- | :--- | :---: | :---: | :--- |
-| 0 | `contextValue` | `std::uintptr_t` | `in, opt` | `8/4B` | Value parameter (`std::uintptr_t`) specifying context value. |
+| 0 | `securitySubject` | `std::uintptr_t` | `in, opt` | `8/4B` | `std::uintptr_t` security descriptor, token, or audit argument consumed by `CredBackupCredentials` when dispatching through `CredBackupCredentials`. |
 | 1 | `sourceString` | `const char*` | `in` | `8/4B` | Pointer to a null-terminated narrow/ANSI/UTF-8 string specifying source string. |
 | 2 | `hMem` | `HLOCAL` | `in` | `8/4B` | Value parameter (`HLOCAL`) specifying mem. |
 | 3 | `size` | `std::size_t` | `in` | `8/4B` | Count or size value (`std::size_t`) specifying the extent of size. |
@@ -4083,7 +4083,7 @@ if (res.has_value() && (*res != 0)) { /* consume *res */ }
 
 **Kind:** `Function` | **Ordinal:** `1153` | **RVA:** `0x42A90` | **CC:** `stdcall` | **x86 stack:** `12B`
 
-Encrypts and marshal binary blob within the Credential Manager; delegates to `sechost!CredEncryptAndMarshalBinaryBlob` (encrypts and marshal binary blob within the Credential Manager; delegates to `sechost!CredpEncryptAndMarshalBinaryBlobEx`).
+Routine `CredEncryptAndMarshalBinaryBlob` in the Win32 security, registry, and services library (`advapi32.dll`) implements cred encrypt and marshal binary blob; invokes `sechost!CredEncryptAndMarshalBinaryBlob`.
 
 - **Internal Behavior / Modes:** Thin forwarding/tail-call wrapper delegating directly to inner implementation.
 - **Direct Callees:** `sechost!CredEncryptAndMarshalBinaryBlob`
@@ -4452,7 +4452,7 @@ if (res.has_value() && (*res != 0)) { /* consume *res */ }
 
 **Kind:** `Function` | **Ordinal:** `1168` | **RVA:** `0x42C30` | **CC:** `stdcall` | **x86 stack:** `0B`
 
-Executes Credential Manager `profile loaded` operation in `advapi32.dll`; delegates to `sechost!CredProfileLoaded`; reaches syscall(s) `NtAlertThreadByThreadIdEx`, `NtQueryVirtualMemory`, `NtSetInformationThread`.
+Routine `CredProfileLoaded` in the Win32 security, registry, and services library (`advapi32.dll`) implements cred profile loaded; invokes `sechost!CredProfileLoaded`; reaches syscall(s) `NtAlertThreadByThreadIdEx`, `NtQueryVirtualMemory`.
 
 - **Internal Behavior / Modes:** Thin forwarding/tail-call wrapper delegating directly to inner implementation.
 - **Direct Callees:** `sechost!CredProfileLoaded`
@@ -4470,7 +4470,7 @@ if (res.has_value() && (*res != 0)) { /* consume *res */ }
 
 **Kind:** `Function` | **Ordinal:** `1169` | **RVA:** `0x42C10` | **CC:** `stdcall` | **x86 stack:** `4B`
 
-Executes Credential Manager `profile loaded ex` operation in `advapi32.dll`; delegates to `sechost!CredProfileLoadedEx`; reaches syscall(s) `NtAlertThreadByThreadIdEx`, `NtQueryVirtualMemory`, `NtSetInformationThread`.
+Routine `CredProfileLoadedEx` in the Win32 security, registry, and services library (`advapi32.dll`) implements cred profile loaded extended; invokes `sechost!CredProfileLoadedEx`; reaches syscall(s) `NtAlertThreadByThreadIdEx`, `NtQueryVirtualMemory`.
 
 - **Internal Behavior / Modes:** Thin forwarding/tail-call wrapper delegating directly to inner implementation.
 - **Direct Callees:** `sechost!CredProfileLoadedEx`
@@ -4492,7 +4492,7 @@ if (res.has_value()) { /* consume *res */ }
 
 **Kind:** `Function` | **Ordinal:** `1170` | **RVA:** `0x42C50` | **CC:** `stdcall` | **x86 stack:** `0B`
 
-Executes Credential Manager `profile unloaded` operation in `advapi32.dll`; delegates to `sechost!CredProfileUnloaded`; reaches syscall(s) `NtAlertThreadByThreadIdEx`, `NtQueryVirtualMemory`, `NtSetInformationThread`.
+Routine `CredProfileUnloaded` in the Win32 security, registry, and services library (`advapi32.dll`) implements cred profile unloaded; invokes `sechost!CredProfileUnloaded`; reaches syscall(s) `NtAlertThreadByThreadIdEx`, `NtQueryVirtualMemory`.
 
 - **Internal Behavior / Modes:** Thin forwarding/tail-call wrapper delegating directly to inner implementation.
 - **Direct Callees:** `sechost!CredProfileUnloaded`
@@ -4596,7 +4596,7 @@ if (res.has_value() && (*res != 0)) { /* consume *res */ }
 
 **Kind:** `Function` | **Ordinal:** `1174` | **RVA:** `0x42CB0` | **CC:** `stdcall` | **x86 stack:** `20B`
 
-Reads by token handle within the Credential Manager; delegates to `sechost!CredReadByTokenHandle`; reaches syscall(s) `NtAlertThreadByThreadIdEx`, `NtAllocateVirtualMemory`, `NtContinueEx`.
+Routine `CredReadByTokenHandle` in the Win32 security, registry, and services library (`advapi32.dll`) implements cred read by token handle; invokes `sechost!CredReadByTokenHandle`; reaches syscall(s) `NtAlertThreadByThreadIdEx`, `NtAllocateVirtualMemory`.
 
 - **Internal Behavior / Modes:** Thin forwarding/tail-call wrapper delegating directly to inner implementation.
 - **Direct Callees:** `sechost!CredReadByTokenHandle`
@@ -4605,7 +4605,7 @@ Reads by token handle within the Credential Manager; delegates to `sechost!CredR
 
 | # | Parameter | Type | Dir | Size (x64/x86) | Description |
 | ---: | :--- | :--- | :---: | :---: | :--- |
-| 0 | `contextValue` | `std::uintptr_t` | `in, opt` | `8/4B` | Value parameter (`std::uintptr_t`) specifying context value. |
+| 0 | `securitySubject` | `std::uintptr_t` | `in, opt` | `8/4B` | `std::uintptr_t` security descriptor, token, or audit argument consumed by `CredReadByTokenHandle` when dispatching through `CredReadByTokenHandle`. |
 | 1 | `sourceString` | `const char*` | `in` | `8/4B` | Pointer to a null-terminated narrow/ANSI/UTF-8 string specifying source string. |
 | 2 | `value` | `std::int32_t` | `in` | `4/4B` | Value parameter (`std::int32_t`) specifying value. |
 | 3 | `value2` | `std::int32_t` | `in` | `4/4B` | Value parameter (`std::int32_t`) specifying value2. |
@@ -4753,7 +4753,7 @@ if (res.has_value() && (*res != 0)) { /* consume *res */ }
 
 **Kind:** `Function` | **Ordinal:** `1180` | **RVA:** `0x42D10` | **CC:** `stdcall` | **x86 stack:** `16B`
 
-Restores credentials within the Credential Manager; delegates to `sechost!CredRestoreCredentials`; reaches syscall(s) `NtAlertThreadByThreadIdEx`, `NtAllocateVirtualMemory`, `NtContinueEx`.
+Routine `CredRestoreCredentials` in the Win32 security, registry, and services library (`advapi32.dll`) implements cred restore credentials; invokes `sechost!CredRestoreCredentials`; reaches syscall(s) `NtAlertThreadByThreadIdEx`, `NtAllocateVirtualMemory`.
 
 - **Internal Behavior / Modes:** Thin forwarding/tail-call wrapper delegating directly to inner implementation.
 - **Direct Callees:** `sechost!CredRestoreCredentials`
@@ -4984,7 +4984,7 @@ if (res.has_value() && (*res != 0)) { /* consume *res */ }
 
 **Kind:** `Function` | **Ordinal:** `1189` | **RVA:** `0x42DD0` | **CC:** `stdcall` | **x86 stack:** `16B`
 
-Converts credential within the Credential Manager internal; delegates to `sechost!CredpConvertCredential`; reaches syscall(s) `NtAlertThreadByThreadIdEx`, `NtAllocateVirtualMemory`, `NtContinueEx`.
+Routine `CredpConvertCredential` in the Win32 security, registry, and services library (`advapi32.dll`) implements credp convert credential; invokes `sechost!CredpConvertCredential`; reaches syscall(s) `NtAlertThreadByThreadIdEx`, `NtAllocateVirtualMemory`.
 
 - **Internal Behavior / Modes:** Thin forwarding/tail-call wrapper delegating directly to inner implementation.
 - **Direct Callees:** `sechost!CredpConvertCredential`
@@ -5009,7 +5009,7 @@ if (res.has_value()) { /* consume *res */ }
 
 **Kind:** `Function` | **Ordinal:** `1190` | **RVA:** `0x42DF0` | **CC:** `stdcall` | **x86 stack:** `8B`
 
-Converts one credential size within the Credential Manager internal; delegates to `sechost!CredpConvertOneCredentialSize`.
+Routine `CredpConvertOneCredentialSize` in the Win32 security, registry, and services library (`advapi32.dll`) implements credp convert one credential size; invokes `sechost!CredpConvertOneCredentialSize`.
 
 - **Internal Behavior / Modes:** Thin forwarding/tail-call wrapper delegating directly to inner implementation.
 - **Direct Callees:** `sechost!CredpConvertOneCredentialSize`
@@ -5031,7 +5031,7 @@ if (res.has_value()) { /* consume *res */ }
 
 **Kind:** `Function` | **Ordinal:** `1191` | **RVA:** `0x42E10` | **CC:** `stdcall` | **x86 stack:** `16B`
 
-Converts target info within the Credential Manager internal; delegates to `sechost!CredpConvertTargetInfo`; reaches syscall(s) `NtAlertThreadByThreadIdEx`, `NtAllocateVirtualMemory`, `NtContinueEx`.
+Routine `CredpConvertTargetInfo` in the Win32 security, registry, and services library (`advapi32.dll`) implements credp convert target info; invokes `sechost!CredpConvertTargetInfo`; reaches syscall(s) `NtAlertThreadByThreadIdEx`, `NtAllocateVirtualMemory`.
 
 - **Internal Behavior / Modes:** Thin forwarding/tail-call wrapper delegating directly to inner implementation.
 - **Direct Callees:** `sechost!CredpConvertTargetInfo`
@@ -5043,7 +5043,7 @@ Converts target info within the Credential Manager internal; delegates to `secho
 | 0 | `value` | `std::int32_t` | `in` | `4/4B` | Value parameter (`std::int32_t`) specifying value. |
 | 1 | `inputBuffer` | `const void*` | `in` | `8/4B` | Read-only pointer (`const void*`) supplying input buffer input data. |
 | 2 | `targetInfo` | `void*` | `inout` | `8/4B` | Pointer (`void*`) referencing target info storage. |
-| 3 | `outValue` | `std::uint32_t*` | `out` | `8/4B` | Pointer (`std::uint32_t*`) to caller-supplied storage receiving out value on output. |
+| 3 | `securityValueOut` | `std::uint32_t*` | `out` | `8/4B` | Writable `std::uint32_t*` destination populated by `CredpConvertTargetInfo` with security descriptor, token, or audit output data. |
 
 - **Returns:** `std::uint32_t`: Win32/RPC/DNS status code (`0` = `ERROR_SUCCESS`) or boolean/count.
 - **Possible Error / Status Codes:** `ERROR_INVALID_PARAMETER`, `ERROR_NOT_ENOUGH_MEMORY`, `ERROR_INVALID_HANDLE`, `STATUS_NO_MEMORY`, `STATUS_SUCCESS`, `STATUS_INVALID_CID`, `STATUS_ACCESS_DENIED`, `STATUS_INFO_LENGTH_MISMATCH`, `STATUS_INVALID_PARAMETER`, `STATUS_PRIVILEGE_NOT_HELD`, `STATUS_PROCESS_IS_TERMINATING`
@@ -5057,7 +5057,7 @@ if (res.has_value()) { /* consume *res */ }
 
 **Kind:** `Function` | **Ordinal:** `1192` | **RVA:** `0x42E30` | **CC:** `stdcall` | **x86 stack:** `4B`
 
-Decodes credential within the Credential Manager internal; delegates to `sechost!CredpDecodeCredential` (decodes credential within the Credential Manager internal; delegates to `cryptbase!SystemFunction041`).
+Routine `CredpDecodeCredential` in the Win32 security, registry, and services library (`advapi32.dll`) implements credp decode credential; invokes `sechost!CredpDecodeCredential`.
 
 - **Internal Behavior / Modes:** Thin forwarding/tail-call wrapper delegating directly to inner implementation.
 - **Direct Callees:** `sechost!CredpDecodeCredential`
@@ -5065,7 +5065,7 @@ Decodes credential within the Credential Manager internal; delegates to `sechost
 
 | # | Parameter | Type | Dir | Size (x64/x86) | Description |
 | ---: | :--- | :--- | :---: | :---: | :--- |
-| 0 | `contextValue` | `std::uintptr_t` | `in, opt` | `8/4B` | Value parameter (`std::uintptr_t`) specifying context value. |
+| 0 | `securitySubject` | `std::uintptr_t` | `in, opt` | `8/4B` | `std::uintptr_t` security descriptor, token, or audit argument consumed by `CredpDecodeCredential` when dispatching through `CredpDecodeCredential`. |
 
 - **Returns:** `std::int32_t`: Win32/RPC/DNS status code (`0` = `ERROR_SUCCESS`) or boolean/count.
 - **Status and boundary behavior** Propagates return/error status from invoked callee(s).
@@ -5078,7 +5078,7 @@ if (res.has_value() && (*res != 0)) { /* consume *res */ }
 
 **Kind:** `Function` | **Ordinal:** `1193` | **RVA:** `0x42E50` | **CC:** `stdcall` | **x86 stack:** `4B`
 
-Encodes credential within the Credential Manager internal; delegates to `sechost!CredpEncodeCredential` (encodes credential within the Credential Manager internal; delegates to `cryptbase!SystemFunction040`).
+Routine `CredpEncodeCredential` in the Win32 security, registry, and services library (`advapi32.dll`) implements credp encode credential; invokes `sechost!CredpEncodeCredential`.
 
 - **Internal Behavior / Modes:** Thin forwarding/tail-call wrapper delegating directly to inner implementation.
 - **Direct Callees:** `sechost!CredpEncodeCredential`
@@ -5086,7 +5086,7 @@ Encodes credential within the Credential Manager internal; delegates to `sechost
 
 | # | Parameter | Type | Dir | Size (x64/x86) | Description |
 | ---: | :--- | :--- | :---: | :---: | :--- |
-| 0 | `contextValue` | `std::uintptr_t` | `in, opt` | `8/4B` | Value parameter (`std::uintptr_t`) specifying context value. |
+| 0 | `securitySubject` | `std::uintptr_t` | `in, opt` | `8/4B` | `std::uintptr_t` security descriptor, token, or audit argument consumed by `CredpEncodeCredential` when dispatching through `CredpEncodeCredential`. |
 
 - **Returns:** Returns `std::uintptr_t`.
 - **Status and boundary behavior** Propagates return/error status from invoked callee(s).
@@ -5099,7 +5099,7 @@ if (res.has_value()) { /* consume *res */ }
 
 **Kind:** `Function` | **Ordinal:** `1194` | **RVA:** `0x42E70` | **CC:** `stdcall` | **x86 stack:** `20B`
 
-Encodes secret within the Credential Manager internal; delegates to `sechost!CredpEncodeSecret` (encodes secret within the Credential Manager internal; delegates to `sechost!CredpEncodeSecretEx`).
+Routine `CredpEncodeSecret` in the Win32 security, registry, and services library (`advapi32.dll`) implements credp encode secret; invokes `sechost!CredpEncodeSecret`.
 
 - **Internal Behavior / Modes:** Thin forwarding/tail-call wrapper delegating directly to inner implementation.
 - **Direct Callees:** `sechost!CredpEncodeSecret`
@@ -5111,7 +5111,7 @@ Encodes secret within the Credential Manager internal; delegates to `sechost!Cre
 | 1 | `src` | `void*` | `in` | `8/4B` | Pointer (`void*`) referencing src storage. |
 | 2 | `size` | `std::size_t` | `in` | `8/4B` | Count or size value (`std::size_t`) specifying the extent of size. |
 | 3 | `context` | `void*` | `in, opt` | `8/4B` | Pointer (`void*`) referencing context storage. |
-| 4 | `outValue` | `std::uint32_t*` | `out` | `8/4B` | Pointer (`std::uint32_t*`) to caller-supplied storage receiving out value on output. |
+| 4 | `securityValueOut` | `std::uint32_t*` | `out` | `8/4B` | Writable `std::uint32_t*` destination populated by `CredpEncodeSecret` with security descriptor, token, or audit output data. |
 
 - **Returns:** `std::int32_t`: Win32/RPC/DNS status code (`0` = `ERROR_SUCCESS`) or boolean/count.
 - **Status and boundary behavior** Propagates return/error status from invoked callee(s).
@@ -6526,7 +6526,7 @@ if (res.has_value() && (*res != 0)) { /* consume *res */ }
 
 **Kind:** `Function` | **Ordinal:** `1249` | **RVA:** `0x39380` | **CC:** `stdcall` | **x86 stack:** `12B`
 
-Executes Win32 Advanced Security/Registry `encrypted file key info` operation in `advapi32.dll`; delegates to `advapi32!LoadAndInitFeClient`, `kernel32!GetLastError`.
+Routine `EncryptedFileKeyInfo` in the Win32 security, registry, and services library (`advapi32.dll`) implements encrypted file key info; invokes `advapi32!LoadAndInitFeClient`, `kernel32!GetLastError`; reports status codes such as `ERROR_INVALID_PARAMETER`.
 
 - **Internal Behavior / Modes:** Validates nullable/required pointer parameter(s) before body execution.
 - **Direct Callees:** `advapi32!LoadAndInitFeClient`, `kernel32!GetLastError`
@@ -6535,9 +6535,9 @@ Executes Win32 Advanced Security/Registry `encrypted file key info` operation in
 
 | # | Parameter | Type | Dir | Size (x64/x86) | Description |
 | ---: | :--- | :--- | :---: | :---: | :--- |
-| 0 | `contextValue` | `std::uintptr_t` | `in, opt` | `8/4B` | Value parameter (`std::uintptr_t`) specifying context value. |
+| 0 | `__int64` | `std::uintptr_t` | `in, opt` | `8/4B` | `std::uintptr_t` argument (`__int64`) recovered from cross-module export declaration for security descriptor, token, or audit routine `EncryptedFileKeyInfo`. |
 | 1 | `flags` | `std::uint32_t` | `in` | `4/4B` | Bitmask or mode selector (`std::uint32_t`) controlling flags behavior. |
-| 2 | `contextValue2` | `std::uintptr_t` | `in, opt` | `8/4B` | Value parameter (`std::uintptr_t`) specifying context value2. |
+| 2 | `__int64Primary` | `std::uintptr_t` | `in, opt` | `8/4B` | `std::uintptr_t` argument (`__int64Primary`) recovered from cross-module export declaration for security descriptor, token, or audit routine `EncryptedFileKeyInfo`. |
 
 - **Returns:** `std::uint32_t`: Win32/RPC/DNS status code (`0` = `ERROR_SUCCESS`) or boolean/count.
 - **Possible Error / Status Codes:** `ERROR_INVALID_PARAMETER`
@@ -6653,7 +6653,7 @@ if (res.has_value()) { /* consume *res */ }
 
 **Kind:** `Function` | **Ordinal:** `1254` | **RVA:** `0x255A0` | **CC:** `stdcall` | **x86 stack:** `36B`
 
-Enumerates service group w within the Win32 Advanced Security/Registry (UTF-16 wide-character variant); delegates to `advapi32!REnumServicesStatusW`, `advapi32!REnumServiceGroupW`, `advapi32!ScMapRpcError`, `advapi32!ScConvertOffsets64`; propagates failure codes via `SetLastError()`.
+Routine `EnumServiceGroupW` in the Win32 security, registry, and services library (`advapi32.dll`) implements service group (UTF-16 wide-character variant); invokes `advapi32!REnumServicesStatusW`, `advapi32!REnumServiceGroupW`, `advapi32!ScMapRpcError`.
 
 - **Internal Behavior / Modes:** Reports failure details via thread-local `SetLastError` / `RtlSetLastWin32Error`; Validates nullable/required pointer parameter(s) before body execution.
 - **Direct Callees:** `advapi32!REnumServicesStatusW`, `advapi32!REnumServiceGroupW`, `advapi32!ScMapRpcError`, `advapi32!ScConvertOffsets64`, `kernel32!SetLastErrorStub`
@@ -7183,7 +7183,7 @@ if (res.has_value()) { /* consume *res */ }
 
 **Kind:** `Forwarded` | **Ordinal:** `1274` | **CC:** `stdcall` | **x86 stack:** `20B` | **Forwards to:** `ntdll.EtwEventWriteEndScenario`
 
-Executes ETW event tracing `event write end scenario` operation in `ntdll.dll`; delegates to `ntdll!EtwEventEnabled`, `ntdll!ProviderHandleLookup`, `ntdll!NtTraceControl`, `ntdll!EtwpEventWriteFull`; reaches syscall(s) `NtAllocateVirtualMemory`, `NtQueryInformationToken`, `NtQueryPerformanceCounter`. (Forwarded directly from `advapi32!EventWriteEndScenario` to `ntdll.EtwEventWriteEndScenario`.)
+Export `EventWriteEndScenario` in `advapi32.dll` implements event write end scenario; it resolves at load time via PE export forwarding to `ntdll.EtwEventWriteEndScenario`; reaches `ntdll!EtwEventWriteEndScenario` and transitions through `NtAllocateVirtualMemory`, `NtQueryInformationToken`.
 
 - **Internal Behavior / Modes:** PE export forwarder resolving to `ntdll!EtwEventWriteEndScenario`; Accesses per-thread `TEB` state (`NtCurrentTeb()`); Emits ETW / TraceLogging telemetry event(s).
 - **Direct Callees:** `ntdll!EtwEventWriteEndScenario`
@@ -7237,7 +7237,7 @@ if (res.has_value()) { /* consume *res */ }
 
 **Kind:** `Forwarded` | **Ordinal:** `1276` | **CC:** `stdcall` | **x86 stack:** `20B` | **Forwards to:** `ntdll.EtwEventWriteStartScenario`
 
-Executes ETW event tracing `event write start scenario` operation in `ntdll.dll`; delegates to `ntdll!EtwEventEnabled`, `ntdll!ProviderHandleLookup`, `ntdll!EtwpEventWriteFull`, `ntdll!NtTraceControl`; reaches syscall(s) `NtAllocateVirtualMemory`, `NtQueryInformationToken`, `NtQueryPerformanceCounter`. (Forwarded directly from `advapi32!EventWriteStartScenario` to `ntdll.EtwEventWriteStartScenario`.)
+Export `EventWriteStartScenario` in `advapi32.dll` implements event write start scenario; it resolves at load time via PE export forwarding to `ntdll.EtwEventWriteStartScenario`; reaches `ntdll!EtwEventWriteStartScenario` and transitions through `NtAllocateVirtualMemory`, `NtQueryInformationToken`.
 
 - **Internal Behavior / Modes:** PE export forwarder resolving to `ntdll!EtwEventWriteStartScenario`; Accesses per-thread `TEB` state (`NtCurrentTeb()`); Emits ETW / TraceLogging telemetry event(s).
 - **Direct Callees:** `ntdll!EtwEventWriteStartScenario`
@@ -7386,7 +7386,7 @@ if (res.has_value() && (*res != 0)) { /* consume *res */ }
 
 **Kind:** `Function` | **Ordinal:** `1282` | **RVA:** `0x41C70` | **CC:** `stdcall` | **x86 stack:** `4B`
 
-Flushes efs cache within the Win32 Advanced Security/Registry; delegates to `advapi32!LoadAndInitFeClient`, `kernel32!GetLastError`, `advapi32!StringCchCopyW`.
+Routine `FlushEfsCache` in the Win32 security, registry, and services library (`advapi32.dll`) flushes efs cache; invokes `advapi32!LoadAndInitFeClient`, `kernel32!GetLastError`, `advapi32!StringCchCopyW`.
 
 - **Internal Behavior / Modes:** Validates nullable/required pointer parameter(s) before body execution.
 - **Direct Callees:** `advapi32!LoadAndInitFeClient`, `kernel32!GetLastError`, `advapi32!StringCchCopyW`
@@ -7457,17 +7457,17 @@ if (res.has_value()) { /* consume *res */ }
 
 **Kind:** `Function` | **Ordinal:** `1285` | **RVA:** `0x3D700` | **CC:** `stdcall` | **x86 stack:** `4B`
 
-Releases encrypted file key info within the Win32 Advanced Security/Registry; invoked by `shell32!SHELL32_FreeEncryptedFileKeyInfo`.
+Routine `FreeEncryptedFileKeyInfo` in the Win32 security, registry, and services library (`advapi32.dll`) frees encrypted file key info; is called by `shell32!SHELL32_FreeEncryptedFileKeyInfo`.
 
 - **Internal Behavior / Modes:** Validates nullable/required pointer parameter(s) before body execution.
 - **Callers (1 across corpus):** `shell32!SHELL32_FreeEncryptedFileKeyInfo`
-- **Signature:** `std::uintptr_t CBNT_WINAPI FreeEncryptedFileKeyInfo(std::uintptr_t contextValue)`
+- **Signature:** `void CBNT_WINAPI FreeEncryptedFileKeyInfo(std::uintptr_t contextValue)`
 
 | # | Parameter | Type | Dir | Size (x64/x86) | Description |
 | ---: | :--- | :--- | :---: | :---: | :--- |
-| 0 | `contextValue` | `std::uintptr_t` | `in, opt` | `8/4B` | Value parameter (`std::uintptr_t`) specifying context value. |
+| 0 | `secTarget` | `std::uintptr_t` | `in, opt` | `8/4B` | `std::uintptr_t` security and registry argument supplied to `FreeEncryptedFileKeyInfo` (slot 0). |
 
-- **Returns:** Returns `std::uintptr_t`.
+- **Returns:** `void` (no return value).
 - **Status and boundary behavior** Propagates return/error status from invoked callee(s).
 ```cpp
 const auto res = CbNt::Layers::AdvApi32::InvokeFreeEncryptedFileKeyInfo(0ULL);
@@ -7564,7 +7564,7 @@ if (res.has_value() && (*res != nullptr)) { /* consume *res */ }
 
 **Kind:** `Function` | **Ordinal:** `1290` | **RVA:** `0x50760` | **CC:** `stdcall` | **x86 stack:** `36B`
 
-Retrieves access permissions for object a within the Win32 Advanced Security/Registry (ANSI narrow-character variant); delegates to `advapi32!ConvertStringAToStringW`, `advapi32!GetAccessPermissionsForObjectW`, `kernelbase!LocalAlloc`, `advapi32!ResizeTempBuffer`; reaches syscall(s) `NtAlertThreadByThreadIdEx`, `NtAllocateVirtualMemory`, `NtContinue`.
+Routine `GetAccessPermissionsForObjectA` in the Win32 security, registry, and services library (`advapi32.dll`) retrieves access permissions for object (ANSI multi-byte variant); invokes `advapi32!ConvertStringAToStringW`, `advapi32!GetAccessPermissionsForObjectW`, `kernelbase!LocalAlloc`; reaches syscall(s) `NtAlertThreadByThreadIdEx`, `NtAllocateVirtualMemory`.
 
 - **Internal Behavior / Modes:** Maps `NTSTATUS` to Win32 error code via `RtlNtStatusToDosError`; Dynamically allocates temporary or output heap memory.
 - **Direct Callees:** `advapi32!ConvertStringAToStringW`, `advapi32!GetAccessPermissionsForObjectW`, `kernelbase!LocalAlloc`, `advapi32!ResizeTempBuffer`, `msvcrt!wcscpy_s`, `ntdll!RtlUnicodeToMultiByteN`, `ntdll!RtlNtStatusToDosErrorNoTeb`, `kernel32!LocalFreeStub`
@@ -7577,11 +7577,11 @@ Retrieves access permissions for object a within the Win32 Advanced Security/Reg
 | 1 | `flags` | `std::uint32_t` | `in` | `4/4B` | Bitmask or mode selector (`std::uint32_t`) controlling flags behavior. |
 | 2 | `buffer` | `char*` | `inout` | `8/4B` | Pointer to a writable narrow character buffer for buffer. |
 | 3 | `buffer2` | `char*` | `inout` | `8/4B` | Pointer to a writable narrow character buffer for buffer2. |
-| 4 | `outValue` | `std::uint32_t*` | `out` | `8/4B` | Pointer (`std::uint32_t*`) to caller-supplied storage receiving out value on output. |
+| 4 | `secValueOut` | `std::uint32_t*` | `out` | `8/4B` | `std::uint32_t*` argument forwarded by `GetAccessPermissionsForObjectA` directly into `GetAccessPermissionsForObjectW` (slot 4) during security and registry processing. |
 | 5 | `outQword` | `std::uint64_t*` | `out` | `8/4B` | Pointer (`std::uint64_t*`) to caller-supplied storage receiving out qword on output. |
-| 6 | `contextValue` | `std::uintptr_t` | `in, opt` | `8/4B` | Value parameter (`std::uintptr_t`) specifying context value. |
+| 6 | `secTag` | `std::uintptr_t` | `in, opt` | `8/4B` | `std::uintptr_t` argument forwarded by `GetAccessPermissionsForObjectA` directly into `GetAccessPermissionsForObjectW` (slot 6) during security and registry processing. |
 | 7 | `outQword2` | `std::uint64_t*` | `out` | `8/4B` | Pointer (`std::uint64_t*`) to caller-supplied storage receiving out qword2 on output. |
-| 8 | `contextValue2` | `std::uintptr_t` | `in, opt` | `8/4B` | Value parameter (`std::uintptr_t`) specifying context value2. |
+| 8 | `secSubject` | `std::uintptr_t` | `in, opt` | `8/4B` | `std::uintptr_t` argument forwarded by `GetAccessPermissionsForObjectA` directly into `GetAccessPermissionsForObjectW` (slot 8) during security and registry processing. |
 
 - **Returns:** `std::uint32_t`: Win32/RPC/DNS status code (`0` = `ERROR_SUCCESS`) or boolean/count.
 - **Possible Error / Status Codes:** `ERROR_IO_PENDING`, `ERROR_MORE_DATA`, `ERROR_NOT_ENOUGH_MEMORY`, `ERROR_INVALID_PARAMETER`, `ERROR_ACCESS_DENIED`, `ERROR_BAD_LENGTH`, `ERROR_PRIVILEGE_NOT_HELD`, `ERROR_SOME_NOT_MAPPED`, `ERROR_INSUFFICIENT_BUFFER`
@@ -7600,7 +7600,7 @@ if (res.has_value()) { /* consume *res */ }
 
 **Kind:** `Function` | **Ordinal:** `1291` | **RVA:** `0x50AC0` | **CC:** `stdcall` | **x86 stack:** `36B`
 
-Retrieves access permissions for object w within the Win32 Advanced Security/Registry (UTF-16 wide-character variant); delegates to `advapi32!AccProvpInitProviders`, `advapi32!AccProvpGetProviderForPath`, `ntdll!RtlNtStatusToDosError`; reaches syscall(s) `NtAlertThreadByThreadIdEx`, `NtAllocateVirtualMemory`, `NtContinue`.
+Routine `GetAccessPermissionsForObjectW` in the Win32 security, registry, and services library (`advapi32.dll`) retrieves access permissions for object (UTF-16 wide-character variant); invokes `advapi32!AccProvpInitProviders`, `advapi32!AccProvpGetProviderForPath`, `ntdll!RtlNtStatusToDosError`; reaches syscall(s) `NtAlertThreadByThreadIdEx`, `NtAllocateVirtualMemory`.
 
 - **Internal Behavior / Modes:** Validates nullable/required pointer parameter(s) before body execution.
 - **Direct Callees:** `advapi32!AccProvpInitProviders`, `advapi32!AccProvpGetProviderForPath`, `ntdll!RtlNtStatusToDosError`
@@ -7612,13 +7612,13 @@ Retrieves access permissions for object w within the Win32 Advanced Security/Reg
 | ---: | :--- | :--- | :---: | :---: | :--- |
 | 0 | `hMem` | `char*` | `in, opt` | `8/4B` | Pointer to a writable narrow character buffer for mem. |
 | 1 | `flags` | `std::uint32_t` | `in` | `4/4B` | Bitmask or mode selector (`std::uint32_t`) controlling flags behavior. |
-| 2 | `contextValue` | `std::uintptr_t` | `in, opt` | `8/4B` | Value parameter (`std::uintptr_t`) specifying context value. |
+| 2 | `secControl` | `std::uintptr_t` | `in, opt` | `8/4B` | `std::uintptr_t` security and registry argument consumed by `GetAccessPermissionsForObjectW` when dispatching through `AccProvpInitProviders`. |
 | 3 | `str1` | `const wchar_t*` | `in` | `8/4B` | Pointer to a null-terminated UTF-16LE wide string specifying str1. |
-| 4 | `contextValue2` | `std::uintptr_t` | `in, opt` | `8/4B` | Value parameter (`std::uintptr_t`) specifying context value2. |
-| 5 | `contextValue3` | `std::uintptr_t` | `in, opt` | `8/4B` | Value parameter (`std::uintptr_t`) specifying context value3. |
-| 6 | `contextValue4` | `std::uintptr_t` | `in, opt` | `8/4B` | Value parameter (`std::uintptr_t`) specifying context value4. |
-| 7 | `contextValue5` | `std::uintptr_t` | `in, opt` | `8/4B` | Value parameter (`std::uintptr_t`) specifying context value5. |
-| 8 | `contextValue6` | `std::uintptr_t` | `in, opt` | `8/4B` | Value parameter (`std::uintptr_t`) specifying context value6. |
+| 4 | `secContext` | `std::uintptr_t` | `in, opt` | `8/4B` | `std::uintptr_t` security and registry argument consumed by `GetAccessPermissionsForObjectW` when dispatching through `AccProvpInitProviders`. |
+| 5 | `secAuxData` | `std::uintptr_t` | `in, opt` | `8/4B` | `std::uintptr_t` security and registry argument consumed by `GetAccessPermissionsForObjectW` when dispatching through `AccProvpInitProviders`. |
+| 6 | `secTag` | `std::uintptr_t` | `in, opt` | `8/4B` | `std::uintptr_t` security and registry argument consumed by `GetAccessPermissionsForObjectW` when dispatching through `AccProvpInitProviders`. |
+| 7 | `secExtra` | `std::uintptr_t` | `in, opt` | `8/4B` | `std::uintptr_t` security and registry argument consumed by `GetAccessPermissionsForObjectW` when dispatching through `AccProvpInitProviders`. |
+| 8 | `secSubject` | `std::uintptr_t` | `in, opt` | `8/4B` | `std::uintptr_t` security and registry argument consumed by `GetAccessPermissionsForObjectW` when dispatching through `AccProvpInitProviders`. |
 
 - **Returns:** `std::uint32_t`: Win32/RPC/DNS status code (`0` = `ERROR_SUCCESS`) or boolean/count.
 - **Possible Error / Status Codes:** `STATUS_PENDING`, `STATUS_BUFFER_OVERFLOW`, `STATUS_SUCCESS`
@@ -7982,7 +7982,7 @@ if (res.has_value() && (*res != 0)) { /* consume *res */ }
 
 **Kind:** `Function` | **Ordinal:** `1306` | **RVA:** `0x36460` | **CC:** `stdcall` | **x86 stack:** `20B`
 
-Retrieves file security w within the Win32 Advanced Security/Registry (UTF-16 wide-character variant); delegates to `kernelbase!GetFileSecurityW`; reaches syscall(s) `NtAlertThreadByThreadIdEx`, `NtClose`, `NtContinueEx`.
+Routine `GetFileSecurityW` in the Win32 security, registry, and services library (`advapi32.dll`) retrieves file security (UTF-16 wide-character variant); invokes `kernelbase!GetFileSecurityW`; reaches syscall(s) `NtAlertThreadByThreadIdEx`, `NtClose`.
 
 - **Internal Behavior / Modes:** Thin forwarding/tail-call wrapper delegating directly to inner implementation.
 - **Direct Callees:** `kernelbase!GetFileSecurityW`
@@ -8010,7 +8010,7 @@ if (res.has_value() && (*res != 0)) { /* consume *res */ }
 
 **Kind:** `Function` | **Ordinal:** `1307` | **RVA:** `0x37AF0` | **CC:** `stdcall` | **x86 stack:** `20B`
 
-Retrieves information code authz level w within the Win32 Advanced Security/Registry (UTF-16 wide-character variant); delegates to `ntdll!RtlEnterCriticalSection`, `advapi32!__CodeAuthzpGetAuthzLevelInfo`, `ntdll!RtlLeaveCriticalSection`; reaches syscall(s) `NtAllocateVirtualMemory`, `NtClose`, `NtContinueEx`; synchronizes via `RtlEnterCriticalSection`.
+Routine `GetInformationCodeAuthzLevelW` in the Win32 security, registry, and services library (`advapi32.dll`) retrieves information code authz level (UTF-16 wide-character variant); invokes `ntdll!RtlEnterCriticalSection`, `advapi32!__CodeAuthzpGetAuthzLevelInfo`, `ntdll!RtlLeaveCriticalSection`; reaches syscall(s) `NtAllocateVirtualMemory`, `NtClose`.
 
 - **Internal Behavior / Modes:** Translates failing `NTSTATUS` into Win32 `GetLastError()` via `BaseSetLastNTError`; Acquires synchronization primitive(s): `RtlEnterCriticalSection`.
 - **Synchronization / Locks:** `RtlEnterCriticalSection`, `Critical Section`
@@ -8039,7 +8039,7 @@ if (res.has_value() && (*res != 0)) { /* consume *res */ }
 
 **Kind:** `Function` | **Ordinal:** `1308` | **RVA:** `0x33F40` | **CC:** `stdcall` | **x86 stack:** `24B`
 
-Retrieves information code authz policy w within the Win32 Advanced Security/Registry (UTF-16 wide-character variant); delegates to `advapi32!CodeAuthzpGetInformationCodeAuthzPolicy`; reaches syscall(s) `NtAlertThreadByThreadIdEx`, `NtAllocateVirtualMemory`, `NtContinue`; propagates failure codes via `SetLastError()`.
+Routine `GetInformationCodeAuthzPolicyW` in the Win32 security, registry, and services library (`advapi32.dll`) retrieves information code authz policy (UTF-16 wide-character variant); invokes `advapi32!CodeAuthzpGetInformationCodeAuthzPolicy`, `kernel32!BaseSetLastNTError`; reaches syscall(s) `NtAlertThreadByThreadIdEx`, `NtAllocateVirtualMemory`.
 
 - **Internal Behavior / Modes:** Translates failing `NTSTATUS` into Win32 `GetLastError()` via `BaseSetLastNTError`.
 - **Direct Callees:** `advapi32!CodeAuthzpGetInformationCodeAuthzPolicy`, `kernel32!BaseSetLastNTError`
@@ -8183,7 +8183,7 @@ if (res.has_value()) { /* consume *res */ }
 
 **Kind:** `Function` | **Ordinal:** `1313` | **RVA:** `0x36F00` | **CC:** `stdcall` | **x86 stack:** `12B`
 
-Retrieves local managed application data within the Win32 Advanced Security/Registry; delegates to `kernelbase!RegOpenCurrentUser`, `kernelbase!RegOpenKeyExW`, `kernelbase!RegCloseKey`, `kernelbase!RegQueryValueExW`; reaches syscall(s) `NtOpenKey`, `NtAlertThreadByThreadIdEx`, `NtAllocateVirtualMemory`.
+Routine `GetLocalManagedApplicationData` in the Win32 security, registry, and services library (`advapi32.dll`) retrieves local managed application data; invokes `kernelbase!RegOpenCurrentUser`, `kernelbase!RegOpenKeyExW`, `kernelbase!RegCloseKey`; reaches syscall(s) `NtOpenKey`, `NtAlertThreadByThreadIdEx`.
 
 - **Internal Behavior / Modes:** Handles standard pseudo-handle(s): `HKEY_LOCAL_MACHINE`; Validates nullable/required pointer parameter(s) before body execution.
 - **Direct Callees:** `kernelbase!RegOpenCurrentUser`, `kernelbase!RegOpenKeyExW`, `kernelbase!RegCloseKey`, `kernelbase!RegQueryValueExW`, `advapi32!RegEnumKeyW`, `kernelbase!lstrcmpiW`, `advapi32!ReadStringValue`
@@ -8390,7 +8390,7 @@ if (res.has_value()) { /* consume *res */ }
 
 **Kind:** `Function` | **Ordinal:** `1322` | **RVA:** `0x50C00` | **CC:** `stdcall` | **x86 stack:** `36B`
 
-Retrieves named security info ex a within the Win32 Advanced Security/Registry (ANSI narrow-character variant); delegates to `advapi32!AccProvpInitProviders`, `advapi32!ConvertStringAToStringW`, `advapi32!GetNamedSecurityInfoExW`, `advapi32!ConvertStringWToStringA`; reaches syscall(s) `NtAlertThreadByThreadIdEx`, `NtAllocateVirtualMemory`, `NtContinue`.
+Routine `GetNamedSecurityInfoExA` in the Win32 security, registry, and services library (`advapi32.dll`) retrieves named security info extended (ANSI multi-byte variant); invokes `advapi32!AccProvpInitProviders`, `advapi32!ConvertStringAToStringW`, `advapi32!GetNamedSecurityInfoExW`; reaches syscall(s) `NtAlertThreadByThreadIdEx`, `NtAllocateVirtualMemory`.
 
 - **Internal Behavior / Modes:** Validates nullable/required pointer parameter(s) before body execution.
 - **Direct Callees:** `advapi32!AccProvpInitProviders`, `advapi32!ConvertStringAToStringW`, `advapi32!GetNamedSecurityInfoExW`, `advapi32!ConvertStringWToStringA`, `advapi32!ConvertAListWToAlistAInplace`, `kernel32!LocalFreeStub`
@@ -8425,7 +8425,7 @@ if (res.has_value() && (*res != 0)) { /* consume *res */ }
 
 **Kind:** `Function` | **Ordinal:** `1323` | **RVA:** `0x50EB0` | **CC:** `stdcall` | **x86 stack:** `36B`
 
-Retrieves named security info ex w within the Win32 Advanced Security/Registry (UTF-16 wide-character variant); delegates to `advapi32!AccProvpInitProviders`, `advapi32!AccProvpGetProviderForPath`, `ntdll!RtlNtStatusToDosError`, `kernelbase!LocalAlloc`; reaches syscall(s) `NtAlertThreadByThreadIdEx`, `NtAllocateVirtualMemory`, `NtContinue`.
+Routine `GetNamedSecurityInfoExW` in the Win32 security, registry, and services library (`advapi32.dll`) retrieves named security info extended (UTF-16 wide-character variant); invokes `advapi32!AccProvpInitProviders`, `advapi32!AccProvpGetProviderForPath`, `ntdll!RtlNtStatusToDosError`; reaches syscall(s) `NtAlertThreadByThreadIdEx`, `NtAllocateVirtualMemory`.
 
 - **Internal Behavior / Modes:** Dynamically allocates temporary or output heap memory; Validates nullable/required pointer parameter(s) before body execution.
 - **Direct Callees:** `advapi32!AccProvpInitProviders`, `advapi32!AccProvpGetProviderForPath`, `ntdll!RtlNtStatusToDosError`, `kernelbase!LocalAlloc`, `msvcrt!wcsncpy_s`, `kernel32!LocalFreeStub`
@@ -8439,9 +8439,9 @@ Retrieves named security info ex w within the Win32 Advanced Security/Registry (
 | 1 | `flags` | `std::uint32_t` | `in` | `4/4B` | Bitmask or mode selector (`std::uint32_t`) controlling flags behavior. |
 | 2 | `ch` | `char` | `in` | `1/1B` | Value parameter (`char`) specifying ch. |
 | 3 | `str1` | `const wchar_t*` | `in` | `8/4B` | Pointer to a null-terminated UTF-16LE wide string specifying str1. |
-| 4 | `contextValue` | `std::uintptr_t` | `in, opt` | `8/4B` | Value parameter (`std::uintptr_t`) specifying context value. |
-| 5 | `contextValue2` | `std::uintptr_t` | `in, opt` | `8/4B` | Value parameter (`std::uintptr_t`) specifying context value2. |
-| 6 | `contextValue3` | `std::uintptr_t` | `in, opt` | `8/4B` | Value parameter (`std::uintptr_t`) specifying context value3. |
+| 4 | `secContext` | `std::uintptr_t` | `in, opt` | `8/4B` | `std::uintptr_t` security and registry argument consumed by `GetNamedSecurityInfoExW` when dispatching through `AccProvpInitProviders`. |
+| 5 | `secAuxData` | `std::uintptr_t` | `in, opt` | `8/4B` | `std::uintptr_t` security and registry argument consumed by `GetNamedSecurityInfoExW` when dispatching through `AccProvpInitProviders`. |
+| 6 | `secTag` | `std::uintptr_t` | `in, opt` | `8/4B` | `std::uintptr_t` security and registry argument consumed by `GetNamedSecurityInfoExW` when dispatching through `AccProvpInitProviders`. |
 | 7 | `outWideBuffer` | `wchar_t**` | `out` | `8/4B` | Address of a pointer variable (`wchar_t**`) that receives the returned out wide buffer. |
 | 8 | `outWideBuffer2` | `wchar_t**` | `out` | `8/4B` | Address of a pointer variable (`wchar_t**`) that receives the returned out wide buffer2. |
 
@@ -8537,7 +8537,7 @@ if (res.has_value() && (*res != 0)) { /* consume *res */ }
 
 **Kind:** `Function` | **Ordinal:** `1327` | **RVA:** `0x511E0` | **CC:** `stdcall` | **x86 stack:** `16B`
 
-Retrieves overlapped access results within the Win32 Advanced Security/Registry; delegates to `advapi32!AccProvpInitProviders`, `kernel32!WaitForSingleObject`, `kernel32!GetLastError`, `ntdll!RtlNtStatusToDosError`; reaches syscall(s) `NtAlertThreadByThreadIdEx`, `NtQueryVirtualMemory`, `NtSetInformationThread`; synchronizes via `WaitForSingleObject`.
+Routine `GetOverlappedAccessResults` in the Win32 security, registry, and services library (`advapi32.dll`) retrieves overlapped access results; invokes `advapi32!AccProvpInitProviders`, `kernel32!WaitForSingleObject`, `kernel32!GetLastError`; reaches syscall(s) `NtAlertThreadByThreadIdEx`, `NtQueryVirtualMemory`.
 
 - **Internal Behavior / Modes:** Acquires synchronization primitive(s): `WaitForSingleObject`; Validates nullable/required pointer parameter(s) before body execution.
 - **Synchronization / Locks:** `WaitForSingleObject`, `Event / Wait`
@@ -8550,8 +8550,8 @@ Retrieves overlapped access results within the Win32 Advanced Security/Registry;
 | ---: | :--- | :--- | :---: | :---: | :--- |
 | 0 | `multiByteString` | `void**` | `out, opt` | `8/4B` | Address of a pointer variable (`void**`) that receives the returned multi byte string. |
 | 1 | `value` | `std::int32_t` | `in` | `4/4B` | Value parameter (`std::int32_t`) specifying value. |
-| 2 | `outValue` | `std::uint32_t*` | `out` | `8/4B` | Pointer (`std::uint32_t*`) to caller-supplied storage receiving out value on output. |
-| 3 | `outValue2` | `std::uint32_t*` | `out` | `8/4B` | Pointer (`std::uint32_t*`) to caller-supplied storage receiving out value2 on output. |
+| 2 | `secValueOut` | `std::uint32_t*` | `out` | `8/4B` | Writable `std::uint32_t*` destination populated by `GetOverlappedAccessResults` with security and registry output data. |
+| 3 | `secValueOutPrimary` | `std::uint32_t*` | `out` | `8/4B` | Writable `std::uint32_t*` destination populated by `GetOverlappedAccessResults` with security and registry output data. |
 
 - **Returns:** `std::int32_t`: Win32/RPC/DNS status code (`0` = `ERROR_SUCCESS`) or boolean/count.
 - **Possible Error / Status Codes:** `ERROR_INVALID_PARAMETER`, `WAIT_ABANDONED`, `WAIT_OBJECT_0`, `WAIT_TIMEOUT`, `WAIT_FAILED`, `WAIT_IO_COMPLETION`, `ERROR_ALERTED`, `ERROR_SXS_CORRUPT_ACTIVATION_STACK`, `ERROR_STACK_BUFFER_OVERRUN`, `ERROR_INVALID_HANDLE`, `STATUS_ALERTED`, `STATUS_SXS_CORRUPT_ACTIVATION_STACK`, `STATUS_STACK_BUFFER_OVERRUN`, `STATUS_INVALID_PARAMETER`, `STATUS_NOT_IMPLEMENTED`, `STATUS_RESOURCE_NOT_OWNED`, `STATUS_THREAD_IS_TERMINATING`, `STATUS_SUCCESS`
@@ -8796,7 +8796,7 @@ if (res.has_value()) { /* consume *res */ }
 
 **Kind:** `Function` | **Ordinal:** `1337` | **RVA:** `0x51320` | **CC:** `stdcall` | **x86 stack:** `36B`
 
-Retrieves security info ex a within the Win32 Advanced Security/Registry (ANSI narrow-character variant); delegates to `advapi32!AccProvpInitProviders`, `advapi32!ConvertStringAToStringW`, `advapi32!GetSecurityInfoExW`, `advapi32!ConvertStringWToStringA`; reaches syscall(s) `NtAlertThreadByThreadIdEx`, `NtAllocateVirtualMemory`, `NtContinue`.
+Routine `GetSecurityInfoExA` in the Win32 security, registry, and services library (`advapi32.dll`) retrieves security info extended (ANSI multi-byte variant); invokes `advapi32!AccProvpInitProviders`, `advapi32!ConvertStringAToStringW`, `advapi32!GetSecurityInfoExW`; reaches syscall(s) `NtAlertThreadByThreadIdEx`, `NtAllocateVirtualMemory`.
 
 - **Internal Behavior / Modes:** Validates nullable/required pointer parameter(s) before body execution.
 - **Direct Callees:** `advapi32!AccProvpInitProviders`, `advapi32!ConvertStringAToStringW`, `advapi32!GetSecurityInfoExW`, `advapi32!ConvertStringWToStringA`, `advapi32!ConvertAListWToAlistAInplace`, `kernel32!LocalFreeStub`
@@ -8831,7 +8831,7 @@ if (res.has_value() && (*res != 0)) { /* consume *res */ }
 
 **Kind:** `Function` | **Ordinal:** `1338` | **RVA:** `0x515A0` | **CC:** `stdcall` | **x86 stack:** `36B`
 
-Retrieves security info ex w within the Win32 Advanced Security/Registry (UTF-16 wide-character variant); delegates to `advapi32!AccProvpInitProviders`, `advapi32!AccProvpGetProviderForHandle`, `ntdll!RtlNtStatusToDosError`, `kernelbase!LocalAlloc`; reaches syscall(s) `NtAlertThreadByThreadIdEx`, `NtAllocateVirtualMemory`, `NtContinue`.
+Routine `GetSecurityInfoExW` in the Win32 security, registry, and services library (`advapi32.dll`) retrieves security info extended (UTF-16 wide-character variant); invokes `advapi32!AccProvpInitProviders`, `advapi32!AccProvpGetProviderForHandle`, `ntdll!RtlNtStatusToDosError`; reaches syscall(s) `NtAlertThreadByThreadIdEx`, `NtAllocateVirtualMemory`.
 
 - **Internal Behavior / Modes:** Dynamically allocates temporary or output heap memory; Validates nullable/required pointer parameter(s) before body execution.
 - **Direct Callees:** `advapi32!AccProvpInitProviders`, `advapi32!AccProvpGetProviderForHandle`, `ntdll!RtlNtStatusToDosError`, `kernelbase!LocalAlloc`, `msvcrt!wcsncpy_s`, `kernel32!LocalFreeStub`
@@ -8845,9 +8845,9 @@ Retrieves security info ex w within the Win32 Advanced Security/Registry (UTF-16
 | 1 | `flags` | `std::uint32_t` | `in` | `4/4B` | Bitmask or mode selector (`std::uint32_t`) controlling flags behavior. |
 | 2 | `ch` | `char` | `in` | `1/1B` | Value parameter (`char`) specifying ch. |
 | 3 | `str1` | `const wchar_t*` | `in` | `8/4B` | Pointer to a null-terminated UTF-16LE wide string specifying str1. |
-| 4 | `contextValue` | `std::uintptr_t` | `in, opt` | `8/4B` | Value parameter (`std::uintptr_t`) specifying context value. |
-| 5 | `contextValue2` | `std::uintptr_t` | `in, opt` | `8/4B` | Value parameter (`std::uintptr_t`) specifying context value2. |
-| 6 | `contextValue3` | `std::uintptr_t` | `in, opt` | `8/4B` | Value parameter (`std::uintptr_t`) specifying context value3. |
+| 4 | `secContext` | `std::uintptr_t` | `in, opt` | `8/4B` | `std::uintptr_t` security and registry argument consumed by `GetSecurityInfoExW` when dispatching through `AccProvpInitProviders`. |
+| 5 | `secAuxData` | `std::uintptr_t` | `in, opt` | `8/4B` | `std::uintptr_t` security and registry argument consumed by `GetSecurityInfoExW` when dispatching through `AccProvpInitProviders`. |
+| 6 | `secTag` | `std::uintptr_t` | `in, opt` | `8/4B` | `std::uintptr_t` security and registry argument consumed by `GetSecurityInfoExW` when dispatching through `AccProvpInitProviders`. |
 | 7 | `outWideBuffer` | `wchar_t**` | `out` | `8/4B` | Address of a pointer variable (`wchar_t**`) that receives the returned out wide buffer. |
 | 8 | `outWideBuffer2` | `wchar_t**` | `out` | `8/4B` | Address of a pointer variable (`wchar_t**`) that receives the returned out wide buffer2. |
 
@@ -9064,7 +9064,7 @@ if (res.has_value() && (*res != nullptr)) { /* consume *res */ }
 
 **Kind:** `Function` | **Ordinal:** `1347` | **RVA:** `0x5C510` | **CC:** `stdcall` | **x86 stack:** `16B`
 
-Retrieves string condition from binary within the Win32 Advanced Security/Registry; delegates to `advapi32!LocalpGetStringForCondition`, `kernel32!SetLastErrorStub`; propagates failure codes via `SetLastError()`.
+Routine `GetStringConditionFromBinary` in the Win32 security, registry, and services library (`advapi32.dll`) retrieves string condition from binary; invokes `advapi32!LocalpGetStringForCondition`, `kernel32!SetLastErrorStub`.
 
 - **Internal Behavior / Modes:** Reports failure details via thread-local `SetLastError` / `RtlSetLastWin32Error`; Validates nullable/required pointer parameter(s) before body execution.
 - **Direct Callees:** `advapi32!LocalpGetStringForCondition`, `kernel32!SetLastErrorStub`
@@ -9074,7 +9074,7 @@ Retrieves string condition from binary within the Win32 Advanced Security/Regist
 | ---: | :--- | :--- | :---: | :---: | :--- |
 | 0 | `outputBytes` | `std::uint8_t*` | `out` | `8/4B` | Pointer (`std::uint8_t*`) to caller-supplied storage receiving output bytes on output. |
 | 1 | `flags` | `std::uint32_t` | `in` | `4/4B` | Bitmask or mode selector (`std::uint32_t`) controlling flags behavior. |
-| 2 | `contextValue` | `std::uintptr_t` | `in, opt` | `8/4B` | Value parameter (`std::uintptr_t`) specifying context value. |
+| 2 | `reservedAbiField` | `std::uintptr_t` | `in, opt` | `8/4B` | Reserved `std::uintptr_t` ABI slot not read by `GetStringConditionFromBinary` in security and registry; callers should pass zero for calling-convention compatibility. |
 | 3 | `outQword` | `std::uint64_t*` | `out` | `8/4B` | Pointer (`std::uint64_t*`) to caller-supplied storage receiving out qword on output. |
 
 - **Returns:** `std::int32_t`: non-zero on success; `0` on failure with thread last-error set (`GetLastError()`).
@@ -9411,7 +9411,7 @@ if (res.has_value() && (*res != 0)) { /* consume *res */ }
 
 **Kind:** `Forwarded` | **Ordinal:** `1362` | **CC:** `stdcall` | **x86 stack:** `12B` | **Forwards to:** `api-ms-win-service-private-l1-1-0.I_QueryTagInformation`
 
-Executes Windows Security/SCM host `i query tag information` operation in `sechost.dll`; delegates to `sechost!I_ScQueryServiceTagInfo`. (Forwarded directly from `advapi32!I_QueryTagInformation` to `api-ms-win-service-private-l1-1-0.I_QueryTagInformation`.)
+Export `I_QueryTagInformation` in `advapi32.dll` implements query tag information; it resolves at load time via PE export forwarding to `api-ms-win-service-private-l1-1-0.I_QueryTagInformation`; reaches `sechost!I_QueryTagInformation`.
 
 - **Internal Behavior / Modes:** PE export forwarder resolving to `sechost!I_QueryTagInformation`; Validates nullable/required pointer parameter(s) before body execution.
 - **Direct Callees:** `sechost!I_QueryTagInformation`
@@ -9419,9 +9419,9 @@ Executes Windows Security/SCM host `i query tag information` operation in `secho
 
 | # | Parameter | Type | Dir | Size (x64/x86) | Description |
 | ---: | :--- | :--- | :---: | :---: | :--- |
-| 0 | `contextValue` | `std::uintptr_t` | `in, opt` | `8/4B` | Value parameter (`std::uintptr_t`) specifying context value. |
+| 0 | `__int64` | `std::uintptr_t` | `in, opt` | `8/4B` | `std::uintptr_t` argument (`__int64`) recovered from cross-module export declaration for security and registry routine `I_QueryTagInformation`. |
 | 1 | `flags` | `std::uint32_t` | `in` | `4/4B` | Bitmask or mode selector (`std::uint32_t`) controlling flags behavior. |
-| 2 | `contextValue2` | `std::uintptr_t` | `in, opt` | `8/4B` | Value parameter (`std::uintptr_t`) specifying context value2. |
+| 2 | `__int64Primary` | `std::uintptr_t` | `in, opt` | `8/4B` | `std::uintptr_t` argument (`__int64Primary`) recovered from cross-module export declaration for security and registry routine `I_QueryTagInformation`. |
 
 - **Returns:** `std::uint32_t`: Win32/RPC/DNS status code (`0` = `ERROR_SUCCESS`) or boolean/count.
 - **Status and boundary behavior** Propagates return/error status from invoked callee(s).
@@ -9456,7 +9456,7 @@ if (res.has_value()) { /* consume *res */ }
 
 **Kind:** `Forwarded` | **Ordinal:** `1363` | **CC:** `stdcall` | **x86 stack:** `0B` | **Forwards to:** `api-ms-win-service-private-l1-1-0.I_ScIsSecurityProcess`
 
-Tests whether security process within the Service Control Manager internal; invoked by `lsasrv!ServiceDispatcherThread`. (Forwarded directly from `advapi32!I_ScIsSecurityProcess` to `api-ms-win-service-private-l1-1-0.I_ScIsSecurityProcess`.)
+Export `I_ScIsSecurityProcess` in `advapi32.dll` implements sc is security process; it resolves at load time via PE export forwarding to `api-ms-win-service-private-l1-1-0.I_ScIsSecurityProcess`; reaches `sechost!I_ScIsSecurityProcess`.
 
 - **Internal Behavior / Modes:** PE export forwarder resolving to `sechost!I_ScIsSecurityProcess`; Straight-line execution (~7 decompiled lines, zero internal branches).
 - **Direct Callees:** `sechost!I_ScIsSecurityProcess`
@@ -9472,7 +9472,7 @@ if (auto res = CbNt::Layers::AdvApi32::InvokeI_ScIsSecurityProcess(); !res.has_v
 
 **Kind:** `Forwarded` | **Ordinal:** `1364` | **CC:** `stdcall` | **x86 stack:** `12B` | **Forwards to:** `api-ms-win-service-private-l1-1-0.I_ScPnPGetServiceName`
 
-Executes Service Control Manager internal `pn p get service name` operation in `sechost.dll`; delegates to `sechost!StringCchCopyW`. (Forwarded directly from `advapi32!I_ScPnPGetServiceName` to `api-ms-win-service-private-l1-1-0.I_ScPnPGetServiceName`.)
+Export `I_ScPnPGetServiceName` in `advapi32.dll` implements sc pn p get service name; it resolves at load time via PE export forwarding to `api-ms-win-service-private-l1-1-0.I_ScPnPGetServiceName`; reaches `sechost!I_ScPnPGetServiceName`.
 
 - **Internal Behavior / Modes:** PE export forwarder resolving to `sechost!I_ScPnPGetServiceName`; Validates nullable/required pointer parameter(s) before body execution.
 - **Direct Callees:** `sechost!I_ScPnPGetServiceName`
@@ -9497,7 +9497,7 @@ if (res.has_value()) { /* consume *res */ }
 
 **Kind:** `Forwarded` | **Ordinal:** `1365` | **CC:** `stdcall` | **x86 stack:** `12B` | **Forwards to:** `api-ms-win-service-private-l1-1-0.I_ScQueryServiceConfig`
 
-Queries service config within the Service Control Manager internal; delegates to `rpcrt4!NdrClientCall2`, `sechost!ScMapRpcError`, `kernelbase!LocalFree`; reaches syscall(s) `NtAlertThreadByThreadIdEx`, `NtAllocateVirtualMemory`, `NtContinueEx`. (Forwarded directly from `advapi32!I_ScQueryServiceConfig` to `api-ms-win-service-private-l1-1-0.I_ScQueryServiceConfig`.)
+Export `I_ScQueryServiceConfig` in `advapi32.dll` implements sc query service config; it resolves at load time via PE export forwarding to `api-ms-win-service-private-l1-1-0.I_ScQueryServiceConfig`; reaches `sechost!I_ScQueryServiceConfig` and transitions through `NtAlertThreadByThreadIdEx`, `NtAllocateVirtualMemory`.
 
 - **Internal Behavior / Modes:** PE export forwarder resolving to `sechost!I_ScQueryServiceConfig`; Marshals arguments over RPC client stub (`NdrClientCall*`); Validates nullable/required pointer parameter(s) before body execution.
 - **Direct Callees:** `sechost!I_ScQueryServiceConfig`
@@ -9521,7 +9521,7 @@ if (res.has_value()) { /* consume *res */ }
 
 **Kind:** `Forwarded` | **Ordinal:** `1366` | **CC:** `stdcall` | **x86 stack:** `8B` | **Forwards to:** `api-ms-win-service-private-l1-1-1.I_ScRegisterPreshutdownRestart`
 
-Registers preshutdown restart within the Service Control Manager internal; delegates to `sechost!OpenSCManagerA`, `kernelbase!GetLastError`, `rpcrt4!NdrClientCall2`, `sechost!ScMapRpcError`; reaches syscall(s) `NtOpenEvent`, `NtOpenProcessToken`, `NtClose`. (Forwarded directly from `advapi32!I_ScRegisterPreshutdownRestart` to `api-ms-win-service-private-l1-1-1.I_ScRegisterPreshutdownRestart`.)
+Export `I_ScRegisterPreshutdownRestart` in `advapi32.dll` implements sc register preshutdown restart; it resolves at load time via PE export forwarding to `api-ms-win-service-private-l1-1-1.I_ScRegisterPreshutdownRestart`; reaches `sechost!I_ScRegisterPreshutdownRestart` and transitions through `NtOpenEvent`, `NtOpenProcessToken`.
 
 - **Internal Behavior / Modes:** PE export forwarder resolving to `sechost!I_ScRegisterPreshutdownRestart`; Marshals arguments over RPC client stub (`NdrClientCall*`); Validates nullable/required pointer parameter(s) before body execution.
 - **Direct Callees:** `sechost!I_ScRegisterPreshutdownRestart`
@@ -9530,7 +9530,7 @@ Registers preshutdown restart within the Service Control Manager internal; deleg
 
 | # | Parameter | Type | Dir | Size (x64/x86) | Description |
 | ---: | :--- | :--- | :---: | :---: | :--- |
-| 0 | `contextValue` | `std::uintptr_t` | `in, opt` | `8/4B` | Value parameter (`std::uintptr_t`) specifying context value. |
+| 0 | `secSubject` | `std::uintptr_t` | `in, opt` | `8/4B` | `std::uintptr_t` security and registry argument consumed by `I_ScRegisterPreshutdownRestart` when dispatching through `I_ScRegisterPreshutdownRestart`. |
 | 1 | `value` | `std::int32_t` | `in` | `4/4B` | Value parameter (`std::int32_t`) specifying value. |
 
 - **Returns:** `std::uint32_t`: Win32/RPC/DNS status code (`0` = `ERROR_SUCCESS`) or boolean/count.
@@ -9544,7 +9544,7 @@ if (res.has_value()) { /* consume *res */ }
 
 **Kind:** `Function` | **Ordinal:** `1367` | **RVA:** `0x40A40` | **CC:** `stdcall` | **x86 stack:** `4B`
 
-Executes Service Control Manager internal `reparse service database` operation in `advapi32.dll`; delegates to `sechost!I_ScReparseServiceDatabase`; reaches syscall(s) `NtOpenEvent`, `NtOpenProcessToken`, `NtClose`.
+Routine `I_ScReparseServiceDatabase` in the Win32 security, registry, and services library (`advapi32.dll`) implements sc reparse service database; invokes `sechost!I_ScReparseServiceDatabase`; reaches syscall(s) `NtOpenEvent`, `NtOpenProcessToken`.
 
 - **Internal Behavior / Modes:** Thin forwarding/tail-call wrapper delegating directly to inner implementation.
 - **Direct Callees:** `sechost!I_ScReparseServiceDatabase`
@@ -9566,7 +9566,7 @@ if (res.has_value()) { /* consume *res */ }
 
 **Kind:** `Forwarded` | **Ordinal:** `1368` | **CC:** `stdcall` | **x86 stack:** `28B` | **Forwards to:** `api-ms-win-service-private-l1-1-0.I_ScSendPnPMessage`
 
-Sends pn p message within the Service Control Manager internal; delegates to `sechost!OpenSCManagerA`, `rpcrt4!NdrClientCall2`, `sechost!ScMapRpcError`, `kernelbase!GetLastError`; reaches syscall(s) `NtOpenEvent`, `NtOpenProcessToken`, `NtClose`. (Forwarded directly from `advapi32!I_ScSendPnPMessage` to `api-ms-win-service-private-l1-1-0.I_ScSendPnPMessage`.)
+Export `I_ScSendPnPMessage` in `advapi32.dll` implements sc send pn p message; it resolves at load time via PE export forwarding to `api-ms-win-service-private-l1-1-0.I_ScSendPnPMessage`; reaches `sechost!I_ScSendPnPMessage` and transitions through `NtOpenEvent`, `NtOpenProcessToken`.
 
 - **Internal Behavior / Modes:** PE export forwarder resolving to `sechost!I_ScSendPnPMessage`; Dispatches `switch (a3)` across 3 case(s) (incl. `11`, `12`, `13`); Marshals arguments over RPC client stub (`NdrClientCall*`).
 - **Direct Callees:** `sechost!I_ScSendPnPMessage`
@@ -9594,7 +9594,7 @@ if (res.has_value()) { /* consume *res */ }
 
 **Kind:** `Forwarded` | **Ordinal:** `1369` | **CC:** `stdcall` | **x86 stack:** `16B` | **Forwards to:** `api-ms-win-service-private-l1-1-0.I_ScSendTSMessage`
 
-Sends ts message within the Service Control Manager internal; delegates to `sechost!OpenSCManagerA`, `kernelbase!GetLastError`, `rpcrt4!NdrClientCall2`, `sechost!ScMapRpcError`; reaches syscall(s) `NtOpenEvent`, `NtOpenProcessToken`, `NtClose`. (Forwarded directly from `advapi32!I_ScSendTSMessage` to `api-ms-win-service-private-l1-1-0.I_ScSendTSMessage`.)
+Export `I_ScSendTSMessage` in `advapi32.dll` implements sc send TS message; it resolves at load time via PE export forwarding to `api-ms-win-service-private-l1-1-0.I_ScSendTSMessage`; reaches `sechost!I_ScSendTSMessage` and transitions through `NtOpenEvent`, `NtOpenProcessToken`.
 
 - **Internal Behavior / Modes:** PE export forwarder resolving to `sechost!I_ScSendTSMessage`; Marshals arguments over RPC client stub (`NdrClientCall*`); Validates nullable/required pointer parameter(s) before body execution.
 - **Direct Callees:** `sechost!I_ScSendTSMessage`
@@ -9606,7 +9606,7 @@ Sends ts message within the Service Control Manager internal; delegates to `sech
 | 0 | `flags` | `std::uint32_t` | `in` | `4/4B` | Bitmask or mode selector (`std::uint32_t`) controlling flags behavior. |
 | 1 | `value` | `std::int32_t` | `in` | `4/4B` | Value parameter (`std::int32_t`) specifying value. |
 | 2 | `value2` | `std::int32_t` | `in` | `4/4B` | Value parameter (`std::int32_t`) specifying value2. |
-| 3 | `contextValue` | `std::uintptr_t` | `in, opt` | `8/4B` | Value parameter (`std::uintptr_t`) specifying context value. |
+| 3 | `__int64` | `std::uintptr_t` | `in, opt` | `8/4B` | `std::uintptr_t` argument (`__int64`) recovered from cross-module export declaration for security and registry routine `I_ScSendTSMessage`. |
 
 - **Returns:** `std::uint32_t`: Win32/RPC/DNS status code (`0` = `ERROR_SUCCESS`) or boolean/count.
 - **Possible Error / Status Codes:** `ERROR_ACCESS_DENIED`, `ERROR_DATABASE_DOES_NOT_EXIST`, `ERROR_INVALID_PARAMETER`, `ERROR_INVALID_HANDLE`, `ERROR_NO_SYSTEM_RESOURCES`, `ERROR_INVALID_SECURITY_DESCR`, `ERROR_INVALID_NAME`, `ERROR_BAD_PATHNAME`, `STATUS_INVALID_PARAMETER`, `STATUS_SUCCESS`, `STATUS_OBJECT_TYPE_MISMATCH`, `STATUS_INSUFFICIENT_RESOURCES`, `STATUS_INVALID_SECURITY_DESCR`, `STATUS_OBJECT_NAME_INVALID`, `STATUS_OBJECT_PATH_SYNTAX_BAD`, `STATUS_OBJECT_PATH_NOT_FOUND`
@@ -9619,7 +9619,7 @@ if (res.has_value()) { /* consume *res */ }
 
 **Kind:** `Function` | **Ordinal:** `1370` | **RVA:** `0x430D0` | **CC:** `stdcall` | **x86 stack:** `20B`
 
-Updates or configures service bits a within the Service Control Manager internal (ANSI narrow-character variant); delegates to `sechost!I_ScSetServiceBitsA`, `sechost!I_ScSetServiceBitsA`; reaches syscall(s) `NtAlertThreadByThreadIdEx`, `NtQueryVirtualMemory`, `NtSetInformationThread`.
+Routine `I_ScSetServiceBitsA` in the Win32 security, registry, and services library (`advapi32.dll`) implements sc set service bits (ANSI multi-byte variant); invokes `sechost!I_ScSetServiceBitsA`; reaches syscall(s) `NtAlertThreadByThreadIdEx`, `NtQueryVirtualMemory`.
 
 - **Internal Behavior / Modes:** Thin forwarding/tail-call wrapper delegating directly to inner implementation.
 - **Direct Callees:** `sechost!I_ScSetServiceBitsA`
@@ -9646,7 +9646,7 @@ if (res.has_value() && (*res != 0)) { /* consume *res */ }
 
 **Kind:** `Function` | **Ordinal:** `1371` | **RVA:** `0x430F0` | **CC:** `stdcall` | **x86 stack:** `20B`
 
-Updates or configures service bits w within the Service Control Manager internal (UTF-16 wide-character variant); delegates to `sechost!I_ScSetServiceBitsW`, `sechost!I_ScSetServiceBitsW`; reaches syscall(s) `NtAlertThreadByThreadIdEx`, `NtQueryVirtualMemory`, `NtSetInformationThread`.
+Routine `I_ScSetServiceBitsW` in the Win32 security, registry, and services library (`advapi32.dll`) implements sc set service bits (UTF-16 wide-character variant); invokes `sechost!I_ScSetServiceBitsW`; reaches syscall(s) `NtAlertThreadByThreadIdEx`, `NtQueryVirtualMemory`.
 
 - **Internal Behavior / Modes:** Thin forwarding/tail-call wrapper delegating directly to inner implementation.
 - **Direct Callees:** `sechost!I_ScSetServiceBitsW`
@@ -9673,7 +9673,7 @@ if (res.has_value()) { /* consume *res */ }
 
 **Kind:** `Forwarded` | **Ordinal:** `1372` | **CC:** `stdcall` | **x86 stack:** `16B` | **Forwards to:** `api-ms-win-service-private-l1-1-0.I_ScValidatePnPService`
 
-Validates pn p service within the Service Control Manager internal; delegates to `sechost!OpenSCManagerA`, `kernelbase!GetLastError`, `rpcrt4!RpcImpersonateClient`, `rpcrt4!NdrClientCall2`; reaches syscall(s) `NtOpenEvent`, `NtOpenProcessToken`, `NtClose`. (Forwarded directly from `advapi32!I_ScValidatePnPService` to `api-ms-win-service-private-l1-1-0.I_ScValidatePnPService`.)
+Export `I_ScValidatePnPService` in `advapi32.dll` implements sc validate pn p service; it resolves at load time via PE export forwarding to `api-ms-win-service-private-l1-1-0.I_ScValidatePnPService`; reaches `sechost!I_ScValidatePnPService` and transitions through `NtOpenEvent`, `NtOpenProcessToken`.
 
 - **Internal Behavior / Modes:** PE export forwarder resolving to `sechost!I_ScValidatePnPService`; Marshals arguments over RPC client stub (`NdrClientCall*`); Validates nullable/required pointer parameter(s) before body execution.
 - **Direct Callees:** `sechost!I_ScValidatePnPService`
@@ -9682,8 +9682,8 @@ Validates pn p service within the Service Control Manager internal; delegates to
 
 | # | Parameter | Type | Dir | Size (x64/x86) | Description |
 | ---: | :--- | :--- | :---: | :---: | :--- |
-| 0 | `contextValue` | `std::uintptr_t` | `in, opt` | `8/4B` | Value parameter (`std::uintptr_t`) specifying context value. |
-| 1 | `contextValue2` | `std::uintptr_t` | `in, opt` | `8/4B` | Value parameter (`std::uintptr_t`) specifying context value2. |
+| 0 | `secSubject` | `std::uintptr_t` | `in, opt` | `8/4B` | `std::uintptr_t` security and registry argument consumed by `I_ScValidatePnPService` when dispatching through `I_ScValidatePnPService`. |
+| 1 | `secAttribute` | `std::uintptr_t` | `in, opt` | `8/4B` | `std::uintptr_t` security and registry argument consumed by `I_ScValidatePnPService` when dispatching through `I_ScValidatePnPService`. |
 | 2 | `value` | `std::int32_t` | `in` | `4/4B` | Value parameter (`std::int32_t`) specifying value. |
 | 3 | `outQword` | `std::uint64_t*` | `out` | `8/4B` | Pointer (`std::uint64_t*`) to caller-supplied storage receiving out qword on output. |
 
@@ -9699,7 +9699,7 @@ if (res.has_value()) { /* consume *res */ }
 
 **Kind:** `Function` | **Ordinal:** `1373` | **RVA:** `0x18E10` | **CC:** `stdcall` | **x86 stack:** `16B`
 
-Executes Win32 Advanced Security/Registry `identify code authz level w` operation in `advapi32.dll` (UTF-16 wide-character variant); delegates to `ntdll!RtlEnterCriticalSection`, `ntdll!RtlIsGenericTableEmpty`, `kernelbase!CheckTokenMembership`, `advapi32!SaferpReloadPolicyIfNeeded`; reaches syscall(s) `NtAllocateVirtualMemory`, `NtClose`, `NtContinueEx`; checks `CheckTokenMembership`.
+Routine `IdentifyCodeAuthzLevelW` in the Win32 security, registry, and services library (`advapi32.dll`) implements identify code authz level (UTF-16 wide-character variant); invokes `ntdll!RtlEnterCriticalSection`, `ntdll!RtlIsGenericTableEmpty`, `kernelbase!CheckTokenMembership`; reaches syscall(s) `NtAllocateVirtualMemory`, `NtClose`.
 
 - **Internal Behavior / Modes:** Dispatches `switch (pByGuid[1].Data1)` across 5 case(s) (incl. `0`, `0x1000`, `0x10000`, `0x20000`, `0x40000`); Translates failing `NTSTATUS` into Win32 `GetLastError()` via `BaseSetLastNTError`; Acquires synchronization primitive(s): `RtlEnterCriticalSection`.
 - **Synchronization / Locks:** `RtlEnterCriticalSection`, `Critical Section`
@@ -10129,7 +10129,7 @@ if (res.has_value() && (*res != 0)) { /* consume *res */ }
 
 **Kind:** `Function` | **Ordinal:** `1390` | **RVA:** `0x4AFB0` | **CC:** `stdcall` | **x86 stack:** `4B`
 
-Tests whether token untrusted within the Win32 Advanced Security/Registry; delegates to `kernelbase!GetTokenInformation`, `kernelbase!LocalAlloc`, `kernelbase!InitializeSecurityDescriptor`, `kernelbase!GetLengthSid`; reaches syscall(s) `NtQueryInformationToken`, `NtAlertThreadByThreadIdEx`, `NtAllocateVirtualMemory`; checks `AccessCheck`.
+Routine `IsTokenUntrusted` in the Win32 security, registry, and services library (`advapi32.dll`) tests whether token untrusted; invokes `kernelbase!GetTokenInformation`, `kernelbase!LocalAlloc`, `kernelbase!InitializeSecurityDescriptor`; reaches syscall(s) `NtQueryInformationToken`, `NtAlertThreadByThreadIdEx`.
 
 - **Internal Behavior / Modes:** Dynamically allocates temporary or output heap memory; Validates nullable/required pointer parameter(s) before body execution.
 - **Direct Callees:** `kernelbase!GetTokenInformation`, `kernelbase!LocalAlloc`, `kernelbase!InitializeSecurityDescriptor`, `kernelbase!GetLengthSid`, `kernelbase!InitializeAcl`, `kernelbase!AddAccessAllowedAce`, `kernelbase!SetSecurityDescriptorDacl`, `kernelbase!SetSecurityDescriptorGroup`, `kernelbase!SetSecurityDescriptorOwner`, `kernelbase!ImpersonateLoggedOnUser`
@@ -10174,7 +10174,7 @@ if (res.has_value() && (*res != 0)) { /* consume *res */ }
 
 **Kind:** `Forwarded` | **Ordinal:** `1392` | **CC:** `stdcall` | **x86 stack:** `12B` | **Forwards to:** `KERNELBASE.IsValidRelativeSecurityDescriptor`
 
-Tests whether valid relative security descriptor within the Win32 Base subsystem; delegates to `ntdll!RtlValidRelativeSecurityDescriptor` (the RtlValidRelativeSecurityDescriptor routine checks the validity of a self-relative security descriptor); propagates failure codes via `SetLastError()`. (Forwarded directly from `advapi32!IsValidRelativeSecurityDescriptor` to `KERNELBASE.IsValidRelativeSecurityDescriptor`.)
+Export `IsValidRelativeSecurityDescriptor` in `advapi32.dll` tests whether valid relative security descriptor; it resolves at load time via PE export forwarding to `KERNELBASE.IsValidRelativeSecurityDescriptor`; reaches `kernelbase!IsValidRelativeSecurityDescriptor`.
 
 - **Internal Behavior / Modes:** PE export forwarder resolving to `kernelbase!IsValidRelativeSecurityDescriptor`; Translates failing `NTSTATUS` into Win32 `GetLastError()` via `BaseSetLastNTError`.
 - **Direct Callees:** `kernelbase!IsValidRelativeSecurityDescriptor`
@@ -10219,7 +10219,7 @@ if (res.has_value() && (*res != 0)) { /* consume *res */ }
 
 **Kind:** `Function` | **Ordinal:** `1394` | **RVA:** `0x297C0` | **CC:** `stdcall` | **x86 stack:** `4B` | [Microsoft Learn](https://learn.microsoft.com/en-us/windows/win32/api/securitybaseapi/nf-securitybaseapi-isvalidsid)
 
-The IsValidSid function validates a security identifier (SID) by verifying that the revision number is within a known range, and that the number of subauthorities is less than the maximum.
+The IsValidSid function validates a security identifier (SID) by verifying that the revision number is across a known range, and that the number of subauthorities is less than the maximum.
 
 - **Internal Behavior / Modes:** Thin forwarding/tail-call wrapper delegating directly to inner implementation.
 - **Direct Callees:** `kernelbase!IsValidSid`
@@ -10288,7 +10288,7 @@ if (res.has_value() && (*res != nullptr)) { /* consume *res */ }
 
 **Kind:** `Function` | **Ordinal:** `1397` | **RVA:** `0x5B780` | **CC:** `stdcall` | **Min Build:** `26340`
 
-Executes Win32 Advanced Security/Registry `logoff secondary user from session w` operation in `advapi32.dll` (UTF-16 wide-character variant); delegates to `kernel32!SetLastErrorStub`; propagates failure codes via `SetLastError()`.
+Routine `LogoffSecondaryUserFromSessionW` in the Win32 security, registry, and services library (`advapi32.dll`) implements logoff secondary user from session (UTF-16 wide-character variant); invokes `msvcrt!memset`, `kernel32!SetLastErrorStub`; reports status codes such as `ERROR_NOT_SUPPORTED`.
 
 - **Internal Behavior / Modes:** Reports failure details via thread-local `SetLastError` / `RtlSetLastWin32Error`.
 - **Direct Callees:** `msvcrt!memset`, `kernel32!SetLastErrorStub`
@@ -10305,7 +10305,7 @@ if (res.has_value() && (*res != 0)) { /* consume *res */ }
 
 **Kind:** `Function` | **Ordinal:** `1398` | **RVA:** `0x5B800` | **CC:** `stdcall` | **Min Build:** `26340`
 
-Executes Win32 Advanced Security/Registry `logon secondary user into session w` operation in `advapi32.dll` (UTF-16 wide-character variant); delegates to `kernel32!GetProcessHeap`, `kernel32!HeapFreeStub`, `kernel32!SetLastErrorStub`; propagates failure codes via `SetLastError()`.
+Routine `LogonSecondaryUserIntoSessionW` in the Win32 security, registry, and services library (`advapi32.dll`) implements logon secondary user into session (UTF-16 wide-character variant); invokes `kernel32!GetProcessHeap`, `msvcrt!memset`, `kernel32!HeapFreeStub`; reports status codes such as `ERROR_NOT_SUPPORTED`.
 
 - **Internal Behavior / Modes:** Reports failure details via thread-local `SetLastError` / `RtlSetLastWin32Error`; Validates nullable/required pointer parameter(s) before body execution.
 - **Direct Callees:** `kernel32!GetProcessHeap`, `msvcrt!memset`, `kernel32!HeapFreeStub`, `kernel32!SetLastErrorStub`
@@ -10381,7 +10381,7 @@ if (res.has_value() && (*res != 0)) { /* consume *res */ }
 
 **Kind:** `Function` | **Ordinal:** `1401` | **RVA:** `0x43110` | **CC:** `stdcall` | **x86 stack:** `44B`
 
-Executes Win32 Advanced Security/Registry `logon user ex ex w` operation in `advapi32.dll` (UTF-16 wide-character variant); delegates to `sspicli!LogonUserExExW`.
+Routine `LogonUserExExW` in the Win32 security, registry, and services library (`advapi32.dll`) implements logon user extended extended (UTF-16 wide-character variant); invokes `sspicli!LogonUserExExW`.
 
 - **Internal Behavior / Modes:** Straight-line execution (~18 decompiled lines, zero internal branches).
 - **Direct Callees:** `sspicli!LogonUserExExW`
@@ -10851,7 +10851,7 @@ if (res.has_value() && (*res != 0)) { /* consume *res */ }
 
 **Kind:** `Function` | **Ordinal:** `1417` | **RVA:** `0x44730` | **CC:** `stdcall` | **x86 stack:** `8B`
 
-Adds privileges to account within the Local Security Authority; delegates to `rpcrt4!NdrClientCall3`, `rpcrt4!I_RpcMapWin32Status`.
+Routine `LsaAddPrivilegesToAccount` in the Win32 security, registry, and services library (`advapi32.dll`) adds privileges to account; invokes `rpcrt4!NdrClientCall3`, `rpcrt4!I_RpcMapWin32Status`; reports status codes such as `STATUS_INVALID_HANDLE`.
 
 - **Internal Behavior / Modes:** Marshals arguments over RPC client stub (`NdrClientCall*`); Validates nullable/required pointer parameter(s) before body execution.
 - **Direct Callees:** `rpcrt4!NdrClientCall3`, `rpcrt4!I_RpcMapWin32Status`
@@ -10873,7 +10873,7 @@ if (res.has_value() && (*res != 0)) { /* consume *res */ }
 
 **Kind:** `Function` | **Ordinal:** `1418` | **RVA:** `0x447A0` | **CC:** `stdcall` | **x86 stack:** `4B`
 
-Clears audit log within the Local Security Authority; delegates to `rpcrt4!NdrClientCall3`, `rpcrt4!I_RpcMapWin32Status`.
+Routine `LsaClearAuditLog` in the Win32 security, registry, and services library (`advapi32.dll`) clears audit log; invokes `rpcrt4!NdrClientCall3`, `rpcrt4!I_RpcMapWin32Status`; reports status codes such as `STATUS_INVALID_HANDLE`.
 
 - **Internal Behavior / Modes:** Marshals arguments over RPC client stub (`NdrClientCall*`); Validates nullable/required pointer parameter(s) before body execution.
 - **Direct Callees:** `rpcrt4!NdrClientCall3`, `rpcrt4!I_RpcMapWin32Status`
@@ -10915,7 +10915,7 @@ if (res.has_value() && (*res != 0)) { /* consume *res */ }
 
 **Kind:** `Function` | **Ordinal:** `1420` | **RVA:** `0x44810` | **CC:** `stdcall` | **x86 stack:** `0B`
 
-Configures auto logon credentials within the Local Security Authority; delegates to `rpcrt4!NdrClientCall3`, `rpcrt4!I_RpcMapWin32Status`.
+Routine `LsaConfigureAutoLogonCredentials` in the Win32 security, registry, and services library (`advapi32.dll`) implements configure auto logon credentials; invokes `rpcrt4!NdrClientCall3`, `rpcrt4!I_RpcMapWin32Status`.
 
 - **Internal Behavior / Modes:** Marshals arguments over RPC client stub (`NdrClientCall*`); Thin forwarding/tail-call wrapper delegating directly to inner implementation.
 - **Direct Callees:** `rpcrt4!NdrClientCall3`, `rpcrt4!I_RpcMapWin32Status`
@@ -10932,7 +10932,7 @@ if (res.has_value()) { /* consume *res */ }
 
 **Kind:** `Function` | **Ordinal:** `1421` | **RVA:** `0x44870` | **CC:** `stdcall` | **x86 stack:** `16B`
 
-Creates account within the Local Security Authority; delegates to `advapi32!LsapCreatePrivateHandleFromPrivateHandle`, `rpcrt4!NdrClientCall3`, `rpcrt4!I_RpcMapWin32Status`, `advapi32!LsapFreePrivateHandle`.
+Routine `LsaCreateAccount` in the Win32 security, registry, and services library (`advapi32.dll`) creates account; invokes `advapi32!LsapCreatePrivateHandleFromPrivateHandle`, `rpcrt4!NdrClientCall3`, `rpcrt4!I_RpcMapWin32Status`; reports status codes such as `STATUS_INVALID_HANDLE`.
 
 - **Internal Behavior / Modes:** Marshals arguments over RPC client stub (`NdrClientCall*`); Validates nullable/required pointer parameter(s) before body execution.
 - **Direct Callees:** `advapi32!LsapCreatePrivateHandleFromPrivateHandle`, `rpcrt4!NdrClientCall3`, `rpcrt4!I_RpcMapWin32Status`, `advapi32!LsapFreePrivateHandle`
@@ -10958,7 +10958,7 @@ if (res.has_value() && (*res != 0)) { /* consume *res */ }
 
 **Kind:** `Function` | **Ordinal:** `1422` | **RVA:** `0x431A0` | **CC:** `stdcall` | **x86 stack:** `16B`
 
-Creates secret within the Local Security Authority; delegates to `advapi32!LsapCreatePrivateSecretHandleFromPrivateHandle`, `advapi32!LsapClientEncryptRPCUnicodeStringAes`, `rpcrt4!NdrClientCall3`, `rpcrt4!I_RpcMapWin32Status`.
+Routine `LsaCreateSecret` in the Win32 security, registry, and services library (`advapi32.dll`) creates secret; invokes `advapi32!LsapCreatePrivateSecretHandleFromPrivateHandle`, `advapi32!LsapClientEncryptRPCUnicodeStringAes`, `rpcrt4!NdrClientCall3`; reports status codes such as `STATUS_INVALID_HANDLE`.
 
 - **Internal Behavior / Modes:** Marshals arguments over RPC client stub (`NdrClientCall*`); Validates nullable/required pointer parameter(s) before body execution.
 - **Direct Callees:** `advapi32!LsapCreatePrivateSecretHandleFromPrivateHandle`, `advapi32!LsapClientEncryptRPCUnicodeStringAes`, `rpcrt4!NdrClientCall3`, `rpcrt4!I_RpcMapWin32Status`, `advapi32!LsapFreePrivateHandle`, `advapi32!LsapFreeAesCipherValue`
@@ -10983,7 +10983,7 @@ if (res.has_value() && (*res != 0)) { /* consume *res */ }
 
 **Kind:** `Function` | **Ordinal:** `1423` | **RVA:** `0x44960` | **CC:** `stdcall` | **x86 stack:** `16B`
 
-Creates trusted domain within the Local Security Authority; delegates to `advapi32!LsapCreatePrivateHandleFromPrivateHandle`, `rpcrt4!NdrClientCall3`, `rpcrt4!I_RpcMapWin32Status`, `advapi32!LsapFreePrivateHandle`.
+Routine `LsaCreateTrustedDomain` in the Win32 security, registry, and services library (`advapi32.dll`) creates trusted domain; invokes `advapi32!LsapCreatePrivateHandleFromPrivateHandle`, `rpcrt4!NdrClientCall3`, `rpcrt4!I_RpcMapWin32Status`; reports status codes such as `STATUS_INVALID_HANDLE`.
 
 - **Internal Behavior / Modes:** Marshals arguments over RPC client stub (`NdrClientCall*`); Validates nullable/required pointer parameter(s) before body execution.
 - **Direct Callees:** `advapi32!LsapCreatePrivateHandleFromPrivateHandle`, `rpcrt4!NdrClientCall3`, `rpcrt4!I_RpcMapWin32Status`, `advapi32!LsapFreePrivateHandle`
@@ -11077,7 +11077,7 @@ if (res.has_value() && (*res != 0)) { /* consume *res */ }
 
 **Kind:** `Function` | **Ordinal:** `1427` | **RVA:** `0x44A50` | **CC:** `stdcall` | **x86 stack:** `4B`
 
-Disables user arso within the Local Security Authority; delegates to `rpcrt4!NdrClientCall3`, `rpcrt4!I_RpcMapWin32Status`.
+Routine `LsaDisableUserArso` in the Win32 security, registry, and services library (`advapi32.dll`) disables user arso; invokes `rpcrt4!NdrClientCall3`, `rpcrt4!I_RpcMapWin32Status`.
 
 - **Internal Behavior / Modes:** Marshals arguments over RPC client stub (`NdrClientCall*`); Thin forwarding/tail-call wrapper delegating directly to inner implementation.
 - **Direct Callees:** `rpcrt4!NdrClientCall3`, `rpcrt4!I_RpcMapWin32Status`
@@ -11099,7 +11099,7 @@ if (res.has_value() && (*res != 0)) { /* consume *res */ }
 
 **Kind:** `Function` | **Ordinal:** `1428` | **RVA:** `0x44AC0` | **CC:** `stdcall` | **x86 stack:** `4B`
 
-Enables user arso within the Local Security Authority; delegates to `rpcrt4!NdrClientCall3`, `rpcrt4!I_RpcMapWin32Status`.
+Routine `LsaEnableUserArso` in the Win32 security, registry, and services library (`advapi32.dll`) enables user arso; invokes `rpcrt4!NdrClientCall3`, `rpcrt4!I_RpcMapWin32Status`.
 
 - **Internal Behavior / Modes:** Marshals arguments over RPC client stub (`NdrClientCall*`); Thin forwarding/tail-call wrapper delegating directly to inner implementation.
 - **Direct Callees:** `rpcrt4!NdrClientCall3`, `rpcrt4!I_RpcMapWin32Status`
@@ -11146,7 +11146,7 @@ if (res.has_value() && (*res != 0)) { /* consume *res */ }
 
 **Kind:** `Function` | **Ordinal:** `1430` | **RVA:** `0x44B30` | **CC:** `stdcall` | **x86 stack:** `20B`
 
-Enumerates accounts within the Local Security Authority; delegates to `rpcrt4!NdrClientCall3`, `kernel32!LocalFreeStub`, `rpcrt4!I_RpcMapWin32Status`.
+Routine `LsaEnumerateAccounts` in the Win32 security, registry, and services library (`advapi32.dll`) enumerates accounts; invokes `rpcrt4!NdrClientCall3`, `kernel32!LocalFreeStub`, `rpcrt4!I_RpcMapWin32Status`; reports status codes such as `STATUS_INVALID_HANDLE`.
 
 - **Internal Behavior / Modes:** Marshals arguments over RPC client stub (`NdrClientCall*`); Validates nullable/required pointer parameter(s) before body execution.
 - **Direct Callees:** `rpcrt4!NdrClientCall3`, `kernel32!LocalFreeStub`, `rpcrt4!I_RpcMapWin32Status`
@@ -11199,7 +11199,7 @@ if (res.has_value() && (*res != 0)) { /* consume *res */ }
 
 **Kind:** `Function` | **Ordinal:** `1432` | **RVA:** `0x44C00` | **CC:** `stdcall` | **x86 stack:** `20B`
 
-Enumerates privileges within the Local Security Authority; delegates to `rpcrt4!NdrClientCall3`, `kernel32!LocalFreeStub`, `rpcrt4!I_RpcMapWin32Status`.
+Routine `LsaEnumeratePrivileges` in the Win32 security, registry, and services library (`advapi32.dll`) enumerates privileges; invokes `rpcrt4!NdrClientCall3`, `kernel32!LocalFreeStub`, `rpcrt4!I_RpcMapWin32Status`; reports status codes such as `STATUS_INVALID_HANDLE`.
 
 - **Internal Behavior / Modes:** Marshals arguments over RPC client stub (`NdrClientCall*`); Validates nullable/required pointer parameter(s) before body execution.
 - **Direct Callees:** `rpcrt4!NdrClientCall3`, `kernel32!LocalFreeStub`, `rpcrt4!I_RpcMapWin32Status`
@@ -11226,7 +11226,7 @@ if (res.has_value() && (*res != 0)) { /* consume *res */ }
 
 **Kind:** `Function` | **Ordinal:** `1433` | **RVA:** `0x44CD0` | **CC:** `stdcall` | **x86 stack:** `8B`
 
-Enumerates privileges of account within the Local Security Authority; delegates to `rpcrt4!NdrClientCall3`, `rpcrt4!I_RpcMapWin32Status`.
+Routine `LsaEnumeratePrivilegesOfAccount` in the Win32 security, registry, and services library (`advapi32.dll`) enumerates privileges of account; invokes `rpcrt4!NdrClientCall3`, `rpcrt4!I_RpcMapWin32Status`; reports status codes such as `STATUS_INVALID_HANDLE`.
 
 - **Internal Behavior / Modes:** Marshals arguments over RPC client stub (`NdrClientCall*`); Validates nullable/required pointer parameter(s) before body execution.
 - **Direct Callees:** `rpcrt4!NdrClientCall3`, `rpcrt4!I_RpcMapWin32Status`
@@ -11351,7 +11351,7 @@ if (res.has_value() && (*res != 0)) { /* consume *res */ }
 
 **Kind:** `Function` | **Ordinal:** `1438` | **RVA:** `0x48A40` | **CC:** `stdcall` | **x86 stack:** `4B`
 
-Retrieves device registration info within the Local Security Authority; delegates to `rpcrt4!NdrClientCall3`, `rpcrt4!I_RpcMapWin32Status`.
+Routine `LsaGetDeviceRegistrationInfo` in the Win32 security, registry, and services library (`advapi32.dll`) retrieves device registration info; invokes `rpcrt4!NdrClientCall3`, `rpcrt4!I_RpcMapWin32Status`; reports status codes such as `STATUS_INVALID_PARAMETER`.
 
 - **Internal Behavior / Modes:** Marshals arguments over RPC client stub (`NdrClientCall*`); Validates nullable/required pointer parameter(s) before body execution.
 - **Direct Callees:** `rpcrt4!NdrClientCall3`, `rpcrt4!I_RpcMapWin32Status`
@@ -11373,7 +11373,7 @@ if (res.has_value() && (*res != 0)) { /* consume *res */ }
 
 **Kind:** `Function` | **Ordinal:** `1439` | **RVA:** `0x44E70` | **CC:** `stdcall` | **x86 stack:** `8B`
 
-Retrieves quotas for account within the Local Security Authority; delegates to `rpcrt4!NdrClientCall3`, `rpcrt4!I_RpcMapWin32Status`.
+Routine `LsaGetQuotasForAccount` in the Win32 security, registry, and services library (`advapi32.dll`) retrieves quotas for account; invokes `rpcrt4!NdrClientCall3`, `rpcrt4!I_RpcMapWin32Status`; reports status codes such as `STATUS_INVALID_HANDLE`.
 
 - **Internal Behavior / Modes:** Marshals arguments over RPC client stub (`NdrClientCall*`); Validates nullable/required pointer parameter(s) before body execution.
 - **Direct Callees:** `rpcrt4!NdrClientCall3`, `rpcrt4!I_RpcMapWin32Status`
@@ -11395,7 +11395,7 @@ if (res.has_value() && (*res != 0)) { /* consume *res */ }
 
 **Kind:** `Function` | **Ordinal:** `1440` | **RVA:** `0x44EE0` | **CC:** `stdcall` | **x86 stack:** `12B`
 
-Retrieves remote user name within the Local Security Authority; delegates to `advapi32!LsapCreateNullTerminatedServerName`, `advapi32!LsarGetUserName`, `rpcrt4!I_RpcMapWin32Status`, `kernel32!LocalFreeStub`.
+Routine `LsaGetRemoteUserName` in the Win32 security, registry, and services library (`advapi32.dll`) retrieves remote user name; invokes `advapi32!LsapCreateNullTerminatedServerName`, `advapi32!LsarGetUserName`, `rpcrt4!I_RpcMapWin32Status`; reports status codes such as `STATUS_INVALID_NETWORK_RESPONSE`.
 
 - **Internal Behavior / Modes:** Validates nullable/required pointer parameter(s) before body execution.
 - **Direct Callees:** `advapi32!LsapCreateNullTerminatedServerName`, `advapi32!LsarGetUserName`, `rpcrt4!I_RpcMapWin32Status`, `kernel32!LocalFreeStub`
@@ -11418,7 +11418,7 @@ if (res.has_value() && (*res != 0)) { /* consume *res */ }
 
 **Kind:** `Function` | **Ordinal:** `1441` | **RVA:** `0x45010` | **CC:** `stdcall` | **x86 stack:** `8B`
 
-Retrieves system access account within the Local Security Authority; delegates to `rpcrt4!NdrClientCall3`, `rpcrt4!I_RpcMapWin32Status`.
+Routine `LsaGetSystemAccessAccount` in the Win32 security, registry, and services library (`advapi32.dll`) retrieves system access account; invokes `rpcrt4!NdrClientCall3`, `rpcrt4!I_RpcMapWin32Status`; reports status codes such as `STATUS_INVALID_HANDLE`.
 
 - **Internal Behavior / Modes:** Marshals arguments over RPC client stub (`NdrClientCall*`); Validates nullable/required pointer parameter(s) before body execution.
 - **Direct Callees:** `rpcrt4!NdrClientCall3`, `rpcrt4!I_RpcMapWin32Status`
@@ -11442,7 +11442,7 @@ if (res.has_value() && (*res != 0)) { /* consume *res */ }
 
 **Kind:** `Function` | **Ordinal:** `1442` | **RVA:** `0x29630` | **CC:** `stdcall` | **x86 stack:** `8B`
 
-Retrieves user name within the Local Security Authority; delegates to `rpcrt4!NdrClientCall3`, `rpcrt4!I_RpcMapWin32Status`, `kernel32!LocalFreeStub`.
+Routine `LsaGetUserName` in the Win32 security, registry, and services library (`advapi32.dll`) retrieves user name; invokes `rpcrt4!NdrClientCall3`, `rpcrt4!I_RpcMapWin32Status`, `kernel32!LocalFreeStub`; reports status codes such as `STATUS_INVALID_NETWORK_RESPONSE`.
 
 - **Internal Behavior / Modes:** Marshals arguments over RPC client stub (`NdrClientCall*`).
 - **Direct Callees:** `rpcrt4!NdrClientCall3`, `rpcrt4!I_RpcMapWin32Status`, `kernel32!LocalFreeStub`
@@ -11465,7 +11465,7 @@ if (res.has_value() && (*res != 0)) { /* consume *res */ }
 
 **Kind:** `Function` | **Ordinal:** `1443` | **RVA:** `0x431C0` | **CC:** `stdcall` | **x86 stack:** `40B`
 
-Executes Local Security Authority `ic lookup names` operation in `advapi32.dll`; delegates to `advapi32!LsaICLookupNames_0`.
+Routine `LsaICLookupNames` in the Win32 security, registry, and services library (`advapi32.dll`) implements IC lookup names; invokes `advapi32!LsaICLookupNames_0`.
 
 - **Internal Behavior / Modes:** Straight-line execution (~17 decompiled lines, zero internal branches).
 - **Direct Callees:** `advapi32!LsaICLookupNames_0`
@@ -11481,7 +11481,7 @@ Executes Local Security Authority `ic lookup names` operation in `advapi32.dll`;
 | 5 | `sids` | `void*` | `in` | `8/4B` | Pointer (`void*`) referencing sids storage. |
 | 6 | `value` | `std::int32_t` | `in` | `4/4B` | Value parameter (`std::int32_t`) specifying value. |
 | 7 | `ch` | `char` | `in` | `1/1B` | Value parameter (`char`) specifying ch. |
-| 8 | `contextValue` | `std::uintptr_t` | `in, opt` | `8/4B` | Value parameter (`std::uintptr_t`) specifying context value. |
+| 8 | `securitySubject` | `std::uintptr_t` | `in, opt` | `8/4B` | `std::uintptr_t` security descriptor, token, or audit argument consumed by `LsaICLookupNames` when dispatching through `LsaICLookupNames_0`. |
 | 9 | `destinationSid` | `void*` | `in` | `8/4B` | Pointer (`void*`) referencing destination sid storage. |
 
 - **Returns:** `std::int32_t`: Win32/RPC/DNS status code (`0` = `ERROR_SUCCESS`) or boolean/count.
@@ -11495,7 +11495,7 @@ if (res.has_value() && (*res != 0)) { /* consume *res */ }
 
 **Kind:** `Function` | **Ordinal:** `1444` | **RVA:** `0x43220` | **CC:** `stdcall` | **x86 stack:** `48B`
 
-Executes Local Security Authority `ic lookup names with creds` operation in `advapi32.dll`; delegates to `advapi32!LsaICLookupNamesWithCreds`.
+Routine `LsaICLookupNamesWithCreds` in the Win32 security, registry, and services library (`advapi32.dll`) implements IC lookup names with creds; invokes `advapi32!LsaICLookupNamesWithCreds`; reports status codes such as `STATUS_INVALID_PARAMETER`, `STATUS_NOT_SUPPORTED`.
 
 - **Internal Behavior / Modes:** Straight-line execution (~19 decompiled lines, zero internal branches).
 - **Direct Callees:** `advapi32!LsaICLookupNamesWithCreds`
@@ -11510,11 +11510,11 @@ Executes Local Security Authority `ic lookup names with creds` operation in `adv
 | 4 | `context` | `void*` | `in, opt` | `8/4B` | Pointer (`void*`) referencing context storage. |
 | 5 | `authzSvc` | `std::uint32_t` | `in` | `4/4B` | Value parameter (`std::uint32_t`) specifying authz svc. |
 | 6 | `value` | `std::int32_t` | `in` | `4/4B` | Value parameter (`std::int32_t`) specifying value. |
-| 7 | `contextValue` | `std::uintptr_t` | `in, opt` | `8/4B` | Value parameter (`std::uintptr_t`) specifying context value. |
+| 7 | `securityExtra` | `std::uintptr_t` | `in, opt` | `8/4B` | `std::uintptr_t` argument forwarded by `LsaICLookupNamesWithCreds` directly into `NdrClientCall3` (slot 5) during security descriptor, token, or audit processing. |
 | 8 | `outQword` | `std::uint64_t*` | `out` | `8/4B` | Pointer (`std::uint64_t*`) to caller-supplied storage receiving out qword on output. |
 | 9 | `outQword2` | `std::uint64_t*` | `out` | `8/4B` | Pointer (`std::uint64_t*`) to caller-supplied storage receiving out qword2 on output. |
 | 10 | `value2` | `std::int32_t` | `in` | `4/4B` | Value parameter (`std::int32_t`) specifying value2. |
-| 11 | `outValue` | `std::uint32_t*` | `out` | `8/4B` | Pointer (`std::uint32_t*`) to caller-supplied storage receiving out value on output. |
+| 11 | `securityValueOut` | `std::uint32_t*` | `out` | `8/4B` | `std::uint32_t*` argument forwarded by `LsaICLookupNamesWithCreds` directly into `NdrClientCall3` (slot 9) during security descriptor, token, or audit processing. |
 
 - **Returns:** `std::int32_t`: Win32/RPC/DNS status code (`0` = `ERROR_SUCCESS`) or boolean/count.
 - **Status and boundary behavior** Propagates return/error status from invoked callee(s).
@@ -11530,7 +11530,7 @@ if (res.has_value() && (*res != 0)) { /* consume *res */ }
 
 **Kind:** `Function` | **Ordinal:** `1445` | **RVA:** `0x432A0` | **CC:** `stdcall` | **x86 stack:** `36B`
 
-Executes Local Security Authority `ic lookup sids` operation in `advapi32.dll`; delegates to `rpcrt4!NdrClientCall3`, `kernel32!LocalFreeStub`, `rpcrt4!I_RpcMapWin32Status`, `advapi32!LsarLookupSids`; reaches syscall(s) `NtAlertThreadByThreadIdEx`, `NtAllocateVirtualMemory`, `NtContinueEx`.
+Routine `LsaICLookupSids` in the Win32 security, registry, and services library (`advapi32.dll`) implements IC lookup sids; invokes `rpcrt4!NdrClientCall3`, `kernel32!LocalFreeStub`, `rpcrt4!I_RpcMapWin32Status`; reaches syscall(s) `NtAlertThreadByThreadIdEx`, `NtAllocateVirtualMemory`.
 
 - **Internal Behavior / Modes:** Marshals arguments over RPC client stub (`NdrClientCall*`); Dynamically allocates temporary or output heap memory.
 - **Direct Callees:** `rpcrt4!NdrClientCall3`, `kernel32!LocalFreeStub`, `rpcrt4!I_RpcMapWin32Status`, `advapi32!LsarLookupSids`, `kernelbase!LocalAlloc`, `msvcrt!memset`, `msvcrt!memmove`
@@ -11546,8 +11546,8 @@ Executes Local Security Authority `ic lookup sids` operation in `advapi32.dll`; 
 | 4 | `context` | `void*` | `in, opt` | `8/4B` | Pointer (`void*`) referencing context storage. |
 | 5 | `value` | `std::int32_t` | `in` | `4/4B` | Value parameter (`std::int32_t`) specifying value. |
 | 6 | `lookupOptions` | `std::int32_t` | `in` | `4/4B` | Bitmask or mode selector (`std::int32_t`) controlling lookup options behavior. |
-| 7 | `contextValue` | `std::uintptr_t` | `in, opt` | `8/4B` | Value parameter (`std::uintptr_t`) specifying context value. |
-| 8 | `outValue` | `std::uint32_t*` | `out` | `8/4B` | Pointer (`std::uint32_t*`) to caller-supplied storage receiving out value on output. |
+| 7 | `securityExtra` | `std::uintptr_t` | `in, opt` | `8/4B` | `std::uintptr_t` security descriptor, token, or audit argument consumed by `LsaICLookupSids` when dispatching through `NdrClientCall3`. |
+| 8 | `securityValueOut` | `std::uint32_t*` | `out` | `8/4B` | Writable `std::uint32_t*` destination populated by `LsaICLookupSids` with security descriptor, token, or audit output data. |
 
 - **Returns:** `std::int32_t`: Win32/RPC/DNS status code (`0` = `ERROR_SUCCESS`) or boolean/count.
 - **Possible Error / Status Codes:** `ERROR_INVALID_PARAMETER`, `ERROR_NOT_ENOUGH_MEMORY`, `STATUS_INVALID_HANDLE`, `STATUS_INVALID_PARAMETER`, `STATUS_TOO_MANY_SIDS`, `STATUS_INSUFFICIENT_RESOURCES`, `STATUS_INVALID_NETWORK_RESPONSE`, `STATUS_NO_MEMORY`, `STATUS_SUCCESS`, `STATUS_INVALID_CID`, `STATUS_ACCESS_DENIED`, `STATUS_INFO_LENGTH_MISMATCH`, `STATUS_PRIVILEGE_NOT_HELD`, `STATUS_PROCESS_IS_TERMINATING`
@@ -11561,7 +11561,7 @@ if (res.has_value() && (*res != 0)) { /* consume *res */ }
 
 **Kind:** `Function` | **Ordinal:** `1446` | **RVA:** `0x432B0` | **CC:** `stdcall` | **x86 stack:** `48B`
 
-Executes Local Security Authority `ic lookup sids with creds` operation in `advapi32.dll`; delegates to `advapi32!LsaICLookupSidsWithCreds`.
+Routine `LsaICLookupSidsWithCreds` in the Win32 security, registry, and services library (`advapi32.dll`) implements IC lookup sids with creds; invokes `advapi32!LsaICLookupSidsWithCreds`; reports status codes such as `STATUS_INVALID_PARAMETER`, `STATUS_NOT_SUPPORTED`.
 
 - **Internal Behavior / Modes:** Straight-line execution (~19 decompiled lines, zero internal branches).
 - **Direct Callees:** `advapi32!LsaICLookupSidsWithCreds`
@@ -11576,11 +11576,11 @@ Executes Local Security Authority `ic lookup sids with creds` operation in `adva
 | 4 | `context` | `void*` | `in, opt` | `8/4B` | Pointer (`void*`) referencing context storage. |
 | 5 | `authzSvc` | `std::uint32_t` | `in` | `4/4B` | Value parameter (`std::uint32_t`) specifying authz svc. |
 | 6 | `value` | `std::int32_t` | `in` | `4/4B` | Value parameter (`std::int32_t`) specifying value. |
-| 7 | `contextValue` | `std::uintptr_t` | `in, opt` | `8/4B` | Value parameter (`std::uintptr_t`) specifying context value. |
+| 7 | `securityExtra` | `std::uintptr_t` | `in, opt` | `8/4B` | `std::uintptr_t` security descriptor, token, or audit argument consumed by `LsaICLookupSidsWithCreds` when dispatching through `LsaICLookupSidsWithCreds`. |
 | 8 | `context2` | `void*` | `in, opt` | `8/4B` | Pointer (`void*`) referencing context2 storage. |
 | 9 | `context3` | `void*` | `in, opt` | `8/4B` | Pointer (`void*`) referencing context3 storage. |
 | 10 | `value2` | `std::int32_t` | `in` | `4/4B` | Value parameter (`std::int32_t`) specifying value2. |
-| 11 | `outValue` | `std::uint32_t*` | `out` | `8/4B` | Pointer (`std::uint32_t*`) to caller-supplied storage receiving out value on output. |
+| 11 | `securityValueOut` | `std::uint32_t*` | `out` | `8/4B` | `std::uint32_t*` argument forwarded by `LsaICLookupSidsWithCreds` directly into `NdrClientCall3` (slot 8) during security descriptor, token, or audit processing. |
 
 - **Returns:** `std::int32_t`: Win32/RPC/DNS status code (`0` = `ERROR_SUCCESS`) or boolean/count.
 - **Status and boundary behavior** Propagates return/error status from invoked callee(s).
@@ -11594,7 +11594,7 @@ if (res.has_value() && (*res != 0)) { /* consume *res */ }
 
 **Kind:** `Function` | **Ordinal:** `1447` | **RVA:** `0x45080` | **CC:** `stdcall` | **x86 stack:** `16B`
 
-Invokes trust scanner within the Local Security Authority; delegates to `rpcrt4!NdrClientCall3`, `rpcrt4!I_RpcMapWin32Status`.
+Routine `LsaInvokeTrustScanner` in the Win32 security, registry, and services library (`advapi32.dll`) invokes trust scanner; invokes `rpcrt4!NdrClientCall3`, `rpcrt4!I_RpcMapWin32Status`.
 
 - **Internal Behavior / Modes:** Marshals arguments over RPC client stub (`NdrClientCall*`); Thin forwarding/tail-call wrapper delegating directly to inner implementation.
 - **Direct Callees:** `rpcrt4!NdrClientCall3`, `rpcrt4!I_RpcMapWin32Status`
@@ -11602,10 +11602,10 @@ Invokes trust scanner within the Local Security Authority; delegates to `rpcrt4!
 
 | # | Parameter | Type | Dir | Size (x64/x86) | Description |
 | ---: | :--- | :--- | :---: | :---: | :--- |
-| 0 | `contextValue` | `std::uintptr_t` | `in, opt` | `8/4B` | Value parameter (`std::uintptr_t`) specifying context value. |
-| 1 | `contextValue2` | `wchar_t*` | `in, opt` | `8/4B` | Value parameter (`std::uintptr_t`) specifying context value2. |
+| 0 | `__int64` | `std::uintptr_t` | `in, opt` | `8/4B` | `std::uintptr_t` structure address dereferenced by `LsaInvokeTrustScanner` to read security descriptor, token, or audit fields. |
+| 1 | `__int64Primary` | `wchar_t*` | `in, opt` | `8/4B` | `wchar_t*` argument forwarded by `LsaInvokeTrustScanner` directly into `NdrClientCall3` (slot 4) during security descriptor, token, or audit processing. |
 | 2 | `value` | `std::int32_t` | `in` | `4/4B` | Value parameter (`std::int32_t`) specifying value. |
-| 3 | `contextValue3` | `wchar_t*` | `in, opt` | `8/4B` | Value parameter (`std::uintptr_t`) specifying context value3. |
+| 3 | `__int64Secondary` | `wchar_t*` | `in, opt` | `8/4B` | `wchar_t*` argument forwarded by `LsaInvokeTrustScanner` directly into `NdrClientCall3` (slot 6) during security descriptor, token, or audit processing. |
 
 - **Returns:** Returns `std::intptr_t`.
 - **Status and boundary behavior** Propagates return/error status from invoked callee(s).
@@ -11618,7 +11618,7 @@ if (res.has_value()) { /* consume *res */ }
 
 **Kind:** `Function` | **Ordinal:** `1448` | **RVA:** `0x39C90` | **CC:** `stdcall` | **x86 stack:** `4B`
 
-Tests whether user arso allowed within the Local Security Authority; delegates to `rpcrt4!NdrClientCall3`, `rpcrt4!I_RpcMapWin32Status`.
+Routine `LsaIsUserArsoAllowed` in the Win32 security, registry, and services library (`advapi32.dll`) tests whether user arso allowed; invokes `rpcrt4!NdrClientCall3`, `rpcrt4!I_RpcMapWin32Status`.
 
 - **Internal Behavior / Modes:** Marshals arguments over RPC client stub (`NdrClientCall*`); Thin forwarding/tail-call wrapper delegating directly to inner implementation.
 - **Direct Callees:** `rpcrt4!NdrClientCall3`, `rpcrt4!I_RpcMapWin32Status`
@@ -11627,7 +11627,7 @@ Tests whether user arso allowed within the Local Security Authority; delegates t
 
 | # | Parameter | Type | Dir | Size (x64/x86) | Description |
 | ---: | :--- | :--- | :---: | :---: | :--- |
-| 0 | `outValue` | `std::uint32_t*` | `out` | `8/4B` | Pointer (`std::uint32_t*`) to caller-supplied storage receiving out value on output. |
+| 0 | `isUserArsoAllowed` | `std::uint32_t*` | `out` | `8/4B` | Writable `std::uint32_t*` destination populated by `LsaIsUserArsoAllowed` with security descriptor, token, or audit output data. |
 
 - **Returns:** Returns `std::intptr_t`.
 - **Status and boundary behavior** Propagates return/error status from invoked callee(s).
@@ -11641,7 +11641,7 @@ if (res.has_value()) { /* consume *res */ }
 
 **Kind:** `Function` | **Ordinal:** `1449` | **RVA:** `0x39400` | **CC:** `stdcall` | **x86 stack:** `8B`
 
-Tests whether user arso enabled within the Local Security Authority; delegates to `rpcrt4!NdrClientCall3`, `rpcrt4!I_RpcMapWin32Status`.
+Routine `LsaIsUserArsoEnabled` in the Win32 security, registry, and services library (`advapi32.dll`) tests whether user arso enabled; invokes `rpcrt4!NdrClientCall3`, `rpcrt4!I_RpcMapWin32Status`.
 
 - **Internal Behavior / Modes:** Marshals arguments over RPC client stub (`NdrClientCall*`); Thin forwarding/tail-call wrapper delegating directly to inner implementation.
 - **Direct Callees:** `rpcrt4!NdrClientCall3`, `rpcrt4!I_RpcMapWin32Status`
@@ -11650,8 +11650,8 @@ Tests whether user arso enabled within the Local Security Authority; delegates t
 
 | # | Parameter | Type | Dir | Size (x64/x86) | Description |
 | ---: | :--- | :--- | :---: | :---: | :--- |
-| 0 | `contextValue` | `std::uintptr_t` | `in, opt` | `8/4B` | Value parameter (`std::uintptr_t`) specifying context value. |
-| 1 | `outValue` | `std::uint32_t*` | `out` | `8/4B` | Pointer (`std::uint32_t*`) to caller-supplied storage receiving out value on output. |
+| 0 | `__int64` | `std::uintptr_t` | `in, opt` | `8/4B` | Reserved `std::uintptr_t` ABI slot not read by `LsaIsUserArsoEnabled` in security descriptor, token, or audit; callers should pass zero for calling-convention compatibility. |
+| 1 | `isUserArsoEnabled` | `std::uint32_t*` | `out` | `8/4B` | Writable `std::uint32_t*` destination populated by `LsaIsUserArsoEnabled` with security descriptor, token, or audit output data. |
 
 - **Returns:** Returns `std::intptr_t`.
 - **Status and boundary behavior** Propagates return/error status from invoked callee(s).
@@ -11718,7 +11718,7 @@ if (res.has_value() && (*res != 0)) { /* consume *res */ }
 
 **Kind:** `Function` | **Ordinal:** `1452` | **RVA:** `0x450F0` | **CC:** `stdcall` | **x86 stack:** `16B`
 
-Looks up privilege display name within the Local Security Authority; delegates to `ntdll!RtlGetThreadPreferredUILanguages`, `kernelbase!LocalAlloc`, `msvcrt!swscanf_s`, `kernel32!GetThreadUILanguageStub`; reaches syscall(s) `NtAlertThreadByThreadIdEx`, `NtAllocateVirtualMemory`, `NtClose`.
+Routine `LsaLookupPrivilegeDisplayName` in the Win32 security, registry, and services library (`advapi32.dll`) looks up privilege display name; invokes `ntdll!RtlGetThreadPreferredUILanguages`, `kernelbase!LocalAlloc`, `msvcrt!swscanf_s`; reaches syscall(s) `NtAlertThreadByThreadIdEx`, `NtAllocateVirtualMemory`.
 
 - **Internal Behavior / Modes:** Marshals arguments over RPC client stub (`NdrClientCall*`); Dynamically allocates temporary or output heap memory.
 - **Direct Callees:** `ntdll!RtlGetThreadPreferredUILanguages`, `kernelbase!LocalAlloc`, `msvcrt!swscanf_s`, `kernel32!GetThreadUILanguageStub`, `kernelbase!GetUserDefaultUILanguage`, `kernelbase!GetSystemDefaultUILanguage`, `rpcrt4!NdrClientCall3`, `kernel32!LocalFreeStub`, `rpcrt4!I_RpcMapWin32Status`
@@ -11744,7 +11744,7 @@ if (res.has_value() && (*res != 0)) { /* consume *res */ }
 
 **Kind:** `Function` | **Ordinal:** `1453` | **RVA:** `0x20EC0` | **CC:** `stdcall` | **x86 stack:** `12B`
 
-Looks up privilege name within the Local Security Authority; delegates to `rpcrt4!NdrClientCall3`, `kernel32!LocalFreeStub`, `rpcrt4!I_RpcMapWin32Status`.
+Routine `LsaLookupPrivilegeName` in the Win32 security, registry, and services library (`advapi32.dll`) looks up privilege name; invokes `rpcrt4!NdrClientCall3`, `kernel32!LocalFreeStub`, `rpcrt4!I_RpcMapWin32Status`; reports status codes such as `STATUS_INVALID_HANDLE`.
 
 - **Internal Behavior / Modes:** Marshals arguments over RPC client stub (`NdrClientCall*`); Validates nullable/required pointer parameter(s) before body execution.
 - **Direct Callees:** `rpcrt4!NdrClientCall3`, `kernel32!LocalFreeStub`, `rpcrt4!I_RpcMapWin32Status`
@@ -11845,7 +11845,7 @@ if (res.has_value() && (*res != 0)) { /* consume *res */ }
 
 **Kind:** `Function` | **Ordinal:** `1457` | **RVA:** `0x3B870` | **CC:** `stdcall` | **x86 stack:** `12B`
 
-Manages sid name mapping within the Local Security Authority; delegates to `kernelbase!LocalAlloc`, `rpcrt4!NdrClientCall3`, `rpcrt4!I_RpcMapWin32Status`, `advapi32!LsapValidateOutput_LsarManageSidNameMapping`; reaches syscall(s) `NtAlertThreadByThreadIdEx`, `NtAllocateVirtualMemory`, `NtContinueEx`.
+Routine `LsaManageSidNameMapping` in the Win32 security, registry, and services library (`advapi32.dll`) implements manage SID name mapping; invokes `kernelbase!LocalAlloc`, `rpcrt4!NdrClientCall3`, `rpcrt4!I_RpcMapWin32Status`; reaches syscall(s) `NtAlertThreadByThreadIdEx`, `NtAllocateVirtualMemory`.
 
 - **Internal Behavior / Modes:** Marshals arguments over RPC client stub (`NdrClientCall*`); Dynamically allocates temporary or output heap memory.
 - **Direct Callees:** `kernelbase!LocalAlloc`, `rpcrt4!NdrClientCall3`, `rpcrt4!I_RpcMapWin32Status`, `advapi32!LsapValidateOutput_LsarManageSidNameMapping`, `kernel32!LocalFreeStub`
@@ -11856,7 +11856,7 @@ Manages sid name mapping within the Local Security Authority; delegates to `kern
 | # | Parameter | Type | Dir | Size (x64/x86) | Description |
 | ---: | :--- | :--- | :---: | :---: | :--- |
 | 0 | `flags` | `std::uint32_t` | `in` | `4/4B` | Bitmask or mode selector (`std::uint32_t`) controlling flags behavior. |
-| 1 | `contextValue` | `std::uintptr_t` | `in, opt` | `8/4B` | Value parameter (`std::uintptr_t`) specifying context value. |
+| 1 | `securityAttribute` | `std::uintptr_t` | `in, opt` | `8/4B` | `std::uintptr_t` security descriptor, token, or audit argument consumed by `LsaManageSidNameMapping` when dispatching through `LocalAlloc`. |
 | 2 | `context` | `void*` | `in, opt` | `8/4B` | Pointer (`void*`) referencing context storage. |
 
 - **Returns:** `std::int32_t`: Win32/RPC/DNS status code (`0` = `ERROR_SUCCESS`) or boolean/count.
@@ -11893,7 +11893,7 @@ if (res.has_value()) { /* consume *res */ }
 
 **Kind:** `Function` | **Ordinal:** `1459` | **RVA:** `0x453E0` | **CC:** `stdcall` | **x86 stack:** `16B`
 
-Opens a handle or reference to account within the Local Security Authority; delegates to `advapi32!LsapCreatePrivateHandleFromPrivateHandle`, `rpcrt4!NdrClientCall3`, `rpcrt4!I_RpcMapWin32Status`, `advapi32!LsapFreePrivateHandle`.
+Routine `LsaOpenAccount` in the Win32 security, registry, and services library (`advapi32.dll`) opens account; invokes `advapi32!LsapCreatePrivateHandleFromPrivateHandle`, `rpcrt4!NdrClientCall3`, `rpcrt4!I_RpcMapWin32Status`; reports status codes such as `STATUS_INVALID_HANDLE`.
 
 - **Internal Behavior / Modes:** Marshals arguments over RPC client stub (`NdrClientCall*`); Validates nullable/required pointer parameter(s) before body execution.
 - **Direct Callees:** `advapi32!LsapCreatePrivateHandleFromPrivateHandle`, `rpcrt4!NdrClientCall3`, `rpcrt4!I_RpcMapWin32Status`, `advapi32!LsapFreePrivateHandle`
@@ -11944,7 +11944,7 @@ if (res.has_value() && (*res != 0)) { /* consume *res */ }
 
 **Kind:** `Function` | **Ordinal:** `1461` | **RVA:** `0x454D0` | **CC:** `stdcall` | **x86 stack:** `16B`
 
-Opens a handle or reference to policy sce within the Local Security Authority; delegates to `advapi32!LsapCreatePrivateHandleFromString`, `rpcrt4!NdrClientCall3`, `rpcrt4!I_RpcMapWin32Status`, `advapi32!LsapFreePrivateHandle`.
+Routine `LsaOpenPolicySce` in the Win32 security, registry, and services library (`advapi32.dll`) opens policy sce; invokes `advapi32!LsapCreatePrivateHandleFromString`, `rpcrt4!NdrClientCall3`, `rpcrt4!I_RpcMapWin32Status`; reports status codes such as `STATUS_SUCCESS`.
 
 - **Internal Behavior / Modes:** Marshals arguments over RPC client stub (`NdrClientCall*`).
 - **Direct Callees:** `advapi32!LsapCreatePrivateHandleFromString`, `rpcrt4!NdrClientCall3`, `rpcrt4!I_RpcMapWin32Status`, `advapi32!LsapFreePrivateHandle`
@@ -11969,7 +11969,7 @@ if (res.has_value() && (*res != 0)) { /* consume *res */ }
 
 **Kind:** `Function` | **Ordinal:** `1462` | **RVA:** `0x43340` | **CC:** `stdcall` | **x86 stack:** `16B`
 
-Opens a handle or reference to secret within the Local Security Authority; delegates to `advapi32!LsapCreatePrivateSecretHandleFromPrivateHandle`, `advapi32!LsapClientEncryptRPCUnicodeStringAes`, `rpcrt4!NdrClientCall3`, `rpcrt4!I_RpcMapWin32Status`.
+Routine `LsaOpenSecret` in the Win32 security, registry, and services library (`advapi32.dll`) opens secret; invokes `advapi32!LsapCreatePrivateSecretHandleFromPrivateHandle`, `advapi32!LsapClientEncryptRPCUnicodeStringAes`, `rpcrt4!NdrClientCall3`; reports status codes such as `STATUS_INVALID_HANDLE`.
 
 - **Internal Behavior / Modes:** Marshals arguments over RPC client stub (`NdrClientCall*`); Validates nullable/required pointer parameter(s) before body execution.
 - **Direct Callees:** `advapi32!LsapCreatePrivateSecretHandleFromPrivateHandle`, `advapi32!LsapClientEncryptRPCUnicodeStringAes`, `rpcrt4!NdrClientCall3`, `rpcrt4!I_RpcMapWin32Status`, `advapi32!LsapFreePrivateHandle`, `advapi32!LsapFreeAesCipherValue`
@@ -11994,7 +11994,7 @@ if (res.has_value() && (*res != 0)) { /* consume *res */ }
 
 **Kind:** `Function` | **Ordinal:** `1463` | **RVA:** `0x455C0` | **CC:** `stdcall` | **x86 stack:** `16B`
 
-Opens a handle or reference to trusted domain within the Local Security Authority; delegates to `advapi32!LsapCreatePrivateHandleFromPrivateHandle`, `rpcrt4!NdrClientCall3`, `rpcrt4!I_RpcMapWin32Status`, `advapi32!LsapFreePrivateHandle`.
+Routine `LsaOpenTrustedDomain` in the Win32 security, registry, and services library (`advapi32.dll`) opens trusted domain; invokes `advapi32!LsapCreatePrivateHandleFromPrivateHandle`, `rpcrt4!NdrClientCall3`, `rpcrt4!I_RpcMapWin32Status`; reports status codes such as `STATUS_INVALID_HANDLE`.
 
 - **Internal Behavior / Modes:** Marshals arguments over RPC client stub (`NdrClientCall*`); Validates nullable/required pointer parameter(s) before body execution.
 - **Direct Callees:** `advapi32!LsapCreatePrivateHandleFromPrivateHandle`, `rpcrt4!NdrClientCall3`, `rpcrt4!I_RpcMapWin32Status`, `advapi32!LsapFreePrivateHandle`
@@ -12044,7 +12044,7 @@ if (res.has_value() && (*res != 0)) { /* consume *res */ }
 
 **Kind:** `Function` | **Ordinal:** `1465` | **RVA:** `0x456B0` | **CC:** `stdcall` | **x86 stack:** `4B`
 
-Executes Local Security Authority `profile deleted` operation in `advapi32.dll`; delegates to `rpcrt4!NdrClientCall3`, `rpcrt4!I_RpcMapWin32Status`.
+Routine `LsaProfileDeleted` in the Win32 security, registry, and services library (`advapi32.dll`) implements profile deleted; invokes `rpcrt4!NdrClientCall3`, `rpcrt4!I_RpcMapWin32Status`.
 
 - **Internal Behavior / Modes:** Marshals arguments over RPC client stub (`NdrClientCall*`); Thin forwarding/tail-call wrapper delegating directly to inner implementation.
 - **Direct Callees:** `rpcrt4!NdrClientCall3`, `rpcrt4!I_RpcMapWin32Status`
@@ -12066,7 +12066,7 @@ if (res.has_value() && (*res != 0)) { /* consume *res */ }
 
 **Kind:** `Function` | **Ordinal:** `1466` | **RVA:** `0x45720` | **CC:** `stdcall` | **x86 stack:** `0B`
 
-Purges local system access table within the Local Security Authority; delegates to `advapi32!LsapCreateBindingHandleForLocal`, `rpcrt4!NdrClientCall3`, `rpcrt4!I_RpcMapWin32Status`, `rpcrt4!RpcBindingFree`.
+Routine `LsaPurgeLocalSystemAccessTable` in the Win32 security, registry, and services library (`advapi32.dll`) purges local system access table; invokes `advapi32!LsapCreateBindingHandleForLocal`, `rpcrt4!NdrClientCall3`, `rpcrt4!I_RpcMapWin32Status`.
 
 - **Internal Behavior / Modes:** Marshals arguments over RPC client stub (`NdrClientCall*`).
 - **Direct Callees:** `advapi32!LsapCreateBindingHandleForLocal`, `rpcrt4!NdrClientCall3`, `rpcrt4!I_RpcMapWin32Status`, `rpcrt4!RpcBindingFree`
@@ -12155,7 +12155,7 @@ if (res.has_value() && (*res != 0)) { /* consume *res */ }
 
 **Kind:** `Function` | **Ordinal:** `1470` | **RVA:** `0x473E0` | **CC:** `stdcall` | **x86 stack:** `16B`
 
-Queries forest trust information2 within the Local Security Authority; delegates to `rpcrt4!NdrClientCall3`, `rpcrt4!I_RpcMapWin32Status`.
+Routine `LsaQueryForestTrustInformation2` in the Win32 security, registry, and services library (`advapi32.dll`) queries forest trust information 2; invokes `rpcrt4!NdrClientCall3`, `rpcrt4!I_RpcMapWin32Status`.
 
 - **Internal Behavior / Modes:** Marshals arguments over RPC client stub (`NdrClientCall*`); Validates nullable/required pointer parameter(s) before body execution.
 - **Direct Callees:** `rpcrt4!NdrClientCall3`, `rpcrt4!I_RpcMapWin32Status`
@@ -12179,7 +12179,7 @@ if (res.has_value() && (*res != 0)) { /* consume *res */ }
 
 **Kind:** `Function` | **Ordinal:** `1471` | **RVA:** `0x458E0` | **CC:** `stdcall` | **x86 stack:** `12B`
 
-Queries info trusted domain within the Local Security Authority; delegates to `rpcrt4!NdrClientCall3`, `kernel32!LocalFreeStub`, `rpcrt4!I_RpcMapWin32Status`.
+Routine `LsaQueryInfoTrustedDomain` in the Win32 security, registry, and services library (`advapi32.dll`) queries info trusted domain; invokes `rpcrt4!NdrClientCall3`, `kernel32!LocalFreeStub`, `rpcrt4!I_RpcMapWin32Status`; reports status codes such as `STATUS_INVALID_HANDLE`, `STATUS_INVALID_INFO_CLASS`.
 
 - **Internal Behavior / Modes:** Marshals arguments over RPC client stub (`NdrClientCall*`); Validates nullable/required pointer parameter(s) before body execution.
 - **Direct Callees:** `rpcrt4!NdrClientCall3`, `kernel32!LocalFreeStub`, `rpcrt4!I_RpcMapWin32Status`
@@ -12227,7 +12227,7 @@ if (res.has_value() && (*res != 0)) { /* consume *res */ }
 
 **Kind:** `Function` | **Ordinal:** `1473` | **RVA:** `0x459D0` | **CC:** `stdcall` | **x86 stack:** `8B`
 
-Queries local system access within the Local Security Authority; delegates to `advapi32!LsapCreateBindingHandleForLocal`, `rpcrt4!NdrClientCall3`, `rpcrt4!I_RpcMapWin32Status`, `rpcrt4!RpcBindingFree`.
+Routine `LsaQueryLocalSystemAccess` in the Win32 security, registry, and services library (`advapi32.dll`) queries local system access; invokes `advapi32!LsapCreateBindingHandleForLocal`, `rpcrt4!NdrClientCall3`, `rpcrt4!I_RpcMapWin32Status`.
 
 - **Internal Behavior / Modes:** Marshals arguments over RPC client stub (`NdrClientCall*`).
 - **Direct Callees:** `advapi32!LsapCreateBindingHandleForLocal`, `rpcrt4!NdrClientCall3`, `rpcrt4!I_RpcMapWin32Status`, `rpcrt4!RpcBindingFree`
@@ -12250,7 +12250,7 @@ if (res.has_value() && (*res != 0)) { /* consume *res */ }
 
 **Kind:** `Function` | **Ordinal:** `1474` | **RVA:** `0x45A90` | **CC:** `stdcall` | **x86 stack:** `4B`
 
-Queries local system access all within the Local Security Authority; delegates to `advapi32!LsapCreateBindingHandleForLocal`, `rpcrt4!NdrClientCall3`, `rpcrt4!I_RpcMapWin32Status`, `rpcrt4!RpcBindingFree`.
+Routine `LsaQueryLocalSystemAccessAll` in the Win32 security, registry, and services library (`advapi32.dll`) queries local system access all; invokes `advapi32!LsapCreateBindingHandleForLocal`, `rpcrt4!NdrClientCall3`, `rpcrt4!I_RpcMapWin32Status`.
 
 - **Internal Behavior / Modes:** Marshals arguments over RPC client stub (`NdrClientCall*`).
 - **Direct Callees:** `advapi32!LsapCreateBindingHandleForLocal`, `rpcrt4!NdrClientCall3`, `rpcrt4!I_RpcMapWin32Status`, `rpcrt4!RpcBindingFree`
@@ -12271,7 +12271,7 @@ if (res.has_value() && (*res != 0)) { /* consume *res */ }
 
 **Kind:** `Function` | **Ordinal:** `1475` | **RVA:** `0x43350` | **CC:** `stdcall` | **x86 stack:** `20B`
 
-Queries secret within the Local Security Authority; delegates to `advapi32!LsapRetrievePrivateData2`, `advapi32!LsapFallBackIsAllowed`, `advapi32!LsaQuerySecretAes`, `advapi32!LsaQuerySecret_Old`.
+Routine `LsaQuerySecret` in the Win32 security, registry, and services library (`advapi32.dll`) queries secret; invokes `advapi32!LsapRetrievePrivateData2`, `advapi32!LsapFallBackIsAllowed`, `advapi32!LsaQuerySecretAes`; reports status codes such as `STATUS_INVALID_HANDLE`.
 
 - **Internal Behavior / Modes:** Validates nullable/required pointer parameter(s) before body execution.
 - **Direct Callees:** `advapi32!LsapRetrievePrivateData2`, `advapi32!LsapFallBackIsAllowed`, `advapi32!LsaQuerySecretAes`, `advapi32!LsaQuerySecret_Old`
@@ -12296,7 +12296,7 @@ if (res.has_value() && (*res != 0)) { /* consume *res */ }
 
 **Kind:** `Function` | **Ordinal:** `1476` | **RVA:** `0x45B40` | **CC:** `stdcall` | **x86 stack:** `12B`
 
-Queries security object within the Local Security Authority; delegates to `rpcrt4!NdrClientCall3`, `rpcrt4!I_RpcMapWin32Status`.
+Routine `LsaQuerySecurityObject` in the Win32 security, registry, and services library (`advapi32.dll`) queries security object; invokes `rpcrt4!NdrClientCall3`, `rpcrt4!I_RpcMapWin32Status`; reports status codes such as `STATUS_INVALID_HANDLE`.
 
 - **Internal Behavior / Modes:** Marshals arguments over RPC client stub (`NdrClientCall*`); Validates nullable/required pointer parameter(s) before body execution.
 - **Direct Callees:** `rpcrt4!NdrClientCall3`, `rpcrt4!I_RpcMapWin32Status`
@@ -12396,7 +12396,7 @@ if (res.has_value() && (*res != 0)) { /* consume *res */ }
 
 **Kind:** `Function` | **Ordinal:** `1480` | **RVA:** `0x45BF0` | **CC:** `stdcall` | **x86 stack:** `12B`
 
-Removes privileges from account within the Local Security Authority; delegates to `rpcrt4!NdrClientCall3`, `rpcrt4!I_RpcMapWin32Status`.
+Routine `LsaRemovePrivilegesFromAccount` in the Win32 security, registry, and services library (`advapi32.dll`) removes privileges from account; invokes `rpcrt4!NdrClientCall3`, `rpcrt4!I_RpcMapWin32Status`; reports status codes such as `STATUS_INVALID_HANDLE`.
 
 - **Internal Behavior / Modes:** Marshals arguments over RPC client stub (`NdrClientCall*`); Validates nullable/required pointer parameter(s) before body execution.
 - **Direct Callees:** `rpcrt4!NdrClientCall3`, `rpcrt4!I_RpcMapWin32Status`
@@ -12442,7 +12442,7 @@ if (res.has_value() && (*res != 0)) { /* consume *res */ }
 
 **Kind:** `Function` | **Ordinal:** `1482` | **RVA:** `0x45C70` | **CC:** `stdcall` | **x86 stack:** `12B`
 
-Updates or configures ca ps within the Local Security Authority; delegates to `advapi32!LsapCreateCapRpcBindingHandle`, `rpcrt4!NdrClientCall3`, `rpcrt4!I_RpcMapWin32Status`, `advapi32!LsapCloseCapRpcBindingHandle`.
+Routine `LsaSetCAPs` in the Win32 security, registry, and services library (`advapi32.dll`) configures CA ps; invokes `advapi32!LsapCreateCapRpcBindingHandle`, `rpcrt4!NdrClientCall3`, `rpcrt4!I_RpcMapWin32Status`; reports status codes such as `STATUS_INVALID_PARAMETER`.
 
 - **Internal Behavior / Modes:** Checks flag/bitmask branch(es): `Flags & 0xFFFFFFFE`; Marshals arguments over RPC client stub (`NdrClientCall*`).
 - **Direct Callees:** `advapi32!LsapCreateCapRpcBindingHandle`, `rpcrt4!NdrClientCall3`, `rpcrt4!I_RpcMapWin32Status`, `advapi32!LsapCloseCapRpcBindingHandle`
@@ -12514,7 +12514,7 @@ if (res.has_value() && (*res != 0)) { /* consume *res */ }
 
 **Kind:** `Function` | **Ordinal:** `1485` | **RVA:** `0x47750` | **CC:** `stdcall` | **x86 stack:** `24B`
 
-Updates or configures forest trust information2 within the Local Security Authority; delegates to `rpcrt4!NdrClientCall3`, `rpcrt4!I_RpcMapWin32Status`.
+Routine `LsaSetForestTrustInformation2` in the Win32 security, registry, and services library (`advapi32.dll`) configures forest trust information 2; invokes `rpcrt4!NdrClientCall3`, `rpcrt4!I_RpcMapWin32Status`.
 
 - **Internal Behavior / Modes:** Marshals arguments over RPC client stub (`NdrClientCall*`); Validates nullable/required pointer parameter(s) before body execution.
 - **Direct Callees:** `rpcrt4!NdrClientCall3`, `rpcrt4!I_RpcMapWin32Status`
@@ -12563,7 +12563,7 @@ if (res.has_value() && (*res != 0)) { /* consume *res */ }
 
 **Kind:** `Function` | **Ordinal:** `1487` | **RVA:** `0x45D50` | **CC:** `stdcall` | **x86 stack:** `12B`
 
-Updates or configures information trusted domain within the Local Security Authority; delegates to `advapi32!LsapEncryptAuthInfoAes`, `advapi32!LsapEncryptAuthInfo`, `advapi32!LsarSetInformationTrustedDomain`, `rpcrt4!I_RpcMapWin32Status`.
+Routine `LsaSetInformationTrustedDomain` in the Win32 security, registry, and services library (`advapi32.dll`) configures information trusted domain; invokes `msvcrt!memset`, `advapi32!LsapEncryptAuthInfoAes`, `advapi32!LsapEncryptAuthInfo`; reports status codes such as `STATUS_INVALID_HANDLE`, `STATUS_INVALID_INFO_CLASS`.
 
 - **Internal Behavior / Modes:** Validates nullable/required pointer parameter(s) before body execution.
 - **Direct Callees:** `msvcrt!memset`, `advapi32!LsapEncryptAuthInfoAes`, `advapi32!LsapEncryptAuthInfo`, `advapi32!LsarSetInformationTrustedDomain`, `rpcrt4!I_RpcMapWin32Status`, `kernel32!LocalFreeStub`
@@ -12586,7 +12586,7 @@ if (res.has_value() && (*res != 0)) { /* consume *res */ }
 
 **Kind:** `Function` | **Ordinal:** `1488` | **RVA:** `0x460C0` | **CC:** `stdcall` | **x86 stack:** `4B`
 
-Updates or configures local system access within the Local Security Authority; delegates to `advapi32!LsapCreateBindingHandleForLocal`, `rpcrt4!NdrClientCall3`, `rpcrt4!I_RpcMapWin32Status`, `rpcrt4!RpcBindingFree`.
+Routine `LsaSetLocalSystemAccess` in the Win32 security, registry, and services library (`advapi32.dll`) configures local system access; invokes `advapi32!LsapCreateBindingHandleForLocal`, `rpcrt4!NdrClientCall3`, `rpcrt4!I_RpcMapWin32Status`.
 
 - **Internal Behavior / Modes:** Marshals arguments over RPC client stub (`NdrClientCall*`).
 - **Direct Callees:** `advapi32!LsapCreateBindingHandleForLocal`, `rpcrt4!NdrClientCall3`, `rpcrt4!I_RpcMapWin32Status`, `rpcrt4!RpcBindingFree`
@@ -12607,7 +12607,7 @@ if (res.has_value() && (*res != 0)) { /* consume *res */ }
 
 **Kind:** `Function` | **Ordinal:** `1489` | **RVA:** `0x46160` | **CC:** `stdcall` | **x86 stack:** `8B`
 
-Updates or configures quotas for account within the Local Security Authority; delegates to `rpcrt4!NdrClientCall3`, `rpcrt4!I_RpcMapWin32Status`.
+Routine `LsaSetQuotasForAccount` in the Win32 security, registry, and services library (`advapi32.dll`) configures quotas for account; invokes `rpcrt4!NdrClientCall3`, `rpcrt4!I_RpcMapWin32Status`; reports status codes such as `STATUS_INVALID_HANDLE`.
 
 - **Internal Behavior / Modes:** Marshals arguments over RPC client stub (`NdrClientCall*`); Validates nullable/required pointer parameter(s) before body execution.
 - **Direct Callees:** `rpcrt4!NdrClientCall3`, `rpcrt4!I_RpcMapWin32Status`
@@ -12629,7 +12629,7 @@ if (res.has_value() && (*res != 0)) { /* consume *res */ }
 
 **Kind:** `Function` | **Ordinal:** `1490` | **RVA:** `0x43390` | **CC:** `stdcall` | **x86 stack:** `12B`
 
-Updates or configures secret within the Local Security Authority; delegates to `advapi32!LsapStorePrivateData2`, `advapi32!LsapFallBackIsAllowed`, `advapi32!LsapSetSecretAes`, `advapi32!LsaSetSecret_Old`.
+Routine `LsaSetSecret` in the Win32 security, registry, and services library (`advapi32.dll`) configures secret; invokes `advapi32!LsapStorePrivateData2`, `advapi32!LsapFallBackIsAllowed`, `advapi32!LsapSetSecretAes`; reports status codes such as `STATUS_INVALID_HANDLE`.
 
 - **Internal Behavior / Modes:** Validates nullable/required pointer parameter(s) before body execution.
 - **Direct Callees:** `advapi32!LsapStorePrivateData2`, `advapi32!LsapFallBackIsAllowed`, `advapi32!LsapSetSecretAes`, `advapi32!LsaSetSecret_Old`
@@ -12652,7 +12652,7 @@ if (res.has_value() && (*res != 0)) { /* consume *res */ }
 
 **Kind:** `Function` | **Ordinal:** `1491` | **RVA:** `0x461D0` | **CC:** `stdcall` | **x86 stack:** `12B`
 
-Updates or configures security object within the Local Security Authority; delegates to `ntdll!RtlMakeSelfRelativeSD`, `kernelbase!LocalAlloc`, `rpcrt4!NdrClientCall3`, `rpcrt4!I_RpcMapWin32Status`; reaches syscall(s) `NtAlertThreadByThreadIdEx`, `NtAllocateVirtualMemory`, `NtContinueEx`.
+Routine `LsaSetSecurityObject` in the Win32 security, registry, and services library (`advapi32.dll`) configures security object; invokes `ntdll!RtlMakeSelfRelativeSD`, `kernelbase!LocalAlloc`, `rpcrt4!NdrClientCall3`; reaches syscall(s) `NtAlertThreadByThreadIdEx`, `NtAllocateVirtualMemory`.
 
 - **Internal Behavior / Modes:** Marshals arguments over RPC client stub (`NdrClientCall*`); Dynamically allocates temporary or output heap memory.
 - **Direct Callees:** `ntdll!RtlMakeSelfRelativeSD`, `kernelbase!LocalAlloc`, `rpcrt4!NdrClientCall3`, `rpcrt4!I_RpcMapWin32Status`, `kernel32!LocalFreeStub`
@@ -12677,7 +12677,7 @@ if (res.has_value() && (*res != 0)) { /* consume *res */ }
 
 **Kind:** `Function` | **Ordinal:** `1492` | **RVA:** `0x46310` | **CC:** `stdcall` | **x86 stack:** `8B`
 
-Updates or configures system access account within the Local Security Authority; delegates to `rpcrt4!NdrClientCall3`, `rpcrt4!I_RpcMapWin32Status`.
+Routine `LsaSetSystemAccessAccount` in the Win32 security, registry, and services library (`advapi32.dll`) configures system access account; invokes `rpcrt4!NdrClientCall3`, `rpcrt4!I_RpcMapWin32Status`; reports status codes such as `STATUS_INVALID_HANDLE`.
 
 - **Internal Behavior / Modes:** Marshals arguments over RPC client stub (`NdrClientCall*`); Validates nullable/required pointer parameter(s) before body execution.
 - **Direct Callees:** `rpcrt4!NdrClientCall3`, `rpcrt4!I_RpcMapWin32Status`
@@ -12771,7 +12771,7 @@ if (res.has_value() && (*res != 0)) { /* consume *res */ }
 
 **Kind:** `Function` | **Ordinal:** `1496` | **RVA:** `0x46380` | **CC:** `stdcall` | **x86 stack:** `4B`
 
-Validates proc unique luid within the Local Security Authority; delegates to `rpcrt4!NdrClientCall3`, `rpcrt4!I_RpcMapWin32Status`.
+Routine `LsaValidateProcUniqueLuid` in the Win32 security, registry, and services library (`advapi32.dll`) validates proc unique luid; invokes `rpcrt4!NdrClientCall3`, `rpcrt4!I_RpcMapWin32Status`.
 
 - **Internal Behavior / Modes:** Marshals arguments over RPC client stub (`NdrClientCall*`); Thin forwarding/tail-call wrapper delegating directly to inner implementation.
 - **Direct Callees:** `rpcrt4!NdrClientCall3`, `rpcrt4!I_RpcMapWin32Status`
@@ -13068,7 +13068,7 @@ if (res.has_value() && (*res != 0)) { /* consume *res */ }
 
 **Kind:** `Function` | **Ordinal:** `1507` | **RVA:** `0x433B0` | **CC:** `stdcall` | **x86 stack:** `8B`
 
-Constructs absolute sd2 within the Win32 Advanced Security/Registry; delegates to `kernelbase!MakeAbsoluteSD2`.
+Routine `MakeAbsoluteSD2` in the Win32 security, registry, and services library (`advapi32.dll`) implements make absolute 2; invokes `kernelbase!MakeAbsoluteSD2`.
 
 - **Internal Behavior / Modes:** Thin forwarding/tail-call wrapper delegating directly to inner implementation.
 - **Direct Callees:** `kernelbase!MakeAbsoluteSD2`
@@ -13253,7 +13253,7 @@ if (res.has_value()) { /* consume *res */ }
 
 **Kind:** `Function` | **Ordinal:** `1515` | **RVA:** `0x3B070` | **CC:** `stdcall` | **x86 stack:** `12B`
 
-Executes Win32 Advanced Security/Registry `np get user name` operation in `advapi32.dll`; delegates to `ntdll!NtOpenThreadToken`, `kernelbase!ImpersonateNamedPipeClient`, `sspicli!GetUserNameExW`, `kernelbase!RevertToSelf`; reaches syscall(s) `NtOpenThreadToken`, `NtCreateEvent`, `NtFsControlFile`; propagates failure codes via `SetLastError()`.
+Routine `NpGetUserName` in the Win32 security, registry, and services library (`advapi32.dll`) implements np get user name; invokes `ntdll!NtOpenThreadToken`, `kernelbase!ImpersonateNamedPipeClient`, `sspicli!GetUserNameExW`; reaches syscall(s) `NtOpenThreadToken`, `NtCreateEvent`.
 
 - **Internal Behavior / Modes:** Handles standard pseudo-handle(s): `NtCurrentThread`; Translates failing `NTSTATUS` into Win32 `GetLastError()` via `BaseSetLastNTError`.
 - **Direct Callees:** `ntdll!NtOpenThreadToken`, `kernelbase!ImpersonateNamedPipeClient`, `sspicli!GetUserNameExW`, `kernelbase!RevertToSelf`, `ntdll!NtSetInformationThread`, `kernel32!CloseHandle`, `kernel32!GetLastError`, `kernel32!BaseSetLastNTError`
@@ -13303,7 +13303,7 @@ if (res.has_value() && (*res != 0)) { /* consume *res */ }
 
 **Kind:** `Function` | **Ordinal:** `1517` | **RVA:** `0x433D0` | **CC:** `stdcall` | **x86 stack:** `12B`
 
-Executes Kernel Object Manager `ject close audit alarm w` operation in `advapi32.dll` (UTF-16 wide-character variant); delegates to `kernelbase!ObjectCloseAuditAlarmW`; reaches syscall(s) `NtCloseObjectAuditAlarm`.
+Routine `ObjectCloseAuditAlarmW` in the Win32 security, registry, and services library (`advapi32.dll`) implements object close audit alarm (UTF-16 wide-character variant); invokes `kernelbase!ObjectCloseAuditAlarmW`; reaches syscall(s) `NtCloseObjectAuditAlarm`.
 
 - **Internal Behavior / Modes:** Thin forwarding/tail-call wrapper delegating directly to inner implementation.
 - **Direct Callees:** `kernelbase!ObjectCloseAuditAlarmW`
@@ -13351,7 +13351,7 @@ if (res.has_value() && (*res != 0)) { /* consume *res */ }
 
 **Kind:** `Function` | **Ordinal:** `1519` | **RVA:** `0x433F0` | **CC:** `stdcall` | **x86 stack:** `12B`
 
-Executes Kernel Object Manager `ject delete audit alarm w` operation in `advapi32.dll` (UTF-16 wide-character variant); delegates to `kernelbase!ObjectDeleteAuditAlarmW`; reaches syscall(s) `NtDeleteObjectAuditAlarm`.
+Routine `ObjectDeleteAuditAlarmW` in the Win32 security, registry, and services library (`advapi32.dll`) implements object delete audit alarm (UTF-16 wide-character variant); invokes `kernelbase!ObjectDeleteAuditAlarmW`; reaches syscall(s) `NtDeleteObjectAuditAlarm`.
 
 - **Internal Behavior / Modes:** Thin forwarding/tail-call wrapper delegating directly to inner implementation.
 - **Direct Callees:** `kernelbase!ObjectDeleteAuditAlarmW`
@@ -13411,7 +13411,7 @@ if (res.has_value() && (*res != 0)) { /* consume *res */ }
 
 **Kind:** `Function` | **Ordinal:** `1521` | **RVA:** `0x43410` | **CC:** `stdcall` | **x86 stack:** `48B`
 
-Executes Kernel Object Manager `ject open audit alarm w` operation in `advapi32.dll` (UTF-16 wide-character variant); delegates to `kernelbase!ObjectOpenAuditAlarmW`; reaches syscall(s) `NtOpenObjectAuditAlarm`.
+Routine `ObjectOpenAuditAlarmW` in the Win32 security, registry, and services library (`advapi32.dll`) implements object open audit alarm (UTF-16 wide-character variant); invokes `kernelbase!ObjectOpenAuditAlarmW`; reaches syscall(s) `NtOpenObjectAuditAlarm`.
 
 - **Internal Behavior / Modes:** Straight-line execution (~31 decompiled lines, zero internal branches).
 - **Direct Callees:** `kernelbase!ObjectOpenAuditAlarmW`
@@ -13474,7 +13474,7 @@ if (res.has_value() && (*res != 0)) { /* consume *res */ }
 
 **Kind:** `Function` | **Ordinal:** `1523` | **RVA:** `0x43490` | **CC:** `stdcall` | **x86 stack:** `24B`
 
-Executes Kernel Object Manager `ject privilege audit alarm w` operation in `advapi32.dll` (UTF-16 wide-character variant); delegates to `kernelbase!ObjectPrivilegeAuditAlarmW`; reaches syscall(s) `NtPrivilegeObjectAuditAlarm`.
+Routine `ObjectPrivilegeAuditAlarmW` in the Win32 security, registry, and services library (`advapi32.dll`) implements object privilege audit alarm (UTF-16 wide-character variant); invokes `kernelbase!ObjectPrivilegeAuditAlarmW`; reaches syscall(s) `NtPrivilegeObjectAuditAlarm`.
 
 - **Internal Behavior / Modes:** Thin forwarding/tail-call wrapper delegating directly to inner implementation.
 - **Direct Callees:** `kernelbase!ObjectPrivilegeAuditAlarmW`
@@ -14321,7 +14321,7 @@ if (res.has_value() && (*res != nullptr)) { /* consume *res */ }
 
 **Kind:** `Function` | **Ordinal:** `1557` | **RVA:** `0x1F60` | **CC:** `stdcall` | **x86 stack:** `4B`
 
-Executes Win32 Advanced Security/Registry `perf reg close key` operation in `advapi32.dll`; delegates to `ntdll!RtlRunOnceExecuteOnce`, `advapi32!PerfpWaitForExtObjList`, `ntdll!NtWaitForSingleObject`, `advapi32!CloseExtObjectLibrary`; reaches syscall(s) `NtAlertThreadByThreadId`, `NtWaitForAlertByThreadId`, `NtContinue`; synchronizes via `NtWaitForSingleObject`.
+Routine `PerfRegCloseKey` in the Win32 security, registry, and services library (`advapi32.dll`) implements perf reg close key; invokes `ntdll!RtlRunOnceExecuteOnce`, `advapi32!PerfpWaitForExtObjList`, `ntdll!NtWaitForSingleObject`; reaches syscall(s) `NtAlertThreadByThreadId`, `NtWaitForAlertByThreadId`.
 
 - **Internal Behavior / Modes:** Handles standard pseudo-handle(s): `HKEY_PERFORMANCE_DATA`; Acquires synchronization primitive(s): `NtWaitForSingleObject`.
 - **Synchronization / Locks:** `NtWaitForSingleObject`, `Event / Wait`, `InitOnce`, `Interlocked Atomic`
@@ -14345,7 +14345,7 @@ if (res.has_value()) { /* consume *res */ }
 
 **Kind:** `Function` | **Ordinal:** `1558` | **RVA:** `0x61B70` | **CC:** `stdcall` | **x86 stack:** `24B`
 
-Executes Win32 Advanced Security/Registry `perf reg enum key` operation in `advapi32.dll`; delegates to `ntdll!RtlRunOnceExecuteOnce` (the RtlRunOnceExecuteOnce performs a one-time initialization); reaches syscall(s) `NtAlertThreadByThreadId`, `NtWaitForAlertByThreadId`, `NtContinue`.
+Routine `PerfRegEnumKey` in the Win32 security, registry, and services library (`advapi32.dll`) implements perf reg enum key; invokes `ntdll!RtlRunOnceExecuteOnce`; reaches syscall(s) `NtAlertThreadByThreadId`, `NtWaitForAlertByThreadId`.
 
 - **Internal Behavior / Modes:** Validates nullable/required pointer parameter(s) before body execution.
 - **Synchronization / Locks:** `InitOnce`
@@ -14356,10 +14356,10 @@ Executes Win32 Advanced Security/Registry `perf reg enum key` operation in `adva
 
 | # | Parameter | Type | Dir | Size (x64/x86) | Description |
 | ---: | :--- | :--- | :---: | :---: | :--- |
-| 0 | `contextValue` | `std::uintptr_t` | `in, opt` | `8/4B` | Value parameter (`std::uintptr_t`) specifying context value. |
+| 0 | `__int64` | `std::uintptr_t` | `in, opt` | `8/4B` | Reserved `std::uintptr_t` ABI slot not read by `PerfRegEnumKey` in ETW/event tracing session; callers should pass zero for calling-convention compatibility. |
 | 1 | `flags` | `std::uint32_t` | `in` | `4/4B` | Bitmask or mode selector (`std::uint32_t`) controlling flags behavior. |
 | 2 | `outputWords` | `std::uint16_t*` | `out` | `8/4B` | Pointer to a writable UTF-16LE wide-character buffer for output words. |
-| 3 | `contextValue2` | `std::uintptr_t` | `in, opt` | `8/4B` | Value parameter (`std::uintptr_t`) specifying context value2. |
+| 3 | `__int64Primary` | `std::uintptr_t` | `in, opt` | `8/4B` | Reserved `std::uintptr_t` ABI slot not read by `PerfRegEnumKey` in ETW/event tracing session; callers should pass zero for calling-convention compatibility. |
 | 4 | `outputWords2` | `std::uint16_t*` | `out` | `8/4B` | Pointer to a writable UTF-16LE wide-character buffer for output words2. |
 | 5 | `outQword` | `std::uint64_t*` | `out` | `8/4B` | Pointer (`std::uint64_t*`) to caller-supplied storage receiving out qword on output. |
 
@@ -14375,7 +14375,7 @@ if (res.has_value()) { /* consume *res */ }
 
 **Kind:** `Function` | **Ordinal:** `1559` | **RVA:** `0x61BD0` | **CC:** `stdcall` | **x86 stack:** `32B`
 
-Executes Win32 Advanced Security/Registry `perf reg enum value` operation in `advapi32.dll`; delegates to `ntdll!RtlRunOnceExecuteOnce`, `ntdll!RtlCopyUnicodeString`, `advapi32!PerfRegQueryValueEx`, `advapi32!PerfEnumTextValue`; reaches syscall(s) `NtAlertThreadByThreadId`, `NtWaitForAlertByThreadId`, `NtContinue`.
+Routine `PerfRegEnumValue` in the Win32 security, registry, and services library (`advapi32.dll`) implements perf reg enum value; invokes `ntdll!RtlRunOnceExecuteOnce`, `ntdll!RtlCopyUnicodeString`, `advapi32!PerfRegQueryValueEx`; reaches syscall(s) `NtAlertThreadByThreadId`, `NtWaitForAlertByThreadId`.
 
 - **Internal Behavior / Modes:** Validates nullable/required pointer parameter(s) before body execution.
 - **Synchronization / Locks:** `InitOnce`
@@ -14389,11 +14389,11 @@ Executes Win32 Advanced Security/Registry `perf reg enum value` operation in `ad
 | 0 | `key` | `HKEY` | `in, opt` | `8/4B` | Handle (`HKEY`) identifying the target key. |
 | 1 | `flags` | `std::uint32_t` | `in` | `4/4B` | Bitmask or mode selector (`std::uint32_t`) controlling flags behavior. |
 | 2 | `destinationString` | `void*` | `inout, opt` | `8/4B` | Pointer (`void*`) referencing destination string storage. |
-| 3 | `outValue` | `std::uint32_t*` | `out` | `8/4B` | Pointer (`std::uint32_t*`) to caller-supplied storage receiving out value on output. |
-| 4 | `outValue2` | `std::uint32_t*` | `out` | `8/4B` | Pointer (`std::uint32_t*`) to caller-supplied storage receiving out value2 on output. |
+| 3 | `traceCountOut` | `std::uint32_t*` | `out` | `8/4B` | `std::uint32_t*` argument forwarded by `PerfRegEnumValue` directly into `PerfEnumTextValue` (slot 3) during ETW/event tracing session processing. |
+| 4 | `traceCountOutPrimary` | `std::uint32_t*` | `out` | `8/4B` | `std::uint32_t*` argument forwarded by `PerfRegEnumValue` directly into `PerfEnumTextValue` (slot 4) during ETW/event tracing session processing. |
 | 5 | `outputBytes` | `std::uint8_t*` | `out` | `8/4B` | Pointer (`std::uint8_t*`) to caller-supplied storage receiving output bytes on output. |
-| 6 | `outValue3` | `std::uint32_t*` | `out` | `8/4B` | Pointer (`std::uint32_t*`) to caller-supplied storage receiving out value3 on output. |
-| 7 | `outValue4` | `std::uint32_t*` | `out` | `8/4B` | Pointer (`std::uint32_t*`) to caller-supplied storage receiving out value4 on output. |
+| 6 | `traceCountOutSecondary` | `std::uint32_t*` | `out` | `8/4B` | `std::uint32_t*` argument forwarded by `PerfRegEnumValue` directly into `PerfEnumTextValue` (slot 6) during ETW/event tracing session processing. |
+| 7 | `traceCountOutTertiary` | `std::uint32_t*` | `out` | `8/4B` | `std::uint32_t*` argument forwarded by `PerfRegEnumValue` directly into `PerfEnumTextValue` (slot 7) during ETW/event tracing session processing. |
 
 - **Returns:** `std::uint32_t`: Win32/RPC/DNS status code (`0` = `ERROR_SUCCESS`) or boolean/count.
 - **Possible Error / Status Codes:** `STATUS_INVALID_PARAMETER_2`, `STATUS_UNSUCCESSFUL`, `STATUS_INVALID_PARAMETER_3`, `STATUS_INVALID_OWNER`, `STATUS_OBJECT_NAME_COLLISION`, `STATUS_SUCCESS`, `STATUS_INVALID_CID`, `STATUS_ACCESS_DENIED`
@@ -14410,7 +14410,7 @@ if (res.has_value()) { /* consume *res */ }
 
 **Kind:** `Function` | **Ordinal:** `1560` | **RVA:** `0x2B2C0` | **CC:** `stdcall` | **x86 stack:** `44B`
 
-Executes Win32 Advanced Security/Registry `perf reg query info key` operation in `advapi32.dll`; delegates to `ntdll!RtlRunOnceExecuteOnce`, `ntdll!RtlInitUnicodeString`, `ntdll!RtlCopyUnicodeString`, `advapi32!PerfRegQueryValueEx`; reaches syscall(s) `NtAlertThreadByThreadId`, `NtWaitForAlertByThreadId`, `NtContinue`.
+Routine `PerfRegQueryInfoKey` in the Win32 security, registry, and services library (`advapi32.dll`) implements perf reg query info key; invokes `ntdll!RtlRunOnceExecuteOnce`, `ntdll!RtlInitUnicodeString`, `ntdll!RtlCopyUnicodeString`; reaches syscall(s) `NtAlertThreadByThreadId`, `NtWaitForAlertByThreadId`.
 
 - **Internal Behavior / Modes:** Validates nullable/required pointer parameter(s) before body execution.
 - **Synchronization / Locks:** `InitOnce`
@@ -14422,14 +14422,14 @@ Executes Win32 Advanced Security/Registry `perf reg query info key` operation in
 | # | Parameter | Type | Dir | Size (x64/x86) | Description |
 | ---: | :--- | :--- | :---: | :---: | :--- |
 | 0 | `key` | `HKEY` | `in, opt` | `8/4B` | Handle (`HKEY`) identifying the target key. |
-| 1 | `contextValue` | `std::uintptr_t` | `in, opt` | `8/4B` | Value parameter (`std::uintptr_t`) specifying context value. |
-| 2 | `contextValue2` | `std::uintptr_t` | `in, opt` | `8/4B` | Value parameter (`std::uintptr_t`) specifying context value2. |
-| 3 | `outValue` | `std::uint32_t*` | `out` | `8/4B` | Pointer (`std::uint32_t*`) to caller-supplied storage receiving out value on output. |
-| 4 | `outValue2` | `std::uint32_t*` | `out` | `8/4B` | Pointer (`std::uint32_t*`) to caller-supplied storage receiving out value2 on output. |
-| 5 | `outValue3` | `std::uint32_t*` | `out` | `8/4B` | Pointer (`std::uint32_t*`) to caller-supplied storage receiving out value3 on output. |
-| 6 | `outValue4` | `std::uint32_t*` | `out` | `8/4B` | Pointer (`std::uint32_t*`) to caller-supplied storage receiving out value4 on output. |
-| 7 | `outValue5` | `std::uint32_t*` | `out` | `8/4B` | Pointer (`std::uint32_t*`) to caller-supplied storage receiving out value5 on output. |
-| 8 | `outValue6` | `std::uint32_t*` | `out` | `8/4B` | Pointer (`std::uint32_t*`) to caller-supplied storage receiving out value6 on output. |
+| 1 | `traceState` | `std::uintptr_t` | `in, opt` | `8/4B` | `std::uintptr_t` structure address dereferenced by `PerfRegQueryInfoKey` to read ETW/event tracing session fields. |
+| 2 | `reservedAbiField` | `std::uintptr_t` | `in, opt` | `8/4B` | Reserved `std::uintptr_t` ABI slot not read by `PerfRegQueryInfoKey` in ETW/event tracing session; callers should pass zero for calling-convention compatibility. |
+| 3 | `traceValueOut` | `std::uint32_t*` | `out` | `8/4B` | Writable `std::uint32_t*` destination populated by `PerfRegQueryInfoKey` with ETW/event tracing session output data. |
+| 4 | `traceValueOutPrimary` | `std::uint32_t*` | `out` | `8/4B` | Writable `std::uint32_t*` destination populated by `PerfRegQueryInfoKey` with ETW/event tracing session output data. |
+| 5 | `traceValueOutSecondary` | `std::uint32_t*` | `out` | `8/4B` | Writable `std::uint32_t*` destination populated by `PerfRegQueryInfoKey` with ETW/event tracing session output data. |
+| 6 | `traceValueOutTertiary` | `std::uint32_t*` | `out` | `8/4B` | Writable `std::uint32_t*` destination populated by `PerfRegQueryInfoKey` with ETW/event tracing session output data. |
+| 7 | `traceValueOutQuaternary` | `std::uint32_t*` | `out` | `8/4B` | Writable `std::uint32_t*` destination populated by `PerfRegQueryInfoKey` with ETW/event tracing session output data. |
+| 8 | `traceValueOutExtra` | `std::uint32_t*` | `out` | `8/4B` | Writable `std::uint32_t*` destination populated by `PerfRegQueryInfoKey` with ETW/event tracing session output data. |
 | 9 | `lengthNeeded` | `std::uint32_t*` | `inout` | `8/4B` | Pointer (`std::uint32_t*`) to caller-supplied storage receiving length needed on output. |
 | 10 | `outQword` | `std::uint64_t*` | `out` | `8/4B` | Pointer (`std::uint64_t*`) to caller-supplied storage receiving out qword on output. |
 
@@ -14452,7 +14452,7 @@ if (res.has_value()) { /* consume *res */ }
 
 **Kind:** `Function` | **Ordinal:** `1561` | **RVA:** `0x2B7C0` | **CC:** `stdcall` | **x86 stack:** `28B`
 
-Executes Win32 Advanced Security/Registry `perf reg query value` operation in `advapi32.dll`; delegates to `advapi32!PerfRegQueryValueEx`.
+Routine `PerfRegQueryValue` in the Win32 security, registry, and services library (`advapi32.dll`) implements perf reg query value; invokes `advapi32!PerfRegQueryValueEx`.
 
 - **Internal Behavior / Modes:** Straight-line execution (~14 decompiled lines, zero internal branches).
 - **Direct Callees:** `advapi32!PerfRegQueryValueEx`
@@ -14463,11 +14463,11 @@ Executes Win32 Advanced Security/Registry `perf reg query value` operation in `a
 | ---: | :--- | :--- | :---: | :---: | :--- |
 | 0 | `key` | `HKEY` | `in, opt` | `8/4B` | Handle (`HKEY`) identifying the target key. |
 | 1 | `inputBuffer` | `const void*` | `in` | `8/4B` | Read-only pointer (`const void*`) supplying input buffer input data. |
-| 2 | `outValue` | `std::uint32_t*` | `out` | `8/4B` | Pointer (`std::uint32_t*`) to caller-supplied storage receiving out value on output. |
-| 3 | `outValue2` | `std::uint32_t*` | `out` | `8/4B` | Pointer (`std::uint32_t*`) to caller-supplied storage receiving out value2 on output. |
+| 2 | `traceValueOut` | `std::uint32_t*` | `out` | `8/4B` | `std::uint32_t*` argument forwarded by `PerfRegQueryValue` directly into `PerfRegQueryValueEx` (slot 3) during ETW/event tracing session processing. |
+| 3 | `traceValueOutPrimary` | `std::uint32_t*` | `out` | `8/4B` | `std::uint32_t*` argument forwarded by `PerfRegQueryValue` directly into `PerfRegQueryValueEx` (slot 4) during ETW/event tracing session processing. |
 | 4 | `outputBytes` | `std::uint8_t*` | `out` | `8/4B` | Pointer (`std::uint8_t*`) to caller-supplied storage receiving output bytes on output. |
-| 5 | `outValue3` | `std::uint32_t*` | `out` | `8/4B` | Pointer (`std::uint32_t*`) to caller-supplied storage receiving out value3 on output. |
-| 6 | `outValue4` | `std::uint32_t*` | `out` | `8/4B` | Pointer (`std::uint32_t*`) to caller-supplied storage receiving out value4 on output. |
+| 5 | `traceValueOutSecondary` | `std::uint32_t*` | `out` | `8/4B` | `std::uint32_t*` argument forwarded by `PerfRegQueryValue` directly into `PerfRegQueryValueEx` (slot 6) during ETW/event tracing session processing. |
+| 6 | `traceValueOutTertiary` | `std::uint32_t*` | `out` | `8/4B` | `std::uint32_t*` argument forwarded by `PerfRegQueryValue` directly into `PerfRegQueryValueEx` (slot 7) during ETW/event tracing session processing. |
 
 - **Returns:** Returns `std::uintptr_t`.
 - **Status and boundary behavior** Propagates return/error status from invoked callee(s).
@@ -14484,7 +14484,7 @@ if (res.has_value()) { /* consume *res */ }
 
 **Kind:** `Function` | **Ordinal:** `1562` | **RVA:** `0x61D70` | **CC:** `stdcall` | **x86 stack:** `24B`
 
-Executes Win32 Advanced Security/Registry `perf reg set value` operation in `advapi32.dll`; delegates to `ntdll!RtlRunOnceExecuteOnce`, `advapi32!GetQueryType`, `advapi32!PerflibciGetKeyPerflib`, `advapi32!PrivateRegQueryValueExT`; reaches syscall(s) `NtAlertThreadByThreadId`, `NtWaitForAlertByThreadId`, `NtContinue`.
+Routine `PerfRegSetValue` in the Win32 security, registry, and services library (`advapi32.dll`) implements perf reg set value; invokes `ntdll!RtlRunOnceExecuteOnce`, `advapi32!WPP_SF_S`, `advapi32!GetQueryType`; reaches syscall(s) `NtAlertThreadByThreadId`, `NtWaitForAlertByThreadId`.
 
 - **Internal Behavior / Modes:** Validates nullable/required pointer parameter(s) before body execution.
 - **Synchronization / Locks:** `InitOnce`
@@ -14497,8 +14497,8 @@ Executes Win32 Advanced Security/Registry `perf reg set value` operation in `adv
 | ---: | :--- | :--- | :---: | :---: | :--- |
 | 0 | `value` | `std::int32_t` | `in` | `4/4B` | Value parameter (`std::int32_t`) specifying value. |
 | 1 | `string1` | `wchar_t*` | `in` | `8/4B` | Pointer to a writable UTF-16LE wide-character buffer for string1. |
-| 2 | `contextValue` | `std::uintptr_t` | `in, opt` | `8/4B` | Value parameter (`std::uintptr_t`) specifying context value. |
-| 3 | `contextValue2` | `std::uintptr_t` | `in, opt` | `8/4B` | Value parameter (`std::uintptr_t`) specifying context value2. |
+| 2 | `reservedAbiField` | `std::uintptr_t` | `in, opt` | `8/4B` | Reserved `std::uintptr_t` ABI slot not read by `PerfRegSetValue` in ETW/event tracing session; callers should pass zero for calling-convention compatibility. |
+| 3 | `reservedAbiFieldPrimary` | `std::uintptr_t` | `in, opt` | `8/4B` | Reserved `std::uintptr_t` ABI slot not read by `PerfRegSetValue` in ETW/event tracing session; callers should pass zero for calling-convention compatibility. |
 | 4 | `outputBytes` | `std::uint8_t*` | `out` | `8/4B` | Pointer (`std::uint8_t*`) to caller-supplied storage receiving output bytes on output. |
 | 5 | `flags` | `std::uint32_t` | `in` | `4/4B` | Bitmask or mode selector (`std::uint32_t`) controlling flags behavior. |
 
@@ -14731,7 +14731,7 @@ if (res.has_value() && (*res != 0)) { /* consume *res */ }
 
 **Kind:** `Function` | **Ordinal:** `1572` | **RVA:** `0x434B0` | **CC:** `stdcall` | **x86 stack:** `20B`
 
-Executes Win32 Advanced Security/Registry `privileged service audit alarm w` operation in `advapi32.dll` (UTF-16 wide-character variant); delegates to `kernelbase!PrivilegedServiceAuditAlarmW`; reaches syscall(s) `NtPrivilegedServiceAuditAlarm`.
+Routine `PrivilegedServiceAuditAlarmW` in the Win32 security, registry, and services library (`advapi32.dll`) implements privileged service audit alarm (UTF-16 wide-character variant); invokes `kernelbase!PrivilegedServiceAuditAlarmW`; reaches syscall(s) `NtPrivilegedServiceAuditAlarm`.
 
 - **Internal Behavior / Modes:** Thin forwarding/tail-call wrapper delegating directly to inner implementation.
 - **Direct Callees:** `kernelbase!PrivilegedServiceAuditAlarmW`
@@ -14757,7 +14757,7 @@ if (res.has_value() && (*res != 0)) { /* consume *res */ }
 
 **Kind:** `Function` | **Ordinal:** `1573` | **RVA:** `0x43E20` | **CC:** `stdcall` | **x86 stack:** `0B`
 
-Processes idle tasks within the Win32 Advanced Security/Registry; delegates to `rpcrt4!NdrClientCall3`.
+Routine `ProcessIdleTasks` in the Win32 security, registry, and services library (`advapi32.dll`) processes idle tasks; invokes `rpcrt4!NdrClientCall3`.
 
 - **Internal Behavior / Modes:** Marshals arguments over RPC client stub (`NdrClientCall*`); Thin forwarding/tail-call wrapper delegating directly to inner implementation.
 - **Direct Callees:** `rpcrt4!NdrClientCall3`
@@ -14775,7 +14775,7 @@ if (res.has_value()) { /* consume *res */ }
 
 **Kind:** `Function` | **Ordinal:** `1574` | **RVA:** `0x43E70` | **CC:** `stdcall` | **x86 stack:** `16B`
 
-Processes idle tasks w within the Win32 Advanced Security/Registry (UTF-16 wide-character variant); delegates to `rpcrt4!NdrClientCall3`.
+Routine `ProcessIdleTasksW` in the Win32 security, registry, and services library (`advapi32.dll`) processes idle tasks (UTF-16 wide-character variant); invokes `rpcrt4!NdrClientCall3`.
 
 - **Internal Behavior / Modes:** Marshals arguments over RPC client stub (`NdrClientCall*`); Thin forwarding/tail-call wrapper delegating directly to inner implementation.
 - **Direct Callees:** `rpcrt4!NdrClientCall3`
@@ -14876,7 +14876,7 @@ if (res.has_value()) { /* consume *res */ }
 
 **Kind:** `Function` | **Ordinal:** `1578` | **RVA:** `0x40A50` | **CC:** `stdcall` | **x86 stack:** `12B`
 
-Queries local user service name within the Win32 Advanced Security/Registry; delegates to `sechost!QueryLocalUserServiceName`; reaches syscall(s) `NtOpenEvent`, `NtOpenProcessToken`, `NtClose`.
+Routine `QueryLocalUserServiceName` in the Win32 security, registry, and services library (`advapi32.dll`) implements local user service name; invokes `sechost!QueryLocalUserServiceName`; reaches syscall(s) `NtOpenEvent`, `NtOpenProcessToken`.
 
 - **Internal Behavior / Modes:** Thin forwarding/tail-call wrapper delegating directly to inner implementation.
 - **Direct Callees:** `sechost!QueryLocalUserServiceName`
@@ -14885,9 +14885,9 @@ Queries local user service name within the Win32 Advanced Security/Registry; del
 
 | # | Parameter | Type | Dir | Size (x64/x86) | Description |
 | ---: | :--- | :--- | :---: | :---: | :--- |
-| 0 | `contextValue` | `std::uintptr_t` | `in, opt` | `8/4B` | Value parameter (`std::uintptr_t`) specifying context value. |
+| 0 | `secTarget` | `std::uintptr_t` | `in, opt` | `8/4B` | `std::uintptr_t` argument forwarded by `QueryLocalUserServiceName` directly into `__imp_QueryLocalUserServiceName` (slot 0) during security and registry processing. |
 | 1 | `buffer` | `char*` | `inout` | `8/4B` | Pointer to a writable narrow character buffer for buffer. |
-| 2 | `outValue` | `std::uint32_t*` | `out` | `8/4B` | Pointer (`std::uint32_t*`) to caller-supplied storage receiving out value on output. |
+| 2 | `secValueOut` | `std::uint32_t*` | `out` | `8/4B` | `std::uint32_t*` argument forwarded by `QueryLocalUserServiceName` directly into `__imp_QueryLocalUserServiceName` (slot 2) during security and registry processing. |
 
 - **Returns:** `std::uint32_t`: Win32/RPC/DNS status code (`0` = `ERROR_SUCCESS`) or boolean/count.
 - **Possible Error / Status Codes:** `ERROR_ACCESS_DENIED`, `ERROR_DATABASE_DOES_NOT_EXIST`, `ERROR_INVALID_PARAMETER`, `ERROR_INVALID_HANDLE`, `ERROR_NO_SYSTEM_RESOURCES`, `ERROR_INVALID_SECURITY_DESCR`, `ERROR_INVALID_NAME`, `ERROR_BAD_PATHNAME`, `STATUS_INVALID_PARAMETER`, `STATUS_SUCCESS`, `STATUS_OBJECT_TYPE_MISMATCH`, `STATUS_INSUFFICIENT_RESOURCES`, `STATUS_INVALID_SECURITY_DESCR`, `STATUS_OBJECT_NAME_INVALID`, `STATUS_OBJECT_PATH_SYNTAX_BAD`, `STATUS_OBJECT_PATH_NOT_FOUND`
@@ -15289,7 +15289,7 @@ if (res.has_value()) { /* consume *res */ }
 
 **Kind:** `Function` | **Ordinal:** `1594` | **RVA:** `0x40A60` | **CC:** `stdcall` | **x86 stack:** `20B`
 
-Queries user service name within the Win32 Advanced Security/Registry; delegates to `sechost!QueryUserServiceName`; reaches syscall(s) `NtOpenEvent`, `NtOpenProcessToken`, `NtClose`.
+Routine `QueryUserServiceName` in the Win32 security, registry, and services library (`advapi32.dll`) implements user service name; invokes `sechost!QueryUserServiceName`; reaches syscall(s) `NtOpenEvent`, `NtOpenProcessToken`.
 
 - **Internal Behavior / Modes:** Thin forwarding/tail-call wrapper delegating directly to inner implementation.
 - **Direct Callees:** `sechost!QueryUserServiceName`
@@ -15298,11 +15298,11 @@ Queries user service name within the Win32 Advanced Security/Registry; delegates
 
 | # | Parameter | Type | Dir | Size (x64/x86) | Description |
 | ---: | :--- | :--- | :---: | :---: | :--- |
-| 0 | `contextValue` | `std::uintptr_t` | `in, opt` | `8/4B` | Value parameter (`std::uintptr_t`) specifying context value. |
-| 1 | `contextValue2` | `std::uintptr_t` | `in, opt` | `8/4B` | Value parameter (`std::uintptr_t`) specifying context value2. |
+| 0 | `secTarget` | `std::uintptr_t` | `in, opt` | `8/4B` | `std::uintptr_t` argument forwarded by `QueryUserServiceName` directly into `__imp_QueryUserServiceName` (slot 0) during security and registry processing. |
+| 1 | `secAttribute` | `std::uintptr_t` | `in, opt` | `8/4B` | `std::uintptr_t` argument forwarded by `QueryUserServiceName` directly into `__imp_QueryUserServiceName` (slot 1) during security and registry processing. |
 | 2 | `value` | `std::int32_t` | `in` | `4/4B` | Value parameter (`std::int32_t`) specifying value. |
 | 3 | `buffer` | `char*` | `inout` | `8/4B` | Pointer to a writable narrow character buffer for buffer. |
-| 4 | `outValue` | `std::uint32_t*` | `out` | `8/4B` | Pointer (`std::uint32_t*`) to caller-supplied storage receiving out value on output. |
+| 4 | `secValueOut` | `std::uint32_t*` | `out` | `8/4B` | `std::uint32_t*` argument forwarded by `QueryUserServiceName` directly into `__imp_QueryUserServiceName` (slot 4) during security and registry processing. |
 
 - **Returns:** `std::uint32_t`: Win32/RPC/DNS status code (`0` = `ERROR_SUCCESS`) or boolean/count.
 - **Possible Error / Status Codes:** `ERROR_ACCESS_DENIED`, `ERROR_DATABASE_DOES_NOT_EXIST`, `ERROR_INVALID_PARAMETER`, `ERROR_INVALID_HANDLE`, `ERROR_NO_SYSTEM_RESOURCES`, `ERROR_INVALID_SECURITY_DESCR`, `ERROR_INVALID_NAME`, `ERROR_BAD_PATHNAME`, `STATUS_INVALID_PARAMETER`, `STATUS_SUCCESS`, `STATUS_OBJECT_TYPE_MISMATCH`, `STATUS_INSUFFICIENT_RESOURCES`, `STATUS_INVALID_SECURITY_DESCR`, `STATUS_OBJECT_NAME_INVALID`, `STATUS_OBJECT_PATH_SYNTAX_BAD`, `STATUS_OBJECT_PATH_NOT_FOUND`
@@ -15317,7 +15317,7 @@ if (res.has_value()) { /* consume *res */ }
 
 **Kind:** `Function` | **Ordinal:** `1595` | **RVA:** `0x40A70` | **CC:** `stdcall` | **x86 stack:** `20B`
 
-Queries user service name for context within the Win32 Advanced Security/Registry; delegates to `sechost!QueryUserServiceNameForContext` (queries user service name for context within the Windows Security/SCM host; delegates to `sechost!StringCchPrintfW`).
+Routine `QueryUserServiceNameForContext` in the Win32 security, registry, and services library (`advapi32.dll`) implements user service name for context; invokes `sechost!QueryUserServiceNameForContext`.
 
 - **Internal Behavior / Modes:** Thin forwarding/tail-call wrapper delegating directly to inner implementation.
 - **Direct Callees:** `sechost!QueryUserServiceNameForContext`
@@ -15496,7 +15496,7 @@ if (res.has_value() && (*res != 0)) { /* consume *res */ }
 
 **Kind:** `Function` | **Ordinal:** `1602` | **RVA:** `0x38A70` | **CC:** `stdcall` | **x86 stack:** `16B`
 
-Connects registry ex a within the Windows Registry (ANSI narrow-character variant); delegates to `ntdll!RtlInitAnsiStringEx`, `ntdll!RtlAnsiStringToUnicodeString`, `advapi32!RegConnectRegistryExW`, `ntdll!RtlFreeAnsiString`; reaches syscall(s) `NtAlertThreadByThreadIdEx`, `NtContinueEx`, `NtProtectVirtualMemory`.
+Routine `RegConnectRegistryExA` in the Win32 security, registry, and services library (`advapi32.dll`) connects registry extended (ANSI multi-byte variant); invokes `ntdll!RtlInitAnsiStringEx`, `ntdll!RtlAnsiStringToUnicodeString`, `advapi32!RegConnectRegistryExW`; reaches syscall(s) `NtAlertThreadByThreadIdEx`, `NtContinueEx`.
 
 - **Internal Behavior / Modes:** Converts narrow/ANSI string input to UTF-16 `UNICODE_STRING` before delegating to the wide implementation; Maps `NTSTATUS` to Win32 error code via `RtlNtStatusToDosError`.
 - **Direct Callees:** `ntdll!RtlInitAnsiStringEx`, `ntdll!RtlAnsiStringToUnicodeString`, `advapi32!RegConnectRegistryExW`, `ntdll!RtlFreeAnsiString`, `ntdll!RtlNtStatusToDosError`
@@ -15522,7 +15522,7 @@ if (res.has_value() && (*res != 0)) { /* consume *res */ }
 
 **Kind:** `Function` | **Ordinal:** `1603` | **RVA:** `0x38B20` | **CC:** `stdcall` | **x86 stack:** `16B`
 
-Connects registry ex w within the Windows Registry (UTF-16 wide-character variant); delegates to `advapi32!LocalOpenPredefHandle`, `advapi32!RegpCalculateConnectionFlags`, `kernel32!GetComputerNameW`, `msvcrt!_wcsicmp`; reaches syscall(s) `NtAlertThreadByThreadIdEx`, `NtContinueEx`, `NtProtectVirtualMemory`.
+Routine `RegConnectRegistryExW` in the Win32 security, registry, and services library (`advapi32.dll`) connects registry extended (UTF-16 wide-character variant); invokes `advapi32!LocalOpenPredefHandle`, `advapi32!RegpCalculateConnectionFlags`, `kernel32!GetComputerNameW`; reaches syscall(s) `NtAlertThreadByThreadIdEx`, `NtContinueEx`.
 
 - **Internal Behavior / Modes:** Checks flag/bitmask branch(es): `Flags & 0xFFFFFFF8`; Validates nullable/required pointer parameter(s) before body execution.
 - **Direct Callees:** `advapi32!LocalOpenPredefHandle`, `advapi32!RegpCalculateConnectionFlags`, `kernel32!GetComputerNameW`, `msvcrt!_wcsicmp`, `advapi32!BaseBindToMachine`
@@ -17201,7 +17201,7 @@ if (res.has_value() && (*res != 0)) { /* consume *res */ }
 
 **Kind:** `Function` | **Ordinal:** `1664` | **RVA:** `0x55150` | **CC:** `stdcall` | **x86 stack:** `12B`
 
-Executes Windows Registry `rename key` operation in `advapi32.dll`; delegates to `kernelbase!RegOpenKeyExW`, `ntdll!RtlInitUnicodeStringEx`, `ntdll!NtRenameKey`, `kernelbase!RegCloseKey`; reaches syscall(s) `NtAlertThreadByThreadIdEx`, `NtTerminateProcess`, `NtWaitForAlertByThreadId`.
+Routine `RegRenameKey` in the Win32 security, registry, and services library (`advapi32.dll`) implements rename key; invokes `kernelbase!RegOpenKeyExW`, `ntdll!RtlInitUnicodeStringEx`, `ntdll!NtRenameKey`; reaches syscall(s) `NtAlertThreadByThreadIdEx`, `NtTerminateProcess`.
 
 - **Internal Behavior / Modes:** Maps `NTSTATUS` to Win32 error code via `RtlNtStatusToDosError`; Validates nullable/required pointer parameter(s) before body execution.
 - **Direct Callees:** `kernelbase!RegOpenKeyExW`, `ntdll!RtlInitUnicodeStringEx`, `ntdll!NtRenameKey`, `kernelbase!RegCloseKey`, `ntdll!RtlNtStatusToDosError`
@@ -17708,7 +17708,7 @@ if (res.has_value() && (*res != nullptr)) { /* consume *res */ }
 
 **Kind:** `Function` | **Ordinal:** `1684` | **RVA:** `0x3F850` | **CC:** `stdcall` | **x86 stack:** `16B`
 
-Registers idle task within the Win32 Advanced Security/Registry; delegates to `kernel32!GetCurrentProcessId`, `kernel32!CreateEventW`, `kernel32!GetLastError`, `rpcrt4!NdrClientCall3`; reaches syscall(s) `NtCreateEvent`, `NtAlertThreadByThreadIdEx`, `NtQueryVirtualMemory`.
+Routine `RegisterIdleTask` in the Win32 security, registry, and services library (`advapi32.dll`) registers idle task; invokes `kernel32!GetCurrentProcessId`, `kernel32!CreateEventW`, `kernel32!GetLastError`; reaches syscall(s) `NtCreateEvent`, `NtAlertThreadByThreadIdEx`.
 
 - **Internal Behavior / Modes:** Marshals arguments over RPC client stub (`NdrClientCall*`); Validates nullable/required pointer parameter(s) before body execution.
 - **Direct Callees:** `kernel32!GetCurrentProcessId`, `kernel32!CreateEventW`, `kernel32!GetLastError`, `rpcrt4!NdrClientCall3`, `kernel32!CloseHandle`
@@ -17718,7 +17718,7 @@ Registers idle task within the Win32 Advanced Security/Registry; delegates to `k
 | # | Parameter | Type | Dir | Size (x64/x86) | Description |
 | ---: | :--- | :--- | :---: | :---: | :--- |
 | 0 | `value` | `std::int32_t` | `in` | `4/4B` | Value parameter (`std::int32_t`) specifying value. |
-| 1 | `contextValue` | `std::uintptr_t` | `in, opt` | `8/4B` | Value parameter (`std::uintptr_t`) specifying context value. |
+| 1 | `__int64` | `std::uintptr_t` | `in, opt` | `8/4B` | `std::uintptr_t` argument forwarded by `RegisterIdleTask` directly into `ItCliRegisterIdleTask` (slot 1) during registry key or value processing. |
 | 2 | `outHandle` | `HANDLE*` | `out` | `8/4B` | Pointer (`HANDLE*`) to caller-supplied storage receiving out handle on output. |
 | 3 | `outHandle2` | `HANDLE*` | `out` | `8/4B` | Pointer (`HANDLE*`) to caller-supplied storage receiving out handle2 on output. |
 
@@ -17912,7 +17912,7 @@ if (auto res = CbNt::Layers::AdvApi32::InvokeRegisterWaitChainCOMCallback(nullpt
 
 **Kind:** `Function` | **Ordinal:** `1692` | **RVA:** `0x55240` | **CC:** `stdcall` | **x86 stack:** `20B`
 
-Executes Win32 Advanced Security/Registry `remote reg enum key wrapper` operation in `advapi32.dll`; delegates to `rpcrt4!NdrClientCall3`, `msvcrt!memmove`, `kernel32!LocalFreeStub`.
+Routine `RemoteRegEnumKeyWrapper` in the Win32 security, registry, and services library (`advapi32.dll`) implements remote reg enum key wrapper; invokes `rpcrt4!NdrClientCall3`, `msvcrt!memmove`, `kernel32!LocalFreeStub`.
 
 - **Internal Behavior / Modes:** Marshals arguments over RPC client stub (`NdrClientCall*`); Validates nullable/required pointer parameter(s) before body execution.
 - **Direct Callees:** `rpcrt4!NdrClientCall3`, `msvcrt!memmove`, `kernel32!LocalFreeStub`
@@ -17921,10 +17921,10 @@ Executes Win32 Advanced Security/Registry `remote reg enum key wrapper` operatio
 
 | # | Parameter | Type | Dir | Size (x64/x86) | Description |
 | ---: | :--- | :--- | :---: | :---: | :--- |
-| 0 | `contextValue` | `std::uintptr_t` | `in, opt` | `8/4B` | Value parameter (`std::uintptr_t`) specifying context value. |
+| 0 | `__int64` | `std::uintptr_t` | `in, opt` | `8/4B` | `std::uintptr_t` bitmask tested by `RemoteRegEnumKeyWrapper` to select security and registry execution options. |
 | 1 | `flags` | `std::uint32_t` | `in` | `4/4B` | Bitmask or mode selector (`std::uint32_t`) controlling flags behavior. |
-| 2 | `contextValue2` | `std::uintptr_t` | `in, opt` | `8/4B` | Value parameter (`std::uintptr_t`) specifying context value2. |
-| 3 | `contextValue3` | `std::uintptr_t` | `in, opt` | `8/4B` | Value parameter (`std::uintptr_t`) specifying context value3. |
+| 2 | `__int64Primary` | `std::uintptr_t` | `in, opt` | `8/4B` | `std::uintptr_t` argument forwarded by `RemoteRegEnumKeyWrapper` directly into `NdrClientCall3` (slot 5) during security and registry processing. |
+| 3 | `__int64Secondary` | `std::uintptr_t` | `in, opt` | `8/4B` | `std::uintptr_t` argument forwarded by `RemoteRegEnumKeyWrapper` directly into `NdrClientCall3` (slot 7) during security and registry processing. |
 | 4 | `context` | `void*` | `in, opt` | `8/4B` | Pointer (`void*`) referencing context storage. |
 
 - **Returns:** Returns `std::uintptr_t`.
@@ -17938,7 +17938,7 @@ if (res.has_value()) { /* consume *res */ }
 
 **Kind:** `Function` | **Ordinal:** `1693` | **RVA:** `0x553B0` | **CC:** `stdcall` | **x86 stack:** `28B`
 
-Executes Win32 Advanced Security/Registry `remote reg enum value wrapper` operation in `advapi32.dll`; delegates to `rpcrt4!I_RpcSNCHOption`, `rpcrt4!NdrClientCall3`, `msvcrt!memmove`, `kernel32!LocalFreeStub`.
+Routine `RemoteRegEnumValueWrapper` in the Win32 security, registry, and services library (`advapi32.dll`) implements remote reg enum value wrapper; invokes `rpcrt4!I_RpcSNCHOption`, `rpcrt4!NdrClientCall3`, `msvcrt!memmove`.
 
 - **Internal Behavior / Modes:** Marshals arguments over RPC client stub (`NdrClientCall*`); Validates nullable/required pointer parameter(s) before body execution.
 - **Direct Callees:** `rpcrt4!I_RpcSNCHOption`, `rpcrt4!NdrClientCall3`, `msvcrt!memmove`, `kernel32!LocalFreeStub`
@@ -17947,13 +17947,13 @@ Executes Win32 Advanced Security/Registry `remote reg enum value wrapper` operat
 
 | # | Parameter | Type | Dir | Size (x64/x86) | Description |
 | ---: | :--- | :--- | :---: | :---: | :--- |
-| 0 | `contextValue` | `std::uintptr_t` | `in, opt` | `8/4B` | Value parameter (`std::uintptr_t`) specifying context value. |
+| 0 | `flagsPrimary` | `std::uintptr_t` | `in, opt` | `8/4B` | `std::uintptr_t` bitmask tested by `RemoteRegEnumValueWrapper` to select security and registry execution options. |
 | 1 | `flags` | `std::uint32_t` | `in` | `4/4B` | Bitmask or mode selector (`std::uint32_t`) controlling flags behavior. |
-| 2 | `contextValue2` | `std::uintptr_t` | `in, opt` | `8/4B` | Value parameter (`std::uintptr_t`) specifying context value2. |
-| 3 | `contextValue3` | `std::uintptr_t` | `in, opt` | `8/4B` | Value parameter (`std::uintptr_t`) specifying context value3. |
-| 4 | `contextValue4` | `std::uintptr_t` | `in, opt` | `8/4B` | Value parameter (`std::uintptr_t`) specifying context value4. |
-| 5 | `contextValue5` | `std::uintptr_t` | `in, opt` | `8/4B` | Value parameter (`std::uintptr_t`) specifying context value5. |
-| 6 | `contextValue6` | `std::uintptr_t` | `in, opt` | `8/4B` | Value parameter (`std::uintptr_t`) specifying context value6. |
+| 2 | `secState` | `std::uintptr_t` | `in, opt` | `8/4B` | `std::uintptr_t` argument forwarded by `RemoteRegEnumValueWrapper` directly into `NdrClientCall3` (slot 5) during security and registry processing. |
+| 3 | `secExtent` | `std::uintptr_t` | `in, opt` | `8/4B` | `std::uintptr_t` argument forwarded by `RemoteRegEnumValueWrapper` directly into `NdrClientCall3` (slot 7) during security and registry processing. |
+| 4 | `secContext` | `std::uintptr_t` | `in, opt` | `8/4B` | `std::uintptr_t` argument forwarded by `RemoteRegEnumValueWrapper` directly into `NdrClientCall3` (slot 8) during security and registry processing. |
+| 5 | `secAuxData` | `std::uintptr_t` | `in, opt` | `8/4B` | `std::uintptr_t` argument forwarded by `RemoteRegEnumValueWrapper` directly into `NdrClientCall3` (slot 9) during security and registry processing. |
+| 6 | `secTag` | `std::uintptr_t` | `in, opt` | `8/4B` | `std::uintptr_t` argument forwarded by `RemoteRegEnumValueWrapper` directly into `NdrClientCall3` (slot 10) during security and registry processing. |
 
 - **Returns:** `std::uint32_t`: Win32/RPC/DNS status code (`0` = `ERROR_SUCCESS`) or boolean/count.
 - **Status and boundary behavior** Propagates return/error status from invoked callee(s).
@@ -17966,7 +17966,7 @@ if (res.has_value()) { /* consume *res */ }
 
 **Kind:** `Function` | **Ordinal:** `1694` | **RVA:** `0x34710` | **CC:** `stdcall` | **x86 stack:** `40B`
 
-Executes Win32 Advanced Security/Registry `remote reg query info key wrapper` operation in `advapi32.dll`; delegates to `advapi32!SafeBaseRegQueryInfoKey`, `msvcrt!memmove`, `kernel32!LocalFreeStub`.
+Routine `RemoteRegQueryInfoKeyWrapper` in the Win32 security, registry, and services library (`advapi32.dll`) implements remote reg query info key wrapper; invokes `advapi32!SafeBaseRegQueryInfoKey`, `msvcrt!memmove`, `kernel32!LocalFreeStub`.
 
 - **Internal Behavior / Modes:** Validates nullable/required pointer parameter(s) before body execution.
 - **Direct Callees:** `advapi32!SafeBaseRegQueryInfoKey`, `msvcrt!memmove`, `kernel32!LocalFreeStub`
@@ -17976,15 +17976,15 @@ Executes Win32 Advanced Security/Registry `remote reg query info key wrapper` op
 | # | Parameter | Type | Dir | Size (x64/x86) | Description |
 | ---: | :--- | :--- | :---: | :---: | :--- |
 | 0 | `keySrc` | `void*` | `in, opt` | `8/4B` | Pointer (`void*`) referencing key src storage. |
-| 1 | `param` | `std::uintptr_t` | `in` | `8/4B` | Value parameter (`std::uintptr_t`) specifying param. |
-| 2 | `contextValue` | `std::uintptr_t` | `in, opt` | `8/4B` | Value parameter (`std::uintptr_t`) specifying context value. |
-| 3 | `contextValue2` | `std::uintptr_t` | `in, opt` | `8/4B` | Value parameter (`std::uintptr_t`) specifying context value2. |
-| 4 | `contextValue3` | `std::uintptr_t` | `in, opt` | `8/4B` | Value parameter (`std::uintptr_t`) specifying context value3. |
-| 5 | `contextValue4` | `std::uintptr_t` | `in, opt` | `8/4B` | Value parameter (`std::uintptr_t`) specifying context value4. |
-| 6 | `contextValue5` | `std::uintptr_t` | `in, opt` | `8/4B` | Value parameter (`std::uintptr_t`) specifying context value5. |
-| 7 | `contextValue6` | `std::uintptr_t` | `in, opt` | `8/4B` | Value parameter (`std::uintptr_t`) specifying context value6. |
-| 8 | `contextValue7` | `std::uintptr_t` | `in, opt` | `8/4B` | Value parameter (`std::uintptr_t`) specifying context value7. |
-| 9 | `contextValue8` | `std::uintptr_t` | `in, opt` | `8/4B` | Value parameter (`std::uintptr_t`) specifying context value8. |
+| 1 | `secState` | `std::uintptr_t` | `in` | `8/4B` | `std::uintptr_t` argument forwarded by `RemoteRegQueryInfoKeyWrapper` directly into `SafeBaseRegQueryInfoKey` (slot 1) during security and registry processing. |
+| 2 | `secControl` | `std::uintptr_t` | `in, opt` | `8/4B` | `std::uintptr_t` argument forwarded by `RemoteRegQueryInfoKeyWrapper` directly into `SafeBaseRegQueryInfoKey` (slot 3) during security and registry processing. |
+| 3 | `secExtent` | `std::uintptr_t` | `in, opt` | `8/4B` | `std::uintptr_t` argument forwarded by `RemoteRegQueryInfoKeyWrapper` directly into `SafeBaseRegQueryInfoKey` (slot 4) during security and registry processing. |
+| 4 | `secContext` | `std::uintptr_t` | `in, opt` | `8/4B` | `std::uintptr_t` argument forwarded by `RemoteRegQueryInfoKeyWrapper` directly into `SafeBaseRegQueryInfoKey` (slot 5) during security and registry processing. |
+| 5 | `secAuxData` | `std::uintptr_t` | `in, opt` | `8/4B` | `std::uintptr_t` argument forwarded by `RemoteRegQueryInfoKeyWrapper` directly into `SafeBaseRegQueryInfoKey` (slot 6) during security and registry processing. |
+| 6 | `secTag` | `std::uintptr_t` | `in, opt` | `8/4B` | `std::uintptr_t` argument forwarded by `RemoteRegQueryInfoKeyWrapper` directly into `SafeBaseRegQueryInfoKey` (slot 7) during security and registry processing. |
+| 7 | `secExtra` | `std::uintptr_t` | `in, opt` | `8/4B` | `std::uintptr_t` argument forwarded by `RemoteRegQueryInfoKeyWrapper` directly into `SafeBaseRegQueryInfoKey` (slot 8) during security and registry processing. |
+| 8 | `secSubject` | `std::uintptr_t` | `in, opt` | `8/4B` | `std::uintptr_t` argument forwarded by `RemoteRegQueryInfoKeyWrapper` directly into `SafeBaseRegQueryInfoKey` (slot 9) during security and registry processing. |
+| 9 | `secAttribute` | `std::uintptr_t` | `in, opt` | `8/4B` | `std::uintptr_t` argument forwarded by `RemoteRegQueryInfoKeyWrapper` directly into `SafeBaseRegQueryInfoKey` (slot 10) during security and registry processing. |
 
 - **Returns:** Returns `std::uintptr_t`.
 - **Status and boundary behavior** Propagates return/error status from invoked callee(s).
@@ -17997,7 +17997,7 @@ if (res.has_value()) { /* consume *res */ }
 
 **Kind:** `Function` | **Ordinal:** `1695` | **RVA:** `0x55B00` | **CC:** `stdcall` | **x86 stack:** `24B`
 
-Executes Win32 Advanced Security/Registry `remote reg query multiple values2 wrapper` operation in `advapi32.dll`; delegates to `rpcrt4!I_RpcSNCHOption`, `kernelbase!LocalAlloc`, `rpcrt4!NdrClientCall3`, `kernel32!LocalFreeStub`; reaches syscall(s) `NtAlertThreadByThreadIdEx`, `NtAllocateVirtualMemory`, `NtContinueEx`.
+Routine `RemoteRegQueryMultipleValues2Wrapper` in the Win32 security, registry, and services library (`advapi32.dll`) implements remote reg query multiple values 2 wrapper; invokes `rpcrt4!I_RpcSNCHOption`, `kernelbase!LocalAlloc`, `msvcrt!memset`; reaches syscall(s) `NtAlertThreadByThreadIdEx`, `NtAllocateVirtualMemory`.
 
 - **Internal Behavior / Modes:** Marshals arguments over RPC client stub (`NdrClientCall*`); Dynamically allocates temporary or output heap memory.
 - **Direct Callees:** `rpcrt4!I_RpcSNCHOption`, `kernelbase!LocalAlloc`, `msvcrt!memset`, `rpcrt4!NdrClientCall3`, `kernel32!LocalFreeStub`
@@ -18007,12 +18007,12 @@ Executes Win32 Advanced Security/Registry `remote reg query multiple values2 wra
 
 | # | Parameter | Type | Dir | Size (x64/x86) | Description |
 | ---: | :--- | :--- | :---: | :---: | :--- |
-| 0 | `contextValue` | `std::uintptr_t` | `in, opt` | `8/4B` | Value parameter (`std::uintptr_t`) specifying context value. |
-| 1 | `contextValue2` | `std::uintptr_t` | `in, opt` | `8/4B` | Value parameter (`std::uintptr_t`) specifying context value2. |
+| 0 | `__int64` | `std::uintptr_t` | `in, opt` | `8/4B` | `std::uintptr_t` argument forwarded by `RemoteRegQueryMultipleValues2Wrapper` directly into `NdrClientCall3` (slot 3) during security and registry processing. |
+| 1 | `__int64Primary` | `std::uintptr_t` | `in, opt` | `8/4B` | `std::uintptr_t` argument forwarded by `RemoteRegQueryMultipleValues2Wrapper` directly into `NdrClientCall3` (slot 4) during security and registry processing. |
 | 2 | `flags` | `std::uint32_t` | `in` | `4/4B` | Bitmask or mode selector (`std::uint32_t`) controlling flags behavior. |
-| 3 | `contextValue3` | `std::uintptr_t` | `in, opt` | `8/4B` | Value parameter (`std::uintptr_t`) specifying context value3. |
-| 4 | `contextValue4` | `std::uintptr_t` | `in, opt` | `8/4B` | Value parameter (`std::uintptr_t`) specifying context value4. |
-| 5 | `contextValue5` | `std::uintptr_t` | `in, opt` | `8/4B` | Value parameter (`std::uintptr_t`) specifying context value5. |
+| 3 | `__int64Secondary` | `std::uintptr_t` | `in, opt` | `8/4B` | `std::uintptr_t` argument forwarded by `RemoteRegQueryMultipleValues2Wrapper` directly into `NdrClientCall3` (slot 7) during security and registry processing. |
+| 4 | `__int64Tertiary` | `std::uintptr_t` | `in, opt` | `8/4B` | `std::uintptr_t` argument forwarded by `RemoteRegQueryMultipleValues2Wrapper` directly into `NdrClientCall3` (slot 8) during security and registry processing. |
+| 5 | `__int64Quaternary` | `std::uintptr_t` | `in, opt` | `8/4B` | `std::uintptr_t` argument forwarded by `RemoteRegQueryMultipleValues2Wrapper` directly into `NdrClientCall3` (slot 9) during security and registry processing. |
 
 - **Returns:** `std::uint32_t`: Win32/RPC/DNS status code (`0` = `ERROR_SUCCESS`) or boolean/count.
 - **Possible Error / Status Codes:** `ERROR_INVALID_PARAMETER`, `ERROR_NOT_ENOUGH_MEMORY`, `STATUS_NO_MEMORY`, `STATUS_SUCCESS`, `STATUS_INVALID_CID`, `STATUS_ACCESS_DENIED`, `STATUS_INFO_LENGTH_MISMATCH`, `STATUS_INVALID_PARAMETER`, `STATUS_PRIVILEGE_NOT_HELD`, `STATUS_PROCESS_IS_TERMINATING`
@@ -18025,7 +18025,7 @@ if (res.has_value()) { /* consume *res */ }
 
 **Kind:** `Function` | **Ordinal:** `1696` | **RVA:** `0x55C80` | **CC:** `stdcall` | **x86 stack:** `20B`
 
-Executes Win32 Advanced Security/Registry `remote reg query multiple values wrapper` operation in `advapi32.dll`; delegates to `rpcrt4!I_RpcSNCHOption`, `kernelbase!LocalAlloc`, `rpcrt4!NdrClientCall3`, `kernel32!LocalFreeStub`; reaches syscall(s) `NtAlertThreadByThreadIdEx`, `NtAllocateVirtualMemory`, `NtContinueEx`.
+Routine `RemoteRegQueryMultipleValuesWrapper` in the Win32 security, registry, and services library (`advapi32.dll`) implements remote reg query multiple values wrapper; invokes `rpcrt4!I_RpcSNCHOption`, `kernelbase!LocalAlloc`, `msvcrt!memset`; reaches syscall(s) `NtAlertThreadByThreadIdEx`, `NtAllocateVirtualMemory`.
 
 - **Internal Behavior / Modes:** Marshals arguments over RPC client stub (`NdrClientCall*`); Dynamically allocates temporary or output heap memory.
 - **Direct Callees:** `rpcrt4!I_RpcSNCHOption`, `kernelbase!LocalAlloc`, `msvcrt!memset`, `rpcrt4!NdrClientCall3`, `kernel32!LocalFreeStub`
@@ -18035,11 +18035,11 @@ Executes Win32 Advanced Security/Registry `remote reg query multiple values wrap
 
 | # | Parameter | Type | Dir | Size (x64/x86) | Description |
 | ---: | :--- | :--- | :---: | :---: | :--- |
-| 0 | `contextValue` | `std::uintptr_t` | `in, opt` | `8/4B` | Value parameter (`std::uintptr_t`) specifying context value. |
-| 1 | `contextValue2` | `std::uintptr_t` | `in, opt` | `8/4B` | Value parameter (`std::uintptr_t`) specifying context value2. |
+| 0 | `__int64` | `std::uintptr_t` | `in, opt` | `8/4B` | `std::uintptr_t` argument forwarded by `RemoteRegQueryMultipleValuesWrapper` directly into `NdrClientCall3` (slot 3) during security and registry processing. |
+| 1 | `__int64Primary` | `std::uintptr_t` | `in, opt` | `8/4B` | `std::uintptr_t` argument forwarded by `RemoteRegQueryMultipleValuesWrapper` directly into `NdrClientCall3` (slot 4) during security and registry processing. |
 | 2 | `flags` | `std::uint32_t` | `in` | `4/4B` | Bitmask or mode selector (`std::uint32_t`) controlling flags behavior. |
-| 3 | `contextValue3` | `std::uintptr_t` | `in, opt` | `8/4B` | Value parameter (`std::uintptr_t`) specifying context value3. |
-| 4 | `contextValue4` | `std::uintptr_t` | `in, opt` | `8/4B` | Value parameter (`std::uintptr_t`) specifying context value4. |
+| 3 | `__int64Secondary` | `std::uintptr_t` | `in, opt` | `8/4B` | `std::uintptr_t` argument forwarded by `RemoteRegQueryMultipleValuesWrapper` directly into `NdrClientCall3` (slot 7) during security and registry processing. |
+| 4 | `__int64Tertiary` | `std::uintptr_t` | `in, opt` | `8/4B` | `std::uintptr_t` argument forwarded by `RemoteRegQueryMultipleValuesWrapper` directly into `NdrClientCall3` (slot 8) during security and registry processing. |
 
 - **Returns:** `std::uint32_t`: Win32/RPC/DNS status code (`0` = `ERROR_SUCCESS`) or boolean/count.
 - **Possible Error / Status Codes:** `ERROR_INVALID_PARAMETER`, `ERROR_NOT_ENOUGH_MEMORY`, `STATUS_NO_MEMORY`, `STATUS_SUCCESS`, `STATUS_INVALID_CID`, `STATUS_ACCESS_DENIED`, `STATUS_INFO_LENGTH_MISMATCH`, `STATUS_INVALID_PARAMETER`, `STATUS_PRIVILEGE_NOT_HELD`, `STATUS_PROCESS_IS_TERMINATING`
@@ -18052,7 +18052,7 @@ if (res.has_value()) { /* consume *res */ }
 
 **Kind:** `Function` | **Ordinal:** `1697` | **RVA:** `0x554E0` | **CC:** `stdcall` | **x86 stack:** `24B`
 
-Executes Win32 Advanced Security/Registry `remote reg query value wrapper` operation in `advapi32.dll`; delegates to `rpcrt4!I_RpcSNCHOption`, `rpcrt4!NdrClientCall3`.
+Routine `RemoteRegQueryValueWrapper` in the Win32 security, registry, and services library (`advapi32.dll`) implements remote reg query value wrapper; invokes `rpcrt4!I_RpcSNCHOption`, `rpcrt4!NdrClientCall3`.
 
 - **Internal Behavior / Modes:** Marshals arguments over RPC client stub (`NdrClientCall*`).
 - **Direct Callees:** `rpcrt4!I_RpcSNCHOption`, `rpcrt4!NdrClientCall3`
@@ -18061,12 +18061,12 @@ Executes Win32 Advanced Security/Registry `remote reg query value wrapper` opera
 
 | # | Parameter | Type | Dir | Size (x64/x86) | Description |
 | ---: | :--- | :--- | :---: | :---: | :--- |
-| 0 | `contextValue` | `std::uintptr_t` | `in, opt` | `8/4B` | Value parameter (`std::uintptr_t`) specifying context value. |
-| 1 | `contextValue2` | `std::uintptr_t` | `in, opt` | `8/4B` | Value parameter (`std::uintptr_t`) specifying context value2. |
-| 2 | `contextValue3` | `std::uintptr_t` | `in, opt` | `8/4B` | Value parameter (`std::uintptr_t`) specifying context value3. |
-| 3 | `contextValue4` | `std::uintptr_t` | `in, opt` | `8/4B` | Value parameter (`std::uintptr_t`) specifying context value4. |
-| 4 | `contextValue5` | `std::uintptr_t` | `in, opt` | `8/4B` | Value parameter (`std::uintptr_t`) specifying context value5. |
-| 5 | `contextValue6` | `std::uintptr_t` | `in, opt` | `8/4B` | Value parameter (`std::uintptr_t`) specifying context value6. |
+| 0 | `flags` | `std::uintptr_t` | `in, opt` | `8/4B` | `std::uintptr_t` bitmask tested by `RemoteRegQueryValueWrapper` to select security and registry execution options. |
+| 1 | `secAttribute` | `std::uintptr_t` | `in, opt` | `8/4B` | `std::uintptr_t` argument forwarded by `RemoteRegQueryValueWrapper` directly into `NdrClientCall3` (slot 4) during security and registry processing. |
+| 2 | `secControl` | `std::uintptr_t` | `in, opt` | `8/4B` | `std::uintptr_t` argument forwarded by `RemoteRegQueryValueWrapper` directly into `NdrClientCall3` (slot 5) during security and registry processing. |
+| 3 | `secExtent` | `std::uintptr_t` | `in, opt` | `8/4B` | `std::uintptr_t` argument forwarded by `RemoteRegQueryValueWrapper` directly into `NdrClientCall3` (slot 6) during security and registry processing. |
+| 4 | `secContext` | `std::uintptr_t` | `in, opt` | `8/4B` | `std::uintptr_t` argument forwarded by `RemoteRegQueryValueWrapper` directly into `NdrClientCall3` (slot 7) during security and registry processing. |
+| 5 | `secAuxData` | `std::uintptr_t` | `in, opt` | `8/4B` | `std::uintptr_t` argument forwarded by `RemoteRegQueryValueWrapper` directly into `NdrClientCall3` (slot 8) during security and registry processing. |
 
 - **Returns:** `std::int32_t`: Win32/RPC/DNS status code (`0` = `ERROR_SUCCESS`) or boolean/count.
 - **Status and boundary behavior** Propagates return/error status from invoked callee(s).
@@ -18205,7 +18205,7 @@ if (res.has_value() && (*res != 0)) { /* consume *res */ }
 
 **Kind:** `Function` | **Ordinal:** `1703` | **RVA:** `0x54AE0` | **CC:** `stdcall` | **x86 stack:** `16B`
 
-Executes Win32 Advanced Security/Registry `safe base reg get key security` operation in `advapi32.dll`; delegates to `rpcrt4!NdrClientCall3`.
+Routine `SafeBaseRegGetKeySecurity` in the Win32 security, registry, and services library (`advapi32.dll`) implements safe base reg get key security; invokes `rpcrt4!NdrClientCall3`.
 
 - **Internal Behavior / Modes:** Marshals arguments over RPC client stub (`NdrClientCall*`); Thin forwarding/tail-call wrapper delegating directly to inner implementation.
 - **Direct Callees:** `rpcrt4!NdrClientCall3`
@@ -18214,10 +18214,10 @@ Executes Win32 Advanced Security/Registry `safe base reg get key security` opera
 
 | # | Parameter | Type | Dir | Size (x64/x86) | Description |
 | ---: | :--- | :--- | :---: | :---: | :--- |
-| 0 | `contextValue` | `std::uintptr_t` | `in, opt` | `8/4B` | Value parameter (`std::uintptr_t`) specifying context value. |
+| 0 | `__int64` | `std::uintptr_t` | `in, opt` | `8/4B` | `std::uintptr_t` argument forwarded by `SafeBaseRegGetKeySecurity` directly into `NdrClientCall3` (slot 3) during security and registry processing. |
 | 1 | `value` | `std::int32_t` | `in` | `4/4B` | Value parameter (`std::int32_t`) specifying value. |
-| 2 | `contextValue2` | `std::uintptr_t` | `in, opt` | `8/4B` | Value parameter (`std::uintptr_t`) specifying context value2. |
-| 3 | `contextValue3` | `std::uintptr_t` | `in, opt` | `8/4B` | Value parameter (`std::uintptr_t`) specifying context value3. |
+| 2 | `__int64Primary` | `std::uintptr_t` | `in, opt` | `8/4B` | `std::uintptr_t` argument forwarded by `SafeBaseRegGetKeySecurity` directly into `NdrClientCall3` (slot 5) during security and registry processing. |
+| 3 | `__int64Secondary` | `std::uintptr_t` | `in, opt` | `8/4B` | `std::uintptr_t` argument forwarded by `SafeBaseRegGetKeySecurity` directly into `NdrClientCall3` (slot 6) during security and registry processing. |
 
 - **Returns:** Returns `std::intptr_t`.
 - **Status and boundary behavior** Propagates return/error status from invoked callee(s).
@@ -18474,7 +18474,7 @@ if (res.has_value() && (*res != 0)) { /* consume *res */ }
 
 **Kind:** `Function` | **Ordinal:** `1713` | **RVA:** `0x1C1C0` | **CC:** `stdcall` | **x86 stack:** `8B`
 
-Executes Win32 Advanced Security/Registry `saferi change registry scope` operation in `advapi32.dll`; delegates to `advapi32!CodeAuthzReloadCacheTables`; reaches syscall(s) `NtAlertThreadByThreadIdEx`, `NtAllocateVirtualMemory`, `NtContinue`; propagates failure codes via `SetLastError()`.
+Routine `SaferiChangeRegistryScope` in the Win32 security, registry, and services library (`advapi32.dll`) implements saferi change registry scope; invokes `advapi32!CodeAuthzReloadCacheTables`, `kernel32!BaseSetLastNTError`; reaches syscall(s) `NtAlertThreadByThreadIdEx`, `NtAllocateVirtualMemory`.
 
 - **Internal Behavior / Modes:** Translates failing `NTSTATUS` into Win32 `GetLastError()` via `BaseSetLastNTError`.
 - **Direct Callees:** `advapi32!CodeAuthzReloadCacheTables`, `kernel32!BaseSetLastNTError`
@@ -18498,7 +18498,7 @@ if (res.has_value() && (*res != 0)) { /* consume *res */ }
 
 **Kind:** `Function` | **Ordinal:** `1714` | **RVA:** `0x16FA0` | **CC:** `stdcall` | **x86 stack:** `12B`
 
-Executes Win32 Advanced Security/Registry `saferi compare token levels` operation in `advapi32.dll`; delegates to `ntdll!RtlEnterCriticalSection`, `ntdll!RtlIsGenericTableEmpty`, `ntdll!RtlEnumerateGenericTableWithoutSplaying`, `advapi32!__CodeAuthzpCompareCodeAuthzLevelWithToken`; reaches syscall(s) `NtAllocateVirtualMemory`, `NtClose`, `NtContinueEx`; synchronizes via `RtlEnterCriticalSection`.
+Routine `SaferiCompareTokenLevels` in the Win32 security, registry, and services library (`advapi32.dll`) implements saferi compare token levels; invokes `ntdll!RtlEnterCriticalSection`, `ntdll!RtlIsGenericTableEmpty`, `ntdll!RtlEnumerateGenericTableWithoutSplaying`; reaches syscall(s) `NtAllocateVirtualMemory`, `NtClose`.
 
 - **Internal Behavior / Modes:** Translates failing `NTSTATUS` into Win32 `GetLastError()` via `BaseSetLastNTError`; Acquires synchronization primitive(s): `RtlEnterCriticalSection`.
 - **Synchronization / Locks:** `RtlEnterCriticalSection`, `Critical Section`
@@ -18525,7 +18525,7 @@ if (res.has_value() && (*res != 0)) { /* consume *res */ }
 
 **Kind:** `Function` | **Ordinal:** `1715` | **RVA:** `0x18C90` | **CC:** `stdcall` | **x86 stack:** `8B`
 
-Executes Win32 Advanced Security/Registry `saferi is dll allowed` operation in `advapi32.dll`; delegates to `advapi32!SaferpIsV2PolicyPresent`, `ntdll!NtOpenProcessToken`, `advapi32!SaferIdentifyLevel`, `advapi32!SaferComputeTokenFromLevel`; reaches syscall(s) `NtOpenProcessToken`, `NtAllocateVirtualMemory`, `NtClose`.
+Routine `SaferiIsDllAllowed` in the Win32 security, registry, and services library (`advapi32.dll`) implements saferi is dll allowed; invokes `msvcrt!memset`, `advapi32!SaferpIsV2PolicyPresent`, `ntdll!NtOpenProcessToken`; reaches syscall(s) `NtOpenProcessToken`, `NtAllocateVirtualMemory`.
 
 - **Internal Behavior / Modes:** Handles standard pseudo-handle(s): `NtCurrentProcess`; Validates nullable/required pointer parameter(s) before body execution.
 - **Direct Callees:** `msvcrt!memset`, `advapi32!SaferpIsV2PolicyPresent`, `ntdll!NtOpenProcessToken`, `advapi32!SaferIdentifyLevel`, `advapi32!SaferComputeTokenFromLevel`, `advapi32!SaferCloseLevel`, `ntdll!NtClose`, `advapi32!SaferpIsDllAllowed`
@@ -18573,7 +18573,7 @@ if (res.has_value() && (*res != 0)) { /* consume *res */ }
 
 **Kind:** `Function` | **Ordinal:** `1717` | **RVA:** `0x4D570` | **CC:** `stdcall` | **x86 stack:** `8B`
 
-Executes Win32 Advanced Security/Registry `saferi populate defaults in registry` operation in `advapi32.dll`; delegates to `ntdll!RtlInitUnicodeString`, `ntdll!NtOpenKey`, `ntdll!NtCreateKey`, `ntdll!NtQueryValueKey`; reaches syscall(s) `NtOpenKey`, `NtCreateKey`, `NtQueryValueKey`; propagates failure codes via `SetLastError()`.
+Routine `SaferiPopulateDefaultsInRegistry` in the Win32 security, registry, and services library (`advapi32.dll`) implements saferi populate defaults in registry; invokes `msvcrt!memset`, `ntdll!RtlInitUnicodeString`, `ntdll!NtOpenKey`; reaches syscall(s) `NtOpenKey`, `NtCreateKey`.
 
 - **Internal Behavior / Modes:** Handles standard pseudo-handle(s): `HKEY_LOCAL_MACHINE`; Reads process state from `PEB` (`NtCurrentPeb()`); Translates failing `NTSTATUS` into Win32 `GetLastError()` via `BaseSetLastNTError`; Dynamically allocates temporary or output heap memory.
 - **Direct Callees:** `msvcrt!memset`, `ntdll!RtlInitUnicodeString`, `ntdll!NtOpenKey`, `ntdll!NtCreateKey`, `ntdll!NtQueryValueKey`, `ntdll!NtSetValueKey`, `ntdll!RtlAllocateHeap`, `ntdll!RtlFreeHeap`, `advapi32!SaferpSetSingleIdentificationPath`, `ntdll!NtClose`
@@ -18584,7 +18584,7 @@ Executes Win32 Advanced Security/Registry `saferi populate defaults in registry`
 | # | Parameter | Type | Dir | Size (x64/x86) | Description |
 | ---: | :--- | :--- | :---: | :---: | :--- |
 | 0 | `context` | `void*` | `in, opt` | `8/4B` | Pointer (`void*`) referencing context storage. |
-| 1 | `outValue` | `std::uint32_t*` | `out` | `8/4B` | Pointer (`std::uint32_t*`) to caller-supplied storage receiving out value on output. |
+| 1 | `securityValueOut` | `std::uint32_t*` | `out` | `8/4B` | Writable `std::uint32_t*` destination populated by `SaferiPopulateDefaultsInRegistry` with security descriptor, token, or audit output data. |
 
 - **Returns:** `std::int32_t`: non-zero on success; `0` on failure with thread last-error set (`GetLastError()`).
 - **Possible Error / Status Codes:** `ERROR_FILE_NOT_FOUND`, `ERROR_NOT_ENOUGH_MEMORY`, `ERROR_INVALID_PARAMETER`, `ERROR_INVALID_HANDLE`, `ERROR_ACCESS_DENIED`, `ERROR_WRITE_PROTECT`, `ERROR_NO_SYSTEM_RESOURCES`, `ERROR_NOT_READY`, `ERROR_INSUFFICIENT_BUFFER`, `ERROR_MORE_DATA`, `ERROR_BAD_LENGTH`, `ERROR_PRIVILEGE_NOT_HELD`, `ERROR_IO_PENDING`, `ERROR_STACK_BUFFER_OVERRUN`, `ERROR_CALL_NOT_IMPLEMENTED`, `ERROR_NOT_OWNER`, `ERROR_NOT_SUPPORTED`
@@ -18598,7 +18598,7 @@ if (res.has_value() && (*res != 0)) { /* consume *res */ }
 
 **Kind:** `Function` | **Ordinal:** `1718` | **RVA:** `0x4BC60` | **CC:** `stdcall` | **x86 stack:** `12B`
 
-Executes Win32 Advanced Security/Registry `saferi record event log entry` operation in `advapi32.dll`; delegates to `kernel32!GetProcessHeap`, `ntdll!RtlAllocateHeap`, `advapi32!SaferGetLevelInformation`, `kernel32!GetLastError`; reaches syscall(s) `NtAlertThreadByThreadIdEx`, `NtAllocateVirtualMemory`, `NtContinueEx`.
+Routine `SaferiRecordEventLogEntry` in the Win32 security, registry, and services library (`advapi32.dll`) implements saferi record event log entry; invokes `kernel32!GetProcessHeap`, `ntdll!RtlAllocateHeap`, `advapi32!SaferGetLevelInformation`; reaches syscall(s) `NtAlertThreadByThreadIdEx`, `NtAllocateVirtualMemory`.
 
 - **Internal Behavior / Modes:** Checks flag/bitmask branch(es): `g_DefaultCodeLevelFlags & 0x2000`; Dynamically allocates temporary or output heap memory.
 - **Direct Callees:** `kernel32!GetProcessHeap`, `ntdll!RtlAllocateHeap`, `advapi32!SaferGetLevelInformation`, `kernel32!GetLastError`, `kernel32!HeapFreeStub`, `advapi32!SaferpRecordEventLogEntryHelper`
@@ -18623,7 +18623,7 @@ if (res.has_value() && (*res != 0)) { /* consume *res */ }
 
 **Kind:** `Function` | **Ordinal:** `1719` | **RVA:** `0x2D750` | **CC:** `stdcall` | **x86 stack:** `24B`
 
-Executes Win32 Advanced Security/Registry `saferi search matching hash rules` operation in `advapi32.dll`; delegates to `ntdll!RtlLeaveCriticalSection`, `ntdll!RtlEnterCriticalSection`, `advapi32!CodeAuthzpImmediateReloadCacheTables`, `ntdll!RtlEnumerateGenericTableWithoutSplaying`; reaches syscall(s) `NtAlertThreadByThreadIdEx`, `NtAllocateVirtualMemory`, `NtContinue`; synchronizes via `RtlEnterCriticalSection`.
+Routine `SaferiSearchMatchingHashRules` in the Win32 security, registry, and services library (`advapi32.dll`) implements saferi search matching hash rules; invokes `kernel32!BaseSetLastNTError`, `ntdll!RtlLeaveCriticalSection`, `ntdll!RtlEnterCriticalSection`; reaches syscall(s) `NtAlertThreadByThreadIdEx`, `NtAllocateVirtualMemory`.
 
 - **Internal Behavior / Modes:** Translates failing `NTSTATUS` into Win32 `GetLastError()` via `BaseSetLastNTError`; Acquires synchronization primitive(s): `RtlEnterCriticalSection`.
 - **Synchronization / Locks:** `RtlEnterCriticalSection`, `Critical Section`
@@ -18638,8 +18638,8 @@ Executes Win32 Advanced Security/Registry `saferi search matching hash rules` op
 | 1 | `buf2` | `std::uint64_t*` | `inout, opt` | `8/4B` | Pointer (`std::uint64_t*`) referencing buf2 storage. |
 | 2 | `value` | `std::int32_t` | `in` | `4/4B` | Value parameter (`std::int32_t`) specifying value. |
 | 3 | `flags2` | `std::uint32_t` | `in` | `4/4B` | Bitmask or mode selector (`std::uint32_t`) controlling flags2 behavior. |
-| 4 | `outValue` | `std::uint32_t*` | `out` | `8/4B` | Pointer (`std::uint32_t*`) to caller-supplied storage receiving out value on output. |
-| 5 | `outValue2` | `std::uint32_t*` | `out` | `8/4B` | Pointer (`std::uint32_t*`) to caller-supplied storage receiving out value2 on output. |
+| 4 | `securityValueOut` | `std::uint32_t*` | `out` | `8/4B` | Writable `std::uint32_t*` destination populated by `SaferiSearchMatchingHashRules` with security descriptor, token, or audit output data. |
+| 5 | `securityValueOutPrimary` | `std::uint32_t*` | `out` | `8/4B` | Writable `std::uint32_t*` destination populated by `SaferiSearchMatchingHashRules` with security descriptor, token, or audit output data. |
 
 - **Returns:** `std::int32_t`: non-zero on success; `0` on failure with thread last-error set (`GetLastError()`).
 - **Possible Error / Status Codes:** `ERROR_INVALID_PARAMETER`, `ERROR_NOACCESS`, `ERROR_GEN_FAILURE`, `ERROR_NOT_FOUND`, `ERROR_IO_PENDING`, `ERROR_MORE_DATA`, `ERROR_STACK_BUFFER_OVERRUN`, `ERROR_CALL_NOT_IMPLEMENTED`, `ERROR_NOT_OWNER`, `ERROR_ACCESS_DENIED`, `ERROR_BAD_LENGTH`, `ERROR_NOT_SUPPORTED`
@@ -18679,7 +18679,7 @@ if (res.has_value() && (*res != 0)) { /* consume *res */ }
 
 **Kind:** `Function` | **Ordinal:** `1721` | **RVA:** `0x41D10` | **CC:** `stdcall` | **x86 stack:** `24B`
 
-Executes Security Reference Monitor `t encrypted file metadata` operation in `advapi32.dll`; operates directly in `advapi32.dll` with `6` parameter(s).
+Routine `SetEncryptedFileMetadata` in the Win32 security, registry, and services library (`advapi32.dll`) configures encrypted file metadata, taking 6 argument(s) including `fileName`, `pbOldMetadata`, `pbNewMetadata`.
 
 - **Internal Behavior / Modes:** Straight-line execution (~15 decompiled lines, zero internal branches).
 - **Signature:** `std::uint32_t CBNT_WINAPI SetEncryptedFileMetadata(const wchar_t* fileName, std::uint8_t* pbOldMetadata, std::uint8_t* pbNewMetadata, void* pOwnerHash, std::uint32_t dwOperation, void* pCertificatesAdded)`
@@ -18704,7 +18704,7 @@ if (res.has_value()) { /* consume *res */ }
 
 **Kind:** `Function` | **Ordinal:** `1722` | **RVA:** `0x518E0` | **CC:** `stdcall` | **x86 stack:** `24B`
 
-Executes Security Reference Monitor `t entries in access list a` operation in `advapi32.dll` (ANSI narrow-character variant); delegates to `advapi32!SetEntriesInAListA`.
+Routine `SetEntriesInAccessListA` in the Win32 security, registry, and services library (`advapi32.dll`) configures entries in access list (ANSI multi-byte variant); invokes `advapi32!SetEntriesInAListA`.
 
 - **Internal Behavior / Modes:** Executes 1 conditional branch(es) and 0 loop(s) across ~17 decompiled lines.
 - **Direct Callees:** `advapi32!SetEntriesInAListA`
@@ -18733,7 +18733,7 @@ if (res.has_value() && (*res != 0)) { /* consume *res */ }
 
 **Kind:** `Function` | **Ordinal:** `1723` | **RVA:** `0x51930` | **CC:** `stdcall` | **x86 stack:** `24B`
 
-Executes Security Reference Monitor `t entries in access list w` operation in `advapi32.dll` (UTF-16 wide-character variant); delegates to `advapi32!SetEntriesInAListW`.
+Routine `SetEntriesInAccessListW` in the Win32 security, registry, and services library (`advapi32.dll`) configures entries in access list (UTF-16 wide-character variant); invokes `advapi32!SetEntriesInAListW`.
 
 - **Internal Behavior / Modes:** Executes 1 conditional branch(es) and 0 loop(s) across ~17 decompiled lines.
 - **Direct Callees:** `advapi32!SetEntriesInAListW`
@@ -18812,7 +18812,7 @@ if (res.has_value()) { /* consume *res */ }
 
 **Kind:** `Function` | **Ordinal:** `1726` | **RVA:** `0x51980` | **CC:** `stdcall` | **x86 stack:** `24B`
 
-Executes Security Reference Monitor `t entries in audit list a` operation in `advapi32.dll` (ANSI narrow-character variant); delegates to `advapi32!SetEntriesInAListA`.
+Routine `SetEntriesInAuditListA` in the Win32 security, registry, and services library (`advapi32.dll`) configures entries in audit list (ANSI multi-byte variant); invokes `advapi32!SetEntriesInAListA`.
 
 - **Internal Behavior / Modes:** Straight-line execution (~13 decompiled lines, zero internal branches).
 - **Direct Callees:** `advapi32!SetEntriesInAListA`
@@ -18841,7 +18841,7 @@ if (res.has_value() && (*res != 0)) { /* consume *res */ }
 
 **Kind:** `Function` | **Ordinal:** `1727` | **RVA:** `0x519C0` | **CC:** `stdcall` | **x86 stack:** `24B`
 
-Executes Security Reference Monitor `t entries in audit list w` operation in `advapi32.dll` (UTF-16 wide-character variant); delegates to `advapi32!SetEntriesInAListW`.
+Routine `SetEntriesInAuditListW` in the Win32 security, registry, and services library (`advapi32.dll`) configures entries in audit list (UTF-16 wide-character variant); invokes `advapi32!SetEntriesInAListW`.
 
 - **Internal Behavior / Modes:** Straight-line execution (~13 decompiled lines, zero internal branches).
 - **Direct Callees:** `advapi32!SetEntriesInAListW`
@@ -18894,7 +18894,7 @@ if (res.has_value() && (*res != 0)) { /* consume *res */ }
 
 **Kind:** `Function` | **Ordinal:** `1729` | **RVA:** `0x37F60` | **CC:** `stdcall` | **x86 stack:** `12B`
 
-Executes Security Reference Monitor `t file security w` operation in `advapi32.dll` (UTF-16 wide-character variant); delegates to `kernelbase!SetFileSecurityW`; reaches syscall(s) `NtAlertThreadByThreadIdEx`, `NtClose`, `NtContinueEx`.
+Routine `SetFileSecurityW` in the Win32 security, registry, and services library (`advapi32.dll`) configures file security (UTF-16 wide-character variant); invokes `kernelbase!SetFileSecurityW`; reaches syscall(s) `NtAlertThreadByThreadIdEx`, `NtClose`.
 
 - **Internal Behavior / Modes:** Thin forwarding/tail-call wrapper delegating directly to inner implementation.
 - **Direct Callees:** `kernelbase!SetFileSecurityW`
@@ -18919,7 +18919,7 @@ if (res.has_value() && (*res != 0)) { /* consume *res */ }
 
 **Kind:** `Function` | **Ordinal:** `1730` | **RVA:** `0x4C370` | **CC:** `stdcall` | **x86 stack:** `16B`
 
-Executes Security Reference Monitor `t information code authz level w` operation in `advapi32.dll` (UTF-16 wide-character variant); delegates to `ntdll!RtlEnterCriticalSection`, `advapi32!CodeAuthzpSetAuthzLevelInfo`, `ntdll!RtlLeaveCriticalSection`, `kernel32!SetLastErrorStub`; reaches syscall(s) `NtAlertThreadByThreadIdEx`, `NtAllocateVirtualMemory`, `NtContinue`; synchronizes via `RtlEnterCriticalSection`.
+Routine `SetInformationCodeAuthzLevelW` in the Win32 security, registry, and services library (`advapi32.dll`) configures information code authz level (UTF-16 wide-character variant); invokes `kernel32!BaseSetLastNTError`, `ntdll!RtlEnterCriticalSection`, `advapi32!CodeAuthzpSetAuthzLevelInfo`; reaches syscall(s) `NtAlertThreadByThreadIdEx`, `NtAllocateVirtualMemory`.
 
 - **Internal Behavior / Modes:** Translates failing `NTSTATUS` into Win32 `GetLastError()` via `BaseSetLastNTError`; Acquires synchronization primitive(s): `RtlEnterCriticalSection`.
 - **Synchronization / Locks:** `RtlEnterCriticalSection`, `Critical Section`
@@ -18946,7 +18946,7 @@ if (res.has_value() && (*res != 0)) { /* consume *res */ }
 
 **Kind:** `Function` | **Ordinal:** `1731` | **RVA:** `0x4B8D0` | **CC:** `stdcall` | **x86 stack:** `20B`
 
-Executes Security Reference Monitor `t information code authz policy w` operation in `advapi32.dll` (UTF-16 wide-character variant); delegates to `advapi32!CodeAuthzPol_SetInfoDual_DefaultLevelFlags`, `advapi32!CodeAuthzPol_SetInfoDual_HonorUserIdentities`, `advapi32!CodeAuthzPol_SetInfoDual_DefaultLevel`, `advapi32!CodeAuthzPol_SetInfoRegistry_MachineDword`; reaches syscall(s) `NtAlertThreadByThreadIdEx`, `NtAllocateVirtualMemory`, `NtContinue`; propagates failure codes via `SetLastError()`.
+Routine `SetInformationCodeAuthzPolicyW` in the Win32 security, registry, and services library (`advapi32.dll`) configures information code authz policy (UTF-16 wide-character variant); invokes `advapi32!CodeAuthzPol_SetInfoDual_DefaultLevelFlags`, `advapi32!CodeAuthzPol_SetInfoDual_HonorUserIdentities`, `advapi32!CodeAuthzPol_SetInfoDual_DefaultLevel`; reaches syscall(s) `NtAlertThreadByThreadIdEx`, `NtAllocateVirtualMemory`.
 
 - **Internal Behavior / Modes:** Dispatches `switch (SaferPolicyInfoClass)` across 6 case(s) (incl. `SaferPolicyEnableTransparentEnforcement`, `SaferPolicyDefaultLevel`, `SaferPolicyEvaluateUserScope`, `SaferPolicyScopeFlags`, `SaferPolicyDefaultLevelFlags`, `SaferPolicyAuthenticodeEnabled`); Translates failing `NTSTATUS` into Win32 `GetLastError()` via `BaseSetLastNTError`.
 - **Direct Callees:** `advapi32!CodeAuthzPol_SetInfoDual_DefaultLevelFlags`, `advapi32!CodeAuthzPol_SetInfoDual_HonorUserIdentities`, `advapi32!CodeAuthzPol_SetInfoDual_DefaultLevel`, `advapi32!CodeAuthzPol_SetInfoRegistry_MachineDword`, `kernel32!BaseSetLastNTError`
@@ -19027,7 +19027,7 @@ if (res.has_value()) { /* consume *res */ }
 
 **Kind:** `Function` | **Ordinal:** `1734` | **RVA:** `0x51A00` | **CC:** `stdcall` | **x86 stack:** `36B`
 
-Executes Security Reference Monitor `t named security info ex a` operation in `advapi32.dll` (ANSI narrow-character variant); delegates to `advapi32!AccProvpInitProviders`, `advapi32!ConvertStringAToStringW`, `advapi32!AccProvpGetProviderForPath`, `advapi32!ConvertAListAToNamedBasedW`; reaches syscall(s) `NtCreateEvent`, `NtAlertThreadByThreadIdEx`, `NtQueryVirtualMemory`.
+Routine `SetNamedSecurityInfoExA` in the Win32 security, registry, and services library (`advapi32.dll`) configures named security info extended (ANSI multi-byte variant); invokes `advapi32!AccProvpInitProviders`, `advapi32!ConvertStringAToStringW`, `advapi32!AccProvpGetProviderForPath`; reaches syscall(s) `NtCreateEvent`, `NtAlertThreadByThreadIdEx`.
 
 - **Internal Behavior / Modes:** Validates nullable/required pointer parameter(s) before body execution.
 - **Direct Callees:** `advapi32!AccProvpInitProviders`, `advapi32!ConvertStringAToStringW`, `advapi32!AccProvpGetProviderForPath`, `advapi32!ConvertAListAToNamedBasedW`, `kernel32!CreateEventW`, `kernel32!GetLastError`, `ntdll!RtlNtStatusToDosError`, `kernel32!CloseHandle`, `advapi32!GetOverlappedAccessResults`, `kernel32!LocalFreeStub`
@@ -19062,7 +19062,7 @@ if (res.has_value() && (*res != 0)) { /* consume *res */ }
 
 **Kind:** `Function` | **Ordinal:** `1735` | **RVA:** `0x51EB0` | **CC:** `stdcall` | **x86 stack:** `36B`
 
-Executes Security Reference Monitor `t named security info ex w` operation in `advapi32.dll` (UTF-16 wide-character variant); delegates to `advapi32!AccProvpInitProviders`, `advapi32!AccProvpGetProviderForPath`, `advapi32!ConvertAListToNamedBasedW`, `kernel32!CreateEventW`; reaches syscall(s) `NtCreateEvent`, `NtAlertThreadByThreadIdEx`, `NtQueryVirtualMemory`.
+Routine `SetNamedSecurityInfoExW` in the Win32 security, registry, and services library (`advapi32.dll`) configures named security info extended (UTF-16 wide-character variant); invokes `advapi32!AccProvpInitProviders`, `advapi32!AccProvpGetProviderForPath`, `advapi32!ConvertAListToNamedBasedW`; reaches syscall(s) `NtCreateEvent`, `NtAlertThreadByThreadIdEx`.
 
 - **Internal Behavior / Modes:** Validates nullable/required pointer parameter(s) before body execution.
 - **Direct Callees:** `advapi32!AccProvpInitProviders`, `advapi32!AccProvpGetProviderForPath`, `advapi32!ConvertAListToNamedBasedW`, `kernel32!CreateEventW`, `kernel32!GetLastError`, `ntdll!RtlNtStatusToDosError`, `kernel32!CloseHandle`, `advapi32!GetOverlappedAccessResults`, `advapi32!CSList::~CSList`
@@ -19077,8 +19077,8 @@ Executes Security Reference Monitor `t named security info ex w` operation in `a
 | 3 | `str1` | `const wchar_t*` | `in` | `8/4B` | Pointer to a null-terminated UTF-16LE wide string specifying str1. |
 | 4 | `context` | `void*` | `in, opt` | `8/4B` | Pointer (`void*`) referencing context storage. |
 | 5 | `context2` | `void*` | `in, opt` | `8/4B` | Pointer (`void*`) referencing context2 storage. |
-| 6 | `contextValue` | `std::uintptr_t` | `in, opt` | `8/4B` | Value parameter (`std::uintptr_t`) specifying context value. |
-| 7 | `contextValue2` | `std::uintptr_t` | `in, opt` | `8/4B` | Value parameter (`std::uintptr_t`) specifying context value2. |
+| 6 | `secTag` | `std::uintptr_t` | `in, opt` | `8/4B` | `std::uintptr_t` security and registry argument consumed by `SetNamedSecurityInfoExW` when dispatching through `AccProvpInitProviders`. |
+| 7 | `secExtra` | `std::uintptr_t` | `in, opt` | `8/4B` | `std::uintptr_t` security and registry argument consumed by `SetNamedSecurityInfoExW` when dispatching through `AccProvpInitProviders`. |
 | 8 | `outPointer` | `void**` | `out` | `8/4B` | Address of a pointer variable (`void**`) that receives the returned out pointer. |
 
 - **Returns:** `std::int32_t`: Win32/RPC/DNS status code (`0` = `ERROR_SUCCESS`) or boolean/count.
@@ -19373,7 +19373,7 @@ if (res.has_value()) { /* consume *res */ }
 
 **Kind:** `Function` | **Ordinal:** `1747` | **RVA:** `0x52200` | **CC:** `stdcall` | **x86 stack:** `36B`
 
-Executes Security Reference Monitor `t security info ex a` operation in `advapi32.dll` (ANSI narrow-character variant); delegates to `advapi32!AccProvpInitProviders`, `advapi32!ConvertStringAToStringW`, `advapi32!AccProvpGetProviderForHandle`, `advapi32!ConvertAListAToNamedBasedW`; reaches syscall(s) `NtCreateEvent`, `NtAlertThreadByThreadIdEx`, `NtQueryVirtualMemory`.
+Routine `SetSecurityInfoExA` in the Win32 security, registry, and services library (`advapi32.dll`) configures security info extended (ANSI multi-byte variant); invokes `advapi32!AccProvpInitProviders`, `advapi32!ConvertStringAToStringW`, `advapi32!AccProvpGetProviderForHandle`; reaches syscall(s) `NtCreateEvent`, `NtAlertThreadByThreadIdEx`.
 
 - **Internal Behavior / Modes:** Validates nullable/required pointer parameter(s) before body execution.
 - **Direct Callees:** `advapi32!AccProvpInitProviders`, `advapi32!ConvertStringAToStringW`, `advapi32!AccProvpGetProviderForHandle`, `advapi32!ConvertAListAToNamedBasedW`, `kernel32!CreateEventW`, `kernel32!GetLastError`, `ntdll!RtlNtStatusToDosError`, `kernel32!CloseHandle`, `advapi32!GetOverlappedAccessResults`, `kernel32!LocalFreeStub`
@@ -19408,7 +19408,7 @@ if (res.has_value() && (*res != 0)) { /* consume *res */ }
 
 **Kind:** `Function` | **Ordinal:** `1748` | **RVA:** `0x52650` | **CC:** `stdcall` | **x86 stack:** `36B`
 
-Executes Security Reference Monitor `t security info ex w` operation in `advapi32.dll` (UTF-16 wide-character variant); delegates to `advapi32!AccProvpInitProviders`, `advapi32!AccProvpGetProviderForHandle`, `advapi32!ConvertAListToNamedBasedW`, `kernel32!CreateEventW`; reaches syscall(s) `NtCreateEvent`, `NtAlertThreadByThreadIdEx`, `NtQueryVirtualMemory`.
+Routine `SetSecurityInfoExW` in the Win32 security, registry, and services library (`advapi32.dll`) configures security info extended (UTF-16 wide-character variant); invokes `advapi32!AccProvpInitProviders`, `advapi32!AccProvpGetProviderForHandle`, `advapi32!ConvertAListToNamedBasedW`; reaches syscall(s) `NtCreateEvent`, `NtAlertThreadByThreadIdEx`.
 
 - **Internal Behavior / Modes:** Validates nullable/required pointer parameter(s) before body execution.
 - **Direct Callees:** `advapi32!AccProvpInitProviders`, `advapi32!AccProvpGetProviderForHandle`, `advapi32!ConvertAListToNamedBasedW`, `kernel32!CreateEventW`, `kernel32!GetLastError`, `ntdll!RtlNtStatusToDosError`, `kernel32!CloseHandle`, `advapi32!GetOverlappedAccessResults`, `advapi32!CSList::~CSList`
@@ -19423,8 +19423,8 @@ Executes Security Reference Monitor `t security info ex w` operation in `advapi3
 | 3 | `str1` | `const wchar_t*` | `in` | `8/4B` | Pointer to a null-terminated UTF-16LE wide string specifying str1. |
 | 4 | `context` | `void*` | `in, opt` | `8/4B` | Pointer (`void*`) referencing context storage. |
 | 5 | `context2` | `void*` | `in, opt` | `8/4B` | Pointer (`void*`) referencing context2 storage. |
-| 6 | `contextValue` | `std::uintptr_t` | `in, opt` | `8/4B` | Value parameter (`std::uintptr_t`) specifying context value. |
-| 7 | `contextValue2` | `std::uintptr_t` | `in, opt` | `8/4B` | Value parameter (`std::uintptr_t`) specifying context value2. |
+| 6 | `secTag` | `std::uintptr_t` | `in, opt` | `8/4B` | `std::uintptr_t` security and registry argument consumed by `SetSecurityInfoExW` when dispatching through `AccProvpInitProviders`. |
+| 7 | `secExtra` | `std::uintptr_t` | `in, opt` | `8/4B` | `std::uintptr_t` security and registry argument consumed by `SetSecurityInfoExW` when dispatching through `AccProvpInitProviders`. |
 | 8 | `outPointer` | `void**` | `out` | `8/4B` | Address of a pointer variable (`void**`) that receives the returned out pointer. |
 
 - **Returns:** `std::int32_t`: Win32/RPC/DNS status code (`0` = `ERROR_SUCCESS`) or boolean/count.
@@ -19609,7 +19609,7 @@ if (res.has_value()) { /* consume *res */ }
 
 **Kind:** `Function` | **Ordinal:** `1756` | **RVA:** `0x42150` | **CC:** `stdcall` | **x86 stack:** `16B`
 
-Executes Security Reference Monitor `t user file encryption key ex` operation in `advapi32.dll`; delegates to `advapi32!LoadAndInitFeClient`, `kernel32!GetLastError`.
+Routine `SetUserFileEncryptionKeyEx` in the Win32 security, registry, and services library (`advapi32.dll`) configures user file encryption key extended; invokes `advapi32!LoadAndInitFeClient`, `kernel32!GetLastError`; reports status codes such as `ERROR_INVALID_PARAMETER`.
 
 - **Internal Behavior / Modes:** Validates nullable/required pointer parameter(s) before body execution.
 - **Direct Callees:** `advapi32!LoadAndInitFeClient`, `kernel32!GetLastError`
@@ -19829,7 +19829,7 @@ if (res.has_value()) { /* consume *res */ }
 
 **Kind:** `Forwarded` | **Ordinal:** `1765` | **CC:** `stdcall` | **x86 stack:** `12B` | **Forwards to:** `CRYPTBASE.SystemFunction001`
 
-Executes AdvApi32 cryptographic/OWF helper `001` operation in `cryptbase.dll`; delegates to `cryptbase!SystemFunction001`. (Forwarded directly from `advapi32!SystemFunction001` to `CRYPTBASE.SystemFunction001`.)
+Export `SystemFunction001` in `advapi32.dll` implements system function 001; it resolves at load time via PE export forwarding to `CRYPTBASE.SystemFunction001`; reaches `cryptbase!SystemFunction001`.
 
 - **Internal Behavior / Modes:** PE export forwarder resolving to `cryptbase!SystemFunction001`; Validates nullable/required pointer parameter(s) before body execution.
 - **Direct Callees:** `cryptbase!SystemFunction001`
@@ -19852,7 +19852,7 @@ if (res.has_value()) { /* consume *res */ }
 
 **Kind:** `Forwarded` | **Ordinal:** `1766` | **CC:** `stdcall` | **x86 stack:** `12B` | **Forwards to:** `CRYPTBASE.SystemFunction002`
 
-Executes AdvApi32 cryptographic/OWF helper `002` operation in `cryptbase.dll`; delegates to `cryptbase!SystemFunction002`. (Forwarded directly from `advapi32!SystemFunction002` to `CRYPTBASE.SystemFunction002`.)
+Export `SystemFunction002` in `advapi32.dll` implements system function 002; it resolves at load time via PE export forwarding to `CRYPTBASE.SystemFunction002`; reaches `cryptbase!SystemFunction002`.
 
 - **Internal Behavior / Modes:** PE export forwarder resolving to `cryptbase!SystemFunction002`; Validates nullable/required pointer parameter(s) before body execution.
 - **Direct Callees:** `cryptbase!SystemFunction002`
@@ -19860,9 +19860,9 @@ Executes AdvApi32 cryptographic/OWF helper `002` operation in `cryptbase.dll`; d
 
 | # | Parameter | Type | Dir | Size (x64/x86) | Description |
 | ---: | :--- | :--- | :---: | :---: | :--- |
-| 0 | `outValue` | `std::uint32_t*` | `out` | `8/4B` | Pointer (`std::uint32_t*`) to caller-supplied storage receiving out value on output. |
+| 0 | `secValueOut` | `std::uint32_t*` | `out` | `8/4B` | Writable `std::uint32_t*` destination populated by `SystemFunction002` with security and registry output data. |
 | 1 | `outputBytes` | `std::uint8_t*` | `out` | `8/4B` | Pointer (`std::uint8_t*`) to caller-supplied storage receiving output bytes on output. |
-| 2 | `outValue2` | `std::uint32_t*` | `out` | `8/4B` | Pointer (`std::uint32_t*`) to caller-supplied storage receiving out value2 on output. |
+| 2 | `secValueOutPrimary` | `std::uint32_t*` | `out` | `8/4B` | Writable `std::uint32_t*` destination populated by `SystemFunction002` with security and registry output data. |
 
 - **Returns:** `std::int32_t`: Win32/RPC/DNS status code (`0` = `ERROR_SUCCESS`) or boolean/count.
 - **Possible Error / Status Codes:** `STATUS_UNSUCCESSFUL`
@@ -19877,7 +19877,7 @@ if (res.has_value() && (*res != 0)) { /* consume *res */ }
 
 **Kind:** `Forwarded` | **Ordinal:** `1767` | **CC:** `stdcall` | **x86 stack:** `8B` | **Forwards to:** `CRYPTBASE.SystemFunction003`
 
-Executes AdvApi32 cryptographic/OWF helper `003` operation in `cryptbase.dll`; delegates to `cryptbase!SystemFunction003`. (Forwarded directly from `advapi32!SystemFunction003` to `CRYPTBASE.SystemFunction003`.)
+Export `SystemFunction003` in `advapi32.dll` implements system function 003; it resolves at load time via PE export forwarding to `CRYPTBASE.SystemFunction003`; reaches `cryptbase!SystemFunction003`.
 
 - **Internal Behavior / Modes:** PE export forwarder resolving to `cryptbase!SystemFunction003`; Thin forwarding/tail-call wrapper delegating directly to inner implementation.
 - **Direct Callees:** `cryptbase!SystemFunction003`
@@ -19899,7 +19899,7 @@ if (res.has_value()) { /* consume *res */ }
 
 **Kind:** `Forwarded` | **Ordinal:** `1768` | **CC:** `stdcall` | **x86 stack:** `12B` | **Forwards to:** `CRYPTBASE.SystemFunction004`
 
-Executes AdvApi32 cryptographic/OWF helper `004` operation in `cryptbase.dll`; delegates to `cryptbase!SystemFunction004`. (Forwarded directly from `advapi32!SystemFunction004` to `CRYPTBASE.SystemFunction004`.)
+Export `SystemFunction004` in `advapi32.dll` implements system function 004; it resolves at load time via PE export forwarding to `CRYPTBASE.SystemFunction004`; reaches `cryptbase!SystemFunction004`.
 
 - **Internal Behavior / Modes:** PE export forwarder resolving to `cryptbase!SystemFunction004`; Validates nullable/required pointer parameter(s) before body execution.
 - **Direct Callees:** `cryptbase!SystemFunction004`
@@ -19907,7 +19907,7 @@ Executes AdvApi32 cryptographic/OWF helper `004` operation in `cryptbase.dll`; d
 
 | # | Parameter | Type | Dir | Size (x64/x86) | Description |
 | ---: | :--- | :--- | :---: | :---: | :--- |
-| 0 | `contextValue` | `std::uintptr_t` | `in, opt` | `8/4B` | Value parameter (`std::uintptr_t`) specifying context value. |
+| 0 | `secSubject` | `std::uintptr_t` | `in, opt` | `8/4B` | `std::uintptr_t` security and registry argument consumed by `SystemFunction004` when dispatching through `SystemFunction004`. |
 | 1 | `outInt64` | `std::int64_t*` | `out` | `8/4B` | Pointer (`std::int64_t*`) to caller-supplied storage receiving out int64 on output. |
 | 2 | `item` | `HLOCAL` | `in` | `8/4B` | Value parameter (`HLOCAL`) specifying item. |
 
@@ -19923,7 +19923,7 @@ if (res.has_value() && (*res != 0)) { /* consume *res */ }
 
 **Kind:** `Forwarded` | **Ordinal:** `1769` | **CC:** `stdcall` | **x86 stack:** `12B` | **Forwards to:** `CRYPTBASE.SystemFunction005`
 
-Executes AdvApi32 cryptographic/OWF helper `005` operation in `cryptbase.dll`; delegates to `cryptbase!SystemFunction005`. (Forwarded directly from `advapi32!SystemFunction005` to `CRYPTBASE.SystemFunction005`.)
+Export `SystemFunction005` in `advapi32.dll` implements system function 005; it resolves at load time via PE export forwarding to `CRYPTBASE.SystemFunction005`; reaches `cryptbase!SystemFunction005`.
 
 - **Internal Behavior / Modes:** PE export forwarder resolving to `cryptbase!SystemFunction005`; Validates nullable/required pointer parameter(s) before body execution.
 - **Direct Callees:** `cryptbase!SystemFunction005`
@@ -19931,7 +19931,7 @@ Executes AdvApi32 cryptographic/OWF helper `005` operation in `cryptbase.dll`; d
 
 | # | Parameter | Type | Dir | Size (x64/x86) | Description |
 | ---: | :--- | :--- | :---: | :---: | :--- |
-| 0 | `contextValue` | `std::uintptr_t` | `in, opt` | `8/4B` | Value parameter (`std::uintptr_t`) specifying context value. |
+| 0 | `secSubject` | `std::uintptr_t` | `in, opt` | `8/4B` | `std::uintptr_t` security and registry argument consumed by `SystemFunction005` when dispatching through `SystemFunction005`. |
 | 1 | `outInt64` | `std::int64_t*` | `out` | `8/4B` | Pointer (`std::int64_t*`) to caller-supplied storage receiving out int64 on output. |
 | 2 | `item` | `HLOCAL` | `in` | `8/4B` | Value parameter (`HLOCAL`) specifying item. |
 
@@ -19947,7 +19947,7 @@ if (res.has_value() && (*res != 0)) { /* consume *res */ }
 
 **Kind:** `Forwarded` | **Ordinal:** `1770` | **CC:** `stdcall` | **x86 stack:** `8B` | **Forwards to:** `CRYPTSP.SystemFunction006`
 
-Executes AdvApi32 cryptographic/OWF helper `006` operation in `cryptsp.dll`; delegates to `cryptsp!SystemFunction006`. (Forwarded directly from `advapi32!SystemFunction006` to `CRYPTSP.SystemFunction006`.)
+Export `SystemFunction006` in `advapi32.dll` implements system function 006; it resolves at load time via PE export forwarding to `CRYPTSP.SystemFunction006`; reaches `cryptsp!SystemFunction006`.
 
 - **Internal Behavior / Modes:** PE export forwarder resolving to `cryptsp!SystemFunction006`; Validates nullable/required pointer parameter(s) before body execution.
 - **Direct Callees:** `cryptsp!SystemFunction006`
@@ -19969,7 +19969,7 @@ if (res.has_value() && (*res != 0)) { /* consume *res */ }
 
 **Kind:** `Forwarded` | **Ordinal:** `1771` | **CC:** `stdcall` | **x86 stack:** `8B` | **Forwards to:** `CRYPTSP.SystemFunction007`
 
-Executes AdvApi32 cryptographic/OWF helper `007` operation in `cryptsp.dll`; delegates to `cryptsp!SystemFunction007`. (Forwarded directly from `advapi32!SystemFunction007` to `CRYPTSP.SystemFunction007`.)
+Export `SystemFunction007` in `advapi32.dll` implements system function 007; it resolves at load time via PE export forwarding to `CRYPTSP.SystemFunction007`; reaches `cryptsp!SystemFunction007`.
 
 - **Internal Behavior / Modes:** PE export forwarder resolving to `cryptsp!SystemFunction007`; Executes 4 conditional branch(es) and 0 loop(s) across ~29 decompiled lines.
 - **Direct Callees:** `cryptsp!SystemFunction007`
@@ -19991,7 +19991,7 @@ if (res.has_value() && (*res != 0)) { /* consume *res */ }
 
 **Kind:** `Forwarded` | **Ordinal:** `1772` | **CC:** `stdcall` | **x86 stack:** `12B` | **Forwards to:** `CRYPTSP.SystemFunction008`
 
-Executes AdvApi32 cryptographic/OWF helper `008` operation in `cryptsp.dll`; delegates to `cryptsp!SystemFunction008`. (Forwarded directly from `advapi32!SystemFunction008` to `CRYPTSP.SystemFunction008`.)
+Export `SystemFunction008` in `advapi32.dll` implements system function 008; it resolves at load time via PE export forwarding to `CRYPTSP.SystemFunction008`; reaches `cryptsp!SystemFunction008`.
 
 - **Internal Behavior / Modes:** PE export forwarder resolving to `cryptsp!SystemFunction008`; Validates nullable/required pointer parameter(s) before body execution.
 - **Direct Callees:** `cryptsp!SystemFunction008`
@@ -20014,7 +20014,7 @@ if (res.has_value() && (*res != 0)) { /* consume *res */ }
 
 **Kind:** `Forwarded` | **Ordinal:** `1773` | **CC:** `stdcall` | **x86 stack:** `12B` | **Forwards to:** `CRYPTSP.SystemFunction009`
 
-Executes AdvApi32 cryptographic/OWF helper `009` operation in `cryptsp.dll`; delegates to `cryptsp!SystemFunction009`. (Forwarded directly from `advapi32!SystemFunction009` to `CRYPTSP.SystemFunction009`.)
+Export `SystemFunction009` in `advapi32.dll` implements system function 009; it resolves at load time via PE export forwarding to `CRYPTSP.SystemFunction009`; reaches `cryptsp!SystemFunction009`.
 
 - **Internal Behavior / Modes:** PE export forwarder resolving to `cryptsp!SystemFunction009`; Thin forwarding/tail-call wrapper delegating directly to inner implementation.
 - **Direct Callees:** `cryptsp!SystemFunction009`
@@ -20037,7 +20037,7 @@ if (res.has_value() && (*res != 0)) { /* consume *res */ }
 
 **Kind:** `Forwarded` | **Ordinal:** `1774` | **CC:** `stdcall` | **x86 stack:** `12B` | **Forwards to:** `CRYPTSP.SystemFunction010`
 
-Executes AdvApi32 cryptographic/OWF helper `010` operation in `cryptsp.dll`; delegates to `cryptsp!SystemFunction010`. (Forwarded directly from `advapi32!SystemFunction010` to `CRYPTSP.SystemFunction010`.)
+Export `SystemFunction010` in `advapi32.dll` implements system function 010; it resolves at load time via PE export forwarding to `CRYPTSP.SystemFunction010`; reaches `cryptsp!SystemFunction010`.
 
 - **Internal Behavior / Modes:** PE export forwarder resolving to `cryptsp!SystemFunction010`; Executes 2 conditional branch(es) and 0 loop(s) across ~19 decompiled lines.
 - **Direct Callees:** `cryptsp!SystemFunction010`
@@ -20045,8 +20045,8 @@ Executes AdvApi32 cryptographic/OWF helper `010` operation in `cryptsp.dll`; del
 
 | # | Parameter | Type | Dir | Size (x64/x86) | Description |
 | ---: | :--- | :--- | :---: | :---: | :--- |
-| 0 | `contextValue` | `std::uintptr_t` | `in, opt` | `8/4B` | Value parameter (`std::uintptr_t`) specifying context value. |
-| 1 | `contextValue2` | `std::uintptr_t` | `in, opt` | `8/4B` | Value parameter (`std::uintptr_t`) specifying context value2. |
+| 0 | `__int64` | `std::uintptr_t` | `in, opt` | `8/4B` | `std::uintptr_t` argument (`__int64`) recovered from cross-module export declaration for security and registry routine `SystemFunction010`. |
+| 1 | `__int64Primary` | `std::uintptr_t` | `in, opt` | `8/4B` | `std::uintptr_t` argument (`__int64Primary`) recovered from cross-module export declaration for security and registry routine `SystemFunction010`. |
 | 2 | `outputBytes` | `std::uint8_t*` | `out` | `8/4B` | Pointer (`std::uint8_t*`) to caller-supplied storage receiving output bytes on output. |
 
 - **Returns:** `std::int32_t`: Win32/RPC/DNS status code (`0` = `ERROR_SUCCESS`) or boolean/count.
@@ -20060,7 +20060,7 @@ if (res.has_value() && (*res != 0)) { /* consume *res */ }
 
 **Kind:** `Forwarded` | **Ordinal:** `1775` | **CC:** `stdcall` | **x86 stack:** `12B` | **Forwards to:** `CRYPTSP.SystemFunction011`
 
-Executes AdvApi32 cryptographic/OWF helper `011` operation in `cryptsp.dll`; delegates to `cryptsp!SystemFunction011`. (Forwarded directly from `advapi32!SystemFunction011` to `CRYPTSP.SystemFunction011`.)
+Export `SystemFunction011` in `advapi32.dll` implements system function 011; it resolves at load time via PE export forwarding to `CRYPTSP.SystemFunction011`; reaches `cryptsp!SystemFunction011`.
 
 - **Internal Behavior / Modes:** PE export forwarder resolving to `cryptsp!SystemFunction011`; Thin forwarding/tail-call wrapper delegating directly to inner implementation.
 - **Direct Callees:** `cryptsp!SystemFunction011`
@@ -20068,8 +20068,8 @@ Executes AdvApi32 cryptographic/OWF helper `011` operation in `cryptsp.dll`; del
 
 | # | Parameter | Type | Dir | Size (x64/x86) | Description |
 | ---: | :--- | :--- | :---: | :---: | :--- |
-| 0 | `contextValue` | `std::uintptr_t` | `in, opt` | `8/4B` | Value parameter (`std::uintptr_t`) specifying context value. |
-| 1 | `contextValue2` | `std::uintptr_t` | `in, opt` | `8/4B` | Value parameter (`std::uintptr_t`) specifying context value2. |
+| 0 | `__int64` | `std::uintptr_t` | `in, opt` | `8/4B` | `std::uintptr_t` argument (`__int64`) recovered from cross-module export declaration for security and registry routine `SystemFunction011`. |
+| 1 | `__int64Primary` | `std::uintptr_t` | `in, opt` | `8/4B` | `std::uintptr_t` argument (`__int64Primary`) recovered from cross-module export declaration for security and registry routine `SystemFunction011`. |
 | 2 | `outputBytes` | `std::uint8_t*` | `out` | `8/4B` | Pointer (`std::uint8_t*`) to caller-supplied storage receiving output bytes on output. |
 
 - **Returns:** `std::int32_t`: Win32/RPC/DNS status code (`0` = `ERROR_SUCCESS`) or boolean/count.
@@ -20083,7 +20083,7 @@ if (res.has_value() && (*res != 0)) { /* consume *res */ }
 
 **Kind:** `Forwarded` | **Ordinal:** `1776` | **CC:** `stdcall` | **x86 stack:** `12B` | **Forwards to:** `CRYPTSP.SystemFunction012`
 
-Executes AdvApi32 cryptographic/OWF helper `012` operation in `cryptsp.dll`; delegates to `cryptsp!SystemFunction012`. (Forwarded directly from `advapi32!SystemFunction012` to `CRYPTSP.SystemFunction012`.)
+Export `SystemFunction012` in `advapi32.dll` implements system function 012; it resolves at load time via PE export forwarding to `CRYPTSP.SystemFunction012`; reaches `cryptsp!SystemFunction012`.
 
 - **Internal Behavior / Modes:** PE export forwarder resolving to `cryptsp!SystemFunction012`; Executes 1 conditional branch(es) and 0 loop(s) across ~12 decompiled lines.
 - **Direct Callees:** `cryptsp!SystemFunction012`
@@ -20106,7 +20106,7 @@ if (res.has_value() && (*res != 0)) { /* consume *res */ }
 
 **Kind:** `Forwarded` | **Ordinal:** `1777` | **CC:** `stdcall` | **x86 stack:** `12B` | **Forwards to:** `CRYPTSP.SystemFunction013`
 
-Executes AdvApi32 cryptographic/OWF helper `013` operation in `cryptsp.dll`; delegates to `cryptsp!SystemFunction013`. (Forwarded directly from `advapi32!SystemFunction013` to `CRYPTSP.SystemFunction013`.)
+Export `SystemFunction013` in `advapi32.dll` implements system function 013; it resolves at load time via PE export forwarding to `CRYPTSP.SystemFunction013`; reaches `cryptsp!SystemFunction013`.
 
 - **Internal Behavior / Modes:** PE export forwarder resolving to `cryptsp!SystemFunction013`; Executes 1 conditional branch(es) and 0 loop(s) across ~12 decompiled lines.
 - **Direct Callees:** `cryptsp!SystemFunction013`
@@ -20114,9 +20114,9 @@ Executes AdvApi32 cryptographic/OWF helper `013` operation in `cryptsp.dll`; del
 
 | # | Parameter | Type | Dir | Size (x64/x86) | Description |
 | ---: | :--- | :--- | :---: | :---: | :--- |
-| 0 | `outValue` | `std::uint32_t*` | `out` | `8/4B` | Pointer (`std::uint32_t*`) to caller-supplied storage receiving out value on output. |
+| 0 | `secValueOut` | `std::uint32_t*` | `out` | `8/4B` | Writable `std::uint32_t*` destination populated by `SystemFunction013` with security and registry output data. |
 | 1 | `outputBytes` | `std::uint8_t*` | `out` | `8/4B` | Pointer (`std::uint8_t*`) to caller-supplied storage receiving output bytes on output. |
-| 2 | `outValue2` | `std::uint32_t*` | `out` | `8/4B` | Pointer (`std::uint32_t*`) to caller-supplied storage receiving out value2 on output. |
+| 2 | `secValueOutPrimary` | `std::uint32_t*` | `out` | `8/4B` | Writable `std::uint32_t*` destination populated by `SystemFunction013` with security and registry output data. |
 
 - **Returns:** `std::int32_t`: Win32/RPC/DNS status code (`0` = `ERROR_SUCCESS`) or boolean/count.
 - **Status and boundary behavior** Propagates return/error status from invoked callee(s).
@@ -20131,7 +20131,7 @@ if (res.has_value() && (*res != 0)) { /* consume *res */ }
 
 **Kind:** `Forwarded` | **Ordinal:** `1778` | **CC:** `stdcall` | **x86 stack:** `12B` | **Forwards to:** `CRYPTSP.SystemFunction014`
 
-Executes AdvApi32 cryptographic/OWF helper `014` operation in `cryptsp.dll`; delegates to `cryptsp!SystemFunction014`. (Forwarded directly from `advapi32!SystemFunction014` to `CRYPTSP.SystemFunction014`.)
+Export `SystemFunction014` in `advapi32.dll` implements system function 014; it resolves at load time via PE export forwarding to `CRYPTSP.SystemFunction014`; reaches `cryptsp!SystemFunction014`.
 
 - **Internal Behavior / Modes:** PE export forwarder resolving to `cryptsp!SystemFunction014`; Thin forwarding/tail-call wrapper delegating directly to inner implementation.
 - **Direct Callees:** `cryptsp!SystemFunction014`
@@ -20154,7 +20154,7 @@ if (res.has_value() && (*res != 0)) { /* consume *res */ }
 
 **Kind:** `Forwarded` | **Ordinal:** `1779` | **CC:** `stdcall` | **x86 stack:** `12B` | **Forwards to:** `CRYPTSP.SystemFunction015`
 
-Executes AdvApi32 cryptographic/OWF helper `015` operation in `cryptsp.dll`; delegates to `cryptsp!SystemFunction015`. (Forwarded directly from `advapi32!SystemFunction015` to `CRYPTSP.SystemFunction015`.)
+Export `SystemFunction015` in `advapi32.dll` implements system function 015; it resolves at load time via PE export forwarding to `CRYPTSP.SystemFunction015`; reaches `cryptsp!SystemFunction015`.
 
 - **Internal Behavior / Modes:** PE export forwarder resolving to `cryptsp!SystemFunction015`; Thin forwarding/tail-call wrapper delegating directly to inner implementation.
 - **Direct Callees:** `cryptsp!SystemFunction015`
@@ -20162,9 +20162,9 @@ Executes AdvApi32 cryptographic/OWF helper `015` operation in `cryptsp.dll`; del
 
 | # | Parameter | Type | Dir | Size (x64/x86) | Description |
 | ---: | :--- | :--- | :---: | :---: | :--- |
-| 0 | `outValue` | `std::uint32_t*` | `out` | `8/4B` | Pointer (`std::uint32_t*`) to caller-supplied storage receiving out value on output. |
+| 0 | `secValueOut` | `std::uint32_t*` | `out` | `8/4B` | Writable `std::uint32_t*` destination populated by `SystemFunction015` with security and registry output data. |
 | 1 | `outputBytes` | `std::uint8_t*` | `out` | `8/4B` | Pointer (`std::uint8_t*`) to caller-supplied storage receiving output bytes on output. |
-| 2 | `outValue2` | `std::uint32_t*` | `out` | `8/4B` | Pointer (`std::uint32_t*`) to caller-supplied storage receiving out value2 on output. |
+| 2 | `secValueOutPrimary` | `std::uint32_t*` | `out` | `8/4B` | Writable `std::uint32_t*` destination populated by `SystemFunction015` with security and registry output data. |
 
 - **Returns:** `std::int32_t`: Win32/RPC/DNS status code (`0` = `ERROR_SUCCESS`) or boolean/count.
 - **Status and boundary behavior** Propagates return/error status from invoked callee(s).
@@ -20179,7 +20179,7 @@ if (res.has_value() && (*res != 0)) { /* consume *res */ }
 
 **Kind:** `Forwarded` | **Ordinal:** `1780` | **CC:** `stdcall` | **x86 stack:** `12B` | **Forwards to:** `CRYPTSP.SystemFunction016`
 
-Executes AdvApi32 cryptographic/OWF helper `016` operation in `cryptsp.dll`; delegates to `cryptsp!SystemFunction016`. (Forwarded directly from `advapi32!SystemFunction016` to `CRYPTSP.SystemFunction016`.)
+Export `SystemFunction016` in `advapi32.dll` implements system function 016; it resolves at load time via PE export forwarding to `CRYPTSP.SystemFunction016`; reaches `cryptsp!SystemFunction016`.
 
 - **Internal Behavior / Modes:** PE export forwarder resolving to `cryptsp!SystemFunction016`; Executes 1 conditional branch(es) and 0 loop(s) across ~12 decompiled lines.
 - **Direct Callees:** `cryptsp!SystemFunction016`
@@ -20202,7 +20202,7 @@ if (res.has_value() && (*res != 0)) { /* consume *res */ }
 
 **Kind:** `Function` | **Ordinal:** `1781` | **RVA:** `0x43E80` | **CC:** `stdcall` | **x86 stack:** `12B`
 
-Executes AdvApi32 cryptographic/OWF helper `017` operation in `advapi32.dll`; delegates to `cryptbase!SystemFunction002`.
+Routine `SystemFunction017` in the Win32 security, registry, and services library (`advapi32.dll`) implements system function 017; invokes `cryptbase!SystemFunction002`.
 
 - **Internal Behavior / Modes:** Executes 1 conditional branch(es) and 0 loop(s) across ~12 decompiled lines.
 - **Direct Callees:** `cryptbase!SystemFunction002`
@@ -20211,9 +20211,9 @@ Executes AdvApi32 cryptographic/OWF helper `017` operation in `advapi32.dll`; de
 
 | # | Parameter | Type | Dir | Size (x64/x86) | Description |
 | ---: | :--- | :--- | :---: | :---: | :--- |
-| 0 | `outValue` | `std::uint32_t*` | `out` | `8/4B` | Pointer (`std::uint32_t*`) to caller-supplied storage receiving out value on output. |
+| 0 | `secValueOut` | `std::uint32_t*` | `out` | `8/4B` | `std::uint32_t*` argument forwarded by `SystemFunction017` directly into `SystemFunction002` (slot 0) during security and registry processing. |
 | 1 | `outputBytes` | `std::uint8_t*` | `out` | `8/4B` | Pointer (`std::uint8_t*`) to caller-supplied storage receiving output bytes on output. |
-| 2 | `outValue2` | `std::uint32_t*` | `out` | `8/4B` | Pointer (`std::uint32_t*`) to caller-supplied storage receiving out value2 on output. |
+| 2 | `secValueOutPrimary` | `std::uint32_t*` | `out` | `8/4B` | `std::uint32_t*` argument forwarded by `SystemFunction017` directly into `SystemFunction002` (slot 2) during security and registry processing. |
 
 - **Returns:** `std::int32_t`: Win32/RPC/DNS status code (`0` = `ERROR_SUCCESS`) or boolean/count.
 - **Status and boundary behavior** Propagates return/error status from invoked callee(s).
@@ -20228,7 +20228,7 @@ if (res.has_value() && (*res != 0)) { /* consume *res */ }
 
 **Kind:** `Forwarded` | **Ordinal:** `1782` | **CC:** `stdcall` | **x86 stack:** `12B` | **Forwards to:** `CRYPTSP.SystemFunction018`
 
-Executes AdvApi32 cryptographic/OWF helper `018` operation in `cryptsp.dll`; delegates to `cryptsp!SystemFunction018`. (Forwarded directly from `advapi32!SystemFunction018` to `CRYPTSP.SystemFunction018`.)
+Export `SystemFunction018` in `advapi32.dll` implements system function 018; it resolves at load time via PE export forwarding to `CRYPTSP.SystemFunction018`; reaches `cryptsp!SystemFunction018`.
 
 - **Internal Behavior / Modes:** PE export forwarder resolving to `cryptsp!SystemFunction018`; Thin forwarding/tail-call wrapper delegating directly to inner implementation.
 - **Direct Callees:** `cryptsp!SystemFunction018`
@@ -20251,7 +20251,7 @@ if (res.has_value() && (*res != 0)) { /* consume *res */ }
 
 **Kind:** `Function` | **Ordinal:** `1783` | **RVA:** `0x43EE0` | **CC:** `stdcall` | **x86 stack:** `12B`
 
-Executes AdvApi32 cryptographic/OWF helper `019` operation in `advapi32.dll`; delegates to `cryptbase!SystemFunction002`.
+Routine `SystemFunction019` in the Win32 security, registry, and services library (`advapi32.dll`) implements system function 019; invokes `cryptbase!SystemFunction002`.
 
 - **Internal Behavior / Modes:** Executes 1 conditional branch(es) and 0 loop(s) across ~12 decompiled lines.
 - **Direct Callees:** `cryptbase!SystemFunction002`
@@ -20260,9 +20260,9 @@ Executes AdvApi32 cryptographic/OWF helper `019` operation in `advapi32.dll`; de
 
 | # | Parameter | Type | Dir | Size (x64/x86) | Description |
 | ---: | :--- | :--- | :---: | :---: | :--- |
-| 0 | `outValue` | `std::uint32_t*` | `out` | `8/4B` | Pointer (`std::uint32_t*`) to caller-supplied storage receiving out value on output. |
+| 0 | `secValueOut` | `std::uint32_t*` | `out` | `8/4B` | `std::uint32_t*` argument forwarded by `SystemFunction019` directly into `SystemFunction017` (slot 0) during security and registry processing. |
 | 1 | `outputBytes` | `std::uint8_t*` | `out` | `8/4B` | Pointer (`std::uint8_t*`) to caller-supplied storage receiving output bytes on output. |
-| 2 | `outValue2` | `std::uint32_t*` | `out` | `8/4B` | Pointer (`std::uint32_t*`) to caller-supplied storage receiving out value2 on output. |
+| 2 | `secValueOutPrimary` | `std::uint32_t*` | `out` | `8/4B` | `std::uint32_t*` argument forwarded by `SystemFunction019` directly into `SystemFunction017` (slot 2) during security and registry processing. |
 
 - **Returns:** `std::int32_t`: Win32/RPC/DNS status code (`0` = `ERROR_SUCCESS`) or boolean/count.
 - **Status and boundary behavior** Propagates return/error status from invoked callee(s).
@@ -20277,7 +20277,7 @@ if (res.has_value() && (*res != 0)) { /* consume *res */ }
 
 **Kind:** `Forwarded` | **Ordinal:** `1784` | **CC:** `stdcall` | **x86 stack:** `12B` | **Forwards to:** `CRYPTSP.SystemFunction020`
 
-Executes AdvApi32 cryptographic/OWF helper `020` operation in `cryptsp.dll`; delegates to `cryptsp!SystemFunction020`. (Forwarded directly from `advapi32!SystemFunction020` to `CRYPTSP.SystemFunction020`.)
+Export `SystemFunction020` in `advapi32.dll` implements system function 020; it resolves at load time via PE export forwarding to `CRYPTSP.SystemFunction020`; reaches `cryptsp!SystemFunction020`.
 
 - **Internal Behavior / Modes:** PE export forwarder resolving to `cryptsp!SystemFunction020`.
 - **Direct Callees:** `cryptsp!SystemFunction020`
@@ -20300,7 +20300,7 @@ if (res.has_value() && (*res != 0)) { /* consume *res */ }
 
 **Kind:** `Forwarded` | **Ordinal:** `1785` | **CC:** `stdcall` | **x86 stack:** `12B` | **Forwards to:** `CRYPTSP.SystemFunction021`
 
-Executes AdvApi32 cryptographic/OWF helper `021` operation in `cryptsp.dll`; delegates to `cryptsp!SystemFunction021`. (Forwarded directly from `advapi32!SystemFunction021` to `CRYPTSP.SystemFunction021`.)
+Export `SystemFunction021` in `advapi32.dll` implements system function 021; it resolves at load time via PE export forwarding to `CRYPTSP.SystemFunction021`; reaches `cryptsp!SystemFunction021`.
 
 - **Internal Behavior / Modes:** PE export forwarder resolving to `cryptsp!SystemFunction021`.
 - **Direct Callees:** `cryptsp!SystemFunction021`
@@ -20308,9 +20308,9 @@ Executes AdvApi32 cryptographic/OWF helper `021` operation in `cryptsp.dll`; del
 
 | # | Parameter | Type | Dir | Size (x64/x86) | Description |
 | ---: | :--- | :--- | :---: | :---: | :--- |
-| 0 | `outValue` | `std::uint32_t*` | `out` | `8/4B` | Pointer (`std::uint32_t*`) to caller-supplied storage receiving out value on output. |
+| 0 | `secValueOut` | `std::uint32_t*` | `out` | `8/4B` | Writable `std::uint32_t*` destination populated by `SystemFunction021` with security and registry output data. |
 | 1 | `outputBytes` | `std::uint8_t*` | `out` | `8/4B` | Pointer (`std::uint8_t*`) to caller-supplied storage receiving output bytes on output. |
-| 2 | `outValue2` | `std::uint32_t*` | `out` | `8/4B` | Pointer (`std::uint32_t*`) to caller-supplied storage receiving out value2 on output. |
+| 2 | `secValueOutPrimary` | `std::uint32_t*` | `out` | `8/4B` | Writable `std::uint32_t*` destination populated by `SystemFunction021` with security and registry output data. |
 
 - **Returns:** `std::int32_t`: Win32/RPC/DNS status code (`0` = `ERROR_SUCCESS`) or boolean/count.
 - **Status and boundary behavior** Propagates return/error status from invoked callee(s).
@@ -20325,7 +20325,7 @@ if (res.has_value() && (*res != 0)) { /* consume *res */ }
 
 **Kind:** `Forwarded` | **Ordinal:** `1786` | **CC:** `stdcall` | **x86 stack:** `12B` | **Forwards to:** `CRYPTSP.SystemFunction022`
 
-Executes AdvApi32 cryptographic/OWF helper `022` operation in `cryptsp.dll`; delegates to `cryptsp!SystemFunction022`. (Forwarded directly from `advapi32!SystemFunction022` to `CRYPTSP.SystemFunction022`.)
+Export `SystemFunction022` in `advapi32.dll` implements system function 022; it resolves at load time via PE export forwarding to `CRYPTSP.SystemFunction022`; reaches `cryptsp!SystemFunction022`.
 
 - **Internal Behavior / Modes:** PE export forwarder resolving to `cryptsp!SystemFunction022`.
 - **Direct Callees:** `cryptsp!SystemFunction022`
@@ -20348,7 +20348,7 @@ if (res.has_value() && (*res != 0)) { /* consume *res */ }
 
 **Kind:** `Forwarded` | **Ordinal:** `1787` | **CC:** `stdcall` | **x86 stack:** `12B` | **Forwards to:** `CRYPTSP.SystemFunction023`
 
-Executes AdvApi32 cryptographic/OWF helper `023` operation in `cryptsp.dll`; delegates to `cryptsp!SystemFunction023`. (Forwarded directly from `advapi32!SystemFunction023` to `CRYPTSP.SystemFunction023`.)
+Export `SystemFunction023` in `advapi32.dll` implements system function 023; it resolves at load time via PE export forwarding to `CRYPTSP.SystemFunction023`; reaches `cryptsp!SystemFunction023`.
 
 - **Internal Behavior / Modes:** PE export forwarder resolving to `cryptsp!SystemFunction023`.
 - **Direct Callees:** `cryptsp!SystemFunction023`
@@ -20356,9 +20356,9 @@ Executes AdvApi32 cryptographic/OWF helper `023` operation in `cryptsp.dll`; del
 
 | # | Parameter | Type | Dir | Size (x64/x86) | Description |
 | ---: | :--- | :--- | :---: | :---: | :--- |
-| 0 | `outValue` | `std::uint32_t*` | `out` | `8/4B` | Pointer (`std::uint32_t*`) to caller-supplied storage receiving out value on output. |
+| 0 | `secValueOut` | `std::uint32_t*` | `out` | `8/4B` | Writable `std::uint32_t*` destination populated by `SystemFunction023` with security and registry output data. |
 | 1 | `outputBytes` | `std::uint8_t*` | `out` | `8/4B` | Pointer (`std::uint8_t*`) to caller-supplied storage receiving output bytes on output. |
-| 2 | `outValue2` | `std::uint32_t*` | `out` | `8/4B` | Pointer (`std::uint32_t*`) to caller-supplied storage receiving out value2 on output. |
+| 2 | `secValueOutPrimary` | `std::uint32_t*` | `out` | `8/4B` | Writable `std::uint32_t*` destination populated by `SystemFunction023` with security and registry output data. |
 
 - **Returns:** `std::int32_t`: Win32/RPC/DNS status code (`0` = `ERROR_SUCCESS`) or boolean/count.
 - **Status and boundary behavior** Propagates return/error status from invoked callee(s).
@@ -20373,7 +20373,7 @@ if (res.has_value() && (*res != 0)) { /* consume *res */ }
 
 **Kind:** `Forwarded` | **Ordinal:** `1788` | **CC:** `stdcall` | **x86 stack:** `12B` | **Forwards to:** `CRYPTSP.SystemFunction024`
 
-Executes AdvApi32 cryptographic/OWF helper `024` operation in `cryptsp.dll`; delegates to `cryptsp!SystemFunction024`. (Forwarded directly from `advapi32!SystemFunction024` to `CRYPTSP.SystemFunction024`.)
+Export `SystemFunction024` in `advapi32.dll` implements system function 024; it resolves at load time via PE export forwarding to `CRYPTSP.SystemFunction024`; reaches `cryptsp!SystemFunction024`.
 
 - **Internal Behavior / Modes:** PE export forwarder resolving to `cryptsp!SystemFunction024`; Executes 1 conditional branch(es) and 0 loop(s) across ~14 decompiled lines.
 - **Direct Callees:** `cryptsp!SystemFunction024`
@@ -20396,7 +20396,7 @@ if (res.has_value() && (*res != 0)) { /* consume *res */ }
 
 **Kind:** `Forwarded` | **Ordinal:** `1789` | **CC:** `stdcall` | **x86 stack:** `12B` | **Forwards to:** `CRYPTSP.SystemFunction025`
 
-Executes AdvApi32 cryptographic/OWF helper `025` operation in `cryptsp.dll`; delegates to `cryptsp!SystemFunction025`. (Forwarded directly from `advapi32!SystemFunction025` to `CRYPTSP.SystemFunction025`.)
+Export `SystemFunction025` in `advapi32.dll` implements system function 025; it resolves at load time via PE export forwarding to `CRYPTSP.SystemFunction025`; reaches `cryptsp!SystemFunction025`.
 
 - **Internal Behavior / Modes:** PE export forwarder resolving to `cryptsp!SystemFunction025`; Executes 2 conditional branch(es) and 1 loop(s) across ~28 decompiled lines.
 - **Direct Callees:** `cryptsp!SystemFunction025`
@@ -20404,9 +20404,9 @@ Executes AdvApi32 cryptographic/OWF helper `025` operation in `cryptsp.dll`; del
 
 | # | Parameter | Type | Dir | Size (x64/x86) | Description |
 | ---: | :--- | :--- | :---: | :---: | :--- |
-| 0 | `outValue` | `std::uint32_t*` | `out` | `8/4B` | Pointer (`std::uint32_t*`) to caller-supplied storage receiving out value on output. |
+| 0 | `secValueOut` | `std::uint32_t*` | `out` | `8/4B` | Writable `std::uint32_t*` destination populated by `SystemFunction025` with security and registry output data. |
 | 1 | `buffer` | `char*` | `inout` | `8/4B` | Pointer to a writable narrow character buffer for buffer. |
-| 2 | `outValue2` | `std::uint32_t*` | `out` | `8/4B` | Pointer (`std::uint32_t*`) to caller-supplied storage receiving out value2 on output. |
+| 2 | `secValueOutPrimary` | `std::uint32_t*` | `out` | `8/4B` | Writable `std::uint32_t*` destination populated by `SystemFunction025` with security and registry output data. |
 
 - **Returns:** `std::int32_t`: Win32/RPC/DNS status code (`0` = `ERROR_SUCCESS`) or boolean/count.
 - **Status and boundary behavior** Propagates return/error status from invoked callee(s).
@@ -20422,7 +20422,7 @@ if (res.has_value() && (*res != 0)) { /* consume *res */ }
 
 **Kind:** `Forwarded` | **Ordinal:** `1790` | **CC:** `stdcall` | **x86 stack:** `12B` | **Forwards to:** `CRYPTSP.SystemFunction026`
 
-Executes AdvApi32 cryptographic/OWF helper `026` operation in `cryptsp.dll`; delegates to `cryptsp!SystemFunction026`. (Forwarded directly from `advapi32!SystemFunction026` to `CRYPTSP.SystemFunction026`.)
+Export `SystemFunction026` in `advapi32.dll` implements system function 026; it resolves at load time via PE export forwarding to `CRYPTSP.SystemFunction026`; reaches `cryptsp!SystemFunction026`.
 
 - **Internal Behavior / Modes:** PE export forwarder resolving to `cryptsp!SystemFunction026`; Thin forwarding/tail-call wrapper delegating directly to inner implementation.
 - **Direct Callees:** `cryptsp!SystemFunction026`
@@ -20445,7 +20445,7 @@ if (res.has_value() && (*res != 0)) { /* consume *res */ }
 
 **Kind:** `Forwarded` | **Ordinal:** `1791` | **CC:** `stdcall` | **x86 stack:** `12B` | **Forwards to:** `CRYPTSP.SystemFunction027`
 
-Executes AdvApi32 cryptographic/OWF helper `027` operation in `cryptsp.dll`; delegates to `cryptsp!SystemFunction027`. (Forwarded directly from `advapi32!SystemFunction027` to `CRYPTSP.SystemFunction027`.)
+Export `SystemFunction027` in `advapi32.dll` implements system function 027; it resolves at load time via PE export forwarding to `CRYPTSP.SystemFunction027`; reaches `cryptsp!SystemFunction027`.
 
 - **Internal Behavior / Modes:** PE export forwarder resolving to `cryptsp!SystemFunction027`; Thin forwarding/tail-call wrapper delegating directly to inner implementation.
 - **Direct Callees:** `cryptsp!SystemFunction027`
@@ -20453,9 +20453,9 @@ Executes AdvApi32 cryptographic/OWF helper `027` operation in `cryptsp.dll`; del
 
 | # | Parameter | Type | Dir | Size (x64/x86) | Description |
 | ---: | :--- | :--- | :---: | :---: | :--- |
-| 0 | `outValue` | `std::uint32_t*` | `out` | `8/4B` | Pointer (`std::uint32_t*`) to caller-supplied storage receiving out value on output. |
+| 0 | `secValueOut` | `std::uint32_t*` | `out` | `8/4B` | Writable `std::uint32_t*` destination populated by `SystemFunction027` with security and registry output data. |
 | 1 | `buffer` | `char*` | `inout` | `8/4B` | Pointer to a writable narrow character buffer for buffer. |
-| 2 | `outValue2` | `std::uint32_t*` | `out` | `8/4B` | Pointer (`std::uint32_t*`) to caller-supplied storage receiving out value2 on output. |
+| 2 | `secValueOutPrimary` | `std::uint32_t*` | `out` | `8/4B` | Writable `std::uint32_t*` destination populated by `SystemFunction027` with security and registry output data. |
 
 - **Returns:** `std::int32_t`: Win32/RPC/DNS status code (`0` = `ERROR_SUCCESS`) or boolean/count.
 - **Status and boundary behavior** Propagates return/error status from invoked callee(s).
@@ -20471,7 +20471,7 @@ if (res.has_value() && (*res != 0)) { /* consume *res */ }
 
 **Kind:** `Forwarded` | **Ordinal:** `1792` | **CC:** `stdcall` | **x86 stack:** `8B` | **Forwards to:** `CRYPTBASE.SystemFunction028`
 
-Executes AdvApi32 cryptographic/OWF helper `028` operation in `cryptbase.dll`; delegates to `cryptbase!SystemFunction028`. (Forwarded directly from `advapi32!SystemFunction028` to `CRYPTBASE.SystemFunction028`.)
+Export `SystemFunction028` in `advapi32.dll` implements system function 028; it resolves at load time via PE export forwarding to `CRYPTBASE.SystemFunction028`; reaches `cryptbase!SystemFunction028`.
 
 - **Internal Behavior / Modes:** PE export forwarder resolving to `cryptbase!SystemFunction028`; Validates nullable/required pointer parameter(s) before body execution.
 - **Direct Callees:** `cryptbase!SystemFunction028`
@@ -20493,7 +20493,7 @@ if (res.has_value() && (*res != 0)) { /* consume *res */ }
 
 **Kind:** `Forwarded` | **Ordinal:** `1793` | **CC:** `stdcall` | **x86 stack:** `8B` | **Forwards to:** `CRYPTBASE.SystemFunction029`
 
-Executes AdvApi32 cryptographic/OWF helper `029` operation in `cryptbase.dll`; delegates to `cryptbase!SystemFunction029`; synchronizes via `NtWaitForSingleObject`. (Forwarded directly from `advapi32!SystemFunction029` to `CRYPTBASE.SystemFunction029`.)
+Export `SystemFunction029` in `advapi32.dll` implements system function 029; it resolves at load time via PE export forwarding to `CRYPTBASE.SystemFunction029`; reaches `cryptbase!SystemFunction029`.
 
 - **Internal Behavior / Modes:** PE export forwarder resolving to `cryptbase!SystemFunction029`; Handles standard pseudo-handle(s): `NtCurrentThread`; Supports synchronous mode (waits via `NtWaitForSingleObject` on `STATUS_PENDING`) and asynchronous/overlapped I/O (`ERROR_IO_PENDING`); Acquires synchronization primitive(s): `NtWaitForSingleObject`.
 - **Synchronization / Locks:** `NtWaitForSingleObject`
@@ -20502,7 +20502,7 @@ Executes AdvApi32 cryptographic/OWF helper `029` operation in `cryptbase.dll`; d
 
 | # | Parameter | Type | Dir | Size (x64/x86) | Description |
 | ---: | :--- | :--- | :---: | :---: | :--- |
-| 0 | `contextValue` | `std::uintptr_t` | `in, opt` | `8/4B` | Value parameter (`std::uintptr_t`) specifying context value. |
+| 0 | `secSubject` | `std::uintptr_t` | `in, opt` | `8/4B` | `std::uintptr_t` security and registry argument consumed by `SystemFunction029` when dispatching through `SystemFunction029`. |
 | 1 | `outputBuffer` | `void*` | `inout` | `8/4B` | Pointer (`void*`) to caller-supplied storage receiving output buffer on output. |
 
 - **Returns:** `std::int32_t`: Win32/RPC/DNS status code (`0` = `ERROR_SUCCESS`) or boolean/count.
@@ -20516,7 +20516,7 @@ if (res.has_value() && (*res != 0)) { /* consume *res */ }
 
 **Kind:** `Forwarded` | **Ordinal:** `1794` | **CC:** `stdcall` | **x86 stack:** `8B` | **Forwards to:** `CRYPTSP.SystemFunction030`
 
-Executes AdvApi32 cryptographic/OWF helper `030` operation in `cryptsp.dll`; delegates to `cryptsp!SystemFunction030`. (Forwarded directly from `advapi32!SystemFunction030` to `CRYPTSP.SystemFunction030`.)
+Export `SystemFunction030` in `advapi32.dll` implements system function 030; it resolves at load time via PE export forwarding to `CRYPTSP.SystemFunction030`; reaches `cryptsp!SystemFunction030`.
 
 - **Internal Behavior / Modes:** PE export forwarder resolving to `cryptsp!SystemFunction030`.
 - **Direct Callees:** `cryptsp!SystemFunction030`
@@ -20538,7 +20538,7 @@ if (res.has_value()) { /* consume *res */ }
 
 **Kind:** `Forwarded` | **Ordinal:** `1795` | **CC:** `stdcall` | **x86 stack:** `8B` | **Forwards to:** `CRYPTSP.SystemFunction031`
 
-Executes AdvApi32 cryptographic/OWF helper `031` operation in `cryptsp.dll`; delegates to `cryptsp!SystemFunction031`. (Forwarded directly from `advapi32!SystemFunction031` to `CRYPTSP.SystemFunction031`.)
+Export `SystemFunction031` in `advapi32.dll` implements system function 031; it resolves at load time via PE export forwarding to `CRYPTSP.SystemFunction031`; reaches `cryptsp!SystemFunction031`.
 
 - **Internal Behavior / Modes:** PE export forwarder resolving to `cryptsp!SystemFunction031`; Thin forwarding/tail-call wrapper delegating directly to inner implementation.
 - **Direct Callees:** `cryptsp!SystemFunction031`
@@ -20560,7 +20560,7 @@ if (res.has_value()) { /* consume *res */ }
 
 **Kind:** `Forwarded` | **Ordinal:** `1796` | **CC:** `stdcall` | **x86 stack:** `8B` | **Forwards to:** `CRYPTSP.SystemFunction032`
 
-Executes AdvApi32 cryptographic/OWF helper `032` operation in `cryptsp.dll`; delegates to `cryptsp!SystemFunction032`. (Forwarded directly from `advapi32!SystemFunction032` to `CRYPTSP.SystemFunction032`.)
+Export `SystemFunction032` in `advapi32.dll` implements system function 032; it resolves at load time via PE export forwarding to `CRYPTSP.SystemFunction032`; reaches `cryptsp!SystemFunction032`.
 
 - **Internal Behavior / Modes:** PE export forwarder resolving to `cryptsp!SystemFunction032`.
 - **Direct Callees:** `cryptsp!SystemFunction032`
@@ -20582,7 +20582,7 @@ if (res.has_value() && (*res != 0)) { /* consume *res */ }
 
 **Kind:** `Forwarded` | **Ordinal:** `1797` | **CC:** `stdcall` | **x86 stack:** `8B` | **Forwards to:** `CRYPTSP.SystemFunction033`
 
-Executes AdvApi32 cryptographic/OWF helper `033` operation in `cryptsp.dll`; delegates to `cryptsp!SystemFunction033`. (Forwarded directly from `advapi32!SystemFunction033` to `CRYPTSP.SystemFunction033`.)
+Export `SystemFunction033` in `advapi32.dll` implements system function 033; it resolves at load time via PE export forwarding to `CRYPTSP.SystemFunction033`; reaches `cryptsp!SystemFunction033`.
 
 - **Internal Behavior / Modes:** PE export forwarder resolving to `cryptsp!SystemFunction033`; Executes 1 conditional branch(es) and 0 loop(s) across ~18 decompiled lines.
 - **Direct Callees:** `cryptsp!SystemFunction033`
@@ -20604,7 +20604,7 @@ if (res.has_value() && (*res != 0)) { /* consume *res */ }
 
 **Kind:** `Forwarded` | **Ordinal:** `1798` | **CC:** `stdcall` | **x86 stack:** `12B` | **Forwards to:** `CRYPTBASE.SystemFunction034`
 
-Executes AdvApi32 cryptographic/OWF helper `034` operation in `cryptbase.dll`; delegates to `cryptbase!SystemFunction034`. (Forwarded directly from `advapi32!SystemFunction034` to `CRYPTBASE.SystemFunction034`.)
+Export `SystemFunction034` in `advapi32.dll` implements system function 034; it resolves at load time via PE export forwarding to `CRYPTBASE.SystemFunction034`; reaches `cryptbase!SystemFunction034`.
 
 - **Internal Behavior / Modes:** PE export forwarder resolving to `cryptbase!SystemFunction034`; Reads process state from `PEB` (`NtCurrentPeb()`); Dynamically allocates temporary or output heap memory.
 - **Direct Callees:** `cryptbase!SystemFunction034`
@@ -20649,7 +20649,7 @@ if (res.has_value() && (*res != 0)) { /* consume *res */ }
 
 **Kind:** `Forwarded` | **Ordinal:** `1800` | **CC:** `stdcall` | **x86 stack:** `8B` | **Forwards to:** `CRYPTBASE.SystemFunction036`
 
-Executes AdvApi32 cryptographic/OWF helper `036` operation in `cryptbase.dll`; delegates to `cryptbase!SystemFunction036`. (Forwarded directly from `advapi32!SystemFunction036` to `CRYPTBASE.SystemFunction036`.)
+Export `SystemFunction036` in `advapi32.dll` implements system function 036; it resolves at load time via PE export forwarding to `CRYPTBASE.SystemFunction036`; reaches `cryptbase!SystemFunction036`.
 
 - **Internal Behavior / Modes:** PE export forwarder resolving to `cryptbase!SystemFunction036`; Thin forwarding/tail-call wrapper delegating directly to inner implementation.
 - **Direct Callees:** `cryptbase!SystemFunction036`
@@ -20671,7 +20671,7 @@ if (res.has_value()) { /* consume *res */ }
 
 **Kind:** `Forwarded` | **Ordinal:** `1801` | **CC:** `stdcall` | **x86 stack:** `12B` | **Forwards to:** `CRYPTBASE.SystemFunction040`
 
-Executes AdvApi32 cryptographic/OWF helper `040` operation in `cryptbase.dll`; delegates to `cryptbase!SystemFunction040`. (Forwarded directly from `advapi32!SystemFunction040` to `CRYPTBASE.SystemFunction040`.)
+Export `SystemFunction040` in `advapi32.dll` implements system function 040; it resolves at load time via PE export forwarding to `CRYPTBASE.SystemFunction040`; reaches `cryptbase!SystemFunction040`.
 
 - **Internal Behavior / Modes:** PE export forwarder resolving to `cryptbase!SystemFunction040`; Validates nullable/required pointer parameter(s) before body execution.
 - **Direct Callees:** `cryptbase!SystemFunction040`
@@ -20694,7 +20694,7 @@ if (res.has_value() && (*res != 0)) { /* consume *res */ }
 
 **Kind:** `Forwarded` | **Ordinal:** `1802` | **CC:** `stdcall` | **x86 stack:** `12B` | **Forwards to:** `CRYPTBASE.SystemFunction041`
 
-Executes AdvApi32 cryptographic/OWF helper `041` operation in `cryptbase.dll`; delegates to `cryptbase!SystemFunction041`. (Forwarded directly from `advapi32!SystemFunction041` to `CRYPTBASE.SystemFunction041`.)
+Export `SystemFunction041` in `advapi32.dll` implements system function 041; it resolves at load time via PE export forwarding to `CRYPTBASE.SystemFunction041`; reaches `cryptbase!SystemFunction041`.
 
 - **Internal Behavior / Modes:** PE export forwarder resolving to `cryptbase!SystemFunction041`; Validates nullable/required pointer parameter(s) before body execution.
 - **Direct Callees:** `cryptbase!SystemFunction041`
@@ -20998,7 +20998,7 @@ if (res.has_value()) { /* consume *res */ }
 
 **Kind:** `Function` | **Ordinal:** `1813` | **RVA:** `0x529B0` | **CC:** `stdcall` | **x86 stack:** `24B`
 
-Executes Win32 Advanced Security/Registry `trustee access to object a` operation in `advapi32.dll` (ANSI narrow-character variant); delegates to `advapi32!AccProvpInitProviders`, `advapi32!ConvertStringAToStringW`, `advapi32!AccProvpGetProviderForPath`, `advapi32!ConvertTrusteeAToTrusteeW`; reaches syscall(s) `NtAlertThreadByThreadIdEx`, `NtAllocateVirtualMemory`, `NtContinue`.
+Routine `TrusteeAccessToObjectA` in the Win32 security, registry, and services library (`advapi32.dll`) implements trustee access to object (ANSI multi-byte variant); invokes `advapi32!AccProvpInitProviders`, `advapi32!ConvertStringAToStringW`, `advapi32!AccProvpGetProviderForPath`; reaches syscall(s) `NtAlertThreadByThreadIdEx`, `NtAllocateVirtualMemory`.
 
 - **Internal Behavior / Modes:** Validates nullable/required pointer parameter(s) before body execution.
 - **Direct Callees:** `advapi32!AccProvpInitProviders`, `advapi32!ConvertStringAToStringW`, `advapi32!AccProvpGetProviderForPath`, `advapi32!ConvertTrusteeAToTrusteeW`, `ntdll!RtlNtStatusToDosError`, `kernel32!LocalFreeStub`
@@ -21012,7 +21012,7 @@ Executes Win32 Advanced Security/Registry `trustee access to object a` operation
 | 2 | `buffer` | `char*` | `inout` | `8/4B` | Pointer to a writable narrow character buffer for buffer. |
 | 3 | `context` | `void*` | `in, opt` | `8/4B` | Pointer (`void*`) referencing context storage. |
 | 4 | `flags2` | `std::uint32_t` | `in` | `4/4B` | Bitmask or mode selector (`std::uint32_t`) controlling flags2 behavior. |
-| 5 | `contextValue` | `std::uintptr_t` | `in, opt` | `8/4B` | Value parameter (`std::uintptr_t`) specifying context value. |
+| 5 | `__int64` | `std::uintptr_t` | `in, opt` | `8/4B` | `std::uintptr_t` argument (`__int64`) recovered from cross-module export declaration for security and registry routine `TrusteeAccessToObjectA`. |
 
 - **Returns:** `std::int32_t`: Win32/RPC/DNS status code (`0` = `ERROR_SUCCESS`) or boolean/count.
 - **Possible Error / Status Codes:** `ERROR_INVALID_PARAMETER`, `STATUS_PENDING`, `STATUS_BUFFER_OVERFLOW`, `STATUS_SUCCESS`
@@ -21027,7 +21027,7 @@ if (res.has_value() && (*res != 0)) { /* consume *res */ }
 
 **Kind:** `Function` | **Ordinal:** `1814` | **RVA:** `0x52C20` | **CC:** `stdcall` | **x86 stack:** `24B`
 
-Executes Win32 Advanced Security/Registry `trustee access to object w` operation in `advapi32.dll` (UTF-16 wide-character variant); delegates to `advapi32!AccProvpInitProviders`, `advapi32!AccProvpGetProviderForPath`, `ntdll!RtlNtStatusToDosError`; reaches syscall(s) `NtAlertThreadByThreadIdEx`, `NtAllocateVirtualMemory`, `NtContinue`.
+Routine `TrusteeAccessToObjectW` in the Win32 security, registry, and services library (`advapi32.dll`) implements trustee access to object (UTF-16 wide-character variant); invokes `advapi32!AccProvpInitProviders`, `advapi32!AccProvpGetProviderForPath`, `ntdll!RtlNtStatusToDosError`; reaches syscall(s) `NtAlertThreadByThreadIdEx`, `NtAllocateVirtualMemory`.
 
 - **Internal Behavior / Modes:** Validates nullable/required pointer parameter(s) before body execution.
 - **Direct Callees:** `advapi32!AccProvpInitProviders`, `advapi32!AccProvpGetProviderForPath`, `ntdll!RtlNtStatusToDosError`
@@ -21039,9 +21039,9 @@ Executes Win32 Advanced Security/Registry `trustee access to object w` operation
 | 0 | `multiByteString` | `char*` | `in, opt` | `8/4B` | Pointer to a writable narrow character buffer for multi byte string. |
 | 1 | `flags` | `std::uint32_t` | `in` | `4/4B` | Bitmask or mode selector (`std::uint32_t`) controlling flags behavior. |
 | 2 | `str1` | `const wchar_t*` | `in` | `8/4B` | Pointer to a null-terminated UTF-16LE wide string specifying str1. |
-| 3 | `contextValue` | `std::uintptr_t` | `in, opt` | `8/4B` | Value parameter (`std::uintptr_t`) specifying context value. |
+| 3 | `secExtent` | `std::uintptr_t` | `in, opt` | `8/4B` | `std::uintptr_t` security and registry argument consumed by `TrusteeAccessToObjectW` when dispatching through `AccProvpInitProviders`. |
 | 4 | `flags2` | `std::uint32_t` | `in` | `4/4B` | Bitmask or mode selector (`std::uint32_t`) controlling flags2 behavior. |
-| 5 | `contextValue2` | `std::uintptr_t` | `in, opt` | `8/4B` | Value parameter (`std::uintptr_t`) specifying context value2. |
+| 5 | `secAuxData` | `std::uintptr_t` | `in, opt` | `8/4B` | `std::uintptr_t` security and registry argument consumed by `TrusteeAccessToObjectW` when dispatching through `AccProvpInitProviders`. |
 
 - **Returns:** `std::uint32_t`: Win32/RPC/DNS status code (`0` = `ERROR_SUCCESS`) or boolean/count.
 - **Possible Error / Status Codes:** `STATUS_PENDING`, `STATUS_BUFFER_OVERFLOW`, `STATUS_SUCCESS`
@@ -21100,7 +21100,7 @@ if (res.has_value() && (*res != 0)) { /* consume *res */ }
 
 **Kind:** `Function` | **Ordinal:** `1817` | **RVA:** `0x38DE0` | **CC:** `stdcall` | **x86 stack:** `12B`
 
-Unregisters idle task within the Win32 Advanced Security/Registry; delegates to `advapi32!ItCliUnregisterIdleTask`.
+Routine `UnregisterIdleTask` in the Win32 security, registry, and services library (`advapi32.dll`) unregisters idle task; invokes `advapi32!ItCliUnregisterIdleTask`.
 
 - **Internal Behavior / Modes:** Trivial constant-return stub returning `0`.
 - **Direct Callees:** `advapi32!ItCliUnregisterIdleTask`
@@ -21109,7 +21109,7 @@ Unregisters idle task within the Win32 Advanced Security/Registry; delegates to 
 
 | # | Parameter | Type | Dir | Size (x64/x86) | Description |
 | ---: | :--- | :--- | :---: | :---: | :--- |
-| 0 | `contextValue` | `std::uintptr_t` | `in, opt` | `8/4B` | Value parameter (`std::uintptr_t`) specifying context value. |
+| 0 | `secSubject` | `std::uintptr_t` | `in, opt` | `8/4B` | `std::uintptr_t` argument forwarded by `UnregisterIdleTask` directly into `ItCliUnregisterIdleTask` (slot 0) during security and registry processing. |
 | 1 | `hObject` | `HANDLE` | `in` | `8/4B` | Handle (`HANDLE`) identifying the target object. |
 | 2 | `handle` | `HANDLE` | `in` | `8/4B` | Handle (`HANDLE`) identifying the target handle. |
 
@@ -21195,7 +21195,7 @@ if (res.has_value()) { /* consume *res */ }
 
 **Kind:** `Function` | **Ordinal:** `1821` | **RVA:** `0x421D0` | **CC:** `stdcall` | **x86 stack:** `12B`
 
-Executes Win32 Advanced Security/Registry `use pin for encrypted files a` operation in `advapi32.dll` (ANSI narrow-character variant); delegates to `advapi32!LoadAndInitFeClient`, `kernel32!GetLastError`.
+Routine `UsePinForEncryptedFilesA` in the Win32 security, registry, and services library (`advapi32.dll`) implements use pin for encrypted files (ANSI multi-byte variant); invokes `advapi32!LoadAndInitFeClient`, `kernel32!GetLastError`; reports status codes such as `ERROR_INVALID_PARAMETER`.
 
 - **Internal Behavior / Modes:** Validates nullable/required pointer parameter(s) before body execution.
 - **Direct Callees:** `advapi32!LoadAndInitFeClient`, `kernel32!GetLastError`
@@ -21205,8 +21205,8 @@ Executes Win32 Advanced Security/Registry `use pin for encrypted files a` operat
 | # | Parameter | Type | Dir | Size (x64/x86) | Description |
 | ---: | :--- | :--- | :---: | :---: | :--- |
 | 0 | `flags` | `std::uint32_t` | `in` | `4/4B` | Bitmask or mode selector (`std::uint32_t`) controlling flags behavior. |
-| 1 | `contextValue` | `std::uintptr_t` | `in, opt` | `8/4B` | Value parameter (`std::uintptr_t`) specifying context value. |
-| 2 | `contextValue2` | `std::uintptr_t` | `in, opt` | `8/4B` | Value parameter (`std::uintptr_t`) specifying context value2. |
+| 1 | `__int64` | `std::uintptr_t` | `in, opt` | `8/4B` | `std::uintptr_t` argument (`__int64`) recovered from cross-module export declaration for security and registry routine `UsePinForEncryptedFilesA`. |
+| 2 | `__int64Primary` | `std::uintptr_t` | `in, opt` | `8/4B` | `std::uintptr_t` argument (`__int64Primary`) recovered from cross-module export declaration for security and registry routine `UsePinForEncryptedFilesA`. |
 
 - **Returns:** `std::uint32_t`: Win32/RPC/DNS status code (`0` = `ERROR_SUCCESS`) or boolean/count.
 - **Possible Error / Status Codes:** `ERROR_INVALID_PARAMETER`
@@ -21219,7 +21219,7 @@ if (res.has_value()) { /* consume *res */ }
 
 **Kind:** `Function` | **Ordinal:** `1822` | **RVA:** `0x42260` | **CC:** `stdcall` | **x86 stack:** `12B`
 
-Executes Win32 Advanced Security/Registry `use pin for encrypted files w` operation in `advapi32.dll` (UTF-16 wide-character variant); delegates to `ntdll!RtlInitUnicodeString`, `ntdll!RtlUnicodeStringToAnsiString`, `ntdll!RtlNtStatusToDosError`, `advapi32!UsePinForEncryptedFilesA`; reaches syscall(s) `NtAlertThreadByThreadIdEx`, `NtAllocateVirtualMemory`, `NtContinue`.
+Routine `UsePinForEncryptedFilesW` in the Win32 security, registry, and services library (`advapi32.dll`) implements use pin for encrypted files (UTF-16 wide-character variant); invokes `ntdll!RtlInitUnicodeString`, `ntdll!RtlUnicodeStringToAnsiString`, `ntdll!RtlNtStatusToDosError`; reaches syscall(s) `NtAlertThreadByThreadIdEx`, `NtAllocateVirtualMemory`.
 
 - **Internal Behavior / Modes:** Maps `NTSTATUS` to Win32 error code via `RtlNtStatusToDosError`.
 - **Direct Callees:** `ntdll!RtlInitUnicodeString`, `ntdll!RtlUnicodeStringToAnsiString`, `ntdll!RtlNtStatusToDosError`, `advapi32!UsePinForEncryptedFilesA`, `ntdll!RtlFreeAnsiString`
@@ -21230,7 +21230,7 @@ Executes Win32 Advanced Security/Registry `use pin for encrypted files w` operat
 | # | Parameter | Type | Dir | Size (x64/x86) | Description |
 | ---: | :--- | :--- | :---: | :---: | :--- |
 | 0 | `flags` | `std::uint32_t` | `in` | `4/4B` | Bitmask or mode selector (`std::uint32_t`) controlling flags behavior. |
-| 1 | `contextValue` | `std::uintptr_t` | `in, opt` | `8/4B` | Value parameter (`std::uintptr_t`) specifying context value. |
+| 1 | `secAttribute` | `std::uintptr_t` | `in, opt` | `8/4B` | `std::uintptr_t` security and registry argument consumed by `UsePinForEncryptedFilesW` when dispatching through `RtlInitUnicodeString`. |
 | 2 | `sourceString` | `const wchar_t*` | `in` | `8/4B` | Pointer to a null-terminated UTF-16LE wide string specifying source string. |
 
 - **Returns:** `std::uint32_t`: Win32/RPC/DNS status code (`0` = `ERROR_SUCCESS`) or boolean/count.
@@ -21244,7 +21244,7 @@ if (res.has_value()) { /* consume *res */ }
 
 **Kind:** `Function` | **Ordinal:** `1823` | **RVA:** `0x437D0` | **CC:** `stdcall` | **x86 stack:** `16B`
 
-Waits on service state within the Win32 Advanced Security/Registry; delegates to `sechost!WaitServiceState`; reaches syscall(s) `NtAlertThreadByThreadIdEx`, `NtAllocateVirtualMemory`, `NtContinueEx`.
+Routine `WaitServiceState` in the Win32 security, registry, and services library (`advapi32.dll`) waits on service state; invokes `sechost!WaitServiceState`; reaches syscall(s) `NtAlertThreadByThreadIdEx`, `NtAllocateVirtualMemory`.
 
 - **Internal Behavior / Modes:** Thin forwarding/tail-call wrapper delegating directly to inner implementation.
 - **Direct Callees:** `sechost!WaitServiceState`
@@ -21269,7 +21269,7 @@ if (res.has_value()) { /* consume *res */ }
 
 **Kind:** `Function` | **Ordinal:** `1824` | **RVA:** `0x64220` | **CC:** `stdcall` | **x86 stack:** `4B`
 
-Closes block within the WMI instrumentation; delegates to `ntdll!RtlDllShutdownInProgress`, `kernel32!SetLastErrorStub`, `ntdll!NtClose`, `kernel32!GetLastError`; reaches syscall(s) `NtClose`; propagates failure codes via `SetLastError()`.
+Routine `WmiCloseBlock` in the Win32 security, registry, and services library (`advapi32.dll`) implements wmi close block; invokes `ntdll!RtlDllShutdownInProgress`, `kernel32!SetLastErrorStub`, `ntdll!NtClose`; reaches syscall(s) `NtClose`.
 
 - **Internal Behavior / Modes:** Reports failure details via thread-local `SetLastError` / `RtlSetLastWin32Error`.
 - **Direct Callees:** `ntdll!RtlDllShutdownInProgress`, `kernel32!SetLastErrorStub`, `ntdll!NtClose`, `kernel32!GetLastError`
@@ -21292,7 +21292,7 @@ if (res.has_value()) { /* consume *res */ }
 
 **Kind:** `Function` | **Ordinal:** `1825` | **RVA:** `0x642A0` | **CC:** `stdcall` | **x86 stack:** `16B`
 
-Executes WMI instrumentation `dev inst to instance name a` operation in `advapi32.dll` (ANSI narrow-character variant); delegates to `ntdll!RtlDllShutdownInProgress`, `kernel32!SetLastErrorStub`, `advapi32!StringCbPrintfA`, `advapi32!StringCchCopyA`; propagates failure codes via `SetLastError()`.
+Routine `WmiDevInstToInstanceNameA` in the Win32 security, registry, and services library (`advapi32.dll`) implements wmi device inst to instance name (ANSI multi-byte variant); invokes `ntdll!RtlDllShutdownInProgress`, `kernel32!SetLastErrorStub`, `advapi32!StringCbPrintfA`; reports status codes such as `ERROR_PROCESS_ABORTED`.
 
 - **Internal Behavior / Modes:** Reports failure details via thread-local `SetLastError` / `RtlSetLastWin32Error`; Validates nullable/required pointer parameter(s) before body execution.
 - **Direct Callees:** `ntdll!RtlDllShutdownInProgress`, `kernel32!SetLastErrorStub`, `advapi32!StringCbPrintfA`, `advapi32!StringCchCopyA`, `advapi32!StringCchCatA`
@@ -21317,7 +21317,7 @@ if (res.has_value()) { /* consume *res */ }
 
 **Kind:** `Function` | **Ordinal:** `1826` | **RVA:** `0x64380` | **CC:** `stdcall` | **x86 stack:** `16B`
 
-Executes WMI instrumentation `dev inst to instance name w` operation in `advapi32.dll` (UTF-16 wide-character variant); delegates to `ntdll!RtlDllShutdownInProgress`, `kernel32!SetLastErrorStub`, `advapi32!StringCbPrintfW`, `advapi32!StringCchCopyW`; propagates failure codes via `SetLastError()`.
+Routine `WmiDevInstToInstanceNameW` in the Win32 security, registry, and services library (`advapi32.dll`) implements wmi device inst to instance name (UTF-16 wide-character variant); invokes `ntdll!RtlDllShutdownInProgress`, `kernel32!SetLastErrorStub`, `advapi32!StringCbPrintfW`; reports status codes such as `ERROR_PROCESS_ABORTED`.
 
 - **Internal Behavior / Modes:** Reports failure details via thread-local `SetLastError` / `RtlSetLastWin32Error`; Validates nullable/required pointer parameter(s) before body execution.
 - **Direct Callees:** `ntdll!RtlDllShutdownInProgress`, `kernel32!SetLastErrorStub`, `advapi32!StringCbPrintfW`, `advapi32!StringCchCopyW`, `advapi32!StringCchCatW`
@@ -21343,7 +21343,7 @@ if (res.has_value()) { /* consume *res */ }
 
 **Kind:** `Function` | **Ordinal:** `1827` | **RVA:** `0x64460` | **CC:** `stdcall` | **x86 stack:** `8B`
 
-Enumerates guids within the WMI instrumentation; delegates to `ntdll!RtlDllShutdownInProgress`, `kernel32!SetLastErrorStub`, `ntdll!RtlAllocateHeap`, `advapi32!WmipSendWmiKMRequest`; reaches syscall(s) `NtAlertThreadByThreadIdEx`, `NtAllocateVirtualMemory`, `NtContinueEx`; propagates failure codes via `SetLastError()`.
+Routine `WmiEnumerateGuids` in the Win32 security, registry, and services library (`advapi32.dll`) implements wmi enumerate guids; invokes `ntdll!RtlDllShutdownInProgress`, `kernel32!SetLastErrorStub`, `ntdll!RtlAllocateHeap`; reaches syscall(s) `NtAlertThreadByThreadIdEx`, `NtAllocateVirtualMemory`.
 
 - **Internal Behavior / Modes:** Reads process state from `PEB` (`NtCurrentPeb()`); Reports failure details via thread-local `SetLastError` / `RtlSetLastWin32Error`; Dynamically allocates temporary or output heap memory.
 - **Direct Callees:** `ntdll!RtlDllShutdownInProgress`, `kernel32!SetLastErrorStub`, `ntdll!RtlAllocateHeap`, `advapi32!WmipSendWmiKMRequest`, `ntdll!RtlFreeHeap`
@@ -21352,8 +21352,8 @@ Enumerates guids within the WMI instrumentation; delegates to `ntdll!RtlDllShutd
 
 | # | Parameter | Type | Dir | Size (x64/x86) | Description |
 | ---: | :--- | :--- | :---: | :---: | :--- |
-| 0 | `contextValue` | `std::uintptr_t` | `in, opt` | `8/4B` | Value parameter (`std::uintptr_t`) specifying context value. |
-| 1 | `outValue` | `std::uint32_t*` | `out` | `8/4B` | Pointer (`std::uint32_t*`) to caller-supplied storage receiving out value on output. |
+| 0 | `secSubject` | `std::uintptr_t` | `in, opt` | `8/4B` | `std::uintptr_t` security and registry argument consumed by `WmiEnumerateGuids` when dispatching through `RtlDllShutdownInProgress`. |
+| 1 | `guids` | `std::uint32_t*` | `out` | `8/4B` | Writable `std::uint32_t*` destination populated by `WmiEnumerateGuids` with security and registry output data. |
 
 - **Returns:** `std::uint32_t`: non-zero on success; `0` on failure with thread last-error set (`GetLastError()`).
 - **Possible Error / Status Codes:** `STATUS_NO_MEMORY`, `STATUS_SUCCESS`, `STATUS_INVALID_CID`, `STATUS_ACCESS_DENIED`, `STATUS_INFO_LENGTH_MISMATCH`, `STATUS_INVALID_PARAMETER`, `STATUS_PRIVILEGE_NOT_HELD`, `STATUS_PROCESS_IS_TERMINATING`
@@ -21367,7 +21367,7 @@ if (res.has_value()) { /* consume *res */ }
 
 **Kind:** `Function` | **Ordinal:** `1828` | **RVA:** `0x64650` | **CC:** `stdcall` | **x86 stack:** `28B`
 
-Executes method a within the WMI instrumentation (ANSI narrow-character variant); delegates to `ntdll!RtlDllShutdownInProgress`, `kernel32!SetLastErrorStub`, `advapi32!AnsiToUnicode_0`, `advapi32!WmiExecuteMethodW`; reaches syscall(s) `NtAlertThreadByThreadIdEx`, `NtAllocateVirtualMemory`, `NtContinueEx`; propagates failure codes via `SetLastError()`.
+Routine `WmiExecuteMethodA` in the Win32 security, registry, and services library (`advapi32.dll`) implements wmi execute method (ANSI multi-byte variant); invokes `ntdll!RtlDllShutdownInProgress`, `kernel32!SetLastErrorStub`, `advapi32!AnsiToUnicode_0`; reaches syscall(s) `NtAlertThreadByThreadIdEx`, `NtAllocateVirtualMemory`.
 
 - **Internal Behavior / Modes:** Reads process state from `PEB` (`NtCurrentPeb()`); Reports failure details via thread-local `SetLastError` / `RtlSetLastWin32Error`.
 - **Direct Callees:** `ntdll!RtlDllShutdownInProgress`, `kernel32!SetLastErrorStub`, `advapi32!AnsiToUnicode_0`, `advapi32!WmiExecuteMethodW`, `ntdll!RtlFreeHeap`
@@ -21376,12 +21376,12 @@ Executes method a within the WMI instrumentation (ANSI narrow-character variant)
 
 | # | Parameter | Type | Dir | Size (x64/x86) | Description |
 | ---: | :--- | :--- | :---: | :---: | :--- |
-| 0 | `contextValue` | `std::uintptr_t` | `in, opt` | `8/4B` | Value parameter (`std::uintptr_t`) specifying context value. |
+| 0 | `secSubject` | `std::uintptr_t` | `in, opt` | `8/4B` | `std::uintptr_t` argument forwarded by `WmiExecuteMethodA` directly into `WmiExecuteMethodW` (slot 0) during security and registry processing. |
 | 1 | `multiByteStr` | `const char*` | `in` | `8/4B` | Pointer to a null-terminated narrow/ANSI/UTF-8 string specifying multi byte str. |
 | 2 | `flags` | `std::uint32_t` | `in` | `4/4B` | Bitmask or mode selector (`std::uint32_t`) controlling flags behavior. |
 | 3 | `size` | `std::size_t` | `in` | `8/4B` | Count or size value (`std::size_t`) specifying the extent of size. |
 | 4 | `src` | `void*` | `in` | `8/4B` | Pointer (`void*`) referencing src storage. |
-| 5 | `outValue` | `std::uint32_t*` | `out` | `8/4B` | Pointer (`std::uint32_t*`) to caller-supplied storage receiving out value on output. |
+| 5 | `secValueOut` | `std::uint32_t*` | `out` | `8/4B` | `std::uint32_t*` argument forwarded by `WmiExecuteMethodA` directly into `WmiExecuteMethodW` (slot 5) during security and registry processing. |
 | 6 | `dst` | `HLOCAL` | `in` | `8/4B` | Value parameter (`HLOCAL`) specifying dst. |
 
 - **Returns:** `std::uint32_t`: non-zero on success; `0` on failure with thread last-error set (`GetLastError()`).
@@ -21396,7 +21396,7 @@ if (res.has_value()) { /* consume *res */ }
 
 **Kind:** `Function` | **Ordinal:** `1829` | **RVA:** `0x3D1F0` | **CC:** `stdcall` | **x86 stack:** `28B`
 
-Executes method w within the WMI instrumentation (UTF-16 wide-character variant); delegates to `ntdll!RtlDllShutdownInProgress`, `ntdll!RtlAllocateHeap`, `msvcrt!memmove`, `ntdll!RtlFreeHeap`; reaches syscall(s) `NtAlertThreadByThreadIdEx`, `NtAllocateVirtualMemory`, `NtContinueEx`; propagates failure codes via `SetLastError()`.
+Routine `WmiExecuteMethodW` in the Win32 security, registry, and services library (`advapi32.dll`) implements wmi execute method (UTF-16 wide-character variant); invokes `ntdll!RtlDllShutdownInProgress`, `ntdll!RtlAllocateHeap`, `msvcrt!memset`; reaches syscall(s) `NtAlertThreadByThreadIdEx`, `NtAllocateVirtualMemory`.
 
 - **Internal Behavior / Modes:** Reads process state from `PEB` (`NtCurrentPeb()`); Reports failure details via thread-local `SetLastError` / `RtlSetLastWin32Error`; Dynamically allocates temporary or output heap memory.
 - **Direct Callees:** `ntdll!RtlDllShutdownInProgress`, `ntdll!RtlAllocateHeap`, `msvcrt!memset`, `msvcrt!memmove`, `ntdll!RtlFreeHeap`, `kernel32!SetLastErrorStub`, `advapi32!WmipSendWmiKMRequest`
@@ -21406,12 +21406,12 @@ Executes method w within the WMI instrumentation (UTF-16 wide-character variant)
 
 | # | Parameter | Type | Dir | Size (x64/x86) | Description |
 | ---: | :--- | :--- | :---: | :---: | :--- |
-| 0 | `contextValue` | `std::uintptr_t` | `in, opt` | `8/4B` | Value parameter (`std::uintptr_t`) specifying context value. |
+| 0 | `secSubject` | `std::uintptr_t` | `in, opt` | `8/4B` | `std::uintptr_t` security and registry argument consumed by `WmiExecuteMethodW` when dispatching through `RtlDllShutdownInProgress`. |
 | 1 | `outputWords` | `std::uint16_t*` | `out` | `8/4B` | Pointer to a writable UTF-16LE wide-character buffer for output words. |
 | 2 | `flags` | `std::uint32_t` | `in` | `4/4B` | Bitmask or mode selector (`std::uint32_t`) controlling flags behavior. |
 | 3 | `size` | `std::size_t` | `in` | `8/4B` | Count or size value (`std::size_t`) specifying the extent of size. |
 | 4 | `src` | `void*` | `in, opt` | `8/4B` | Pointer (`void*`) referencing src storage. |
-| 5 | `outValue` | `std::uint32_t*` | `out` | `8/4B` | Pointer (`std::uint32_t*`) to caller-supplied storage receiving out value on output. |
+| 5 | `secValueOut` | `std::uint32_t*` | `out` | `8/4B` | Writable `std::uint32_t*` destination populated by `WmiExecuteMethodW` with security and registry output data. |
 | 6 | `dst` | `HLOCAL` | `in, opt` | `8/4B` | Value parameter (`HLOCAL`) specifying dst. |
 
 - **Returns:** `std::uint32_t`: non-zero on success; `0` on failure with thread last-error set (`GetLastError()`).
@@ -21426,7 +21426,7 @@ if (res.has_value()) { /* consume *res */ }
 
 **Kind:** `Function` | **Ordinal:** `1830` | **RVA:** `0x64750` | **CC:** `stdcall` | **x86 stack:** `16B`
 
-Executes WMI instrumentation `file handle to instance name a` operation in `advapi32.dll` (ANSI narrow-character variant); delegates to `ntdll!RtlDllShutdownInProgress`, `kernel32!SetLastErrorStub`, `ntdll!RtlAllocateHeap`, `advapi32!WmiFileHandleToInstanceNameW`; reaches syscall(s) `NtAlertThreadByThreadIdEx`, `NtAllocateVirtualMemory`, `NtContinueEx`; propagates failure codes via `SetLastError()`.
+Routine `WmiFileHandleToInstanceNameA` in the Win32 security, registry, and services library (`advapi32.dll`) implements wmi file handle to instance name (ANSI multi-byte variant); invokes `ntdll!RtlDllShutdownInProgress`, `kernel32!SetLastErrorStub`, `ntdll!RtlAllocateHeap`; reaches syscall(s) `NtAlertThreadByThreadIdEx`, `NtAllocateVirtualMemory`.
 
 - **Internal Behavior / Modes:** Reads process state from `PEB` (`NtCurrentPeb()`); Reports failure details via thread-local `SetLastError` / `RtlSetLastWin32Error`; Dynamically allocates temporary or output heap memory.
 - **Direct Callees:** `ntdll!RtlDllShutdownInProgress`, `kernel32!SetLastErrorStub`, `ntdll!RtlAllocateHeap`, `advapi32!WmiFileHandleToInstanceNameW`, `advapi32!AnsiSizeForUnicodeString`, `advapi32!UnicodeToAnsi`, `ntdll!RtlFreeHeap`
@@ -21435,9 +21435,9 @@ Executes WMI instrumentation `file handle to instance name a` operation in `adva
 
 | # | Parameter | Type | Dir | Size (x64/x86) | Description |
 | ---: | :--- | :--- | :---: | :---: | :--- |
-| 0 | `contextValue` | `std::uintptr_t` | `in, opt` | `8/4B` | Value parameter (`std::uintptr_t`) specifying context value. |
-| 1 | `contextValue2` | `std::uintptr_t` | `in, opt` | `8/4B` | Value parameter (`std::uintptr_t`) specifying context value2. |
-| 2 | `outValue` | `std::uint32_t*` | `out` | `8/4B` | Pointer (`std::uint32_t*`) to caller-supplied storage receiving out value on output. |
+| 0 | `secSubject` | `std::uintptr_t` | `in, opt` | `8/4B` | `std::uintptr_t` argument forwarded by `WmiFileHandleToInstanceNameA` directly into `WmiFileHandleToInstanceNameW` (slot 0) during security and registry processing. |
+| 1 | `secAttribute` | `std::uintptr_t` | `in, opt` | `8/4B` | `std::uintptr_t` argument forwarded by `WmiFileHandleToInstanceNameA` directly into `WmiFileHandleToInstanceNameW` (slot 1) during security and registry processing. |
+| 2 | `instanceName` | `std::uint32_t*` | `out` | `8/4B` | Writable `std::uint32_t*` destination populated by `WmiFileHandleToInstanceNameA` with security and registry output data. |
 | 3 | `multiByteStr` | `char*` | `in` | `8/4B` | Pointer to a writable narrow character buffer for multi byte str. |
 
 - **Returns:** `std::uint32_t`: non-zero on success; `0` on failure with thread last-error set (`GetLastError()`).
@@ -21453,7 +21453,7 @@ if (res.has_value()) { /* consume *res */ }
 
 **Kind:** `Function` | **Ordinal:** `1831` | **RVA:** `0x649C0` | **CC:** `stdcall` | **x86 stack:** `16B`
 
-Executes WMI instrumentation `file handle to instance name w` operation in `advapi32.dll` (UTF-16 wide-character variant); delegates to `ntdll!RtlDllShutdownInProgress`, `kernel32!SetLastErrorStub`, `ntdll!RtlAllocateHeap`, `advapi32!WmipSendWmiKMRequest`; reaches syscall(s) `NtAlertThreadByThreadIdEx`, `NtAllocateVirtualMemory`, `NtContinueEx`; propagates failure codes via `SetLastError()`.
+Routine `WmiFileHandleToInstanceNameW` in the Win32 security, registry, and services library (`advapi32.dll`) implements wmi file handle to instance name (UTF-16 wide-character variant); invokes `ntdll!RtlDllShutdownInProgress`, `kernel32!SetLastErrorStub`, `ntdll!RtlAllocateHeap`; reaches syscall(s) `NtAlertThreadByThreadIdEx`, `NtAllocateVirtualMemory`.
 
 - **Internal Behavior / Modes:** Reads process state from `PEB` (`NtCurrentPeb()`); Reports failure details via thread-local `SetLastError` / `RtlSetLastWin32Error`; Dynamically allocates temporary or output heap memory.
 - **Direct Callees:** `ntdll!RtlDllShutdownInProgress`, `kernel32!SetLastErrorStub`, `ntdll!RtlAllocateHeap`, `advapi32!WmipSendWmiKMRequest`, `ntdll!RtlFreeHeap`, `advapi32!StringCbPrintfW`, `advapi32!StringCchCopyW`, `advapi32!StringCchCatW`
@@ -21463,9 +21463,9 @@ Executes WMI instrumentation `file handle to instance name w` operation in `adva
 
 | # | Parameter | Type | Dir | Size (x64/x86) | Description |
 | ---: | :--- | :--- | :---: | :---: | :--- |
-| 0 | `contextValue` | `std::uintptr_t` | `in, opt` | `8/4B` | Value parameter (`std::uintptr_t`) specifying context value. |
-| 1 | `contextValue2` | `std::uintptr_t` | `in, opt` | `8/4B` | Value parameter (`std::uintptr_t`) specifying context value2. |
-| 2 | `outValue` | `std::uint32_t*` | `out` | `8/4B` | Pointer (`std::uint32_t*`) to caller-supplied storage receiving out value on output. |
+| 0 | `secSubject` | `std::uintptr_t` | `in, opt` | `8/4B` | `std::uintptr_t` security and registry argument consumed by `WmiFileHandleToInstanceNameW` when dispatching through `RtlDllShutdownInProgress`. |
+| 1 | `secAttribute` | `std::uintptr_t` | `in, opt` | `8/4B` | `std::uintptr_t` security and registry argument consumed by `WmiFileHandleToInstanceNameW` when dispatching through `RtlDllShutdownInProgress`. |
+| 2 | `instanceName` | `std::uint32_t*` | `out` | `8/4B` | Writable `std::uint32_t*` destination populated by `WmiFileHandleToInstanceNameW` with security and registry output data. |
 | 3 | `pszDest` | `wchar_t*` | `inout` | `8/4B` | Pointer to a writable UTF-16LE wide-character buffer for dest. |
 
 - **Returns:** `std::uint32_t`: non-zero on success; `0` on failure with thread last-error set (`GetLastError()`).
@@ -21481,7 +21481,7 @@ if (res.has_value()) { /* consume *res */ }
 
 **Kind:** `Function` | **Ordinal:** `1832` | **RVA:** `0x64BD0` | **CC:** `stdcall` | **x86 stack:** `4B`
 
-Releases buffer within the WMI instrumentation; delegates to `ntdll!RtlDllShutdownInProgress`, `ntdll!RtlFreeHeap`; reaches syscall(s) `NtAlertThreadByThreadIdEx`, `NtAllocateVirtualMemory`, `NtContinueEx`.
+Routine `WmiFreeBuffer` in the Win32 security, registry, and services library (`advapi32.dll`) implements wmi free buffer; invokes `ntdll!RtlDllShutdownInProgress`, `ntdll!RtlFreeHeap`; reaches syscall(s) `NtAlertThreadByThreadIdEx`, `NtAllocateVirtualMemory`.
 
 - **Internal Behavior / Modes:** Reads process state from `PEB` (`NtCurrentPeb()`); Validates nullable/required pointer parameter(s) before body execution.
 - **Direct Callees:** `ntdll!RtlDllShutdownInProgress`, `ntdll!RtlFreeHeap`
@@ -21504,7 +21504,7 @@ if (res.has_value()) { /* consume *res */ }
 
 **Kind:** `Function` | **Ordinal:** `1833` | **RVA:** `0x664C0` | **CC:** `stdcall` | **x86 stack:** `12B`
 
-Executes WMI instrumentation `mof enumerate resources a` operation in `advapi32.dll` (ANSI narrow-character variant); delegates to `ntdll!RtlDllShutdownInProgress`, `advapi32!WmiMofEnumerateResourcesW`, `advapi32!AnsiSizeForUnicodeString`, `ntdll!RtlAllocateHeap`; reaches syscall(s) `NtAlertThreadByThreadIdEx`, `NtAllocateVirtualMemory`, `NtContinueEx`; propagates failure codes via `SetLastError()`.
+Routine `WmiMofEnumerateResourcesA` in the Win32 security, registry, and services library (`advapi32.dll`) implements wmi mof enumerate resources (ANSI multi-byte variant); invokes `ntdll!RtlDllShutdownInProgress`, `advapi32!WmiMofEnumerateResourcesW`, `advapi32!AnsiSizeForUnicodeString`; reaches syscall(s) `NtAlertThreadByThreadIdEx`, `NtAllocateVirtualMemory`.
 
 - **Internal Behavior / Modes:** Reads process state from `PEB` (`NtCurrentPeb()`); Reports failure details via thread-local `SetLastError` / `RtlSetLastWin32Error`; Dynamically allocates temporary or output heap memory.
 - **Direct Callees:** `ntdll!RtlDllShutdownInProgress`, `advapi32!WmiMofEnumerateResourcesW`, `advapi32!AnsiSizeForUnicodeString`, `ntdll!RtlAllocateHeap`, `advapi32!UnicodeToAnsi`, `ntdll!RtlFreeHeap`, `advapi32!WmiFreeBuffer`, `kernel32!SetLastErrorStub`
@@ -21513,8 +21513,8 @@ Executes WMI instrumentation `mof enumerate resources a` operation in `advapi32.
 
 | # | Parameter | Type | Dir | Size (x64/x86) | Description |
 | ---: | :--- | :--- | :---: | :---: | :--- |
-| 0 | `contextValue` | `std::uintptr_t` | `in, opt` | `8/4B` | Value parameter (`std::uintptr_t`) specifying context value. |
-| 1 | `outValue` | `std::uint32_t*` | `out` | `8/4B` | Pointer (`std::uint32_t*`) to caller-supplied storage receiving out value on output. |
+| 0 | `secSubject` | `std::uintptr_t` | `in, opt` | `8/4B` | `std::uintptr_t` argument forwarded by `WmiMofEnumerateResourcesA` directly into `WmiMofEnumerateResourcesW` (slot 0) during security and registry processing. |
+| 1 | `secCountOut` | `std::uint32_t*` | `out` | `8/4B` | Writable `std::uint32_t*` destination populated by `WmiMofEnumerateResourcesA` with security and registry output data. |
 | 2 | `outQword` | `std::uint64_t*` | `out` | `8/4B` | Pointer (`std::uint64_t*`) to caller-supplied storage receiving out qword on output. |
 
 - **Returns:** `std::uint32_t`: non-zero on success; `0` on failure with thread last-error set (`GetLastError()`).
@@ -21530,7 +21530,7 @@ if (res.has_value()) { /* consume *res */ }
 
 **Kind:** `Function` | **Ordinal:** `1834` | **RVA:** `0x66700` | **CC:** `stdcall` | **x86 stack:** `12B`
 
-Executes WMI instrumentation `mof enumerate resources w` operation in `advapi32.dll` (UTF-16 wide-character variant); delegates to `ntdll!RtlDllShutdownInProgress`, `kernel32!SetLastErrorStub`, `ntdll!RtlAllocateHeap`, `advapi32!WmipGetMofResourceList`; reaches syscall(s) `NtAlertThreadByThreadIdEx`, `NtAllocateVirtualMemory`, `NtContinueEx`; propagates failure codes via `SetLastError()`.
+Routine `WmiMofEnumerateResourcesW` in the Win32 security, registry, and services library (`advapi32.dll`) implements wmi mof enumerate resources (UTF-16 wide-character variant); invokes `ntdll!RtlDllShutdownInProgress`, `kernel32!SetLastErrorStub`, `ntdll!RtlAllocateHeap`; reaches syscall(s) `NtAlertThreadByThreadIdEx`, `NtAllocateVirtualMemory`.
 
 - **Internal Behavior / Modes:** Reads process state from `PEB` (`NtCurrentPeb()`); Reports failure details via thread-local `SetLastError` / `RtlSetLastWin32Error`; Dynamically allocates temporary or output heap memory.
 - **Direct Callees:** `ntdll!RtlDllShutdownInProgress`, `kernel32!SetLastErrorStub`, `ntdll!RtlAllocateHeap`, `advapi32!WmipGetMofResourceList`, `advapi32!WmipGetLanguageList`, `ntdll!RtlFreeHeap`, `msvcrt!memset`, `advapi32!WmipRegistryToImagePath`, `advapi32!WmipCopyMRString`, `advapi32!WmipBuildMUIPath`
@@ -21540,8 +21540,8 @@ Executes WMI instrumentation `mof enumerate resources w` operation in `advapi32.
 
 | # | Parameter | Type | Dir | Size (x64/x86) | Description |
 | ---: | :--- | :--- | :---: | :---: | :--- |
-| 0 | `contextValue` | `std::uintptr_t` | `in, opt` | `8/4B` | Value parameter (`std::uintptr_t`) specifying context value. |
-| 1 | `outValue` | `std::uint32_t*` | `out` | `8/4B` | Pointer (`std::uint32_t*`) to caller-supplied storage receiving out value on output. |
+| 0 | `secSubject` | `std::uintptr_t` | `in, opt` | `8/4B` | `std::uintptr_t` security and registry argument consumed by `WmiMofEnumerateResourcesW` when dispatching through `RtlDllShutdownInProgress`. |
+| 1 | `secCountOut` | `std::uint32_t*` | `out` | `8/4B` | Writable `std::uint32_t*` destination populated by `WmiMofEnumerateResourcesW` with security and registry output data. |
 | 2 | `outQword` | `std::uint64_t*` | `out` | `8/4B` | Pointer (`std::uint64_t*`) to caller-supplied storage receiving out qword on output. |
 
 - **Returns:** `std::uint32_t`: non-zero on success; `0` on failure with thread last-error set (`GetLastError()`).
@@ -21557,7 +21557,7 @@ if (res.has_value()) { /* consume *res */ }
 
 **Kind:** `Function` | **Ordinal:** `1835` | **RVA:** `0x64C20` | **CC:** `stdcall` | **x86 stack:** `20B`
 
-Executes WMI instrumentation `notification registration a` operation in `advapi32.dll` (ANSI narrow-character variant); delegates to `ntdll!RtlDllShutdownInProgress`, `kernel32!SetLastErrorStub`, `advapi32!WmipNotificationRegistration`; propagates failure codes via `SetLastError()`.
+Routine `WmiNotificationRegistrationA` in the Win32 security, registry, and services library (`advapi32.dll`) implements wmi notification registration (ANSI multi-byte variant); invokes `ntdll!RtlDllShutdownInProgress`, `kernel32!SetLastErrorStub`, `advapi32!WmipNotificationRegistration`; reports status codes such as `ERROR_PROCESS_ABORTED`.
 
 - **Internal Behavior / Modes:** Reports failure details via thread-local `SetLastError` / `RtlSetLastWin32Error`.
 - **Direct Callees:** `ntdll!RtlDllShutdownInProgress`, `kernel32!SetLastErrorStub`, `advapi32!WmipNotificationRegistration`
@@ -21565,10 +21565,10 @@ Executes WMI instrumentation `notification registration a` operation in `advapi3
 
 | # | Parameter | Type | Dir | Size (x64/x86) | Description |
 | ---: | :--- | :--- | :---: | :---: | :--- |
-| 0 | `outValue` | `std::uint32_t*` | `out` | `8/4B` | Pointer (`std::uint32_t*`) to caller-supplied storage receiving out value on output. |
+| 0 | `secValueOut` | `std::uint32_t*` | `out` | `8/4B` | Writable `std::uint32_t*` destination populated by `WmiNotificationRegistrationA` with security and registry output data. |
 | 1 | `ch` | `char` | `in` | `1/1B` | Value parameter (`char`) specifying ch. |
-| 2 | `contextValue` | `std::uintptr_t` | `in, opt` | `8/4B` | Value parameter (`std::uintptr_t`) specifying context value. |
-| 3 | `contextValue2` | `std::uintptr_t` | `in, opt` | `8/4B` | Value parameter (`std::uintptr_t`) specifying context value2. |
+| 2 | `__int64` | `std::uintptr_t` | `in, opt` | `8/4B` | `std::uintptr_t` argument (`__int64`) recovered from cross-module export declaration for security and registry routine `WmiNotificationRegistrationA`. |
+| 3 | `__int64Primary` | `std::uintptr_t` | `in, opt` | `8/4B` | `std::uintptr_t` argument (`__int64Primary`) recovered from cross-module export declaration for security and registry routine `WmiNotificationRegistrationA`. |
 | 4 | `value` | `std::int32_t` | `in` | `4/4B` | Value parameter (`std::int32_t`) specifying value. |
 
 - **Returns:** `std::uint32_t`: non-zero on success; `0` on failure with thread last-error set (`GetLastError()`).
@@ -21583,7 +21583,7 @@ if (res.has_value()) { /* consume *res */ }
 
 **Kind:** `Function` | **Ordinal:** `1836` | **RVA:** `0x64CB0` | **CC:** `stdcall` | **x86 stack:** `20B`
 
-Executes WMI instrumentation `notification registration w` operation in `advapi32.dll` (UTF-16 wide-character variant); delegates to `ntdll!RtlDllShutdownInProgress`, `kernel32!SetLastErrorStub`, `advapi32!WmipNotificationRegistration`; propagates failure codes via `SetLastError()`.
+Routine `WmiNotificationRegistrationW` in the Win32 security, registry, and services library (`advapi32.dll`) implements wmi notification registration (UTF-16 wide-character variant); invokes `ntdll!RtlDllShutdownInProgress`, `kernel32!SetLastErrorStub`, `advapi32!WmipNotificationRegistration`; reports status codes such as `ERROR_PROCESS_ABORTED`.
 
 - **Internal Behavior / Modes:** Reports failure details via thread-local `SetLastError` / `RtlSetLastWin32Error`.
 - **Direct Callees:** `ntdll!RtlDllShutdownInProgress`, `kernel32!SetLastErrorStub`, `advapi32!WmipNotificationRegistration`
@@ -21592,10 +21592,10 @@ Executes WMI instrumentation `notification registration w` operation in `advapi3
 
 | # | Parameter | Type | Dir | Size (x64/x86) | Description |
 | ---: | :--- | :--- | :---: | :---: | :--- |
-| 0 | `outValue` | `std::uint32_t*` | `out` | `8/4B` | Pointer (`std::uint32_t*`) to caller-supplied storage receiving out value on output. |
+| 0 | `secValueOut` | `std::uint32_t*` | `out` | `8/4B` | Writable `std::uint32_t*` destination populated by `WmiNotificationRegistrationW` with security and registry output data. |
 | 1 | `ch` | `char` | `in` | `1/1B` | Value parameter (`char`) specifying ch. |
-| 2 | `contextValue` | `std::uintptr_t` | `in, opt` | `8/4B` | Value parameter (`std::uintptr_t`) specifying context value. |
-| 3 | `contextValue2` | `std::uintptr_t` | `in, opt` | `8/4B` | Value parameter (`std::uintptr_t`) specifying context value2. |
+| 2 | `__int64` | `std::uintptr_t` | `in, opt` | `8/4B` | `std::uintptr_t` argument (`__int64`) recovered from cross-module export declaration for security and registry routine `WmiNotificationRegistrationW`. |
+| 3 | `__int64Primary` | `std::uintptr_t` | `in, opt` | `8/4B` | `std::uintptr_t` argument (`__int64Primary`) recovered from cross-module export declaration for security and registry routine `WmiNotificationRegistrationW`. |
 | 4 | `value` | `std::int32_t` | `in` | `4/4B` | Value parameter (`std::int32_t`) specifying value. |
 
 - **Returns:** `std::uint32_t`: non-zero on success; `0` on failure with thread last-error set (`GetLastError()`).
@@ -21610,7 +21610,7 @@ if (res.has_value()) { /* consume *res */ }
 
 **Kind:** `Function` | **Ordinal:** `1837` | **RVA:** `0x2DFE0` | **CC:** `stdcall` | **x86 stack:** `12B`
 
-Opens a handle or reference to block within the WMI instrumentation; delegates to `ntdll!RtlDllShutdownInProgress`, `kernel32!SetLastErrorStub`, `advapi32!WmipOpenKernelGuid`, `ntdll!NtClose`; reaches syscall(s) `NtClose`; propagates failure codes via `SetLastError()`.
+Routine `WmiOpenBlock` in the Win32 security, registry, and services library (`advapi32.dll`) implements wmi open block; invokes `ntdll!RtlDllShutdownInProgress`, `kernel32!SetLastErrorStub`, `advapi32!WmipOpenKernelGuid`; reaches syscall(s) `NtClose`.
 
 - **Internal Behavior / Modes:** Reports failure details via thread-local `SetLastError` / `RtlSetLastWin32Error`; Validates nullable/required pointer parameter(s) before body execution.
 - **Direct Callees:** `ntdll!RtlDllShutdownInProgress`, `kernel32!SetLastErrorStub`, `advapi32!WmipOpenKernelGuid`, `ntdll!NtClose`
@@ -21636,7 +21636,7 @@ if (res.has_value()) { /* consume *res */ }
 
 **Kind:** `Function` | **Ordinal:** `1838` | **RVA:** `0x64D40` | **CC:** `stdcall` | **x86 stack:** `12B`
 
-Queries all data a within the WMI instrumentation (ANSI narrow-character variant); delegates to `ntdll!RtlDllShutdownInProgress`, `kernel32!SetLastErrorStub`, `advapi32!WmiQueryAllDataW`, `advapi32!WmipConvertWADToAnsi`; reaches syscall(s) `NtAlertThreadByThreadIdEx`, `NtAllocateVirtualMemory`, `NtContinueEx`; propagates failure codes via `SetLastError()`.
+Routine `WmiQueryAllDataA` in the Win32 security, registry, and services library (`advapi32.dll`) implements wmi query all data (ANSI multi-byte variant); invokes `ntdll!RtlDllShutdownInProgress`, `kernel32!SetLastErrorStub`, `advapi32!WmiQueryAllDataW`; reaches syscall(s) `NtAlertThreadByThreadIdEx`, `NtAllocateVirtualMemory`.
 
 - **Internal Behavior / Modes:** Reports failure details via thread-local `SetLastError` / `RtlSetLastWin32Error`; Validates nullable/required pointer parameter(s) before body execution.
 - **Direct Callees:** `ntdll!RtlDllShutdownInProgress`, `kernel32!SetLastErrorStub`, `advapi32!WmiQueryAllDataW`, `advapi32!WmipConvertWADToAnsi`
@@ -21661,7 +21661,7 @@ if (res.has_value()) { /* consume *res */ }
 
 **Kind:** `Function` | **Ordinal:** `1839` | **RVA:** `0x64DB0` | **CC:** `stdcall` | **x86 stack:** `16B`
 
-Queries all data multiple a within the WMI instrumentation (ANSI narrow-character variant); delegates to `ntdll!RtlDllShutdownInProgress`, `kernel32!SetLastErrorStub`, `advapi32!WmiQueryAllDataMultipleW`, `advapi32!WmipConvertWADToAnsi`; reaches syscall(s) `NtAlertThreadByThreadIdEx`, `NtAllocateVirtualMemory`, `NtContinueEx`; propagates failure codes via `SetLastError()`.
+Routine `WmiQueryAllDataMultipleA` in the Win32 security, registry, and services library (`advapi32.dll`) implements wmi query all data multiple (ANSI multi-byte variant); invokes `ntdll!RtlDllShutdownInProgress`, `kernel32!SetLastErrorStub`, `advapi32!WmiQueryAllDataMultipleW`; reaches syscall(s) `NtAlertThreadByThreadIdEx`, `NtAllocateVirtualMemory`.
 
 - **Internal Behavior / Modes:** Reports failure details via thread-local `SetLastError` / `RtlSetLastWin32Error`; Validates nullable/required pointer parameter(s) before body execution.
 - **Direct Callees:** `ntdll!RtlDllShutdownInProgress`, `kernel32!SetLastErrorStub`, `advapi32!WmiQueryAllDataMultipleW`, `advapi32!WmipConvertWADToAnsi`
@@ -21670,7 +21670,7 @@ Queries all data multiple a within the WMI instrumentation (ANSI narrow-characte
 
 | # | Parameter | Type | Dir | Size (x64/x86) | Description |
 | ---: | :--- | :--- | :---: | :---: | :--- |
-| 0 | `contextValue` | `std::uintptr_t` | `in, opt` | `8/4B` | Value parameter (`std::uintptr_t`) specifying context value. |
+| 0 | `secTarget` | `std::uintptr_t` | `in, opt` | `8/4B` | `std::uintptr_t` argument forwarded by `WmiQueryAllDataMultipleA` directly into `WmiQueryAllDataMultipleW` (slot 0) during security and registry processing. |
 | 1 | `flags` | `std::uint32_t` | `in` | `4/4B` | Bitmask or mode selector (`std::uint32_t`) controlling flags behavior. |
 | 2 | `outSize` | `std::size_t*` | `inout` | `8/4B` | Pointer (`std::size_t*`) to caller-supplied storage receiving out size on output. |
 | 3 | `outputBuffer` | `std::uint32_t*` | `inout` | `8/4B` | Pointer (`std::uint32_t*`) to caller-supplied storage receiving output buffer on output. |
@@ -21688,7 +21688,7 @@ if (res.has_value()) { /* consume *res */ }
 
 **Kind:** `Function` | **Ordinal:** `1840` | **RVA:** `0x64E40` | **CC:** `stdcall` | **x86 stack:** `16B`
 
-Queries all data multiple w within the WMI instrumentation (UTF-16 wide-character variant); delegates to `ntdll!RtlDllShutdownInProgress`, `ntdll!RtlAllocateHeap`, `advapi32!WmipSendWmiKMRequest`, `ntdll!RtlFreeHeap`; reaches syscall(s) `NtAlertThreadByThreadIdEx`, `NtAllocateVirtualMemory`, `NtContinueEx`; propagates failure codes via `SetLastError()`.
+Routine `WmiQueryAllDataMultipleW` in the Win32 security, registry, and services library (`advapi32.dll`) implements wmi query all data multiple (UTF-16 wide-character variant); invokes `ntdll!RtlDllShutdownInProgress`, `ntdll!RtlAllocateHeap`, `advapi32!WmipSendWmiKMRequest`; reaches syscall(s) `NtAlertThreadByThreadIdEx`, `NtAllocateVirtualMemory`.
 
 - **Internal Behavior / Modes:** Reads process state from `PEB` (`NtCurrentPeb()`); Reports failure details via thread-local `SetLastError` / `RtlSetLastWin32Error`; Dynamically allocates temporary or output heap memory.
 - **Direct Callees:** `ntdll!RtlDllShutdownInProgress`, `ntdll!RtlAllocateHeap`, `advapi32!WmipSendWmiKMRequest`, `ntdll!RtlFreeHeap`, `kernel32!SetLastErrorStub`
@@ -21698,7 +21698,7 @@ Queries all data multiple w within the WMI instrumentation (UTF-16 wide-characte
 
 | # | Parameter | Type | Dir | Size (x64/x86) | Description |
 | ---: | :--- | :--- | :---: | :---: | :--- |
-| 0 | `contextValue` | `std::uintptr_t` | `in, opt` | `8/4B` | Value parameter (`std::uintptr_t`) specifying context value. |
+| 0 | `secTarget` | `std::uintptr_t` | `in, opt` | `8/4B` | `std::uintptr_t` security and registry argument consumed by `WmiQueryAllDataMultipleW` when dispatching through `RtlDllShutdownInProgress`. |
 | 1 | `flags` | `std::uint32_t` | `in` | `4/4B` | Bitmask or mode selector (`std::uint32_t`) controlling flags behavior. |
 | 2 | `outSize` | `std::size_t*` | `inout` | `8/4B` | Pointer (`std::size_t*`) to caller-supplied storage receiving out size on output. |
 | 3 | `outputBuffer` | `std::uint32_t*` | `inout` | `8/4B` | Pointer (`std::uint32_t*`) to caller-supplied storage receiving output buffer on output. |
@@ -21716,7 +21716,7 @@ if (res.has_value()) { /* consume *res */ }
 
 **Kind:** `Function` | **Ordinal:** `1841` | **RVA:** `0x65070` | **CC:** `stdcall` | **x86 stack:** `12B`
 
-Queries all data w within the WMI instrumentation (UTF-16 wide-character variant); delegates to `ntdll!RtlDllShutdownInProgress`, `kernel32!SetLastErrorStub`, `ntdll!RtlAllocateHeap`, `ntdll!RtlFreeHeap`; reaches syscall(s) `NtAlertThreadByThreadIdEx`, `NtAllocateVirtualMemory`, `NtContinueEx`; propagates failure codes via `SetLastError()`.
+Routine `WmiQueryAllDataW` in the Win32 security, registry, and services library (`advapi32.dll`) implements wmi query all data (UTF-16 wide-character variant); invokes `ntdll!RtlDllShutdownInProgress`, `kernel32!SetLastErrorStub`, `ntdll!RtlAllocateHeap`; reaches syscall(s) `NtAlertThreadByThreadIdEx`, `NtAllocateVirtualMemory`.
 
 - **Internal Behavior / Modes:** Reads process state from `PEB` (`NtCurrentPeb()`); Checks flag/bitmask branch(es): `dwHighDateTime & 0x100`; Reports failure details via thread-local `SetLastError` / `RtlSetLastWin32Error`; Dynamically allocates temporary or output heap memory.
 - **Direct Callees:** `ntdll!RtlDllShutdownInProgress`, `kernel32!SetLastErrorStub`, `ntdll!RtlAllocateHeap`, `ntdll!RtlFreeHeap`, `advapi32!WmipSendWmiKMRequest`, `advapi32!WmipInternalProvider`, `msvcrt!memmove`
@@ -21742,7 +21742,7 @@ if (res.has_value()) { /* consume *res */ }
 
 **Kind:** `Function` | **Ordinal:** `1842` | **RVA:** `0x652F0` | **CC:** `stdcall` | **x86 stack:** `8B`
 
-Queries guid information within the WMI instrumentation; delegates to `ntdll!RtlDllShutdownInProgress`, `advapi32!WmipSendWmiKMRequest`, `kernel32!SetLastErrorStub`; propagates failure codes via `SetLastError()`.
+Routine `WmiQueryGuidInformation` in the Win32 security, registry, and services library (`advapi32.dll`) implements wmi query GUID information; invokes `ntdll!RtlDllShutdownInProgress`, `advapi32!WmipSendWmiKMRequest`, `kernel32!SetLastErrorStub`.
 
 - **Internal Behavior / Modes:** Reports failure details via thread-local `SetLastError` / `RtlSetLastWin32Error`; Validates nullable/required pointer parameter(s) before body execution.
 - **Direct Callees:** `ntdll!RtlDllShutdownInProgress`, `advapi32!WmipSendWmiKMRequest`, `kernel32!SetLastErrorStub`
@@ -21750,8 +21750,8 @@ Queries guid information within the WMI instrumentation; delegates to `ntdll!Rtl
 
 | # | Parameter | Type | Dir | Size (x64/x86) | Description |
 | ---: | :--- | :--- | :---: | :---: | :--- |
-| 0 | `contextValue` | `std::uintptr_t` | `in, opt` | `8/4B` | Value parameter (`std::uintptr_t`) specifying context value. |
-| 1 | `contextValue2` | `std::uintptr_t` | `in, opt` | `8/4B` | Value parameter (`std::uintptr_t`) specifying context value2. |
+| 0 | `secTarget` | `std::uintptr_t` | `in, opt` | `8/4B` | `std::uintptr_t` security and registry argument consumed by `WmiQueryGuidInformation` when dispatching through `RtlDllShutdownInProgress`. |
+| 1 | `secState` | `std::uintptr_t` | `in, opt` | `8/4B` | `std::uintptr_t` structure address dereferenced by `WmiQueryGuidInformation` to read security and registry fields. |
 
 - **Returns:** `std::uint32_t`: non-zero on success; `0` on failure with thread last-error set (`GetLastError()`).
 - **Status and boundary behavior** Reports Win32 error via SetLastError() on failure.
@@ -21764,7 +21764,7 @@ if (res.has_value()) { /* consume *res */ }
 
 **Kind:** `Function` | **Ordinal:** `1843` | **RVA:** `0x653B0` | **CC:** `stdcall` | **x86 stack:** `16B`
 
-Queries single instance a within the WMI instrumentation (ANSI narrow-character variant); delegates to `ntdll!RtlDllShutdownInProgress`, `advapi32!AnsiToUnicode_0`, `advapi32!WmiQuerySingleInstanceW`, `advapi32!WmipCountedUnicodeToCountedAnsi`; reaches syscall(s) `NtAlertThreadByThreadIdEx`, `NtAllocateVirtualMemory`, `NtContinueEx`; propagates failure codes via `SetLastError()`.
+Routine `WmiQuerySingleInstanceA` in the Win32 security, registry, and services library (`advapi32.dll`) implements wmi query single instance (ANSI multi-byte variant); invokes `ntdll!RtlDllShutdownInProgress`, `advapi32!AnsiToUnicode_0`, `advapi32!WmiQuerySingleInstanceW`; reaches syscall(s) `NtAlertThreadByThreadIdEx`, `NtAllocateVirtualMemory`.
 
 - **Internal Behavior / Modes:** Reads process state from `PEB` (`NtCurrentPeb()`); Reports failure details via thread-local `SetLastError` / `RtlSetLastWin32Error`.
 - **Direct Callees:** `ntdll!RtlDllShutdownInProgress`, `advapi32!AnsiToUnicode_0`, `advapi32!WmiQuerySingleInstanceW`, `advapi32!WmipCountedUnicodeToCountedAnsi`, `ntdll!RtlFreeHeap`, `kernel32!SetLastErrorStub`
@@ -21790,7 +21790,7 @@ if (res.has_value()) { /* consume *res */ }
 
 **Kind:** `Function` | **Ordinal:** `1844` | **RVA:** `0x654A0` | **CC:** `stdcall` | **x86 stack:** `20B`
 
-Queries single instance multiple a within the WMI instrumentation (ANSI narrow-character variant); delegates to `ntdll!RtlDllShutdownInProgress`, `ntdll!RtlAllocateHeap`, `advapi32!AnsiToUnicode_0`, `advapi32!WmiQuerySingleInstanceMultipleW`; reaches syscall(s) `NtAlertThreadByThreadIdEx`, `NtAllocateVirtualMemory`, `NtContinueEx`; propagates failure codes via `SetLastError()`.
+Routine `WmiQuerySingleInstanceMultipleA` in the Win32 security, registry, and services library (`advapi32.dll`) implements wmi query single instance multiple (ANSI multi-byte variant); invokes `ntdll!RtlDllShutdownInProgress`, `ntdll!RtlAllocateHeap`, `msvcrt!memset`; reaches syscall(s) `NtAlertThreadByThreadIdEx`, `NtAllocateVirtualMemory`.
 
 - **Internal Behavior / Modes:** Reads process state from `PEB` (`NtCurrentPeb()`); Reports failure details via thread-local `SetLastError` / `RtlSetLastWin32Error`; Dynamically allocates temporary or output heap memory.
 - **Direct Callees:** `ntdll!RtlDllShutdownInProgress`, `ntdll!RtlAllocateHeap`, `msvcrt!memset`, `advapi32!AnsiToUnicode_0`, `advapi32!WmiQuerySingleInstanceMultipleW`, `advapi32!WmipCountedUnicodeToCountedAnsi`, `ntdll!RtlFreeHeap`, `kernel32!SetLastErrorStub`
@@ -21799,10 +21799,10 @@ Queries single instance multiple a within the WMI instrumentation (ANSI narrow-c
 
 | # | Parameter | Type | Dir | Size (x64/x86) | Description |
 | ---: | :--- | :--- | :---: | :---: | :--- |
-| 0 | `contextValue` | `std::uintptr_t` | `in, opt` | `8/4B` | Value parameter (`std::uintptr_t`) specifying context value. |
-| 1 | `contextValue2` | `std::uintptr_t` | `in, opt` | `8/4B` | Value parameter (`std::uintptr_t`) specifying context value2. |
+| 0 | `secTarget` | `std::uintptr_t` | `in, opt` | `8/4B` | `std::uintptr_t` argument forwarded by `WmiQuerySingleInstanceMultipleA` directly into `WmiQuerySingleInstanceMultipleW` (slot 0) during security and registry processing. |
+| 1 | `secAttribute` | `std::uintptr_t` | `in, opt` | `8/4B` | `std::uintptr_t` security and registry argument consumed by `WmiQuerySingleInstanceMultipleA` when dispatching through `RtlDllShutdownInProgress`. |
 | 2 | `flags` | `std::uint32_t` | `in` | `4/4B` | Bitmask or mode selector (`std::uint32_t`) controlling flags behavior. |
-| 3 | `outValue` | `std::uint32_t*` | `out` | `8/4B` | Pointer (`std::uint32_t*`) to caller-supplied storage receiving out value on output. |
+| 3 | `secValueOut` | `std::uint32_t*` | `out` | `8/4B` | `std::uint32_t*` argument forwarded by `WmiQuerySingleInstanceMultipleA` directly into `WmiQuerySingleInstanceMultipleW` (slot 3) during security and registry processing. |
 | 4 | `outputBuffer` | `std::uintptr_t` | `in` | `8/4B` | Value parameter (`std::uintptr_t`) specifying output buffer. |
 
 - **Returns:** `std::uint32_t`: non-zero on success; `0` on failure with thread last-error set (`GetLastError()`).
@@ -21817,7 +21817,7 @@ if (res.has_value()) { /* consume *res */ }
 
 **Kind:** `Function` | **Ordinal:** `1845` | **RVA:** `0x65650` | **CC:** `stdcall` | **x86 stack:** `20B`
 
-Queries single instance multiple w within the WMI instrumentation (UTF-16 wide-character variant); delegates to `ntdll!RtlDllShutdownInProgress`, `ntdll!RtlAllocateHeap`, `advapi32!WmipSendWmiKMRequest`, `ntdll!RtlFreeHeap`; reaches syscall(s) `NtAlertThreadByThreadIdEx`, `NtAllocateVirtualMemory`, `NtContinueEx`; propagates failure codes via `SetLastError()`.
+Routine `WmiQuerySingleInstanceMultipleW` in the Win32 security, registry, and services library (`advapi32.dll`) implements wmi query single instance multiple (UTF-16 wide-character variant); invokes `ntdll!RtlDllShutdownInProgress`, `ntdll!RtlAllocateHeap`, `advapi32!WmipSendWmiKMRequest`; reaches syscall(s) `NtAlertThreadByThreadIdEx`, `NtAllocateVirtualMemory`.
 
 - **Internal Behavior / Modes:** Reads process state from `PEB` (`NtCurrentPeb()`); Reports failure details via thread-local `SetLastError` / `RtlSetLastWin32Error`; Dynamically allocates temporary or output heap memory.
 - **Direct Callees:** `ntdll!RtlDllShutdownInProgress`, `ntdll!RtlAllocateHeap`, `advapi32!WmipSendWmiKMRequest`, `ntdll!RtlFreeHeap`, `kernel32!SetLastErrorStub`
@@ -21827,10 +21827,10 @@ Queries single instance multiple w within the WMI instrumentation (UTF-16 wide-c
 
 | # | Parameter | Type | Dir | Size (x64/x86) | Description |
 | ---: | :--- | :--- | :---: | :---: | :--- |
-| 0 | `contextValue` | `std::uintptr_t` | `in, opt` | `8/4B` | Value parameter (`std::uintptr_t`) specifying context value. |
-| 1 | `contextValue2` | `std::uintptr_t` | `in, opt` | `8/4B` | Value parameter (`std::uintptr_t`) specifying context value2. |
+| 0 | `secTarget` | `std::uintptr_t` | `in, opt` | `8/4B` | `std::uintptr_t` security and registry argument consumed by `WmiQuerySingleInstanceMultipleW` when dispatching through `RtlDllShutdownInProgress`. |
+| 1 | `secAttribute` | `std::uintptr_t` | `in, opt` | `8/4B` | `std::uintptr_t` security and registry argument consumed by `WmiQuerySingleInstanceMultipleW` when dispatching through `RtlDllShutdownInProgress`. |
 | 2 | `flags` | `std::uint32_t` | `in` | `4/4B` | Bitmask or mode selector (`std::uint32_t`) controlling flags behavior. |
-| 3 | `outValue` | `std::uint32_t*` | `out` | `8/4B` | Pointer (`std::uint32_t*`) to caller-supplied storage receiving out value on output. |
+| 3 | `singleInstanceMultiple` | `std::uint32_t*` | `out` | `8/4B` | Writable `std::uint32_t*` destination populated by `WmiQuerySingleInstanceMultipleW` with security and registry output data. |
 | 4 | `outputBuffer` | `std::uintptr_t` | `in` | `8/4B` | Value parameter (`std::uintptr_t`) specifying output buffer. |
 
 - **Returns:** `std::uint32_t`: non-zero on success; `0` on failure with thread last-error set (`GetLastError()`).
@@ -21845,7 +21845,7 @@ if (res.has_value()) { /* consume *res */ }
 
 **Kind:** `Function` | **Ordinal:** `1846` | **RVA:** `0x658C0` | **CC:** `stdcall` | **x86 stack:** `16B`
 
-Queries single instance w within the WMI instrumentation (UTF-16 wide-character variant); delegates to `ntdll!RtlDllShutdownInProgress`, `ntdll!RtlAllocateHeap`, `msvcrt!memmove`, `advapi32!WmipSendWmiKMRequest`; reaches syscall(s) `NtAlertThreadByThreadIdEx`, `NtAllocateVirtualMemory`, `NtContinueEx`; propagates failure codes via `SetLastError()`.
+Routine `WmiQuerySingleInstanceW` in the Win32 security, registry, and services library (`advapi32.dll`) implements wmi query single instance (UTF-16 wide-character variant); invokes `ntdll!RtlDllShutdownInProgress`, `ntdll!RtlAllocateHeap`, `msvcrt!memset`; reaches syscall(s) `NtAlertThreadByThreadIdEx`, `NtAllocateVirtualMemory`.
 
 - **Internal Behavior / Modes:** Reads process state from `PEB` (`NtCurrentPeb()`); Checks flag/bitmask branch(es): `dwHighDateTime & 0x100`; Reports failure details via thread-local `SetLastError` / `RtlSetLastWin32Error`; Dynamically allocates temporary or output heap memory.
 - **Direct Callees:** `ntdll!RtlDllShutdownInProgress`, `ntdll!RtlAllocateHeap`, `msvcrt!memset`, `msvcrt!memmove`, `advapi32!WmipSendWmiKMRequest`, `advapi32!WmipInternalProvider`, `ntdll!RtlFreeHeap`, `kernel32!SetLastErrorStub`
@@ -21872,7 +21872,7 @@ if (res.has_value()) { /* consume *res */ }
 
 **Kind:** `Function` | **Ordinal:** `1847` | **RVA:** `0x65B60` | **CC:** `stdcall` | **x86 stack:** `16B`
 
-Receives notifications a within the WMI instrumentation (ANSI narrow-character variant); delegates to `ntdll!RtlDllShutdownInProgress`, `kernel32!SetLastErrorStub`, `advapi32!WmipReceiveNotifications`; propagates failure codes via `SetLastError()`.
+Routine `WmiReceiveNotificationsA` in the Win32 security, registry, and services library (`advapi32.dll`) implements wmi receive notifications (ANSI multi-byte variant); invokes `ntdll!RtlDllShutdownInProgress`, `kernel32!SetLastErrorStub`, `advapi32!WmipReceiveNotifications`; reports status codes such as `ERROR_PROCESS_ABORTED`.
 
 - **Internal Behavior / Modes:** Reports failure details via thread-local `SetLastError` / `RtlSetLastWin32Error`.
 - **Direct Callees:** `ntdll!RtlDllShutdownInProgress`, `kernel32!SetLastErrorStub`, `advapi32!WmipReceiveNotifications`
@@ -21881,9 +21881,9 @@ Receives notifications a within the WMI instrumentation (ANSI narrow-character v
 | # | Parameter | Type | Dir | Size (x64/x86) | Description |
 | ---: | :--- | :--- | :---: | :---: | :--- |
 | 0 | `flags` | `std::uint32_t` | `in` | `4/4B` | Bitmask or mode selector (`std::uint32_t`) controlling flags behavior. |
-| 1 | `contextValue` | `std::uintptr_t` | `in, opt` | `8/4B` | Value parameter (`std::uintptr_t`) specifying context value. |
+| 1 | `__int64` | `std::uintptr_t` | `in, opt` | `8/4B` | `std::uintptr_t` argument (`__int64`) recovered from cross-module export declaration for security and registry routine `WmiReceiveNotificationsA`. |
 | 2 | `callback3` | `void*` | `in` | `8/4B` | Pointer (`void*`) referencing callback3 storage. |
-| 3 | `contextValue2` | `std::uintptr_t` | `in, opt` | `8/4B` | Value parameter (`std::uintptr_t`) specifying context value2. |
+| 3 | `__int64Primary` | `std::uintptr_t` | `in, opt` | `8/4B` | `std::uintptr_t` argument (`__int64Primary`) recovered from cross-module export declaration for security and registry routine `WmiReceiveNotificationsA`. |
 
 - **Returns:** `std::uint32_t`: non-zero on success; `0` on failure with thread last-error set (`GetLastError()`).
 - **Possible Error / Status Codes:** `ERROR_PROCESS_ABORTED`
@@ -21896,7 +21896,7 @@ if (res.has_value()) { /* consume *res */ }
 
 **Kind:** `Function` | **Ordinal:** `1848` | **RVA:** `0x65BE0` | **CC:** `stdcall` | **x86 stack:** `16B`
 
-Receives notifications w within the WMI instrumentation (UTF-16 wide-character variant); delegates to `ntdll!RtlDllShutdownInProgress`, `kernel32!SetLastErrorStub`, `advapi32!WmipReceiveNotifications`; propagates failure codes via `SetLastError()`.
+Routine `WmiReceiveNotificationsW` in the Win32 security, registry, and services library (`advapi32.dll`) implements wmi receive notifications (UTF-16 wide-character variant); invokes `ntdll!RtlDllShutdownInProgress`, `kernel32!SetLastErrorStub`, `advapi32!WmipReceiveNotifications`; reports status codes such as `ERROR_PROCESS_ABORTED`.
 
 - **Internal Behavior / Modes:** Reports failure details via thread-local `SetLastError` / `RtlSetLastWin32Error`.
 - **Direct Callees:** `ntdll!RtlDllShutdownInProgress`, `kernel32!SetLastErrorStub`, `advapi32!WmipReceiveNotifications`
@@ -21906,9 +21906,9 @@ Receives notifications w within the WMI instrumentation (UTF-16 wide-character v
 | # | Parameter | Type | Dir | Size (x64/x86) | Description |
 | ---: | :--- | :--- | :---: | :---: | :--- |
 | 0 | `flags` | `std::uint32_t` | `in` | `4/4B` | Bitmask or mode selector (`std::uint32_t`) controlling flags behavior. |
-| 1 | `contextValue` | `std::uintptr_t` | `in, opt` | `8/4B` | Value parameter (`std::uintptr_t`) specifying context value. |
+| 1 | `__int64` | `std::uintptr_t` | `in, opt` | `8/4B` | `std::uintptr_t` argument (`__int64`) recovered from cross-module export declaration for security and registry routine `WmiReceiveNotificationsW`. |
 | 2 | `callback3` | `void*` | `in` | `8/4B` | Pointer (`void*`) referencing callback3 storage. |
-| 3 | `contextValue2` | `std::uintptr_t` | `in, opt` | `8/4B` | Value parameter (`std::uintptr_t`) specifying context value2. |
+| 3 | `__int64Primary` | `std::uintptr_t` | `in, opt` | `8/4B` | `std::uintptr_t` argument (`__int64Primary`) recovered from cross-module export declaration for security and registry routine `WmiReceiveNotificationsW`. |
 
 - **Returns:** `std::uint32_t`: non-zero on success; `0` on failure with thread last-error set (`GetLastError()`).
 - **Possible Error / Status Codes:** `ERROR_PROCESS_ABORTED`
@@ -21921,7 +21921,7 @@ if (res.has_value()) { /* consume *res */ }
 
 **Kind:** `Function` | **Ordinal:** `1849` | **RVA:** `0x65C60` | **CC:** `stdcall` | **x86 stack:** `20B`
 
-Updates or configures single instance a within the WMI instrumentation (ANSI narrow-character variant); delegates to `ntdll!RtlDllShutdownInProgress`, `kernel32!SetLastErrorStub`, `advapi32!AnsiToUnicode_0`, `advapi32!WmiSetSingleInstanceW`; reaches syscall(s) `NtAlertThreadByThreadIdEx`, `NtAllocateVirtualMemory`, `NtContinueEx`; propagates failure codes via `SetLastError()`.
+Routine `WmiSetSingleInstanceA` in the Win32 security, registry, and services library (`advapi32.dll`) implements wmi set single instance (ANSI multi-byte variant); invokes `ntdll!RtlDllShutdownInProgress`, `kernel32!SetLastErrorStub`, `advapi32!AnsiToUnicode_0`; reaches syscall(s) `NtAlertThreadByThreadIdEx`, `NtAllocateVirtualMemory`.
 
 - **Internal Behavior / Modes:** Reads process state from `PEB` (`NtCurrentPeb()`); Reports failure details via thread-local `SetLastError` / `RtlSetLastWin32Error`.
 - **Direct Callees:** `ntdll!RtlDllShutdownInProgress`, `kernel32!SetLastErrorStub`, `advapi32!AnsiToUnicode_0`, `advapi32!WmiSetSingleInstanceW`, `ntdll!RtlFreeHeap`
@@ -21930,7 +21930,7 @@ Updates or configures single instance a within the WMI instrumentation (ANSI nar
 
 | # | Parameter | Type | Dir | Size (x64/x86) | Description |
 | ---: | :--- | :--- | :---: | :---: | :--- |
-| 0 | `contextValue` | `std::uintptr_t` | `in, opt` | `8/4B` | Value parameter (`std::uintptr_t`) specifying context value. |
+| 0 | `secTarget` | `std::uintptr_t` | `in, opt` | `8/4B` | `std::uintptr_t` argument forwarded by `WmiSetSingleInstanceA` directly into `WmiSetSingleInstanceW` (slot 0) during security and registry processing. |
 | 1 | `multiByteStr` | `const char*` | `in` | `8/4B` | Pointer to a null-terminated narrow/ANSI/UTF-8 string specifying multi byte str. |
 | 2 | `flags` | `std::uint32_t` | `in` | `4/4B` | Bitmask or mode selector (`std::uint32_t`) controlling flags behavior. |
 | 3 | `outputBufferLength` | `std::size_t` | `in` | `8/4B` | Count or size value (`std::size_t`) specifying the extent of output buffer length. |
@@ -21947,7 +21947,7 @@ if (res.has_value()) { /* consume *res */ }
 
 **Kind:** `Function` | **Ordinal:** `1850` | **RVA:** `0x65D30` | **CC:** `stdcall` | **x86 stack:** `20B`
 
-Updates or configures single instance w within the WMI instrumentation (UTF-16 wide-character variant); delegates to `ntdll!RtlDllShutdownInProgress`, `ntdll!RtlAllocateHeap`, `msvcrt!memmove`, `advapi32!WmipSendWmiKMRequest`; reaches syscall(s) `NtAlertThreadByThreadIdEx`, `NtAllocateVirtualMemory`, `NtContinueEx`; propagates failure codes via `SetLastError()`.
+Routine `WmiSetSingleInstanceW` in the Win32 security, registry, and services library (`advapi32.dll`) implements wmi set single instance (UTF-16 wide-character variant); invokes `ntdll!RtlDllShutdownInProgress`, `ntdll!RtlAllocateHeap`, `msvcrt!memset`; reaches syscall(s) `NtAlertThreadByThreadIdEx`, `NtAllocateVirtualMemory`.
 
 - **Internal Behavior / Modes:** Reads process state from `PEB` (`NtCurrentPeb()`); Reports failure details via thread-local `SetLastError` / `RtlSetLastWin32Error`; Dynamically allocates temporary or output heap memory.
 - **Direct Callees:** `ntdll!RtlDllShutdownInProgress`, `ntdll!RtlAllocateHeap`, `msvcrt!memset`, `msvcrt!memmove`, `advapi32!WmipSendWmiKMRequest`, `ntdll!RtlFreeHeap`, `kernel32!SetLastErrorStub`
@@ -21957,7 +21957,7 @@ Updates or configures single instance w within the WMI instrumentation (UTF-16 w
 
 | # | Parameter | Type | Dir | Size (x64/x86) | Description |
 | ---: | :--- | :--- | :---: | :---: | :--- |
-| 0 | `contextValue` | `std::uintptr_t` | `in, opt` | `8/4B` | Value parameter (`std::uintptr_t`) specifying context value. |
+| 0 | `secTarget` | `std::uintptr_t` | `in, opt` | `8/4B` | `std::uintptr_t` security and registry argument consumed by `WmiSetSingleInstanceW` when dispatching through `RtlDllShutdownInProgress`. |
 | 1 | `outputWords` | `std::uint16_t*` | `out` | `8/4B` | Pointer to a writable UTF-16LE wide-character buffer for output words. |
 | 2 | `flags` | `std::uint32_t` | `in` | `4/4B` | Bitmask or mode selector (`std::uint32_t`) controlling flags behavior. |
 | 3 | `outputBufferLength` | `std::size_t` | `in` | `8/4B` | Count or size value (`std::size_t`) specifying the extent of output buffer length. |
@@ -21974,7 +21974,7 @@ if (res.has_value()) { /* consume *res */ }
 
 **Kind:** `Function` | **Ordinal:** `1851` | **RVA:** `0x65F10` | **CC:** `stdcall` | **x86 stack:** `24B`
 
-Updates or configures single item a within the WMI instrumentation (ANSI narrow-character variant); delegates to `ntdll!RtlDllShutdownInProgress`, `kernel32!SetLastErrorStub`, `advapi32!AnsiToUnicode_0`, `advapi32!WmiSetSingleItemW`; reaches syscall(s) `NtAlertThreadByThreadIdEx`, `NtAllocateVirtualMemory`, `NtContinueEx`; propagates failure codes via `SetLastError()`.
+Routine `WmiSetSingleItemA` in the Win32 security, registry, and services library (`advapi32.dll`) implements wmi set single item (ANSI multi-byte variant); invokes `ntdll!RtlDllShutdownInProgress`, `kernel32!SetLastErrorStub`, `advapi32!AnsiToUnicode_0`; reaches syscall(s) `NtAlertThreadByThreadIdEx`, `NtAllocateVirtualMemory`.
 
 - **Internal Behavior / Modes:** Reads process state from `PEB` (`NtCurrentPeb()`); Reports failure details via thread-local `SetLastError` / `RtlSetLastWin32Error`.
 - **Direct Callees:** `ntdll!RtlDllShutdownInProgress`, `kernel32!SetLastErrorStub`, `advapi32!AnsiToUnicode_0`, `advapi32!WmiSetSingleItemW`, `ntdll!RtlFreeHeap`
@@ -21983,7 +21983,7 @@ Updates or configures single item a within the WMI instrumentation (ANSI narrow-
 
 | # | Parameter | Type | Dir | Size (x64/x86) | Description |
 | ---: | :--- | :--- | :---: | :---: | :--- |
-| 0 | `contextValue` | `std::uintptr_t` | `in, opt` | `8/4B` | Value parameter (`std::uintptr_t`) specifying context value. |
+| 0 | `secTarget` | `std::uintptr_t` | `in, opt` | `8/4B` | `std::uintptr_t` argument forwarded by `WmiSetSingleItemA` directly into `WmiSetSingleItemW` (slot 0) during security and registry processing. |
 | 1 | `multiByteStr` | `const char*` | `in` | `8/4B` | Pointer to a null-terminated narrow/ANSI/UTF-8 string specifying multi byte str. |
 | 2 | `flags` | `std::uint32_t` | `in` | `4/4B` | Bitmask or mode selector (`std::uint32_t`) controlling flags behavior. |
 | 3 | `flags2` | `std::uint32_t` | `in` | `4/4B` | Bitmask or mode selector (`std::uint32_t`) controlling flags2 behavior. |
@@ -22001,7 +22001,7 @@ if (res.has_value()) { /* consume *res */ }
 
 **Kind:** `Function` | **Ordinal:** `1852` | **RVA:** `0x65FF0` | **CC:** `stdcall` | **x86 stack:** `24B`
 
-Updates or configures single item w within the WMI instrumentation (UTF-16 wide-character variant); delegates to `ntdll!RtlDllShutdownInProgress`, `ntdll!RtlAllocateHeap`, `msvcrt!memmove`, `advapi32!WmipSendWmiKMRequest`; reaches syscall(s) `NtAlertThreadByThreadIdEx`, `NtAllocateVirtualMemory`, `NtContinueEx`; propagates failure codes via `SetLastError()`.
+Routine `WmiSetSingleItemW` in the Win32 security, registry, and services library (`advapi32.dll`) implements wmi set single item (UTF-16 wide-character variant); invokes `ntdll!RtlDllShutdownInProgress`, `ntdll!RtlAllocateHeap`, `msvcrt!memset`; reaches syscall(s) `NtAlertThreadByThreadIdEx`, `NtAllocateVirtualMemory`.
 
 - **Internal Behavior / Modes:** Reads process state from `PEB` (`NtCurrentPeb()`); Reports failure details via thread-local `SetLastError` / `RtlSetLastWin32Error`; Dynamically allocates temporary or output heap memory.
 - **Direct Callees:** `ntdll!RtlDllShutdownInProgress`, `ntdll!RtlAllocateHeap`, `msvcrt!memset`, `msvcrt!memmove`, `advapi32!WmipSendWmiKMRequest`, `ntdll!RtlFreeHeap`, `kernel32!SetLastErrorStub`
@@ -22011,7 +22011,7 @@ Updates or configures single item w within the WMI instrumentation (UTF-16 wide-
 
 | # | Parameter | Type | Dir | Size (x64/x86) | Description |
 | ---: | :--- | :--- | :---: | :---: | :--- |
-| 0 | `contextValue` | `std::uintptr_t` | `in, opt` | `8/4B` | Value parameter (`std::uintptr_t`) specifying context value. |
+| 0 | `secTarget` | `std::uintptr_t` | `in, opt` | `8/4B` | `std::uintptr_t` security and registry argument consumed by `WmiSetSingleItemW` when dispatching through `RtlDllShutdownInProgress`. |
 | 1 | `outputWords` | `std::uint16_t*` | `out` | `8/4B` | Pointer to a writable UTF-16LE wide-character buffer for output words. |
 | 2 | `flags` | `std::uint32_t` | `in` | `4/4B` | Bitmask or mode selector (`std::uint32_t`) controlling flags behavior. |
 | 3 | `flags2` | `std::uint32_t` | `in` | `4/4B` | Bitmask or mode selector (`std::uint32_t`) controlling flags2 behavior. |

@@ -2523,20 +2523,21 @@ using TFnDeleteDC = std::int32_t(CBNT_WINAPI*)(HDC hdc);
     return (*fn)(hdc);
 }
 /// @brief Dynamic wrapper for `DeleteEMFSpoolData` (ord=1136 | minBuild=26100 | abi=cross_dll_oracle_verified | syswow64Ret=4B).
-using TFnDeleteEMFSpoolData = std::uint32_t(CBNT_WINAPI*)(HLOCAL item);
+using TFnDeleteEMFSpoolData =void(CBNT_WINAPI*)(HLOCAL item);
 [[nodiscard]] inline std::expected<TFnDeleteEMFSpoolData, LoadError> ResolveDeleteEMFSpoolData() noexcept
 {
     static std::atomic<void*> s_cache{ nullptr };
     return ResolveLayerExportCached<TFnDeleteEMFSpoolData>(s_cache, ModuleName, "DeleteEMFSpoolData");
 }
-[[nodiscard]] inline std::expected<std::uint32_t, LoadError> InvokeDeleteEMFSpoolData(HLOCAL item) noexcept
+[[nodiscard]] inline std::expected<void, LoadError> InvokeDeleteEMFSpoolData(HLOCAL item) noexcept
 {
     const auto fn = ResolveDeleteEMFSpoolData();
     if (!fn)
     {
         return std::unexpected{ fn.error() };
     }
-    return (*fn)(item);
+    (*fn)(item);
+    return {};
 }
 /// @brief Dynamic wrapper for `DeleteEnhMetaFile` (ord=1137 | minBuild=26100 | abi=sdk_oracle_verified | syswow64Ret=4B).
 using TFnDeleteEnhMetaFile = std::int32_t(CBNT_WINAPI*)(HENHMETAFILE hmf);
@@ -17067,20 +17068,21 @@ using TFnTranslateCharsetInfo = std::int32_t(CBNT_WINAPI*)(std::uint32_t* src, C
     return (*fn)(src, cs, dwFlags);
 }
 /// @brief GDI font helper + SysWOW64 ret 4 (4B stdcall). (ord=2002 | minBuild=26100 | abi=manual_oracle_verified | syswow64Ret=4B)
-using TFnUnloadNetworkFonts = std::int32_t(CBNT_WINAPI*)(std::uint32_t reserved);
+using TFnUnloadNetworkFonts =void(CBNT_WINAPI*)(std::uint32_t reserved);
 [[nodiscard]] inline std::expected<TFnUnloadNetworkFonts, LoadError> ResolveUnloadNetworkFonts() noexcept
 {
     static std::atomic<void*> s_cache{ nullptr };
     return ResolveLayerExportCached<TFnUnloadNetworkFonts>(s_cache, ModuleName, "UnloadNetworkFonts");
 }
-[[nodiscard]] inline std::expected<std::int32_t, LoadError> InvokeUnloadNetworkFonts(std::uint32_t reserved) noexcept
+[[nodiscard]] inline std::expected<void, LoadError> InvokeUnloadNetworkFonts(std::uint32_t reserved) noexcept
 {
     const auto fn = ResolveUnloadNetworkFonts();
     if (!fn)
     {
         return std::unexpected{ fn.error() };
     }
-    return (*fn)(reserved);
+    (*fn)(reserved);
+    return {};
 }
 /// @brief Dynamic wrapper for `UnrealizeObject` (ord=2003 | minBuild=26100 | abi=sdk_oracle_verified | syswow64Ret=4B).
 using TFnUnrealizeObject = std::int32_t(CBNT_WINAPI*)(HGDIOBJ h);
@@ -17323,20 +17325,21 @@ using TFnhdcCreateDCW = void*(CBNT_WINAPI*)(void* context, void* context2, const
     return (*fn)(context, context2, inputBuffer, value, value2, value3);
 }
 /// @brief Dynamic wrapper for `vFreeUFIHashTable` (ord=2016 | minBuild=26100 | abi=cross_dll_oracle_verified | syswow64Ret=8B).
-using TFnvFreeUFIHashTable = HLOCAL(CBNT_WINAPI*)(std::int64_t* outInt64, char ch);
+using TFnvFreeUFIHashTable =void(CBNT_WINAPI*)(std::int64_t* outInt64, char ch);
 [[nodiscard]] inline std::expected<TFnvFreeUFIHashTable, LoadError> ResolvevFreeUFIHashTable() noexcept
 {
     static std::atomic<void*> s_cache{ nullptr };
     return ResolveLayerExportCached<TFnvFreeUFIHashTable>(s_cache, ModuleName, "vFreeUFIHashTable");
 }
-[[nodiscard]] inline std::expected<HLOCAL, LoadError> InvokevFreeUFIHashTable(std::int64_t* outInt64, char ch) noexcept
+[[nodiscard]] inline std::expected<void, LoadError> InvokevFreeUFIHashTable(std::int64_t* outInt64, char ch) noexcept
 {
     const auto fn = ResolvevFreeUFIHashTable();
     if (!fn)
     {
         return std::unexpected{ fn.error() };
     }
-    return (*fn)(outInt64, ch);
+    (*fn)(outInt64, ch);
+    return {};
 }
 } // namespace CbNt::Layers::Gdi32Full
 // clang-format on

@@ -896,197 +896,193 @@ using TFn_setjmpex = ULongPtr(__cdecl*)(void* outputStruct, ULongPtr parameter);
     return (*fn)(outputStruct, parameter);
 }
 
-/// @brief Exported ntdll routine `_snprintf` (PDB-IPI-verified, ordinal 2375, RVA 0x1280A0).
-/// @param charconst [in,out,optional] Source type `char*`.
-/// @param unsignedlonglong [in] Source type `ULONG64`.
-/// @param charconst2 [in] Source type `char*`.
-/// @param unusedArg4 [in] Source type `VOID`.
+/// @brief Exported ntdll routine `_snprintf` (manual-audited, ordinal 2375, RVA 0x1280A0).
+/// @param destination [out,optional] Source type `PSTR`.
+/// @param maxCount [in] Source type `SIZE_T`.
+/// @param format [in] Source type `PCSTR`.
 /// @return `std::int32_t`.
-using TFn_snprintf = std::int32_t(__cdecl*)(
-    char* charconst,
-    std::uint64_t unsignedlonglong,
-    char* charconst2,
-    void* unusedArg4);
+/// @note Writes at most MaxCount bytes. A full buffer need not end in a zero. A null Destination with zero MaxCount measures the result.
+using TFn_snprintf = std::int32_t(__cdecl*)(char* destination, SizeT maxCount, const char* format, ...);
 /// @brief Dynamically resolves `_snprintf` (build-adaptive, lock-free cached).
 [[nodiscard]] inline std::expected<TFn_snprintf, NativeError> Resolve_snprintf() noexcept
 {
     static std::atomic<void*> s_cache{ nullptr };
     return ResolveExportCached<TFn_snprintf>(s_cache, ModuleNames::NtDll, "_snprintf");
 }
+template<class... TArgs>
 [[nodiscard]] inline std::expected<std::int32_t, NativeError> Invoke_snprintf(
-    char* charconst,
-    std::uint64_t unsignedlonglong,
-    char* charconst2,
-    void* unusedArg4) noexcept
+    char* destination,
+    SizeT maxCount,
+    const char* format,
+    TArgs... arguments) noexcept
 {
+    static_assert(((std::is_scalar_v<TArgs> || std::is_null_pointer_v<TArgs>) && ...));
     const auto fn = Resolve_snprintf();
     if (!fn)
     {
         return std::unexpected{ fn.error() };
     }
-    return (*fn)(charconst, unsignedlonglong, charconst2, unusedArg4);
+    return (*fn)(destination, maxCount, format, arguments...);
 }
 
-/// @brief Exported ntdll routine `_snprintf_s` (PDB-IPI-verified, ordinal 2376, RVA 0x132D50).
-/// @param charconst [in,out] Source type `char*`.
-/// @param unsignedlonglong [in] Source type `ULONG64`.
-/// @param unsignedlonglong2 [in] Source type `ULONG64`.
-/// @param charconst2 [in] Source type `char*`.
-/// @param unusedArg5 [in] Source type `VOID`.
+/// @brief Exported ntdll routine `_snprintf_s` (manual-audited, ordinal 2376, RVA 0x132D50).
+/// @param destination [out,optional] Source type `PSTR`.
+/// @param capacity [in] Source type `SIZE_T`.
+/// @param maxCount [in] Source type `SIZE_T`.
+/// @param format [in] Source type `PCSTR`.
 /// @return `std::int32_t`.
+/// @note Capacity counts the destination in bytes. MaxCount limits text before the terminator. When both limits are zero Destination may be null.
 /// @note Win32 callers: `ntdll!RtlIncrementCorrelationVector`
 using TFn_snprintf_s = std::int32_t(__cdecl*)(
-    char* charconst,
-    std::uint64_t unsignedlonglong,
-    std::uint64_t unsignedlonglong2,
-    char* charconst2,
-    void* unusedArg5);
+    char* destination,
+    SizeT capacity,
+    SizeT maxCount,
+    const char* format,
+    ...);
 /// @brief Dynamically resolves `_snprintf_s` (build-adaptive, lock-free cached).
 [[nodiscard]] inline std::expected<TFn_snprintf_s, NativeError> Resolve_snprintf_s() noexcept
 {
     static std::atomic<void*> s_cache{ nullptr };
     return ResolveExportCached<TFn_snprintf_s>(s_cache, ModuleNames::NtDll, "_snprintf_s");
 }
+template<class... TArgs>
 [[nodiscard]] inline std::expected<std::int32_t, NativeError> Invoke_snprintf_s(
-    char* charconst,
-    std::uint64_t unsignedlonglong,
-    std::uint64_t unsignedlonglong2,
-    char* charconst2,
-    void* unusedArg5) noexcept
+    char* destination,
+    SizeT capacity,
+    SizeT maxCount,
+    const char* format,
+    TArgs... arguments) noexcept
 {
+    static_assert(((std::is_scalar_v<TArgs> || std::is_null_pointer_v<TArgs>) && ...));
     const auto fn = Resolve_snprintf_s();
     if (!fn)
     {
         return std::unexpected{ fn.error() };
     }
-    return (*fn)(charconst, unsignedlonglong, unsignedlonglong2, charconst2, unusedArg5);
+    return (*fn)(destination, capacity, maxCount, format, arguments...);
 }
 
-/// @brief Exported ntdll routine `_snscanf_s` (PDB-IPI-verified, ordinal 2377, RVA 0x132E20).
-/// @param charconst [in] Source type `char*`.
-/// @param unsignedlonglong [in] Source type `ULONG64`.
-/// @param charconst2 [in,optional] Source type `char*`.
-/// @param unusedArg4 [in] Source type `VOID`.
+/// @brief Exported ntdll routine `_snscanf_s` (manual-audited, ordinal 2377, RVA 0x132E20).
+/// @param input [in] Source type `PCSTR`.
+/// @param maxCount [in] Source type `SIZE_T`.
+/// @param format [in] Source type `PCSTR`.
 /// @return `std::int32_t`.
-using TFn_snscanf_s = std::int32_t(__cdecl*)(
-    char* charconst,
-    std::uint64_t unsignedlonglong,
-    char* charconst2,
-    void* unusedArg4);
+/// @note Reads at most MaxCount bytes from the input. String destinations need explicit sizes.
+using TFn_snscanf_s = std::int32_t(__cdecl*)(const char* input, SizeT maxCount, const char* format, ...);
 /// @brief Dynamically resolves `_snscanf_s` (build-adaptive, lock-free cached).
 [[nodiscard]] inline std::expected<TFn_snscanf_s, NativeError> Resolve_snscanf_s() noexcept
 {
     static std::atomic<void*> s_cache{ nullptr };
     return ResolveExportCached<TFn_snscanf_s>(s_cache, ModuleNames::NtDll, "_snscanf_s");
 }
+template<class... TArgs>
 [[nodiscard]] inline std::expected<std::int32_t, NativeError> Invoke_snscanf_s(
-    char* charconst,
-    std::uint64_t unsignedlonglong,
-    char* charconst2,
-    void* unusedArg4) noexcept
+    const char* input,
+    SizeT maxCount,
+    const char* format,
+    TArgs... arguments) noexcept
 {
+    static_assert(((std::is_scalar_v<TArgs> || std::is_null_pointer_v<TArgs>) && ...));
     const auto fn = Resolve_snscanf_s();
     if (!fn)
     {
         return std::unexpected{ fn.error() };
     }
-    return (*fn)(charconst, unsignedlonglong, charconst2, unusedArg4);
+    return (*fn)(input, maxCount, format, arguments...);
 }
 
-/// @brief Exported ntdll routine `_snwprintf` (PDB-IPI-verified, ordinal 2378, RVA 0x128160).
-/// @param string [in,out,optional] Source type `PWSTR`.
-/// @param unsignedlonglong [in] Source type `ULONG64`.
-/// @param string2 [in] Source type `PCWSTR`.
-/// @param unusedArg4 [in] Source type `VOID`.
+/// @brief Exported ntdll routine `_snwprintf` (manual-audited, ordinal 2378, RVA 0x128160).
+/// @param destination [out,optional] Source type `PWSTR`.
+/// @param maxCount [in] Source type `SIZE_T`.
+/// @param format [in] Source type `PCWSTR`.
 /// @return `std::int32_t`.
-using TFn_snwprintf = std::int32_t(__cdecl*)(
-    wchar_t* string,
-    std::uint64_t unsignedlonglong,
-    const wchar_t* string2,
-    void* unusedArg4);
+/// @note Writes at most MaxCount wide characters. A full buffer need not end in a zero. A null Destination with zero MaxCount measures the result.
+using TFn_snwprintf = std::int32_t(__cdecl*)(wchar_t* destination, SizeT maxCount, const wchar_t* format, ...);
 /// @brief Dynamically resolves `_snwprintf` (build-adaptive, lock-free cached).
 [[nodiscard]] inline std::expected<TFn_snwprintf, NativeError> Resolve_snwprintf() noexcept
 {
     static std::atomic<void*> s_cache{ nullptr };
     return ResolveExportCached<TFn_snwprintf>(s_cache, ModuleNames::NtDll, "_snwprintf");
 }
+template<class... TArgs>
 [[nodiscard]] inline std::expected<std::int32_t, NativeError> Invoke_snwprintf(
-    wchar_t* string,
-    std::uint64_t unsignedlonglong,
-    const wchar_t* string2,
-    void* unusedArg4) noexcept
+    wchar_t* destination,
+    SizeT maxCount,
+    const wchar_t* format,
+    TArgs... arguments) noexcept
 {
+    static_assert(((std::is_scalar_v<TArgs> || std::is_null_pointer_v<TArgs>) && ...));
     const auto fn = Resolve_snwprintf();
     if (!fn)
     {
         return std::unexpected{ fn.error() };
     }
-    return (*fn)(string, unsignedlonglong, string2, unusedArg4);
+    return (*fn)(destination, maxCount, format, arguments...);
 }
 
-/// @brief Exported ntdll routine `_snwprintf_s` (PDB-IPI-verified, ordinal 2379, RVA 0x132E60).
-/// @param wcharTconst [in,out] Source type `wchar_t*`.
-/// @param unsignedlonglong [in] Source type `ULONG64`.
-/// @param unsignedlonglong2 [in] Source type `ULONG64`.
-/// @param wcharTconst2 [in] Source type `wchar_t*`.
-/// @param unusedArg5 [in] Source type `VOID`.
+/// @brief Exported ntdll routine `_snwprintf_s` (manual-audited, ordinal 2379, RVA 0x132E60).
+/// @param destination [out,optional] Source type `PWSTR`.
+/// @param capacity [in] Source type `SIZE_T`.
+/// @param maxCount [in] Source type `SIZE_T`.
+/// @param format [in] Source type `PCWSTR`.
 /// @return `std::int32_t`.
+/// @note Capacity counts the destination in wide characters. MaxCount limits text before the terminator. When both limits are zero Destination may be null.
 using TFn_snwprintf_s = std::int32_t(__cdecl*)(
-    wchar_t* wcharTconst,
-    std::uint64_t unsignedlonglong,
-    std::uint64_t unsignedlonglong2,
-    wchar_t* wcharTconst2,
-    void* unusedArg5);
+    wchar_t* destination,
+    SizeT capacity,
+    SizeT maxCount,
+    const wchar_t* format,
+    ...);
 /// @brief Dynamically resolves `_snwprintf_s` (build-adaptive, lock-free cached).
 [[nodiscard]] inline std::expected<TFn_snwprintf_s, NativeError> Resolve_snwprintf_s() noexcept
 {
     static std::atomic<void*> s_cache{ nullptr };
     return ResolveExportCached<TFn_snwprintf_s>(s_cache, ModuleNames::NtDll, "_snwprintf_s");
 }
+template<class... TArgs>
 [[nodiscard]] inline std::expected<std::int32_t, NativeError> Invoke_snwprintf_s(
-    wchar_t* wcharTconst,
-    std::uint64_t unsignedlonglong,
-    std::uint64_t unsignedlonglong2,
-    wchar_t* wcharTconst2,
-    void* unusedArg5) noexcept
+    wchar_t* destination,
+    SizeT capacity,
+    SizeT maxCount,
+    const wchar_t* format,
+    TArgs... arguments) noexcept
 {
+    static_assert(((std::is_scalar_v<TArgs> || std::is_null_pointer_v<TArgs>) && ...));
     const auto fn = Resolve_snwprintf_s();
     if (!fn)
     {
         return std::unexpected{ fn.error() };
     }
-    return (*fn)(wcharTconst, unsignedlonglong, unsignedlonglong2, wcharTconst2, unusedArg5);
+    return (*fn)(destination, capacity, maxCount, format, arguments...);
 }
 
-/// @brief Exported ntdll routine `_snwscanf_s` (PDB-IPI-verified, ordinal 2380, RVA 0x132F40).
-/// @param wcharTconst [in] Source type `wchar_t*`.
-/// @param unsignedlonglong [in] Source type `ULONG64`.
-/// @param wcharTconst2 [in,optional] Source type `wchar_t*`.
-/// @param unusedArg4 [in] Source type `VOID`.
+/// @brief Exported ntdll routine `_snwscanf_s` (manual-audited, ordinal 2380, RVA 0x132F40).
+/// @param input [in] Source type `PCWSTR`.
+/// @param maxCount [in] Source type `SIZE_T`.
+/// @param format [in] Source type `PCWSTR`.
 /// @return `std::int32_t`.
-using TFn_snwscanf_s = std::int32_t(__cdecl*)(
-    wchar_t* wcharTconst,
-    std::uint64_t unsignedlonglong,
-    wchar_t* wcharTconst2,
-    void* unusedArg4);
+/// @note Reads at most MaxCount wide characters from the input. String destinations need explicit sizes.
+using TFn_snwscanf_s = std::int32_t(__cdecl*)(const wchar_t* input, SizeT maxCount, const wchar_t* format, ...);
 /// @brief Dynamically resolves `_snwscanf_s` (build-adaptive, lock-free cached).
 [[nodiscard]] inline std::expected<TFn_snwscanf_s, NativeError> Resolve_snwscanf_s() noexcept
 {
     static std::atomic<void*> s_cache{ nullptr };
     return ResolveExportCached<TFn_snwscanf_s>(s_cache, ModuleNames::NtDll, "_snwscanf_s");
 }
+template<class... TArgs>
 [[nodiscard]] inline std::expected<std::int32_t, NativeError> Invoke_snwscanf_s(
-    wchar_t* wcharTconst,
-    std::uint64_t unsignedlonglong,
-    wchar_t* wcharTconst2,
-    void* unusedArg4) noexcept
+    const wchar_t* input,
+    SizeT maxCount,
+    const wchar_t* format,
+    TArgs... arguments) noexcept
 {
+    static_assert(((std::is_scalar_v<TArgs> || std::is_null_pointer_v<TArgs>) && ...));
     const auto fn = Resolve_snwscanf_s();
     if (!fn)
     {
         return std::unexpected{ fn.error() };
     }
-    return (*fn)(wcharTconst, unsignedlonglong, wcharTconst2, unusedArg4);
+    return (*fn)(input, maxCount, format, arguments...);
 }
 
 /// @brief Exported ntdll routine `_splitpath` (SDK-verified, ordinal 2381, RVA 0x128250).
@@ -1352,26 +1348,31 @@ using TFn_strupr_s = std::int32_t(__cdecl*)(char* string, SizeT size);
     return (*fn)(string, size);
 }
 
-/// @brief Exported ntdll routine `_swprintf` (PDB-IPI-verified, ordinal 2392, RVA 0x128790).
-/// @param wcharTconst [in,out] Source type `wchar_t*`.
-/// @param wcharTconst2 [in] Source type `wchar_t*`.
-/// @param wcharTconst22 [in] Source type `VOID`.
+/// @brief Exported ntdll routine `_swprintf` (manual-audited, ordinal 2392, RVA 0x128790).
+/// @param destination [out] Source type `PWSTR`.
+/// @param format [in] Source type `PCWSTR`.
 /// @return `std::int32_t`.
-using TFn_swprintf = std::int32_t(__cdecl*)(wchar_t* wcharTconst, wchar_t* wcharTconst2, void* wcharTconst22);
+/// @note Caller supplies sufficient space for the entire result and terminator. The second argument is the format string.
+using TFn_swprintf = std::int32_t(__cdecl*)(wchar_t* destination, const wchar_t* format, ...);
 /// @brief Dynamically resolves `_swprintf` (build-adaptive, lock-free cached).
 [[nodiscard]] inline std::expected<TFn_swprintf, NativeError> Resolve_swprintf() noexcept
 {
     static std::atomic<void*> s_cache{ nullptr };
     return ResolveExportCached<TFn_swprintf>(s_cache, ModuleNames::NtDll, "_swprintf");
 }
-[[nodiscard]] inline std::expected<std::int32_t, NativeError> Invoke_swprintf(wchar_t* wcharTconst, wchar_t* wcharTconst2, void* wcharTconst22) noexcept
+template<class... TArgs>
+[[nodiscard]] inline std::expected<std::int32_t, NativeError> Invoke_swprintf(
+    wchar_t* destination,
+    const wchar_t* format,
+    TArgs... arguments) noexcept
 {
+    static_assert(((std::is_scalar_v<TArgs> || std::is_null_pointer_v<TArgs>) && ...));
     const auto fn = Resolve_swprintf();
     if (!fn)
     {
         return std::unexpected{ fn.error() };
     }
-    return (*fn)(wcharTconst, wcharTconst2, wcharTconst22);
+    return (*fn)(destination, format, arguments...);
 }
 
 /// @brief Exported ntdll routine `_ui64toa` (SDK-verified, ordinal 2393, RVA 0x127C00).
@@ -1570,59 +1571,62 @@ using TFn_ultow_s = std::int32_t(__cdecl*)(
     return (*fn)(value, buffer, bufferCount, radix);
 }
 
-/// @brief Exported ntdll routine `_vscprintf` (PDB-IPI-verified, ordinal 2401, RVA 0x128860).
-/// @param charconst [in] Source type `char*`.
-/// @param string [in,out] Source type `PSTR`.
+/// @brief Exported ntdll routine `_vscprintf` (manual-audited, ordinal 2401, RVA 0x128860).
+/// @param format [in] Source type `PCSTR`.
+/// @param argumentList [in] Source type `va_list`.
 /// @return `std::int32_t`.
-using TFn_vscprintf = std::int32_t(__cdecl*)(char* charconst, char* string);
+/// @note Measures the formatted output without the final zero and without writing to a destination.
+using TFn_vscprintf = std::int32_t(__cdecl*)(const char* format, std::va_list argumentList);
 /// @brief Dynamically resolves `_vscprintf` (build-adaptive, lock-free cached).
 [[nodiscard]] inline std::expected<TFn_vscprintf, NativeError> Resolve_vscprintf() noexcept
 {
     static std::atomic<void*> s_cache{ nullptr };
     return ResolveExportCached<TFn_vscprintf>(s_cache, ModuleNames::NtDll, "_vscprintf");
 }
-[[nodiscard]] inline std::expected<std::int32_t, NativeError> Invoke_vscprintf(char* charconst, char* string) noexcept
+[[nodiscard]] inline std::expected<std::int32_t, NativeError> Invoke_vscprintf(const char* format, std::va_list argumentList) noexcept
 {
     const auto fn = Resolve_vscprintf();
     if (!fn)
     {
         return std::unexpected{ fn.error() };
     }
-    return (*fn)(charconst, string);
+    return (*fn)(format, argumentList);
 }
 
-/// @brief Exported ntdll routine `_vscwprintf` (PDB-IPI-verified, ordinal 2402, RVA 0x128990).
-/// @param wcharTconst [in] Source type `wchar_t*`.
-/// @param string [in,out] Source type `PSTR`.
+/// @brief Exported ntdll routine `_vscwprintf` (manual-audited, ordinal 2402, RVA 0x128990).
+/// @param format [in] Source type `PCWSTR`.
+/// @param argumentList [in] Source type `va_list`.
 /// @return `std::int32_t`.
-using TFn_vscwprintf = std::int32_t(__cdecl*)(wchar_t* wcharTconst, char* string);
+/// @note Measures the formatted output without the final zero and without writing to a destination.
+using TFn_vscwprintf = std::int32_t(__cdecl*)(const wchar_t* format, std::va_list argumentList);
 /// @brief Dynamically resolves `_vscwprintf` (build-adaptive, lock-free cached).
 [[nodiscard]] inline std::expected<TFn_vscwprintf, NativeError> Resolve_vscwprintf() noexcept
 {
     static std::atomic<void*> s_cache{ nullptr };
     return ResolveExportCached<TFn_vscwprintf>(s_cache, ModuleNames::NtDll, "_vscwprintf");
 }
-[[nodiscard]] inline std::expected<std::int32_t, NativeError> Invoke_vscwprintf(wchar_t* wcharTconst, char* string) noexcept
+[[nodiscard]] inline std::expected<std::int32_t, NativeError> Invoke_vscwprintf(const wchar_t* format, std::va_list argumentList) noexcept
 {
     const auto fn = Resolve_vscwprintf();
     if (!fn)
     {
         return std::unexpected{ fn.error() };
     }
-    return (*fn)(wcharTconst, string);
+    return (*fn)(format, argumentList);
 }
 
-/// @brief Exported ntdll routine `_vsnprintf` (PDB-IPI-verified, ordinal 2403, RVA 0x128A80).
-/// @param string [in,out] Source type `PSTR`.
-/// @param unsignedlonglong [in] Source type `ULONG64`.
-/// @param string2 [in] Source type `PCSTR`.
-/// @param string3 [in,out] Source type `PSTR`.
+/// @brief Exported ntdll routine `_vsnprintf` (manual-audited, ordinal 2403, RVA 0x128A80).
+/// @param destination [out,optional] Source type `PSTR`.
+/// @param maxCount [in] Source type `SIZE_T`.
+/// @param format [in] Source type `PCSTR`.
+/// @param argumentList [in] Source type `va_list`.
 /// @return `std::int32_t`.
+/// @note Writes at most MaxCount bytes. A full buffer need not end in a zero. A null Destination with zero MaxCount measures the result.
 using TFn_vsnprintf = std::int32_t(__cdecl*)(
-    char* string,
-    std::uint64_t unsignedlonglong,
-    const char* string2,
-    char* string3);
+    char* destination,
+    SizeT maxCount,
+    const char* format,
+    std::va_list argumentList);
 /// @brief Dynamically resolves `_vsnprintf` (build-adaptive, lock-free cached).
 [[nodiscard]] inline std::expected<TFn_vsnprintf, NativeError> Resolve_vsnprintf() noexcept
 {
@@ -1630,32 +1634,33 @@ using TFn_vsnprintf = std::int32_t(__cdecl*)(
     return ResolveExportCached<TFn_vsnprintf>(s_cache, ModuleNames::NtDll, "_vsnprintf");
 }
 [[nodiscard]] inline std::expected<std::int32_t, NativeError> Invoke_vsnprintf(
-    char* string,
-    std::uint64_t unsignedlonglong,
-    const char* string2,
-    char* string3) noexcept
+    char* destination,
+    SizeT maxCount,
+    const char* format,
+    std::va_list argumentList) noexcept
 {
     const auto fn = Resolve_vsnprintf();
     if (!fn)
     {
         return std::unexpected{ fn.error() };
     }
-    return (*fn)(string, unsignedlonglong, string2, string3);
+    return (*fn)(destination, maxCount, format, argumentList);
 }
 
-/// @brief Exported ntdll routine `_vsnprintf_s` (PDB-IPI-verified, ordinal 2404, RVA 0x132D80).
-/// @param charconst [in,out,optional] Source type `char*`.
-/// @param unsignedlonglong [in] Source type `ULONG64`.
-/// @param unsignedlonglong2 [in] Source type `ULONG64`.
-/// @param charconst2 [in,optional] Source type `char*`.
-/// @param string [in,out] Source type `PSTR`.
+/// @brief Exported ntdll routine `_vsnprintf_s` (manual-audited, ordinal 2404, RVA 0x132D80).
+/// @param destination [out,optional] Source type `PSTR`.
+/// @param capacity [in] Source type `SIZE_T`.
+/// @param maxCount [in] Source type `SIZE_T`.
+/// @param format [in] Source type `PCSTR`.
+/// @param argumentList [in] Source type `va_list`.
 /// @return `std::int32_t`.
+/// @note Capacity counts the destination in bytes. MaxCount limits text before the terminator. When both limits are zero Destination may be null.
 using TFn_vsnprintf_s = std::int32_t(__cdecl*)(
-    char* charconst,
-    std::uint64_t unsignedlonglong,
-    std::uint64_t unsignedlonglong2,
-    char* charconst2,
-    char* string);
+    char* destination,
+    SizeT capacity,
+    SizeT maxCount,
+    const char* format,
+    std::va_list argumentList);
 /// @brief Dynamically resolves `_vsnprintf_s` (build-adaptive, lock-free cached).
 [[nodiscard]] inline std::expected<TFn_vsnprintf_s, NativeError> Resolve_vsnprintf_s() noexcept
 {
@@ -1663,31 +1668,32 @@ using TFn_vsnprintf_s = std::int32_t(__cdecl*)(
     return ResolveExportCached<TFn_vsnprintf_s>(s_cache, ModuleNames::NtDll, "_vsnprintf_s");
 }
 [[nodiscard]] inline std::expected<std::int32_t, NativeError> Invoke_vsnprintf_s(
-    char* charconst,
-    std::uint64_t unsignedlonglong,
-    std::uint64_t unsignedlonglong2,
-    char* charconst2,
-    char* string) noexcept
+    char* destination,
+    SizeT capacity,
+    SizeT maxCount,
+    const char* format,
+    std::va_list argumentList) noexcept
 {
     const auto fn = Resolve_vsnprintf_s();
     if (!fn)
     {
         return std::unexpected{ fn.error() };
     }
-    return (*fn)(charconst, unsignedlonglong, unsignedlonglong2, charconst2, string);
+    return (*fn)(destination, capacity, maxCount, format, argumentList);
 }
 
-/// @brief Exported ntdll routine `_vsnwprintf` (PDB-IPI-verified, ordinal 2405, RVA 0x128B60).
-/// @param string [in,out] Source type `PWSTR`.
-/// @param unsignedlonglong [in] Source type `ULONG64`.
-/// @param string2 [in] Source type `PCWSTR`.
-/// @param string3 [in,out] Source type `PSTR`.
+/// @brief Exported ntdll routine `_vsnwprintf` (manual-audited, ordinal 2405, RVA 0x128B60).
+/// @param destination [out,optional] Source type `PWSTR`.
+/// @param maxCount [in] Source type `SIZE_T`.
+/// @param format [in] Source type `PCWSTR`.
+/// @param argumentList [in] Source type `va_list`.
 /// @return `std::int32_t`.
+/// @note Writes at most MaxCount wide characters. A full buffer need not end in a zero. A null Destination with zero MaxCount measures the result.
 using TFn_vsnwprintf = std::int32_t(__cdecl*)(
-    wchar_t* string,
-    std::uint64_t unsignedlonglong,
-    const wchar_t* string2,
-    char* string3);
+    wchar_t* destination,
+    SizeT maxCount,
+    const wchar_t* format,
+    std::va_list argumentList);
 /// @brief Dynamically resolves `_vsnwprintf` (build-adaptive, lock-free cached).
 [[nodiscard]] inline std::expected<TFn_vsnwprintf, NativeError> Resolve_vsnwprintf() noexcept
 {
@@ -1695,32 +1701,33 @@ using TFn_vsnwprintf = std::int32_t(__cdecl*)(
     return ResolveExportCached<TFn_vsnwprintf>(s_cache, ModuleNames::NtDll, "_vsnwprintf");
 }
 [[nodiscard]] inline std::expected<std::int32_t, NativeError> Invoke_vsnwprintf(
-    wchar_t* string,
-    std::uint64_t unsignedlonglong,
-    const wchar_t* string2,
-    char* string3) noexcept
+    wchar_t* destination,
+    SizeT maxCount,
+    const wchar_t* format,
+    std::va_list argumentList) noexcept
 {
     const auto fn = Resolve_vsnwprintf();
     if (!fn)
     {
         return std::unexpected{ fn.error() };
     }
-    return (*fn)(string, unsignedlonglong, string2, string3);
+    return (*fn)(destination, maxCount, format, argumentList);
 }
 
-/// @brief Exported ntdll routine `_vsnwprintf_s` (PDB-IPI-verified, ordinal 2406, RVA 0x132E90).
-/// @param wcharTconst [in,out,optional] Source type `wchar_t*`.
-/// @param unsignedlonglong [in] Source type `ULONG64`.
-/// @param unsignedlonglong2 [in] Source type `ULONG64`.
-/// @param wcharTconst2 [in,optional] Source type `wchar_t*`.
-/// @param string [in,out] Source type `PSTR`.
+/// @brief Exported ntdll routine `_vsnwprintf_s` (manual-audited, ordinal 2406, RVA 0x132E90).
+/// @param destination [out,optional] Source type `PWSTR`.
+/// @param capacity [in] Source type `SIZE_T`.
+/// @param maxCount [in] Source type `SIZE_T`.
+/// @param format [in] Source type `PCWSTR`.
+/// @param argumentList [in] Source type `va_list`.
 /// @return `std::int32_t`.
+/// @note Capacity counts the destination in wide characters. MaxCount limits text before the terminator. When both limits are zero Destination may be null.
 using TFn_vsnwprintf_s = std::int32_t(__cdecl*)(
-    wchar_t* wcharTconst,
-    std::uint64_t unsignedlonglong,
-    std::uint64_t unsignedlonglong2,
-    wchar_t* wcharTconst2,
-    char* string);
+    wchar_t* destination,
+    SizeT capacity,
+    SizeT maxCount,
+    const wchar_t* format,
+    std::va_list argumentList);
 /// @brief Dynamically resolves `_vsnwprintf_s` (build-adaptive, lock-free cached).
 [[nodiscard]] inline std::expected<TFn_vsnwprintf_s, NativeError> Resolve_vsnwprintf_s() noexcept
 {
@@ -1728,40 +1735,41 @@ using TFn_vsnwprintf_s = std::int32_t(__cdecl*)(
     return ResolveExportCached<TFn_vsnwprintf_s>(s_cache, ModuleNames::NtDll, "_vsnwprintf_s");
 }
 [[nodiscard]] inline std::expected<std::int32_t, NativeError> Invoke_vsnwprintf_s(
-    wchar_t* wcharTconst,
-    std::uint64_t unsignedlonglong,
-    std::uint64_t unsignedlonglong2,
-    wchar_t* wcharTconst2,
-    char* string) noexcept
+    wchar_t* destination,
+    SizeT capacity,
+    SizeT maxCount,
+    const wchar_t* format,
+    std::va_list argumentList) noexcept
 {
     const auto fn = Resolve_vsnwprintf_s();
     if (!fn)
     {
         return std::unexpected{ fn.error() };
     }
-    return (*fn)(wcharTconst, unsignedlonglong, unsignedlonglong2, wcharTconst2, string);
+    return (*fn)(destination, capacity, maxCount, format, argumentList);
 }
 
-/// @brief Exported ntdll routine `_vswprintf` (PDB-IPI-verified, ordinal 2407, RVA 0x1289B0).
-/// @param wcharTconst [in,out] Source type `wchar_t*`.
-/// @param wcharTconst2 [in] Source type `wchar_t*`.
-/// @param string [in,out] Source type `PSTR`.
+/// @brief Exported ntdll routine `_vswprintf` (manual-audited, ordinal 2407, RVA 0x1289B0).
+/// @param destination [out] Source type `PWSTR`.
+/// @param format [in] Source type `PCWSTR`.
+/// @param argumentList [in] Source type `va_list`.
 /// @return `std::int32_t`.
-using TFn_vswprintf = std::int32_t(__cdecl*)(wchar_t* wcharTconst, wchar_t* wcharTconst2, char* string);
+/// @note Caller supplies sufficient space for the entire result and terminator. The second argument is the format string.
+using TFn_vswprintf = std::int32_t(__cdecl*)(wchar_t* destination, const wchar_t* format, std::va_list argumentList);
 /// @brief Dynamically resolves `_vswprintf` (build-adaptive, lock-free cached).
 [[nodiscard]] inline std::expected<TFn_vswprintf, NativeError> Resolve_vswprintf() noexcept
 {
     static std::atomic<void*> s_cache{ nullptr };
     return ResolveExportCached<TFn_vswprintf>(s_cache, ModuleNames::NtDll, "_vswprintf");
 }
-[[nodiscard]] inline std::expected<std::int32_t, NativeError> Invoke_vswprintf(wchar_t* wcharTconst, wchar_t* wcharTconst2, char* string) noexcept
+[[nodiscard]] inline std::expected<std::int32_t, NativeError> Invoke_vswprintf(wchar_t* destination, const wchar_t* format, std::va_list argumentList) noexcept
 {
     const auto fn = Resolve_vswprintf();
     if (!fn)
     {
         return std::unexpected{ fn.error() };
     }
-    return (*fn)(wcharTconst, wcharTconst2, string);
+    return (*fn)(destination, format, argumentList);
 }
 
 /// @brief Exported ntdll routine `_wcsicmp` (SDK-verified, ordinal 2408, RVA 0x128C70).
@@ -3143,58 +3151,61 @@ using TFnsin = double(__cdecl*)(double x);
     return (*fn)(x);
 }
 
-/// @brief Exported ntdll routine `sprintf` (PDB-IPI-verified, ordinal 2470, RVA 0x12C390).
-/// @param charconst [in,out] Source type `char*`.
-/// @param charconst2 [in] Source type `char*`.
-/// @param unusedArg3 [in] Source type `VOID`.
+/// @brief Exported ntdll routine `sprintf` (manual-audited, ordinal 2470, RVA 0x12C390).
+/// @param destination [out] Source type `PSTR`.
+/// @param format [in] Source type `PCSTR`.
 /// @return `std::int32_t`.
-using TFnsprintf = std::int32_t(__cdecl*)(char* charconst, char* charconst2, void* unusedArg3);
+/// @note Caller supplies sufficient space for the entire result and terminator. The second argument is the format string.
+using TFnsprintf = std::int32_t(__cdecl*)(char* destination, const char* format, ...);
 /// @brief Dynamically resolves `sprintf` (build-adaptive, lock-free cached).
 [[nodiscard]] inline std::expected<TFnsprintf, NativeError> Resolvesprintf() noexcept
 {
     static std::atomic<void*> s_cache{ nullptr };
     return ResolveExportCached<TFnsprintf>(s_cache, ModuleNames::NtDll, "sprintf");
 }
-[[nodiscard]] inline std::expected<std::int32_t, NativeError> Invokesprintf(char* charconst, char* charconst2, void* unusedArg3) noexcept
+template<class... TArgs>
+[[nodiscard]] inline std::expected<std::int32_t, NativeError> Invokesprintf(
+    char* destination,
+    const char* format,
+    TArgs... arguments) noexcept
 {
+    static_assert(((std::is_scalar_v<TArgs> || std::is_null_pointer_v<TArgs>) && ...));
     const auto fn = Resolvesprintf();
     if (!fn)
     {
         return std::unexpected{ fn.error() };
     }
-    return (*fn)(charconst, charconst2, unusedArg3);
+    return (*fn)(destination, format, arguments...);
 }
 
-/// @brief Exported ntdll routine `sprintf_s` (PDB-IPI-verified, ordinal 2471, RVA 0x133860).
-/// @param charconst [in,out] Source type `char*`.
-/// @param unsignedlonglong [in] Source type `ULONG64`.
-/// @param charconst2 [in] Source type `char*`.
-/// @param name [in] Source type `VOID`.
+/// @brief Exported ntdll routine `sprintf_s` (manual-audited, ordinal 2471, RVA 0x133860).
+/// @param destination [out] Source type `PSTR`.
+/// @param capacity [in] Source type `SIZE_T`.
+/// @param format [in] Source type `PCSTR`.
 /// @return `std::int32_t`.
+/// @note The destination capacity includes room for the terminator and is measured in bytes.
 /// @note Win32 callers: `ntdll!RtlEthernetAddressToStringA`, `ntdll!RtlIpv4AddressToStringA`, `ntdll!RtlIpv6AddressToStringA`
-using TFnsprintf_s = std::int32_t(__cdecl*)(
-    char* charconst,
-    std::uint64_t unsignedlonglong,
-    char* charconst2,
-    void* name);
+using TFnsprintf_s = std::int32_t(__cdecl*)(char* destination, SizeT capacity, const char* format, ...);
 /// @brief Dynamically resolves `sprintf_s` (build-adaptive, lock-free cached).
 [[nodiscard]] inline std::expected<TFnsprintf_s, NativeError> Resolvesprintf_s() noexcept
 {
     static std::atomic<void*> s_cache{ nullptr };
     return ResolveExportCached<TFnsprintf_s>(s_cache, ModuleNames::NtDll, "sprintf_s");
 }
+template<class... TArgs>
 [[nodiscard]] inline std::expected<std::int32_t, NativeError> Invokesprintf_s(
-    char* charconst,
-    std::uint64_t unsignedlonglong,
-    char* charconst2,
-    void* name) noexcept
+    char* destination,
+    SizeT capacity,
+    const char* format,
+    TArgs... arguments) noexcept
 {
+    static_assert(((std::is_scalar_v<TArgs> || std::is_null_pointer_v<TArgs>) && ...));
     const auto fn = Resolvesprintf_s();
     if (!fn)
     {
         return std::unexpected{ fn.error() };
     }
-    return (*fn)(charconst, unsignedlonglong, charconst2, name);
+    return (*fn)(destination, capacity, format, arguments...);
 }
 
 /// @brief Exported ntdll routine `sqrt` (SDK-verified, ordinal 2472, RVA 0x12C430).
@@ -3219,49 +3230,59 @@ using TFnsqrt = double(__cdecl*)(double x);
     return (*fn)(x);
 }
 
-/// @brief Exported ntdll routine `sscanf` (PDB-IPI-verified, ordinal 2473, RVA 0x12C560).
-/// @param charconst [in] Source type `char*`.
-/// @param charconst2 [in] Source type `char*`.
-/// @param unusedParam3 [in] Source type `VOID`.
+/// @brief Exported ntdll routine `sscanf` (manual-audited, ordinal 2473, RVA 0x12C560).
+/// @param input [in] Source type `PCSTR`.
+/// @param format [in] Source type `PCSTR`.
 /// @return `std::int32_t`.
-using TFnsscanf = std::int32_t(__cdecl*)(char* charconst, char* charconst2, void* unusedParam3);
+/// @note Pass one typed destination pointer for each assignment in the format.
+using TFnsscanf = std::int32_t(__cdecl*)(const char* input, const char* format, ...);
 /// @brief Dynamically resolves `sscanf` (build-adaptive, lock-free cached).
 [[nodiscard]] inline std::expected<TFnsscanf, NativeError> Resolvesscanf() noexcept
 {
     static std::atomic<void*> s_cache{ nullptr };
     return ResolveExportCached<TFnsscanf>(s_cache, ModuleNames::NtDll, "sscanf");
 }
-[[nodiscard]] inline std::expected<std::int32_t, NativeError> Invokesscanf(char* charconst, char* charconst2, void* unusedParam3) noexcept
+template<class... TArgs>
+[[nodiscard]] inline std::expected<std::int32_t, NativeError> Invokesscanf(
+    const char* input,
+    const char* format,
+    TArgs... arguments) noexcept
 {
+    static_assert(((std::is_scalar_v<TArgs> || std::is_null_pointer_v<TArgs>) && ...));
     const auto fn = Resolvesscanf();
     if (!fn)
     {
         return std::unexpected{ fn.error() };
     }
-    return (*fn)(charconst, charconst2, unusedParam3);
+    return (*fn)(input, format, arguments...);
 }
 
-/// @brief Exported ntdll routine `sscanf_s` (PDB-IPI-verified, ordinal 2474, RVA 0x1338E0).
-/// @param charconst [in] Source type `char*`.
-/// @param charconst2 [in,optional] Source type `char*`.
-/// @param unusedArg3 [in] Source type `VOID`.
+/// @brief Exported ntdll routine `sscanf_s` (manual-audited, ordinal 2474, RVA 0x1338E0).
+/// @param input [in] Source type `PCSTR`.
+/// @param format [in] Source type `PCSTR`.
 /// @return `std::int32_t`.
+/// @note Character and string destinations also need an unsigned size argument.
 /// @note Win32 callers: `ntdll!RtlIncrementCorrelationVector`
-using TFnsscanf_s = std::int32_t(__cdecl*)(char* charconst, char* charconst2, void* unusedArg3);
+using TFnsscanf_s = std::int32_t(__cdecl*)(const char* input, const char* format, ...);
 /// @brief Dynamically resolves `sscanf_s` (build-adaptive, lock-free cached).
 [[nodiscard]] inline std::expected<TFnsscanf_s, NativeError> Resolvesscanf_s() noexcept
 {
     static std::atomic<void*> s_cache{ nullptr };
     return ResolveExportCached<TFnsscanf_s>(s_cache, ModuleNames::NtDll, "sscanf_s");
 }
-[[nodiscard]] inline std::expected<std::int32_t, NativeError> Invokesscanf_s(char* charconst, char* charconst2, void* unusedArg3) noexcept
+template<class... TArgs>
+[[nodiscard]] inline std::expected<std::int32_t, NativeError> Invokesscanf_s(
+    const char* input,
+    const char* format,
+    TArgs... arguments) noexcept
 {
+    static_assert(((std::is_scalar_v<TArgs> || std::is_null_pointer_v<TArgs>) && ...));
     const auto fn = Resolvesscanf_s();
     if (!fn)
     {
         return std::unexpected{ fn.error() };
     }
-    return (*fn)(charconst, charconst2, unusedArg3);
+    return (*fn)(input, format, arguments...);
 }
 
 /// @brief Exported ntdll routine `strcat` (clean-room binary inference, ordinal 2475, RVA 0x16C230).
@@ -3740,81 +3761,89 @@ using TFnstrtoul = std::uint32_t(__cdecl*)(const char* string, char** endPtr, st
     return (*fn)(string, endPtr, radix);
 }
 
-/// @brief Exported ntdll routine `swprintf` (PDB-IPI-verified, ordinal 2496, RVA 0x128790).
-/// @param buffer [out] Source type `PWSTR`.
+/// @brief Exported ntdll routine `swprintf` (manual-audited, ordinal 2496, RVA 0x128790).
+/// @param destination [out] Source type `PWSTR`.
 /// @param format [in] Source type `PCWSTR`.
-/// @param optionalArg [in,optional] Source type `PVOID`.
 /// @return `std::int32_t`.
-using TFnswprintf = std::int32_t(__cdecl*)(wchar_t* buffer, const wchar_t* format, void* optionalArg);
+/// @note Caller supplies sufficient space for the entire result and terminator. The second argument is the format string.
+using TFnswprintf = std::int32_t(__cdecl*)(wchar_t* destination, const wchar_t* format, ...);
 /// @brief Dynamically resolves `swprintf` (build-adaptive, lock-free cached).
 [[nodiscard]] inline std::expected<TFnswprintf, NativeError> Resolveswprintf() noexcept
 {
     static std::atomic<void*> s_cache{ nullptr };
     return ResolveExportCached<TFnswprintf>(s_cache, ModuleNames::NtDll, "swprintf");
 }
-[[nodiscard]] inline std::expected<std::int32_t, NativeError> Invokeswprintf(wchar_t* buffer, const wchar_t* format, void* optionalArg) noexcept
+template<class... TArgs>
+[[nodiscard]] inline std::expected<std::int32_t, NativeError> Invokeswprintf(
+    wchar_t* destination,
+    const wchar_t* format,
+    TArgs... arguments) noexcept
 {
+    static_assert(((std::is_scalar_v<TArgs> || std::is_null_pointer_v<TArgs>) && ...));
     const auto fn = Resolveswprintf();
     if (!fn)
     {
         return std::unexpected{ fn.error() };
     }
-    return (*fn)(buffer, format, optionalArg);
+    return (*fn)(destination, format, arguments...);
 }
 
-/// @brief Exported ntdll routine `swprintf_s` (PDB-IPI-verified, ordinal 2497, RVA 0x133DD0).
-/// @param wcharTconst [in,out] Source type `wchar_t*`.
-/// @param unsignedlonglong [in] Source type `ULONG64`.
-/// @param wcharTconst2 [in] Source type `wchar_t*`.
-/// @param replaceFlags [in] Source type `VOID`.
+/// @brief Exported ntdll routine `swprintf_s` (manual-audited, ordinal 2497, RVA 0x133DD0).
+/// @param destination [out] Source type `PWSTR`.
+/// @param capacity [in] Source type `SIZE_T`.
+/// @param format [in] Source type `PCWSTR`.
 /// @return `std::int32_t`.
+/// @note The destination capacity includes room for the terminator and is measured in wide characters.
 /// @note Win32 callers: `kernelbase!ReplaceFileExInternal`, `ntdll!RtlEthernetAddressToStringW`, `ntdll!RtlIpv4AddressToStringW`, `ntdll!RtlIpv6AddressToStringW`
-using TFnswprintf_s = std::int32_t(__cdecl*)(
-    wchar_t* wcharTconst,
-    std::uint64_t unsignedlonglong,
-    wchar_t* wcharTconst2,
-    void* replaceFlags);
+using TFnswprintf_s = std::int32_t(__cdecl*)(wchar_t* destination, SizeT capacity, const wchar_t* format, ...);
 /// @brief Dynamically resolves `swprintf_s` (build-adaptive, lock-free cached).
 [[nodiscard]] inline std::expected<TFnswprintf_s, NativeError> Resolveswprintf_s() noexcept
 {
     static std::atomic<void*> s_cache{ nullptr };
     return ResolveExportCached<TFnswprintf_s>(s_cache, ModuleNames::NtDll, "swprintf_s");
 }
+template<class... TArgs>
 [[nodiscard]] inline std::expected<std::int32_t, NativeError> Invokeswprintf_s(
-    wchar_t* wcharTconst,
-    std::uint64_t unsignedlonglong,
-    wchar_t* wcharTconst2,
-    void* replaceFlags) noexcept
+    wchar_t* destination,
+    SizeT capacity,
+    const wchar_t* format,
+    TArgs... arguments) noexcept
 {
+    static_assert(((std::is_scalar_v<TArgs> || std::is_null_pointer_v<TArgs>) && ...));
     const auto fn = Resolveswprintf_s();
     if (!fn)
     {
         return std::unexpected{ fn.error() };
     }
-    return (*fn)(wcharTconst, unsignedlonglong, wcharTconst2, replaceFlags);
+    return (*fn)(destination, capacity, format, arguments...);
 }
 
-/// @brief Exported ntdll routine `swscanf_s` (PDB-IPI-verified, ordinal 2498, RVA 0x133E60).
-/// @param wcharTconst [in] Source type `wchar_t*`.
-/// @param wcharTconst2 [in,optional] Source type `wchar_t*`.
-/// @param unusedArg3 [in] Source type `VOID`.
+/// @brief Exported ntdll routine `swscanf_s` (manual-audited, ordinal 2498, RVA 0x133E60).
+/// @param input [in] Source type `PCWSTR`.
+/// @param format [in] Source type `PCWSTR`.
 /// @return `std::int32_t`.
+/// @note Character and string destinations also need an unsigned size argument.
 /// @note Win32 callers: `advapi32!LsaLookupPrivilegeDisplayName`
-using TFnswscanf_s = std::int32_t(__cdecl*)(wchar_t* wcharTconst, wchar_t* wcharTconst2, void* unusedArg3);
+using TFnswscanf_s = std::int32_t(__cdecl*)(const wchar_t* input, const wchar_t* format, ...);
 /// @brief Dynamically resolves `swscanf_s` (build-adaptive, lock-free cached).
 [[nodiscard]] inline std::expected<TFnswscanf_s, NativeError> Resolveswscanf_s() noexcept
 {
     static std::atomic<void*> s_cache{ nullptr };
     return ResolveExportCached<TFnswscanf_s>(s_cache, ModuleNames::NtDll, "swscanf_s");
 }
-[[nodiscard]] inline std::expected<std::int32_t, NativeError> Invokeswscanf_s(wchar_t* wcharTconst, wchar_t* wcharTconst2, void* unusedArg3) noexcept
+template<class... TArgs>
+[[nodiscard]] inline std::expected<std::int32_t, NativeError> Invokeswscanf_s(
+    const wchar_t* input,
+    const wchar_t* format,
+    TArgs... arguments) noexcept
 {
+    static_assert(((std::is_scalar_v<TArgs> || std::is_null_pointer_v<TArgs>) && ...));
     const auto fn = Resolveswscanf_s();
     if (!fn)
     {
         return std::unexpected{ fn.error() };
     }
-    return (*fn)(wcharTconst, wcharTconst2, unusedArg3);
+    return (*fn)(input, format, arguments...);
 }
 
 /// @brief Exported ntdll routine `tan` (SDK-verified, ordinal 2499, RVA 0x12D000).
@@ -3918,40 +3947,42 @@ using TFntowupper = std::uint16_t(__cdecl*)(std::uint16_t c);
     return (*fn)(c);
 }
 
-/// @brief Exported ntdll routine `vsprintf` (PDB-IPI-verified, ordinal 2506, RVA 0x128970).
-/// @param charconst [in,out] Source type `char*`.
-/// @param charconst2 [in] Source type `char*`.
-/// @param string [in,out] Source type `PSTR`.
+/// @brief Exported ntdll routine `vsprintf` (manual-audited, ordinal 2506, RVA 0x128970).
+/// @param destination [out] Source type `PSTR`.
+/// @param format [in] Source type `PCSTR`.
+/// @param argumentList [in] Source type `va_list`.
 /// @return `std::int32_t`.
-using TFnvsprintf = std::int32_t(__cdecl*)(char* charconst, char* charconst2, char* string);
+/// @note Caller supplies sufficient space for the entire result and terminator. The second argument is the format string.
+using TFnvsprintf = std::int32_t(__cdecl*)(char* destination, const char* format, std::va_list argumentList);
 /// @brief Dynamically resolves `vsprintf` (build-adaptive, lock-free cached).
 [[nodiscard]] inline std::expected<TFnvsprintf, NativeError> Resolvevsprintf() noexcept
 {
     static std::atomic<void*> s_cache{ nullptr };
     return ResolveExportCached<TFnvsprintf>(s_cache, ModuleNames::NtDll, "vsprintf");
 }
-[[nodiscard]] inline std::expected<std::int32_t, NativeError> Invokevsprintf(char* charconst, char* charconst2, char* string) noexcept
+[[nodiscard]] inline std::expected<std::int32_t, NativeError> Invokevsprintf(char* destination, const char* format, std::va_list argumentList) noexcept
 {
     const auto fn = Resolvevsprintf();
     if (!fn)
     {
         return std::unexpected{ fn.error() };
     }
-    return (*fn)(charconst, charconst2, string);
+    return (*fn)(destination, format, argumentList);
 }
 
-/// @brief Exported ntdll routine `vsprintf_s` (PDB-IPI-verified, ordinal 2507, RVA 0x133890).
-/// @param charconst [in,out] Source type `char*`.
-/// @param unsignedlonglong [in] Source type `ULONG64`.
-/// @param charconst2 [in] Source type `char*`.
-/// @param string [in,out] Source type `PSTR`.
+/// @brief Exported ntdll routine `vsprintf_s` (manual-audited, ordinal 2507, RVA 0x133890).
+/// @param destination [out] Source type `PSTR`.
+/// @param capacity [in] Source type `SIZE_T`.
+/// @param format [in] Source type `PCSTR`.
+/// @param argumentList [in] Source type `va_list`.
 /// @return `std::int32_t`.
+/// @note The destination capacity includes room for the terminator and is measured in bytes.
 /// @note Win32 callers: `ntdll!sprintf_s`
 using TFnvsprintf_s = std::int32_t(__cdecl*)(
-    char* charconst,
-    std::uint64_t unsignedlonglong,
-    char* charconst2,
-    char* string);
+    char* destination,
+    SizeT capacity,
+    const char* format,
+    std::va_list argumentList);
 /// @brief Dynamically resolves `vsprintf_s` (build-adaptive, lock-free cached).
 [[nodiscard]] inline std::expected<TFnvsprintf_s, NativeError> Resolvevsprintf_s() noexcept
 {
@@ -3959,31 +3990,32 @@ using TFnvsprintf_s = std::int32_t(__cdecl*)(
     return ResolveExportCached<TFnvsprintf_s>(s_cache, ModuleNames::NtDll, "vsprintf_s");
 }
 [[nodiscard]] inline std::expected<std::int32_t, NativeError> Invokevsprintf_s(
-    char* charconst,
-    std::uint64_t unsignedlonglong,
-    char* charconst2,
-    char* string) noexcept
+    char* destination,
+    SizeT capacity,
+    const char* format,
+    std::va_list argumentList) noexcept
 {
     const auto fn = Resolvevsprintf_s();
     if (!fn)
     {
         return std::unexpected{ fn.error() };
     }
-    return (*fn)(charconst, unsignedlonglong, charconst2, string);
+    return (*fn)(destination, capacity, format, argumentList);
 }
 
-/// @brief Exported ntdll routine `vswprintf_s` (PDB-IPI-verified, ordinal 2508, RVA 0x133E00).
-/// @param wcharTconst [in,out] Source type `wchar_t*`.
-/// @param unsignedlonglong [in] Source type `ULONG64`.
-/// @param wcharTconst2 [in] Source type `wchar_t*`.
-/// @param string [in,out] Source type `PSTR`.
+/// @brief Exported ntdll routine `vswprintf_s` (manual-audited, ordinal 2508, RVA 0x133E00).
+/// @param destination [out] Source type `PWSTR`.
+/// @param capacity [in] Source type `SIZE_T`.
+/// @param format [in] Source type `PCWSTR`.
+/// @param argumentList [in] Source type `va_list`.
 /// @return `std::int32_t`.
+/// @note The destination capacity includes room for the terminator and is measured in wide characters.
 /// @note Win32 callers: `ntdll!swprintf_s`
 using TFnvswprintf_s = std::int32_t(__cdecl*)(
-    wchar_t* wcharTconst,
-    std::uint64_t unsignedlonglong,
-    wchar_t* wcharTconst2,
-    char* string);
+    wchar_t* destination,
+    SizeT capacity,
+    const wchar_t* format,
+    std::va_list argumentList);
 /// @brief Dynamically resolves `vswprintf_s` (build-adaptive, lock-free cached).
 [[nodiscard]] inline std::expected<TFnvswprintf_s, NativeError> Resolvevswprintf_s() noexcept
 {
@@ -3991,17 +4023,17 @@ using TFnvswprintf_s = std::int32_t(__cdecl*)(
     return ResolveExportCached<TFnvswprintf_s>(s_cache, ModuleNames::NtDll, "vswprintf_s");
 }
 [[nodiscard]] inline std::expected<std::int32_t, NativeError> Invokevswprintf_s(
-    wchar_t* wcharTconst,
-    std::uint64_t unsignedlonglong,
-    wchar_t* wcharTconst2,
-    char* string) noexcept
+    wchar_t* destination,
+    SizeT capacity,
+    const wchar_t* format,
+    std::va_list argumentList) noexcept
 {
     const auto fn = Resolvevswprintf_s();
     if (!fn)
     {
         return std::unexpected{ fn.error() };
     }
-    return (*fn)(wcharTconst, unsignedlonglong, wcharTconst2, string);
+    return (*fn)(destination, capacity, format, argumentList);
 }
 
 /// @brief Exported ntdll routine `wcscat` (PDB-IPI-verified, ordinal 2509, RVA 0x12D620).

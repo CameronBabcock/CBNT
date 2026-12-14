@@ -123,14 +123,14 @@ TEST(Func_Cap2_Wave4, Gdi32FullDcBitmapFontMetafileEngLpkUspAndPrint)
     dibInfo.bmiHeader = dib.hdr;
     HBITMAP hDibBmp = GDI::InvokeCreateDIBitmap(memDc.Dc(), &dib.hdr, CBM_INIT, dib.px.data(), &dibInfo, DIB_RGB_COLORS).value_or(nullptr);
     ASSERT_NE(hDibBmp, nullptr);
-    CbNt::Testing::ExpectVoidAbiCall(GDI::InvokeSetBitmapAttributes(std::bit_cast<std::uintptr_t>(hDibBmp), 0), "InvokeSetBitmapAttributes");
-    CbNt::Testing::ExpectVoidAbiCall(GDI::InvokeClearBitmapAttributes(std::bit_cast<std::uintptr_t>(hDibBmp), 0), "InvokeClearBitmapAttributes");
+    CbNt::Testing::ExpectValIn(GDI::InvokeSetBitmapAttributes(std::bit_cast<std::uintptr_t>(hDibBmp), 0), { 0ULL, static_cast<std::uint64_t>(std::bit_cast<std::uintptr_t>(hDibBmp)) }, "InvokeSetBitmapAttributes");
+    CbNt::Testing::ExpectValIn(GDI::InvokeClearBitmapAttributes(std::bit_cast<std::uintptr_t>(hDibBmp), 0), { 0ULL, static_cast<std::uint64_t>(std::bit_cast<std::uintptr_t>(hDibBmp)) }, "InvokeClearBitmapAttributes");
     ::DeleteObject(hDibBmp);
 
     HBRUSH hDibBrPt = GDI::InvokeCreateDIBPatternBrushPt(&dib, DIB_RGB_COLORS).value_or(nullptr);
     ASSERT_NE(hDibBrPt, nullptr);
-    CbNt::Testing::ExpectVoidAbiCall(GDI::InvokeSetBrushAttributes(std::bit_cast<std::uintptr_t>(hDibBrPt), 0), "InvokeSetBrushAttributes");
-    CbNt::Testing::ExpectVoidAbiCall(GDI::InvokeClearBrushAttributes(std::bit_cast<std::uintptr_t>(hDibBrPt), 0), "InvokeClearBrushAttributes");
+    CbNt::Testing::ExpectValIn(GDI::InvokeSetBrushAttributes(std::bit_cast<std::uintptr_t>(hDibBrPt), 0), { 0ULL, static_cast<std::uint64_t>(std::bit_cast<std::uintptr_t>(hDibBrPt)) }, "InvokeSetBrushAttributes");
+    CbNt::Testing::ExpectValIn(GDI::InvokeClearBrushAttributes(std::bit_cast<std::uintptr_t>(hDibBrPt), 0), { 0ULL, static_cast<std::uint64_t>(std::bit_cast<std::uintptr_t>(hDibBrPt)) }, "InvokeClearBrushAttributes");
     ::DeleteObject(hDibBrPt);
 
     HGLOBAL hPackedGlobal = ::GlobalAlloc(GMEM_MOVEABLE, sizeof(dib));
@@ -300,12 +300,12 @@ TEST(Func_Cap2_Wave4, Gdi32FullDcBitmapFontMetafileEngLpkUspAndPrint)
     std::uint64_t uspCache = 0ULL;
     if (GDI::InvokeUspAllocCache(64U, &uspCache).value_or(-1) == 0 && uspCache != 0ULL)
     {
-        CbNt::Testing::ExpectVoidAbiCall(GDI::InvokeUspFreeMem(std::bit_cast<void**>(static_cast<std::uintptr_t>(uspCache))), "InvokeUspFreeMem");
+        CbNt::Testing::ExpectHrOk(GDI::InvokeUspFreeMem(std::bit_cast<void**>(static_cast<std::uintptr_t>(uspCache))), "InvokeUspFreeMem");
     }
     std::uint64_t uspTemp = 0ULL;
     if (GDI::InvokeUspAllocTemp(64U, &uspTemp).value_or(-1) == 0 && uspTemp != 0ULL)
     {
-        CbNt::Testing::ExpectVoidAbiCall(GDI::InvokeUspFreeMem(std::bit_cast<void**>(static_cast<std::uintptr_t>(uspTemp))), "InvokeUspFreeMem");
+        CbNt::Testing::ExpectHrOk(GDI::InvokeUspFreeMem(std::bit_cast<void**>(static_cast<std::uintptr_t>(uspTemp))), "InvokeUspFreeMem");
     }
 
     std::array<std::uint8_t, 64> fakePsa{};
@@ -343,14 +343,14 @@ TEST(Func_Cap2_Wave4, Gdi32FullDcBitmapFontMetafileEngLpkUspAndPrint)
     const wchar_t* noFaceW = L"CbntNoFace";
     EXPECT_EQ(GDI::InvokeEudcLoadLinkW(noFaceW, noFontW, 0U, 0U).value_or(1), 0);
     CbNt::Testing::ExpectValEq(GDI::InvokeEudcUnloadLinkW(std::bit_cast<std::uintptr_t>(noFaceW), std::bit_cast<std::uintptr_t>(&noFontW[0])), 0ULL, "InvokeEudcUnloadLinkW");
-    CbNt::Testing::ExpectVoidAbiCall(GDI::InvokeUnloadNetworkFonts(0U), "InvokeUnloadNetworkFonts");
+    CbNt::Testing::ExpectVoidOk(GDI::InvokeUnloadNetworkFonts(0U), "InvokeUnloadNetworkFonts");
 
     wchar_t noPrnW[] = L"CbntNonexistentPrinter";
     wchar_t docW[] = L"CbntDoc";
     EXPECT_EQ(GDI::InvokeGdiGetSpoolFileHandle(noPrnW, nullptr, docW).value_or(INVALID_HANDLE_VALUE), nullptr);
     EXPECT_EQ(GDI::InvokeGdiPlayEMF(noPrnW, nullptr, docW, nullptr, nullptr).value_or(1), 0);
     std::array<std::uintptr_t, 32> fakeEmfSpool{};
-    CbNt::Testing::ExpectValNe(GDI::InvokeDeleteEMFSpoolData(fakeEmfSpool.data()), 0ULL, "InvokeDeleteEMFSpoolData");
+    CbNt::Testing::ExpectVoidOk(GDI::InvokeDeleteEMFSpoolData(fakeEmfSpool.data()), "InvokeDeleteEMFSpoolData");
     CbNt::Testing::ExpectValEq(GDI::InvokeGdiIsMetaPrintDC(0U), 0ULL, "InvokeGdiIsMetaPrintDC");
     CbNt::Testing::ExpectValEq(GDI::InvokeGdiIsPlayMetafileDC(0U), 0ULL, "InvokeGdiIsPlayMetafileDC");
     CbNt::Testing::ExpectBoolTrue(GDI::InvokeGdiWaitForTextReady(), "InvokeGdiWaitForTextReady");
@@ -384,7 +384,7 @@ TEST(Func_Cap2_Wave4, Gdi32FullDcBitmapFontMetafileEngLpkUspAndPrint)
     CbNt::Testing::ExpectValEq(GDI::InvokecGetTTFFromFOT(noFontW, 0U, dosPathOut.data(), &ttf1, &ttf2, &ttf3, 0), 0ULL, "InvokecGetTTFFromFOT");
     std::uint32_t spoolOut = 0U;
     CbNt::Testing::ExpectPtrNull(GDI::InvokegdiPlaySpoolStream(nullptr, nullptr, nullptr, 0U, &spoolOut, nullptr), "InvokegdiPlaySpoolStream");
-    CbNt::Testing::ExpectValNe(GDI::InvokevFreeUFIHashTable(nullptr, 0), 0ULL, "InvokevFreeUFIHashTable");
+    CbNt::Testing::ExpectVoidOk(GDI::InvokevFreeUFIHashTable(nullptr, 0), "InvokevFreeUFIHashTable");
 }
 
 int ChildWave4Gdi32FullGlobal()

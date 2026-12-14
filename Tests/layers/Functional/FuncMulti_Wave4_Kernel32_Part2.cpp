@@ -2067,8 +2067,8 @@ int ChildW4K32P2TerminateProcess()
     {
         return v.ExitCode();
     }
-    static_cast<void>(K32::InvokeTerminateProcess(::GetCurrentProcess(), 42U));
-    return 198;
+    const auto rTerm = K32::InvokeTerminateProcess(::GetCurrentProcess(), 42U);
+    return (rTerm.has_value() && *rTerm != 0) ? 199 : 198;
 }
 
 const Fix::ChildSpecRegistrar kRegW4K32P2ConsoleIo{ "w4_k32_p2_console_io", &ChildW4K32P2ConsoleIo };
@@ -2085,7 +2085,7 @@ const Fix::ChildSpecRegistrar kRegW4K32P2TermProc{ "w4_k32_p2_terminate_process"
 // 1. File I/O, Overlapped, Scatter/Gather, Locking, Seeking, Directories & _l*
 // ============================================================================
 
-TEST(FuncMulti_Wave4_Kernel32_Part2, FileIoOverlappedScatterGatherLockSeekAndLegacy)
+TEST(Func_Wave4_Kernel32_Part2, FileIoOverlappedScatterGatherLockSeekAndLegacy)
 {
     Fix::ScopedTempDir tmpDir(L"cbnt_w4_k32_file");
     ASSERT_TRUE(tmpDir.Valid());
@@ -2555,7 +2555,7 @@ TEST(FuncMulti_Wave4_Kernel32_Part2, FileIoOverlappedScatterGatherLockSeekAndLeg
 // 2. Private Profile INI & Volatile Registry (HKCU) + TermsrvOpenRegEntry
 // ============================================================================
 
-TEST(FuncMulti_Wave4_Kernel32_Part2, PrivateProfileIniAndVolatileRegistry)
+TEST(Func_Wave4_Kernel32_Part2, PrivateProfileIniAndVolatileRegistry)
 {
     Fix::ScopedTempDir tmpDir(L"cbnt_w4_k32_ini");
     ASSERT_TRUE(tmpDir.Valid());
@@ -2742,7 +2742,7 @@ TEST(FuncMulti_Wave4_Kernel32_Part2, PrivateProfileIniAndVolatileRegistry)
 // 3. Virtual Memory, VirtualLock/Unlock & Bad/Secure Memory Callbacks
 // ============================================================================
 
-TEST(FuncMulti_Wave4_Kernel32_Part2, VirtualMemoryAndMemoryCallbacks)
+TEST(Func_Wave4_Kernel32_Part2, VirtualMemoryAndMemoryCallbacks)
 {
     const HANDLE selfProc = ::GetCurrentProcess();
     constexpr std::size_t kPage = 4096U;
@@ -2832,7 +2832,7 @@ TEST(FuncMulti_Wave4_Kernel32_Part2, VirtualMemoryAndMemoryCallbacks)
 // 4. Synchronization, Waits, Timer Queue & Private Threadpool
 // ============================================================================
 
-TEST(FuncMulti_Wave4_Kernel32_Part2, SynchronizationWaitsTimerQueueAndThreadpool)
+TEST(Func_Wave4_Kernel32_Part2, SynchronizationWaitsTimerQueueAndThreadpool)
 {
     // A. CriticalSection spin count & TryEnterCriticalSection (need=2: uncontended + contended)
     {
@@ -3172,10 +3172,10 @@ TEST(FuncMulti_Wave4_Kernel32_Part2, SynchronizationWaitsTimerQueueAndThreadpool
 // 5. Runtime, Stack/Unwind, Vectored Handlers, XState, SortClose, Debug & uaw_*
 // ============================================================================
 
-TEST(FuncMulti_Wave4_Kernel32_Part2, RuntimeStackUnwindVectoredHandlersXStateAndDebug)
+TEST(Func_Wave4_Kernel32_Part2, RuntimeStackUnwindVectoredHandlersXStateAndDebug)
 {
     // Warm up one-time process-global NLS sort table handles on cold start before strict handle-leak check.
-    static_cast<void>(K32::InvokeSortCloseHandle(nullptr));
+    ExpectVoidOk(K32::InvokeSortCloseHandle(nullptr), "SortCloseHandle[warmup_null]");
     Fix::ScopedHandleLeakGuard leakGuard;
 
     // A. SetLastError & RestoreLastError
@@ -3260,7 +3260,7 @@ TEST(FuncMulti_Wave4_Kernel32_Part2, RuntimeStackUnwindVectoredHandlersXStateAnd
     // F. SortCloseHandle (void-returning NLS close whose generated wrapper models raw scratch EAX/RAX)
     {
         ::SetLastError(0x0000A5A5U);
-        ExpectVoidAbiCall(K32::InvokeSortCloseHandle(nullptr), "SortCloseHandle[void_abi_null]");
+        ExpectVoidOk(K32::InvokeSortCloseHandle(nullptr), "SortCloseHandle[void_abi_null]");
         EXPECT_EQ(::GetLastError(), 0x0000A5A5U);
     }
 
@@ -3381,7 +3381,7 @@ TEST(FuncMulti_Wave4_Kernel32_Part2, RuntimeStackUnwindVectoredHandlersXStateAnd
 //    Low-Integrity Privileged Boundaries, 16-bit Hard Error & TerminateProcess)
 // ============================================================================
 
-TEST(FuncMulti_Wave4_Kernel32_Part2, ChildIsolatedConsoleWerProcessThreadPrivilegedAndTermination)
+TEST(Func_Wave4_Kernel32_Part2, ChildIsolatedConsoleWerProcessThreadPrivilegedAndTermination)
 {
     constexpr std::array<const char*, 6U> kZeroExitSpecs{
         "w4_k32_p2_console_io",

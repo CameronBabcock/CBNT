@@ -1172,7 +1172,7 @@ const Fix::ChildSpecRegistrar kRegW4SsPtdState{ "w4_ucrt_ss_ptd_and_crt_state", 
 // ============================================================================
 // Parent Test 1: Heap Allocators, Heap Walk, & C++ Exception/TypeInfo RAII (11)
 // ============================================================================
-TEST(FuncMulti_Wave4_UcrtBase_StdioString, HeapAllocAndCppRuntimeRaii)
+TEST(Func_Wave4_UcrtBase_StdioString, HeapAllocAndCppRuntimeRaii)
 {
     // A. Base & standard allocators: _malloc_base, _calloc_base, calloc, _expand,
     //    _aligned_malloc, _aligned_offset_malloc, _heapwalk
@@ -1259,7 +1259,7 @@ TEST(FuncMulti_Wave4_UcrtBase_StdioString, HeapAllocAndCppRuntimeRaii)
 // ============================================================================
 // Parent Test 2: All 18 __stdio_common_v* Formatting & Scanning Exports
 // ============================================================================
-TEST(FuncMulti_Wave4_UcrtBase_StdioString, StdioCommonFormattingAndScanning)
+TEST(Func_Wave4_UcrtBase_StdioString, StdioCommonFormattingAndScanning)
 {
     Fix::ScopedHandleLeakGuard handleGuard;
     {
@@ -1437,7 +1437,7 @@ TEST(FuncMulti_Wave4_UcrtBase_StdioString, StdioCommonFormattingAndScanning)
 // ============================================================================
 // Parent Test 3: File Streams, Buffering, Seeking, Word I/O, & Locks RAII (41)
 // ============================================================================
-TEST(FuncMulti_Wave4_UcrtBase_StdioString, FileStreamsBufferingSeekingAndLocksRaii)
+TEST(Func_Wave4_UcrtBase_StdioString, FileStreamsBufferingSeekingAndLocksRaii)
 {
     Fix::ScopedHandleLeakGuard handleGuard;
     {
@@ -1602,7 +1602,7 @@ TEST(FuncMulti_Wave4_UcrtBase_StdioString, FileStreamsBufferingSeekingAndLocksRa
 // ============================================================================
 // Parent Test 4: LowIO, Filesystem, Paths, Stat, Utime, & Find RAII (73)
 // ============================================================================
-TEST(FuncMulti_Wave4_UcrtBase_StdioString, LowIoFilesystemPathsStatUtimeAndFindRaii)
+TEST(Func_Wave4_UcrtBase_StdioString, LowIoFilesystemPathsStatUtimeAndFindRaii)
 {
     Fix::ScopedHandleLeakGuard handleGuard;
     {
@@ -1961,7 +1961,7 @@ TEST(FuncMulti_Wave4_UcrtBase_StdioString, LowIoFilesystemPathsStatUtimeAndFindR
 // ============================================================================
 // Parent Test 5: Pure Narrow/Wide Strings, Case, & Number Conversions (70)
 // ============================================================================
-TEST(FuncMulti_Wave4_UcrtBase_StdioString, PureStringsCaseConversionsAndNumberParsing)
+TEST(Func_Wave4_UcrtBase_StdioString, PureStringsCaseConversionsAndNumberParsing)
 {
     ScopedCLocale locGuard("C");
     ASSERT_TRUE(locGuard.Valid());
@@ -2187,7 +2187,7 @@ TEST(FuncMulti_Wave4_UcrtBase_StdioString, PureStringsCaseConversionsAndNumberPa
 // ============================================================================
 // Parent Test 6: All 97 MBCS / Locale Classification, String, & Conversion APIs
 // ============================================================================
-TEST(FuncMulti_Wave4_UcrtBase_StdioString, MbcsLocaleClassificationStringAndRestartableConversion)
+TEST(Func_Wave4_UcrtBase_StdioString, MbcsLocaleClassificationStringAndRestartableConversion)
 {
     ScopedCLocale locGuard("C");
     ASSERT_TRUE(locGuard.Valid());
@@ -2450,7 +2450,7 @@ TEST(FuncMulti_Wave4_UcrtBase_StdioString, MbcsLocaleClassificationStringAndRest
 // ============================================================================
 // Parent Test 7: Pure Time/Date, Sort/Search, Div, Rand_s, & Subnormals (37)
 // ============================================================================
-TEST(FuncMulti_Wave4_UcrtBase_StdioString, PureTimeDateSortSearchDivRandAndSubnormal)
+TEST(Func_Wave4_UcrtBase_StdioString, PureTimeDateSortSearchDivRandAndSubnormal)
 {
     ScopedCLocale locGuard("C");
     ASSERT_TRUE(locGuard.Valid());
@@ -2667,7 +2667,7 @@ TEST(FuncMulti_Wave4_UcrtBase_StdioString, PureTimeDateSortSearchDivRandAndSubno
 // ============================================================================
 // Parent Test 8: Child-Isolated EH/RTTI, Conio, StdStreams, PTD/State, & GS-Failure
 // ============================================================================
-TEST(FuncMulti_Wave4_UcrtBase_StdioString, ChildIsolatedEhRttiConioStdStreamsPtdAndGsFailure)
+TEST(Func_Wave4_UcrtBase_StdioString, ChildIsolatedEhRttiConioStdStreamsPtdAndGsFailure)
 {
     constexpr std::array<const char*, 4> kOkSpecs{
         "w4_ucrt_ss_eh_rtti",

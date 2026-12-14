@@ -507,7 +507,7 @@ const Fix::ChildSpecRegistrar g_regWave3AdvApi32Raii{ "wave3_advapi32_raii_isola
 // ============================================================================
 // 1. Security, ACLs, SDDL/Domain SDs, Private SDs, Audit, & LSA Closure
 // ============================================================================
-TEST(FuncMulti_Wave3_AdvApi32_Raii, SecurityAclSdAndAuditClosure)
+TEST(Func_Wave3_AdvApi32_Raii, SecurityAclSdAndAuditClosure)
 {
     Fix::ScopedSecurityDescriptor scopedSd;
     ASSERT_TRUE(scopedSd.Valid());
@@ -807,7 +807,7 @@ TEST(FuncMulti_Wave3_AdvApi32_Raii, SecurityAclSdAndAuditClosure)
 // ============================================================================
 // 2. Crypto (SHA-1 / SystemFunction), EFS, Credentials, PerfReg, & BaseReg/RemoteReg
 // ============================================================================
-TEST(FuncMulti_Wave3_AdvApi32_Raii, RegistryPerfCredAndCryptoClosure)
+TEST(Func_Wave3_AdvApi32_Raii, RegistryPerfCredAndCryptoClosure)
 {
     // A. A_SHAUpdate real NIST FIPS 180-1 SHA-1("abc") chunked round-trip
     {
@@ -925,7 +925,7 @@ TEST(FuncMulti_Wave3_AdvApi32_Raii, RegistryPerfCredAndCryptoClosure)
             ADV::InvokeWriteEncryptedFileRaw(std::bit_cast<void*>(&Wave3EfsImportCallback), &importCtx, nullptr),
             "WriteEncryptedFileRaw[real_cb_null_ctx]");
         ExpectVoidOk(ADV::InvokeCloseEncryptedFileRaw(nullptr), "CloseEncryptedFileRaw[null_idempotent]");
-        ExpectVoidAbiCall(ADV::InvokeFreeEncryptedFileKeyInfo(0U), "FreeEncryptedFileKeyInfo[null_idempotent]");
+        ExpectVoidOk(ADV::InvokeFreeEncryptedFileKeyInfo(0U), "FreeEncryptedFileKeyInfo[null_idempotent]");
 
         std::uint32_t wmiBufSz = 0U;
         std::array<std::uint8_t, 64> wmiBuf{};
@@ -970,7 +970,7 @@ TEST(FuncMulti_Wave3_AdvApi32_Raii, RegistryPerfCredAndCryptoClosure)
         ExpectValEq(ADV::InvokeWmiMofEnumerateResourcesA(0U, &mofCntA, &mofBufA), 0ULL, "WmiMofEnumerateResourcesA[all]");
         if (mofBufA != 0ULL)
         {
-            ExpectVoidAbiCall(ADV::InvokeWmiFreeBuffer(std::bit_cast<void*>(static_cast<std::uintptr_t>(mofBufA))), "WmiFreeBuffer[mofA]");
+            ExpectValNe(ADV::InvokeWmiFreeBuffer(std::bit_cast<void*>(static_cast<std::uintptr_t>(mofBufA))), 0ULL, "WmiFreeBuffer[mofA]");
         }
         std::uint32_t mofCntA2 = 0U;
         std::uint64_t mofBufA2 = 0ULL;
@@ -981,14 +981,14 @@ TEST(FuncMulti_Wave3_AdvApi32_Raii, RegistryPerfCredAndCryptoClosure)
             "WmiMofEnumerateResourcesA[bogus_name]");
         if (mofBufA2 != 0ULL)
         {
-            ExpectVoidAbiCall(ADV::InvokeWmiFreeBuffer(std::bit_cast<void*>(static_cast<std::uintptr_t>(mofBufA2))), "WmiFreeBuffer[mofA2]");
+            ExpectValNe(ADV::InvokeWmiFreeBuffer(std::bit_cast<void*>(static_cast<std::uintptr_t>(mofBufA2))), 0ULL, "WmiFreeBuffer[mofA2]");
         }
         std::uint32_t mofCntW = 0U;
         std::uint64_t mofBufW = 0ULL;
         ExpectValEq(ADV::InvokeWmiMofEnumerateResourcesW(0U, &mofCntW, &mofBufW), 0ULL, "WmiMofEnumerateResourcesW[all]");
         if (mofBufW != 0ULL)
         {
-            ExpectVoidAbiCall(ADV::InvokeWmiFreeBuffer(std::bit_cast<void*>(static_cast<std::uintptr_t>(mofBufW))), "WmiFreeBuffer[mofW]");
+            ExpectValNe(ADV::InvokeWmiFreeBuffer(std::bit_cast<void*>(static_cast<std::uintptr_t>(mofBufW))), 0ULL, "WmiFreeBuffer[mofW]");
         }
         std::uint32_t mofCntW2 = 0U;
         std::uint64_t mofBufW2 = 0ULL;
@@ -999,7 +999,7 @@ TEST(FuncMulti_Wave3_AdvApi32_Raii, RegistryPerfCredAndCryptoClosure)
             "WmiMofEnumerateResourcesW[bogus_name]");
         if (mofBufW2 != 0ULL)
         {
-            ExpectVoidAbiCall(ADV::InvokeWmiFreeBuffer(std::bit_cast<void*>(static_cast<std::uintptr_t>(mofBufW2))), "WmiFreeBuffer[mofW2]");
+            ExpectValNe(ADV::InvokeWmiFreeBuffer(std::bit_cast<void*>(static_cast<std::uintptr_t>(mofBufW2))), 0ULL, "WmiFreeBuffer[mofW2]");
         }
 
         // WmiReceiveNotificationsA/W (real stack handle array — zero invalid-pointer AV under Full Page Heap)
@@ -1215,7 +1215,7 @@ TEST(FuncMulti_Wave3_AdvApi32_Raii, RegistryPerfCredAndCryptoClosure)
 // ============================================================================
 // 3. EventLog, ETW/TraceMessage, SCM, WCT, OperationStart, Safer, AppMgmt, WMI, & Isolated Child
 // ============================================================================
-TEST(FuncMulti_Wave3_AdvApi32_Raii, EventLogServiceSaferAndChildIsolated)
+TEST(Func_Wave3_AdvApi32_Raii, EventLogServiceSaferAndChildIsolated)
 {
     Fix::ScopedTempDir tmpDir(L"cbnt_w3_adv");
     ASSERT_TRUE(tmpDir.Valid());
@@ -1392,7 +1392,7 @@ TEST(FuncMulti_Wave3_AdvApi32_Raii, EventLogServiceSaferAndChildIsolated)
 // ============================================================================
 // 4. Second-Mode Negative & Sizing Parity for Core AdvApi32 Round-Trip APIs
 // ============================================================================
-TEST(FuncMulti_Wave3_AdvApi32_Raii, SecondModeParityAndNegativeBoundaries)
+TEST(Func_Wave3_AdvApi32_Raii, SecondModeParityAndNegativeBoundaries)
 {
     Fix::ScopedSecurityDescriptor scopedSd;
     ASSERT_TRUE(scopedSd.Valid());

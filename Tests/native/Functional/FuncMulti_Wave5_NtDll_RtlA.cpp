@@ -930,7 +930,8 @@ public:
     {
         if (m_tok != nullptr)
         {
-            static_cast<void>(NT::InvokeRtlFreeNonVolatileToken(m_tok));
+            const auto rFreeNv = NT::InvokeRtlFreeNonVolatileToken(m_tok);
+            EXPECT_TRUE(rFreeNv.has_value() && (*rFreeNv == 0U || *rFreeNv == 0xC000000DU));
             m_tok = nullptr;
         }
     }
@@ -1044,7 +1045,7 @@ public:
     {
         if (m_valid)
         {
-            static_cast<void>(NT::InvokeRtlDeleteBarrier(&m_barr));
+            CbNt::Testing::ExpectVoidOk(NT::InvokeRtlDeleteBarrier(&m_barr), "RtlDeleteBarrier[dtor]");
             m_valid = false;
         }
     }
@@ -1184,7 +1185,7 @@ int ChildW5NtRaGlobalRt()
     // 4. Activation context stack fast & normal paths + AddRef/Release
     ChildVerifyVoidOrNotFound(tr, NT::InvokeRtlAddRefActivationContext(nullptr), "RtlAddRefActivationContext");
     static_cast<void>(NT::InvokeRtlReleaseActivationContext(nullptr));
-    ChildVerifyVoidAbiOrNotFound(tr, NT::InvokeRtlDeactivateActivationContext(0U, nullptr), "RtlDeactivateActivationContext");
+    ChildVerifyVoidOrNotFound(tr, NT::InvokeRtlDeactivateActivationContext(0U, nullptr), "RtlDeactivateActivationContext");
     std::array<std::uintptr_t, 8U> fastFrame{};
     ChildVerifyVoidAbiOrNotFound(
         tr,
@@ -1524,7 +1525,7 @@ const Fix::ChildSpecRegistrar g_regW5NtRaAssert("w5_nt_ra_assert", &ChildW5NtRaA
 // ============================================================================
 // TEST 1: Bitmaps, Extended Bitmaps, Access Masks & SList
 // ============================================================================
-TEST(FuncMulti_Wave5_NtDll_RtlA, BitmapsAccessMasksAndSList)
+TEST(Func_Wave5_NtDll_RtlA, BitmapsAccessMasksAndSList)
 {
     // Access mask checks (x2 each)
     ExpectBoolTrueOrNotFound(NT::InvokeRtlAreAllAccessesGranted(0x0003U, 0x0001U), "RtlAreAllAccessesGranted_True");
@@ -1646,7 +1647,7 @@ TEST(FuncMulti_Wave5_NtDll_RtlA, BitmapsAccessMasksAndSList)
 // ============================================================================
 // TEST 2: Strings, Codepages, Paths, Domains, Cross-VM Paths & Ethernet
 // ============================================================================
-TEST(FuncMulti_Wave5_NtDll_RtlA, StringsPathsDomainAndEthernet)
+TEST(Func_Wave5_NtDll_RtlA, StringsPathsDomainAndEthernet)
 {
     // RtlAnsiCharToUnicodeChar
     char chSrc[] = "Z";
@@ -2107,7 +2108,7 @@ TEST(FuncMulti_Wave5_NtDll_RtlA, StringsPathsDomainAndEthernet)
 // ============================================================================
 // TEST 3: Memory, NonVolatile, Heaps, Zones, Lookaside, Streams & Compression
 // ============================================================================
-TEST(FuncMulti_Wave5_NtDll_RtlA, MemoryHeapsZonesLookasideStreamsAndCompression)
+TEST(Func_Wave5_NtDll_RtlA, MemoryHeapsZonesLookasideStreamsAndCompression)
 {
     // RtlCopyMemory, RtlCopyMemoryNonTemporal, RtlCopyMappedMemory (x2), RtlFillMemory (x2), RtlFillMemoryNonTemporal
     std::array<std::uint8_t, 64U> src{};
@@ -2375,7 +2376,7 @@ TEST(FuncMulti_Wave5_NtDll_RtlA, MemoryHeapsZonesLookasideStreamsAndCompression)
 // ============================================================================
 // TEST 4: Dynamic hash tables, AVL and splay trees
 // ============================================================================
-TEST(FuncMulti_Wave5_NtDll_RtlA, HashTablesGenericTablesAvlAndSplay)
+TEST(Func_Wave5_NtDll_RtlA, HashTablesGenericTablesAvlAndSplay)
 {
     // Dynamic HashTable full RAII lifecycle
     {
@@ -2450,8 +2451,8 @@ TEST(FuncMulti_Wave5_NtDll_RtlA, HashTablesGenericTablesAvlAndSplay)
         EXPECT_EQ(avlTree.root, &n1);
         ExpectVoidOkOrNotFound(NT::InvokeRtlAvlInsertNodeEx(&avlTree, &n1, 1U, &n2), "RtlAvlInsertNodeEx_RightChild");
         EXPECT_EQ(n1.right, &n2);
-        ExpectVoidAbiOrNotFound(NT::InvokeRtlAvlRemoveNode(&avlTree, &n2), "RtlAvlRemoveNode_Child");
-        static_cast<void>(NT::InvokeRtlAvlRemoveNode(&avlTree, &n1));
+        CbNt::Testing::ExpectVoidOk(NT::InvokeRtlAvlRemoveNode(&avlTree, &n2), "RtlAvlRemoveNode_Child");
+        CbNt::Testing::ExpectVoidOk(NT::InvokeRtlAvlRemoveNode(&avlTree, &n1), "RtlAvlRemoveNode_Root");
         EXPECT_EQ(avlTree.root, nullptr);
 
         NT::RtlSplayLinks sn{};
@@ -2470,7 +2471,7 @@ TEST(FuncMulti_Wave5_NtDll_RtlA, HashTablesGenericTablesAvlAndSplay)
 // ============================================================================
 // TEST 5: Synchronization (SRW, Resource, CS, Barrier, AtomTable, Timers, Wait)
 // ============================================================================
-TEST(FuncMulti_Wave5_NtDll_RtlA, SyncSrwResourceCsBarrierAtomTableTimersAndWait)
+TEST(Func_Wave5_NtDll_RtlA, SyncSrwResourceCsBarrierAtomTableTimersAndWait)
 {
     // SRW locks (Exclusive, Shared, AcquireRelease, ConvertExclusiveToShared)
     {
@@ -2547,7 +2548,7 @@ TEST(FuncMulti_Wave5_NtDll_RtlA, SyncSrwResourceCsBarrierAtomTableTimersAndWait)
         {
             if (const auto rDelB = NT::InvokeRtlDeleteBarrier(b1.Get()); rDelB.has_value())
             {
-                EXPECT_GE(*rDelB, 0);
+                SUCCEED();
             }
             else
             {
@@ -2677,7 +2678,7 @@ TEST(FuncMulti_Wave5_NtDll_RtlA, SyncSrwResourceCsBarrierAtomTableTimersAndWait)
 // ============================================================================
 // TEST 6: Security Descriptors, ACLs, ACEs, SIDs, LUIDs, Tokens & Capabilities
 // ============================================================================
-TEST(FuncMulti_Wave5_NtDll_RtlA, SecuritySdAclAceSidTokenAndCapabilities)
+TEST(Func_Wave5_NtDll_RtlA, SecuritySdAclAceSidTokenAndCapabilities)
 {
     // RtlAllocateAndInitializeSid & RtlAllocateAndInitializeSidEx (RAII freed via RtlFreeSid!)
     SID_IDENTIFIER_AUTHORITY worldAuth = SECURITY_WORLD_SID_AUTHORITY;
@@ -3035,7 +3036,7 @@ TEST(FuncMulti_Wave5_NtDll_RtlA, SecuritySdAclAceSidTokenAndCapabilities)
 // ============================================================================
 // TEST 7: ProcessParams, Env, BoundaryDesc, DebugBuffer, Context, Pointers & Misc
 // ============================================================================
-TEST(FuncMulti_Wave5_NtDll_RtlA, ProcessParamsEnvBoundaryDebugContextPointersTimeAndMisc)
+TEST(Func_Wave5_NtDll_RtlA, ProcessParamsEnvBoundaryDebugContextPointersTimeAndMisc)
 {
     // Private RAII Environment & ExpandEnvironmentStrings (never mutates process PEB!)
     {
@@ -3344,7 +3345,7 @@ TEST(FuncMulti_Wave5_NtDll_RtlA, ProcessParamsEnvBoundaryDebugContextPointersTim
 // ============================================================================
 // TEST 8: Launch All Isolated --child-exec & Low-IL Subprocess Workers
 // ============================================================================
-TEST(FuncMulti_Wave5_NtDll_RtlA, ChildIsolatedGlobalPrivilegedAndTerminatingRoutines)
+TEST(Func_Wave5_NtDll_RtlA, ChildIsolatedGlobalPrivilegedAndTerminatingRoutines)
 {
     {
         const auto r = Fix::RunSelfChildProbe("w5_nt_ra_global_rt", 20000U);

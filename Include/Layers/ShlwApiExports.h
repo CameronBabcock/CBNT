@@ -6351,20 +6351,20 @@ using TFnOrdinal_448 = std::uintptr_t(CBNT_WINAPI*)(std::uint16_t* outputWords);
     return (*fn)(outputWords);
 }
 /// @brief Exact-width types verified against SysWOW64 ret 12 & Build 26340 decomp (Rule-0). (ord=449 | minBuild=26100 | abi=decomp_oracle_verified | syswow64Ret=12B)
-using TFnOrdinal_449 = const char*(CBNT_WINAPI*)(const char* ansiText, char* ansiBuffer, std::size_t* outSize);
+using TFnOrdinal_449 = const char*(CBNT_WINAPI*)(const char* ansiText, char* ansiBuffer, int cchDest);
 [[nodiscard]] inline std::expected<TFnOrdinal_449, LoadError> ResolveOrdinal_449() noexcept
 {
     static std::atomic<void*> s_cache{ nullptr };
     return ResolveLayerOrdinalCached<TFnOrdinal_449>(s_cache, ModuleName, 449U);
 }
-[[nodiscard]] inline std::expected<const char*, LoadError> InvokeOrdinal_449(const char* ansiText, char* ansiBuffer, std::size_t* outSize) noexcept
+[[nodiscard]] inline std::expected<const char*, LoadError> InvokeOrdinal_449(const char* ansiText, char* ansiBuffer, int cchDest) noexcept
 {
     const auto fn = ResolveOrdinal_449();
     if (!fn)
     {
         return std::unexpected{ fn.error() };
     }
-    return (*fn)(ansiText, ansiBuffer, outSize);
+    return (*fn)(ansiText, ansiBuffer, cchDest);
 }
 /// @brief Exact-width types verified against SysWOW64 ret 12 & Build 26340 decomp (Rule-0). (ord=450 | minBuild=26100 | abi=decomp_oracle_verified | syswow64Ret=12B)
 using TFnOrdinal_450 = std::size_t*(CBNT_WINAPI*)(std::size_t* outSize, wchar_t* buffer, std::size_t size);
@@ -11414,13 +11414,13 @@ using TFnSHCreateStreamOnFileW = std::int32_t(CBNT_WINAPI*)(const wchar_t* pszFi
     return ResolveLayerExportCached<void*>(s_cache, ModuleName, "SHCreateStreamWrapper");
 }
 /// @brief Dynamic wrapper for `SHCreateThread` (ord=16 | minBuild=26100 | abi=sdk_oracle_verified | syswow64Ret=16B).
-using TFnSHCreateThread = std::int32_t(CBNT_WINAPI*)(void* pfnThreadProc, void* pData, std::uint32_t flags, void* pfnCallback);
+using TFnSHCreateThread = std::int32_t(CBNT_WINAPI*)(LPTHREAD_START_ROUTINE pfnThreadProc, void* pData, std::uint32_t flags, LPTHREAD_START_ROUTINE pfnCallback);
 [[nodiscard]] inline std::expected<TFnSHCreateThread, LoadError> ResolveSHCreateThread() noexcept
 {
     static std::atomic<void*> s_cache{ nullptr };
     return ResolveLayerExportCached<TFnSHCreateThread>(s_cache, ModuleName, "SHCreateThread");
 }
-[[nodiscard]] inline std::expected<std::int32_t, LoadError> InvokeSHCreateThread(void* pfnThreadProc, void* pData, std::uint32_t flags, void* pfnCallback) noexcept
+[[nodiscard]] inline std::expected<std::int32_t, LoadError> InvokeSHCreateThread(LPTHREAD_START_ROUTINE pfnThreadProc, void* pData, std::uint32_t flags, LPTHREAD_START_ROUTINE pfnCallback) noexcept
 {
     const auto fn = ResolveSHCreateThread();
     if (!fn)
@@ -11446,13 +11446,13 @@ using TFnSHCreateThreadRef = std::int32_t(CBNT_WINAPI*)(std::int32_t* pcRef, voi
     return (*fn)(pcRef, ppunk);
 }
 /// @brief Dynamic wrapper for `SHCreateThreadWithHandle` (ord=615 | minBuild=26100 | abi=sdk_oracle_verified | syswow64Ret=20B).
-using TFnSHCreateThreadWithHandle = std::int32_t(CBNT_WINAPI*)(void* pfnThreadProc, void* pData, std::uint32_t flags, void* pfnCallback, HANDLE* pHandle);
+using TFnSHCreateThreadWithHandle = std::int32_t(CBNT_WINAPI*)(LPTHREAD_START_ROUTINE pfnThreadProc, void* pData, std::uint32_t flags, LPTHREAD_START_ROUTINE pfnCallback, HANDLE* pHandle);
 [[nodiscard]] inline std::expected<TFnSHCreateThreadWithHandle, LoadError> ResolveSHCreateThreadWithHandle() noexcept
 {
     static std::atomic<void*> s_cache{ nullptr };
     return ResolveLayerExportCached<TFnSHCreateThreadWithHandle>(s_cache, ModuleName, "SHCreateThreadWithHandle");
 }
-[[nodiscard]] inline std::expected<std::int32_t, LoadError> InvokeSHCreateThreadWithHandle(void* pfnThreadProc, void* pData, std::uint32_t flags, void* pfnCallback, HANDLE* pHandle) noexcept
+[[nodiscard]] inline std::expected<std::int32_t, LoadError> InvokeSHCreateThreadWithHandle(LPTHREAD_START_ROUTINE pfnThreadProc, void* pData, std::uint32_t flags, LPTHREAD_START_ROUTINE pfnCallback, HANDLE* pHandle) noexcept
 {
     const auto fn = ResolveSHCreateThreadWithHandle();
     if (!fn)

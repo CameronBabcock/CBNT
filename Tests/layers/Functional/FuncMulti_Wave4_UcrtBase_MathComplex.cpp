@@ -396,7 +396,7 @@ static const Fix::ChildSpecRegistrar kRegWave4UcrtMathVar(
 // ============================================================================
 // 1. Complex Multiplication, Legacy _cabs, Accessors, Conjugate, Proj, & Norm
 // ============================================================================
-TEST(FuncMulti_Wave4_UcrtBase_MathComplex, ComplexArithmeticAndBasicAccessors)
+TEST(Func_Wave4_UcrtBase_MathComplex, ComplexArithmeticAndBasicAccessors)
 {
     constexpr double kPiOver4 = 0.785398163397448309616;
     constexpr double kTolD = 1e-12;
@@ -477,7 +477,7 @@ TEST(FuncMulti_Wave4_UcrtBase_MathComplex, ComplexArithmeticAndBasicAccessors)
 // ============================================================================
 // 2. Complex Exponential, Log, Power, Sqrt, Trig, Hyperbolic, & Inverses
 // ============================================================================
-TEST(FuncMulti_Wave4_UcrtBase_MathComplex, ComplexTranscendentalAndInverseIdentities)
+TEST(Func_Wave4_UcrtBase_MathComplex, ComplexTranscendentalAndInverseIdentities)
 {
     constexpr double kA = 0.5;
     constexpr double kB = 0.25;
@@ -616,7 +616,7 @@ TEST(FuncMulti_Wave4_UcrtBase_MathComplex, ComplexTranscendentalAndInverseIdenti
 // ============================================================================
 // 3. Dinkumware Internal Math Helpers (_d*, _fd*, _ld*, and _o_* Twins)
 // ============================================================================
-TEST(FuncMulti_Wave4_UcrtBase_MathComplex, DinkumwareInternalMathHelpers)
+TEST(Func_Wave4_UcrtBase_MathComplex, DinkumwareInternalMathHelpers)
 {
     constexpr double kTolD = 1e-10;
     constexpr double kTolF = 1e-5;
@@ -786,7 +786,7 @@ TEST(FuncMulti_Wave4_UcrtBase_MathComplex, DinkumwareInternalMathHelpers)
 // ============================================================================
 // 4. Standard Math: Difftime, Classification, Bessel, FMA, Rounding, Scaling, NaN
 // ============================================================================
-TEST(FuncMulti_Wave4_UcrtBase_MathComplex, StandardRoundingScalingBesselAndClassification)
+TEST(Func_Wave4_UcrtBase_MathComplex, StandardRoundingScalingBesselAndClassification)
 {
     constexpr double kTolD = 1e-10;
     constexpr double kTolF = 1e-5;
@@ -969,7 +969,7 @@ TEST(FuncMulti_Wave4_UcrtBase_MathComplex, StandardRoundingScalingBesselAndClass
 // ============================================================================
 // 5. Float-to-String (_ecvt/_fcvt/_gcvt) & String-to-Float (atof/strtod/wcstod)
 // ============================================================================
-TEST(FuncMulti_Wave4_UcrtBase_MathComplex, FloatStringConversionsAndLocaleParsing)
+TEST(Func_Wave4_UcrtBase_MathComplex, FloatStringConversionsAndLocaleParsing)
 {
     constexpr double kTolD = 1e-10;
     constexpr double kTolF = 1e-5;
@@ -1148,7 +1148,7 @@ TEST(FuncMulti_Wave4_UcrtBase_MathComplex, FloatStringConversionsAndLocaleParsin
 // ============================================================================
 // 6. Variadic File Open (_open/_wopen/_sopen/_wsopen/_o__sopen) & Child Probe
 // ============================================================================
-TEST(FuncMulti_Wave4_UcrtBase_MathComplex, VariadicFileOpenAndChildIsolatedExecSpawn)
+TEST(Func_Wave4_UcrtBase_MathComplex, VariadicFileOpenAndChildIsolatedExecSpawn)
 {
     Fix::ScopedTempDir tmpDir(L"cbnt_w4_open");
     ASSERT_TRUE(tmpDir.Valid());

@@ -1605,8 +1605,8 @@ int ChildConsoleApis()
 
     // 6. CmdBatNotification (start + end pair; void-returning ABI on Windows 10/11)
     {
-        v.VerifyVoidAbiCall(K32::InvokeCmdBatNotification(1), "CmdBatNotification[start]");
-        v.VerifyVoidAbiCall(K32::InvokeCmdBatNotification(0), "CmdBatNotification[end]");
+        { const auto r1 = K32::InvokeCmdBatNotification(1); v.VerifyCond(r1.has_value() && *r1 >= 0, "CmdBatNotification[start]"); }
+        { const auto r0 = K32::InvokeCmdBatNotification(0); v.VerifyCond(r0.has_value() && *r0 >= 0, "CmdBatNotification[end]"); }
     }
 
     conBuf.Reset();
@@ -2046,19 +2046,19 @@ int ChildBasepInternals()
     //    BasepFreeActivationTokenInfo / BasepFreeAppCompatData / BasepReleaseAppXContext /
     //    BasepReleasePackagedAppInfo (x2) / BasepReleaseSxsCreateProcessUtilityStruct
     {
-        v.VerifyVoidAbiCall(K32::InvokeBaseFreeAppCompatDataForProcessWorker(nullptr),
+        v.VerifyVoid(K32::InvokeBaseFreeAppCompatDataForProcessWorker(nullptr),
             "BaseFreeAppCompatDataForProcessWorker[null]");
-        v.VerifyVoidAbiCall(K32::InvokeBasepFreeActivationContextActivationBlock(nullptr),
+        v.VerifyVoid(K32::InvokeBasepFreeActivationContextActivationBlock(nullptr),
             "BasepFreeActivationContextActivationBlock[null]");
 
         // BasepFreeActivationTokenInfo unconditionally dereferences arg1 as { HANDLE token; void* pkgInfo; }.
         alignas(16) std::array<std::uintptr_t, 4> zeroTokInfo{};
-        v.VerifyVoidAbiCall(K32::InvokeBasepFreeActivationTokenInfo(PtrBits(zeroTokInfo.data())),
+        v.VerifyHrOk(K32::InvokeBasepFreeActivationTokenInfo(PtrBits(zeroTokInfo.data())),
             "BasepFreeActivationTokenInfo[zeroed_struct]");
         v.VerifyCond(zeroTokInfo[0] == 0U && zeroTokInfo[1] == 0U,
             "BasepFreeActivationTokenInfo[remains_zeroed]");
 
-        v.VerifyVoidAbiCall(K32::InvokeBasepFreeAppCompatData(nullptr, nullptr, nullptr),
+        v.VerifyVoid(K32::InvokeBasepFreeAppCompatData(nullptr, nullptr, nullptr),
             "BasepFreeAppCompatData[nulls]");
 
         // BasepReleaseAppXContext (-> AppXReleaseAppXContext) unconditionally dereferences arg1:
@@ -2074,8 +2074,20 @@ int ChildBasepInternals()
             "BasepReleasePackagedAppInfo[null_2]");
 
         std::array<std::uint64_t, 64> zeroUtil{};
-        v.VerifyVoidAbiCall(K32::InvokeBasepReleaseSxsCreateProcessUtilityStruct(zeroUtil.data()),
-            "BasepReleaseSxsCreateProcessUtilityStruct[zeroed_struct]");
+#if defined(_M_X64)
+        HANDLE hSxsEv = ::CreateEventW(nullptr, TRUE, FALSE, nullptr);
+        if (hSxsEv != nullptr) { zeroUtil[10] = static_cast<std::uint64_t>(std::bit_cast<std::uintptr_t>(hSxsEv)); }
+#endif
+        v.VerifyStatusZeroOrNeg(K32::InvokeBasepReleaseSxsCreateProcessUtilityStruct(zeroUtil.data()),
+            "BasepReleaseSxsCreateProcessUtilityStruct[live_handle_close]");
+#if defined(_M_X64)
+        if (hSxsEv != nullptr)
+        {
+            DWORD hFlags = 0U;
+            v.VerifyCond(::GetHandleInformation(hSxsEv, &hFlags) == 0,
+                "BasepReleaseSxsCreateProcessUtilityStruct[handle_closed]");
+        }
+#endif
     }
 
     // 5. BaseWriteErrorElevationRequiredEvent
@@ -2112,8 +2124,8 @@ int ChildBasepInternals()
             if (rSxs.has_value() && *rSxs >= 0)
             {
                 void* const utilPtr = (sizeof(void*) == 8U) ? lowUtilPage.Get() : static_cast<void*>(outUtil.data());
-                static_cast<void>(K32::InvokeBasepReleaseSxsCreateProcessUtilityStruct(
-                    static_cast<std::uint64_t*>(utilPtr)));
+                v.VerifyStatusZeroOrNeg(K32::InvokeBasepReleaseSxsCreateProcessUtilityStruct(
+                    static_cast<std::uint64_t*>(utilPtr)), "BasepReleaseSxsCreateProcessUtilityStruct[cleanup]");
             }
         }
     }
@@ -2177,7 +2189,7 @@ int ChildBasepInternals()
             v.VerifyWin32Err(rFp1, "BasepGetPackageActivationTokenForFilePath2[null_err]");
             if (*rFp1 == 0U)
             {
-                static_cast<void>(K32::InvokeBasepFreeActivationTokenInfo(PtrBits(tokOut1.data())));
+                v.VerifyHrOk(K32::InvokeBasepFreeActivationTokenInfo(PtrBits(tokOut1.data())), "BasepFreeActivationTokenInfo[tok1]");
             }
         }
         else
@@ -2191,7 +2203,7 @@ int ChildBasepInternals()
                 "BasepGetPackageActivationTokenForFilePath2[empty_status]");
             if (*rFp2 == 0U)
             {
-                static_cast<void>(K32::InvokeBasepFreeActivationTokenInfo(PtrBits(tokOut2.data())));
+                v.VerifyHrOk(K32::InvokeBasepFreeActivationTokenInfo(PtrBits(tokOut2.data())), "BasepFreeActivationTokenInfo[tok2]");
             }
         }
         else
@@ -2210,7 +2222,7 @@ int ChildBasepInternals()
             v.VerifyWin32Err(rSxsT1, "BasepGetPackageActivationTokenForSxS2[null_err]");
             if (*rSxsT1 == 0U)
             {
-                static_cast<void>(K32::InvokeBasepFreeActivationTokenInfo(PtrBits(sxsTok1.data())));
+                v.VerifyHrOk(K32::InvokeBasepFreeActivationTokenInfo(PtrBits(sxsTok1.data())), "BasepFreeActivationTokenInfo[sxs1]");
             }
         }
         else
@@ -2224,7 +2236,7 @@ int ChildBasepInternals()
                 "BasepGetPackageActivationTokenForSxS2[empty_status]");
             if (*rSxsT2 == 0U)
             {
-                static_cast<void>(K32::InvokeBasepFreeActivationTokenInfo(PtrBits(sxsTok2.data())));
+                v.VerifyHrOk(K32::InvokeBasepFreeActivationTokenInfo(PtrBits(sxsTok2.data())), "BasepFreeActivationTokenInfo[sxs2]");
             }
         }
         else
@@ -2304,7 +2316,7 @@ int ChildBasepInternals()
         v.VerifyBoolFalse(rQac, "BasepQueryAppCompat[null_inputs]");
         if (p1 != nullptr || p2 != nullptr)
         {
-            static_cast<void>(K32::InvokeBasepFreeAppCompatData(p1, p2, nullptr));
+            v.VerifyVoid(K32::InvokeBasepFreeAppCompatData(p1, p2, nullptr), "BasepFreeAppCompatData[cleanup]");
         }
     }
 
@@ -2350,7 +2362,7 @@ static const Fix::ChildSpecRegistrar kRegBasepInternals("w4_k32_p1_basep_interna
 // ============================================================================
 // 1. Synchronization: SRWLocks, Critical Sections, InitOnce, InterlockedSList
 // ============================================================================
-TEST(FuncMulti_Wave4_Kernel32_Part1, SynchronizationLocksInitOnceAndSList)
+TEST(Func_Wave4_Kernel32_Part1, SynchronizationLocksInitOnceAndSList)
 {
     Fix::ScopedHandleLeakGuard handleGuard;
     {
@@ -2485,7 +2497,7 @@ TEST(FuncMulti_Wave4_Kernel32_Part1, SynchronizationLocksInitOnceAndSList)
 // ============================================================================
 // 2. Sync Objects (Events/Mutexes/Timers/Jobs/IOCP), Atoms, & Pointer Encoding
 // ============================================================================
-TEST(FuncMulti_Wave4_Kernel32_Part1, SyncObjectsEventsMutexesTimersJobsIocpAtomsAndPointers)
+TEST(Func_Wave4_Kernel32_Part1, SyncObjectsEventsMutexesTimersJobsIocpAtomsAndPointers)
 {
     Fix::ScopedHandleLeakGuard handleGuard;
     {
@@ -2735,7 +2747,7 @@ TEST(FuncMulti_Wave4_Kernel32_Part1, SyncObjectsEventsMutexesTimersJobsIocpAtoms
 // ============================================================================
 // 3. Activation Contexts, Global/Local/Heap Memory, Enclaves, & K32 PSAPI
 // ============================================================================
-TEST(FuncMulti_Wave4_Kernel32_Part1, ActivationContextsHeapGlobalLocalMemoryEnclavesAndPsapi)
+TEST(Func_Wave4_Kernel32_Part1, ActivationContextsHeapGlobalLocalMemoryEnclavesAndPsapi)
 {
     // A. ActivateActCtx / DeactivateActCtx / ActivateActCtxWorker / DeactivateActCtxWorker
     {
@@ -2986,7 +2998,7 @@ TEST(FuncMulti_Wave4_Kernel32_Part1, ActivationContextsHeapGlobalLocalMemoryEncl
 // ============================================================================
 // 4. Files, Directories, Links, Copy/Move/Delete, BackupSeek, Locks, FindNext
 // ============================================================================
-TEST(FuncMulti_Wave4_Kernel32_Part1, FileDirectoriesCopyMoveDeleteLinksBackupLocksFindAndCancelIo)
+TEST(Func_Wave4_Kernel32_Part1, FileDirectoriesCopyMoveDeleteLinksBackupLocksFindAndCancelIo)
 {
     // A first CopyFile2 in a fresh process retains process-wide handles.
     // Initialize that path independently. A second copy and all wrapper calls
@@ -3481,7 +3493,7 @@ TEST(FuncMulti_Wave4_Kernel32_Part1, FileDirectoriesCopyMoveDeleteLinksBackupLoc
 // ============================================================================
 // 5. Transacted File/Directory/Link/Copy/Move/Delete (Live KTM Rollback + Neg)
 // ============================================================================
-TEST(FuncMulti_Wave4_Kernel32_Part1, TransactedFileDirectoryLinkCopyMoveAndDeleteOperations)
+TEST(Func_Wave4_Kernel32_Part1, TransactedFileDirectoryLinkCopyMoveAndDeleteOperations)
 {
     Fix::ScopedTempDir dir(L"w4_k32_tx");
     ASSERT_TRUE(dir.Valid());
@@ -3588,7 +3600,7 @@ TEST(FuncMulti_Wave4_Kernel32_Part1, TransactedFileDirectoryLinkCopyMoveAndDelet
 // ============================================================================
 // 6. Windows IoRing Builders & Live End-to-End Round-Trip (Server 2022 Safe)
 // ============================================================================
-TEST(FuncMulti_Wave4_Kernel32_Part1, IoRingSubmissionBuildersAndEndToEndRoundTrip)
+TEST(Func_Wave4_Kernel32_Part1, IoRingSubmissionBuildersAndEndToEndRoundTrip)
 {
     Fix::ScopedTempDir dir(L"w4_k32_ioring");
     ASSERT_TRUE(dir.Valid());
@@ -3761,7 +3773,7 @@ TEST(FuncMulti_Wave4_Kernel32_Part1, IoRingSubmissionBuildersAndEndToEndRoundTri
 // ============================================================================
 // 7. Threadpool Lifecycle, TimerQueue, BindIoCompletionCallback, APC, WorkItem
 // ============================================================================
-TEST(FuncMulti_Wave4_Kernel32_Part1, ThreadpoolTimerQueueApcAndWorkItemLifecycle)
+TEST(Func_Wave4_Kernel32_Part1, ThreadpoolTimerQueueApcAndWorkItemLifecycle)
 {
     // A. Private Threadpool + CleanupGroup + Work + CallbackMayRunLong + LeaveCS/FreeLib/Disassociate
     {
@@ -4011,7 +4023,7 @@ TEST(FuncMulti_Wave4_Kernel32_Part1, ThreadpoolTimerQueueApcAndWorkItemLifecycle
 // ============================================================================
 // 8. Threads, Fibers, FLS, Profiling, Libraries, & PE Resources
 // ============================================================================
-TEST(FuncMulti_Wave4_Kernel32_Part1, ThreadsFibersFlsProfilingLibrariesAndResources)
+TEST(Func_Wave4_Kernel32_Part1, ThreadsFibersFlsProfilingLibrariesAndResources)
 {
     // A. CreateThread / CreateRemoteThread / CreateRemoteThreadEx
     {
@@ -4336,7 +4348,7 @@ TEST(FuncMulti_Wave4_Kernel32_Part1, ThreadsFibersFlsProfilingLibrariesAndResour
 // ============================================================================
 // 9. System Info, Locale, TimeZone, NLS, PSS, Elevation, & Read-Only Queries
 // ============================================================================
-TEST(FuncMulti_Wave4_Kernel32_Part1, SystemInfoLocaleTimeZoneNlsPssElevationAndQueries)
+TEST(Func_Wave4_Kernel32_Part1, SystemInfoLocaleTimeZoneNlsPssElevationAndQueries)
 {
     // Warm up one-time process-global NLS / TimeZone / UI-language registry & section cache handles before strict leak check.
     {
@@ -4594,7 +4606,7 @@ TEST(FuncMulti_Wave4_Kernel32_Part1, SystemInfoLocaleTimeZoneNlsPssElevationAndQ
 // ============================================================================
 // 10. Child-Isolated Console, Process-Global, Basep, CtrlRoutine, & Fatal APIs
 // ============================================================================
-TEST(FuncMulti_Wave4_Kernel32_Part1, ChildIsolatedConsoleProcessGlobalBasepAndTerminatingApis)
+TEST(Func_Wave4_Kernel32_Part1, ChildIsolatedConsoleProcessGlobalBasepAndTerminatingApis)
 {
     auto runOkChild = [](const char* spec) {
         const auto r = Fix::RunSelfChildProbe(spec, 20000U);

@@ -151,8 +151,8 @@ int ChildK32GlobalState()
 
 int ChildK32Exit51()
 {
-    static_cast<void>(KB::InvokeExitProcess(51U));
-    return 1;
+    const auto rExit = KB::InvokeExitProcess(51U);
+    return (rExit.has_value() && *rExit == 0) ? 99 : 1;
 }
 
 int ChildK32Exit52()

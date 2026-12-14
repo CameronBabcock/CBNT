@@ -5455,20 +5455,21 @@ using TFnFlushTraceW = std::uint32_t(CBNT_WINAPI*)(std::uint64_t traceId, const 
     return (*fn)(traceId, instanceName, properties);
 }
 /// @brief Dynamic wrapper for `FreeEncryptedFileKeyInfo` (ord=1285 | minBuild=26100 | abi=decomp_oracle_verified | syswow64Ret=4B).
-using TFnFreeEncryptedFileKeyInfo = std::uintptr_t(CBNT_WINAPI*)(std::uintptr_t contextValue);
+using TFnFreeEncryptedFileKeyInfo =void(CBNT_WINAPI*)(std::uintptr_t contextValue);
 [[nodiscard]] inline std::expected<TFnFreeEncryptedFileKeyInfo, LoadError> ResolveFreeEncryptedFileKeyInfo() noexcept
 {
     static std::atomic<void*> s_cache{ nullptr };
     return ResolveLayerExportCached<TFnFreeEncryptedFileKeyInfo>(s_cache, ModuleName, "FreeEncryptedFileKeyInfo");
 }
-[[nodiscard]] inline std::expected<std::uintptr_t, LoadError> InvokeFreeEncryptedFileKeyInfo(std::uintptr_t contextValue) noexcept
+[[nodiscard]] inline std::expected<void, LoadError> InvokeFreeEncryptedFileKeyInfo(std::uintptr_t contextValue) noexcept
 {
     const auto fn = ResolveFreeEncryptedFileKeyInfo();
     if (!fn)
     {
         return std::unexpected{ fn.error() };
     }
-    return (*fn)(contextValue);
+    (*fn)(contextValue);
+    return {};
 }
 /// @brief Dynamic wrapper for `FreeEncryptedFileMetadata` (ord=1286 | minBuild=26100 | abi=sdk_oracle_verified | syswow64Ret=4B).
 using TFnFreeEncryptedFileMetadata = void(CBNT_WINAPI*)(std::uint8_t* pbMetadata);

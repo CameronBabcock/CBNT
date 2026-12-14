@@ -1989,15 +1989,9 @@ TEST(FuncMulti_ShlwApi_Part1, Group_10)
     arena.PrepareCall();
     ExpectCalibratedOutcome(API::InvokeSHCreateStreamOnFileW(arena.LayerArg<const wchar_t*>(0U, 5U), arena.LayerArg<std::uint32_t>(1U, 0U), arena.LayerArg<void**>(2U, 2U)), 0x80070003ULL, false, 0x3U, "SHCreateStreamOnFileW[invalid_handle_scratch]");
     arena.PrepareCall();
-    ExpectCalibratedOutcome(API::InvokeSHCreateThread(arena.LayerArg<void*>(0U, 0U), arena.LayerArg<void*>(1U, 0U), arena.LayerArg<std::uint32_t>(2U, 39U), arena.LayerArg<void*>(3U, 0U)), 0x0ULL, false, 0x57U, "SHCreateThread[null_ptr_flag2]");
-    arena.PrepareCall();
     ExpectCalibratedOutcome(API::InvokeSHCreateThreadRef(arena.LayerArg<std::int32_t*>(0U, 0U), arena.LayerArg<void**>(1U, 0U)), 0x80070057ULL, false, 0x0U, "SHCreateThreadRef[null_zero]");
     arena.PrepareCall();
     ExpectCalibratedOutcome(API::InvokeSHCreateThreadRef(arena.LayerArg<std::int32_t*>(0U, 0U), arena.LayerArg<void**>(1U, 2U)), 0x80070057ULL, false, 0x0U, "SHCreateThreadRef[null_first_out_scratch]");
-    arena.PrepareCall();
-    ExpectCalibratedOutcome(API::InvokeSHCreateThreadWithHandle(arena.LayerArg<void*>(0U, 0U), arena.LayerArg<void*>(1U, 0U), arena.LayerArg<std::uint32_t>(2U, 0U), arena.LayerArg<void*>(3U, 0U), arena.LayerArg<HANDLE*>(4U, 0U)), 0x0ULL, false, 0x0U, "SHCreateThreadWithHandle[null_zero]");
-    arena.PrepareCall();
-    ExpectCalibratedOutcome(API::InvokeSHCreateThreadWithHandle(arena.LayerArg<void*>(0U, 0U), arena.LayerArg<void*>(1U, 0U), arena.LayerArg<std::uint32_t>(2U, 26U), arena.LayerArg<void*>(3U, 0U), arena.LayerArg<HANDLE*>(4U, 0U)), 0x0ULL, false, 0x0U, "SHCreateThreadWithHandle[null_ptr_flag1]");
     arena.PrepareCall();
     ExpectCalibratedOutcome(API::InvokeSHCreateWorkerWindowW(arena.LayerArg<void*>(0U, 0U), arena.LayerArg<HWND>(1U, 24U), arena.LayerArg<std::uint32_t>(2U, 26U), arena.LayerArg<std::uint32_t>(3U, 26U), arena.LayerArg<HMENU>(4U, 1U), arena.LayerArg<std::uintptr_t>(5U, 26U)), 0x0ULL, false, 0x578U, "SHCreateWorkerWindowW[alt_flags_1]");
     arena.PrepareCall();

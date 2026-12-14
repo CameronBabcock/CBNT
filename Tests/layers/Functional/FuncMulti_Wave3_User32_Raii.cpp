@@ -443,8 +443,9 @@ int ChildWave3User32RaiiIsolated()
             "UserRegisterWowHandlers[retired_stub]");
         v.VerifyBoolFalse(U32::InvokeUser32InitializeImmEntryTable(1), "User32InitializeImmEntryTable[bad_magic_1]");
         std::array<std::uintptr_t, 8> lpkZero{};
-        v.VerifyVoidAbiCall(
+        v.VerifyNe(
             U32::InvokeInitializeLpkHooks(std::bit_cast<std::uintptr_t>(lpkZero.data())),
+            ~std::uint64_t{ 0ULL },
             "InitializeLpkHooks[zero_table]");
         std::array<std::uint32_t, 32> badUah{};
         badUah[0] = 4U;
@@ -634,7 +635,7 @@ const Fix::ChildSpecRegistrar kRegWave3User32Rim{ "wave3_user32_rim_failfast", &
 // 1. In-Process Safe RAII Verification: Windows, POINT Queries, Menus, Classes,
 //    Timers, Icons, Enums, Messages, Clipboard Queries, Formatting & Waits
 // ============================================================================
-TEST(FuncMulti_Wave3_User32_Raii, WindowPointMenuClassAndTimerClosure)
+TEST(Func_Wave3_User32_Raii, WindowPointMenuClassAndTimerClosure)
 {
     Fix::ScopedMessageWindow msgWin;
     ASSERT_TRUE(msgWin.Valid());
@@ -1011,7 +1012,7 @@ TEST(FuncMulti_Wave3_User32_Raii, WindowPointMenuClassAndTimerClosure)
 // 2. Child-Isolated Verification: Modal UI, Broadcasts, Clipboard, Display,
 //    Input, Desktop/WinSta, Process-Global Hooks & RIM FailFast Tombstone
 // ============================================================================
-TEST(FuncMulti_Wave3_User32_Raii, ChildIsolatedUser32RaiiClosure)
+TEST(Func_Wave3_User32_Raii, ChildIsolatedUser32RaiiClosure)
 {
     const auto rIso = Fix::RunSelfChildProbe("wave3_user32_raii_isolated", 15000U);
     ASSERT_TRUE(rIso.launched) << rIso.output;
@@ -1027,7 +1028,7 @@ TEST(FuncMulti_Wave3_User32_Raii, ChildIsolatedUser32RaiiClosure)
 // ============================================================================
 // 3. Second-Mode Negative & Alternate-Arg Parity for Core User32 APIs
 // ============================================================================
-TEST(FuncMulti_Wave3_User32_Raii, SecondModeParityAndNegativeBoundaries)
+TEST(Func_Wave3_User32_Raii, SecondModeParityAndNegativeBoundaries)
 {
     Fix::ScopedMessageWindow msgWin;
     ASSERT_TRUE(msgWin.Valid());

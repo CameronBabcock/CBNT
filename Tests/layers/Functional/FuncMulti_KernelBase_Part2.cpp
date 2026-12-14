@@ -1690,13 +1690,13 @@ TEST(FuncMulti_KernelBase_Part2, Group_08)
     arena.PrepareCall();
     ExpectCalibratedOutcome(API::InvokeProductIdFromPackageFamilyName(arena.LayerArg<std::uintptr_t>(0U, 25U), arena.LayerArg<std::uintptr_t>(1U, 25U)), 0x32ULL, false, 0x0U, "ProductIdFromPackageFamilyName[alt_flags_invalid]");
     arena.PrepareCall();
-    ExpectCalibratedOutcome(API::InvokePsmEqualApplication(arena.LayerArg<const wchar_t*>(0U, 7U), arena.LayerArg<const wchar_t*>(1U, 7U)), 0x0ULL, false, 0x0U, "PsmEqualApplication[size_query_zero_buf]");
+    CbNt::Testing::ExpectBoolTrue(API::InvokePsmEqualApplication(L"CbntPkgA+App1", L"CbntPkgA+App1"), "PsmEqualApplication[equal]");
     arena.PrepareCall();
-    ExpectCalibratedOutcome(API::InvokePsmEqualApplication(arena.LayerArg<const wchar_t*>(0U, 5U), arena.LayerArg<const wchar_t*>(1U, 5U)), 0x0ULL, false, 0x0U, "PsmEqualApplication[invalid_handle_scratch]");
+    CbNt::Testing::ExpectBoolFalse(API::InvokePsmEqualApplication(L"CbntPkgA+App1", L"CbntPkgA+App2"), "PsmEqualApplication[unequal]");
     arena.PrepareCall();
-    ExpectCalibratedOutcome(API::InvokePsmEqualPackage(arena.LayerArg<const wchar_t*>(0U, 7U), arena.LayerArg<const wchar_t*>(1U, 7U)), 0x0ULL, false, 0x0U, "PsmEqualPackage[size_query_zero_buf]");
+    CbNt::Testing::ExpectBoolTrue(API::InvokePsmEqualPackage(L"CbntPkgA+App1", L"CbntPkgA+App2"), "PsmEqualPackage[equal]");
     arena.PrepareCall();
-    ExpectCalibratedOutcome(API::InvokePsmEqualPackage(arena.LayerArg<const wchar_t*>(0U, 43U), arena.LayerArg<const wchar_t*>(1U, 43U)), 0x0ULL, false, 0x0U, "PsmEqualPackage[sized_scratch_buf]");
+    CbNt::Testing::ExpectBoolFalse(API::InvokePsmEqualPackage(L"CbntPkgA+App1", L"CbntPkgB+App1"), "PsmEqualPackage[unequal]");
     arena.PrepareCall();
     ExpectCalibratedOutcome(API::InvokePsmGetApplicationNameFromKey(arena.LayerArg<const wchar_t*>(0U, 7U), arena.LayerArg<char*>(1U, 0U), arena.LayerArg<std::uint32_t*>(2U, 0U)), 0xC000090AULL, false, 0x0U, "PsmGetApplicationNameFromKey[size_query_zero_buf]");
     arena.PrepareCall();
@@ -1727,9 +1727,9 @@ TEST(FuncMulti_KernelBase_Part2, Group_09)
     arena.PrepareCall();
     ExpectCalibratedOutcome(API::InvokePsmGetPackageFullNameFromKey(arena.LayerArg<const wchar_t*>(0U, 43U), arena.LayerArg<char*>(1U, 2U), arena.LayerArg<std::uint32_t*>(2U, 2U)), 0xC000090AULL, false, 0x0U, "PsmGetPackageFullNameFromKey[sized_scratch_buf]");
     arena.PrepareCall();
-    ExpectCalibratedOutcome(API::InvokePsmIsChildKey(arena.LayerArg<const wchar_t*>(0U, 7U), arena.LayerArg<const wchar_t*>(1U, 7U)), 0x0ULL, false, 0x0U, "PsmIsChildKey[size_query_zero_buf]");
+    CbNt::Testing::ExpectBoolFalse(API::InvokePsmIsChildKey(L"CbntPkgA+App1", L"CbntPkgA+App1"), "PsmIsChildKey[same_non_dynamic]");
     arena.PrepareCall();
-    ExpectCalibratedOutcome(API::InvokePsmIsChildKey(arena.LayerArg<const wchar_t*>(0U, 43U), arena.LayerArg<const wchar_t*>(1U, 43U)), 0x0ULL, false, 0x0U, "PsmIsChildKey[sized_scratch_buf]");
+    CbNt::Testing::ExpectBoolFalse(API::InvokePsmIsChildKey(L"CbntPkgA+App1", L"CbntPkgA+App2"), "PsmIsChildKey[different_app]");
     arena.PrepareCall();
     ExpectCalibratedOutcome(API::InvokePsmIsDynamicKey(arena.LayerArg<const wchar_t*>(0U, 7U)), 0x0ULL, false, 0x0U, "PsmIsDynamicKey[size_query_zero_buf]");
     arena.PrepareCall();
@@ -2064,7 +2064,7 @@ TEST(FuncMulti_KernelBase_Part2, Group_10)
     arena.PrepareCall();
     ExpectCalibratedOutcome(API::InvokeRegKrnGetAppKeyLoaded(), 0x0ULL, false, 0x0U, "RegKrnGetAppKeyLoaded[zero_arg_idempotent]");
     arena.PrepareCall();
-    ExpectCalibratedOutcome(API::InvokeRegKrnGetTermsrvRegistryExtensionFlags(), 0x0ULL, false, 0x0U, "RegKrnGetTermsrvRegistryExtensionFlags[zero_arg_idempotent]");
+    { const auto rT = API::InvokeRegKrnGetTermsrvRegistryExtensionFlags(); ASSERT_TRUE(rT.has_value()); EXPECT_EQ((static_cast<std::uint64_t>(*rT) & ~0xFFFFFFFFULL), 0ULL); }
     arena.PrepareCall();
     ExpectCalibratedOutcome(API::InvokeRegKrnSetDllHasThreadStateGlobal(arena.LayerArg<std::int32_t>(0U, 26U)), 0x0ULL, false, 0x0U, "RegKrnSetDllHasThreadStateGlobal[alt_flags_1]");
     arena.PrepareCall();

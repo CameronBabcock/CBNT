@@ -10,7 +10,7 @@ Bottom-up clean-room MSDN-style + Build `10.0.26340.10032` control-flow referenc
 
 **Kind:** `OrdinalOnly` | **Ordinal:** `3` | **RVA:** `0x1AC20` | **CC:** `stdcall` | **x86 stack:** `8B`
 
-Executes Win32/Shell path utility `file exists def ext a` operation in `shlwapi.dll` (ANSI narrow-character variant) (exported by ordinal `#3`; PDB symbol `PathFileExistsDefExtA`); delegates to `kernelbase!PathIsUNCServerA`, `kernelbase!PathIsUNCServerShareA`, `shlwapi!PathFileExistsDefExtAndAttributesA`; reaches syscall(s) `NtAlertThreadByThreadIdEx`, `NtQueryVirtualMemory`, `NtSetInformationThread`.
+By-ordinal export `PathFileExistsDefExtA` (ordinal #3) in `shlwapi.dll` implements file exists def ext (ANSI multi-byte variant); invokes `kernelbase!PathIsUNCServerA`, `kernelbase!PathIsUNCServerShareA`, `shlwapi!PathFileExistsDefExtAndAttributesA`; reaches syscall(s) `NtAlertThreadByThreadIdEx`, `NtQueryVirtualMemory` and returns HRESULT.
 
 - **Internal Behavior / Modes:** Straight-line execution (~9 decompiled lines, zero internal branches).
 - **Direct Callees:** `kernelbase!PathIsUNCServerA`, `kernelbase!PathIsUNCServerShareA`, `shlwapi!PathFileExistsDefExtAndAttributesA`
@@ -35,7 +35,7 @@ if (res.has_value() && (*res >= 0)) { /* consume *res */ }
 
 **Kind:** `OrdinalOnly` | **Ordinal:** `4` | **RVA:** `0x3940` | **CC:** `stdcall` | **x86 stack:** `8B`
 
-Executes Win32/Shell path utility `file exists def ext w` operation in `shlwapi.dll` (UTF-16 wide-character variant) (exported by ordinal `#4`; PDB symbol `PathFileExistsDefExtW`); delegates to `kernelbase!PathIsUNCServerW`, `kernelbase!PathIsUNCServerShareW`, `shlwapi!PathFileExistsDefExtAndAttributesW`.
+By-ordinal export `PathFileExistsDefExtW` (ordinal #4) in `shlwapi.dll` implements file exists def ext (UTF-16 wide-character variant); invokes `kernelbase!PathIsUNCServerW`, `kernelbase!PathIsUNCServerShareW`, `shlwapi!PathFileExistsDefExtAndAttributesW` and returns HRESULT.
 
 - **Internal Behavior / Modes:** Straight-line execution (~9 decompiled lines, zero internal branches).
 - **Direct Callees:** `kernelbase!PathIsUNCServerW`, `kernelbase!PathIsUNCServerShareW`, `shlwapi!PathFileExistsDefExtAndAttributesW`
@@ -113,7 +113,7 @@ if (res.has_value() && (*res >= 0)) { /* consume *res */ }
 
 **Kind:** `OrdinalOnly` | **Ordinal:** `11` | **RVA:** `0x2AF90` | **CC:** `stdcall` | **x86 stack:** `20B`
 
-Maps handle within the Windows Shell (exported by ordinal `#11`; PDB symbol `SHMapHandle`); delegates to `shcore!SHMapHandle`.
+By-ordinal export `SHMapHandle` (ordinal #11) in `shlwapi.dll` maps handle; invokes `shcore!SHMapHandle` and returns object handle.
 
 - **Internal Behavior / Modes:** Thin forwarding/tail-call wrapper delegating directly to inner implementation.
 - **Direct Callees:** `shcore!SHMapHandle`
@@ -154,7 +154,7 @@ const bool retired = (desc != nullptr) && CbNt::Layers::IsRetiredForwarder(*desc
 
 **Kind:** `OrdinalOnly` | **Ordinal:** `17` | **RVA:** `0x9A30` | **CC:** `stdcall` | **x86 stack:** `8B`
 
-Writes data block list within the Windows Shell (exported by ordinal `#17`; PDB symbol `SHWriteDataBlockList`); delegates to `shcore!IStream_Write`.
+By-ordinal export `SHWriteDataBlockList` (ordinal #17) in `shlwapi.dll` writes data block list; invokes `shcore!IStream_Write` and returns HRESULT.
 
 - **Internal Behavior / Modes:** Validates nullable/required pointer parameter(s) before body execution.
 - **Direct Callees:** `shcore!IStream_Write`
@@ -164,7 +164,7 @@ Writes data block list within the Windows Shell (exported by ordinal `#17`; PDB 
 | # | Parameter | Type | Dir | Size (x64/x86) | Description |
 | ---: | :--- | :--- | :---: | :---: | :--- |
 | 0 | `context` | `void*` | `in, opt` | `8/4B` | Pointer (`void*`) referencing context storage. |
-| 1 | `outValue` | `std::uint32_t*` | `out` | `8/4B` | Pointer (`std::uint32_t*`) to caller-supplied storage receiving out value on output. |
+| 1 | `pv` | `std::uint32_t*` | `out` | `8/4B` | Writable `std::uint32_t*` destination populated by `Ordinal_17` with Shell utility output data. |
 
 - **Returns:** `HRESULT` / `SECURITY_STATUS` (`0` = `S_OK` / `ERROR_SUCCESS`; negative values indicate failure) or boolean/count per API convention.
 - **Status and boundary behavior** Propagates return/error status from invoked callee(s).
@@ -178,7 +178,7 @@ if (res.has_value() && (*res >= 0)) { /* consume *res */ }
 
 **Kind:** `OrdinalOnly` | **Ordinal:** `18` | **RVA:** `0x3BC0` | **CC:** `stdcall` | **x86 stack:** `8B`
 
-Reads data block list within the Windows Shell (exported by ordinal `#18`; PDB symbol `SHReadDataBlockList`); delegates to `kernelbase!LocalAlloc`, `kernelbase!LocalReAlloc`, `ntdll!memmove`, `kernelbase!LocalFree`; reaches syscall(s) `NtAlertThreadByThreadIdEx`, `NtAllocateVirtualMemory`, `NtContinueEx`.
+By-ordinal export `SHReadDataBlockList` (ordinal #18) in `shlwapi.dll` reads data block list; invokes `kernelbase!LocalAlloc`, `kernelbase!LocalReAlloc`, `ntdll!memmove`; reaches syscall(s) `NtAlertThreadByThreadIdEx`, `NtAllocateVirtualMemory` and returns HRESULT.
 
 - **Internal Behavior / Modes:** Dynamically allocates temporary or output heap memory; Validates nullable/required pointer parameter(s) before body execution.
 - **Direct Callees:** `kernelbase!LocalAlloc`, `kernelbase!LocalReAlloc`, `ntdll!memmove`, `kernelbase!LocalFree`, `shlwapi!IDListContainerIsConsistent`, `shlwapi!StringCbLengthW`
@@ -188,7 +188,7 @@ Reads data block list within the Windows Shell (exported by ordinal `#18`; PDB s
 
 | # | Parameter | Type | Dir | Size (x64/x86) | Description |
 | ---: | :--- | :--- | :---: | :---: | :--- |
-| 0 | `param` | `std::int64_t*` | `in` | `8/4B` | Pointer (`std::int64_t*`) referencing param storage. |
+| 0 | `shlwDataPtr` | `std::int64_t*` | `in` | `8/4B` | `std::int64_t*` Shell utility argument consumed by `Ordinal_18` when dispatching through `LocalAlloc`. |
 | 1 | `context` | `void*` | `in, opt` | `8/4B` | Pointer (`void*`) referencing context storage. |
 
 - **Returns:** `HRESULT` / `SECURITY_STATUS` (`0` = `S_OK` / `ERROR_SUCCESS`; negative values indicate failure) or boolean/count per API convention.
@@ -226,7 +226,7 @@ if (res.has_value()) { /* consume *res */ }
 
 **Kind:** `OrdinalOnly` | **Ordinal:** `20` | **RVA:** `0x6D20` | **CC:** `stdcall` | **x86 stack:** `8B`
 
-Adds data block within the Windows Shell (exported by ordinal `#20`; PDB symbol `SHAddDataBlock`); delegates to `kernelbase!LocalAlloc`, `kernelbase!LocalReAlloc`, `ntdll!memmove`; reaches syscall(s) `NtAlertThreadByThreadIdEx`, `NtAllocateVirtualMemory`, `NtContinueEx`.
+By-ordinal export `SHAddDataBlock` (ordinal #20) in `shlwapi.dll` adds data block; invokes `kernelbase!LocalAlloc`, `kernelbase!LocalReAlloc`, `ntdll!memmove`; reaches syscall(s) `NtAlertThreadByThreadIdEx`, `NtAllocateVirtualMemory` and returns HRESULT.
 
 - **Internal Behavior / Modes:** Dynamically allocates temporary or output heap memory; Validates nullable/required pointer parameter(s) before body execution.
 - **Direct Callees:** `kernelbase!LocalAlloc`, `kernelbase!LocalReAlloc`, `ntdll!memmove`
@@ -251,7 +251,7 @@ if (res.has_value() && (*res >= 0)) { /* consume *res */ }
 
 **Kind:** `OrdinalOnly` | **Ordinal:** `21` | **RVA:** `0x8950` | **CC:** `stdcall` | **x86 stack:** `8B`
 
-Removes data block within the Windows Shell (exported by ordinal `#21`; PDB symbol `SHRemoveDataBlock`); delegates to `ntdll!memmove`, `kernelbase!LocalSize`, `kernelbase!LocalReAlloc`, `kernelbase!LocalFree`; reaches syscall(s) `NtAlertThreadByThreadIdEx`, `NtAllocateVirtualMemory`, `NtContinue`.
+By-ordinal export `SHRemoveDataBlock` (ordinal #21) in `shlwapi.dll` removes data block; invokes `ntdll!memmove`, `kernelbase!LocalSize`, `kernelbase!LocalReAlloc`; reaches syscall(s) `NtAlertThreadByThreadIdEx`, `NtAllocateVirtualMemory` and returns HRESULT.
 
 - **Internal Behavior / Modes:** Validates nullable/required pointer parameter(s) before body execution.
 - **Direct Callees:** `ntdll!memmove`, `kernelbase!LocalSize`, `kernelbase!LocalReAlloc`, `kernelbase!LocalFree`
@@ -275,7 +275,7 @@ if (res.has_value() && (*res >= 0)) { /* consume *res */ }
 
 **Kind:** `OrdinalOnly` | **Ordinal:** `22` | **RVA:** `0x71B0` | **CC:** `stdcall` | **x86 stack:** `8B`
 
-Searches for data block within the Windows Shell (exported by ordinal `#22`; PDB symbol `SHFindDataBlock`); invoked by `windows.storage!CShellLink::CopyDataBlock`, `windows.storage!CShellLink::GetPath`, `windows.storage!CShellLink::GetValue`.
+By-ordinal export `SHFindDataBlock` (ordinal #22) in `shlwapi.dll` searches for data block; is called by `windows.storage!CShellLink::CopyDataBlock`, `windows.storage!CShellLink::GetPath`.
 
 - **Internal Behavior / Modes:** Validates nullable/required pointer parameter(s) before body execution.
 - **Callers (14 across corpus):** `windows.storage!CShellLink::CopyDataBlock`, `windows.storage!CShellLink::GetPath`, `windows.storage!CShellLink::GetValue`, `windows.storage!CShellLink::OnCreating`, `windows.storage!CShellLink::_DecodeSpecialFolder`, `windows.storage!CShellLink::_EncodeSpecialFolder`
@@ -283,7 +283,7 @@ Searches for data block within the Windows Shell (exported by ordinal `#22`; PDB
 
 | # | Parameter | Type | Dir | Size (x64/x86) | Description |
 | ---: | :--- | :--- | :---: | :---: | :--- |
-| 0 | `outValue` | `std::uint32_t*` | `out` | `8/4B` | Pointer (`std::uint32_t*`) to caller-supplied storage receiving out value on output. |
+| 0 | `shlwValueOut` | `std::uint32_t*` | `out` | `8/4B` | Writable `std::uint32_t*` destination populated by `Ordinal_22` with Shell utility output data. |
 | 1 | `value` | `std::int32_t` | `in` | `4/4B` | Value parameter (`std::int32_t`) specifying value. |
 
 - **Returns:** `std::uint32_t*`: valid handle/pointer on success, or `nullptr` on failure.
@@ -298,7 +298,7 @@ if (res.has_value() && (*res != nullptr)) { /* consume *res */ }
 
 **Kind:** `OrdinalOnly` | **Ordinal:** `23` | **RVA:** `0x24320` | **CC:** `stdcall` | **x86 stack:** `12B`
 
-Executes Windows Shell `string from guida` operation in `shlwapi.dll` (exported by ordinal `#23`; PDB symbol `SHStringFromGUIDA`); delegates to `shlwapi!SHStringFromGUIDW`, `shcore!SHUnicodeToAnsi`.
+By-ordinal export `SHStringFromGUIDA` (ordinal #23) in `shlwapi.dll` implements string from GUIDA; invokes `shlwapi!SHStringFromGUIDW`, `shcore!SHUnicodeToAnsi` and returns HRESULT.
 
 - **Internal Behavior / Modes:** Executes 2 conditional branch(es) and 0 loop(s) across ~17 decompiled lines.
 - **Direct Callees:** `shlwapi!SHStringFromGUIDW`, `shcore!SHUnicodeToAnsi`
@@ -323,7 +323,7 @@ if (res.has_value() && (*res >= 0)) { /* consume *res */ }
 
 **Kind:** `OrdinalOnly` | **Ordinal:** `24` | **RVA:** `0x30B0` | **CC:** `stdcall` | **x86 stack:** `12B`
 
-Executes Windows Shell `string from guidw` operation in `shlwapi.dll` (exported by ordinal `#24`; PDB symbol `SHStringFromGUIDW`); invoked by `accessibilitycpl!CControlPanelPage::Notify`, `actioncentercpl!CControlPanelPage::Notify`, `appresolver!sub_180031174`.
+By-ordinal export `SHStringFromGUIDW` (ordinal #24) in `shlwapi.dll` implements string from GUIDW; is called by `accessibilitycpl!CControlPanelPage::Notify`, `actioncentercpl!CControlPanelPage::Notify` and returns HRESULT.
 
 - **Internal Behavior / Modes:** Executes 11 conditional branch(es) and 1 loop(s) across ~160 decompiled lines.
 - **Callers (157 across corpus):** `accessibilitycpl!CControlPanelPage::Notify`, `actioncentercpl!CControlPanelPage::Notify`, `appresolver!sub_180031174`, `autoplay!sub_18000C6B0`, `comdlg32!CFileOpenSave::SetClientGuid`, `dxp!sub_180007214`
@@ -332,7 +332,7 @@ Executes Windows Shell `string from guidw` operation in `shlwapi.dll` (exported 
 | # | Parameter | Type | Dir | Size (x64/x86) | Description |
 | ---: | :--- | :--- | :---: | :---: | :--- |
 | 0 | `inputBuffer` | `const void*` | `in` | `8/4B` | Read-only pointer (`const void*`) supplying input buffer input data. |
-| 1 | `param` | `std::uint16_t*` | `in` | `8/4B` | Pointer to a writable UTF-16LE wide-character buffer for param. |
+| 1 | `pwszSrc` | `std::uint16_t*` | `in` | `8/4B` | `std::uint16_t*` argument (`pwszSrc`) recovered from cross-module export declaration for Shell utility routine `Ordinal_24`. |
 | 2 | `value` | `std::int32_t` | `in` | `4/4B` | Value parameter (`std::int32_t`) specifying value. |
 
 - **Returns:** `HRESULT` / `SECURITY_STATUS` (`0` = `S_OK` / `ERROR_SUCCESS`; negative values indicate failure) or boolean/count per API convention.
@@ -388,7 +388,7 @@ if (res.has_value() && (*res >= 0)) { /* consume *res */ }
 
 **Kind:** `OrdinalOnly` | **Ordinal:** `27` | **CC:** `stdcall` | **x86 stack:** `4B` | **Forwards to:** `user32.IsCharLowerW`
 
-Tests whether char lower w within the Win32 USER subsystem (UTF-16 wide-character variant); delegates to `kernelbase!IsCharLowerW`. (Forwarded directly from `shlwapi!Ordinal_27` to `user32.IsCharLowerW`.)
+Export `Ordinal_27` in `shlwapi.dll` implements ordinal 27; it resolves at load time via PE export forwarding to `user32.IsCharLowerW`; reaches `user32!IsCharLowerW`.
 
 - **Internal Behavior / Modes:** PE export forwarder resolving to `user32!IsCharLowerW`; Thin forwarding/tail-call wrapper delegating directly to inner implementation.
 - **Direct Callees:** `user32!IsCharLowerW`
@@ -542,7 +542,7 @@ Retrieves string type3 ex w within the Shell lightweight utilities (UTF-16 wide-
 
 | # | Parameter | Type | Dir | Size (x64/x86) | Description |
 | ---: | :--- | :--- | :---: | :---: | :--- |
-| 0 | `param` | `std::uint16_t*` | `in` | `8/4B` | Pointer to a writable UTF-16LE wide-character buffer for param. |
+| 0 | `shlwDataPtr` | `std::uint16_t*` | `in` | `8/4B` | `std::uint16_t*` Shell utility argument supplied to `Ordinal_35` (slot 0). |
 | 1 | `value` | `std::int32_t` | `in` | `4/4B` | Value parameter (`std::int32_t`) specifying value. |
 | 2 | `outputWords` | `std::uint16_t*` | `out` | `8/4B` | Pointer to a writable UTF-16LE wide-character buffer for output words. |
 
@@ -1230,7 +1230,7 @@ if (res.has_value() && (*res >= 0)) { /* consume *res */ }
 
 **Kind:** `OrdinalOnly` | **Ordinal:** `64` | **CC:** `stdcall` | **x86 stack:** `16B` | **Forwards to:** `KERNEL32.EnumResourceNamesW`
 
-Enumerates resource names w within the Win32 Kernel32 layer (UTF-16 wide-character variant); delegates to `kernelbase!EnumResourceNamesW`. (Forwarded directly from `shlwapi!Ordinal_64` to `KERNEL32.EnumResourceNamesW`.)
+Export `Ordinal_64` in `shlwapi.dll` implements ordinal 64; it resolves at load time via PE export forwarding to `KERNEL32.EnumResourceNamesW`; reaches `kernel32!EnumResourceNamesW`.
 
 - **Internal Behavior / Modes:** PE export forwarder resolving to `kernel32!EnumResourceNamesW`; Thin forwarding/tail-call wrapper delegating directly to inner implementation.
 - **Direct Callees:** `kernel32!EnumResourceNamesW`
@@ -1276,7 +1276,7 @@ if (res.has_value() && (*res != nullptr)) { /* consume *res */ }
 
 **Kind:** `OrdinalOnly` | **Ordinal:** `66` | **CC:** `stdcall` | **x86 stack:** `12B` | **Forwards to:** `KERNEL32.FindResourceW`
 
-Searches for resource w within the Win32 Kernel32 layer (UTF-16 wide-character variant); delegates to `kernelbase!FindResourceW`; reaches syscall(s) `NtAlertThreadByThreadIdEx`, `NtAllocateVirtualMemory`, `NtContinueEx`. (Forwarded directly from `shlwapi!Ordinal_66` to `KERNEL32.FindResourceW`.)
+Export `Ordinal_66` in `shlwapi.dll` implements ordinal 66; it resolves at load time via PE export forwarding to `KERNEL32.FindResourceW`; reaches `kernel32!FindResourceW` and transitions through `NtAlertThreadByThreadIdEx`, `NtAllocateVirtualMemory`.
 
 - **Internal Behavior / Modes:** PE export forwarder resolving to `kernel32!FindResourceW`; Thin forwarding/tail-call wrapper delegating directly to inner implementation.
 - **Direct Callees:** `kernel32!FindResourceW`
@@ -2606,7 +2606,7 @@ if (res.has_value() && (*res >= 0)) { /* consume *res */ }
 
 **Kind:** `OrdinalOnly` | **Ordinal:** `121` | **RVA:** `0x2ACE0` | **CC:** `stdcall` | **x86 stack:** `8B`
 
-Deletes key wrap w within the Windows Registry (UTF-16 wide-character variant) (exported by ordinal `#121`; PDB symbol `RegDeleteKeyWrapW`); delegates to `kernelbase!RegDeleteKeyExW` (deletes a subkey and its values from the specified platform-specific view of the registry); reaches syscall(s) `NtAlertThreadByThreadIdEx`, `NtTerminateProcess`, `NtWaitForAlertByThreadId`.
+By-ordinal export `RegDeleteKeyWrapW` (ordinal #121) in `shlwapi.dll` deletes key wrap (UTF-16 wide-character variant); invokes `kernelbase!RegDeleteKeyExW`; reaches syscall(s) `NtAlertThreadByThreadIdEx`, `NtTerminateProcess` and returns HRESULT.
 
 - **Internal Behavior / Modes:** Thin forwarding/tail-call wrapper delegating directly to inner implementation.
 - **Direct Callees:** `kernelbase!RegDeleteKeyExW`
@@ -2645,7 +2645,7 @@ const bool retired = (desc != nullptr) && CbNt::Layers::IsRetiredForwarder(*desc
 
 **Kind:** `OrdinalOnly` | **Ordinal:** `123` | **RVA:** `0x2AD20` | **CC:** `stdcall` | **x86 stack:** `32B`
 
-Enumerates key ex wrap w within the Windows Registry (UTF-16 wide-character variant) (exported by ordinal `#123`; PDB symbol `RegEnumKeyExWrapW`); delegates to `kernelbase!RegEnumKeyExW` (enumerates the subkeys of the specified open registry key); reaches syscall(s) `NtAlertThreadByThreadIdEx`, `NtTerminateProcess`, `NtWaitForAlertByThreadId`.
+By-ordinal export `RegEnumKeyExWrapW` (ordinal #123) in `shlwapi.dll` enumerates key extended wrap (UTF-16 wide-character variant); invokes `kernelbase!RegEnumKeyExW`; reaches syscall(s) `NtAlertThreadByThreadIdEx`, `NtTerminateProcess` and returns HRESULT.
 
 - **Internal Behavior / Modes:** Straight-line execution (~15 decompiled lines, zero internal branches).
 - **Direct Callees:** `kernelbase!RegEnumKeyExW`
@@ -2660,7 +2660,7 @@ Enumerates key ex wrap w within the Windows Registry (UTF-16 wide-character vari
 | 3 | `name2` | `std::uint32_t*` | `in` | `8/4B` | Pointer (`std::uint32_t*`) referencing name2 storage. |
 | 4 | `reserved` | `std::uint32_t*` | `in, opt` | `8/4B` | Reserved ABI parameter (`std::uint32_t*`); ignored by the retired stub. |
 | 5 | `wideBuffer` | `wchar_t*` | `inout` | `8/4B` | Pointer to a writable UTF-16LE wide-character buffer for wide buffer. |
-| 6 | `outValue` | `std::uint32_t*` | `out` | `8/4B` | Pointer (`std::uint32_t*`) to caller-supplied storage receiving out value on output. |
+| 6 | `shlwValueOut` | `std::uint32_t*` | `out` | `8/4B` | Writable `std::uint32_t*` destination populated by `Ordinal_123` with Shell utility output data. |
 | 7 | `lastWriteTime` | `void*` | `in` | `8/4B` | Pointer (`void*`) referencing last write time storage. |
 
 - **Returns:** `HRESULT` / `SECURITY_STATUS` (`0` = `S_OK` / `ERROR_SUCCESS`; negative values indicate failure) or boolean/count per API convention.
@@ -2679,7 +2679,7 @@ if (res.has_value() && (*res >= 0)) { /* consume *res */ }
 
 **Kind:** `OrdinalOnly` | **Ordinal:** `124` | **RVA:** `0x2ADE0` | **CC:** `stdcall` | **x86 stack:** `12B`
 
-Opens a handle or reference to key wrap w within the Windows Registry (UTF-16 wide-character variant) (exported by ordinal `#124`; PDB symbol `RegOpenKeyWrapW`); delegates to `kernelbase!RegOpenKeyExW` (opens the specified registry key); reaches syscall(s) `NtAlertThreadByThreadIdEx`, `NtTerminateProcess`, `NtWaitForAlertByThreadId`.
+By-ordinal export `RegOpenKeyWrapW` (ordinal #124) in `shlwapi.dll` opens key wrap (UTF-16 wide-character variant); invokes `kernelbase!RegOpenKeyExW`; reaches syscall(s) `NtAlertThreadByThreadIdEx`, `NtTerminateProcess` and returns HRESULT.
 
 - **Internal Behavior / Modes:** Thin forwarding/tail-call wrapper delegating directly to inner implementation.
 - **Direct Callees:** `kernelbase!RegOpenKeyExW`
@@ -2690,7 +2690,7 @@ Opens a handle or reference to key wrap w within the Windows Registry (UTF-16 wi
 | ---: | :--- | :--- | :---: | :---: | :--- |
 | 0 | `key` | `HKEY` | `in, opt` | `8/4B` | Handle (`HKEY`) identifying the target key. |
 | 1 | `text` | `const wchar_t*` | `in` | `8/4B` | Pointer to a null-terminated UTF-16LE wide string specifying text. |
-| 2 | `param` | `HKEY*` | `in` | `8/4B` | Pointer (`HKEY*`) referencing param storage. |
+| 2 | `shlwDataPtr` | `HKEY*` | `in` | `8/4B` | `HKEY*` Shell utility argument consumed by `Ordinal_124` when dispatching through `RegOpenKeyExW`. |
 
 - **Returns:** `HRESULT` / `SECURITY_STATUS` (`0` = `S_OK` / `ERROR_SUCCESS`; negative values indicate failure) or boolean/count per API convention.
 - **Possible Error / Status Codes:** `ERROR_SUCCESS`, `ERROR_FILE_NOT_FOUND`, `ERROR_INVALID_HANDLE`, `ERROR_INVALID_PARAMETER`, `ERROR_NOACCESS`, `ERROR_MORE_DATA`, `ERROR_NO_MORE_FILES`, `ERROR_WAKE_SYSTEM_DEBUGGER`, `STATUS_SINGLE_STEP`, `STATUS_GUARD_PAGE_VIOLATION`, `STATUS_DATATYPE_MISALIGNMENT`, `STATUS_BREAKPOINT`, `STATUS_BUFFER_OVERFLOW`, `STATUS_NO_MORE_FILES`, `STATUS_WAKE_SYSTEM_DEBUGGER`, `STATUS_THREAD_IS_TERMINATING`
@@ -2740,15 +2740,15 @@ Queries info key wrap w within the Windows Registry (UTF-16 wide-character varia
 | ---: | :--- | :--- | :---: | :---: | :--- |
 | 0 | `key` | `HKEY` | `in, opt` | `8/4B` | Handle (`HKEY`) identifying the target key. |
 | 1 | `buffer` | `wchar_t*` | `inout` | `8/4B` | Pointer to a writable UTF-16LE wide-character buffer for buffer. |
-| 2 | `outValue` | `std::uint32_t*` | `out` | `8/4B` | Pointer (`std::uint32_t*`) to caller-supplied storage receiving out value on output. |
-| 3 | `outValue2` | `std::uint32_t*` | `out` | `8/4B` | Pointer (`std::uint32_t*`) to caller-supplied storage receiving out value2 on output. |
-| 4 | `outValue3` | `std::uint32_t*` | `out` | `8/4B` | Pointer (`std::uint32_t*`) to caller-supplied storage receiving out value3 on output. |
-| 5 | `outValue4` | `std::uint32_t*` | `out` | `8/4B` | Pointer (`std::uint32_t*`) to caller-supplied storage receiving out value4 on output. |
-| 6 | `outValue5` | `std::uint32_t*` | `out` | `8/4B` | Pointer (`std::uint32_t*`) to caller-supplied storage receiving out value5 on output. |
-| 7 | `outValue6` | `std::uint32_t*` | `out` | `8/4B` | Pointer (`std::uint32_t*`) to caller-supplied storage receiving out value6 on output. |
-| 8 | `outValue7` | `std::uint32_t*` | `out` | `8/4B` | Pointer (`std::uint32_t*`) to caller-supplied storage receiving out value7 on output. |
-| 9 | `outValue8` | `std::uint32_t*` | `out` | `8/4B` | Pointer (`std::uint32_t*`) to caller-supplied storage receiving out value8 on output. |
-| 10 | `outValue9` | `std::uint32_t*` | `out` | `8/4B` | Pointer (`std::uint32_t*`) to caller-supplied storage receiving out value9 on output. |
+| 2 | `shlwValueOut` | `std::uint32_t*` | `out` | `8/4B` | Writable `std::uint32_t*` destination populated by `Ordinal_126` with Shell utility output data. |
+| 3 | `shlwValueOutPrimary` | `std::uint32_t*` | `out` | `8/4B` | Writable `std::uint32_t*` destination populated by `Ordinal_126` with Shell utility output data. |
+| 4 | `shlwValueOutSecondary` | `std::uint32_t*` | `out` | `8/4B` | Writable `std::uint32_t*` destination populated by `Ordinal_126` with Shell utility output data. |
+| 5 | `shlwValueOutTertiary` | `std::uint32_t*` | `out` | `8/4B` | Writable `std::uint32_t*` destination populated by `Ordinal_126` with Shell utility output data. |
+| 6 | `shlwValueOutQuaternary` | `std::uint32_t*` | `out` | `8/4B` | Writable `std::uint32_t*` destination populated by `Ordinal_126` with Shell utility output data. |
+| 7 | `shlwValueOutExtra` | `std::uint32_t*` | `out` | `8/4B` | Writable `std::uint32_t*` destination populated by `Ordinal_126` with Shell utility output data. |
+| 8 | `shlwValueOutAux` | `std::uint32_t*` | `out` | `8/4B` | Writable `std::uint32_t*` destination populated by `Ordinal_126` with Shell utility output data. |
+| 9 | `shlwValueOutAlt` | `std::uint32_t*` | `out` | `8/4B` | Writable `std::uint32_t*` destination populated by `Ordinal_126` with Shell utility output data. |
+| 10 | `shlwValueOutNext` | `std::uint32_t*` | `out` | `8/4B` | Writable `std::uint32_t*` destination populated by `Ordinal_126` with Shell utility output data. |
 | 11 | `context` | `void*` | `in, opt` | `8/4B` | Pointer (`void*`) referencing context storage. |
 
 - **Returns:** `HRESULT` / `SECURITY_STATUS` (`0` = `S_OK` / `ERROR_SUCCESS`; negative values indicate failure) or boolean/count per API convention.
@@ -2772,7 +2772,7 @@ if (res.has_value() && (*res >= 0)) { /* consume *res */ }
 
 **Kind:** `OrdinalOnly` | **Ordinal:** `127` | **RVA:** `0x2AEB0` | **CC:** `stdcall` | **x86 stack:** `16B`
 
-Queries value wrap w within the Windows Registry (UTF-16 wide-character variant) (exported by ordinal `#127`; PDB symbol `RegQueryValueWrapW`); delegates to `advapi32!RegQueryValueW` (retrieves the data associated with the default or unnamed value of a specified registry key); reaches syscall(s) `NtAlertThreadByThreadIdEx`, `NtTerminateProcess`, `NtWaitForAlertByThreadId`.
+By-ordinal export `RegQueryValueWrapW` (ordinal #127) in `shlwapi.dll` queries value wrap (UTF-16 wide-character variant); invokes `advapi32!RegQueryValueW`; reaches syscall(s) `NtAlertThreadByThreadIdEx`, `NtTerminateProcess` and returns HRESULT.
 
 - **Internal Behavior / Modes:** Thin forwarding/tail-call wrapper delegating directly to inner implementation.
 - **Direct Callees:** `advapi32!RegQueryValueW`
@@ -3410,7 +3410,7 @@ const bool retired = (desc != nullptr) && CbNt::Layers::IsRetiredForwarder(*desc
 
 **Kind:** `OrdinalOnly` | **Ordinal:** `162` | **RVA:** `0x164A0` | **CC:** `stdcall` | **x86 stack:** `8B`
 
-Truncates string within the Windows Shell (exported by ordinal `#162`; PDB symbol `SHTruncateString`); delegates to `kernelbase!SHTruncateString`; reaches syscall(s) `NtAlertThreadByThreadIdEx`, `NtQueryVirtualMemory`, `NtSetInformationThread`.
+By-ordinal export `SHTruncateString` (ordinal #162) in `shlwapi.dll` implements truncate string; invokes `kernelbase!SHTruncateString`; reaches syscall(s) `NtAlertThreadByThreadIdEx`, `NtQueryVirtualMemory`.
 
 - **Internal Behavior / Modes:** Thin forwarding/tail-call wrapper delegating directly to inner implementation.
 - **Direct Callees:** `kernelbase!SHTruncateString`
@@ -3434,7 +3434,7 @@ if (res.has_value()) { /* consume *res */ }
 
 **Kind:** `OrdinalOnly` | **Ordinal:** `165` | **RVA:** `0xAD10` | **CC:** `stdcall` | **x86 stack:** `16B`
 
-Updates or configures window bits within the Windows Shell (exported by ordinal `#165`; PDB symbol `SHSetWindowBits`); delegates to `user32!GetWindowLongW`, `user32!SetWindowLongW`; reaches syscall(s) `NtAlertThreadByThreadIdEx`, `NtQueryVirtualMemory`, `NtSetInformationThread`.
+By-ordinal export `SHSetWindowBits` (ordinal #165) in `shlwapi.dll` configures window bits; invokes `user32!GetWindowLongW`, `user32!SetWindowLongW`; reaches syscall(s) `NtAlertThreadByThreadIdEx`, `NtQueryVirtualMemory`.
 
 - **Internal Behavior / Modes:** Executes 1 conditional branch(es) and 0 loop(s) across ~14 decompiled lines.
 - **Direct Callees:** `user32!GetWindowLongW`, `user32!SetWindowLongW`
@@ -3460,7 +3460,7 @@ if (res.has_value()) { /* consume *res */ }
 
 **Kind:** `OrdinalOnly` | **Ordinal:** `166` | **CC:** `stdcall` | **x86 stack:** `4B` | **Forwards to:** `SHCORE.#102`
 
-Executes shcore.dll `#102` operation in `shcore.dll`; delegates to `shcore!#102`. (Forwarded directly from `shlwapi!Ordinal_166` to `SHCORE.#102`.)
+Export `Ordinal_166` in `shlwapi.dll` implements ordinal 166; it resolves at load time via PE export forwarding to `SHCORE.#102`; reaches `shcore!#102`.
 
 - **Internal Behavior / Modes:** PE export forwarder resolving to `shcore!#102`.
 - **Direct Callees:** `shcore!#102`
@@ -3481,7 +3481,7 @@ if (res.has_value() && (*res >= 0)) { /* consume *res */ }
 
 **Kind:** `OrdinalOnly` | **Ordinal:** `167` | **RVA:** `0xB9F0` | **CC:** `stdcall` | **x86 stack:** `8B`
 
-Updates or configures parent hwnd within the Windows Shell (exported by ordinal `#167`; PDB symbol `SHSetParentHwnd`); delegates to `user32!GetParent`, `shlwapi!SHSetWindowBits`, `user32!SetParentStub`, `user32!SendMessageW`; reaches syscall(s) `NtAlertThreadByThreadIdEx`, `NtQueryVirtualMemory`, `NtSetInformationThread`.
+By-ordinal export `SHSetParentHwnd` (ordinal #167) in `shlwapi.dll` configures parent window; invokes `user32!GetParent`, `shlwapi!SHSetWindowBits`, `user32!SetParentStub`; reaches syscall(s) `NtAlertThreadByThreadIdEx`, `NtQueryVirtualMemory`.
 
 - **Internal Behavior / Modes:** Validates nullable/required pointer parameter(s) before body execution.
 - **Direct Callees:** `user32!GetParent`, `shlwapi!SHSetWindowBits`, `user32!SetParentStub`, `user32!SendMessageW`
@@ -3505,7 +3505,7 @@ if (res.has_value()) { /* consume *res */ }
 
 **Kind:** `OrdinalOnly` | **Ordinal:** `170` | **RVA:** `0x1FE10` | **CC:** `stdcall` | **x86 stack:** `4B`
 
-Executes Win32/Shell path utility `skip leading slashes a` operation in `shlwapi.dll` (ANSI narrow-character variant) (exported by ordinal `#170`; PDB symbol `PathSkipLeadingSlashesA`); operates directly in `shlwapi.dll` with `1` parameter(s).
+By-ordinal export `PathSkipLeadingSlashesA` (ordinal #170) in `shlwapi.dll` implements skip leading slashes (ANSI multi-byte variant), taking 1 argument(s) including `outputData`.
 
 - **Internal Behavior / Modes:** Validates nullable/required pointer parameter(s) before body execution.
 - **Signature:** `std::uint8_t* CBNT_WINAPI Ordinal_170(std::uint8_t* outputData)`
@@ -3541,7 +3541,7 @@ const bool retired = (desc != nullptr) && CbNt::Layers::IsRetiredForwarder(*desc
 
 **Kind:** `OrdinalOnly` | **Ordinal:** `173` | **RVA:** `0xC450` | **CC:** `stdcall` | **x86 stack:** `8B`
 
-Executes Shell lightweight utilities `i unknown set owner` operation in `shlwapi.dll` (exported by ordinal `#173`; PDB symbol `IUnknown_SetOwner`); invoked by `explorerframe!CAddressBand::SetSite`, `explorerframe!CAddressBand::_EnsureAddressEditBox`, `shell32!CSFToolbar::~CSFToolbar`.
+By-ordinal export `IUnknown_SetOwner` (ordinal #173) in `shlwapi.dll` implements i unknown set owner; is called by `explorerframe!CAddressBand::SetSite`, `explorerframe!CAddressBand::_EnsureAddressEditBox` and returns HRESULT.
 
 - **Internal Behavior / Modes:** Validates nullable/required pointer parameter(s) before body execution.
 - **Callers (7 across corpus):** `explorerframe!CAddressBand::SetSite`, `explorerframe!CAddressBand::_EnsureAddressEditBox`, `shell32!CSFToolbar::~CSFToolbar`, `shell32!CISFBand::CloseDW`, `shell32!CDefView::SetAutomationObject`, `shell32!CISFBand::SetSite`
@@ -3550,7 +3550,7 @@ Executes Shell lightweight utilities `i unknown set owner` operation in `shlwapi
 | # | Parameter | Type | Dir | Size (x64/x86) | Description |
 | ---: | :--- | :--- | :---: | :---: | :--- |
 | 0 | `context` | `void*` | `in, opt` | `8/4B` | Pointer (`void*`) referencing context storage. |
-| 1 | `param` | `std::uintptr_t` | `in` | `8/4B` | Value parameter (`std::uintptr_t`) specifying param. |
+| 1 | `shlwAttribute` | `std::uintptr_t` | `in` | `8/4B` | `std::uintptr_t` Shell utility argument supplied to `Ordinal_173` (slot 1). |
 
 - **Returns:** `HRESULT` / `SECURITY_STATUS` (`0` = `S_OK` / `ERROR_SUCCESS`; negative values indicate failure) or boolean/count per API convention.
 - **Possible Error / Status Codes:** `E_FAIL`
@@ -3563,7 +3563,7 @@ if (res.has_value() && (*res >= 0)) { /* consume *res */ }
 
 **Kind:** `OrdinalOnly` | **Ordinal:** `175` | **CC:** `stdcall` | **x86 stack:** `8B` | **Forwards to:** `SHCORE.#142`
 
-Executes shcore.dll `#142` operation in `shcore.dll`; delegates to `shcore!#142`. (Forwarded directly from `shlwapi!Ordinal_175` to `SHCORE.#142`.)
+Export `Ordinal_175` in `shlwapi.dll` implements ordinal 175; it resolves at load time via PE export forwarding to `SHCORE.#142`; reaches `shcore!#142`.
 
 - **Internal Behavior / Modes:** PE export forwarder resolving to `shcore!#142`.
 - **Direct Callees:** `shcore!#142`
@@ -3585,7 +3585,7 @@ if (res.has_value() && (*res >= 0)) { /* consume *res */ }
 
 **Kind:** `OrdinalOnly` | **Ordinal:** `177` | **RVA:** `0x27210` | **CC:** `stdcall` | **x86 stack:** `8B`
 
-Loads menu popup within the Windows Shell (exported by ordinal `#177`; PDB symbol `SHLoadMenuPopup`); delegates to `user32!LoadMenuW`, `user32!GetSubMenu`, `user32!RemoveMenu`, `user32!DestroyMenu`; reaches syscall(s) `NtAlertThreadByThreadIdEx`, `NtAllocateVirtualMemory`, `NtContinueEx`.
+By-ordinal export `SHLoadMenuPopup` (ordinal #177) in `shlwapi.dll` loads menu popup; invokes `user32!LoadMenuW`, `user32!GetSubMenu`, `user32!RemoveMenu`; reaches syscall(s) `NtAlertThreadByThreadIdEx`, `NtAllocateVirtualMemory`.
 
 - **Internal Behavior / Modes:** Validates nullable/required pointer parameter(s) before body execution.
 - **Direct Callees:** `user32!LoadMenuW`, `user32!GetSubMenu`, `user32!RemoveMenu`, `user32!DestroyMenu`
@@ -3609,7 +3609,7 @@ if (res.has_value() && (*res != nullptr)) { /* consume *res */ }
 
 **Kind:** `OrdinalOnly` | **Ordinal:** `178` | **RVA:** `0xD110` | **CC:** `stdcall` | **x86 stack:** `20B`
 
-Propagates message within the Windows Shell (exported by ordinal `#178`; PDB symbol `SHPropagateMessage`); delegates to `user32!IsWindowUnicode`, `user32!EnumChildWindows`; reaches syscall(s) `NtUserBuildHwndList`, `NtAlertThreadByThreadIdEx`, `NtAllocateVirtualMemory`.
+By-ordinal export `SHPropagateMessage` (ordinal #178) in `shlwapi.dll` implements propagate message; invokes `user32!IsWindowUnicode`, `user32!EnumChildWindows`; reaches syscall(s) `NtUserBuildHwndList`, `NtAlertThreadByThreadIdEx`.
 
 - **Internal Behavior / Modes:** Validates nullable/required pointer parameter(s) before body execution.
 - **Direct Callees:** `user32!IsWindowUnicode`, `user32!EnumChildWindows`
@@ -3621,8 +3621,8 @@ Propagates message within the Windows Shell (exported by ordinal `#178`; PDB sym
 | ---: | :--- | :--- | :---: | :---: | :--- |
 | 0 | `window` | `HWND` | `in` | `8/4B` | Handle (`HWND`) identifying the target window. |
 | 1 | `value` | `std::int32_t` | `in` | `4/4B` | Value parameter (`std::int32_t`) specifying value. |
-| 2 | `param` | `std::uintptr_t` | `in` | `8/4B` | Value parameter (`std::uintptr_t`) specifying param. |
-| 3 | `contextValue` | `std::uintptr_t` | `in, opt` | `8/4B` | Value parameter (`std::uintptr_t`) specifying context value. |
+| 2 | `shlwControl` | `std::uintptr_t` | `in` | `8/4B` | `std::uintptr_t` Shell utility argument consumed by `Ordinal_178` when dispatching through `IsWindowUnicode`. |
+| 3 | `shlwExtent` | `std::uintptr_t` | `in, opt` | `8/4B` | `std::uintptr_t` Shell utility argument consumed by `Ordinal_178` when dispatching through `IsWindowUnicode`. |
 | 4 | `value2` | `std::int32_t` | `in` | `4/4B` | Value parameter (`std::int32_t`) specifying value2. |
 
 - **Returns:** None (`void`); does not return a status value.
@@ -3635,7 +3635,7 @@ if (auto res = CbNt::Layers::ShlwApi::InvokeOrdinal_178(nullptr, 0, 0ULL, 0ULL, 
 
 **Kind:** `OrdinalOnly` | **Ordinal:** `179` | **RVA:** `0xBB00` | **CC:** `stdcall` | **x86 stack:** `8B`
 
-Executes Windows Shell `menu index from id` operation in `shlwapi.dll` (exported by ordinal `#179`; PDB symbol `SHMenuIndexFromID`); delegates to `user32!GetMenuItemCount`, `ucrtbase!memset`, `user32!GetMenuItemInfoW`.
+By-ordinal export `SHMenuIndexFromID` (ordinal #179) in `shlwapi.dll` implements menu index from ID; invokes `user32!GetMenuItemCount`, `ucrtbase!memset`, `user32!GetMenuItemInfoW`.
 
 - **Internal Behavior / Modes:** Executes 1 conditional branch(es) and 1 loop(s) across ~20 decompiled lines.
 - **Direct Callees:** `user32!GetMenuItemCount`, `ucrtbase!memset`, `user32!GetMenuItemInfoW`
@@ -3658,7 +3658,7 @@ if (res.has_value()) { /* consume *res */ }
 
 **Kind:** `OrdinalOnly` | **Ordinal:** `180` | **RVA:** `0x27890` | **CC:** `stdcall` | **x86 stack:** `4B`
 
-Removes all sub menus within the Windows Shell (exported by ordinal `#180`; PDB symbol `SHRemoveAllSubMenus`); delegates to `user32!GetMenuItemCount`, `user32!GetSubMenu`, `user32!RemoveMenu`; reaches syscall(s) `NtUserRemoveMenu`.
+By-ordinal export `SHRemoveAllSubMenus` (ordinal #180) in `shlwapi.dll` removes all sub menus; invokes `user32!GetMenuItemCount`, `user32!GetSubMenu`, `user32!RemoveMenu`; reaches syscall(s) `NtUserRemoveMenu` and returns HRESULT.
 
 - **Internal Behavior / Modes:** Validates nullable/required pointer parameter(s) before body execution.
 - **Direct Callees:** `user32!GetMenuItemCount`, `user32!GetSubMenu`, `user32!RemoveMenu`
@@ -3680,7 +3680,7 @@ if (res.has_value() && (*res >= 0)) { /* consume *res */ }
 
 **Kind:** `OrdinalOnly` | **Ordinal:** `181` | **RVA:** `0x26EA0` | **CC:** `stdcall` | **x86 stack:** `12B`
 
-Enables menu item within the Windows Shell (exported by ordinal `#181`; PDB symbol `SHEnableMenuItem`); delegates to `user32!EnableMenuItem` (enables, disables, or grays the specified menu item).
+By-ordinal export `SHEnableMenuItem` (ordinal #181) in `shlwapi.dll` enables menu item; invokes `user32!EnableMenuItem` and returns HRESULT.
 
 - **Internal Behavior / Modes:** Thin forwarding/tail-call wrapper delegating directly to inner implementation.
 - **Direct Callees:** `user32!EnableMenuItem`
@@ -3704,7 +3704,7 @@ if (res.has_value() && (*res >= 0)) { /* consume *res */ }
 
 **Kind:** `OrdinalOnly` | **Ordinal:** `182` | **RVA:** `0x26D20` | **CC:** `stdcall` | **x86 stack:** `12B`
 
-Checks menu item within the Windows Shell (exported by ordinal `#182`; PDB symbol `SHCheckMenuItem`); delegates to `user32!CheckMenuItem` ([ CheckMenuItem is available for use in the operating systems specified in the Requirements section).
+By-ordinal export `SHCheckMenuItem` (ordinal #182) in `shlwapi.dll` checks menu item; invokes `user32!CheckMenuItem`.
 
 - **Internal Behavior / Modes:** Thin forwarding/tail-call wrapper delegating directly to inner implementation.
 - **Direct Callees:** `user32!CheckMenuItem`
@@ -3728,7 +3728,7 @@ if (res.has_value()) { /* consume *res */ }
 
 **Kind:** `OrdinalOnly` | **Ordinal:** `183` | **RVA:** `0x277F0` | **CC:** `stdcall` | **x86 stack:** `4B`
 
-Registers class a within the Windows Shell (ANSI narrow-character variant) (exported by ordinal `#183`; PDB symbol `SHRegisterClassA`); delegates to `ucrtbase!memset`, `user32!GetClassInfoA`, `user32!RegisterClassA`; reaches syscall(s) `NtUserGetClassInfoEx`, `NtAlertThreadByThreadIdEx`, `NtAllocateVirtualMemory`.
+By-ordinal export `SHRegisterClassA` (ordinal #183) in `shlwapi.dll` registers class (ANSI multi-byte variant); invokes `ucrtbase!memset`, `user32!GetClassInfoA`, `user32!RegisterClassA`; reaches syscall(s) `NtUserGetClassInfoEx`, `NtAlertThreadByThreadIdEx`.
 
 - **Internal Behavior / Modes:** Executes 1 conditional branch(es) and 0 loop(s) across ~13 decompiled lines.
 - **Direct Callees:** `ucrtbase!memset`, `user32!GetClassInfoA`, `user32!RegisterClassA`
@@ -3751,7 +3751,7 @@ if (res.has_value()) { /* consume *res */ }
 
 **Kind:** `OrdinalOnly` | **Ordinal:** `186` | **RVA:** `0x27BA0` | **CC:** `stdcall` | **x86 stack:** `20B`
 
-Executes Windows Shell `simulate drop` operation in `shlwapi.dll` (exported by ordinal `#186`; PDB symbol `SHSimulateDrop`); invoked by `cabview!CCabExtract::_DoDragDrop`, `explorerframe!_MergeBS`, `printui!CPrintQueueDT::ThreadProc_PrintFiles`.
+By-ordinal export `SHSimulateDrop` (ordinal #186) in `shlwapi.dll` implements simulate drop; is called by `cabview!CCabExtract::_DoDragDrop`, `explorerframe!_MergeBS`.
 
 - **Internal Behavior / Modes:** Validates nullable/required pointer parameter(s) before body execution.
 - **Callers (15 across corpus):** `cabview!CCabExtract::_DoDragDrop`, `explorerframe!_MergeBS`, `printui!CPrintQueueDT::ThreadProc_PrintFiles`, `prnfldr!sub_18002C230`, `shell32!CPFDropTarget::Drop`, `shell32!CCommonPlaceFolder::_AddItem`
@@ -3759,9 +3759,9 @@ Executes Windows Shell `simulate drop` operation in `shlwapi.dll` (exported by o
 
 | # | Parameter | Type | Dir | Size (x64/x86) | Description |
 | ---: | :--- | :--- | :---: | :---: | :--- |
-| 0 | `param` | `std::uintptr_t` | `in` | `8/4B` | Value parameter (`std::uintptr_t`) specifying param. |
-| 1 | `contextValue` | `std::uintptr_t` | `in, opt` | `8/4B` | Value parameter (`std::uintptr_t`) specifying context value. |
-| 2 | `contextValue2` | `std::uintptr_t` | `in, opt` | `8/4B` | Value parameter (`std::uintptr_t`) specifying context value2. |
+| 0 | `shlwSubject` | `std::uintptr_t` | `in` | `8/4B` | `std::uintptr_t` Shell utility argument supplied to `Ordinal_186` (slot 0). |
+| 1 | `shlwAttribute` | `std::uintptr_t` | `in, opt` | `8/4B` | `std::uintptr_t` Shell utility argument supplied to `Ordinal_186` (slot 1). |
+| 2 | `shlwControl` | `std::uintptr_t` | `in, opt` | `8/4B` | `std::uintptr_t` Shell utility argument supplied to `Ordinal_186` (slot 2). |
 | 3 | `outInt64` | `std::int64_t*` | `out` | `8/4B` | Pointer (`std::int64_t*`) to caller-supplied storage receiving out int64 on output. |
 | 4 | `outStatus` | `std::int32_t*` | `out` | `8/4B` | Pointer (`std::int32_t*`) to caller-supplied storage receiving out status on output. |
 
@@ -3778,7 +3778,7 @@ if (res.has_value()) { /* consume *res */ }
 
 **Kind:** `OrdinalOnly` | **Ordinal:** `187` | **RVA:** `0x8250` | **CC:** `stdcall` | **x86 stack:** `8B`
 
-Loads from property bag within the Windows Shell (exported by ordinal `#187`; PDB symbol `SHLoadFromPropertyBag`); invoked by `explorerframe!CShellBrowser::_GetBrowserBar`, `shdocvw!CInstClassFactory::CreateInstance`, `shell32!CInstClassFactory::CreateInstance`.
+By-ordinal export `SHLoadFromPropertyBag` (ordinal #187) in `shlwapi.dll` loads from property bag; is called by `explorerframe!CShellBrowser::_GetBrowserBar`, `shdocvw!CInstClassFactory::CreateInstance`.
 
 - **Internal Behavior / Modes:** Executes 1 conditional branch(es) and 0 loop(s) across ~21 decompiled lines.
 - **Callers (4 across corpus):** `explorerframe!CShellBrowser::_GetBrowserBar`, `shdocvw!CInstClassFactory::CreateInstance`, `shell32!CInstClassFactory::CreateInstance`, `windows.storage!CInstClassFactory::CreateInstance`
@@ -3787,7 +3787,7 @@ Loads from property bag within the Windows Shell (exported by ordinal `#187`; PD
 | # | Parameter | Type | Dir | Size (x64/x86) | Description |
 | ---: | :--- | :--- | :---: | :---: | :--- |
 | 0 | `context` | `void*` | `in, opt` | `8/4B` | Pointer (`void*`) referencing context storage. |
-| 1 | `param` | `std::uintptr_t` | `in` | `8/4B` | Value parameter (`std::uintptr_t`) specifying param. |
+| 1 | `shlwAttribute` | `std::uintptr_t` | `in` | `8/4B` | `std::uintptr_t` Shell utility argument supplied to `Ordinal_187` (slot 1). |
 
 - **Returns:** Returns `std::uintptr_t`.
 - **Status and boundary behavior** Propagates return/error status from invoked callee(s).
@@ -3832,7 +3832,7 @@ const bool retired = (desc != nullptr) && CbNt::Layers::IsRetiredForwarder(*desc
 
 **Kind:** `OrdinalOnly` | **Ordinal:** `190` | **RVA:** `0x26570` | **CC:** `stdcall` | **x86 stack:** `20B`
 
-Executes Shell lightweight utilities `i unknown handle i restrict` operation in `shlwapi.dll` (exported by ordinal `#190`; PDB symbol `IUnknown_HandleIRestrict`); delegates to `shcore!IUnknown_QueryService`.
+By-ordinal export `IUnknown_HandleIRestrict` (ordinal #190) in `shlwapi.dll` implements i unknown handle i restrict; invokes `shcore!IUnknown_QueryService` and returns HRESULT.
 
 - **Internal Behavior / Modes:** Executes 1 conditional branch(es) and 0 loop(s) across ~27 decompiled lines.
 - **Direct Callees:** `shcore!IUnknown_QueryService`
@@ -3842,10 +3842,10 @@ Executes Shell lightweight utilities `i unknown handle i restrict` operation in 
 | # | Parameter | Type | Dir | Size (x64/x86) | Description |
 | ---: | :--- | :--- | :---: | :---: | :--- |
 | 0 | `context` | `void*` | `in, opt` | `8/4B` | Pointer (`void*`) referencing context storage. |
-| 1 | `param` | `std::uintptr_t` | `in` | `8/4B` | Value parameter (`std::uintptr_t`) specifying param. |
+| 1 | `shlwAttribute` | `std::uintptr_t` | `in` | `8/4B` | `std::uintptr_t` Shell utility argument consumed by `Ordinal_190` when dispatching through `IUnknown_QueryService`. |
 | 2 | `flags` | `std::uint32_t` | `in` | `4/4B` | Bitmask or mode selector (`std::uint32_t`) controlling flags behavior. |
-| 3 | `contextValue` | `std::uintptr_t` | `in, opt` | `8/4B` | Value parameter (`std::uintptr_t`) specifying context value. |
-| 4 | `outValue` | `std::uint32_t*` | `out` | `8/4B` | Pointer (`std::uint32_t*`) to caller-supplied storage receiving out value on output. |
+| 3 | `shlwExtent` | `std::uintptr_t` | `in, opt` | `8/4B` | `std::uintptr_t` Shell utility argument consumed by `Ordinal_190` when dispatching through `IUnknown_QueryService`. |
+| 4 | `shlwValueOut` | `std::uint32_t*` | `out` | `8/4B` | Writable `std::uint32_t*` destination populated by `Ordinal_190` with Shell utility output data. |
 
 - **Returns:** `HRESULT` / `SECURITY_STATUS` (`0` = `S_OK` / `ERROR_SUCCESS`; negative values indicate failure) or boolean/count per API convention.
 - **Status and boundary behavior** Propagates return/error status from invoked callee(s).
@@ -3859,7 +3859,7 @@ if (res.has_value() && (*res >= 0)) { /* consume *res */ }
 
 **Kind:** `OrdinalOnly` | **Ordinal:** `192` | **RVA:** `0xC3B0` | **CC:** `stdcall` | **x86 stack:** `8B`
 
-Retrieves menu from id within the Windows Shell (exported by ordinal `#192`; PDB symbol `SHGetMenuFromID`); delegates to `ucrtbase!memset`, `user32!GetMenuItemInfoW`.
+By-ordinal export `SHGetMenuFromID` (ordinal #192) in `shlwapi.dll` retrieves menu from ID; invokes `ucrtbase!memset`, `user32!GetMenuItemInfoW`.
 
 - **Internal Behavior / Modes:** Validates nullable/required pointer parameter(s) before body execution.
 - **Direct Callees:** `ucrtbase!memset`, `user32!GetMenuItemInfoW`
@@ -3882,7 +3882,7 @@ if (res.has_value() && (*res != nullptr)) { /* consume *res */ }
 
 **Kind:** `OrdinalOnly` | **Ordinal:** `193` | **RVA:** `0xABE0` | **CC:** `stdcall` | **x86 stack:** `0B`
 
-Retrieves cur color res within the Windows Shell (exported by ordinal `#193`; PDB symbol `SHGetCurColorRes`); delegates to `user32!GetDC`, `shlwapi!IsGetDeviceCapsPresent`, `user32!ReleaseDC`, `gdi32!GetDeviceCaps`; reaches syscall(s) `NtUserGetDC`, `NtUserReleaseDC`.
+By-ordinal export `SHGetCurColorRes` (ordinal #193) in `shlwapi.dll` retrieves cur color res; invokes `user32!GetDC`, `shlwapi!IsGetDeviceCapsPresent`, `user32!ReleaseDC`; reaches syscall(s) `NtUserGetDC`, `NtUserReleaseDC`.
 
 - **Internal Behavior / Modes:** Executes 1 conditional branch(es) and 0 loop(s) across ~19 decompiled lines.
 - **Direct Callees:** `user32!GetDC`, `shlwapi!IsGetDeviceCapsPresent`, `user32!ReleaseDC`, `gdi32!GetDeviceCaps`
@@ -3901,7 +3901,7 @@ if (res.has_value()) { /* consume *res */ }
 
 **Kind:** `OrdinalOnly` | **Ordinal:** `194` | **CC:** `stdcall` | **x86 stack:** `8B` | **Forwards to:** `SHCORE.#160`
 
-Executes shcore.dll `#160` operation in `shcore.dll`; delegates to `shcore!#160`. (Forwarded directly from `shlwapi!Ordinal_194` to `SHCORE.#160`.)
+Export `Ordinal_194` in `shlwapi.dll` implements ordinal 194; it resolves at load time via PE export forwarding to `SHCORE.#160`; reaches `shcore!#160`.
 
 - **Internal Behavior / Modes:** PE export forwarder resolving to `shcore!#160`.
 - **Direct Callees:** `shcore!#160`
@@ -3923,7 +3923,7 @@ if (res.has_value()) { /* consume *res */ }
 
 **Kind:** `OrdinalOnly` | **Ordinal:** `195` | **RVA:** `0x27150` | **CC:** `stdcall` | **x86 stack:** `8B`
 
-Tests whether expandable folder within the Windows Shell (exported by ordinal `#195`; PDB symbol `SHIsExpandableFolder`); invoked by `shell32!CMenuSFToolbar::_GetInfo`.
+By-ordinal export `SHIsExpandableFolder` (ordinal #195) in `shlwapi.dll` tests whether expandable folder; is called by `shell32!CMenuSFToolbar::_GetInfo` and returns HRESULT.
 
 - **Internal Behavior / Modes:** Executes 2 conditional branch(es) and 0 loop(s) across ~31 decompiled lines.
 - **Callers (1 across corpus):** `shell32!CMenuSFToolbar::_GetInfo`
@@ -3931,8 +3931,8 @@ Tests whether expandable folder within the Windows Shell (exported by ordinal `#
 
 | # | Parameter | Type | Dir | Size (x64/x86) | Description |
 | ---: | :--- | :--- | :---: | :---: | :--- |
-| 0 | `param` | `std::int64_t*` | `in` | `8/4B` | Pointer (`std::int64_t*`) referencing param storage. |
-| 1 | `contextValue` | `std::uintptr_t` | `in, opt` | `8/4B` | Value parameter (`std::uintptr_t`) specifying context value. |
+| 0 | `shlwDataPtr` | `std::int64_t*` | `in` | `8/4B` | `std::int64_t*` Shell utility argument supplied to `Ordinal_195` (slot 0). |
+| 1 | `shlwAttribute` | `std::uintptr_t` | `in, opt` | `8/4B` | `std::uintptr_t` Shell utility argument supplied to `Ordinal_195` (slot 1). |
 
 - **Returns:** `HRESULT` / `SECURITY_STATUS` (`0` = `S_OK` / `ERROR_SUCCESS`; negative values indicate failure) or boolean/count per API convention.
 - **Status and boundary behavior** Propagates return/error status from invoked callee(s).
@@ -3962,7 +3962,7 @@ const bool retired = (desc != nullptr) && CbNt::Layers::IsRetiredForwarder(*desc
 
 **Kind:** `OrdinalOnly` | **Ordinal:** `197` | **RVA:** `0x99B0` | **CC:** `stdcall` | **x86 stack:** `12B`
 
-Fills rect clr within the Windows Shell (exported by ordinal `#197`; PDB symbol `SHFillRectClr`); delegates to `gdi32!SetBkColorStub`, `gdi32!ExtTextOutW`.
+By-ordinal export `SHFillRectClr` (ordinal #197) in `shlwapi.dll` fills rect clr; invokes `gdi32!SetBkColorStub`, `gdi32!ExtTextOutW`.
 
 - **Internal Behavior / Modes:** Straight-line execution (~11 decompiled lines, zero internal branches).
 - **Direct Callees:** `gdi32!SetBkColorStub`, `gdi32!ExtTextOutW`
@@ -3986,7 +3986,7 @@ if (res.has_value()) { /* consume *res */ }
 
 **Kind:** `OrdinalOnly` | **Ordinal:** `198` | **RVA:** `0x279A0` | **CC:** `stdcall` | **x86 stack:** `16B`
 
-Searches for map int within the Windows Shell (exported by ordinal `#198`; PDB symbol `SHSearchMapInt`); invoked by `explorerframe!CBandSite::_OnBSCommand`, `explorerframe!CShellBrowser::_OnCommand`.
+By-ordinal export `SHSearchMapInt` (ordinal #198) in `shlwapi.dll` implements search map int; is called by `explorerframe!CBandSite::_OnBSCommand`, `explorerframe!CShellBrowser::_OnCommand`.
 
 - **Internal Behavior / Modes:** Executes 1 conditional branch(es) and 1 loop(s) across ~15 decompiled lines.
 - **Callers (2 across corpus):** `explorerframe!CBandSite::_OnBSCommand`, `explorerframe!CShellBrowser::_OnCommand`
@@ -3994,10 +3994,10 @@ Searches for map int within the Windows Shell (exported by ordinal `#198`; PDB s
 
 | # | Parameter | Type | Dir | Size (x64/x86) | Description |
 | ---: | :--- | :--- | :---: | :---: | :--- |
-| 0 | `outValue` | `std::uint32_t*` | `out` | `8/4B` | Pointer (`std::uint32_t*`) to caller-supplied storage receiving out value on output. |
-| 1 | `outValue2` | `std::uint32_t*` | `out` | `8/4B` | Pointer (`std::uint32_t*`) to caller-supplied storage receiving out value2 on output. |
+| 0 | `shlwValueOut` | `std::uint32_t*` | `out` | `8/4B` | Writable `std::uint32_t*` destination populated by `Ordinal_198` with Shell utility output data. |
+| 1 | `shlwValueOutPrimary` | `std::uint32_t*` | `out` | `8/4B` | Writable `std::uint32_t*` destination populated by `Ordinal_198` with Shell utility output data. |
 | 2 | `value` | `std::int32_t` | `in` | `4/4B` | Value parameter (`std::int32_t`) specifying value. |
-| 3 | `param` | `std::uintptr_t` | `in` | `8/4B` | Value parameter (`std::uintptr_t`) specifying param. |
+| 3 | `shlwExtent` | `std::uintptr_t` | `in` | `8/4B` | `std::uintptr_t` Shell utility argument supplied to `Ordinal_198` (slot 3). |
 
 - **Returns:** Returns `std::uintptr_t`.
 - **Status and boundary behavior** None observed in Build 26340 binary control flow (direct scalar/pointer return).
@@ -4012,7 +4012,7 @@ if (res.has_value()) { /* consume *res */ }
 
 **Kind:** `OrdinalOnly` | **Ordinal:** `200` | **RVA:** `0x26AC0` | **CC:** `stdcall` | **x86 stack:** `24B`
 
-Executes Shell lightweight utilities `may qs forward` operation in `shlwapi.dll` (exported by ordinal `#200`; PDB symbol `MayQSForward`); delegates to `shlwapi!IsQSForward`, `shlwapi!IUnknown_QueryStatus`.
+By-ordinal export `MayQSForward` (ordinal #200) in `shlwapi.dll` implements may QS forward; invokes `shlwapi!IsQSForward`, `shlwapi!IUnknown_QueryStatus` and returns HRESULT.
 
 - **Internal Behavior / Modes:** Executes 3 conditional branch(es) and 0 loop(s) across ~31 decompiled lines.
 - **Direct Callees:** `shlwapi!IsQSForward`, `shlwapi!IUnknown_QueryStatus`
@@ -4023,10 +4023,10 @@ Executes Shell lightweight utilities `may qs forward` operation in `shlwapi.dll`
 | ---: | :--- | :--- | :---: | :---: | :--- |
 | 0 | `context` | `void*` | `in, opt` | `8/4B` | Pointer (`void*`) referencing context storage. |
 | 1 | `value` | `std::int32_t` | `in` | `4/4B` | Value parameter (`std::int32_t`) specifying value. |
-| 2 | `param` | `std::uint64_t*` | `in` | `8/4B` | Pointer (`std::uint64_t*`) referencing param storage. |
+| 2 | `shlwDataPtr` | `std::uint64_t*` | `in` | `8/4B` | `std::uint64_t*` Shell utility argument consumed by `Ordinal_200` when dispatching through `IsQSForward`. |
 | 3 | `flags` | `std::uint32_t` | `in` | `4/4B` | Bitmask or mode selector (`std::uint32_t`) controlling flags behavior. |
-| 4 | `outValue` | `std::uint32_t*` | `out` | `8/4B` | Pointer (`std::uint32_t*`) to caller-supplied storage receiving out value on output. |
-| 5 | `contextValue` | `std::uintptr_t` | `in, opt` | `8/4B` | Value parameter (`std::uintptr_t`) specifying context value. |
+| 4 | `shlwValueOut` | `std::uint32_t*` | `out` | `8/4B` | Writable `std::uint32_t*` destination populated by `Ordinal_200` with Shell utility output data. |
+| 5 | `shlwAuxData` | `std::uintptr_t` | `in, opt` | `8/4B` | `std::uintptr_t` Shell utility argument consumed by `Ordinal_200` when dispatching through `IsQSForward`. |
 
 - **Returns:** `HRESULT` / `SECURITY_STATUS` (`0` = `S_OK` / `ERROR_SUCCESS`; negative values indicate failure) or boolean/count per API convention.
 - **Possible Error / Status Codes:** `OLE_E_OLEVERB`, `OLE_E_NOCONNECTION`, `S_OK`, `E_FAIL`
@@ -4041,7 +4041,7 @@ if (res.has_value() && (*res >= 0)) { /* consume *res */ }
 
 **Kind:** `OrdinalOnly` | **Ordinal:** `201` | **RVA:** `0x269F0` | **CC:** `stdcall` | **x86 stack:** `28B`
 
-Executes Shell lightweight utilities `may exec forward` operation in `shlwapi.dll` (exported by ordinal `#201`; PDB symbol `MayExecForward`); delegates to `shlwapi!IsQSForward`, `shlwapi!IUnknown_Exec`.
+By-ordinal export `MayExecForward` (ordinal #201) in `shlwapi.dll` implements may exec forward; invokes `shlwapi!IsQSForward`, `shlwapi!IUnknown_Exec` and returns HRESULT.
 
 - **Internal Behavior / Modes:** Executes 3 conditional branch(es) and 0 loop(s) across ~35 decompiled lines.
 - **Direct Callees:** `shlwapi!IsQSForward`, `shlwapi!IUnknown_Exec`
@@ -4069,7 +4069,7 @@ if (res.has_value() && (*res >= 0)) { /* consume *res */ }
 
 **Kind:** `OrdinalOnly` | **Ordinal:** `202` | **RVA:** `0x268E0` | **CC:** `stdcall` | **x86 stack:** `12B`
 
-Tests whether qs forward within the Shell lightweight utilities (exported by ordinal `#202`; PDB symbol `IsQSForward`); invoked by `explorerframe!CBandSite::Exec`, `shlwapi!MayExecForward`, `shlwapi!MayQSForward`.
+By-ordinal export `IsQSForward` (ordinal #202) in `shlwapi.dll` tests whether QS forward; is called by `explorerframe!CBandSite::Exec`, `shlwapi!MayExecForward` and returns HRESULT.
 
 - **Internal Behavior / Modes:** Validates nullable/required pointer parameter(s) before body execution.
 - **Callers (3 across corpus):** `explorerframe!CBandSite::Exec`, `shlwapi!MayExecForward`, `shlwapi!MayQSForward`
@@ -4077,9 +4077,9 @@ Tests whether qs forward within the Shell lightweight utilities (exported by ord
 
 | # | Parameter | Type | Dir | Size (x64/x86) | Description |
 | ---: | :--- | :--- | :---: | :---: | :--- |
-| 0 | `param` | `std::uint64_t*` | `in` | `8/4B` | Pointer (`std::uint64_t*`) referencing param storage. |
+| 0 | `shlwDataPtr` | `std::uint64_t*` | `in` | `8/4B` | `std::uint64_t*` Shell utility argument supplied to `Ordinal_202` (slot 0). |
 | 1 | `value` | `std::int32_t` | `in` | `4/4B` | Value parameter (`std::int32_t`) specifying value. |
-| 2 | `outValue` | `std::uint32_t*` | `out` | `8/4B` | Pointer (`std::uint32_t*`) to caller-supplied storage receiving out value on output. |
+| 2 | `shlwValueOut` | `std::uint32_t*` | `out` | `8/4B` | Writable `std::uint32_t*` destination populated by `Ordinal_202` with Shell utility output data. |
 
 - **Returns:** `HRESULT` / `SECURITY_STATUS` (`0` = `S_OK` / `ERROR_SUCCESS`; negative values indicate failure) or boolean/count per API convention.
 - **Possible Error / Status Codes:** `S_OK`, `OLE_E_OLEVERB`, `OLE_E_NOCONNECTION`
@@ -4094,7 +4094,7 @@ if (res.has_value() && (*res >= 0)) { /* consume *res */ }
 
 **Kind:** `OrdinalOnly` | **Ordinal:** `205` | **CC:** `stdcall` | **x86 stack:** `24B` | **Forwards to:** `SHCORE.#124`
 
-Executes shcore.dll `#124` operation in `shcore.dll`; delegates to `shcore!#124`. (Forwarded directly from `shlwapi!Ordinal_205` to `SHCORE.#124`.)
+Export `Ordinal_205` in `shlwapi.dll` implements ordinal 205; it resolves at load time via PE export forwarding to `SHCORE.#124`; reaches `shcore!#124`.
 
 - **Internal Behavior / Modes:** PE export forwarder resolving to `shcore!#124`.
 - **Direct Callees:** `shcore!#124`
@@ -4105,9 +4105,9 @@ Executes shcore.dll `#124` operation in `shcore.dll`; delegates to `shcore!#124`
 | 0 | `key` | `HKEY` | `in, opt` | `8/4B` | Handle (`HKEY`) identifying the target key. |
 | 1 | `ansiText` | `const char*` | `in` | `8/4B` | Pointer to a null-terminated narrow/ANSI/UTF-8 string specifying ansi text. |
 | 2 | `ansiText2` | `const char*` | `in` | `8/4B` | Pointer to a null-terminated narrow/ANSI/UTF-8 string specifying ansi text2. |
-| 3 | `outValue` | `std::uint32_t*` | `out` | `8/4B` | Pointer (`std::uint32_t*`) to caller-supplied storage receiving out value on output. |
+| 3 | `shlwValueOut` | `std::uint32_t*` | `out` | `8/4B` | Writable `std::uint32_t*` destination populated by `Ordinal_205` with Shell utility output data. |
 | 4 | `context` | `void*` | `in, opt` | `8/4B` | Pointer (`void*`) referencing context storage. |
-| 5 | `outValue2` | `std::uint32_t*` | `out` | `8/4B` | Pointer (`std::uint32_t*`) to caller-supplied storage receiving out value2 on output. |
+| 5 | `shlwValueOutPrimary` | `std::uint32_t*` | `out` | `8/4B` | Writable `std::uint32_t*` destination populated by `Ordinal_205` with Shell utility output data. |
 
 - **Returns:** `HRESULT` / `SECURITY_STATUS` (`0` = `S_OK` / `ERROR_SUCCESS`; negative values indicate failure) or boolean/count per API convention.
 - **Status and boundary behavior** Propagates return/error status from invoked callee(s).
@@ -4122,7 +4122,7 @@ if (res.has_value() && (*res >= 0)) { /* consume *res */ }
 
 **Kind:** `OrdinalOnly` | **Ordinal:** `206` | **CC:** `stdcall` | **x86 stack:** `24B` | **Forwards to:** `SHCORE.#125`
 
-Executes shcore.dll `#125` operation in `shcore.dll`; delegates to `shcore!#125`. (Forwarded directly from `shlwapi!Ordinal_206` to `SHCORE.#125`.)
+Export `Ordinal_206` in `shlwapi.dll` implements ordinal 206; it resolves at load time via PE export forwarding to `SHCORE.#125`; reaches `shcore!#125`.
 
 - **Internal Behavior / Modes:** PE export forwarder resolving to `shcore!#125`.
 - **Direct Callees:** `shcore!#125`
@@ -4133,9 +4133,9 @@ Executes shcore.dll `#125` operation in `shcore.dll`; delegates to `shcore!#125`
 | 0 | `key` | `HKEY` | `in, opt` | `8/4B` | Handle (`HKEY`) identifying the target key. |
 | 1 | `text` | `const wchar_t*` | `in` | `8/4B` | Pointer to a null-terminated UTF-16LE wide string specifying text. |
 | 2 | `text2` | `const wchar_t*` | `in` | `8/4B` | Pointer to a null-terminated UTF-16LE wide string specifying text2. |
-| 3 | `outValue` | `std::uint32_t*` | `out` | `8/4B` | Pointer (`std::uint32_t*`) to caller-supplied storage receiving out value on output. |
+| 3 | `shlwValueOut` | `std::uint32_t*` | `out` | `8/4B` | Writable `std::uint32_t*` destination populated by `Ordinal_206` with Shell utility output data. |
 | 4 | `context` | `void*` | `in, opt` | `8/4B` | Pointer (`void*`) referencing context storage. |
-| 5 | `outValue2` | `std::uint32_t*` | `out` | `8/4B` | Pointer (`std::uint32_t*`) to caller-supplied storage receiving out value2 on output. |
+| 5 | `shlwValueOutPrimary` | `std::uint32_t*` | `out` | `8/4B` | Writable `std::uint32_t*` destination populated by `Ordinal_206` with Shell utility output data. |
 
 - **Returns:** `HRESULT` / `SECURITY_STATUS` (`0` = `S_OK` / `ERROR_SUCCESS`; negative values indicate failure) or boolean/count per API convention.
 - **Status and boundary behavior** Propagates return/error status from invoked callee(s).
@@ -4166,7 +4166,7 @@ const bool retired = (desc != nullptr) && CbNt::Layers::IsRetiredForwarder(*desc
 
 **Kind:** `OrdinalOnly` | **Ordinal:** `208` | **RVA:** `0xC170` | **CC:** `stdcall` | **x86 stack:** `20B`
 
-Executes Shell lightweight utilities `fdsa initialize` operation in `shlwapi.dll` (exported by ordinal `#208`; PDB symbol `FDSA_Initialize`); delegates to `ucrtbase!memset` (fills the first `count` bytes of a memory block with a specified byte value).
+By-ordinal export `FDSA_Initialize` (ordinal #208) in `shlwapi.dll` implements initialize; invokes `ucrtbase!memset` and returns HRESULT.
 
 - **Internal Behavior / Modes:** Validates nullable/required pointer parameter(s) before body execution.
 - **Direct Callees:** `ucrtbase!memset`
@@ -4177,7 +4177,7 @@ Executes Shell lightweight utilities `fdsa initialize` operation in `shlwapi.dll
 | ---: | :--- | :--- | :---: | :---: | :--- |
 | 0 | `value` | `std::int32_t` | `in` | `4/4B` | Value parameter (`std::int32_t`) specifying value. |
 | 1 | `value2` | `std::int32_t` | `in` | `4/4B` | Value parameter (`std::int32_t`) specifying value2. |
-| 2 | `param` | `std::uintptr_t` | `in` | `8/4B` | Value parameter (`std::uintptr_t`) specifying param. |
+| 2 | `shlwControl` | `std::uintptr_t` | `in` | `8/4B` | `std::uintptr_t` Shell utility argument consumed by `Ordinal_208` when dispatching through `memset`. |
 | 3 | `context` | `void*` | `in, opt` | `8/4B` | Pointer (`void*`) referencing context storage. |
 | 4 | `value3` | `std::int32_t` | `in` | `4/4B` | Value parameter (`std::int32_t`) specifying value3. |
 
@@ -4192,7 +4192,7 @@ if (res.has_value() && (*res >= 0)) { /* consume *res */ }
 
 **Kind:** `OrdinalOnly` | **Ordinal:** `209` | **RVA:** `0xEC20` | **CC:** `stdcall` | **x86 stack:** `4B`
 
-Executes Shell lightweight utilities `fdsa destroy` operation in `shlwapi.dll` (exported by ordinal `#209`; PDB symbol `FDSA_Destroy`); delegates to `kernelbase!LocalFree` (frees the specified local memory object and invalidates its handle); reaches syscall(s) `NtAlertThreadByThreadIdEx`, `NtAllocateVirtualMemory`, `NtContinueEx`.
+By-ordinal export `FDSA_Destroy` (ordinal #209) in `shlwapi.dll` implements destroy; invokes `kernelbase!LocalFree`; reaches syscall(s) `NtAlertThreadByThreadIdEx`, `NtAllocateVirtualMemory`.
 
 - **Internal Behavior / Modes:** Validates nullable/required pointer parameter(s) before body execution.
 - **Direct Callees:** `kernelbase!LocalFree`
@@ -4202,7 +4202,7 @@ Executes Shell lightweight utilities `fdsa destroy` operation in `shlwapi.dll` (
 
 | # | Parameter | Type | Dir | Size (x64/x86) | Description |
 | ---: | :--- | :--- | :---: | :---: | :--- |
-| 0 | `param` | `std::uintptr_t` | `in` | `8/4B` | Value parameter (`std::uintptr_t`) specifying param. |
+| 0 | `shlwSubject` | `std::uintptr_t` | `in` | `8/4B` | `std::uintptr_t` Shell utility argument consumed by `Ordinal_209` when dispatching through `LocalFree`. |
 
 - **Returns:** Returns `std::uintptr_t`.
 - **Possible Error / Status Codes:** `ERROR_INVALID_HANDLE`, `STATUS_INVALID_PARAMETER`, `STATUS_RETURN_ADDRESS_HIJACK_ATTEMPT`, `STATUS_NOT_SUPPORTED`, `STATUS_NOT_IMPLEMENTED`, `STATUS_RESOURCE_NOT_OWNED`, `STATUS_THREAD_IS_TERMINATING`, `STATUS_SUCCESS`, `STATUS_ACCESS_DENIED`
@@ -4215,7 +4215,7 @@ if (res.has_value()) { /* consume *res */ }
 
 **Kind:** `OrdinalOnly` | **Ordinal:** `210` | **RVA:** `0xD960` | **CC:** `stdcall` | **x86 stack:** `12B`
 
-Executes Shell lightweight utilities `fdsa insert item` operation in `shlwapi.dll` (exported by ordinal `#210`; PDB symbol `FDSA_InsertItem`); delegates to `shlwapi!_LocalReAlloc`, `ntdll!memmove`.
+By-ordinal export `FDSA_InsertItem` (ordinal #210) in `shlwapi.dll` implements insert item; invokes `shlwapi!_LocalReAlloc`, `ntdll!memmove`.
 
 - **Internal Behavior / Modes:** Validates nullable/required pointer parameter(s) before body execution.
 - **Direct Callees:** `shlwapi!_LocalReAlloc`, `ntdll!memmove`
@@ -4224,7 +4224,7 @@ Executes Shell lightweight utilities `fdsa insert item` operation in `shlwapi.dl
 
 | # | Parameter | Type | Dir | Size (x64/x86) | Description |
 | ---: | :--- | :--- | :---: | :---: | :--- |
-| 0 | `param` | `std::uintptr_t` | `in` | `8/4B` | Value parameter (`std::uintptr_t`) specifying param. |
+| 0 | `shlwSubject` | `std::uintptr_t` | `in` | `8/4B` | `std::uintptr_t` Shell utility argument consumed by `Ordinal_210` when dispatching through `_LocalReAlloc`. |
 | 1 | `value` | `std::int32_t` | `in` | `4/4B` | Value parameter (`std::int32_t`) specifying value. |
 | 2 | `buffer` | `wchar_t*` | `inout` | `8/4B` | Pointer to a writable UTF-16LE wide-character buffer for buffer. |
 
@@ -4240,7 +4240,7 @@ if (res.has_value()) { /* consume *res */ }
 
 **Kind:** `OrdinalOnly` | **Ordinal:** `211` | **RVA:** `0xEAA0` | **CC:** `stdcall` | **x86 stack:** `8B`
 
-Executes Shell lightweight utilities `fdsa delete item` operation in `shlwapi.dll` (exported by ordinal `#211`; PDB symbol `FDSA_DeleteItem`); delegates to `ntdll!memmove` (copies `size` bytes between potentially overlapping source and destination buffers safely).
+By-ordinal export `FDSA_DeleteItem` (ordinal #211) in `shlwapi.dll` implements delete item; invokes `ntdll!memmove` and returns HRESULT.
 
 - **Internal Behavior / Modes:** Executes 3 conditional branch(es) and 0 loop(s) across ~20 decompiled lines.
 - **Direct Callees:** `ntdll!memmove`
@@ -4264,7 +4264,7 @@ if (res.has_value() && (*res >= 0)) { /* consume *res */ }
 
 **Kind:** `OrdinalOnly` | **Ordinal:** `216` | **CC:** `stdcall` | **x86 stack:** `16B` | **Forwards to:** `SHCORE.#150`
 
-Executes shcore.dll `#150` operation in `shcore.dll`; delegates to `shcore!#150`. (Forwarded directly from `shlwapi!Ordinal_216` to `SHCORE.#150`.)
+Export `Ordinal_216` in `shlwapi.dll` implements ordinal 216; it resolves at load time via PE export forwarding to `SHCORE.#150`; reaches `shcore!#150`.
 
 - **Internal Behavior / Modes:** PE export forwarder resolving to `shcore!#150`.
 - **Direct Callees:** `shcore!#150`
@@ -4289,7 +4289,7 @@ if (res.has_value() && (*res >= 0)) { /* consume *res */ }
 
 **Kind:** `OrdinalOnly` | **Ordinal:** `220` | **RVA:** `0x27A30` | **CC:** `stdcall` | **x86 stack:** `8B`
 
-Updates or configures default dialog font within the Windows Shell (exported by ordinal `#220`; PDB symbol `SHSetDefaultDialogFont`); delegates to `user32!SendMessageW`, `ucrtbase!memset`, `gdi32!GetObjectWStub`, `user32!SystemParametersInfoW`; reaches syscall(s) `NtUserMessageCall`, `NtAlertThreadByThreadIdEx`, `NtQueryVirtualMemory`.
+By-ordinal export `SHSetDefaultDialogFont` (ordinal #220) in `shlwapi.dll` configures default dialog font; invokes `user32!SendMessageW`, `ucrtbase!memset`, `gdi32!GetObjectWStub`; reaches syscall(s) `NtUserMessageCall`, `NtAlertThreadByThreadIdEx`.
 
 - **Internal Behavior / Modes:** Validates nullable/required pointer parameter(s) before body execution.
 - **Direct Callees:** `user32!SendMessageW`, `ucrtbase!memset`, `gdi32!GetObjectWStub`, `user32!SystemParametersInfoW`, `user32!GetPropW`, `gdi32!CreateFontIndirectW`, `user32!SetPropW`, `user32!GetDlgItem`
@@ -4313,7 +4313,7 @@ if (res.has_value()) { /* consume *res */ }
 
 **Kind:** `OrdinalOnly` | **Ordinal:** `221` | **RVA:** `0x27900` | **CC:** `stdcall` | **x86 stack:** `4B`
 
-Removes default dialog font within the Windows Shell (exported by ordinal `#221`; PDB symbol `SHRemoveDefaultDialogFont`); delegates to `user32!GetPropW`, `gdi32!DeleteObject`, `user32!RemovePropW`; reaches syscall(s) `NtUserGetProp`, `NtUserValidateHandleSecure`, `NtAlertThreadByThreadIdEx`.
+By-ordinal export `SHRemoveDefaultDialogFont` (ordinal #221) in `shlwapi.dll` removes default dialog font; invokes `user32!GetPropW`, `gdi32!DeleteObject`, `user32!RemovePropW`; reaches syscall(s) `NtUserGetProp`, `NtUserValidateHandleSecure` and returns object handle.
 
 - **Internal Behavior / Modes:** Validates nullable/required pointer parameter(s) before body execution.
 - **Direct Callees:** `user32!GetPropW`, `gdi32!DeleteObject`, `user32!RemovePropW`
@@ -4416,7 +4416,7 @@ const bool retired = (desc != nullptr) && CbNt::Layers::IsRetiredForwarder(*desc
 
 **Kind:** `OrdinalOnly` | **Ordinal:** `228` | **RVA:** `0x3A520` | **CC:** `stdcall` | **x86 stack:** `16B`
 
-Executes Shell lightweight utilities `zone check url a` operation in `shlwapi.dll` (ANSI narrow-character variant) (exported by ordinal `#228`; PDB symbol `ZoneCheckUrlA`); delegates to `ntdll!_alloca_probe`, `shcore!SHAnsiToUnicode`, `shlwapi!ZoneCheckUrlExCacheW`.
+By-ordinal export `ZoneCheckUrlA` (ordinal #228) in `shlwapi.dll` implements zone check URL (ANSI multi-byte variant); invokes `shcore!SHAnsiToUnicode`, `shlwapi!ZoneCheckUrlExCacheW` and returns HRESULT.
 
 - **Internal Behavior / Modes:** Thin forwarding/tail-call wrapper delegating directly to inner implementation.
 - **Direct Callees:** `shcore!SHAnsiToUnicode`, `shlwapi!ZoneCheckUrlExCacheW`
@@ -4427,7 +4427,7 @@ Executes Shell lightweight utilities `zone check url a` operation in `shlwapi.dl
 | 0 | `ansiText` | `const char*` | `in` | `8/4B` | Pointer to a null-terminated narrow/ANSI/UTF-8 string specifying ansi text. |
 | 1 | `flags` | `std::uint32_t` | `in` | `4/4B` | Bitmask or mode selector (`std::uint32_t`) controlling flags behavior. |
 | 2 | `value` | `std::int32_t` | `in` | `4/4B` | Value parameter (`std::int32_t`) specifying value. |
-| 3 | `param` | `std::uintptr_t` | `in` | `8/4B` | Value parameter (`std::uintptr_t`) specifying param. |
+| 3 | `shlwExtent` | `std::uintptr_t` | `in` | `8/4B` | `std::uintptr_t` Shell utility argument consumed by `Ordinal_228` when dispatching through `SHAnsiToUnicode`. |
 
 - **Returns:** `HRESULT` / `SECURITY_STATUS` (`0` = `S_OK` / `ERROR_SUCCESS`; negative values indicate failure) or boolean/count per API convention.
 - **Status and boundary behavior** Propagates return/error status from invoked callee(s).
@@ -4440,7 +4440,7 @@ if (res.has_value() && (*res >= 0)) { /* consume *res */ }
 
 **Kind:** `OrdinalOnly` | **Ordinal:** `229` | **RVA:** `0x3A730` | **CC:** `stdcall` | **x86 stack:** `16B`
 
-Executes Shell lightweight utilities `zone check url w` operation in `shlwapi.dll` (UTF-16 wide-character variant) (exported by ordinal `#229`; PDB symbol `ZoneCheckUrlW`); delegates to `shlwapi!ZoneCheckUrlExCacheW`.
+By-ordinal export `ZoneCheckUrlW` (ordinal #229) in `shlwapi.dll` implements zone check URL (UTF-16 wide-character variant); invokes `shlwapi!ZoneCheckUrlExCacheW` and returns HRESULT.
 
 - **Internal Behavior / Modes:** Thin forwarding/tail-call wrapper delegating directly to inner implementation.
 - **Direct Callees:** `shlwapi!ZoneCheckUrlExCacheW`
@@ -4449,10 +4449,10 @@ Executes Shell lightweight utilities `zone check url w` operation in `shlwapi.dl
 
 | # | Parameter | Type | Dir | Size (x64/x86) | Description |
 | ---: | :--- | :--- | :---: | :---: | :--- |
-| 0 | `param` | `std::uintptr_t` | `in` | `8/4B` | Value parameter (`std::uintptr_t`) specifying param. |
+| 0 | `shlwSubject` | `std::uintptr_t` | `in` | `8/4B` | `std::uintptr_t` Shell utility argument consumed by `Ordinal_229` when dispatching through `ZoneCheckUrlExCacheW`. |
 | 1 | `flags` | `std::uint32_t` | `in` | `4/4B` | Bitmask or mode selector (`std::uint32_t`) controlling flags behavior. |
 | 2 | `value` | `std::int32_t` | `in` | `4/4B` | Value parameter (`std::int32_t`) specifying value. |
-| 3 | `contextValue` | `std::uintptr_t` | `in, opt` | `8/4B` | Value parameter (`std::uintptr_t`) specifying context value. |
+| 3 | `shlwExtent` | `std::uintptr_t` | `in, opt` | `8/4B` | `std::uintptr_t` Shell utility argument consumed by `Ordinal_229` when dispatching through `ZoneCheckUrlExCacheW`. |
 
 - **Returns:** `HRESULT` / `SECURITY_STATUS` (`0` = `S_OK` / `ERROR_SUCCESS`; negative values indicate failure) or boolean/count per API convention.
 - **Status and boundary behavior** Propagates return/error status from invoked callee(s).
@@ -4465,7 +4465,7 @@ if (res.has_value() && (*res >= 0)) { /* consume *res */ }
 
 **Kind:** `OrdinalOnly` | **Ordinal:** `230` | **RVA:** `0x3A5C0` | **CC:** `stdcall` | **x86 stack:** `32B`
 
-Executes Shell lightweight utilities `zone check url ex a` operation in `shlwapi.dll` (ANSI narrow-character variant) (exported by ordinal `#230`; PDB symbol `ZoneCheckUrlExA`); delegates to `ntdll!_alloca_probe`, `shcore!SHAnsiToUnicode`, `shlwapi!ZoneCheckUrlExCacheW`.
+By-ordinal export `ZoneCheckUrlExA` (ordinal #230) in `shlwapi.dll` implements zone check URL extended (ANSI multi-byte variant); invokes `shcore!SHAnsiToUnicode`, `shlwapi!ZoneCheckUrlExCacheW` and returns HRESULT.
 
 - **Internal Behavior / Modes:** Straight-line execution (~18 decompiled lines, zero internal branches).
 - **Direct Callees:** `shcore!SHAnsiToUnicode`, `shlwapi!ZoneCheckUrlExCacheW`
@@ -4480,7 +4480,7 @@ Executes Shell lightweight utilities `zone check url ex a` operation in `shlwapi
 | 4 | `value2` | `std::int32_t` | `in` | `4/4B` | Value parameter (`std::int32_t`) specifying value2. |
 | 5 | `flags` | `std::uint32_t` | `in` | `4/4B` | Bitmask or mode selector (`std::uint32_t`) controlling flags behavior. |
 | 6 | `value3` | `std::int32_t` | `in` | `4/4B` | Value parameter (`std::int32_t`) specifying value3. |
-| 7 | `param` | `std::uintptr_t` | `in` | `8/4B` | Value parameter (`std::uintptr_t`) specifying param. |
+| 7 | `shlwExtra` | `std::uintptr_t` | `in` | `8/4B` | `std::uintptr_t` Shell utility argument consumed by `Ordinal_230` when dispatching through `SHAnsiToUnicode`. |
 
 - **Returns:** `HRESULT` / `SECURITY_STATUS` (`0` = `S_OK` / `ERROR_SUCCESS`; negative values indicate failure) or boolean/count per API convention.
 - **Status and boundary behavior** Propagates return/error status from invoked callee(s).
@@ -4495,7 +4495,7 @@ if (res.has_value() && (*res >= 0)) { /* consume *res */ }
 
 **Kind:** `OrdinalOnly` | **Ordinal:** `231` | **RVA:** `0xB730` | **CC:** `stdcall` | **x86 stack:** `32B`
 
-Executes Shell lightweight utilities `zone check url ex w` operation in `shlwapi.dll` (UTF-16 wide-character variant) (exported by ordinal `#231`; PDB symbol `ZoneCheckUrlExW`); delegates to `shlwapi!ZoneCheckUrlExCacheW`.
+By-ordinal export `ZoneCheckUrlExW` (ordinal #231) in `shlwapi.dll` implements zone check URL extended (UTF-16 wide-character variant); invokes `shlwapi!ZoneCheckUrlExCacheW` and returns HRESULT.
 
 - **Internal Behavior / Modes:** Straight-line execution (~15 decompiled lines, zero internal branches).
 - **Direct Callees:** `shlwapi!ZoneCheckUrlExCacheW`
@@ -4504,14 +4504,14 @@ Executes Shell lightweight utilities `zone check url ex w` operation in `shlwapi
 
 | # | Parameter | Type | Dir | Size (x64/x86) | Description |
 | ---: | :--- | :--- | :---: | :---: | :--- |
-| 0 | `param` | `std::uintptr_t` | `in` | `8/4B` | Value parameter (`std::uintptr_t`) specifying param. |
+| 0 | `shlwSubject` | `std::uintptr_t` | `in` | `8/4B` | `std::uintptr_t` Shell utility argument consumed by `Ordinal_231` when dispatching through `ZoneCheckUrlExCacheW`. |
 | 1 | `outStatus` | `std::int32_t*` | `out` | `8/4B` | Pointer (`std::int32_t*`) to caller-supplied storage receiving out status on output. |
 | 2 | `value` | `std::int32_t` | `in` | `4/4B` | Value parameter (`std::int32_t`) specifying value. |
 | 3 | `context` | `void*` | `in, opt` | `8/4B` | Pointer (`void*`) referencing context storage. |
 | 4 | `value2` | `std::int32_t` | `in` | `4/4B` | Value parameter (`std::int32_t`) specifying value2. |
 | 5 | `flags` | `std::uint32_t` | `in` | `4/4B` | Bitmask or mode selector (`std::uint32_t`) controlling flags behavior. |
 | 6 | `value3` | `std::int32_t` | `in` | `4/4B` | Value parameter (`std::int32_t`) specifying value3. |
-| 7 | `contextValue` | `std::uintptr_t` | `in, opt` | `8/4B` | Value parameter (`std::uintptr_t`) specifying context value. |
+| 7 | `shlwExtra` | `std::uintptr_t` | `in, opt` | `8/4B` | `std::uintptr_t` Shell utility argument consumed by `Ordinal_231` when dispatching through `ZoneCheckUrlExCacheW`. |
 
 - **Returns:** `HRESULT` / `SECURITY_STATUS` (`0` = `S_OK` / `ERROR_SUCCESS`; negative values indicate failure) or boolean/count per API convention.
 - **Status and boundary behavior** Propagates return/error status from invoked callee(s).
@@ -4525,7 +4525,7 @@ if (res.has_value() && (*res >= 0)) { /* consume *res */ }
 
 **Kind:** `OrdinalOnly` | **Ordinal:** `232` | **RVA:** `0x3A670` | **CC:** `stdcall` | **x86 stack:** `36B`
 
-Executes Shell lightweight utilities `zone check url ex cache a` operation in `shlwapi.dll` (ANSI narrow-character variant) (exported by ordinal `#232`; PDB symbol `ZoneCheckUrlExCacheA`); delegates to `ntdll!_alloca_probe`, `shcore!SHAnsiToUnicode`, `shlwapi!ZoneCheckUrlExCacheW`.
+By-ordinal export `ZoneCheckUrlExCacheA` (ordinal #232) in `shlwapi.dll` implements zone check URL extended cache (ANSI multi-byte variant); invokes `shcore!SHAnsiToUnicode`, `shlwapi!ZoneCheckUrlExCacheW` and returns HRESULT.
 
 - **Internal Behavior / Modes:** Straight-line execution (~19 decompiled lines, zero internal branches).
 - **Direct Callees:** `shcore!SHAnsiToUnicode`, `shlwapi!ZoneCheckUrlExCacheW`
@@ -4540,7 +4540,7 @@ Executes Shell lightweight utilities `zone check url ex cache a` operation in `s
 | 4 | `value2` | `std::int32_t` | `in` | `4/4B` | Value parameter (`std::int32_t`) specifying value2. |
 | 5 | `flags` | `std::uint32_t` | `in` | `4/4B` | Bitmask or mode selector (`std::uint32_t`) controlling flags behavior. |
 | 6 | `value3` | `std::int32_t` | `in` | `4/4B` | Value parameter (`std::int32_t`) specifying value3. |
-| 7 | `param` | `std::uintptr_t` | `in` | `8/4B` | Value parameter (`std::uintptr_t`) specifying param. |
+| 7 | `shlwExtra` | `std::uintptr_t` | `in` | `8/4B` | `std::uintptr_t` Shell utility argument consumed by `Ordinal_232` when dispatching through `SHAnsiToUnicode`. |
 | 8 | `outQword` | `std::uint64_t*` | `out` | `8/4B` | Pointer (`std::uint64_t*`) to caller-supplied storage receiving out qword on output. |
 
 - **Returns:** `HRESULT` / `SECURITY_STATUS` (`0` = `S_OK` / `ERROR_SUCCESS`; negative values indicate failure) or boolean/count per API convention.
@@ -4557,7 +4557,7 @@ if (res.has_value() && (*res >= 0)) { /* consume *res */ }
 
 **Kind:** `OrdinalOnly` | **Ordinal:** `233` | **RVA:** `0xB780` | **CC:** `stdcall` | **x86 stack:** `36B`
 
-Executes Shell lightweight utilities `zone check url ex cache w` operation in `shlwapi.dll` (UTF-16 wide-character variant) (exported by ordinal `#233`; PDB symbol `ZoneCheckUrlExCacheW`); delegates to `combase!CoCreateInstance` (creates and default-initializes a single object of the class associated with a specified CLSID).
+By-ordinal export `ZoneCheckUrlExCacheW` (ordinal #233) in `shlwapi.dll` implements zone check URL extended cache (UTF-16 wide-character variant); invokes `combase!CoCreateInstance` and returns HRESULT.
 
 - **Internal Behavior / Modes:** Validates nullable/required pointer parameter(s) before body execution.
 - **Direct Callees:** `combase!CoCreateInstance`
@@ -4566,14 +4566,14 @@ Executes Shell lightweight utilities `zone check url ex cache w` operation in `s
 
 | # | Parameter | Type | Dir | Size (x64/x86) | Description |
 | ---: | :--- | :--- | :---: | :---: | :--- |
-| 0 | `param` | `std::uintptr_t` | `in` | `8/4B` | Value parameter (`std::uintptr_t`) specifying param. |
+| 0 | `pwszDst` | `std::uintptr_t` | `in` | `8/4B` | `std::uintptr_t` argument (`pwszDst`) recovered from cross-module export declaration for Shell utility routine `Ordinal_233`. |
 | 1 | `outStatus` | `std::int32_t*` | `out` | `8/4B` | Pointer (`std::int32_t*`) to caller-supplied storage receiving out status on output. |
 | 2 | `value` | `std::int32_t` | `in` | `4/4B` | Value parameter (`std::int32_t`) specifying value. |
 | 3 | `outStatus2` | `std::int32_t*` | `out` | `8/4B` | Pointer (`std::int32_t*`) to caller-supplied storage receiving out status2 on output. |
 | 4 | `value2` | `std::int32_t` | `in` | `4/4B` | Value parameter (`std::int32_t`) specifying value2. |
 | 5 | `flags` | `std::uint32_t` | `in` | `4/4B` | Bitmask or mode selector (`std::uint32_t`) controlling flags behavior. |
 | 6 | `value3` | `std::int32_t` | `in` | `4/4B` | Value parameter (`std::int32_t`) specifying value3. |
-| 7 | `contextValue` | `std::uintptr_t` | `in, opt` | `8/4B` | Value parameter (`std::uintptr_t`) specifying context value. |
+| 7 | `shlwExtra` | `std::uintptr_t` | `in, opt` | `8/4B` | `std::uintptr_t` Shell utility argument consumed by `Ordinal_233` when dispatching through `CoCreateInstance`. |
 | 8 | `outQword` | `std::uint64_t*` | `out` | `8/4B` | Pointer (`std::uint64_t*`) to caller-supplied storage receiving out qword on output. |
 
 - **Returns:** `HRESULT` / `SECURITY_STATUS` (`0` = `S_OK` / `ERROR_SUCCESS`; negative values indicate failure) or boolean/count per API convention.
@@ -4590,7 +4590,7 @@ if (res.has_value() && (*res >= 0)) { /* consume *res */ }
 
 **Kind:** `OrdinalOnly` | **Ordinal:** `234` | **RVA:** `0x3A430` | **CC:** `stdcall` | **x86 stack:** `12B`
 
-Executes Shell lightweight utilities `zone check host` operation in `shlwapi.dll` (exported by ordinal `#234`; PDB symbol `ZoneCheckHost`); delegates to `shlwapi!ZoneCheckHostEx`.
+By-ordinal export `ZoneCheckHost` (ordinal #234) in `shlwapi.dll` implements zone check host; invokes `shlwapi!ZoneCheckHostEx` and returns HRESULT.
 
 - **Internal Behavior / Modes:** Thin forwarding/tail-call wrapper delegating directly to inner implementation.
 - **Direct Callees:** `shlwapi!ZoneCheckHostEx`
@@ -4599,7 +4599,7 @@ Executes Shell lightweight utilities `zone check host` operation in `shlwapi.dll
 
 | # | Parameter | Type | Dir | Size (x64/x86) | Description |
 | ---: | :--- | :--- | :---: | :---: | :--- |
-| 0 | `param` | `std::int64_t*` | `in` | `8/4B` | Pointer (`std::int64_t*`) referencing param storage. |
+| 0 | `shlwDataPtr` | `std::int64_t*` | `in` | `8/4B` | `std::int64_t*` Shell utility argument consumed by `Ordinal_234` when dispatching through `ZoneCheckHostEx`. |
 | 1 | `flags` | `std::uint32_t` | `in` | `4/4B` | Bitmask or mode selector (`std::uint32_t`) controlling flags behavior. |
 | 2 | `value` | `std::int32_t` | `in` | `4/4B` | Value parameter (`std::int32_t`) specifying value. |
 
@@ -4615,7 +4615,7 @@ if (res.has_value() && (*res >= 0)) { /* consume *res */ }
 
 **Kind:** `OrdinalOnly` | **Ordinal:** `235` | **RVA:** `0x3A460` | **CC:** `stdcall` | **x86 stack:** `28B`
 
-Executes Shell lightweight utilities `zone check host ex` operation in `shlwapi.dll` (exported by ordinal `#235`; PDB symbol `ZoneCheckHostEx`); invoked by `shell32!CSecurityZoneChecker::_CheckSecurityZonesStepOne`, `shlwapi!ZoneCheckHost`.
+By-ordinal export `ZoneCheckHostEx` (ordinal #235) in `shlwapi.dll` implements zone check host extended; is called by `shell32!CSecurityZoneChecker::_CheckSecurityZonesStepOne`, `shlwapi!ZoneCheckHost` and returns HRESULT.
 
 - **Internal Behavior / Modes:** Validates nullable/required pointer parameter(s) before body execution.
 - **Callers (2 across corpus):** `shell32!CSecurityZoneChecker::_CheckSecurityZonesStepOne`, `shlwapi!ZoneCheckHost`
@@ -4623,7 +4623,7 @@ Executes Shell lightweight utilities `zone check host ex` operation in `shlwapi.
 
 | # | Parameter | Type | Dir | Size (x64/x86) | Description |
 | ---: | :--- | :--- | :---: | :---: | :--- |
-| 0 | `param` | `std::int64_t*` | `in` | `8/4B` | Pointer (`std::int64_t*`) referencing param storage. |
+| 0 | `shlwDataPtr` | `std::int64_t*` | `in` | `8/4B` | `std::int64_t*` Shell utility argument supplied to `Ordinal_235` (slot 0). |
 | 1 | `outStatus` | `std::int32_t*` | `out` | `8/4B` | Pointer (`std::int32_t*`) to caller-supplied storage receiving out status on output. |
 | 2 | `flags` | `std::uint32_t` | `in` | `4/4B` | Bitmask or mode selector (`std::uint32_t`) controlling flags behavior. |
 | 3 | `outStatus2` | `std::int32_t*` | `out` | `8/4B` | Pointer (`std::int32_t*`) to caller-supplied storage receiving out status2 on output. |
@@ -4645,7 +4645,7 @@ if (res.has_value() && (*res >= 0)) { /* consume *res */ }
 
 **Kind:** `OrdinalOnly` | **Ordinal:** `237` | **RVA:** `0x27870` | **CC:** `stdcall` | **x86 stack:** `4B`
 
-Registers class w within the Windows Shell (UTF-16 wide-character variant) (exported by ordinal `#237`; PDB symbol `SHRegisterClassW`); delegates to `shcore!SHRegisterClassW`.
+By-ordinal export `SHRegisterClassW` (ordinal #237) in `shlwapi.dll` registers class (UTF-16 wide-character variant); invokes `shcore!SHRegisterClassW` and returns HRESULT.
 
 - **Internal Behavior / Modes:** Thin forwarding/tail-call wrapper delegating directly to inner implementation.
 - **Direct Callees:** `shcore!SHRegisterClassW`
@@ -4666,7 +4666,7 @@ if (res.has_value() && (*res >= 0)) { /* consume *res */ }
 
 **Kind:** `OrdinalOnly` | **Ordinal:** `238` | **RVA:** `0x27CE0` | **CC:** `stdcall` | **x86 stack:** `12B`
 
-Unregisters classes a within the Windows Shell (ANSI narrow-character variant) (exported by ordinal `#238`; PDB symbol `SHUnregisterClassesA`); delegates to `shlwapi!IsUnregisterClassWPresent`, `user32!UnregisterClassA`; reaches syscall(s) `NtUserUnregisterClass`, `NtAlertThreadByThreadIdEx`, `NtAllocateVirtualMemory`.
+By-ordinal export `SHUnregisterClassesA` (ordinal #238) in `shlwapi.dll` unregisters classes (ANSI multi-byte variant); invokes `shlwapi!IsUnregisterClassWPresent`, `user32!UnregisterClassA`; reaches syscall(s) `NtUserUnregisterClass`, `NtAlertThreadByThreadIdEx`.
 
 - **Internal Behavior / Modes:** Validates nullable/required pointer parameter(s) before body execution.
 - **Direct Callees:** `shlwapi!IsUnregisterClassWPresent`, `user32!UnregisterClassA`
@@ -4690,7 +4690,7 @@ if (res.has_value()) { /* consume *res */ }
 
 **Kind:** `OrdinalOnly` | **Ordinal:** `239` | **RVA:** `0x82E0` | **CC:** `stdcall` | **x86 stack:** `12B`
 
-Unregisters classes w within the Windows Shell (UTF-16 wide-character variant) (exported by ordinal `#239`; PDB symbol `SHUnregisterClassesW`); delegates to `shlwapi!IsUnregisterClassWPresent`, `user32!UnregisterClassW`; reaches syscall(s) `NtUserUnregisterClass`, `NtAlertThreadByThreadIdEx`, `NtAllocateVirtualMemory`.
+By-ordinal export `SHUnregisterClassesW` (ordinal #239) in `shlwapi.dll` unregisters classes (UTF-16 wide-character variant); invokes `shlwapi!IsUnregisterClassWPresent`, `user32!UnregisterClassW`; reaches syscall(s) `NtUserUnregisterClass`, `NtAlertThreadByThreadIdEx`.
 
 - **Internal Behavior / Modes:** Validates nullable/required pointer parameter(s) before body execution.
 - **Direct Callees:** `shlwapi!IsUnregisterClassWPresent`, `user32!UnregisterClassW`
@@ -4715,7 +4715,7 @@ if (res.has_value()) { /* consume *res */ }
 
 **Kind:** `OrdinalOnly` | **Ordinal:** `240` | **RVA:** `0x8680` | **CC:** `stdcall` | **x86 stack:** `16B`
 
-Executes Windows Shell `def window proc` operation in `shlwapi.dll` (exported by ordinal `#240`; PDB symbol `SHDefWindowProc`); delegates to `user32!IsWindowUnicode`, `ntdll!NtdllDefWindowProc_W`, `ntdll!NtdllDefWindowProc_A`; reaches syscall(s) `NtContinue`, `NtContinueEx`, `NtProtectVirtualMemory`.
+By-ordinal export `SHDefWindowProc` (ordinal #240) in `shlwapi.dll` implements def window proc; invokes `user32!IsWindowUnicode`, `ntdll!NtdllDefWindowProc_W`, `ntdll!NtdllDefWindowProc_A`; reaches syscall(s) `NtContinue`, `NtContinueEx`.
 
 - **Internal Behavior / Modes:** Executes 1 conditional branch(es) and 0 loop(s) across ~10 decompiled lines.
 - **Direct Callees:** `user32!IsWindowUnicode`, `ntdll!NtdllDefWindowProc_W`, `ntdll!NtdllDefWindowProc_A`
@@ -4727,7 +4727,7 @@ Executes Windows Shell `def window proc` operation in `shlwapi.dll` (exported by
 | ---: | :--- | :--- | :---: | :---: | :--- |
 | 0 | `window` | `HWND` | `in` | `8/4B` | Handle (`HWND`) identifying the target window. |
 | 1 | `flags` | `std::uint32_t` | `in` | `4/4B` | Bitmask or mode selector (`std::uint32_t`) controlling flags behavior. |
-| 2 | `param` | `std::uintptr_t` | `in` | `8/4B` | Value parameter (`std::uintptr_t`) specifying param. |
+| 2 | `wParam` | `std::uintptr_t` | `in` | `8/4B` | `std::uintptr_t` argument (`wParam`) recovered from cross-module export declaration for Shell utility routine `Ordinal_240`. |
 | 3 | `signedParam` | `std::intptr_t` | `in` | `8/4B` | Value parameter (`std::intptr_t`) specifying signed param. |
 
 - **Returns:** Returns `std::intptr_t`.
@@ -4981,7 +4981,7 @@ const bool retired = (desc != nullptr) && CbNt::Layers::IsRetiredForwarder(*desc
 
 **Kind:** `OrdinalOnly` | **Ordinal:** `257` | **RVA:** `0x26D40` | **CC:** `stdcall` | **x86 stack:** `24B`
 
-Creates worker window a within the Windows Shell (ANSI narrow-character variant) (exported by ordinal `#257`; PDB symbol `SHCreateWorkerWindowA`); delegates to `user32!LoadCursorW`, `shlwapi!IsBiDiLocalizedSystemEx`, `shlwapi!SHRegisterClassA`, `user32!CreateWindowExA`.
+By-ordinal export `SHCreateWorkerWindowA` (ordinal #257) in `shlwapi.dll` creates worker window (ANSI multi-byte variant); invokes `user32!LoadCursorW`, `shlwapi!IsBiDiLocalizedSystemEx`, `shlwapi!SHRegisterClassA` and returns object handle.
 
 - **Internal Behavior / Modes:** Validates nullable/required pointer parameter(s) before body execution.
 - **Direct Callees:** `user32!LoadCursorW`, `shlwapi!IsBiDiLocalizedSystemEx`, `shlwapi!SHRegisterClassA`, `user32!CreateWindowExA`, `user32!SetWindowLongPtrW`
@@ -4989,7 +4989,7 @@ Creates worker window a within the Windows Shell (ANSI narrow-character variant)
 
 | # | Parameter | Type | Dir | Size (x64/x86) | Description |
 | ---: | :--- | :--- | :---: | :---: | :--- |
-| 0 | `param` | `std::intptr_t` | `in` | `8/4B` | Value parameter (`std::intptr_t`) specifying param. |
+| 0 | `dwNewLong` | `std::intptr_t` | `in` | `8/4B` | `std::intptr_t` argument (`dwNewLong`) recovered from cross-module export declaration for Shell utility routine `Ordinal_257`. |
 | 1 | `window` | `HWND` | `in, opt` | `8/4B` | Handle (`HWND`) identifying the target window. |
 | 2 | `value` | `std::int32_t` | `in` | `4/4B` | Value parameter (`std::int32_t`) specifying value. |
 | 3 | `flags` | `std::uint32_t` | `in` | `4/4B` | Bitmask or mode selector (`std::uint32_t`) controlling flags behavior. |
@@ -5039,7 +5039,7 @@ const bool retired = (desc != nullptr) && CbNt::Layers::IsRetiredForwarder(*desc
 
 **Kind:** `OrdinalOnly` | **Ordinal:** `260` | **CC:** `stdcall` | **x86 stack:** `28B` | **Forwards to:** `SHCORE.#162`
 
-Executes shcore.dll `#162` operation in `shcore.dll`; delegates to `shcore!#162`. (Forwarded directly from `shlwapi!Ordinal_260` to `SHCORE.#162`.)
+Export `Ordinal_260` in `shlwapi.dll` implements ordinal 260; it resolves at load time via PE export forwarding to `SHCORE.#162`; reaches `shcore!#162`.
 
 - **Internal Behavior / Modes:** PE export forwarder resolving to `shcore!#162`.
 - **Direct Callees:** `shcore!#162`
@@ -5049,8 +5049,8 @@ Executes shcore.dll `#162` operation in `shcore.dll`; delegates to `shcore!#162`
 | ---: | :--- | :--- | :---: | :---: | :--- |
 | 0 | `buffer` | `wchar_t*` | `inout` | `8/4B` | Pointer to a writable UTF-16LE wide-character buffer for buffer. |
 | 1 | `module` | `HMODULE` | `in` | `8/4B` | Handle (`HMODULE`) identifying the target module. |
-| 2 | `param` | `std::uintptr_t` | `in` | `8/4B` | Value parameter (`std::uintptr_t`) specifying param. |
-| 3 | `contextValue` | `std::uintptr_t` | `in, opt` | `8/4B` | Value parameter (`std::uintptr_t`) specifying context value. |
+| 2 | `shlwControl` | `std::uintptr_t` | `in` | `8/4B` | `std::uintptr_t` Shell utility argument consumed by `Ordinal_260` when dispatching through `#162`. |
+| 3 | `shlwExtent` | `std::uintptr_t` | `in, opt` | `8/4B` | `std::uintptr_t` Shell utility argument consumed by `Ordinal_260` when dispatching through `#162`. |
 | 4 | `value` | `std::int32_t` | `in` | `4/4B` | Value parameter (`std::int32_t`) specifying value. |
 | 5 | `ansiText` | `const char*` | `in` | `8/4B` | Pointer to a null-terminated narrow/ANSI/UTF-8 string specifying ansi text. |
 | 6 | `ch` | `char` | `in` | `1/1B` | Value parameter (`char`) specifying ch. |
@@ -5099,7 +5099,7 @@ const bool retired = (desc != nullptr) && CbNt::Layers::IsRetiredForwarder(*desc
 
 **Kind:** `OrdinalOnly` | **Ordinal:** `263` | **RVA:** `0x2AFF0` | **CC:** `stdcall` | **x86 stack:** `28B`
 
-Updates or configures timer queue timer within the Windows Shell (exported by ordinal `#263`; PDB symbol `SHSetTimerQueueTimer`); delegates to `kernelbase!CreateTimerQueueTimer` (creates a timer-queue timer); reaches syscall(s) `NtAlertThreadByThreadIdEx`, `NtClose`, `NtContinueEx`.
+By-ordinal export `SHSetTimerQueueTimer` (ordinal #263) in `shlwapi.dll` configures timer queue timer; invokes `kernelbase!CreateTimerQueueTimer`; reaches syscall(s) `NtAlertThreadByThreadIdEx`, `NtClose`.
 
 - **Internal Behavior / Modes:** Executes 1 conditional branch(es) and 0 loop(s) across ~23 decompiled lines.
 - **Direct Callees:** `kernelbase!CreateTimerQueueTimer`
@@ -5114,7 +5114,7 @@ Updates or configures timer queue timer within the Windows Shell (exported by or
 | 3 | `flags` | `std::uint32_t` | `in` | `4/4B` | Bitmask or mode selector (`std::uint32_t`) controlling flags behavior. |
 | 4 | `flags2` | `std::uint32_t` | `in` | `4/4B` | Bitmask or mode selector (`std::uint32_t`) controlling flags2 behavior. |
 | 5 | `value` | `std::int32_t` | `in` | `4/4B` | Value parameter (`std::int32_t`) specifying value. |
-| 6 | `param` | `char` | `in` | `1/1B` | Value parameter (`char`) specifying param. |
+| 6 | `shlwTag` | `char` | `in` | `1/1B` | `char` Shell utility argument consumed by `Ordinal_263` when dispatching through `CreateTimerQueueTimer`. |
 
 - **Returns:** Returns `std::uintptr_t`.
 - **Possible Error / Status Codes:** `ERROR_GEN_FAILURE`, `ERROR_NOT_ENOUGH_MEMORY`, `ERROR_NO_TOKEN`, `ERROR_CANT_OPEN_ANONYMOUS`, `ERROR_NO_SYSTEM_RESOURCES`, `ERROR_BAD_LENGTH`, `ERROR_INVALID_PARAMETER`, `STATUS_UNSUCCESSFUL`, `STATUS_NO_MEMORY`, `STATUS_SUCCESS`, `STATUS_NO_TOKEN`, `STATUS_CANT_OPEN_ANONYMOUS`, `STATUS_INSUFFICIENT_RESOURCES`, `STATUS_INFO_LENGTH_MISMATCH`, `STATUS_INVALID_PARAMETER`
@@ -5143,7 +5143,7 @@ const bool retired = (desc != nullptr) && CbNt::Layers::IsRetiredForwarder(*desc
 
 **Kind:** `OrdinalOnly` | **Ordinal:** `265` | **RVA:** `0x2AFD0` | **CC:** `stdcall` | **x86 stack:** `8B`
 
-Cancels timer queue timer within the Windows Shell (exported by ordinal `#265`; PDB symbol `SHCancelTimerQueueTimer`); delegates to `kernelbase!DeleteTimerQueueTimer`; reaches syscall(s) `NtAlertThreadByThreadIdEx`, `NtAllocateVirtualMemory`, `NtClose`.
+By-ordinal export `SHCancelTimerQueueTimer` (ordinal #265) in `shlwapi.dll` cancels timer queue timer; invokes `kernelbase!DeleteTimerQueueTimer`; reaches syscall(s) `NtAlertThreadByThreadIdEx`, `NtAllocateVirtualMemory` and returns HRESULT.
 
 - **Internal Behavior / Modes:** Thin forwarding/tail-call wrapper delegating directly to inner implementation.
 - **Direct Callees:** `kernelbase!DeleteTimerQueueTimer`
@@ -5166,7 +5166,7 @@ if (res.has_value() && (*res >= 0)) { /* consume *res */ }
 
 **Kind:** `OrdinalOnly` | **Ordinal:** `266` | **RVA:** `0x39A0` | **CC:** `stdcall` | **x86 stack:** `24B`
 
-Executes Windows Shell `restriction lookup` operation in `shlwapi.dll` (exported by ordinal `#266`; PDB symbol `SHRestrictionLookup`); delegates to `shcore!SHGlobalCounterGetValue`, `ntdll!RtlAcquireSRWLockExclusive`, `ntdll!RtlReleaseSRWLockExclusive`, `ucrtbase!memset`; reaches syscall(s) `NtAlertThreadByThreadIdEx`, `NtTerminateProcess`, `NtWaitForAlertByThreadId`; synchronizes via `AcquireSRWLockExclusive`.
+By-ordinal export `SHRestrictionLookup` (ordinal #266) in `shlwapi.dll` implements restriction lookup; invokes `shcore!SHGlobalCounterGetValue`, `ntdll!RtlAcquireSRWLockExclusive`, `ntdll!RtlReleaseSRWLockExclusive`; reaches syscall(s) `NtAlertThreadByThreadIdEx`, `NtTerminateProcess`.
 
 - **Internal Behavior / Modes:** Handles standard pseudo-handle(s): `HKEY_LOCAL_MACHINE`, `HKEY_CURRENT_USER`; Acquires synchronization primitive(s): `AcquireSRWLockExclusive`.
 - **Synchronization / Locks:** `AcquireSRWLockExclusive`, `SRW Lock`
@@ -5179,8 +5179,8 @@ Executes Windows Shell `restriction lookup` operation in `shlwapi.dll` (exported
 | ---: | :--- | :--- | :---: | :---: | :--- |
 | 0 | `flags` | `std::uint32_t` | `in` | `4/4B` | Bitmask or mode selector (`std::uint32_t`) controlling flags behavior. |
 | 1 | `text` | `const wchar_t*` | `in` | `8/4B` | Pointer to a null-terminated UTF-16LE wide string specifying text. |
-| 2 | `param` | `std::uintptr_t` | `in` | `8/4B` | Value parameter (`std::uintptr_t`) specifying param. |
-| 3 | `outValue` | `std::uint32_t*` | `out` | `8/4B` | Pointer (`std::uint32_t*`) to caller-supplied storage receiving out value on output. |
+| 2 | `shlwControl` | `std::uintptr_t` | `in` | `8/4B` | `std::uintptr_t` Shell utility argument consumed by `Ordinal_266` when dispatching through `SHGlobalCounterGetValue`. |
+| 3 | `Dst` | `std::uint32_t*` | `out` | `8/4B` | Writable `std::uint32_t*` destination populated by `Ordinal_266` with Shell utility output data. |
 | 4 | `flags2` | `std::uint32_t` | `in` | `4/4B` | Bitmask or mode selector (`std::uint32_t`) controlling flags2 behavior. |
 | 5 | `outStatus` | `std::int32_t*` | `out` | `8/4B` | Pointer (`std::int32_t*`) to caller-supplied storage receiving out status on output. |
 
@@ -5197,7 +5197,7 @@ if (res.has_value()) { /* consume *res */ }
 
 **Kind:** `OrdinalOnly` | **Ordinal:** `267` | **RVA:** `0x6CA0` | **CC:** `stdcall` | **x86 stack:** `16B`
 
-Executes Windows Shell `weak query interface` operation in `shlwapi.dll` (exported by ordinal `#267`; PDB symbol `SHWeakQueryInterface`); invoked by `explorerframe!CBandSite::CBandSite`, `networkexplorer!sub_1800059D0`, `shell32!CAppSuggestedLocationsFolder::Initialize`.
+By-ordinal export `SHWeakQueryInterface` (ordinal #267) in `shlwapi.dll` implements weak query interface; is called by `explorerframe!CBandSite::CBandSite`, `networkexplorer!sub_1800059D0` and returns HRESULT.
 
 - **Internal Behavior / Modes:** Validates nullable/required pointer parameter(s) before body execution.
 - **Callers (12 across corpus):** `explorerframe!CBandSite::CBandSite`, `networkexplorer!sub_1800059D0`, `shell32!CAppSuggestedLocationsFolder::Initialize`, `shell32!CCommonPlaceFolder::Initialize`, `shell32!CPublishedItemsFolder::Initialize`, `shell32!CMyDocsFolder::_GetFolder2`
@@ -5205,9 +5205,9 @@ Executes Windows Shell `weak query interface` operation in `shlwapi.dll` (export
 
 | # | Parameter | Type | Dir | Size (x64/x86) | Description |
 | ---: | :--- | :--- | :---: | :---: | :--- |
-| 0 | `param` | `std::uintptr_t` | `in` | `8/4B` | Value parameter (`std::uintptr_t`) specifying param. |
+| 0 | `shlwSubject` | `std::uintptr_t` | `in` | `8/4B` | `std::uintptr_t` Shell utility argument supplied to `Ordinal_267` (slot 0). |
 | 1 | `context` | `void*` | `in, opt` | `8/4B` | Pointer (`void*`) referencing context storage. |
-| 2 | `contextValue` | `std::uintptr_t` | `in, opt` | `8/4B` | Value parameter (`std::uintptr_t`) specifying context value. |
+| 2 | `shlwControl` | `std::uintptr_t` | `in, opt` | `8/4B` | `std::uintptr_t` Shell utility argument supplied to `Ordinal_267` (slot 2). |
 | 3 | `outQword` | `std::uint64_t*` | `out` | `8/4B` | Pointer (`std::uint64_t*`) to caller-supplied storage receiving out qword on output. |
 
 - **Returns:** `HRESULT` / `SECURITY_STATUS` (`0` = `S_OK` / `ERROR_SUCCESS`; negative values indicate failure) or boolean/count per API convention.
@@ -5222,7 +5222,7 @@ if (res.has_value() && (*res >= 0)) { /* consume *res */ }
 
 **Kind:** `OrdinalOnly` | **Ordinal:** `268` | **RVA:** `0x4090` | **CC:** `stdcall` | **x86 stack:** `8B`
 
-Executes Windows Shell `weak release interface` operation in `shlwapi.dll` (exported by ordinal `#268`; PDB symbol `SHWeakReleaseInterface`); invoked by `explorerframe!CBandSite::~CBandSite`, `fontext!CFontFolderBase::~CFontFolderBase`, `networkexplorer!sub_1800059D0`.
+By-ordinal export `SHWeakReleaseInterface` (ordinal #268) in `shlwapi.dll` implements weak release interface; is called by `explorerframe!CBandSite::~CBandSite`, `fontext!CFontFolderBase::~CFontFolderBase`.
 
 - **Internal Behavior / Modes:** Validates nullable/required pointer parameter(s) before body execution.
 - **Callers (23 across corpus):** `explorerframe!CBandSite::~CBandSite`, `fontext!CFontFolderBase::~CFontFolderBase`, `networkexplorer!sub_1800059D0`, `networkexplorer!sub_180005D30`, `shell32!CAppSuggestedLocationsFolder::~CAppSuggestedLocation`, `shell32!CCommonPlaceFolder::~CCommonPlaceFolder`
@@ -5230,7 +5230,7 @@ Executes Windows Shell `weak release interface` operation in `shlwapi.dll` (expo
 
 | # | Parameter | Type | Dir | Size (x64/x86) | Description |
 | ---: | :--- | :--- | :---: | :---: | :--- |
-| 0 | `param` | `std::uintptr_t` | `in` | `8/4B` | Value parameter (`std::uintptr_t`) specifying param. |
+| 0 | `shlwSubject` | `std::uintptr_t` | `in` | `8/4B` | `std::uintptr_t` Shell utility argument supplied to `Ordinal_268` (slot 0). |
 | 1 | `outInt64` | `std::int64_t*` | `out` | `8/4B` | Pointer (`std::int64_t*`) to caller-supplied storage receiving out int64 on output. |
 
 - **Returns:** Returns `std::uintptr_t`.
@@ -5245,7 +5245,7 @@ if (res.has_value()) { /* consume *res */ }
 
 **Kind:** `OrdinalOnly` | **Ordinal:** `269` | **RVA:** `0x242B0` | **CC:** `stdcall` | **x86 stack:** `8B`
 
-Executes Shell lightweight utilities `guid from string a` operation in `shlwapi.dll` (ANSI narrow-character variant) (exported by ordinal `#269`; PDB symbol `GUIDFromStringA`); delegates to `shcore!SHAnsiToUnicode`.
+By-ordinal export `GUIDFromStringA` (ordinal #269) in `shlwapi.dll` implements GUID from string (ANSI multi-byte variant); invokes `shcore!SHAnsiToUnicode`.
 
 - **Internal Behavior / Modes:** Thin forwarding/tail-call wrapper delegating directly to inner implementation.
 - **Direct Callees:** `shcore!SHAnsiToUnicode`
@@ -5268,7 +5268,7 @@ if (res.has_value()) { /* consume *res */ }
 
 **Kind:** `OrdinalOnly` | **Ordinal:** `271` | **RVA:** `0xAAF0` | **CC:** `stdcall` | **x86 stack:** `12B`
 
-Retrieves restriction within the Windows Shell (exported by ordinal `#271`; PDB symbol `SHGetRestriction`); delegates to `kernelbase!PathCombineW`, `shcore!SHGetValueW`; reaches syscall(s) `NtAlertThreadByThreadIdEx`, `NtAllocateVirtualMemory`, `NtContinueEx`.
+By-ordinal export `SHGetRestriction` (ordinal #271) in `shlwapi.dll` retrieves restriction; invokes `kernelbase!PathCombineW`, `shcore!SHGetValueW`; reaches syscall(s) `NtAlertThreadByThreadIdEx`, `NtAllocateVirtualMemory`.
 
 - **Internal Behavior / Modes:** Handles standard pseudo-handle(s): `HKEY_LOCAL_MACHINE`, `HKEY_CURRENT_USER`; Validates nullable/required pointer parameter(s) before body execution.
 - **Direct Callees:** `kernelbase!PathCombineW`, `shcore!SHGetValueW`
@@ -5373,7 +5373,7 @@ const bool retired = (desc != nullptr) && CbNt::Layers::IsRetiredForwarder(*desc
 
 **Kind:** `OrdinalOnly` | **Ordinal:** `279` | **RVA:** `0x27120` | **CC:** `stdcall` | **x86 stack:** `12B`
 
-Invokes default command within the Windows Shell (exported by ordinal `#279`; PDB symbol `SHInvokeDefaultCommand`); delegates to `shlwapi!SHInvokeCommandWithFlagsAndSite`.
+By-ordinal export `SHInvokeDefaultCommand` (ordinal #279) in `shlwapi.dll` invokes default command; invokes `shlwapi!SHInvokeCommandWithFlagsAndSite` and returns HRESULT.
 
 - **Internal Behavior / Modes:** Thin forwarding/tail-call wrapper delegating directly to inner implementation.
 - **Direct Callees:** `shlwapi!SHInvokeCommandWithFlagsAndSite`
@@ -5383,8 +5383,8 @@ Invokes default command within the Windows Shell (exported by ordinal `#279`; PD
 | # | Parameter | Type | Dir | Size (x64/x86) | Description |
 | ---: | :--- | :--- | :---: | :---: | :--- |
 | 0 | `window` | `HWND` | `in` | `8/4B` | Handle (`HWND`) identifying the target window. |
-| 1 | `param` | `std::int64_t*` | `in` | `8/4B` | Pointer (`std::int64_t*`) referencing param storage. |
-| 2 | `contextValue` | `std::uintptr_t` | `in, opt` | `8/4B` | Value parameter (`std::uintptr_t`) specifying context value. |
+| 1 | `shlwDataPtr` | `std::int64_t*` | `in` | `8/4B` | `std::int64_t*` Shell utility argument consumed by `Ordinal_279` when dispatching through `SHInvokeCommandWithFlagsAndSite`. |
+| 2 | `__int64` | `std::uintptr_t` | `in, opt` | `8/4B` | `std::uintptr_t` argument (`__int64`) recovered from cross-module export declaration for Shell utility routine `Ordinal_279`. |
 
 - **Returns:** `HRESULT` / `SECURITY_STATUS` (`0` = `S_OK` / `ERROR_SUCCESS`; negative values indicate failure) or boolean/count per API convention.
 - **Status and boundary behavior** Propagates return/error status from invoked callee(s).
@@ -5398,7 +5398,7 @@ if (res.has_value() && (*res >= 0)) { /* consume *res */ }
 
 **Kind:** `OrdinalOnly` | **Ordinal:** `282` | **RVA:** `0xC4E0` | **CC:** `cdecl` | **x86 stack:** `0B`
 
-Packs disp params within the Windows Shell (exported by ordinal `#282`; PDB symbol `SHPackDispParams`); delegates to `shlwapi!SHPackDispParamsV`.
+By-ordinal export `SHPackDispParams` (ordinal #282) in `shlwapi.dll` implements pack disp params; invokes `shlwapi!SHPackDispParamsV` and returns HRESULT.
 
 - **Internal Behavior / Modes:** Straight-line execution (~12 decompiled lines, zero internal branches).
 - **Direct Callees:** `shlwapi!SHPackDispParamsV`
@@ -5424,7 +5424,7 @@ if (auto fn = CbNt::Layers::ShlwApi::ResolveOrdinal_282(); fn.has_value())
 
 **Kind:** `OrdinalOnly` | **Ordinal:** `283` | **RVA:** `0x77E0` | **CC:** `stdcall` | **x86 stack:** `20B`
 
-Executes Shell lightweight utilities `i connection point invoke with cancel` operation in `shlwapi.dll` (exported by ordinal `#283`; PDB symbol `IConnectionPoint_InvokeWithCancel`); delegates to `ucrtbase!memset`, `shlwapi!IConnectionPoint_InvokeIndirect`.
+By-ordinal export `IConnectionPoint_InvokeWithCancel` (ordinal #283) in `shlwapi.dll` implements i connection point invoke with cancel; invokes `ucrtbase!memset`, `shlwapi!IConnectionPoint_InvokeIndirect`.
 
 - **Internal Behavior / Modes:** Straight-line execution (~13 decompiled lines, zero internal branches).
 - **Direct Callees:** `ucrtbase!memset`, `shlwapi!IConnectionPoint_InvokeIndirect`
@@ -5433,11 +5433,11 @@ Executes Shell lightweight utilities `i connection point invoke with cancel` ope
 
 | # | Parameter | Type | Dir | Size (x64/x86) | Description |
 | ---: | :--- | :--- | :---: | :---: | :--- |
-| 0 | `param` | `std::uintptr_t` | `in` | `8/4B` | Value parameter (`std::uintptr_t`) specifying param. |
+| 0 | `shlwSubject` | `std::uintptr_t` | `in` | `8/4B` | `std::uintptr_t` Shell utility argument consumed by `Ordinal_283` when dispatching through `memset`. |
 | 1 | `value` | `std::int32_t` | `in` | `4/4B` | Value parameter (`std::int32_t`) specifying value. |
-| 2 | `contextValue` | `std::uintptr_t` | `in, opt` | `8/4B` | Value parameter (`std::uintptr_t`) specifying context value. |
-| 3 | `contextValue2` | `std::uintptr_t` | `in, opt` | `8/4B` | Value parameter (`std::uintptr_t`) specifying context value2. |
-| 4 | `contextValue3` | `std::uintptr_t` | `in, opt` | `8/4B` | Value parameter (`std::uintptr_t`) specifying context value3. |
+| 2 | `shlwControl` | `std::uintptr_t` | `in, opt` | `8/4B` | `std::uintptr_t` Shell utility argument consumed by `Ordinal_283` when dispatching through `memset`. |
+| 3 | `shlwExtent` | `std::uintptr_t` | `in, opt` | `8/4B` | `std::uintptr_t` Shell utility argument consumed by `Ordinal_283` when dispatching through `memset`. |
+| 4 | `shlwContext` | `std::uintptr_t` | `in, opt` | `8/4B` | `std::uintptr_t` Shell utility argument consumed by `Ordinal_283` when dispatching through `memset`. |
 
 - **Returns:** Returns `std::uintptr_t`.
 - **Status and boundary behavior** Propagates return/error status from invoked callee(s).
@@ -5450,7 +5450,7 @@ if (res.has_value()) { /* consume *res */ }
 
 **Kind:** `OrdinalOnly` | **Ordinal:** `284` | **RVA:** `0x7880` | **CC:** `stdcall` | **x86 stack:** `12B`
 
-Executes Shell lightweight utilities `i connection point simple invoke` operation in `shlwapi.dll` (exported by ordinal `#284`; PDB symbol `IConnectionPoint_SimpleInvoke`); delegates to `shlwapi!IConnectionPoint_InvokeIndirect`.
+By-ordinal export `IConnectionPoint_SimpleInvoke` (ordinal #284) in `shlwapi.dll` implements i connection point simple invoke; invokes `shlwapi!IConnectionPoint_InvokeIndirect` and returns HRESULT.
 
 - **Internal Behavior / Modes:** Straight-line execution (~23 decompiled lines, zero internal branches).
 - **Direct Callees:** `shlwapi!IConnectionPoint_InvokeIndirect`
@@ -5459,9 +5459,9 @@ Executes Shell lightweight utilities `i connection point simple invoke` operatio
 
 | # | Parameter | Type | Dir | Size (x64/x86) | Description |
 | ---: | :--- | :--- | :---: | :---: | :--- |
-| 0 | `param` | `std::uintptr_t` | `in` | `8/4B` | Value parameter (`std::uintptr_t`) specifying param. |
+| 0 | `__int64` | `std::uintptr_t` | `in` | `8/4B` | `std::uintptr_t` argument (`__int64`) recovered from cross-module export declaration for Shell utility routine `Ordinal_284`. |
 | 1 | `value` | `std::int32_t` | `in` | `4/4B` | Value parameter (`std::int32_t`) specifying value. |
-| 2 | `contextValue` | `std::uintptr_t` | `in, opt` | `8/4B` | Value parameter (`std::uintptr_t`) specifying context value. |
+| 2 | `__int64Primary` | `std::uintptr_t` | `in, opt` | `8/4B` | `std::uintptr_t` argument (`__int64Primary`) recovered from cross-module export declaration for Shell utility routine `Ordinal_284`. |
 
 - **Returns:** `HRESULT` / `SECURITY_STATUS` (`0` = `S_OK` / `ERROR_SUCCESS`; negative values indicate failure) or boolean/count per API convention.
 - **Status and boundary behavior** Propagates return/error status from invoked callee(s).
@@ -5474,7 +5474,7 @@ if (res.has_value() && (*res >= 0)) { /* consume *res */ }
 
 **Kind:** `OrdinalOnly` | **Ordinal:** `285` | **RVA:** `0x2AA90` | **CC:** `stdcall` | **x86 stack:** `8B`
 
-Executes Shell lightweight utilities `i connection point on changed` operation in `shlwapi.dll` (exported by ordinal `#285`; PDB symbol `IConnectionPoint_OnChanged`); delegates to `shlwapi!EnumConnectionPointSinks`.
+By-ordinal export `IConnectionPoint_OnChanged` (ordinal #285) in `shlwapi.dll` implements i connection point on changed; invokes `shlwapi!EnumConnectionPointSinks` and returns HRESULT.
 
 - **Internal Behavior / Modes:** Straight-line execution (~12 decompiled lines, zero internal branches).
 - **Direct Callees:** `shlwapi!EnumConnectionPointSinks`
@@ -5496,7 +5496,7 @@ if (res.has_value() && (*res >= 0)) { /* consume *res */ }
 
 **Kind:** `OrdinalOnly` | **Ordinal:** `286` | **RVA:** `0x9BF0` | **CC:** `cdecl` | **x86 stack:** `0B`
 
-Executes Shell lightweight utilities `i unknown cp container invoke param` operation in `shlwapi.dll` (exported by ordinal `#286`; PDB symbol `IUnknown_CPContainerInvokeParam`); delegates to `shlwapi!IUnknown_FindConnectionPoint`, `shlwapi!IConnectionPoint_InvokeParamV`.
+By-ordinal export `IUnknown_CPContainerInvokeParam` (ordinal #286) in `shlwapi.dll` implements i unknown CP container invoke param; invokes `shlwapi!IUnknown_FindConnectionPoint`, `shlwapi!IConnectionPoint_InvokeParamV` and returns HRESULT.
 
 - **Internal Behavior / Modes:** Executes 1 conditional branch(es) and 0 loop(s) across ~23 decompiled lines.
 - **Direct Callees:** `shlwapi!IUnknown_FindConnectionPoint`, `shlwapi!IConnectionPoint_InvokeParamV`
@@ -5524,7 +5524,7 @@ if (auto fn = CbNt::Layers::ShlwApi::ResolveOrdinal_286(); fn.has_value())
 
 **Kind:** `OrdinalOnly` | **Ordinal:** `287` | **RVA:** `0xC2B0` | **CC:** `stdcall` | **x86 stack:** `8B`
 
-Executes Shell lightweight utilities `i unknown cp container on changed` operation in `shlwapi.dll` (exported by ordinal `#287`; PDB symbol `IUnknown_CPContainerOnChanged`); delegates to `shlwapi!EnumConnectionPointSinks`.
+By-ordinal export `IUnknown_CPContainerOnChanged` (ordinal #287) in `shlwapi.dll` implements i unknown CP container on changed; invokes `shlwapi!EnumConnectionPointSinks` and returns HRESULT.
 
 - **Internal Behavior / Modes:** Validates nullable/required pointer parameter(s) before body execution.
 - **Direct Callees:** `shlwapi!EnumConnectionPointSinks`
@@ -5547,7 +5547,7 @@ if (res.has_value() && (*res >= 0)) { /* consume *res */ }
 
 **Kind:** `OrdinalOnly` | **Ordinal:** `288` | **RVA:** `0x7AD0` | **CC:** `stdcall` | **x86 stack:** `12B`
 
-Executes Shell lightweight utilities `i unknown cp container invoke indirect` operation in `shlwapi.dll` (exported by ordinal `#288`; PDB symbol `IUnknown_CPContainerInvokeIndirect`); delegates to `shlwapi!EnumInvokeCallback`.
+By-ordinal export `IUnknown_CPContainerInvokeIndirect` (ordinal #288) in `shlwapi.dll` implements i unknown CP container invoke indirect; invokes `shlwapi!EnumInvokeCallback` and returns HRESULT.
 
 - **Internal Behavior / Modes:** Validates nullable/required pointer parameter(s) before body execution.
 - **Direct Callees:** `shlwapi!EnumInvokeCallback`
@@ -5557,8 +5557,8 @@ Executes Shell lightweight utilities `i unknown cp container invoke indirect` op
 | # | Parameter | Type | Dir | Size (x64/x86) | Description |
 | ---: | :--- | :--- | :---: | :---: | :--- |
 | 0 | `context` | `void*` | `in, opt` | `8/4B` | Pointer (`void*`) referencing context storage. |
-| 1 | `param` | `std::uintptr_t` | `in` | `8/4B` | Value parameter (`std::uintptr_t`) specifying param. |
-| 2 | `contextValue` | `std::uintptr_t` | `in, opt` | `8/4B` | Value parameter (`std::uintptr_t`) specifying context value. |
+| 1 | `shlwAttribute` | `std::uintptr_t` | `in` | `8/4B` | `std::uintptr_t` Shell utility argument consumed by `Ordinal_288` when dispatching through `EnumInvokeCallback`. |
+| 2 | `shlwControl` | `std::uintptr_t` | `in, opt` | `8/4B` | `std::uintptr_t` Shell utility argument consumed by `Ordinal_288` when dispatching through `EnumInvokeCallback`. |
 
 - **Returns:** `HRESULT` / `SECURITY_STATUS` (`0` = `S_OK` / `ERROR_SUCCESS`; negative values indicate failure) or boolean/count per API convention.
 - **Possible Error / Status Codes:** `E_NOINTERFACE`, `S_OK`
@@ -5610,7 +5610,7 @@ const bool retired = (desc != nullptr) && CbNt::Layers::IsRetiredForwarder(*desc
 
 **Kind:** `OrdinalOnly` | **Ordinal:** `291` | **RVA:** `0x27400` | **CC:** `stdcall` | **x86 stack:** `28B`
 
-Executes Windows Shell `message box check ex a` operation in `shlwapi.dll` (ANSI narrow-character variant) (exported by ordinal `#291`; PDB symbol `SHMessageBoxCheckExA`); delegates to `shlwapi!GetMsgBoxCheckRegPath`, `shcore!SHAnsiToUnicode`, `shcore!SHRegGetBoolValueFromHKCUHKLM`, `shlwapi!SHActivateContext`; reaches syscall(s) `NtClose`, `NtCreateSection`, `NtInitializeNlsFiles`.
+By-ordinal export `SHMessageBoxCheckExA` (ordinal #291) in `shlwapi.dll` implements message box check extended (ANSI multi-byte variant); invokes `shlwapi!GetMsgBoxCheckRegPath`, `shcore!SHAnsiToUnicode`, `shcore!SHRegGetBoolValueFromHKCUHKLM`; reaches syscall(s) `NtClose`, `NtCreateSection`.
 
 - **Internal Behavior / Modes:** Executes 1 conditional branch(es) and 0 loop(s) across ~33 decompiled lines.
 - **Direct Callees:** `shlwapi!GetMsgBoxCheckRegPath`, `shcore!SHAnsiToUnicode`, `shcore!SHRegGetBoolValueFromHKCUHKLM`, `shlwapi!SHActivateContext`, `user32!DialogBoxParamA`, `shlwapi!SHDeactivateContext`
@@ -5622,8 +5622,8 @@ Executes Windows Shell `message box check ex a` operation in `shlwapi.dll` (ANSI
 | 0 | `window` | `HWND` | `in` | `8/4B` | Handle (`HWND`) identifying the target window. |
 | 1 | `instance` | `HINSTANCE` | `in` | `8/4B` | Handle (`HINSTANCE`) identifying the target instance. |
 | 2 | `ansiText` | `const char*` | `in` | `8/4B` | Pointer to a null-terminated narrow/ANSI/UTF-8 string specifying ansi text. |
-| 3 | `param` | `std::uintptr_t` | `in` | `8/4B` | Value parameter (`std::uintptr_t`) specifying param. |
-| 4 | `contextValue` | `std::uintptr_t` | `in, opt` | `8/4B` | Value parameter (`std::uintptr_t`) specifying context value. |
+| 3 | `__int64` | `std::uintptr_t` | `in` | `8/4B` | `std::uintptr_t` argument (`__int64`) recovered from cross-module export declaration for Shell utility routine `Ordinal_291`. |
+| 4 | `__int64Primary` | `std::uintptr_t` | `in, opt` | `8/4B` | `std::uintptr_t` argument (`__int64Primary`) recovered from cross-module export declaration for Shell utility routine `Ordinal_291`. |
 | 5 | `value` | `std::int32_t` | `in` | `4/4B` | Value parameter (`std::int32_t`) specifying value. |
 | 6 | `ansiText2` | `const char*` | `in` | `8/4B` | Pointer to a null-terminated narrow/ANSI/UTF-8 string specifying ansi text2. |
 
@@ -5638,7 +5638,7 @@ if (res.has_value()) { /* consume *res */ }
 
 **Kind:** `OrdinalOnly` | **Ordinal:** `292` | **RVA:** `0x27530` | **CC:** `stdcall` | **x86 stack:** `28B`
 
-Executes Windows Shell `message box check ex w` operation in `shlwapi.dll` (UTF-16 wide-character variant) (exported by ordinal `#292`; PDB symbol `SHMessageBoxCheckExW`); delegates to `shlwapi!GetMsgBoxCheckRegPath`, `shcore!SHRegGetBoolValueFromHKCUHKLM`, `shlwapi!SHActivateContext`, `shlwapi!`anonymous namespace'::TextScaleDialogTemplate`; reaches syscall(s) `NtAlertThreadByThreadIdEx`, `NtAllocateVirtualMemory`, `NtContinueEx`.
+By-ordinal export `SHMessageBoxCheckExW` (ordinal #292) in `shlwapi.dll` implements message box check extended (UTF-16 wide-character variant); invokes `shlwapi!GetMsgBoxCheckRegPath`, `shcore!SHRegGetBoolValueFromHKCUHKLM`, `shlwapi!SHActivateContext`; reaches syscall(s) `NtAlertThreadByThreadIdEx`, `NtAllocateVirtualMemory`.
 
 - **Internal Behavior / Modes:** Consults Windows feature-staging gate (`Feature_*` / WIL).
 - **Direct Callees:** `shlwapi!GetMsgBoxCheckRegPath`, `shcore!SHRegGetBoolValueFromHKCUHKLM`, `shlwapi!SHActivateContext`, `shlwapi!`anonymous namespace'::TextScaleDialogTemplate`, `user32!DialogBoxIndirectParamW`, `user32!DialogBoxParamW`, `shlwapi!SHDeactivateContext`, `shlwapi!wil::details::unique_storage<wil::details::resource_poli`
@@ -5651,8 +5651,8 @@ Executes Windows Shell `message box check ex w` operation in `shlwapi.dll` (UTF-
 | 0 | `window` | `HWND` | `in` | `8/4B` | Handle (`HWND`) identifying the target window. |
 | 1 | `instance` | `HINSTANCE` | `in` | `8/4B` | Handle (`HINSTANCE`) identifying the target instance. |
 | 2 | `text` | `const wchar_t*` | `in` | `8/4B` | Pointer to a null-terminated UTF-16LE wide string specifying text. |
-| 3 | `param` | `std::uintptr_t` | `in` | `8/4B` | Value parameter (`std::uintptr_t`) specifying param. |
-| 4 | `contextValue` | `std::uintptr_t` | `in, opt` | `8/4B` | Value parameter (`std::uintptr_t`) specifying context value. |
+| 3 | `__int64` | `std::uintptr_t` | `in` | `8/4B` | `std::uintptr_t` argument (`__int64`) recovered from cross-module export declaration for Shell utility routine `Ordinal_292`. |
+| 4 | `__int64Primary` | `std::uintptr_t` | `in, opt` | `8/4B` | `std::uintptr_t` argument (`__int64Primary`) recovered from cross-module export declaration for Shell utility routine `Ordinal_292`. |
 | 5 | `value` | `std::int32_t` | `in` | `4/4B` | Value parameter (`std::int32_t`) specifying value. |
 | 6 | `text2` | `const wchar_t*` | `in` | `8/4B` | Pointer to a null-terminated UTF-16LE wide string specifying text2. |
 
@@ -5683,7 +5683,7 @@ const bool retired = (desc != nullptr) && CbNt::Layers::IsRetiredForwarder(*desc
 
 **Kind:** `OrdinalOnly` | **Ordinal:** `294` | **RVA:** `0x39D00` | **CC:** `stdcall` | **x86 stack:** `20B`
 
-Retrieves ini string w within the Windows Shell (UTF-16 wide-character variant) (exported by ordinal `#294`; PDB symbol `SHGetIniStringW`); delegates to `shlwapi!CStrSectionX::CStrSectionX`, `shlwapi!GetPrivateProfileStringMultiW`, `shlwapi!CConvertStrW::Free`.
+By-ordinal export `SHGetIniStringW` (ordinal #294) in `shlwapi.dll` retrieves ini string (UTF-16 wide-character variant); invokes `shlwapi!CStrSectionX::CStrSectionX`, `shlwapi!GetPrivateProfileStringMultiW`, `shlwapi!CConvertStrW::Free`.
 
 - **Internal Behavior / Modes:** Executes 1 conditional branch(es) and 0 loop(s) across ~26 decompiled lines.
 - **Direct Callees:** `shlwapi!CStrSectionX::CStrSectionX`, `shlwapi!GetPrivateProfileStringMultiW`, `shlwapi!CConvertStrW::Free`
@@ -5711,7 +5711,7 @@ if (res.has_value()) { /* consume *res */ }
 
 **Kind:** `OrdinalOnly` | **Ordinal:** `295` | **RVA:** `0xC8B0` | **CC:** `stdcall` | **x86 stack:** `16B`
 
-Updates or configures ini string w within the Windows Shell (UTF-16 wide-character variant) (exported by ordinal `#295`; PDB symbol `SHSetIniStringW`); delegates to `shlwapi!CStrSectionX::CStrSectionX`, `ucrtbase!memset`, `shlwapi!CStrUTF7::SetUnicode`, `shlwapi!WritePrivateProfileStringMultiW`.
+By-ordinal export `SHSetIniStringW` (ordinal #295) in `shlwapi.dll` configures ini string (UTF-16 wide-character variant); invokes `shlwapi!CStrSectionX::CStrSectionX`, `ucrtbase!memset`, `shlwapi!CStrUTF7::SetUnicode`.
 
 - **Internal Behavior / Modes:** Validates nullable/required pointer parameter(s) before body execution.
 - **Direct Callees:** `shlwapi!CStrSectionX::CStrSectionX`, `ucrtbase!memset`, `shlwapi!CStrUTF7::SetUnicode`, `shlwapi!WritePrivateProfileStringMultiW`, `shlwapi!operator delete`
@@ -5721,7 +5721,7 @@ Updates or configures ini string w within the Windows Shell (UTF-16 wide-charact
 | # | Parameter | Type | Dir | Size (x64/x86) | Description |
 | ---: | :--- | :--- | :---: | :---: | :--- |
 | 0 | `buffer` | `wchar_t*` | `inout` | `8/4B` | Pointer to a writable UTF-16LE wide-character buffer for buffer. |
-| 1 | `param` | `const std::uint16_t*` | `in` | `8/4B` | Pointer to a null-terminated UTF-16LE wide string specifying param. |
+| 1 | `lpKeyName` | `const std::uint16_t*` | `in` | `8/4B` | `const std::uint16_t*` argument (`lpKeyName`) recovered from cross-module export declaration for Shell utility routine `Ordinal_295`. |
 | 2 | `text` | `const wchar_t*` | `in` | `8/4B` | Pointer to a null-terminated UTF-16LE wide string specifying text. |
 | 3 | `inputWords` | `const std::uint16_t*` | `in` | `8/4B` | Pointer to a null-terminated UTF-16LE wide string specifying input words. |
 
@@ -6225,7 +6225,7 @@ if (res.has_value() && (*res >= 0)) { /* consume *res */ }
 
 **Kind:** `OrdinalOnly` | **Ordinal:** `316` | **RVA:** `0x71F0` | **CC:** `stdcall` | **x86 stack:** `20B`
 
-Executes Shell lightweight utilities `i shell folder get display name of` operation in `shlwapi.dll` (exported by ordinal `#316`; PDB symbol `IShellFolder_GetDisplayNameOf`); delegates to `shlwapi!IsBogusHRESULT`.
+By-ordinal export `IShellFolder_GetDisplayNameOf` (ordinal #316) in `shlwapi.dll` implements i shell folder get display name of; invokes `shlwapi!IsBogusHRESULT`.
 
 - **Internal Behavior / Modes:** Executes 5 conditional branch(es) and 1 loop(s) across ~43 decompiled lines.
 - **Direct Callees:** `shlwapi!IsBogusHRESULT`
@@ -6234,10 +6234,10 @@ Executes Shell lightweight utilities `i shell folder get display name of` operat
 
 | # | Parameter | Type | Dir | Size (x64/x86) | Description |
 | ---: | :--- | :--- | :---: | :---: | :--- |
-| 0 | `param` | `std::uintptr_t` | `in` | `8/4B` | Value parameter (`std::uintptr_t`) specifying param. |
-| 1 | `contextValue` | `std::uintptr_t` | `in, opt` | `8/4B` | Value parameter (`std::uintptr_t`) specifying context value. |
+| 0 | `__int64` | `std::uintptr_t` | `in` | `8/4B` | `std::uintptr_t` argument (`__int64`) recovered from cross-module export declaration for Shell utility routine `Ordinal_316`. |
+| 1 | `__int64Primary` | `std::uintptr_t` | `in, opt` | `8/4B` | `std::uintptr_t` argument (`__int64Primary`) recovered from cross-module export declaration for Shell utility routine `Ordinal_316`. |
 | 2 | `flags` | `std::uint32_t` | `in` | `4/4B` | Bitmask or mode selector (`std::uint32_t`) controlling flags behavior. |
-| 3 | `contextValue2` | `std::uintptr_t` | `in, opt` | `8/4B` | Value parameter (`std::uintptr_t`) specifying context value2. |
+| 3 | `__int64Secondary` | `std::uintptr_t` | `in, opt` | `8/4B` | `std::uintptr_t` argument (`__int64Secondary`) recovered from cross-module export declaration for Shell utility routine `Ordinal_316`. |
 | 4 | `value` | `std::int32_t` | `in` | `4/4B` | Value parameter (`std::int32_t`) specifying value. |
 
 - **Returns:** Returns `std::uintptr_t`.
@@ -6251,7 +6251,7 @@ if (res.has_value()) { /* consume *res */ }
 
 **Kind:** `OrdinalOnly` | **Ordinal:** `317` | **RVA:** `0x98F0` | **CC:** `stdcall` | **x86 stack:** `28B`
 
-Executes Shell lightweight utilities `i shell folder parse display name` operation in `shlwapi.dll` (exported by ordinal `#317`; PDB symbol `IShellFolder_ParseDisplayName`); invoked by `explorerframe!GetRealIDL`, `settingshandlers_nt!GetRealIDL`, `shell32!GetRealIDL`.
+By-ordinal export `IShellFolder_ParseDisplayName` (ordinal #317) in `shlwapi.dll` implements i shell folder parse display name; is called by `explorerframe!GetRealIDL`, `settingshandlers_nt!GetRealIDL` and returns HRESULT.
 
 - **Internal Behavior / Modes:** Validates nullable/required pointer parameter(s) before body execution.
 - **Callers (8 across corpus):** `explorerframe!GetRealIDL`, `settingshandlers_nt!GetRealIDL`, `shell32!GetRealIDL`, `shell32!CLibrariesFolderBase::Update`, `twinui.pcshell!GetRealIDL`, `windows.storage!GetRealIDL`
@@ -6508,7 +6508,7 @@ const bool retired = (desc != nullptr) && CbNt::Layers::IsRetiredForwarder(*desc
 
 **Kind:** `OrdinalOnly` | **Ordinal:** `331` | **RVA:** `0x2AC20` | **CC:** `stdcall` | **x86 stack:** `12B`
 
-Executes Shell lightweight utilities `mime get extension w` operation in `shlwapi.dll` (UTF-16 wide-character variant) (exported by ordinal `#331`; PDB symbol `MIME_GetExtensionW`); delegates to `shlwapi!GetMIMETypeStringValueW`, `kernel32!lstrlenWStub`, `ntdll!memmove`.
+By-ordinal export `MIME_GetExtensionW` (ordinal #331) in `shlwapi.dll` implements get extension (UTF-16 wide-character variant); invokes `shlwapi!GetMIMETypeStringValueW`, `kernel32!lstrlenWStub`, `ntdll!memmove`.
 
 - **Internal Behavior / Modes:** Validates nullable/required pointer parameter(s) before body execution.
 - **Direct Callees:** `shlwapi!GetMIMETypeStringValueW`, `kernel32!lstrlenWStub`, `ntdll!memmove`
@@ -6765,7 +6765,7 @@ if (res.has_value() && (*res >= 0)) { /* consume *res */ }
 
 **Kind:** `OrdinalOnly` | **Ordinal:** `342` | **RVA:** `0x26EE0` | **CC:** `stdcall` | **x86 stack:** `12B`
 
-Executes Windows Shell `interlocked compare exchange` operation in `shlwapi.dll` (exported by ordinal `#342`; PDB symbol `SHInterlockedCompareExchange`); operates directly in `shlwapi.dll` with `3` parameter(s).
+By-ordinal export `SHInterlockedCompareExchange` (ordinal #342) in `shlwapi.dll` implements interlocked compare exchange, taking 3 argument(s) including `shlwDataPtr`, `__int64`, `__int64Primary`.
 
 - **Internal Behavior / Modes:** Straight-line execution (~10 decompiled lines, zero internal branches).
 - **Synchronization / Locks:** `Interlocked Atomic`
@@ -6773,9 +6773,9 @@ Executes Windows Shell `interlocked compare exchange` operation in `shlwapi.dll`
 
 | # | Parameter | Type | Dir | Size (x64/x86) | Description |
 | ---: | :--- | :--- | :---: | :---: | :--- |
-| 0 | `param` | `std::int64_t*` | `in` | `8/4B` | Pointer (`std::int64_t*`) referencing param storage. |
-| 1 | `contextValue` | `std::uintptr_t` | `in, opt` | `8/4B` | Value parameter (`std::uintptr_t`) specifying context value. |
-| 2 | `contextValue2` | `std::uintptr_t` | `in, opt` | `8/4B` | Value parameter (`std::uintptr_t`) specifying context value2. |
+| 0 | `shlwDataPtr` | `std::int64_t*` | `in` | `8/4B` | `std::int64_t*` Shell utility argument supplied to `Ordinal_342` (slot 0). |
+| 1 | `__int64` | `std::uintptr_t` | `in, opt` | `8/4B` | `std::uintptr_t` argument (`__int64`) recovered from cross-module export declaration for Shell utility routine `Ordinal_342`. |
+| 2 | `__int64Primary` | `std::uintptr_t` | `in, opt` | `8/4B` | `std::uintptr_t` argument (`__int64Primary`) recovered from cross-module export declaration for Shell utility routine `Ordinal_342`. |
 
 - **Returns:** Returns `std::uintptr_t`.
 - **Status and boundary behavior** None observed in Build 26340 binary control flow (direct scalar/pointer return).
@@ -6805,7 +6805,7 @@ const bool retired = (desc != nullptr) && CbNt::Layers::IsRetiredForwarder(*desc
 
 **Kind:** `OrdinalOnly` | **Ordinal:** `344` | **RVA:** `0x14720` | **CC:** `stdcall` | **x86 stack:** `24B`
 
-Executes Windows Shell `reg get clsid key` operation in `shlwapi.dll` (exported by ordinal `#344`; PDB symbol `SHRegGetCLSIDKey`); delegates to `shcore!SHRegGetCLSIDKey`.
+By-ordinal export `SHRegGetCLSIDKey` (ordinal #344) in `shlwapi.dll` implements reg get CLSID key; invokes `shcore!SHRegGetCLSIDKey` and returns HRESULT.
 
 - **Internal Behavior / Modes:** Thin forwarding/tail-call wrapper delegating directly to inner implementation.
 - **Direct Callees:** `shcore!SHRegGetCLSIDKey`
@@ -6855,7 +6855,7 @@ if (res.has_value() && (*res >= 0)) { /* consume *res */ }
 
 **Kind:** `OrdinalOnly` | **Ordinal:** `348` | **RVA:** `0x4200` | **CC:** `stdcall` | **x86 stack:** `20B`
 
-Retrieves file description w within the Windows Shell (UTF-16 wide-character variant) (exported by ordinal `#348`; PDB symbol `SHGetFileDescriptionW`); delegates to `kernelbase!PathIsUNCServerW`, `kernelbase!PathIsUNCServerShareW`, `kernelbase!GetFileVersionInfoSizeExW`, `kernelbase!LocalAlloc`; reaches syscall(s) `NtQueryInformationProcess`, `NtSetInformationProcess`, `NtAlertThreadByThreadIdEx`.
+By-ordinal export `SHGetFileDescriptionW` (ordinal #348) in `shlwapi.dll` retrieves file description (UTF-16 wide-character variant); invokes `kernelbase!PathIsUNCServerW`, `kernelbase!PathIsUNCServerShareW`, `kernelbase!GetFileVersionInfoSizeExW`; reaches syscall(s) `NtQueryInformationProcess`, `NtSetInformationProcess` and returns HRESULT.
 
 - **Internal Behavior / Modes:** Dynamically allocates temporary or output heap memory; Validates nullable/required pointer parameter(s) before body execution.
 - **Direct Callees:** `kernelbase!PathIsUNCServerW`, `kernelbase!PathIsUNCServerShareW`, `kernelbase!GetFileVersionInfoSizeExW`, `kernelbase!LocalAlloc`, `shlwapi!PrettifyFileDescription`, `kernel32!lstrlenWStub`, `kernelbase!LocalFree`, `kernelbase!SetErrorMode`, `kernelbase!GetFileAttributesW`, `kernelbase!GetFileVersionInfoExW`
@@ -6867,9 +6867,9 @@ Retrieves file description w within the Windows Shell (UTF-16 wide-character var
 | ---: | :--- | :--- | :---: | :---: | :--- |
 | 0 | `buffer` | `wchar_t*` | `inout` | `8/4B` | Pointer to a writable UTF-16LE wide-character buffer for buffer. |
 | 1 | `ansiBuffer` | `char*` | `inout` | `8/4B` | Pointer to a writable narrow character buffer for ansi buffer. |
-| 2 | `param` | `const std::uint16_t*` | `in` | `8/4B` | Pointer to a null-terminated UTF-16LE wide string specifying param. |
+| 2 | `shlwDataPtr` | `const std::uint16_t*` | `in` | `8/4B` | `const std::uint16_t*` Shell utility argument consumed by `Ordinal_348` when dispatching through `PathIsUNCServerW`. |
 | 3 | `ansiBuffer2` | `char*` | `inout` | `8/4B` | Pointer to a writable narrow character buffer for ansi buffer2. |
-| 4 | `outValue` | `std::uint32_t*` | `out` | `8/4B` | Pointer (`std::uint32_t*`) to caller-supplied storage receiving out value on output. |
+| 4 | `shlwValueOut` | `std::uint32_t*` | `out` | `8/4B` | Writable `std::uint32_t*` destination populated by `Ordinal_348` with Shell utility output data. |
 
 - **Returns:** `HRESULT` / `SECURITY_STATUS` (`0` = `S_OK` / `ERROR_SUCCESS`; negative values indicate failure) or boolean/count per API convention.
 - **Possible Error / Status Codes:** `S_OK`, `ERROR_BAD_LENGTH`, `ERROR_ACCESS_DENIED`, `ERROR_NOT_SUPPORTED`, `ERROR_INVALID_PARAMETER`, `ERROR_OBJECT_NAME_EXISTS`, `ERROR_PRIVILEGE_NOT_HELD`, `ERROR_NOT_ENOUGH_MEMORY`, `ERROR_NO_SYSTEM_RESOURCES`, `ERROR_INVALID_HANDLE`, `ERROR_BAD_NETPATH`, `STATUS_SUCCESS`, `STATUS_INFO_LENGTH_MISMATCH`, `STATUS_PROCESS_IS_TERMINATING`, `STATUS_NOT_SUPPORTED`, `STATUS_INVALID_INFO_CLASS`, `STATUS_INVALID_PARAMETER`, `STATUS_OBJECT_NAME_EXISTS`, `STATUS_ACCESS_DENIED`
@@ -6886,7 +6886,7 @@ if (res.has_value() && (*res >= 0)) { /* consume *res */ }
 
 **Kind:** `OrdinalOnly` | **Ordinal:** `349` | **RVA:** `0x1F460` | **CC:** `stdcall` | **x86 stack:** `20B`
 
-Retrieves file description a within the Windows Shell (ANSI narrow-character variant) (exported by ordinal `#349`; PDB symbol `SHGetFileDescriptionA`); delegates to `shlwapi!PathFileExistsAndAttributesA`, `shlwapi!StringCchCopyA`, `kernelbase!PathIsUNCServerA`, `kernelbase!PathIsUNCServerShareA`; reaches syscall(s) `NtAlertThreadByThreadIdEx`, `NtQueryVirtualMemory`, `NtSetInformationThread`.
+By-ordinal export `SHGetFileDescriptionA` (ordinal #349) in `shlwapi.dll` retrieves file description (ANSI multi-byte variant); invokes `shlwapi!PathFileExistsAndAttributesA`, `shlwapi!StringCchCopyA`, `kernelbase!PathIsUNCServerA`; reaches syscall(s) `NtAlertThreadByThreadIdEx`, `NtQueryVirtualMemory`.
 
 - **Internal Behavior / Modes:** Checks flag/bitmask branch(es): `ppv & 0x10`; Dynamically allocates temporary or output heap memory.
 - **Direct Callees:** `shlwapi!PathFileExistsAndAttributesA`, `shlwapi!StringCchCopyA`, `kernelbase!PathIsUNCServerA`, `kernelbase!PathIsUNCServerShareA`, `kernelbase!GetFileVersionInfoSizeExA`, `kernelbase!LocalAlloc`, `kernelbase!GetFileVersionInfoExA`, `kernelbase!VerQueryValueA`, `shlwapi!StringCchPrintfA`, `shlwapi!SHCreateSkipBindCtx`
@@ -6899,7 +6899,7 @@ Retrieves file description a within the Windows Shell (ANSI narrow-character var
 | 1 | `ansiText` | `const char*` | `in` | `8/4B` | Pointer to a null-terminated narrow/ANSI/UTF-8 string specifying ansi text. |
 | 2 | `ansiText2` | `const char*` | `in` | `8/4B` | Pointer to a null-terminated narrow/ANSI/UTF-8 string specifying ansi text2. |
 | 3 | `ansiBuffer2` | `char*` | `inout` | `8/4B` | Pointer to a writable narrow character buffer for ansi buffer2. |
-| 4 | `outValue` | `std::uint32_t*` | `out` | `8/4B` | Pointer (`std::uint32_t*`) to caller-supplied storage receiving out value on output. |
+| 4 | `shlwValueOut` | `std::uint32_t*` | `out` | `8/4B` | Writable `std::uint32_t*` destination populated by `Ordinal_349` with Shell utility output data. |
 
 - **Returns:** Returns `std::uintptr_t`.
 - **Possible Error / Status Codes:** `S_OK`, `ERROR_BAD_LENGTH`, `ERROR_ACCESS_DENIED`, `ERROR_NOT_SUPPORTED`, `ERROR_INVALID_PARAMETER`, `ERROR_OBJECT_NAME_EXISTS`, `ERROR_PRIVILEGE_NOT_HELD`, `ERROR_NOT_ENOUGH_MEMORY`, `ERROR_NO_SYSTEM_RESOURCES`, `E_FAIL`, `STATUS_STACK_BUFFER_OVERRUN`, `STATUS_INVALID_PARAMETER`, `STATUS_NOT_IMPLEMENTED`, `STATUS_RESOURCE_NOT_OWNED`, `STATUS_THREAD_IS_TERMINATING`, `STATUS_SUCCESS`, `STATUS_ACCESS_DENIED`, `STATUS_NOT_SUPPORTED`
@@ -6925,7 +6925,7 @@ Retrieves file version info size wrap w within the Shell lightweight utilities (
 | # | Parameter | Type | Dir | Size (x64/x86) | Description |
 | ---: | :--- | :--- | :---: | :---: | :--- |
 | 0 | `text` | `const wchar_t*` | `in` | `8/4B` | Pointer to a null-terminated UTF-16LE wide string specifying text. |
-| 1 | `outValue` | `std::uint32_t*` | `out` | `8/4B` | Pointer (`std::uint32_t*`) to caller-supplied storage receiving out value on output. |
+| 1 | `lpdwHandle` | `std::uint32_t*` | `out` | `8/4B` | Writable `std::uint32_t*` destination populated by `Ordinal_350` with Shell utility output data. |
 
 - **Returns:** Returns `std::uint32_t`.
 - **Possible Error / Status Codes:** `ERROR_BAD_LENGTH`, `ERROR_ACCESS_DENIED`, `ERROR_NOT_SUPPORTED`, `ERROR_INVALID_PARAMETER`, `ERROR_OBJECT_NAME_EXISTS`, `ERROR_PRIVILEGE_NOT_HELD`, `ERROR_NOT_ENOUGH_MEMORY`, `ERROR_NO_SYSTEM_RESOURCES`, `STATUS_SUCCESS`, `STATUS_INFO_LENGTH_MISMATCH`, `STATUS_PROCESS_IS_TERMINATING`, `STATUS_NOT_SUPPORTED`, `STATUS_INVALID_INFO_CLASS`, `STATUS_INVALID_PARAMETER`, `STATUS_OBJECT_NAME_EXISTS`, `STATUS_ACCESS_DENIED`
@@ -6989,7 +6989,7 @@ if (res.has_value() && (*res >= 0)) { /* consume *res */ }
 
 **Kind:** `OrdinalOnly` | **Ordinal:** `355` | **RVA:** `0x263D0` | **CC:** `stdcall` | **x86 stack:** `8B`
 
-Executes Shell lightweight utilities `i unknown enable modeless` operation in `shlwapi.dll` (exported by ordinal `#355`; PDB symbol `IUnknown_EnableModeless`); invoked by `comdlg32!CFileOpenSave::_ParseEditText`, `comdlg32!CAsyncTask::_PerformAsyncTask`, `msieftp!CFtpFolder::SetNameOf`.
+By-ordinal export `IUnknown_EnableModeless` (ordinal #355) in `shlwapi.dll` implements i unknown enable modeless; is called by `comdlg32!CFileOpenSave::_ParseEditText`, `comdlg32!CAsyncTask::_PerformAsyncTask` and returns HRESULT.
 
 - **Internal Behavior / Modes:** Validates nullable/required pointer parameter(s) before body execution.
 - **Callers (10 across corpus):** `comdlg32!CFileOpenSave::_ParseEditText`, `comdlg32!CAsyncTask::_PerformAsyncTask`, `msieftp!CFtpFolder::SetNameOf`, `shell32!CExplorerBrowser::EnableModelessSB`, `shell32!CCopyMoveToMenu::InvokeCommand`, `shell32!CSFToolbar::_OnRename`
@@ -7166,7 +7166,7 @@ const bool retired = (desc != nullptr) && CbNt::Layers::IsRetiredForwarder(*desc
 
 **Kind:** `OrdinalOnly` | **Ordinal:** `363` | **RVA:** `0x26EF0` | **CC:** `stdcall` | **x86 stack:** `16B`
 
-Invokes command within the Windows Shell (exported by ordinal `#363`; PDB symbol `SHInvokeCommand`); delegates to `shlwapi!SHInvokeCommandWithFlagsAndSite`.
+By-ordinal export `SHInvokeCommand` (ordinal #363) in `shlwapi.dll` invokes command; invokes `shlwapi!SHInvokeCommandWithFlagsAndSite` and returns HRESULT.
 
 - **Internal Behavior / Modes:** Thin forwarding/tail-call wrapper delegating directly to inner implementation.
 - **Direct Callees:** `shlwapi!SHInvokeCommandWithFlagsAndSite`
@@ -7176,8 +7176,8 @@ Invokes command within the Windows Shell (exported by ordinal `#363`; PDB symbol
 | # | Parameter | Type | Dir | Size (x64/x86) | Description |
 | ---: | :--- | :--- | :---: | :---: | :--- |
 | 0 | `window` | `HWND` | `in` | `8/4B` | Handle (`HWND`) identifying the target window. |
-| 1 | `param` | `std::int64_t*` | `in` | `8/4B` | Pointer (`std::int64_t*`) referencing param storage. |
-| 2 | `contextValue` | `std::uintptr_t` | `in, opt` | `8/4B` | Value parameter (`std::uintptr_t`) specifying context value. |
+| 1 | `shlwDataPtr` | `std::int64_t*` | `in` | `8/4B` | `std::int64_t*` Shell utility argument consumed by `Ordinal_363` when dispatching through `SHInvokeCommandWithFlagsAndSite`. |
+| 2 | `shlwControl` | `std::uintptr_t` | `in, opt` | `8/4B` | `std::uintptr_t` Shell utility argument consumed by `Ordinal_363` when dispatching through `SHInvokeCommandWithFlagsAndSite`. |
 | 3 | `ansiText` | `const char*` | `in` | `8/4B` | Pointer to a null-terminated narrow/ANSI/UTF-8 string specifying ansi text. |
 
 - **Returns:** `HRESULT` / `SECURITY_STATUS` (`0` = `S_OK` / `ERROR_SUCCESS`; negative values indicate failure) or boolean/count per API convention.
@@ -7192,7 +7192,7 @@ if (res.has_value() && (*res >= 0)) { /* consume *res */ }
 
 **Kind:** `OrdinalOnly` | **Ordinal:** `364` | **RVA:** `0x1F3A0` | **CC:** `stdcall` | **x86 stack:** `12B`
 
-Executes Shell lightweight utilities `does string round trip a` operation in `shlwapi.dll` (ANSI narrow-character variant) (exported by ordinal `#364`; PDB symbol `DoesStringRoundTripA`); delegates to `shlwapi!StringCchCopyA`.
+By-ordinal export `DoesStringRoundTripA` (ordinal #364) in `shlwapi.dll` implements does string round trip (ANSI multi-byte variant); invokes `shlwapi!StringCchCopyA`.
 
 - **Internal Behavior / Modes:** Trivial constant-return stub returning `1`.
 - **Direct Callees:** `shlwapi!StringCchCopyA`
@@ -7216,7 +7216,7 @@ if (res.has_value()) { /* consume *res */ }
 
 **Kind:** `OrdinalOnly` | **Ordinal:** `365` | **RVA:** `0x6C20` | **CC:** `stdcall` | **x86 stack:** `12B`
 
-Executes Shell lightweight utilities `does string round trip w` operation in `shlwapi.dll` (UTF-16 wide-character variant) (exported by ordinal `#365`; PDB symbol `DoesStringRoundTripW`); delegates to `shcore!SHUnicodeToAnsi`.
+By-ordinal export `DoesStringRoundTripW` (ordinal #365) in `shlwapi.dll` implements does string round trip (UTF-16 wide-character variant); invokes `shcore!SHUnicodeToAnsi` and returns HRESULT.
 
 - **Internal Behavior / Modes:** Validates nullable/required pointer parameter(s) before body execution.
 - **Direct Callees:** `shcore!SHUnicodeToAnsi`
@@ -7241,7 +7241,7 @@ if (res.has_value() && (*res >= 0)) { /* consume *res */ }
 
 **Kind:** `OrdinalOnly` | **Ordinal:** `366` | **RVA:** `0x2AD70` | **CC:** `stdcall` | **x86 stack:** `32B`
 
-Enumerates value wrap w within the Windows Registry (UTF-16 wide-character variant) (exported by ordinal `#366`; PDB symbol `RegEnumValueWrapW`); delegates to `kernelbase!RegEnumValueW` (enumerates the values for the specified open registry key); reaches syscall(s) `NtAlertThreadByThreadIdEx`, `NtTerminateProcess`, `NtWaitForAlertByThreadId`.
+By-ordinal export `RegEnumValueWrapW` (ordinal #366) in `shlwapi.dll` enumerates value wrap (UTF-16 wide-character variant); invokes `kernelbase!RegEnumValueW`; reaches syscall(s) `NtAlertThreadByThreadIdEx`, `NtTerminateProcess` and returns HRESULT.
 
 - **Internal Behavior / Modes:** Straight-line execution (~15 decompiled lines, zero internal branches).
 - **Direct Callees:** `kernelbase!RegEnumValueW`
@@ -7552,7 +7552,7 @@ if (res.has_value() && (*res >= 0)) { /* consume *res */ }
 
 **Kind:** `OrdinalOnly` | **Ordinal:** `381` | **RVA:** `0x218F0` | **CC:** `stdcall` | **x86 stack:** `8B`
 
-Copies verbs within the Shell file-association (exported by ordinal `#381`; PDB symbol `AssocCopyVerbs`); delegates to `shlwapi!_AssocCopyVerbs`.
+By-ordinal export `AssocCopyVerbs` (ordinal #381) in `shlwapi.dll` copies verbs; invokes `shlwapi!_AssocCopyVerbs` and returns HRESULT.
 
 - **Internal Behavior / Modes:** Thin forwarding/tail-call wrapper delegating directly to inner implementation.
 - **Direct Callees:** `shlwapi!_AssocCopyVerbs`
@@ -7575,7 +7575,7 @@ if (res.has_value() && (*res >= 0)) { /* consume *res */ }
 
 **Kind:** `OrdinalOnly` | **Ordinal:** `382` | **RVA:** `0x3A770` | **CC:** `stdcall` | **x86 stack:** `4B`
 
-Executes Shell lightweight utilities `zone compute pane size` operation in `shlwapi.dll` (exported by ordinal `#382`; PDB symbol `ZoneComputePaneSize`); delegates to `ucrtbase!memset`, `user32!SendMessageW`, `gdi32!GetObjectWStub`, `kernel32!lstrlenWStub`; reaches syscall(s) `NtUserMessageCall`, `NtAlertThreadByThreadIdEx`, `NtQueryVirtualMemory`; synchronizes via `AcquireSRWLockShared`, `AcquireSRWLockExclusive`.
+By-ordinal export `ZoneComputePaneSize` (ordinal #382) in `shlwapi.dll` implements zone compute pane size; invokes `ucrtbase!memset`, `user32!SendMessageW`, `gdi32!GetObjectWStub`; reaches syscall(s) `NtUserMessageCall`, `NtAlertThreadByThreadIdEx`.
 
 - **Internal Behavior / Modes:** Acquires synchronization primitive(s): `AcquireSRWLockShared`, `AcquireSRWLockExclusive`; Validates nullable/required pointer parameter(s) before body execution.
 - **Synchronization / Locks:** `AcquireSRWLockShared`, `AcquireSRWLockExclusive`, `SRW Lock`
@@ -7599,7 +7599,7 @@ if (res.has_value()) { /* consume *res */ }
 
 **Kind:** `OrdinalOnly` | **Ordinal:** `383` | **RVA:** `0x3A970` | **CC:** `stdcall` | **x86 stack:** `8B`
 
-Executes Shell lightweight utilities `zone configure w` operation in `shlwapi.dll` (UTF-16 wide-character variant) (exported by ordinal `#383`; PDB symbol `ZoneConfigureW`); delegates to `ntdll!_alloca_probe`, `kernelbase!LoadLibraryW`, `kernelbase!GetProcAddress`, `shlwapi!StringCchCopyW`; reaches syscall(s) `NtAlertThreadByThreadIdEx`, `NtClose`, `NtContinue`.
+By-ordinal export `ZoneConfigureW` (ordinal #383) in `shlwapi.dll` implements zone configure (UTF-16 wide-character variant); invokes `kernelbase!LoadLibraryW`, `kernelbase!GetProcAddress`, `shlwapi!StringCchCopyW`; reaches syscall(s) `NtAlertThreadByThreadIdEx`, `NtClose` and returns HRESULT.
 
 - **Internal Behavior / Modes:** Validates nullable/required pointer parameter(s) before body execution.
 - **Direct Callees:** `kernelbase!LoadLibraryW`, `kernelbase!GetProcAddress`, `shlwapi!StringCchCopyW`, `ucrtbase!memset`, `shlwapi!PropertySheetW`, `shlwapi!ShellMessageBoxInternal`, `kernelbase!FreeLibrary`
@@ -7623,7 +7623,7 @@ if (res.has_value() && (*res >= 0)) { /* consume *res */ }
 
 **Kind:** `OrdinalOnly` | **Ordinal:** `384` | **RVA:** `0x27960` | **CC:** `stdcall` | **x86 stack:** `4B`
 
-Executes Windows Shell `restricted message box` operation in `shlwapi.dll` (exported by ordinal `#384`; PDB symbol `SHRestrictedMessageBox`); delegates to `shlwapi!ShellMessageBoxInternal` (executes Shell lightweight utilities `shell message box internal` operation in `shlwapi.dll`; delegates to `shlwapi!_ShellMessageBoxImpl`).
+By-ordinal export `SHRestrictedMessageBox` (ordinal #384) in `shlwapi.dll` implements restricted message box; invokes `shlwapi!ShellMessageBoxInternal`.
 
 - **Internal Behavior / Modes:** Straight-line execution (~16 decompiled lines, zero internal branches).
 - **Direct Callees:** `shlwapi!ShellMessageBoxInternal`
@@ -7730,7 +7730,7 @@ const bool retired = (desc != nullptr) && CbNt::Layers::IsRetiredForwarder(*desc
 
 **Kind:** `OrdinalOnly` | **Ordinal:** `391` | **CC:** `stdcall` | **Forwards to:** `MPR.WNetGetLastErrorW`
 
-Executes mpr.dll `w net get last error w` operation in `mpr.dll` (UTF-16 wide-character variant); delegates to `mpr!WNetGetLastErrorW`. (Forwarded directly from `shlwapi!Ordinal_391` to `MPR.WNetGetLastErrorW`.)
+Export `Ordinal_391` in `shlwapi.dll` implements ordinal 391; it resolves at load time via PE export forwarding to `MPR.WNetGetLastErrorW`; reaches `mpr!WNetGetLastErrorW`.
 
 - **Internal Behavior / Modes:** PE export forwarder resolving to `mpr!WNetGetLastErrorW`; Validates nullable/required pointer parameter(s) before body execution.
 - **Direct Callees:** `mpr!WNetGetLastErrorW`
@@ -7911,7 +7911,7 @@ const bool retired = (desc != nullptr) && CbNt::Layers::IsRetiredForwarder(*desc
 
 **Kind:** `OrdinalOnly` | **Ordinal:** `399` | **RVA:** `0x166A0` | **CC:** `stdcall` | **x86 stack:** `12B`
 
-Executes Shell lightweight string utility `cpy nxa` operation in `shlwapi.dll` (exported by ordinal `#399`; PDB symbol `StrCpyNXA`); delegates to `kernelbase!StrCpyNXA` (executes Shell lightweight string utility `cpy nxa` operation in `kernelbase.dll`; invoked by `shlwapi!StrCpyNXAStub`).
+By-ordinal export `StrCpyNXA` (ordinal #399) in `shlwapi.dll` implements cpy NXA; invokes `kernelbase!StrCpyNXA`.
 
 - **Internal Behavior / Modes:** Thin forwarding/tail-call wrapper delegating directly to inner implementation.
 - **Direct Callees:** `kernelbase!StrCpyNXA`
@@ -7920,7 +7920,7 @@ Executes Shell lightweight string utility `cpy nxa` operation in `shlwapi.dll` (
 | # | Parameter | Type | Dir | Size (x64/x86) | Description |
 | ---: | :--- | :--- | :---: | :---: | :--- |
 | 0 | `outputBytes` | `std::uint8_t*` | `out` | `8/4B` | Pointer (`std::uint8_t*`) to caller-supplied storage receiving output bytes on output. |
-| 1 | `contextValue` | `std::uintptr_t` | `in, opt` | `8/4B` | Value parameter (`std::uintptr_t`) specifying context value. |
+| 1 | `shlwAttribute` | `std::uintptr_t` | `in, opt` | `8/4B` | `std::uintptr_t` Shell utility argument consumed by `Ordinal_399` when dispatching through `StrCpyNXA`. |
 | 2 | `value` | `std::int32_t` | `in` | `4/4B` | Value parameter (`std::int32_t`) specifying value. |
 
 - **Returns:** `std::uint8_t*`: valid handle/pointer on success, or `nullptr` on failure.
@@ -7934,7 +7934,7 @@ if (res.has_value() && (*res != nullptr)) { /* consume *res */ }
 
 **Kind:** `OrdinalOnly` | **Ordinal:** `400` | **RVA:** `0x166C0` | **CC:** `stdcall` | **x86 stack:** `12B`
 
-Executes Shell lightweight string utility `cpy nxw` operation in `shlwapi.dll` (exported by ordinal `#400`; PDB symbol `StrCpyNXW`); delegates to `kernelbase!StrCpyNXW`.
+By-ordinal export `StrCpyNXW` (ordinal #400) in `shlwapi.dll` implements cpy NXW; invokes `kernelbase!StrCpyNXW`.
 
 - **Internal Behavior / Modes:** Thin forwarding/tail-call wrapper delegating directly to inner implementation.
 - **Direct Callees:** `kernelbase!StrCpyNXW`
@@ -7958,7 +7958,7 @@ if (res.has_value() && (*res != nullptr)) { /* consume *res */ }
 
 **Kind:** `OrdinalOnly` | **Ordinal:** `401` | **CC:** `stdcall` | **Forwards to:** `COMDLG32.PageSetupDlgW`
 
-Executes comdlg32.dll `page setup dlg w` operation in `comdlg32.dll` (UTF-16 wide-character variant); delegates to `comdlg32!PageSetupDlgW`. (Forwarded directly from `shlwapi!Ordinal_401` to `COMDLG32.PageSetupDlgW`.)
+Export `Ordinal_401` in `shlwapi.dll` implements ordinal 401; it resolves at load time via PE export forwarding to `COMDLG32.PageSetupDlgW`; reaches `comdlg32!PageSetupDlgW`.
 
 - **Internal Behavior / Modes:** PE export forwarder resolving to `comdlg32!PageSetupDlgW`; Validates nullable/required pointer parameter(s) before body execution.
 - **Direct Callees:** `comdlg32!PageSetupDlgW`
@@ -8069,7 +8069,7 @@ const bool retired = (desc != nullptr) && CbNt::Layers::IsRetiredForwarder(*desc
 
 **Kind:** `OrdinalOnly` | **Ordinal:** `407` | **RVA:** `0x21C80` | **CC:** `stdcall` | **x86 stack:** `16B`
 
-Constructs progid within the Shell file-association (exported by ordinal `#407`; PDB symbol `AssocMakeProgid`); delegates to `kernelbase!PathFileExistsW`, `kernelbase!RegCreateKeyExW`, `shlwapi!_AssocOpenRegKey`, `kernel32!lstrlenWStub`; reaches syscall(s) `NtQueryInformationProcess`, `NtSetInformationProcess`, `NtAlertThreadByThreadIdEx`.
+By-ordinal export `AssocMakeProgid` (ordinal #407) in `shlwapi.dll` implements make progid; invokes `kernelbase!PathFileExistsW`, `kernelbase!RegCreateKeyExW`, `shlwapi!_AssocOpenRegKey`; reaches syscall(s) `NtQueryInformationProcess`, `NtSetInformationProcess` and returns HRESULT.
 
 - **Internal Behavior / Modes:** Handles standard pseudo-handle(s): `HKEY_CURRENT_USER`; Validates nullable/required pointer parameter(s) before body execution.
 - **Direct Callees:** `kernelbase!PathFileExistsW`, `kernelbase!RegCreateKeyExW`, `shlwapi!_AssocOpenRegKey`, `kernel32!lstrlenWStub`, `shcore!SHSetValueW`, `shlwapi!AssocMakeShell`, `kernelbase!RegCloseKey`
@@ -8081,7 +8081,7 @@ Constructs progid within the Shell file-association (exported by ordinal `#407`;
 | ---: | :--- | :--- | :---: | :---: | :--- |
 | 0 | `flags` | `std::uint32_t` | `in` | `4/4B` | Bitmask or mode selector (`std::uint32_t`) controlling flags behavior. |
 | 1 | `buffer` | `wchar_t*` | `inout` | `8/4B` | Pointer to a writable UTF-16LE wide-character buffer for buffer. |
-| 2 | `param` | `std::uintptr_t` | `in` | `8/4B` | Value parameter (`std::uintptr_t`) specifying param. |
+| 2 | `shlwControl` | `std::uintptr_t` | `in` | `8/4B` | `std::uintptr_t` Shell utility argument consumed by `Ordinal_407` when dispatching through `PathFileExistsW`. |
 | 3 | `outKey` | `HKEY*` | `out, opt` | `8/4B` | Pointer (`HKEY*`) to caller-supplied storage receiving out key on output. |
 
 - **Returns:** `HRESULT` / `SECURITY_STATUS` (`0` = `S_OK` / `ERROR_SUCCESS`; negative values indicate failure) or boolean/count per API convention.
@@ -8096,7 +8096,7 @@ if (res.has_value() && (*res >= 0)) { /* consume *res */ }
 
 **Kind:** `OrdinalOnly` | **Ordinal:** `408` | **RVA:** `0x21F00` | **CC:** `stdcall` | **x86 stack:** `16B`
 
-Constructs shell within the Shell file-association (exported by ordinal `#408`; PDB symbol `AssocMakeShell`); delegates to `shlwapi!StringCchPrintfW`, `kernel32!lstrlenWStub`, `shcore!SHSetValueW`, `shlwapi!_AssocOpenRegKey`; reaches syscall(s) `NtAllocateVirtualMemory`, `NtClose`, `NtQueryInformationToken`.
+By-ordinal export `AssocMakeShell` (ordinal #408) in `shlwapi.dll` implements make shell; invokes `shlwapi!StringCchPrintfW`, `kernel32!lstrlenWStub`, `shcore!SHSetValueW`; reaches syscall(s) `NtAllocateVirtualMemory`, `NtClose` and returns HRESULT.
 
 - **Internal Behavior / Modes:** Validates nullable/required pointer parameter(s) before body execution.
 - **Direct Callees:** `shlwapi!StringCchPrintfW`, `kernel32!lstrlenWStub`, `shcore!SHSetValueW`, `shlwapi!_AssocOpenRegKey`, `shcore!SHDeleteKeyW`, `kernelbase!RegCloseKey`, `shlwapi!_AssocMakeCommand`
@@ -8109,7 +8109,7 @@ Constructs shell within the Shell file-association (exported by ordinal `#408`; 
 | 0 | `flags` | `std::uint32_t` | `in` | `4/4B` | Bitmask or mode selector (`std::uint32_t`) controlling flags behavior. |
 | 1 | `key` | `HKEY` | `in, opt` | `8/4B` | Handle (`HKEY`) identifying the target key. |
 | 2 | `buffer` | `wchar_t*` | `inout` | `8/4B` | Pointer to a writable UTF-16LE wide-character buffer for buffer. |
-| 3 | `param` | `std::uintptr_t` | `in` | `8/4B` | Value parameter (`std::uintptr_t`) specifying param. |
+| 3 | `shlwExtent` | `std::uintptr_t` | `in` | `8/4B` | `std::uintptr_t` Shell utility argument consumed by `Ordinal_408` when dispatching through `StringCchPrintfW`. |
 
 - **Returns:** `HRESULT` / `SECURITY_STATUS` (`0` = `S_OK` / `ERROR_SUCCESS`; negative values indicate failure) or boolean/count per API convention.
 - **Possible Error / Status Codes:** `E_INVALIDARG`, `ERROR_SUCCESS`, `ERROR_STACK_BUFFER_OVERRUN`, `ERROR_INVALID_PARAMETER`, `ERROR_CALL_NOT_IMPLEMENTED`, `ERROR_NOT_OWNER`, `ERROR_ACCESS_DENIED`, `ERROR_NOT_SUPPORTED`, `ERROR_GEN_FAILURE`, `STATUS_SINGLE_STEP`, `STATUS_STACK_BUFFER_OVERRUN`, `STATUS_INVALID_PARAMETER`, `STATUS_NOT_IMPLEMENTED`, `STATUS_RESOURCE_NOT_OWNED`, `STATUS_THREAD_IS_TERMINATING`, `STATUS_SUCCESS`, `STATUS_ACCESS_DENIED`
@@ -8133,7 +8133,7 @@ Constructs application by key w within the Shell file-association (UTF-16 wide-c
 
 | # | Parameter | Type | Dir | Size (x64/x86) | Description |
 | ---: | :--- | :--- | :---: | :---: | :--- |
-| 0 | `param` | `char` | `in` | `1/1B` | Value parameter (`char`) specifying param. |
+| 0 | `shlwSubject` | `char` | `in` | `1/1B` | `char` Shell utility argument consumed by `Ordinal_409` when dispatching through `AssocCreate`. |
 | 1 | `key` | `HKEY` | `in, opt` | `8/4B` | Handle (`HKEY`) identifying the target key. |
 | 2 | `inputWords` | `const std::uint16_t*` | `in` | `8/4B` | Pointer to a null-terminated UTF-16LE wide string specifying input words. |
 
@@ -8156,7 +8156,7 @@ Constructs application by key a within the Shell file-association (ANSI narrow-c
 
 | # | Parameter | Type | Dir | Size (x64/x86) | Description |
 | ---: | :--- | :--- | :---: | :---: | :--- |
-| 0 | `param` | `char` | `in` | `1/1B` | Value parameter (`char`) specifying param. |
+| 0 | `shlwSubject` | `char` | `in` | `1/1B` | `char` Shell utility argument consumed by `Ordinal_410` when dispatching through `AssocMakeApplicationByKeyW`. |
 | 1 | `key` | `HKEY` | `in, opt` | `8/4B` | Handle (`HKEY`) identifying the target key. |
 | 2 | `ansiText` | `const char*` | `in` | `8/4B` | Pointer to a null-terminated narrow/ANSI/UTF-8 string specifying ansi text. |
 
@@ -8203,7 +8203,7 @@ const bool retired = (desc != nullptr) && CbNt::Layers::IsRetiredForwarder(*desc
 
 **Kind:** `OrdinalOnly` | **Ordinal:** `413` | **RVA:** `0x23810` | **CC:** `stdcall` | **x86 stack:** `4B`
 
-Retrieves machine info within the Windows Shell (exported by ordinal `#413`; PDB symbol `SHGetMachineInfo`); delegates to `user32!GetSystemMetrics`, `shlwapi!GetBatteryState`, `shlwapi!GetDockedState`; reaches syscall(s) `NtUserLoadUserApiHook`.
+By-ordinal export `SHGetMachineInfo` (ordinal #413) in `shlwapi.dll` retrieves machine info; invokes `user32!GetSystemMetrics`, `shlwapi!GetBatteryState`, `shlwapi!GetDockedState`; reaches syscall(s) `NtUserLoadUserApiHook` and returns HRESULT.
 
 - **Internal Behavior / Modes:** Dispatches `switch (a1)` across 4 case(s) (incl. `0`, `1`, `2`, `3`).
 - **Direct Callees:** `user32!GetSystemMetrics`, `shlwapi!GetBatteryState`, `shlwapi!GetDockedState`
@@ -8579,7 +8579,7 @@ if (res.has_value()) { /* consume *res */ }
 
 **Kind:** `OrdinalOnly` | **Ordinal:** `435` | **RVA:** `0x262E0` | **CC:** `stdcall` | **x86 stack:** `8B`
 
-Executes Shell lightweight utilities `clsid from prog id wrap` operation in `shlwapi.dll` (exported by ordinal `#435`; PDB symbol `CLSIDFromProgIDWrap`); delegates to `combase!CLSIDFromProgID` (looks up a CLSID in the registry, given a ProgID).
+By-ordinal export `CLSIDFromProgIDWrap` (ordinal #435) in `shlwapi.dll` implements CLSID from prog ID wrap; invokes `combase!CLSIDFromProgID` and returns HRESULT.
 
 - **Internal Behavior / Modes:** Thin forwarding/tail-call wrapper delegating directly to inner implementation.
 - **Direct Callees:** `combase!CLSIDFromProgID`
@@ -8601,7 +8601,7 @@ if (res.has_value() && (*res >= 0)) { /* consume *res */ }
 
 **Kind:** `OrdinalOnly` | **Ordinal:** `436` | **RVA:** `0x26300` | **CC:** `stdcall` | **x86 stack:** `8B`
 
-Executes Shell lightweight utilities `clsid from string wrap` operation in `shlwapi.dll` (exported by ordinal `#436`; PDB symbol `CLSIDFromStringWrap`); delegates to `combase!CLSIDFromString` (converts a string generated by the StringFromCLSID function back into the original CLSID).
+By-ordinal export `CLSIDFromStringWrap` (ordinal #436) in `shlwapi.dll` implements CLSID from string wrap; invokes `combase!CLSIDFromString` and returns HRESULT.
 
 - **Internal Behavior / Modes:** Thin forwarding/tail-call wrapper delegating directly to inner implementation.
 - **Direct Callees:** `combase!CLSIDFromString`
@@ -8623,7 +8623,7 @@ if (res.has_value() && (*res >= 0)) { /* consume *res */ }
 
 **Kind:** `OrdinalOnly` | **Ordinal:** `438` | **RVA:** `0x239A0` | **CC:** `stdcall` | **x86 stack:** `16B`
 
-Loads reg ui string a within the Windows Shell (ANSI narrow-character variant) (exported by ordinal `#438`; PDB symbol `SHLoadRegUIStringA`); delegates to `shlwapi!CStrInW::CStrInW`, `shlwapi!CStrOutW::CStrOutW`, `shcore!SHLoadRegUIStringW`, `shlwapi!CStrOutW::~CStrOutW`.
+By-ordinal export `SHLoadRegUIStringA` (ordinal #438) in `shlwapi.dll` loads reg UI string (ANSI multi-byte variant); invokes `shlwapi!CStrInW::CStrInW`, `shlwapi!CStrOutW::CStrOutW`, `shcore!SHLoadRegUIStringW`.
 
 - **Internal Behavior / Modes:** Straight-line execution (~16 decompiled lines, zero internal branches).
 - **Direct Callees:** `shlwapi!CStrInW::CStrInW`, `shlwapi!CStrOutW::CStrOutW`, `shcore!SHLoadRegUIStringW`, `shlwapi!CStrOutW::~CStrOutW`, `shlwapi!CConvertStrW::Free`
@@ -8631,7 +8631,7 @@ Loads reg ui string a within the Windows Shell (ANSI narrow-character variant) (
 
 | # | Parameter | Type | Dir | Size (x64/x86) | Description |
 | ---: | :--- | :--- | :---: | :---: | :--- |
-| 0 | `param` | `std::uintptr_t` | `in` | `8/4B` | Value parameter (`std::uintptr_t`) specifying param. |
+| 0 | `__int64` | `std::uintptr_t` | `in` | `8/4B` | `std::uintptr_t` argument (`__int64`) recovered from cross-module export declaration for Shell utility routine `Ordinal_438`. |
 | 1 | `ansiText` | `const char*` | `in` | `8/4B` | Pointer to a null-terminated narrow/ANSI/UTF-8 string specifying ansi text. |
 | 2 | `ansiBuffer` | `char*` | `inout` | `8/4B` | Pointer to a writable narrow character buffer for ansi buffer. |
 | 3 | `value` | `std::int32_t` | `in` | `4/4B` | Value parameter (`std::int32_t`) specifying value. |
@@ -8648,7 +8648,7 @@ if (res.has_value()) { /* consume *res */ }
 
 **Kind:** `OrdinalOnly` | **Ordinal:** `439` | **CC:** `stdcall` | **x86 stack:** `16B` | **Forwards to:** `SHCORE.#126`
 
-Executes shcore.dll `#126` operation in `shcore.dll`; delegates to `shcore!#126`. (Forwarded directly from `shlwapi!Ordinal_439` to `SHCORE.#126`.)
+Export `Ordinal_439` in `shlwapi.dll` implements ordinal 439; it resolves at load time via PE export forwarding to `SHCORE.#126`; reaches `shcore!#126`.
 
 - **Internal Behavior / Modes:** PE export forwarder resolving to `shcore!#126`.
 - **Direct Callees:** `shcore!#126`
@@ -8776,7 +8776,7 @@ if (res.has_value()) { /* consume *res */ }
 
 **Kind:** `OrdinalOnly` | **Ordinal:** `445` | **RVA:** `0x1AAF0` | **CC:** `stdcall` | **x86 stack:** `8B`
 
-Executes Win32/Shell path utility `file exists and attributes a` operation in `shlwapi.dll` (ANSI narrow-character variant) (exported by ordinal `#445`; PDB symbol `PathFileExistsAndAttributesA`); delegates to `kernelbase!SetErrorMode`, `kernelbase!GetFileAttributesA`, `kernelbase!PathIsUNCServerA`, `kernelbase!PathIsUNCServerShareA`; reaches syscall(s) `NtQueryInformationProcess`, `NtSetInformationProcess`, `NtAlertThreadByThreadIdEx`.
+By-ordinal export `PathFileExistsAndAttributesA` (ordinal #445) in `shlwapi.dll` implements file exists and attributes (ANSI multi-byte variant); invokes `kernelbase!SetErrorMode`, `kernelbase!GetFileAttributesA`, `kernelbase!PathIsUNCServerA`; reaches syscall(s) `NtQueryInformationProcess`, `NtSetInformationProcess` and returns HRESULT.
 
 - **Internal Behavior / Modes:** Validates nullable/required pointer parameter(s) before body execution.
 - **Direct Callees:** `kernelbase!SetErrorMode`, `kernelbase!GetFileAttributesA`, `kernelbase!PathIsUNCServerA`, `kernelbase!PathIsUNCServerShareA`, `mpr!WNetGetResourceInformationA`
@@ -8787,7 +8787,7 @@ Executes Win32/Shell path utility `file exists and attributes a` operation in `s
 | # | Parameter | Type | Dir | Size (x64/x86) | Description |
 | ---: | :--- | :--- | :---: | :---: | :--- |
 | 0 | `ansiBuffer` | `char*` | `inout` | `8/4B` | Pointer to a writable narrow character buffer for ansi buffer. |
-| 1 | `outValue` | `std::uint32_t*` | `out` | `8/4B` | Pointer (`std::uint32_t*`) to caller-supplied storage receiving out value on output. |
+| 1 | `shlwValueOut` | `std::uint32_t*` | `out` | `8/4B` | Writable `std::uint32_t*` destination populated by `Ordinal_445` with Shell utility output data. |
 
 - **Returns:** `HRESULT` / `SECURITY_STATUS` (`0` = `S_OK` / `ERROR_SUCCESS`; negative values indicate failure) or boolean/count per API convention.
 - **Possible Error / Status Codes:** `ERROR_BAD_LENGTH`, `ERROR_ACCESS_DENIED`, `ERROR_NOT_SUPPORTED`, `ERROR_INVALID_PARAMETER`, `ERROR_OBJECT_NAME_EXISTS`, `ERROR_PRIVILEGE_NOT_HELD`, `ERROR_NOT_ENOUGH_MEMORY`, `ERROR_NO_SYSTEM_RESOURCES`, `ERROR_BAD_NETPATH`, `ERROR_TRANSACTIONAL_CONFLICT`, `STATUS_SUCCESS`, `STATUS_INFO_LENGTH_MISMATCH`, `STATUS_PROCESS_IS_TERMINATING`, `STATUS_NOT_SUPPORTED`, `STATUS_INVALID_INFO_CLASS`, `STATUS_INVALID_PARAMETER`, `STATUS_OBJECT_NAME_EXISTS`, `STATUS_ACCESS_DENIED`
@@ -8802,7 +8802,7 @@ if (res.has_value() && (*res >= 0)) { /* consume *res */ }
 
 **Kind:** `OrdinalOnly` | **Ordinal:** `447` | **RVA:** `0x1A3D0` | **CC:** `stdcall` | **x86 stack:** `4B`
 
-Executes Shell lightweight utilities `fix slashes and colon a` operation in `shlwapi.dll` (ANSI narrow-character variant) (exported by ordinal `#447`; PDB symbol `FixSlashesAndColonA`); delegates to `kernelbase!CharNextA` (retrieves a pointer to the next character in a string); reaches syscall(s) `NtAlertThreadByThreadIdEx`, `NtQueryVirtualMemory`, `NtSetInformationThread`.
+By-ordinal export `FixSlashesAndColonA` (ordinal #447) in `shlwapi.dll` implements fix slashes and colon (ANSI multi-byte variant); invokes `kernelbase!CharNextA`; reaches syscall(s) `NtAlertThreadByThreadIdEx`, `NtQueryVirtualMemory`.
 
 - **Internal Behavior / Modes:** Executes 1 conditional branch(es) and 1 loop(s) across ~17 decompiled lines.
 - **Direct Callees:** `kernelbase!CharNextA`
@@ -8825,7 +8825,7 @@ if (res.has_value() && (*res != nullptr)) { /* consume *res */ }
 
 **Kind:** `OrdinalOnly` | **Ordinal:** `448` | **RVA:** `0xF510` | **CC:** `stdcall` | **x86 stack:** `4B`
 
-Executes Shell lightweight utilities `fix slashes and colon w` operation in `shlwapi.dll` (UTF-16 wide-character variant) (exported by ordinal `#448`; PDB symbol `FixSlashesAndColonW`); invoked by `settingshandlers_batteryusage!GetFilePathNoMRTProtocol`, `settingshandlers_nt!GetFilePathNoMRTProtocol`, `shell32!ParseWallpaperFilenameForAppcompat`.
+By-ordinal export `FixSlashesAndColonW` (ordinal #448) in `shlwapi.dll` implements fix slashes and colon (UTF-16 wide-character variant); is called by `settingshandlers_batteryusage!GetFilePathNoMRTProtocol`, `settingshandlers_nt!GetFilePathNoMRTProtocol`.
 
 - **Internal Behavior / Modes:** Executes 2 conditional branch(es) and 1 loop(s) across ~18 decompiled lines.
 - **Callers (6 across corpus):** `settingshandlers_batteryusage!GetFilePathNoMRTProtocol`, `settingshandlers_nt!GetFilePathNoMRTProtocol`, `shell32!ParseWallpaperFilenameForAppcompat`, `themeui!sub_180064A58`, `twinui!GetFilePathNoMRTProtocol`, `windows.storage!PathQualifyDef`
@@ -8833,7 +8833,7 @@ Executes Shell lightweight utilities `fix slashes and colon w` operation in `shl
 
 | # | Parameter | Type | Dir | Size (x64/x86) | Description |
 | ---: | :--- | :--- | :---: | :---: | :--- |
-| 0 | `param` | `std::uint16_t*` | `in` | `8/4B` | Pointer to a writable UTF-16LE wide-character buffer for param. |
+| 0 | `shlwDataPtr` | `std::uint16_t*` | `in` | `8/4B` | `std::uint16_t*` Shell utility argument supplied to `Ordinal_448` (slot 0). |
 
 - **Returns:** Returns `std::uintptr_t`.
 - **Status and boundary behavior** None observed in Build 26340 binary control flow (direct scalar/pointer return).
@@ -8846,7 +8846,7 @@ if (res.has_value()) { /* consume *res */ }
 
 **Kind:** `OrdinalOnly` | **Ordinal:** `449` | **RVA:** `0x1A410` | **CC:** `stdcall` | **x86 stack:** `12B`
 
-Executes Shell lightweight utilities `next path a` operation in `shlwapi.dll` (ANSI narrow-character variant) (exported by ordinal `#449`; PDB symbol `NextPathA`); delegates to `shlwapi!StringCopyWorkerA`, `kernelbase!PathRemoveBlanksA`; reaches syscall(s) `NtAlertThreadByThreadIdEx`, `NtQueryVirtualMemory`, `NtSetInformationThread`.
+By-ordinal export `NextPathA` (ordinal #449) in `shlwapi.dll` implements next path (ANSI multi-byte variant); invokes `shlwapi!StringCopyWorkerA`, `kernelbase!PathRemoveBlanksA`; reaches syscall(s) `NtAlertThreadByThreadIdEx`, `NtQueryVirtualMemory`.
 
 - **Internal Behavior / Modes:** Validates nullable/required pointer parameter(s) before body execution.
 - **Direct Callees:** `shlwapi!StringCopyWorkerA`, `kernelbase!PathRemoveBlanksA`
@@ -8858,7 +8858,7 @@ Executes Shell lightweight utilities `next path a` operation in `shlwapi.dll` (A
 | ---: | :--- | :--- | :---: | :---: | :--- |
 | 0 | `ansiText` | `const char*` | `in` | `8/4B` | Pointer to a null-terminated narrow/ANSI/UTF-8 string specifying ansi text. |
 | 1 | `ansiBuffer` | `char*` | `inout` | `8/4B` | Pointer to a writable narrow character buffer for ansi buffer. |
-| 2 | `param` | `std::size_t*` | `in` | `8/4B` | Pointer (`std::size_t*`) referencing param storage. |
+| 2 | `cchDest` | `int` | `in` | `4/4B` | Character capacity of `ansiBuffer` passed by value to `NextPathA` (`shlwapi!Ordinal_449`); values `<= 0` or `> 0x7FFFFFFF` empty `ansiBuffer` and return `nullptr`. |
 
 - **Returns:** `const char*`: valid handle/pointer on success, or `nullptr` on failure.
 - **Possible Error / Status Codes:** `STATUS_STACK_BUFFER_OVERRUN`, `STATUS_INVALID_PARAMETER`, `STATUS_NOT_IMPLEMENTED`, `STATUS_RESOURCE_NOT_OWNED`, `STATUS_THREAD_IS_TERMINATING`, `STATUS_SUCCESS`, `STATUS_ACCESS_DENIED`, `STATUS_NOT_SUPPORTED`
@@ -8873,7 +8873,7 @@ if (res.has_value() && (*res != nullptr)) { /* consume *res */ }
 
 **Kind:** `OrdinalOnly` | **Ordinal:** `450` | **RVA:** `0x2330` | **CC:** `stdcall` | **x86 stack:** `12B`
 
-Executes Shell lightweight utilities `next path w` operation in `shlwapi.dll` (UTF-16 wide-character variant) (exported by ordinal `#450`; PDB symbol `NextPathW`); delegates to `shlwapi!StringCchCopyNW`, `kernelbase!PathRemoveBlanksW`.
+By-ordinal export `NextPathW` (ordinal #450) in `shlwapi.dll` implements next path (UTF-16 wide-character variant); invokes `shlwapi!StringCchCopyNW`, `kernelbase!PathRemoveBlanksW`.
 
 - **Internal Behavior / Modes:** Validates nullable/required pointer parameter(s) before body execution.
 - **Direct Callees:** `shlwapi!StringCchCopyNW`, `kernelbase!PathRemoveBlanksW`
@@ -8882,7 +8882,7 @@ Executes Shell lightweight utilities `next path w` operation in `shlwapi.dll` (U
 
 | # | Parameter | Type | Dir | Size (x64/x86) | Description |
 | ---: | :--- | :--- | :---: | :---: | :--- |
-| 0 | `param` | `std::size_t*` | `in` | `8/4B` | Pointer (`std::size_t*`) referencing param storage. |
+| 0 | `PathW` | `std::size_t*` | `in` | `8/4B` | `std::size_t*` argument (`PathW`) recovered from cross-module export declaration for Shell utility routine `Ordinal_450`. |
 | 1 | `buffer` | `wchar_t*` | `inout` | `8/4B` | Pointer to a writable UTF-16LE wide-character buffer for buffer. |
 | 2 | `size` | `std::size_t` | `in` | `8/4B` | Count or size value (`std::size_t`) specifying the extent of size. |
 
@@ -8899,7 +8899,7 @@ if (res.has_value() && (*res != nullptr)) { /* consume *res */ }
 
 **Kind:** `OrdinalOnly` | **Ordinal:** `451` | **RVA:** `0x1A3A0` | **CC:** `stdcall` | **x86 stack:** `4B`
 
-Executes Shell lightweight utilities `char upper no dbcsa` operation in `shlwapi.dll` (exported by ordinal `#451`; PDB symbol `CharUpperNoDBCSA`); delegates to `shlwapi!CaseConvertPathExceptDBCS_0`.
+By-ordinal export `CharUpperNoDBCSA` (ordinal #451) in `shlwapi.dll` implements char upper no DBCSA; invokes `shlwapi!CaseConvertPathExceptDBCS_0`.
 
 - **Internal Behavior / Modes:** Straight-line execution (~7 decompiled lines, zero internal branches).
 - **Direct Callees:** `shlwapi!CaseConvertPathExceptDBCS_0`
@@ -8921,7 +8921,7 @@ if (res.has_value()) { /* consume *res */ }
 
 **Kind:** `OrdinalOnly` | **Ordinal:** `452` | **RVA:** `0x22F00` | **CC:** `stdcall` | **x86 stack:** `4B`
 
-Executes Shell lightweight utilities `char upper no dbcsw` operation in `shlwapi.dll` (exported by ordinal `#452`; PDB symbol `CharUpperNoDBCSW`); delegates to `shlwapi!CaseConvertPathExceptDBCS`.
+By-ordinal export `CharUpperNoDBCSW` (ordinal #452) in `shlwapi.dll` implements char upper no DBCSW; invokes `shlwapi!CaseConvertPathExceptDBCS`.
 
 - **Internal Behavior / Modes:** Straight-line execution (~7 decompiled lines, zero internal branches).
 - **Direct Callees:** `shlwapi!CaseConvertPathExceptDBCS`
@@ -8942,7 +8942,7 @@ if (res.has_value()) { /* consume *res */ }
 
 **Kind:** `OrdinalOnly` | **Ordinal:** `453` | **RVA:** `0x1A370` | **CC:** `stdcall` | **x86 stack:** `4B`
 
-Executes Shell lightweight utilities `char lower no dbcsa` operation in `shlwapi.dll` (exported by ordinal `#453`; PDB symbol `CharLowerNoDBCSA`); delegates to `shlwapi!CaseConvertPathExceptDBCS_0`.
+By-ordinal export `CharLowerNoDBCSA` (ordinal #453) in `shlwapi.dll` implements char lower no DBCSA; invokes `shlwapi!CaseConvertPathExceptDBCS_0`.
 
 - **Internal Behavior / Modes:** Straight-line execution (~7 decompiled lines, zero internal branches).
 - **Direct Callees:** `shlwapi!CaseConvertPathExceptDBCS_0`
@@ -8965,7 +8965,7 @@ if (res.has_value()) { /* consume *res */ }
 
 **Kind:** `OrdinalOnly` | **Ordinal:** `454` | **RVA:** `0xAEF0` | **CC:** `stdcall` | **x86 stack:** `4B`
 
-Executes Shell lightweight utilities `char lower no dbcsw` operation in `shlwapi.dll` (exported by ordinal `#454`; PDB symbol `CharLowerNoDBCSW`); delegates to `shlwapi!CaseConvertPathExceptDBCS`.
+By-ordinal export `CharLowerNoDBCSW` (ordinal #454) in `shlwapi.dll` implements char lower no DBCSW; invokes `shlwapi!CaseConvertPathExceptDBCS`.
 
 - **Internal Behavior / Modes:** Straight-line execution (~7 decompiled lines, zero internal branches).
 - **Direct Callees:** `shlwapi!CaseConvertPathExceptDBCS`
@@ -9016,7 +9016,7 @@ Tests whether valid char w within the Win32/Shell path utility (UTF-16 wide-char
 | # | Parameter | Type | Dir | Size (x64/x86) | Description |
 | ---: | :--- | :--- | :---: | :---: | :--- |
 | 0 | `wordValue` | `std::uint16_t` | `in` | `2/2B` | Value parameter (`std::uint16_t`) specifying word value. |
-| 1 | `param` | `std::int16_t` | `in` | `2/2B` | Value parameter (`std::int16_t`) specifying param. |
+| 1 | `shlwAttribute` | `std::int16_t` | `in` | `2/2B` | `std::int16_t` Shell utility argument supplied to `Ordinal_456` (slot 1). |
 
 - **Returns:** `HRESULT` / `SECURITY_STATUS` (`0` = `S_OK` / `ERROR_SUCCESS`; negative values indicate failure) or boolean/count per API convention.
 - **Status and boundary behavior** None observed in Build 26340 binary control flow (direct scalar/pointer return).
@@ -9200,7 +9200,7 @@ if (res.has_value() && (*res >= 0)) { /* consume *res */ }
 
 **Kind:** `OrdinalOnly` | **Ordinal:** `465` | **RVA:** `0x1B8B0` | **CC:** `stdcall` | **x86 stack:** `16B`
 
-Executes Win32/Shell path utility `un expand env strings for user a` operation in `shlwapi.dll` (ANSI narrow-character variant) (exported by ordinal `#465`; PDB symbol `PathUnExpandEnvStringsForUserA`); delegates to `shlwapi!_PathUnExpandEnvStrings`.
+By-ordinal export `PathUnExpandEnvStringsForUserA` (ordinal #465) in `shlwapi.dll` implements un expand env strings for user (ANSI multi-byte variant); invokes `shlwapi!_PathUnExpandEnvStrings`.
 
 - **Internal Behavior / Modes:** Straight-line execution (~11 decompiled lines, zero internal branches).
 - **Direct Callees:** `shlwapi!_PathUnExpandEnvStrings`
@@ -9225,7 +9225,7 @@ if (res.has_value()) { /* consume *res */ }
 
 **Kind:** `OrdinalOnly` | **Ordinal:** `466` | **RVA:** `0x33C0` | **CC:** `stdcall` | **x86 stack:** `16B`
 
-Executes Win32/Shell path utility `un expand env strings for user w` operation in `shlwapi.dll` (UTF-16 wide-character variant) (exported by ordinal `#466`; PDB symbol `PathUnExpandEnvStringsForUserW`); delegates to `shlwapi!SHExpandEnvironmentStringsForUserW`, `shlwapi!_UnExpandEnvironmentString`, `kernelbase!CompareStringW`, `kernel32!lstrlenWStub`; reaches syscall(s) `NtAlertThreadByThreadIdEx`, `NtTerminateProcess`, `NtWaitForAlertByThreadId`.
+By-ordinal export `PathUnExpandEnvStringsForUserW` (ordinal #466) in `shlwapi.dll` implements un expand env strings for user (UTF-16 wide-character variant); invokes `shlwapi!SHExpandEnvironmentStringsForUserW`, `shlwapi!_UnExpandEnvironmentString`, `kernelbase!CompareStringW`; reaches syscall(s) `NtAlertThreadByThreadIdEx`, `NtTerminateProcess`.
 
 - **Internal Behavior / Modes:** Validates nullable/required pointer parameter(s) before body execution.
 - **Direct Callees:** `shlwapi!SHExpandEnvironmentStringsForUserW`, `shlwapi!_UnExpandEnvironmentString`, `kernelbase!CompareStringW`, `kernel32!lstrlenWStub`, `shlwapi!StringCchCatW`
@@ -9252,7 +9252,7 @@ if (res.has_value()) { /* consume *res */ }
 
 **Kind:** `OrdinalOnly` | **Ordinal:** `468` | **RVA:** `0x22590` | **CC:** `stdcall` | **x86 stack:** `16B`
 
-Runs indirect reg command within the Shell lightweight utilities (exported by ordinal `#468`; PDB symbol `RunIndirectRegCommand`); delegates to `shlwapi!StringCchPrintfW`, `shlwapi!RunRegCommand`.
+By-ordinal export `RunIndirectRegCommand` (ordinal #468) in `shlwapi.dll` runs indirect reg command; invokes `shlwapi!StringCchPrintfW`, `shlwapi!RunRegCommand` and returns HRESULT.
 
 - **Internal Behavior / Modes:** Validates nullable/required pointer parameter(s) before body execution.
 - **Direct Callees:** `shlwapi!StringCchPrintfW`, `shlwapi!RunRegCommand`
@@ -9263,7 +9263,7 @@ Runs indirect reg command within the Shell lightweight utilities (exported by or
 | ---: | :--- | :--- | :---: | :---: | :--- |
 | 0 | `window` | `HWND` | `in` | `8/4B` | Handle (`HWND`) identifying the target window. |
 | 1 | `key` | `HKEY` | `in, opt` | `8/4B` | Handle (`HKEY`) identifying the target key. |
-| 2 | `param` | `std::uintptr_t` | `in` | `8/4B` | Value parameter (`std::uintptr_t`) specifying param. |
+| 2 | `SubKey` | `std::uintptr_t` | `in` | `8/4B` | `std::uintptr_t` argument (`SubKey`) recovered from cross-module export declaration for Shell utility routine `Ordinal_468`. |
 | 3 | `text` | `const wchar_t*` | `in` | `8/4B` | Pointer to a null-terminated UTF-16LE wide string specifying text. |
 
 - **Returns:** `HRESULT` / `SECURITY_STATUS` (`0` = `S_OK` / `ERROR_SUCCESS`; negative values indicate failure) or boolean/count per API convention.
@@ -9277,7 +9277,7 @@ if (res.has_value() && (*res >= 0)) { /* consume *res */ }
 
 **Kind:** `OrdinalOnly` | **Ordinal:** `469` | **RVA:** `0x22620` | **CC:** `stdcall` | **x86 stack:** `12B`
 
-Runs reg command within the Shell lightweight utilities (exported by ordinal `#469`; PDB symbol `RunRegCommand`); delegates to `shlwapi!Reg_GetCommand`, `shell32!SHEvaluateSystemCommandTemplate`, `ucrtbase!memset`, `shell32!ShellExecuteExW`; reaches syscall(s) `NtAlertThreadByThreadIdEx`, `NtAllocateVirtualMemory`, `NtContinueEx`.
+By-ordinal export `RunRegCommand` (ordinal #469) in `shlwapi.dll` runs reg command; invokes `shlwapi!Reg_GetCommand`, `shell32!SHEvaluateSystemCommandTemplate`, `ucrtbase!memset`; reaches syscall(s) `NtAlertThreadByThreadIdEx`, `NtAllocateVirtualMemory` and returns HRESULT.
 
 - **Internal Behavior / Modes:** Executes 3 conditional branch(es) and 0 loop(s) across ~36 decompiled lines.
 - **Direct Callees:** `shlwapi!Reg_GetCommand`, `shell32!SHEvaluateSystemCommandTemplate`, `ucrtbase!memset`, `shell32!ShellExecuteExW`, `shlwapi!ResultFromKnownLastError`, `combase!CoTaskMemFree`
@@ -9319,7 +9319,7 @@ const bool retired = (desc != nullptr) && CbNt::Layers::IsRetiredForwarder(*desc
 
 **Kind:** `OrdinalOnly` | **Ordinal:** `471` | **RVA:** `0x6A60` | **CC:** `stdcall` | **x86 stack:** `20B`
 
-Creates property bag on reg key within the Windows Shell (exported by ordinal `#471`; PDB symbol `SHCreatePropertyBagOnRegKey`); delegates to `kernelbase!GetProcessHeap`, `ntdll!RtlAllocateHeap`, `kernelbase!RegOpenKeyExW`, `shlwapi!CBasePropertyBag::CBasePropertyBag`; reaches syscall(s) `NtAlertThreadByThreadIdEx`, `NtAllocateVirtualMemory`, `NtContinueEx`.
+By-ordinal export `SHCreatePropertyBagOnRegKey` (ordinal #471) in `shlwapi.dll` creates property bag on reg key; invokes `kernelbase!GetProcessHeap`, `ntdll!RtlAllocateHeap`, `kernelbase!RegOpenKeyExW`; reaches syscall(s) `NtAlertThreadByThreadIdEx`, `NtAllocateVirtualMemory` and returns HRESULT.
 
 - **Internal Behavior / Modes:** Dynamically allocates temporary or output heap memory; Validates nullable/required pointer parameter(s) before body execution.
 - **Direct Callees:** `kernelbase!GetProcessHeap`, `ntdll!RtlAllocateHeap`, `kernelbase!RegOpenKeyExW`, `shlwapi!CBasePropertyBag::CBasePropertyBag`, `kernelbase!RegCreateKeyExW`
@@ -9347,7 +9347,7 @@ if (res.has_value() && (*res >= 0)) { /* consume *res */ }
 
 **Kind:** `OrdinalOnly` | **Ordinal:** `472` | **RVA:** `0x31400` | **CC:** `stdcall` | **x86 stack:** `20B`
 
-Creates property bag on profile section within the Windows Shell (exported by ordinal `#472`; PDB symbol `SHCreatePropertyBagOnProfileSection`); delegates to `shlwapi!operator new`, `shlwapi!CIniPropertyBag::CIniPropertyBag`, `shlwapi!SHGetCachedPrivateProfile`, `shcore!SHStrDupW`.
+By-ordinal export `SHCreatePropertyBagOnProfileSection` (ordinal #472) in `shlwapi.dll` creates property bag on profile section; invokes `shlwapi!operator new`, `shlwapi!CIniPropertyBag::CIniPropertyBag`, `shlwapi!SHGetCachedPrivateProfile` and returns HRESULT.
 
 - **Internal Behavior / Modes:** Validates nullable/required pointer parameter(s) before body execution.
 - **Direct Callees:** `shlwapi!operator new`, `shlwapi!CIniPropertyBag::CIniPropertyBag`, `shlwapi!SHGetCachedPrivateProfile`, `shcore!SHStrDupW`
@@ -9356,10 +9356,10 @@ Creates property bag on profile section within the Windows Shell (exported by or
 
 | # | Parameter | Type | Dir | Size (x64/x86) | Description |
 | ---: | :--- | :--- | :---: | :---: | :--- |
-| 0 | `param` | `const std::uint16_t*` | `in` | `8/4B` | Pointer to a null-terminated UTF-16LE wide string specifying param. |
+| 0 | `shlwDataPtr` | `const std::uint16_t*` | `in` | `8/4B` | `const std::uint16_t*` Shell utility argument consumed by `Ordinal_472` when dispatching through `operator new`. |
 | 1 | `text` | `const wchar_t*` | `in` | `8/4B` | Pointer to a null-terminated UTF-16LE wide string specifying text. |
 | 2 | `value` | `std::int32_t` | `in` | `4/4B` | Value parameter (`std::int32_t`) specifying value. |
-| 3 | `contextValue` | `std::uintptr_t` | `in, opt` | `8/4B` | Value parameter (`std::uintptr_t`) specifying context value. |
+| 3 | `shlwExtent` | `std::uintptr_t` | `in, opt` | `8/4B` | `std::uintptr_t` Shell utility argument consumed by `Ordinal_472` when dispatching through `operator new`. |
 | 4 | `outQword` | `std::uint64_t*` | `out` | `8/4B` | Pointer (`std::uint64_t*`) to caller-supplied storage receiving out qword on output. |
 
 - **Returns:** `HRESULT` / `SECURITY_STATUS` (`0` = `S_OK` / `ERROR_SUCCESS`; negative values indicate failure) or boolean/count per API convention.
@@ -9422,7 +9422,7 @@ const bool retired = (desc != nullptr) && CbNt::Layers::IsRetiredForwarder(*desc
 
 **Kind:** `OrdinalOnly` | **Ordinal:** `476` | **CC:** `stdcall` | **x86 stack:** `8B` | **Forwards to:** `SHCORE.#193`
 
-Executes shcore.dll `#193` operation in `shcore.dll`; delegates to `shcore!#193`. (Forwarded directly from `shlwapi!Ordinal_476` to `SHCORE.#193`.)
+Export `Ordinal_476` in `shlwapi.dll` implements ordinal 476; it resolves at load time via PE export forwarding to `SHCORE.#193`; reaches `shcore!#193`.
 
 - **Internal Behavior / Modes:** PE export forwarder resolving to `shcore!#193`.
 - **Direct Callees:** `shcore!#193`
@@ -9444,7 +9444,7 @@ if (res.has_value()) { /* consume *res */ }
 
 **Kind:** `OrdinalOnly` | **Ordinal:** `477` | **RVA:** `0x31620` | **CC:** `stdcall` | **x86 stack:** `12B`
 
-Creates property bag on memory within the Windows Shell (exported by ordinal `#477`; PDB symbol `SHCreatePropertyBagOnMemory`); delegates to `propsys!PSCreateMemoryPropertyStore`.
+By-ordinal export `SHCreatePropertyBagOnMemory` (ordinal #477) in `shlwapi.dll` creates property bag on memory; invokes `propsys!PSCreateMemoryPropertyStore` and returns HRESULT.
 
 - **Internal Behavior / Modes:** Thin forwarding/tail-call wrapper delegating directly to inner implementation.
 - **Direct Callees:** `propsys!PSCreateMemoryPropertyStore`
@@ -9452,7 +9452,7 @@ Creates property bag on memory within the Windows Shell (exported by ordinal `#4
 
 | # | Parameter | Type | Dir | Size (x64/x86) | Description |
 | ---: | :--- | :--- | :---: | :---: | :--- |
-| 0 | `param` | `std::uintptr_t` | `in` | `8/4B` | Value parameter (`std::uintptr_t`) specifying param. |
+| 0 | `shlwSubject` | `std::uintptr_t` | `in` | `8/4B` | `std::uintptr_t` Shell utility argument consumed by `Ordinal_477` when dispatching through `PSCreateMemoryPropertyStore`. |
 | 1 | `inputBuffer` | `const void*` | `in` | `8/4B` | Read-only pointer (`const void*`) supplying input buffer input data. |
 | 2 | `outPointer` | `void**` | `out` | `8/4B` | Address of a pointer variable (`void**`) that receives the returned out pointer. |
 
@@ -9468,7 +9468,7 @@ if (res.has_value() && (*res >= 0)) { /* consume *res */ }
 
 **Kind:** `OrdinalOnly` | **Ordinal:** `478` | **RVA:** `0x72D0` | **CC:** `stdcall` | **x86 stack:** `8B`
 
-Executes Shell lightweight utilities `i unknown translate accelerator io` operation in `shlwapi.dll` (exported by ordinal `#478`; PDB symbol `IUnknown_TranslateAcceleratorIO`); invoked by `comdlg32!CFileOpenSave::s_KeyboardHookProc`, `explorerframe!CBandSite::TranslateAcceleratorIO`, `explorerframe!CBaseBar::TranslateAcceleratorIO`.
+By-ordinal export `IUnknown_TranslateAcceleratorIO` (ordinal #478) in `shlwapi.dll` implements i unknown translate accelerator I/O; is called by `comdlg32!CFileOpenSave::s_KeyboardHookProc`, `explorerframe!CBandSite::TranslateAcceleratorIO` and returns HRESULT.
 
 - **Internal Behavior / Modes:** Validates nullable/required pointer parameter(s) before body execution.
 - **Callers (10 across corpus):** `comdlg32!CFileOpenSave::s_KeyboardHookProc`, `explorerframe!CBandSite::TranslateAcceleratorIO`, `explorerframe!CBaseBar::TranslateAcceleratorIO`, `explorerframe!CDeskBarApp::TranslateAcceleratorIO`, `explorerframe!CNavBar::TranslateAcceleratorIO`, `explorerframe!CShellBrowser::_MayTranslateAccelerator`
@@ -9477,7 +9477,7 @@ Executes Shell lightweight utilities `i unknown translate accelerator io` operat
 | # | Parameter | Type | Dir | Size (x64/x86) | Description |
 | ---: | :--- | :--- | :---: | :---: | :--- |
 | 0 | `context` | `void*` | `in, opt` | `8/4B` | Pointer (`void*`) referencing context storage. |
-| 1 | `param` | `std::uintptr_t` | `in` | `8/4B` | Value parameter (`std::uintptr_t`) specifying param. |
+| 1 | `shlwAttribute` | `std::uintptr_t` | `in` | `8/4B` | `std::uintptr_t` Shell utility argument supplied to `Ordinal_478` (slot 1). |
 
 - **Returns:** `HRESULT` / `SECURITY_STATUS` (`0` = `S_OK` / `ERROR_SUCCESS`; negative values indicate failure) or boolean/count per API convention.
 - **Possible Error / Status Codes:** `E_FAIL`
@@ -9490,7 +9490,7 @@ if (res.has_value() && (*res >= 0)) { /* consume *res */ }
 
 **Kind:** `OrdinalOnly` | **Ordinal:** `479` | **RVA:** `0xB160` | **CC:** `stdcall` | **x86 stack:** `12B`
 
-Executes Shell lightweight utilities `i unknown ui activate io` operation in `shlwapi.dll` (exported by ordinal `#479`; PDB symbol `IUnknown_UIActivateIO`); invoked by `comdlg32!CFileOpenSave::MoveFocusFromBrowser`, `comdlg32!CFileOpenSave::s_KeyboardHookProc`, `explorerframe!CBandSite::Exec`.
+By-ordinal export `IUnknown_UIActivateIO` (ordinal #479) in `shlwapi.dll` implements i unknown UI activate I/O; is called by `comdlg32!CFileOpenSave::MoveFocusFromBrowser`, `comdlg32!CFileOpenSave::s_KeyboardHookProc` and returns HRESULT.
 
 - **Internal Behavior / Modes:** Validates nullable/required pointer parameter(s) before body execution.
 - **Callers (22 across corpus):** `comdlg32!CFileOpenSave::MoveFocusFromBrowser`, `comdlg32!CFileOpenSave::s_KeyboardHookProc`, `explorerframe!CBandSite::Exec`, `explorerframe!CUniversalSearchBand::Exec`, `explorerframe!CShellBrowser::OnViewWindowActive`, `explorerframe!CBandSite::UIActivateIO`
@@ -9500,7 +9500,7 @@ Executes Shell lightweight utilities `i unknown ui activate io` operation in `sh
 | ---: | :--- | :--- | :---: | :---: | :--- |
 | 0 | `context` | `void*` | `in, opt` | `8/4B` | Pointer (`void*`) referencing context storage. |
 | 1 | `flags` | `std::uint32_t` | `in` | `4/4B` | Bitmask or mode selector (`std::uint32_t`) controlling flags behavior. |
-| 2 | `param` | `std::uintptr_t` | `in` | `8/4B` | Value parameter (`std::uintptr_t`) specifying param. |
+| 2 | `shlwControl` | `std::uintptr_t` | `in` | `8/4B` | `std::uintptr_t` Shell utility argument supplied to `Ordinal_479` (slot 2). |
 
 - **Returns:** `HRESULT` / `SECURITY_STATUS` (`0` = `S_OK` / `ERROR_SUCCESS`; negative values indicate failure) or boolean/count per API convention.
 - **Possible Error / Status Codes:** `E_FAIL`
@@ -9529,7 +9529,7 @@ const bool retired = (desc != nullptr) && CbNt::Layers::IsRetiredForwarder(*desc
 
 **Kind:** `OrdinalOnly` | **Ordinal:** `481` | **RVA:** `0xA4A0` | **CC:** `stdcall` | **x86 stack:** `4B`
 
-Executes Shell lightweight utilities `i unknown has focus io` operation in `shlwapi.dll` (exported by ordinal `#481`; PDB symbol `IUnknown_HasFocusIO`); invoked by `comdlg32!CFileOpenSave::s_KeyboardHookProc`, `explorerframe!CAddressBand::HasFocusIO`, `explorerframe!CBandSite::HasFocusIO`.
+By-ordinal export `IUnknown_HasFocusIO` (ordinal #481) in `shlwapi.dll` implements i unknown has focus I/O; is called by `comdlg32!CFileOpenSave::s_KeyboardHookProc`, `explorerframe!CAddressBand::HasFocusIO` and returns HRESULT.
 
 - **Internal Behavior / Modes:** Validates nullable/required pointer parameter(s) before body execution.
 - **Callers (16 across corpus):** `comdlg32!CFileOpenSave::s_KeyboardHookProc`, `explorerframe!CAddressBand::HasFocusIO`, `explorerframe!CBandSite::HasFocusIO`, `explorerframe!CBaseBar::HasFocusIO`, `explorerframe!CBrowserBandSite::HasFocusIO`, `explorerframe!CUniversalSearchBand::TranslateAcceleratorIO`
@@ -9582,7 +9582,7 @@ const bool retired = (desc != nullptr) && CbNt::Layers::IsRetiredForwarder(*desc
 
 **Kind:** `OrdinalOnly` | **Ordinal:** `484` | **RVA:** `0xF150` | **CC:** `stdcall` | **x86 stack:** `28B`
 
-Executes Shell lightweight utilities `i unknown query service exec` operation in `shlwapi.dll` (exported by ordinal `#484`; PDB symbol `IUnknown_QueryServiceExec`); delegates to `shcore!IUnknown_QueryService`.
+By-ordinal export `IUnknown_QueryServiceExec` (ordinal #484) in `shlwapi.dll` implements i unknown query service exec; invokes `shcore!IUnknown_QueryService` and returns HRESULT.
 
 - **Internal Behavior / Modes:** Executes 1 conditional branch(es) and 0 loop(s) across ~24 decompiled lines.
 - **Direct Callees:** `shcore!IUnknown_QueryService`
@@ -9593,11 +9593,11 @@ Executes Shell lightweight utilities `i unknown query service exec` operation in
 | ---: | :--- | :--- | :---: | :---: | :--- |
 | 0 | `context` | `void*` | `in, opt` | `8/4B` | Pointer (`void*`) referencing context storage. |
 | 1 | `inputBuffer` | `const void*` | `in` | `8/4B` | Read-only pointer (`const void*`) supplying input buffer input data. |
-| 2 | `param` | `std::uintptr_t` | `in` | `8/4B` | Value parameter (`std::uintptr_t`) specifying param. |
+| 2 | `shlwControl` | `std::uintptr_t` | `in` | `8/4B` | `std::uintptr_t` Shell utility argument consumed by `Ordinal_484` when dispatching through `IUnknown_QueryService`. |
 | 3 | `flags` | `std::uint32_t` | `in` | `4/4B` | Bitmask or mode selector (`std::uint32_t`) controlling flags behavior. |
 | 4 | `flags2` | `std::uint32_t` | `in` | `4/4B` | Bitmask or mode selector (`std::uint32_t`) controlling flags2 behavior. |
-| 5 | `contextValue` | `std::uintptr_t` | `in, opt` | `8/4B` | Value parameter (`std::uintptr_t`) specifying context value. |
-| 6 | `contextValue2` | `std::uintptr_t` | `in, opt` | `8/4B` | Value parameter (`std::uintptr_t`) specifying context value2. |
+| 5 | `shlwAuxData` | `std::uintptr_t` | `in, opt` | `8/4B` | `std::uintptr_t` Shell utility argument consumed by `Ordinal_484` when dispatching through `IUnknown_QueryService`. |
+| 6 | `shlwTag` | `std::uintptr_t` | `in, opt` | `8/4B` | `std::uintptr_t` Shell utility argument consumed by `Ordinal_484` when dispatching through `IUnknown_QueryService`. |
 
 - **Returns:** `HRESULT` / `SECURITY_STATUS` (`0` = `S_OK` / `ERROR_SUCCESS`; negative values indicate failure) or boolean/count per API convention.
 - **Status and boundary behavior** Propagates return/error status from invoked callee(s).
@@ -9610,7 +9610,7 @@ if (res.has_value() && (*res >= 0)) { /* consume *res */ }
 
 **Kind:** `OrdinalOnly` | **Ordinal:** `485` | **CC:** `stdcall` | **x86 stack:** `4B` | **Forwards to:** `SHCORE.#103`
 
-Executes shcore.dll `#103` operation in `shcore.dll`; delegates to `shcore!#103`. (Forwarded directly from `shlwapi!Ordinal_485` to `SHCORE.#103`.)
+Export `Ordinal_485` in `shlwapi.dll` implements ordinal 485; it resolves at load time via PE export forwarding to `SHCORE.#103`; reaches `shcore!#103`.
 
 - **Internal Behavior / Modes:** PE export forwarder resolving to `shcore!#103`.
 - **Direct Callees:** `shcore!#103`
@@ -9631,7 +9631,7 @@ if (res.has_value() && (*res >= 0)) { /* consume *res */ }
 
 **Kind:** `OrdinalOnly` | **Ordinal:** `486` | **CC:** `stdcall` | **x86 stack:** `20B` | **Forwards to:** `SHCORE.#104`
 
-Executes shcore.dll `#104` operation in `shcore.dll`; delegates to `shcore!#104`. (Forwarded directly from `shlwapi!Ordinal_486` to `SHCORE.#104`.)
+Export `Ordinal_486` in `shlwapi.dll` implements ordinal 486; it resolves at load time via PE export forwarding to `SHCORE.#104`; reaches `shcore!#104`.
 
 - **Internal Behavior / Modes:** PE export forwarder resolving to `shcore!#104`.
 - **Direct Callees:** `shcore!#104`
@@ -9641,9 +9641,9 @@ Executes shcore.dll `#104` operation in `shcore.dll`; delegates to `shcore!#104`
 | ---: | :--- | :--- | :---: | :---: | :--- |
 | 0 | `value` | `std::int32_t` | `in` | `4/4B` | Value parameter (`std::int32_t`) specifying value. |
 | 1 | `value2` | `std::int32_t` | `in` | `4/4B` | Value parameter (`std::int32_t`) specifying value2. |
-| 2 | `outValue` | `std::uint32_t*` | `out` | `8/4B` | Pointer (`std::uint32_t*`) to caller-supplied storage receiving out value on output. |
-| 3 | `outValue2` | `std::uint32_t*` | `out` | `8/4B` | Pointer (`std::uint32_t*`) to caller-supplied storage receiving out value2 on output. |
-| 4 | `outValue3` | `std::uint32_t*` | `out` | `8/4B` | Pointer (`std::uint32_t*`) to caller-supplied storage receiving out value3 on output. |
+| 2 | `shlwValueOut` | `std::uint32_t*` | `out` | `8/4B` | Writable `std::uint32_t*` destination populated by `Ordinal_486` with Shell utility output data. |
+| 3 | `shlwValueOutPrimary` | `std::uint32_t*` | `out` | `8/4B` | Writable `std::uint32_t*` destination populated by `Ordinal_486` with Shell utility output data. |
+| 4 | `shlwValueOutSecondary` | `std::uint32_t*` | `out` | `8/4B` | Writable `std::uint32_t*` destination populated by `Ordinal_486` with Shell utility output data. |
 
 - **Returns:** `HRESULT` / `SECURITY_STATUS` (`0` = `S_OK` / `ERROR_SUCCESS`; negative values indicate failure) or boolean/count per API convention.
 - **Status and boundary behavior** Propagates return/error status from invoked callee(s).
@@ -9717,7 +9717,7 @@ if (res.has_value()) { /* consume *res */ }
 
 **Kind:** `OrdinalOnly` | **Ordinal:** `491` | **RVA:** `0x26EC0` | **CC:** `stdcall` | **x86 stack:** `12B`
 
-Retrieves shell key within the Windows Shell (exported by ordinal `#491`; PDB symbol `SHGetShellKey`); delegates to `shlwapi!SHGetShellKeyEx`.
+By-ordinal export `SHGetShellKey` (ordinal #491) in `shlwapi.dll` retrieves shell key; invokes `shlwapi!SHGetShellKeyEx` and returns object handle.
 
 - **Internal Behavior / Modes:** Thin forwarding/tail-call wrapper delegating directly to inner implementation.
 - **Direct Callees:** `shlwapi!SHGetShellKeyEx`
@@ -9756,7 +9756,7 @@ const bool retired = (desc != nullptr) && CbNt::Layers::IsRetiredForwarder(*desc
 
 **Kind:** `OrdinalOnly` | **Ordinal:** `493` | **RVA:** `0x31820` | **CC:** `stdcall` | **x86 stack:** `16B`
 
-Executes Windows Shell `property bag read type` operation in `shlwapi.dll` (exported by ordinal `#493`; PDB symbol `SHPropertyBag_ReadType`); delegates to `propsys!PSPropertyBag_ReadType`.
+By-ordinal export `SHPropertyBag_ReadType` (ordinal #493) in `shlwapi.dll` implements property bag read type; invokes `propsys!PSPropertyBag_ReadType` and returns HRESULT.
 
 - **Internal Behavior / Modes:** Thin forwarding/tail-call wrapper delegating directly to inner implementation.
 - **Direct Callees:** `propsys!PSPropertyBag_ReadType`
@@ -9780,7 +9780,7 @@ if (res.has_value() && (*res >= 0)) { /* consume *res */ }
 
 **Kind:** `OrdinalOnly` | **Ordinal:** `494` | **RVA:** `0x317C0` | **CC:** `stdcall` | **x86 stack:** `16B`
 
-Executes Windows Shell `property bag read str` operation in `shlwapi.dll` (exported by ordinal `#494`; PDB symbol `SHPropertyBag_ReadStr`); delegates to `propsys!PSPropertyBag_ReadStr`.
+By-ordinal export `SHPropertyBag_ReadStr` (ordinal #494) in `shlwapi.dll` implements property bag read str; invokes `propsys!PSPropertyBag_ReadStr` and returns HRESULT.
 
 - **Internal Behavior / Modes:** Thin forwarding/tail-call wrapper delegating directly to inner implementation.
 - **Direct Callees:** `propsys!PSPropertyBag_ReadStr`
@@ -9805,7 +9805,7 @@ if (res.has_value() && (*res >= 0)) { /* consume *res */ }
 
 **Kind:** `OrdinalOnly` | **Ordinal:** `495` | **RVA:** `0x319E0` | **CC:** `stdcall` | **x86 stack:** `12B`
 
-Executes Windows Shell `property bag write str` operation in `shlwapi.dll` (exported by ordinal `#495`; PDB symbol `SHPropertyBag_WriteStr`); delegates to `propsys!PSPropertyBag_WriteStr`.
+By-ordinal export `SHPropertyBag_WriteStr` (ordinal #495) in `shlwapi.dll` implements property bag write str; invokes `propsys!PSPropertyBag_WriteStr` and returns HRESULT.
 
 - **Internal Behavior / Modes:** Thin forwarding/tail-call wrapper delegating directly to inner implementation.
 - **Direct Callees:** `propsys!PSPropertyBag_WriteStr`
@@ -9828,7 +9828,7 @@ if (res.has_value() && (*res >= 0)) { /* consume *res */ }
 
 **Kind:** `OrdinalOnly` | **Ordinal:** `496` | **RVA:** `0x316E0` | **CC:** `stdcall` | **x86 stack:** `12B`
 
-Executes Windows Shell `property bag read int` operation in `shlwapi.dll` (exported by ordinal `#496`; PDB symbol `SHPropertyBag_ReadInt`); delegates to `propsys!PSPropertyBag_ReadInt`.
+By-ordinal export `SHPropertyBag_ReadInt` (ordinal #496) in `shlwapi.dll` implements property bag read int; invokes `propsys!PSPropertyBag_ReadInt` and returns HRESULT.
 
 - **Internal Behavior / Modes:** Thin forwarding/tail-call wrapper delegating directly to inner implementation.
 - **Direct Callees:** `propsys!PSPropertyBag_ReadInt`
@@ -9852,7 +9852,7 @@ if (res.has_value() && (*res >= 0)) { /* consume *res */ }
 
 **Kind:** `OrdinalOnly` | **Ordinal:** `497` | **RVA:** `0x31900` | **CC:** `stdcall` | **x86 stack:** `12B`
 
-Executes Windows Shell `property bag write int` operation in `shlwapi.dll` (exported by ordinal `#497`; PDB symbol `SHPropertyBag_WriteInt`); delegates to `propsys!PSPropertyBag_WriteInt`.
+By-ordinal export `SHPropertyBag_WriteInt` (ordinal #497) in `shlwapi.dll` implements property bag write int; invokes `propsys!PSPropertyBag_WriteInt` and returns HRESULT.
 
 - **Internal Behavior / Modes:** Thin forwarding/tail-call wrapper delegating directly to inner implementation.
 - **Direct Callees:** `propsys!PSPropertyBag_WriteInt`
@@ -9891,7 +9891,7 @@ const bool retired = (desc != nullptr) && CbNt::Layers::IsRetiredForwarder(*desc
 
 **Kind:** `OrdinalOnly` | **Ordinal:** `499` | **RVA:** `0x31880` | **CC:** `stdcall` | **x86 stack:** `12B`
 
-Executes Windows Shell `property bag write bool` operation in `shlwapi.dll` (exported by ordinal `#499`; PDB symbol `SHPropertyBag_WriteBOOL`); delegates to `propsys!PSPropertyBag_WriteBOOL`.
+By-ordinal export `SHPropertyBag_WriteBOOL` (ordinal #499) in `shlwapi.dll` implements property bag write BOOL; invokes `propsys!PSPropertyBag_WriteBOOL` and returns HRESULT.
 
 - **Internal Behavior / Modes:** Thin forwarding/tail-call wrapper delegating directly to inner implementation.
 - **Direct Callees:** `propsys!PSPropertyBag_WriteBOOL`
@@ -9914,7 +9914,7 @@ if (res.has_value() && (*res >= 0)) { /* consume *res */ }
 
 **Kind:** `OrdinalOnly` | **Ordinal:** `500` | **CC:** `stdcall` | **Forwards to:** `SHCORE.#210`
 
-Executes shcore.dll `#210` operation in `shcore.dll`; delegates to `shcore!#210`. (Forwarded directly from `shlwapi!Ordinal_500` to `SHCORE.#210`.)
+Export `Ordinal_500` in `shlwapi.dll` implements ordinal 500; it resolves at load time via PE export forwarding to `SHCORE.#210`; reaches `shcore!#210`.
 
 - **Internal Behavior / Modes:** PE export forwarder resolving to `shcore!#210`.
 - **Direct Callees:** `shcore!#210`
@@ -9938,7 +9938,7 @@ if (res.has_value() && (*res != nullptr)) { /* consume *res */ }
 
 **Kind:** `OrdinalOnly` | **Ordinal:** `501` | **CC:** `stdcall` | **Forwards to:** `SHCORE.#211`
 
-Executes shcore.dll `#211` operation in `shcore.dll`; delegates to `shcore!#211`. (Forwarded directly from `shlwapi!Ordinal_501` to `SHCORE.#211`.)
+Export `Ordinal_501` in `shlwapi.dll` implements ordinal 501; it resolves at load time via PE export forwarding to `SHCORE.#211`; reaches `shcore!#211`.
 
 - **Internal Behavior / Modes:** PE export forwarder resolving to `shcore!#211`.
 - **Direct Callees:** `shcore!#211`
@@ -9960,7 +9960,7 @@ if (res.has_value() && (*res >= 0)) { /* consume *res */ }
 
 **Kind:** `OrdinalOnly` | **Ordinal:** `502` | **CC:** `stdcall` | **Forwards to:** `SHCORE.#212`
 
-Executes shcore.dll `#212` operation in `shcore.dll`; delegates to `shcore!#212`. (Forwarded directly from `shlwapi!Ordinal_502` to `SHCORE.#212`.)
+Export `Ordinal_502` in `shlwapi.dll` implements ordinal 502; it resolves at load time via PE export forwarding to `SHCORE.#212`; reaches `shcore!#212`.
 
 - **Internal Behavior / Modes:** PE export forwarder resolving to `shcore!#212`.
 - **Direct Callees:** `shcore!#212`
@@ -9982,7 +9982,7 @@ if (res.has_value() && (*res >= 0)) { /* consume *res */ }
 
 **Kind:** `OrdinalOnly` | **Ordinal:** `503` | **CC:** `stdcall` | **Forwards to:** `SHCORE.#213`
 
-Executes shcore.dll `#213` operation in `shcore.dll`; delegates to `shcore!#213`. (Forwarded directly from `shlwapi!Ordinal_503` to `SHCORE.#213`.)
+Export `Ordinal_503` in `shlwapi.dll` implements ordinal 503; it resolves at load time via PE export forwarding to `SHCORE.#213`; reaches `shcore!#213`.
 
 - **Internal Behavior / Modes:** PE export forwarder resolving to `shcore!#213`.
 - **Direct Callees:** `shcore!#213`
@@ -10003,7 +10003,7 @@ if (res.has_value()) { /* consume *res */ }
 
 **Kind:** `OrdinalOnly` | **Ordinal:** `504` | **RVA:** `0x24CB0` | **CC:** `stdcall`
 
-Executes Shell lightweight utilities `ualstrcpy w` operation in `shlwapi.dll` (UTF-16 wide-character variant) (exported by ordinal `#504`; PDB symbol `ualstrcpyW`); operates directly in `shlwapi.dll` with `2` parameter(s).
+By-ordinal export `ualstrcpyW` (ordinal #504) in `shlwapi.dll` implements ualstrcpy (UTF-16 wide-character variant), taking 2 argument(s) including `dest`, `src`.
 
 - **Internal Behavior / Modes:** Executes 0 conditional branch(es) and 1 loop(s) across ~18 decompiled lines.
 - **Signature:** `wchar_t* CBNT_WINAPI Ordinal_504(wchar_t* dest, const wchar_t* src)`
@@ -10025,7 +10025,7 @@ if (res.has_value() && (*res != nullptr)) { /* consume *res */ }
 
 **Kind:** `OrdinalOnly` | **Ordinal:** `505` | **RVA:** `0x316C0` | **CC:** `stdcall` | **x86 stack:** `12B`
 
-Executes Windows Shell `property bag read guid` operation in `shlwapi.dll` (exported by ordinal `#505`; PDB symbol `SHPropertyBag_ReadGUID`); delegates to `propsys!PSPropertyBag_ReadGUID`.
+By-ordinal export `SHPropertyBag_ReadGUID` (ordinal #505) in `shlwapi.dll` implements property bag read GUID; invokes `propsys!PSPropertyBag_ReadGUID` and returns HRESULT.
 
 - **Internal Behavior / Modes:** Thin forwarding/tail-call wrapper delegating directly to inner implementation.
 - **Direct Callees:** `propsys!PSPropertyBag_ReadGUID`
@@ -10048,7 +10048,7 @@ if (res.has_value() && (*res >= 0)) { /* consume *res */ }
 
 **Kind:** `OrdinalOnly` | **Ordinal:** `506` | **RVA:** `0x318E0` | **CC:** `stdcall` | **x86 stack:** `12B`
 
-Executes Windows Shell `property bag write guid` operation in `shlwapi.dll` (exported by ordinal `#506`; PDB symbol `SHPropertyBag_WriteGUID`); delegates to `propsys!PSPropertyBag_WriteGUID`.
+By-ordinal export `SHPropertyBag_WriteGUID` (ordinal #506) in `shlwapi.dll` implements property bag write GUID; invokes `propsys!PSPropertyBag_WriteGUID` and returns HRESULT.
 
 - **Internal Behavior / Modes:** Thin forwarding/tail-call wrapper delegating directly to inner implementation.
 - **Direct Callees:** `propsys!PSPropertyBag_WriteGUID`
@@ -10071,7 +10071,7 @@ if (res.has_value() && (*res >= 0)) { /* consume *res */ }
 
 **Kind:** `OrdinalOnly` | **Ordinal:** `507` | **RVA:** `0x316A0` | **CC:** `stdcall` | **x86 stack:** `12B`
 
-Executes Windows Shell `property bag read dword` operation in `shlwapi.dll` (exported by ordinal `#507`; PDB symbol `SHPropertyBag_ReadDWORD`); delegates to `propsys!PSPropertyBag_ReadDWORD`.
+By-ordinal export `SHPropertyBag_ReadDWORD` (ordinal #507) in `shlwapi.dll` implements property bag read DWORD; invokes `propsys!PSPropertyBag_ReadDWORD` and returns HRESULT.
 
 - **Internal Behavior / Modes:** Thin forwarding/tail-call wrapper delegating directly to inner implementation.
 - **Direct Callees:** `propsys!PSPropertyBag_ReadDWORD`
@@ -10081,7 +10081,7 @@ Executes Windows Shell `property bag read dword` operation in `shlwapi.dll` (exp
 | ---: | :--- | :--- | :---: | :---: | :--- |
 | 0 | `context` | `void*` | `in, opt` | `8/4B` | Pointer (`void*`) referencing context storage. |
 | 1 | `text` | `const wchar_t*` | `in` | `8/4B` | Pointer to a null-terminated UTF-16LE wide string specifying text. |
-| 2 | `outValue` | `std::uint32_t*` | `out` | `8/4B` | Pointer (`std::uint32_t*`) to caller-supplied storage receiving out value on output. |
+| 2 | `shlwValueOut` | `std::uint32_t*` | `out` | `8/4B` | Writable `std::uint32_t*` destination populated by `Ordinal_507` with Shell utility output data. |
 
 - **Returns:** `HRESULT` / `SECURITY_STATUS` (`0` = `S_OK` / `ERROR_SUCCESS`; negative values indicate failure) or boolean/count per API convention.
 - **Status and boundary behavior** Propagates return/error status from invoked callee(s).
@@ -10095,7 +10095,7 @@ if (res.has_value() && (*res >= 0)) { /* consume *res */ }
 
 **Kind:** `OrdinalOnly` | **Ordinal:** `508` | **RVA:** `0x318C0` | **CC:** `stdcall` | **x86 stack:** `12B`
 
-Executes Windows Shell `property bag write dword` operation in `shlwapi.dll` (exported by ordinal `#508`; PDB symbol `SHPropertyBag_WriteDWORD`); delegates to `propsys!PSPropertyBag_WriteDWORD`.
+By-ordinal export `SHPropertyBag_WriteDWORD` (ordinal #508) in `shlwapi.dll` implements property bag write DWORD; invokes `propsys!PSPropertyBag_WriteDWORD` and returns HRESULT.
 
 - **Internal Behavior / Modes:** Thin forwarding/tail-call wrapper delegating directly to inner implementation.
 - **Direct Callees:** `propsys!PSPropertyBag_WriteDWORD`
@@ -10118,7 +10118,7 @@ if (res.has_value() && (*res >= 0)) { /* consume *res */ }
 
 **Kind:** `OrdinalOnly` | **Ordinal:** `509` | **RVA:** `0xB670` | **CC:** `stdcall` | **x86 stack:** `12B`
 
-Executes Shell lightweight utilities `i unknown on focus change is` operation in `shlwapi.dll` (exported by ordinal `#509`; PDB symbol `IUnknown_OnFocusChangeIS`); invoked by `explorerframe!CSearchManager::OnFocus`, `explorerframe!CAddressBand::OnFocusChangeIS`, `explorerframe!CBandSite::OnFocusChangeIS`.
+By-ordinal export `IUnknown_OnFocusChangeIS` (ordinal #509) in `shlwapi.dll` implements i unknown on focus change IS; is called by `explorerframe!CSearchManager::OnFocus`, `explorerframe!CAddressBand::OnFocusChangeIS` and returns HRESULT.
 
 - **Internal Behavior / Modes:** Validates nullable/required pointer parameter(s) before body execution.
 - **Callers (26 across corpus):** `explorerframe!CSearchManager::OnFocus`, `explorerframe!CAddressBand::OnFocusChangeIS`, `explorerframe!CBandSite::OnFocusChangeIS`, `explorerframe!CDockingBar::OnFocusChangeIS`, `explorerframe!CInternetToolbar::OnFocusChangeIS`, `explorerframe!CNavBar::OnFocusChangeIS`
@@ -10127,7 +10127,7 @@ Executes Shell lightweight utilities `i unknown on focus change is` operation in
 | # | Parameter | Type | Dir | Size (x64/x86) | Description |
 | ---: | :--- | :--- | :---: | :---: | :--- |
 | 0 | `context` | `void*` | `in, opt` | `8/4B` | Pointer (`void*`) referencing context storage. |
-| 1 | `param` | `std::uintptr_t` | `in` | `8/4B` | Value parameter (`std::uintptr_t`) specifying param. |
+| 1 | `shlwAttribute` | `std::uintptr_t` | `in` | `8/4B` | `std::uintptr_t` Shell utility argument supplied to `Ordinal_509` (slot 1). |
 | 2 | `flags` | `std::uint32_t` | `in` | `4/4B` | Bitmask or mode selector (`std::uint32_t`) controlling flags behavior. |
 
 - **Returns:** `HRESULT` / `SECURITY_STATUS` (`0` = `S_OK` / `ERROR_SUCCESS`; negative values indicate failure) or boolean/count per API convention.
@@ -10141,7 +10141,7 @@ if (res.has_value() && (*res >= 0)) { /* consume *res */ }
 
 **Kind:** `OrdinalOnly` | **Ordinal:** `510` | **RVA:** `0x2AF50` | **CC:** `stdcall` | **x86 stack:** `12B`
 
-Locks shared ex within the Windows Shell (exported by ordinal `#510`; PDB symbol `SHLockSharedEx`); delegates to `shcore!SHLockSharedEx`.
+By-ordinal export `SHLockSharedEx` (ordinal #510) in `shlwapi.dll` locks shared extended; invokes `shcore!SHLockSharedEx`.
 
 - **Internal Behavior / Modes:** Thin forwarding/tail-call wrapper delegating directly to inner implementation.
 - **Direct Callees:** `shcore!SHLockSharedEx`
@@ -10164,7 +10164,7 @@ if (res.has_value() && (*res != nullptr)) { /* consume *res */ }
 
 **Kind:** `OrdinalOnly` | **Ordinal:** `511` | **RVA:** `0x2120` | **CC:** `stdcall` | **x86 stack:** `12B`
 
-Executes Win32/Shell path utility `file exists def ext and attributes w` operation in `shlwapi.dll` (UTF-16 wide-character variant) (exported by ordinal `#511`; PDB symbol `PathFileExistsDefExtAndAttributesW`); delegates to `kernelbase!PathFindExtensionW`, `kernelbase!SetErrorMode`, `kernelbase!GetFileAttributesW`, `kernelbase!PathIsUNCServerW`; reaches syscall(s) `NtQueryInformationProcess`, `NtSetInformationProcess`, `NtAlertThreadByThreadIdEx`.
+By-ordinal export `PathFileExistsDefExtAndAttributesW` (ordinal #511) in `shlwapi.dll` implements file exists def ext and attributes (UTF-16 wide-character variant); invokes `kernelbase!PathFindExtensionW`, `kernelbase!SetErrorMode`, `kernelbase!GetFileAttributesW`; reaches syscall(s) `NtQueryInformationProcess`, `NtSetInformationProcess` and returns HRESULT.
 
 - **Internal Behavior / Modes:** Validates nullable/required pointer parameter(s) before body execution.
 - **Direct Callees:** `kernelbase!PathFindExtensionW`, `kernelbase!SetErrorMode`, `kernelbase!GetFileAttributesW`, `kernelbase!PathIsUNCServerW`, `kernelbase!PathIsUNCServerShareW`, `mpr!WNetGetResourceInformationW`, `ucrtbase!memset`, `shlwapi!ApplyDefaultExts`, `kernelbase!PathIsRelativeW`
@@ -10176,7 +10176,7 @@ Executes Win32/Shell path utility `file exists def ext and attributes w` operati
 | ---: | :--- | :--- | :---: | :---: | :--- |
 | 0 | `buffer` | `wchar_t*` | `inout` | `8/4B` | Pointer to a writable UTF-16LE wide-character buffer for buffer. |
 | 1 | `flags` | `std::uint32_t` | `in` | `4/4B` | Bitmask or mode selector (`std::uint32_t`) controlling flags behavior. |
-| 2 | `outValue` | `std::uint32_t*` | `out` | `8/4B` | Pointer (`std::uint32_t*`) to caller-supplied storage receiving out value on output. |
+| 2 | `shlwValueOut` | `std::uint32_t*` | `out` | `8/4B` | Writable `std::uint32_t*` destination populated by `Ordinal_511` with Shell utility output data. |
 
 - **Returns:** `HRESULT` / `SECURITY_STATUS` (`0` = `S_OK` / `ERROR_SUCCESS`; negative values indicate failure) or boolean/count per API convention.
 - **Possible Error / Status Codes:** `ERROR_BAD_LENGTH`, `ERROR_ACCESS_DENIED`, `ERROR_NOT_SUPPORTED`, `ERROR_INVALID_PARAMETER`, `ERROR_OBJECT_NAME_EXISTS`, `ERROR_PRIVILEGE_NOT_HELD`, `ERROR_NOT_ENOUGH_MEMORY`, `ERROR_NO_SYSTEM_RESOURCES`, `ERROR_BAD_NETPATH`, `ERROR_TRANSACTIONAL_CONFLICT`, `STATUS_SUCCESS`, `STATUS_INFO_LENGTH_MISMATCH`, `STATUS_PROCESS_IS_TERMINATING`, `STATUS_NOT_SUPPORTED`, `STATUS_INVALID_INFO_CLASS`, `STATUS_INVALID_PARAMETER`, `STATUS_OBJECT_NAME_EXISTS`, `STATUS_ACCESS_DENIED`
@@ -10191,7 +10191,7 @@ if (res.has_value() && (*res >= 0)) { /* consume *res */ }
 
 **Kind:** `OrdinalOnly` | **Ordinal:** `514` | **CC:** `stdcall` | **x86 stack:** `16B` | **Forwards to:** `SHCORE.#140`
 
-Executes shcore.dll `#140` operation in `shcore.dll`; delegates to `shcore!#140`. (Forwarded directly from `shlwapi!Ordinal_514` to `SHCORE.#140`.)
+Export `Ordinal_514` in `shlwapi.dll` implements ordinal 514; it resolves at load time via PE export forwarding to `SHCORE.#140`; reaches `shcore!#140`.
 
 - **Internal Behavior / Modes:** PE export forwarder resolving to `shcore!#140`.
 - **Direct Callees:** `shcore!#140`
@@ -10200,9 +10200,9 @@ Executes shcore.dll `#140` operation in `shcore.dll`; delegates to `shcore!#140`
 | # | Parameter | Type | Dir | Size (x64/x86) | Description |
 | ---: | :--- | :--- | :---: | :---: | :--- |
 | 0 | `context` | `void*` | `in, opt` | `8/4B` | Pointer (`void*`) referencing context storage. |
-| 1 | `param` | `std::uintptr_t` | `in` | `8/4B` | Value parameter (`std::uintptr_t`) specifying param. |
-| 2 | `contextValue` | `std::uintptr_t` | `in, opt` | `8/4B` | Value parameter (`std::uintptr_t`) specifying context value. |
-| 3 | `outValue` | `std::uint32_t*` | `out` | `8/4B` | Pointer (`std::uint32_t*`) to caller-supplied storage receiving out value on output. |
+| 1 | `shlwAttribute` | `std::uintptr_t` | `in` | `8/4B` | `std::uintptr_t` Shell utility argument consumed by `Ordinal_514` when dispatching through `#140`. |
+| 2 | `shlwControl` | `std::uintptr_t` | `in, opt` | `8/4B` | `std::uintptr_t` Shell utility argument consumed by `Ordinal_514` when dispatching through `#140`. |
+| 3 | `shlwValueOut` | `std::uint32_t*` | `out` | `8/4B` | Writable `std::uint32_t*` destination populated by `Ordinal_514` with Shell utility output data. |
 
 - **Returns:** `HRESULT` / `SECURITY_STATUS` (`0` = `S_OK` / `ERROR_SUCCESS`; negative values indicate failure) or boolean/count per API convention.
 - **Status and boundary behavior** Propagates return/error status from invoked callee(s).
@@ -10216,7 +10216,7 @@ if (res.has_value() && (*res >= 0)) { /* consume *res */ }
 
 **Kind:** `OrdinalOnly` | **Ordinal:** `516` | **RVA:** `0x52C0` | **CC:** `stdcall` | **x86 stack:** `24B`
 
-Executes Shell lightweight utilities `sk get value w` operation in `shlwapi.dll` (UTF-16 wide-character variant) (exported by ordinal `#516`; PDB symbol `SKGetValueW`); delegates to `shlwapi!SHGetShellKeyEx`, `shcore!SHQueryValueExW`, `kernelbase!RegCloseKey`, `shlwapi!ResultFromKnownLastError`; reaches syscall(s) `NtAllocateVirtualMemory`, `NtClose`, `NtQueryInformationToken`.
+By-ordinal export `SKGetValueW` (ordinal #516) in `shlwapi.dll` implements SK get value (UTF-16 wide-character variant); invokes `shlwapi!SHGetShellKeyEx`, `shcore!SHQueryValueExW`, `kernelbase!RegCloseKey`; reaches syscall(s) `NtAllocateVirtualMemory`, `NtClose` and returns HRESULT.
 
 - **Internal Behavior / Modes:** Validates nullable/required pointer parameter(s) before body execution.
 - **Direct Callees:** `shlwapi!SHGetShellKeyEx`, `shcore!SHQueryValueExW`, `kernelbase!RegCloseKey`, `shlwapi!ResultFromKnownLastError`
@@ -10229,9 +10229,9 @@ Executes Shell lightweight utilities `sk get value w` operation in `shlwapi.dll`
 | 0 | `value` | `std::int32_t` | `in` | `4/4B` | Value parameter (`std::int32_t`) specifying value. |
 | 1 | `text` | `const wchar_t*` | `in` | `8/4B` | Pointer to a null-terminated UTF-16LE wide string specifying text. |
 | 2 | `text2` | `const wchar_t*` | `in` | `8/4B` | Pointer to a null-terminated UTF-16LE wide string specifying text2. |
-| 3 | `outValue` | `std::uint32_t*` | `out` | `8/4B` | Pointer (`std::uint32_t*`) to caller-supplied storage receiving out value on output. |
+| 3 | `pdwType` | `std::uint32_t*` | `out` | `8/4B` | Writable `std::uint32_t*` destination populated by `Ordinal_516` with Shell utility output data. |
 | 4 | `context` | `void*` | `in, opt` | `8/4B` | Pointer (`void*`) referencing context storage. |
-| 5 | `outValue2` | `std::uint32_t*` | `out` | `8/4B` | Pointer (`std::uint32_t*`) to caller-supplied storage receiving out value2 on output. |
+| 5 | `pcbData` | `std::uint32_t*` | `out` | `8/4B` | Writable `std::uint32_t*` destination populated by `Ordinal_516` with Shell utility output data. |
 
 - **Returns:** `HRESULT` / `SECURITY_STATUS` (`0` = `S_OK` / `ERROR_SUCCESS`; negative values indicate failure) or boolean/count per API convention.
 - **Possible Error / Status Codes:** `ERROR_SUCCESS`, `ERROR_STACK_BUFFER_OVERRUN`, `ERROR_INVALID_PARAMETER`, `ERROR_CALL_NOT_IMPLEMENTED`, `ERROR_NOT_OWNER`, `ERROR_ACCESS_DENIED`, `ERROR_NOT_SUPPORTED`, `ERROR_GEN_FAILURE`, `STATUS_SINGLE_STEP`, `STATUS_STACK_BUFFER_OVERRUN`, `STATUS_INVALID_PARAMETER`, `STATUS_NOT_IMPLEMENTED`, `STATUS_RESOURCE_NOT_OWNED`, `STATUS_THREAD_IS_TERMINATING`, `STATUS_SUCCESS`, `STATUS_ACCESS_DENIED`
@@ -10246,7 +10246,7 @@ if (res.has_value() && (*res >= 0)) { /* consume *res */ }
 
 **Kind:** `OrdinalOnly` | **Ordinal:** `517` | **RVA:** `0x5D20` | **CC:** `stdcall` | **x86 stack:** `24B`
 
-Executes Shell lightweight utilities `sk set value w` operation in `shlwapi.dll` (UTF-16 wide-character variant) (exported by ordinal `#517`; PDB symbol `SKSetValueW`); delegates to `shlwapi!SHGetShellKeyEx`, `kernelbase!RegSetValueExW`, `kernelbase!RegCloseKey`, `shlwapi!ResultFromKnownLastError`; reaches syscall(s) `NtAlertThreadByThreadIdEx`, `NtTerminateProcess`, `NtWaitForAlertByThreadId`.
+By-ordinal export `SKSetValueW` (ordinal #517) in `shlwapi.dll` implements SK set value (UTF-16 wide-character variant); invokes `shlwapi!SHGetShellKeyEx`, `kernelbase!RegSetValueExW`, `kernelbase!RegCloseKey`; reaches syscall(s) `NtAlertThreadByThreadIdEx`, `NtTerminateProcess` and returns HRESULT.
 
 - **Internal Behavior / Modes:** Validates nullable/required pointer parameter(s) before body execution.
 - **Direct Callees:** `shlwapi!SHGetShellKeyEx`, `kernelbase!RegSetValueExW`, `kernelbase!RegCloseKey`, `shlwapi!ResultFromKnownLastError`
@@ -10274,7 +10274,7 @@ if (res.has_value() && (*res >= 0)) { /* consume *res */ }
 
 **Kind:** `OrdinalOnly` | **Ordinal:** `518` | **RVA:** `0x27D40` | **CC:** `stdcall` | **x86 stack:** `12B`
 
-Executes Shell lightweight utilities `sk delete value w` operation in `shlwapi.dll` (UTF-16 wide-character variant) (exported by ordinal `#518`; PDB symbol `SKDeleteValueW`); delegates to `shlwapi!SHGetShellKeyEx`, `kernelbase!RegDeleteValueW`, `kernelbase!RegCloseKey`, `shlwapi!ResultFromKnownLastError`; reaches syscall(s) `NtAlertThreadByThreadIdEx`, `NtTerminateProcess`, `NtWaitForAlertByThreadId`.
+By-ordinal export `SKDeleteValueW` (ordinal #518) in `shlwapi.dll` implements SK delete value (UTF-16 wide-character variant); invokes `shlwapi!SHGetShellKeyEx`, `kernelbase!RegDeleteValueW`, `kernelbase!RegCloseKey`; reaches syscall(s) `NtAlertThreadByThreadIdEx`, `NtTerminateProcess` and returns HRESULT.
 
 - **Internal Behavior / Modes:** Validates nullable/required pointer parameter(s) before body execution.
 - **Direct Callees:** `shlwapi!SHGetShellKeyEx`, `kernelbase!RegDeleteValueW`, `kernelbase!RegCloseKey`, `shlwapi!ResultFromKnownLastError`
@@ -10298,7 +10298,7 @@ if (res.has_value() && (*res >= 0)) { /* consume *res */ }
 
 **Kind:** `OrdinalOnly` | **Ordinal:** `519` | **RVA:** `0x5360` | **CC:** `stdcall` | **x86 stack:** `24B`
 
-Executes Shell lightweight utilities `sk alloc value w` operation in `shlwapi.dll` (UTF-16 wide-character variant) (exported by ordinal `#519`; PDB symbol `SKAllocValueW`); delegates to `shlwapi!SHGetShellKeyEx`, `shcore!SHQueryValueExW`, `kernelbase!LocalAlloc`, `kernelbase!LocalFree`; reaches syscall(s) `NtAlertThreadByThreadIdEx`, `NtAllocateVirtualMemory`, `NtContinueEx`.
+By-ordinal export `SKAllocValueW` (ordinal #519) in `shlwapi.dll` implements SK alloc value (UTF-16 wide-character variant); invokes `shlwapi!SHGetShellKeyEx`, `shcore!SHQueryValueExW`, `kernelbase!LocalAlloc`; reaches syscall(s) `NtAlertThreadByThreadIdEx`, `NtAllocateVirtualMemory` and returns HRESULT.
 
 - **Internal Behavior / Modes:** Dynamically allocates temporary or output heap memory; Validates nullable/required pointer parameter(s) before body execution.
 - **Direct Callees:** `shlwapi!SHGetShellKeyEx`, `shcore!SHQueryValueExW`, `kernelbase!LocalAlloc`, `kernelbase!LocalFree`, `kernelbase!RegCloseKey`, `kernelbase!GetLastError`
@@ -10311,9 +10311,9 @@ Executes Shell lightweight utilities `sk alloc value w` operation in `shlwapi.dl
 | 0 | `value` | `std::int32_t` | `in` | `4/4B` | Value parameter (`std::int32_t`) specifying value. |
 | 1 | `text` | `const wchar_t*` | `in` | `8/4B` | Pointer to a null-terminated UTF-16LE wide string specifying text. |
 | 2 | `text2` | `const wchar_t*` | `in` | `8/4B` | Pointer to a null-terminated UTF-16LE wide string specifying text2. |
-| 3 | `outValue` | `std::uint32_t*` | `out` | `8/4B` | Pointer (`std::uint32_t*`) to caller-supplied storage receiving out value on output. |
+| 3 | `pdwType` | `std::uint32_t*` | `out` | `8/4B` | Writable `std::uint32_t*` destination populated by `Ordinal_519` with Shell utility output data. |
 | 4 | `context` | `void*` | `in, opt` | `8/4B` | Pointer (`void*`) referencing context storage. |
-| 5 | `outValue2` | `std::uint32_t*` | `out` | `8/4B` | Pointer (`std::uint32_t*`) to caller-supplied storage receiving out value2 on output. |
+| 5 | `shlwValueOut` | `std::uint32_t*` | `out` | `8/4B` | Writable `std::uint32_t*` destination populated by `Ordinal_519` with Shell utility output data. |
 
 - **Returns:** `HRESULT` / `SECURITY_STATUS` (`0` = `S_OK` / `ERROR_SUCCESS`; negative values indicate failure) or boolean/count per API convention.
 - **Possible Error / Status Codes:** `S_OK`, `E_FAIL`, `ERROR_INVALID_PARAMETER`, `ERROR_NOT_ENOUGH_MEMORY`, `ERROR_INVALID_HANDLE`, `ERROR_SUCCESS`, `ERROR_STACK_BUFFER_OVERRUN`, `ERROR_CALL_NOT_IMPLEMENTED`, `ERROR_NOT_OWNER`, `ERROR_ACCESS_DENIED`, `ERROR_NOT_SUPPORTED`, `ERROR_GEN_FAILURE`, `STATUS_NO_MEMORY`, `STATUS_SUCCESS`, `STATUS_INVALID_CID`, `STATUS_ACCESS_DENIED`, `STATUS_INFO_LENGTH_MISMATCH`, `STATUS_INVALID_PARAMETER`, `STATUS_PRIVILEGE_NOT_HELD`, `STATUS_PROCESS_IS_TERMINATING`
@@ -10328,7 +10328,7 @@ if (res.has_value() && (*res >= 0)) { /* consume *res */ }
 
 **Kind:** `OrdinalOnly` | **Ordinal:** `520` | **RVA:** `0x31680` | **CC:** `stdcall` | **x86 stack:** `12B`
 
-Executes Windows Shell `property bag read bstr` operation in `shlwapi.dll` (exported by ordinal `#520`; PDB symbol `SHPropertyBag_ReadBSTR`); delegates to `propsys!PSPropertyBag_ReadBSTR`.
+By-ordinal export `SHPropertyBag_ReadBSTR` (ordinal #520) in `shlwapi.dll` implements property bag read BSTR; invokes `propsys!PSPropertyBag_ReadBSTR` and returns HRESULT.
 
 - **Internal Behavior / Modes:** Thin forwarding/tail-call wrapper delegating directly to inner implementation.
 - **Direct Callees:** `propsys!PSPropertyBag_ReadBSTR`
@@ -10351,7 +10351,7 @@ if (res.has_value() && (*res >= 0)) { /* consume *res */ }
 
 **Kind:** `OrdinalOnly` | **Ordinal:** `521` | **RVA:** `0x31720` | **CC:** `stdcall` | **x86 stack:** `12B`
 
-Executes Windows Shell `property bag read pointl` operation in `shlwapi.dll` (exported by ordinal `#521`; PDB symbol `SHPropertyBag_ReadPOINTL`); delegates to `propsys!PSPropertyBag_ReadPOINTL`.
+By-ordinal export `SHPropertyBag_ReadPOINTL` (ordinal #521) in `shlwapi.dll` implements property bag read POINTL; invokes `propsys!PSPropertyBag_ReadPOINTL` and returns HRESULT.
 
 - **Internal Behavior / Modes:** Thin forwarding/tail-call wrapper delegating directly to inner implementation.
 - **Direct Callees:** `propsys!PSPropertyBag_ReadPOINTL`
@@ -10374,7 +10374,7 @@ if (res.has_value() && (*res >= 0)) { /* consume *res */ }
 
 **Kind:** `OrdinalOnly` | **Ordinal:** `522` | **RVA:** `0x31940` | **CC:** `stdcall` | **x86 stack:** `12B`
 
-Executes Windows Shell `property bag write pointl` operation in `shlwapi.dll` (exported by ordinal `#522`; PDB symbol `SHPropertyBag_WritePOINTL`); delegates to `propsys!PSPropertyBag_WritePOINTL`.
+By-ordinal export `SHPropertyBag_WritePOINTL` (ordinal #522) in `shlwapi.dll` implements property bag write POINTL; invokes `propsys!PSPropertyBag_WritePOINTL` and returns HRESULT.
 
 - **Internal Behavior / Modes:** Thin forwarding/tail-call wrapper delegating directly to inner implementation.
 - **Direct Callees:** `propsys!PSPropertyBag_WritePOINTL`
@@ -10397,7 +10397,7 @@ if (res.has_value() && (*res >= 0)) { /* consume *res */ }
 
 **Kind:** `OrdinalOnly` | **Ordinal:** `523` | **RVA:** `0x31780` | **CC:** `stdcall` | **x86 stack:** `12B`
 
-Executes Windows Shell `property bag read rectl` operation in `shlwapi.dll` (exported by ordinal `#523`; PDB symbol `SHPropertyBag_ReadRECTL`); delegates to `propsys!PSPropertyBag_ReadRECTL`.
+By-ordinal export `SHPropertyBag_ReadRECTL` (ordinal #523) in `shlwapi.dll` implements property bag read RECTL; invokes `propsys!PSPropertyBag_ReadRECTL` and returns HRESULT.
 
 - **Internal Behavior / Modes:** Thin forwarding/tail-call wrapper delegating directly to inner implementation.
 - **Direct Callees:** `propsys!PSPropertyBag_ReadRECTL`
@@ -10420,7 +10420,7 @@ if (res.has_value() && (*res >= 0)) { /* consume *res */ }
 
 **Kind:** `OrdinalOnly` | **Ordinal:** `524` | **RVA:** `0x319A0` | **CC:** `stdcall` | **x86 stack:** `12B`
 
-Executes Windows Shell `property bag write rectl` operation in `shlwapi.dll` (exported by ordinal `#524`; PDB symbol `SHPropertyBag_WriteRECTL`); delegates to `propsys!PSPropertyBag_WriteRECTL`.
+By-ordinal export `SHPropertyBag_WriteRECTL` (ordinal #524) in `shlwapi.dll` implements property bag write RECTL; invokes `propsys!PSPropertyBag_WriteRECTL` and returns HRESULT.
 
 - **Internal Behavior / Modes:** Thin forwarding/tail-call wrapper delegating directly to inner implementation.
 - **Direct Callees:** `propsys!PSPropertyBag_WriteRECTL`
@@ -10443,7 +10443,7 @@ if (res.has_value() && (*res >= 0)) { /* consume *res */ }
 
 **Kind:** `OrdinalOnly` | **Ordinal:** `525` | **RVA:** `0x31740` | **CC:** `stdcall` | **x86 stack:** `12B`
 
-Executes Windows Shell `property bag read points` operation in `shlwapi.dll` (exported by ordinal `#525`; PDB symbol `SHPropertyBag_ReadPOINTS`); delegates to `propsys!PSPropertyBag_ReadPOINTS`.
+By-ordinal export `SHPropertyBag_ReadPOINTS` (ordinal #525) in `shlwapi.dll` implements property bag read POINTS; invokes `propsys!PSPropertyBag_ReadPOINTS` and returns HRESULT.
 
 - **Internal Behavior / Modes:** Thin forwarding/tail-call wrapper delegating directly to inner implementation.
 - **Direct Callees:** `propsys!PSPropertyBag_ReadPOINTS`
@@ -10466,7 +10466,7 @@ if (res.has_value() && (*res >= 0)) { /* consume *res */ }
 
 **Kind:** `OrdinalOnly` | **Ordinal:** `526` | **RVA:** `0x31960` | **CC:** `stdcall` | **x86 stack:** `12B`
 
-Executes Windows Shell `property bag write points` operation in `shlwapi.dll` (exported by ordinal `#526`; PDB symbol `SHPropertyBag_WritePOINTS`); delegates to `propsys!PSPropertyBag_WritePOINTS`.
+By-ordinal export `SHPropertyBag_WritePOINTS` (ordinal #526) in `shlwapi.dll` implements property bag write POINTS; invokes `propsys!PSPropertyBag_WritePOINTS` and returns HRESULT.
 
 - **Internal Behavior / Modes:** Thin forwarding/tail-call wrapper delegating directly to inner implementation.
 - **Direct Callees:** `propsys!PSPropertyBag_WritePOINTS`
@@ -10489,7 +10489,7 @@ if (res.has_value() && (*res >= 0)) { /* consume *res */ }
 
 **Kind:** `OrdinalOnly` | **Ordinal:** `527` | **RVA:** `0x317A0` | **CC:** `stdcall` | **x86 stack:** `12B`
 
-Executes Windows Shell `property bag read short` operation in `shlwapi.dll` (exported by ordinal `#527`; PDB symbol `SHPropertyBag_ReadSHORT`); delegates to `propsys!PSPropertyBag_ReadSHORT`.
+By-ordinal export `SHPropertyBag_ReadSHORT` (ordinal #527) in `shlwapi.dll` implements property bag read SHORT; invokes `propsys!PSPropertyBag_ReadSHORT` and returns HRESULT.
 
 - **Internal Behavior / Modes:** Thin forwarding/tail-call wrapper delegating directly to inner implementation.
 - **Direct Callees:** `propsys!PSPropertyBag_ReadSHORT`
@@ -10499,7 +10499,7 @@ Executes Windows Shell `property bag read short` operation in `shlwapi.dll` (exp
 | ---: | :--- | :--- | :---: | :---: | :--- |
 | 0 | `context` | `void*` | `in, opt` | `8/4B` | Pointer (`void*`) referencing context storage. |
 | 1 | `text` | `const wchar_t*` | `in` | `8/4B` | Pointer to a null-terminated UTF-16LE wide string specifying text. |
-| 2 | `param` | `std::int16_t*` | `in` | `8/4B` | Pointer (`std::int16_t*`) referencing param storage. |
+| 2 | `shlwDataPtr` | `std::int16_t*` | `in` | `8/4B` | `std::int16_t*` Shell utility argument consumed by `Ordinal_527` when dispatching through `PSPropertyBag_ReadSHORT`. |
 
 - **Returns:** `HRESULT` / `SECURITY_STATUS` (`0` = `S_OK` / `ERROR_SUCCESS`; negative values indicate failure) or boolean/count per API convention.
 - **Status and boundary behavior** Propagates return/error status from invoked callee(s).
@@ -10512,7 +10512,7 @@ if (res.has_value() && (*res >= 0)) { /* consume *res */ }
 
 **Kind:** `OrdinalOnly` | **Ordinal:** `528` | **RVA:** `0x319C0` | **CC:** `stdcall` | **x86 stack:** `12B`
 
-Executes Windows Shell `property bag write short` operation in `shlwapi.dll` (exported by ordinal `#528`; PDB symbol `SHPropertyBag_WriteSHORT`); delegates to `propsys!PSPropertyBag_WriteSHORT`.
+By-ordinal export `SHPropertyBag_WriteSHORT` (ordinal #528) in `shlwapi.dll` implements property bag write SHORT; invokes `propsys!PSPropertyBag_WriteSHORT` and returns HRESULT.
 
 - **Internal Behavior / Modes:** Thin forwarding/tail-call wrapper delegating directly to inner implementation.
 - **Direct Callees:** `propsys!PSPropertyBag_WriteSHORT`
@@ -10522,7 +10522,7 @@ Executes Windows Shell `property bag write short` operation in `shlwapi.dll` (ex
 | ---: | :--- | :--- | :---: | :---: | :--- |
 | 0 | `context` | `void*` | `in, opt` | `8/4B` | Pointer (`void*`) referencing context storage. |
 | 1 | `text` | `const wchar_t*` | `in` | `8/4B` | Pointer to a null-terminated UTF-16LE wide string specifying text. |
-| 2 | `param` | `std::int16_t` | `in` | `2/2B` | Value parameter (`std::int16_t`) specifying param. |
+| 2 | `shlwControl` | `std::int16_t` | `in` | `2/2B` | `std::int16_t` Shell utility argument consumed by `Ordinal_528` when dispatching through `PSPropertyBag_WriteSHORT`. |
 
 - **Returns:** `HRESULT` / `SECURITY_STATUS` (`0` = `S_OK` / `ERROR_SUCCESS`; negative values indicate failure) or boolean/count per API convention.
 - **Status and boundary behavior** Propagates return/error status from invoked callee(s).
@@ -10535,7 +10535,7 @@ if (res.has_value() && (*res >= 0)) { /* consume *res */ }
 
 **Kind:** `OrdinalOnly` | **Ordinal:** `529` | **RVA:** `0x31700` | **CC:** `stdcall` | **x86 stack:** `12B`
 
-Executes Windows Shell `property bag read long` operation in `shlwapi.dll` (exported by ordinal `#529`; PDB symbol `SHPropertyBag_ReadLONG`); delegates to `propsys!PSPropertyBag_ReadInt`.
+By-ordinal export `SHPropertyBag_ReadLONG` (ordinal #529) in `shlwapi.dll` implements property bag read LONG; invokes `propsys!PSPropertyBag_ReadInt` and returns HRESULT.
 
 - **Internal Behavior / Modes:** Thin forwarding/tail-call wrapper delegating directly to inner implementation.
 - **Direct Callees:** `propsys!PSPropertyBag_ReadInt`
@@ -10559,7 +10559,7 @@ if (res.has_value() && (*res >= 0)) { /* consume *res */ }
 
 **Kind:** `OrdinalOnly` | **Ordinal:** `530` | **RVA:** `0x31920` | **CC:** `stdcall` | **x86 stack:** `12B`
 
-Executes Windows Shell `property bag write long` operation in `shlwapi.dll` (exported by ordinal `#530`; PDB symbol `SHPropertyBag_WriteLONG`); delegates to `propsys!PSPropertyBag_WriteLONG`.
+By-ordinal export `SHPropertyBag_WriteLONG` (ordinal #530) in `shlwapi.dll` implements property bag write LONG; invokes `propsys!PSPropertyBag_WriteLONG` and returns HRESULT.
 
 - **Internal Behavior / Modes:** Thin forwarding/tail-call wrapper delegating directly to inner implementation.
 - **Direct Callees:** `propsys!PSPropertyBag_WriteLONG`
@@ -10582,7 +10582,7 @@ if (res.has_value() && (*res >= 0)) { /* consume *res */ }
 
 **Kind:** `OrdinalOnly` | **Ordinal:** `531` | **RVA:** `0x31800` | **CC:** `stdcall` | **x86 stack:** `12B`
 
-Executes Windows Shell `property bag read stream` operation in `shlwapi.dll` (exported by ordinal `#531`; PDB symbol `SHPropertyBag_ReadStream`); delegates to `propsys!PSPropertyBag_ReadStream`.
+By-ordinal export `SHPropertyBag_ReadStream` (ordinal #531) in `shlwapi.dll` implements property bag read stream; invokes `propsys!PSPropertyBag_ReadStream` and returns HRESULT.
 
 - **Internal Behavior / Modes:** Thin forwarding/tail-call wrapper delegating directly to inner implementation.
 - **Direct Callees:** `propsys!PSPropertyBag_ReadStream`
@@ -10606,7 +10606,7 @@ if (res.has_value() && (*res >= 0)) { /* consume *res */ }
 
 **Kind:** `OrdinalOnly` | **Ordinal:** `532` | **RVA:** `0x31A00` | **CC:** `stdcall` | **x86 stack:** `12B`
 
-Executes Windows Shell `property bag write stream` operation in `shlwapi.dll` (exported by ordinal `#532`; PDB symbol `SHPropertyBag_WriteStream`); delegates to `propsys!PSPropertyBag_WriteUnknown`.
+By-ordinal export `SHPropertyBag_WriteStream` (ordinal #532) in `shlwapi.dll` implements property bag write stream; invokes `propsys!PSPropertyBag_WriteUnknown` and returns HRESULT.
 
 - **Internal Behavior / Modes:** Thin forwarding/tail-call wrapper delegating directly to inner implementation.
 - **Direct Callees:** `propsys!PSPropertyBag_WriteUnknown`
@@ -10629,7 +10629,7 @@ if (res.has_value() && (*res >= 0)) { /* consume *res */ }
 
 **Kind:** `OrdinalOnly` | **Ordinal:** `533` | **RVA:** `0x40E0` | **CC:** `stdcall` | **x86 stack:** `12B`
 
-Retrieves per screen res name within the Windows Shell (exported by ordinal `#533`; PDB symbol `SHGetPerScreenResName`); delegates to `user32!GetDC`, `gdi32!GetDeviceCaps`, `user32!ReleaseDC`, `user32!GetSystemMetrics`; reaches syscall(s) `NtUserGetDC`, `NtUserReleaseDC`, `NtUserLoadUserApiHook`.
+By-ordinal export `SHGetPerScreenResName` (ordinal #533) in `shlwapi.dll` retrieves per screen res name; invokes `user32!GetDC`, `gdi32!GetDeviceCaps`, `user32!ReleaseDC`; reaches syscall(s) `NtUserGetDC`, `NtUserReleaseDC`.
 
 - **Internal Behavior / Modes:** Validates nullable/required pointer parameter(s) before body execution.
 - **Direct Callees:** `user32!GetDC`, `gdi32!GetDeviceCaps`, `user32!ReleaseDC`, `user32!GetSystemMetrics`, `shlwapi!StringCchPrintfW`, `kernel32!lstrlenWStub`
@@ -10654,7 +10654,7 @@ if (res.has_value()) { /* consume *res */ }
 
 **Kind:** `OrdinalOnly` | **Ordinal:** `534` | **RVA:** `0x31660` | **CC:** `stdcall` | **x86 stack:** `12B`
 
-Executes Windows Shell `property bag read bool` operation in `shlwapi.dll` (exported by ordinal `#534`; PDB symbol `SHPropertyBag_ReadBOOL`); delegates to `propsys!PSPropertyBag_ReadBOOL`.
+By-ordinal export `SHPropertyBag_ReadBOOL` (ordinal #534) in `shlwapi.dll` implements property bag read BOOL; invokes `propsys!PSPropertyBag_ReadBOOL` and returns HRESULT.
 
 - **Internal Behavior / Modes:** Thin forwarding/tail-call wrapper delegating directly to inner implementation.
 - **Direct Callees:** `propsys!PSPropertyBag_ReadBOOL`
@@ -10678,7 +10678,7 @@ if (res.has_value() && (*res >= 0)) { /* consume *res */ }
 
 **Kind:** `OrdinalOnly` | **Ordinal:** `535` | **RVA:** `0x31640` | **CC:** `stdcall` | **x86 stack:** `8B`
 
-Executes Windows Shell `property bag delete` operation in `shlwapi.dll` (exported by ordinal `#535`; PDB symbol `SHPropertyBag_Delete`); delegates to `propsys!PSPropertyBag_Delete`.
+By-ordinal export `SHPropertyBag_Delete` (ordinal #535) in `shlwapi.dll` implements property bag delete; invokes `propsys!PSPropertyBag_Delete` and returns HRESULT.
 
 - **Internal Behavior / Modes:** Thin forwarding/tail-call wrapper delegating directly to inner implementation.
 - **Direct Callees:** `propsys!PSPropertyBag_Delete`
@@ -10700,7 +10700,7 @@ if (res.has_value() && (*res >= 0)) { /* consume *res */ }
 
 **Kind:** `OrdinalOnly` | **Ordinal:** `536` | **RVA:** `0xC0D0` | **CC:** `stdcall` | **x86 stack:** `16B`
 
-Executes Shell lightweight utilities `i unknown query service property bag` operation in `shlwapi.dll` (exported by ordinal `#536`; PDB symbol `IUnknown_QueryServicePropertyBag`); delegates to `shcore!IUnknown_QueryService`.
+By-ordinal export `IUnknown_QueryServicePropertyBag` (ordinal #536) in `shlwapi.dll` implements i unknown query service property bag; invokes `shcore!IUnknown_QueryService` and returns HRESULT.
 
 - **Internal Behavior / Modes:** Executes 1 conditional branch(es) and 0 loop(s) across ~25 decompiled lines.
 - **Direct Callees:** `shcore!IUnknown_QueryService`
@@ -10711,8 +10711,8 @@ Executes Shell lightweight utilities `i unknown query service property bag` oper
 | ---: | :--- | :--- | :---: | :---: | :--- |
 | 0 | `context` | `void*` | `in, opt` | `8/4B` | Pointer (`void*`) referencing context storage. |
 | 1 | `flags` | `std::uint32_t` | `in` | `4/4B` | Bitmask or mode selector (`std::uint32_t`) controlling flags behavior. |
-| 2 | `param` | `std::uintptr_t` | `in` | `8/4B` | Value parameter (`std::uintptr_t`) specifying param. |
-| 3 | `contextValue` | `std::uintptr_t` | `in, opt` | `8/4B` | Value parameter (`std::uintptr_t`) specifying context value. |
+| 2 | `shlwControl` | `std::uintptr_t` | `in` | `8/4B` | `std::uintptr_t` Shell utility argument consumed by `Ordinal_536` when dispatching through `IUnknown_QueryService`. |
+| 3 | `shlwExtent` | `std::uintptr_t` | `in, opt` | `8/4B` | `std::uintptr_t` Shell utility argument consumed by `Ordinal_536` when dispatching through `IUnknown_QueryService`. |
 
 - **Returns:** `HRESULT` / `SECURITY_STATUS` (`0` = `S_OK` / `ERROR_SUCCESS`; negative values indicate failure) or boolean/count per API convention.
 - **Status and boundary behavior** Propagates return/error status from invoked callee(s).
@@ -10725,7 +10725,7 @@ if (res.has_value() && (*res >= 0)) { /* consume *res */ }
 
 **Kind:** `OrdinalOnly` | **Ordinal:** `537` | **RVA:** `0x26D10` | **CC:** `stdcall` | **x86 stack:** `8B`
 
-Executes Windows Shell `bool system parameters info` operation in `shlwapi.dll` (exported by ordinal `#537`; PDB symbol `SHBoolSystemParametersInfo`); delegates to `shlwapi!SHBoolSystemParametersInfoEx`.
+By-ordinal export `SHBoolSystemParametersInfo` (ordinal #537) in `shlwapi.dll` implements bool system parameters info; invokes `shlwapi!SHBoolSystemParametersInfoEx` and returns HRESULT.
 
 - **Internal Behavior / Modes:** Thin forwarding/tail-call wrapper delegating directly to inner implementation.
 - **Direct Callees:** `shlwapi!SHBoolSystemParametersInfoEx`
@@ -10735,7 +10735,7 @@ Executes Windows Shell `bool system parameters info` operation in `shlwapi.dll` 
 | # | Parameter | Type | Dir | Size (x64/x86) | Description |
 | ---: | :--- | :--- | :---: | :---: | :--- |
 | 0 | `flags` | `std::uint32_t` | `in` | `4/4B` | Bitmask or mode selector (`std::uint32_t`) controlling flags behavior. |
-| 1 | `outValue` | `std::uint32_t*` | `out` | `8/4B` | Pointer (`std::uint32_t*`) to caller-supplied storage receiving out value on output. |
+| 1 | `shlwValueOut` | `std::uint32_t*` | `out` | `8/4B` | Writable `std::uint32_t*` destination populated by `Ordinal_537` with Shell utility output data. |
 
 - **Returns:** `HRESULT` / `SECURITY_STATUS` (`0` = `S_OK` / `ERROR_SUCCESS`; negative values indicate failure) or boolean/count per API convention.
 - **Status and boundary behavior** Propagates return/error status from invoked callee(s).
@@ -10749,7 +10749,7 @@ if (res.has_value() && (*res >= 0)) { /* consume *res */ }
 
 **Kind:** `OrdinalOnly` | **Ordinal:** `538` | **RVA:** `0x26620` | **CC:** `stdcall` | **x86 stack:** `12B`
 
-Executes Shell lightweight utilities `i unknown query service for web browser app` operation in `shlwapi.dll` (exported by ordinal `#538`; PDB symbol `IUnknown_QueryServiceForWebBrowserApp`); delegates to `shcore!IUnknown_QueryService`.
+By-ordinal export `IUnknown_QueryServiceForWebBrowserApp` (ordinal #538) in `shlwapi.dll` implements i unknown query service for web browser app; invokes `shcore!IUnknown_QueryService` and returns HRESULT.
 
 - **Internal Behavior / Modes:** Executes 1 conditional branch(es) and 0 loop(s) across ~22 decompiled lines.
 - **Direct Callees:** `shcore!IUnknown_QueryService`
@@ -10760,7 +10760,7 @@ Executes Shell lightweight utilities `i unknown query service for web browser ap
 | ---: | :--- | :--- | :---: | :---: | :--- |
 | 0 | `context` | `void*` | `in, opt` | `8/4B` | Pointer (`void*`) referencing context storage. |
 | 1 | `context2` | `void*` | `in, opt` | `8/4B` | Pointer (`void*`) referencing context2 storage. |
-| 2 | `param` | `std::uint64_t*` | `in` | `8/4B` | Pointer (`std::uint64_t*`) referencing param storage. |
+| 2 | `shlwDataPtr` | `std::uint64_t*` | `in` | `8/4B` | `std::uint64_t*` Shell utility argument consumed by `Ordinal_538` when dispatching through `IUnknown_QueryService`. |
 
 - **Returns:** `HRESULT` / `SECURITY_STATUS` (`0` = `S_OK` / `ERROR_SUCCESS`; negative values indicate failure) or boolean/count per API convention.
 - **Status and boundary behavior** Propagates return/error status from invoked callee(s).
@@ -10774,7 +10774,7 @@ if (res.has_value() && (*res >= 0)) { /* consume *res */ }
 
 **Kind:** `OrdinalOnly` | **Ordinal:** `539` | **RVA:** `0x266C0` | **CC:** `stdcall` | **x86 stack:** `12B`
 
-Executes Shell lightweight utilities `i unknown show browser bar` operation in `shlwapi.dll` (exported by ordinal `#539`; PDB symbol `IUnknown_ShowBrowserBar`); delegates to `shlwapi!IUnknown_QueryServiceForWebBrowserApp`, `ucrtbase!memset`, `shlwapi!SHStringFromGUIDW`.
+By-ordinal export `IUnknown_ShowBrowserBar` (ordinal #539) in `shlwapi.dll` implements i unknown show browser bar; invokes `shlwapi!IUnknown_QueryServiceForWebBrowserApp`, `ucrtbase!memset`, `shlwapi!SHStringFromGUIDW` and returns HRESULT.
 
 - **Internal Behavior / Modes:** Validates nullable/required pointer parameter(s) before body execution.
 - **Direct Callees:** `shlwapi!IUnknown_QueryServiceForWebBrowserApp`, `ucrtbase!memset`, `shlwapi!SHStringFromGUIDW`
@@ -10797,7 +10797,7 @@ if (res.has_value() && (*res >= 0)) { /* consume *res */ }
 
 **Kind:** `OrdinalOnly` | **Ordinal:** `540` | **RVA:** `0x26F20` | **CC:** `stdcall` | **x86 stack:** `20B`
 
-Invokes command on context menu within the Windows Shell (exported by ordinal `#540`; PDB symbol `SHInvokeCommandOnContextMenu`); delegates to `shlwapi!SHInvokeCommandOnContextMenu2`.
+By-ordinal export `SHInvokeCommandOnContextMenu` (ordinal #540) in `shlwapi.dll` invokes command on context menu; invokes `shlwapi!SHInvokeCommandOnContextMenu2` and returns HRESULT.
 
 - **Internal Behavior / Modes:** Thin forwarding/tail-call wrapper delegating directly to inner implementation.
 - **Direct Callees:** `shlwapi!SHInvokeCommandOnContextMenu2`
@@ -10823,7 +10823,7 @@ if (res.has_value() && (*res >= 0)) { /* consume *res */ }
 
 **Kind:** `OrdinalOnly` | **Ordinal:** `541` | **RVA:** `0x27090` | **CC:** `stdcall` | **x86 stack:** `24B`
 
-Invokes commands on context menu within the Windows Shell (exported by ordinal `#541`; PDB symbol `SHInvokeCommandsOnContextMenu`); delegates to `shlwapi!SHInvokeCommandOnContextMenu2`.
+By-ordinal export `SHInvokeCommandsOnContextMenu` (ordinal #541) in `shlwapi.dll` invokes commands on context menu; invokes `shlwapi!SHInvokeCommandOnContextMenu2` and returns HRESULT.
 
 - **Internal Behavior / Modes:** Validates nullable/required pointer parameter(s) before body execution.
 - **Direct Callees:** `shlwapi!SHInvokeCommandOnContextMenu2`
@@ -10887,7 +10887,7 @@ if (res.has_value()) { /* consume *res */ }
 
 **Kind:** `OrdinalOnly` | **Ordinal:** `544` | **RVA:** `0x7DF0` | **CC:** `stdcall` | **x86 stack:** `20B`
 
-Queries source create from key within the Shell lightweight utilities (exported by ordinal `#544`; PDB symbol `QuerySourceCreateFromKey`); delegates to `shcore!QuerySourceCreateFromKeyEx`.
+By-ordinal export `QuerySourceCreateFromKey` (ordinal #544) in `shlwapi.dll` implements source create from key; invokes `shcore!QuerySourceCreateFromKeyEx`.
 
 - **Internal Behavior / Modes:** Straight-line execution (~7 decompiled lines, zero internal branches).
 - **Direct Callees:** `shcore!QuerySourceCreateFromKeyEx`
@@ -10896,11 +10896,11 @@ Queries source create from key within the Shell lightweight utilities (exported 
 
 | # | Parameter | Type | Dir | Size (x64/x86) | Description |
 | ---: | :--- | :--- | :---: | :---: | :--- |
-| 0 | `param` | `std::uintptr_t` | `in` | `8/4B` | Value parameter (`std::uintptr_t`) specifying param. |
-| 1 | `contextValue` | `std::uintptr_t` | `in, opt` | `8/4B` | Value parameter (`std::uintptr_t`) specifying context value. |
-| 2 | `contextValue2` | `std::uintptr_t` | `in, opt` | `8/4B` | Value parameter (`std::uintptr_t`) specifying context value2. |
-| 3 | `contextValue3` | `std::uintptr_t` | `in, opt` | `8/4B` | Value parameter (`std::uintptr_t`) specifying context value3. |
-| 4 | `contextValue4` | `std::uintptr_t` | `in, opt` | `8/4B` | Value parameter (`std::uintptr_t`) specifying context value4. |
+| 0 | `__int64` | `std::uintptr_t` | `in` | `8/4B` | `std::uintptr_t` argument (`__int64`) recovered from cross-module export declaration for Shell utility routine `Ordinal_544`. |
+| 1 | `__int64Primary` | `std::uintptr_t` | `in, opt` | `8/4B` | `std::uintptr_t` argument (`__int64Primary`) recovered from cross-module export declaration for Shell utility routine `Ordinal_544`. |
+| 2 | `__int64Secondary` | `std::uintptr_t` | `in, opt` | `8/4B` | `std::uintptr_t` argument (`__int64Secondary`) recovered from cross-module export declaration for Shell utility routine `Ordinal_544`. |
+| 3 | `__int64Tertiary` | `std::uintptr_t` | `in, opt` | `8/4B` | `std::uintptr_t` argument (`__int64Tertiary`) recovered from cross-module export declaration for Shell utility routine `Ordinal_544`. |
+| 4 | `__int64Quaternary` | `std::uintptr_t` | `in, opt` | `8/4B` | `std::uintptr_t` argument (`__int64Quaternary`) recovered from cross-module export declaration for Shell utility routine `Ordinal_544`. |
 
 - **Returns:** `const char*`: valid handle/pointer on success, or `nullptr` on failure.
 - **Status and boundary behavior** Propagates return/error status from invoked callee(s).
@@ -10913,7 +10913,7 @@ if (res.has_value() && (*res != nullptr)) { /* consume *res */ }
 
 **Kind:** `OrdinalOnly` | **Ordinal:** `545` | **RVA:** `0xF3E0` | **CC:** `stdcall` | **x86 stack:** `24B`
 
-Forwards context menu msg within the Windows Shell (exported by ordinal `#545`; PDB symbol `SHForwardContextMenuMsg`); invoked by `explorerframe!CNscTree::_SubClassTreeWndProc`, `shell32!CDefView::_ForwardMenuMessages`, `shell32!CDefView::_OnMenuMessage`.
+By-ordinal export `SHForwardContextMenuMsg` (ordinal #545) in `shlwapi.dll` implements forward context menu msg; is called by `explorerframe!CNscTree::_SubClassTreeWndProc`, `shell32!CDefView::_ForwardMenuMessages` and returns HRESULT.
 
 - **Internal Behavior / Modes:** Validates nullable/required pointer parameter(s) before body execution.
 - **Callers (5 across corpus):** `explorerframe!CNscTree::_SubClassTreeWndProc`, `shell32!CDefView::_ForwardMenuMessages`, `shell32!CDefView::_OnMenuMessage`, `shell32!_TrackContextMenuWndProc`, `windows.storage!CShellLink::HandleMenuMsg2`
@@ -10923,8 +10923,8 @@ Forwards context menu msg within the Windows Shell (exported by ordinal `#545`; 
 | ---: | :--- | :--- | :---: | :---: | :--- |
 | 0 | `context` | `void*` | `in, opt` | `8/4B` | Pointer (`void*`) referencing context storage. |
 | 1 | `flags` | `std::uint32_t` | `in` | `4/4B` | Bitmask or mode selector (`std::uint32_t`) controlling flags behavior. |
-| 2 | `param` | `std::uintptr_t` | `in` | `8/4B` | Value parameter (`std::uintptr_t`) specifying param. |
-| 3 | `contextValue` | `std::uintptr_t` | `in, opt` | `8/4B` | Value parameter (`std::uintptr_t`) specifying context value. |
+| 2 | `shlwControl` | `std::uintptr_t` | `in` | `8/4B` | `std::uintptr_t` Shell utility argument supplied to `Ordinal_545` (slot 2). |
+| 3 | `shlwExtent` | `std::uintptr_t` | `in, opt` | `8/4B` | `std::uintptr_t` Shell utility argument supplied to `Ordinal_545` (slot 3). |
 | 4 | `outQword` | `std::uint64_t*` | `out` | `8/4B` | Pointer (`std::uint64_t*`) to caller-supplied storage receiving out qword on output. |
 | 5 | `value` | `std::int32_t` | `in` | `4/4B` | Value parameter (`std::int32_t`) specifying value. |
 
@@ -10940,7 +10940,7 @@ if (res.has_value() && (*res >= 0)) { /* consume *res */ }
 
 **Kind:** `OrdinalOnly` | **Ordinal:** `546` | **RVA:** `0x26330` | **CC:** `stdcall` | **x86 stack:** `20B`
 
-Executes Shell lightweight utilities `i unknown do context menu popup` operation in `shlwapi.dll` (exported by ordinal `#546`; PDB symbol `IUnknown_DoContextMenuPopup`); delegates to `shcore!IUnknown_QueryService`.
+By-ordinal export `IUnknown_DoContextMenuPopup` (ordinal #546) in `shlwapi.dll` implements i unknown do context menu popup; invokes `shcore!IUnknown_QueryService` and returns HRESULT.
 
 - **Internal Behavior / Modes:** Executes 1 conditional branch(es) and 0 loop(s) across ~21 decompiled lines.
 - **Direct Callees:** `shcore!IUnknown_QueryService`
@@ -10981,7 +10981,7 @@ const bool retired = (desc != nullptr) && CbNt::Layers::IsRetiredForwarder(*desc
 
 **Kind:** `OrdinalOnly` | **Ordinal:** `548` | **RVA:** `0xA1C0` | **CC:** `stdcall` | **x86 stack:** `8B`
 
-Executes Windows Shell `are icons equal` operation in `shlwapi.dll` (exported by ordinal `#548`; PDB symbol `SHAreIconsEqual`); delegates to `user32!GetIconInfo`, `gdi32!GetObjectWStub`, `user32!GetDC`, `shlwapi!operator new`; reaches syscall(s) `NtUserGetIconInfo`, `NtUserGetDC`, `NtUserReleaseDC`.
+By-ordinal export `SHAreIconsEqual` (ordinal #548) in `shlwapi.dll` implements are icons equal; invokes `user32!GetIconInfo`, `gdi32!GetObjectWStub`, `user32!GetDC`; reaches syscall(s) `NtUserGetIconInfo`, `NtUserGetDC`.
 
 - **Internal Behavior / Modes:** Validates nullable/required pointer parameter(s) before body execution.
 - **Direct Callees:** `user32!GetIconInfo`, `gdi32!GetObjectWStub`, `user32!GetDC`, `shlwapi!operator new`, `gdi32!GetDIBitsStub`, `ntdll!memcmp`, `shlwapi!operator delete`, `user32!ReleaseDC`, `gdi32!DeleteObject`
@@ -11005,7 +11005,7 @@ if (res.has_value()) { /* consume *res */ }
 
 **Kind:** `OrdinalOnly` | **Ordinal:** `549` | **RVA:** `0x30E20` | **CC:** `stdcall` | **x86 stack:** `20B`
 
-Executes Windows Shell `co create instance ac` operation in `shlwapi.dll` (exported by ordinal `#549`; PDB symbol `SHCoCreateInstanceAC`); delegates to `apphelp!ApphelpCheckShellObject`, `combase!CoCreateInstance`.
+By-ordinal export `SHCoCreateInstanceAC` (ordinal #549) in `shlwapi.dll` implements co create instance AC; invokes `apphelp!ApphelpCheckShellObject`, `combase!CoCreateInstance` and returns HRESULT.
 
 - **Internal Behavior / Modes:** Executes 1 conditional branch(es) and 0 loop(s) across ~14 decompiled lines.
 - **Direct Callees:** `apphelp!ApphelpCheckShellObject`, `combase!CoCreateInstance`
@@ -11174,7 +11174,7 @@ const bool retired = (desc != nullptr) && CbNt::Layers::IsRetiredForwarder(*desc
 
 **Kind:** `OrdinalOnly` | **Ordinal:** `560` | **CC:** `stdcall` | **x86 stack:** `12B` | **Forwards to:** `SHCORE.#191`
 
-Executes shcore.dll `#191` operation in `shcore.dll`; delegates to `shcore!#191`. (Forwarded directly from `shlwapi!Ordinal_560` to `SHCORE.#191`.)
+Export `Ordinal_560` in `shlwapi.dll` implements ordinal 560; it resolves at load time via PE export forwarding to `SHCORE.#191`; reaches `shcore!#191`.
 
 - **Internal Behavior / Modes:** PE export forwarder resolving to `shcore!#191`.
 - **Direct Callees:** `shcore!#191`
@@ -11183,8 +11183,8 @@ Executes shcore.dll `#191` operation in `shcore.dll`; delegates to `shcore!#191`
 | # | Parameter | Type | Dir | Size (x64/x86) | Description |
 | ---: | :--- | :--- | :---: | :---: | :--- |
 | 0 | `context` | `void*` | `in, opt` | `8/4B` | Pointer (`void*`) referencing context storage. |
-| 1 | `outValue` | `std::uint32_t*` | `out` | `8/4B` | Pointer (`std::uint32_t*`) to caller-supplied storage receiving out value on output. |
-| 2 | `outValue2` | `std::uint32_t*` | `out` | `8/4B` | Pointer (`std::uint32_t*`) to caller-supplied storage receiving out value2 on output. |
+| 1 | `shlwValueOut` | `std::uint32_t*` | `out` | `8/4B` | Writable `std::uint32_t*` destination populated by `Ordinal_560` with Shell utility output data. |
+| 2 | `shlwValueOutPrimary` | `std::uint32_t*` | `out` | `8/4B` | Writable `std::uint32_t*` destination populated by `Ordinal_560` with Shell utility output data. |
 
 - **Returns:** `HRESULT` / `SECURITY_STATUS` (`0` = `S_OK` / `ERROR_SUCCESS`; negative values indicate failure) or boolean/count per API convention.
 - **Status and boundary behavior** Propagates return/error status from invoked callee(s).
@@ -11199,7 +11199,7 @@ if (res.has_value() && (*res >= 0)) { /* consume *res */ }
 
 **Kind:** `OrdinalOnly` | **Ordinal:** `561` | **RVA:** `0xEB40` | **CC:** `stdcall` | **x86 stack:** `4B`
 
-Retrieves url action within the Shell file-association (exported by ordinal `#561`; PDB symbol `AssocGetUrlAction`); delegates to `shcore!SHWindowsPolicy`, `shlwapi!SHWindowsPolicyAllocValue`, `shlwapi!InDelimitedList`, `kernelbase!LocalFree`; reaches syscall(s) `NtAlertThreadByThreadIdEx`, `NtAllocateVirtualMemory`, `NtContinueEx`.
+By-ordinal export `AssocGetUrlAction` (ordinal #561) in `shlwapi.dll` retrieves URL action; invokes `shcore!SHWindowsPolicy`, `shlwapi!SHWindowsPolicyAllocValue`, `shlwapi!InDelimitedList`; reaches syscall(s) `NtAlertThreadByThreadIdEx`, `NtAllocateVirtualMemory`.
 
 - **Internal Behavior / Modes:** Validates nullable/required pointer parameter(s) before body execution.
 - **Direct Callees:** `shcore!SHWindowsPolicy`, `shlwapi!SHWindowsPolicyAllocValue`, `shlwapi!InDelimitedList`, `kernelbase!LocalFree`, `shlwapi!_AssocIsDangerous`
@@ -11304,7 +11304,7 @@ const bool retired = (desc != nullptr) && CbNt::Layers::IsRetiredForwarder(*desc
 
 **Kind:** `OrdinalOnly` | **Ordinal:** `571` | **RVA:** `0x26FA0` | **CC:** `stdcall` | **x86 stack:** `28B`
 
-Invokes command with flags and site within the Windows Shell (exported by ordinal `#571`; PDB symbol `SHInvokeCommandWithFlagsAndSite`); delegates to `shlwapi!SHInvokeCommandOnContextMenu2`.
+By-ordinal export `SHInvokeCommandWithFlagsAndSite` (ordinal #571) in `shlwapi.dll` invokes command with flags and site; invokes `shlwapi!SHInvokeCommandOnContextMenu2` and returns HRESULT.
 
 - **Internal Behavior / Modes:** Validates nullable/required pointer parameter(s) before body execution.
 - **Direct Callees:** `shlwapi!SHInvokeCommandOnContextMenu2`
@@ -11315,8 +11315,8 @@ Invokes command with flags and site within the Windows Shell (exported by ordina
 | ---: | :--- | :--- | :---: | :---: | :--- |
 | 0 | `window` | `HWND` | `in` | `8/4B` | Handle (`HWND`) identifying the target window. |
 | 1 | `context` | `void*` | `in, opt` | `8/4B` | Pointer (`void*`) referencing context storage. |
-| 2 | `param` | `std::int64_t*` | `in` | `8/4B` | Pointer (`std::int64_t*`) referencing param storage. |
-| 3 | `contextValue` | `std::uintptr_t` | `in, opt` | `8/4B` | Value parameter (`std::uintptr_t`) specifying context value. |
+| 2 | `shlwDataPtr` | `std::int64_t*` | `in` | `8/4B` | `std::int64_t*` Shell utility argument consumed by `Ordinal_571` when dispatching through `SHInvokeCommandOnContextMenu2`. |
+| 3 | `shlwExtent` | `std::uintptr_t` | `in, opt` | `8/4B` | `std::uintptr_t` Shell utility argument consumed by `Ordinal_571` when dispatching through `SHInvokeCommandOnContextMenu2`. |
 | 4 | `value` | `std::int32_t` | `in` | `4/4B` | Value parameter (`std::int32_t`) specifying value. |
 | 5 | `ansiText` | `const char*` | `in` | `8/4B` | Pointer to a null-terminated narrow/ANSI/UTF-8 string specifying ansi text. |
 | 6 | `context2` | `void*` | `in, opt` | `8/4B` | Pointer (`void*`) referencing context2 storage. |
@@ -11333,7 +11333,7 @@ if (res.has_value() && (*res >= 0)) { /* consume *res */ }
 
 **Kind:** `OrdinalOnly` | **Ordinal:** `572` | **RVA:** `0xA7D0` | **CC:** `stdcall` | **x86 stack:** `8B`
 
-Expands environment strings alloc within the Windows Shell (exported by ordinal `#572`; PDB symbol `SHExpandEnvironmentStringsAlloc`); delegates to `shlwapi!CTCoAllocPolicy::Alloc`, `kernelbase!ExpandEnvironmentStringsW`, `combase!CoTaskMemFree`, `shlwapi!_AllocArray<unsigned short,CTCoAllocPolicy>`; reaches syscall(s) `NtAlertThreadByThreadIdEx`, `NtProtectVirtualMemory`, `NtQueryPerformanceCounter`.
+By-ordinal export `SHExpandEnvironmentStringsAlloc` (ordinal #572) in `shlwapi.dll` expands environment strings alloc; invokes `shlwapi!CTCoAllocPolicy::Alloc`, `kernelbase!ExpandEnvironmentStringsW`, `combase!CoTaskMemFree`; reaches syscall(s) `NtAlertThreadByThreadIdEx`, `NtProtectVirtualMemory` and returns HRESULT.
 
 - **Internal Behavior / Modes:** Validates nullable/required pointer parameter(s) before body execution.
 - **Direct Callees:** `shlwapi!CTCoAllocPolicy::Alloc`, `kernelbase!ExpandEnvironmentStringsW`, `combase!CoTaskMemFree`, `shlwapi!_AllocArray<unsigned short,CTCoAllocPolicy>`, `shlwapi!ResultFromKnownLastError`
@@ -11390,7 +11390,7 @@ const bool retired = (desc != nullptr) && CbNt::Layers::IsRetiredForwarder(*desc
 
 **Kind:** `OrdinalOnly` | **Ordinal:** `575` | **RVA:** `0x267E0` | **CC:** `stdcall` | **x86 stack:** `24B`
 
-Executes Shell lightweight utilities `i web browser navigate2` operation in `shlwapi.dll` (exported by ordinal `#575`; PDB symbol `IWebBrowser_Navigate2`); delegates to `oleaut32!SysAllocString`, `oleaut32!SysFreeString`.
+By-ordinal export `IWebBrowser_Navigate2` (ordinal #575) in `shlwapi.dll` implements i web browser navigate 2; invokes `oleaut32!SysAllocString`, `oleaut32!SysFreeString` and returns HRESULT.
 
 - **Internal Behavior / Modes:** Validates nullable/required pointer parameter(s) before body execution.
 - **Direct Callees:** `oleaut32!SysAllocString`, `oleaut32!SysFreeString`
@@ -11401,10 +11401,10 @@ Executes Shell lightweight utilities `i web browser navigate2` operation in `shl
 | ---: | :--- | :--- | :---: | :---: | :--- |
 | 0 | `context` | `void*` | `in, opt` | `8/4B` | Pointer (`void*`) referencing context storage. |
 | 1 | `text` | `const wchar_t*` | `in` | `8/4B` | Pointer to a null-terminated UTF-16LE wide string specifying text. |
-| 2 | `param` | `std::uintptr_t` | `in` | `8/4B` | Value parameter (`std::uintptr_t`) specifying param. |
-| 3 | `contextValue` | `std::uintptr_t` | `in, opt` | `8/4B` | Value parameter (`std::uintptr_t`) specifying context value. |
-| 4 | `contextValue2` | `std::uintptr_t` | `in, opt` | `8/4B` | Value parameter (`std::uintptr_t`) specifying context value2. |
-| 5 | `contextValue3` | `std::uintptr_t` | `in, opt` | `8/4B` | Value parameter (`std::uintptr_t`) specifying context value3. |
+| 2 | `shlwControl` | `std::uintptr_t` | `in` | `8/4B` | `std::uintptr_t` Shell utility argument consumed by `Ordinal_575` when dispatching through `SysAllocString`. |
+| 3 | `shlwExtent` | `std::uintptr_t` | `in, opt` | `8/4B` | `std::uintptr_t` Shell utility argument consumed by `Ordinal_575` when dispatching through `SysAllocString`. |
+| 4 | `shlwContext` | `std::uintptr_t` | `in, opt` | `8/4B` | `std::uintptr_t` Shell utility argument consumed by `Ordinal_575` when dispatching through `SysAllocString`. |
+| 5 | `shlwAuxData` | `std::uintptr_t` | `in, opt` | `8/4B` | `std::uintptr_t` Shell utility argument consumed by `Ordinal_575` when dispatching through `SysAllocString`. |
 
 - **Returns:** `HRESULT` / `SECURITY_STATUS` (`0` = `S_OK` / `ERROR_SUCCESS`; negative values indicate failure) or boolean/count per API convention.
 - **Possible Error / Status Codes:** `E_OUTOFMEMORY`
@@ -11417,7 +11417,7 @@ if (res.has_value() && (*res >= 0)) { /* consume *res */ }
 
 **Kind:** `OrdinalOnly` | **Ordinal:** `576` | **CC:** `stdcall` | **x86 stack:** `24B` | **Forwards to:** `SHCORE.#127`
 
-Executes shcore.dll `#127` operation in `shcore.dll`; delegates to `shcore!#127`. (Forwarded directly from `shlwapi!Ordinal_576` to `SHCORE.#127`.)
+Export `Ordinal_576` in `shlwapi.dll` implements ordinal 576; it resolves at load time via PE export forwarding to `SHCORE.#127`; reaches `shcore!#127`.
 
 - **Internal Behavior / Modes:** PE export forwarder resolving to `shcore!#127`.
 - **Direct Callees:** `shcore!#127`
@@ -11444,7 +11444,7 @@ if (res.has_value() && (*res >= 0)) { /* consume *res */ }
 
 **Kind:** `OrdinalOnly` | **Ordinal:** `577` | **RVA:** `0x31840` | **CC:** `stdcall` | **x86 stack:** `12B`
 
-Executes Windows Shell `property bag read ulonglong` operation in `shlwapi.dll` (exported by ordinal `#577`; PDB symbol `SHPropertyBag_ReadULONGLONG`); delegates to `propsys!PSPropertyBag_ReadULONGLONG`.
+By-ordinal export `SHPropertyBag_ReadULONGLONG` (ordinal #577) in `shlwapi.dll` implements property bag read ULONGLONG; invokes `propsys!PSPropertyBag_ReadULONGLONG` and returns HRESULT.
 
 - **Internal Behavior / Modes:** Thin forwarding/tail-call wrapper delegating directly to inner implementation.
 - **Direct Callees:** `propsys!PSPropertyBag_ReadULONGLONG`
@@ -11454,7 +11454,7 @@ Executes Windows Shell `property bag read ulonglong` operation in `shlwapi.dll` 
 | ---: | :--- | :--- | :---: | :---: | :--- |
 | 0 | `context` | `void*` | `in, opt` | `8/4B` | Pointer (`void*`) referencing context storage. |
 | 1 | `text` | `const wchar_t*` | `in` | `8/4B` | Pointer to a null-terminated UTF-16LE wide string specifying text. |
-| 2 | `param` | `std::uint64_t*` | `in` | `8/4B` | Pointer (`std::uint64_t*`) referencing param storage. |
+| 2 | `shlwDataPtr` | `std::uint64_t*` | `in` | `8/4B` | `std::uint64_t*` Shell utility argument consumed by `Ordinal_577` when dispatching through `PSPropertyBag_ReadULONGLONG`. |
 
 - **Returns:** `HRESULT` / `SECURITY_STATUS` (`0` = `S_OK` / `ERROR_SUCCESS`; negative values indicate failure) or boolean/count per API convention.
 - **Status and boundary behavior** Propagates return/error status from invoked callee(s).
@@ -11468,7 +11468,7 @@ if (res.has_value() && (*res >= 0)) { /* consume *res */ }
 
 **Kind:** `OrdinalOnly` | **Ordinal:** `578` | **RVA:** `0x31A20` | **CC:** `stdcall` | **x86 stack:** `16B`
 
-Executes Windows Shell `property bag write ulonglong` operation in `shlwapi.dll` (exported by ordinal `#578`; PDB symbol `SHPropertyBag_WriteULONGLONG`); delegates to `propsys!PSPropertyBag_WriteULONGLONG`.
+By-ordinal export `SHPropertyBag_WriteULONGLONG` (ordinal #578) in `shlwapi.dll` implements property bag write ULONGLONG; invokes `propsys!PSPropertyBag_WriteULONGLONG` and returns HRESULT.
 
 - **Internal Behavior / Modes:** Thin forwarding/tail-call wrapper delegating directly to inner implementation.
 - **Direct Callees:** `propsys!PSPropertyBag_WriteULONGLONG`
@@ -11491,7 +11491,7 @@ if (res.has_value() && (*res >= 0)) { /* consume *res */ }
 
 **Kind:** `OrdinalOnly` | **Ordinal:** `580` | **RVA:** `0x28FA0` | **CC:** `stdcall` | **x86 stack:** `32B`
 
-Executes COM runtime `nvert dibsection to thumbnail` operation in `shlwapi.dll` (exported by ordinal `#580`; PDB symbol `ConvertDIBSECTIONToThumbnail`); delegates to `shlwapi!CalculateAspectRatio`, `shlwapi!operator new`, `shlwapi!CThumbnailMaker::Init`, `shlwapi!CThumbnailMaker::AddDIBSECTION`; reaches syscall(s) `NtAlertThreadByThreadIdEx`, `NtAllocateVirtualMemory`, `NtContinueEx`.
+By-ordinal export `ConvertDIBSECTIONToThumbnail` (ordinal #580) in `shlwapi.dll` converts DIBSECTION to thumbnail; invokes `shlwapi!CalculateAspectRatio`, `shlwapi!operator new`, `shlwapi!CThumbnailMaker::Init`; reaches syscall(s) `NtAlertThreadByThreadIdEx`, `NtAllocateVirtualMemory`.
 
 - **Internal Behavior / Modes:** Validates nullable/required pointer parameter(s) before body execution.
 - **Direct Callees:** `shlwapi!CalculateAspectRatio`, `shlwapi!operator new`, `shlwapi!CThumbnailMaker::Init`, `shlwapi!CThumbnailMaker::AddDIBSECTION`, `shlwapi!CThumbnailMaker::GetSharpenedBITMAPINFO`, `shlwapi!CThumbnailMaker::~CThumbnailMaker`, `shlwapi!operator delete`, `shlwapi!CreateSizedDIBSECTION`, `shlwapi!CalcBitmapSize`, `ntdll!memmove`
@@ -11506,7 +11506,7 @@ Executes COM runtime `nvert dibsection to thumbnail` operation in `shlwapi.dll` 
 | 2 | `context3` | `void*` | `in, opt` | `8/4B` | Pointer (`void*`) referencing context3 storage. |
 | 3 | `outStatus` | `std::int32_t*` | `out` | `8/4B` | Pointer (`std::int32_t*`) to caller-supplied storage receiving out status on output. |
 | 4 | `flags` | `std::uint32_t` | `in` | `4/4B` | Bitmask or mode selector (`std::uint32_t`) controlling flags behavior. |
-| 5 | `param` | `HPALETTE` | `in` | `8/4B` | Value parameter (`HPALETTE`) specifying param. |
+| 5 | `hPal` | `HPALETTE` | `in` | `8/4B` | `HPALETTE` handle identifying the Shell utility object operated on by `Ordinal_580`. |
 | 6 | `flags2` | `std::uint32_t` | `in` | `4/4B` | Bitmask or mode selector (`std::uint32_t`) controlling flags2 behavior. |
 | 7 | `value` | `std::int32_t` | `in` | `4/4B` | Value parameter (`std::int32_t`) specifying value. |
 
@@ -11522,7 +11522,7 @@ if (res.has_value()) { /* consume *res */ }
 
 **Kind:** `OrdinalOnly` | **Ordinal:** `581` | **RVA:** `0x8340` | **CC:** `stdcall` | **x86 stack:** `12B`
 
-Calculates aspect ratio within the Shell lightweight utilities (exported by ordinal `#581`; PDB symbol `CalculateAspectRatio`); delegates to `kernel32!MulDiv` (multiplies two 32-bit values and then divides the 64-bit result by a third 32-bit value).
+By-ordinal export `CalculateAspectRatio` (ordinal #581) in `shlwapi.dll` computes aspect ratio; invokes `kernel32!MulDiv`.
 
 - **Internal Behavior / Modes:** Validates nullable/required pointer parameter(s) before body execution.
 - **Direct Callees:** `kernel32!MulDiv`
@@ -11548,7 +11548,7 @@ if (res.has_value()) { /* consume *res */ }
 
 **Kind:** `OrdinalOnly` | **Ordinal:** `582` | **RVA:** `0x29520` | **CC:** `stdcall` | **x86 stack:** `48B`
 
-Executes Shell lightweight utilities `factor aspect ratio` operation in `shlwapi.dll` (exported by ordinal `#582`; PDB symbol `FactorAspectRatio`); delegates to `gdi32!CreateCompatibleDCStub`, `shlwapi!SHGetInverseCMAP`, `shlwapi!CreateSizedDIBSECTION`, `shlwapi!DitherTo8`; reaches syscall(s) `NtAlertThreadByThreadIdEx`, `NtAllocateVirtualMemory`, `NtContinueEx`.
+By-ordinal export `FactorAspectRatio` (ordinal #582) in `shlwapi.dll` implements factor aspect ratio; invokes `gdi32!CreateCompatibleDCStub`, `shlwapi!SHGetInverseCMAP`, `shlwapi!CreateSizedDIBSECTION`; reaches syscall(s) `NtAlertThreadByThreadIdEx`, `NtAllocateVirtualMemory` and returns HRESULT.
 
 - **Internal Behavior / Modes:** Validates nullable/required pointer parameter(s) before body execution.
 - **Direct Callees:** `gdi32!CreateCompatibleDCStub`, `shlwapi!SHGetInverseCMAP`, `shlwapi!CreateSizedDIBSECTION`, `shlwapi!DitherTo8`, `gdi32!SelectObject`, `gdi32!SetStretchBltMode`, `gdi32!CreateSolidBrushStub`, `gdi32!GetStockObjectStub`, `gdi32!SelectPaletteStub`, `gdi32!RealizePaletteStub`
@@ -11584,7 +11584,7 @@ if (res.has_value() && (*res >= 0)) { /* consume *res */ }
 
 **Kind:** `OrdinalOnly` | **Ordinal:** `583` | **RVA:** `0x29200` | **CC:** `stdcall` | **x86 stack:** `28B`
 
-Creates sized dibsection within the Shell lightweight utilities (exported by ordinal `#583`; PDB symbol `CreateSizedDIBSECTION`); delegates to `user32!GetDC`, `gdi32!CreateCompatibleDCStub`, `ucrtbase!memset`, `shlwapi!CalcBitmapSize`; reaches syscall(s) `NtUserGetDC`, `NtAlertThreadByThreadIdEx`, `NtAllocateVirtualMemory`.
+By-ordinal export `CreateSizedDIBSECTION` (ordinal #583) in `shlwapi.dll` creates sized DIBSECTION; invokes `user32!GetDC`, `gdi32!CreateCompatibleDCStub`, `ucrtbase!memset`; reaches syscall(s) `NtUserGetDC`, `NtAlertThreadByThreadIdEx`.
 
 - **Internal Behavior / Modes:** Dynamically allocates temporary or output heap memory; Validates nullable/required pointer parameter(s) before body execution.
 - **Direct Callees:** `user32!GetDC`, `gdi32!CreateCompatibleDCStub`, `ucrtbase!memset`, `shlwapi!CalcBitmapSize`, `ntdll!memmove`, `gdi32!DeleteDC`, `gdi32!SelectPaletteStub`, `gdi32!RealizePaletteStub`, `gdi32!GetPaletteEntriesStub`, `gdi32!CreateDIBSectionStub`
@@ -11596,7 +11596,7 @@ Creates sized dibsection within the Shell lightweight utilities (exported by ord
 | ---: | :--- | :--- | :---: | :---: | :--- |
 | 0 | `outStatus` | `std::int32_t*` | `out` | `8/4B` | Pointer (`std::int32_t*`) to caller-supplied storage receiving out status on output. |
 | 1 | `flags` | `std::uint32_t` | `in` | `4/4B` | Bitmask or mode selector (`std::uint32_t`) controlling flags behavior. |
-| 2 | `param` | `HPALETTE` | `in` | `8/4B` | Value parameter (`HPALETTE`) specifying param. |
+| 2 | `hPal` | `HPALETTE` | `in` | `8/4B` | `HPALETTE` handle identifying the Shell utility object operated on by `Ordinal_583`. |
 | 3 | `context` | `void*` | `in, opt` | `8/4B` | Pointer (`void*`) referencing context storage. |
 | 4 | `context2` | `void*` | `in, opt` | `8/4B` | Pointer (`void*`) referencing context2 storage. |
 | 5 | `context3` | `void*` | `in, opt` | `8/4B` | Pointer (`void*`) referencing context3 storage. |
@@ -11630,7 +11630,7 @@ const bool retired = (desc != nullptr) && CbNt::Layers::IsRetiredForwarder(*desc
 
 **Kind:** `OrdinalOnly` | **Ordinal:** `599` | **CC:** `stdcall` | **x86 stack:** `12B` | **Forwards to:** `SHCORE.#152`
 
-Executes shcore.dll `#152` operation in `shcore.dll`; delegates to `shcore!#152`. (Forwarded directly from `shlwapi!Ordinal_599` to `SHCORE.#152`.)
+Export `Ordinal_599` in `shlwapi.dll` implements ordinal 599; it resolves at load time via PE export forwarding to `SHCORE.#152`; reaches `shcore!#152`.
 
 - **Internal Behavior / Modes:** PE export forwarder resolving to `shcore!#152`.
 - **Direct Callees:** `shcore!#152`
@@ -11654,7 +11654,7 @@ if (res.has_value() && (*res >= 0)) { /* consume *res */ }
 
 **Kind:** `OrdinalOnly` | **Ordinal:** `600` | **CC:** `stdcall` | **x86 stack:** `12B` | **Forwards to:** `SHCORE.#153`
 
-Executes shcore.dll `#153` operation in `shcore.dll`; delegates to `shcore!#153`. (Forwarded directly from `shlwapi!Ordinal_600` to `SHCORE.#153`.)
+Export `Ordinal_600` in `shlwapi.dll` implements ordinal 600; it resolves at load time via PE export forwarding to `SHCORE.#153`; reaches `shcore!#153`.
 
 - **Internal Behavior / Modes:** PE export forwarder resolving to `shcore!#153`.
 - **Direct Callees:** `shcore!#153`
@@ -11774,7 +11774,7 @@ const bool retired = (desc != nullptr) && CbNt::Layers::IsRetiredForwarder(*desc
 
 **Kind:** `OrdinalOnly` | **Ordinal:** `611` | **CC:** `stdcall` | **x86 stack:** `4B` | **Forwards to:** `SHCORE.#141`
 
-Executes shcore.dll `#141` operation in `shcore.dll`; delegates to `shcore!#141`. (Forwarded directly from `shlwapi!Ordinal_611` to `SHCORE.#141`.)
+Export `Ordinal_611` in `shlwapi.dll` implements ordinal 611; it resolves at load time via PE export forwarding to `SHCORE.#141`; reaches `shcore!#141`.
 
 - **Internal Behavior / Modes:** PE export forwarder resolving to `shcore!#141`.
 - **Direct Callees:** `shcore!#141`
@@ -11795,7 +11795,7 @@ if (res.has_value() && (*res >= 0)) { /* consume *res */ }
 
 **Kind:** `OrdinalOnly` | **Ordinal:** `613` | **RVA:** `0x31980` | **CC:** `stdcall` | **x86 stack:** `12B`
 
-Executes Windows Shell `property bag write property key` operation in `shlwapi.dll` (exported by ordinal `#613`; PDB symbol `SHPropertyBag_WritePropertyKey`); delegates to `propsys!PSPropertyBag_WritePropertyKey`.
+By-ordinal export `SHPropertyBag_WritePropertyKey` (ordinal #613) in `shlwapi.dll` implements property bag write property key; invokes `propsys!PSPropertyBag_WritePropertyKey` and returns HRESULT.
 
 - **Internal Behavior / Modes:** Thin forwarding/tail-call wrapper delegating directly to inner implementation.
 - **Direct Callees:** `propsys!PSPropertyBag_WritePropertyKey`
@@ -11818,7 +11818,7 @@ if (res.has_value() && (*res >= 0)) { /* consume *res */ }
 
 **Kind:** `OrdinalOnly` | **Ordinal:** `614` | **RVA:** `0x31760` | **CC:** `stdcall` | **x86 stack:** `12B`
 
-Executes Windows Shell `property bag read property key` operation in `shlwapi.dll` (exported by ordinal `#614`; PDB symbol `SHPropertyBag_ReadPropertyKey`); delegates to `propsys!PSPropertyBag_ReadPropertyKey`.
+By-ordinal export `SHPropertyBag_ReadPropertyKey` (ordinal #614) in `shlwapi.dll` implements property bag read property key; invokes `propsys!PSPropertyBag_ReadPropertyKey` and returns HRESULT.
 
 - **Internal Behavior / Modes:** Thin forwarding/tail-call wrapper delegating directly to inner implementation.
 - **Direct Callees:** `propsys!PSPropertyBag_ReadPropertyKey`
@@ -11841,7 +11841,7 @@ if (res.has_value() && (*res >= 0)) { /* consume *res */ }
 
 **Kind:** `OrdinalOnly` | **Ordinal:** `616` | **RVA:** `0x30970` | **CC:** `stdcall` | **x86 stack:** `12B`
 
-Clears view state property bag within the Windows Shell (exported by ordinal `#616`; PDB symbol `SHClearViewStatePropertyBag`); delegates to `shlwapi!SHGetShellKeyEx`, `shlwapi!wil::details::FeatureImpl<...>::__private_IsEnabled`, `combase!CoCreateInstance`, `shlwapi!wil::AcquireSRWLockExclusive`; reaches syscall(s) `NtAlertThreadByThreadIdEx`, `NtTerminateProcess`, `NtWaitForAlertByThreadId`; synchronizes via `AcquireSRWLockExclusive`.
+By-ordinal export `SHClearViewStatePropertyBag` (ordinal #616) in `shlwapi.dll` clears view state property bag; invokes `shlwapi!SHGetShellKeyEx`, `shlwapi!wil::details::FeatureImpl<...>::__private_IsEnabled`, `combase!CoCreateInstance`; reaches syscall(s) `NtAlertThreadByThreadIdEx`, `NtTerminateProcess`.
 
 - **Internal Behavior / Modes:** Acquires synchronization primitive(s): `AcquireSRWLockExclusive`; Consults Windows feature-staging gate (`Feature_*` / WIL).
 - **Synchronization / Locks:** `AcquireSRWLockExclusive`, `SRW Lock`
@@ -11853,7 +11853,7 @@ Clears view state property bag within the Windows Shell (exported by ordinal `#6
 | # | Parameter | Type | Dir | Size (x64/x86) | Description |
 | ---: | :--- | :--- | :---: | :---: | :--- |
 | 0 | `inputBuffer` | `const void*` | `in` | `8/4B` | Read-only pointer (`const void*`) supplying input buffer input data. |
-| 1 | `param` | `const std::uint16_t*` | `in` | `8/4B` | Pointer to a null-terminated UTF-16LE wide string specifying param. |
+| 1 | `shlwDataPtr` | `const std::uint16_t*` | `in` | `8/4B` | `const std::uint16_t*` Shell utility argument consumed by `Ordinal_616` when dispatching through `SHGetShellKeyEx`. |
 | 2 | `value` | `std::int32_t` | `in` | `4/4B` | Value parameter (`std::int32_t`) specifying value. |
 
 - **Returns:** Returns `std::uintptr_t`.
@@ -11867,7 +11867,7 @@ if (res.has_value()) { /* consume *res */ }
 
 **Kind:** `OrdinalOnly` | **Ordinal:** `617` | **RVA:** `0xD8D0` | **CC:** `stdcall` | **x86 stack:** `8B`
 
-Executes Shell lightweight utilities `dup wide to ansi` operation in `shlwapi.dll` (exported by ordinal `#617`; PDB symbol `DupWideToAnsi`); delegates to `kernelbase!WideCharToMultiByte`, `combase!CoTaskMemAlloc`, `shcore!SHUnicodeToAnsi`; reaches syscall(s) `NtAlertThreadByThreadIdEx`, `NtQueryVirtualMemory`, `NtSetInformationThread`.
+By-ordinal export `DupWideToAnsi` (ordinal #617) in `shlwapi.dll` implements dup wide to ANSI; invokes `kernelbase!WideCharToMultiByte`, `combase!CoTaskMemAlloc`, `shcore!SHUnicodeToAnsi`; reaches syscall(s) `NtAlertThreadByThreadIdEx`, `NtQueryVirtualMemory` and returns HRESULT.
 
 - **Internal Behavior / Modes:** Performs multi-byte / UTF-16 character encoding conversion; Dynamically allocates temporary or output heap memory.
 - **Direct Callees:** `kernelbase!WideCharToMultiByte`, `combase!CoTaskMemAlloc`, `shcore!SHUnicodeToAnsi`
@@ -11892,7 +11892,7 @@ if (res.has_value() && (*res >= 0)) { /* consume *res */ }
 
 **Kind:** `OrdinalOnly` | **Ordinal:** `618` | **CC:** `stdcall` | **x86 stack:** `4B` | **Forwards to:** `SHCORE.#190`
 
-Executes shcore.dll `#190` operation in `shcore.dll`; delegates to `shcore!#190`. (Forwarded directly from `shlwapi!Ordinal_618` to `SHCORE.#190`.)
+Export `Ordinal_618` in `shlwapi.dll` implements ordinal 618; it resolves at load time via PE export forwarding to `SHCORE.#190`; reaches `shcore!#190`.
 
 - **Internal Behavior / Modes:** PE export forwarder resolving to `shcore!#190`.
 - **Direct Callees:** `shcore!#190`
@@ -11913,7 +11913,7 @@ if (res.has_value()) { /* consume *res */ }
 
 **Kind:** `OrdinalOnly` | **Ordinal:** `619` | **CC:** `stdcall` | **x86 stack:** `4B` | **Forwards to:** `SHCORE.#192`
 
-Executes shcore.dll `#192` operation in `shcore.dll`; delegates to `shcore!#192`. (Forwarded directly from `shlwapi!Ordinal_619` to `SHCORE.#192`.)
+Export `Ordinal_619` in `shlwapi.dll` implements ordinal 619; it resolves at load time via PE export forwarding to `SHCORE.#192`; reaches `shcore!#192`.
 
 - **Internal Behavior / Modes:** PE export forwarder resolving to `shcore!#192`.
 - **Direct Callees:** `shcore!#192`
@@ -11934,7 +11934,7 @@ if (res.has_value()) { /* consume *res */ }
 
 **Kind:** `OrdinalOnly` | **Ordinal:** `621` | **RVA:** `0x39900` | **CC:** `stdcall` | **x86 stack:** `20B`
 
-Creates property store on xml within the Windows Shell (exported by ordinal `#621`; PDB symbol `SHCreatePropertyStoreOnXML`); delegates to `shlwapi!operator new`, `shlwapi!wil::com_ptr_t<...>::~com_ptr_t<...>`.
+By-ordinal export `SHCreatePropertyStoreOnXML` (ordinal #621) in `shlwapi.dll` creates property store on XML; invokes `shlwapi!operator new`, `shlwapi!wil::com_ptr_t<...>::~com_ptr_t<...>` and returns HRESULT.
 
 - **Internal Behavior / Modes:** Validates nullable/required pointer parameter(s) before body execution.
 - **Direct Callees:** `shlwapi!operator new`, `shlwapi!wil::com_ptr_t<...>::~com_ptr_t<...>`
@@ -11943,10 +11943,10 @@ Creates property store on xml within the Windows Shell (exported by ordinal `#62
 
 | # | Parameter | Type | Dir | Size (x64/x86) | Description |
 | ---: | :--- | :--- | :---: | :---: | :--- |
-| 0 | `param` | `std::uintptr_t` | `in` | `8/4B` | Value parameter (`std::uintptr_t`) specifying param. |
+| 0 | `shlwSubject` | `std::uintptr_t` | `in` | `8/4B` | `std::uintptr_t` Shell utility argument consumed by `Ordinal_621` when dispatching through `operator new`. |
 | 1 | `flags` | `std::uint32_t` | `in` | `4/4B` | Bitmask or mode selector (`std::uint32_t`) controlling flags behavior. |
-| 2 | `contextValue` | `std::uintptr_t` | `in, opt` | `8/4B` | Value parameter (`std::uintptr_t`) specifying context value. |
-| 3 | `contextValue2` | `std::uintptr_t` | `in, opt` | `8/4B` | Value parameter (`std::uintptr_t`) specifying context value2. |
+| 2 | `shlwControl` | `std::uintptr_t` | `in, opt` | `8/4B` | `std::uintptr_t` Shell utility argument consumed by `Ordinal_621` when dispatching through `operator new`. |
+| 3 | `shlwExtent` | `std::uintptr_t` | `in, opt` | `8/4B` | `std::uintptr_t` Shell utility argument consumed by `Ordinal_621` when dispatching through `operator new`. |
 | 4 | `outQword` | `std::uint64_t*` | `out` | `8/4B` | Pointer (`std::uint64_t*`) to caller-supplied storage receiving out qword on output. |
 
 - **Returns:** `HRESULT` / `SECURITY_STATUS` (`0` = `S_OK` / `ERROR_SUCCESS`; negative values indicate failure) or boolean/count per API convention.
@@ -11961,7 +11961,7 @@ if (res.has_value() && (*res >= 0)) { /* consume *res */ }
 
 **Kind:** `OrdinalOnly` | **Ordinal:** `626` | **RVA:** `0x31330` | **CC:** `stdcall` | **x86 stack:** `20B`
 
-Creates property bag on cached profile section within the Windows Shell (exported by ordinal `#626`; PDB symbol `SHCreatePropertyBagOnCachedProfileSection`); delegates to `shlwapi!operator new`, `shlwapi!CIniPropertyBag::CIniPropertyBag`, `shcore!SHStrDupW`.
+By-ordinal export `SHCreatePropertyBagOnCachedProfileSection` (ordinal #626) in `shlwapi.dll` creates property bag on cached profile section; invokes `shlwapi!operator new`, `shlwapi!CIniPropertyBag::CIniPropertyBag`, `shcore!SHStrDupW` and returns HRESULT.
 
 - **Internal Behavior / Modes:** Validates nullable/required pointer parameter(s) before body execution.
 - **Direct Callees:** `shlwapi!operator new`, `shlwapi!CIniPropertyBag::CIniPropertyBag`, `shcore!SHStrDupW`
@@ -11970,10 +11970,10 @@ Creates property bag on cached profile section within the Windows Shell (exporte
 
 | # | Parameter | Type | Dir | Size (x64/x86) | Description |
 | ---: | :--- | :--- | :---: | :---: | :--- |
-| 0 | `param` | `std::uintptr_t` | `in` | `8/4B` | Value parameter (`std::uintptr_t`) specifying param. |
+| 0 | `shlwSubject` | `std::uintptr_t` | `in` | `8/4B` | `std::uintptr_t` Shell utility argument consumed by `Ordinal_626` when dispatching through `operator new`. |
 | 1 | `text` | `const wchar_t*` | `in` | `8/4B` | Pointer to a null-terminated UTF-16LE wide string specifying text. |
 | 2 | `value` | `std::int32_t` | `in` | `4/4B` | Value parameter (`std::int32_t`) specifying value. |
-| 3 | `contextValue` | `std::uintptr_t` | `in, opt` | `8/4B` | Value parameter (`std::uintptr_t`) specifying context value. |
+| 3 | `shlwExtent` | `std::uintptr_t` | `in, opt` | `8/4B` | `std::uintptr_t` Shell utility argument consumed by `Ordinal_626` when dispatching through `operator new`. |
 | 4 | `outQword` | `std::uint64_t*` | `out` | `8/4B` | Pointer (`std::uint64_t*`) to caller-supplied storage receiving out qword on output. |
 
 - **Returns:** `HRESULT` / `SECURITY_STATUS` (`0` = `S_OK` / `ERROR_SUCCESS`; negative values indicate failure) or boolean/count per API convention.
@@ -11988,7 +11988,7 @@ if (res.has_value() && (*res >= 0)) { /* consume *res */ }
 
 **Kind:** `OrdinalOnly` | **Ordinal:** `627` | **CC:** `stdcall` | **x86 stack:** `16B` | **Forwards to:** `SHCORE.#110`
 
-Executes shcore.dll `#110` operation in `shcore.dll`; delegates to `shcore!#110`. (Forwarded directly from `shlwapi!Ordinal_627` to `SHCORE.#110`.)
+Export `Ordinal_627` in `shlwapi.dll` implements ordinal 627; it resolves at load time via PE export forwarding to `SHCORE.#110`; reaches `shcore!#110`.
 
 - **Internal Behavior / Modes:** PE export forwarder resolving to `shcore!#110`.
 - **Direct Callees:** `shcore!#110`
@@ -11999,7 +11999,7 @@ Executes shcore.dll `#110` operation in `shcore.dll`; delegates to `shcore!#110`
 | 0 | `text` | `const wchar_t*` | `in` | `8/4B` | Pointer to a null-terminated UTF-16LE wide string specifying text. |
 | 1 | `text2` | `const wchar_t*` | `in` | `8/4B` | Pointer to a null-terminated UTF-16LE wide string specifying text2. |
 | 2 | `text3` | `const wchar_t*` | `in` | `8/4B` | Pointer to a null-terminated UTF-16LE wide string specifying text3. |
-| 3 | `param` | `std::int64_t*` | `in` | `8/4B` | Pointer (`std::int64_t*`) referencing param storage. |
+| 3 | `shlwDataPtr` | `std::int64_t*` | `in` | `8/4B` | `std::int64_t*` Shell utility argument consumed by `Ordinal_627` when dispatching through `#110`. |
 
 - **Returns:** Returns `std::uint32_t`.
 - **Status and boundary behavior** Propagates return/error status from invoked callee(s).
@@ -12013,7 +12013,7 @@ if (res.has_value()) { /* consume *res */ }
 
 **Kind:** `OrdinalOnly` | **Ordinal:** `628` | **CC:** `stdcall` | **x86 stack:** `16B` | **Forwards to:** `SHCORE.#109`
 
-Executes shcore.dll `#109` operation in `shcore.dll`; delegates to `shcore!#109`. (Forwarded directly from `shlwapi!Ordinal_628` to `SHCORE.#109`.)
+Export `Ordinal_628` in `shlwapi.dll` implements ordinal 628; it resolves at load time via PE export forwarding to `SHCORE.#109`; reaches `shcore!#109`.
 
 - **Internal Behavior / Modes:** PE export forwarder resolving to `shcore!#109`.
 - **Direct Callees:** `shcore!#109`
@@ -12038,7 +12038,7 @@ if (res.has_value() && (*res >= 0)) { /* consume *res */ }
 
 **Kind:** `OrdinalOnly` | **Ordinal:** `631` | **RVA:** `0x14740` | **CC:** `stdcall` | **x86 stack:** `28B`
 
-Executes Windows Shell `reg set value` operation in `shlwapi.dll` (exported by ordinal `#631`; PDB symbol `SHRegSetValue`); delegates to `shcore!SHRegSetValue`.
+By-ordinal export `SHRegSetValue` (ordinal #631) in `shlwapi.dll` implements reg set value; invokes `shcore!SHRegSetValue` and returns HRESULT.
 
 - **Internal Behavior / Modes:** Thin forwarding/tail-call wrapper delegating directly to inner implementation.
 - **Direct Callees:** `shcore!SHRegSetValue`
@@ -12066,7 +12066,7 @@ if (res.has_value() && (*res >= 0)) { /* consume *res */ }
 
 **Kind:** `OrdinalOnly` | **Ordinal:** `632` | **CC:** `stdcall` | **x86 stack:** `4B` | **Forwards to:** `SHCORE.#130`
 
-Executes shcore.dll `#130` operation in `shcore.dll`; delegates to `shcore!#130`. (Forwarded directly from `shlwapi!Ordinal_632` to `SHCORE.#130`.)
+Export `Ordinal_632` in `shlwapi.dll` implements ordinal 632; it resolves at load time via PE export forwarding to `SHCORE.#130`; reaches `shcore!#130`.
 
 - **Internal Behavior / Modes:** PE export forwarder resolving to `shcore!#130`.
 - **Direct Callees:** `shcore!#130`
@@ -12087,7 +12087,7 @@ if (res.has_value() && (*res >= 0)) { /* consume *res */ }
 
 **Kind:** `OrdinalOnly` | **Ordinal:** `633` | **CC:** `stdcall` | **x86 stack:** `4B` | **Forwards to:** `SHCORE.#131`
 
-Executes shcore.dll `#131` operation in `shcore.dll`; delegates to `shcore!#131`. (Forwarded directly from `shlwapi!Ordinal_633` to `SHCORE.#131`.)
+Export `Ordinal_633` in `shlwapi.dll` implements ordinal 633; it resolves at load time via PE export forwarding to `SHCORE.#131`; reaches `shcore!#131`.
 
 - **Internal Behavior / Modes:** PE export forwarder resolving to `shcore!#131`.
 - **Direct Callees:** `shcore!#131`
@@ -12108,7 +12108,7 @@ if (res.has_value() && (*res >= 0)) { /* consume *res */ }
 
 **Kind:** `OrdinalOnly` | **Ordinal:** `634` | **CC:** `stdcall` | **x86 stack:** `4B` | **Forwards to:** `SHCORE.#132`
 
-Executes shcore.dll `#132` operation in `shcore.dll`; delegates to `shcore!#132`. (Forwarded directly from `shlwapi!Ordinal_634` to `SHCORE.#132`.)
+Export `Ordinal_634` in `shlwapi.dll` implements ordinal 634; it resolves at load time via PE export forwarding to `SHCORE.#132`; reaches `shcore!#132`.
 
 - **Internal Behavior / Modes:** PE export forwarder resolving to `shcore!#132`.
 - **Direct Callees:** `shcore!#132`
@@ -12129,7 +12129,7 @@ if (res.has_value() && (*res >= 0)) { /* consume *res */ }
 
 **Kind:** `OrdinalOnly` | **Ordinal:** `635` | **RVA:** `0x5DC0` | **CC:** `stdcall` | **x86 stack:** `16B`
 
-Retrieves shell key ex within the Windows Shell (exported by ordinal `#635`; PDB symbol `SHGetShellKeyEx`); delegates to `kernel32!GetCurrentThread`, `kernelbase!OpenThreadToken`, `kernelbase!RegOpenCurrentUser`, `kernelbase!CloseHandle`; reaches syscall(s) `NtOpenThreadToken`, `NtOpenKey`, `NtAlertThreadByThreadIdEx`; propagates failure codes via `SetLastError()`.
+By-ordinal export `SHGetShellKeyEx` (ordinal #635) in `shlwapi.dll` retrieves shell key extended; invokes `kernel32!GetCurrentThread`, `kernelbase!OpenThreadToken`, `kernelbase!RegOpenCurrentUser`; reaches syscall(s) `NtOpenThreadToken`, `NtOpenKey` and returns object handle.
 
 - **Internal Behavior / Modes:** Handles standard pseudo-handle(s): `HKEY_CURRENT_USER`; Reports failure details via thread-local `SetLastError` / `RtlSetLastWin32Error`.
 - **Synchronization / Locks:** `Interlocked Atomic`
@@ -12156,7 +12156,7 @@ if (res.has_value() && (*res != nullptr)) { /* consume *res */ }
 
 **Kind:** `OrdinalOnly` | **Ordinal:** `636` | **RVA:** `0x31860` | **CC:** `stdcall` | **x86 stack:** `16B`
 
-Executes Windows Shell `property bag read unknown` operation in `shlwapi.dll` (exported by ordinal `#636`; PDB symbol `SHPropertyBag_ReadUnknown`); delegates to `propsys!PSPropertyBag_ReadUnknown`.
+By-ordinal export `SHPropertyBag_ReadUnknown` (ordinal #636) in `shlwapi.dll` implements property bag read unknown; invokes `propsys!PSPropertyBag_ReadUnknown` and returns HRESULT.
 
 - **Internal Behavior / Modes:** Thin forwarding/tail-call wrapper delegating directly to inner implementation.
 - **Direct Callees:** `propsys!PSPropertyBag_ReadUnknown`
@@ -12181,7 +12181,7 @@ if (res.has_value() && (*res >= 0)) { /* consume *res */ }
 
 **Kind:** `OrdinalOnly` | **Ordinal:** `637` | **RVA:** `0x31A40` | **CC:** `stdcall` | **x86 stack:** `12B`
 
-Executes Windows Shell `property bag write unknown` operation in `shlwapi.dll` (exported by ordinal `#637`; PDB symbol `SHPropertyBag_WriteUnknown`); delegates to `propsys!PSPropertyBag_WriteUnknown`.
+By-ordinal export `SHPropertyBag_WriteUnknown` (ordinal #637) in `shlwapi.dll` implements property bag write unknown; invokes `propsys!PSPropertyBag_WriteUnknown` and returns HRESULT.
 
 - **Internal Behavior / Modes:** Thin forwarding/tail-call wrapper delegating directly to inner implementation.
 - **Direct Callees:** `propsys!PSPropertyBag_WriteUnknown`
@@ -12204,7 +12204,7 @@ if (res.has_value() && (*res >= 0)) { /* consume *res */ }
 
 **Kind:** `OrdinalOnly` | **Ordinal:** `638` | **RVA:** `0xA6C0` | **CC:** `stdcall` | **x86 stack:** `8B`
 
-Executes Shell lightweight utilities `i unknown translate accelerator global` operation in `shlwapi.dll` (exported by ordinal `#638`; PDB symbol `IUnknown_TranslateAcceleratorGlobal`); invoked by `comdlg32!CFileOpenSave::s_KeyboardHookProc`, `explorerframe!CInputObjectContainer::TranslateAcceleratorGlobal`, `explorerframe!CNavBar::TranslateAcceleratorGlobal`.
+By-ordinal export `IUnknown_TranslateAcceleratorGlobal` (ordinal #638) in `shlwapi.dll` implements i unknown translate accelerator global; is called by `comdlg32!CFileOpenSave::s_KeyboardHookProc`, `explorerframe!CInputObjectContainer::TranslateAcceleratorGlobal` and returns HRESULT.
 
 - **Internal Behavior / Modes:** Validates nullable/required pointer parameter(s) before body execution.
 - **Callers (3 across corpus):** `comdlg32!CFileOpenSave::s_KeyboardHookProc`, `explorerframe!CInputObjectContainer::TranslateAcceleratorGlobal`, `explorerframe!CNavBar::TranslateAcceleratorGlobal`
@@ -12213,7 +12213,7 @@ Executes Shell lightweight utilities `i unknown translate accelerator global` op
 | # | Parameter | Type | Dir | Size (x64/x86) | Description |
 | ---: | :--- | :--- | :---: | :---: | :--- |
 | 0 | `context` | `void*` | `in, opt` | `8/4B` | Pointer (`void*`) referencing context storage. |
-| 1 | `param` | `std::uintptr_t` | `in` | `8/4B` | Value parameter (`std::uintptr_t`) specifying param. |
+| 1 | `shlwAttribute` | `std::uintptr_t` | `in` | `8/4B` | `std::uintptr_t` Shell utility argument supplied to `Ordinal_638` (slot 1). |
 
 - **Returns:** `HRESULT` / `SECURITY_STATUS` (`0` = `S_OK` / `ERROR_SUCCESS`; negative values indicate failure) or boolean/count per API convention.
 - **Possible Error / Status Codes:** `E_FAIL`
@@ -12226,7 +12226,7 @@ if (res.has_value() && (*res >= 0)) { /* consume *res */ }
 
 **Kind:** `OrdinalOnly` | **Ordinal:** `639` | **RVA:** `0x26F60` | **CC:** `stdcall` | **x86 stack:** `28B`
 
-Invokes command on context menu ex within the Windows Shell (exported by ordinal `#639`; PDB symbol `SHInvokeCommandOnContextMenuEx`); delegates to `shlwapi!SHInvokeCommandOnContextMenu2`.
+By-ordinal export `SHInvokeCommandOnContextMenuEx` (ordinal #639) in `shlwapi.dll` invokes command on context menu extended; invokes `shlwapi!SHInvokeCommandOnContextMenu2` and returns HRESULT.
 
 - **Internal Behavior / Modes:** Straight-line execution (~14 decompiled lines, zero internal branches).
 - **Direct Callees:** `shlwapi!SHInvokeCommandOnContextMenu2`
@@ -12241,7 +12241,7 @@ Invokes command on context menu ex within the Windows Shell (exported by ordinal
 | 3 | `value` | `std::int32_t` | `in` | `4/4B` | Value parameter (`std::int32_t`) specifying value. |
 | 4 | `flags` | `std::uint32_t` | `in` | `4/4B` | Bitmask or mode selector (`std::uint32_t`) controlling flags behavior. |
 | 5 | `ansiText` | `const char*` | `in` | `8/4B` | Pointer to a null-terminated narrow/ANSI/UTF-8 string specifying ansi text. |
-| 6 | `param` | `const std::uint16_t*` | `in` | `8/4B` | Pointer to a null-terminated UTF-16LE wide string specifying param. |
+| 6 | `pwszSrc` | `const std::uint16_t*` | `in` | `8/4B` | `const std::uint16_t*` argument (`pwszSrc`) recovered from cross-module export declaration for Shell utility routine `Ordinal_639`. |
 
 - **Returns:** `HRESULT` / `SECURITY_STATUS` (`0` = `S_OK` / `ERROR_SUCCESS`; negative values indicate failure) or boolean/count per API convention.
 - **Status and boundary behavior** Propagates return/error status from invoked callee(s).
@@ -12254,7 +12254,7 @@ if (res.has_value() && (*res >= 0)) { /* consume *res */ }
 
 **Kind:** `OrdinalOnly` | **Ordinal:** `640` | **RVA:** `0x270D0` | **CC:** `stdcall` | **x86 stack:** `32B`
 
-Invokes commands on context menu ex within the Windows Shell (exported by ordinal `#640`; PDB symbol `SHInvokeCommandsOnContextMenuEx`); delegates to `shlwapi!SHInvokeCommandOnContextMenu2`.
+By-ordinal export `SHInvokeCommandsOnContextMenuEx` (ordinal #640) in `shlwapi.dll` invokes commands on context menu extended; invokes `shlwapi!SHInvokeCommandOnContextMenu2` and returns HRESULT.
 
 - **Internal Behavior / Modes:** Validates nullable/required pointer parameter(s) before body execution.
 - **Direct Callees:** `shlwapi!SHInvokeCommandOnContextMenu2`
@@ -12283,7 +12283,7 @@ if (res.has_value() && (*res >= 0)) { /* consume *res */ }
 
 **Kind:** `OrdinalOnly` | **Ordinal:** `641` | **RVA:** `0x2AF30` | **CC:** `stdcall` | **x86 stack:** `4B`
 
-Retrieves size shared within the Windows Shell (exported by ordinal `#641`; PDB symbol `SHGetSizeShared`); delegates to `shcore!SHGetSizeShared`.
+By-ordinal export `SHGetSizeShared` (ordinal #641) in `shlwapi.dll` retrieves size shared; invokes `shcore!SHGetSizeShared`.
 
 - **Internal Behavior / Modes:** Thin forwarding/tail-call wrapper delegating directly to inner implementation.
 - **Direct Callees:** `shcore!SHGetSizeShared`
@@ -12320,7 +12320,7 @@ const bool retired = (desc != nullptr) && CbNt::Layers::IsRetiredForwarder(*desc
 
 **Kind:** `OrdinalOnly` | **Ordinal:** `643` | **RVA:** `0x23180` | **CC:** `stdcall` | **x86 stack:** `12B`
 
-Executes Win32/Shell path utility `un expand system env strings w` operation in `shlwapi.dll` (UTF-16 wide-character variant) (exported by ordinal `#643`; PDB symbol `PathUnExpandSystemEnvStringsW`); delegates to `shlwapi!_PathUnExpandEnvStrings`.
+By-ordinal export `PathUnExpandSystemEnvStringsW` (ordinal #643) in `shlwapi.dll` implements un expand system env strings (UTF-16 wide-character variant); invokes `shlwapi!_PathUnExpandEnvStrings`.
 
 - **Internal Behavior / Modes:** Straight-line execution (~12 decompiled lines, zero internal branches).
 - **Direct Callees:** `shlwapi!_PathUnExpandEnvStrings`
@@ -12328,7 +12328,7 @@ Executes Win32/Shell path utility `un expand system env strings w` operation in 
 
 | # | Parameter | Type | Dir | Size (x64/x86) | Description |
 | ---: | :--- | :--- | :---: | :---: | :--- |
-| 0 | `param` | `const std::uint16_t*` | `in` | `8/4B` | Pointer to a null-terminated UTF-16LE wide string specifying param. |
+| 0 | `shlwDataPtr` | `const std::uint16_t*` | `in` | `8/4B` | `const std::uint16_t*` Shell utility argument consumed by `Ordinal_643` when dispatching through `_PathUnExpandEnvStrings`. |
 | 1 | `ansiBuffer` | `char*` | `inout` | `8/4B` | Pointer to a writable narrow character buffer for ansi buffer. |
 | 2 | `flags` | `std::uint32_t` | `in` | `4/4B` | Bitmask or mode selector (`std::uint32_t`) controlling flags behavior. |
 
@@ -12344,7 +12344,7 @@ if (res.has_value()) { /* consume *res */ }
 
 **Kind:** `OrdinalOnly` | **Ordinal:** `644` | **CC:** `stdcall` | **x86 stack:** `8B` | **Forwards to:** `SHCORE.#107`
 
-Executes shcore.dll `#107` operation in `shcore.dll`; delegates to `shcore!#107`. (Forwarded directly from `shlwapi!Ordinal_644` to `SHCORE.#107`.)
+Export `Ordinal_644` in `shlwapi.dll` implements ordinal 644; it resolves at load time via PE export forwarding to `SHCORE.#107`; reaches `shcore!#107`.
 
 - **Internal Behavior / Modes:** PE export forwarder resolving to `shcore!#107`.
 - **Direct Callees:** `shcore!#107`
@@ -12367,7 +12367,7 @@ if (res.has_value() && (*res >= 0)) { /* consume *res */ }
 
 **Kind:** `OrdinalOnly` | **Ordinal:** `645` | **CC:** `stdcall` | **x86 stack:** `8B` | **Forwards to:** `SHCORE.#108`
 
-Executes shcore.dll `#108` operation in `shcore.dll`; delegates to `shcore!#108`. (Forwarded directly from `shlwapi!Ordinal_645` to `SHCORE.#108`.)
+Export `Ordinal_645` in `shlwapi.dll` implements ordinal 645; it resolves at load time via PE export forwarding to `SHCORE.#108`; reaches `shcore!#108`.
 
 - **Internal Behavior / Modes:** PE export forwarder resolving to `shcore!#108`.
 - **Direct Callees:** `shcore!#108`
@@ -12375,8 +12375,8 @@ Executes shcore.dll `#108` operation in `shcore.dll`; delegates to `shcore!#108`
 
 | # | Parameter | Type | Dir | Size (x64/x86) | Description |
 | ---: | :--- | :--- | :---: | :---: | :--- |
-| 0 | `param` | `std::uintptr_t` | `in` | `8/4B` | Value parameter (`std::uintptr_t`) specifying param. |
-| 1 | `contextValue` | `std::uintptr_t` | `in, opt` | `8/4B` | Value parameter (`std::uintptr_t`) specifying context value. |
+| 0 | `shlwSubject` | `std::uintptr_t` | `in` | `8/4B` | `std::uintptr_t` Shell utility argument consumed by `Ordinal_645` when dispatching through `#108`. |
+| 1 | `shlwAttribute` | `std::uintptr_t` | `in, opt` | `8/4B` | `std::uintptr_t` Shell utility argument consumed by `Ordinal_645` when dispatching through `#108`. |
 
 - **Returns:** `HRESULT` / `SECURITY_STATUS` (`0` = `S_OK` / `ERROR_SUCCESS`; negative values indicate failure) or boolean/count per API convention.
 - **Status and boundary behavior** Propagates return/error status from invoked callee(s).
@@ -12389,7 +12389,7 @@ if (res.has_value() && (*res >= 0)) { /* consume *res */ }
 
 **Kind:** `OrdinalOnly` | **Ordinal:** `646` | **CC:** `stdcall` | **x86 stack:** `28B` | **Forwards to:** `SHCORE.#101`
 
-Executes shcore.dll `#101` operation in `shcore.dll`; delegates to `shcore!#101`. (Forwarded directly from `shlwapi!Ordinal_646` to `SHCORE.#101`.)
+Export `Ordinal_646` in `shlwapi.dll` implements ordinal 646; it resolves at load time via PE export forwarding to `SHCORE.#101`; reaches `shcore!#101`.
 
 - **Internal Behavior / Modes:** PE export forwarder resolving to `shcore!#101`.
 - **Direct Callees:** `shcore!#101`
@@ -12417,7 +12417,7 @@ if (res.has_value() && (*res >= 0)) { /* consume *res */ }
 
 **Kind:** `OrdinalOnly` | **Ordinal:** `647` | **CC:** `stdcall` | **x86 stack:** `28B` | **Forwards to:** `SHCORE.#100`
 
-Executes shcore.dll `#100` operation in `shcore.dll`; delegates to `shcore!#100`. (Forwarded directly from `shlwapi!Ordinal_647` to `SHCORE.#100`.)
+Export `Ordinal_647` in `shlwapi.dll` implements ordinal 647; it resolves at load time via PE export forwarding to `SHCORE.#100`; reaches `shcore!#100`.
 
 - **Internal Behavior / Modes:** PE export forwarder resolving to `shcore!#100`.
 - **Direct Callees:** `shcore!#100`
@@ -12446,7 +12446,7 @@ if (res.has_value() && (*res >= 0)) { /* consume *res */ }
 
 **Kind:** `OrdinalOnly` | **Ordinal:** `648` | **CC:** `stdcall` | **x86 stack:** `12B` | **Forwards to:** `SHCORE.#161`
 
-Executes shcore.dll `#161` operation in `shcore.dll`; delegates to `shcore!#161`. (Forwarded directly from `shlwapi!Ordinal_648` to `SHCORE.#161`.)
+Export `Ordinal_648` in `shlwapi.dll` implements ordinal 648; it resolves at load time via PE export forwarding to `SHCORE.#161`; reaches `shcore!#161`.
 
 - **Internal Behavior / Modes:** PE export forwarder resolving to `shcore!#161`.
 - **Direct Callees:** `shcore!#161`
@@ -12850,7 +12850,7 @@ if (res.has_value() && (*res >= 0)) { /* consume *res */ }
 
 **Kind:** `Function` | **Ordinal:** `569` | **RVA:** `0x23E30` | **CC:** `stdcall` | **x86 stack:** `8B`
 
-Delays load failure hook within the Shell lightweight utilities; delegates to `kernelbase!DelayLoadFailureHook`; reaches syscall(s) `NtAlertThreadByThreadIdEx`, `NtAllocateVirtualMemory`, `NtContinue`; propagates failure codes via `SetLastError()`.
+Routine `DelayLoadFailureHook` in the Shell Lightweight Utility library (`shlwapi.dll`) implements delay load failure hook; invokes `kernelbase!DelayLoadFailureHook`, `ntdll!RtlSetLastWin32Error`; reaches syscall(s) `NtAlertThreadByThreadIdEx`, `NtAllocateVirtualMemory`.
 
 - **Internal Behavior / Modes:** Reports failure details via thread-local `SetLastError` / `RtlSetLastWin32Error`; Validates nullable/required pointer parameter(s) before body execution.
 - **Direct Callees:** `kernelbase!DelayLoadFailureHook`, `ntdll!RtlSetLastWin32Error`
@@ -12897,7 +12897,7 @@ if (res.has_value() && (*res >= 0)) { /* consume *res */ }
 
 **Kind:** `Function` | **Ordinal:** `609` | **RVA:** `0x2A7B0` | **CC:** `stdcall` | **x86 stack:** `4B`
 
-Executes Shell lightweight utilities `dll get version` operation in `shlwapi.dll`; delegates to `ntdll!memmove`, `ucrtbase!memset`, `shlwapi!RtlGetVersionResource`.
+Routine `DllGetVersion` in the Shell Lightweight Utility library (`shlwapi.dll`) implements dll get version; invokes `ntdll!memmove`, `ucrtbase!memset`, `shlwapi!RtlGetVersionResource` and returns HRESULT.
 
 - **Internal Behavior / Modes:** Validates nullable/required pointer parameter(s) before body execution.
 - **Direct Callees:** `ntdll!memmove`, `ucrtbase!memset`, `shlwapi!RtlGetVersionResource`
@@ -12905,7 +12905,7 @@ Executes Shell lightweight utilities `dll get version` operation in `shlwapi.dll
 
 | # | Parameter | Type | Dir | Size (x64/x86) | Description |
 | ---: | :--- | :--- | :---: | :---: | :--- |
-| 0 | `outValue` | `std::uint32_t*` | `out` | `8/4B` | Pointer (`std::uint32_t*`) to caller-supplied storage receiving out value on output. |
+| 0 | `loaderValueOut` | `std::uint32_t*` | `out` | `8/4B` | Writable `std::uint32_t*` destination populated by `DllGetVersion` with module loader output data. |
 
 - **Returns:** `HRESULT` / `SECURITY_STATUS` (`0` = `S_OK` / `ERROR_SUCCESS`; negative values indicate failure) or boolean/count per API convention.
 - **Possible Error / Status Codes:** `E_INVALIDARG`, `S_OK`
@@ -12919,7 +12919,7 @@ if (res.has_value() && (*res >= 0)) { /* consume *res */ }
 
 **Kind:** `Forwarded` | **Ordinal:** `270` | **CC:** `stdcall` | **x86 stack:** `8B` | **Forwards to:** `SHCORE.#200`
 
-Executes shcore.dll `#200` operation in `shcore.dll`; delegates to `shcore!#200`. (Forwarded directly from `shlwapi!GUIDFromStringW` to `SHCORE.#200`.)
+Export `GUIDFromStringW` in `shlwapi.dll` implements GUID from string (UTF-16 wide-character variant); it resolves at load time via PE export forwarding to `SHCORE.#200`; reaches `shcore!#200`.
 
 - **Internal Behavior / Modes:** PE export forwarder resolving to `shcore!#200`.
 - **Direct Callees:** `shcore!#200`
@@ -13272,7 +13272,7 @@ if (auto res = CbNt::Layers::ShlwApi::InvokeIUnknown_AtomicRelease(&ppunkOut); !
 
 **Kind:** `Function` | **Ordinal:** `164` | **RVA:** `0x8F70` | **CC:** `stdcall` | **x86 stack:** `24B`
 
-Executes Shell lightweight utilities `i unknown exec` operation in `shlwapi.dll`; invoked by `comdlg32!CFileOpenSave::EnableControlsForHostedPickerProvider`, `comdlg32!CFileOpenSave::Exec`, `comdlg32!CFileOpenSave::HideControlsForHostedPickerProviderAp`.
+Routine `IUnknown_Exec` in the Shell Lightweight Utility library (`shlwapi.dll`) implements i unknown exec; is called by `comdlg32!CFileOpenSave::EnableControlsForHostedPickerProvider`, `comdlg32!CFileOpenSave::Exec`; reports status codes such as `E_FAIL` and returns HRESULT.
 
 - **Internal Behavior / Modes:** Validates nullable/required pointer parameter(s) before body execution.
 - **Callers (92 across corpus):** `comdlg32!CFileOpenSave::EnableControlsForHostedPickerProvider`, `comdlg32!CFileOpenSave::Exec`, `comdlg32!CFileOpenSave::HideControlsForHostedPickerProviderAp`, `comdlg32!CFileOpenSave::OnEnterpriseIdChanged`, `comdlg32!CFileOpenSave::_HandleCancel`, `explorerframe!DBC_ExecDrag`
@@ -13281,11 +13281,11 @@ Executes Shell lightweight utilities `i unknown exec` operation in `shlwapi.dll`
 | # | Parameter | Type | Dir | Size (x64/x86) | Description |
 | ---: | :--- | :--- | :---: | :---: | :--- |
 | 0 | `context` | `void*` | `in, opt` | `8/4B` | Pointer (`void*`) referencing context storage. |
-| 1 | `contextValue` | `std::uintptr_t` | `in, opt` | `8/4B` | Value parameter (`std::uintptr_t`) specifying context value. |
+| 1 | `shlwAttribute` | `std::uintptr_t` | `in, opt` | `8/4B` | `std::uintptr_t` argument forwarded by `IUnknown_Exec` directly into `Exec` (slot 0) during Shell utility processing. |
 | 2 | `flags` | `std::uint32_t` | `in` | `4/4B` | Bitmask or mode selector (`std::uint32_t`) controlling flags behavior. |
 | 3 | `flags2` | `std::uint32_t` | `in` | `4/4B` | Bitmask or mode selector (`std::uint32_t`) controlling flags2 behavior. |
-| 4 | `contextValue2` | `std::uintptr_t` | `in, opt` | `8/4B` | Value parameter (`std::uintptr_t`) specifying context value2. |
-| 5 | `contextValue3` | `std::uintptr_t` | `in, opt` | `8/4B` | Value parameter (`std::uintptr_t`) specifying context value3. |
+| 4 | `shlwContext` | `std::uintptr_t` | `in, opt` | `8/4B` | `std::uintptr_t` argument forwarded by `IUnknown_Exec` directly into `Exec` (slot 3) during Shell utility processing. |
+| 5 | `shlwAuxData` | `std::uintptr_t` | `in, opt` | `8/4B` | `std::uintptr_t` argument forwarded by `IUnknown_Exec` directly into `Exec` (slot 4) during Shell utility processing. |
 
 - **Returns:** `HRESULT` / `SECURITY_STATUS` (`0` = `S_OK` / `ERROR_SUCCESS`; negative values indicate failure) or boolean/count per API convention.
 - **Possible Error / Status Codes:** `E_FAIL`
@@ -13371,7 +13371,7 @@ if (res.has_value() && (*res >= 0)) { /* consume *res */ }
 
 **Kind:** `Function` | **Ordinal:** `163` | **RVA:** `0xAC60` | **CC:** `stdcall` | **x86 stack:** `20B`
 
-Executes Shell lightweight utilities `i unknown query status` operation in `shlwapi.dll`; invoked by `comdlg32!CFileOpenSave::QueryStatus`, `explorerframe!PopulateItbarToolbarBands`, `explorerframe!CAddressBand::QueryStatus`.
+Routine `IUnknown_QueryStatus` in the Shell Lightweight Utility library (`shlwapi.dll`) implements i unknown query status; is called by `comdlg32!CFileOpenSave::QueryStatus`, `explorerframe!PopulateItbarToolbarBands`; reports status codes such as `E_FAIL` and returns HRESULT.
 
 - **Internal Behavior / Modes:** Validates nullable/required pointer parameter(s) before body execution.
 - **Callers (15 across corpus):** `comdlg32!CFileOpenSave::QueryStatus`, `explorerframe!PopulateItbarToolbarBands`, `explorerframe!CAddressBand::QueryStatus`, `explorerframe!CBandSite::QueryStatus`, `explorerframe!CExplorerFrame::QueryStatus`, `explorerframe!CNavBar::QueryStatus`
@@ -13380,10 +13380,10 @@ Executes Shell lightweight utilities `i unknown query status` operation in `shlw
 | # | Parameter | Type | Dir | Size (x64/x86) | Description |
 | ---: | :--- | :--- | :---: | :---: | :--- |
 | 0 | `objectContext` | `void*` | `in, opt` | `8/4B` | Pointer (`void*`) referencing object context storage. |
-| 1 | `contextValue` | `std::uintptr_t` | `in, opt` | `8/4B` | Value parameter (`std::uintptr_t`) specifying context value. |
+| 1 | `shlwAttribute` | `std::uintptr_t` | `in, opt` | `8/4B` | `std::uintptr_t` argument forwarded by `IUnknown_QueryStatus` directly into `QueryStatus` (slot 0) during Shell utility processing. |
 | 2 | `flags` | `std::uint32_t` | `in` | `4/4B` | Bitmask or mode selector (`std::uint32_t`) controlling flags behavior. |
-| 3 | `contextValue2` | `std::uintptr_t` | `in, opt` | `8/4B` | Value parameter (`std::uintptr_t`) specifying context value2. |
-| 4 | `contextValue3` | `std::uintptr_t` | `in, opt` | `8/4B` | Value parameter (`std::uintptr_t`) specifying context value3. |
+| 3 | `shlwExtent` | `std::uintptr_t` | `in, opt` | `8/4B` | `std::uintptr_t` argument forwarded by `IUnknown_QueryStatus` directly into `QueryStatus` (slot 2) during Shell utility processing. |
+| 4 | `shlwContext` | `std::uintptr_t` | `in, opt` | `8/4B` | `std::uintptr_t` argument forwarded by `IUnknown_QueryStatus` directly into `QueryStatus` (slot 3) during Shell utility processing. |
 
 - **Returns:** `HRESULT` / `SECURITY_STATUS` (`0` = `S_OK` / `ERROR_SUCCESS`; negative values indicate failure) or boolean/count per API convention.
 - **Possible Error / Status Codes:** `E_FAIL`
@@ -13577,7 +13577,7 @@ if (res.has_value() && (*res >= 0)) { /* consume *res */ }
 
 **Kind:** `Function` | **Ordinal:** `377` | **RVA:** `0x269B0` | **CC:** `stdcall` | **x86 stack:** `12B`
 
-Executes Shell lightweight utilities `ml load library a` operation in `shlwapi.dll` (ANSI narrow-character variant); delegates to `kernelbase!LoadLibraryExA` (loads the specified module into the address space of the calling process); reaches syscall(s) `NtAlertThreadByThreadIdEx`, `NtClose`, `NtContinue`.
+Routine `MLLoadLibraryA` in the Shell Lightweight Utility library (`shlwapi.dll`) implements ML load library (ANSI multi-byte variant); invokes `kernelbase!LoadLibraryExA`; reaches syscall(s) `NtAlertThreadByThreadIdEx`, `NtClose`.
 
 - **Internal Behavior / Modes:** Thin forwarding/tail-call wrapper delegating directly to inner implementation.
 - **Direct Callees:** `kernelbase!LoadLibraryExA`
@@ -13601,7 +13601,7 @@ if (res.has_value() && (*res != nullptr)) { /* consume *res */ }
 
 **Kind:** `Function` | **Ordinal:** `378` | **RVA:** `0x269D0` | **CC:** `stdcall` | **x86 stack:** `12B`
 
-Executes Shell lightweight utilities `ml load library w` operation in `shlwapi.dll` (UTF-16 wide-character variant); delegates to `kernelbase!LoadLibraryExW` (loads the specified module into the address space of the calling process); reaches syscall(s) `NtAlertThreadByThreadIdEx`, `NtClose`, `NtContinue`.
+Routine `MLLoadLibraryW` in the Shell Lightweight Utility library (`shlwapi.dll`) implements ML load library (UTF-16 wide-character variant); invokes `kernelbase!LoadLibraryExW`; reaches syscall(s) `NtAlertThreadByThreadIdEx`, `NtClose`.
 
 - **Internal Behavior / Modes:** Thin forwarding/tail-call wrapper delegating directly to inner implementation.
 - **Direct Callees:** `kernelbase!LoadLibraryExW`
@@ -14012,7 +14012,7 @@ if (res.has_value() && (*res >= 0)) { /* consume *res */ }
 
 **Kind:** `Function` | **Ordinal:** `661` | **RVA:** `0x1A500` | **CC:** `stdcall` | **x86 stack:** `12B` | [Microsoft Learn](https://learn.microsoft.com/en-us/windows/win32/api/shlwapi/nf-shlwapi-pathcompactpatha)
 
-Truncates a file path to fit within a given pixel width by replacing path components with ellipses.
+Truncates a file path to fit across a given pixel width by replacing path components with ellipses.
 
 - **Internal Behavior / Modes:** Validates nullable/required pointer parameter(s) before body execution.
 - **Direct Callees:** `user32!GetDC`, `kernel32!lstrlenAStub`, `gdi32!GetTextExtentPointAStub`, `gdi32!GetGlyphIndicesA`, `kernelbase!PathFindFileNameA`, `shlwapi!StringCchCopyA`, `gdi32!GetTextExtentExPointIStub`, `user32!ReleaseDC`
@@ -14038,7 +14038,7 @@ if (res.has_value() && (*res >= 0)) { /* consume *res */ }
 
 **Kind:** `Function` | **Ordinal:** `662` | **RVA:** `0x1A8C0` | **CC:** `stdcall` | **x86 stack:** `16B` | [Microsoft Learn](https://learn.microsoft.com/en-us/windows/win32/api/shlwapi/nf-shlwapi-pathcompactpathexa)
 
-Truncates a path to fit within a certain number of characters by replacing path components with ellipses.
+Truncates a path to fit across a certain number of characters by replacing path components with ellipses.
 
 - **Internal Behavior / Modes:** Validates nullable/required pointer parameter(s) before body execution.
 - **Direct Callees:** `ucrtbase!memset`, `kernel32!lstrlenAStub`, `shlwapi!StringCchCopyA`, `kernelbase!CharNextA`, `kernelbase!PathFindFileNameA`, `shlwapi!IsTrailByte`, `shlwapi!StringCchCatA`
@@ -14064,7 +14064,7 @@ if (res.has_value() && (*res >= 0)) { /* consume *res */ }
 
 **Kind:** `Function` | **Ordinal:** `663` | **RVA:** `0x26F0` | **CC:** `stdcall` | **x86 stack:** `16B` | [Microsoft Learn](https://learn.microsoft.com/en-us/windows/win32/api/shlwapi/nf-shlwapi-pathcompactpathexw)
 
-Truncates a path to fit within a certain number of characters by replacing path components with ellipses.
+Truncates a path to fit across a certain number of characters by replacing path components with ellipses.
 
 - **Internal Behavior / Modes:** Validates nullable/required pointer parameter(s) before body execution.
 - **Direct Callees:** `ucrtbase!memset`, `kernel32!lstrlenWStub`, `kernelbase!PathFindFileNameW`, `shlwapi!StringCchCopyW`, `shlwapi!StringCchCatW`
@@ -14090,7 +14090,7 @@ if (res.has_value() && (*res >= 0)) { /* consume *res */ }
 
 **Kind:** `Function` | **Ordinal:** `664` | **RVA:** `0xFCF0` | **CC:** `stdcall` | **x86 stack:** `12B` | [Microsoft Learn](https://learn.microsoft.com/en-us/windows/win32/api/shlwapi/nf-shlwapi-pathcompactpathw)
 
-Truncates a file path to fit within a given pixel width by replacing path components with ellipses.
+Truncates a file path to fit across a given pixel width by replacing path components with ellipses.
 
 - **Internal Behavior / Modes:** Validates nullable/required pointer parameter(s) before body execution.
 - **Direct Callees:** `user32!GetDC`, `kernel32!lstrlenWStub`, `gdi32!GetTextExtentPointWStub`, `gdi32!GetGlyphIndicesW`, `kernelbase!PathFindFileNameW`, `shlwapi!StringCchCopyW`, `gdi32!GetTextExtentExPointIStub`, `user32!ReleaseDC`
@@ -14218,7 +14218,7 @@ if (res.has_value() && (*res >= 0)) { /* consume *res */ }
 
 **Kind:** `Function` | **Ordinal:** `446` | **RVA:** `0x8750` | **CC:** `stdcall` | **x86 stack:** `8B`
 
-Executes Win32/Shell path utility `file exists and attributes w` operation in `shlwapi.dll` (UTF-16 wide-character variant); delegates to `kernelbase!SetErrorMode`, `kernelbase!GetFileAttributesW`, `kernelbase!PathIsUNCServerW`, `kernelbase!PathIsUNCServerShareW`; reaches syscall(s) `NtQueryInformationProcess`, `NtSetInformationProcess`, `NtAlertThreadByThreadIdEx`.
+Routine `PathFileExistsAndAttributesW` in the Shell Lightweight Utility library (`shlwapi.dll`) implements file exists and attributes (UTF-16 wide-character variant); invokes `kernelbase!SetErrorMode`, `kernelbase!GetFileAttributesW`, `kernelbase!PathIsUNCServerW`; reaches syscall(s) `NtQueryInformationProcess`, `NtSetInformationProcess`.
 
 - **Internal Behavior / Modes:** Validates nullable/required pointer parameter(s) before body execution.
 - **Direct Callees:** `kernelbase!SetErrorMode`, `kernelbase!GetFileAttributesW`, `kernelbase!PathIsUNCServerW`, `kernelbase!PathIsUNCServerShareW`, `mpr!WNetGetResourceInformationW`
@@ -14229,7 +14229,7 @@ Executes Win32/Shell path utility `file exists and attributes w` operation in `s
 | # | Parameter | Type | Dir | Size (x64/x86) | Description |
 | ---: | :--- | :--- | :---: | :---: | :--- |
 | 0 | `pszPath` | `wchar_t*` | `in, opt` | `8/4B` | Pointer to a writable UTF-16LE wide-character buffer for path. |
-| 1 | `outValue` | `std::uint32_t*` | `out` | `8/4B` | Pointer (`std::uint32_t*`) to caller-supplied storage receiving out value on output. |
+| 1 | `shellValueOut` | `std::uint32_t*` | `out` | `8/4B` | Writable `std::uint32_t*` destination populated by `PathFileExistsAndAttributesW` with Shell item, path, or association output data. |
 
 - **Returns:** Returns `std::uintptr_t`.
 - **Possible Error / Status Codes:** `ERROR_BAD_LENGTH`, `ERROR_ACCESS_DENIED`, `ERROR_NOT_SUPPORTED`, `ERROR_INVALID_PARAMETER`, `ERROR_OBJECT_NAME_EXISTS`, `ERROR_PRIVILEGE_NOT_HELD`, `ERROR_NOT_ENOUGH_MEMORY`, `ERROR_NO_SYSTEM_RESOURCES`, `ERROR_BAD_NETPATH`, `ERROR_TRANSACTIONAL_CONFLICT`, `STATUS_SUCCESS`, `STATUS_INFO_LENGTH_MISMATCH`, `STATUS_PROCESS_IS_TERMINATING`, `STATUS_NOT_SUPPORTED`, `STATUS_INVALID_INFO_CLASS`, `STATUS_INVALID_PARAMETER`, `STATUS_OBJECT_NAME_EXISTS`, `STATUS_ACCESS_DENIED`
@@ -16630,25 +16630,32 @@ const bool retired = (desc != nullptr) && CbNt::Layers::IsRetiredForwarder(*desc
 
 **Kind:** `Function` | **Ordinal:** `16` | **RVA:** `0x19710` | **CC:** `stdcall` | **x86 stack:** `16B` | [Microsoft Learn](https://learn.microsoft.com/en-us/windows/win32/api/shlwapi/nf-shlwapi-shcreatethread)
 
-Creates a thread. In `shlwapi.dll`, it accepts 4 parameter(s) (`pfnThreadProc`, `pData`, `flags`, `pfnCallback`); delegates to `shcore!SHCreateThread`; returns `std::int32_t`.
+Starts a Shell worker without giving the caller a join handle. A supplied initializer runs before the worker with the same context. A nonzero return reports successful dispatch. It does not guarantee that the asynchronous work has finished.
 
-- **Internal Behavior / Modes:** Thin forwarding/tail-call wrapper delegating directly to inner implementation.
+- **Observed behavior:** On build 26340.10032 the initializer and worker shared a context. The worker observed the requested MTA.
+- **Observed behavior:** CTF_INSIST is documented only with a null initializer. When combined with an initializer in these tests, the worker ran inline on the caller, the initializer did not run and the call returned TRUE.
+- **Internal Behavior / Modes:** Start a worker with a null context and no initializer. Check its thread ID and the null data pointer.; Initialize COM in the MTA and verify that both callbacks use the same worker thread and context.; Combine CTF_INSIST with an initializer and observe inline fallback with no initialization callback.; Pass no worker procedure with CTF_THREAD_REF and verify FALSE with ERROR_INVALID_PARAMETER..
 - **Direct Callees:** `shcore!SHCreateThread`
 - **Callers (131 across corpus):** `bthpancontexthandler!sub_180008CAC`, `bthpancontexthandler!sub_18000FAF0`, `bthpancontexthandler!sub_180011F40`, `connectedaccountstate!LiveIdShellExecuteCommandHost::LaunchBrowser`, `cscui!CPinProgressDialog::Run`, `cscui!CSyncHandlerSetupDialog::Run`
-- **Signature:** `std::int32_t CBNT_WINAPI SHCreateThread(void* pfnThreadProc, void* pData, std::uint32_t flags, void* pfnCallback)`
+- **Signature:** `std::int32_t CBNT_WINAPI SHCreateThread(LPTHREAD_START_ROUTINE pfnThreadProc, void* pData, std::uint32_t flags, LPTHREAD_START_ROUTINE pfnCallback)`
 
 | # | Parameter | Type | Dir | Size (x64/x86) | Description |
 | ---: | :--- | :--- | :---: | :---: | :--- |
-| 0 | `pfnThreadProc` | `void*` | `in` | `8/4B` | Type: LPTHREAD_START_ROUTINE A pointer to an application-defined function of the LPTHREAD_START_ROUTINE type. |
-| 1 | `pData` | `void*` | `in, opt` | `8/4B` | Type: void* A pointer to an optional application-defined data structure that contains initialization data. It is passed to the function pointed to by pfnThreadProc and, optionally, pfnCallback . This value can be NULL . |
-| 2 | `flags` | `std::uint32_t` | `in` | `4/4B` | Type: SHCT_FLAGS The flags that control the behavior of the function. One or more of the CTF constants. |
-| 3 | `pfnCallback` | `void*` | `in, opt` | `8/4B` | Type: LPTHREAD_START_ROUTINE A pointer to an optional application-defined function of the LPTHREAD_START_ROUTINE type. |
+| 0 | `pfnThreadProc` | `LPTHREAD_START_ROUTINE` | `in` | `8/4B` | Worker entry point. Receives pData once and returns a DWORD thread exit code. |
+| 1 | `pData` | `void*` | `in, opt` | `8/4B` | Borrowed application context forwarded unchanged to both procedures. Keep it alive until the worker finishes. |
+| 2 | `flags` | `std::uint32_t` | `in` | `4/4B` | SHCT_FLAGS option mask. Zero uses the default startup behavior. CTF_COINIT_MTA initializes a multithreaded COM apartment. |
+| 3 | `pfnCallback` | `LPTHREAD_START_ROUTINE` | `in, opt` | `8/4B` | Optional initializer run on the new thread before the worker. The creator waits for this call to return. |
 
-- **Returns:** Type: BOOL Returns TRUE if the thread is successfully created, or FALSE otherwise. On failure, use GetLastError to retrieve the specific error value as shown here.
-- **Status and boundary behavior** Propagates return/error status from invoked callee(s).
+- **Returns:** TRUE on successful dispatch, FALSE on failure. The BOOL result is independent of the worker's exit code.
+- **Status and boundary behavior** A null worker procedure with CTF_THREAD_REF returned FALSE and set ERROR_INVALID_PARAMETER.
 ```cpp
-const auto res = CbNt::Layers::ShlwApi::InvokeSHCreateThread(nullptr, nullptr, 0U, nullptr);
-if (res.has_value() && (*res >= 0)) { /* consume *res */ }
+DWORD WINAPI Finish(void*) { return 37U; }
+
+bool StartWork()
+{
+    const auto started = CbNt::Layers::ShlwApi::InvokeSHCreateThread(&Finish, nullptr, 0U, nullptr);
+    return started && *started != FALSE;
+}
 ```
 
 ### `shlwapi!SHCreateThreadRef`
@@ -16680,34 +16687,46 @@ if (res.has_value() && (*res >= 0)) { /* consume *res */ }
 
 **Kind:** `Function` | **Ordinal:** `615` | **RVA:** `0x19730` | **CC:** `stdcall` | **x86 stack:** `20B` | [Microsoft Learn](https://learn.microsoft.com/en-us/windows/win32/api/shlwapi/nf-shlwapi-shcreatethreadwithhandle)
 
-Creates a new thread and retrieves its handle. In `shlwapi.dll`, it accepts 5 parameter(s) (`pfnThreadProc`, `pData`, `flags`, `pfnCallback` (+1 more)); delegates to `shcore!SHCreateThreadWithHandle`; returns `std::int32_t`.
+Starts a Shell worker and returns its thread handle through pHandle. A supplied initializer runs before the worker with the same context. A nonzero return reports successful dispatch. It does not guarantee that the asynchronous work has finished.
 
-- **Internal Behavior / Modes:** Thin forwarding/tail-call wrapper delegating directly to inner implementation.
+- **Observed behavior:** On build 26340.10032 the initializer and worker shared a context. The worker observed the requested MTA.
+- **Observed behavior:** CTF_INSIST is documented only with a null initializer. When combined with an initializer in these tests, the worker ran inline on the caller, the initializer did not run and the call returned TRUE. The handle remained null.
+- **Documentation difference** Learn marks pHandle optional. On the x64 and Win32 images tested here, the call returned FALSE with a null pHandle, a non-null worker and initializer, and CTF_COINIT_MTA. The last-error sentinel remained unchanged.
+- **Internal Behavior / Modes:** Start a worker with a null context and no initializer. Check its thread ID and its exit code through the returned handle.; Initialize COM in the MTA and verify that both callbacks use the same worker thread and context.; Combine CTF_INSIST with an initializer and observe inline fallback with no initialization callback.; Omit the thread handle output and verify FALSE, unchanged last error and no callbacks..
 - **Direct Callees:** `shcore!SHCreateThreadWithHandle`
 - **Callers (18 across corpus):** `cscui!CDeleteProgressDialog::_OnProgressCreated`, `cscui!CComTaskThread<CCscComTaskContext>::_StartThread`, `cscui!CComTaskThread<CCscUiComTaskContext>::_StartThread`, `devicecenter!CComTaskThread<...>::_StartThread`, `devicepairingfolder!CComTaskThread<CBluewireTaskContext>::_StartThread`, `fhcpl!CHistoryVaultCore::CheckTargetConnectionAsync`
-- **Signature:** `std::int32_t CBNT_WINAPI SHCreateThreadWithHandle(void* pfnThreadProc, void* pData, std::uint32_t flags, void* pfnCallback, HANDLE* pHandle)`
+- **Signature:** `std::int32_t CBNT_WINAPI SHCreateThreadWithHandle(LPTHREAD_START_ROUTINE pfnThreadProc, void* pData, std::uint32_t flags, LPTHREAD_START_ROUTINE pfnCallback, HANDLE* pHandle)`
 
 | # | Parameter | Type | Dir | Size (x64/x86) | Description |
 | ---: | :--- | :--- | :---: | :---: | :--- |
-| 0 | `pfnThreadProc` | `void*` | `in` | `8/4B` | Type: LPTHREAD_START_ROUTINE A pointer to an application-defined function of type LPTHREAD_START_ROUTINE . |
-| 1 | `pData` | `void*` | `in, opt` | `8/4B` | Type: void* A pointer to an optional application-defined data structure that contains initialization data. It is passed to the function pointed to by pfnThreadProc and, optionally, the function pointed to by pfnCallback . |
-| 2 | `flags` | `std::uint32_t` | `in` | `4/4B` | Type: SHCT_FLAGS Flags that control the behavior of the function; one or more of the CTF constants. |
-| 3 | `pfnCallback` | `void*` | `in, opt` | `8/4B` | Type: LPTHREAD_START_ROUTINE A pointer to an optional application-defined function of type LPTHREAD_START_ROUTINE . |
-| 4 | `pHandle` | `HANDLE*` | `out, opt` | `8/4B` | Type: HANDLE* A pointer to the HANDLE of the created thread. When it is no longer needed, this handle should be closed by calling the CloseHandle function. This value can be NULL . |
+| 0 | `pfnThreadProc` | `LPTHREAD_START_ROUTINE` | `in` | `8/4B` | Worker entry point. Receives pData once and returns a DWORD thread exit code. |
+| 1 | `pData` | `void*` | `in, opt` | `8/4B` | Borrowed application context forwarded unchanged to both procedures. Keep it alive until the worker finishes. |
+| 2 | `flags` | `std::uint32_t` | `in` | `4/4B` | SHCT_FLAGS option mask. Zero uses the default startup behavior. CTF_COINIT_MTA initializes a multithreaded COM apartment. |
+| 3 | `pfnCallback` | `LPTHREAD_START_ROUTINE` | `in, opt` | `8/4B` | Optional initializer run on the new thread before the worker. The creator waits for this call to return. |
+| 4 | `pHandle` | `HANDLE*` | `out, opt` | `8/4B` | Receives an owned thread handle for an asynchronous start. Wait for completion as needed and close it once. |
 
-- **Returns:** Type: BOOL TRUE if the thread is successfully created; otherwise, FALSE
-- **Possible Error / Status Codes:** `S_OK`
+- **Returns:** TRUE on successful dispatch, FALSE on failure. The BOOL result is independent of the worker's exit code.
+- **Status and boundary behavior** Omitting pHandle returned FALSE and preserved the preexisting ERROR_BUSY value.
 ```cpp
-HANDLE pHandleVal{};
-const auto res = CbNt::Layers::ShlwApi::InvokeSHCreateThreadWithHandle(nullptr, nullptr, 0U, nullptr, &pHandleVal);
-if (res.has_value() && (*res >= 0)) { /* consume *res */ }
+DWORD WINAPI Finish(void*) { return 37U; }
+
+bool StartWork()
+{
+    HANDLE thread = nullptr;
+    const auto started = CbNt::Layers::ShlwApi::InvokeSHCreateThreadWithHandle(&Finish, nullptr, 0U, nullptr, &thread);
+    if (!started || !*started || !thread) return false;
+    const bool joined = WaitForSingleObject(thread, 10000U) == WAIT_OBJECT_0;
+    DWORD code = 0;
+    const bool finished = joined && GetExitCodeThread(thread, &code) && code == 37U;
+    return CloseHandle(thread) && finished;
+}
 ```
 
 ### `shlwapi!SHCreateWorkerWindowW`
 
 **Kind:** `Function` | **Ordinal:** `278` | **RVA:** `0x11DA0` | **CC:** `stdcall` | **x86 stack:** `24B`
 
-Creates worker window w within the Windows Shell (UTF-16 wide-character variant); delegates to `shcore!SHCreateWorkerWindowW`.
+Routine `SHCreateWorkerWindowW` in the Shell Lightweight Utility library (`shlwapi.dll`) creates worker window (UTF-16 wide-character variant); invokes `shcore!SHCreateWorkerWindowW` and returns object handle.
 
 - **Internal Behavior / Modes:** Thin forwarding/tail-call wrapper delegating directly to inner implementation.
 - **Direct Callees:** `shcore!SHCreateWorkerWindowW`
@@ -17227,7 +17246,7 @@ if (res.has_value() && (*res >= 0)) { /* consume *res */ }
 
 **Kind:** `Function` | **Ordinal:** `204` | **RVA:** `0x7610` | **CC:** `stdcall` | **x86 stack:** `8B`
 
-Tests whether child or self within the Windows Shell; delegates to `user32!IsChild` (determines whether a window is a child window or descendant window of a specified parent window); reaches syscall(s) `NtAlertThreadByThreadIdEx`, `NtQueryVirtualMemory`, `NtSetInformationThread`.
+Routine `SHIsChildOrSelf` in the Shell Lightweight Utility library (`shlwapi.dll`) tests whether child or self; invokes `user32!IsChild`; reaches syscall(s) `NtAlertThreadByThreadIdEx`, `NtQueryVirtualMemory` and returns HRESULT.
 
 - **Internal Behavior / Modes:** Straight-line execution (~7 decompiled lines, zero internal branches).
 - **Direct Callees:** `user32!IsChild`
@@ -17474,7 +17493,7 @@ if (res.has_value() && (*res != nullptr)) { /* consume *res */ }
 
 **Kind:** `Function` | **Ordinal:** `281` | **RVA:** `0xC520` | **CC:** `stdcall` | **x86 stack:** `16B`
 
-Packs disp params v within the Windows Shell; delegates to `ucrtbase!memset` (fills the first `count` bytes of a memory block with a specified byte value).
+Routine `SHPackDispParamsV` in the Shell Lightweight Utility library (`shlwapi.dll`) implements pack disp params v; invokes `ucrtbase!memset`; reports status codes such as `S_OK` and returns HRESULT.
 
 - **Internal Behavior / Modes:** Dispatches `switch (v9)` across 3 case(s) (incl. `9`, `13`, `11`); Validates nullable/required pointer parameter(s) before body execution.
 - **Direct Callees:** `ucrtbase!memset`
@@ -17483,7 +17502,7 @@ Packs disp params v within the Windows Shell; delegates to `ucrtbase!memset` (fi
 
 | # | Parameter | Type | Dir | Size (x64/x86) | Description |
 | ---: | :--- | :--- | :---: | :---: | :--- |
-| 0 | `contextValue` | `std::uintptr_t` | `in, opt` | `8/4B` | Value parameter (`std::uintptr_t`) specifying context value. |
+| 0 | `shellState` | `std::uintptr_t` | `in, opt` | `8/4B` | `std::uintptr_t` structure address dereferenced by `SHPackDispParamsV` to read Shell item, path, or association fields. |
 | 1 | `dst` | `void*` | `inout` | `8/4B` | Pointer (`void*`) referencing dst storage. |
 | 2 | `flags` | `std::uint32_t` | `in` | `4/4B` | Bitmask or mode selector (`std::uint32_t`) controlling flags behavior. |
 | 3 | `va` | `std::uint16_t*` | `in` | `8/4B` | Pointer to a writable UTF-16LE wide-character buffer for va. |
@@ -17499,7 +17518,7 @@ if (res.has_value() && (*res >= 0)) { /* consume *res */ }
 
 **Kind:** `Function` | **Ordinal:** `236` | **RVA:** `0x2D50` | **CC:** `stdcall` | **x86 stack:** `4B`
 
-Pins dll of clsid within the Windows Shell; delegates to `shlwapi!SHStringFromGUIDW`, `shlwapi!SHIsCurrentAppElevated`, `shlwapi!StringCchCopyW`, `kernelbase!RegOpenKeyExW`; reaches syscall(s) `NtAlertThreadByThreadIdEx`, `NtTerminateProcess`, `NtWaitForAlertByThreadId`.
+Routine `SHPinDllOfCLSID` in the Shell Lightweight Utility library (`shlwapi.dll`) pins dll of CLSID; invokes `shlwapi!SHStringFromGUIDW`, `shlwapi!SHIsCurrentAppElevated`, `shlwapi!StringCchCopyW`; reaches syscall(s) `NtAlertThreadByThreadIdEx`, `NtTerminateProcess`.
 
 - **Internal Behavior / Modes:** Validates nullable/required pointer parameter(s) before body execution.
 - **Direct Callees:** `shlwapi!SHStringFromGUIDW`, `shlwapi!SHIsCurrentAppElevated`, `shlwapi!StringCchCopyW`, `kernelbase!RegOpenKeyExW`, `shcore!SHQueryValueExW`, `kernelbase!LoadLibraryExW`, `kernelbase!RegCloseKey`
@@ -17522,7 +17541,7 @@ if (res.has_value() && (*res != nullptr)) { /* consume *res */ }
 
 **Kind:** `Function` | **Ordinal:** `567` | **RVA:** `0x317E0` | **CC:** `stdcall` | **x86 stack:** `12B`
 
-Executes Windows Shell `property bag read str alloc` operation in `shlwapi.dll`; delegates to `propsys!PSPropertyBag_ReadStrAlloc`.
+Routine `SHPropertyBag_ReadStrAlloc` in the Shell Lightweight Utility library (`shlwapi.dll`) implements property bag read str alloc; invokes `propsys!PSPropertyBag_ReadStrAlloc` and returns HRESULT.
 
 - **Internal Behavior / Modes:** Thin forwarding/tail-call wrapper delegating directly to inner implementation.
 - **Direct Callees:** `propsys!PSPropertyBag_ReadStrAlloc`
@@ -17545,7 +17564,7 @@ if (res.has_value() && (*res >= 0)) { /* consume *res */ }
 
 **Kind:** `Function` | **Ordinal:** `570` | **RVA:** `0x318A0` | **CC:** `stdcall` | **x86 stack:** `12B`
 
-Executes Windows Shell `property bag write bstr` operation in `shlwapi.dll`; delegates to `propsys!PSPropertyBag_WriteBSTR`.
+Routine `SHPropertyBag_WriteBSTR` in the Shell Lightweight Utility library (`shlwapi.dll`) implements property bag write BSTR; invokes `propsys!PSPropertyBag_WriteBSTR` and returns HRESULT.
 
 - **Internal Behavior / Modes:** Thin forwarding/tail-call wrapper delegating directly to inner implementation.
 - **Direct Callees:** `propsys!PSPropertyBag_WriteBSTR`
@@ -18643,7 +18662,7 @@ if (res.has_value() && (*res >= 0)) { /* consume *res */ }
 
 **Kind:** `Function` | **Ordinal:** `826` | **RVA:** `0x3A310` | **CC:** `stdcall` | **x86 stack:** `8B`
 
-Registers validate template within the Windows Shell; delegates to `kernelbase!GetModuleFileNameW`, `kernelbase!GetModuleHandleExW`, `ucrtbase!memset`, `kernelbase!PathFindFileNameW`; reaches syscall(s) `NtAlertThreadByThreadIdEx`, `NtTerminateProcess`, `NtWaitForAlertByThreadId`.
+Routine `SHRegisterValidateTemplate` in the Shell Lightweight Utility library (`shlwapi.dll`) registers validate template; invokes `kernelbase!GetModuleFileNameW`, `kernelbase!GetModuleHandleExW`, `ucrtbase!memset`; reaches syscall(s) `NtAlertThreadByThreadIdEx`, `NtTerminateProcess` and returns HRESULT.
 
 - **Internal Behavior / Modes:** Executes 3 conditional branch(es) and 0 loop(s) across ~35 decompiled lines.
 - **Direct Callees:** `kernelbase!GetModuleFileNameW`, `kernelbase!GetModuleHandleExW`, `ucrtbase!memset`, `kernelbase!PathFindFileNameW`, `shlwapi!SHTraceSQMCreateStringStreamEntry`, `shlwapi!SHTraceSQMStream`
@@ -18683,7 +18702,7 @@ if (res.has_value() && (*res >= 0)) { /* consume *res */ }
 
 **Kind:** `Function` | **Ordinal:** `467` | **RVA:** `0x22760` | **CC:** `stdcall` | **x86 stack:** `8B`
 
-Runs indirect reg client command within the Windows Shell; delegates to `shlwapi!StringCchPrintfW`, `advapi32!RegQueryValueW`, `kernelbase!RegOpenKeyExW`, `kernelbase!RegCloseKey`; reaches syscall(s) `NtAlertThreadByThreadIdEx`, `NtTerminateProcess`, `NtWaitForAlertByThreadId`.
+Routine `SHRunIndirectRegClientCommand` in the Shell Lightweight Utility library (`shlwapi.dll`) runs indirect reg client command; invokes `shlwapi!StringCchPrintfW`, `advapi32!RegQueryValueW`, `kernelbase!RegOpenKeyExW`; reaches syscall(s) `NtAlertThreadByThreadIdEx`, `NtTerminateProcess` and returns HRESULT.
 
 - **Internal Behavior / Modes:** Handles standard pseudo-handle(s): `HKEY_CURRENT_USER`, `HKEY_LOCAL_MACHINE`; Validates nullable/required pointer parameter(s) before body execution.
 - **Direct Callees:** `shlwapi!StringCchPrintfW`, `advapi32!RegQueryValueW`, `kernelbase!RegOpenKeyExW`, `kernelbase!RegCloseKey`, `shlwapi!RunIndirectRegCommand`
@@ -18693,7 +18712,7 @@ Runs indirect reg client command within the Windows Shell; delegates to `shlwapi
 | # | Parameter | Type | Dir | Size (x64/x86) | Description |
 | ---: | :--- | :--- | :---: | :---: | :--- |
 | 0 | `window` | `HWND` | `in` | `8/4B` | Handle (`HWND`) identifying the target window. |
-| 1 | `contextValue` | `std::uintptr_t` | `in, opt` | `8/4B` | Value parameter (`std::uintptr_t`) specifying context value. |
+| 1 | `shellAttribute` | `std::uintptr_t` | `in, opt` | `8/4B` | `std::uintptr_t` argument forwarded by `SHRunIndirectRegClientCommand` directly into `StringCchPrintfW` (slot 3) during Shell item, path, or association processing. |
 
 - **Returns:** `HRESULT` / `SECURITY_STATUS` (`0` = `S_OK` / `ERROR_SUCCESS`; negative values indicate failure) or boolean/count per API convention.
 - **Possible Error / Status Codes:** `S_OK`, `ERROR_SUCCESS`, `ERROR_MORE_DATA`, `ERROR_INVALID_HANDLE`, `ERROR_STACK_BUFFER_OVERRUN`, `ERROR_INVALID_PARAMETER`, `ERROR_CALL_NOT_IMPLEMENTED`, `ERROR_NOT_OWNER`, `ERROR_ACCESS_DENIED`, `ERROR_FILE_NOT_FOUND`, `ERROR_NOACCESS`, `STATUS_SINGLE_STEP`, `STATUS_GUARD_PAGE_VIOLATION`, `STATUS_DATATYPE_MISALIGNMENT`, `STATUS_BREAKPOINT`, `STATUS_BUFFER_OVERFLOW`, `STATUS_NO_MORE_FILES`, `STATUS_WAKE_SYSTEM_DEBUGGER`, `STATUS_THREAD_IS_TERMINATING`
@@ -18977,7 +18996,7 @@ if (res.has_value() && (*res >= 0)) { /* consume *res */ }
 
 **Kind:** `Forwarded` | **Ordinal:** `218` | **CC:** `stdcall` | **x86 stack:** `16B` | **Forwards to:** `SHCORE.#151`
 
-Executes shcore.dll `#151` operation in `shcore.dll`; delegates to `shcore!#151`. (Forwarded directly from `shlwapi!SHUnicodeToAnsiCP` to `SHCORE.#151`.)
+Export `SHUnicodeToAnsiCP` in `shlwapi.dll` implements unicode to ANSI CP; it resolves at load time via PE export forwarding to `SHCORE.#151`; reaches `shcore!#151`.
 
 - **Internal Behavior / Modes:** PE export forwarder resolving to `shcore!#151`.
 - **Direct Callees:** `shcore!#151`
@@ -19077,7 +19096,7 @@ if (auto fn = CbNt::Layers::ShlwApi::ResolveShellMessageBoxA(); fn.has_value())
 
 **Kind:** `Function` | **Ordinal:** `835` | **RVA:** `0x23D00` | **CC:** `cdecl` | **x86 stack:** `0B`
 
-Executes Shell lightweight utilities `shell message box internal` operation in `shlwapi.dll`; delegates to `shlwapi!_ShellMessageBoxImpl`.
+Routine `ShellMessageBoxInternal` in the Shell Lightweight Utility library (`shlwapi.dll`) implements shell message box internal; invokes `shlwapi!_ShellMessageBoxImpl` and returns HRESULT.
 
 - **Internal Behavior / Modes:** Straight-line execution (~17 decompiled lines, zero internal branches).
 - **Direct Callees:** `shlwapi!_ShellMessageBoxImpl`

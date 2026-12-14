@@ -284,7 +284,7 @@ if (res.has_value() && (*res != 0)) { /* consume *res */ }
 
 **Kind:** `OrdinalOnly` | **Ordinal:** `2000` | **RVA:** `0x73AF0` | **CC:** `stdcall` | **x86 stack:** `16B`
 
-Executes CryptoAPI X.509/ASN.1 `pfx get protected password blob` operation in `crypt32.dll` (exported by ordinal `#2000`; PDB symbol `PfxGetProtectedPasswordBlob`); delegates to `crypt32!_PfxGetNotEncryptedInfo`, `crypt32!PfxCloseHandle`, `crypt32!PfxGetProtectedPasswordBlobBySafeBag`; reaches syscall(s) `NtAlertThreadByThreadIdEx`, `NtQueryVirtualMemory`, `NtSetInformationThread`; propagates failure codes via `SetLastError()`.
+By-ordinal export `PfxGetProtectedPasswordBlob` (ordinal #2000) in `crypt32.dll` implements pfx get protected password blob; invokes `crypt32!_PfxGetNotEncryptedInfo`, `ntdll!RtlSetLastWin32Error`, `crypt32!PfxCloseHandle`; reaches syscall(s) `NtAlertThreadByThreadIdEx`, `NtQueryVirtualMemory`.
 
 - **Internal Behavior / Modes:** Reports failure details via thread-local `SetLastError` / `RtlSetLastWin32Error`; Validates nullable/required pointer parameter(s) before body execution.
 - **Direct Callees:** `crypt32!_PfxGetNotEncryptedInfo`, `ntdll!RtlSetLastWin32Error`, `crypt32!PfxCloseHandle`, `crypt32!PfxGetProtectedPasswordBlobBySafeBag`
@@ -294,10 +294,10 @@ Executes CryptoAPI X.509/ASN.1 `pfx get protected password blob` operation in `c
 
 | # | Parameter | Type | Dir | Size (x64/x86) | Description |
 | ---: | :--- | :--- | :---: | :---: | :--- |
-| 0 | `param` | `std::uintptr_t` | `in` | `8/4B` | Value parameter (`std::uintptr_t`) specifying param. |
+| 0 | `__int64` | `std::uintptr_t` | `in` | `8/4B` | `std::uintptr_t` argument (`__int64`) recovered from cross-module export declaration for CryptoAPI certificate routine `Ordinal_2000`. |
 | 1 | `value` | `std::int32_t` | `in` | `4/4B` | Value parameter (`std::int32_t`) specifying value. |
 | 2 | `outPointer` | `void**` | `out` | `8/4B` | Address of a pointer variable (`void**`) that receives the returned out pointer. |
-| 3 | `outValue` | `std::uint32_t*` | `out` | `8/4B` | Pointer (`std::uint32_t*`) to caller-supplied storage receiving out value on output. |
+| 3 | `cryptValueOut` | `std::uint32_t*` | `out` | `8/4B` | Writable `std::uint32_t*` destination populated by `Ordinal_2000` with CryptoAPI certificate output data. |
 
 - **Returns:** `std::int32_t`: non-zero on success; `0` on failure with `GetLastError()` populated.
 - **Possible Error / Status Codes:** `CRYPT_E_NOT_FOUND`, `STATUS_STACK_BUFFER_OVERRUN`, `STATUS_INVALID_PARAMETER`, `STATUS_NOT_IMPLEMENTED`, `STATUS_RESOURCE_NOT_OWNED`, `STATUS_THREAD_IS_TERMINATING`, `STATUS_SUCCESS`, `STATUS_ACCESS_DENIED`, `STATUS_NOT_SUPPORTED`
@@ -1930,7 +1930,7 @@ The CertGetCRLContextProperty function gets an extended property for the specifi
 | 0 | `CNGHashAlgid` | `const wchar_t*` | `in` | `8/4B` | A pointer to the CRL_CONTEXT structure. |
 | 1 | `flags` | `std::uint32_t` | `in` | `4/4B` | Identifies the property to be retrieved. Currently defined identifiers and the data type to be returned in pvData are listed in the following table. |
 | 2 | `context` | `void*` | `out` | `8/4B` | A pointer to a buffer to receive the data as determined by dwPropId . Structures pointed to by members of a structure returned are also returned following the base structure. |
-| 3 | `outValue` | `std::uint32_t*` | `inout` | `8/4B` | A pointer to a DWORD value specifying the size, in bytes, of the buffer pointed to by the pvData parameter. |
+| 3 | `pcbData` | `std::uint32_t*` | `inout` | `8/4B` | `std::uint32_t*` argument forwarded by `CertGetCRLContextProperty` directly into `GetProperty` (slot 3) during CryptoAPI certificate or message processing. |
 
 - **Returns:** If the function succeeds, the return value is TRUE . If the function fails, the return value is FALSE . Note that errors from the called function CryptHashCertificate can be propagated to this function. For extended error information, call GetLastError . Some possible error codes follow.
 - **Possible Error / Status Codes:** `CRYPT_E_NOT_FOUND`, `ERROR_MORE_DATA`
@@ -1983,7 +1983,7 @@ The CertGetCTLContextProperty function retrieves an extended property of a certi
 | 0 | `inputBuffer` | `const void*` | `in` | `8/4B` | A pointer to the CTL_CONTEXT structure. |
 | 1 | `flags` | `std::uint32_t` | `in` | `4/4B` | Identifies the property to be retrieved. Currently defined identifiers and the data type to be returned in pvData are listed in the following table. |
 | 2 | `context` | `void*` | `out` | `8/4B` | A pointer to a buffer to receive the data as determined by dwPropId . Structures pointed to by members of a structure returned are also returned following the base structure. |
-| 3 | `outValue` | `std::uint32_t*` | `inout` | `8/4B` | A pointer to a DWORD value specifying the size, in bytes, of the buffer pointed to by the pvData parameter. |
+| 3 | `cryptoValueOut` | `std::uint32_t*` | `inout` | `8/4B` | Read-write `std::uint32_t*` CryptoAPI certificate or message state updated in place by `CertGetCTLContextProperty`. |
 
 - **Returns:** If the function succeeds, the return value is TRUE . If the function fails, the return value is FALSE . Errors from the called function, CryptHashCertificate , can be propagated to this function. For extended error information, call GetLastError . Some possible error codes follow.
 - **Possible Error / Status Codes:** `CRYPT_E_NOT_FOUND`, `ERROR_MORE_DATA`
@@ -2888,7 +2888,7 @@ The CertSerializeCRLStoreElement function serializes an encoded certificate revo
 | 0 | `inputBuffer` | `const void*` | `in` | `8/4B` | A pointer to the CRL_CONTEXT structure being serialized. |
 | 1 | `flags` | `std::uint32_t` | `in` | `4/4B` | Reserved for future use and must be zero. |
 | 2 | `outputData` | `std::uint8_t*` | `out` | `8/4B` | A pointer to a buffer to receive the serialized output, including the encoded CRL, and possibly its properties. |
-| 3 | `outValue` | `std::uint32_t*` | `inout` | `8/4B` | A pointer to a DWORD value specifying the size, in bytes, of the buffer pointed to by the pbElement parameter. |
+| 3 | `pcbElement` | `std::uint32_t*` | `inout` | `8/4B` | `std::uint32_t*` argument forwarded by `CertSerializeCRLStoreElement` directly into `SerializeContextElement` (slot 3) during CryptoAPI certificate or message processing. |
 
 - **Returns:** If the function succeeds, the return value is TRUE . If the function fails, the return value is FALSE . For extended error information, call GetLastError .
 - **Status and boundary behavior** Propagates return/error status from invoked callee(s).
@@ -2940,7 +2940,7 @@ The CertSerializeCertificateStoreElement function serializes a certificate conte
 | 0 | `inputBuffer` | `const void*` | `in` | `8/4B` | A pointer to the CERT_CONTEXT to be serialized. |
 | 1 | `flags` | `std::uint32_t` | `in` | `4/4B` | Reserved for future use and must be zero. |
 | 2 | `outputData` | `std::uint8_t*` | `out` | `8/4B` | A pointer to a buffer that receives the serialized output, including the encoded certificate and possibly its properties. |
-| 3 | `outValue` | `std::uint32_t*` | `inout` | `8/4B` | A pointer to a DWORD value specifying the size, in bytes, of the buffer pointed to by the pbElement parameter. |
+| 3 | `cryptoValueOut` | `std::uint32_t*` | `inout` | `8/4B` | Read-write `std::uint32_t*` CryptoAPI certificate or message state updated in place by `CertSerializeCertificateStoreElement`. |
 
 - **Returns:** If the function succeeds, the return value is TRUE . If the function fails, the return value is FALSE . For extended error information, call GetLastError .
 - **Status and boundary behavior** Propagates return/error status from invoked callee(s).
@@ -3396,7 +3396,7 @@ if (res.has_value() && (*res != 0)) { /* consume *res */ }
 
 **Kind:** `Function` | **Ordinal:** `1142` | **RVA:** `0xAB440` | **CC:** `stdcall` | **x86 stack:** `8B` | [Microsoft Learn](https://learn.microsoft.com/en-us/windows/win32/api/wincrypt/nf-wincrypt-certverifyvaliditynesting)
 
-The CertVerifyValidityNesting function verifies that a subject certificate's time validity nests correctly within its issuer's time validity.
+The CertVerifyValidityNesting function verifies that a subject certificate's time validity nests correctly across its issuer's time validity.
 
 - **Internal Behavior / Modes:** Executes 1 conditional branch(es) and 0 loop(s) across ~13 decompiled lines.
 - **Direct Callees:** `kernelbase!CompareFileTime`
@@ -4732,7 +4732,7 @@ if (res.has_value() && (*res != 0)) { /* consume *res */ }
 
 **Kind:** `Function` | **Ordinal:** `1189` | **RVA:** `0x10B320` | **CC:** `stdcall` | **x86 stack:** `12B`
 
-Loads sip within the CryptoAPI cryptographic; delegates to `crypt32!_Guid2Sz`, `crypt32!CryptGetOIDFunctionAddress`, `crypt32!CryptFreeOIDFunctionAddress`; reaches syscall(s) `NtAlertThreadByThreadIdEx`, `NtQueryVirtualMemory`, `NtSetInformationThread`; propagates failure codes via `SetLastError()`.
+Routine `CryptLoadSip` in the CryptoAPI certificate and PKI library (`crypt32.dll`) loads sip; invokes `ntdll!RtlSetLastWin32Error`, `crypt32!_Guid2Sz`, `crypt32!CryptGetOIDFunctionAddress`; reaches syscall(s) `NtAlertThreadByThreadIdEx`, `NtQueryVirtualMemory`.
 
 - **Internal Behavior / Modes:** Reports failure details via thread-local `SetLastError` / `RtlSetLastWin32Error`; Validates nullable/required pointer parameter(s) before body execution.
 - **Direct Callees:** `ntdll!RtlSetLastWin32Error`, `crypt32!_Guid2Sz`, `crypt32!CryptGetOIDFunctionAddress`, `crypt32!CryptFreeOIDFunctionAddress`
@@ -5244,7 +5244,7 @@ if (res.has_value() && (*res != 0)) { /* consume *res */ }
 
 **Kind:** `Function` | **Ordinal:** `1012` | **RVA:** `0xFEF90` | **CC:** `stdcall` | **x86 stack:** `4B`
 
-Executes CryptoAPI cryptographic `object locator free` operation in `crypt32.dll`; delegates to `kernelbase!GetLastError`, `crypt32!I_FreeCryptObjectElementAndRemoveFromTable`; reaches syscall(s) `NtAlertThreadByThreadIdEx`, `NtQueryVirtualMemory`, `NtSetInformationThread`; propagates failure codes via `SetLastError()`.
+Routine `CryptObjectLocatorFree` in the CryptoAPI certificate and PKI library (`crypt32.dll`) implements object locator free; invokes `kernelbase!GetLastError`, `crypt32!I_FreeCryptObjectElementAndRemoveFromTable`, `ntdll!RtlSetLastWin32Error`; reaches syscall(s) `NtAlertThreadByThreadIdEx`, `NtQueryVirtualMemory`.
 
 - **Internal Behavior / Modes:** Reports failure details via thread-local `SetLastError` / `RtlSetLastWin32Error`.
 - **Direct Callees:** `kernelbase!GetLastError`, `crypt32!I_FreeCryptObjectElementAndRemoveFromTable`, `ntdll!RtlSetLastWin32Error`
@@ -5266,7 +5266,7 @@ if (auto res = CbNt::Layers::Crypt32::InvokeCryptObjectLocatorFree(nullptr); !re
 
 **Kind:** `Function` | **Ordinal:** `1013` | **RVA:** `0xFEFE0` | **CC:** `stdcall` | **x86 stack:** `12B`
 
-Executes CryptoAPI cryptographic `object locator get` operation in `crypt32.dll`; delegates to `crypt32!I_CryptObjectLocatorGet`; reaches syscall(s) `NtAlertThreadByThreadIdEx`, `NtQueryVirtualMemory`, `NtSetInformationThread`; propagates failure codes via `SetLastError()`.
+Routine `CryptObjectLocatorGet` in the CryptoAPI certificate and PKI library (`crypt32.dll`) implements object locator get; invokes `crypt32!I_CryptObjectLocatorGet`, `ntdll!RtlSetLastWin32Error`; reaches syscall(s) `NtAlertThreadByThreadIdEx`, `NtQueryVirtualMemory`.
 
 - **Internal Behavior / Modes:** Reports failure details via thread-local `SetLastError` / `RtlSetLastWin32Error`; Validates nullable/required pointer parameter(s) before body execution.
 - **Direct Callees:** `crypt32!I_CryptObjectLocatorGet`, `ntdll!RtlSetLastWin32Error`
@@ -5291,7 +5291,7 @@ if (res.has_value() && (*res != nullptr)) { /* consume *res */ }
 
 **Kind:** `Function` | **Ordinal:** `1014` | **RVA:** `0xFF020` | **CC:** `stdcall` | **x86 stack:** `4B`
 
-Executes CryptoAPI cryptographic `object locator get content` operation in `crypt32.dll`; delegates to `crypt32!PkiAlloc`, `ucrtbase!memmove`, `crypt32!CertDuplicateStore`; reaches syscall(s) `NtAlertThreadByThreadIdEx`, `NtQueryVirtualMemory`, `NtSetInformationThread`; propagates failure codes via `SetLastError()`.
+Routine `CryptObjectLocatorGetContent` in the CryptoAPI certificate and PKI library (`crypt32.dll`) implements object locator get content; invokes `crypt32!PkiAlloc`, `ntdll!RtlSetLastWin32Error`, `ucrtbase!memmove`; reaches syscall(s) `NtAlertThreadByThreadIdEx`, `NtQueryVirtualMemory`.
 
 - **Internal Behavior / Modes:** Reports failure details via thread-local `SetLastError` / `RtlSetLastWin32Error`; Validates nullable/required pointer parameter(s) before body execution.
 - **Direct Callees:** `crypt32!PkiAlloc`, `ntdll!RtlSetLastWin32Error`, `ucrtbase!memmove`, `crypt32!CertDuplicateStore`
@@ -5314,7 +5314,7 @@ if (res.has_value() && (*res != nullptr)) { /* consume *res */ }
 
 **Kind:** `Function` | **Ordinal:** `1015` | **RVA:** `0xFF0D0` | **CC:** `stdcall` | **x86 stack:** `4B`
 
-Executes CryptoAPI cryptographic `object locator get updated` operation in `crypt32.dll`; delegates to `crypt32!I_CryptObjectLocatorGet`; reaches syscall(s) `NtAlertThreadByThreadIdEx`, `NtQueryVirtualMemory`, `NtSetInformationThread`; propagates failure codes via `SetLastError()`.
+Routine `CryptObjectLocatorGetUpdated` in the CryptoAPI certificate and PKI library (`crypt32.dll`) implements object locator get updated; invokes `ntdll!RtlSetLastWin32Error`, `crypt32!I_CryptObjectLocatorGet`; reaches syscall(s) `NtAlertThreadByThreadIdEx`, `NtQueryVirtualMemory`.
 
 - **Internal Behavior / Modes:** Reports failure details via thread-local `SetLastError` / `RtlSetLastWin32Error`; Validates nullable/required pointer parameter(s) before body execution.
 - **Direct Callees:** `ntdll!RtlSetLastWin32Error`, `crypt32!I_CryptObjectLocatorGet`
@@ -5337,7 +5337,7 @@ if (res.has_value() && (*res != nullptr)) { /* consume *res */ }
 
 **Kind:** `Function` | **Ordinal:** `1016` | **RVA:** `0xFF120` | **CC:** `stdcall` | **x86 stack:** `20B`
 
-Executes CryptoAPI cryptographic `object locator initialize` operation in `crypt32.dll`; delegates to `kernelbase!LocalAlloc`, `ntdll!RtlRunOnceInitialize`, `crypt32!CryptInitOIDFunctionSet`, `kernelbase!GetLastError`; reaches syscall(s) `NtAlertThreadByThreadIdEx`, `NtAllocateVirtualMemory`, `NtContinueEx`; propagates failure codes via `SetLastError()`.
+Routine `CryptObjectLocatorInitialize` in the CryptoAPI certificate and PKI library (`crypt32.dll`) implements object locator initialize; invokes `kernelbase!LocalAlloc`, `ntdll!RtlRunOnceInitialize`, `crypt32!CryptInitOIDFunctionSet`; reaches syscall(s) `NtAlertThreadByThreadIdEx`, `NtAllocateVirtualMemory`.
 
 - **Internal Behavior / Modes:** Reports failure details via thread-local `SetLastError` / `RtlSetLastWin32Error`; Dynamically allocates temporary or output heap memory.
 - **Direct Callees:** `kernelbase!LocalAlloc`, `ntdll!RtlRunOnceInitialize`, `crypt32!CryptInitOIDFunctionSet`, `kernelbase!GetLastError`, `crypt32!WPP_SF_Ds`, `crypt32!I_LocatorGetInitializeInfo`, `crypt32!I_CryptCreateLruCache`, `crypt32!WPP_SF_D`, `crypt32!CryptObjectLocatorRelease`, `ntdll!RtlSetLastWin32Error`
@@ -5364,7 +5364,7 @@ if (res.has_value() && (*res != nullptr)) { /* consume *res */ }
 
 **Kind:** `Function` | **Ordinal:** `1017` | **RVA:** `0xFF4A0` | **CC:** `stdcall` | **x86 stack:** `4B`
 
-Executes CryptoAPI cryptographic `object locator is changed` operation in `crypt32.dll`; invoked by `schannel!CCredentialGroup::RenewImplicitCertificates`.
+Routine `CryptObjectLocatorIsChanged` in the CryptoAPI certificate and PKI library (`crypt32.dll`) implements object locator is changed; is called by `schannel!CCredentialGroup::RenewImplicitCertificates`.
 
 - **Internal Behavior / Modes:** Validates nullable/required pointer parameter(s) before body execution.
 - **Callers (1 across corpus):** `schannel!CCredentialGroup::RenewImplicitCertificates`
@@ -5385,7 +5385,7 @@ if (res.has_value() && (*res != 0)) { /* consume *res */ }
 
 **Kind:** `Function` | **Ordinal:** `1018` | **RVA:** `0xFF4D0` | **CC:** `stdcall` | **x86 stack:** `8B`
 
-Executes CryptoAPI cryptographic `object locator release` operation in `crypt32.dll`; delegates to `kernelbase!GetLastError`, `ntdll!RtlAcquireSRWLockExclusive`, `ntdll!RtlReleaseSRWLockExclusive`, `crypt32!I_CryptFreeLruCache`; reaches syscall(s) `NtAlertThreadByThreadIdEx`, `NtTerminateProcess`, `NtWaitForAlertByThreadId`; synchronizes via `AcquireSRWLockExclusive`.
+Routine `CryptObjectLocatorRelease` in the CryptoAPI certificate and PKI library (`crypt32.dll`) implements object locator release; invokes `kernelbase!GetLastError`, `ntdll!RtlAcquireSRWLockExclusive`, `ntdll!RtlReleaseSRWLockExclusive`; reaches syscall(s) `NtAlertThreadByThreadIdEx`, `NtTerminateProcess`.
 
 - **Internal Behavior / Modes:** Reports failure details via thread-local `SetLastError` / `RtlSetLastWin32Error`; Acquires synchronization primitive(s): `AcquireSRWLockExclusive`.
 - **Synchronization / Locks:** `AcquireSRWLockExclusive`, `SRW Lock`
@@ -5678,7 +5678,7 @@ if (res.has_value() && (*res != 0)) { /* consume *res */ }
 
 **Kind:** `Function` | **Ordinal:** `1218` | **RVA:** `0x10B500` | **CC:** `stdcall` | **x86 stack:** `20B`
 
-Executes CryptoAPI cryptographic `sip get sealed digest` operation in `crypt32.dll`; delegates to `crypt32!_Guid2Sz`, `crypt32!CryptGetOIDFunctionAddress`, `crypt32!CryptFreeOIDFunctionAddress`; reaches syscall(s) `NtAlertThreadByThreadIdEx`, `NtQueryVirtualMemory`, `NtSetInformationThread`; propagates failure codes via `SetLastError()`.
+Routine `CryptSIPGetSealedDigest` in the CryptoAPI certificate and PKI library (`crypt32.dll`) implements SIP get sealed digest; invokes `crypt32!_Guid2Sz`, `crypt32!CryptGetOIDFunctionAddress`, `crypt32!CryptFreeOIDFunctionAddress`; reaches syscall(s) `NtAlertThreadByThreadIdEx`, `NtQueryVirtualMemory`.
 
 - **Internal Behavior / Modes:** Reports failure details via thread-local `SetLastError` / `RtlSetLastWin32Error`; Validates nullable/required pointer parameter(s) before body execution.
 - **Direct Callees:** `crypt32!_Guid2Sz`, `crypt32!CryptGetOIDFunctionAddress`, `crypt32!CryptFreeOIDFunctionAddress`, `ntdll!RtlSetLastWin32Error`
@@ -6036,7 +6036,7 @@ The CryptSignAndEncryptMessage function creates a hash of the specified content,
 | 4 | `inputData` | `const std::uint8_t*` | `in` | `8/4B` | A pointer to a buffer containing the content to be signed and encrypted. |
 | 5 | `flags2` | `std::uint32_t` | `in` | `4/4B` | The size, in bytes, of the pbToBeSignedAndEncrypted buffer. |
 | 6 | `outputData` | `std::uint8_t*` | `out` | `8/4B` | A pointer to a buffer to receive the encrypted and encoded message. This parameter can be NULL to set the size of this information for memory allocation purposes. For more information, see Retrieving Data of Unknown Length . |
-| 7 | `outValue` | `std::uint32_t*` | `inout` | `8/4B` | A pointer to DWORD specifying the size, in bytes, of the buffer pointed to by pbSignedAndEncryptedBlob . |
+| 7 | `pcbSignedAndEncryptedBlob` | `std::uint32_t*` | `inout` | `8/4B` | `std::uint32_t*` argument forwarded by `CryptSignAndEncryptMessage` directly into `CryptEncryptMessage` (slot 6) during CryptoAPI certificate or message processing. |
 
 - **Returns:** If the function succeeds, the return value is nonzero (TRUE). If the function fails, the return value is zero (FALSE).
 - **Possible Error / Status Codes:** `ERROR_MORE_DATA`, `E_INVALIDARG`, `CRYPT_E_NO_KEY_PROPERTY`, `STATUS_WORKING_SET_LIMIT_RANGE`, `STATUS_OBJECT_NAME_EXISTS`, `STATUS_SUCCESS`, `STATUS_INFO_LENGTH_MISMATCH`, `STATUS_INVALID_PARAMETER`, `STATUS_PRIVILEGE_NOT_HELD`, `STATUS_PROCESS_IS_TERMINATING`, `STATUS_BAD_TOKEN_TYPE`
@@ -6611,7 +6611,7 @@ if (res.has_value() && (*res != 0)) { /* consume *res */ }
 
 **Kind:** `Function` | **Ordinal:** `1252` | **RVA:** `0x97070` | **CC:** `stdcall` | **x86 stack:** `8B`
 
-Executes CryptoAPI X.509/ASN.1 `i cert chain engine is disallowed certificate` operation in `crypt32.dll`; delegates to `crypt32!CertGetCertificateContextProperty`, `crypt32!CCertChainEngine::Release`, `ntdll!RtlEnterCriticalSection`, `crypt32!CLruCache::FindEntry`; reaches syscall(s) `NtAllocateVirtualMemory`, `NtClose`, `NtContinueEx`; synchronizes via `EnterCriticalSection`.
+Routine `I_CertChainEngineIsDisallowedCertificate` in the CryptoAPI certificate and PKI library (`crypt32.dll`) implements certificate chain engine is disallowed certificate; invokes `crypt32!CertGetCertificateContextProperty`, `crypt32!CCertChainEngine::Release`, `ntdll!RtlEnterCriticalSection`; reaches syscall(s) `NtAllocateVirtualMemory`, `NtClose`.
 
 - **Internal Behavior / Modes:** Reports failure details via thread-local `SetLastError` / `RtlSetLastWin32Error`; Acquires synchronization primitive(s): `EnterCriticalSection`.
 - **Synchronization / Locks:** `EnterCriticalSection`, `Critical Section`, `Interlocked Atomic`
@@ -6636,7 +6636,7 @@ if (res.has_value()) { /* consume *res */ }
 
 **Kind:** `Function` | **Ordinal:** `1253` | **RVA:** `0x248D0` | **CC:** `stdcall` | **x86 stack:** `12B`
 
-Executes CryptoAPI X.509/ASN.1 `i cert diag control` operation in `crypt32.dll`; delegates to `kernelbase!GetLastError`, `crypt32!I_CryptGetTls`, `crypt32!CertDiagSetTlsStr`, `crypt32!I_WinVerifyTrustDiagEnd`; reaches syscall(s) `NtAlertThreadByThreadIdEx`, `NtAllocateVirtualMemory`, `NtContinue`; propagates failure codes via `SetLastError()`.
+Routine `I_CertDiagControl` in the CryptoAPI certificate and PKI library (`crypt32.dll`) implements certificate diag control; invokes `kernelbase!GetLastError`, `crypt32!I_CryptGetTls`, `crypt32!CertDiagSetTlsStr`; reaches syscall(s) `NtAlertThreadByThreadIdEx`, `NtAllocateVirtualMemory`.
 
 - **Internal Behavior / Modes:** Reports failure details via thread-local `SetLastError` / `RtlSetLastWin32Error`; Validates nullable/required pointer parameter(s) before body execution.
 - **Direct Callees:** `kernelbase!GetLastError`, `crypt32!I_CryptGetTls`, `crypt32!CertDiagSetTlsStr`, `crypt32!I_WinVerifyTrustDiagEnd`, `crypt32!CertDiagPushEvent`, `ntdll!RtlSetLastWin32Error`, `crypt32!CertDiagXmlFormatActionElement`, `crypt32!SetProperty`, `crypt32!I_CryptCATAdminDiagEnumCatalogFromHashEnd`, `crypt32!CertDiagCheckEvent`
@@ -6661,7 +6661,7 @@ if (auto res = CbNt::Layers::Crypt32::InvokeI_CertDiagControl(0U, nullptr, &outI
 
 **Kind:** `Function` | **Ordinal:** `1254` | **RVA:** `0x56160` | **CC:** `stdcall` | **x86 stack:** `16B`
 
-Executes CryptoAPI X.509/ASN.1 `i cert finish ssl handshake` operation in `crypt32.dll`; delegates to `crypt32!_ReleaseCertSslChainEntry`, `ntdll!RtlAcquireSRWLockExclusive`, `crypt32!CLruCache::FindEntry`, `crypt32!I_CryptTouchLruEntry`; reaches syscall(s) `NtAlertThreadByThreadIdEx`, `NtQueryVirtualMemory`, `NtSetInformationThread`; synchronizes via `AcquireSRWLockExclusive`, `AcquireSRWLockShared`.
+Routine `I_CertFinishSslHandshake` in the CryptoAPI certificate and PKI library (`crypt32.dll`) implements certificate finish SSL handshake; invokes `ntdll!RtlSetLastWin32Error`, `crypt32!_ReleaseCertSslChainEntry`, `ntdll!RtlAcquireSRWLockExclusive`; reaches syscall(s) `NtAlertThreadByThreadIdEx`, `NtQueryVirtualMemory`.
 
 - **Internal Behavior / Modes:** Reports failure details via thread-local `SetLastError` / `RtlSetLastWin32Error`; Acquires synchronization primitive(s): `AcquireSRWLockExclusive`, `AcquireSRWLockShared`.
 - **Synchronization / Locks:** `AcquireSRWLockExclusive`, `AcquireSRWLockShared`, `SRW Lock`
@@ -6688,7 +6688,7 @@ if (res.has_value()) { /* consume *res */ }
 
 **Kind:** `Function` | **Ordinal:** `1255` | **RVA:** `0x56330` | **CC:** `stdcall` | **x86 stack:** `24B`
 
-Executes CryptoAPI X.509/ASN.1 `i cert process ssl handshake` operation in `crypt32.dll`; delegates to `kernelbase!GetTickCount64`, `kernelbase!GetSystemTimeAsFileTime`, `kernelbase!InitOnceExecuteOnce`, `crypt32!CryptHashCertificate2`; reaches syscall(s) `NtAlertThreadByThreadId`, `NtWaitForAlertByThreadId`, `NtContinue`; synchronizes via `AcquireSRWLockExclusive`.
+Routine `I_CertProcessSslHandshake` in the CryptoAPI certificate and PKI library (`crypt32.dll`) implements certificate process SSL handshake; invokes `kernelbase!GetTickCount64`, `kernelbase!GetSystemTimeAsFileTime`, `kernelbase!InitOnceExecuteOnce`; reaches syscall(s) `NtAlertThreadByThreadId`, `NtWaitForAlertByThreadId`.
 
 - **Internal Behavior / Modes:** Reports failure details via thread-local `SetLastError` / `RtlSetLastWin32Error`; Acquires synchronization primitive(s): `AcquireSRWLockExclusive`.
 - **Synchronization / Locks:** `AcquireSRWLockExclusive`, `InitOnce`, `Interlocked Atomic`, `SRW Lock`
@@ -6704,7 +6704,7 @@ Executes CryptoAPI X.509/ASN.1 `i cert process ssl handshake` operation in `cryp
 | 2 | `outputBytes` | `std::uint8_t*` | `out` | `8/4B` | Pointer (`std::uint8_t*`) to caller-supplied storage receiving output bytes on output. |
 | 3 | `flags` | `std::uint32_t` | `in` | `4/4B` | Bitmask or mode selector (`std::uint32_t`) controlling flags behavior. |
 | 4 | `context` | `void*` | `in, opt` | `8/4B` | Pointer (`void*`) referencing context storage. |
-| 5 | `contextValue` | `std::uintptr_t` | `in, opt` | `8/4B` | Value parameter (`std::uintptr_t`) specifying context value. |
+| 5 | `__int64` | `std::uintptr_t` | `in, opt` | `8/4B` | `std::uintptr_t` argument (`__int64`) recovered from cross-module export declaration for CryptoAPI certificate routine `I_CertProcessSslHandshake`. |
 
 - **Returns:** `std::uintptr_t`: non-zero on success; `0` on failure with `GetLastError()` populated.
 - **Possible Error / Status Codes:** `E_OUTOFMEMORY`, `ERROR_MORE_DATA`, `ERROR_NOT_ENOUGH_MEMORY`, `ERROR_INVALID_PARAMETER`, `STATUS_INVALID_PARAMETER_2`, `STATUS_UNSUCCESSFUL`, `STATUS_INVALID_PARAMETER_3`, `STATUS_INVALID_OWNER`, `STATUS_OBJECT_NAME_COLLISION`, `STATUS_SUCCESS`, `STATUS_INVALID_CID`, `STATUS_ACCESS_DENIED`
@@ -6717,7 +6717,7 @@ if (res.has_value()) { /* consume *res */ }
 
 **Kind:** `Function` | **Ordinal:** `1256` | **RVA:** `0x5B9D0` | **CC:** `stdcall` | **x86 stack:** `28B`
 
-Executes CryptoAPI X.509/ASN.1 `i cert protect function` operation in `crypt32.dll`; delegates to `crypt32!I_CertCltProtectFunction`, `kernelbase!GetProcAddress`; reaches syscall(s) `NtAlertThreadByThreadIdEx`, `NtAllocateVirtualMemory`, `NtClose`.
+Routine `I_CertProtectFunction` in the CryptoAPI certificate and PKI library (`crypt32.dll`) implements certificate protect function; invokes `crypt32!I_CertCltProtectFunction`, `kernelbase!GetProcAddress`; reaches syscall(s) `NtAlertThreadByThreadIdEx`, `NtAllocateVirtualMemory`.
 
 - **Internal Behavior / Modes:** Executes 1 conditional branch(es) and 0 loop(s) across ~26 decompiled lines.
 - **Direct Callees:** `crypt32!I_CertCltProtectFunction`, `kernelbase!GetProcAddress`
@@ -6733,7 +6733,7 @@ Executes CryptoAPI X.509/ASN.1 `i cert protect function` operation in `crypt32.d
 | 3 | `pvData` | `HLOCAL` | `in` | `8/4B` | Value parameter (`HLOCAL`) specifying pv data. |
 | 4 | `pcbData` | `std::int32_t` | `in` | `4/4B` | Count or size value (`std::int32_t`) specifying the extent of data. |
 | 5 | `context` | `void*` | `in, opt` | `8/4B` | Pointer (`void*`) referencing context storage. |
-| 6 | `outValue` | `std::uint32_t*` | `out` | `8/4B` | Pointer (`std::uint32_t*`) to caller-supplied storage receiving out value on output. |
+| 6 | `cryptValueOut` | `std::uint32_t*` | `out` | `8/4B` | `std::uint32_t*` argument forwarded by `I_CertProtectFunction` directly into `I_CertCltProtectFunction` (slot 6) during CryptoAPI certificate processing. |
 
 - **Returns:** Returns `std::uintptr_t`.
 - **Possible Error / Status Codes:** `ERROR_PROC_NOT_FOUND`, `ERROR_INVALID_PARAMETER`, `ERROR_NO_SYSTEM_RESOURCES`, `ERROR_MOD_NOT_FOUND`, `ERROR_DLL_INIT_FAILED`, `ERROR_BAD_LENGTH`, `ERROR_PRIVILEGE_NOT_HELD`, `STATUS_INVALID_PARAMETER`, `STATUS_INSUFFICIENT_RESOURCES`, `STATUS_DLL_NOT_FOUND`, `STATUS_DLL_INIT_FAILED`, `STATUS_PROCEDURE_NOT_FOUND`, `STATUS_SUCCESS`, `STATUS_INFO_LENGTH_MISMATCH`, `STATUS_PRIVILEGE_NOT_HELD`
@@ -6747,7 +6747,7 @@ if (res.has_value()) { /* consume *res */ }
 
 **Kind:** `Function` | **Ordinal:** `1257` | **RVA:** `0x520B0` | **CC:** `stdcall` | **x86 stack:** `40B`
 
-Executes CryptoAPI X.509/ASN.1 `i cert srv protect function` operation in `crypt32.dll`; delegates to `crypt32!IPR_IsPinRulesAutoUpdateDisabled`, `crypt32!IPR_IsAuthRootAutoUpdateDisabled`, `crypt32!SrvSyncAuthRootStoreWithCtlInCab`, `rpcrt4!RpcImpersonateClient`; reaches syscall(s) `NtAlertThreadByThreadIdEx`, `NtQueryVirtualMemory`, `NtSetInformationThread`; propagates failure codes via `SetLastError()`.
+Routine `I_CertSrvProtectFunction` in the CryptoAPI certificate and PKI library (`crypt32.dll`) implements certificate srv protect function; invokes `crypt32!IPR_IsPinRulesAutoUpdateDisabled`, `crypt32!IPR_IsAuthRootAutoUpdateDisabled`, `crypt32!SrvSyncAuthRootStoreWithCtlInCab`; reaches syscall(s) `NtAlertThreadByThreadIdEx`, `NtQueryVirtualMemory`.
 
 - **Internal Behavior / Modes:** Reports failure details via thread-local `SetLastError` / `RtlSetLastWin32Error`; Validates nullable/required pointer parameter(s) before body execution.
 - **Direct Callees:** `crypt32!IPR_IsPinRulesAutoUpdateDisabled`, `crypt32!IPR_IsAuthRootAutoUpdateDisabled`, `crypt32!SrvSyncAuthRootStoreWithCtlInCab`, `rpcrt4!RpcImpersonateClient`, `ntdll!RtlSetLastWin32Error`, `kernelbase!GetLastError`, `crypt32!RegOpenHKCUEx`, `crypt32!GetThreadTokenIntegrityLevel`, `rpcrt4!RpcRevertToSelf`, `crypt32!IPR_IsDisallowedCertAutoUpdateEnabled`
@@ -6781,7 +6781,7 @@ if (res.has_value()) { /* consume *res */ }
 
 **Kind:** `Function` | **Ordinal:** `1258` | **RVA:** `0x7DDC0` | **CC:** `stdcall` | **x86 stack:** `8B`
 
-Executes CryptoAPI X.509/ASN.1 `i cert sync store` operation in `crypt32.dll`; delegates to `crypt32!I_CertSyncStoreEx`.
+Routine `I_CertSyncStore` in the CryptoAPI certificate and PKI library (`crypt32.dll`) implements certificate sync store; invokes `crypt32!I_CertSyncStoreEx`.
 
 - **Internal Behavior / Modes:** Thin forwarding/tail-call wrapper delegating directly to inner implementation.
 - **Direct Callees:** `crypt32!I_CertSyncStoreEx`
@@ -6803,7 +6803,7 @@ if (res.has_value() && (*res != 0)) { /* consume *res */ }
 
 **Kind:** `Function` | **Ordinal:** `1259` | **RVA:** `0x9FDD0` | **CC:** `stdcall` | **x86 stack:** `16B`
 
-Executes CryptoAPI X.509/ASN.1 `i cert update store` operation in `crypt32.dll`; delegates to `ntdll!RtlEnterCriticalSection`, `ntdll!RtlLeaveCriticalSection`; reaches syscall(s) `NtAllocateVirtualMemory`, `NtClose`, `NtContinueEx`; synchronizes via `EnterCriticalSection`.
+Routine `I_CertUpdateStore` in the CryptoAPI certificate and PKI library (`crypt32.dll`) implements certificate update store; invokes `ntdll!RtlEnterCriticalSection`, `ntdll!RtlLeaveCriticalSection`, `ntdll!RtlSetLastWin32Error`; reaches syscall(s) `NtAllocateVirtualMemory`, `NtClose`.
 
 - **Internal Behavior / Modes:** Reports failure details via thread-local `SetLastError` / `RtlSetLastWin32Error`; Acquires synchronization primitive(s): `EnterCriticalSection`.
 - **Synchronization / Locks:** `EnterCriticalSection`, `Critical Section`
@@ -6830,7 +6830,7 @@ if (res.has_value() && (*res != 0)) { /* consume *res */ }
 
 **Kind:** `Function` | **Ordinal:** `1260` | **RVA:** `0xE98B0` | **CC:** `stdcall` | **x86 stack:** `0B`
 
-Executes CryptoAPI X.509/ASN.1 `i cert wnf enable flush cache` operation in `crypt32.dll`; delegates to `kernelbase!InitOnceExecuteOnce`; reaches syscall(s) `NtAlertThreadByThreadId`, `NtWaitForAlertByThreadId`, `NtContinue`.
+Routine `I_CertWnfEnableFlushCache` in the CryptoAPI certificate and PKI library (`crypt32.dll`) implements certificate WNF enable flush cache; invokes `kernelbase!InitOnceExecuteOnce`; reaches syscall(s) `NtAlertThreadByThreadId`, `NtWaitForAlertByThreadId`.
 
 - **Internal Behavior / Modes:** Thin forwarding/tail-call wrapper delegating directly to inner implementation.
 - **Synchronization / Locks:** `InitOnce`
@@ -6850,7 +6850,7 @@ if (res.has_value() && (*res != 0)) { /* consume *res */ }
 
 **Kind:** `Function` | **Ordinal:** `1261` | **RVA:** `0x9FDC0` | **CC:** `stdcall` | **x86 stack:** `4B`
 
-Executes CryptoAPI X.509/ASN.1 `i crypt add ref lru entry` operation in `crypt32.dll`; operates directly in `crypt32.dll` with `1` parameter(s).
+Routine `I_CryptAddRefLruEntry` in the CryptoAPI certificate and PKI library (`crypt32.dll`) implements crypt add ref lru entry, taking 1 argument(s) including `outInt`.
 
 - **Internal Behavior / Modes:** Straight-line execution (~7 decompiled lines, zero internal branches).
 - **Synchronization / Locks:** `Interlocked Atomic`
@@ -6871,7 +6871,7 @@ if (auto res = CbNt::Layers::Crypt32::InvokeI_CryptAddRefLruEntry(&outIntVal); !
 
 **Kind:** `Function` | **Ordinal:** `1262` | **RVA:** `0xE98E0` | **CC:** `stdcall` | **x86 stack:** `20B`
 
-Executes CryptoAPI X.509/ASN.1 `i crypt add smart card cert to store` operation in `crypt32.dll`; delegates to `crypt32!CertAddEncodedCertificateToStore`, `crypt32!CertSetCertificateContextProperty`, `crypt32!CertAddCertificateContextToStore`, `crypt32!CertFreeCertificateContext`.
+Routine `I_CryptAddSmartCardCertToStore` in the CryptoAPI certificate and PKI library (`crypt32.dll`) implements crypt add smart card certificate to store; invokes `crypt32!CertAddEncodedCertificateToStore`, `crypt32!CertSetCertificateContextProperty`, `crypt32!CertAddCertificateContextToStore`.
 
 - **Internal Behavior / Modes:** Validates nullable/required pointer parameter(s) before body execution.
 - **Direct Callees:** `crypt32!CertAddEncodedCertificateToStore`, `crypt32!CertSetCertificateContextProperty`, `crypt32!CertAddCertificateContextToStore`, `crypt32!CertFreeCertificateContext`
@@ -6880,8 +6880,8 @@ Executes CryptoAPI X.509/ASN.1 `i crypt add smart card cert to store` operation 
 | # | Parameter | Type | Dir | Size (x64/x86) | Description |
 | ---: | :--- | :--- | :---: | :---: | :--- |
 | 0 | `hCertStore` | `void*` | `in` | `8/4B` | Pointer (`void*`) referencing cert store storage. |
-| 1 | `contextValue` | `std::uintptr_t` | `in, opt` | `8/4B` | Value parameter (`std::uintptr_t`) specifying context value. |
-| 2 | `contextValue2` | `std::uintptr_t` | `in, opt` | `8/4B` | Value parameter (`std::uintptr_t`) specifying context value2. |
+| 1 | `cryptState` | `std::uintptr_t` | `in, opt` | `8/4B` | `std::uintptr_t` structure address dereferenced by `I_CryptAddSmartCardCertToStore` to read CryptoAPI certificate fields. |
+| 2 | `cryptControl` | `std::uintptr_t` | `in, opt` | `8/4B` | `std::uintptr_t` CryptoAPI certificate argument consumed by `I_CryptAddSmartCardCertToStore` when dispatching through `CertAddEncodedCertificateToStore`. |
 | 3 | `pvData` | `const void*` | `in` | `8/4B` | Read-only pointer (`const void*`) supplying pv data input data. |
 | 4 | `context` | `void*` | `in, opt` | `8/4B` | Pointer (`void*`) referencing context storage. |
 
@@ -6896,7 +6896,7 @@ if (res.has_value() && (*res != 0)) { /* consume *res */ }
 
 **Kind:** `Function` | **Ordinal:** `1263` | **RVA:** `0xA0CA0` | **CC:** `stdcall` | **x86 stack:** `0B`
 
-Executes CryptoAPI X.509/ASN.1 `i crypt alloc tls` operation in `crypt32.dll`; delegates to `crypt32!I_CryptAllocTlsEx`; reaches syscall(s) `NtAllocateVirtualMemory`, `NtClose`, `NtContinueEx`.
+Routine `I_CryptAllocTls` in the CryptoAPI certificate and PKI library (`crypt32.dll`) implements crypt alloc TLS; invokes `crypt32!I_CryptAllocTlsEx`; reaches syscall(s) `NtAllocateVirtualMemory`, `NtClose`.
 
 - **Internal Behavior / Modes:** Thin forwarding/tail-call wrapper delegating directly to inner implementation.
 - **Direct Callees:** `crypt32!I_CryptAllocTlsEx`
@@ -6915,7 +6915,7 @@ if (res.has_value()) { /* consume *res */ }
 
 **Kind:** `Function` | **Ordinal:** `1264` | **RVA:** `0x67420` | **CC:** `stdcall` | **x86 stack:** `4B`
 
-Executes CryptoAPI X.509/ASN.1 `i crypt alloc tls ex` operation in `crypt32.dll`; delegates to `ntdll!RtlEnterCriticalSection`, `ntdll!RtlLeaveCriticalSection`, `crypt32!PkiZeroAlloc`, `crypt32!PkiRealloc`; reaches syscall(s) `NtAllocateVirtualMemory`, `NtClose`, `NtContinueEx`; synchronizes via `EnterCriticalSection`.
+Routine `I_CryptAllocTlsEx` in the CryptoAPI certificate and PKI library (`crypt32.dll`) implements crypt alloc TLS extended; invokes `ntdll!RtlEnterCriticalSection`, `ntdll!RtlLeaveCriticalSection`, `crypt32!PkiZeroAlloc`; reaches syscall(s) `NtAllocateVirtualMemory`, `NtClose`.
 
 - **Internal Behavior / Modes:** Reports failure details via thread-local `SetLastError` / `RtlSetLastWin32Error`; Acquires synchronization primitive(s): `EnterCriticalSection`.
 - **Synchronization / Locks:** `EnterCriticalSection`, `Critical Section`
@@ -6926,7 +6926,7 @@ Executes CryptoAPI X.509/ASN.1 `i crypt alloc tls ex` operation in `crypt32.dll`
 
 | # | Parameter | Type | Dir | Size (x64/x86) | Description |
 | ---: | :--- | :--- | :---: | :---: | :--- |
-| 0 | `contextValue` | `std::uintptr_t` | `in, opt` | `8/4B` | Value parameter (`std::uintptr_t`) specifying context value. |
+| 0 | `__int64` | `std::uintptr_t` | `in, opt` | `8/4B` | `std::uintptr_t` argument (`__int64`) recovered from cross-module export declaration for CryptoAPI certificate routine `I_CryptAllocTlsEx`. |
 
 - **Returns:** `std::uint32_t`: non-zero on success; `0` on failure with `GetLastError()` populated.
 - **Possible Error / Status Codes:** `E_OUTOFMEMORY`, `STATUS_SUCCESS`, `STATUS_INFO_LENGTH_MISMATCH`, `STATUS_INVALID_PARAMETER`, `STATUS_PRIVILEGE_NOT_HELD`, `STATUS_PROCESS_IS_TERMINATING`, `STATUS_BAD_TOKEN_TYPE`, `STATUS_NOT_IMPLEMENTED`, `STATUS_THREAD_IS_TERMINATING`
@@ -6939,7 +6939,7 @@ if (res.has_value()) { /* consume *res */ }
 
 **Kind:** `Function` | **Ordinal:** `1265` | **RVA:** `0xC790` | **CC:** `stdcall` | **x86 stack:** `8B`
 
-Executes CryptoAPI X.509/ASN.1 `i crypt create lru cache` operation in `crypt32.dll`; delegates to `crypt32!operator new`, `ucrtbase!memset`, `crypt32!CLruCache::`scalar deleting destructor'`, `crypt32!Pki_InitializeCriticalSection`; reaches syscall(s) `NtAlertThreadByThreadIdEx`, `NtQueryVirtualMemory`, `NtSetInformationThread`; propagates failure codes via `SetLastError()`.
+Routine `I_CryptCreateLruCache` in the CryptoAPI certificate and PKI library (`crypt32.dll`) implements crypt create lru cache; invokes `crypt32!operator new`, `ucrtbase!memset`, `ntdll!RtlSetLastWin32Error`; reaches syscall(s) `NtAlertThreadByThreadIdEx`, `NtQueryVirtualMemory`.
 
 - **Internal Behavior / Modes:** Reports failure details via thread-local `SetLastError` / `RtlSetLastWin32Error`; Validates nullable/required pointer parameter(s) before body execution.
 - **Direct Callees:** `crypt32!operator new`, `ucrtbase!memset`, `ntdll!RtlSetLastWin32Error`, `crypt32!CLruCache::`scalar deleting destructor'`, `crypt32!Pki_InitializeCriticalSection`
@@ -6949,7 +6949,7 @@ Executes CryptoAPI X.509/ASN.1 `i crypt create lru cache` operation in `crypt32.
 
 | # | Parameter | Type | Dir | Size (x64/x86) | Description |
 | ---: | :--- | :--- | :---: | :---: | :--- |
-| 0 | `contextValue` | `std::uintptr_t` | `in, opt` | `8/4B` | Value parameter (`std::uintptr_t`) specifying context value. |
+| 0 | `cryptState` | `std::uintptr_t` | `in, opt` | `8/4B` | `std::uintptr_t` structure address dereferenced by `I_CryptCreateLruCache` to read CryptoAPI certificate fields. |
 | 1 | `context` | `void*` | `in, opt` | `8/4B` | Pointer (`void*`) referencing context storage. |
 
 - **Returns:** `std::int32_t`: non-zero on success; `0` on failure with `GetLastError()` populated.
@@ -6963,7 +6963,7 @@ if (res.has_value() && (*res != 0)) { /* consume *res */ }
 
 **Kind:** `Function` | **Ordinal:** `1266` | **RVA:** `0x5EE30` | **CC:** `stdcall` | **x86 stack:** `16B`
 
-Executes CryptoAPI X.509/ASN.1 `i crypt create lru entry` operation in `crypt32.dll`; delegates to `kernelbase!LocalAlloc`, `crypt32!CLruEntry::`scalar deleting destructor'`, `crypt32!operator new`, `ucrtbase!memmove`; reaches syscall(s) `NtAlertThreadByThreadIdEx`, `NtAllocateVirtualMemory`, `NtContinueEx`; propagates failure codes via `SetLastError()`.
+Routine `I_CryptCreateLruEntry` in the CryptoAPI certificate and PKI library (`crypt32.dll`) implements crypt create lru entry; invokes `kernelbase!LocalAlloc`, `ntdll!RtlSetLastWin32Error`, `crypt32!CLruEntry::`scalar deleting destructor'`; reaches syscall(s) `NtAlertThreadByThreadIdEx`, `NtAllocateVirtualMemory`.
 
 - **Internal Behavior / Modes:** Reports failure details via thread-local `SetLastError` / `RtlSetLastWin32Error`; Dynamically allocates temporary or output heap memory.
 - **Direct Callees:** `kernelbase!LocalAlloc`, `ntdll!RtlSetLastWin32Error`, `crypt32!CLruEntry::`scalar deleting destructor'`, `crypt32!operator new`, `ucrtbase!memmove`
@@ -6973,7 +6973,7 @@ Executes CryptoAPI X.509/ASN.1 `i crypt create lru entry` operation in `crypt32.
 
 | # | Parameter | Type | Dir | Size (x64/x86) | Description |
 | ---: | :--- | :--- | :---: | :---: | :--- |
-| 0 | `contextValue` | `std::uintptr_t` | `in, opt` | `8/4B` | Value parameter (`std::uintptr_t`) specifying context value. |
+| 0 | `cryptState` | `std::uintptr_t` | `in, opt` | `8/4B` | `std::uintptr_t` structure address dereferenced by `I_CryptCreateLruEntry` to read CryptoAPI certificate fields. |
 | 1 | `pv` | `void**` | `out` | `8/4B` | Address of a pointer variable (`void**`) that receives the returned pv. |
 | 2 | `context` | `void*` | `in, opt` | `8/4B` | Pointer (`void*`) referencing context storage. |
 | 3 | `context2` | `void*` | `in, opt` | `8/4B` | Pointer (`void*`) referencing context2 storage. |
@@ -6990,7 +6990,7 @@ if (res.has_value() && (*res != 0)) { /* consume *res */ }
 
 **Kind:** `Function` | **Ordinal:** `1267` | **RVA:** `0x67530` | **CC:** `stdcall` | **x86 stack:** `4B`
 
-Executes CryptoAPI X.509/ASN.1 `i crypt detach tls` operation in `crypt32.dll`; delegates to `kernel32!TlsGetValue` (retrieves the value in the calling thread's thread local storage (TLS) slot for the specified TLS index); reaches syscall(s) `NtAlertThreadByThreadIdEx`, `NtAllocateVirtualMemory`, `NtContinue`; propagates failure codes via `SetLastError()`.
+Routine `I_CryptDetachTls` in the CryptoAPI certificate and PKI library (`crypt32.dll`) implements crypt detach TLS; invokes `kernel32!TlsGetValue`, `ntdll!RtlSetLastWin32Error`; reaches syscall(s) `NtAlertThreadByThreadIdEx`, `NtAllocateVirtualMemory`.
 
 - **Internal Behavior / Modes:** Reports failure details via thread-local `SetLastError` / `RtlSetLastWin32Error`; Validates nullable/required pointer parameter(s) before body execution.
 - **Direct Callees:** `kernel32!TlsGetValue`, `ntdll!RtlSetLastWin32Error`
@@ -7013,7 +7013,7 @@ if (res.has_value() && (*res != 0)) { /* consume *res */ }
 
 **Kind:** `Function` | **Ordinal:** `1268` | **RVA:** `0xFB8F0` | **CC:** `stdcall` | **x86 stack:** `4B`
 
-Executes CryptoAPI X.509/ASN.1 `i crypt disable lru of entries` operation in `crypt32.dll`; delegates to `crypt32!CLruCache::LockCache`, `crypt32!CLruCache::UnlockCache`.
+Routine `I_CryptDisableLruOfEntries` in the CryptoAPI certificate and PKI library (`crypt32.dll`) implements crypt disable lru of entries; invokes `crypt32!CLruCache::LockCache`, `crypt32!CLruCache::UnlockCache`.
 
 - **Internal Behavior / Modes:** Straight-line execution (~9 decompiled lines, zero internal branches).
 - **Direct Callees:** `crypt32!CLruCache::LockCache`, `crypt32!CLruCache::UnlockCache`
@@ -7033,7 +7033,7 @@ if (auto res = CbNt::Layers::Crypt32::InvokeI_CryptDisableLruOfEntries(nullptr);
 
 **Kind:** `Function` | **Ordinal:** `1269` | **RVA:** `0xFB920` | **CC:** `stdcall` | **x86 stack:** `8B`
 
-Executes CryptoAPI X.509/ASN.1 `i crypt enable lru of entries` operation in `crypt32.dll`; delegates to `crypt32!CLruCache::LockCache`, `crypt32!CLruCache::PurgeLeastRecentlyUsed`, `crypt32!CLruCache::UnlockCache`.
+Routine `I_CryptEnableLruOfEntries` in the CryptoAPI certificate and PKI library (`crypt32.dll`) implements crypt enable lru of entries; invokes `crypt32!CLruCache::LockCache`, `crypt32!CLruCache::PurgeLeastRecentlyUsed`, `crypt32!CLruCache::UnlockCache`.
 
 - **Internal Behavior / Modes:** Validates nullable/required pointer parameter(s) before body execution.
 - **Direct Callees:** `crypt32!CLruCache::LockCache`, `crypt32!CLruCache::PurgeLeastRecentlyUsed`, `crypt32!CLruCache::UnlockCache`
@@ -7054,7 +7054,7 @@ if (auto res = CbNt::Layers::Crypt32::InvokeI_CryptEnableLruOfEntries(nullptr, n
 
 **Kind:** `Function` | **Ordinal:** `1270` | **RVA:** `0x64DB0` | **CC:** `stdcall` | **x86 stack:** `4B`
 
-Executes CryptoAPI X.509/ASN.1 `i crypt enum matching lru entries` operation in `crypt32.dll`; delegates to `crypt32!CLruCache::NextMatchingEntry`.
+Routine `I_CryptEnumMatchingLruEntries` in the CryptoAPI certificate and PKI library (`crypt32.dll`) implements crypt enum matching lru entries; invokes `crypt32!CLruCache::NextMatchingEntry`.
 
 - **Internal Behavior / Modes:** Thin forwarding/tail-call wrapper delegating directly to inner implementation.
 - **Direct Callees:** `crypt32!CLruCache::NextMatchingEntry`
@@ -7077,7 +7077,7 @@ if (res.has_value() && (*res != nullptr)) { /* consume *res */ }
 
 **Kind:** `Function` | **Ordinal:** `1271` | **RVA:** `0x84960` | **CC:** `stdcall` | **x86 stack:** `8B`
 
-Executes CryptoAPI X.509/ASN.1 `i crypt find lru entry` operation in `crypt32.dll`; delegates to `ucrtbase!memcmp`, `ntdll!RtlLeaveCriticalSection`, `ntdll!RtlEnterCriticalSection`; reaches syscall(s) `NtAlertThreadByThreadIdEx`, `NtClose`, `NtContinue`; synchronizes via `EnterCriticalSection`.
+Routine `I_CryptFindLruEntry` in the CryptoAPI certificate and PKI library (`crypt32.dll`) implements crypt find lru entry; invokes `ucrtbase!memcmp`, `ntdll!RtlLeaveCriticalSection`, `ntdll!RtlEnterCriticalSection`; reaches syscall(s) `NtAlertThreadByThreadIdEx`, `NtClose`.
 
 - **Internal Behavior / Modes:** Acquires synchronization primitive(s): `EnterCriticalSection`; Validates nullable/required pointer parameter(s) before body execution.
 - **Synchronization / Locks:** `EnterCriticalSection`, `Critical Section`, `Interlocked Atomic`
@@ -7088,7 +7088,7 @@ Executes CryptoAPI X.509/ASN.1 `i crypt find lru entry` operation in `crypt32.dl
 
 | # | Parameter | Type | Dir | Size (x64/x86) | Description |
 | ---: | :--- | :--- | :---: | :---: | :--- |
-| 0 | `contextValue` | `std::uintptr_t` | `in, opt` | `8/4B` | Value parameter (`std::uintptr_t`) specifying context value. |
+| 0 | `__int64` | `std::uintptr_t` | `in, opt` | `8/4B` | `std::uintptr_t` structure address dereferenced by `I_CryptFindLruEntry` to read CryptoAPI certificate fields. |
 | 1 | `outPointer` | `void**` | `out` | `8/4B` | Address of a pointer variable (`void**`) that receives the returned out pointer. |
 
 - **Returns:** Returns `std::uintptr_t`.
@@ -7103,7 +7103,7 @@ if (res.has_value()) { /* consume *res */ }
 
 **Kind:** `Function` | **Ordinal:** `1272` | **RVA:** `0x55B30` | **CC:** `stdcall` | **x86 stack:** `12B`
 
-Executes CryptoAPI X.509/ASN.1 `i crypt find lru entry data` operation in `crypt32.dll`; delegates to `crypt32!CLruCache::FindEntry`.
+Routine `I_CryptFindLruEntryData` in the CryptoAPI certificate and PKI library (`crypt32.dll`) implements crypt find lru entry data; invokes `crypt32!CLruCache::FindEntry`.
 
 - **Internal Behavior / Modes:** Validates nullable/required pointer parameter(s) before body execution.
 - **Direct Callees:** `crypt32!CLruCache::FindEntry`
@@ -7128,7 +7128,7 @@ if (res.has_value() && (*res != nullptr)) { /* consume *res */ }
 
 **Kind:** `Function` | **Ordinal:** `1273` | **RVA:** `0xE9A00` | **CC:** `stdcall` | **x86 stack:** `16B`
 
-Executes CryptoAPI X.509/ASN.1 `i crypt find smart card cert in store` operation in `crypt32.dll`; delegates to `crypt32!CertFindCertificateInStore`, `kernelbase!LocalFree`, `crypt32!CertGetCertificateContextProperty`, `crypt32!PkiAlloc`; reaches syscall(s) `NtAlertThreadByThreadIdEx`, `NtQueryVirtualMemory`, `NtSetInformationThread`.
+Routine `I_CryptFindSmartCardCertInStore` in the CryptoAPI certificate and PKI library (`crypt32.dll`) implements crypt find smart card certificate in store; invokes `crypt32!CertFindCertificateInStore`, `kernelbase!LocalFree`, `crypt32!CertGetCertificateContextProperty`; reaches syscall(s) `NtAlertThreadByThreadIdEx`, `NtQueryVirtualMemory`.
 
 - **Internal Behavior / Modes:** Dynamically allocates temporary or output heap memory; Validates nullable/required pointer parameter(s) before body execution.
 - **Direct Callees:** `crypt32!CertFindCertificateInStore`, `kernelbase!LocalFree`, `crypt32!CertGetCertificateContextProperty`, `crypt32!PkiAlloc`, `kernelbase!CompareStringW`, `crypt32!PkiDefaultCryptFree`, `kernelbase!LocalAlloc`, `crypt32!CertFreeCertificateContext`
@@ -7139,7 +7139,7 @@ Executes CryptoAPI X.509/ASN.1 `i crypt find smart card cert in store` operation
 | ---: | :--- | :--- | :---: | :---: | :--- |
 | 0 | `hCertStore` | `void*` | `in` | `8/4B` | Pointer (`void*`) referencing cert store storage. |
 | 1 | `pPrevCertContext` | `const void*` | `in, opt` | `8/4B` | Read-only pointer (`const void*`) supplying prev cert context input data. |
-| 2 | `contextValue` | `std::uintptr_t` | `in, opt` | `8/4B` | Value parameter (`std::uintptr_t`) specifying context value. |
+| 2 | `cryptState` | `std::uintptr_t` | `in, opt` | `8/4B` | `std::uintptr_t` structure address dereferenced by `I_CryptFindSmartCardCertInStore` to read CryptoAPI certificate fields. |
 | 3 | `context` | `void*` | `in, opt` | `8/4B` | Pointer (`void*`) referencing context storage. |
 
 - **Returns:** `const void*`: valid handle/pointer on success, or `nullptr` on failure.
@@ -7153,7 +7153,7 @@ if (res.has_value() && (*res != nullptr)) { /* consume *res */ }
 
 **Kind:** `Function` | **Ordinal:** `1274` | **RVA:** `0x2BBC0` | **CC:** `stdcall` | **x86 stack:** `12B`
 
-Executes CryptoAPI X.509/ASN.1 `i crypt flush lru cache` operation in `crypt32.dll`; delegates to `crypt32!CLruEntry::`scalar deleting destructor'`, `ntdll!RtlLeaveCriticalSection`, `ntdll!RtlEnterCriticalSection`; reaches syscall(s) `NtAlertThreadByThreadIdEx`, `NtClose`, `NtContinue`; synchronizes via `EnterCriticalSection`.
+Routine `I_CryptFlushLruCache` in the CryptoAPI certificate and PKI library (`crypt32.dll`) implements crypt flush lru cache; invokes `crypt32!CLruEntry::`scalar deleting destructor'`, `ntdll!RtlLeaveCriticalSection`, `ntdll!RtlEnterCriticalSection`; reaches syscall(s) `NtAlertThreadByThreadIdEx`, `NtClose`.
 
 - **Internal Behavior / Modes:** Acquires synchronization primitive(s): `EnterCriticalSection`; Validates nullable/required pointer parameter(s) before body execution.
 - **Synchronization / Locks:** `EnterCriticalSection`, `Critical Section`, `Interlocked Atomic`
@@ -7164,7 +7164,7 @@ Executes CryptoAPI X.509/ASN.1 `i crypt flush lru cache` operation in `crypt32.d
 
 | # | Parameter | Type | Dir | Size (x64/x86) | Description |
 | ---: | :--- | :--- | :---: | :---: | :--- |
-| 0 | `contextValue` | `std::uintptr_t` | `in, opt` | `8/4B` | Value parameter (`std::uintptr_t`) specifying context value. |
+| 0 | `__int64` | `std::uintptr_t` | `in, opt` | `8/4B` | `std::uintptr_t` structure address dereferenced by `I_CryptFlushLruCache` to read CryptoAPI certificate fields. |
 | 1 | `ch` | `char` | `in` | `1/1B` | Value parameter (`char`) specifying ch. |
 | 2 | `context` | `void*` | `in, opt` | `8/4B` | Pointer (`void*`) referencing context storage. |
 
@@ -7178,7 +7178,7 @@ if (auto res = CbNt::Layers::Crypt32::InvokeI_CryptFlushLruCache(0ULL, char{}, n
 
 **Kind:** `Function` | **Ordinal:** `1275` | **RVA:** `0xEA00` | **CC:** `stdcall` | **x86 stack:** `12B`
 
-Executes CryptoAPI X.509/ASN.1 `i crypt free lru cache` operation in `crypt32.dll`; delegates to `crypt32!CLruCache::PurgeAllEntries`, `crypt32!CLruCache::`scalar deleting destructor'`.
+Routine `I_CryptFreeLruCache` in the CryptoAPI certificate and PKI library (`crypt32.dll`) implements crypt free lru cache; invokes `crypt32!CLruCache::PurgeAllEntries`, `crypt32!CLruCache::`scalar deleting destructor'`.
 
 - **Internal Behavior / Modes:** Validates nullable/required pointer parameter(s) before body execution.
 - **Direct Callees:** `crypt32!CLruCache::PurgeAllEntries`, `crypt32!CLruCache::`scalar deleting destructor'`
@@ -7202,7 +7202,7 @@ if (res.has_value() && (*res != nullptr)) { /* consume *res */ }
 
 **Kind:** `Function` | **Ordinal:** `1276` | **RVA:** `0x68180` | **CC:** `stdcall` | **x86 stack:** `8B`
 
-Executes CryptoAPI X.509/ASN.1 `i crypt free tls` operation in `crypt32.dll`; delegates to `ntdll!RtlEnterCriticalSection`, `ntdll!RtlLeaveCriticalSection`, `crypt32!PkiDefaultCryptFree`, `msasn1!ASN1_CloseDecoder`; reaches syscall(s) `NtAllocateVirtualMemory`, `NtClose`, `NtContinueEx`; synchronizes via `EnterCriticalSection`.
+Routine `I_CryptFreeTls` in the CryptoAPI certificate and PKI library (`crypt32.dll`) implements crypt free TLS; invokes `ntdll!RtlEnterCriticalSection`, `ntdll!RtlLeaveCriticalSection`, `ntdll!RtlSetLastWin32Error`; reaches syscall(s) `NtAllocateVirtualMemory`, `NtClose`.
 
 - **Internal Behavior / Modes:** Reports failure details via thread-local `SetLastError` / `RtlSetLastWin32Error`; Acquires synchronization primitive(s): `EnterCriticalSection`.
 - **Synchronization / Locks:** `EnterCriticalSection`, `Critical Section`
@@ -7227,7 +7227,7 @@ if (res.has_value() && (*res != 0)) { /* consume *res */ }
 
 **Kind:** `Function` | **Ordinal:** `1277` | **RVA:** `0xA390` | **CC:** `stdcall` | **x86 stack:** `4B`
 
-Executes CryptoAPI X.509/ASN.1 `i crypt get asn1 decoder` operation in `crypt32.dll`; delegates to `kernel32!TlsGetValue`, `crypt32!PkiZeroAlloc`, `ntdll!RtlEnterCriticalSection`, `ntdll!RtlLeaveCriticalSection`; reaches syscall(s) `NtAlertThreadByThreadIdEx`, `NtAllocateVirtualMemory`, `NtContinue`; synchronizes via `EnterCriticalSection`.
+Routine `I_CryptGetAsn1Decoder` in the CryptoAPI certificate and PKI library (`crypt32.dll`) implements crypt get asn 1 decoder; invokes `kernel32!TlsGetValue`, `crypt32!PkiZeroAlloc`, `ntdll!RtlEnterCriticalSection`; reaches syscall(s) `NtAlertThreadByThreadIdEx`, `NtAllocateVirtualMemory`.
 
 - **Internal Behavior / Modes:** Reports failure details via thread-local `SetLastError` / `RtlSetLastWin32Error`; Acquires synchronization primitive(s): `EnterCriticalSection`.
 - **Synchronization / Locks:** `EnterCriticalSection`, `Critical Section`
@@ -7251,7 +7251,7 @@ if (res.has_value() && (*res != nullptr)) { /* consume *res */ }
 
 **Kind:** `Function` | **Ordinal:** `1278` | **RVA:** `0xA6A0` | **CC:** `stdcall` | **x86 stack:** `4B`
 
-Executes CryptoAPI X.509/ASN.1 `i crypt get asn1 encoder` operation in `crypt32.dll`; delegates to `crypt32!I_CryptGetAsn1Tls`, `ntdll!RtlEnterCriticalSection`, `ntdll!RtlLeaveCriticalSection`, `msasn1!ASN1_CreateEncoder`; reaches syscall(s) `NtAllocateVirtualMemory`, `NtClose`, `NtContinueEx`; synchronizes via `EnterCriticalSection`.
+Routine `I_CryptGetAsn1Encoder` in the CryptoAPI certificate and PKI library (`crypt32.dll`) implements crypt get asn 1 encoder; invokes `crypt32!I_CryptGetAsn1Tls`, `ntdll!RtlEnterCriticalSection`, `ntdll!RtlLeaveCriticalSection`; reaches syscall(s) `NtAllocateVirtualMemory`, `NtClose`.
 
 - **Internal Behavior / Modes:** Reports failure details via thread-local `SetLastError` / `RtlSetLastWin32Error`; Acquires synchronization primitive(s): `EnterCriticalSection`.
 - **Synchronization / Locks:** `EnterCriticalSection`, `Critical Section`
@@ -7275,7 +7275,7 @@ if (res.has_value() && (*res != nullptr)) { /* consume *res */ }
 
 **Kind:** `Function` | **Ordinal:** `1279` | **RVA:** `0x39E30` | **CC:** `stdcall` | **x86 stack:** `4B`
 
-Executes CryptoAPI X.509/ASN.1 `i crypt get default crypt prov` operation in `crypt32.dll`; delegates to `ntdll!RtlEnterCriticalSection`, `cryptsp!CryptAcquireContextA`, `ntdll!RtlLeaveCriticalSection`; reaches syscall(s) `NtAllocateVirtualMemory`, `NtClose`, `NtContinueEx`; synchronizes via `EnterCriticalSection`.
+Routine `I_CryptGetDefaultCryptProv` in the CryptoAPI certificate and PKI library (`crypt32.dll`) implements crypt get default crypt prov; invokes `ntdll!RtlEnterCriticalSection`, `cryptsp!CryptAcquireContextA`, `ntdll!RtlLeaveCriticalSection`; reaches syscall(s) `NtAllocateVirtualMemory`, `NtClose`.
 
 - **Internal Behavior / Modes:** Reports failure details via thread-local `SetLastError` / `RtlSetLastWin32Error`; Acquires synchronization primitive(s): `EnterCriticalSection`.
 - **Synchronization / Locks:** `EnterCriticalSection`, `Critical Section`
@@ -7299,7 +7299,7 @@ if (res.has_value()) { /* consume *res */ }
 
 **Kind:** `Function` | **Ordinal:** `1280` | **RVA:** `0xE69E0` | **CC:** `stdcall` | **x86 stack:** `12B`
 
-Executes CryptoAPI X.509/ASN.1 `i crypt get default crypt prov for encrypt` operation in `crypt32.dll`; delegates to `crypt32!LoadRSAEncryptAlgInfo`, `ntdll!RtlEnterCriticalSection`, `cryptsp!CryptAcquireContextA`, `ntdll!RtlLeaveCriticalSection`; reaches syscall(s) `NtAllocateVirtualMemory`, `NtClose`, `NtContinueEx`; synchronizes via `EnterCriticalSection`.
+Routine `I_CryptGetDefaultCryptProvForEncrypt` in the CryptoAPI certificate and PKI library (`crypt32.dll`) implements crypt get default crypt prov for encrypt; invokes `crypt32!LoadRSAEncryptAlgInfo`, `ntdll!RtlEnterCriticalSection`, `cryptsp!CryptAcquireContextA`; reaches syscall(s) `NtAllocateVirtualMemory`, `NtClose`.
 
 - **Internal Behavior / Modes:** Acquires synchronization primitive(s): `EnterCriticalSection`; Validates nullable/required pointer parameter(s) before body execution.
 - **Synchronization / Locks:** `EnterCriticalSection`, `Critical Section`
@@ -7325,7 +7325,7 @@ if (res.has_value()) { /* consume *res */ }
 
 **Kind:** `Function` | **Ordinal:** `1281` | **RVA:** `0xC2200` | **CC:** `stdcall` | **x86 stack:** `12B`
 
-Executes CryptoAPI X.509/ASN.1 `i crypt get file version` operation in `crypt32.dll`; delegates to `kernelbase!GetFileVersionInfoSizeExW`, `crypt32!PkiZeroAlloc`, `kernelbase!GetFileVersionInfoExW`, `kernelbase!VerQueryValueW`; reaches syscall(s) `NtQueryInformationProcess`, `NtSetInformationProcess`, `NtAlertThreadByThreadIdEx`.
+Routine `I_CryptGetFileVersion` in the CryptoAPI certificate and PKI library (`crypt32.dll`) implements crypt get file version; invokes `kernelbase!GetFileVersionInfoSizeExW`, `crypt32!PkiZeroAlloc`, `kernelbase!GetFileVersionInfoExW`; reaches syscall(s) `NtQueryInformationProcess`, `NtSetInformationProcess`.
 
 - **Internal Behavior / Modes:** Validates nullable/required pointer parameter(s) before body execution.
 - **Direct Callees:** `kernelbase!GetFileVersionInfoSizeExW`, `crypt32!PkiZeroAlloc`, `kernelbase!GetFileVersionInfoExW`, `kernelbase!VerQueryValueW`, `crypt32!PkiDefaultCryptFree`
@@ -7335,8 +7335,8 @@ Executes CryptoAPI X.509/ASN.1 `i crypt get file version` operation in `crypt32.
 | # | Parameter | Type | Dir | Size (x64/x86) | Description |
 | ---: | :--- | :--- | :---: | :---: | :--- |
 | 0 | `filename` | `const wchar_t*` | `in` | `8/4B` | Pointer to a null-terminated UTF-16LE wide string specifying filename. |
-| 1 | `outValue` | `std::uint32_t*` | `out` | `8/4B` | Pointer (`std::uint32_t*`) to caller-supplied storage receiving out value on output. |
-| 2 | `outValue2` | `std::uint32_t*` | `out` | `8/4B` | Pointer (`std::uint32_t*`) to caller-supplied storage receiving out value2 on output. |
+| 1 | `cryptValueOut` | `std::uint32_t*` | `out` | `8/4B` | Writable `std::uint32_t*` destination populated by `I_CryptGetFileVersion` with CryptoAPI certificate output data. |
+| 2 | `cryptValueOutPrimary` | `std::uint32_t*` | `out` | `8/4B` | Writable `std::uint32_t*` destination populated by `I_CryptGetFileVersion` with CryptoAPI certificate output data. |
 
 - **Returns:** Returns `std::uintptr_t`.
 - **Possible Error / Status Codes:** `ERROR_BAD_LENGTH`, `ERROR_ACCESS_DENIED`, `ERROR_NOT_SUPPORTED`, `ERROR_INVALID_PARAMETER`, `ERROR_OBJECT_NAME_EXISTS`, `ERROR_PRIVILEGE_NOT_HELD`, `ERROR_NOT_ENOUGH_MEMORY`, `ERROR_NO_SYSTEM_RESOURCES`, `STATUS_SUCCESS`, `STATUS_INFO_LENGTH_MISMATCH`, `STATUS_PROCESS_IS_TERMINATING`, `STATUS_NOT_SUPPORTED`, `STATUS_INVALID_INFO_CLASS`, `STATUS_INVALID_PARAMETER`, `STATUS_OBJECT_NAME_EXISTS`, `STATUS_ACCESS_DENIED`
@@ -7351,7 +7351,7 @@ if (res.has_value()) { /* consume *res */ }
 
 **Kind:** `Function` | **Ordinal:** `1282` | **RVA:** `0x9FCB0` | **CC:** `stdcall` | **x86 stack:** `4B`
 
-Executes CryptoAPI X.509/ASN.1 `i crypt get lru entry data` operation in `crypt32.dll`; invoked by `cryptnet!CTVOCache::FindCacheEntry`, `cryptnet!CTVOAgent::GetTimeValidObject`, `cryptnet!CTVOAgent::GetTimeValidObjectByUrl`.
+Routine `I_CryptGetLruEntryData` in the CryptoAPI certificate and PKI library (`crypt32.dll`) implements crypt get lru entry data; is called by `cryptnet!CTVOCache::FindCacheEntry`, `cryptnet!CTVOAgent::GetTimeValidObject`.
 
 - **Internal Behavior / Modes:** Straight-line execution (~7 decompiled lines, zero internal branches).
 - **Callers (6 across corpus):** `cryptnet!CTVOCache::FindCacheEntry`, `cryptnet!CTVOAgent::GetTimeValidObject`, `cryptnet!CTVOAgent::GetTimeValidObjectByUrl`, `cryptoss!I_CertProcessVerifySct`, `cryptsvc!EnumUrlCacheEntryCallback`, `cryptsvc!_WalkFreeCacheFileEntryCallback`
@@ -7359,7 +7359,7 @@ Executes CryptoAPI X.509/ASN.1 `i crypt get lru entry data` operation in `crypt3
 
 | # | Parameter | Type | Dir | Size (x64/x86) | Description |
 | ---: | :--- | :--- | :---: | :---: | :--- |
-| 0 | `contextValue` | `std::uintptr_t` | `in, opt` | `8/4B` | Value parameter (`std::uintptr_t`) specifying context value. |
+| 0 | `cryptState` | `std::uintptr_t` | `in, opt` | `8/4B` | `std::uintptr_t` structure address dereferenced by `I_CryptGetLruEntryData` to read CryptoAPI certificate fields. |
 
 - **Returns:** Returns `std::uintptr_t`.
 - **Status and boundary behavior** None observed in Build 26340 binary control flow (direct scalar/pointer return).
@@ -7372,14 +7372,14 @@ if (res.has_value()) { /* consume *res */ }
 
 **Kind:** `Function` | **Ordinal:** `1283` | **RVA:** `0xFB980` | **CC:** `stdcall` | **x86 stack:** `4B`
 
-Executes CryptoAPI X.509/ASN.1 `i crypt get lru entry identifier` operation in `crypt32.dll`; operates directly in `crypt32.dll` with `1` parameter(s).
+Routine `I_CryptGetLruEntryIdentifier` in the CryptoAPI certificate and PKI library (`crypt32.dll`) implements crypt get lru entry identifier, taking 1 argument(s) including `cryptTarget`.
 
 - **Internal Behavior / Modes:** Straight-line execution (~7 decompiled lines, zero internal branches).
 - **Signature:** `std::uintptr_t CBNT_WINAPI I_CryptGetLruEntryIdentifier(std::uintptr_t contextValue)`
 
 | # | Parameter | Type | Dir | Size (x64/x86) | Description |
 | ---: | :--- | :--- | :---: | :---: | :--- |
-| 0 | `contextValue` | `std::uintptr_t` | `in, opt` | `8/4B` | Value parameter (`std::uintptr_t`) specifying context value. |
+| 0 | `cryptTarget` | `std::uintptr_t` | `in, opt` | `8/4B` | `std::uintptr_t` CryptoAPI certificate argument supplied to `I_CryptGetLruEntryIdentifier` (slot 0). |
 
 - **Returns:** Returns `std::uintptr_t`.
 - **Status and boundary behavior** None observed in Build 26340 binary control flow (direct scalar/pointer return).
@@ -7401,7 +7401,7 @@ Build 26340 `CryptoAPI X.509/ASN.1` constant-return stub for `i crypt get oss gl
 
 | # | Parameter | Type | Dir | Size (x64/x86) | Description |
 | ---: | :--- | :--- | :---: | :---: | :--- |
-| 0 | `unused1` | `std::uintptr_t` | `in` | `8/4B` | Value parameter (`std::uintptr_t`) specifying unused1. |
+| 0 | `reservedAbiField` | `std::uintptr_t` | `in` | `8/4B` | Reserved `std::uintptr_t` ABI slot not read by `I_CryptGetOssGlobal` in CryptoAPI certificate; callers should pass zero for calling-convention compatibility. |
 
 - **Returns:** `void*`: valid handle/pointer on success; `nullptr` (or `INVALID_HANDLE_VALUE`) on failure with `GetLastError()` set.
 - **Possible Error / Status Codes:** `ERROR_INVALID_FUNCTION`, `STATUS_STACK_BUFFER_OVERRUN`, `STATUS_INVALID_PARAMETER`, `STATUS_NOT_IMPLEMENTED`, `STATUS_RESOURCE_NOT_OWNED`, `STATUS_THREAD_IS_TERMINATING`, `STATUS_SUCCESS`, `STATUS_ACCESS_DENIED`, `STATUS_NOT_SUPPORTED`
@@ -7414,7 +7414,7 @@ if (res.has_value() && (*res != nullptr)) { /* consume *res */ }
 
 **Kind:** `Function` | **Ordinal:** `1285` | **RVA:** `0x31B50` | **CC:** `stdcall` | **x86 stack:** `4B`
 
-Executes CryptoAPI X.509/ASN.1 `i crypt get tls` operation in `crypt32.dll`; delegates to `kernel32!TlsGetValue`, `ntdll!RtlLeaveCriticalSection`, `ntdll!RtlEnterCriticalSection`, `crypt32!PkiRealloc`; reaches syscall(s) `NtAlertThreadByThreadIdEx`, `NtAllocateVirtualMemory`, `NtContinue`; synchronizes via `EnterCriticalSection`.
+Routine `I_CryptGetTls` in the CryptoAPI certificate and PKI library (`crypt32.dll`) implements crypt get TLS; invokes `kernel32!TlsGetValue`, `ntdll!RtlSetLastWin32Error`, `ntdll!RtlLeaveCriticalSection`; reaches syscall(s) `NtAlertThreadByThreadIdEx`, `NtAllocateVirtualMemory`.
 
 - **Internal Behavior / Modes:** Reports failure details via thread-local `SetLastError` / `RtlSetLastWin32Error`; Acquires synchronization primitive(s): `EnterCriticalSection`.
 - **Synchronization / Locks:** `EnterCriticalSection`, `Critical Section`
@@ -7438,7 +7438,7 @@ if (res.has_value() && (*res != 0)) { /* consume *res */ }
 
 **Kind:** `Function` | **Ordinal:** `1286` | **RVA:** `0x5EC90` | **CC:** `stdcall` | **x86 stack:** `8B`
 
-Executes CryptoAPI X.509/ASN.1 `i crypt insert lru entry` operation in `crypt32.dll`; delegates to `crypt32!CLruCache::PurgeLeastRecentlyUsed`, `ntdll!RtlLeaveCriticalSection`, `ntdll!RtlEnterCriticalSection`; reaches syscall(s) `NtAlertThreadByThreadIdEx`, `NtClose`, `NtContinue`; synchronizes via `EnterCriticalSection`.
+Routine `I_CryptInsertLruEntry` in the CryptoAPI certificate and PKI library (`crypt32.dll`) implements crypt insert lru entry; invokes `crypt32!CLruCache::PurgeLeastRecentlyUsed`, `ntdll!RtlLeaveCriticalSection`, `ntdll!RtlEnterCriticalSection`; reaches syscall(s) `NtAlertThreadByThreadIdEx`, `NtClose`.
 
 - **Internal Behavior / Modes:** Acquires synchronization primitive(s): `EnterCriticalSection`; Validates nullable/required pointer parameter(s) before body execution.
 - **Synchronization / Locks:** `EnterCriticalSection`, `Critical Section`, `Interlocked Atomic`
@@ -7463,7 +7463,7 @@ if (auto res = CbNt::Layers::Crypt32::InvokeI_CryptInsertLruEntry(&entryVal, nul
 
 **Kind:** `Function` | **Ordinal:** `1287` | **RVA:** `0x66720` | **CC:** `stdcall` | **x86 stack:** `12B`
 
-Executes CryptoAPI X.509/ASN.1 `i crypt install asn1 module` operation in `crypt32.dll`; delegates to `crypt32!I_CryptAllocTlsEx`, `ntdll!RtlEnterCriticalSection`, `ntdll!RtlLeaveCriticalSection`; reaches syscall(s) `NtAllocateVirtualMemory`, `NtClose`, `NtContinueEx`; synchronizes via `EnterCriticalSection`.
+Routine `I_CryptInstallAsn1Module` in the CryptoAPI certificate and PKI library (`crypt32.dll`) implements crypt install asn 1 module; invokes `crypt32!I_CryptAllocTlsEx`, `ntdll!RtlEnterCriticalSection`, `ntdll!RtlLeaveCriticalSection`; reaches syscall(s) `NtAllocateVirtualMemory`, `NtClose`.
 
 - **Internal Behavior / Modes:** Acquires synchronization primitive(s): `EnterCriticalSection`; Validates nullable/required pointer parameter(s) before body execution.
 - **Synchronization / Locks:** `EnterCriticalSection`, `Critical Section`
@@ -7498,9 +7498,9 @@ Build 26340 `CryptoAPI X.509/ASN.1` constant-return stub for `i crypt install os
 
 | # | Parameter | Type | Dir | Size (x64/x86) | Description |
 | ---: | :--- | :--- | :---: | :---: | :--- |
-| 0 | `unused1` | `std::uintptr_t` | `in` | `8/4B` | Value parameter (`std::uintptr_t`) specifying unused1. |
-| 1 | `unused2` | `std::uintptr_t` | `in` | `8/4B` | Value parameter (`std::uintptr_t`) specifying unused2. |
-| 2 | `unused3` | `std::uintptr_t` | `in` | `8/4B` | Value parameter (`std::uintptr_t`) specifying unused3. |
+| 0 | `reservedAbiField` | `std::uintptr_t` | `in` | `8/4B` | Reserved `std::uintptr_t` ABI slot not read by `I_CryptInstallOssGlobal` in CryptoAPI certificate; callers should pass zero for calling-convention compatibility. |
+| 1 | `reservedAbiFieldPrimary` | `std::uintptr_t` | `in` | `8/4B` | Reserved `std::uintptr_t` ABI slot not read by `I_CryptInstallOssGlobal` in CryptoAPI certificate; callers should pass zero for calling-convention compatibility. |
+| 2 | `reservedAbiFieldSecondary` | `std::uintptr_t` | `in` | `8/4B` | Reserved `std::uintptr_t` ABI slot not read by `I_CryptInstallOssGlobal` in CryptoAPI certificate; callers should pass zero for calling-convention compatibility. |
 
 - **Returns:** `std::uintptr_t`: non-zero on success; `0` on failure with `GetLastError()` populated.
 - **Possible Error / Status Codes:** `ERROR_INVALID_FUNCTION`, `STATUS_STACK_BUFFER_OVERRUN`, `STATUS_INVALID_PARAMETER`, `STATUS_NOT_IMPLEMENTED`, `STATUS_RESOURCE_NOT_OWNED`, `STATUS_THREAD_IS_TERMINATING`, `STATUS_SUCCESS`, `STATUS_ACCESS_DENIED`, `STATUS_NOT_SUPPORTED`
@@ -7513,7 +7513,7 @@ if (res.has_value()) { /* consume *res */ }
 
 **Kind:** `Function` | **Ordinal:** `1289` | **RVA:** `0x4ED90` | **CC:** `stdcall` | **x86 stack:** `8B`
 
-Executes CryptoAPI X.509/ASN.1 `i crypt read trusted publisher dword value from registry` operation in `crypt32.dll`; delegates to `kernelbase!RegOpenKeyExW`, `crypt32!ILS_CloseRegistryKey`, `crypt32!RegOpenHKCUEx`, `crypt32!RegCloseHKCU`; reaches syscall(s) `NtAlertThreadByThreadIdEx`, `NtTerminateProcess`, `NtWaitForAlertByThreadId`; propagates failure codes via `SetLastError()`.
+Routine `I_CryptReadTrustedPublisherDWORDValueFromRegistry` in the CryptoAPI certificate and PKI library (`crypt32.dll`) implements crypt read trusted publisher DWORD value from registry; invokes `kernelbase!RegOpenKeyExW`, `ntdll!RtlSetLastWin32Error`, `crypt32!ILS_CloseRegistryKey`; reaches syscall(s) `NtAlertThreadByThreadIdEx`, `NtTerminateProcess`.
 
 - **Internal Behavior / Modes:** Handles standard pseudo-handle(s): `HKEY_LOCAL_MACHINE`; Reports failure details via thread-local `SetLastError` / `RtlSetLastWin32Error`.
 - **Direct Callees:** `kernelbase!RegOpenKeyExW`, `ntdll!RtlSetLastWin32Error`, `crypt32!ILS_CloseRegistryKey`, `crypt32!RegOpenHKCUEx`, `crypt32!RegCloseHKCU`, `crypt32!ILS_ReadDWORDValueFromRegistry`
@@ -7524,7 +7524,7 @@ Executes CryptoAPI X.509/ASN.1 `i crypt read trusted publisher dword value from 
 | # | Parameter | Type | Dir | Size (x64/x86) | Description |
 | ---: | :--- | :--- | :---: | :---: | :--- |
 | 0 | `inputWords` | `const std::uint16_t*` | `in` | `8/4B` | Pointer to a null-terminated UTF-16LE wide string specifying input words. |
-| 1 | `outValue` | `std::uint32_t*` | `out` | `8/4B` | Pointer (`std::uint32_t*`) to caller-supplied storage receiving out value on output. |
+| 1 | `cryptValueOut` | `std::uint32_t*` | `out` | `8/4B` | Writable `std::uint32_t*` destination populated by `I_CryptReadTrustedPublisherDWORDValueFromRegistry` with CryptoAPI certificate output data. |
 
 - **Returns:** `std::uintptr_t`: non-zero on success; `0` on failure with `GetLastError()` populated.
 - **Possible Error / Status Codes:** `ERROR_SUCCESS`, `ERROR_FILE_NOT_FOUND`, `ERROR_INVALID_HANDLE`, `ERROR_INVALID_PARAMETER`, `ERROR_NOACCESS`, `ERROR_MORE_DATA`, `ERROR_NO_MORE_FILES`, `ERROR_WAKE_SYSTEM_DEBUGGER`, `STATUS_SINGLE_STEP`, `STATUS_GUARD_PAGE_VIOLATION`, `STATUS_DATATYPE_MISALIGNMENT`, `STATUS_BREAKPOINT`, `STATUS_BUFFER_OVERFLOW`, `STATUS_NO_MORE_FILES`, `STATUS_WAKE_SYSTEM_DEBUGGER`, `STATUS_THREAD_IS_TERMINATING`
@@ -7547,11 +7547,11 @@ Build 26340 `CryptoAPI X.509/ASN.1` constant-return stub for `i crypt register s
 
 | # | Parameter | Type | Dir | Size (x64/x86) | Description |
 | ---: | :--- | :--- | :---: | :---: | :--- |
-| 0 | `unused1` | `std::uintptr_t` | `in` | `8/4B` | Value parameter (`std::uintptr_t`) specifying unused1. |
-| 1 | `unused2` | `std::uintptr_t` | `in` | `8/4B` | Value parameter (`std::uintptr_t`) specifying unused2. |
-| 2 | `unused3` | `std::uintptr_t` | `in` | `8/4B` | Value parameter (`std::uintptr_t`) specifying unused3. |
-| 3 | `unused4` | `std::uintptr_t` | `in` | `8/4B` | Value parameter (`std::uintptr_t`) specifying unused4. |
-| 4 | `unused5` | `std::uintptr_t` | `in` | `8/4B` | Value parameter (`std::uintptr_t`) specifying unused5. |
+| 0 | `reservedAbiField` | `std::uintptr_t` | `in` | `8/4B` | Reserved `std::uintptr_t` ABI slot not read by `I_CryptRegisterSmartCardStore` in CryptoAPI certificate; callers should pass zero for calling-convention compatibility. |
+| 1 | `reservedAbiFieldPrimary` | `std::uintptr_t` | `in` | `8/4B` | Reserved `std::uintptr_t` ABI slot not read by `I_CryptRegisterSmartCardStore` in CryptoAPI certificate; callers should pass zero for calling-convention compatibility. |
+| 2 | `reservedAbiFieldSecondary` | `std::uintptr_t` | `in` | `8/4B` | Reserved `std::uintptr_t` ABI slot not read by `I_CryptRegisterSmartCardStore` in CryptoAPI certificate; callers should pass zero for calling-convention compatibility. |
+| 3 | `reservedAbiFieldTertiary` | `std::uintptr_t` | `in` | `8/4B` | Reserved `std::uintptr_t` ABI slot not read by `I_CryptRegisterSmartCardStore` in CryptoAPI certificate; callers should pass zero for calling-convention compatibility. |
+| 4 | `reservedAbiFieldQuaternary` | `std::uintptr_t` | `in` | `8/4B` | Reserved `std::uintptr_t` ABI slot not read by `I_CryptRegisterSmartCardStore` in CryptoAPI certificate; callers should pass zero for calling-convention compatibility. |
 
 - **Returns:** `std::int32_t`: non-zero on success; `0` on failure with `GetLastError()` populated.
 - **Possible Error / Status Codes:** `ERROR_CALL_NOT_IMPLEMENTED`, `STATUS_STACK_BUFFER_OVERRUN`, `STATUS_INVALID_PARAMETER`, `STATUS_NOT_IMPLEMENTED`, `STATUS_RESOURCE_NOT_OWNED`, `STATUS_THREAD_IS_TERMINATING`, `STATUS_SUCCESS`, `STATUS_ACCESS_DENIED`, `STATUS_NOT_SUPPORTED`
@@ -7564,7 +7564,7 @@ if (res.has_value() && (*res != 0)) { /* consume *res */ }
 
 **Kind:** `Function` | **Ordinal:** `1291` | **RVA:** `0xAED0` | **CC:** `stdcall` | **x86 stack:** `4B`
 
-Executes CryptoAPI X.509/ASN.1 `i crypt release lru entry` operation in `crypt32.dll`; delegates to `crypt32!CLruEntry::`scalar deleting destructor'`.
+Routine `I_CryptReleaseLruEntry` in the CryptoAPI certificate and PKI library (`crypt32.dll`) implements crypt release lru entry; invokes `crypt32!CLruEntry::`scalar deleting destructor'`.
 
 - **Internal Behavior / Modes:** Executes 1 conditional branch(es) and 0 loop(s) across ~8 decompiled lines.
 - **Synchronization / Locks:** `Interlocked Atomic`
@@ -7586,7 +7586,7 @@ if (auto res = CbNt::Layers::Crypt32::InvokeI_CryptReleaseLruEntry(nullptr); !re
 
 **Kind:** `Function` | **Ordinal:** `1292` | **RVA:** `0xA1F00` | **CC:** `stdcall` | **x86 stack:** `12B`
 
-Executes CryptoAPI X.509/ASN.1 `i crypt remove lru entry` operation in `crypt32.dll`; delegates to `crypt32!CLruCache::RemoveEntry`.
+Routine `I_CryptRemoveLruEntry` in the CryptoAPI certificate and PKI library (`crypt32.dll`) implements crypt remove lru entry; invokes `crypt32!CLruCache::RemoveEntry`.
 
 - **Internal Behavior / Modes:** Straight-line execution (~7 decompiled lines, zero internal branches).
 - **Direct Callees:** `crypt32!CLruCache::RemoveEntry`
@@ -7610,7 +7610,7 @@ if (auto res = CbNt::Layers::Crypt32::InvokeI_CryptRemoveLruEntry(&outPointerOut
 
 **Kind:** `Function` | **Ordinal:** `1293` | **RVA:** `0x24520` | **CC:** `stdcall` | **x86 stack:** `8B`
 
-Executes CryptoAPI X.509/ASN.1 `i crypt set tls` operation in `crypt32.dll`; delegates to `kernel32!TlsGetValue`, `ntdll!RtlLeaveCriticalSection`, `ntdll!RtlEnterCriticalSection`, `crypt32!PkiRealloc`; reaches syscall(s) `NtAlertThreadByThreadIdEx`, `NtAllocateVirtualMemory`, `NtContinue`; synchronizes via `EnterCriticalSection`.
+Routine `I_CryptSetTls` in the CryptoAPI certificate and PKI library (`crypt32.dll`) implements crypt set TLS; invokes `kernel32!TlsGetValue`, `ntdll!RtlLeaveCriticalSection`, `ntdll!RtlSetLastWin32Error`; reaches syscall(s) `NtAlertThreadByThreadIdEx`, `NtAllocateVirtualMemory`.
 
 - **Internal Behavior / Modes:** Reports failure details via thread-local `SetLastError` / `RtlSetLastWin32Error`; Acquires synchronization primitive(s): `EnterCriticalSection`.
 - **Synchronization / Locks:** `EnterCriticalSection`, `Critical Section`
@@ -7635,7 +7635,7 @@ if (res.has_value() && (*res != 0)) { /* consume *res */ }
 
 **Kind:** `Function` | **Ordinal:** `1294` | **RVA:** `0x56C90` | **CC:** `stdcall` | **x86 stack:** `8B`
 
-Executes CryptoAPI X.509/ASN.1 `i crypt touch lru entry` operation in `crypt32.dll`; delegates to `crypt32!CLruCache::LockCache`, `crypt32!CLruCache::UnlockCache`.
+Routine `I_CryptTouchLruEntry` in the CryptoAPI certificate and PKI library (`crypt32.dll`) implements crypt touch lru entry; invokes `crypt32!CLruCache::LockCache`, `crypt32!CLruCache::UnlockCache`.
 
 - **Internal Behavior / Modes:** Executes 3 conditional branch(es) and 1 loop(s) across ~32 decompiled lines.
 - **Direct Callees:** `crypt32!CLruCache::LockCache`, `crypt32!CLruCache::UnlockCache`
@@ -7657,7 +7657,7 @@ if (auto res = CbNt::Layers::Crypt32::InvokeI_CryptTouchLruEntry(nullptr, char{}
 
 **Kind:** `Function` | **Ordinal:** `1295` | **RVA:** `0xA69A0` | **CC:** `stdcall` | **x86 stack:** `4B`
 
-Executes CryptoAPI X.509/ASN.1 `i crypt uninstall asn1 module` operation in `crypt32.dll`; delegates to `crypt32!I_CryptFreeTls`; reaches syscall(s) `NtAllocateVirtualMemory`, `NtClose`, `NtContinueEx`.
+Routine `I_CryptUninstallAsn1Module` in the CryptoAPI certificate and PKI library (`crypt32.dll`) implements crypt uninstall asn 1 module; invokes `crypt32!I_CryptFreeTls`; reaches syscall(s) `NtAllocateVirtualMemory`, `NtClose`.
 
 - **Internal Behavior / Modes:** Thin forwarding/tail-call wrapper delegating directly to inner implementation.
 - **Direct Callees:** `crypt32!I_CryptFreeTls`
@@ -7689,7 +7689,7 @@ Build 26340 `CryptoAPI X.509/ASN.1` constant-return stub for `i crypt uninstall 
 
 | # | Parameter | Type | Dir | Size (x64/x86) | Description |
 | ---: | :--- | :--- | :---: | :---: | :--- |
-| 0 | `unused1` | `std::uintptr_t` | `in` | `8/4B` | Value parameter (`std::uintptr_t`) specifying unused1. |
+| 0 | `reservedAbiField` | `std::uintptr_t` | `in` | `8/4B` | Reserved `std::uintptr_t` ABI slot not read by `I_CryptUninstallOssGlobal` in CryptoAPI certificate; callers should pass zero for calling-convention compatibility. |
 
 - **Returns:** `std::int32_t`: non-zero on success; `0` on failure with `GetLastError()` populated.
 - **Possible Error / Status Codes:** `ERROR_INVALID_FUNCTION`, `STATUS_STACK_BUFFER_OVERRUN`, `STATUS_INVALID_PARAMETER`, `STATUS_NOT_IMPLEMENTED`, `STATUS_RESOURCE_NOT_OWNED`, `STATUS_THREAD_IS_TERMINATING`, `STATUS_SUCCESS`, `STATUS_ACCESS_DENIED`, `STATUS_NOT_SUPPORTED`
@@ -7711,7 +7711,7 @@ Build 26340 `CryptoAPI X.509/ASN.1` constant-return stub for `i crypt unregister
 
 | # | Parameter | Type | Dir | Size (x64/x86) | Description |
 | ---: | :--- | :--- | :---: | :---: | :--- |
-| 0 | `unused1` | `std::uintptr_t` | `in` | `8/4B` | Value parameter (`std::uintptr_t`) specifying unused1. |
+| 0 | `reservedAbiField` | `std::uintptr_t` | `in` | `8/4B` | Reserved `std::uintptr_t` ABI slot not read by `I_CryptUnregisterSmartCardStore` in CryptoAPI certificate; callers should pass zero for calling-convention compatibility. |
 
 - **Returns:** `std::int32_t`: non-zero on success; `0` on failure with `GetLastError()` populated.
 - **Possible Error / Status Codes:** `ERROR_CALL_NOT_IMPLEMENTED`, `STATUS_STACK_BUFFER_OVERRUN`, `STATUS_INVALID_PARAMETER`, `STATUS_NOT_IMPLEMENTED`, `STATUS_RESOURCE_NOT_OWNED`, `STATUS_THREAD_IS_TERMINATING`, `STATUS_SUCCESS`, `STATUS_ACCESS_DENIED`, `STATUS_NOT_SUPPORTED`
@@ -7724,7 +7724,7 @@ if (res.has_value() && (*res != 0)) { /* consume *res */ }
 
 **Kind:** `Function` | **Ordinal:** `1298` | **RVA:** `0x9B210` | **CC:** `stdcall` | **x86 stack:** `12B`
 
-Executes CryptoAPI X.509/ASN.1 `i crypt walk all lru cache entries` operation in `crypt32.dll`; invoked by `cryptsvc!_FreeCacheFileEntries`.
+Routine `I_CryptWalkAllLruCacheEntries` in the CryptoAPI certificate and PKI library (`crypt32.dll`) implements crypt walk all lru cache entries; is called by `cryptsvc!_FreeCacheFileEntries`.
 
 - **Internal Behavior / Modes:** Executes 1 conditional branch(es) and 2 loop(s) across ~25 decompiled lines.
 - **Callers (1 across corpus):** `cryptsvc!_FreeCacheFileEntries`
@@ -7732,9 +7732,9 @@ Executes CryptoAPI X.509/ASN.1 `i crypt walk all lru cache entries` operation in
 
 | # | Parameter | Type | Dir | Size (x64/x86) | Description |
 | ---: | :--- | :--- | :---: | :---: | :--- |
-| 0 | `contextValue` | `std::uintptr_t` | `in, opt` | `8/4B` | Value parameter (`std::uintptr_t`) specifying context value. |
+| 0 | `__int64` | `std::uintptr_t` | `in, opt` | `8/4B` | `std::uintptr_t` structure address dereferenced by `I_CryptWalkAllLruCacheEntries` to read CryptoAPI certificate fields. |
 | 1 | `callback2` | `void*` | `in` | `8/4B` | Pointer (`void*`) referencing callback2 storage. |
-| 2 | `contextValue2` | `std::uintptr_t` | `in, opt` | `8/4B` | Value parameter (`std::uintptr_t`) specifying context value2. |
+| 2 | `__int64Primary` | `std::uintptr_t` | `in, opt` | `8/4B` | `std::uintptr_t` argument forwarded by `I_CryptWalkAllLruCacheEntries` directly into `callback` (slot 0) during CryptoAPI certificate processing. |
 
 - **Returns:** `void**`: valid handle/pointer on success, or `nullptr` on failure.
 - **Status and boundary behavior** Propagates return/error status from invoked callee(s).
@@ -7747,7 +7747,7 @@ if (res.has_value() && (*res != nullptr)) { /* consume *res */ }
 
 **Kind:** `Function` | **Ordinal:** `1299` | **RVA:** `0xA2E20` | **CC:** `stdcall` | **x86 stack:** `36B`
 
-Executes CryptoAPI X.509/ASN.1 `i pfx decrypt` operation in `crypt32.dll`; delegates to `crypt32!CryptGetOIDFunctionAddress`, `kernelbase!GetLastError`, `ucrtbase!strcmp`, `crypt32!PFX_GetMap`; reaches syscall(s) `NtAlertThreadByThreadIdEx`, `NtQueryVirtualMemory`, `NtSetInformationThread`; propagates failure codes via `SetLastError()`.
+Routine `I_PFXDecrypt` in the CryptoAPI certificate and PKI library (`crypt32.dll`) implements PFX decrypt; invokes `crypt32!CryptGetOIDFunctionAddress`, `kernelbase!GetLastError`, `ucrtbase!strcmp`; reaches syscall(s) `NtAlertThreadByThreadIdEx`, `NtQueryVirtualMemory`.
 
 - **Internal Behavior / Modes:** Reports failure details via thread-local `SetLastError` / `RtlSetLastWin32Error`; Dynamically allocates temporary or output heap memory.
 - **Direct Callees:** `crypt32!CryptGetOIDFunctionAddress`, `kernelbase!GetLastError`, `ucrtbase!strcmp`, `crypt32!PFX_GetMap`, `crypt32!PFX_DecodeParam`, `crypt32!PFX_InitDecrypt`, `kernelbase!LocalAlloc`, `crypt32!PFX_InitDecryptKey`, `bcrypt!BCryptDecrypt`, `bcrypt!BCryptDestroyKey`
@@ -7758,7 +7758,7 @@ Executes CryptoAPI X.509/ASN.1 `i pfx decrypt` operation in `crypt32.dll`; deleg
 | # | Parameter | Type | Dir | Size (x64/x86) | Description |
 | ---: | :--- | :--- | :---: | :---: | :--- |
 | 0 | `pszOID` | `const char*` | `in` | `8/4B` | Pointer to a null-terminated narrow/ANSI/UTF-8 string specifying oid. |
-| 1 | `contextValue` | `std::uintptr_t` | `in, opt` | `8/4B` | Value parameter (`std::uintptr_t`) specifying context value. |
+| 1 | `cryptAttribute` | `std::uintptr_t` | `in, opt` | `8/4B` | `std::uintptr_t` argument forwarded by `I_PFXDecrypt` directly into `PFX_DecodeParam` (slot 1) during CryptoAPI certificate processing. |
 | 2 | `flags` | `std::uint32_t` | `in` | `4/4B` | Bitmask or mode selector (`std::uint32_t`) controlling flags behavior. |
 | 3 | `pbInput` | `std::uint8_t*` | `in` | `8/4B` | Pointer (`std::uint8_t*`) referencing pb input storage. |
 | 4 | `uBytes` | `std::size_t` | `in` | `8/4B` | Count or size value (`std::size_t`) specifying the extent of bytes. |
@@ -7779,7 +7779,7 @@ if (res.has_value()) { /* consume *res */ }
 
 **Kind:** `Function` | **Ordinal:** `1300` | **RVA:** `0x73450` | **CC:** `stdcall` | **x86 stack:** `40B`
 
-Executes CryptoAPI X.509/ASN.1 `i pfxhmac` operation in `crypt32.dll`; delegates to `crypt32!CryptGetOIDFunctionAddress`, `crypt32!CryptFreeOIDFunctionAddress`, `bcrypt!BCryptHashData`, `kernelbase!LocalAlloc`; reaches syscall(s) `NtAlertThreadByThreadIdEx`, `NtQueryVirtualMemory`, `NtSetInformationThread`; propagates failure codes via `SetLastError()`.
+Routine `I_PFXHMAC` in the CryptoAPI certificate and PKI library (`crypt32.dll`) implements PFXHMAC; invokes `crypt32!CryptGetOIDFunctionAddress`, `crypt32!CryptFreeOIDFunctionAddress`, `bcrypt!BCryptHashData`; reaches syscall(s) `NtAlertThreadByThreadIdEx`, `NtQueryVirtualMemory`.
 
 - **Internal Behavior / Modes:** Reports failure details via thread-local `SetLastError` / `RtlSetLastWin32Error`; Dynamically allocates temporary or output heap memory.
 - **Direct Callees:** `crypt32!CryptGetOIDFunctionAddress`, `crypt32!CryptFreeOIDFunctionAddress`, `bcrypt!BCryptHashData`, `kernelbase!LocalAlloc`, `bcrypt!BCryptFinishHash`, `bcrypt!BCryptDestroyHash`, `kernelbase!LocalFree`, `kernelbase!GetLastError`, `ntdll!RtlSetLastWin32Error`
@@ -7793,7 +7793,7 @@ Executes CryptoAPI X.509/ASN.1 `i pfxhmac` operation in `crypt32.dll`; delegates
 | 1 | `wideCharStr` | `const wchar_t*` | `in` | `8/4B` | Pointer to a null-terminated UTF-16LE wide string specifying wide char str. |
 | 2 | `value` | `std::int32_t` | `in` | `4/4B` | Value parameter (`std::int32_t`) specifying value. |
 | 3 | `item` | `HLOCAL` | `in` | `8/4B` | Value parameter (`HLOCAL`) specifying item. |
-| 4 | `contextValue` | `std::uintptr_t` | `in, opt` | `8/4B` | Value parameter (`std::uintptr_t`) specifying context value. |
+| 4 | `__int64` | `std::uintptr_t` | `in, opt` | `8/4B` | `std::uintptr_t` argument forwarded by `I_PFXHMAC` directly into `ppvFuncAddr` (slot 6) during CryptoAPI certificate processing. |
 | 5 | `value2` | `std::int32_t` | `in` | `4/4B` | Value parameter (`std::int32_t`) specifying value2. |
 | 6 | `pbInput` | `std::uint8_t*` | `in` | `8/4B` | Pointer (`std::uint8_t*`) referencing pb input storage. |
 | 7 | `cbInput` | `std::size_t` | `in` | `8/4B` | Count or size value (`std::size_t`) specifying the extent of input. |
@@ -7813,7 +7813,7 @@ if (res.has_value()) { /* consume *res */ }
 
 **Kind:** `Function` | **Ordinal:** `1019` | **RVA:** `0xAE490` | **CC:** `stdcall` | **x86 stack:** `20B`
 
-Executes CryptoAPI X.509/ASN.1 `i pfx import cert store ex` operation in `crypt32.dll`; delegates to `crypt32!PfxGetFriendlyFlagName`, `kernelbase!GetLastError`, `crypt32!CertOpenStore`, `crypt32!PfxGetOnlyNotEncryptedCertificates`; reaches syscall(s) `NtAlertThreadByThreadIdEx`, `NtQueryVirtualMemory`, `NtSetInformationThread`; propagates failure codes via `SetLastError()`.
+Routine `I_PFXImportCertStoreEx` in the CryptoAPI certificate and PKI library (`crypt32.dll`) implements PFX import certificate store extended; invokes `crypt32!PfxGetFriendlyFlagName`, `crypt32!WPP_SF_DS`, `ntdll!RtlSetLastWin32Error`; reaches syscall(s) `NtAlertThreadByThreadIdEx`, `NtQueryVirtualMemory`.
 
 - **Internal Behavior / Modes:** Reports failure details via thread-local `SetLastError` / `RtlSetLastWin32Error`; Validates nullable/required pointer parameter(s) before body execution.
 - **Direct Callees:** `crypt32!PfxGetFriendlyFlagName`, `crypt32!WPP_SF_DS`, `ntdll!RtlSetLastWin32Error`, `kernelbase!GetLastError`, `crypt32!CertOpenStore`, `crypt32!PfxGetOnlyNotEncryptedCertificates`, `crypt32!PfxGetProtectedPasswordBlob`, `ntdll!RtlEndStrongEnumerationHashTable`, `crypt32!PfxGetPassword`, `crypt32!PfxImportBlob`
@@ -7864,7 +7864,7 @@ if (res.has_value() && (*res != 0)) { /* consume *res */ }
 
 **Kind:** `Function` | **Ordinal:** `1302` | **RVA:** `0x100470` | **CC:** `stdcall` | **x86 stack:** `16B`
 
-Exports cert store2 within the PKCS#12/PFX key-exchange; delegates to `crypt32!PFXExportCertStoreWithDescriptor`.
+Routine `PFXExportCertStore2` in the CryptoAPI certificate and PKI library (`crypt32.dll`) implements PFX export certificate store 2; invokes `crypt32!PFXExportCertStoreWithDescriptor`.
 
 - **Internal Behavior / Modes:** Thin forwarding/tail-call wrapper delegating directly to inner implementation.
 - **Direct Callees:** `crypt32!PFXExportCertStoreWithDescriptor`

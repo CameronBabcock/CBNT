@@ -10,7 +10,7 @@ Bottom-up clean-room MSDN-style + Build `10.0.26340.10032` control-flow referenc
 
 **Kind:** `Function` | **Ordinal:** `1` | **RVA:** `0x268C0` | **CC:** `stdcall` | **x86 stack:** `16B`
 
-Retrieves blocked driver info within the PnP Configuration Manager internal; delegates to `cfgmgr32!CfgMgrExceptionHandler`.
+Routine `CMP_GetBlockedDriverInfo` in the Plug and Play Configuration Manager (`cfgmgr32.dll`) implements get blocked driver info; invokes `cfgmgr32!CfgMgrExceptionHandler`.
 
 - **Internal Behavior / Modes:** Validates nullable/required pointer parameter(s) before body execution.
 - **Direct Callees:** `cfgmgr32!CfgMgrExceptionHandler`
@@ -35,7 +35,7 @@ if (res.has_value()) { /* consume *res */ }
 
 **Kind:** `Function` | **Ordinal:** `2` | **RVA:** `0x26910` | **CC:** `stdcall` | **x86 stack:** `12B`
 
-Retrieves server side device install flags within the PnP Configuration Manager internal; delegates to `cfgmgr32!Local_CMP_GetServerSideDeviceInstallFlags`, `cfgmgr32!CfgMgrExceptionHandler`.
+Routine `CMP_GetServerSideDeviceInstallFlags` in the Plug and Play Configuration Manager (`cfgmgr32.dll`) implements get server side device install flags; invokes `cfgmgr32!Local_CMP_GetServerSideDeviceInstallFlags`, `cfgmgr32!CfgMgrExceptionHandler`.
 
 - **Internal Behavior / Modes:** Validates nullable/required pointer parameter(s) before body execution.
 - **Direct Callees:** `cfgmgr32!Local_CMP_GetServerSideDeviceInstallFlags`, `cfgmgr32!CfgMgrExceptionHandler`
@@ -44,9 +44,9 @@ Retrieves server side device install flags within the PnP Configuration Manager 
 
 | # | Parameter | Type | Dir | Size (x64/x86) | Description |
 | ---: | :--- | :--- | :---: | :---: | :--- |
-| 0 | `outValue` | `std::uint32_t*` | `out` | `8/4B` | Pointer (`std::uint32_t*`) to caller-supplied storage receiving out value on output. |
+| 0 | `devValueOut` | `std::uint32_t*` | `out` | `8/4B` | `std::uint32_t*` argument forwarded by `CMP_GetServerSideDeviceInstallFlags` directly into `Local_CMP_GetServerSideDeviceInstallFlags` (slot 0) during PnP device configuration processing. |
 | 1 | `value` | `std::int32_t` | `in` | `4/4B` | Value parameter (`std::int32_t`) specifying value. |
-| 2 | `contextValue` | `std::uintptr_t` | `in, opt` | `8/4B` | Value parameter (`std::uintptr_t`) specifying context value. |
+| 2 | `__int64` | `std::uintptr_t` | `in, opt` | `8/4B` | `std::uintptr_t` argument (`__int64`) recovered from cross-module export declaration for PnP device configuration routine `CMP_GetServerSideDeviceInstallFlags`. |
 
 - **Returns:** `CONFIGRET` (`0` = `CR_SUCCESS`; non-zero `CR_*` error code on failure).
 - **Possible Error / Status Codes:** `CR_INVALID_POINTER`, `CR_INVALID_FLAG`
@@ -60,7 +60,7 @@ if (res.has_value()) { /* consume *res */ }
 
 **Kind:** `Function` | **Ordinal:** `3` | **RVA:** `0x1FA70` | **CC:** `stdcall` | **x86 stack:** `16B`
 
-Retrieves device id list within the PnP Configuration Manager internal; delegates to `cfgmgr32!CM_Get_Device_ID_List_Internal`.
+Routine `CMP_Get_Device_ID_List` in the Plug and Play Configuration Manager (`cfgmgr32.dll`) implements get device list; invokes `cfgmgr32!CM_Get_Device_ID_List_Internal`.
 
 - **Internal Behavior / Modes:** Thin forwarding/tail-call wrapper delegating directly to inner implementation.
 - **Direct Callees:** `cfgmgr32!CM_Get_Device_ID_List_Internal`
@@ -87,7 +87,7 @@ if (res.has_value()) { /* consume *res */ }
 
 **Kind:** `Function` | **Ordinal:** `4` | **RVA:** `0x23C70` | **CC:** `stdcall` | **x86 stack:** `12B`
 
-Retrieves device id list size within the PnP Configuration Manager internal; delegates to `cfgmgr32!CM_Get_Device_ID_List_Size_Internal`.
+Routine `CMP_Get_Device_ID_List_Size` in the Plug and Play Configuration Manager (`cfgmgr32.dll`) implements get device list size; invokes `cfgmgr32!CM_Get_Device_ID_List_Size_Internal`.
 
 - **Internal Behavior / Modes:** Thin forwarding/tail-call wrapper delegating directly to inner implementation.
 - **Direct Callees:** `cfgmgr32!CM_Get_Device_ID_List_Size_Internal`
@@ -140,10 +140,10 @@ Build 26340 `PnP Configuration Manager internal` constant-return stub for `regis
 
 | # | Parameter | Type | Dir | Size (x64/x86) | Description |
 | ---: | :--- | :--- | :---: | :---: | :--- |
-| 0 | `unused1` | `std::uintptr_t` | `in` | `8/4B` | Value parameter (`std::uintptr_t`) specifying unused1. |
-| 1 | `unused2` | `std::uintptr_t` | `in` | `8/4B` | Value parameter (`std::uintptr_t`) specifying unused2. |
-| 2 | `unused3` | `std::uintptr_t` | `in` | `8/4B` | Value parameter (`std::uintptr_t`) specifying unused3. |
-| 3 | `unused4` | `std::uintptr_t` | `in` | `8/4B` | Value parameter (`std::uintptr_t`) specifying unused4. |
+| 0 | `reservedAbiField` | `std::uintptr_t` | `in` | `8/4B` | Reserved `std::uintptr_t` ABI slot not read by `CMP_RegisterServiceNotification` in PnP device configuration; callers should pass zero for calling-convention compatibility. |
+| 1 | `reservedAbiFieldPrimary` | `std::uintptr_t` | `in` | `8/4B` | Reserved `std::uintptr_t` ABI slot not read by `CMP_RegisterServiceNotification` in PnP device configuration; callers should pass zero for calling-convention compatibility. |
+| 2 | `reservedAbiFieldSecondary` | `std::uintptr_t` | `in` | `8/4B` | Reserved `std::uintptr_t` ABI slot not read by `CMP_RegisterServiceNotification` in PnP device configuration; callers should pass zero for calling-convention compatibility. |
+| 3 | `reservedAbiFieldTertiary` | `std::uintptr_t` | `in` | `8/4B` | Reserved `std::uintptr_t` ABI slot not read by `CMP_RegisterServiceNotification` in PnP device configuration; callers should pass zero for calling-convention compatibility. |
 
 - **Returns:** Returns `std::int32_t`.
 - **Possible Error / Status Codes:** `CR_SUCCESS`
@@ -156,7 +156,7 @@ if (res.has_value() && (*res != 0)) { /* consume *res */ }
 
 **Kind:** `Function` | **Ordinal:** `7` | **RVA:** `0x1EE70` | **CC:** `stdcall` | **x86 stack:** `20B`
 
-Registers notification within the PnP Configuration Manager internal; delegates to `kernelbase!GetProcessHeap`, `ntdll!RtlAllocateHeap`, `ntdll!RtlAcquireSRWLockExclusive`, `cfgmgr32!InitializeEventSystem`; reaches syscall(s) `NtAlertThreadByThreadIdEx`, `NtAllocateVirtualMemory`, `NtContinueEx`; synchronizes via `AcquireSRWLockExclusive`.
+Routine `CMP_Register_Notification` in the Plug and Play Configuration Manager (`cfgmgr32.dll`) implements register notification; invokes `kernelbase!GetProcessHeap`, `ntdll!RtlAllocateHeap`, `ntdll!memset`; reaches syscall(s) `NtAlertThreadByThreadIdEx`, `NtAllocateVirtualMemory`.
 
 - **Internal Behavior / Modes:** Accesses per-thread `TEB` state (`NtCurrentTeb()`); Maps `NTSTATUS` to Win32 error code via `RtlNtStatusToDosError`; Dynamically allocates temporary or output heap memory; Acquires synchronization primitive(s): `AcquireSRWLockExclusive`.
 - **Synchronization / Locks:** `AcquireSRWLockExclusive`, `SRW Lock`
@@ -206,7 +206,7 @@ if (res.has_value()) { /* consume *res */ }
 
 **Kind:** `Function` | **Ordinal:** `9` | **RVA:** `0x20460` | **CC:** `stdcall` | **x86 stack:** `4B`
 
-Waits on no pending install events within the PnP Configuration Manager internal; delegates to `kernelbase!OpenEventW`, `kernelbase!GetLastError`, `cfgmgr32!IsDeviceInstallDisabled`, `cfgmgr32!StringCchPrintfW`; reaches syscall(s) `NtOpenEvent`, `NtOpenProcessToken`, `NtClose`; propagates failure codes via `SetLastError()`.
+Routine `CMP_WaitNoPendingInstallEvents` in the Plug and Play Configuration Manager (`cfgmgr32.dll`) implements wait no pending install events; invokes `kernelbase!OpenEventW`, `kernelbase!GetLastError`, `cfgmgr32!IsDeviceInstallDisabled`; reaches syscall(s) `NtOpenEvent`, `NtOpenProcessToken`.
 
 - **Internal Behavior / Modes:** Reads process state from `PEB` (`NtCurrentPeb()`); Reports failure details via thread-local `SetLastError` / `RtlSetLastWin32Error`.
 - **Synchronization / Locks:** `Event / Wait`
@@ -237,7 +237,7 @@ Waits on services available within the PnP Configuration Manager internal; opera
 
 | # | Parameter | Type | Dir | Size (x64/x86) | Description |
 | ---: | :--- | :--- | :---: | :---: | :--- |
-| 0 | `contextValue` | `std::uintptr_t` | `in, opt` | `8/4B` | Value parameter (`std::uintptr_t`) specifying context value. |
+| 0 | `devSubject` | `std::uintptr_t` | `in, opt` | `8/4B` | `std::uintptr_t` PnP device configuration argument supplied to `CMP_WaitServicesAvailable` (slot 0). |
 
 - **Returns:** `CONFIGRET` (`0` = `CR_SUCCESS`; non-zero `CR_*` error code on failure).
 - **Possible Error / Status Codes:** `CR_INVALID_POINTER`
@@ -250,7 +250,7 @@ if (res.has_value()) { /* consume *res */ }
 
 **Kind:** `Function` | **Ordinal:** `11` | **RVA:** `0x22700` | **CC:** `stdcall` | **x86 stack:** `40B`
 
-Adds driver package w within the PnP Configuration Manager (UTF-16 wide-character variant); delegates to `cfgmgr32!Local_CM_Add_Driver_Package`, `cfgmgr32!CfgMgrExceptionHandler`.
+Routine `CM_Add_Driver_PackageW` in the Plug and Play Configuration Manager (`cfgmgr32.dll`) adds driver package (UTF-16 wide-character variant); invokes `cfgmgr32!WPP_SF_`, `cfgmgr32!Local_CM_Add_Driver_Package`, `cfgmgr32!CfgMgrExceptionHandler`.
 
 - **Internal Behavior / Modes:** Executes 2 conditional branch(es) and 0 loop(s) across ~26 decompiled lines.
 - **Direct Callees:** `cfgmgr32!WPP_SF_`, `cfgmgr32!Local_CM_Add_Driver_Package`, `cfgmgr32!CfgMgrExceptionHandler`
@@ -283,7 +283,7 @@ if (res.has_value()) { /* consume *res */ }
 
 **Kind:** `Function` | **Ordinal:** `12` | **RVA:** `0x279F0` | **CC:** `stdcall` | **x86 stack:** `44B`
 
-Adds driver package ex w within the PnP Configuration Manager (UTF-16 wide-character variant); delegates to `cfgmgr32!CM_Add_Driver_PackageW`.
+Routine `CM_Add_Driver_Package_ExW` in the Plug and Play Configuration Manager (`cfgmgr32.dll`) adds driver package extended (UTF-16 wide-character variant); invokes `cfgmgr32!WPP_SF_`, `cfgmgr32!CM_Add_Driver_PackageW`.
 
 - **Internal Behavior / Modes:** Validates nullable/required pointer parameter(s) before body execution.
 - **Direct Callees:** `cfgmgr32!WPP_SF_`, `cfgmgr32!CM_Add_Driver_PackageW`
@@ -419,7 +419,7 @@ if (res.has_value()) { /* consume *res */ }
 
 **Kind:** `Function` | **Ordinal:** `17` | **RVA:** `0x28560` | **CC:** `stdcall` | **x86 stack:** `16B`
 
-Adds id ex a within the PnP Configuration Manager (ANSI narrow-character variant); delegates to `cfgmgr32!CfgMgrCaptureAndConvertAnsiArg`, `cfgmgr32!CM_Add_ID_ExW`, `kernelbase!GetProcessHeap`, `ntdll!RtlFreeHeap`; reaches syscall(s) `NtAlertThreadByThreadIdEx`, `NtAllocateVirtualMemory`, `NtContinueEx`.
+Routine `CM_Add_ID_ExA` in the Plug and Play Configuration Manager (`cfgmgr32.dll`) adds ex (ANSI multi-byte variant); invokes `cfgmgr32!CfgMgrCaptureAndConvertAnsiArg`, `cfgmgr32!CM_Add_ID_ExW`, `kernelbase!GetProcessHeap`; reaches syscall(s) `NtAlertThreadByThreadIdEx`, `NtAllocateVirtualMemory`.
 
 - **Internal Behavior / Modes:** Executes 1 conditional branch(es) and 0 loop(s) across ~17 decompiled lines.
 - **Direct Callees:** `cfgmgr32!CfgMgrCaptureAndConvertAnsiArg`, `cfgmgr32!CM_Add_ID_ExW`, `kernelbase!GetProcessHeap`, `ntdll!RtlFreeHeap`
@@ -472,7 +472,7 @@ if (res.has_value()) { /* consume *res */ }
 
 **Kind:** `Function` | **Ordinal:** `19` | **RVA:** `0x28DC0` | **CC:** `stdcall` | **x86 stack:** `24B`
 
-Adds range within the PnP Configuration Manager; delegates to `cfgmgr32!IsValidRangeList`, `cfgmgr32!CfgMgrBeginSynchronizedAccess`, `cfgmgr32!AddRange`, `cfgmgr32!CfgMgrEndSynchronizedAccess`.
+Routine `CM_Add_Range` in the Plug and Play Configuration Manager (`cfgmgr32.dll`) adds range; invokes `cfgmgr32!IsValidRangeList`, `cfgmgr32!CfgMgrBeginSynchronizedAccess`, `cfgmgr32!AddRange`.
 
 - **Internal Behavior / Modes:** Checks flag/bitmask branch(es): `ulFlags & 0xFFFFFFFE`.
 - **Direct Callees:** `cfgmgr32!IsValidRangeList`, `cfgmgr32!CfgMgrBeginSynchronizedAccess`, `cfgmgr32!AddRange`, `cfgmgr32!CfgMgrEndSynchronizedAccess`, `cfgmgr32!CfgMgrExceptionHandler`
@@ -571,7 +571,7 @@ if (res.has_value()) { /* consume *res */ }
 
 **Kind:** `Function` | **Ordinal:** `23` | **RVA:** `0x22FC0` | **CC:** `stdcall` | **x86 stack:** `8B`
 
-Connects machine a within the PnP Configuration Manager (ANSI narrow-character variant); delegates to `cfgmgr32!CfgMgrCaptureAndConvertAnsiArg`, `cfgmgr32!CM_Connect_MachineW`, `kernelbase!GetProcessHeap`, `ntdll!RtlFreeHeap`; reaches syscall(s) `NtAlertThreadByThreadIdEx`, `NtAllocateVirtualMemory`, `NtContinueEx`.
+Routine `CM_Connect_MachineA` in the Plug and Play Configuration Manager (`cfgmgr32.dll`) connects machine (ANSI multi-byte variant); invokes `cfgmgr32!CfgMgrCaptureAndConvertAnsiArg`, `cfgmgr32!CM_Connect_MachineW`, `kernelbase!GetProcessHeap`; reaches syscall(s) `NtAlertThreadByThreadIdEx`, `NtAllocateVirtualMemory`.
 
 - **Internal Behavior / Modes:** Validates nullable/required pointer parameter(s) before body execution.
 - **Direct Callees:** `cfgmgr32!CfgMgrCaptureAndConvertAnsiArg`, `cfgmgr32!CM_Connect_MachineW`, `kernelbase!GetProcessHeap`, `ntdll!RtlFreeHeap`
@@ -619,7 +619,7 @@ if (res.has_value()) { /* consume *res */ }
 
 **Kind:** `Function` | **Ordinal:** `25` | **RVA:** `0x28620` | **CC:** `stdcall` | **x86 stack:** `16B`
 
-Creates dev node a within the PnP Configuration Manager (ANSI narrow-character variant); delegates to `cfgmgr32!CM_Create_DevNode_ExA`; reaches syscall(s) `NtAlertThreadByThreadIdEx`, `NtAllocateVirtualMemory`, `NtContinueEx`.
+Routine `CM_Create_DevNodeA` in the Plug and Play Configuration Manager (`cfgmgr32.dll`) creates device node (ANSI multi-byte variant); invokes `cfgmgr32!CM_Create_DevNode_ExA`; reaches syscall(s) `NtAlertThreadByThreadIdEx`, `NtAllocateVirtualMemory`.
 
 - **Internal Behavior / Modes:** Thin forwarding/tail-call wrapper delegating directly to inner implementation.
 - **Direct Callees:** `cfgmgr32!CM_Create_DevNode_ExA`
@@ -646,7 +646,7 @@ if (res.has_value()) { /* consume *res */ }
 
 **Kind:** `Function` | **Ordinal:** `26` | **RVA:** `0x222F0` | **CC:** `stdcall` | **x86 stack:** `16B`
 
-Creates dev node w within the PnP Configuration Manager (UTF-16 wide-character variant); delegates to `cfgmgr32!PnPGetDevInstTable`, `cfgmgr32!DevInstTableDeviceIdFromDevInst`, `cfgmgr32!IsValidDeviceId`, `cfgmgr32!CopyFixedUpDeviceId`.
+Routine `CM_Create_DevNodeW` in the Plug and Play Configuration Manager (`cfgmgr32.dll`) creates device node (UTF-16 wide-character variant); invokes `cfgmgr32!PnPGetDevInstTable`, `cfgmgr32!DevInstTableDeviceIdFromDevInst`, `cfgmgr32!IsValidDeviceId`; reports status codes such as `E_INVALIDARG`.
 
 - **Internal Behavior / Modes:** Checks flag/bitmask branch(es): `ulFlags & 0xFFFFFFF0`; Validates nullable/required pointer parameter(s) before body execution.
 - **Direct Callees:** `cfgmgr32!PnPGetDevInstTable`, `cfgmgr32!DevInstTableDeviceIdFromDevInst`, `cfgmgr32!IsValidDeviceId`, `cfgmgr32!CopyFixedUpDeviceId`, `cfgmgr32!IsLegalDeviceId`, `cfgmgr32!Local_CM_Create_DevNode`, `cfgmgr32!DevInstTableAddDevice`, `cfgmgr32!CfgMgrExceptionHandler`
@@ -673,7 +673,7 @@ if (res.has_value()) { /* consume *res */ }
 
 **Kind:** `Function` | **Ordinal:** `27` | **RVA:** `0x28640` | **CC:** `stdcall` | **x86 stack:** `20B`
 
-Creates dev node ex a within the PnP Configuration Manager (ANSI narrow-character variant); delegates to `cfgmgr32!CfgMgrCaptureAndConvertAnsiArg`, `cfgmgr32!CM_Create_DevNode_ExW`, `kernelbase!GetProcessHeap`, `ntdll!RtlFreeHeap`; reaches syscall(s) `NtAlertThreadByThreadIdEx`, `NtAllocateVirtualMemory`, `NtContinueEx`.
+Routine `CM_Create_DevNode_ExA` in the Plug and Play Configuration Manager (`cfgmgr32.dll`) creates device node extended (ANSI multi-byte variant); invokes `cfgmgr32!CfgMgrCaptureAndConvertAnsiArg`, `cfgmgr32!CM_Create_DevNode_ExW`, `kernelbase!GetProcessHeap`; reaches syscall(s) `NtAlertThreadByThreadIdEx`, `NtAllocateVirtualMemory`.
 
 - **Internal Behavior / Modes:** Executes 1 conditional branch(es) and 0 loop(s) across ~22 decompiled lines.
 - **Direct Callees:** `cfgmgr32!CfgMgrCaptureAndConvertAnsiArg`, `cfgmgr32!CM_Create_DevNode_ExW`, `kernelbase!GetProcessHeap`, `ntdll!RtlFreeHeap`
@@ -702,7 +702,7 @@ if (res.has_value()) { /* consume *res */ }
 
 **Kind:** `Function` | **Ordinal:** `28` | **RVA:** `0x222B0` | **CC:** `stdcall` | **x86 stack:** `20B`
 
-Creates dev node ex w within the PnP Configuration Manager (UTF-16 wide-character variant); delegates to `cfgmgr32!CM_Create_DevNodeW`.
+Routine `CM_Create_DevNode_ExW` in the Plug and Play Configuration Manager (`cfgmgr32.dll`) creates device node extended (UTF-16 wide-character variant); invokes `cfgmgr32!CM_Create_DevNodeW`.
 
 - **Internal Behavior / Modes:** Validates nullable/required pointer parameter(s) before body execution.
 - **Direct Callees:** `cfgmgr32!CM_Create_DevNodeW`
@@ -730,7 +730,7 @@ if (res.has_value()) { /* consume *res */ }
 
 **Kind:** `Function` | **Ordinal:** `29` | **RVA:** `0x28E90` | **CC:** `stdcall` | **x86 stack:** `8B`
 
-Creates range list within the PnP Configuration Manager; delegates to `kernelbase!GetProcessHeap`, `ntdll!RtlAllocateHeap`, `cfgmgr32!CfgMgrInitializeSynchronizedAccess`, `cfgmgr32!CfgMgrExceptionHandler`; reaches syscall(s) `NtAlertThreadByThreadIdEx`, `NtAllocateVirtualMemory`, `NtContinueEx`.
+Routine `CM_Create_Range_List` in the Plug and Play Configuration Manager (`cfgmgr32.dll`) creates range list; invokes `kernelbase!GetProcessHeap`, `ntdll!RtlAllocateHeap`, `cfgmgr32!CfgMgrInitializeSynchronizedAccess`; reaches syscall(s) `NtAlertThreadByThreadIdEx`, `NtAllocateVirtualMemory`.
 
 - **Internal Behavior / Modes:** Dynamically allocates temporary or output heap memory; Validates nullable/required pointer parameter(s) before body execution.
 - **Direct Callees:** `kernelbase!GetProcessHeap`, `ntdll!RtlAllocateHeap`, `cfgmgr32!CfgMgrInitializeSynchronizedAccess`, `cfgmgr32!CfgMgrExceptionHandler`, `cfgmgr32!CfgMgrDestroySynchronizedAccess`, `ntdll!RtlFreeHeap`
@@ -777,7 +777,7 @@ if (res.has_value()) { /* consume *res */ }
 
 **Kind:** `Function` | **Ordinal:** `31` | **RVA:** `0x2B080` | **CC:** `stdcall` | **x86 stack:** `12B`
 
-Deletes class key ex within the PnP Configuration Manager; delegates to `cfgmgr32!CM_Delete_Class_Key` (the CM_Delete_Class_Key function removes the specified installed device class from the system).
+Routine `CM_Delete_Class_Key_Ex` in the Plug and Play Configuration Manager (`cfgmgr32.dll`) deletes class key extended; invokes `cfgmgr32!CM_Delete_Class_Key`.
 
 - **Internal Behavior / Modes:** Validates nullable/required pointer parameter(s) before body execution.
 - **Direct Callees:** `cfgmgr32!CM_Delete_Class_Key`
@@ -825,7 +825,7 @@ if (res.has_value()) { /* consume *res */ }
 
 **Kind:** `Function` | **Ordinal:** `33` | **RVA:** `0x23E10` | **CC:** `stdcall` | **x86 stack:** `16B`
 
-Deletes dev node key ex within the PnP Configuration Manager; delegates to `cfgmgr32!CM_Delete_DevNode_Key` (the CM_Delete_DevNode_Key function deletes the specified user-accessible registry keys that are associated with a device).
+Routine `CM_Delete_DevNode_Key_Ex` in the Plug and Play Configuration Manager (`cfgmgr32.dll`) deletes device node key extended; invokes `cfgmgr32!CM_Delete_DevNode_Key`.
 
 - **Internal Behavior / Modes:** Validates nullable/required pointer parameter(s) before body execution.
 - **Direct Callees:** `cfgmgr32!CM_Delete_DevNode_Key`
@@ -850,7 +850,7 @@ if (res.has_value()) { /* consume *res */ }
 
 **Kind:** `Function` | **Ordinal:** `34` | **RVA:** `0x2B0B0` | **CC:** `stdcall` | **x86 stack:** `8B`
 
-Deletes device interface key a within the PnP Configuration Manager (ANSI narrow-character variant); delegates to `cfgmgr32!CM_Delete_Device_Interface_Key_ExA` ([Beginning with Windows 8 and Windows Server 2012, this function has been deprecated); reaches syscall(s) `NtAlertThreadByThreadIdEx`, `NtAllocateVirtualMemory`, `NtContinueEx`.
+Routine `CM_Delete_Device_Interface_KeyA` in the Plug and Play Configuration Manager (`cfgmgr32.dll`) deletes device interface key (ANSI multi-byte variant); invokes `cfgmgr32!CM_Delete_Device_Interface_Key_ExA`; reaches syscall(s) `NtAlertThreadByThreadIdEx`, `NtAllocateVirtualMemory`.
 
 - **Internal Behavior / Modes:** Thin forwarding/tail-call wrapper delegating directly to inner implementation.
 - **Direct Callees:** `cfgmgr32!CM_Delete_Device_Interface_Key_ExA`
@@ -945,7 +945,7 @@ if (res.has_value()) { /* consume *res */ }
 
 **Kind:** `Function` | **Ordinal:** `38` | **RVA:** `0x27B10` | **CC:** `stdcall` | **x86 stack:** `24B`
 
-Deletes driver package w within the PnP Configuration Manager (UTF-16 wide-character variant); delegates to `cfgmgr32!Local_CM_Delete_Driver_Package`, `cfgmgr32!CfgMgrExceptionHandler`.
+Routine `CM_Delete_Driver_PackageW` in the Plug and Play Configuration Manager (`cfgmgr32.dll`) deletes driver package (UTF-16 wide-character variant); invokes `cfgmgr32!WPP_SF_`, `cfgmgr32!Local_CM_Delete_Driver_Package`, `cfgmgr32!CfgMgrExceptionHandler`.
 
 - **Internal Behavior / Modes:** Executes 2 conditional branch(es) and 0 loop(s) across ~17 decompiled lines.
 - **Direct Callees:** `cfgmgr32!WPP_SF_`, `cfgmgr32!Local_CM_Delete_Driver_Package`, `cfgmgr32!CfgMgrExceptionHandler`
@@ -972,7 +972,7 @@ if (res.has_value()) { /* consume *res */ }
 
 **Kind:** `Function` | **Ordinal:** `39` | **RVA:** `0x27C00` | **CC:** `stdcall` | **x86 stack:** `28B`
 
-Deletes driver package ex w within the PnP Configuration Manager (UTF-16 wide-character variant); delegates to `cfgmgr32!CM_Delete_Driver_PackageW`.
+Routine `CM_Delete_Driver_Package_ExW` in the Plug and Play Configuration Manager (`cfgmgr32.dll`) deletes driver package extended (UTF-16 wide-character variant); invokes `cfgmgr32!WPP_SF_`, `cfgmgr32!CM_Delete_Driver_PackageW`.
 
 - **Internal Behavior / Modes:** Validates nullable/required pointer parameter(s) before body execution.
 - **Direct Callees:** `cfgmgr32!WPP_SF_`, `cfgmgr32!CM_Delete_Driver_PackageW`
@@ -1020,7 +1020,7 @@ if (res.has_value()) { /* consume *res */ }
 
 **Kind:** `Function` | **Ordinal:** `41` | **RVA:** `0x28FB0` | **CC:** `stdcall` | **x86 stack:** `24B`
 
-Deletes range within the PnP Configuration Manager; delegates to `cfgmgr32!IsValidRangeList`, `cfgmgr32!CfgMgrBeginSynchronizedAccess`, `cfgmgr32!ClearRanges`, `cfgmgr32!DeleteRange`.
+Routine `CM_Delete_Range` in the Plug and Play Configuration Manager (`cfgmgr32.dll`) deletes range; invokes `cfgmgr32!IsValidRangeList`, `cfgmgr32!CfgMgrBeginSynchronizedAccess`, `cfgmgr32!ClearRanges`.
 
 - **Internal Behavior / Modes:** Validates nullable/required pointer parameter(s) before body execution.
 - **Direct Callees:** `cfgmgr32!IsValidRangeList`, `cfgmgr32!CfgMgrBeginSynchronizedAccess`, `cfgmgr32!ClearRanges`, `cfgmgr32!DeleteRange`, `cfgmgr32!AddRange`, `cfgmgr32!CfgMgrExceptionHandler`, `cfgmgr32!CfgMgrEndSynchronizedAccess`
@@ -1044,7 +1044,7 @@ if (res.has_value()) { /* consume *res */ }
 
 **Kind:** `Function` | **Ordinal:** `42` | **RVA:** `0x2A7B0` | **CC:** `stdcall` | **x86 stack:** `24B`
 
-Executes PnP Configuration Manager `detect resource conflict` operation in `cfgmgr32.dll`; delegates to `cfgmgr32!CM_Detect_Resource_Conflict_Ex`; reaches syscall(s) `NtAlertThreadByThreadIdEx`, `NtAllocateVirtualMemory`, `NtContinueEx`.
+Routine `CM_Detect_Resource_Conflict` in the Plug and Play Configuration Manager (`cfgmgr32.dll`) implements detect resource conflict; invokes `cfgmgr32!CM_Detect_Resource_Conflict_Ex`; reaches syscall(s) `NtAlertThreadByThreadIdEx`, `NtAllocateVirtualMemory`.
 
 - **Internal Behavior / Modes:** Straight-line execution (~20 decompiled lines, zero internal branches).
 - **Direct Callees:** `cfgmgr32!CM_Detect_Resource_Conflict_Ex`
@@ -1072,7 +1072,7 @@ if (res.has_value()) { /* consume *res */ }
 
 **Kind:** `Function` | **Ordinal:** `43` | **RVA:** `0x2A7E0` | **CC:** `stdcall` | **x86 stack:** `28B`
 
-Executes PnP Configuration Manager `detect resource conflict ex` operation in `cfgmgr32.dll`; delegates to `cfgmgr32!PnPGetDevInstTable`, `cfgmgr32!DevInstTableDeviceIdFromDevInst`, `cfgmgr32!IsValidDeviceId`, `cfgmgr32!CM_Query_Resource_Conflict_List`; reaches syscall(s) `NtAlertThreadByThreadIdEx`, `NtAllocateVirtualMemory`, `NtContinueEx`.
+Routine `CM_Detect_Resource_Conflict_Ex` in the Plug and Play Configuration Manager (`cfgmgr32.dll`) implements detect resource conflict extended; invokes `cfgmgr32!PnPGetDevInstTable`, `cfgmgr32!DevInstTableDeviceIdFromDevInst`, `cfgmgr32!IsValidDeviceId`; reaches syscall(s) `NtAlertThreadByThreadIdEx`, `NtAllocateVirtualMemory`.
 
 - **Internal Behavior / Modes:** Checks flag/bitmask branch(es): `ulFlags & 0xFFFFFFFC`; Validates nullable/required pointer parameter(s) before body execution.
 - **Direct Callees:** `cfgmgr32!PnPGetDevInstTable`, `cfgmgr32!DevInstTableDeviceIdFromDevInst`, `cfgmgr32!IsValidDeviceId`, `cfgmgr32!CM_Query_Resource_Conflict_List`, `cfgmgr32!CM_Get_Resource_Conflict_Count`, `cfgmgr32!CfgMgrExceptionHandler`, `cfgmgr32!CM_Free_Resource_Conflict_Handle`
@@ -1125,7 +1125,7 @@ if (res.has_value()) { /* consume *res */ }
 
 **Kind:** `Function` | **Ordinal:** `45` | **RVA:** `0x286E0` | **CC:** `stdcall` | **x86 stack:** `12B`
 
-Disables dev node ex within the PnP Configuration Manager; delegates to `cfgmgr32!CM_Disable_DevNode` (the CM_Disable_DevNode function disables a device).
+Routine `CM_Disable_DevNode_Ex` in the Plug and Play Configuration Manager (`cfgmgr32.dll`) disables device node extended; invokes `cfgmgr32!CM_Disable_DevNode`.
 
 - **Internal Behavior / Modes:** Validates nullable/required pointer parameter(s) before body execution.
 - **Direct Callees:** `cfgmgr32!CM_Disable_DevNode`
@@ -1169,7 +1169,7 @@ if (res.has_value()) { /* consume *res */ }
 
 **Kind:** `Function` | **Ordinal:** `47` | **RVA:** `0x29170` | **CC:** `stdcall` | **x86 stack:** `12B`
 
-Executes PnP Configuration Manager `dup range list` operation in `cfgmgr32.dll`; delegates to `cfgmgr32!IsValidRangeList`, `cfgmgr32!Feature_DeviceInstall_CfgMgrRangeListFixes__private_IsEn`, `cfgmgr32!CfgMgrBeginSynchronizedAccess`, `cfgmgr32!ClearRanges`.
+Routine `CM_Dup_Range_List` in the Plug and Play Configuration Manager (`cfgmgr32.dll`) implements dup range list; invokes `cfgmgr32!IsValidRangeList`, `cfgmgr32!Feature_DeviceInstall_CfgMgrRangeListFixes__private_IsEn`, `cfgmgr32!CfgMgrBeginSynchronizedAccess`.
 
 - **Internal Behavior / Modes:** Consults Windows feature-staging gate (`Feature_*` / WIL); Validates nullable/required pointer parameter(s) before body execution.
 - **Direct Callees:** `cfgmgr32!IsValidRangeList`, `cfgmgr32!Feature_DeviceInstall_CfgMgrRangeListFixes__private_IsEn`, `cfgmgr32!CfgMgrBeginSynchronizedAccess`, `cfgmgr32!ClearRanges`, `cfgmgr32!CopyRanges`, `cfgmgr32!CfgMgrExceptionHandler`, `cfgmgr32!CfgMgrEndSynchronizedAccess`
@@ -1199,9 +1199,9 @@ Duplicates power scheme within the PnP Configuration Manager; operates directly 
 
 | # | Parameter | Type | Dir | Size (x64/x86) | Description |
 | ---: | :--- | :--- | :---: | :---: | :--- |
-| 0 | `unused1` | `std::uintptr_t` | `in` | `8/4B` | Value parameter (`std::uintptr_t`) specifying unused1. |
-| 1 | `unused2` | `std::uintptr_t` | `in` | `8/4B` | Value parameter (`std::uintptr_t`) specifying unused2. |
-| 2 | `unused3` | `std::uintptr_t` | `in` | `8/4B` | Value parameter (`std::uintptr_t`) specifying unused3. |
+| 0 | `reservedAbiField` | `std::uintptr_t` | `in` | `8/4B` | Reserved `std::uintptr_t` ABI slot not read by `CM_Duplicate_PowerScheme` in PnP device node or property; callers should pass zero for calling-convention compatibility. |
+| 1 | `reservedAbiFieldPrimary` | `std::uintptr_t` | `in` | `8/4B` | Reserved `std::uintptr_t` ABI slot not read by `CM_Duplicate_PowerScheme` in PnP device node or property; callers should pass zero for calling-convention compatibility. |
+| 2 | `reservedAbiFieldSecondary` | `std::uintptr_t` | `in` | `8/4B` | Reserved `std::uintptr_t` ABI slot not read by `CM_Duplicate_PowerScheme` in PnP device node or property; callers should pass zero for calling-convention compatibility. |
 
 - **Returns:** `CONFIGRET` (`0` = `CR_SUCCESS`; non-zero `CR_*` error code on failure).
 - **Possible Error / Status Codes:** `CR_CALL_NOT_IMPLEMENTED`
@@ -1237,7 +1237,7 @@ if (res.has_value()) { /* consume *res */ }
 
 **Kind:** `Function` | **Ordinal:** `50` | **RVA:** `0x17C0` | **CC:** `stdcall` | **x86 stack:** `12B`
 
-Enables dev node ex within the PnP Configuration Manager; delegates to `cfgmgr32!CM_Enable_DevNode` (the CM_Enable_DevNode function enables a device).
+Routine `CM_Enable_DevNode_Ex` in the Plug and Play Configuration Manager (`cfgmgr32.dll`) enables device node extended; invokes `cfgmgr32!CM_Enable_DevNode`.
 
 - **Internal Behavior / Modes:** Validates nullable/required pointer parameter(s) before body execution.
 - **Direct Callees:** `cfgmgr32!CM_Enable_DevNode`
@@ -1310,7 +1310,7 @@ if (res.has_value()) { /* consume *res */ }
 
 **Kind:** `Function` | **Ordinal:** `53` | **RVA:** `0x26DB0` | **CC:** `stdcall` | **x86 stack:** `16B`
 
-Enumerates enumerators a within the PnP Configuration Manager (ANSI narrow-character variant); delegates to `cfgmgr32!CM_Enumerate_Enumerators_ExA`.
+Routine `CM_Enumerate_EnumeratorsA` in the Plug and Play Configuration Manager (`cfgmgr32.dll`) enumerates enumerators (ANSI multi-byte variant); invokes `cfgmgr32!CM_Enumerate_Enumerators_ExA`.
 
 - **Internal Behavior / Modes:** Thin forwarding/tail-call wrapper delegating directly to inner implementation.
 - **Direct Callees:** `cfgmgr32!CM_Enumerate_Enumerators_ExA`
@@ -1363,7 +1363,7 @@ if (res.has_value()) { /* consume *res */ }
 
 **Kind:** `Function` | **Ordinal:** `55` | **RVA:** `0x26E30` | **CC:** `stdcall` | **x86 stack:** `20B`
 
-Enumerates enumerators ex a within the PnP Configuration Manager (ANSI narrow-character variant); delegates to `cfgmgr32!CM_Enumerate_Enumerators_ExW`, `cfgmgr32!PnPUnicodeToMultiByte`.
+Routine `CM_Enumerate_Enumerators_ExA` in the Plug and Play Configuration Manager (`cfgmgr32.dll`) enumerates enumerators extended (ANSI multi-byte variant); invokes `cfgmgr32!CM_Enumerate_Enumerators_ExW`, `cfgmgr32!PnPUnicodeToMultiByte`.
 
 - **Internal Behavior / Modes:** Validates nullable/required pointer parameter(s) before body execution.
 - **Direct Callees:** `cfgmgr32!CM_Enumerate_Enumerators_ExW`, `cfgmgr32!PnPUnicodeToMultiByte`
@@ -1419,7 +1419,7 @@ if (res.has_value()) { /* consume *res */ }
 
 **Kind:** `Function` | **Ordinal:** `57` | **RVA:** `0x2C970` | **CC:** `stdcall` | **x86 stack:** `28B`
 
-Exports pnp state w within the PnP Configuration Manager (UTF-16 wide-character variant); delegates to `cfgmgr32!Local_CM_Export_Pnp_State`, `cfgmgr32!CfgMgrExceptionHandler`.
+Routine `CM_Export_Pnp_StateW` in the Plug and Play Configuration Manager (`cfgmgr32.dll`) exports PnP state (UTF-16 wide-character variant); invokes `cfgmgr32!WPP_SF_`, `cfgmgr32!Local_CM_Export_Pnp_State`, `cfgmgr32!CfgMgrExceptionHandler`.
 
 - **Internal Behavior / Modes:** Executes 2 conditional branch(es) and 0 loop(s) across ~17 decompiled lines.
 - **Direct Callees:** `cfgmgr32!WPP_SF_`, `cfgmgr32!Local_CM_Export_Pnp_State`, `cfgmgr32!CfgMgrExceptionHandler`
@@ -1446,7 +1446,7 @@ if (res.has_value()) { /* consume *res */ }
 
 **Kind:** `Function` | **Ordinal:** `58` | **RVA:** `0x29300` | **CC:** `stdcall` | **x86 stack:** `40B`
 
-Searches for range within the PnP Configuration Manager; delegates to `cfgmgr32!IsValidRangeList`, `cfgmgr32!CfgMgrBeginSynchronizedAccess`, `cfgmgr32!CfgMgrExceptionHandler`, `cfgmgr32!CfgMgrEndSynchronizedAccess`.
+Routine `CM_Find_Range` in the Plug and Play Configuration Manager (`cfgmgr32.dll`) searches for range; invokes `cfgmgr32!IsValidRangeList`, `cfgmgr32!CfgMgrBeginSynchronizedAccess`, `cfgmgr32!CfgMgrExceptionHandler`.
 
 - **Internal Behavior / Modes:** Validates nullable/required pointer parameter(s) before body execution.
 - **Direct Callees:** `cfgmgr32!IsValidRangeList`, `cfgmgr32!CfgMgrBeginSynchronizedAccess`, `cfgmgr32!CfgMgrExceptionHandler`, `cfgmgr32!CfgMgrEndSynchronizedAccess`
@@ -1473,7 +1473,7 @@ if (res.has_value()) { /* consume *res */ }
 
 **Kind:** `Function` | **Ordinal:** `59` | **RVA:** `0x294F0` | **CC:** `stdcall` | **x86 stack:** `20B`
 
-Executes PnP Configuration Manager `first range` operation in `cfgmgr32.dll`; delegates to `cfgmgr32!IsValidRangeList`, `cfgmgr32!CfgMgrBeginSynchronizedAccess`, `cfgmgr32!CfgMgrExceptionHandler`, `cfgmgr32!CfgMgrEndSynchronizedAccess`.
+Routine `CM_First_Range` in the Plug and Play Configuration Manager (`cfgmgr32.dll`) implements first range; invokes `cfgmgr32!IsValidRangeList`, `cfgmgr32!CfgMgrBeginSynchronizedAccess`, `cfgmgr32!CfgMgrExceptionHandler`.
 
 - **Internal Behavior / Modes:** Validates nullable/required pointer parameter(s) before body execution.
 - **Direct Callees:** `cfgmgr32!IsValidRangeList`, `cfgmgr32!CfgMgrBeginSynchronizedAccess`, `cfgmgr32!CfgMgrExceptionHandler`, `cfgmgr32!CfgMgrEndSynchronizedAccess`
@@ -1568,7 +1568,7 @@ const auto entry = CbNt::Layers::CfgMgr32::ResolveCM_Free_Log_Conf_Handle();
 
 **Kind:** `Function` | **Ordinal:** `63` | **RVA:** `0x295F0` | **CC:** `stdcall` | **x86 stack:** `8B`
 
-Releases range list within the PnP Configuration Manager; delegates to `cfgmgr32!IsValidRangeList`, `cfgmgr32!CfgMgrBeginSynchronizedAccess`, `cfgmgr32!DeleteRange`, `cfgmgr32!CfgMgrEndSynchronizedAccess`; reaches syscall(s) `NtAlertThreadByThreadIdEx`, `NtAllocateVirtualMemory`, `NtContinueEx`.
+Routine `CM_Free_Range_List` in the Plug and Play Configuration Manager (`cfgmgr32.dll`) frees range list; invokes `cfgmgr32!IsValidRangeList`, `cfgmgr32!CfgMgrBeginSynchronizedAccess`, `cfgmgr32!DeleteRange`; reaches syscall(s) `NtAlertThreadByThreadIdEx`, `NtAllocateVirtualMemory`.
 
 - **Internal Behavior / Modes:** Validates nullable/required pointer parameter(s) before body execution.
 - **Direct Callees:** `cfgmgr32!IsValidRangeList`, `cfgmgr32!CfgMgrBeginSynchronizedAccess`, `cfgmgr32!DeleteRange`, `cfgmgr32!CfgMgrEndSynchronizedAccess`, `cfgmgr32!CfgMgrDestroySynchronizedAccess`, `kernelbase!GetProcessHeap`, `ntdll!RtlFreeHeap`, `cfgmgr32!CfgMgrExceptionHandler`
@@ -1740,7 +1740,7 @@ if (res.has_value()) { /* consume *res */ }
 
 **Kind:** `Function` | **Ordinal:** `70` | **RVA:** `0x2B1C0` | **CC:** `stdcall` | **x86 stack:** `16B`
 
-Retrieves class key name a within the PnP Configuration Manager (ANSI narrow-character variant); delegates to `cfgmgr32!CM_Get_Class_Key_Name_ExA`.
+Routine `CM_Get_Class_Key_NameA` in the Plug and Play Configuration Manager (`cfgmgr32.dll`) retrieves class key name (ANSI multi-byte variant); invokes `cfgmgr32!CM_Get_Class_Key_Name_ExA`.
 
 - **Internal Behavior / Modes:** Thin forwarding/tail-call wrapper delegating directly to inner implementation.
 - **Direct Callees:** `cfgmgr32!CM_Get_Class_Key_Name_ExA`
@@ -1766,7 +1766,7 @@ if (res.has_value()) { /* consume *res */ }
 
 **Kind:** `Function` | **Ordinal:** `71` | **RVA:** `0x2B1E0` | **CC:** `stdcall` | **x86 stack:** `16B`
 
-Retrieves class key name w within the PnP Configuration Manager (UTF-16 wide-character variant); delegates to `cfgmgr32!CfgMgrStringFromGuid`, `cfgmgr32!CfgMgrExceptionHandler`.
+Routine `CM_Get_Class_Key_NameW` in the Plug and Play Configuration Manager (`cfgmgr32.dll`) retrieves class key name (UTF-16 wide-character variant); invokes `cfgmgr32!CfgMgrStringFromGuid`, `cfgmgr32!CfgMgrExceptionHandler`.
 
 - **Internal Behavior / Modes:** Validates nullable/required pointer parameter(s) before body execution.
 - **Direct Callees:** `cfgmgr32!CfgMgrStringFromGuid`, `cfgmgr32!CfgMgrExceptionHandler`
@@ -1793,7 +1793,7 @@ if (res.has_value()) { /* consume *res */ }
 
 **Kind:** `Function` | **Ordinal:** `72` | **RVA:** `0x2B280` | **CC:** `stdcall` | **x86 stack:** `20B`
 
-Retrieves class key name ex a within the PnP Configuration Manager (ANSI narrow-character variant); delegates to `cfgmgr32!CM_Get_Class_Key_NameW`, `cfgmgr32!PnPUnicodeToMultiByte`.
+Routine `CM_Get_Class_Key_Name_ExA` in the Plug and Play Configuration Manager (`cfgmgr32.dll`) retrieves class key name extended (ANSI multi-byte variant); invokes `cfgmgr32!CM_Get_Class_Key_NameW`, `cfgmgr32!PnPUnicodeToMultiByte`.
 
 - **Internal Behavior / Modes:** Validates nullable/required pointer parameter(s) before body execution.
 - **Direct Callees:** `cfgmgr32!CM_Get_Class_Key_NameW`, `cfgmgr32!PnPUnicodeToMultiByte`
@@ -1821,7 +1821,7 @@ if (res.has_value()) { /* consume *res */ }
 
 **Kind:** `Function` | **Ordinal:** `73` | **RVA:** `0x2B320` | **CC:** `stdcall` | **x86 stack:** `20B`
 
-Retrieves class key name ex w within the PnP Configuration Manager (UTF-16 wide-character variant); delegates to `cfgmgr32!CfgMgrStringFromGuid`, `cfgmgr32!CfgMgrExceptionHandler`.
+Routine `CM_Get_Class_Key_Name_ExW` in the Plug and Play Configuration Manager (`cfgmgr32.dll`) retrieves class key name extended (UTF-16 wide-character variant); invokes `cfgmgr32!CfgMgrStringFromGuid`, `cfgmgr32!CfgMgrExceptionHandler`.
 
 - **Internal Behavior / Modes:** Validates nullable/required pointer parameter(s) before body execution.
 - **Direct Callees:** `cfgmgr32!CfgMgrStringFromGuid`, `cfgmgr32!CfgMgrExceptionHandler`
@@ -1849,7 +1849,7 @@ if (res.has_value()) { /* consume *res */ }
 
 **Kind:** `Function` | **Ordinal:** `74` | **RVA:** `0x2B330` | **CC:** `stdcall` | **x86 stack:** `16B`
 
-Retrieves class name a within the PnP Configuration Manager (ANSI narrow-character variant); delegates to `cfgmgr32!CM_Get_Class_Name_ExA`.
+Routine `CM_Get_Class_NameA` in the Plug and Play Configuration Manager (`cfgmgr32.dll`) retrieves class name (ANSI multi-byte variant); invokes `cfgmgr32!CM_Get_Class_Name_ExA`.
 
 - **Internal Behavior / Modes:** Thin forwarding/tail-call wrapper delegating directly to inner implementation.
 - **Direct Callees:** `cfgmgr32!CM_Get_Class_Name_ExA`
@@ -1875,7 +1875,7 @@ if (res.has_value()) { /* consume *res */ }
 
 **Kind:** `Function` | **Ordinal:** `75` | **RVA:** `0x1E1D0` | **CC:** `stdcall` | **x86 stack:** `16B`
 
-Retrieves class name w within the PnP Configuration Manager (UTF-16 wide-character variant); delegates to `cfgmgr32!CfgMgrStringFromGuid`, `cfgmgr32!Local_CM_Get_Class_Property`, `cfgmgr32!CfgMgrExceptionHandler`.
+Routine `CM_Get_Class_NameW` in the Plug and Play Configuration Manager (`cfgmgr32.dll`) retrieves class name (UTF-16 wide-character variant); invokes `cfgmgr32!CfgMgrStringFromGuid`, `cfgmgr32!Local_CM_Get_Class_Property`, `cfgmgr32!CfgMgrExceptionHandler`.
 
 - **Internal Behavior / Modes:** Validates nullable/required pointer parameter(s) before body execution.
 - **Direct Callees:** `cfgmgr32!CfgMgrStringFromGuid`, `cfgmgr32!Local_CM_Get_Class_Property`, `cfgmgr32!CfgMgrExceptionHandler`
@@ -1902,7 +1902,7 @@ if (res.has_value()) { /* consume *res */ }
 
 **Kind:** `Function` | **Ordinal:** `76` | **RVA:** `0x2B350` | **CC:** `stdcall` | **x86 stack:** `20B`
 
-Retrieves class name ex a within the PnP Configuration Manager (ANSI narrow-character variant); delegates to `cfgmgr32!CM_Get_Class_Name_ExW`, `cfgmgr32!PnPUnicodeToMultiByte`.
+Routine `CM_Get_Class_Name_ExA` in the Plug and Play Configuration Manager (`cfgmgr32.dll`) retrieves class name extended (ANSI multi-byte variant); invokes `cfgmgr32!CM_Get_Class_Name_ExW`, `cfgmgr32!PnPUnicodeToMultiByte`.
 
 - **Internal Behavior / Modes:** Validates nullable/required pointer parameter(s) before body execution.
 - **Direct Callees:** `cfgmgr32!CM_Get_Class_Name_ExW`, `cfgmgr32!PnPUnicodeToMultiByte`
@@ -1930,7 +1930,7 @@ if (res.has_value()) { /* consume *res */ }
 
 **Kind:** `Function` | **Ordinal:** `77` | **RVA:** `0x1E190` | **CC:** `stdcall` | **x86 stack:** `20B`
 
-Retrieves class name ex w within the PnP Configuration Manager (UTF-16 wide-character variant); delegates to `cfgmgr32!CM_Get_Class_NameW`.
+Routine `CM_Get_Class_Name_ExW` in the Plug and Play Configuration Manager (`cfgmgr32.dll`) retrieves class name extended (UTF-16 wide-character variant); invokes `cfgmgr32!CM_Get_Class_NameW`.
 
 - **Internal Behavior / Modes:** Validates nullable/required pointer parameter(s) before body execution.
 - **Direct Callees:** `cfgmgr32!CM_Get_Class_NameW`
@@ -2070,7 +2070,7 @@ if (res.has_value()) { /* consume *res */ }
 
 **Kind:** `Function` | **Ordinal:** `82` | **RVA:** `0x2B400` | **CC:** `stdcall` | **x86 stack:** `28B`
 
-Retrieves class registry property a within the PnP Configuration Manager (ANSI narrow-character variant); delegates to `cfgmgr32!GetPropertyDataType`, `cfgmgr32!CM_Get_Class_Registry_PropertyW`, `kernelbase!GetProcessHeap`, `ntdll!RtlAllocateHeap`; reaches syscall(s) `NtAlertThreadByThreadIdEx`, `NtAllocateVirtualMemory`, `NtContinueEx`.
+Routine `CM_Get_Class_Registry_PropertyA` in the Plug and Play Configuration Manager (`cfgmgr32.dll`) retrieves class registry property (ANSI multi-byte variant); invokes `cfgmgr32!GetPropertyDataType`, `cfgmgr32!CM_Get_Class_Registry_PropertyW`, `kernelbase!GetProcessHeap`; reaches syscall(s) `NtAlertThreadByThreadIdEx`, `NtAllocateVirtualMemory`.
 
 - **Internal Behavior / Modes:** Dynamically allocates temporary or output heap memory; Validates nullable/required pointer parameter(s) before body execution.
 - **Direct Callees:** `cfgmgr32!GetPropertyDataType`, `cfgmgr32!CM_Get_Class_Registry_PropertyW`, `kernelbase!GetProcessHeap`, `ntdll!RtlAllocateHeap`, `cfgmgr32!PnPUnicodeToMultiByte`, `ntdll!RtlFreeHeap`
@@ -2131,7 +2131,7 @@ if (res.has_value()) { /* consume *res */ }
 
 **Kind:** `Function` | **Ordinal:** `84` | **RVA:** `0x21900` | **CC:** `stdcall` | **x86 stack:** `12B` | [Microsoft Learn](https://learn.microsoft.com/en-us/windows/win32/api/cfgmgr32/nf-cfgmgr32-cm_get_depth)
 
-The CM_Get_Depth function is used to obtain the depth of a specified device node ( devnode ) within the local machine's device tree .
+The CM_Get_Depth function is used to obtain the depth of a specified device node ( devnode ) across the local machine's device tree .
 
 - **Internal Behavior / Modes:** Validates nullable/required pointer parameter(s) before body execution.
 - **Direct Callees:** `cfgmgr32!PnPGetDevInstTable`, `cfgmgr32!DevInstTableDeviceIdFromDevInst`, `cfgmgr32!IsValidDeviceId`, `cfgmgr32!Local_CM_Get_Depth`, `cfgmgr32!CfgMgrExceptionHandler`
@@ -2181,7 +2181,7 @@ if (res.has_value()) { /* consume *res */ }
 
 **Kind:** `Function` | **Ordinal:** `86` | **RVA:** `0x2B8E0` | **CC:** `stdcall` | **x86 stack:** `24B`
 
-Retrieves dev node custom property a within the PnP Configuration Manager (ANSI narrow-character variant); delegates to `cfgmgr32!CM_Get_DevNode_Custom_Property_ExA`; reaches syscall(s) `NtAlertThreadByThreadIdEx`, `NtAllocateVirtualMemory`, `NtContinueEx`.
+Routine `CM_Get_DevNode_Custom_PropertyA` in the Plug and Play Configuration Manager (`cfgmgr32.dll`) retrieves device node custom property (ANSI multi-byte variant); invokes `cfgmgr32!CM_Get_DevNode_Custom_Property_ExA`; reaches syscall(s) `NtAlertThreadByThreadIdEx`, `NtAllocateVirtualMemory`.
 
 - **Internal Behavior / Modes:** Straight-line execution (~20 decompiled lines, zero internal branches).
 - **Direct Callees:** `cfgmgr32!CM_Get_DevNode_Custom_Property_ExA`
@@ -2210,7 +2210,7 @@ if (res.has_value()) { /* consume *res */ }
 
 **Kind:** `Function` | **Ordinal:** `87` | **RVA:** `0x9820` | **CC:** `stdcall` | **x86 stack:** `24B`
 
-Retrieves dev node custom property w within the PnP Configuration Manager (UTF-16 wide-character variant); delegates to `cfgmgr32!PnPGetDevInstTable`, `cfgmgr32!DevInstTableDeviceIdFromDevInst`, `cfgmgr32!IsValidDeviceId`, `cfgmgr32!Local_CM_Get_DevNode_Custom_Property`.
+Routine `CM_Get_DevNode_Custom_PropertyW` in the Plug and Play Configuration Manager (`cfgmgr32.dll`) retrieves device node custom property (UTF-16 wide-character variant); invokes `cfgmgr32!PnPGetDevInstTable`, `cfgmgr32!DevInstTableDeviceIdFromDevInst`, `cfgmgr32!IsValidDeviceId`.
 
 - **Internal Behavior / Modes:** Checks flag/bitmask branch(es): `ulFlags & 0xFFFFFFFE`; Validates nullable/required pointer parameter(s) before body execution.
 - **Direct Callees:** `cfgmgr32!PnPGetDevInstTable`, `cfgmgr32!DevInstTableDeviceIdFromDevInst`, `cfgmgr32!IsValidDeviceId`, `cfgmgr32!Local_CM_Get_DevNode_Custom_Property`, `cfgmgr32!CfgMgrExceptionHandler`
@@ -2239,7 +2239,7 @@ if (res.has_value()) { /* consume *res */ }
 
 **Kind:** `Function` | **Ordinal:** `88` | **RVA:** `0x2B910` | **CC:** `stdcall` | **x86 stack:** `28B`
 
-Retrieves dev node custom property ex a within the PnP Configuration Manager (ANSI narrow-character variant); delegates to `cfgmgr32!CfgMgrCaptureAndConvertAnsiArg`, `kernelbase!GetProcessHeap`, `ntdll!RtlAllocateHeap`, `cfgmgr32!CM_Get_DevNode_Custom_Property_ExW`; reaches syscall(s) `NtAlertThreadByThreadIdEx`, `NtAllocateVirtualMemory`, `NtContinueEx`.
+Routine `CM_Get_DevNode_Custom_Property_ExA` in the Plug and Play Configuration Manager (`cfgmgr32.dll`) retrieves device node custom property extended (ANSI multi-byte variant); invokes `cfgmgr32!CfgMgrCaptureAndConvertAnsiArg`, `kernelbase!GetProcessHeap`, `ntdll!RtlAllocateHeap`; reaches syscall(s) `NtAlertThreadByThreadIdEx`, `NtAllocateVirtualMemory`.
 
 - **Internal Behavior / Modes:** Dynamically allocates temporary or output heap memory; Validates nullable/required pointer parameter(s) before body execution.
 - **Direct Callees:** `cfgmgr32!CfgMgrCaptureAndConvertAnsiArg`, `kernelbase!GetProcessHeap`, `ntdll!RtlAllocateHeap`, `cfgmgr32!CM_Get_DevNode_Custom_Property_ExW`, `ntdll!RtlFreeHeap`, `cfgmgr32!PnPUnicodeToMultiByte`, `ntdll!memmove`, `cfgmgr32!CfgMgrExceptionHandler`
@@ -2270,7 +2270,7 @@ if (res.has_value()) { /* consume *res */ }
 
 **Kind:** `Function` | **Ordinal:** `89` | **RVA:** `0x22D90` | **CC:** `stdcall` | **x86 stack:** `28B`
 
-Retrieves dev node custom property ex w within the PnP Configuration Manager (UTF-16 wide-character variant); delegates to `cfgmgr32!CM_Get_DevNode_Custom_PropertyW`.
+Routine `CM_Get_DevNode_Custom_Property_ExW` in the Plug and Play Configuration Manager (`cfgmgr32.dll`) retrieves device node custom property extended (UTF-16 wide-character variant); invokes `cfgmgr32!CM_Get_DevNode_Custom_PropertyW`.
 
 - **Internal Behavior / Modes:** Validates nullable/required pointer parameter(s) before body execution.
 - **Direct Callees:** `cfgmgr32!CM_Get_DevNode_Custom_PropertyW`
@@ -2412,7 +2412,7 @@ if (res.has_value()) { /* consume *res */ }
 
 **Kind:** `Function` | **Ordinal:** `94` | **RVA:** `0x173D0` | **CC:** `stdcall` | **x86 stack:** `24B`
 
-Retrieves dev node registry property a within the PnP Configuration Manager (ANSI narrow-character variant); delegates to `cfgmgr32!CM_Get_DevNode_Registry_Property_ExA`; reaches syscall(s) `NtAlertThreadByThreadIdEx`, `NtAllocateVirtualMemory`, `NtContinueEx`.
+Routine `CM_Get_DevNode_Registry_PropertyA` in the Plug and Play Configuration Manager (`cfgmgr32.dll`) retrieves device node registry property (ANSI multi-byte variant); invokes `cfgmgr32!CM_Get_DevNode_Registry_Property_ExA`; reaches syscall(s) `NtAlertThreadByThreadIdEx`, `NtAllocateVirtualMemory`.
 
 - **Internal Behavior / Modes:** Straight-line execution (~20 decompiled lines, zero internal branches).
 - **Direct Callees:** `cfgmgr32!CM_Get_DevNode_Registry_Property_ExA`
@@ -2470,7 +2470,7 @@ if (res.has_value()) { /* consume *res */ }
 
 **Kind:** `Function` | **Ordinal:** `96` | **RVA:** `0x17400` | **CC:** `stdcall` | **x86 stack:** `28B`
 
-Retrieves dev node registry property ex a within the PnP Configuration Manager (ANSI narrow-character variant); delegates to `cfgmgr32!GetPropertyDataType`, `cfgmgr32!CM_Get_DevNode_Registry_PropertyW`, `kernelbase!GetProcessHeap`, `ntdll!RtlAllocateHeap`; reaches syscall(s) `NtAlertThreadByThreadIdEx`, `NtAllocateVirtualMemory`, `NtContinueEx`.
+Routine `CM_Get_DevNode_Registry_Property_ExA` in the Plug and Play Configuration Manager (`cfgmgr32.dll`) retrieves device node registry property extended (ANSI multi-byte variant); invokes `cfgmgr32!GetPropertyDataType`, `cfgmgr32!CM_Get_DevNode_Registry_PropertyW`, `kernelbase!GetProcessHeap`; reaches syscall(s) `NtAlertThreadByThreadIdEx`, `NtAllocateVirtualMemory`.
 
 - **Internal Behavior / Modes:** Dynamically allocates temporary or output heap memory; Validates nullable/required pointer parameter(s) before body execution.
 - **Direct Callees:** `cfgmgr32!GetPropertyDataType`, `cfgmgr32!CM_Get_DevNode_Registry_PropertyW`, `kernelbase!GetProcessHeap`, `ntdll!RtlAllocateHeap`, `cfgmgr32!PnPUnicodeToMultiByte`, `ntdll!RtlFreeHeap`, `cfgmgr32!CM_Get_DevNode_Registry_Property_ExW`
@@ -2501,7 +2501,7 @@ if (res.has_value()) { /* consume *res */ }
 
 **Kind:** `Function` | **Ordinal:** `97` | **RVA:** `0x6830` | **CC:** `stdcall` | **x86 stack:** `28B`
 
-Retrieves dev node registry property ex w within the PnP Configuration Manager (UTF-16 wide-character variant); delegates to `cfgmgr32!CM_Get_DevNode_Registry_PropertyW` (the CM_Get_DevNode_Registry_Property function retrieves a specified device property from the registry).
+Routine `CM_Get_DevNode_Registry_Property_ExW` in the Plug and Play Configuration Manager (`cfgmgr32.dll`) retrieves device node registry property extended (UTF-16 wide-character variant); invokes `cfgmgr32!CM_Get_DevNode_Registry_PropertyW`.
 
 - **Internal Behavior / Modes:** Validates nullable/required pointer parameter(s) before body execution.
 - **Direct Callees:** `cfgmgr32!CM_Get_DevNode_Registry_PropertyW`
@@ -2637,7 +2637,7 @@ if (res.has_value()) { /* consume *res */ }
 
 **Kind:** `Function` | **Ordinal:** `102` | **RVA:** `0x6950` | **CC:** `stdcall` | **x86 stack:** `20B`
 
-Retrieves device id ex a within the PnP Configuration Manager (ANSI narrow-character variant); delegates to `cfgmgr32!CM_Get_Device_ID_ExW`, `cfgmgr32!PnPUnicodeToMultiByte`.
+Routine `CM_Get_Device_ID_ExA` in the Plug and Play Configuration Manager (`cfgmgr32.dll`) retrieves device extended (ANSI multi-byte variant); invokes `cfgmgr32!CM_Get_Device_ID_ExW`, `cfgmgr32!PnPUnicodeToMultiByte`.
 
 - **Internal Behavior / Modes:** Validates nullable/required pointer parameter(s) before body execution.
 - **Direct Callees:** `cfgmgr32!CM_Get_Device_ID_ExW`, `cfgmgr32!PnPUnicodeToMultiByte`
@@ -2742,7 +2742,7 @@ if (res.has_value()) { /* consume *res */ }
 
 **Kind:** `Function` | **Ordinal:** `106` | **RVA:** `0x23620` | **CC:** `stdcall` | **x86 stack:** `20B`
 
-Retrieves device id list ex a within the PnP Configuration Manager (ANSI narrow-character variant); delegates to `cfgmgr32!CfgMgrCaptureAndConvertAnsiArg`, `cfgmgr32!Feature_DeviceInstall_CfgMgrApiFixes__private_IsEnabledD`, `kernelbase!GetProcessHeap`, `ntdll!RtlAllocateHeap`; reaches syscall(s) `NtAlertThreadByThreadIdEx`, `NtAllocateVirtualMemory`, `NtContinueEx`.
+Routine `CM_Get_Device_ID_List_ExA` in the Plug and Play Configuration Manager (`cfgmgr32.dll`) retrieves device list extended (ANSI multi-byte variant); invokes `cfgmgr32!CfgMgrCaptureAndConvertAnsiArg`, `cfgmgr32!Feature_DeviceInstall_CfgMgrApiFixes__private_IsEnabledD`, `kernelbase!GetProcessHeap`; reaches syscall(s) `NtAlertThreadByThreadIdEx`, `NtAllocateVirtualMemory`.
 
 - **Internal Behavior / Modes:** Dynamically allocates temporary or output heap memory; Consults Windows feature-staging gate (`Feature_*` / WIL).
 - **Direct Callees:** `cfgmgr32!CfgMgrCaptureAndConvertAnsiArg`, `cfgmgr32!Feature_DeviceInstall_CfgMgrApiFixes__private_IsEnabledD`, `kernelbase!GetProcessHeap`, `ntdll!RtlAllocateHeap`, `cfgmgr32!CM_Get_Device_ID_List_ExW`, `cfgmgr32!PnPUnicodeToMultiByte`, `ntdll!RtlFreeHeap`
@@ -2847,7 +2847,7 @@ if (res.has_value()) { /* consume *res */ }
 
 **Kind:** `Function` | **Ordinal:** `110` | **RVA:** `0x2740` | **CC:** `stdcall` | **x86 stack:** `16B`
 
-Retrieves device id list size ex a within the PnP Configuration Manager (ANSI narrow-character variant); delegates to `cfgmgr32!CfgMgrCaptureAndConvertAnsiArg`, `cfgmgr32!CM_Get_Device_ID_List_Size_ExW`, `kernelbase!GetProcessHeap`, `ntdll!RtlFreeHeap`; reaches syscall(s) `NtAlertThreadByThreadIdEx`, `NtAllocateVirtualMemory`, `NtContinueEx`.
+Routine `CM_Get_Device_ID_List_Size_ExA` in the Plug and Play Configuration Manager (`cfgmgr32.dll`) retrieves device list size extended (ANSI multi-byte variant); invokes `cfgmgr32!CfgMgrCaptureAndConvertAnsiArg`, `cfgmgr32!CM_Get_Device_ID_List_Size_ExW`, `kernelbase!GetProcessHeap`; reaches syscall(s) `NtAlertThreadByThreadIdEx`, `NtAllocateVirtualMemory`.
 
 - **Internal Behavior / Modes:** Validates nullable/required pointer parameter(s) before body execution.
 - **Direct Callees:** `cfgmgr32!CfgMgrCaptureAndConvertAnsiArg`, `cfgmgr32!CM_Get_Device_ID_List_Size_ExW`, `kernelbase!GetProcessHeap`, `ntdll!RtlFreeHeap`
@@ -2951,7 +2951,7 @@ if (res.has_value()) { /* consume *res */ }
 
 **Kind:** `Function` | **Ordinal:** `114` | **RVA:** `0x2BBE0` | **CC:** `stdcall` | **x86 stack:** `20B`
 
-Retrieves device interface alias a within the PnP Configuration Manager (ANSI narrow-character variant); delegates to `cfgmgr32!CM_Get_Device_Interface_Alias_ExA`; reaches syscall(s) `NtAlertThreadByThreadIdEx`, `NtAllocateVirtualMemory`, `NtContinueEx`.
+Routine `CM_Get_Device_Interface_AliasA` in the Plug and Play Configuration Manager (`cfgmgr32.dll`) retrieves device interface alias (ANSI multi-byte variant); invokes `cfgmgr32!CM_Get_Device_Interface_Alias_ExA`; reaches syscall(s) `NtAlertThreadByThreadIdEx`, `NtAllocateVirtualMemory`.
 
 - **Internal Behavior / Modes:** Straight-line execution (~18 decompiled lines, zero internal branches).
 - **Direct Callees:** `cfgmgr32!CM_Get_Device_Interface_Alias_ExA`
@@ -3007,7 +3007,7 @@ if (res.has_value()) { /* consume *res */ }
 
 **Kind:** `Function` | **Ordinal:** `116` | **RVA:** `0x2BC10` | **CC:** `stdcall` | **x86 stack:** `24B`
 
-Retrieves device interface alias ex a within the PnP Configuration Manager (ANSI narrow-character variant); delegates to `cfgmgr32!CfgMgrCaptureAndConvertAnsiArg`, `cfgmgr32!CM_Get_Device_Interface_Alias_ExW`, `kernelbase!GetProcessHeap`, `ntdll!RtlAllocateHeap`; reaches syscall(s) `NtAlertThreadByThreadIdEx`, `NtAllocateVirtualMemory`, `NtContinueEx`.
+Routine `CM_Get_Device_Interface_Alias_ExA` in the Plug and Play Configuration Manager (`cfgmgr32.dll`) retrieves device interface alias extended (ANSI multi-byte variant); invokes `cfgmgr32!CfgMgrCaptureAndConvertAnsiArg`, `cfgmgr32!CM_Get_Device_Interface_Alias_ExW`, `kernelbase!GetProcessHeap`; reaches syscall(s) `NtAlertThreadByThreadIdEx`, `NtAllocateVirtualMemory`.
 
 - **Internal Behavior / Modes:** Dynamically allocates temporary or output heap memory; Validates nullable/required pointer parameter(s) before body execution.
 - **Direct Callees:** `cfgmgr32!CfgMgrCaptureAndConvertAnsiArg`, `cfgmgr32!CM_Get_Device_Interface_Alias_ExW`, `kernelbase!GetProcessHeap`, `ntdll!RtlAllocateHeap`, `cfgmgr32!PnPUnicodeToMultiByte`, `ntdll!RtlFreeHeap`
@@ -3037,7 +3037,7 @@ if (res.has_value()) { /* consume *res */ }
 
 **Kind:** `Function` | **Ordinal:** `117` | **RVA:** `0x4600` | **CC:** `stdcall` | **x86 stack:** `24B`
 
-Retrieves device interface alias ex w within the PnP Configuration Manager (UTF-16 wide-character variant); delegates to `cfgmgr32!CM_Get_Device_Interface_AliasW` (the CM_Get_Device_Interface_Alias function returns the alias of the specified device interface instance, if the alias exists).
+Routine `CM_Get_Device_Interface_Alias_ExW` in the Plug and Play Configuration Manager (`cfgmgr32.dll`) retrieves device interface alias extended (UTF-16 wide-character variant); invokes `cfgmgr32!CM_Get_Device_Interface_AliasW`.
 
 - **Internal Behavior / Modes:** Validates nullable/required pointer parameter(s) before body execution.
 - **Direct Callees:** `cfgmgr32!CM_Get_Device_Interface_AliasW`
@@ -3122,7 +3122,7 @@ if (res.has_value()) { /* consume *res */ }
 
 **Kind:** `Function` | **Ordinal:** `120` | **RVA:** `0x24250` | **CC:** `stdcall` | **x86 stack:** `24B`
 
-Retrieves device interface list ex a within the PnP Configuration Manager (ANSI narrow-character variant); delegates to `cfgmgr32!CfgMgrCaptureAndConvertAnsiArg`, `cfgmgr32!Feature_DeviceInstall_CfgMgrApiFixes__private_IsEnabledD`, `kernelbase!GetProcessHeap`, `ntdll!RtlAllocateHeap`; reaches syscall(s) `NtAlertThreadByThreadIdEx`, `NtAllocateVirtualMemory`, `NtContinueEx`.
+Routine `CM_Get_Device_Interface_List_ExA` in the Plug and Play Configuration Manager (`cfgmgr32.dll`) retrieves device interface list extended (ANSI multi-byte variant); invokes `cfgmgr32!CfgMgrCaptureAndConvertAnsiArg`, `cfgmgr32!Feature_DeviceInstall_CfgMgrApiFixes__private_IsEnabledD`, `kernelbase!GetProcessHeap`; reaches syscall(s) `NtAlertThreadByThreadIdEx`, `NtAllocateVirtualMemory`.
 
 - **Internal Behavior / Modes:** Dynamically allocates temporary or output heap memory; Consults Windows feature-staging gate (`Feature_*` / WIL).
 - **Direct Callees:** `cfgmgr32!CfgMgrCaptureAndConvertAnsiArg`, `cfgmgr32!Feature_DeviceInstall_CfgMgrApiFixes__private_IsEnabledD`, `kernelbase!GetProcessHeap`, `ntdll!RtlAllocateHeap`, `cfgmgr32!CM_Get_Device_Interface_List_ExW`, `cfgmgr32!PnPUnicodeToMultiByte`, `ntdll!RtlFreeHeap`
@@ -3152,7 +3152,7 @@ if (res.has_value()) { /* consume *res */ }
 
 **Kind:** `Function` | **Ordinal:** `121` | **RVA:** `0x55A0` | **CC:** `stdcall` | **x86 stack:** `24B`
 
-Retrieves device interface list ex w within the PnP Configuration Manager (UTF-16 wide-character variant); delegates to `cfgmgr32!CM_Get_Device_Interface_ListW` (the CM_Get_Device_Interface_List function retrieves a list of device interface instances that belong to a specified device interface class ).
+Routine `CM_Get_Device_Interface_List_ExW` in the Plug and Play Configuration Manager (`cfgmgr32.dll`) retrieves device interface list extended (UTF-16 wide-character variant); invokes `cfgmgr32!CM_Get_Device_Interface_ListW`.
 
 - **Internal Behavior / Modes:** Validates nullable/required pointer parameter(s) before body execution.
 - **Direct Callees:** `cfgmgr32!CM_Get_Device_Interface_ListW`
@@ -3235,7 +3235,7 @@ if (res.has_value()) { /* consume *res */ }
 
 **Kind:** `Function` | **Ordinal:** `124` | **RVA:** `0x39D0` | **CC:** `stdcall` | **x86 stack:** `20B`
 
-Retrieves device interface list size ex a within the PnP Configuration Manager (ANSI narrow-character variant); delegates to `cfgmgr32!CfgMgrCaptureAndConvertAnsiArg`, `cfgmgr32!CM_Get_Device_Interface_List_SizeW`, `kernelbase!GetProcessHeap`, `ntdll!RtlAllocateHeap`; reaches syscall(s) `NtAlertThreadByThreadIdEx`, `NtAllocateVirtualMemory`, `NtContinueEx`.
+Routine `CM_Get_Device_Interface_List_Size_ExA` in the Plug and Play Configuration Manager (`cfgmgr32.dll`) retrieves device interface list size extended (ANSI multi-byte variant); invokes `cfgmgr32!CfgMgrCaptureAndConvertAnsiArg`, `cfgmgr32!CM_Get_Device_Interface_List_SizeW`, `kernelbase!GetProcessHeap`; reaches syscall(s) `NtAlertThreadByThreadIdEx`, `NtAllocateVirtualMemory`.
 
 - **Internal Behavior / Modes:** Dynamically allocates temporary or output heap memory; Validates nullable/required pointer parameter(s) before body execution.
 - **Direct Callees:** `cfgmgr32!CfgMgrCaptureAndConvertAnsiArg`, `cfgmgr32!CM_Get_Device_Interface_List_SizeW`, `kernelbase!GetProcessHeap`, `ntdll!RtlAllocateHeap`, `cfgmgr32!CM_Get_Device_Interface_List_ExW`, `cfgmgr32!PnPUnicodeToMultiByte`, `ntdll!RtlFreeHeap`
@@ -3264,7 +3264,7 @@ if (res.has_value()) { /* consume *res */ }
 
 **Kind:** `Function` | **Ordinal:** `125` | **RVA:** `0x3B60` | **CC:** `stdcall` | **x86 stack:** `20B`
 
-Retrieves device interface list size ex w within the PnP Configuration Manager (UTF-16 wide-character variant); delegates to `cfgmgr32!CM_Get_Device_Interface_List_SizeW` (the CM_Get_Device_Interface_List_Size function retrieves the buffer size that must be passed to the CM_Get_Device_Interface_List function).
+Routine `CM_Get_Device_Interface_List_Size_ExW` in the Plug and Play Configuration Manager (`cfgmgr32.dll`) retrieves device interface list size extended (UTF-16 wide-character variant); invokes `cfgmgr32!CM_Get_Device_Interface_List_SizeW`.
 
 - **Internal Behavior / Modes:** Validates nullable/required pointer parameter(s) before body execution.
 - **Direct Callees:** `cfgmgr32!CM_Get_Device_Interface_List_SizeW`
@@ -3451,7 +3451,7 @@ const auto entry = CbNt::Layers::CfgMgr32::ResolveCM_Get_First_Log_Conf_Ex();
 
 **Kind:** `Function` | **Ordinal:** `132` | **RVA:** `0x269F0` | **CC:** `stdcall` | **x86 stack:** `8B`
 
-Retrieves global state within the PnP Configuration Manager; delegates to `cfgmgr32!Local_CMP_GetServerSideDeviceInstallFlags`, `cfgmgr32!CfgMgrExceptionHandler`.
+Routine `CM_Get_Global_State` in the Plug and Play Configuration Manager (`cfgmgr32.dll`) retrieves global state; invokes `cfgmgr32!Local_CMP_GetServerSideDeviceInstallFlags`, `cfgmgr32!CfgMgrExceptionHandler`.
 
 - **Internal Behavior / Modes:** Validates nullable/required pointer parameter(s) before body execution.
 - **Direct Callees:** `cfgmgr32!Local_CMP_GetServerSideDeviceInstallFlags`, `cfgmgr32!CfgMgrExceptionHandler`
@@ -3475,7 +3475,7 @@ if (res.has_value()) { /* consume *res */ }
 
 **Kind:** `Function` | **Ordinal:** `133` | **RVA:** `0x26A60` | **CC:** `stdcall` | **x86 stack:** `12B`
 
-Retrieves global state ex within the PnP Configuration Manager; delegates to `cfgmgr32!CM_Get_Global_State`.
+Routine `CM_Get_Global_State_Ex` in the Plug and Play Configuration Manager (`cfgmgr32.dll`) retrieves global state extended; invokes `cfgmgr32!CM_Get_Global_State`.
 
 - **Internal Behavior / Modes:** Validates nullable/required pointer parameter(s) before body execution.
 - **Direct Callees:** `cfgmgr32!CM_Get_Global_State`
@@ -3610,7 +3610,7 @@ if (res.has_value()) { /* consume *res */ }
 
 **Kind:** `Function` | **Ordinal:** `138` | **RVA:** `0x2D6F0` | **CC:** `stdcall` | **x86 stack:** `12B`
 
-Retrieves hardware profile info a within the PnP Configuration Manager (ANSI narrow-character variant); delegates to `cfgmgr32!CM_Get_Hardware_Profile_Info_ExA`.
+Routine `CM_Get_Hardware_Profile_InfoA` in the Plug and Play Configuration Manager (`cfgmgr32.dll`) retrieves hardware profile info (ANSI multi-byte variant); invokes `cfgmgr32!CM_Get_Hardware_Profile_Info_ExA`.
 
 - **Internal Behavior / Modes:** Thin forwarding/tail-call wrapper delegating directly to inner implementation.
 - **Direct Callees:** `cfgmgr32!CM_Get_Hardware_Profile_Info_ExA`
@@ -3633,7 +3633,7 @@ if (res.has_value()) { /* consume *res */ }
 
 **Kind:** `Function` | **Ordinal:** `139` | **RVA:** `0x2D700` | **CC:** `stdcall` | **x86 stack:** `12B`
 
-Retrieves hardware profile info w within the PnP Configuration Manager (UTF-16 wide-character variant); delegates to `cfgmgr32!Local_CM_Get_Hardware_Profile_Info`, `cfgmgr32!CfgMgrExceptionHandler`.
+Routine `CM_Get_Hardware_Profile_InfoW` in the Plug and Play Configuration Manager (`cfgmgr32.dll`) retrieves hardware profile info (UTF-16 wide-character variant); invokes `cfgmgr32!Local_CM_Get_Hardware_Profile_Info`, `cfgmgr32!CfgMgrExceptionHandler`.
 
 - **Internal Behavior / Modes:** Validates nullable/required pointer parameter(s) before body execution.
 - **Direct Callees:** `cfgmgr32!Local_CM_Get_Hardware_Profile_Info`, `cfgmgr32!CfgMgrExceptionHandler`
@@ -3657,7 +3657,7 @@ if (res.has_value()) { /* consume *res */ }
 
 **Kind:** `Function` | **Ordinal:** `140` | **RVA:** `0x2D750` | **CC:** `stdcall` | **x86 stack:** `16B`
 
-Retrieves hardware profile info ex a within the PnP Configuration Manager (ANSI narrow-character variant); delegates to `cfgmgr32!CM_Get_Hardware_Profile_Info_ExW`, `cfgmgr32!StringCchLengthW`, `cfgmgr32!PnPUnicodeToMultiByte`.
+Routine `CM_Get_Hardware_Profile_Info_ExA` in the Plug and Play Configuration Manager (`cfgmgr32.dll`) retrieves hardware profile info extended (ANSI multi-byte variant); invokes `ntdll!memset`, `cfgmgr32!CM_Get_Hardware_Profile_Info_ExW`, `cfgmgr32!StringCchLengthW`.
 
 - **Internal Behavior / Modes:** Validates nullable/required pointer parameter(s) before body execution.
 - **Direct Callees:** `ntdll!memset`, `cfgmgr32!CM_Get_Hardware_Profile_Info_ExW`, `cfgmgr32!StringCchLengthW`, `cfgmgr32!PnPUnicodeToMultiByte`
@@ -3682,7 +3682,7 @@ if (res.has_value()) { /* consume *res */ }
 
 **Kind:** `Function` | **Ordinal:** `141` | **RVA:** `0x2D840` | **CC:** `stdcall` | **x86 stack:** `16B`
 
-Retrieves hardware profile info ex w within the PnP Configuration Manager (UTF-16 wide-character variant); delegates to `cfgmgr32!CM_Get_Hardware_Profile_InfoW`.
+Routine `CM_Get_Hardware_Profile_Info_ExW` in the Plug and Play Configuration Manager (`cfgmgr32.dll`) retrieves hardware profile info extended (UTF-16 wide-character variant); invokes `cfgmgr32!CM_Get_Hardware_Profile_InfoW`.
 
 - **Internal Behavior / Modes:** Validates nullable/required pointer parameter(s) before body execution.
 - **Direct Callees:** `cfgmgr32!CM_Get_Hardware_Profile_InfoW`
@@ -4041,7 +4041,7 @@ if (res.has_value()) { /* consume *res */ }
 
 **Kind:** `Function` | **Ordinal:** `155` | **RVA:** `0x2CB70` | **CC:** `stdcall` | **x86 stack:** `12B`
 
-Retrieves resource conflict details a within the PnP Configuration Manager (ANSI narrow-character variant); delegates to `cfgmgr32!CM_Get_Resource_Conflict_DetailsW`, `cfgmgr32!PnPUnicodeToMultiByte`, `cfgmgr32!CfgMgrExceptionHandler`.
+Routine `CM_Get_Resource_Conflict_DetailsA` in the Plug and Play Configuration Manager (`cfgmgr32.dll`) retrieves resource conflict details (ANSI multi-byte variant); invokes `ntdll!memset`, `cfgmgr32!CM_Get_Resource_Conflict_DetailsW`, `cfgmgr32!PnPUnicodeToMultiByte`.
 
 - **Internal Behavior / Modes:** Checks flag/bitmask branch(es): `CD_ulMask & 0xFFFFFFF0`; Validates nullable/required pointer parameter(s) before body execution.
 - **Direct Callees:** `ntdll!memset`, `cfgmgr32!CM_Get_Resource_Conflict_DetailsW`, `cfgmgr32!PnPUnicodeToMultiByte`, `cfgmgr32!CfgMgrExceptionHandler`
@@ -4184,9 +4184,9 @@ Imports power scheme within the PnP Configuration Manager; operates directly in 
 
 | # | Parameter | Type | Dir | Size (x64/x86) | Description |
 | ---: | :--- | :--- | :---: | :---: | :--- |
-| 0 | `unused1` | `std::uintptr_t` | `in` | `8/4B` | Value parameter (`std::uintptr_t`) specifying unused1. |
-| 1 | `unused2` | `std::uintptr_t` | `in` | `8/4B` | Value parameter (`std::uintptr_t`) specifying unused2. |
-| 2 | `unused3` | `std::uintptr_t` | `in` | `8/4B` | Value parameter (`std::uintptr_t`) specifying unused3. |
+| 0 | `reservedAbiField` | `std::uintptr_t` | `in` | `8/4B` | Reserved `std::uintptr_t` ABI slot not read by `CM_Import_PowerScheme` in PnP device node or property; callers should pass zero for calling-convention compatibility. |
+| 1 | `reservedAbiFieldPrimary` | `std::uintptr_t` | `in` | `8/4B` | Reserved `std::uintptr_t` ABI slot not read by `CM_Import_PowerScheme` in PnP device node or property; callers should pass zero for calling-convention compatibility. |
+| 2 | `reservedAbiFieldSecondary` | `std::uintptr_t` | `in` | `8/4B` | Reserved `std::uintptr_t` ABI slot not read by `CM_Import_PowerScheme` in PnP device node or property; callers should pass zero for calling-convention compatibility. |
 
 - **Returns:** `CONFIGRET` (`0` = `CR_SUCCESS`; non-zero `CR_*` error code on failure).
 - **Possible Error / Status Codes:** `CR_CALL_NOT_IMPLEMENTED`
@@ -4199,7 +4199,7 @@ if (res.has_value()) { /* consume *res */ }
 
 **Kind:** `Function` | **Ordinal:** `162` | **RVA:** `0x23780` | **CC:** `stdcall` | **x86 stack:** `32B`
 
-Installs dev node w within the PnP Configuration Manager (UTF-16 wide-character variant); delegates to `cfgmgr32!PnPGetDevInstTable`, `cfgmgr32!DevInstTableDeviceIdFromDevInst`, `cfgmgr32!IsValidDeviceId`, `cfgmgr32!Local_CM_Install_DevNode`.
+Routine `CM_Install_DevNodeW` in the Plug and Play Configuration Manager (`cfgmgr32.dll`) installs device node (UTF-16 wide-character variant); invokes `cfgmgr32!WPP_SF_`, `cfgmgr32!PnPGetDevInstTable`, `cfgmgr32!DevInstTableDeviceIdFromDevInst`.
 
 - **Internal Behavior / Modes:** Validates nullable/required pointer parameter(s) before body execution.
 - **Direct Callees:** `cfgmgr32!WPP_SF_`, `cfgmgr32!PnPGetDevInstTable`, `cfgmgr32!DevInstTableDeviceIdFromDevInst`, `cfgmgr32!IsValidDeviceId`, `cfgmgr32!Local_CM_Install_DevNode`
@@ -4228,7 +4228,7 @@ if (res.has_value()) { /* consume *res */ }
 
 **Kind:** `Function` | **Ordinal:** `163` | **RVA:** `0x2DB50` | **CC:** `stdcall` | **x86 stack:** `36B`
 
-Installs dev node ex w within the PnP Configuration Manager (UTF-16 wide-character variant); delegates to `cfgmgr32!CM_Install_DevNodeW`.
+Routine `CM_Install_DevNode_ExW` in the Plug and Play Configuration Manager (`cfgmgr32.dll`) installs device node extended (UTF-16 wide-character variant); invokes `cfgmgr32!WPP_SF_`, `cfgmgr32!CM_Install_DevNodeW`.
 
 - **Internal Behavior / Modes:** Validates nullable/required pointer parameter(s) before body execution.
 - **Direct Callees:** `cfgmgr32!WPP_SF_`, `cfgmgr32!CM_Install_DevNodeW`
@@ -4258,7 +4258,7 @@ if (res.has_value()) { /* consume *res */ }
 
 **Kind:** `Function` | **Ordinal:** `164` | **RVA:** `0x23240` | **CC:** `stdcall` | **x86 stack:** `28B`
 
-Installs driver w within the PnP Configuration Manager (UTF-16 wide-character variant); delegates to `cfgmgr32!Local_CM_Install_Driver`, `cfgmgr32!CfgMgrExceptionHandler`.
+Routine `CM_Install_DriverW` in the Plug and Play Configuration Manager (`cfgmgr32.dll`) installs driver (UTF-16 wide-character variant); invokes `cfgmgr32!WPP_SF_`, `cfgmgr32!Local_CM_Install_Driver`, `cfgmgr32!CfgMgrExceptionHandler`.
 
 - **Internal Behavior / Modes:** Executes 2 conditional branch(es) and 0 loop(s) across ~17 decompiled lines.
 - **Direct Callees:** `cfgmgr32!WPP_SF_`, `cfgmgr32!Local_CM_Install_Driver`, `cfgmgr32!CfgMgrExceptionHandler`
@@ -4286,7 +4286,7 @@ if (res.has_value()) { /* consume *res */ }
 
 **Kind:** `Function` | **Ordinal:** `165` | **RVA:** `0x296C0` | **CC:** `stdcall` | **x86 stack:** `16B`
 
-Intersects range list within the PnP Configuration Manager; delegates to `cfgmgr32!IsValidRangeList`, `cfgmgr32!Feature_DeviceInstall_CfgMgrRangeListFixes__private_IsEn`, `cfgmgr32!CfgMgrBeginSynchronizedAccess`, `cfgmgr32!ClearRanges`.
+Routine `CM_Intersect_Range_List` in the Plug and Play Configuration Manager (`cfgmgr32.dll`) intersects range list; invokes `cfgmgr32!IsValidRangeList`, `cfgmgr32!Feature_DeviceInstall_CfgMgrRangeListFixes__private_IsEn`, `cfgmgr32!CfgMgrBeginSynchronizedAccess`.
 
 - **Internal Behavior / Modes:** Consults Windows feature-staging gate (`Feature_*` / WIL); Validates nullable/required pointer parameter(s) before body execution.
 - **Direct Callees:** `cfgmgr32!IsValidRangeList`, `cfgmgr32!Feature_DeviceInstall_CfgMgrRangeListFixes__private_IsEn`, `cfgmgr32!CfgMgrBeginSynchronizedAccess`, `cfgmgr32!ClearRanges`, `cfgmgr32!InsertRange`, `cfgmgr32!CfgMgrExceptionHandler`, `cfgmgr32!CfgMgrEndSynchronizedAccess`
@@ -4310,7 +4310,7 @@ if (res.has_value()) { /* consume *res */ }
 
 **Kind:** `Function` | **Ordinal:** `166` | **RVA:** `0x29A50` | **CC:** `stdcall` | **x86 stack:** `20B`
 
-Executes PnP Configuration Manager `invert range list` operation in `cfgmgr32.dll`; delegates to `cfgmgr32!IsValidRangeList`, `cfgmgr32!Feature_DeviceInstall_CfgMgrRangeListFixes__private_IsEn`, `cfgmgr32!CfgMgrBeginSynchronizedAccess`, `cfgmgr32!ClearRanges`.
+Routine `CM_Invert_Range_List` in the Plug and Play Configuration Manager (`cfgmgr32.dll`) implements invert range list; invokes `cfgmgr32!IsValidRangeList`, `cfgmgr32!Feature_DeviceInstall_CfgMgrRangeListFixes__private_IsEn`, `cfgmgr32!CfgMgrBeginSynchronizedAccess`.
 
 - **Internal Behavior / Modes:** Consults Windows feature-staging gate (`Feature_*` / WIL); Validates nullable/required pointer parameter(s) before body execution.
 - **Direct Callees:** `cfgmgr32!IsValidRangeList`, `cfgmgr32!Feature_DeviceInstall_CfgMgrRangeListFixes__private_IsEn`, `cfgmgr32!CfgMgrBeginSynchronizedAccess`, `cfgmgr32!ClearRanges`, `cfgmgr32!InsertRange`, `cfgmgr32!CfgMgrExceptionHandler`, `cfgmgr32!CfgMgrEndSynchronizedAccess`
@@ -4476,7 +4476,7 @@ if (res.has_value()) { /* consume *res */ }
 
 **Kind:** `Function` | **Ordinal:** `173` | **RVA:** `0x29D0` | **CC:** `stdcall` | **x86 stack:** `16B`
 
-Locates dev node ex a within the PnP Configuration Manager (ANSI narrow-character variant); delegates to `cfgmgr32!CM_Locate_DevNode_ExW`, `cfgmgr32!CfgMgrCaptureAndConvertAnsiArg`, `kernelbase!GetProcessHeap`, `ntdll!RtlFreeHeap`; reaches syscall(s) `NtAlertThreadByThreadIdEx`, `NtAllocateVirtualMemory`, `NtContinueEx`.
+Routine `CM_Locate_DevNode_ExA` in the Plug and Play Configuration Manager (`cfgmgr32.dll`) implements locate device node extended (ANSI multi-byte variant); invokes `cfgmgr32!CM_Locate_DevNode_ExW`, `cfgmgr32!CfgMgrCaptureAndConvertAnsiArg`, `kernelbase!GetProcessHeap`; reaches syscall(s) `NtAlertThreadByThreadIdEx`, `NtAllocateVirtualMemory`.
 
 - **Internal Behavior / Modes:** Validates nullable/required pointer parameter(s) before body execution.
 - **Direct Callees:** `cfgmgr32!CM_Locate_DevNode_ExW`, `cfgmgr32!CfgMgrCaptureAndConvertAnsiArg`, `kernelbase!GetProcessHeap`, `ntdll!RtlFreeHeap`
@@ -4531,7 +4531,7 @@ if (res.has_value()) { /* consume *res */ }
 
 **Kind:** `Function` | **Ordinal:** `175` | **RVA:** `0x1F630` | **CC:** `stdcall` | **x86 stack:** `8B`
 
-Maps cr to sp err within the PnP Configuration Manager; invoked by `cfgmgr32!CM_MapCrToWin32Err`, `devicesetupmanager!sub_18003C6F4`, `drvsetup!GetDeviceClassGuid`.
+Routine `CM_MapCrToSpErr` in the Plug and Play Configuration Manager (`cfgmgr32.dll`) maps cr to sp err; is called by `cfgmgr32!CM_MapCrToWin32Err`, `devicesetupmanager!sub_18003C6F4`.
 
 - **Internal Behavior / Modes:** Executes 6 conditional branch(es) and 0 loop(s) across ~81 decompiled lines.
 - **Callers (19 across corpus):** `cfgmgr32!CM_MapCrToWin32Err`, `devicesetupmanager!sub_18003C6F4`, `drvsetup!GetDeviceClassGuid`, `drvsetup!GetDeviceFirmwareResourceInfo`, `drvsetup!GetDriverClassRebootRequired`, `drvsetup!ImportDriverPackageWorker`
@@ -4576,7 +4576,7 @@ if (res.has_value()) { /* consume *res */ }
 
 **Kind:** `Function` | **Ordinal:** `177` | **RVA:** `0x29C60` | **CC:** `stdcall` | **x86 stack:** `16B`
 
-Merges range list within the PnP Configuration Manager; delegates to `cfgmgr32!IsValidRangeList`, `cfgmgr32!Feature_DeviceInstall_CfgMgrRangeListFixes__private_IsEn`, `cfgmgr32!CfgMgrBeginSynchronizedAccess`, `cfgmgr32!ClearRanges`.
+Routine `CM_Merge_Range_List` in the Plug and Play Configuration Manager (`cfgmgr32.dll`) merges range list; invokes `cfgmgr32!IsValidRangeList`, `cfgmgr32!Feature_DeviceInstall_CfgMgrRangeListFixes__private_IsEn`, `cfgmgr32!CfgMgrBeginSynchronizedAccess`.
 
 - **Internal Behavior / Modes:** Consults Windows feature-staging gate (`Feature_*` / WIL); Validates nullable/required pointer parameter(s) before body execution.
 - **Direct Callees:** `cfgmgr32!IsValidRangeList`, `cfgmgr32!Feature_DeviceInstall_CfgMgrRangeListFixes__private_IsEn`, `cfgmgr32!CfgMgrBeginSynchronizedAccess`, `cfgmgr32!ClearRanges`, `cfgmgr32!CopyRanges`, `cfgmgr32!InsertRange`, `cfgmgr32!CfgMgrExceptionHandler`, `cfgmgr32!CfgMgrEndSynchronizedAccess`
@@ -4703,7 +4703,7 @@ if (res.has_value()) { /* consume *res */ }
 
 **Kind:** `Function` | **Ordinal:** `182` | **RVA:** `0x2A0D0` | **CC:** `stdcall` | **x86 stack:** `16B`
 
-Executes PnP Configuration Manager `next range` operation in `cfgmgr32.dll`; delegates to `cfgmgr32!CfgMgrBeginSynchronizedAccess`, `cfgmgr32!CfgMgrEndSynchronizedAccess`, `cfgmgr32!CfgMgrExceptionHandler`.
+Routine `CM_Next_Range` in the Plug and Play Configuration Manager (`cfgmgr32.dll`) implements next range; invokes `cfgmgr32!CfgMgrBeginSynchronizedAccess`, `cfgmgr32!CfgMgrEndSynchronizedAccess`, `cfgmgr32!CfgMgrExceptionHandler`.
 
 - **Internal Behavior / Modes:** Validates nullable/required pointer parameter(s) before body execution.
 - **Direct Callees:** `cfgmgr32!CfgMgrBeginSynchronizedAccess`, `cfgmgr32!CfgMgrEndSynchronizedAccess`, `cfgmgr32!CfgMgrExceptionHandler`
@@ -4728,7 +4728,7 @@ if (res.has_value()) { /* consume *res */ }
 
 **Kind:** `Function` | **Ordinal:** `183` | **RVA:** `0x2BDD0` | **CC:** `stdcall` | **x86 stack:** `24B`
 
-Opens a handle or reference to class key a within the PnP Configuration Manager (ANSI narrow-character variant); delegates to `cfgmgr32!CM_Open_Class_Key_ExA`; reaches syscall(s) `NtAlertThreadByThreadIdEx`, `NtAllocateVirtualMemory`, `NtContinueEx`.
+Routine `CM_Open_Class_KeyA` in the Plug and Play Configuration Manager (`cfgmgr32.dll`) opens class key (ANSI multi-byte variant); invokes `cfgmgr32!CM_Open_Class_Key_ExA`; reaches syscall(s) `NtAlertThreadByThreadIdEx`, `NtAllocateVirtualMemory`.
 
 - **Internal Behavior / Modes:** Straight-line execution (~13 decompiled lines, zero internal branches).
 - **Direct Callees:** `cfgmgr32!CM_Open_Class_Key_ExA`
@@ -4782,7 +4782,7 @@ if (res.has_value()) { /* consume *res */ }
 
 **Kind:** `Function` | **Ordinal:** `185` | **RVA:** `0x2BE00` | **CC:** `stdcall` | **x86 stack:** `28B`
 
-Opens a handle or reference to class key ex a within the PnP Configuration Manager (ANSI narrow-character variant); delegates to `cfgmgr32!CfgMgrCaptureAndConvertAnsiArg`, `cfgmgr32!CM_Open_Class_Key_ExW`, `kernelbase!GetProcessHeap`, `ntdll!RtlFreeHeap`; reaches syscall(s) `NtAlertThreadByThreadIdEx`, `NtAllocateVirtualMemory`, `NtContinueEx`.
+Routine `CM_Open_Class_Key_ExA` in the Plug and Play Configuration Manager (`cfgmgr32.dll`) opens class key extended (ANSI multi-byte variant); invokes `cfgmgr32!CfgMgrCaptureAndConvertAnsiArg`, `cfgmgr32!CM_Open_Class_Key_ExW`, `kernelbase!GetProcessHeap`; reaches syscall(s) `NtAlertThreadByThreadIdEx`, `NtAllocateVirtualMemory`.
 
 - **Internal Behavior / Modes:** Validates nullable/required pointer parameter(s) before body execution.
 - **Direct Callees:** `cfgmgr32!CfgMgrCaptureAndConvertAnsiArg`, `cfgmgr32!CM_Open_Class_Key_ExW`, `kernelbase!GetProcessHeap`, `ntdll!RtlFreeHeap`
@@ -4811,7 +4811,7 @@ if (res.has_value()) { /* consume *res */ }
 
 **Kind:** `Function` | **Ordinal:** `186` | **RVA:** `0x1DE50` | **CC:** `stdcall` | **x86 stack:** `28B`
 
-Opens a handle or reference to class key ex w within the PnP Configuration Manager (UTF-16 wide-character variant); delegates to `cfgmgr32!CM_Open_Class_KeyW`.
+Routine `CM_Open_Class_Key_ExW` in the Plug and Play Configuration Manager (`cfgmgr32.dll`) opens class key extended (UTF-16 wide-character variant); invokes `cfgmgr32!CM_Open_Class_KeyW`.
 
 - **Internal Behavior / Modes:** Validates nullable/required pointer parameter(s) before body execution.
 - **Direct Callees:** `cfgmgr32!CM_Open_Class_KeyW`
@@ -4866,7 +4866,7 @@ if (res.has_value()) { /* consume *res */ }
 
 **Kind:** `Function` | **Ordinal:** `188` | **RVA:** `0x5870` | **CC:** `stdcall` | **x86 stack:** `28B`
 
-Opens a handle or reference to dev node key ex within the PnP Configuration Manager; delegates to `cfgmgr32!CM_Open_DevNode_Key` (the CM_Open_DevNode_Key function opens a registry key for device-specific configuration information).
+Routine `CM_Open_DevNode_Key_Ex` in the Plug and Play Configuration Manager (`cfgmgr32.dll`) opens device node key extended; invokes `cfgmgr32!CM_Open_DevNode_Key`.
 
 - **Internal Behavior / Modes:** Validates nullable/required pointer parameter(s) before body execution.
 - **Direct Callees:** `cfgmgr32!CM_Open_DevNode_Key`
@@ -5001,7 +5001,7 @@ if (res.has_value()) { /* consume *res */ }
 
 **Kind:** `Function` | **Ordinal:** `193` | **RVA:** `0x28710` | **CC:** `stdcall` | **x86 stack:** `20B`
 
-Queries and remove sub tree a within the PnP Configuration Manager (ANSI narrow-character variant); delegates to `cfgmgr32!CM_Query_And_Remove_SubTree_ExA`; reaches syscall(s) `NtAlertThreadByThreadIdEx`, `NtAllocateVirtualMemory`, `NtContinueEx`.
+Routine `CM_Query_And_Remove_SubTreeA` in the Plug and Play Configuration Manager (`cfgmgr32.dll`) queries and remove sub tree (ANSI multi-byte variant); invokes `cfgmgr32!CM_Query_And_Remove_SubTree_ExA`; reaches syscall(s) `NtAlertThreadByThreadIdEx`, `NtAllocateVirtualMemory`.
 
 - **Internal Behavior / Modes:** Straight-line execution (~12 decompiled lines, zero internal branches).
 - **Direct Callees:** `cfgmgr32!CM_Query_And_Remove_SubTree_ExA`
@@ -5055,7 +5055,7 @@ if (res.has_value()) { /* consume *res */ }
 
 **Kind:** `Function` | **Ordinal:** `195` | **RVA:** `0x22160` | **CC:** `stdcall` | **x86 stack:** `24B`
 
-Queries and remove sub tree ex a within the PnP Configuration Manager (ANSI narrow-character variant); delegates to `kernelbase!GetProcessHeap`, `ntdll!RtlAllocateHeap`, `cfgmgr32!CM_Query_And_Remove_SubTree_ExW`, `cfgmgr32!StringCchLengthW`; reaches syscall(s) `NtAlertThreadByThreadIdEx`, `NtAllocateVirtualMemory`, `NtContinueEx`.
+Routine `CM_Query_And_Remove_SubTree_ExA` in the Plug and Play Configuration Manager (`cfgmgr32.dll`) queries and remove sub tree extended (ANSI multi-byte variant); invokes `kernelbase!GetProcessHeap`, `ntdll!RtlAllocateHeap`, `cfgmgr32!CM_Query_And_Remove_SubTree_ExW`; reaches syscall(s) `NtAlertThreadByThreadIdEx`, `NtAllocateVirtualMemory`.
 
 - **Internal Behavior / Modes:** Dynamically allocates temporary or output heap memory; Validates nullable/required pointer parameter(s) before body execution.
 - **Direct Callees:** `kernelbase!GetProcessHeap`, `ntdll!RtlAllocateHeap`, `cfgmgr32!CM_Query_And_Remove_SubTree_ExW`, `cfgmgr32!StringCchLengthW`, `cfgmgr32!PnPUnicodeToMultiByte`, `ntdll!RtlFreeHeap`
@@ -5112,7 +5112,7 @@ if (res.has_value()) { /* consume *res */ }
 
 **Kind:** `Function` | **Ordinal:** `197` | **RVA:** `0x26AC0` | **CC:** `stdcall` | **x86 stack:** `20B`
 
-Queries arbitrator free data within the PnP Configuration Manager; delegates to `cfgmgr32!PnPGetDevInstTable`, `cfgmgr32!DevInstTableDeviceIdFromDevInst`, `cfgmgr32!IsValidDeviceId`, `cfgmgr32!CfgMgrExceptionHandler`.
+Routine `CM_Query_Arbitrator_Free_Data` in the Plug and Play Configuration Manager (`cfgmgr32.dll`) queries arbitrator free data; invokes `cfgmgr32!PnPGetDevInstTable`, `cfgmgr32!DevInstTableDeviceIdFromDevInst`, `cfgmgr32!IsValidDeviceId`.
 
 - **Internal Behavior / Modes:** Checks flag/bitmask branch(es): `ulFlags & 0xFFFFFFFE`; Validates nullable/required pointer parameter(s) before body execution.
 - **Direct Callees:** `cfgmgr32!PnPGetDevInstTable`, `cfgmgr32!DevInstTableDeviceIdFromDevInst`, `cfgmgr32!IsValidDeviceId`, `cfgmgr32!CfgMgrExceptionHandler`
@@ -5138,7 +5138,7 @@ if (res.has_value()) { /* consume *res */ }
 
 **Kind:** `Function` | **Ordinal:** `198` | **RVA:** `0x26BD0` | **CC:** `stdcall` | **x86 stack:** `24B`
 
-Queries arbitrator free data ex within the PnP Configuration Manager; delegates to `cfgmgr32!CM_Query_Arbitrator_Free_Data`.
+Routine `CM_Query_Arbitrator_Free_Data_Ex` in the Plug and Play Configuration Manager (`cfgmgr32.dll`) queries arbitrator free data extended; invokes `cfgmgr32!CM_Query_Arbitrator_Free_Data`.
 
 - **Internal Behavior / Modes:** Validates nullable/required pointer parameter(s) before body execution.
 - **Direct Callees:** `cfgmgr32!CM_Query_Arbitrator_Free_Data`
@@ -5164,7 +5164,7 @@ if (res.has_value()) { /* consume *res */ }
 
 **Kind:** `Function` | **Ordinal:** `199` | **RVA:** `0x26C10` | **CC:** `stdcall` | **x86 stack:** `16B`
 
-Queries arbitrator free size within the PnP Configuration Manager; delegates to `cfgmgr32!PnPGetDevInstTable`, `cfgmgr32!DevInstTableDeviceIdFromDevInst`, `cfgmgr32!IsValidDeviceId`, `cfgmgr32!CfgMgrExceptionHandler`.
+Routine `CM_Query_Arbitrator_Free_Size` in the Plug and Play Configuration Manager (`cfgmgr32.dll`) queries arbitrator free size; invokes `cfgmgr32!PnPGetDevInstTable`, `cfgmgr32!DevInstTableDeviceIdFromDevInst`, `cfgmgr32!IsValidDeviceId`.
 
 - **Internal Behavior / Modes:** Checks flag/bitmask branch(es): `ulFlags & 0xFFFFFFFE`; Validates nullable/required pointer parameter(s) before body execution.
 - **Direct Callees:** `cfgmgr32!PnPGetDevInstTable`, `cfgmgr32!DevInstTableDeviceIdFromDevInst`, `cfgmgr32!IsValidDeviceId`, `cfgmgr32!CfgMgrExceptionHandler`
@@ -5190,7 +5190,7 @@ if (res.has_value()) { /* consume *res */ }
 
 **Kind:** `Function` | **Ordinal:** `200` | **RVA:** `0x26D20` | **CC:** `stdcall` | **x86 stack:** `20B`
 
-Queries arbitrator free size ex within the PnP Configuration Manager; delegates to `cfgmgr32!CM_Query_Arbitrator_Free_Size`.
+Routine `CM_Query_Arbitrator_Free_Size_Ex` in the Plug and Play Configuration Manager (`cfgmgr32.dll`) queries arbitrator free size extended; invokes `cfgmgr32!CM_Query_Arbitrator_Free_Size`.
 
 - **Internal Behavior / Modes:** Validates nullable/required pointer parameter(s) before body execution.
 - **Direct Callees:** `cfgmgr32!CM_Query_Arbitrator_Free_Size`
@@ -5336,7 +5336,7 @@ if (res.has_value()) { /* consume *res */ }
 
 **Kind:** `Function` | **Ordinal:** `206` | **RVA:** `0x28770` | **CC:** `stdcall` | **x86 stack:** `8B`
 
-Registers device driver within the PnP Configuration Manager; delegates to `cfgmgr32!PnPGetDevInstTable`, `cfgmgr32!DevInstTableDeviceIdFromDevInst`, `cfgmgr32!IsValidDeviceId`, `cfgmgr32!IsLegalDeviceId`.
+Routine `CM_Register_Device_Driver` in the Plug and Play Configuration Manager (`cfgmgr32.dll`) registers device driver; invokes `cfgmgr32!PnPGetDevInstTable`, `cfgmgr32!DevInstTableDeviceIdFromDevInst`, `cfgmgr32!IsValidDeviceId`.
 
 - **Internal Behavior / Modes:** Checks flag/bitmask branch(es): `ulFlags & 0xFFFFFFFC`; Validates nullable/required pointer parameter(s) before body execution.
 - **Direct Callees:** `cfgmgr32!PnPGetDevInstTable`, `cfgmgr32!DevInstTableDeviceIdFromDevInst`, `cfgmgr32!IsValidDeviceId`, `cfgmgr32!IsLegalDeviceId`, `cfgmgr32!CfgMgrExceptionHandler`
@@ -5359,7 +5359,7 @@ if (res.has_value()) { /* consume *res */ }
 
 **Kind:** `Function` | **Ordinal:** `207` | **RVA:** `0x28850` | **CC:** `stdcall` | **x86 stack:** `12B`
 
-Registers device driver ex within the PnP Configuration Manager; delegates to `cfgmgr32!CM_Register_Device_Driver`.
+Routine `CM_Register_Device_Driver_Ex` in the Plug and Play Configuration Manager (`cfgmgr32.dll`) registers device driver extended; invokes `cfgmgr32!CM_Register_Device_Driver`.
 
 - **Internal Behavior / Modes:** Validates nullable/required pointer parameter(s) before body execution.
 - **Direct Callees:** `cfgmgr32!CM_Register_Device_Driver`
@@ -5382,7 +5382,7 @@ if (res.has_value()) { /* consume *res */ }
 
 **Kind:** `Function` | **Ordinal:** `208` | **RVA:** `0x2BF90` | **CC:** `stdcall` | **x86 stack:** `24B`
 
-Registers device interface a within the PnP Configuration Manager (ANSI narrow-character variant); delegates to `cfgmgr32!CM_Register_Device_Interface_ExA`; reaches syscall(s) `NtAlertThreadByThreadIdEx`, `NtAllocateVirtualMemory`, `NtContinueEx`.
+Routine `CM_Register_Device_InterfaceA` in the Plug and Play Configuration Manager (`cfgmgr32.dll`) registers device interface (ANSI multi-byte variant); invokes `cfgmgr32!CM_Register_Device_Interface_ExA`; reaches syscall(s) `NtAlertThreadByThreadIdEx`, `NtAllocateVirtualMemory`.
 
 - **Internal Behavior / Modes:** Straight-line execution (~20 decompiled lines, zero internal branches).
 - **Direct Callees:** `cfgmgr32!CM_Register_Device_Interface_ExA`
@@ -5411,7 +5411,7 @@ if (res.has_value()) { /* consume *res */ }
 
 **Kind:** `Function` | **Ordinal:** `209` | **RVA:** `0x2BFC0` | **CC:** `stdcall` | **x86 stack:** `24B`
 
-Registers device interface w within the PnP Configuration Manager (UTF-16 wide-character variant); delegates to `cfgmgr32!PnPGetDevInstTable`, `cfgmgr32!DevInstTableDeviceIdFromDevInst`, `cfgmgr32!IsValidDeviceId`, `cfgmgr32!Local_CM_Register_Device_Interface`.
+Routine `CM_Register_Device_InterfaceW` in the Plug and Play Configuration Manager (`cfgmgr32.dll`) registers device interface (UTF-16 wide-character variant); invokes `cfgmgr32!PnPGetDevInstTable`, `cfgmgr32!DevInstTableDeviceIdFromDevInst`, `cfgmgr32!IsValidDeviceId`.
 
 - **Internal Behavior / Modes:** Validates nullable/required pointer parameter(s) before body execution.
 - **Direct Callees:** `cfgmgr32!PnPGetDevInstTable`, `cfgmgr32!DevInstTableDeviceIdFromDevInst`, `cfgmgr32!IsValidDeviceId`, `cfgmgr32!Local_CM_Register_Device_Interface`, `cfgmgr32!CfgMgrExceptionHandler`
@@ -5440,7 +5440,7 @@ if (res.has_value()) { /* consume *res */ }
 
 **Kind:** `Function` | **Ordinal:** `210` | **RVA:** `0x2C0F0` | **CC:** `stdcall` | **x86 stack:** `28B`
 
-Registers device interface ex a within the PnP Configuration Manager (ANSI narrow-character variant); delegates to `cfgmgr32!CfgMgrCaptureAndConvertAnsiArg`, `cfgmgr32!Feature_DeviceInstall_CfgMgrApiFixes__private_IsEnabledD`, `kernelbase!GetProcessHeap`, `ntdll!RtlAllocateHeap`; reaches syscall(s) `NtAlertThreadByThreadIdEx`, `NtAllocateVirtualMemory`, `NtContinueEx`.
+Routine `CM_Register_Device_Interface_ExA` in the Plug and Play Configuration Manager (`cfgmgr32.dll`) registers device interface extended (ANSI multi-byte variant); invokes `cfgmgr32!CfgMgrCaptureAndConvertAnsiArg`, `cfgmgr32!Feature_DeviceInstall_CfgMgrApiFixes__private_IsEnabledD`, `kernelbase!GetProcessHeap`; reaches syscall(s) `NtAlertThreadByThreadIdEx`, `NtAllocateVirtualMemory`.
 
 - **Internal Behavior / Modes:** Dynamically allocates temporary or output heap memory; Consults Windows feature-staging gate (`Feature_*` / WIL).
 - **Direct Callees:** `cfgmgr32!CfgMgrCaptureAndConvertAnsiArg`, `cfgmgr32!Feature_DeviceInstall_CfgMgrApiFixes__private_IsEnabledD`, `kernelbase!GetProcessHeap`, `ntdll!RtlAllocateHeap`, `cfgmgr32!CM_Register_Device_Interface_ExW`, `cfgmgr32!PnPUnicodeToMultiByte`, `cfgmgr32!CfgMgrExceptionHandler`, `ntdll!RtlFreeHeap`
@@ -5471,7 +5471,7 @@ if (res.has_value()) { /* consume *res */ }
 
 **Kind:** `Function` | **Ordinal:** `211` | **RVA:** `0x2C2C0` | **CC:** `stdcall` | **x86 stack:** `28B`
 
-Registers device interface ex w within the PnP Configuration Manager (UTF-16 wide-character variant); delegates to `cfgmgr32!CM_Register_Device_InterfaceW`.
+Routine `CM_Register_Device_Interface_ExW` in the Plug and Play Configuration Manager (`cfgmgr32.dll`) registers device interface extended (UTF-16 wide-character variant); invokes `cfgmgr32!CM_Register_Device_InterfaceW`.
 
 - **Internal Behavior / Modes:** Validates nullable/required pointer parameter(s) before body execution.
 - **Direct Callees:** `cfgmgr32!CM_Register_Device_InterfaceW`
@@ -5571,7 +5571,7 @@ if (res.has_value()) { /* consume *res */ }
 
 **Kind:** `Function` | **Ordinal:** `215` | **RVA:** `0x28880` | **CC:** `stdcall` | **x86 stack:** `20B`
 
-Requests device eject a within the PnP Configuration Manager (ANSI narrow-character variant); delegates to `cfgmgr32!CM_Request_Device_Eject_ExA`; reaches syscall(s) `NtAlertThreadByThreadIdEx`, `NtAllocateVirtualMemory`, `NtContinueEx`.
+Routine `CM_Request_Device_EjectA` in the Plug and Play Configuration Manager (`cfgmgr32.dll`) implements request device eject (ANSI multi-byte variant); invokes `cfgmgr32!CM_Request_Device_Eject_ExA`; reaches syscall(s) `NtAlertThreadByThreadIdEx`, `NtAllocateVirtualMemory`.
 
 - **Internal Behavior / Modes:** Straight-line execution (~12 decompiled lines, zero internal branches).
 - **Direct Callees:** `cfgmgr32!CM_Request_Device_Eject_ExA`
@@ -5625,7 +5625,7 @@ if (res.has_value()) { /* consume *res */ }
 
 **Kind:** `Function` | **Ordinal:** `217` | **RVA:** `0x28A00` | **CC:** `stdcall` | **x86 stack:** `24B`
 
-Requests device eject ex a within the PnP Configuration Manager (ANSI narrow-character variant); delegates to `kernelbase!GetProcessHeap`, `ntdll!RtlAllocateHeap`, `cfgmgr32!CM_Request_Device_Eject_ExW`, `cfgmgr32!StringCchLengthW`; reaches syscall(s) `NtAlertThreadByThreadIdEx`, `NtAllocateVirtualMemory`, `NtContinueEx`.
+Routine `CM_Request_Device_Eject_ExA` in the Plug and Play Configuration Manager (`cfgmgr32.dll`) implements request device eject extended (ANSI multi-byte variant); invokes `kernelbase!GetProcessHeap`, `ntdll!RtlAllocateHeap`, `cfgmgr32!CM_Request_Device_Eject_ExW`; reaches syscall(s) `NtAlertThreadByThreadIdEx`, `NtAllocateVirtualMemory`.
 
 - **Internal Behavior / Modes:** Dynamically allocates temporary or output heap memory; Validates nullable/required pointer parameter(s) before body execution.
 - **Direct Callees:** `kernelbase!GetProcessHeap`, `ntdll!RtlAllocateHeap`, `cfgmgr32!CM_Request_Device_Eject_ExW`, `cfgmgr32!StringCchLengthW`, `cfgmgr32!PnPUnicodeToMultiByte`, `ntdll!RtlFreeHeap`
@@ -5879,7 +5879,7 @@ if (res.has_value()) { /* consume *res */ }
 
 **Kind:** `Function` | **Ordinal:** `228` | **RVA:** `0x2C310` | **CC:** `stdcall` | **x86 stack:** `24B`
 
-Updates or configures class registry property a within the PnP Configuration Manager (ANSI narrow-character variant); delegates to `cfgmgr32!CM_Set_Class_Registry_PropertyW`, `cfgmgr32!GetPropertyDataType`, `cfgmgr32!PnPMultiByteToUnicode`, `kernelbase!GetProcessHeap`; reaches syscall(s) `NtAlertThreadByThreadIdEx`, `NtAllocateVirtualMemory`, `NtContinueEx`.
+Routine `CM_Set_Class_Registry_PropertyA` in the Plug and Play Configuration Manager (`cfgmgr32.dll`) configures class registry property (ANSI multi-byte variant); invokes `cfgmgr32!CM_Set_Class_Registry_PropertyW`, `cfgmgr32!GetPropertyDataType`, `cfgmgr32!PnPMultiByteToUnicode`; reaches syscall(s) `NtAlertThreadByThreadIdEx`, `NtAllocateVirtualMemory`.
 
 - **Internal Behavior / Modes:** Dynamically allocates temporary or output heap memory; Validates nullable/required pointer parameter(s) before body execution.
 - **Direct Callees:** `cfgmgr32!CM_Set_Class_Registry_PropertyW`, `cfgmgr32!GetPropertyDataType`, `cfgmgr32!PnPMultiByteToUnicode`, `kernelbase!GetProcessHeap`, `ntdll!RtlAllocateHeap`, `ntdll!RtlFreeHeap`
@@ -6038,7 +6038,7 @@ if (res.has_value()) { /* consume *res */ }
 
 **Kind:** `Function` | **Ordinal:** `234` | **RVA:** `0x252B0` | **CC:** `stdcall` | **x86 stack:** `20B`
 
-Updates or configures dev node registry property a within the PnP Configuration Manager (ANSI narrow-character variant); delegates to `cfgmgr32!CM_Set_DevNode_Registry_Property_ExA`; reaches syscall(s) `NtAlertThreadByThreadIdEx`, `NtAllocateVirtualMemory`, `NtContinueEx`.
+Routine `CM_Set_DevNode_Registry_PropertyA` in the Plug and Play Configuration Manager (`cfgmgr32.dll`) configures device node registry property (ANSI multi-byte variant); invokes `cfgmgr32!CM_Set_DevNode_Registry_Property_ExA`; reaches syscall(s) `NtAlertThreadByThreadIdEx`, `NtAllocateVirtualMemory`.
 
 - **Internal Behavior / Modes:** Straight-line execution (~12 decompiled lines, zero internal branches).
 - **Direct Callees:** `cfgmgr32!CM_Set_DevNode_Registry_Property_ExA`
@@ -6091,7 +6091,7 @@ if (res.has_value()) { /* consume *res */ }
 
 **Kind:** `Function` | **Ordinal:** `236` | **RVA:** `0x252E0` | **CC:** `stdcall` | **x86 stack:** `24B`
 
-Updates or configures dev node registry property ex a within the PnP Configuration Manager (ANSI narrow-character variant); delegates to `cfgmgr32!CM_Set_DevNode_Registry_Property_ExW`, `cfgmgr32!GetPropertyDataType`, `cfgmgr32!PnPMultiByteToUnicode`, `kernelbase!GetProcessHeap`; reaches syscall(s) `NtAlertThreadByThreadIdEx`, `NtAllocateVirtualMemory`, `NtContinueEx`.
+Routine `CM_Set_DevNode_Registry_Property_ExA` in the Plug and Play Configuration Manager (`cfgmgr32.dll`) configures device node registry property extended (ANSI multi-byte variant); invokes `cfgmgr32!CM_Set_DevNode_Registry_Property_ExW`, `cfgmgr32!GetPropertyDataType`, `cfgmgr32!PnPMultiByteToUnicode`; reaches syscall(s) `NtAlertThreadByThreadIdEx`, `NtAllocateVirtualMemory`.
 
 - **Internal Behavior / Modes:** Dynamically allocates temporary or output heap memory; Validates nullable/required pointer parameter(s) before body execution.
 - **Direct Callees:** `cfgmgr32!CM_Set_DevNode_Registry_Property_ExW`, `cfgmgr32!GetPropertyDataType`, `cfgmgr32!PnPMultiByteToUnicode`, `kernelbase!GetProcessHeap`, `ntdll!RtlAllocateHeap`, `ntdll!RtlFreeHeap`
@@ -6119,7 +6119,7 @@ if (res.has_value()) { /* consume *res */ }
 
 **Kind:** `Function` | **Ordinal:** `237` | **RVA:** `0x16F20` | **CC:** `stdcall` | **x86 stack:** `24B`
 
-Updates or configures dev node registry property ex w within the PnP Configuration Manager (UTF-16 wide-character variant); delegates to `cfgmgr32!CM_Set_DevNode_Registry_PropertyW` (the CM_Set_DevNode_Registry_Property function sets a specified device property in the registry); reaches syscall(s) `NtAlertThreadByThreadIdEx`, `NtAllocateVirtualMemory`, `NtContinueEx`.
+Routine `CM_Set_DevNode_Registry_Property_ExW` in the Plug and Play Configuration Manager (`cfgmgr32.dll`) configures device node registry property extended (UTF-16 wide-character variant); invokes `cfgmgr32!CM_Set_DevNode_Registry_PropertyW`; reaches syscall(s) `NtAlertThreadByThreadIdEx`, `NtAllocateVirtualMemory`.
 
 - **Internal Behavior / Modes:** Validates nullable/required pointer parameter(s) before body execution.
 - **Direct Callees:** `cfgmgr32!CM_Set_DevNode_Registry_PropertyW`
@@ -6245,7 +6245,7 @@ if (res.has_value()) { /* consume *res */ }
 
 **Kind:** `Function` | **Ordinal:** `242` | **RVA:** `0x2DAA0` | **CC:** `stdcall` | **x86 stack:** `16B`
 
-Updates or configures hw prof flags a within the PnP Configuration Manager (ANSI narrow-character variant); delegates to `cfgmgr32!CM_Set_HW_Prof_Flags_ExA`; reaches syscall(s) `NtAlertThreadByThreadIdEx`, `NtAllocateVirtualMemory`, `NtContinueEx`.
+Routine `CM_Set_HW_Prof_FlagsA` in the Plug and Play Configuration Manager (`cfgmgr32.dll`) configures prof flags (ANSI multi-byte variant); invokes `cfgmgr32!CM_Set_HW_Prof_Flags_ExA`; reaches syscall(s) `NtAlertThreadByThreadIdEx`, `NtAllocateVirtualMemory`.
 
 - **Internal Behavior / Modes:** Thin forwarding/tail-call wrapper delegating directly to inner implementation.
 - **Direct Callees:** `cfgmgr32!CM_Set_HW_Prof_Flags_ExA`
@@ -6271,7 +6271,7 @@ if (res.has_value()) { /* consume *res */ }
 
 **Kind:** `Function` | **Ordinal:** `243` | **RVA:** `0x1D00` | **CC:** `stdcall` | **x86 stack:** `16B`
 
-Updates or configures hw prof flags w within the PnP Configuration Manager (UTF-16 wide-character variant); delegates to `cfgmgr32!IsLegalDeviceId`, `cfgmgr32!CfgMgrEnableThreadPrivileges`, `cfgmgr32!Local_CM_Set_HW_Prof_Flags`, `cfgmgr32!CfgMgrRestoreThreadPrivileges`.
+Routine `CM_Set_HW_Prof_FlagsW` in the Plug and Play Configuration Manager (`cfgmgr32.dll`) configures prof flags (UTF-16 wide-character variant); invokes `cfgmgr32!IsLegalDeviceId`, `cfgmgr32!CfgMgrEnableThreadPrivileges`, `cfgmgr32!Local_CM_Set_HW_Prof_Flags`; reports status codes such as `E_INVALIDARG`.
 
 - **Internal Behavior / Modes:** Checks flag/bitmask branch(es): `ulFlags & 0xFFFFFFFE`, `ulValue & 0xFFFFFFF8`; Validates nullable/required pointer parameter(s) before body execution.
 - **Direct Callees:** `cfgmgr32!IsLegalDeviceId`, `cfgmgr32!CfgMgrEnableThreadPrivileges`, `cfgmgr32!Local_CM_Set_HW_Prof_Flags`, `cfgmgr32!CfgMgrRestoreThreadPrivileges`, `cfgmgr32!CfgMgrExceptionHandler`
@@ -6297,7 +6297,7 @@ if (res.has_value()) { /* consume *res */ }
 
 **Kind:** `Function` | **Ordinal:** `244` | **RVA:** `0x2DAC0` | **CC:** `stdcall` | **x86 stack:** `20B`
 
-Updates or configures hw prof flags ex a within the PnP Configuration Manager (ANSI narrow-character variant); delegates to `cfgmgr32!CfgMgrCaptureAndConvertAnsiArg`, `cfgmgr32!CM_Set_HW_Prof_Flags_ExW`, `kernelbase!GetProcessHeap`, `ntdll!RtlFreeHeap`; reaches syscall(s) `NtAlertThreadByThreadIdEx`, `NtAllocateVirtualMemory`, `NtContinueEx`.
+Routine `CM_Set_HW_Prof_Flags_ExA` in the Plug and Play Configuration Manager (`cfgmgr32.dll`) configures prof flags extended (ANSI multi-byte variant); invokes `cfgmgr32!CfgMgrCaptureAndConvertAnsiArg`, `cfgmgr32!CM_Set_HW_Prof_Flags_ExW`, `kernelbase!GetProcessHeap`; reaches syscall(s) `NtAlertThreadByThreadIdEx`, `NtAllocateVirtualMemory`.
 
 - **Internal Behavior / Modes:** Executes 1 conditional branch(es) and 0 loop(s) across ~22 decompiled lines.
 - **Direct Callees:** `cfgmgr32!CfgMgrCaptureAndConvertAnsiArg`, `cfgmgr32!CM_Set_HW_Prof_Flags_ExW`, `kernelbase!GetProcessHeap`, `ntdll!RtlFreeHeap`
@@ -6325,7 +6325,7 @@ if (res.has_value()) { /* consume *res */ }
 
 **Kind:** `Function` | **Ordinal:** `245` | **RVA:** `0x1780` | **CC:** `stdcall` | **x86 stack:** `20B`
 
-Updates or configures hw prof flags ex w within the PnP Configuration Manager (UTF-16 wide-character variant); delegates to `cfgmgr32!CM_Set_HW_Prof_FlagsW`.
+Routine `CM_Set_HW_Prof_Flags_ExW` in the Plug and Play Configuration Manager (`cfgmgr32.dll`) configures prof flags extended (UTF-16 wide-character variant); invokes `cfgmgr32!CM_Set_HW_Prof_FlagsW`.
 
 - **Internal Behavior / Modes:** Validates nullable/required pointer parameter(s) before body execution.
 - **Direct Callees:** `cfgmgr32!CM_Set_HW_Prof_FlagsW`
@@ -6375,7 +6375,7 @@ if (res.has_value()) { /* consume *res */ }
 
 **Kind:** `Function` | **Ordinal:** `247` | **RVA:** `0x1E60` | **CC:** `stdcall` | **x86 stack:** `12B`
 
-Configures dev node ex within the PnP Configuration Manager; delegates to `cfgmgr32!CM_Setup_DevNode` (the CM_Setup_DevNode function restarts a device instance that is not running because there is a problem with the device configuration).
+Routine `CM_Setup_DevNode_Ex` in the Plug and Play Configuration Manager (`cfgmgr32.dll`) implements setup device node extended; invokes `cfgmgr32!CM_Setup_DevNode`.
 
 - **Internal Behavior / Modes:** Validates nullable/required pointer parameter(s) before body execution.
 - **Direct Callees:** `cfgmgr32!CM_Setup_DevNode`
@@ -6399,7 +6399,7 @@ if (res.has_value()) { /* consume *res */ }
 
 **Kind:** `Function` | **Ordinal:** `248` | **RVA:** `0x2A1B0` | **CC:** `stdcall` | **x86 stack:** `24B`
 
-Tests range available within the PnP Configuration Manager; delegates to `cfgmgr32!IsValidRangeList`, `cfgmgr32!CfgMgrBeginSynchronizedAccess`, `cfgmgr32!CfgMgrEndSynchronizedAccess`, `cfgmgr32!CfgMgrExceptionHandler`.
+Routine `CM_Test_Range_Available` in the Plug and Play Configuration Manager (`cfgmgr32.dll`) implements test range available; invokes `cfgmgr32!IsValidRangeList`, `cfgmgr32!CfgMgrBeginSynchronizedAccess`, `cfgmgr32!CfgMgrEndSynchronizedAccess`.
 
 - **Internal Behavior / Modes:** Validates nullable/required pointer parameter(s) before body execution.
 - **Direct Callees:** `cfgmgr32!IsValidRangeList`, `cfgmgr32!CfgMgrBeginSynchronizedAccess`, `cfgmgr32!CfgMgrEndSynchronizedAccess`, `cfgmgr32!CfgMgrExceptionHandler`
@@ -6446,7 +6446,7 @@ if (res.has_value()) { /* consume *res */ }
 
 **Kind:** `Function` | **Ordinal:** `250` | **RVA:** `0x1680` | **CC:** `stdcall` | **x86 stack:** `12B`
 
-Uninstalls dev node ex within the PnP Configuration Manager; delegates to `cfgmgr32!CM_Uninstall_DevNode` (the CM_Uninstall_DevNode function removes all persistent state associated with a device instance).
+Routine `CM_Uninstall_DevNode_Ex` in the Plug and Play Configuration Manager (`cfgmgr32.dll`) uninstalls device node extended; invokes `cfgmgr32!CM_Uninstall_DevNode`.
 
 - **Internal Behavior / Modes:** Validates nullable/required pointer parameter(s) before body execution.
 - **Direct Callees:** `cfgmgr32!CM_Uninstall_DevNode`
@@ -6470,7 +6470,7 @@ if (res.has_value()) { /* consume *res */ }
 
 **Kind:** `Function` | **Ordinal:** `251` | **RVA:** `0x27CE0` | **CC:** `stdcall` | **x86 stack:** `28B`
 
-Uninstalls driver w within the PnP Configuration Manager (UTF-16 wide-character variant); delegates to `cfgmgr32!Local_CM_Uninstall_Driver`, `cfgmgr32!CfgMgrExceptionHandler`.
+Routine `CM_Uninstall_DriverW` in the Plug and Play Configuration Manager (`cfgmgr32.dll`) uninstalls driver (UTF-16 wide-character variant); invokes `cfgmgr32!WPP_SF_`, `cfgmgr32!Local_CM_Uninstall_Driver`, `cfgmgr32!CfgMgrExceptionHandler`.
 
 - **Internal Behavior / Modes:** Executes 2 conditional branch(es) and 0 loop(s) across ~17 decompiled lines.
 - **Direct Callees:** `cfgmgr32!WPP_SF_`, `cfgmgr32!Local_CM_Uninstall_Driver`, `cfgmgr32!CfgMgrExceptionHandler`
@@ -6498,7 +6498,7 @@ if (res.has_value()) { /* consume *res */ }
 
 **Kind:** `Function` | **Ordinal:** `252` | **RVA:** `0x2C820` | **CC:** `stdcall` | **x86 stack:** `8B`
 
-Unregisters device interface a within the PnP Configuration Manager (ANSI narrow-character variant); delegates to `cfgmgr32!CM_Unregister_Device_Interface_ExA`; reaches syscall(s) `NtAlertThreadByThreadIdEx`, `NtAllocateVirtualMemory`, `NtContinueEx`.
+Routine `CM_Unregister_Device_InterfaceA` in the Plug and Play Configuration Manager (`cfgmgr32.dll`) unregisters device interface (ANSI multi-byte variant); invokes `cfgmgr32!CM_Unregister_Device_Interface_ExA`; reaches syscall(s) `NtAlertThreadByThreadIdEx`, `NtAllocateVirtualMemory`.
 
 - **Internal Behavior / Modes:** Thin forwarding/tail-call wrapper delegating directly to inner implementation.
 - **Direct Callees:** `cfgmgr32!CM_Unregister_Device_Interface_ExA`
@@ -6521,7 +6521,7 @@ if (res.has_value()) { /* consume *res */ }
 
 **Kind:** `Function` | **Ordinal:** `253` | **RVA:** `0x2C830` | **CC:** `stdcall` | **x86 stack:** `8B`
 
-Unregisters device interface w within the PnP Configuration Manager (UTF-16 wide-character variant); delegates to `cfgmgr32!Local_CM_Unregister_Device_Interface`, `cfgmgr32!CfgMgrExceptionHandler`.
+Routine `CM_Unregister_Device_InterfaceW` in the Plug and Play Configuration Manager (`cfgmgr32.dll`) unregisters device interface (UTF-16 wide-character variant); invokes `cfgmgr32!Local_CM_Unregister_Device_Interface`, `cfgmgr32!CfgMgrExceptionHandler`.
 
 - **Internal Behavior / Modes:** Validates nullable/required pointer parameter(s) before body execution.
 - **Direct Callees:** `cfgmgr32!Local_CM_Unregister_Device_Interface`, `cfgmgr32!CfgMgrExceptionHandler`
@@ -6544,7 +6544,7 @@ if (res.has_value()) { /* consume *res */ }
 
 **Kind:** `Function` | **Ordinal:** `254` | **RVA:** `0x2C880` | **CC:** `stdcall` | **x86 stack:** `12B`
 
-Unregisters device interface ex a within the PnP Configuration Manager (ANSI narrow-character variant); delegates to `cfgmgr32!CfgMgrCaptureAndConvertAnsiArg`, `cfgmgr32!CM_Unregister_Device_Interface_ExW`, `cfgmgr32!CfgMgrExceptionHandler`, `kernelbase!GetProcessHeap`; reaches syscall(s) `NtAlertThreadByThreadIdEx`, `NtAllocateVirtualMemory`, `NtContinueEx`.
+Routine `CM_Unregister_Device_Interface_ExA` in the Plug and Play Configuration Manager (`cfgmgr32.dll`) unregisters device interface extended (ANSI multi-byte variant); invokes `cfgmgr32!CfgMgrCaptureAndConvertAnsiArg`, `cfgmgr32!CM_Unregister_Device_Interface_ExW`, `cfgmgr32!CfgMgrExceptionHandler`; reaches syscall(s) `NtAlertThreadByThreadIdEx`, `NtAllocateVirtualMemory`.
 
 - **Internal Behavior / Modes:** Validates nullable/required pointer parameter(s) before body execution.
 - **Direct Callees:** `cfgmgr32!CfgMgrCaptureAndConvertAnsiArg`, `cfgmgr32!CM_Unregister_Device_Interface_ExW`, `cfgmgr32!CfgMgrExceptionHandler`, `kernelbase!GetProcessHeap`, `ntdll!RtlFreeHeap`
@@ -6569,7 +6569,7 @@ if (res.has_value()) { /* consume *res */ }
 
 **Kind:** `Function` | **Ordinal:** `255` | **RVA:** `0x2C940` | **CC:** `stdcall` | **x86 stack:** `12B`
 
-Unregisters device interface ex w within the PnP Configuration Manager (UTF-16 wide-character variant); delegates to `cfgmgr32!CM_Unregister_Device_InterfaceW`.
+Routine `CM_Unregister_Device_Interface_ExW` in the Plug and Play Configuration Manager (`cfgmgr32.dll`) unregisters device interface extended (UTF-16 wide-character variant); invokes `cfgmgr32!CM_Unregister_Device_InterfaceW`.
 
 - **Internal Behavior / Modes:** Validates nullable/required pointer parameter(s) before body execution.
 - **Direct Callees:** `cfgmgr32!CM_Unregister_Device_InterfaceW`
@@ -6624,14 +6624,14 @@ Writes user power key within the PnP Configuration Manager; operates directly in
 
 | # | Parameter | Type | Dir | Size (x64/x86) | Description |
 | ---: | :--- | :--- | :---: | :---: | :--- |
-| 0 | `unused1` | `const GUID*` | `in` | `8/4B` | Value parameter (`std::uintptr_t`) specifying unused1. |
-| 1 | `unused2` | `const GUID*` | `in` | `8/4B` | Value parameter (`std::uintptr_t`) specifying unused2. |
-| 2 | `unused3` | `const GUID*` | `in` | `8/4B` | Value parameter (`std::uintptr_t`) specifying unused3. |
-| 3 | `unused4` | `std::uintptr_t` | `in` | `8/4B` | Value parameter (`std::uintptr_t`) specifying unused4. |
-| 4 | `unused5` | `std::uintptr_t` | `in` | `8/4B` | Value parameter (`std::uintptr_t`) specifying unused5. |
-| 5 | `unused6` | `std::uintptr_t` | `in` | `8/4B` | Value parameter (`std::uintptr_t`) specifying unused6. |
-| 6 | `unused7` | `std::uintptr_t` | `in` | `8/4B` | Value parameter (`std::uintptr_t`) specifying unused7. |
-| 7 | `unused8` | `std::uintptr_t` | `in` | `8/4B` | Value parameter (`std::uintptr_t`) specifying unused8. |
+| 0 | `reservedAbiField` | `const GUID*` | `in` | `8/4B` | Reserved `const GUID*` ABI slot not read by `CM_Write_UserPowerKey` in PnP device node or property; callers should pass zero for calling-convention compatibility. |
+| 1 | `reservedAbiFieldPrimary` | `const GUID*` | `in` | `8/4B` | Reserved `const GUID*` ABI slot not read by `CM_Write_UserPowerKey` in PnP device node or property; callers should pass zero for calling-convention compatibility. |
+| 2 | `reservedAbiFieldSecondary` | `const GUID*` | `in` | `8/4B` | Reserved `const GUID*` ABI slot not read by `CM_Write_UserPowerKey` in PnP device node or property; callers should pass zero for calling-convention compatibility. |
+| 3 | `reservedAbiFieldTertiary` | `std::uintptr_t` | `in` | `8/4B` | Reserved `std::uintptr_t` ABI slot not read by `CM_Write_UserPowerKey` in PnP device node or property; callers should pass zero for calling-convention compatibility. |
+| 4 | `reservedAbiFieldQuaternary` | `std::uintptr_t` | `in` | `8/4B` | Reserved `std::uintptr_t` ABI slot not read by `CM_Write_UserPowerKey` in PnP device node or property; callers should pass zero for calling-convention compatibility. |
+| 5 | `reservedAbiFieldExtra` | `std::uintptr_t` | `in` | `8/4B` | Reserved `std::uintptr_t` ABI slot not read by `CM_Write_UserPowerKey` in PnP device node or property; callers should pass zero for calling-convention compatibility. |
+| 6 | `reservedAbiFieldAux` | `std::uintptr_t` | `in` | `8/4B` | Reserved `std::uintptr_t` ABI slot not read by `CM_Write_UserPowerKey` in PnP device node or property; callers should pass zero for calling-convention compatibility. |
+| 7 | `reservedAbiFieldAlt` | `std::uintptr_t` | `in` | `8/4B` | Reserved `std::uintptr_t` ABI slot not read by `CM_Write_UserPowerKey` in PnP device node or property; callers should pass zero for calling-convention compatibility. |
 
 - **Returns:** `CONFIGRET` (`0` = `CR_SUCCESS`; non-zero `CR_*` error code on failure).
 - **Possible Error / Status Codes:** `CR_CALL_NOT_IMPLEMENTED`
@@ -6644,7 +6644,7 @@ if (res.has_value()) { /* consume *res */ }
 
 **Kind:** `Function` | **Ordinal:** `258` | **RVA:** `0x20FE0` | **CC:** `stdcall` | **x86 stack:** `4B`
 
-Closes object query within the Windows Device Query; invoked by `apmon!APMon::Port::CheckAndWaitForProtocols`, `apmon!IppMon::DeviceInstallation::DiscoverViaDirectedDisco`, `apmon!Ncd::TDeviceDiscovery::DiscoverViaDirectedDiscovery`.
+Routine `DevCloseObjectQuery` in the Plug and Play Configuration Manager (`cfgmgr32.dll`) closes object query; is called by `apmon!APMon::Port::CheckAndWaitForProtocols`, `apmon!IppMon::DeviceInstallation::DiscoverViaDirectedDisco`.
 
 - **Internal Behavior / Modes:** Straight-line execution (~7 decompiled lines, zero internal branches).
 - **Callers (227 across corpus):** `apmon!APMon::Port::CheckAndWaitForProtocols`, `apmon!IppMon::DeviceInstallation::DiscoverViaDirectedDisco`, `apmon!Ncd::TDeviceDiscovery::DiscoverViaDirectedDiscovery`, `apmon!Ncd::TDeviceDiscovery::DiscoverViaMulticast`, `apmon!DeviceObject::DoesDeviceExist`, `apmon!IppMon::AssocListener::Stop`
@@ -6664,7 +6664,7 @@ if (auto res = CbNt::Layers::CfgMgr32::InvokeDevCloseObjectQuery(nullptr); !res.
 
 **Kind:** `Function` | **Ordinal:** `259` | **RVA:** `0x19C00` | **CC:** `stdcall` | **x86 stack:** `36B`
 
-Creates object query within the Windows Device Query; delegates to `cfgmgr32!DevCreateObjectQueryEx` (creates object query ex within the Windows Device Query; delegates to `cfgmgr32!DevQueryProvider`).
+Routine `DevCreateObjectQuery` in the Plug and Play Configuration Manager (`cfgmgr32.dll`) creates object query; invokes `cfgmgr32!DevCreateObjectQueryEx`.
 
 - **Internal Behavior / Modes:** Straight-line execution (~27 decompiled lines, zero internal branches).
 - **Direct Callees:** `cfgmgr32!DevCreateObjectQueryEx`
@@ -6694,7 +6694,7 @@ if (res.has_value() && (*res != 0)) { /* consume *res */ }
 
 **Kind:** `Function` | **Ordinal:** `260` | **RVA:** `0x19E50` | **CC:** `stdcall` | **x86 stack:** `44B`
 
-Creates object query ex within the Windows Device Query; delegates to `cfgmgr32!DevQueryProvider`.
+Routine `DevCreateObjectQueryEx` in the Plug and Play Configuration Manager (`cfgmgr32.dll`) creates object query extended; invokes `ntdll!memset`, `cfgmgr32!DevQueryProvider`.
 
 - **Internal Behavior / Modes:** Straight-line execution (~23 decompiled lines, zero internal branches).
 - **Direct Callees:** `ntdll!memset`, `cfgmgr32!DevQueryProvider`
@@ -6726,7 +6726,7 @@ if (res.has_value() && (*res != 0)) { /* consume *res */ }
 
 **Kind:** `Function` | **Ordinal:** `261` | **RVA:** `0x18CD0` | **CC:** `stdcall` | **x86 stack:** `40B`
 
-Creates object query from id within the Windows Device Query; delegates to `cfgmgr32!DevCreateObjectQueryFromIdEx` (creates object query from id ex within the Windows Device Query; delegates to `cfgmgr32!DevQueryProvider`).
+Routine `DevCreateObjectQueryFromId` in the Plug and Play Configuration Manager (`cfgmgr32.dll`) creates object query from id; invokes `cfgmgr32!DevCreateObjectQueryFromIdEx`.
 
 - **Internal Behavior / Modes:** Straight-line execution (~29 decompiled lines, zero internal branches).
 - **Direct Callees:** `cfgmgr32!DevCreateObjectQueryFromIdEx`
@@ -6757,7 +6757,7 @@ if (res.has_value() && (*res != 0)) { /* consume *res */ }
 
 **Kind:** `Function` | **Ordinal:** `262` | **RVA:** `0x18D40` | **CC:** `stdcall` | **x86 stack:** `48B`
 
-Creates object query from id ex within the Windows Device Query; delegates to `cfgmgr32!DevQueryProvider`.
+Routine `DevCreateObjectQueryFromIdEx` in the Plug and Play Configuration Manager (`cfgmgr32.dll`) creates object query from id extended; invokes `ntdll!memset`, `cfgmgr32!DevQueryProvider`.
 
 - **Internal Behavior / Modes:** Straight-line execution (~24 decompiled lines, zero internal branches).
 - **Direct Callees:** `ntdll!memset`, `cfgmgr32!DevQueryProvider`
@@ -6790,7 +6790,7 @@ if (res.has_value() && (*res != 0)) { /* consume *res */ }
 
 **Kind:** `Function` | **Ordinal:** `263` | **RVA:** `0x33480` | **CC:** `stdcall` | **x86 stack:** `40B`
 
-Creates object query from ids within the Windows Device Query; delegates to `cfgmgr32!DevCreateObjectQueryFromIdsEx` (creates object query from ids ex within the Windows Device Query; delegates to `cfgmgr32!DevQueryProvider`).
+Routine `DevCreateObjectQueryFromIds` in the Plug and Play Configuration Manager (`cfgmgr32.dll`) creates object query from ids; invokes `cfgmgr32!DevCreateObjectQueryFromIdsEx`.
 
 - **Internal Behavior / Modes:** Straight-line execution (~29 decompiled lines, zero internal branches).
 - **Direct Callees:** `cfgmgr32!DevCreateObjectQueryFromIdsEx`
@@ -6820,7 +6820,7 @@ if (res.has_value() && (*res != 0)) { /* consume *res */ }
 
 **Kind:** `Function` | **Ordinal:** `264` | **RVA:** `0x334F0` | **CC:** `stdcall` | **x86 stack:** `48B`
 
-Creates object query from ids ex within the Windows Device Query; delegates to `cfgmgr32!DevQueryProvider`.
+Routine `DevCreateObjectQueryFromIdsEx` in the Plug and Play Configuration Manager (`cfgmgr32.dll`) creates object query from ids extended; invokes `ntdll!memset`, `cfgmgr32!DevQueryProvider`.
 
 - **Internal Behavior / Modes:** Validates nullable/required pointer parameter(s) before body execution.
 - **Direct Callees:** `ntdll!memset`, `cfgmgr32!DevQueryProvider`
@@ -6853,7 +6853,7 @@ if (res.has_value() && (*res != 0)) { /* consume *res */ }
 
 **Kind:** `Function` | **Ordinal:** `265` | **RVA:** `0x1F4B0` | **CC:** `stdcall` | **x86 stack:** `20B`
 
-Searches for property within the Windows Device Query; delegates to `ntdll!_wcsicmp` (compares or transforms strings for ordering/collation).
+Routine `DevFindProperty` in the Plug and Play Configuration Manager (`cfgmgr32.dll`) searches for property; invokes `ntdll!_wcsicmp`.
 
 - **Internal Behavior / Modes:** Validates nullable/required pointer parameter(s) before body execution.
 - **Direct Callees:** `ntdll!_wcsicmp`
@@ -6879,7 +6879,7 @@ if (res.has_value() && (*res != nullptr)) { /* consume *res */ }
 
 **Kind:** `Function` | **Ordinal:** `266` | **RVA:** `0x1ED80` | **CC:** `stdcall` | **x86 stack:** `8B`
 
-Releases object properties within the Windows Device Query; delegates to `cfgmgr32!operator delete`.
+Routine `DevFreeObjectProperties` in the Plug and Play Configuration Manager (`cfgmgr32.dll`) frees object properties; invokes `cfgmgr32!operator delete`.
 
 - **Internal Behavior / Modes:** Validates nullable/required pointer parameter(s) before body execution.
 - **Direct Callees:** `cfgmgr32!operator delete`
@@ -6901,7 +6901,7 @@ if (auto res = CbNt::Layers::CfgMgr32::InvokeDevFreeObjectProperties(0U, nullptr
 
 **Kind:** `Function` | **Ordinal:** `267` | **RVA:** `0x1F410` | **CC:** `stdcall` | **x86 stack:** `8B`
 
-Releases objects within the Windows Device Query; delegates to `cfgmgr32!operator delete`.
+Routine `DevFreeObjects` in the Plug and Play Configuration Manager (`cfgmgr32.dll`) frees objects; invokes `cfgmgr32!operator delete`.
 
 - **Internal Behavior / Modes:** Validates nullable/required pointer parameter(s) before body execution.
 - **Direct Callees:** `cfgmgr32!operator delete`
@@ -6923,7 +6923,7 @@ if (auto res = CbNt::Layers::CfgMgr32::InvokeDevFreeObjects(0U, nullptr); !res.h
 
 **Kind:** `Function` | **Ordinal:** `268` | **RVA:** `0x1A1C0` | **CC:** `stdcall` | **x86 stack:** `28B`
 
-Retrieves object properties within the Windows Device Query; delegates to `cfgmgr32!DevGetObjectPropertiesEx`; reaches syscall(s) `NtContinue`, `NtContinueEx`, `NtProtectVirtualMemory`.
+Routine `DevGetObjectProperties` in the Plug and Play Configuration Manager (`cfgmgr32.dll`) retrieves object properties; invokes `cfgmgr32!DevGetObjectPropertiesEx`; reaches syscall(s) `NtContinue`, `NtContinueEx`.
 
 - **Internal Behavior / Modes:** Straight-line execution (~23 decompiled lines, zero internal branches).
 - **Direct Callees:** `cfgmgr32!DevGetObjectPropertiesEx`
@@ -6954,7 +6954,7 @@ if (res.has_value() && (*res != 0)) { /* consume *res */ }
 
 **Kind:** `Function` | **Ordinal:** `269` | **RVA:** `0x1A210` | **CC:** `stdcall` | **x86 stack:** `36B`
 
-Retrieves object properties ex within the Windows Device Query; delegates to `cfgmgr32!FindDispatchInfo`, `cfgmgr32!GetPreferredLanguageList`, `cfgmgr32!FixQueryDataIds`, `ntdll!EtwEventActivityIdControl`; reaches syscall(s) `NtContinue`, `NtContinueEx`, `NtProtectVirtualMemory`.
+Routine `DevGetObjectPropertiesEx` in the Plug and Play Configuration Manager (`cfgmgr32.dll`) retrieves object properties extended; invokes `ntdll!memset`, `cfgmgr32!FindDispatchInfo`, `cfgmgr32!GetPreferredLanguageList`; reaches syscall(s) `NtContinue`, `NtContinueEx`.
 
 - **Internal Behavior / Modes:** Validates nullable/required pointer parameter(s) before body execution.
 - **Direct Callees:** `ntdll!memset`, `cfgmgr32!FindDispatchInfo`, `cfgmgr32!GetPreferredLanguageList`, `cfgmgr32!FixQueryDataIds`, `ntdll!EtwEventActivityIdControl`, `cfgmgr32!TIoctlQuery::SyncQuery`, `cfgmgr32!operator delete`, `cfgmgr32!TRpcQuery::PropertyGet`, `cfgmgr32!TInprocQuery::PropertyGet`
@@ -6987,7 +6987,7 @@ if (res.has_value() && (*res != 0)) { /* consume *res */ }
 
 **Kind:** `Function` | **Ordinal:** `270` | **RVA:** `0x18E30` | **CC:** `stdcall` | **x86 stack:** `32B`
 
-Retrieves objects within the Windows Device Query; delegates to `cfgmgr32!DevGetObjectsEx`; reaches syscall(s) `NtContinue`, `NtContinueEx`, `NtProtectVirtualMemory`.
+Routine `DevGetObjects` in the Plug and Play Configuration Manager (`cfgmgr32.dll`) retrieves objects; invokes `cfgmgr32!DevGetObjectsEx`; reaches syscall(s) `NtContinue`, `NtContinueEx`.
 
 - **Internal Behavior / Modes:** Straight-line execution (~25 decompiled lines, zero internal branches).
 - **Direct Callees:** `cfgmgr32!DevGetObjectsEx`
@@ -7019,7 +7019,7 @@ if (res.has_value() && (*res != 0)) { /* consume *res */ }
 
 **Kind:** `Function` | **Ordinal:** `271` | **RVA:** `0x18E90` | **CC:** `stdcall` | **x86 stack:** `40B`
 
-Retrieves objects ex within the Windows Device Query; delegates to `cfgmgr32!FindDispatchInfo`, `cfgmgr32!GetPreferredLanguageList`, `cfgmgr32!FixQueryDataIds`, `cfgmgr32!SetQueryActivityId`; reaches syscall(s) `NtContinue`, `NtContinueEx`, `NtProtectVirtualMemory`.
+Routine `DevGetObjectsEx` in the Plug and Play Configuration Manager (`cfgmgr32.dll`) retrieves objects extended; invokes `ntdll!memset`, `cfgmgr32!FindDispatchInfo`, `cfgmgr32!GetPreferredLanguageList`; reaches syscall(s) `NtContinue`, `NtContinueEx`.
 
 - **Internal Behavior / Modes:** Validates nullable/required pointer parameter(s) before body execution.
 - **Direct Callees:** `ntdll!memset`, `cfgmgr32!FindDispatchInfo`, `cfgmgr32!GetPreferredLanguageList`, `cfgmgr32!FixQueryDataIds`, `cfgmgr32!SetQueryActivityId`, `cfgmgr32!TIoctlQuery::ObjectEnum`, `ntdll!EtwEventActivityIdControl`, `cfgmgr32!operator delete`, `cfgmgr32!DqUtilMapError`, `cfgmgr32!TInprocQuery::ObjectEnum`
@@ -7053,7 +7053,7 @@ if (res.has_value() && (*res != 0)) { /* consume *res */ }
 
 **Kind:** `Function` | **Ordinal:** `272` | **RVA:** `0x18760` | **CC:** `stdcall` | **x86 stack:** `16B`
 
-Updates or configures object properties within the Windows Device Query; delegates to `cfgmgr32!FindDispatchInfo`, `cfgmgr32!TIoctlQuery::PropertySet`, `cfgmgr32!TInprocQuery::PropertySet`, `cfgmgr32!TRpcQuery::PropertySet`.
+Routine `DevSetObjectProperties` in the Plug and Play Configuration Manager (`cfgmgr32.dll`) configures object properties; invokes `cfgmgr32!FindDispatchInfo`, `cfgmgr32!TIoctlQuery::PropertySet`, `cfgmgr32!TInprocQuery::PropertySet`; reports status codes such as `S_OK`, `E_FAIL`.
 
 - **Internal Behavior / Modes:** Validates nullable/required pointer parameter(s) before body execution.
 - **Direct Callees:** `cfgmgr32!FindDispatchInfo`, `cfgmgr32!TIoctlQuery::PropertySet`, `cfgmgr32!TInprocQuery::PropertySet`, `cfgmgr32!TRpcQuery::PropertySet`
@@ -7130,7 +7130,7 @@ if (res.has_value() && (*res != 0)) { /* consume *res */ }
 
 **Kind:** `Function` | **Ordinal:** `275` | **RVA:** `0x33C30` | **CC:** `stdcall` | **x86 stack:** `8B`
 
-Executes PnP Configuration Manager `sw device get attributes` operation in `cfgmgr32.dll`; delegates to `cfgmgr32!SwdUtilSyncDeviceIoControlNoCompletion`, `cfgmgr32!MicrosoftTelemetryAssertTriggeredNoArgs`, `cfgmgr32!SwdUtilMapError`.
+Routine `SwDeviceGetAttributes` in the Plug and Play Configuration Manager (`cfgmgr32.dll`) implements sw device get attributes; invokes `cfgmgr32!SwdUtilSyncDeviceIoControlNoCompletion`, `cfgmgr32!MicrosoftTelemetryAssertTriggeredNoArgs`, `cfgmgr32!SwdUtilMapError`; reports status codes such as `S_OK`.
 
 - **Internal Behavior / Modes:** Executes 1 conditional branch(es) and 0 loop(s) across ~16 decompiled lines.
 - **Direct Callees:** `cfgmgr32!SwdUtilSyncDeviceIoControlNoCompletion`, `cfgmgr32!MicrosoftTelemetryAssertTriggeredNoArgs`, `cfgmgr32!SwdUtilMapError`
@@ -7281,7 +7281,7 @@ if (res.has_value() && (*res != 0)) { /* consume *res */ }
 
 **Kind:** `Function` | **Ordinal:** `281` | **RVA:** `0x33C90` | **CC:** `stdcall` | **x86 stack:** `8B`
 
-Executes PnP Configuration Manager `sw device set attributes` operation in `cfgmgr32.dll`; delegates to `cfgmgr32!SwdUtilSyncDeviceIoControlNoCompletion`, `cfgmgr32!SwdUtilMapError`.
+Routine `SwDeviceSetAttributes` in the Plug and Play Configuration Manager (`cfgmgr32.dll`) implements sw device set attributes; invokes `cfgmgr32!SwdUtilSyncDeviceIoControlNoCompletion`, `cfgmgr32!SwdUtilMapError`.
 
 - **Internal Behavior / Modes:** Straight-line execution (~16 decompiled lines, zero internal branches).
 - **Direct Callees:** `cfgmgr32!SwdUtilSyncDeviceIoControlNoCompletion`, `cfgmgr32!SwdUtilMapError`

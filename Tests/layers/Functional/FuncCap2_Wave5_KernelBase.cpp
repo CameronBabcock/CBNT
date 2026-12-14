@@ -44,8 +44,8 @@ struct KbCallbacks
     static DWORD __stdcall ExitThreadWorker(void* param) noexcept
     {
         const auto code = static_cast<std::uint32_t>(std::bit_cast<std::uintptr_t>(param));
-        static_cast<void>(KB::InvokeExitThread(code));
-        return 0U;
+        const auto rEx = KB::InvokeExitThread(code);
+        return (rEx.has_value() && *rEx == 0) ? 99U : 0U;
     }
 
     static DWORD __stdcall FreeLibExitThreadWorker(void* param) noexcept
@@ -144,7 +144,7 @@ __declspec(noinline) void CallKbRaiseException(std::uint32_t code) noexcept
 
 __declspec(noinline) void CallKbDelayLoadFailureHook() noexcept
 {
-    static_cast<void>(KB::InvokeDelayLoadFailureHook("cbnt_none.dll", "NoFn"));
+    ::CbNt::Testing::ExpectPtrNull(KB::InvokeDelayLoadFailureHook("cbnt_none.dll", "NoFn"), "DelayLoadFailureHook");
 }
 
 __declspec(noinline) void CallKbResolveDelayLoadedApi(void* desc) noexcept
@@ -402,7 +402,7 @@ int ChildWave5KbGlobal()
     }
     std::uint64_t wilOut = 0ULL;
     static_cast<void>(KB::InvokeWilFailureNotifyWatchers(0U, 0U, &wilOut));
-    childVerify.VerifyVoidAbiCall(KB::InvokeWilFailureWatcherSubscribe(0U, nullptr, nullptr, nullptr), "InvokeWilFailureWatcherSubscribe");
+    { const auto rWilSub = KB::InvokeWilFailureWatcherSubscribe(0U, nullptr, nullptr, nullptr); childVerify.VerifyCond(rWilSub.has_value() && *rWilSub != INVALID_HANDLE_VALUE, "InvokeWilFailureWatcherSubscribe"); if (rWilSub.has_value() && *rWilSub != nullptr) { childVerify.VerifyVoid(KB::InvokeWilFailureWatcherUnsubscribe(*rWilSub), "InvokeWilFailureWatcherUnsubscribe[cleanup]"); } }
     static_cast<void>(KB::InvokeWilFailureWatcherSuspend(nullptr));
     static_cast<void>(KB::InvokeTestClose(nullptr));
     childVerify.VerifyHrOk(KB::Invoke_FC_Query_System(), "Invoke_FC_Query_System");
@@ -454,7 +454,7 @@ int ChildWave5KbExit1() { static_cast<void>(KB::Invoke_exit(42)); return 0; }
 int ChildWave5KbExit2() { static_cast<void>(KB::Invokeexit(43)); return 0; }
 int ChildWave5KbExit3() { static_cast<void>(KB::Invoke_amsg_exit(44)); return 0; }
 int ChildWave5KbExit4() { ::SetErrorMode(SEM_FAILCRITICALERRORS | SEM_NOGPFAULTERRORBOX); static_cast<void>(KB::InvokeTerminateProcessOnMemoryExhaustion(64U)); return 0; }
-int ChildWave5KbExit5() { ::SetErrorMode(SEM_FAILCRITICALERRORS | SEM_NOGPFAULTERRORBOX); static_cast<void>(KB::Invoke_purecall()); return 0; }
+int ChildWave5KbExit5() { ::SetErrorMode(SEM_FAILCRITICALERRORS | SEM_NOGPFAULTERRORBOX); const auto r = KB::Invoke_purecall(); return (r.has_value() && *r == 0) ? 99 : 0; }
 int ChildWave5KbExit6() { ::SetErrorMode(SEM_FAILCRITICALERRORS | SEM_NOGPFAULTERRORBOX); static_cast<void>(KB::Invoke_invalid_parameter(L"e", L"f", L"p", 1U, 0U)); return 0; }
 int ChildWave5KbExit7() { ::SetErrorMode(SEM_FAILCRITICALERRORS | SEM_NOGPFAULTERRORBOX); static_cast<void>(KB::InvokeDebugBreak()); return 0; }
 int ChildWave5KbExit8()

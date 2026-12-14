@@ -103,6 +103,9 @@
     <ClCompile Include="Functional\Func_Arguments_Shell32_Text.cpp">
       <Filter>Source Files</Filter>
     </ClCompile>
+    <ClCompile Include="Functional\Func_Arguments_ShellWorkers.cpp">
+      <Filter>Source Files</Filter>
+    </ClCompile>
     <ClCompile Include="Functional\Func_Arguments_ShlwApi_Text.cpp">
       <Filter>Source Files</Filter>
     </ClCompile>
@@ -333,6 +336,75 @@
     </ClCompile>
     <ClCompile Include="Functional\FuncMulti_BCrypt.cpp">
       <Filter>Source Files</Filter>
+    </ClCompile>
+    <ClCompile Include="Functional\Func_Cap3_AdvApi32.cpp">
+      <Filter>Functional</Filter>
+    </ClCompile>
+    <ClCompile Include="Functional\Func_Cap3_BCrypt.cpp">
+      <Filter>Functional</Filter>
+    </ClCompile>
+    <ClCompile Include="Functional\Func_Cap3_CfgMgr32.cpp">
+      <Filter>Functional</Filter>
+    </ClCompile>
+    <ClCompile Include="Functional\Func_Cap3_ComBase.cpp">
+      <Filter>Functional</Filter>
+    </ClCompile>
+    <ClCompile Include="Functional\Func_Cap3_Crypt32.cpp">
+      <Filter>Functional</Filter>
+    </ClCompile>
+    <ClCompile Include="Functional\Func_Cap3_DbgHelp.cpp">
+      <Filter>Functional</Filter>
+    </ClCompile>
+    <ClCompile Include="Functional\Func_Cap3_DnsApi.cpp">
+      <Filter>Functional</Filter>
+    </ClCompile>
+    <ClCompile Include="Functional\Func_Cap3_Gdi32Full.cpp">
+      <Filter>Functional</Filter>
+    </ClCompile>
+    <ClCompile Include="Functional\Func_Cap3_Kernel32.cpp">
+      <Filter>Functional</Filter>
+    </ClCompile>
+    <ClCompile Include="Functional\Func_Cap3_KernelBase.cpp">
+      <Filter>Functional</Filter>
+    </ClCompile>
+    <ClCompile Include="Functional\Func_Cap3_NCrypt.cpp">
+      <Filter>Functional</Filter>
+    </ClCompile>
+    <ClCompile Include="Functional\Func_Cap3_Ole32.cpp">
+      <Filter>Functional</Filter>
+    </ClCompile>
+    <ClCompile Include="Functional\Func_Cap3_RpcRt4.cpp">
+      <Filter>Functional</Filter>
+    </ClCompile>
+    <ClCompile Include="Functional\Func_Cap3_SecHost.cpp">
+      <Filter>Functional</Filter>
+    </ClCompile>
+    <ClCompile Include="Functional\Func_Cap3_Shell32.cpp">
+      <Filter>Functional</Filter>
+    </ClCompile>
+    <ClCompile Include="Functional\Func_Cap3_ShlwApi.cpp">
+      <Filter>Functional</Filter>
+    </ClCompile>
+    <ClCompile Include="Functional\Func_Cap3_UcrtBase.cpp">
+      <Filter>Functional</Filter>
+    </ClCompile>
+    <ClCompile Include="Functional\Func_Cap3_User32.cpp">
+      <Filter>Functional</Filter>
+    </ClCompile>
+    <ClCompile Include="Functional\Func_Cap3_WinHttp.cpp">
+      <Filter>Functional</Filter>
+    </ClCompile>
+    <ClCompile Include="Functional\Func_Cap3_Ws2_32.cpp">
+      <Filter>Functional</Filter>
+    </ClCompile>
+    <ClCompile Include="Functional\Func_Cap3_ChildRepeats.cpp">
+      <Filter>Functional</Filter>
+    </ClCompile>
+    <ClCompile Include="Functional\Func_Cap3_DualMode_Layers.cpp">
+      <Filter>Functional</Filter>
+    </ClCompile>
+    <ClCompile Include="Functional\Func_Cap3_DualMode_UcrtBase.cpp">
+      <Filter>Functional</Filter>
     </ClCompile>
   </ItemGroup>
   <ItemGroup>

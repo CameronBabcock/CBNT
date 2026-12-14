@@ -1925,7 +1925,7 @@ const Fix::ChildSpecRegistrar g_regTermZw("w5_nt_sb_term_proc_zw", &ChildTermina
 // ============================================================================
 // TEST 1: Private Anonymous Object Namespace & Non-Blocking Sync / Timer / Job / IOCP
 // ============================================================================
-TEST(FuncMulti_Wave5_NtDll_SyscallsB, ObjectNamespaceAndSyncNonBlocking)
+TEST(Func_Wave5_NtDll_SyscallsB, ObjectNamespaceAndSyncNonBlocking)
 {
     Fix::ScopedHandleLeakGuard leakGuard;
     {
@@ -2366,7 +2366,7 @@ TEST(FuncMulti_Wave5_NtDll_SyscallsB, ObjectNamespaceAndSyncNonBlocking)
 // ============================================================================
 // TEST 2: File I/O, Virtual Memory, Sections, Tokens, Read-Only Queries & NtdllWndProc
 // ============================================================================
-TEST(FuncMulti_Wave5_NtDll_SyscallsB, FileIoMemoryAndReadOnlyQueries)
+TEST(Func_Wave5_NtDll_SyscallsB, FileIoMemoryAndReadOnlyQueries)
 {
     Fix::ScopedHandleLeakGuard leakGuard;
     {
@@ -2889,7 +2889,7 @@ TEST(FuncMulti_Wave5_NtDll_SyscallsB, FileIoMemoryAndReadOnlyQueries)
 // ============================================================================
 // TESTS 3..10: Isolated --child-exec Subprocess Workers
 // ============================================================================
-TEST(FuncMulti_Wave5_NtDll_SyscallsB, ChildPrivilegedBootHivePowerAndSystemBoundaries)
+TEST(Func_Wave5_NtDll_SyscallsB, ChildPrivilegedBootHivePowerAndSystemBoundaries)
 {
     Fix::ScopedHandleLeakGuard leakGuard;
     const Fix::ChildProbeResult res = Fix::RunSelfChildProbe("w5_nt_sb_priv_boot_hive_power", 15000U);
@@ -2899,7 +2899,7 @@ TEST(FuncMulti_Wave5_NtDll_SyscallsB, ChildPrivilegedBootHivePowerAndSystemBound
     EXPECT_LE(leakGuard.DeltaHandles(), 2);
 }
 
-TEST(FuncMulti_Wave5_NtDll_SyscallsB, ChildRegistryAndRegistryTransactions)
+TEST(Func_Wave5_NtDll_SyscallsB, ChildRegistryAndRegistryTransactions)
 {
     Fix::ScopedHandleLeakGuard leakGuard;
     const Fix::ChildProbeResult res = Fix::RunSelfChildProbe("w5_nt_sb_reg_ops", 15000U);
@@ -2909,7 +2909,7 @@ TEST(FuncMulti_Wave5_NtDll_SyscallsB, ChildRegistryAndRegistryTransactions)
     EXPECT_LE(leakGuard.DeltaHandles(), 2);
 }
 
-TEST(FuncMulti_Wave5_NtDll_SyscallsB, ChildKtmVolatileTransactionsAndEnlistments)
+TEST(Func_Wave5_NtDll_SyscallsB, ChildKtmVolatileTransactionsAndEnlistments)
 {
     Fix::ScopedHandleLeakGuard leakGuard;
     const Fix::ChildProbeResult res = Fix::RunSelfChildProbe("w5_nt_sb_ktm_tx", 15000U);
@@ -2919,7 +2919,7 @@ TEST(FuncMulti_Wave5_NtDll_SyscallsB, ChildKtmVolatileTransactionsAndEnlistments
     EXPECT_LE(leakGuard.DeltaHandles(), 2);
 }
 
-TEST(FuncMulti_Wave5_NtDll_SyscallsB, ChildProcessThreadSecurityDebugAndWorkerFactory)
+TEST(Func_Wave5_NtDll_SyscallsB, ChildProcessThreadSecurityDebugAndWorkerFactory)
 {
     Fix::ScopedHandleLeakGuard leakGuard;
     const Fix::ChildProbeResult res = Fix::RunSelfChildProbe("w5_nt_sb_proc_thread_sec", 15000U);
@@ -2929,7 +2929,7 @@ TEST(FuncMulti_Wave5_NtDll_SyscallsB, ChildProcessThreadSecurityDebugAndWorkerFa
     EXPECT_LE(leakGuard.DeltaHandles(), 2);
 }
 
-TEST(FuncMulti_Wave5_NtDll_SyscallsB, ChildWaitsEventPairsIocpAndAlpcPorts)
+TEST(Func_Wave5_NtDll_SyscallsB, ChildWaitsEventPairsIocpAndAlpcPorts)
 {
     Fix::ScopedHandleLeakGuard leakGuard;
     const Fix::ChildProbeResult res = Fix::RunSelfChildProbe("w5_nt_sb_waits_iocp_alpc", 15000U);
@@ -2939,7 +2939,7 @@ TEST(FuncMulti_Wave5_NtDll_SyscallsB, ChildWaitsEventPairsIocpAndAlpcPorts)
     EXPECT_LE(leakGuard.DeltaHandles(), 4);
 }
 
-TEST(FuncMulti_Wave5_NtDll_SyscallsB, ChildProcessScopedWnfLifecycle)
+TEST(Func_Wave5_NtDll_SyscallsB, ChildProcessScopedWnfLifecycle)
 {
     Fix::ScopedHandleLeakGuard leakGuard;
     const Fix::ChildProbeResult res = Fix::RunSelfChildProbe("w5_nt_sb_wnf", 15000U);
@@ -2949,7 +2949,7 @@ TEST(FuncMulti_Wave5_NtDll_SyscallsB, ChildProcessScopedWnfLifecycle)
     EXPECT_LE(leakGuard.DeltaHandles(), 2);
 }
 
-TEST(FuncMulti_Wave5_NtDll_SyscallsB, ChildRaiseExceptionBoundaries)
+TEST(Func_Wave5_NtDll_SyscallsB, ChildRaiseExceptionBoundaries)
 {
     Fix::ScopedHandleLeakGuard leakGuard;
     const Fix::ChildProbeResult res = Fix::RunSelfChildProbe("w5_nt_sb_raise_exc", 10000U);
@@ -2959,7 +2959,7 @@ TEST(FuncMulti_Wave5_NtDll_SyscallsB, ChildRaiseExceptionBoundaries)
     EXPECT_LE(leakGuard.DeltaHandles(), 2);
 }
 
-TEST(FuncMulti_Wave5_NtDll_SyscallsB, ChildTerminateProcessNtAndZw)
+TEST(Func_Wave5_NtDll_SyscallsB, ChildTerminateProcessNtAndZw)
 {
     Fix::ScopedHandleLeakGuard leakGuard;
     const Fix::ChildProbeResult resNt = Fix::RunSelfChildProbe("w5_nt_sb_term_proc_nt", 10000U);

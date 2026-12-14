@@ -10,7 +10,7 @@ Bottom-up clean-room MSDN-style + Build `10.0.26340.10032` control-flow referenc
 
 **Kind:** `OrdinalOnly` | **Ordinal:** `1000` | **RVA:** `0x52780` | **CC:** `stdcall` | **x86 stack:** `16B`
 
-Queries realtime consumer within the ETW event tracing (exported by ordinal `#1000`; PDB symbol `EtwQueryRealtimeConsumer`); delegates to `sechost!EtwpLookupTracelogContext`.
+By-ordinal export `EtwQueryRealtimeConsumer` (ordinal #1000) in `sechost.dll` queries realtime consumer; invokes `sechost!EtwpLookupTracelogContext`.
 
 - **Internal Behavior / Modes:** Validates nullable/required pointer parameter(s) before body execution.
 - **Direct Callees:** `sechost!EtwpLookupTracelogContext`
@@ -45,7 +45,7 @@ Retrieves next event offset type within the ETW event tracing (exported by ordin
 | ---: | :--- | :--- | :---: | :---: | :--- |
 | 0 | `context` | `void*` | `in, opt` | `8/4B` | Pointer (`void*`) referencing context storage. |
 | 1 | `flags` | `std::uint32_t` | `in` | `4/4B` | Bitmask or mode selector (`std::uint32_t`) controlling flags behavior. |
-| 2 | `outValue` | `std::uint32_t*` | `out` | `8/4B` | Pointer (`std::uint32_t*`) to caller-supplied storage receiving out value on output. |
+| 2 | `String1` | `std::uint32_t*` | `out` | `8/4B` | Writable `std::uint32_t*` destination populated by `Ordinal_1001` with service and security output data. |
 
 - **Returns:** Returns `std::uintptr_t`.
 - **Status and boundary behavior** None observed in Build 26340 binary control flow (direct scalar/pointer return).
@@ -59,7 +59,7 @@ if (res.has_value()) { /* consume *res */ }
 
 **Kind:** `OrdinalOnly` | **Ordinal:** `1002` | **RVA:** `0x53990` | **CC:** `stdcall` | **x86 stack:** `20B`
 
-Parses event record within the WMI instrumentation (exported by ordinal `#1002`; PDB symbol `WmiParseEventRecord`); delegates to `sechost!EtwpMapEventToEventRecord`.
+By-ordinal export `WmiParseEventRecord` (ordinal #1002) in `sechost.dll` implements wmi parse event record; invokes `sechost!EtwpMapEventToEventRecord`.
 
 - **Internal Behavior / Modes:** Validates nullable/required pointer parameter(s) before body execution.
 - **Direct Callees:** `sechost!EtwpMapEventToEventRecord`
@@ -454,7 +454,7 @@ if (res.has_value()) { /* consume *res */ }
 
 **Kind:** `Function` | **Ordinal:** `1020` | **RVA:** `0x25A20` | **CC:** `stdcall` | **x86 stack:** `16B`
 
-Constructs security descriptor for sharing access within the Windows Security/SCM host; delegates to `sechost!BuildSecurityDescriptorForSharingAccessEx`; reaches syscall(s) `NtOpenProcessTokenEx`, `NtAlertThreadByThreadIdEx`, `NtAllocateVirtualMemory`.
+Routine `BuildSecurityDescriptorForSharingAccess` in the Security and Service Control Manager host (`sechost.dll`) constructs security descriptor for sharing access; invokes `sechost!BuildSecurityDescriptorForSharingAccessEx`; reaches syscall(s) `NtOpenProcessTokenEx`, `NtAlertThreadByThreadIdEx`.
 
 - **Internal Behavior / Modes:** Straight-line execution (~11 decompiled lines, zero internal branches).
 - **Direct Callees:** `sechost!BuildSecurityDescriptorForSharingAccessEx`
@@ -480,7 +480,7 @@ if (res.has_value() && (*res != 0)) { /* consume *res */ }
 
 **Kind:** `Function` | **Ordinal:** `1021` | **RVA:** `0x25A40` | **CC:** `stdcall` | **x86 stack:** `20B`
 
-Constructs security descriptor for sharing access ex within the Windows Security/SCM host; delegates to `sechost!GetAppUserSID`, `sechost!GetCurrentProcessAppUserSID`, `ntdll!RtlEqualSid`, `ntdll!NtOpenProcessTokenEx`; reaches syscall(s) `NtOpenProcessTokenEx`, `NtAlertThreadByThreadIdEx`, `NtAllocateVirtualMemory`; propagates failure codes via `SetLastError()`.
+Routine `BuildSecurityDescriptorForSharingAccessEx` in the Security and Service Control Manager host (`sechost.dll`) constructs security descriptor for sharing access extended; invokes `sechost!GetAppUserSID`, `sechost!GetCurrentProcessAppUserSID`, `ntdll!RtlEqualSid`; reaches syscall(s) `NtOpenProcessTokenEx`, `NtAlertThreadByThreadIdEx`.
 
 - **Internal Behavior / Modes:** Handles standard pseudo-handle(s): `NtCurrentProcess`; Maps `NTSTATUS` to Win32 error code via `RtlNtStatusToDosError`.
 - **Direct Callees:** `sechost!GetAppUserSID`, `sechost!GetCurrentProcessAppUserSID`, `ntdll!RtlEqualSid`, `ntdll!NtOpenProcessTokenEx`, `sechost!GetIntegrityLevel`, `ntdll!RtlLengthRequiredSid`, `sechost!AccessHlprAlloc`, `ntdll!RtlInitializeSid`, `ntdll!RtlSubAuthoritySid`, `ntdll!RtlLengthSid`
@@ -507,7 +507,7 @@ if (res.has_value() && (*res != 0)) { /* consume *res */ }
 
 **Kind:** `Function` | **Ordinal:** `1022` | **RVA:** `0x1F480` | **CC:** `stdcall` | **x86 stack:** `12B`
 
-Executes Windows Security/SCM host `capability check` operation in `sechost.dll`; delegates to `sechost!IsGetCapabilitySidsExPresent`, `ntdll!RtlCapabilityCheck`, `sechost!IsAppContainer`, `ntdll!RtlCheckTokenCapability`; reaches syscall(s) `NtAccessCheck`, `NtClose`, `NtDuplicateToken`.
+Routine `CapabilityCheck` in the Security and Service Control Manager host (`sechost.dll`) implements capability check; invokes `sechost!IsGetCapabilitySidsExPresent`, `ntdll!RtlCapabilityCheck`, `sechost!IsAppContainer`; reaches syscall(s) `NtAccessCheck`, `NtClose`.
 
 - **Internal Behavior / Modes:** Validates nullable/required pointer parameter(s) before body execution.
 - **Direct Callees:** `sechost!IsGetCapabilitySidsExPresent`, `ntdll!RtlCapabilityCheck`, `sechost!IsAppContainer`, `ntdll!RtlCheckTokenCapability`, `ntdll!RtlCheckTokenMembership`, `sechost!IsTokenUserGrantedCapability`
@@ -533,7 +533,7 @@ if (res.has_value() && (*res != 0)) { /* consume *res */ }
 
 **Kind:** `Function` | **Ordinal:** `1023` | **RVA:** `0x47C70` | **CC:** `stdcall` | **x86 stack:** `12B`
 
-Executes Windows Security/SCM host `capability check for single session sku` operation in `sechost.dll`; delegates to `ntdll!RtlCapabilityCheckForSingleSessionSku`; reaches syscall(s) `NtAccessCheck`, `NtClose`, `NtOpenKey`.
+Routine `CapabilityCheckForSingleSessionSku` in the Security and Service Control Manager host (`sechost.dll`) implements capability check for single session sku; invokes `ntdll!RtlCapabilityCheckForSingleSessionSku`; reaches syscall(s) `NtAccessCheck`, `NtClose`.
 
 - **Internal Behavior / Modes:** Validates nullable/required pointer parameter(s) before body execution.
 - **Direct Callees:** `ntdll!RtlCapabilityCheckForSingleSessionSku`
@@ -850,7 +850,7 @@ if (res.has_value()) { /* consume *res */ }
 
 **Kind:** `Function` | **Ordinal:** `1035` | **RVA:** `0x2F020` | **CC:** `stdcall` | **x86 stack:** `24B`
 
-Executes COM runtime `nvert sd to string sd root domain w` operation in `sechost.dll` (UTF-16 wide-character variant); delegates to `sechost!LocalConvertSDToStringSD_Rev1`; reaches syscall(s) `NtAlertThreadByThreadIdEx`, `NtQueryVirtualMemory`, `NtSetInformationThread`; propagates failure codes via `SetLastError()`.
+Routine `ConvertSDToStringSDRootDomainW` in the Security and Service Control Manager host (`sechost.dll`) converts security descriptor to string security descriptor root domain (UTF-16 wide-character variant); invokes `sechost!LocalConvertSDToStringSD_Rev1`, `ntdll!RtlSetLastWin32Error`; reaches syscall(s) `NtAlertThreadByThreadIdEx`, `NtQueryVirtualMemory`.
 
 - **Internal Behavior / Modes:** Reports failure details via thread-local `SetLastError` / `RtlSetLastWin32Error`; Validates nullable/required pointer parameter(s) before body execution.
 - **Direct Callees:** `sechost!LocalConvertSDToStringSD_Rev1`, `ntdll!RtlSetLastWin32Error`
@@ -861,7 +861,7 @@ Executes COM runtime `nvert sd to string sd root domain w` operation in `sechost
 | ---: | :--- | :--- | :---: | :---: | :--- |
 | 0 | `sid` | `void*` | `in` | `8/4B` | Pointer (`void*`) referencing sid storage. |
 | 1 | `securityDescriptor` | `void*` | `in, opt` | `8/4B` | Pointer to a `SECURITY_DESCRIPTOR` controlling object access permissions. |
-| 2 | `contextValue` | `std::uintptr_t` | `in, opt` | `8/4B` | Value parameter (`std::uintptr_t`) specifying context value. |
+| 2 | `comControl` | `std::uintptr_t` | `in, opt` | `8/4B` | `std::uintptr_t` argument forwarded by `ConvertSDToStringSDRootDomainW` directly into `LocalConvertSDToStringSD_Rev1` (slot 2) during COM/WinRT activation or marshaling processing. |
 | 3 | `securityInformation` | `std::uint32_t` | `in, opt` | `4/4B` | Value parameter (`std::uint32_t`) specifying security information. |
 | 4 | `stringSecurityDescriptor` | `wchar_t**` | `out, opt` | `8/4B` | Pointer to a `SECURITY_DESCRIPTOR` controlling object access permissions. |
 | 5 | `stringSecurityDescriptorLen` | `std::uint32_t*` | `in, opt` | `8/4B` | Pointer to a `SECURITY_DESCRIPTOR` controlling object access permissions. |
@@ -931,7 +931,7 @@ if (res.has_value() && (*res != 0)) { /* consume *res */ }
 
 **Kind:** `Function` | **Ordinal:** `1038` | **RVA:** `0x2F0A0` | **CC:** `stdcall` | **x86 stack:** `24B`
 
-Executes COM runtime `nvert string sd to sd domain a` operation in `sechost.dll` (ANSI narrow-character variant); delegates to `ntdll!RtlValidSid`, `ntdll!RtlInitAnsiString`, `sechost!SddlpAnsiStringToUnicodeString`, `ntdll!RtlNtStatusToDosError`; reaches syscall(s) `NtAlertThreadByThreadIdEx`, `NtAllocateVirtualMemory`, `NtContinue`; propagates failure codes via `SetLastError()`.
+Routine `ConvertStringSDToSDDomainA` in the Security and Service Control Manager host (`sechost.dll`) converts string security descriptor to security descriptor domain (ANSI multi-byte variant); invokes `ntdll!RtlValidSid`, `ntdll!RtlInitAnsiString`, `sechost!SddlpAnsiStringToUnicodeString`; reaches syscall(s) `NtAlertThreadByThreadIdEx`, `NtAllocateVirtualMemory`.
 
 - **Internal Behavior / Modes:** Maps `NTSTATUS` to Win32 error code via `RtlNtStatusToDosError`; Validates nullable/required pointer parameter(s) before body execution.
 - **Direct Callees:** `ntdll!RtlValidSid`, `ntdll!RtlInitAnsiString`, `sechost!SddlpAnsiStringToUnicodeString`, `ntdll!RtlNtStatusToDosError`, `sechost!ConvertStringSDToSDDomainW`, `kernelbase!LocalFree`, `ntdll!RtlSetLastWin32Error`
@@ -959,7 +959,7 @@ if (res.has_value() && (*res != 0)) { /* consume *res */ }
 
 **Kind:** `Function` | **Ordinal:** `1039` | **RVA:** `0x2F1F0` | **CC:** `stdcall` | **x86 stack:** `24B`
 
-Executes COM runtime `nvert string sd to sd domain w` operation in `sechost.dll` (UTF-16 wide-character variant); delegates to `ntdll!RtlValidSid`, `sechost!LocalConvertStringSDToSD_Rev1`; reaches syscall(s) `NtAlertThreadByThreadIdEx`, `NtQueryVirtualMemory`, `NtSetInformationThread`; propagates failure codes via `SetLastError()`.
+Routine `ConvertStringSDToSDDomainW` in the Security and Service Control Manager host (`sechost.dll`) converts string security descriptor to security descriptor domain (UTF-16 wide-character variant); invokes `ntdll!RtlValidSid`, `sechost!LocalConvertStringSDToSD_Rev1`, `ntdll!RtlSetLastWin32Error`; reaches syscall(s) `NtAlertThreadByThreadIdEx`, `NtQueryVirtualMemory`.
 
 - **Internal Behavior / Modes:** Reports failure details via thread-local `SetLastError` / `RtlSetLastWin32Error`; Validates nullable/required pointer parameter(s) before body execution.
 - **Direct Callees:** `ntdll!RtlValidSid`, `sechost!LocalConvertStringSDToSD_Rev1`, `ntdll!RtlSetLastWin32Error`
@@ -989,7 +989,7 @@ if (res.has_value() && (*res != 0)) { /* consume *res */ }
 
 **Kind:** `Function` | **Ordinal:** `1040` | **RVA:** `0x2F2C0` | **CC:** `stdcall` | **x86 stack:** `20B`
 
-Executes COM runtime `nvert string sd to sd root domain w` operation in `sechost.dll` (UTF-16 wide-character variant); delegates to `sechost!LocalConvertStringSDToSD_Rev1`; reaches syscall(s) `NtAlertThreadByThreadIdEx`, `NtQueryVirtualMemory`, `NtSetInformationThread`; propagates failure codes via `SetLastError()`.
+Routine `ConvertStringSDToSDRootDomainW` in the Security and Service Control Manager host (`sechost.dll`) converts string security descriptor to security descriptor root domain (UTF-16 wide-character variant); invokes `sechost!LocalConvertStringSDToSD_Rev1`, `ntdll!RtlSetLastWin32Error`; reaches syscall(s) `NtAlertThreadByThreadIdEx`, `NtQueryVirtualMemory`.
 
 - **Internal Behavior / Modes:** Reports failure details via thread-local `SetLastError` / `RtlSetLastWin32Error`; Validates nullable/required pointer parameter(s) before body execution.
 - **Direct Callees:** `sechost!LocalConvertStringSDToSD_Rev1`, `ntdll!RtlSetLastWin32Error`
@@ -1069,7 +1069,7 @@ if (res.has_value() && (*res != 0)) { /* consume *res */ }
 
 **Kind:** `Function` | **Ordinal:** `1043` | **RVA:** `0x689F0` | **CC:** `stdcall` | **x86 stack:** `28B`
 
-Creates isolated process within the Windows Security/SCM host; delegates to `sechost!GetManifestProperties`, `sechost!CreateIsolatedProcessInternal`, `sechost!IsolationApi::TelemetryHelper::LogCreateIsolatedProcessS`; reaches syscall(s) `NtAlertThreadByThreadIdEx`, `NtQueryVirtualMemory`, `NtSetInformationThread`; propagates failure codes via `SetLastError()`.
+Routine `CreateIsolatedProcess` in the Security and Service Control Manager host (`sechost.dll`) creates isolated process; invokes `sechost!GetManifestProperties`, `sechost!CreateIsolatedProcessInternal`, `ntdll!RtlSetLastWin32Error`; reaches syscall(s) `NtAlertThreadByThreadIdEx`, `NtQueryVirtualMemory`.
 
 - **Internal Behavior / Modes:** Reports failure details via thread-local `SetLastError` / `RtlSetLastWin32Error`.
 - **Direct Callees:** `sechost!GetManifestProperties`, `sechost!CreateIsolatedProcessInternal`, `ntdll!RtlSetLastWin32Error`, `sechost!IsolationApi::TelemetryHelper::LogCreateIsolatedProcessS`
@@ -1099,7 +1099,7 @@ if (res.has_value() && (*res != 0)) { /* consume *res */ }
 
 **Kind:** `Function` | **Ordinal:** `1044` | **RVA:** `0x68AA0` | **CC:** `stdcall` | **x86 stack:** `16B`
 
-Creates isolation container within the Windows Security/SCM host; delegates to `sechost!GetManifestProperties`, `sechost!CreateIsolationContainerInternal`, `sechost!IsolationApi::TelemetryHelper::LogCreateIsolationContain`; reaches syscall(s) `NtAlertThreadByThreadIdEx`, `NtQueryVirtualMemory`, `NtSetInformationThread`; propagates failure codes via `SetLastError()`.
+Routine `CreateIsolationContainer` in the Security and Service Control Manager host (`sechost.dll`) creates isolation container; invokes `sechost!GetManifestProperties`, `sechost!CreateIsolationContainerInternal`, `ntdll!RtlSetLastWin32Error`; reaches syscall(s) `NtAlertThreadByThreadIdEx`, `NtQueryVirtualMemory`.
 
 - **Internal Behavior / Modes:** Reports failure details via thread-local `SetLastError` / `RtlSetLastWin32Error`.
 - **Direct Callees:** `sechost!GetManifestProperties`, `sechost!CreateIsolationContainerInternal`, `ntdll!RtlSetLastWin32Error`, `sechost!IsolationApi::TelemetryHelper::LogCreateIsolationContain`
@@ -1160,7 +1160,7 @@ if (res.has_value()) { /* consume *res */ }
 
 **Kind:** `Function` | **Ordinal:** `1046` | **RVA:** `0x496C0` | **CC:** `stdcall` | **x86 stack:** `56B`
 
-Creates service ex within the Windows Security/SCM host; delegates to `sechost!ScEncryptPassword`, `sechost!ScWStrArraySize`, `sechost!RCreateWowService`, `sechost!ScMapRpcError`; reaches syscall(s) `NtAlertThreadByThreadIdEx`, `NtQueryVirtualMemory`, `NtSetInformationThread`; propagates failure codes via `SetLastError()`.
+Routine `CreateServiceEx` in the Security and Service Control Manager host (`sechost.dll`) creates service extended; invokes `sechost!ScEncryptPassword`, `ntdll!RtlSetLastWin32Error`, `sechost!ScWStrArraySize`; reaches syscall(s) `NtAlertThreadByThreadIdEx`, `NtQueryVirtualMemory`.
 
 - **Internal Behavior / Modes:** Reports failure details via thread-local `SetLastError` / `RtlSetLastWin32Error`; Validates nullable/required pointer parameter(s) before body execution.
 - **Direct Callees:** `sechost!ScEncryptPassword`, `ntdll!RtlSetLastWin32Error`, `sechost!ScWStrArraySize`, `sechost!RCreateWowService`, `sechost!ScMapRpcError`, `sechost!RCreateServiceWOW64W`, `sechost!RCreateServiceW`, `kernelbase!LocalFree`
@@ -1183,7 +1183,7 @@ Creates service ex within the Windows Security/SCM host; delegates to `sechost!S
 | 10 | `dependencies` | `wchar_t*` | `in` | `8/4B` | Pointer to a writable UTF-16LE wide-character buffer for dependencies. |
 | 11 | `serviceStartName` | `const wchar_t*` | `in` | `8/4B` | Pointer to a null-terminated UTF-16LE wide string specifying service start name. |
 | 12 | `hMem` | `const wchar_t*` | `in, opt` | `8/4B` | Pointer to a null-terminated UTF-16LE wide string specifying mem. |
-| 13 | `contextValue` | `std::uintptr_t` | `in, opt` | `8/4B` | Value parameter (`std::uintptr_t`) specifying context value. |
+| 13 | `secState` | `std::uintptr_t` | `in, opt` | `8/4B` | `std::uintptr_t` structure address dereferenced by `CreateServiceEx` to read service and security fields. |
 
 - **Returns:** `std::int32_t`: non-zero on success; `0` on failure with thread last-error set (`GetLastError()`).
 - **Possible Error / Status Codes:** `ERROR_INVALID_PARAMETER`, `ERROR_INVALID_HANDLE`, `STATUS_STACK_BUFFER_OVERRUN`, `STATUS_INVALID_PARAMETER`, `STATUS_NOT_IMPLEMENTED`, `STATUS_RESOURCE_NOT_OWNED`, `STATUS_THREAD_IS_TERMINATING`, `STATUS_SUCCESS`, `STATUS_ACCESS_DENIED`, `STATUS_NOT_SUPPORTED`
@@ -1234,7 +1234,7 @@ if (res.has_value()) { /* consume *res */ }
 
 **Kind:** `Function` | **Ordinal:** `1048` | **RVA:** `0x5BBF0` | **CC:** `stdcall` | **x86 stack:** `20B`
 
-Executes Credential Manager `backup credentials` operation in `sechost.dll`; delegates to `sechost!CredpAllocStrFromStr`, `sechost!CredpEncodeSecretEx`, `sechost!CredpNtStatusToWinStatus`, `kernel32!GetCurrentProcessId`; reaches syscall(s) `NtAlertThreadByThreadIdEx`, `NtAllocateVirtualMemory`, `NtContinueEx`; propagates failure codes via `SetLastError()`.
+Routine `CredBackupCredentials` in the Security and Service Control Manager host (`sechost.dll`) implements cred backup credentials; invokes `sechost!CredpAllocStrFromStr`, `sechost!CredpEncodeSecretEx`, `sechost!CredpNtStatusToWinStatus`; reaches syscall(s) `NtAlertThreadByThreadIdEx`, `NtAllocateVirtualMemory`.
 
 - **Internal Behavior / Modes:** Marshals arguments over RPC client stub (`NdrClientCall*`); Reports failure details via thread-local `SetLastError` / `RtlSetLastWin32Error`.
 - **Direct Callees:** `sechost!CredpAllocStrFromStr`, `sechost!CredpEncodeSecretEx`, `sechost!CredpNtStatusToWinStatus`, `kernel32!GetCurrentProcessId`, `rpcrt4!NdrClientCall3`, `kernelbase!LocalFree`, `ntdll!RtlSetLastWin32Error`
@@ -1244,7 +1244,7 @@ Executes Credential Manager `backup credentials` operation in `sechost.dll`; del
 
 | # | Parameter | Type | Dir | Size (x64/x86) | Description |
 | ---: | :--- | :--- | :---: | :---: | :--- |
-| 0 | `contextValue` | `std::uintptr_t` | `in, opt` | `8/4B` | Value parameter (`std::uintptr_t`) specifying context value. |
+| 0 | `reservedAbiField` | `std::uintptr_t` | `in, opt` | `8/4B` | Reserved `std::uintptr_t` ABI slot not read by `CredBackupCredentials` in security descriptor, token, or audit; callers should pass zero for calling-convention compatibility. |
 | 1 | `sourceString` | `const char*` | `in` | `8/4B` | Pointer to a null-terminated narrow/ANSI/UTF-8 string specifying source string. |
 | 2 | `hMem` | `HLOCAL` | `in` | `8/4B` | Value parameter (`HLOCAL`) specifying mem. |
 | 3 | `size` | `std::size_t` | `in` | `8/4B` | Count or size value (`std::size_t`) specifying the extent of size. |
@@ -1311,7 +1311,7 @@ if (res.has_value() && (*res != 0)) { /* consume *res */ }
 
 **Kind:** `Function` | **Ordinal:** `1051` | **RVA:** `0x5CD00` | **CC:** `stdcall` | **x86 stack:** `12B`
 
-Encrypts and marshal binary blob within the Credential Manager; delegates to `sechost!CredpEncryptAndMarshalBinaryBlobEx`.
+Routine `CredEncryptAndMarshalBinaryBlob` in the Security and Service Control Manager host (`sechost.dll`) implements cred encrypt and marshal binary blob; invokes `sechost!CredpEncryptAndMarshalBinaryBlobEx`.
 
 - **Internal Behavior / Modes:** Thin forwarding/tail-call wrapper delegating directly to inner implementation.
 - **Direct Callees:** `sechost!CredpEncryptAndMarshalBinaryBlobEx`
@@ -1665,7 +1665,7 @@ if (res.has_value() && (*res != 0)) { /* consume *res */ }
 
 **Kind:** `Function` | **Ordinal:** `1065` | **RVA:** `0x5E790` | **CC:** `stdcall` | **x86 stack:** `16B`
 
-Parses user name with type within the Credential Manager; delegates to `ntdll!wcsrchr`, `ntdll!wcschr`, `sechost!CredUnmarshalCredentialW`, `kernelbase!LocalFree`; reaches syscall(s) `NtAlertThreadByThreadIdEx`, `NtAllocateVirtualMemory`, `NtContinueEx`.
+Routine `CredParseUserNameWithType` in the Security and Service Control Manager host (`sechost.dll`) implements cred parse user name with type; invokes `ntdll!wcsrchr`, `ntdll!wcschr`, `sechost!CredUnmarshalCredentialW`; reaches syscall(s) `NtAlertThreadByThreadIdEx`, `NtAllocateVirtualMemory`.
 
 - **Internal Behavior / Modes:** Validates nullable/required pointer parameter(s) before body execution.
 - **Direct Callees:** `ntdll!wcsrchr`, `ntdll!wcschr`, `sechost!CredUnmarshalCredentialW`, `kernelbase!LocalFree`, `ntdll!RtlInitUnicodeString`
@@ -1692,7 +1692,7 @@ if (res.has_value() && (*res != 0)) { /* consume *res */ }
 
 **Kind:** `Function` | **Ordinal:** `1066` | **RVA:** `0x5C3F0` | **CC:** `stdcall` | **x86 stack:** `0B`
 
-Executes Credential Manager `profile loaded` operation in `sechost.dll`; delegates to `rpcrt4!NdrClientCall3`, `sechost!CredpNtStatusToWinStatus`; reaches syscall(s) `NtAlertThreadByThreadIdEx`, `NtQueryVirtualMemory`, `NtSetInformationThread`; propagates failure codes via `SetLastError()`.
+Routine `CredProfileLoaded` in the Security and Service Control Manager host (`sechost.dll`) implements cred profile loaded; invokes `rpcrt4!NdrClientCall3`, `sechost!CredpNtStatusToWinStatus`, `ntdll!RtlSetLastWin32Error`; reaches syscall(s) `NtAlertThreadByThreadIdEx`, `NtQueryVirtualMemory`.
 
 - **Internal Behavior / Modes:** Marshals arguments over RPC client stub (`NdrClientCall*`); Reports failure details via thread-local `SetLastError` / `RtlSetLastWin32Error`.
 - **Direct Callees:** `rpcrt4!NdrClientCall3`, `sechost!CredpNtStatusToWinStatus`, `ntdll!RtlSetLastWin32Error`
@@ -1711,7 +1711,7 @@ if (res.has_value() && (*res != 0)) { /* consume *res */ }
 
 **Kind:** `Function` | **Ordinal:** `1067` | **RVA:** `0x1A940` | **CC:** `stdcall` | **x86 stack:** `4B`
 
-Executes Credential Manager `profile loaded ex` operation in `sechost.dll`; delegates to `rpcrt4!NdrClientCall3`, `sechost!CredpNtStatusToWinStatus`; reaches syscall(s) `NtAlertThreadByThreadIdEx`, `NtQueryVirtualMemory`, `NtSetInformationThread`; propagates failure codes via `SetLastError()`.
+Routine `CredProfileLoadedEx` in the Security and Service Control Manager host (`sechost.dll`) implements cred profile loaded extended; invokes `rpcrt4!NdrClientCall3`, `sechost!CredpNtStatusToWinStatus`, `ntdll!RtlSetLastWin32Error`; reaches syscall(s) `NtAlertThreadByThreadIdEx`, `NtQueryVirtualMemory`.
 
 - **Internal Behavior / Modes:** Marshals arguments over RPC client stub (`NdrClientCall*`); Reports failure details via thread-local `SetLastError` / `RtlSetLastWin32Error`.
 - **Direct Callees:** `rpcrt4!NdrClientCall3`, `sechost!CredpNtStatusToWinStatus`, `ntdll!RtlSetLastWin32Error`
@@ -1734,7 +1734,7 @@ if (res.has_value()) { /* consume *res */ }
 
 **Kind:** `Function` | **Ordinal:** `1068` | **RVA:** `0x5C460` | **CC:** `stdcall` | **x86 stack:** `0B`
 
-Executes Credential Manager `profile unloaded` operation in `sechost.dll`; delegates to `rpcrt4!NdrClientCall3`, `sechost!CredpNtStatusToWinStatus`; reaches syscall(s) `NtAlertThreadByThreadIdEx`, `NtQueryVirtualMemory`, `NtSetInformationThread`; propagates failure codes via `SetLastError()`.
+Routine `CredProfileUnloaded` in the Security and Service Control Manager host (`sechost.dll`) implements cred profile unloaded; invokes `rpcrt4!NdrClientCall3`, `sechost!CredpNtStatusToWinStatus`, `ntdll!RtlSetLastWin32Error`; reaches syscall(s) `NtAlertThreadByThreadIdEx`, `NtQueryVirtualMemory`.
 
 - **Internal Behavior / Modes:** Marshals arguments over RPC client stub (`NdrClientCall*`); Reports failure details via thread-local `SetLastError` / `RtlSetLastWin32Error`.
 - **Direct Callees:** `rpcrt4!NdrClientCall3`, `sechost!CredpNtStatusToWinStatus`, `ntdll!RtlSetLastWin32Error`
@@ -1784,7 +1784,7 @@ if (res.has_value() && (*res != 0)) { /* consume *res */ }
 
 **Kind:** `Function` | **Ordinal:** `1070` | **RVA:** `0x5D200` | **CC:** `stdcall` | **x86 stack:** `24B`
 
-Changes protection for ex within the Credential Manager; delegates to `sechost!CredpEncryptAndMarshalBinaryBlobEx`, `ntdll!memmove`, `ntdll!RtlCompareMemory`, `kernelbase!LocalFree`; reaches syscall(s) `NtAlertThreadByThreadIdEx`, `NtAllocateVirtualMemory`, `NtContinueEx`; propagates failure codes via `SetLastError()`.
+Routine `CredProtectEx` in the Security and Service Control Manager host (`sechost.dll`) implements cred protect extended; invokes `sechost!CredpEncryptAndMarshalBinaryBlobEx`, `ntdll!memmove`, `ntdll!RtlCompareMemory`; reaches syscall(s) `NtAlertThreadByThreadIdEx`, `NtAllocateVirtualMemory`.
 
 - **Internal Behavior / Modes:** Maps `NTSTATUS` to Win32 error code via `RtlNtStatusToDosError`; Validates nullable/required pointer parameter(s) before body execution.
 - **Direct Callees:** `sechost!CredpEncryptAndMarshalBinaryBlobEx`, `ntdll!memmove`, `ntdll!RtlCompareMemory`, `kernelbase!LocalFree`, `ntdll!RtlNtStatusToDosError`, `ntdll!RtlSetLastWin32Error`
@@ -1872,7 +1872,7 @@ if (res.has_value() && (*res != 0)) { /* consume *res */ }
 
 **Kind:** `Function` | **Ordinal:** `1073` | **RVA:** `0x5C5D0` | **CC:** `stdcall` | **x86 stack:** `20B`
 
-Reads by token handle within the Credential Manager; delegates to `sechost!CredpAllocStrFromStr`, `kernel32!GetCurrentProcessId`, `rpcrt4!NdrClientCall3`, `sechost!CredpNtStatusToWinStatus`; reaches syscall(s) `NtAlertThreadByThreadIdEx`, `NtAllocateVirtualMemory`, `NtContinueEx`; propagates failure codes via `SetLastError()`.
+Routine `CredReadByTokenHandle` in the Security and Service Control Manager host (`sechost.dll`) implements cred read by token handle; invokes `sechost!CredpAllocStrFromStr`, `kernel32!GetCurrentProcessId`, `rpcrt4!NdrClientCall3`; reaches syscall(s) `NtAlertThreadByThreadIdEx`, `NtAllocateVirtualMemory`.
 
 - **Internal Behavior / Modes:** Marshals arguments over RPC client stub (`NdrClientCall*`); Reports failure details via thread-local `SetLastError` / `RtlSetLastWin32Error`.
 - **Direct Callees:** `sechost!CredpAllocStrFromStr`, `kernel32!GetCurrentProcessId`, `rpcrt4!NdrClientCall3`, `sechost!CredpNtStatusToWinStatus`, `sechost!CredpConvertCredential`, `kernelbase!LocalFree`, `ntdll!RtlSetLastWin32Error`
@@ -1882,7 +1882,7 @@ Reads by token handle within the Credential Manager; delegates to `sechost!Credp
 
 | # | Parameter | Type | Dir | Size (x64/x86) | Description |
 | ---: | :--- | :--- | :---: | :---: | :--- |
-| 0 | `contextValue` | `std::uintptr_t` | `in, opt` | `8/4B` | Value parameter (`std::uintptr_t`) specifying context value. |
+| 0 | `securitySubject` | `std::uintptr_t` | `in, opt` | `8/4B` | `std::uintptr_t` argument forwarded by `CredReadByTokenHandle` directly into `NdrClientCall3` (slot 4) during security descriptor, token, or audit processing. |
 | 1 | `sourceString` | `const char*` | `in` | `8/4B` | Pointer to a null-terminated narrow/ANSI/UTF-8 string specifying source string. |
 | 2 | `value` | `std::int32_t` | `in` | `4/4B` | Value parameter (`std::int32_t`) specifying value. |
 | 3 | `value2` | `std::int32_t` | `in` | `4/4B` | Value parameter (`std::int32_t`) specifying value2. |
@@ -1981,7 +1981,7 @@ if (res.has_value() && (*res != 0)) { /* consume *res */ }
 
 **Kind:** `Function` | **Ordinal:** `1077` | **RVA:** `0x5C940` | **CC:** `stdcall` | **x86 stack:** `16B`
 
-Restores credentials within the Credential Manager; delegates to `sechost!CredpAllocStrFromStr`, `sechost!CredpEncodeSecretEx`, `sechost!CredpNtStatusToWinStatus`, `rpcrt4!NdrClientCall3`; reaches syscall(s) `NtAlertThreadByThreadIdEx`, `NtAllocateVirtualMemory`, `NtContinueEx`; propagates failure codes via `SetLastError()`.
+Routine `CredRestoreCredentials` in the Security and Service Control Manager host (`sechost.dll`) implements cred restore credentials; invokes `sechost!CredpAllocStrFromStr`, `sechost!CredpEncodeSecretEx`, `sechost!CredpNtStatusToWinStatus`; reaches syscall(s) `NtAlertThreadByThreadIdEx`, `NtAllocateVirtualMemory`.
 
 - **Internal Behavior / Modes:** Marshals arguments over RPC client stub (`NdrClientCall*`); Reports failure details via thread-local `SetLastError` / `RtlSetLastWin32Error`.
 - **Direct Callees:** `sechost!CredpAllocStrFromStr`, `sechost!CredpEncodeSecretEx`, `sechost!CredpNtStatusToWinStatus`, `rpcrt4!NdrClientCall3`, `kernelbase!LocalFree`, `ntdll!RtlSetLastWin32Error`
@@ -2089,7 +2089,7 @@ if (res.has_value() && (*res != 0)) { /* consume *res */ }
 
 **Kind:** `Function` | **Ordinal:** `1081` | **RVA:** `0x5D600` | **CC:** `stdcall` | **x86 stack:** `20B`
 
-Removes protection from ex within the Credential Manager; delegates to `sechost!CredpUnmarshalandDecodeStringEx`, `ntdll!memmove`, `kernelbase!LocalFree`, `ntdll!RtlNtStatusToDosError`; reaches syscall(s) `NtAlertThreadByThreadIdEx`, `NtAllocateVirtualMemory`, `NtContinueEx`; propagates failure codes via `SetLastError()`.
+Routine `CredUnprotectEx` in the Security and Service Control Manager host (`sechost.dll`) implements cred unprotect extended; invokes `sechost!CredpUnmarshalandDecodeStringEx`, `ntdll!memmove`, `kernelbase!LocalFree`; reaches syscall(s) `NtAlertThreadByThreadIdEx`, `NtAllocateVirtualMemory`.
 
 - **Internal Behavior / Modes:** Maps `NTSTATUS` to Win32 error code via `RtlNtStatusToDosError`; Validates nullable/required pointer parameter(s) before body execution.
 - **Direct Callees:** `sechost!CredpUnmarshalandDecodeStringEx`, `ntdll!memmove`, `kernelbase!LocalFree`, `ntdll!RtlNtStatusToDosError`, `ntdll!RtlSetLastWin32Error`
@@ -2247,7 +2247,7 @@ if (res.has_value() && (*res != 0)) { /* consume *res */ }
 
 **Kind:** `Function` | **Ordinal:** `1087` | **RVA:** `0x1B810` | **CC:** `stdcall` | **x86 stack:** `16B`
 
-Converts credential within the Credential Manager internal; delegates to `sechost!CredpConvertOneCredentialSize`, `kernelbase!LocalAlloc`, `sechost!CredpConvertOneCredential`, `kernelbase!LocalFree`; reaches syscall(s) `NtAlertThreadByThreadIdEx`, `NtAllocateVirtualMemory`, `NtContinueEx`.
+Routine `CredpConvertCredential` in the Security and Service Control Manager host (`sechost.dll`) implements credp convert credential; invokes `sechost!CredpConvertOneCredentialSize`, `kernelbase!LocalAlloc`, `sechost!CredpConvertOneCredential`; reaches syscall(s) `NtAlertThreadByThreadIdEx`, `NtAllocateVirtualMemory`.
 
 - **Internal Behavior / Modes:** Dynamically allocates temporary or output heap memory; Validates nullable/required pointer parameter(s) before body execution.
 - **Direct Callees:** `sechost!CredpConvertOneCredentialSize`, `kernelbase!LocalAlloc`, `sechost!CredpConvertOneCredential`, `kernelbase!LocalFree`
@@ -2273,7 +2273,7 @@ if (res.has_value()) { /* consume *res */ }
 
 **Kind:** `Function` | **Ordinal:** `1088` | **RVA:** `0x1AE30` | **CC:** `stdcall` | **x86 stack:** `8B`
 
-Converts one credential size within the Credential Manager internal; delegates to `sechost!CredpConvertStringSize`, `ntdll!RtlInitAnsiString`, `ntdll!RtlxOemStringToUnicodeSize`, `ntdll!RtlInitUnicodeStringEx`.
+Routine `CredpConvertOneCredentialSize` in the Security and Service Control Manager host (`sechost.dll`) implements credp convert one credential size; invokes `sechost!CredpConvertStringSize`, `ntdll!RtlInitAnsiString`, `ntdll!RtlxOemStringToUnicodeSize`.
 
 - **Internal Behavior / Modes:** Dispatches `switch (a1)` across 3 case(s) (incl. `1`, `2`, `3`); Validates nullable/required pointer parameter(s) before body execution.
 - **Direct Callees:** `sechost!CredpConvertStringSize`, `ntdll!RtlInitAnsiString`, `ntdll!RtlxOemStringToUnicodeSize`, `ntdll!RtlInitUnicodeStringEx`, `ntdll!RtlxUnicodeStringToOemSize`
@@ -2296,7 +2296,7 @@ if (res.has_value()) { /* consume *res */ }
 
 **Kind:** `Function` | **Ordinal:** `1089` | **RVA:** `0x5D760` | **CC:** `stdcall` | **x86 stack:** `16B`
 
-Converts target info within the Credential Manager internal; delegates to `sechost!CredpConvertStringSize`, `kernelbase!LocalAlloc`, `ntdll!memmove`, `sechost!CredpConvertString`; reaches syscall(s) `NtAlertThreadByThreadIdEx`, `NtAllocateVirtualMemory`, `NtContinueEx`.
+Routine `CredpConvertTargetInfo` in the Security and Service Control Manager host (`sechost.dll`) implements credp convert target info; invokes `sechost!CredpConvertStringSize`, `kernelbase!LocalAlloc`, `ntdll!memmove`; reaches syscall(s) `NtAlertThreadByThreadIdEx`, `NtAllocateVirtualMemory`.
 
 - **Internal Behavior / Modes:** Dynamically allocates temporary or output heap memory; Validates nullable/required pointer parameter(s) before body execution.
 - **Direct Callees:** `sechost!CredpConvertStringSize`, `kernelbase!LocalAlloc`, `ntdll!memmove`, `sechost!CredpConvertString`, `kernelbase!LocalFree`
@@ -2309,7 +2309,7 @@ Converts target info within the Credential Manager internal; delegates to `secho
 | 0 | `value` | `std::int32_t` | `in` | `4/4B` | Value parameter (`std::int32_t`) specifying value. |
 | 1 | `inputBuffer` | `const void*` | `in` | `8/4B` | Read-only pointer (`const void*`) supplying input buffer input data. |
 | 2 | `targetInfo` | `void*` | `out` | `8/4B` | Pointer (`void*`) to caller-supplied storage receiving target info on output. |
-| 3 | `outValue` | `std::uint32_t*` | `out` | `8/4B` | Pointer (`std::uint32_t*`) to caller-supplied storage receiving out value on output. |
+| 3 | `securityValueOut` | `std::uint32_t*` | `out` | `8/4B` | Writable `std::uint32_t*` destination populated by `CredpConvertTargetInfo` with security descriptor, token, or audit output data. |
 
 - **Returns:** `std::uint32_t`: Win32/RPC/DNS status code (`0` = `ERROR_SUCCESS`) or boolean/count.
 - **Possible Error / Status Codes:** `ERROR_INVALID_PARAMETER`, `ERROR_NOT_ENOUGH_MEMORY`, `ERROR_INVALID_HANDLE`, `STATUS_NO_MEMORY`, `STATUS_SUCCESS`, `STATUS_INVALID_CID`, `STATUS_ACCESS_DENIED`, `STATUS_INFO_LENGTH_MISMATCH`, `STATUS_INVALID_PARAMETER`, `STATUS_PRIVILEGE_NOT_HELD`, `STATUS_PROCESS_IS_TERMINATING`
@@ -2323,7 +2323,7 @@ if (res.has_value()) { /* consume *res */ }
 
 **Kind:** `Function` | **Ordinal:** `1090` | **RVA:** `0x26850` | **CC:** `stdcall` | **x86 stack:** `4B`
 
-Decodes credential within the Credential Manager internal; delegates to `cryptbase!SystemFunction041`.
+Routine `CredpDecodeCredential` in the Security and Service Control Manager host (`sechost.dll`) implements credp decode credential; invokes `cryptbase!SystemFunction041`.
 
 - **Internal Behavior / Modes:** Validates nullable/required pointer parameter(s) before body execution.
 - **Direct Callees:** `cryptbase!SystemFunction041`
@@ -2332,7 +2332,7 @@ Decodes credential within the Credential Manager internal; delegates to `cryptba
 
 | # | Parameter | Type | Dir | Size (x64/x86) | Description |
 | ---: | :--- | :--- | :---: | :---: | :--- |
-| 0 | `contextValue` | `std::uintptr_t` | `in, opt` | `8/4B` | Value parameter (`std::uintptr_t`) specifying context value. |
+| 0 | `securityState` | `std::uintptr_t` | `in, opt` | `8/4B` | `std::uintptr_t` structure address dereferenced by `CredpDecodeCredential` to read security descriptor, token, or audit fields. |
 
 - **Returns:** `std::int32_t`: Win32/RPC/DNS status code (`0` = `ERROR_SUCCESS`) or boolean/count.
 - **Status and boundary behavior** Propagates return/error status from invoked callee(s).
@@ -2345,7 +2345,7 @@ if (res.has_value() && (*res != 0)) { /* consume *res */ }
 
 **Kind:** `Function` | **Ordinal:** `1091` | **RVA:** `0x5DCD0` | **CC:** `stdcall` | **x86 stack:** `4B`
 
-Encodes credential within the Credential Manager internal; delegates to `cryptbase!SystemFunction040`.
+Routine `CredpEncodeCredential` in the Security and Service Control Manager host (`sechost.dll`) implements credp encode credential; invokes `ntdll!memset`, `cryptbase!SystemFunction040`.
 
 - **Internal Behavior / Modes:** Validates nullable/required pointer parameter(s) before body execution.
 - **Direct Callees:** `ntdll!memset`, `cryptbase!SystemFunction040`
@@ -2354,7 +2354,7 @@ Encodes credential within the Credential Manager internal; delegates to `cryptba
 
 | # | Parameter | Type | Dir | Size (x64/x86) | Description |
 | ---: | :--- | :--- | :---: | :---: | :--- |
-| 0 | `contextValue` | `std::uintptr_t` | `in, opt` | `8/4B` | Value parameter (`std::uintptr_t`) specifying context value. |
+| 0 | `securityState` | `std::uintptr_t` | `in, opt` | `8/4B` | `std::uintptr_t` structure address dereferenced by `CredpEncodeCredential` to read security descriptor, token, or audit fields. |
 
 - **Returns:** Returns `std::uintptr_t`.
 - **Status and boundary behavior** Propagates return/error status from invoked callee(s).
@@ -2367,7 +2367,7 @@ if (res.has_value()) { /* consume *res */ }
 
 **Kind:** `Function` | **Ordinal:** `1092` | **RVA:** `0x5DD60` | **CC:** `stdcall` | **x86 stack:** `20B`
 
-Encodes secret within the Credential Manager internal; delegates to `sechost!CredpEncodeSecretEx`.
+Routine `CredpEncodeSecret` in the Security and Service Control Manager host (`sechost.dll`) implements credp encode secret; invokes `sechost!CredpEncodeSecretEx`.
 
 - **Internal Behavior / Modes:** Thin forwarding/tail-call wrapper delegating directly to inner implementation.
 - **Direct Callees:** `sechost!CredpEncodeSecretEx`
@@ -2380,7 +2380,7 @@ Encodes secret within the Credential Manager internal; delegates to `sechost!Cre
 | 1 | `src` | `void*` | `in` | `8/4B` | Pointer (`void*`) referencing src storage. |
 | 2 | `size` | `std::size_t` | `in` | `8/4B` | Count or size value (`std::size_t`) specifying the extent of size. |
 | 3 | `context` | `void*` | `in, opt` | `8/4B` | Pointer (`void*`) referencing context storage. |
-| 4 | `outValue` | `std::uint32_t*` | `out` | `8/4B` | Pointer (`std::uint32_t*`) to caller-supplied storage receiving out value on output. |
+| 4 | `securityValueOut` | `std::uint32_t*` | `out` | `8/4B` | `std::uint32_t*` argument forwarded by `CredpEncodeSecret` directly into `CredpEncodeSecretEx` (slot 5) during security descriptor, token, or audit processing. |
 
 - **Returns:** `std::int32_t`: Win32/RPC/DNS status code (`0` = `ERROR_SUCCESS`) or boolean/count.
 - **Status and boundary behavior** Propagates return/error status from invoked callee(s).
@@ -2394,7 +2394,7 @@ if (res.has_value() && (*res != 0)) { /* consume *res */ }
 
 **Kind:** `Function` | **Ordinal:** `1093` | **RVA:** `0x2F8D0` | **CC:** `stdcall` | **x86 stack:** `12B`
 
-Decodes attribute name within the Windows Security/SCM host; delegates to `kernelbase!LocalAlloc`, `sechost!GetDigitFromChar2`, `sechost!IsEncodedAttributeChar`, `kernelbase!LocalFree`; reaches syscall(s) `NtAlertThreadByThreadIdEx`, `NtAllocateVirtualMemory`, `NtContinueEx`.
+Routine `DecodeAttributeName` in the Security and Service Control Manager host (`sechost.dll`) decodes attribute name; invokes `kernelbase!LocalAlloc`, `sechost!GetDigitFromChar2`, `sechost!IsEncodedAttributeChar`; reaches syscall(s) `NtAlertThreadByThreadIdEx`, `NtAllocateVirtualMemory`.
 
 - **Internal Behavior / Modes:** Dynamically allocates temporary or output heap memory; Validates nullable/required pointer parameter(s) before body execution.
 - **Direct Callees:** `kernelbase!LocalAlloc`, `sechost!GetDigitFromChar2`, `sechost!IsEncodedAttributeChar`, `kernelbase!LocalFree`
@@ -2420,7 +2420,7 @@ if (res.has_value()) { /* consume *res */ }
 
 **Kind:** `Function` | **Ordinal:** `1094` | **RVA:** `0x68B20` | **CC:** `stdcall` | **x86 stack:** `12B`
 
-Deletes isolation container within the Windows Security/SCM host; delegates to `sechost!GetManifestProperties`, `sechost!GetEmbeddedContainerIsolationPolicy`, `sechost!IsolationApi::TelemetryHelper::LogContainerNotFoundError`, `sechost!RunningInAppContainer`; reaches syscall(s) `NtAlertThreadByThreadIdEx`, `NtQueryVirtualMemory`, `NtSetInformationThread`; propagates failure codes via `SetLastError()`.
+Routine `DeleteIsolationContainer` in the Security and Service Control Manager host (`sechost.dll`) deletes isolation container; invokes `sechost!GetManifestProperties`, `sechost!GetEmbeddedContainerIsolationPolicy`, `sechost!IsolationApi::TelemetryHelper::LogContainerNotFoundError`; reaches syscall(s) `NtAlertThreadByThreadIdEx`, `NtQueryVirtualMemory`.
 
 - **Internal Behavior / Modes:** Checks flag/bitmask branch(es): `hr & 0x1FFF0000`; Reports failure details via thread-local `SetLastError` / `RtlSetLastWin32Error`.
 - **Direct Callees:** `sechost!GetManifestProperties`, `sechost!GetEmbeddedContainerIsolationPolicy`, `sechost!IsolationApi::TelemetryHelper::LogContainerNotFoundError`, `ntdll!RtlSetLastWin32Error`, `sechost!RunningInAppContainer`, `sechost!Microsoft::WRL::Wrappers::HStringReference::CreateRefere`, `sechost!GetActivationFactoryHelper<Microsoft::WRL::ComPtr<...> >`, `sechost!Microsoft::WRL::Wrappers::HStringReference::HStringRefer`, `sechost!Microsoft::WRL::ComPtr<Windows::Foundation::Collections:`, `sechost!WaitForCompletion<...>`
@@ -2498,7 +2498,7 @@ if (res.has_value()) { /* consume *res */ }
 
 **Kind:** `Function` | **Ordinal:** `1097` | **RVA:** `0x2FAE0` | **CC:** `stdcall` | **x86 stack:** `12B`
 
-Encodes attribute name within the Windows Security/SCM host; delegates to `kernelbase!LocalAlloc`, `sechost!IsEncodedAttributeChar`; reaches syscall(s) `NtAlertThreadByThreadIdEx`, `NtAllocateVirtualMemory`, `NtContinueEx`.
+Routine `EncodeAttributeName` in the Security and Service Control Manager host (`sechost.dll`) encodes attribute name; invokes `kernelbase!LocalAlloc`, `sechost!IsEncodedAttributeChar`; reaches syscall(s) `NtAlertThreadByThreadIdEx`, `NtAllocateVirtualMemory`.
 
 - **Internal Behavior / Modes:** Dynamically allocates temporary or output heap memory; Validates nullable/required pointer parameter(s) before body execution.
 - **Direct Callees:** `kernelbase!LocalAlloc`, `sechost!IsEncodedAttributeChar`
@@ -2588,7 +2588,7 @@ if (res.has_value() && (*res != 0)) { /* consume *res */ }
 
 **Kind:** `Function` | **Ordinal:** `1100` | **RVA:** `0x1E5F0` | **CC:** `stdcall` | **x86 stack:** `12B`
 
-Enumerates identity providers within the Windows Security/SCM host; delegates to `sechost!SecpReferenceIdpCache`, `sechost!SecpReleaseIdpCache`.
+Routine `EnumerateIdentityProviders` in the Security and Service Control Manager host (`sechost.dll`) enumerates identity providers; invokes `sechost!SecpReferenceIdpCache`, `sechost!SecpReleaseIdpCache`; reports status codes such as `ERROR_INVALID_PARAMETER`.
 
 - **Internal Behavior / Modes:** Validates nullable/required pointer parameter(s) before body execution.
 - **Direct Callees:** `sechost!SecpReferenceIdpCache`, `sechost!SecpReleaseIdpCache`
@@ -2718,7 +2718,7 @@ if (res.has_value()) { /* consume *res */ }
 
 **Kind:** `Function` | **Ordinal:** `1105` | **RVA:** `0x5F240` | **CC:** `stdcall` | **x86 stack:** `4B`
 
-Releases container within the Windows Security/SCM host; delegates to `ntdll!RtlFreeHeap`, `sechost!IsolationConfig::FreeSidArray`; reaches syscall(s) `NtAlertThreadByThreadIdEx`, `NtAllocateVirtualMemory`, `NtContinueEx`.
+Routine `FreeContainer` in the Security and Service Control Manager host (`sechost.dll`) frees container; invokes `ntdll!RtlFreeHeap`, `sechost!IsolationConfig::FreeSidArray`; reaches syscall(s) `NtAlertThreadByThreadIdEx`, `NtAllocateVirtualMemory`.
 
 - **Internal Behavior / Modes:** Reads process state from `PEB` (`NtCurrentPeb()`).
 - **Direct Callees:** `ntdll!RtlFreeHeap`, `sechost!IsolationConfig::FreeSidArray`
@@ -2741,7 +2741,7 @@ if (res.has_value()) { /* consume *res */ }
 
 **Kind:** `Function` | **Ordinal:** `1106` | **RVA:** `0xE140` | **CC:** `stdcall` | **x86 stack:** `4B`
 
-Releases operand value within the Windows Security/SCM host; delegates to `kernelbase!LocalFree` (frees the specified local memory object and invalidates its handle); reaches syscall(s) `NtAlertThreadByThreadIdEx`, `NtAllocateVirtualMemory`, `NtContinueEx`.
+Routine `FreeOperandValue` in the Security and Service Control Manager host (`sechost.dll`) frees operand value; invokes `kernelbase!LocalFree`; reaches syscall(s) `NtAlertThreadByThreadIdEx`, `NtAllocateVirtualMemory`.
 
 - **Internal Behavior / Modes:** Validates nullable/required pointer parameter(s) before body execution.
 - **Direct Callees:** `kernelbase!LocalFree`
@@ -2764,7 +2764,7 @@ if (res.has_value()) { /* consume *res */ }
 
 **Kind:** `Function` | **Ordinal:** `1107` | **RVA:** `0x1F1D0` | **CC:** `stdcall` | **x86 stack:** `4B`
 
-Releases transient object security descriptor within the Windows Security/SCM host; delegates to `ntdll!RtlFreeHeap` (the RtlFreeHeap routine frees a memory block that was allocated from a heap by RtlAllocateHeap ); reaches syscall(s) `NtAlertThreadByThreadIdEx`, `NtAllocateVirtualMemory`, `NtContinueEx`.
+Routine `FreeTransientObjectSecurityDescriptor` in the Security and Service Control Manager host (`sechost.dll`) frees transient object security descriptor; invokes `ntdll!RtlFreeHeap`; reaches syscall(s) `NtAlertThreadByThreadIdEx`, `NtAllocateVirtualMemory`.
 
 - **Internal Behavior / Modes:** Reads process state from `PEB` (`NtCurrentPeb()`); Validates nullable/required pointer parameter(s) before body execution.
 - **Direct Callees:** `ntdll!RtlFreeHeap`
@@ -2787,7 +2787,7 @@ if (res.has_value()) { /* consume *res */ }
 
 **Kind:** `Function` | **Ordinal:** `1108` | **RVA:** `0x2FC80` | **CC:** `stdcall` | **x86 stack:** `8B`
 
-Retrieves char from digit within the Windows Security/SCM host; invoked by `aclui!OperandLiteral::OperandLiteral`.
+Routine `GetCharFromDigit` in the Security and Service Control Manager host (`sechost.dll`) retrieves char from digit; is called by `aclui!OperandLiteral::OperandLiteral`.
 
 - **Internal Behavior / Modes:** Straight-line execution (~11 decompiled lines, zero internal branches).
 - **Callers (1 across corpus):** `aclui!OperandLiteral::OperandLiteral`
@@ -2809,7 +2809,7 @@ if (res.has_value()) { /* consume *res */ }
 
 **Kind:** `Function` | **Ordinal:** `1109` | **RVA:** `0x2C6C0` | **CC:** `stdcall` | **x86 stack:** `4B`
 
-Retrieves default identity provider within the Windows Security/SCM host; delegates to `sechost!SecpReferenceIdpCache`, `sechost!SecpReleaseIdpCache`.
+Routine `GetDefaultIdentityProvider` in the Security and Service Control Manager host (`sechost.dll`) retrieves default identity provider; invokes `sechost!SecpReferenceIdpCache`, `sechost!SecpReleaseIdpCache`.
 
 - **Internal Behavior / Modes:** Validates nullable/required pointer parameter(s) before body execution.
 - **Direct Callees:** `sechost!SecpReferenceIdpCache`, `sechost!SecpReleaseIdpCache`
@@ -2831,7 +2831,7 @@ if (res.has_value() && (*res != 0)) { /* consume *res */ }
 
 **Kind:** `Function` | **Ordinal:** `1110` | **RVA:** `0x2FCA0` | **CC:** `stdcall` | **x86 stack:** `8B`
 
-Retrieves digit from char within the Windows Security/SCM host; invoked by `aclui!GetAuthzClaimsFromSelection`, `sechost!GetOperandValue`, `sechost!LocalGetRelativeAttributeForString`.
+Routine `GetDigitFromChar` in the Security and Service Control Manager host (`sechost.dll`) retrieves digit from char; is called by `aclui!GetAuthzClaimsFromSelection`, `sechost!GetOperandValue`.
 
 - **Internal Behavior / Modes:** Executes 5 conditional branch(es) and 0 loop(s) across ~34 decompiled lines.
 - **Callers (3 across corpus):** `aclui!GetAuthzClaimsFromSelection`, `sechost!GetOperandValue`, `sechost!LocalGetRelativeAttributeForString`
@@ -2853,7 +2853,7 @@ if (res.has_value()) { /* consume *res */ }
 
 **Kind:** `Function` | **Ordinal:** `1111` | **RVA:** `0x5F290` | **CC:** `stdcall` | **x86 stack:** `8B`
 
-Retrieves embedded container isolation policy within the Windows Security/SCM host; delegates to `sechost!IsolationConfig::IsolationConfig`, `sechost!ParseIsolationManifest`, `sechost!IsolationContainer::IsolationContainer`, `sechost!UnicodeStringToWstring`.
+Routine `GetEmbeddedContainerIsolationPolicy` in the Security and Service Control Manager host (`sechost.dll`) retrieves embedded container isolation policy; invokes `sechost!IsolationConfig::IsolationConfig`, `sechost!ParseIsolationManifest`, `sechost!IsolationContainer::IsolationContainer`; reports status codes such as `STATUS_INVALID_PARAMETER`.
 
 - **Internal Behavior / Modes:** Validates nullable/required pointer parameter(s) before body execution.
 - **Direct Callees:** `sechost!IsolationConfig::IsolationConfig`, `sechost!ParseIsolationManifest`, `sechost!IsolationContainer::IsolationContainer`, `sechost!UnicodeStringToWstring`, `sechost!IsolationConfig::GetContainer`, `sechost!std::basic_string<unsigned short,std::char_traits<...>,s`, `sechost!IsolationContainer::~IsolationContainer`, `sechost!IsolationConfig::~IsolationConfig`, `sechost!GetContainerInfo`
@@ -2876,7 +2876,7 @@ if (res.has_value() && (*res != 0)) { /* consume *res */ }
 
 **Kind:** `Function` | **Ordinal:** `1112` | **RVA:** `0x21700` | **CC:** `stdcall` | **x86 stack:** `16B`
 
-Retrieves embedded image mitigation policy within the Windows Security/SCM host; delegates to `sechost!IsolationConfig::IsolationConfig`, `sechost!ParseIsolationManifest`, `sechost!IsolationContainer::IsolationContainer`, `sechost!UnicodeStringToWstring`.
+Routine `GetEmbeddedImageMitigationPolicy` in the Security and Service Control Manager host (`sechost.dll`) retrieves embedded image mitigation policy; invokes `sechost!IsolationConfig::IsolationConfig`, `sechost!ParseIsolationManifest`, `sechost!IsolationContainer::IsolationContainer`; reports status codes such as `STATUS_INVALID_PARAMETER`, `STATUS_UNSUCCESSFUL`.
 
 - **Internal Behavior / Modes:** Validates nullable/required pointer parameter(s) before body execution.
 - **Direct Callees:** `sechost!IsolationConfig::IsolationConfig`, `sechost!ParseIsolationManifest`, `sechost!IsolationContainer::IsolationContainer`, `sechost!UnicodeStringToWstring`, `sechost!IsolationConfig::GetContainer`, `sechost!std::basic_string<unsigned short,std::char_traits<...>,s`, `sechost!IsolationContainer::~IsolationContainer`, `sechost!IsolationConfig::~IsolationConfig`, `sechost!IsolationContainer::GetMitigationPolicy`
@@ -2902,7 +2902,7 @@ if (res.has_value() && (*res != 0)) { /* consume *res */ }
 
 **Kind:** `Function` | **Ordinal:** `1113` | **RVA:** `0x1E4C0` | **CC:** `stdcall` | **x86 stack:** `12B`
 
-Retrieves identity provider info by guid within the Windows Security/SCM host; delegates to `sechost!SecpReferenceIdpCache`, `sechost!SecpReleaseIdpCache`, `ntdll!memmove`.
+Routine `GetIdentityProviderInfoByGUID` in the Security and Service Control Manager host (`sechost.dll`) retrieves identity provider info by GUID; invokes `sechost!SecpReferenceIdpCache`, `sechost!SecpReleaseIdpCache`, `ntdll!memmove`.
 
 - **Internal Behavior / Modes:** Validates nullable/required pointer parameter(s) before body execution.
 - **Direct Callees:** `sechost!SecpReferenceIdpCache`, `sechost!SecpReleaseIdpCache`, `ntdll!memmove`
@@ -2913,7 +2913,7 @@ Retrieves identity provider info by guid within the Windows Security/SCM host; d
 | ---: | :--- | :--- | :---: | :---: | :--- |
 | 0 | `outQword` | `std::uint64_t*` | `out` | `8/4B` | Pointer (`std::uint64_t*`) to caller-supplied storage receiving out qword on output. |
 | 1 | `dst` | `HLOCAL` | `in` | `8/4B` | Value parameter (`HLOCAL`) specifying dst. |
-| 2 | `outValue` | `std::uint32_t*` | `out` | `8/4B` | Pointer (`std::uint32_t*`) to caller-supplied storage receiving out value on output. |
+| 2 | `identityProviderInfo` | `std::uint32_t*` | `out` | `8/4B` | Writable `std::uint32_t*` destination populated by `GetIdentityProviderInfoByGUID` with service and security output data. |
 
 - **Returns:** `std::uint32_t`: Win32/RPC/DNS status code (`0` = `ERROR_SUCCESS`) or boolean/count.
 - **Status and boundary behavior** Propagates return/error status from invoked callee(s).
@@ -2928,7 +2928,7 @@ if (res.has_value()) { /* consume *res */ }
 
 **Kind:** `Function` | **Ordinal:** `1114` | **RVA:** `0x25090` | **CC:** `stdcall` | **x86 stack:** `12B`
 
-Retrieves identity provider info by name within the Windows Security/SCM host; delegates to `sechost!SecpReferenceIdpCache`, `ntdll!_wcsicmp`, `sechost!SecpReleaseIdpCache`, `ntdll!memmove`.
+Routine `GetIdentityProviderInfoByName` in the Security and Service Control Manager host (`sechost.dll`) retrieves identity provider info by name; invokes `sechost!SecpReferenceIdpCache`, `ntdll!_wcsicmp`, `sechost!SecpReleaseIdpCache`.
 
 - **Internal Behavior / Modes:** Validates nullable/required pointer parameter(s) before body execution.
 - **Direct Callees:** `sechost!SecpReferenceIdpCache`, `ntdll!_wcsicmp`, `sechost!SecpReleaseIdpCache`, `ntdll!memmove`
@@ -2939,7 +2939,7 @@ Retrieves identity provider info by name within the Windows Security/SCM host; d
 | ---: | :--- | :--- | :---: | :---: | :--- |
 | 0 | `string2` | `wchar_t*` | `in, opt` | `8/4B` | Pointer to a writable UTF-16LE wide-character buffer for string2. |
 | 1 | `dst` | `HLOCAL` | `in` | `8/4B` | Value parameter (`HLOCAL`) specifying dst. |
-| 2 | `outValue` | `std::uint32_t*` | `out` | `8/4B` | Pointer (`std::uint32_t*`) to caller-supplied storage receiving out value on output. |
+| 2 | `identityProviderInfo` | `std::uint32_t*` | `out` | `8/4B` | Writable `std::uint32_t*` destination populated by `GetIdentityProviderInfoByName` with service and security output data. |
 
 - **Returns:** `std::uint32_t`: Win32/RPC/DNS status code (`0` = `ERROR_SUCCESS`) or boolean/count.
 - **Status and boundary behavior** Propagates return/error status from invoked callee(s).
@@ -2954,7 +2954,7 @@ if (res.has_value()) { /* consume *res */ }
 
 **Kind:** `Function` | **Ordinal:** `1115` | **RVA:** `0xD5D0` | **CC:** `stdcall` | **x86 stack:** `36B`
 
-Retrieves operand value within the Windows Security/SCM host; delegates to `kernelbase!LocalAlloc`, `ntdll!_wcsnicmp`, `sechost!GetStringOperandValue`, `sechost!GetNextNoneWhiteSpace`; reaches syscall(s) `NtAlertThreadByThreadIdEx`, `NtAllocateVirtualMemory`, `NtContinueEx`.
+Routine `GetOperandValue` in the Security and Service Control Manager host (`sechost.dll`) retrieves operand value; invokes `kernelbase!LocalAlloc`, `ntdll!_wcsnicmp`, `sechost!GetStringOperandValue`; reaches syscall(s) `NtAlertThreadByThreadIdEx`, `NtAllocateVirtualMemory`.
 
 - **Internal Behavior / Modes:** Dynamically allocates temporary or output heap memory; Validates nullable/required pointer parameter(s) before body execution.
 - **Direct Callees:** `kernelbase!LocalAlloc`, `ntdll!_wcsnicmp`, `sechost!GetStringOperandValue`, `sechost!GetNextNoneWhiteSpace`, `sechost!GetOperandValue`, `sechost!IsValueSizeFixed`, `sechost!SddlpReAlloc`, `ntdll!memmove`, `sechost!FreeOperandValue`, `sechost!LocalGetSidForString`
@@ -2968,7 +2968,7 @@ Retrieves operand value within the Windows Security/SCM host; delegates to `kern
 | 1 | `ch` | `char` | `in` | `1/1B` | Value parameter (`char`) specifying ch. |
 | 2 | `ch2` | `char` | `in` | `1/1B` | Value parameter (`char`) specifying ch2. |
 | 3 | `context` | `void*` | `in, opt` | `8/4B` | Pointer (`void*`) referencing context storage. |
-| 4 | `outValue` | `std::uint32_t*` | `out` | `8/4B` | Pointer (`std::uint32_t*`) to caller-supplied storage receiving out value on output. |
+| 4 | `attributeName` | `std::uint32_t*` | `out` | `8/4B` | `std::uint32_t*` argument forwarded by `GetOperandValue` directly into `GetAttributeName` (slot 2) during service and security processing. |
 | 5 | `context2` | `void*` | `in, opt` | `8/4B` | Pointer (`void*`) referencing context2 storage. |
 | 6 | `sid` | `void*` | `in` | `8/4B` | Pointer (`void*`) referencing sid storage. |
 | 7 | `item` | `HLOCAL` | `in` | `8/4B` | Value parameter (`HLOCAL`) specifying item. |
@@ -2987,7 +2987,7 @@ if (res.has_value()) { /* consume *res */ }
 
 **Kind:** `Function` | **Ordinal:** `1116` | **RVA:** `0x2FDB0` | **CC:** `stdcall` | **x86 stack:** `4B`
 
-Retrieves operator code at index within the Windows Security/SCM host; invoked by `aclui!SDDLExpression::Create`.
+Routine `GetOperatorCodeAtIndex` in the Security and Service Control Manager host (`sechost.dll`) retrieves operator code at index; is called by `aclui!SDDLExpression::Create`.
 
 - **Internal Behavior / Modes:** Straight-line execution (~7 decompiled lines, zero internal branches).
 - **Callers (1 across corpus):** `aclui!SDDLExpression::Create`
@@ -3008,7 +3008,7 @@ if (res.has_value()) { /* consume *res */ }
 
 **Kind:** `Function` | **Ordinal:** `1117` | **RVA:** `0x1CB10` | **CC:** `stdcall` | **x86 stack:** `4B`
 
-Retrieves operator index by token within the Windows Security/SCM host; invoked by `aclui!SDDLExpression::Create`, `aclui!SDDLExpressionElement::GetString`, `aclui!AtomicConditionalExpression::SetOperator`.
+Routine `GetOperatorIndexByToken` in the Security and Service Control Manager host (`sechost.dll`) retrieves operator index by token; is called by `aclui!SDDLExpression::Create`, `aclui!SDDLExpressionElement::GetString`.
 
 - **Internal Behavior / Modes:** Executes 1 conditional branch(es) and 1 loop(s) across ~19 decompiled lines.
 - **Callers (5 across corpus):** `aclui!SDDLExpression::Create`, `aclui!SDDLExpressionElement::GetString`, `aclui!AtomicConditionalExpression::SetOperator`, `sechost!LocalGetConditionForString`, `sechost!LocalpGetStringForCondition`
@@ -3029,7 +3029,7 @@ if (res.has_value()) { /* consume *res */ }
 
 **Kind:** `Function` | **Ordinal:** `1118` | **RVA:** `0x2FDD0` | **CC:** `stdcall` | **x86 stack:** `4B`
 
-Retrieves operator unary at index within the Windows Security/SCM host; invoked by `aclui!SDDLExpression::Create`, `aclui!SDDLExpressionElement::GetString`, `aclui!AtomicConditionalExpression::SetOperator`.
+Routine `GetOperatorUnaryAtIndex` in the Security and Service Control Manager host (`sechost.dll`) retrieves operator unary at index; is called by `aclui!SDDLExpression::Create`, `aclui!SDDLExpressionElement::GetString`.
 
 - **Internal Behavior / Modes:** Straight-line execution (~7 decompiled lines, zero internal branches).
 - **Callers (3 across corpus):** `aclui!SDDLExpression::Create`, `aclui!SDDLExpressionElement::GetString`, `aclui!AtomicConditionalExpression::SetOperator`
@@ -3050,7 +3050,7 @@ if (res.has_value()) { /* consume *res */ }
 
 **Kind:** `Function` | **Ordinal:** `1119` | **RVA:** `0x1CC10` | **CC:** `stdcall` | **x86 stack:** `32B`
 
-Retrieves printable operand value within the Windows Security/SCM host; delegates to `ntdll!memmove`, `sechost!LocalGetStringForSid`, `kernelbase!LocalAlloc`, `sechost!RtlStringCchPrintfW`; reaches syscall(s) `NtAlertThreadByThreadIdEx`, `NtAllocateVirtualMemory`, `NtContinueEx`.
+Routine `GetPrintableOperandValue` in the Security and Service Control Manager host (`sechost.dll`) retrieves printable operand value; invokes `ntdll!memmove`, `sechost!LocalGetStringForSid`, `kernelbase!LocalAlloc`; reaches syscall(s) `NtAlertThreadByThreadIdEx`, `NtAllocateVirtualMemory`.
 
 - **Internal Behavior / Modes:** Dynamically allocates temporary or output heap memory; Validates nullable/required pointer parameter(s) before body execution.
 - **Direct Callees:** `ntdll!memmove`, `sechost!LocalGetStringForSid`, `kernelbase!LocalAlloc`, `sechost!RtlStringCchPrintfW`, `sechost!GetPrintableOperandValue`, `sechost!ULongAddStringSize`, `sechost!SddlpReAlloc`, `kernelbase!LocalFree`, `sechost!RtlStringCchCopyW`
@@ -3081,7 +3081,7 @@ if (res.has_value()) { /* consume *res */ }
 
 **Kind:** `Function` | **Ordinal:** `1120` | **RVA:** `0x4A080` | **CC:** `stdcall` | **x86 stack:** `20B`
 
-Retrieves service directory within the Windows Security/SCM host; delegates to `rpcrt4!NdrClientCall2`, `sechost!ScMapRpcError`.
+Routine `GetServiceDirectory` in the Security and Service Control Manager host (`sechost.dll`) retrieves service directory; invokes `rpcrt4!NdrClientCall2`, `sechost!ScMapRpcError`.
 
 - **Internal Behavior / Modes:** Marshals arguments over RPC client stub (`NdrClientCall*`); Validates nullable/required pointer parameter(s) before body execution.
 - **Direct Callees:** `rpcrt4!NdrClientCall2`, `sechost!ScMapRpcError`
@@ -3164,7 +3164,7 @@ if (res.has_value() && (*res != 0)) { /* consume *res */ }
 
 **Kind:** `Function` | **Ordinal:** `1123` | **RVA:** `0x4A1D0` | **CC:** `stdcall` | **x86 stack:** `12B`
 
-Retrieves service process token within the Windows Security/SCM host; delegates to `rpcrt4!NdrClientCall2`, `sechost!ScMapRpcError`.
+Routine `GetServiceProcessToken` in the Security and Service Control Manager host (`sechost.dll`) retrieves service process token; invokes `rpcrt4!NdrClientCall2`, `sechost!ScMapRpcError`.
 
 - **Internal Behavior / Modes:** Marshals arguments over RPC client stub (`NdrClientCall*`); Thin forwarding/tail-call wrapper delegating directly to inner implementation.
 - **Direct Callees:** `rpcrt4!NdrClientCall2`, `sechost!ScMapRpcError`
@@ -3173,9 +3173,9 @@ Retrieves service process token within the Windows Security/SCM host; delegates 
 
 | # | Parameter | Type | Dir | Size (x64/x86) | Description |
 | ---: | :--- | :--- | :---: | :---: | :--- |
-| 0 | `contextValue` | `std::uintptr_t` | `in, opt` | `8/4B` | Value parameter (`std::uintptr_t`) specifying context value. |
-| 1 | `contextValue2` | `std::uintptr_t` | `in, opt` | `8/4B` | Value parameter (`std::uintptr_t`) specifying context value2. |
-| 2 | `contextValue3` | `std::uintptr_t` | `in, opt` | `8/4B` | Value parameter (`std::uintptr_t`) specifying context value3. |
+| 0 | `__int64` | `std::uintptr_t` | `in, opt` | `8/4B` | `std::uintptr_t` argument forwarded by `GetServiceProcessToken` directly into `NdrClientCall2` (slot 2) during service and security processing. |
+| 1 | `__int64Primary` | `std::uintptr_t` | `in, opt` | `8/4B` | `std::uintptr_t` argument forwarded by `GetServiceProcessToken` directly into `NdrClientCall2` (slot 3) during service and security processing. |
+| 2 | `__int64Secondary` | `std::uintptr_t` | `in, opt` | `8/4B` | `std::uintptr_t` argument forwarded by `GetServiceProcessToken` directly into `NdrClientCall2` (slot 4) during service and security processing. |
 
 - **Returns:** Returns `std::intptr_t`.
 - **Status and boundary behavior** Propagates return/error status from invoked callee(s).
@@ -3188,7 +3188,7 @@ if (res.has_value()) { /* consume *res */ }
 
 **Kind:** `Function` | **Ordinal:** `1124` | **RVA:** `0x257A0` | **CC:** `stdcall` | **x86 stack:** `16B`
 
-Retrieves service registry state key within the Windows Security/SCM host; delegates to `rpcrt4!NdrClientCall2`, `sechost!ScMapRpcError`.
+Routine `GetServiceRegistryStateKey` in the Security and Service Control Manager host (`sechost.dll`) retrieves service registry state key; invokes `rpcrt4!NdrClientCall2`, `sechost!ScMapRpcError`.
 
 - **Internal Behavior / Modes:** Marshals arguments over RPC client stub (`NdrClientCall*`); Validates nullable/required pointer parameter(s) before body execution.
 - **Direct Callees:** `rpcrt4!NdrClientCall2`, `sechost!ScMapRpcError`
@@ -3213,7 +3213,7 @@ if (res.has_value()) { /* consume *res */ }
 
 **Kind:** `Function` | **Ordinal:** `1125` | **RVA:** `0x4A240` | **CC:** `stdcall` | **x86 stack:** `20B`
 
-Retrieves shared service directory within the Windows Security/SCM host; delegates to `rpcrt4!NdrClientCall2`, `sechost!ScMapRpcError`.
+Routine `GetSharedServiceDirectory` in the Security and Service Control Manager host (`sechost.dll`) retrieves shared service directory; invokes `rpcrt4!NdrClientCall2`, `sechost!ScMapRpcError`.
 
 - **Internal Behavior / Modes:** Marshals arguments over RPC client stub (`NdrClientCall*`); Validates nullable/required pointer parameter(s) before body execution.
 - **Direct Callees:** `rpcrt4!NdrClientCall2`, `sechost!ScMapRpcError`
@@ -3239,7 +3239,7 @@ if (res.has_value()) { /* consume *res */ }
 
 **Kind:** `Function` | **Ordinal:** `1126` | **RVA:** `0x4A2C0` | **CC:** `stdcall` | **x86 stack:** `16B`
 
-Retrieves shared service registry state key within the Windows Security/SCM host; delegates to `rpcrt4!NdrClientCall2`, `sechost!ScMapRpcError`.
+Routine `GetSharedServiceRegistryStateKey` in the Security and Service Control Manager host (`sechost.dll`) retrieves shared service registry state key; invokes `rpcrt4!NdrClientCall2`, `sechost!ScMapRpcError`.
 
 - **Internal Behavior / Modes:** Marshals arguments over RPC client stub (`NdrClientCall*`); Validates nullable/required pointer parameter(s) before body execution.
 - **Direct Callees:** `rpcrt4!NdrClientCall2`, `sechost!ScMapRpcError`
@@ -3263,7 +3263,7 @@ if (res.has_value()) { /* consume *res */ }
 
 **Kind:** `Function` | **Ordinal:** `1127` | **RVA:** `0x1D3B0` | **CC:** `stdcall` | **x86 stack:** `12B`
 
-Executes Windows Security/SCM host `i query tag information` operation in `sechost.dll`; delegates to `sechost!I_ScQueryServiceTagInfo`.
+Routine `I_QueryTagInformation` in the Security and Service Control Manager host (`sechost.dll`) implements query tag information; invokes `sechost!I_ScQueryServiceTagInfo`.
 
 - **Internal Behavior / Modes:** Validates nullable/required pointer parameter(s) before body execution.
 - **Direct Callees:** `sechost!I_ScQueryServiceTagInfo`
@@ -3272,9 +3272,9 @@ Executes Windows Security/SCM host `i query tag information` operation in `secho
 
 | # | Parameter | Type | Dir | Size (x64/x86) | Description |
 | ---: | :--- | :--- | :---: | :---: | :--- |
-| 0 | `contextValue` | `std::uintptr_t` | `in, opt` | `8/4B` | Value parameter (`std::uintptr_t`) specifying context value. |
+| 0 | `__int64` | `std::uintptr_t` | `in, opt` | `8/4B` | `std::uintptr_t` argument forwarded by `I_QueryTagInformation` directly into `I_ScQueryServiceTagInfo` (slot 0) during service and security processing. |
 | 1 | `flags` | `std::uint32_t` | `in` | `4/4B` | Bitmask or mode selector (`std::uint32_t`) controlling flags behavior. |
-| 2 | `contextValue2` | `std::uintptr_t` | `in, opt` | `8/4B` | Value parameter (`std::uintptr_t`) specifying context value2. |
+| 2 | `__int64Primary` | `std::uintptr_t` | `in, opt` | `8/4B` | `std::uintptr_t` argument forwarded by `I_QueryTagInformation` directly into `I_ScQueryServiceTagInfo` (slot 2) during service and security processing. |
 
 - **Returns:** `std::uint32_t`: Win32/RPC/DNS status code (`0` = `ERROR_SUCCESS`) or boolean/count.
 - **Status and boundary behavior** Propagates return/error status from invoked callee(s).
@@ -3287,7 +3287,7 @@ if (res.has_value()) { /* consume *res */ }
 
 **Kind:** `Function` | **Ordinal:** `1128` | **RVA:** `0x265F0` | **CC:** `stdcall` | **x86 stack:** `4B`
 
-Executes Windows Security/SCM host `i register svchost notification callback` operation in `sechost.dll`; operates directly in `sechost.dll` with `1` parameter(s).
+Routine `I_RegisterSvchostNotificationCallback` in the Security and Service Control Manager host (`sechost.dll`) implements register svchost notification callback, taking 1 argument(s) including `callback1`.
 
 - **Internal Behavior / Modes:** Straight-line execution (~9 decompiled lines, zero internal branches).
 - **Signature:** `std::uintptr_t CBNT_WINAPI I_RegisterSvchostNotificationCallback(void* callback1)`
@@ -3307,7 +3307,7 @@ if (res.has_value()) { /* consume *res */ }
 
 **Kind:** `Function` | **Ordinal:** `1129` | **RVA:** `0x4A340` | **CC:** `stdcall` | **x86 stack:** `16B`
 
-Broadcasts service control message within the Service Control Manager internal; delegates to `sechost!OpenSCManagerA`, `kernelbase!GetLastError`, `rpcrt4!NdrClientCall2`, `sechost!ScMapRpcError`; reaches syscall(s) `NtOpenEvent`, `NtOpenProcessToken`, `NtClose`.
+Routine `I_ScBroadcastServiceControlMessage` in the Security and Service Control Manager host (`sechost.dll`) implements sc broadcast service control message; invokes `sechost!OpenSCManagerA`, `kernelbase!GetLastError`, `rpcrt4!NdrClientCall2`; reaches syscall(s) `NtOpenEvent`, `NtOpenProcessToken`.
 
 - **Internal Behavior / Modes:** Marshals arguments over RPC client stub (`NdrClientCall*`); Validates nullable/required pointer parameter(s) before body execution.
 - **Direct Callees:** `sechost!OpenSCManagerA`, `kernelbase!GetLastError`, `rpcrt4!NdrClientCall2`, `sechost!ScMapRpcError`, `sechost!CloseServiceHandle`
@@ -3320,7 +3320,7 @@ Broadcasts service control message within the Service Control Manager internal; 
 | 0 | `flags` | `std::uint32_t` | `in` | `4/4B` | Bitmask or mode selector (`std::uint32_t`) controlling flags behavior. |
 | 1 | `value` | `std::int32_t` | `in` | `4/4B` | Value parameter (`std::int32_t`) specifying value. |
 | 2 | `value2` | `std::int32_t` | `in` | `4/4B` | Value parameter (`std::int32_t`) specifying value2. |
-| 3 | `contextValue` | `std::uintptr_t` | `in, opt` | `8/4B` | Value parameter (`std::uintptr_t`) specifying context value. |
+| 3 | `__int64` | `std::uintptr_t` | `in, opt` | `8/4B` | `std::uintptr_t` argument forwarded by `I_ScBroadcastServiceControlMessage` directly into `NdrClientCall2` (slot 6) during service and security processing. |
 
 - **Returns:** `std::uint32_t`: Win32/RPC/DNS status code (`0` = `ERROR_SUCCESS`) or boolean/count.
 - **Possible Error / Status Codes:** `ERROR_ACCESS_DENIED`, `ERROR_DATABASE_DOES_NOT_EXIST`, `ERROR_INVALID_PARAMETER`, `ERROR_INVALID_HANDLE`, `ERROR_NO_SYSTEM_RESOURCES`, `ERROR_INVALID_SECURITY_DESCR`, `ERROR_INVALID_NAME`, `ERROR_BAD_PATHNAME`, `STATUS_INVALID_PARAMETER`, `STATUS_SUCCESS`, `STATUS_OBJECT_TYPE_MISMATCH`, `STATUS_INSUFFICIENT_RESOURCES`, `STATUS_INVALID_SECURITY_DESCR`, `STATUS_OBJECT_NAME_INVALID`, `STATUS_OBJECT_PATH_SYNTAX_BAD`, `STATUS_OBJECT_PATH_NOT_FOUND`
@@ -3333,7 +3333,7 @@ if (res.has_value()) { /* consume *res */ }
 
 **Kind:** `Function` | **Ordinal:** `1130` | **RVA:** `0x4B6A0` | **CC:** `stdcall` | **x86 stack:** `0B`
 
-Tests whether security process within the Service Control Manager internal; invoked by `lsasrv!ServiceDispatcherThread`.
+Routine `I_ScIsSecurityProcess` in the Security and Service Control Manager host (`sechost.dll`) implements sc is security process; is called by `lsasrv!ServiceDispatcherThread`.
 
 - **Internal Behavior / Modes:** Straight-line execution (~7 decompiled lines, zero internal branches).
 - **Callers (1 across corpus):** `lsasrv!ServiceDispatcherThread`
@@ -3349,7 +3349,7 @@ if (auto res = CbNt::Layers::SecHost::InvokeI_ScIsSecurityProcess(); !res.has_va
 
 **Kind:** `Function` | **Ordinal:** `1131` | **RVA:** `0x26100` | **CC:** `stdcall` | **x86 stack:** `12B`
 
-Executes Service Control Manager internal `pn p get service name` operation in `sechost.dll`; delegates to `sechost!StringCchCopyW`.
+Routine `I_ScPnPGetServiceName` in the Security and Service Control Manager host (`sechost.dll`) implements sc pn p get service name; invokes `sechost!StringCchCopyW`.
 
 - **Internal Behavior / Modes:** Validates nullable/required pointer parameter(s) before body execution.
 - **Direct Callees:** `sechost!StringCchCopyW`
@@ -3375,7 +3375,7 @@ if (res.has_value()) { /* consume *res */ }
 
 **Kind:** `Function` | **Ordinal:** `1132` | **RVA:** `0x1DA20` | **CC:** `stdcall` | **x86 stack:** `12B`
 
-Queries service config within the Service Control Manager internal; delegates to `rpcrt4!NdrClientCall2`, `sechost!ScMapRpcError`, `kernelbase!LocalFree`; reaches syscall(s) `NtAlertThreadByThreadIdEx`, `NtAllocateVirtualMemory`, `NtContinueEx`.
+Routine `I_ScQueryServiceConfig` in the Security and Service Control Manager host (`sechost.dll`) implements sc query service config; invokes `rpcrt4!NdrClientCall2`, `sechost!ScMapRpcError`, `kernelbase!LocalFree`; reaches syscall(s) `NtAlertThreadByThreadIdEx`, `NtAllocateVirtualMemory`.
 
 - **Internal Behavior / Modes:** Marshals arguments over RPC client stub (`NdrClientCall*`); Validates nullable/required pointer parameter(s) before body execution.
 - **Direct Callees:** `rpcrt4!NdrClientCall2`, `sechost!ScMapRpcError`, `kernelbase!LocalFree`
@@ -3400,7 +3400,7 @@ if (res.has_value()) { /* consume *res */ }
 
 **Kind:** `Function` | **Ordinal:** `1133` | **RVA:** `0x22520` | **CC:** `stdcall` | **x86 stack:** `12B`
 
-Registers device notification within the Service Control Manager internal; delegates to `sechost!ResolveCfgmgr32Imports`, `ntdll!RtlAllocateHeap`, `ntdll!RtlRunOnceInitialize`, `kernelbase!CreateThreadpoolWork`; reaches syscall(s) `NtAlertThreadByThreadIdEx`, `NtAllocateVirtualMemory`, `NtContinueEx`; synchronizes via `RtlAcquireSRWLockExclusive`.
+Routine `I_ScRegisterDeviceNotification` in the Security and Service Control Manager host (`sechost.dll`) implements sc register device notification; invokes `ntdll!memset`, `sechost!ResolveCfgmgr32Imports`, `ntdll!RtlAllocateHeap`; reaches syscall(s) `NtAlertThreadByThreadIdEx`, `NtAllocateVirtualMemory` and returns object handle.
 
 - **Internal Behavior / Modes:** Reads process state from `PEB` (`NtCurrentPeb()`); Dispatches `switch (*(UINT32 *)(a2 + 4))` across 3 case(s) (incl. `5`, `6`, `7`); Reports failure details via thread-local `SetLastError` / `RtlSetLastWin32Error`; Dynamically allocates temporary or output heap memory; Acquires synchronization primitive(s): `RtlAcquireSRWLockExclusive`.
 - **Synchronization / Locks:** `RtlAcquireSRWLockExclusive`, `SRW Lock`
@@ -3412,7 +3412,7 @@ Registers device notification within the Service Control Manager internal; deleg
 | # | Parameter | Type | Dir | Size (x64/x86) | Description |
 | ---: | :--- | :--- | :---: | :---: | :--- |
 | 0 | `context` | `void*` | `in, opt` | `8/4B` | Pointer (`void*`) referencing context storage. |
-| 1 | `contextValue` | `std::uintptr_t` | `in, opt` | `8/4B` | Value parameter (`std::uintptr_t`) specifying context value. |
+| 1 | `secState` | `std::uintptr_t` | `in, opt` | `8/4B` | `std::uintptr_t` structure address dereferenced by `I_ScRegisterDeviceNotification` to read service and security fields. |
 | 2 | `value` | `std::int32_t` | `in` | `4/4B` | Value parameter (`std::int32_t`) specifying value. |
 
 - **Returns:** `std::uint32_t*`: valid handle/pointer on success; `nullptr` (or `INVALID_HANDLE_VALUE`) on failure with `GetLastError()` set.
@@ -3426,7 +3426,7 @@ if (res.has_value() && (*res != nullptr)) { /* consume *res */ }
 
 **Kind:** `Function` | **Ordinal:** `1134` | **RVA:** `0x4A410` | **CC:** `stdcall` | **x86 stack:** `8B`
 
-Registers preshutdown restart within the Service Control Manager internal; delegates to `sechost!OpenSCManagerA`, `kernelbase!GetLastError`, `rpcrt4!NdrClientCall2`, `sechost!ScMapRpcError`; reaches syscall(s) `NtOpenEvent`, `NtOpenProcessToken`, `NtClose`.
+Routine `I_ScRegisterPreshutdownRestart` in the Security and Service Control Manager host (`sechost.dll`) implements sc register preshutdown restart; invokes `sechost!OpenSCManagerA`, `kernelbase!GetLastError`, `rpcrt4!NdrClientCall2`; reaches syscall(s) `NtOpenEvent`, `NtOpenProcessToken`.
 
 - **Internal Behavior / Modes:** Marshals arguments over RPC client stub (`NdrClientCall*`); Validates nullable/required pointer parameter(s) before body execution.
 - **Direct Callees:** `sechost!OpenSCManagerA`, `kernelbase!GetLastError`, `rpcrt4!NdrClientCall2`, `sechost!ScMapRpcError`, `sechost!CloseServiceHandle`
@@ -3436,7 +3436,7 @@ Registers preshutdown restart within the Service Control Manager internal; deleg
 
 | # | Parameter | Type | Dir | Size (x64/x86) | Description |
 | ---: | :--- | :--- | :---: | :---: | :--- |
-| 0 | `contextValue` | `std::uintptr_t` | `in, opt` | `8/4B` | Value parameter (`std::uintptr_t`) specifying context value. |
+| 0 | `secSubject` | `std::uintptr_t` | `in, opt` | `8/4B` | `std::uintptr_t` argument forwarded by `I_ScRegisterPreshutdownRestart` directly into `NdrClientCall2` (slot 3) during service and security processing. |
 | 1 | `value` | `std::int32_t` | `in` | `4/4B` | Value parameter (`std::int32_t`) specifying value. |
 
 - **Returns:** `std::uint32_t`: Win32/RPC/DNS status code (`0` = `ERROR_SUCCESS`) or boolean/count.
@@ -3450,7 +3450,7 @@ if (res.has_value()) { /* consume *res */ }
 
 **Kind:** `Function` | **Ordinal:** `1135` | **RVA:** `0x4A4C0` | **CC:** `stdcall` | **x86 stack:** `4B`
 
-Executes Service Control Manager internal `reparse service database` operation in `sechost.dll`; delegates to `sechost!OpenSCManagerA`, `kernelbase!GetLastError`, `rpcrt4!NdrClientCall2`, `sechost!ScMapRpcError`; reaches syscall(s) `NtOpenEvent`, `NtOpenProcessToken`, `NtClose`.
+Routine `I_ScReparseServiceDatabase` in the Security and Service Control Manager host (`sechost.dll`) implements sc reparse service database; invokes `sechost!OpenSCManagerA`, `kernelbase!GetLastError`, `rpcrt4!NdrClientCall2`; reaches syscall(s) `NtOpenEvent`, `NtOpenProcessToken`.
 
 - **Internal Behavior / Modes:** Marshals arguments over RPC client stub (`NdrClientCall*`); Validates nullable/required pointer parameter(s) before body execution.
 - **Direct Callees:** `sechost!OpenSCManagerA`, `kernelbase!GetLastError`, `rpcrt4!NdrClientCall2`, `sechost!ScMapRpcError`, `sechost!CloseServiceHandle`
@@ -3473,7 +3473,7 @@ if (res.has_value()) { /* consume *res */ }
 
 **Kind:** `Function` | **Ordinal:** `1136` | **RVA:** `0x4C440` | **CC:** `stdcall` | **x86 stack:** `4B`
 
-Executes Service Control Manager internal `rpc bind a` operation in `sechost.dll` (ANSI narrow-character variant); delegates to `sechost!ScClientBindToLocalMachineUsingAlpc`.
+Routine `I_ScRpcBindA` in the Security and Service Control Manager host (`sechost.dll`) implements sc RPC bind (ANSI multi-byte variant); invokes `sechost!ScClientBindToLocalMachineUsingAlpc`.
 
 - **Internal Behavior / Modes:** Validates nullable/required pointer parameter(s) before body execution.
 - **Direct Callees:** `sechost!ScClientBindToLocalMachineUsingAlpc`
@@ -3481,7 +3481,7 @@ Executes Service Control Manager internal `rpc bind a` operation in `sechost.dll
 
 | # | Parameter | Type | Dir | Size (x64/x86) | Description |
 | ---: | :--- | :--- | :---: | :---: | :--- |
-| 0 | `contextValue` | `std::uintptr_t` | `in, opt` | `8/4B` | Value parameter (`std::uintptr_t`) specifying context value. |
+| 0 | `secSubject` | `std::uintptr_t` | `in, opt` | `8/4B` | `std::uintptr_t` argument forwarded by `I_ScRpcBindA` directly into `SVCCTL_HANDLEA_bind` (slot 0) during service and security processing. |
 
 - **Returns:** `void*`: valid handle/pointer on success, or `nullptr` on failure.
 - **Status and boundary behavior** Propagates return/error status from invoked callee(s).
@@ -3494,7 +3494,7 @@ if (res.has_value() && (*res != nullptr)) { /* consume *res */ }
 
 **Kind:** `Function` | **Ordinal:** `1137` | **RVA:** `0x4C450` | **CC:** `stdcall` | **x86 stack:** `4B`
 
-Executes Service Control Manager internal `rpc bind w` operation in `sechost.dll` (UTF-16 wide-character variant); delegates to `sechost!ScClientBindToServerLegacy`.
+Routine `I_ScRpcBindW` in the Security and Service Control Manager host (`sechost.dll`) implements sc RPC bind (UTF-16 wide-character variant); invokes `sechost!ScClientBindToServerLegacy`.
 
 - **Internal Behavior / Modes:** Straight-line execution (~11 decompiled lines, zero internal branches).
 - **Direct Callees:** `sechost!ScClientBindToServerLegacy`
@@ -3503,7 +3503,7 @@ Executes Service Control Manager internal `rpc bind w` operation in `sechost.dll
 
 | # | Parameter | Type | Dir | Size (x64/x86) | Description |
 | ---: | :--- | :--- | :---: | :---: | :--- |
-| 0 | `contextValue` | `std::uintptr_t` | `in, opt` | `8/4B` | Value parameter (`std::uintptr_t`) specifying context value. |
+| 0 | `secSubject` | `std::uintptr_t` | `in, opt` | `8/4B` | `std::uintptr_t` service and security argument consumed by `I_ScRpcBindW` when dispatching through `ScClientBindToServerLegacy`. |
 
 - **Returns:** `void*`: valid handle/pointer on success, or `nullptr` on failure.
 - **Status and boundary behavior** Propagates return/error status from invoked callee(s).
@@ -3516,7 +3516,7 @@ if (res.has_value() && (*res != nullptr)) { /* consume *res */ }
 
 **Kind:** `Function` | **Ordinal:** `1138` | **RVA:** `0x14640` | **CC:** `stdcall` | **x86 stack:** `28B`
 
-Sends pn p message within the Service Control Manager internal; delegates to `sechost!OpenSCManagerA`, `rpcrt4!NdrClientCall2`, `sechost!ScMapRpcError`, `kernelbase!GetLastError`; reaches syscall(s) `NtOpenEvent`, `NtOpenProcessToken`, `NtClose`.
+Routine `I_ScSendPnPMessage` in the Security and Service Control Manager host (`sechost.dll`) implements sc send pn p message; invokes `sechost!OpenSCManagerA`, `rpcrt4!NdrClientCall2`, `sechost!ScMapRpcError`; reaches syscall(s) `NtOpenEvent`, `NtOpenProcessToken`.
 
 - **Internal Behavior / Modes:** Dispatches `switch (a3)` across 3 case(s) (incl. `11`, `12`, `13`); Marshals arguments over RPC client stub (`NdrClientCall*`).
 - **Direct Callees:** `sechost!OpenSCManagerA`, `rpcrt4!NdrClientCall2`, `sechost!ScMapRpcError`, `kernelbase!GetLastError`, `sechost!CloseServiceHandle`
@@ -3545,7 +3545,7 @@ if (res.has_value()) { /* consume *res */ }
 
 **Kind:** `Function` | **Ordinal:** `1139` | **RVA:** `0x4A340` | **CC:** `stdcall` | **x86 stack:** `16B`
 
-Sends ts message within the Service Control Manager internal; delegates to `sechost!OpenSCManagerA`, `kernelbase!GetLastError`, `rpcrt4!NdrClientCall2`, `sechost!ScMapRpcError`; reaches syscall(s) `NtOpenEvent`, `NtOpenProcessToken`, `NtClose`.
+Routine `I_ScSendTSMessage` in the Security and Service Control Manager host (`sechost.dll`) implements sc send TS message; invokes `sechost!OpenSCManagerA`, `kernelbase!GetLastError`, `rpcrt4!NdrClientCall2`; reaches syscall(s) `NtOpenEvent`, `NtOpenProcessToken`.
 
 - **Internal Behavior / Modes:** Marshals arguments over RPC client stub (`NdrClientCall*`); Validates nullable/required pointer parameter(s) before body execution.
 - **Direct Callees:** `sechost!OpenSCManagerA`, `kernelbase!GetLastError`, `rpcrt4!NdrClientCall2`, `sechost!ScMapRpcError`, `sechost!CloseServiceHandle`
@@ -3558,7 +3558,7 @@ Sends ts message within the Service Control Manager internal; delegates to `sech
 | 0 | `flags` | `std::uint32_t` | `in` | `4/4B` | Bitmask or mode selector (`std::uint32_t`) controlling flags behavior. |
 | 1 | `value` | `std::int32_t` | `in` | `4/4B` | Value parameter (`std::int32_t`) specifying value. |
 | 2 | `value2` | `std::int32_t` | `in` | `4/4B` | Value parameter (`std::int32_t`) specifying value2. |
-| 3 | `contextValue` | `std::uintptr_t` | `in, opt` | `8/4B` | Value parameter (`std::uintptr_t`) specifying context value. |
+| 3 | `__int64` | `std::uintptr_t` | `in, opt` | `8/4B` | `std::uintptr_t` argument (`__int64`) recovered from cross-module export declaration for service and security routine `I_ScSendTSMessage`. |
 
 - **Returns:** `std::uint32_t`: Win32/RPC/DNS status code (`0` = `ERROR_SUCCESS`) or boolean/count.
 - **Possible Error / Status Codes:** `ERROR_ACCESS_DENIED`, `ERROR_DATABASE_DOES_NOT_EXIST`, `ERROR_INVALID_PARAMETER`, `ERROR_INVALID_HANDLE`, `ERROR_NO_SYSTEM_RESOURCES`, `ERROR_INVALID_SECURITY_DESCR`, `ERROR_INVALID_NAME`, `ERROR_BAD_PATHNAME`, `STATUS_INVALID_PARAMETER`, `STATUS_SUCCESS`, `STATUS_OBJECT_TYPE_MISMATCH`, `STATUS_INSUFFICIENT_RESOURCES`, `STATUS_INVALID_SECURITY_DESCR`, `STATUS_OBJECT_NAME_INVALID`, `STATUS_OBJECT_PATH_SYNTAX_BAD`, `STATUS_OBJECT_PATH_NOT_FOUND`
@@ -3599,7 +3599,7 @@ if (res.has_value() && (*res != 0)) { /* consume *res */ }
 
 **Kind:** `Function` | **Ordinal:** `1004` | **RVA:** `0x48400` | **CC:** `stdcall` | **x86 stack:** `20B`
 
-Updates or configures service bits w within the Service Control Manager internal (UTF-16 wide-character variant); delegates to `rpcrt4!NdrClientCall2`, `sechost!ScMapRpcError`; reaches syscall(s) `NtAlertThreadByThreadIdEx`, `NtQueryVirtualMemory`, `NtSetInformationThread`; propagates failure codes via `SetLastError()`.
+Routine `I_ScSetServiceBitsW` in the Security and Service Control Manager host (`sechost.dll`) implements sc set service bits (UTF-16 wide-character variant); invokes `rpcrt4!NdrClientCall2`, `sechost!ScMapRpcError`, `ntdll!RtlSetLastWin32Error`; reaches syscall(s) `NtAlertThreadByThreadIdEx`, `NtQueryVirtualMemory`.
 
 - **Internal Behavior / Modes:** Marshals arguments over RPC client stub (`NdrClientCall*`); Reports failure details via thread-local `SetLastError` / `RtlSetLastWin32Error`.
 - **Direct Callees:** `rpcrt4!NdrClientCall2`, `sechost!ScMapRpcError`, `ntdll!RtlSetLastWin32Error`
@@ -3626,7 +3626,7 @@ if (res.has_value()) { /* consume *res */ }
 
 **Kind:** `Function` | **Ordinal:** `1140` | **RVA:** `0x23B50` | **CC:** `stdcall` | **x86 stack:** `4B`
 
-Unregisters device notification within the Service Control Manager internal; delegates to `ntdll!RtlDllShutdownInProgress`, `ntdll!RtlAcquireSRWLockExclusive`, `ntdll!RtlReleaseSRWLockExclusive`, `ntdll!TpPostWork`; reaches syscall(s) `NtAlertThreadByThreadIdEx`, `NtTerminateProcess`, `NtWaitForAlertByThreadId`; synchronizes via `RtlAcquireSRWLockExclusive`.
+Routine `I_ScUnregisterDeviceNotification` in the Security and Service Control Manager host (`sechost.dll`) implements sc unregister device notification; invokes `ntdll!RtlDllShutdownInProgress`, `ntdll!RtlAcquireSRWLockExclusive`, `ntdll!RtlReleaseSRWLockExclusive`; reaches syscall(s) `NtAlertThreadByThreadIdEx`, `NtTerminateProcess`.
 
 - **Internal Behavior / Modes:** Reports failure details via thread-local `SetLastError` / `RtlSetLastWin32Error`; Acquires synchronization primitive(s): `RtlAcquireSRWLockExclusive`.
 - **Synchronization / Locks:** `RtlAcquireSRWLockExclusive`, `SRW Lock`
@@ -3637,7 +3637,7 @@ Unregisters device notification within the Service Control Manager internal; del
 
 | # | Parameter | Type | Dir | Size (x64/x86) | Description |
 | ---: | :--- | :--- | :---: | :---: | :--- |
-| 0 | `contextValue` | `std::uintptr_t` | `in, opt` | `8/4B` | Value parameter (`std::uintptr_t`) specifying context value. |
+| 0 | `secState` | `std::uintptr_t` | `in, opt` | `8/4B` | `std::uintptr_t` structure address dereferenced by `I_ScUnregisterDeviceNotification` to read service and security fields. |
 
 - **Returns:** `std::uintptr_t`: non-zero on success; `0` on failure with `GetLastError()` populated.
 - **Possible Error / Status Codes:** `STATUS_THREAD_IS_TERMINATING`, `STATUS_SUCCESS`, `STATUS_ALERTED`, `STATUS_TIMEOUT`, `STATUS_KERNEL_APC`, `STATUS_USER_APC`, `STATUS_INVALID_CID`, `STATUS_ACCESS_DENIED`
@@ -3650,7 +3650,7 @@ if (res.has_value()) { /* consume *res */ }
 
 **Kind:** `Function` | **Ordinal:** `1141` | **RVA:** `0x22A60` | **CC:** `stdcall` | **x86 stack:** `16B`
 
-Validates pn p service within the Service Control Manager internal; delegates to `sechost!OpenSCManagerA`, `kernelbase!GetLastError`, `rpcrt4!RpcImpersonateClient`, `rpcrt4!NdrClientCall2`; reaches syscall(s) `NtOpenEvent`, `NtOpenProcessToken`, `NtClose`.
+Routine `I_ScValidatePnPService` in the Security and Service Control Manager host (`sechost.dll`) implements sc validate pn p service; invokes `sechost!OpenSCManagerA`, `kernelbase!GetLastError`, `rpcrt4!RpcImpersonateClient`; reaches syscall(s) `NtOpenEvent`, `NtOpenProcessToken`.
 
 - **Internal Behavior / Modes:** Marshals arguments over RPC client stub (`NdrClientCall*`); Validates nullable/required pointer parameter(s) before body execution.
 - **Direct Callees:** `sechost!OpenSCManagerA`, `kernelbase!GetLastError`, `rpcrt4!RpcImpersonateClient`, `rpcrt4!NdrClientCall2`, `sechost!ScMapRpcError`, `rpcrt4!RpcRevertToSelf`, `sechost!CloseServiceHandle`
@@ -3660,8 +3660,8 @@ Validates pn p service within the Service Control Manager internal; delegates to
 
 | # | Parameter | Type | Dir | Size (x64/x86) | Description |
 | ---: | :--- | :--- | :---: | :---: | :--- |
-| 0 | `contextValue` | `std::uintptr_t` | `in, opt` | `8/4B` | Value parameter (`std::uintptr_t`) specifying context value. |
-| 1 | `contextValue2` | `std::uintptr_t` | `in, opt` | `8/4B` | Value parameter (`std::uintptr_t`) specifying context value2. |
+| 0 | `reservedAbiField` | `std::uintptr_t` | `in, opt` | `8/4B` | Reserved `std::uintptr_t` ABI slot not read by `I_ScValidatePnPService` in service and security; callers should pass zero for calling-convention compatibility. |
+| 1 | `secAttribute` | `std::uintptr_t` | `in, opt` | `8/4B` | `std::uintptr_t` argument forwarded by `I_ScValidatePnPService` directly into `NdrClientCall2` (slot 3) during service and security processing. |
 | 2 | `value` | `std::int32_t` | `in` | `4/4B` | Value parameter (`std::int32_t`) specifying value. |
 | 3 | `outQword` | `std::uint64_t*` | `out` | `8/4B` | Pointer (`std::uint64_t*`) to caller-supplied storage receiving out qword on output. |
 
@@ -3677,7 +3677,7 @@ if (res.has_value()) { /* consume *res */ }
 
 **Kind:** `Function` | **Ordinal:** `1142` | **RVA:** `0x2FF30` | **CC:** `stdcall` | **x86 stack:** `4B`
 
-Tests whether array type within the Windows Security/SCM host; invoked by `aclui!ExpressionRHS::CrackAndValidate`, `aclui!DirectUI::CondRHSObject::State::IsValueCompositeInSD`, `sechost!LocalGetConditionForString`.
+Routine `IsArrayType` in the Security and Service Control Manager host (`sechost.dll`) tests whether array type; is called by `aclui!ExpressionRHS::CrackAndValidate`, `aclui!DirectUI::CondRHSObject::State::IsValueCompositeInSD`.
 
 - **Internal Behavior / Modes:** Validates nullable/required pointer parameter(s) before body execution.
 - **Callers (3 across corpus):** `aclui!ExpressionRHS::CrackAndValidate`, `aclui!DirectUI::CondRHSObject::State::IsValueCompositeInSD`, `sechost!LocalGetConditionForString`
@@ -3698,7 +3698,7 @@ if (res.has_value()) { /* consume *res */ }
 
 **Kind:** `Function` | **Ordinal:** `1143` | **RVA:** `0xE0F0` | **CC:** `stdcall` | **x86 stack:** `4B`
 
-Tests whether value size fixed within the Windows Security/SCM host; invoked by `aclui!ExpressionRHS::CrackAndValidate`, `sechost!GetOperandValue`, `sechost!LocalGetConditionForString`.
+Routine `IsValueSizeFixed` in the Security and Service Control Manager host (`sechost.dll`) tests whether value size fixed; is called by `aclui!ExpressionRHS::CrackAndValidate`, `sechost!GetOperandValue`.
 
 - **Internal Behavior / Modes:** Executes 1 conditional branch(es) and 0 loop(s) across ~12 decompiled lines.
 - **Callers (3 across corpus):** `aclui!ExpressionRHS::CrackAndValidate`, `sechost!GetOperandValue`, `sechost!LocalGetConditionForString`
@@ -3719,7 +3719,7 @@ if (res.has_value()) { /* consume *res */ }
 
 **Kind:** `Function` | **Ordinal:** `1144` | **RVA:** `0xCC80` | **CC:** `stdcall` | **x86 stack:** `36B`
 
-Executes Windows Security/SCM host `local get condition for string` operation in `sechost.dll`; delegates to `kernelbase!LocalAlloc`, `ntdll!iswctype`, `sechost!GetOperatorIndexByName`, `ntdll!memmove`; reaches syscall(s) `NtAlertThreadByThreadIdEx`, `NtAllocateVirtualMemory`, `NtContinueEx`.
+Routine `LocalGetConditionForString` in the Security and Service Control Manager host (`sechost.dll`) implements local get condition for string; invokes `kernelbase!LocalAlloc`, `ntdll!iswctype`, `sechost!GetOperatorIndexByName`; reaches syscall(s) `NtAlertThreadByThreadIdEx`, `NtAllocateVirtualMemory`.
 
 - **Internal Behavior / Modes:** Dynamically allocates temporary or output heap memory; Validates nullable/required pointer parameter(s) before body execution.
 - **Direct Callees:** `kernelbase!LocalAlloc`, `ntdll!iswctype`, `sechost!GetOperatorIndexByName`, `ntdll!memmove`, `kernelbase!LocalFree`, `sechost!GetOperatorIndexByToken`, `sechost!AppendCondition`, `sechost!IsArrayType`, `sechost!GetOperandValue`, `sechost!IsValueSizeFixed`
@@ -3730,7 +3730,7 @@ Executes Windows Security/SCM host `local get condition for string` operation in
 | # | Parameter | Type | Dir | Size (x64/x86) | Description |
 | ---: | :--- | :--- | :---: | :---: | :--- |
 | 0 | `string1` | `wchar_t*` | `in, opt` | `8/4B` | Pointer to a writable UTF-16LE wide-character buffer for string1. |
-| 1 | `contextValue` | `std::uintptr_t` | `in, opt` | `8/4B` | Value parameter (`std::uintptr_t`) specifying context value. |
+| 1 | `secAttribute` | `std::uintptr_t` | `in, opt` | `8/4B` | `std::uintptr_t` service and security argument consumed by `LocalGetConditionForString` when dispatching through `LocalAlloc`. |
 | 2 | `outPointer` | `void**` | `out` | `8/4B` | Address of a pointer variable (`void**`) that receives the returned out pointer. |
 | 3 | `outSize` | `std::size_t*` | `inout` | `8/4B` | Pointer (`std::size_t*`) to caller-supplied storage receiving out size on output. |
 | 4 | `context` | `void*` | `in, opt` | `8/4B` | Pointer (`void*`) referencing context storage. |
@@ -3753,7 +3753,7 @@ if (res.has_value()) { /* consume *res */ }
 
 **Kind:** `Function` | **Ordinal:** `1145` | **RVA:** `0x30000` | **CC:** `stdcall` | **x86 stack:** `12B`
 
-Executes Windows Security/SCM host `local get referenced token types for condition` operation in `sechost.dll`; delegates to `sechost!LocalpGetStringForCondition`, `kernelbase!LocalFree`; reaches syscall(s) `NtAlertThreadByThreadIdEx`, `NtAllocateVirtualMemory`, `NtContinueEx`.
+Routine `LocalGetReferencedTokenTypesForCondition` in the Security and Service Control Manager host (`sechost.dll`) implements local get referenced token types for condition; invokes `sechost!LocalpGetStringForCondition`, `kernelbase!LocalFree`; reaches syscall(s) `NtAlertThreadByThreadIdEx`, `NtAllocateVirtualMemory`.
 
 - **Internal Behavior / Modes:** Validates nullable/required pointer parameter(s) before body execution.
 - **Direct Callees:** `sechost!LocalpGetStringForCondition`, `kernelbase!LocalFree`
@@ -3763,9 +3763,9 @@ Executes Windows Security/SCM host `local get referenced token types for conditi
 
 | # | Parameter | Type | Dir | Size (x64/x86) | Description |
 | ---: | :--- | :--- | :---: | :---: | :--- |
-| 0 | `outValue` | `std::uint32_t*` | `out` | `8/4B` | Pointer (`std::uint32_t*`) to caller-supplied storage receiving out value on output. |
+| 0 | `secValueOut` | `std::uint32_t*` | `out` | `8/4B` | `std::uint32_t*` argument forwarded by `LocalGetReferencedTokenTypesForCondition` directly into `LocalpGetStringForCondition` (slot 0) during service and security processing. |
 | 1 | `flags` | `std::uint32_t` | `in` | `4/4B` | Bitmask or mode selector (`std::uint32_t`) controlling flags behavior. |
-| 2 | `outValue2` | `std::uint32_t*` | `out` | `8/4B` | Pointer (`std::uint32_t*`) to caller-supplied storage receiving out value2 on output. |
+| 2 | `secValueOutPrimary` | `std::uint32_t*` | `out` | `8/4B` | `std::uint32_t*` argument forwarded by `LocalGetReferencedTokenTypesForCondition` directly into `LocalpGetStringForCondition` (slot 3) during service and security processing. |
 
 - **Returns:** `std::uint32_t`: Win32/RPC/DNS status code (`0` = `ERROR_SUCCESS`) or boolean/count.
 - **Possible Error / Status Codes:** `ERROR_INVALID_HANDLE`, `STATUS_INVALID_PARAMETER`, `STATUS_RETURN_ADDRESS_HIJACK_ATTEMPT`, `STATUS_NOT_SUPPORTED`, `STATUS_NOT_IMPLEMENTED`, `STATUS_RESOURCE_NOT_OWNED`, `STATUS_THREAD_IS_TERMINATING`, `STATUS_SUCCESS`, `STATUS_ACCESS_DENIED`
@@ -3780,7 +3780,7 @@ if (res.has_value()) { /* consume *res */ }
 
 **Kind:** `Function` | **Ordinal:** `1146` | **RVA:** `0xCB20` | **CC:** `stdcall` | **x86 stack:** `32B`
 
-Executes Windows Security/SCM host `local get sid for string` operation in `sechost.dll`; delegates to `sechost!LookupSidInTable`, `sechost!LocalpConvertStringSidToSid`, `ntdll!RtlNtStatusToDosError`, `kernelbase!GetLastError`; reaches syscall(s) `NtAlertThreadByThreadIdEx`, `NtQueryVirtualMemory`, `NtSetInformationThread`; propagates failure codes via `SetLastError()`.
+Routine `LocalGetSidForString` in the Security and Service Control Manager host (`sechost.dll`) implements local get SID for string; invokes `sechost!LookupSidInTable`, `sechost!LocalpConvertStringSidToSid`, `ntdll!RtlSetLastWin32Error`; reaches syscall(s) `NtAlertThreadByThreadIdEx`, `NtQueryVirtualMemory`.
 
 - **Internal Behavior / Modes:** Maps `NTSTATUS` to Win32 error code via `RtlNtStatusToDosError`; Validates nullable/required pointer parameter(s) before body execution.
 - **Direct Callees:** `sechost!LookupSidInTable`, `sechost!LocalpConvertStringSidToSid`, `ntdll!RtlSetLastWin32Error`, `ntdll!RtlNtStatusToDosError`, `kernelbase!GetLastError`
@@ -3812,7 +3812,7 @@ if (res.has_value()) { /* consume *res */ }
 
 **Kind:** `Function` | **Ordinal:** `1147` | **RVA:** `0x28DB0` | **CC:** `stdcall` | **x86 stack:** `28B`
 
-Executes Windows Security/SCM host `local get string for condition` operation in `sechost.dll`; delegates to `sechost!LocalpGetStringForCondition`.
+Routine `LocalGetStringForCondition` in the Security and Service Control Manager host (`sechost.dll`) implements local get string for condition; invokes `sechost!LocalpGetStringForCondition`.
 
 - **Internal Behavior / Modes:** Straight-line execution (~14 decompiled lines, zero internal branches).
 - **Direct Callees:** `sechost!LocalpGetStringForCondition`
@@ -3821,7 +3821,7 @@ Executes Windows Security/SCM host `local get string for condition` operation in
 
 | # | Parameter | Type | Dir | Size (x64/x86) | Description |
 | ---: | :--- | :--- | :---: | :---: | :--- |
-| 0 | `outValue` | `std::uint32_t*` | `out` | `8/4B` | Pointer (`std::uint32_t*`) to caller-supplied storage receiving out value on output. |
+| 0 | `secValueOut` | `std::uint32_t*` | `out` | `8/4B` | `std::uint32_t*` argument forwarded by `LocalGetStringForCondition` directly into `LocalpGetStringForCondition` (slot 0) during service and security processing. |
 | 1 | `flags` | `std::uint32_t` | `in` | `4/4B` | Bitmask or mode selector (`std::uint32_t`) controlling flags behavior. |
 | 2 | `wideBuffer` | `wchar_t*` | `inout` | `8/4B` | Pointer to a writable UTF-16LE wide-character buffer for wide buffer. |
 | 3 | `context` | `void*` | `in, opt` | `8/4B` | Pointer (`void*`) referencing context storage. |
@@ -3842,7 +3842,7 @@ if (res.has_value()) { /* consume *res */ }
 
 **Kind:** `Function` | **Ordinal:** `1148` | **RVA:** `0x1C1F0` | **CC:** `stdcall` | **x86 stack:** `28B`
 
-Executes Windows Security/SCM host `local get string for relative attribute` operation in `sechost.dll`; delegates to `ntdll!_ultow`, `sechost!RtlStringCbLengthW`, `sechost!EncodeAttributeName`, `sechost!LocalGetStringForSid`; reaches syscall(s) `NtAlertThreadByThreadIdEx`, `NtAllocateVirtualMemory`, `NtContinueEx`.
+Routine `LocalGetStringForRelativeAttribute` in the Security and Service Control Manager host (`sechost.dll`) implements local get string for relative attribute; invokes `ntdll!memset`, `ntdll!_ultow`, `sechost!RtlStringCbLengthW`; reaches syscall(s) `NtAlertThreadByThreadIdEx`, `NtAllocateVirtualMemory`.
 
 - **Internal Behavior / Modes:** Dispatches `switch (v12)` across 6 case(s) (incl. `1`, `2`, `6`, `3`, `5`, `16`); Dynamically allocates temporary or output heap memory.
 - **Direct Callees:** `ntdll!memset`, `ntdll!_ultow`, `sechost!RtlStringCbLengthW`, `sechost!EncodeAttributeName`, `sechost!LocalGetStringForSid`, `kernelbase!LocalFree`, `ntdll!_ui64tow_s`, `ntdll!_i64tow_s`, `kernelbase!LocalAlloc`, `ntdll!memmove`
@@ -3852,7 +3852,7 @@ Executes Windows Security/SCM host `local get string for relative attribute` ope
 
 | # | Parameter | Type | Dir | Size (x64/x86) | Description |
 | ---: | :--- | :--- | :---: | :---: | :--- |
-| 0 | `outValue` | `std::uint32_t*` | `out` | `8/4B` | Pointer (`std::uint32_t*`) to caller-supplied storage receiving out value on output. |
+| 0 | `secValueOut` | `std::uint32_t*` | `out` | `8/4B` | Writable `std::uint32_t*` destination populated by `LocalGetStringForRelativeAttribute` with service and security output data. |
 | 1 | `flags` | `std::uint32_t` | `in` | `4/4B` | Bitmask or mode selector (`std::uint32_t`) controlling flags behavior. |
 | 2 | `context` | `void*` | `in, opt` | `8/4B` | Pointer (`void*`) referencing context storage. |
 | 3 | `sid` | `void*` | `in` | `8/4B` | Pointer (`void*`) referencing sid storage. |
@@ -3873,7 +3873,7 @@ if (res.has_value()) { /* consume *res */ }
 
 **Kind:** `Function` | **Ordinal:** `1149` | **RVA:** `0x47EC0` | **CC:** `stdcall` | **x86 stack:** `20B`
 
-Executes Windows Security/SCM host `local rpc binding create with security` operation in `sechost.dll`; delegates to `sechost!StringEndsWith`, `sechost!QueryTransientObjectSecurityDescriptor`, `rpcrt4!RpcBindingCreateW`, `rpcrt4!RpcBindingBind`; reaches syscall(s) `NtAlertThreadByThreadIdEx`, `NtContinueEx`, `NtProtectVirtualMemory`.
+Routine `LocalRpcBindingCreateWithSecurity` in the Security and Service Control Manager host (`sechost.dll`) implements local RPC binding create with security; invokes `sechost!StringEndsWith`, `sechost!QueryTransientObjectSecurityDescriptor`, `rpcrt4!RpcBindingCreateW`; reaches syscall(s) `NtAlertThreadByThreadIdEx`, `NtContinueEx`.
 
 - **Internal Behavior / Modes:** Validates nullable/required pointer parameter(s) before body execution.
 - **Direct Callees:** `sechost!StringEndsWith`, `sechost!QueryTransientObjectSecurityDescriptor`, `rpcrt4!RpcBindingCreateW`, `rpcrt4!RpcBindingBind`, `sechost!FreeTransientObjectSecurityDescriptor`
@@ -3899,7 +3899,7 @@ if (res.has_value() && (*res != 0)) { /* consume *res */ }
 
 **Kind:** `Function` | **Ordinal:** `1150` | **RVA:** `0x48070` | **CC:** `stdcall` | **x86 stack:** `8B`
 
-Executes Windows Security/SCM host `local rpc binding set auth info ex` operation in `sechost.dll`; delegates to `sechost!StringEndsWith`, `sechost!QueryTransientObjectSecurityDescriptor`, `rpcrt4!RpcBindingSetAuthInfoExW`, `sechost!FreeTransientObjectSecurityDescriptor`; reaches syscall(s) `NtAlertThreadByThreadIdEx`, `NtContinueEx`, `NtProtectVirtualMemory`.
+Routine `LocalRpcBindingSetAuthInfoEx` in the Security and Service Control Manager host (`sechost.dll`) implements local RPC binding set auth info extended; invokes `sechost!StringEndsWith`, `sechost!QueryTransientObjectSecurityDescriptor`, `rpcrt4!RpcBindingSetAuthInfoExW`; reaches syscall(s) `NtAlertThreadByThreadIdEx`, `NtContinueEx`.
 
 - **Internal Behavior / Modes:** Validates nullable/required pointer parameter(s) before body execution.
 - **Direct Callees:** `sechost!StringEndsWith`, `sechost!QueryTransientObjectSecurityDescriptor`, `rpcrt4!RpcBindingSetAuthInfoExW`, `sechost!FreeTransientObjectSecurityDescriptor`
@@ -3922,7 +3922,7 @@ if (res.has_value() && (*res != 0)) { /* consume *res */ }
 
 **Kind:** `Function` | **Ordinal:** `1151` | **RVA:** `0x26D70` | **CC:** `stdcall` | **x86 stack:** `24B`
 
-Looks up account name local a within the Windows Security/SCM host (ANSI narrow-character variant); delegates to `ntdll!RtlInitAnsiString`, `ntdll!RtlAnsiStringToUnicodeString`, `kernelbase!LocalAlloc`, `sechost!LookupAccountNameInternal`; reaches syscall(s) `NtAlertThreadByThreadIdEx`, `NtAllocateVirtualMemory`, `NtContinueEx`; propagates failure codes via `SetLastError()`.
+Routine `LookupAccountNameLocalA` in the Security and Service Control Manager host (`sechost.dll`) looks up account name local (ANSI multi-byte variant); invokes `ntdll!RtlInitAnsiString`, `ntdll!RtlAnsiStringToUnicodeString`, `kernelbase!LocalAlloc`; reaches syscall(s) `NtAlertThreadByThreadIdEx`, `NtAllocateVirtualMemory`.
 
 - **Internal Behavior / Modes:** Converts narrow/ANSI string input to UTF-16 `UNICODE_STRING` before delegating to the wide implementation; Translates failing `NTSTATUS` into Win32 `GetLastError()` via `BaseSetLastNTError`; Dynamically allocates temporary or output heap memory.
 - **Direct Callees:** `ntdll!RtlInitAnsiString`, `ntdll!RtlAnsiStringToUnicodeString`, `kernelbase!LocalAlloc`, `sechost!LookupAccountNameInternal`, `ntdll!RtlInitUnicodeString`, `ntdll!RtlUnicodeStringToAnsiString`, `kernelbase!LocalFree`, `ntdll!RtlFreeAnsiString`, `sechost!BaseSetLastNTError`
@@ -3953,7 +3953,7 @@ if (res.has_value() && (*res != 0)) { /* consume *res */ }
 
 **Kind:** `Function` | **Ordinal:** `1152` | **RVA:** `0x171A0` | **CC:** `stdcall` | **x86 stack:** `24B`
 
-Looks up account name local w within the Windows Security/SCM host (UTF-16 wide-character variant); delegates to `sechost!LookupAccountNameInternal`.
+Routine `LookupAccountNameLocalW` in the Security and Service Control Manager host (`sechost.dll`) looks up account name local (UTF-16 wide-character variant); invokes `sechost!LookupAccountNameInternal`.
 
 - **Internal Behavior / Modes:** Straight-line execution (~13 decompiled lines, zero internal branches).
 - **Direct Callees:** `sechost!LookupAccountNameInternal`
@@ -4093,7 +4093,7 @@ if (res.has_value() && (*res != 0)) { /* consume *res */ }
 
 **Kind:** `Function` | **Ordinal:** `1157` | **RVA:** `0x58E10` | **CC:** `stdcall` | **x86 stack:** `16B`
 
-Creates secret within the Local Security Authority; delegates to `sechost!LsapCreatePrivateSecretHandleFromPrivateHandle`, `sechost!LsapClientEncryptRPCUnicodeStringAes`, `rpcrt4!NdrClientCall3`, `rpcrt4!I_RpcMapWin32Status`.
+Routine `LsaCreateSecret` in the Security and Service Control Manager host (`sechost.dll`) creates secret; invokes `sechost!LsapCreatePrivateSecretHandleFromPrivateHandle`, `sechost!LsapClientEncryptRPCUnicodeStringAes`, `rpcrt4!NdrClientCall3`; reports status codes such as `STATUS_INVALID_HANDLE`.
 
 - **Internal Behavior / Modes:** Marshals arguments over RPC client stub (`NdrClientCall*`); Validates nullable/required pointer parameter(s) before body execution.
 - **Direct Callees:** `sechost!LsapCreatePrivateSecretHandleFromPrivateHandle`, `sechost!LsapClientEncryptRPCUnicodeStringAes`, `rpcrt4!NdrClientCall3`, `rpcrt4!I_RpcMapWin32Status`, `sechost!LsapFreePrivateHandle`, `sechost!LsapFreeAesCipherValue`
@@ -4219,7 +4219,7 @@ if (res.has_value() && (*res != 0)) { /* consume *res */ }
 
 **Kind:** `Function` | **Ordinal:** `1162` | **RVA:** `0x1F640` | **CC:** `stdcall` | **x86 stack:** `40B`
 
-Executes Local Security Authority `ic lookup names` operation in `sechost.dll`; delegates to `rpcrt4!NdrClientCall3`, `rpcrt4!I_RpcMapWin32Status`, `sechost!LsarLookupNames2`, `sechost!LsarLookupNames`; reaches syscall(s) `NtAlertThreadByThreadIdEx`, `NtAllocateVirtualMemory`, `NtContinueEx`.
+Routine `LsaICLookupNames` in the Security and Service Control Manager host (`sechost.dll`) implements IC lookup names; invokes `rpcrt4!NdrClientCall3`, `rpcrt4!I_RpcMapWin32Status`, `sechost!LsarLookupNames2`; reaches syscall(s) `NtAlertThreadByThreadIdEx`, `NtAllocateVirtualMemory`.
 
 - **Internal Behavior / Modes:** Marshals arguments over RPC client stub (`NdrClientCall*`); Dynamically allocates temporary or output heap memory.
 - **Direct Callees:** `rpcrt4!NdrClientCall3`, `rpcrt4!I_RpcMapWin32Status`, `sechost!LsarLookupNames2`, `sechost!LsarLookupNames`, `kernelbase!LocalAlloc`, `ntdll!memset`, `ntdll!RtlLengthSid`, `ntdll!RtlCopySid`, `ntdll!RtlSubAuthorityCountSid`, `ntdll!RtlSubAuthoritySid`
@@ -4237,7 +4237,7 @@ Executes Local Security Authority `ic lookup names` operation in `sechost.dll`; 
 | 5 | `sids` | `void*` | `out` | `8/4B` | Pointer (`void*`) to caller-supplied storage receiving sids on output. |
 | 6 | `value` | `std::int32_t` | `in` | `4/4B` | Value parameter (`std::int32_t`) specifying value. |
 | 7 | `ch` | `char` | `in` | `1/1B` | Value parameter (`char`) specifying ch. |
-| 8 | `contextValue` | `std::uintptr_t` | `in, opt` | `8/4B` | Value parameter (`std::uintptr_t`) specifying context value. |
+| 8 | `securitySubject` | `std::uintptr_t` | `in, opt` | `8/4B` | `std::uintptr_t` argument forwarded by `LsaICLookupNames` directly into `NdrClientCall3` (slot 9) during security descriptor, token, or audit processing. |
 | 9 | `destinationSid` | `void*` | `in, opt` | `8/4B` | Pointer (`void*`) referencing destination sid storage. |
 
 - **Returns:** `std::int32_t`: Win32/RPC/DNS status code (`0` = `ERROR_SUCCESS`) or boolean/count.
@@ -4251,7 +4251,7 @@ if (res.has_value() && (*res != 0)) { /* consume *res */ }
 
 **Kind:** `Function` | **Ordinal:** `1163` | **RVA:** `0x58460` | **CC:** `stdcall` | **x86 stack:** `48B`
 
-Executes Local Security Authority `ic lookup names with creds` operation in `sechost.dll`; delegates to `sechost!LsapCreateBindingHandleWithCreds`, `rpcrt4!NdrClientCall3`, `rpcrt4!I_RpcMapWin32Status`, `rpcrt4!RpcBindingFree`.
+Routine `LsaICLookupNamesWithCreds` in the Security and Service Control Manager host (`sechost.dll`) implements IC lookup names with creds; invokes `sechost!LsapCreateBindingHandleWithCreds`, `rpcrt4!NdrClientCall3`, `rpcrt4!I_RpcMapWin32Status`; reports status codes such as `STATUS_INVALID_PARAMETER`, `STATUS_NOT_SUPPORTED`.
 
 - **Internal Behavior / Modes:** Marshals arguments over RPC client stub (`NdrClientCall*`); Validates nullable/required pointer parameter(s) before body execution.
 - **Direct Callees:** `sechost!LsapCreateBindingHandleWithCreds`, `rpcrt4!NdrClientCall3`, `rpcrt4!I_RpcMapWin32Status`, `rpcrt4!RpcBindingFree`
@@ -4267,11 +4267,11 @@ Executes Local Security Authority `ic lookup names with creds` operation in `sec
 | 4 | `context` | `void*` | `in, opt` | `8/4B` | Pointer (`void*`) referencing context storage. |
 | 5 | `authzSvc` | `std::uint32_t` | `in` | `4/4B` | Value parameter (`std::uint32_t`) specifying authz svc. |
 | 6 | `value` | `std::int32_t` | `in` | `4/4B` | Value parameter (`std::int32_t`) specifying value. |
-| 7 | `contextValue` | `std::uintptr_t` | `in, opt` | `8/4B` | Value parameter (`std::uintptr_t`) specifying context value. |
+| 7 | `securityExtra` | `std::uintptr_t` | `in, opt` | `8/4B` | `std::uintptr_t` argument forwarded by `LsaICLookupNamesWithCreds` directly into `NdrClientCall3` (slot 5) during security descriptor, token, or audit processing. |
 | 8 | `outQword` | `std::uint64_t*` | `out` | `8/4B` | Pointer (`std::uint64_t*`) to caller-supplied storage receiving out qword on output. |
 | 9 | `outQword2` | `std::uint64_t*` | `out` | `8/4B` | Pointer (`std::uint64_t*`) to caller-supplied storage receiving out qword2 on output. |
 | 10 | `value2` | `std::int32_t` | `in` | `4/4B` | Value parameter (`std::int32_t`) specifying value2. |
-| 11 | `outValue` | `std::uint32_t*` | `out` | `8/4B` | Pointer (`std::uint32_t*`) to caller-supplied storage receiving out value on output. |
+| 11 | `securityValueOut` | `std::uint32_t*` | `out` | `8/4B` | `std::uint32_t*` argument forwarded by `LsaICLookupNamesWithCreds` directly into `NdrClientCall3` (slot 9) during security descriptor, token, or audit processing. |
 
 - **Returns:** `std::int32_t`: Win32/RPC/DNS status code (`0` = `ERROR_SUCCESS`) or boolean/count.
 - **Possible Error / Status Codes:** `STATUS_INVALID_PARAMETER`, `STATUS_NOT_SUPPORTED`, `STATUS_INVALID_NETWORK_RESPONSE`
@@ -4287,7 +4287,7 @@ if (res.has_value() && (*res != 0)) { /* consume *res */ }
 
 **Kind:** `Function` | **Ordinal:** `1164` | **RVA:** `0x26150` | **CC:** `stdcall` | **x86 stack:** `36B`
 
-Executes Local Security Authority `ic lookup sids` operation in `sechost.dll`; delegates to `sechost!LsarLookupSids2`, `kernelbase!LocalFree`, `rpcrt4!I_RpcMapWin32Status`, `sechost!LsarLookupSids`; reaches syscall(s) `NtAlertThreadByThreadIdEx`, `NtAllocateVirtualMemory`, `NtContinueEx`.
+Routine `LsaICLookupSids` in the Security and Service Control Manager host (`sechost.dll`) implements IC lookup sids; invokes `sechost!LsarLookupSids2`, `kernelbase!LocalFree`, `rpcrt4!I_RpcMapWin32Status`; reaches syscall(s) `NtAlertThreadByThreadIdEx`, `NtAllocateVirtualMemory`.
 
 - **Internal Behavior / Modes:** Dynamically allocates temporary or output heap memory; Validates nullable/required pointer parameter(s) before body execution.
 - **Direct Callees:** `sechost!LsarLookupSids2`, `kernelbase!LocalFree`, `rpcrt4!I_RpcMapWin32Status`, `sechost!LsarLookupSids`, `kernelbase!LocalAlloc`, `ntdll!memset`, `ntdll!memmove`, `sechost!LsapVerifyReturnedNames`
@@ -4304,8 +4304,8 @@ Executes Local Security Authority `ic lookup sids` operation in `sechost.dll`; d
 | 4 | `context` | `void*` | `in, opt` | `8/4B` | Pointer (`void*`) referencing context storage. |
 | 5 | `value` | `std::int32_t` | `in` | `4/4B` | Value parameter (`std::int32_t`) specifying value. |
 | 6 | `lookupOptions` | `std::int32_t` | `in` | `4/4B` | Bitmask or mode selector (`std::int32_t`) controlling lookup options behavior. |
-| 7 | `contextValue` | `std::uintptr_t` | `in, opt` | `8/4B` | Value parameter (`std::uintptr_t`) specifying context value. |
-| 8 | `outValue` | `std::uint32_t*` | `out` | `8/4B` | Pointer (`std::uint32_t*`) to caller-supplied storage receiving out value on output. |
+| 7 | `securityExtra` | `std::uintptr_t` | `in, opt` | `8/4B` | `std::uintptr_t` argument forwarded by `LsaICLookupSids` directly into `LsarLookupSids2` (slot 5) during security descriptor, token, or audit processing. |
+| 8 | `securityValueOut` | `std::uint32_t*` | `out` | `8/4B` | Writable `std::uint32_t*` destination populated by `LsaICLookupSids` with security descriptor, token, or audit output data. |
 
 - **Returns:** `std::int32_t`: Win32/RPC/DNS status code (`0` = `ERROR_SUCCESS`) or boolean/count.
 - **Possible Error / Status Codes:** `ERROR_INVALID_HANDLE`, `ERROR_INVALID_PARAMETER`, `ERROR_NOT_ENOUGH_MEMORY`, `STATUS_INVALID_HANDLE`, `STATUS_INVALID_PARAMETER`, `STATUS_TOO_MANY_SIDS`, `STATUS_INSUFFICIENT_RESOURCES`, `STATUS_RETURN_ADDRESS_HIJACK_ATTEMPT`, `STATUS_NOT_SUPPORTED`, `STATUS_NOT_IMPLEMENTED`, `STATUS_RESOURCE_NOT_OWNED`, `STATUS_THREAD_IS_TERMINATING`, `STATUS_SUCCESS`, `STATUS_ACCESS_DENIED`
@@ -4319,7 +4319,7 @@ if (res.has_value() && (*res != 0)) { /* consume *res */ }
 
 **Kind:** `Function` | **Ordinal:** `1165` | **RVA:** `0x58640` | **CC:** `stdcall` | **x86 stack:** `48B`
 
-Executes Local Security Authority `ic lookup sids with creds` operation in `sechost.dll`; delegates to `sechost!LsapCreateBindingHandleWithCreds`, `rpcrt4!NdrClientCall3`, `rpcrt4!I_RpcMapWin32Status`, `sechost!LsapVerifyReturnedNames`; reaches syscall(s) `NtAlertThreadByThreadIdEx`, `NtAllocateVirtualMemory`, `NtContinueEx`.
+Routine `LsaICLookupSidsWithCreds` in the Security and Service Control Manager host (`sechost.dll`) implements IC lookup sids with creds; invokes `sechost!LsapCreateBindingHandleWithCreds`, `rpcrt4!NdrClientCall3`, `rpcrt4!I_RpcMapWin32Status`; reaches syscall(s) `NtAlertThreadByThreadIdEx`, `NtAllocateVirtualMemory`.
 
 - **Internal Behavior / Modes:** Marshals arguments over RPC client stub (`NdrClientCall*`); Validates nullable/required pointer parameter(s) before body execution.
 - **Direct Callees:** `sechost!LsapCreateBindingHandleWithCreds`, `rpcrt4!NdrClientCall3`, `rpcrt4!I_RpcMapWin32Status`, `sechost!LsapVerifyReturnedNames`, `kernelbase!LocalFree`, `rpcrt4!RpcBindingFree`
@@ -4336,11 +4336,11 @@ Executes Local Security Authority `ic lookup sids with creds` operation in `sech
 | 4 | `context` | `void*` | `in, opt` | `8/4B` | Pointer (`void*`) referencing context storage. |
 | 5 | `authzSvc` | `std::uint32_t` | `in` | `4/4B` | Value parameter (`std::uint32_t`) specifying authz svc. |
 | 6 | `value` | `std::int32_t` | `in` | `4/4B` | Value parameter (`std::int32_t`) specifying value. |
-| 7 | `contextValue` | `std::uintptr_t` | `in, opt` | `8/4B` | Value parameter (`std::uintptr_t`) specifying context value. |
+| 7 | `securityExtra` | `std::uintptr_t` | `in, opt` | `8/4B` | `std::uintptr_t` security descriptor, token, or audit argument consumed by `LsaICLookupSidsWithCreds` when dispatching through `LsapCreateBindingHandleWithCreds`. |
 | 8 | `context2` | `void*` | `in, opt` | `8/4B` | Pointer (`void*`) referencing context2 storage. |
 | 9 | `context3` | `void*` | `in, opt` | `8/4B` | Pointer (`void*`) referencing context3 storage. |
 | 10 | `value2` | `std::int32_t` | `in` | `4/4B` | Value parameter (`std::int32_t`) specifying value2. |
-| 11 | `outValue` | `std::uint32_t*` | `out` | `8/4B` | Pointer (`std::uint32_t*`) to caller-supplied storage receiving out value on output. |
+| 11 | `securityValueOut` | `std::uint32_t*` | `out` | `8/4B` | `std::uint32_t*` argument forwarded by `LsaICLookupSidsWithCreds` directly into `NdrClientCall3` (slot 8) during security descriptor, token, or audit processing. |
 
 - **Returns:** `std::int32_t`: Win32/RPC/DNS status code (`0` = `ERROR_SUCCESS`) or boolean/count.
 - **Possible Error / Status Codes:** `ERROR_INVALID_HANDLE`, `STATUS_INVALID_PARAMETER`, `STATUS_NOT_SUPPORTED`, `STATUS_RETURN_ADDRESS_HIJACK_ATTEMPT`, `STATUS_NOT_IMPLEMENTED`, `STATUS_RESOURCE_NOT_OWNED`, `STATUS_THREAD_IS_TERMINATING`, `STATUS_SUCCESS`, `STATUS_ACCESS_DENIED`
@@ -4354,7 +4354,7 @@ if (res.has_value() && (*res != 0)) { /* consume *res */ }
 
 **Kind:** `Function` | **Ordinal:** `1166` | **RVA:** `0x589A0` | **CC:** `stdcall` | **x86 stack:** `24B`
 
-Executes Local Security Authority `i open policy with creds` operation in `sechost.dll`; delegates to `sechost!LsapCreatePrivateHandleFromString`, `sechost!LsaICOpenPolicyWithCreds`, `sechost!LsapFreePrivateHandle`.
+Routine `LsaIOpenPolicyWithCreds` in the Security and Service Control Manager host (`sechost.dll`) implements i open policy with creds; invokes `sechost!LsapCreatePrivateHandleFromString`, `sechost!LsaICOpenPolicyWithCreds`, `sechost!LsapFreePrivateHandle`; reports status codes such as `STATUS_INVALID_PARAMETER`.
 
 - **Internal Behavior / Modes:** Validates nullable/required pointer parameter(s) before body execution.
 - **Direct Callees:** `sechost!LsapCreatePrivateHandleFromString`, `sechost!LsaICOpenPolicyWithCreds`, `sechost!LsapFreePrivateHandle`
@@ -4366,7 +4366,7 @@ Executes Local Security Authority `i open policy with creds` operation in `secho
 | 0 | `systemName` | `wchar_t**` | `out` | `8/4B` | Address of a pointer variable (`wchar_t**`) that receives the returned system name. |
 | 1 | `outputWords` | `std::uint16_t*` | `out` | `8/4B` | Pointer to a writable UTF-16LE wide-character buffer for output words. |
 | 2 | `context` | `void*` | `in, opt` | `8/4B` | Pointer (`void*`) referencing context storage. |
-| 3 | `contextValue` | `std::uintptr_t` | `in, opt` | `8/4B` | Value parameter (`std::uintptr_t`) specifying context value. |
+| 3 | `securityState` | `std::uintptr_t` | `in, opt` | `8/4B` | `std::uintptr_t` argument forwarded by `LsaIOpenPolicyWithCreds` directly into `LsaICOpenPolicyWithCreds` (slot 3) during security descriptor, token, or audit processing. |
 | 4 | `value` | `std::int32_t` | `in` | `4/4B` | Value parameter (`std::int32_t`) specifying value. |
 | 5 | `context2` | `void*` | `in, opt` | `8/4B` | Pointer (`void*`) referencing context2 storage. |
 
@@ -4382,7 +4382,7 @@ if (res.has_value() && (*res != 0)) { /* consume *res */ }
 
 **Kind:** `Function` | **Ordinal:** `1167` | **RVA:** `0x18110` | **CC:** `stdcall` | **x86 stack:** `4B`
 
-Looks up close within the Local Security Authority; delegates to `rpcrt4!NdrClientCall3`, `rpcrt4!I_RpcMapWin32Status`, `rpcrt4!RpcSsDestroyClientContext`.
+Routine `LsaLookupClose` in the Security and Service Control Manager host (`sechost.dll`) looks up close; invokes `rpcrt4!NdrClientCall3`, `rpcrt4!I_RpcMapWin32Status`, `rpcrt4!RpcSsDestroyClientContext`.
 
 - **Internal Behavior / Modes:** Marshals arguments over RPC client stub (`NdrClientCall*`).
 - **Direct Callees:** `rpcrt4!NdrClientCall3`, `rpcrt4!I_RpcMapWin32Status`, `rpcrt4!RpcSsDestroyClientContext`
@@ -4404,7 +4404,7 @@ if (res.has_value() && (*res != 0)) { /* consume *res */ }
 
 **Kind:** `Function` | **Ordinal:** `1168` | **RVA:** `0x204B0` | **CC:** `stdcall` | **x86 stack:** `4B`
 
-Looks up free memory within the Local Security Authority; delegates to `kernelbase!LocalFree` (frees the specified local memory object and invalidates its handle); reaches syscall(s) `NtAlertThreadByThreadIdEx`, `NtAllocateVirtualMemory`, `NtContinueEx`.
+Routine `LsaLookupFreeMemory` in the Security and Service Control Manager host (`sechost.dll`) looks up free memory; invokes `kernelbase!LocalFree`; reaches syscall(s) `NtAlertThreadByThreadIdEx`, `NtAllocateVirtualMemory`.
 
 - **Internal Behavior / Modes:** Trivial constant-return stub returning `STATUS_SUCCESS`.
 - **Direct Callees:** `kernelbase!LocalFree`
@@ -4427,7 +4427,7 @@ if (res.has_value() && (*res != 0)) { /* consume *res */ }
 
 **Kind:** `Function` | **Ordinal:** `1169` | **RVA:** `0x170A0` | **CC:** `stdcall` | **x86 stack:** `12B`
 
-Looks up get domain info within the Local Security Authority; delegates to `rpcrt4!NdrClientCall3`, `kernelbase!LocalFree`, `rpcrt4!I_RpcMapWin32Status`; reaches syscall(s) `NtAlertThreadByThreadIdEx`, `NtAllocateVirtualMemory`, `NtContinueEx`.
+Routine `LsaLookupGetDomainInfo` in the Security and Service Control Manager host (`sechost.dll`) looks up get domain info; invokes `rpcrt4!NdrClientCall3`, `kernelbase!LocalFree`, `rpcrt4!I_RpcMapWin32Status`; reaches syscall(s) `NtAlertThreadByThreadIdEx`, `NtAllocateVirtualMemory`.
 
 - **Internal Behavior / Modes:** Marshals arguments over RPC client stub (`NdrClientCall*`).
 - **Direct Callees:** `rpcrt4!NdrClientCall3`, `kernelbase!LocalFree`, `rpcrt4!I_RpcMapWin32Status`
@@ -4453,7 +4453,7 @@ if (res.has_value() && (*res != 0)) { /* consume *res */ }
 
 **Kind:** `Function` | **Ordinal:** `1170` | **RVA:** `0x268A0` | **CC:** `stdcall` | **x86 stack:** `12B`
 
-Looks up manage sid name mapping within the Local Security Authority; delegates to `kernelbase!LocalAlloc`, `rpcrt4!NdrClientCall3`, `rpcrt4!I_RpcMapWin32Status`, `sechost!LsapValidateOutput_LsarManageSidNameMapping`; reaches syscall(s) `NtAlertThreadByThreadIdEx`, `NtAllocateVirtualMemory`, `NtContinueEx`.
+Routine `LsaLookupManageSidNameMapping` in the Security and Service Control Manager host (`sechost.dll`) looks up manage SID name mapping; invokes `kernelbase!LocalAlloc`, `rpcrt4!NdrClientCall3`, `rpcrt4!I_RpcMapWin32Status`; reaches syscall(s) `NtAlertThreadByThreadIdEx`, `NtAllocateVirtualMemory`.
 
 - **Internal Behavior / Modes:** Marshals arguments over RPC client stub (`NdrClientCall*`); Dynamically allocates temporary or output heap memory.
 - **Direct Callees:** `kernelbase!LocalAlloc`, `rpcrt4!NdrClientCall3`, `rpcrt4!I_RpcMapWin32Status`, `sechost!LsapValidateOutput_LsarManageSidNameMapping`, `kernelbase!LocalFree`
@@ -4463,8 +4463,8 @@ Looks up manage sid name mapping within the Local Security Authority; delegates 
 
 | # | Parameter | Type | Dir | Size (x64/x86) | Description |
 | ---: | :--- | :--- | :---: | :---: | :--- |
-| 0 | `contextValue` | `std::uintptr_t` | `in, opt` | `8/4B` | Value parameter (`std::uintptr_t`) specifying context value. |
-| 1 | `contextValue2` | `std::uintptr_t` | `in, opt` | `8/4B` | Value parameter (`std::uintptr_t`) specifying context value2. |
+| 0 | `reservedAbiField` | `std::uintptr_t` | `in, opt` | `8/4B` | Reserved `std::uintptr_t` ABI slot not read by `LsaLookupManageSidNameMapping` in security descriptor, token, or audit; callers should pass zero for calling-convention compatibility. |
+| 1 | `reservedAbiFieldPrimary` | `std::uintptr_t` | `in, opt` | `8/4B` | Reserved `std::uintptr_t` ABI slot not read by `LsaLookupManageSidNameMapping` in security descriptor, token, or audit; callers should pass zero for calling-convention compatibility. |
 | 2 | `context` | `void*` | `in, opt` | `8/4B` | Pointer (`void*`) referencing context storage. |
 
 - **Returns:** `std::int32_t`: Win32/RPC/DNS status code (`0` = `ERROR_SUCCESS`) or boolean/count.
@@ -4506,7 +4506,7 @@ if (res.has_value() && (*res != 0)) { /* consume *res */ }
 
 **Kind:** `Function` | **Ordinal:** `1172` | **RVA:** `0x18070` | **CC:** `stdcall` | **x86 stack:** `12B`
 
-Looks up open local policy within the Local Security Authority; delegates to `rpcrt4!NdrClientCall3`, `rpcrt4!I_RpcMapWin32Status`.
+Routine `LsaLookupOpenLocalPolicy` in the Security and Service Control Manager host (`sechost.dll`) looks up open local policy; invokes `rpcrt4!NdrClientCall3`, `rpcrt4!I_RpcMapWin32Status`.
 
 - **Internal Behavior / Modes:** Marshals arguments over RPC client stub (`NdrClientCall*`).
 - **Direct Callees:** `rpcrt4!NdrClientCall3`, `rpcrt4!I_RpcMapWin32Status`
@@ -4583,7 +4583,7 @@ if (res.has_value() && (*res != 0)) { /* consume *res */ }
 
 **Kind:** `Function` | **Ordinal:** `1175` | **RVA:** `0x17140` | **CC:** `stdcall` | **x86 stack:** `24B`
 
-Looks up translate names within the Local Security Authority; delegates to `sechost!LsaInternalClientLookupNames`.
+Routine `LsaLookupTranslateNames` in the Security and Service Control Manager host (`sechost.dll`) looks up translate names; invokes `sechost!LsaInternalClientLookupNames`; reports status codes such as `STATUS_INVALID_PARAMETER`.
 
 - **Internal Behavior / Modes:** Validates nullable/required pointer parameter(s) before body execution.
 - **Direct Callees:** `sechost!LsaInternalClientLookupNames`
@@ -4612,7 +4612,7 @@ if (res.has_value() && (*res != 0)) { /* consume *res */ }
 
 **Kind:** `Function` | **Ordinal:** `1176` | **RVA:** `0x17740` | **CC:** `stdcall` | **x86 stack:** `20B`
 
-Looks up translate sids within the Local Security Authority; delegates to `sechost!LsaInternalClientLookupSids`, `kernelbase!LocalAlloc`, `kernelbase!LocalFree`, `ntdll!memmove`; reaches syscall(s) `NtAlertThreadByThreadIdEx`, `NtAllocateVirtualMemory`, `NtContinueEx`.
+Routine `LsaLookupTranslateSids` in the Security and Service Control Manager host (`sechost.dll`) looks up translate sids; invokes `sechost!LsaInternalClientLookupSids`, `kernelbase!LocalAlloc`, `kernelbase!LocalFree`; reaches syscall(s) `NtAlertThreadByThreadIdEx`, `NtAllocateVirtualMemory`.
 
 - **Internal Behavior / Modes:** Dynamically allocates temporary or output heap memory; Validates nullable/required pointer parameter(s) before body execution.
 - **Direct Callees:** `sechost!LsaInternalClientLookupSids`, `kernelbase!LocalAlloc`, `kernelbase!LocalFree`, `ntdll!memset`, `ntdll!memmove`
@@ -4642,7 +4642,7 @@ if (res.has_value() && (*res != 0)) { /* consume *res */ }
 
 **Kind:** `Function` | **Ordinal:** `1177` | **RVA:** `0x22F60` | **CC:** `stdcall` | **x86 stack:** `8B`
 
-Looks up user account type within the Local Security Authority; delegates to `sechost!_GetUserSid`, `rpcrt4!NdrClientCall3`, `rpcrt4!I_RpcMapWin32Status`.
+Routine `LsaLookupUserAccountType` in the Security and Service Control Manager host (`sechost.dll`) looks up user account type; invokes `sechost!_GetUserSid`, `rpcrt4!NdrClientCall3`, `rpcrt4!I_RpcMapWin32Status`.
 
 - **Internal Behavior / Modes:** Marshals arguments over RPC client stub (`NdrClientCall*`); Validates nullable/required pointer parameter(s) before body execution.
 - **Direct Callees:** `sechost!_GetUserSid`, `rpcrt4!NdrClientCall3`, `rpcrt4!I_RpcMapWin32Status`
@@ -4652,7 +4652,7 @@ Looks up user account type within the Local Security Authority; delegates to `se
 | # | Parameter | Type | Dir | Size (x64/x86) | Description |
 | ---: | :--- | :--- | :---: | :---: | :--- |
 | 0 | `context` | `void*` | `in, opt` | `8/4B` | Pointer (`void*`) referencing context storage. |
-| 1 | `outValue` | `std::uint32_t*` | `out` | `8/4B` | Pointer (`std::uint32_t*`) to caller-supplied storage receiving out value on output. |
+| 1 | `userAccountType` | `std::uint32_t*` | `out` | `8/4B` | Writable `std::uint32_t*` destination populated by `LsaLookupUserAccountType` with security descriptor, token, or audit output data. |
 
 - **Returns:** `std::int32_t`: Win32/RPC/DNS status code (`0` = `ERROR_SUCCESS`) or boolean/count.
 - **Status and boundary behavior** Propagates return/error status from invoked callee(s).
@@ -4693,7 +4693,7 @@ if (res.has_value() && (*res != 0)) { /* consume *res */ }
 
 **Kind:** `Function` | **Ordinal:** `1179` | **RVA:** `0x58FA0` | **CC:** `stdcall` | **x86 stack:** `16B`
 
-Opens a handle or reference to secret within the Local Security Authority; delegates to `sechost!LsapCreatePrivateSecretHandleFromPrivateHandle`, `sechost!LsapClientEncryptRPCUnicodeStringAes`, `rpcrt4!NdrClientCall3`, `rpcrt4!I_RpcMapWin32Status`.
+Routine `LsaOpenSecret` in the Security and Service Control Manager host (`sechost.dll`) opens secret; invokes `sechost!LsapCreatePrivateSecretHandleFromPrivateHandle`, `sechost!LsapClientEncryptRPCUnicodeStringAes`, `rpcrt4!NdrClientCall3`; reports status codes such as `STATUS_INVALID_HANDLE`.
 
 - **Internal Behavior / Modes:** Marshals arguments over RPC client stub (`NdrClientCall*`); Validates nullable/required pointer parameter(s) before body execution.
 - **Direct Callees:** `sechost!LsapCreatePrivateSecretHandleFromPrivateHandle`, `sechost!LsapClientEncryptRPCUnicodeStringAes`, `rpcrt4!NdrClientCall3`, `rpcrt4!I_RpcMapWin32Status`, `sechost!LsapFreePrivateHandle`, `sechost!LsapFreeAesCipherValue`
@@ -4745,7 +4745,7 @@ if (res.has_value() && (*res != 0)) { /* consume *res */ }
 
 **Kind:** `Function` | **Ordinal:** `1181` | **RVA:** `0x59130` | **CC:** `stdcall` | **x86 stack:** `20B`
 
-Queries secret within the Local Security Authority; delegates to `sechost!LsapRetrievePrivateData2`, `sechost!LsapFallBackIsAllowed`, `sechost!LsaQuerySecretAes`, `sechost!LsaQuerySecret_Old`.
+Routine `LsaQuerySecret` in the Security and Service Control Manager host (`sechost.dll`) queries secret; invokes `sechost!LsapRetrievePrivateData2`, `sechost!LsapFallBackIsAllowed`, `sechost!LsaQuerySecretAes`; reports status codes such as `STATUS_INVALID_HANDLE`.
 
 - **Internal Behavior / Modes:** Validates nullable/required pointer parameter(s) before body execution.
 - **Direct Callees:** `sechost!LsapRetrievePrivateData2`, `sechost!LsapFallBackIsAllowed`, `sechost!LsaQuerySecretAes`, `sechost!LsaQuerySecret_Old`
@@ -4845,7 +4845,7 @@ if (res.has_value() && (*res != 0)) { /* consume *res */ }
 
 **Kind:** `Function` | **Ordinal:** `1185` | **RVA:** `0x59900` | **CC:** `stdcall` | **x86 stack:** `12B`
 
-Updates or configures secret within the Local Security Authority; delegates to `sechost!LsapStorePrivateData2`, `sechost!LsapFallBackIsAllowed`, `sechost!LsapSetSecretAes`, `sechost!LsaSetSecret_Old`.
+Routine `LsaSetSecret` in the Security and Service Control Manager host (`sechost.dll`) configures secret; invokes `sechost!LsapStorePrivateData2`, `sechost!LsapFallBackIsAllowed`, `sechost!LsapSetSecretAes`; reports status codes such as `STATUS_INVALID_HANDLE`.
 
 - **Internal Behavior / Modes:** Validates nullable/required pointer parameter(s) before body execution.
 - **Direct Callees:** `sechost!LsapStorePrivateData2`, `sechost!LsapFallBackIsAllowed`, `sechost!LsapSetSecretAes`, `sechost!LsaSetSecret_Old`
@@ -4893,7 +4893,7 @@ if (res.has_value() && (*res != 0)) { /* consume *res */ }
 
 **Kind:** `Function` | **Ordinal:** `1187` | **RVA:** `0x255F0` | **CC:** `stdcall` | **x86 stack:** `12B`
 
-Delivers notification for service status change within the Windows Security/SCM host; delegates to `sechost!ScNotifyServiceStatusChange`.
+Routine `NotifyServiceStatusChange` in the Security and Service Control Manager host (`sechost.dll`) dispatches notification for service status change; invokes `sechost!ScNotifyServiceStatusChange`.
 
 - **Internal Behavior / Modes:** Thin forwarding/tail-call wrapper delegating directly to inner implementation.
 - **Direct Callees:** `sechost!ScNotifyServiceStatusChange`
@@ -5066,7 +5066,7 @@ if (res.has_value()) { /* consume *res */ }
 
 **Kind:** `Function` | **Ordinal:** `1194` | **RVA:** `0x52800` | **CC:** `stdcall` | **x86 stack:** `12B`
 
-Opens a handle or reference to trace from buffer stream within the Windows Security/SCM host; delegates to `sechost!<lambda_db02232a6d3420840c8be9f15f7be5c5>::<lambda_db022`, `sechost!tlx::make_undo<<lambda_db02232a6d3420840c8be9f15f7be5c5>`, `sechost!EtwpAllocateTraceHandle`, `sechost!EtwpCopyLogfileInfoFromOptions`; reaches syscall(s) `NtAlertThreadByThreadIdEx`, `NtQueryVirtualMemory`, `NtSetInformationThread`; propagates failure codes via `SetLastError()`.
+Routine `OpenTraceFromBufferStream` in the Security and Service Control Manager host (`sechost.dll`) opens trace from buffer stream; invokes `sechost!_TlgActivityBase<TraceLoggingActivity<...>,16,5>::zInter`, `sechost!_tlgWriteTemplate<...>::Write<...>`, `sechost!<lambda_db02232a6d3420840c8be9f15f7be5c5>::<lambda_db022`; reaches syscall(s) `NtAlertThreadByThreadIdEx`, `NtQueryVirtualMemory`.
 
 - **Internal Behavior / Modes:** Checks flag/bitmask branch(es): `g_OpenTraceFromBufferStreamData_B848 & 0x10`, `g_OpenTraceFromBufferStreamData_B850 & 0x10`; Reports failure details via thread-local `SetLastError` / `RtlSetLastWin32Error`; Emits ETW / TraceLogging telemetry event(s).
 - **Direct Callees:** `sechost!_TlgActivityBase<TraceLoggingActivity<...>,16,5>::zInter`, `sechost!_tlgWriteTemplate<...>::Write<...>`, `sechost!<lambda_db02232a6d3420840c8be9f15f7be5c5>::<lambda_db022`, `sechost!tlx::make_undo<<lambda_db02232a6d3420840c8be9f15f7be5c5>`, `sechost!EtwpAllocateTraceHandle`, `sechost!EtwpCopyLogfileInfoFromOptions`, `sechost!operator new[]`, `sechost!ETWP_BUFFER_QUEUE::ETWP_BUFFER_QUEUE`, `sechost!EtwpFreeTraceHandle`, `ntdll!RtlSetLastWin32Error`
@@ -5090,7 +5090,7 @@ if (res.has_value()) { /* consume *res */ }
 
 **Kind:** `Function` | **Ordinal:** `1195` | **RVA:** `0x529C0` | **CC:** `stdcall` | **x86 stack:** `12B`
 
-Opens a handle or reference to trace from file within the Windows Security/SCM host; delegates to `sechost!<lambda_db02232a6d3420840c8be9f15f7be5c5>::<lambda_db022`, `sechost!tlx::make_undo<<lambda_db02232a6d3420840c8be9f15f7be5c5>`, `sechost!EtwpAllocateTraceHandle`, `sechost!EtwpCopyLogfileInfoFromOptions`; reaches syscall(s) `NtAlertThreadByThreadIdEx`, `NtQueryVirtualMemory`, `NtSetInformationThread`; propagates failure codes via `SetLastError()`.
+Routine `OpenTraceFromFile` in the Security and Service Control Manager host (`sechost.dll`) opens trace from file; invokes `sechost!_TlgActivityBase<TraceLoggingActivity<...>,16,5>::zInter`, `sechost!_tlgWriteTemplate<...>::Write<_tlgWrapSz<...> >`, `sechost!<lambda_db02232a6d3420840c8be9f15f7be5c5>::<lambda_db022`; reaches syscall(s) `NtAlertThreadByThreadIdEx`, `NtQueryVirtualMemory`.
 
 - **Internal Behavior / Modes:** Checks flag/bitmask branch(es): `g_OpenTraceFromFileData_B848 & 0x10`, `g_OpenTraceFromFileData_B850 & 0x10`; Reports failure details via thread-local `SetLastError` / `RtlSetLastWin32Error`; Emits ETW / TraceLogging telemetry event(s).
 - **Direct Callees:** `sechost!_TlgActivityBase<TraceLoggingActivity<...>,16,5>::zInter`, `sechost!_tlgWriteTemplate<...>::Write<_tlgWrapSz<...> >`, `sechost!<lambda_db02232a6d3420840c8be9f15f7be5c5>::<lambda_db022`, `sechost!tlx::make_undo<<lambda_db02232a6d3420840c8be9f15f7be5c5>`, `sechost!EtwpAllocateTraceHandle`, `sechost!EtwpCopyLogfileInfoFromOptions`, `sechost!EtwpProcessLogHeader`, `sechost!EtwpFreeTraceHandle`, `ntdll!RtlSetLastWin32Error`, `sechost!tlx::_UndoSolo<<lambda_d53932aae30f7cb765f4e94fffd7f63f>`
@@ -5114,7 +5114,7 @@ if (res.has_value()) { /* consume *res */ }
 
 **Kind:** `Function` | **Ordinal:** `1196` | **RVA:** `0x52BC0` | **CC:** `stdcall` | **x86 stack:** `12B`
 
-Opens a handle or reference to trace from real time logger within the Windows Security/SCM host; delegates to `sechost!OpenTraceFromRealTimeLoggerWithAllocationOptions`; reaches syscall(s) `NtAlertThreadByThreadIdEx`, `NtQueryVirtualMemory`, `NtSetInformationThread`.
+Routine `OpenTraceFromRealTimeLogger` in the Security and Service Control Manager host (`sechost.dll`) opens trace from real time logger; invokes `sechost!OpenTraceFromRealTimeLoggerWithAllocationOptions`; reaches syscall(s) `NtAlertThreadByThreadIdEx`, `NtQueryVirtualMemory`.
 
 - **Internal Behavior / Modes:** Straight-line execution (~10 decompiled lines, zero internal branches).
 - **Direct Callees:** `sechost!OpenTraceFromRealTimeLoggerWithAllocationOptions`
@@ -5138,7 +5138,7 @@ if (res.has_value()) { /* consume *res */ }
 
 **Kind:** `Function` | **Ordinal:** `1197` | **RVA:** `0x52BE0` | **CC:** `stdcall` | **x86 stack:** `20B`
 
-Opens a handle or reference to trace from real time logger with allocation options within the Windows Security/SCM host; delegates to `sechost!_alloca_probe`, `sechost!<lambda_db02232a6d3420840c8be9f15f7be5c5>::<lambda_db022`, `sechost!tlx::make_undo<<lambda_db02232a6d3420840c8be9f15f7be5c5>`, `sechost!EtwpQueryRealTimeTraceProperties`; reaches syscall(s) `NtAlertThreadByThreadIdEx`, `NtQueryVirtualMemory`, `NtSetInformationThread`; propagates failure codes via `SetLastError()`.
+Routine `OpenTraceFromRealTimeLoggerWithAllocationOptions` in the Security and Service Control Manager host (`sechost.dll`) opens trace from real time logger with allocation options; invokes `ntdll!memset`, `sechost!_TlgActivityBase<TraceLoggingActivity<...>,16,5>::zInter`, `sechost!_tlgWriteTemplate<...>::Write<_tlgWrapSz<...>,_tlgWrappe`; reaches syscall(s) `NtAlertThreadByThreadIdEx`, `NtQueryVirtualMemory`.
 
 - **Internal Behavior / Modes:** Checks flag/bitmask branch(es): `g_OpenTraceFromRealTimeLoggerWData_B848 & 0x10`, `g_OpenTraceFromRealTimeLoggerWData_B850 & 0x10`; Reports failure details via thread-local `SetLastError` / `RtlSetLastWin32Error`; Emits ETW / TraceLogging telemetry event(s).
 - **Direct Callees:** `ntdll!memset`, `sechost!_TlgActivityBase<TraceLoggingActivity<...>,16,5>::zInter`, `sechost!_tlgWriteTemplate<...>::Write<_tlgWrapSz<...>,_tlgWrappe`, `sechost!<lambda_db02232a6d3420840c8be9f15f7be5c5>::<lambda_db022`, `sechost!tlx::make_undo<<lambda_db02232a6d3420840c8be9f15f7be5c5>`, `sechost!EtwpQueryRealTimeTraceProperties`, `sechost!EtwpQueryMaximumProcessors`, `sechost!EtwpAllocateTraceHandle`, `sechost!EtwpCopyLogfileInfoFromOptions`, `sechost!EtwpGenerateLogHeaderForRealtime`
@@ -5215,7 +5215,7 @@ if (res.has_value()) { /* consume *res */ }
 
 **Kind:** `Function` | **Ordinal:** `1200` | **RVA:** `0x52EE0` | **CC:** `stdcall` | **x86 stack:** `16B`
 
-Processes trace add buffer to buffer stream within the Windows Security/SCM host; delegates to `sechost!EtwpLookupTracelogContext`, `ntdll!RtlAcquireSRWLockExclusive`, `ntdll!RtlReleaseSRWLockExclusive`, `ntdll!RtlWakeConditionVariable`; reaches syscall(s) `NtAlertThreadByThreadIdEx`, `NtTerminateProcess`, `NtWaitForAlertByThreadId`; synchronizes via `AcquireSRWLockExclusive`.
+Routine `ProcessTraceAddBufferToBufferStream` in the Security and Service Control Manager host (`sechost.dll`) processes trace add buffer to buffer stream; invokes `sechost!EtwpLookupTracelogContext`, `ntdll!RtlAcquireSRWLockExclusive`, `ntdll!RtlReleaseSRWLockExclusive`; reaches syscall(s) `NtAlertThreadByThreadIdEx`, `NtTerminateProcess`.
 
 - **Internal Behavior / Modes:** Acquires synchronization primitive(s): `AcquireSRWLockExclusive`; Validates nullable/required pointer parameter(s) before body execution.
 - **Synchronization / Locks:** `AcquireSRWLockExclusive`, `SRW Lock`
@@ -5240,7 +5240,7 @@ if (res.has_value()) { /* consume *res */ }
 
 **Kind:** `Function` | **Ordinal:** `1201` | **RVA:** `0x53010` | **CC:** `stdcall` | **x86 stack:** `4B`
 
-Processes trace buffer decrement reference within the Windows Security/SCM host; delegates to `ntdll!RtlAcquireSRWLockExclusive`, `sechost!utl::_HashTable<ETW_BUFFER_HEADER const * __ptr64,utl::p`, `ntdll!RtlReleaseSRWLockExclusive`, `sechost!EtwpLookupTracelogContext`; reaches syscall(s) `NtAlertThreadByThreadIdEx`, `NtTerminateProcess`, `NtWaitForAlertByThreadId`; synchronizes via `AcquireSRWLockExclusive`.
+Routine `ProcessTraceBufferDecrementReference` in the Security and Service Control Manager host (`sechost.dll`) processes trace buffer decrement reference; invokes `ntdll!RtlAcquireSRWLockExclusive`, `sechost!utl::_HashTable<ETW_BUFFER_HEADER const * __ptr64,utl::p`, `ntdll!RtlReleaseSRWLockExclusive`; reaches syscall(s) `NtAlertThreadByThreadIdEx`, `NtTerminateProcess`.
 
 - **Internal Behavior / Modes:** Acquires synchronization primitive(s): `AcquireSRWLockExclusive`; Validates nullable/required pointer parameter(s) before body execution.
 - **Synchronization / Locks:** `AcquireSRWLockExclusive`, `Event / Wait`, `Interlocked Atomic`, `SRW Lock`
@@ -5263,7 +5263,7 @@ if (res.has_value()) { /* consume *res */ }
 
 **Kind:** `Function` | **Ordinal:** `1202` | **RVA:** `0x53120` | **CC:** `stdcall` | **x86 stack:** `12B`
 
-Processes trace buffer increment reference within the Windows Security/SCM host; delegates to `ntdll!RtlAcquireSRWLockExclusive`, `sechost!utl::_HashTable<ETW_BUFFER_HEADER const * __ptr64,utl::p`, `ntdll!RtlReleaseSRWLockExclusive`; reaches syscall(s) `NtAlertThreadByThreadIdEx`, `NtTerminateProcess`, `NtWaitForAlertByThreadId`; synchronizes via `AcquireSRWLockExclusive`.
+Routine `ProcessTraceBufferIncrementReference` in the Security and Service Control Manager host (`sechost.dll`) processes trace buffer increment reference; invokes `ntdll!RtlAcquireSRWLockExclusive`, `sechost!utl::_HashTable<ETW_BUFFER_HEADER const * __ptr64,utl::p`, `ntdll!RtlReleaseSRWLockExclusive`; reaches syscall(s) `NtAlertThreadByThreadIdEx`, `NtTerminateProcess`.
 
 - **Internal Behavior / Modes:** Acquires synchronization primitive(s): `AcquireSRWLockExclusive`; Validates nullable/required pointer parameter(s) before body execution.
 - **Synchronization / Locks:** `AcquireSRWLockExclusive`, `SRW Lock`
@@ -5338,7 +5338,7 @@ if (res.has_value()) { /* consume *res */ }
 
 **Kind:** `Function` | **Ordinal:** `1205` | **RVA:** `0x4A560` | **CC:** `stdcall` | **x86 stack:** `12B`
 
-Queries local user service name within the Windows Security/SCM host; delegates to `sechost!OpenSCManagerA`, `kernelbase!GetLastError`, `kernel32!GetCurrentThread`, `kernelbase!OpenThreadToken`; reaches syscall(s) `NtOpenEvent`, `NtOpenProcessToken`, `NtClose`.
+Routine `QueryLocalUserServiceName` in the Security and Service Control Manager host (`sechost.dll`) implements local user service name; invokes `sechost!OpenSCManagerA`, `kernelbase!GetLastError`, `kernel32!GetCurrentThread`; reaches syscall(s) `NtOpenEvent`, `NtOpenProcessToken`.
 
 - **Internal Behavior / Modes:** Dynamically allocates temporary or output heap memory; Validates nullable/required pointer parameter(s) before body execution.
 - **Direct Callees:** `sechost!OpenSCManagerA`, `kernelbase!GetLastError`, `kernel32!GetCurrentThread`, `kernelbase!OpenThreadToken`, `kernel32!GetCurrentProcess`, `kernelbase!OpenProcessToken`, `kernelbase!GetTokenInformation`, `kernelbase!LocalAlloc`, `sechost!ConvertSidToStringSidW`, `sechost!RQueryUserServiceName`
@@ -5348,9 +5348,9 @@ Queries local user service name within the Windows Security/SCM host; delegates 
 
 | # | Parameter | Type | Dir | Size (x64/x86) | Description |
 | ---: | :--- | :--- | :---: | :---: | :--- |
-| 0 | `contextValue` | `std::uintptr_t` | `in, opt` | `8/4B` | Value parameter (`std::uintptr_t`) specifying context value. |
+| 0 | `secTarget` | `std::uintptr_t` | `in, opt` | `8/4B` | `std::uintptr_t` argument forwarded by `QueryLocalUserServiceName` directly into `RQueryUserServiceName` (slot 1) during service and security processing. |
 | 1 | `buffer` | `char*` | `inout` | `8/4B` | Pointer to a writable narrow character buffer for buffer. |
-| 2 | `outValue` | `std::uint32_t*` | `out` | `8/4B` | Pointer (`std::uint32_t*`) to caller-supplied storage receiving out value on output. |
+| 2 | `localUserServiceName` | `std::uint32_t*` | `out` | `8/4B` | Writable `std::uint32_t*` destination populated by `QueryLocalUserServiceName` with service and security output data. |
 
 - **Returns:** `std::uint32_t`: Win32/RPC/DNS status code (`0` = `ERROR_SUCCESS`) or boolean/count.
 - **Possible Error / Status Codes:** `ERROR_ACCESS_DENIED`, `ERROR_DATABASE_DOES_NOT_EXIST`, `ERROR_INVALID_PARAMETER`, `ERROR_INVALID_HANDLE`, `ERROR_NO_SYSTEM_RESOURCES`, `ERROR_INVALID_SECURITY_DESCR`, `ERROR_INVALID_NAME`, `ERROR_BAD_PATHNAME`, `ERROR_CANT_OPEN_ANONYMOUS`, `ERROR_NO_TOKEN`, `STATUS_INVALID_PARAMETER`, `STATUS_SUCCESS`, `STATUS_OBJECT_TYPE_MISMATCH`, `STATUS_INSUFFICIENT_RESOURCES`, `STATUS_INVALID_SECURITY_DESCR`, `STATUS_OBJECT_NAME_INVALID`, `STATUS_OBJECT_PATH_SYNTAX_BAD`, `STATUS_OBJECT_PATH_NOT_FOUND`
@@ -5612,7 +5612,7 @@ if (res.has_value()) { /* consume *res */ }
 
 **Kind:** `Function` | **Ordinal:** `1215` | **RVA:** `0x1EAD0` | **CC:** `stdcall` | **x86 stack:** `12B`
 
-Queries transient object security descriptor within the Windows Security/SCM host; delegates to `sechost!GetNormalizedObjectPath`, `sechost!QuerySecurityDescriptorValue`, `sechost!AccessHlprAlloc`, `ntdll!memmove`; reaches syscall(s) `NtAlertThreadByThreadIdEx`, `NtContinueEx`, `NtProtectVirtualMemory`.
+Routine `QueryTransientObjectSecurityDescriptor` in the Security and Service Control Manager host (`sechost.dll`) implements transient object security descriptor; invokes `sechost!GetNormalizedObjectPath`, `sechost!QuerySecurityDescriptorValue`, `sechost!AccessHlprAlloc`; reaches syscall(s) `NtAlertThreadByThreadIdEx`, `NtContinueEx`.
 
 - **Internal Behavior / Modes:** Validates nullable/required pointer parameter(s) before body execution.
 - **Direct Callees:** `sechost!GetNormalizedObjectPath`, `sechost!QuerySecurityDescriptorValue`, `sechost!AccessHlprAlloc`, `ntdll!memmove`, `ntdll!wcsstr`, `sechost!CreateSystemCapabilitySecurityDescriptor`, `sechost!CreatePerUserSecurityDescriptor`, `ntdll!RtlCopySecurityDescriptor`, `kernelbase!LocalFree`, `sechost!FreeTransientObjectSecurityDescriptor`
@@ -5637,7 +5637,7 @@ if (res.has_value() && (*res != 0)) { /* consume *res */ }
 
 **Kind:** `Function` | **Ordinal:** `1216` | **RVA:** `0x15830` | **CC:** `stdcall` | **x86 stack:** `20B`
 
-Queries user service name within the Windows Security/SCM host; delegates to `sechost!OpenSCManagerA`, `kernelbase!GetLastError`, `rpcrt4!NdrClientCall2`, `sechost!ScMapRpcError`; reaches syscall(s) `NtOpenEvent`, `NtOpenProcessToken`, `NtClose`.
+Routine `QueryUserServiceName` in the Security and Service Control Manager host (`sechost.dll`) implements user service name; invokes `sechost!OpenSCManagerA`, `kernelbase!GetLastError`, `rpcrt4!NdrClientCall2`; reaches syscall(s) `NtOpenEvent`, `NtOpenProcessToken`.
 
 - **Internal Behavior / Modes:** Marshals arguments over RPC client stub (`NdrClientCall*`); Validates nullable/required pointer parameter(s) before body execution.
 - **Direct Callees:** `sechost!OpenSCManagerA`, `kernelbase!GetLastError`, `rpcrt4!NdrClientCall2`, `sechost!ScMapRpcError`, `sechost!StringCchCopyW`, `kernelbase!LocalFree`, `sechost!CloseServiceHandle`
@@ -5647,11 +5647,11 @@ Queries user service name within the Windows Security/SCM host; delegates to `se
 
 | # | Parameter | Type | Dir | Size (x64/x86) | Description |
 | ---: | :--- | :--- | :---: | :---: | :--- |
-| 0 | `contextValue` | `std::uintptr_t` | `in, opt` | `8/4B` | Value parameter (`std::uintptr_t`) specifying context value. |
-| 1 | `contextValue2` | `std::uintptr_t` | `in, opt` | `8/4B` | Value parameter (`std::uintptr_t`) specifying context value2. |
+| 0 | `secTarget` | `std::uintptr_t` | `in, opt` | `8/4B` | `std::uintptr_t` argument forwarded by `QueryUserServiceName` directly into `NdrClientCall2` (slot 3) during service and security processing. |
+| 1 | `secAttribute` | `std::uintptr_t` | `in, opt` | `8/4B` | `std::uintptr_t` argument forwarded by `QueryUserServiceName` directly into `NdrClientCall2` (slot 4) during service and security processing. |
 | 2 | `value` | `std::int32_t` | `in` | `4/4B` | Value parameter (`std::int32_t`) specifying value. |
 | 3 | `buffer` | `char*` | `inout` | `8/4B` | Pointer to a writable narrow character buffer for buffer. |
-| 4 | `outValue` | `std::uint32_t*` | `out` | `8/4B` | Pointer (`std::uint32_t*`) to caller-supplied storage receiving out value on output. |
+| 4 | `userServiceName` | `std::uint32_t*` | `out` | `8/4B` | Writable `std::uint32_t*` destination populated by `QueryUserServiceName` with service and security output data. |
 
 - **Returns:** `std::uint32_t`: Win32/RPC/DNS status code (`0` = `ERROR_SUCCESS`) or boolean/count.
 - **Possible Error / Status Codes:** `ERROR_ACCESS_DENIED`, `ERROR_DATABASE_DOES_NOT_EXIST`, `ERROR_INVALID_PARAMETER`, `ERROR_INVALID_HANDLE`, `ERROR_NO_SYSTEM_RESOURCES`, `ERROR_INVALID_SECURITY_DESCR`, `ERROR_INVALID_NAME`, `ERROR_BAD_PATHNAME`, `STATUS_INVALID_PARAMETER`, `STATUS_SUCCESS`, `STATUS_OBJECT_TYPE_MISMATCH`, `STATUS_INSUFFICIENT_RESOURCES`, `STATUS_INVALID_SECURITY_DESCR`, `STATUS_OBJECT_NAME_INVALID`, `STATUS_OBJECT_PATH_SYNTAX_BAD`, `STATUS_OBJECT_PATH_NOT_FOUND`
@@ -5666,7 +5666,7 @@ if (res.has_value()) { /* consume *res */ }
 
 **Kind:** `Function` | **Ordinal:** `1217` | **RVA:** `0x4AF10` | **CC:** `stdcall` | **x86 stack:** `20B`
 
-Queries user service name for context within the Windows Security/SCM host; delegates to `sechost!StringCchPrintfW`.
+Routine `QueryUserServiceNameForContext` in the Security and Service Control Manager host (`sechost.dll`) implements user service name for context; invokes `sechost!StringCchPrintfW`; reports status codes such as `S_OK`.
 
 - **Internal Behavior / Modes:** Validates nullable/required pointer parameter(s) before body execution.
 - **Direct Callees:** `sechost!StringCchPrintfW`
@@ -5819,7 +5819,7 @@ if (res.has_value()) { /* consume *res */ }
 
 **Kind:** `Function` | **Ordinal:** `1223` | **RVA:** `0x23030` | **CC:** `stdcall` | **x86 stack:** `4B`
 
-Releases identity provider enum context within the Windows Security/SCM host; delegates to `sechost!SecpReleaseIdpCache`.
+Routine `ReleaseIdentityProviderEnumContext` in the Security and Service Control Manager host (`sechost.dll`) releases identity provider enum context; invokes `sechost!SecpReleaseIdpCache`.
 
 - **Internal Behavior / Modes:** Validates nullable/required pointer parameter(s) before body execution.
 - **Direct Callees:** `sechost!SecpReleaseIdpCache`
@@ -5828,7 +5828,7 @@ Releases identity provider enum context within the Windows Security/SCM host; de
 
 | # | Parameter | Type | Dir | Size (x64/x86) | Description |
 | ---: | :--- | :--- | :---: | :---: | :--- |
-| 0 | `contextValue` | `std::uintptr_t` | `in, opt` | `8/4B` | Value parameter (`std::uintptr_t`) specifying context value. |
+| 0 | `__int64` | `std::uintptr_t` | `in, opt` | `8/4B` | `std::uintptr_t` bitmask tested by `ReleaseIdentityProviderEnumContext` to select service and security execution options. |
 
 - **Returns:** None (`void`); does not return a status value.
 - **Status and boundary behavior** None (void return; no error channel observed in Build 26340).
@@ -5864,7 +5864,7 @@ if (res.has_value()) { /* consume *res */ }
 
 **Kind:** `Function` | **Ordinal:** `1225` | **RVA:** `0x4AFB0` | **CC:** `stdcall` | **x86 stack:** `12B`
 
-Executes Windows Security/SCM host `reparse service config` operation in `sechost.dll`; delegates to `rpcrt4!NdrClientCall2`, `sechost!ScMapRpcError`.
+Routine `ReparseServiceConfig` in the Security and Service Control Manager host (`sechost.dll`) implements reparse service config; invokes `rpcrt4!NdrClientCall2`, `sechost!ScMapRpcError`.
 
 - **Internal Behavior / Modes:** Marshals arguments over RPC client stub (`NdrClientCall*`); Thin forwarding/tail-call wrapper delegating directly to inner implementation.
 - **Direct Callees:** `rpcrt4!NdrClientCall2`, `sechost!ScMapRpcError`
@@ -5872,9 +5872,9 @@ Executes Windows Security/SCM host `reparse service config` operation in `sechos
 
 | # | Parameter | Type | Dir | Size (x64/x86) | Description |
 | ---: | :--- | :--- | :---: | :---: | :--- |
-| 0 | `contextValue` | `std::uintptr_t` | `in, opt` | `8/4B` | Value parameter (`std::uintptr_t`) specifying context value. |
-| 1 | `contextValue2` | `std::uintptr_t` | `in, opt` | `8/4B` | Value parameter (`std::uintptr_t`) specifying context value2. |
-| 2 | `contextValue3` | `std::uintptr_t` | `in, opt` | `8/4B` | Value parameter (`std::uintptr_t`) specifying context value3. |
+| 0 | `__int64` | `std::uintptr_t` | `in, opt` | `8/4B` | `std::uintptr_t` argument forwarded by `ReparseServiceConfig` directly into `NdrClientCall2` (slot 2) during service and security processing. |
+| 1 | `__int64Primary` | `std::uintptr_t` | `in, opt` | `8/4B` | `std::uintptr_t` argument forwarded by `ReparseServiceConfig` directly into `NdrClientCall2` (slot 3) during service and security processing. |
+| 2 | `__int64Secondary` | `std::uintptr_t` | `in, opt` | `8/4B` | `std::uintptr_t` argument forwarded by `ReparseServiceConfig` directly into `NdrClientCall2` (slot 4) during service and security processing. |
 
 - **Returns:** Returns `std::intptr_t`.
 - **Status and boundary behavior** Propagates return/error status from invoked callee(s).
@@ -5887,7 +5887,7 @@ if (res.has_value()) { /* consume *res */ }
 
 **Kind:** `Function` | **Ordinal:** `1226` | **RVA:** `0x26610` | **CC:** `stdcall` | **x86 stack:** `4B`
 
-Executes RPC runtime `client capability check` operation in `sechost.dll`; delegates to `rpcrt4!RpcImpersonateClient`, `kernel32!GetCurrentThread`, `kernelbase!OpenThreadToken`, `kernelbase!GetLastError`; reaches syscall(s) `NtOpenThreadToken`, `NtAccessCheck`, `NtClose`.
+Routine `RpcClientCapabilityCheck` in the Security and Service Control Manager host (`sechost.dll`) implements client capability check; invokes `rpcrt4!RpcImpersonateClient`, `kernel32!GetCurrentThread`, `kernelbase!OpenThreadToken`; reaches syscall(s) `NtOpenThreadToken`, `NtAccessCheck`.
 
 - **Internal Behavior / Modes:** Maps `NTSTATUS` to Win32 error code via `RtlNtStatusToDosError`; Validates nullable/required pointer parameter(s) before body execution.
 - **Direct Callees:** `rpcrt4!RpcImpersonateClient`, `kernel32!GetCurrentThread`, `kernelbase!OpenThreadToken`, `kernelbase!GetLastError`, `rpcrt4!RpcRevertToSelfEx`, `sechost!CapabilityCheck`, `ntdll!RtlNtStatusToDosError`, `kernelbase!CloseHandle`
@@ -5911,7 +5911,7 @@ if (res.has_value() && (*res != 0)) { /* consume *res */ }
 
 **Kind:** `Function` | **Ordinal:** `1227` | **RVA:** `0x4B020` | **CC:** `stdcall` | **x86 stack:** `20B`
 
-Sends synchronous power message within the Service Control Manager; delegates to `sechost!OpenSCManagerW`, `kernelbase!GetLastError`, `rpcrt4!NdrClientCall2`, `sechost!CloseServiceHandle`; reaches syscall(s) `NtOpenEvent`, `NtOpenProcessToken`, `NtClose`.
+Routine `ScSendSynchronousPowerMessage` in the Security and Service Control Manager host (`sechost.dll`) implements sc send synchronous power message; invokes `sechost!OpenSCManagerW`, `kernelbase!GetLastError`, `rpcrt4!NdrClientCall2`; reaches syscall(s) `NtOpenEvent`, `NtOpenProcessToken`.
 
 - **Internal Behavior / Modes:** Marshals arguments over RPC client stub (`NdrClientCall*`); Validates nullable/required pointer parameter(s) before body execution.
 - **Direct Callees:** `sechost!OpenSCManagerW`, `kernelbase!GetLastError`, `rpcrt4!NdrClientCall2`, `sechost!CloseServiceHandle`
@@ -5937,7 +5937,7 @@ if (res.has_value()) { /* consume *res */ }
 
 **Kind:** `Function` | **Ordinal:** `1228` | **RVA:** `0x48180` | **CC:** `stdcall` | **x86 stack:** `12B`
 
-Executes Security Reference Monitor `t local rpc server interface security` operation in `sechost.dll`; delegates to `sechost!StringEndsWith`, `sechost!QueryTransientObjectSecurityDescriptor`, `rpcrt4!RpcServerRegisterIf3`, `sechost!FreeTransientObjectSecurityDescriptor`; reaches syscall(s) `NtAlertThreadByThreadIdEx`, `NtContinueEx`, `NtProtectVirtualMemory`.
+Routine `SetLocalRpcServerInterfaceSecurity` in the Security and Service Control Manager host (`sechost.dll`) configures local RPC server interface security; invokes `sechost!StringEndsWith`, `sechost!QueryTransientObjectSecurityDescriptor`, `rpcrt4!RpcServerRegisterIf3`; reaches syscall(s) `NtAlertThreadByThreadIdEx`, `NtContinueEx`.
 
 - **Internal Behavior / Modes:** Validates nullable/required pointer parameter(s) before body execution.
 - **Direct Callees:** `sechost!StringEndsWith`, `sechost!QueryTransientObjectSecurityDescriptor`, `rpcrt4!RpcServerRegisterIf3`, `sechost!FreeTransientObjectSecurityDescriptor`
@@ -5961,7 +5961,7 @@ if (res.has_value() && (*res != 0)) { /* consume *res */ }
 
 **Kind:** `Function` | **Ordinal:** `1229` | **RVA:** `0x48260` | **CC:** `stdcall` | **x86 stack:** `0B`
 
-Executes Security Reference Monitor `t local rpc server protseq security` operation in `sechost.dll`; delegates to `sechost!QueryTransientObjectSecurityDescriptor`, `rpcrt4!RpcServerUseProtseqW`, `sechost!FreeTransientObjectSecurityDescriptor`; reaches syscall(s) `NtAlertThreadByThreadIdEx`, `NtContinueEx`, `NtProtectVirtualMemory`.
+Routine `SetLocalRpcServerProtseqSecurity` in the Security and Service Control Manager host (`sechost.dll`) configures local RPC server protseq security; invokes `sechost!QueryTransientObjectSecurityDescriptor`, `rpcrt4!RpcServerUseProtseqW`, `sechost!FreeTransientObjectSecurityDescriptor`; reaches syscall(s) `NtAlertThreadByThreadIdEx`, `NtContinueEx`.
 
 - **Internal Behavior / Modes:** Validates nullable/required pointer parameter(s) before body execution.
 - **Direct Callees:** `sechost!QueryTransientObjectSecurityDescriptor`, `rpcrt4!RpcServerUseProtseqW`, `sechost!FreeTransientObjectSecurityDescriptor`
@@ -6228,7 +6228,7 @@ if (res.has_value()) { /* consume *res */ }
 
 **Kind:** `Function` | **Ordinal:** `1240` | **RVA:** `0x1D8E0` | **CC:** `stdcall` | **x86 stack:** `20B`
 
-Subscribes to service change notifications within the Windows Security/SCM host; delegates to `sechost!I_ScQueryServiceConfig`, `kernelbase!LocalFree`, `kernelbase!LocalAlloc`, `ntdll!RtlSubscribeWnfStateChangeNotification`; reaches syscall(s) `NtAlertThreadByThreadIdEx`, `NtAllocateVirtualMemory`, `NtContinueEx`.
+Routine `SubscribeServiceChangeNotifications` in the Security and Service Control Manager host (`sechost.dll`) subscribes to service change notifications; invokes `sechost!I_ScQueryServiceConfig`, `kernelbase!LocalFree`, `kernelbase!LocalAlloc`; reaches syscall(s) `NtAlertThreadByThreadIdEx`, `NtAllocateVirtualMemory`.
 
 - **Internal Behavior / Modes:** Dispatches `switch (eEventType)` across 3 case(s) (incl. `SC_EVENT_DATABASE_CHANGE`, `SC_EVENT_PROPERTY_CHANGE`, `SC_EVENT_STATUS_CHANGE`); Maps `NTSTATUS` to Win32 error code via `RtlNtStatusToDosError`; Dynamically allocates temporary or output heap memory.
 - **Direct Callees:** `sechost!I_ScQueryServiceConfig`, `kernelbase!LocalFree`, `kernelbase!LocalAlloc`, `ntdll!RtlSubscribeWnfStateChangeNotification`, `ntdll!RtlNtStatusToDosError`
@@ -6255,7 +6255,7 @@ if (res.has_value()) { /* consume *res */ }
 
 **Kind:** `Function` | **Ordinal:** `1241` | **RVA:** `0x55380` | **CC:** `stdcall` | **x86 stack:** `20B`
 
-Records trace telemetry for configure last branch record within the Windows Security/SCM host; delegates to `ntdll!NtSetSystemInformation`, `ntdll!RtlNtStatusToDosError`, `sechost!EtwpGuidToGroup`; reaches syscall(s) `NtSetSystemInformation`, `NtAlertThreadByThreadIdEx`, `NtAllocateVirtualMemory`.
+Routine `TraceConfigureLastBranchRecord` in the Security and Service Control Manager host (`sechost.dll`) traces configure last branch record; invokes `ntdll!NtSetSystemInformation`, `ntdll!RtlNtStatusToDosError`, `sechost!EtwpGuidToGroup`; reaches syscall(s) `NtSetSystemInformation`, `NtAlertThreadByThreadIdEx`.
 
 - **Internal Behavior / Modes:** Maps `NTSTATUS` to Win32 error code via `RtlNtStatusToDosError`; Validates nullable/required pointer parameter(s) before body execution.
 - **Direct Callees:** `ntdll!NtSetSystemInformation`, `ntdll!RtlNtStatusToDosError`, `sechost!EtwpGuidToGroup`
@@ -6334,7 +6334,7 @@ if (res.has_value()) { /* consume *res */ }
 
 **Kind:** `Function` | **Ordinal:** `1244` | **RVA:** `0x20470` | **CC:** `stdcall` | **x86 stack:** `4B`
 
-Unsubscribes from service change notifications within the Windows Security/SCM host; delegates to `ntdll!RtlUnsubscribeWnfNotificationWaitForCompletion`, `kernelbase!LocalFree`; reaches syscall(s) `NtAlertThreadByThreadIdEx`, `NtProtectVirtualMemory`, `NtQueryPerformanceCounter`.
+Routine `UnsubscribeServiceChangeNotifications` in the Security and Service Control Manager host (`sechost.dll`) unsubscribes from service change notifications; invokes `ntdll!RtlUnsubscribeWnfNotificationWaitForCompletion`, `kernelbase!LocalFree`; reaches syscall(s) `NtAlertThreadByThreadIdEx`, `NtProtectVirtualMemory`.
 
 - **Internal Behavior / Modes:** Straight-line execution (~8 decompiled lines, zero internal branches).
 - **Direct Callees:** `ntdll!RtlUnsubscribeWnfNotificationWaitForCompletion`, `kernelbase!LocalFree`
@@ -6356,7 +6356,7 @@ if (auto res = CbNt::Layers::SecHost::InvokeUnsubscribeServiceChangeNotification
 
 **Kind:** `Function` | **Ordinal:** `1245` | **RVA:** `0x1D680` | **CC:** `stdcall` | **x86 stack:** `16B`
 
-Waits on service state within the Windows Security/SCM host; delegates to `sechost!I_ScQueryServiceConfig`, `ntdll!RtlQueryWnfStateData`, `ntdll!RtlNtStatusToDosError`, `kernelbase!CreateEventW`; reaches syscall(s) `NtAlertThreadByThreadIdEx`, `NtAllocateVirtualMemory`, `NtContinueEx`; propagates failure codes via `SetLastError()`.
+Routine `WaitServiceState` in the Security and Service Control Manager host (`sechost.dll`) waits on service state; invokes `sechost!I_ScQueryServiceConfig`, `ntdll!RtlQueryWnfStateData`, `ntdll!RtlNtStatusToDosError`; reaches syscall(s) `NtAlertThreadByThreadIdEx`, `NtAllocateVirtualMemory`.
 
 - **Internal Behavior / Modes:** Maps `NTSTATUS` to Win32 error code via `RtlNtStatusToDosError`; Validates nullable/required pointer parameter(s) before body execution.
 - **Synchronization / Locks:** `Event / Wait`

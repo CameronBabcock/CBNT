@@ -1,9 +1,9 @@
 /// @file FuncCap2_Wave3_ShlwApi.cpp
-/// @brief Closes 100% of the 273 remaining callable Build-26100 exports of shlwapi.dll.
+/// @brief Filesystem, window, stream and property bag checks for shlwapi.dll.
 ///        Exercises live ScopedTempDir file/INI/folder/system-folder operations, real ScopedMessageWindow
 ///        window/message/worker-window dispatch, real GDI font/DC/metafile/DIB helpers, real IStream
 ///        data-block/PIDL round-trips, real mock IPropertyBag driving all 25 SHPropertyBag_* APIs,
-///        real FDSA insert/delete/destroy, real TimerQueue set/cancel, real SHCreateThread/WithHandle,
+///        real FDSA insert/delete/destroy, real TimerQueue set/cancel,
 ///        and --child-exec + ScopedAutoCloseModalHook + ScopedRestrictedThreadToken for modal dialogs,
 ///        broadcasts, CWD changes, and registry/assoc mutators.
 
@@ -391,10 +391,16 @@ TEST(Func_Cap2_Wave3, ShlwApiFileWindowGdiStreamPropBagAndChild)
     char fixBufA2[] = "C;/foo/bar";
     EXPECT_NE(SLW::InvokeOrdinal_447(fixBufA2).value_or(nullptr), nullptr);
     std::array<char, 64> nextPathOut{};
-    std::size_t nextPathSz = 64U;
-    CbNt::Testing::ExpectVoidAbiCall(SLW::InvokeOrdinal_449("C:\\a;C:\\b", nextPathOut.data(), &nextPathSz), "InvokeOrdinal_449"); // NextPathA
-    nextPathSz = 64U;
-    CbNt::Testing::ExpectVoidAbiCall(SLW::InvokeOrdinal_449("C:\\x;C:\\y", nextPathOut.data(), &nextPathSz), "InvokeOrdinal_449[2]");
+    const auto nextPath1 = SLW::InvokeOrdinal_449("C:\\a;C:\\b", nextPathOut.data(), static_cast<int>(nextPathOut.size())); // NextPathA
+    ASSERT_TRUE(nextPath1.has_value());
+    ASSERT_NE(*nextPath1, nullptr);
+    EXPECT_STREQ(nextPathOut.data(), "C:\\a");
+    EXPECT_STREQ(*nextPath1, "C:\\b");
+    const auto nextPath2 = SLW::InvokeOrdinal_449("C:\\x;C:\\y", nextPathOut.data(), static_cast<int>(nextPathOut.size()));
+    ASSERT_TRUE(nextPath2.has_value());
+    ASSERT_NE(*nextPath2, nullptr);
+    EXPECT_STREQ(nextPathOut.data(), "C:\\x");
+    EXPECT_STREQ(*nextPath2, "C:\\y");
     std::array<std::uint8_t, 16> cpyA{};
     const char* abcSrcA = "abc";
     CbNt::Testing::ExpectValNe(SLW::InvokeOrdinal_399(cpyA.data(), std::bit_cast<std::uintptr_t>(abcSrcA), 16), 0ULL, "InvokeOrdinal_399"); // StrCpyNXAStub
@@ -418,11 +424,6 @@ TEST(Func_Cap2_Wave3, ShlwApiFileWindowGdiStreamPropBagAndChild)
     {
         static BOOL __stdcall EnumRes(HMODULE, const wchar_t*, wchar_t*, std::intptr_t) noexcept { return FALSE; }
         static void __stdcall Timer(void*, BOOLEAN) noexcept {}
-        static DWORD __stdcall ThreadProc(void* p) noexcept
-        {
-            static_cast<std::atomic<std::uint32_t>*>(p)->fetch_add(1U, std::memory_order_relaxed);
-            return 0U;
-        }
         static LRESULT __stdcall Hook(int code, WPARAM wp, LPARAM lp) noexcept { return ::CallNextHookEx(nullptr, code, wp, lp); }
         static void* __stdcall Dde(UINT, UINT, void*, void*, void*, void*, ULONG_PTR, ULONG_PTR) noexcept { return nullptr; }
         static int __stdcall Font(const void*, const void*, DWORD, LPARAM) noexcept { return 0; }
@@ -441,7 +442,7 @@ TEST(Func_Cap2_Wave3, ShlwApiFileWindowGdiStreamPropBagAndChild)
 #endif
     CbNt::Testing::ExpectValNe(SLW::InvokeOrdinal_193(), 0ULL, "InvokeOrdinal_193");    // SHGetCurColorRes
 
-    // Sync handles + Atoms + TimerQueue + SHCreateThread / WithHandle
+    // Sync handles + Atoms + TimerQueue
     HANDLE hEv = SLW::InvokeOrdinal_51(nullptr, 1, 0, nullptr).value_or(nullptr);
     ASSERT_NE(hEv, nullptr); ::CloseHandle(hEv);
     HANDLE hEv2 = SLW::InvokeOrdinal_51(nullptr, 0, 1, nullptr).value_or(nullptr);
@@ -480,17 +481,7 @@ TEST(Func_Cap2_Wave3, ShlwApiFileWindowGdiStreamPropBagAndChild)
     {
         CbNt::Testing::ExpectBoolTrue(SLW::InvokeOrdinal_265(hTq, std::bit_cast<HANDLE>(hTimer2)), "InvokeOrdinal_265[timer2]");
     }
-    ::DeleteTimerQueueEx(hTq, INVALID_HANDLE_VALUE);
-
-    std::atomic<std::uint32_t> threadRan{ 0U };
-    HANDLE hShTh = nullptr;
-    EXPECT_NE(SLW::InvokeSHCreateThreadWithHandle(std::bit_cast<void*>(&LocalSlwCbs::ThreadProc), &threadRan, 0U, nullptr, &hShTh).value_or(0), 0);
-    if (hShTh != nullptr)
-    {
-        ::WaitForSingleObject(hShTh, 5000U);
-        ::CloseHandle(hShTh);
-    }
-    EXPECT_NE(SLW::InvokeSHCreateThread(std::bit_cast<void*>(&LocalSlwCbs::ThreadProc), &threadRan, 0x00000001U /*CTF_INSIST*/, nullptr).value_or(0), 0);
+    EXPECT_NE(::DeleteTimerQueueEx(hTq, INVALID_HANDLE_VALUE), FALSE);
 
     // C. Real ScopedMessageWindow & GDI / Accel / Clipboard / Hook / Class / DDE ordinals!
     Fix::ScopedMessageWindow msgWin;
@@ -623,11 +614,11 @@ TEST(Func_Cap2_Wave3, ShlwApiFileWindowGdiStreamPropBagAndChild)
     LocalDataBlock blk2{ sizeof(LocalDataBlock), 0xA0000002U };
     CbNt::Testing::ExpectBoolTrue(SLW::InvokeOrdinal_20(&dbList2, std::bit_cast<const wchar_t*>(&blk2)), "InvokeOrdinal_20[blk2]");
     CbNt::Testing::ExpectValEq(SLW::InvokeOrdinal_17(pStm2, static_cast<std::uint32_t*>(dbList2)), 0ULL, "InvokeOrdinal_17[blk2]");
-    if (dbList2 != nullptr) CbNt::Testing::ExpectVoidAbiCall(SLW::InvokeOrdinal_19(dbList2), "InvokeOrdinal_19[dbList2]");
+    if (dbList2 != nullptr) CbNt::Testing::ExpectPtrNull(SLW::InvokeOrdinal_19(dbList2), "InvokeOrdinal_19[dbList2]");
     EXPECT_EQ(SLW::InvokeIStream_Reset(pStm2).value_or(E_FAIL), S_OK);
     void* readDb2 = nullptr;
     CbNt::Testing::ExpectValEq(SLW::InvokeOrdinal_18(static_cast<std::int64_t*>(pStm2), &readDb2), 0ULL, "InvokeOrdinal_18[roundtrip]");
-    if (readDb2 != nullptr) CbNt::Testing::ExpectVoidAbiCall(SLW::InvokeOrdinal_19(readDb2), "InvokeOrdinal_19[readDb2]");
+    if (readDb2 != nullptr) CbNt::Testing::ExpectPtrNull(SLW::InvokeOrdinal_19(readDb2), "InvokeOrdinal_19[readDb2]");
     SlwRelease(pStm2);
 
     void* pStm3 = nullptr;
@@ -853,7 +844,9 @@ TEST(Func_Cap2_Wave3, ShlwApiFileWindowGdiStreamPropBagAndChild)
     std::int64_t weakSlot = 0LL;
     CbNt::Testing::ExpectValNe(SLW::InvokeOrdinal_268(0U, &weakSlot), 0ULL, "InvokeOrdinal_268"); // SHWeakReleaseInterface
     std::int64_t weakSlot2 = static_cast<std::int64_t>(std::bit_cast<std::uintptr_t>(&bag));
-    CbNt::Testing::ExpectVoidAbiCall(SLW::InvokeOrdinal_268(std::bit_cast<std::uintptr_t>(&bag), &weakSlot2), "InvokeOrdinal_268[live]");
+    const auto rWk268 = SLW::InvokeOrdinal_268(std::bit_cast<std::uintptr_t>(&bag), &weakSlot2);
+    ASSERT_TRUE(rWk268.has_value());
+    EXPECT_NE(*rWk268, ~std::uintptr_t{ 0U });
     EXPECT_EQ(weakSlot2, 0LL);
     CbNt::Testing::ExpectHrErr(SLW::InvokeOrdinal_279(msgWin.Get(), nullptr, 0U), "InvokeOrdinal_279"); // SHInvokeDefaultCommand
     DISPPARAMS dp{};

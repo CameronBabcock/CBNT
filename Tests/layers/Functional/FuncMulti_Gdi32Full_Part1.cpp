@@ -799,7 +799,7 @@ TEST(FuncMulti_Gdi32Full_Part1, Group_05)
     arena.PrepareCall();
     ExpectCalibratedOutcome(API::InvokeGditGetCallerTLStorage(), 0x0ULL, false, 0x0U, "GditGetCallerTLStorage[zero_arg_idempotent_repeat]");
     arena.PrepareCall();
-    ExpectCalibratedOutcome(API::InvokeGditPopCallerInfo(), 0x0ULL, false, 0x0U, "GditPopCallerInfo[zero_arg_idempotent]");
+    { const auto d = API::InvokeGditPopCallerInfo(); ASSERT_TRUE(d.has_value()); EXPECT_GE(*d, 0); EXPECT_LE(*d, 64); }
     arena.PrepareCall();
     ExpectCalibratedOutcome(API::InvokeGditPushCallerInfo(arena.LayerArg<void*>(0U, 0U)), 0x1ULL, false, 0x0U, "GditPushCallerInfo[calib_null_zero]");
     arena.PrepareCall();

@@ -2735,20 +2735,21 @@ using TFnBaseFormatTimeOut = std::uint64_t*(CBNT_WINAPI*)(std::uint64_t* outQwor
     return (*fn)(outQword, flags);
 }
 /// @brief Dynamic wrapper for `BaseFreeAppCompatDataForProcessWorker` (ord=63 | minBuild=26100 | abi=cross_dll_oracle_verified | syswow64Ret=4B).
-using TFnBaseFreeAppCompatDataForProcessWorker = std::uint32_t(CBNT_WINAPI*)(wchar_t* baseAddress);
+using TFnBaseFreeAppCompatDataForProcessWorker =void(CBNT_WINAPI*)(wchar_t* baseAddress);
 [[nodiscard]] inline std::expected<TFnBaseFreeAppCompatDataForProcessWorker, LoadError> ResolveBaseFreeAppCompatDataForProcessWorker() noexcept
 {
     static std::atomic<void*> s_cache{ nullptr };
     return ResolveLayerExportCached<TFnBaseFreeAppCompatDataForProcessWorker>(s_cache, ModuleName, "BaseFreeAppCompatDataForProcessWorker");
 }
-[[nodiscard]] inline std::expected<std::uint32_t, LoadError> InvokeBaseFreeAppCompatDataForProcessWorker(wchar_t* baseAddress) noexcept
+[[nodiscard]] inline std::expected<void, LoadError> InvokeBaseFreeAppCompatDataForProcessWorker(wchar_t* baseAddress) noexcept
 {
     const auto fn = ResolveBaseFreeAppCompatDataForProcessWorker();
     if (!fn)
     {
         return std::unexpected{ fn.error() };
     }
-    return (*fn)(baseAddress);
+    (*fn)(baseAddress);
+    return {};
 }
 /// @brief Dynamic wrapper for `BaseGenerateAppCompatData` (ord=64 | minBuild=26100 | abi=decomp_oracle_verified | syswow64Ret=24B).
 using TFnBaseGenerateAppCompatData = std::uintptr_t(CBNT_WINAPI*)(std::uint16_t codeUnit, std::uint32_t flags, std::uintptr_t contextValue, std::uintptr_t contextValue2, std::uintptr_t contextValue3, std::uintptr_t contextValue4);
@@ -3249,20 +3250,21 @@ using TFnBasepFinishPackageActivationForSxS = std::uintptr_t(CBNT_WINAPI*)(std::
     return (*fn)(contextValue, contextValue2, contextValue3, contextValue4, contextValue5, outValue);
 }
 /// @brief Dynamic wrapper for `BasepFreeActivationContextActivationBlock` (ord=95 | minBuild=26100 | abi=cross_dll_oracle_verified | syswow64Ret=4B).
-using TFnBasepFreeActivationContextActivationBlock = std::uint32_t(CBNT_WINAPI*)(std::uint64_t* baseAddress);
+using TFnBasepFreeActivationContextActivationBlock =void(CBNT_WINAPI*)(std::uint64_t* baseAddress);
 [[nodiscard]] inline std::expected<TFnBasepFreeActivationContextActivationBlock, LoadError> ResolveBasepFreeActivationContextActivationBlock() noexcept
 {
     static std::atomic<void*> s_cache{ nullptr };
     return ResolveLayerExportCached<TFnBasepFreeActivationContextActivationBlock>(s_cache, ModuleName, "BasepFreeActivationContextActivationBlock");
 }
-[[nodiscard]] inline std::expected<std::uint32_t, LoadError> InvokeBasepFreeActivationContextActivationBlock(std::uint64_t* baseAddress) noexcept
+[[nodiscard]] inline std::expected<void, LoadError> InvokeBasepFreeActivationContextActivationBlock(std::uint64_t* baseAddress) noexcept
 {
     const auto fn = ResolveBasepFreeActivationContextActivationBlock();
     if (!fn)
     {
         return std::unexpected{ fn.error() };
     }
-    return (*fn)(baseAddress);
+    (*fn)(baseAddress);
+    return {};
 }
 /// @brief Exact-width types verified against SysWOW64 ret 4 & Build 26340 decomp (Rule-0). (ord=96 | minBuild=26100 | abi=decomp_oracle_verified | syswow64Ret=4B)
 using TFnBasepFreeActivationTokenInfo = std::uintptr_t(CBNT_WINAPI*)(std::uintptr_t contextValue);
@@ -3281,20 +3283,21 @@ using TFnBasepFreeActivationTokenInfo = std::uintptr_t(CBNT_WINAPI*)(std::uintpt
     return (*fn)(contextValue);
 }
 /// @brief Dynamic wrapper for `BasepFreeAppCompatData` (ord=97 | minBuild=26100 | abi=cross_dll_oracle_verified | syswow64Ret=12B).
-using TFnBasepFreeAppCompatData = std::uint32_t(CBNT_WINAPI*)(void* baseAddress, void* context, void* context2);
+using TFnBasepFreeAppCompatData =void(CBNT_WINAPI*)(void* baseAddress, void* context, void* context2);
 [[nodiscard]] inline std::expected<TFnBasepFreeAppCompatData, LoadError> ResolveBasepFreeAppCompatData() noexcept
 {
     static std::atomic<void*> s_cache{ nullptr };
     return ResolveLayerExportCached<TFnBasepFreeAppCompatData>(s_cache, ModuleName, "BasepFreeAppCompatData");
 }
-[[nodiscard]] inline std::expected<std::uint32_t, LoadError> InvokeBasepFreeAppCompatData(void* baseAddress, void* context, void* context2) noexcept
+[[nodiscard]] inline std::expected<void, LoadError> InvokeBasepFreeAppCompatData(void* baseAddress, void* context, void* context2) noexcept
 {
     const auto fn = ResolveBasepFreeAppCompatData();
     if (!fn)
     {
         return std::unexpected{ fn.error() };
     }
-    return (*fn)(baseAddress, context, context2);
+    (*fn)(baseAddress, context, context2);
+    return {};
 }
 /// @brief Internal AppCompat data builder (60B stdcall). (ord=98 | minBuild=26100 | abi=manual_oracle_verified | syswow64Ret=60B)
 using TFnBasepGetAppCompatData = std::int32_t(CBNT_WINAPI*)(const wchar_t* fileName, const wchar_t* envBlock, std::uint32_t* outFlags, void* fileHandle, const wchar_t* altPath, const std::uint64_t* cacheFlags, const wchar_t* packageName, std::int16_t machineType, void* sxsData, std::int32_t elevationFlag, void** outCompatData, std::uint32_t* outCompatDataBytes, std::uint64_t* outFusionFlags, std::uint32_t* outLayerFlags, void* outExtra);
@@ -25673,20 +25676,21 @@ using TFnSleepEx = std::uint32_t(CBNT_WINAPI*)(std::uint32_t dwMilliseconds, std
     return (*fn)(dwMilliseconds, bAlertable);
 }
 /// @brief Dynamic wrapper for `SortCloseHandle` (ord=1491 | minBuild=26100 | abi=cross_dll_oracle_verified | syswow64Ret=4B).
-using TFnSortCloseHandle = std::uint32_t(CBNT_WINAPI*)(void* baseAddress);
+using TFnSortCloseHandle =void(CBNT_WINAPI*)(void* baseAddress);
 [[nodiscard]] inline std::expected<TFnSortCloseHandle, LoadError> ResolveSortCloseHandle() noexcept
 {
     static std::atomic<void*> s_cache{ nullptr };
     return ResolveLayerExportCached<TFnSortCloseHandle>(s_cache, ModuleName, "SortCloseHandle");
 }
-[[nodiscard]] inline std::expected<std::uint32_t, LoadError> InvokeSortCloseHandle(void* baseAddress) noexcept
+[[nodiscard]] inline std::expected<void, LoadError> InvokeSortCloseHandle(void* baseAddress) noexcept
 {
     const auto fn = ResolveSortCloseHandle();
     if (!fn)
     {
         return std::unexpected{ fn.error() };
     }
-    return (*fn)(baseAddress);
+    (*fn)(baseAddress);
+    return {};
 }
 /// @brief Exact-width types verified against SysWOW64 ret 12 & Build 26340 decomp (Rule-0). (ord=1492 | minBuild=26100 | abi=decomp_oracle_verified | syswow64Ret=12B)
 using TFnSortGetHandle = char*(CBNT_WINAPI*)(const wchar_t* text, std::uint32_t* outValue, std::int32_t value);

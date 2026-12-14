@@ -140,12 +140,12 @@ __declspec(noinline) void CallK32RtlRaiseException(EXCEPTION_RECORD* rec) noexce
 
 __declspec(noinline) void CallK32DelayLoadFailureHook() noexcept
 {
-    static_cast<void>(K32::InvokeDelayLoadFailureHook("cbnt_none.dll", "NoFn"));
+    ::CbNt::Testing::ExpectPtrNull(K32::InvokeDelayLoadFailureHook("cbnt_none.dll", "NoFn"), "DelayLoadFailureHook");
 }
 
 __declspec(noinline) void CallK32ResolveDelayLoadedApi(void* desc) noexcept
 {
-    static_cast<void>(K32::InvokeResolveDelayLoadedAPI(::GetModuleHandleW(nullptr), desc, 0U, 0U, nullptr, nullptr));
+    ::CbNt::Testing::ExpectValEq(K32::InvokeResolveDelayLoadedAPI(::GetModuleHandleW(nullptr), desc, 0U, 0U, nullptr, nullptr), 0ULL, "ResolveDelayLoadedAPI");
 }
 
 std::uint32_t TriggerK32DelayLoadHookSeh() noexcept
@@ -161,28 +161,28 @@ __declspec(noinline) void CallK32Basep1() noexcept
     std::uint32_t acU32 = 0U, acOutSz = 0U, acLay = 0U;
     std::uint64_t acFus = 0ULL;
     void* acOutP = nullptr;
-    static_cast<void>(K32::InvokeBasepGetAppCompatData(L"Z:\\cbnt_none.exe", nullptr, &acU32, nullptr, nullptr, nullptr, nullptr, 0, nullptr, 0, &acOutP, &acOutSz, &acFus, &acLay, nullptr));
+    ::CbNt::Testing::ExpectBoolFlag(K32::InvokeBasepGetAppCompatData(L"Z:\\cbnt_none.exe", nullptr, &acU32, nullptr, nullptr, nullptr, nullptr, 0, nullptr, 0, &acOutP, &acOutSz, &acFus, &acLay, nullptr), "BasepGetAppCompatData");
 }
 __declspec(noinline) void CallK32Basep2() noexcept
 {
     std::int32_t elF = 0; std::uint32_t acU32 = 0U; std::int64_t acI64 = 0LL; void* acOutP = nullptr;
-    static_cast<void>(K32::InvokeBasepQueryAppCompat(nullptr, 0, 0, 0U, nullptr, nullptr, 0U, 0U, &acOutP, &elF, &acOutP, &acU32, &acU32, &acI64, &acU32, nullptr, &acI64, &acU32));
+    ::CbNt::Testing::ExpectStatusZeroOrNeg(K32::InvokeBasepQueryAppCompat(nullptr, 0, 0, 0U, nullptr, nullptr, 0U, 0U, &acOutP, &elF, &acOutP, &acU32, &acU32, &acI64, &acU32, nullptr, &acI64, &acU32), "BasepQueryAppCompat");
 }
 __declspec(noinline) void CallK32Basep3() noexcept
 {
     void* acOutP = nullptr;
-    static_cast<void>(K32::InvokeBasepGetPackagedAppInfoForFile(nullptr, nullptr, 0, &acOutP));
+    ::CbNt::Testing::ExpectStatusZeroOrNeg(K32::InvokeBasepGetPackagedAppInfoForFile(nullptr, nullptr, 0, &acOutP), "BasepGetPackagedAppInfoForFile");
 }
 __declspec(noinline) void CallK32Basep4() noexcept
 {
     std::array<std::uint64_t, 8> sxsUtil{};
-    static_cast<void>(K32::InvokeBasepConstructSxsCreateProcessMessage(nullptr, nullptr, nullptr, nullptr, nullptr, nullptr, 0U, 0U, nullptr, 0U, 0U, nullptr, nullptr, nullptr, nullptr, 0U, nullptr, 0U, nullptr, sxsUtil.data()));
-    static_cast<void>(K32::InvokeBasepReleaseSxsCreateProcessUtilityStruct(sxsUtil.data()));
+    ::CbNt::Testing::ExpectStatusZeroOrNeg(K32::InvokeBasepConstructSxsCreateProcessMessage(nullptr, nullptr, nullptr, nullptr, nullptr, nullptr, 0U, 0U, nullptr, 0U, 0U, nullptr, nullptr, nullptr, nullptr, 0U, nullptr, 0U, nullptr, sxsUtil.data()), "BasepConstructSxsCreateProcessMessage");
+    ::CbNt::Testing::ExpectStatusZeroOrNeg(K32::InvokeBasepReleaseSxsCreateProcessUtilityStruct(sxsUtil.data()), "BasepReleaseSxsCreateProcessUtilityStruct");
 }
 __declspec(noinline) void CallK32Basep5() noexcept
 {
     std::int32_t elF = 0; std::uint32_t acU32 = 0U; std::uint64_t acFus = 0ULL;
-    static_cast<void>(K32::InvokeBasepProcessInvalidImage(0, nullptr, nullptr, nullptr, nullptr, nullptr, &elF, &acU32, nullptr, nullptr, nullptr, 0U, nullptr, &elF, nullptr, nullptr, nullptr, &acU32, &elF, &acU32, &acFus));
+    ::CbNt::Testing::ExpectBoolFalse(K32::InvokeBasepProcessInvalidImage(0, nullptr, nullptr, nullptr, nullptr, nullptr, &elF, &acU32, nullptr, nullptr, nullptr, 0U, nullptr, &elF, nullptr, nullptr, nullptr, &acU32, &elF, &acU32, &acFus), "BasepProcessInvalidImage");
 }
 __declspec(noinline) void CallK32Basep6() noexcept
 {
@@ -488,7 +488,7 @@ int ChildWave5K32Global()
     childVerify.VerifyBoolFlag(K32::InvokeBaseCheckAppcompatCacheExWorker(0U, 0U, 0U, 0U, 0U, 0U, 0U, 0U, 0U), "InvokeBaseCheckAppcompatCacheExWorker");
     std::uint64_t acQ1 = 0ULL, acQ2 = 0ULL;
     childVerify.VerifyStatusZeroOrNeg(K32::InvokeBaseReadAppCompatDataForProcessWorker(hSelf, &acQ1, &acQ2), "InvokeBaseReadAppCompatDataForProcessWorker");
-    childVerify.VerifyVoidAbiCall(K32::InvokeBaseFreeAppCompatDataForProcessWorker(nullptr), "InvokeBaseFreeAppCompatDataForProcessWorker");
+    childVerify.VerifyVoid(K32::InvokeBaseFreeAppCompatDataForProcessWorker(nullptr), "InvokeBaseFreeAppCompatDataForProcessWorker");
     childVerify.VerifyBoolFlag(K32::InvokeBaseCleanupAppcompatCacheSupport(0U), "InvokeBaseCleanupAppcompatCacheSupport");
     childVerify.VerifyBoolFlag(K32::InvokeBaseCleanupAppcompatCacheSupportWorker(0U), "InvokeBaseCleanupAppcompatCacheSupportWorker");
     childVerify.VerifyHrOk(K32::InvokeBaseGenerateAppCompatData(0U, 0U, 0U, 0U, 0U, 0U), "InvokeBaseGenerateAppCompatData");
@@ -499,7 +499,7 @@ int ChildWave5K32Global()
     std::array<std::uint32_t, 16> elBuf{};
     childVerify.VerifyHrOk(K32::InvokeBaseCheckElevation(nullptr, nullptr, L"Z:\\cbnt_none.exe", &elF, elBuf.data(), L"", elBuf.data(), 0U, nullptr, &elRl, &elRe, &elUf), "InvokeBaseCheckElevation");
     childVerify.VerifyHrOk(K32::InvokeBasepInitAppCompatData(0U, 0U, 0), "InvokeBasepInitAppCompatData");
-    childVerify.VerifyVoidAbiCall(K32::InvokeBasepFreeAppCompatData(nullptr, nullptr, nullptr), "InvokeBasepFreeAppCompatData");
+    childVerify.VerifyVoid(K32::InvokeBasepFreeAppCompatData(nullptr, nullptr, nullptr), "InvokeBasepFreeAppCompatData");
     std::int64_t acI64 = 0LL;
     std::uint32_t acU32 = 0U;
     childVerify.VerifyStatusZeroOrNeg(K32::InvokeBasepCheckAppCompat(nullptr, L"Z:\\cbnt_none.exe", &acI64, &acU32), "InvokeBasepCheckAppCompat");
@@ -510,7 +510,7 @@ int ChildWave5K32Global()
     {
         static_cast<void>(K32::InvokeBasepReleaseAppXContext(appxHeapCtx));
     }
-    childVerify.VerifyVoidAbiCall(K32::InvokeBasepFreeActivationContextActivationBlock(nullptr), "InvokeBasepFreeActivationContextActivationBlock");
+    childVerify.VerifyVoid(K32::InvokeBasepFreeActivationContextActivationBlock(nullptr), "InvokeBasepFreeActivationContextActivationBlock");
     std::array<std::uintptr_t, 4> atiZero{};
     childVerify.VerifyHrOk(K32::InvokeBasepFreeActivationTokenInfo(std::bit_cast<std::uintptr_t>(atiZero.data())), "InvokeBasepFreeActivationTokenInfo");
     std::uint32_t sxsU = 0U;
@@ -537,7 +537,7 @@ int ChildWave5K32Global()
         VdmUstr exe16Us{ static_cast<std::uint16_t>(sizeof(exe16W) - sizeof(wchar_t)), static_cast<std::uint16_t>(sizeof(exe16W)), exe16W };
         static_cast<void>(K32::InvokeRaiseInvalid16BitExeError(std::bit_cast<std::uint16_t*>(&exe16Us)));
     }
-    childVerify.VerifyVoidAbiCall(K32::InvokeCmdBatNotification(0), "InvokeCmdBatNotification");
+    { const auto rCmd = K32::InvokeCmdBatNotification(0); childVerify.VerifyCond(rCmd.has_value() && *rCmd >= 0, "InvokeCmdBatNotification"); }
     static_cast<void>(K32::InvokeRegisterWaitForInputIdle(nullptr));
     static_cast<void>(K32::InvokeRegisterWowBaseHandlers(nullptr));
     childVerify.VerifyStatusZeroOrNeg(K32::InvokeRegisterWowExec(0U), "InvokeRegisterWowExec");
@@ -1402,7 +1402,7 @@ TEST(Func_Cap2_Wave5, Kernel32RegistryPsapiNlsCommPackageRestrictedStubsAndChild
     CbNt::Testing::ExpectValNe(K32::InvokeGetTimeFormatWWorker(k32LocNode, 0, nullptr, nullptr, sW.data(), 32), 0ULL, "InvokeGetTimeFormatWWorker");
     std::uint32_t uiStat = 0U;
     CbNt::Testing::ExpectValEq(K32::InvokeNotifyUILanguageChange(0U, nullptr, nullptr, 0U, &uiStat), 0ULL, "InvokeNotifyUILanguageChange");
-    CbNt::Testing::ExpectValNe(K32::InvokeSortCloseHandle(nullptr), 0ULL, "InvokeSortCloseHandle");
+    CbNt::Testing::ExpectVoidOk(K32::InvokeSortCloseHandle(nullptr), "InvokeSortCloseHandle");
 
     if (HANDLE hp = K32::InvokeOpenProcess(PROCESS_QUERY_LIMITED_INFORMATION, FALSE, ::GetCurrentProcessId()).value_or(nullptr); hp != nullptr) ::CloseHandle(hp);
     if (HANDLE ht = K32::InvokeOpenThread(THREAD_QUERY_LIMITED_INFORMATION, FALSE, ::GetCurrentThreadId()).value_or(nullptr); ht != nullptr) ::CloseHandle(ht);

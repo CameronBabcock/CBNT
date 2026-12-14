@@ -1493,7 +1493,7 @@ const Fix::ChildSpecRegistrar g_regW5NtRbNonContExc(
 // Test 1: Strings, Paths, FormatMessage, IDN, MultiByte, OEM, UTF8, Locale & IP
 // ============================================================================
 
-TEST(FuncMulti_Wave5_NtDll_RtlB, StringsPathsFormatMessageIdnAndIpRoundTrips)
+TEST(Func_Wave5_NtDll_RtlB, StringsPathsFormatMessageIdnAndIpRoundTrips)
 {
     // Warm up process-global NLS tables before handle-leak snapshot.
     static_cast<void>(::LocaleNameToLCID(L"en-US", 0U));
@@ -2090,7 +2090,7 @@ TEST(FuncMulti_Wave5_NtDll_RtlB, StringsPathsFormatMessageIdnAndIpRoundTrips)
 // Test 2: Memory, Private Heaps, SList, BitMapEx, MemoryZone, Lookaside & Stream
 // ============================================================================
 
-TEST(FuncMulti_Wave5_NtDll_RtlB, MemoryPrivateHeapsSListBitMapAndLookasideRoundTrips)
+TEST(Func_Wave5_NtDll_RtlB, MemoryPrivateHeapsSListBitMapAndLookasideRoundTrips)
 {
     {
         Fix::ScopedPrivateHeap warmHeap(4096U, 0U);
@@ -2500,7 +2500,7 @@ TEST(FuncMulti_Wave5_NtDll_RtlB, MemoryPrivateHeapsSListBitMapAndLookasideRoundT
 // Test 3: Hash tables, handle tables and synchronization primitives
 // ============================================================================
 
-TEST(FuncMulti_Wave5_NtDll_RtlB, HashTableHandleTableAndSyncRoundTrips)
+TEST(Func_Wave5_NtDll_RtlB, HashTableHandleTableAndSyncRoundTrips)
 {
     // Warm up the process-global default threadpool before handle-leak snapshot so one-time
     // WorkerFactory/IoCompletion handles do not pollute steady-state leak verification.
@@ -2715,7 +2715,7 @@ TEST(FuncMulti_Wave5_NtDll_RtlB, HashTableHandleTableAndSyncRoundTrips)
 // Test 4: Security â€” SIDs, ACLs, SDs, AppContainer, Capability, TrustLabel & Tokens
 // ============================================================================
 
-TEST(FuncMulti_Wave5_NtDll_RtlB, SecuritySidAclSdAppContainerAndTokenQueries)
+TEST(Func_Wave5_NtDll_RtlB, SecuritySidAclSdAppContainerAndTokenQueries)
 {
     {
         Fix::ScopedProcessToken warmTok(TOKEN_QUERY);
@@ -3090,7 +3090,7 @@ TEST(FuncMulti_Wave5_NtDll_RtlB, SecuritySidAclSdAppContainerAndTokenQueries)
 // Test 5: Process, Context, XState, FLS, Env, FunctionTables & DebugInfo
 // ============================================================================
 
-TEST(FuncMulti_Wave5_NtDll_RtlB, ProcessContextXStateFlsEnvFunctionTablesAndDebugInfo)
+TEST(Func_Wave5_NtDll_RtlB, ProcessContextXStateFlsEnvFunctionTablesAndDebugInfo)
 {
     {
         ScopedRtlDebugBuffer warmDbg;
@@ -3344,7 +3344,7 @@ TEST(FuncMulti_Wave5_NtDll_RtlB, ProcessContextXStateFlsEnvFunctionTablesAndDebu
             EXPECT_EQ(feat2MissLen, 0U);
 
             alignas(16) CONTEXT initCtx{};
-            ExpectVoidAbiCall(
+            ExpectVoidOk(
                 NT::InvokeRtlInitializeContext(
                     0U,
                     std::bit_cast<ULongPtr>(&initCtx),
@@ -3605,7 +3605,7 @@ TEST(FuncMulti_Wave5_NtDll_RtlB, ProcessContextXStateFlsEnvFunctionTablesAndDebu
 // Test 6: Time, Registry, Package, WNF, Feature, SKU, Placeholder & Misc Queries
 // ============================================================================
 
-TEST(FuncMulti_Wave5_NtDll_RtlB, TimeRegistryPackageWnfFeatureSkuAndMiscQueries)
+TEST(Func_Wave5_NtDll_RtlB, TimeRegistryPackageWnfFeatureSkuAndMiscQueries)
 {
     // Warm up one-time process-global Feature Configuration Manager caches before handle-leak snapshot.
     {
@@ -3628,9 +3628,9 @@ TEST(FuncMulti_Wave5_NtDll_RtlB, TimeRegistryPackageWnfFeatureSkuAndMiscQueries)
             std::int64_t tzBiasOut = 0LL;
             std::uint64_t biasStart = 0ULL;
             std::uint64_t biasEnd = 0ULL;
-            ExpectVoidAbiCall(
-                NT::InvokeRtlGetSystemTimeAndBias(&tzBiasOut, &biasStart, &biasEnd),
-                "RtlGetSystemTimeAndBias[1]");
+            const auto rStb1 = NT::InvokeRtlGetSystemTimeAndBias(&tzBiasOut, &biasStart, &biasEnd);
+            ASSERT_TRUE(rStb1.has_value());
+            EXPECT_TRUE(*rStb1 != 0 || biasStart != 0ULL || biasEnd != 0ULL);
             constexpr std::int64_t kMaxTzBias100Ns = 14LL * 3600LL * 10000000LL;
             EXPECT_GE(tzBiasOut, -kMaxTzBias100Ns);
             EXPECT_LE(tzBiasOut, kMaxTzBias100Ns);
@@ -4111,7 +4111,7 @@ TEST(FuncMulti_Wave5_NtDll_RtlB, TimeRegistryPackageWnfFeatureSkuAndMiscQueries)
 // Tests 7-9: Isolated --child-exec Drivers (Zero Parent/Host/VM/CI Mutation)
 // ============================================================================
 
-TEST(FuncMulti_Wave5_NtDll_RtlB, ChildIsolatedBootStatusPrivilegedWnfFeatureAndRxact)
+TEST(Func_Wave5_NtDll_RtlB, ChildIsolatedBootStatusPrivilegedWnfFeatureAndRxact)
 {
     const Fix::ChildProbeResult res = Fix::RunSelfChildProbe("w5_nt_rb_boot_priv_wnf", 15000U);
     ASSERT_TRUE(res.launched) << "launchError=" << res.launchError;
@@ -4119,7 +4119,7 @@ TEST(FuncMulti_Wave5_NtDll_RtlB, ChildIsolatedBootStatusPrivilegedWnfFeatureAndR
     EXPECT_EQ(res.exitCode, 0U) << res.output;
 }
 
-TEST(FuncMulti_Wave5_NtDll_RtlB, ChildIsolatedGlobalHeapFlsImpersonatePointerMapCfgAndSeh)
+TEST(Func_Wave5_NtDll_RtlB, ChildIsolatedGlobalHeapFlsImpersonatePointerMapCfgAndSeh)
 {
     const Fix::ChildProbeResult res = Fix::RunSelfChildProbe("w5_nt_rb_global_state_seh", 15000U);
     ASSERT_TRUE(res.launched) << "launchError=" << res.launchError;
@@ -4127,7 +4127,7 @@ TEST(FuncMulti_Wave5_NtDll_RtlB, ChildIsolatedGlobalHeapFlsImpersonatePointerMap
     EXPECT_EQ(res.exitCode, 0U) << res.output;
 }
 
-TEST(FuncMulti_Wave5_NtDll_RtlB, ChildIsolatedRaiseNoncontinuableExceptionTerminates)
+TEST(Func_Wave5_NtDll_RtlB, ChildIsolatedRaiseNoncontinuableExceptionTerminates)
 {
     const Fix::ChildProbeResult res = Fix::RunSelfChildProbe("w5_nt_rb_noncont_exc", 15000U);
     ASSERT_TRUE(res.launched) << "launchError=" << res.launchError;

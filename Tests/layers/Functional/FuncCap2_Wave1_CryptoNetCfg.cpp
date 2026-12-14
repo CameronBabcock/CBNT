@@ -497,17 +497,19 @@ TEST(Func_Cap2_Wave1, Crypt32CompleteRemaining)
     EXPECT_EQ(nextMatch, nullptr);
 
     std::uint32_t walkArg = 1U;
-    EXPECT_TRUE(C32::InvokeI_CryptWalkAllLruCacheEntries(
+    const auto rWalkLru = C32::InvokeI_CryptWalkAllLruCacheEntries(
         std::bit_cast<std::uintptr_t>(hCache),
         std::bit_cast<void*>(&CbntLruWalkCb),
-        std::bit_cast<std::uintptr_t>(&walkArg)).has_value());
+        std::bit_cast<std::uintptr_t>(&walkArg));
+    ASSERT_TRUE(rWalkLru.has_value());
+    EXPECT_NE(std::bit_cast<std::uintptr_t>(*rWalkLru), ~std::uintptr_t{ 0U });
     EXPECT_GE(g_lruWalkCount.load(std::memory_order_relaxed), 1U);
 
     EXPECT_TRUE(C32::InvokeI_CryptReleaseLruEntry(static_cast<HLOCAL>(foundHandle2)).has_value());
     EXPECT_TRUE(C32::InvokeI_CryptRemoveLruEntry(static_cast<void**>(hEntry1), 0, nullptr).has_value());
     EXPECT_TRUE(C32::InvokeI_CryptReleaseLruEntry(static_cast<HLOCAL>(hEntry1)).has_value());
     EXPECT_TRUE(C32::InvokeI_CryptFlushLruCache(std::bit_cast<std::uintptr_t>(hCache), 0, nullptr).has_value());
-    CbNt::Testing::ExpectVoidAbiCall(C32::InvokeI_CryptFreeLruCache(hCache, 0, nullptr), "InvokeI_CryptFreeLruCache");
+    CbNt::Testing::ExpectPtrNonNull(C32::InvokeI_CryptFreeLruCache(hCache, 0, nullptr), "InvokeI_CryptFreeLruCache");
     EXPECT_GE(g_lruFreeCount.load(std::memory_order_relaxed), 1U);
 
     // D. Cert / CTL / OID / DefaultContext / Countersign / Locator / Diag / Protect boundaries

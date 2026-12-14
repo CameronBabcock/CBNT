@@ -15,6 +15,9 @@
     <ClInclude Include="NativeTestHarness.h">
       <Filter>Header Files</Filter>
     </ClInclude>
+    <ClInclude Include="NativeArgumentList.h">
+      <Filter>Header Files</Filter>
+    </ClInclude>
     <ClInclude Include="YieldStatus.h">
       <Filter>Header Files</Filter>
     </ClInclude>
@@ -27,6 +30,9 @@
       <Filter>Source Files</Filter>
     </ClCompile>
     <ClCompile Include="Functional\Func_Arguments_DesktopFields.cpp">
+      <Filter>Source Files</Filter>
+    </ClCompile>
+    <ClCompile Include="Functional\Func_Arguments_NativeFormat.cpp">
       <Filter>Source Files</Filter>
     </ClCompile>
     <ClCompile Include="Functional\Func_Arguments_NativeIntegerText.cpp">
@@ -110,6 +116,18 @@
     </ClCompile>
     <ClCompile Include="Functional\FuncCap2_Wave5_NtDll.cpp">
       <Filter>Source Files\Functional</Filter>
+    </ClCompile>
+    <ClCompile Include="Functional\Func_Cap3_NtDll.cpp">
+      <Filter>Functional</Filter>
+    </ClCompile>
+    <ClCompile Include="Functional\Func_Cap3_Win32u.cpp">
+      <Filter>Functional</Filter>
+    </ClCompile>
+    <ClCompile Include="Functional\Func_Cap3_ChildRepeats.cpp">
+      <Filter>Functional</Filter>
+    </ClCompile>
+    <ClCompile Include="Functional\Func_Cap3_DualMode_Native.cpp">
+      <Filter>Functional</Filter>
     </ClCompile>
   </ItemGroup>
 </Project>

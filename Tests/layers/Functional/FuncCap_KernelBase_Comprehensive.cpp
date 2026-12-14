@@ -181,14 +181,14 @@ LONG WINAPI ChildTestVeh(PEXCEPTION_POINTERS /*ep*/)
 // Child workers for process-terminating & process-mutating KernelBase APIs
 int ChildKbExitProcess()
 {
-    static_cast<void>(KB::InvokeExitProcess(77U));
-    return 1;
+    const auto rEx = KB::InvokeExitProcess(77U);
+    return (rEx.has_value() && *rEx == 0) ? 99 : 1;
 }
 
 int ChildKbTerminateProcess()
 {
-    static_cast<void>(KB::InvokeTerminateProcess(::GetCurrentProcess(), 78U));
-    return 1;
+    const auto rTerm = KB::InvokeTerminateProcess(::GetCurrentProcess(), 78U);
+    return (rTerm.has_value() && *rTerm != 0) ? 99 : 1;
 }
 
 int ChildKbFailFast()

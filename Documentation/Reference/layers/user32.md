@@ -10,7 +10,7 @@ Bottom-up clean-room MSDN-style + Build `10.0.26340.10032` control-flow referenc
 
 **Kind:** `OrdinalOnly` | **Ordinal:** `1502` | **RVA:** `0x53490` | **CC:** `stdcall` | **x86 stack:** `12B`
 
-Executes Security Reference Monitor `nd touch frame` operation in `user32.dll` (exported by ordinal `#1502`; PDB symbol `SendTouchFrame`); delegates to `user32!ValidateHwnd`, `user32!_GETPTI`, `user32!PtiCurrent`, `user32!GetTouchInputDataSize`; reaches syscall(s) `NtAllocateVirtualMemory`, `NtClose`, `NtContinueEx`; synchronizes via `RtlEnterCriticalSection`.
+By-ordinal export `SendTouchFrame` (ordinal #1502) in `user32.dll` sends touch frame; invokes `user32!InputTraceLogging::PerfRegion::PerfRegion`, `user32!ValidateHwnd`, `user32!_GETPTI`; reaches syscall(s) `NtAllocateVirtualMemory`, `NtClose`.
 
 - **Internal Behavior / Modes:** Reports failure details via thread-local `SetLastError` / `RtlSetLastWin32Error`; Acquires synchronization primitive(s): `RtlEnterCriticalSection`.
 - **Synchronization / Locks:** `RtlEnterCriticalSection`, `Critical Section`
@@ -22,7 +22,7 @@ Executes Security Reference Monitor `nd touch frame` operation in `user32.dll` (
 | # | Parameter | Type | Dir | Size (x64/x86) | Description |
 | ---: | :--- | :--- | :---: | :---: | :--- |
 | 0 | `window` | `HWND` | `in` | `8/4B` | Handle (`HWND`) identifying the target window. |
-| 1 | `param` | `std::uintptr_t` | `in` | `8/4B` | Value parameter (`std::uintptr_t`) specifying param. |
+| 1 | `wParam` | `std::uintptr_t` | `in` | `8/4B` | `std::uintptr_t` argument (`wParam`) recovered from cross-module export declaration for USER windowing routine `Ordinal_1502`. |
 | 2 | `context` | `void*` | `in, opt` | `8/4B` | Pointer (`void*`) referencing context storage. |
 
 - **Returns:** `std::int32_t`: non-zero on success; `0` on failure with `GetLastError()` populated.
@@ -36,7 +36,7 @@ if (res.has_value() && (*res != 0)) { /* consume *res */ }
 
 **Kind:** `OrdinalOnly` | **Ordinal:** `1550` | **RVA:** `0xA7500` | **CC:** `stdcall` | **x86 stack:** `12B`
 
-Retrieves redir surface update id within the Desktop Window Manager (exported by ordinal `#1550`; PDB symbol `DwmGetRedirSurfaceUpdateId`); delegates to `win32u!NtUserHwndQueryRedirectionInfo`; reaches syscall(s) `NtUserHwndQueryRedirectionInfo`.
+By-ordinal export `DwmGetRedirSurfaceUpdateId` (ordinal #1550) in `user32.dll` implements dwm get redir surface update id; invokes `win32u!NtUserHwndQueryRedirectionInfo`; reaches syscall(s) `NtUserHwndQueryRedirectionInfo`.
 
 - **Internal Behavior / Modes:** Executes 1 conditional branch(es) and 0 loop(s) across ~19 decompiled lines.
 - **Direct Callees:** `win32u!NtUserHwndQueryRedirectionInfo`
@@ -46,7 +46,7 @@ Retrieves redir surface update id within the Desktop Window Manager (exported by
 
 | # | Parameter | Type | Dir | Size (x64/x86) | Description |
 | ---: | :--- | :--- | :---: | :---: | :--- |
-| 0 | `param` | `std::uintptr_t` | `in` | `8/4B` | Value parameter (`std::uintptr_t`) specifying param. |
+| 0 | `windowSubject` | `std::uintptr_t` | `in` | `8/4B` | `std::uintptr_t` USER windowing argument consumed by `Ordinal_1550` when dispatching through `NtUserHwndQueryRedirectionInfo`. |
 | 1 | `outQword` | `std::uint64_t*` | `out` | `8/4B` | Pointer (`std::uint64_t*`) to caller-supplied storage receiving out qword on output. |
 | 2 | `outQword2` | `std::uint64_t*` | `out` | `8/4B` | Pointer (`std::uint64_t*`) to caller-supplied storage receiving out qword2 on output. |
 
@@ -63,7 +63,7 @@ if (res.has_value()) { /* consume *res */ }
 
 **Kind:** `OrdinalOnly` | **Ordinal:** `1551` | **RVA:** `0xA7590` | **CC:** `stdcall` | **x86 stack:** `8B`
 
-Updates or configures redir surface present flags within the Desktop Window Manager (exported by ordinal `#1551`; PDB symbol `DwmSetRedirSurfacePresentFlags`); delegates to `win32u!NtUserHwndSetRedirectionInfo`; reaches syscall(s) `NtUserHwndSetRedirectionInfo`.
+By-ordinal export `DwmSetRedirSurfacePresentFlags` (ordinal #1551) in `user32.dll` implements dwm set redir surface present flags; invokes `win32u!NtUserHwndSetRedirectionInfo`; reaches syscall(s) `NtUserHwndSetRedirectionInfo`.
 
 - **Internal Behavior / Modes:** Thin forwarding/tail-call wrapper delegating directly to inner implementation.
 - **Direct Callees:** `win32u!NtUserHwndSetRedirectionInfo`
@@ -72,7 +72,7 @@ Updates or configures redir surface present flags within the Desktop Window Mana
 
 | # | Parameter | Type | Dir | Size (x64/x86) | Description |
 | ---: | :--- | :--- | :---: | :---: | :--- |
-| 0 | `param` | `std::uintptr_t` | `in` | `8/4B` | Value parameter (`std::uintptr_t`) specifying param. |
+| 0 | `windowSubject` | `std::uintptr_t` | `in` | `8/4B` | `std::uintptr_t` USER windowing argument consumed by `Ordinal_1551` when dispatching through `NtUserHwndSetRedirectionInfo`. |
 | 1 | `value` | `std::int32_t` | `in` | `4/4B` | Value parameter (`std::int32_t`) specifying value. |
 
 - **Returns:** Returns `std::uintptr_t`.
@@ -86,7 +86,7 @@ if (res.has_value()) { /* consume *res */ }
 
 **Kind:** `OrdinalOnly` | **Ordinal:** `1552` | **RVA:** `0xA74B0` | **CC:** `stdcall` | **x86 stack:** `8B`
 
-Retrieves redir surface present flags within the Desktop Window Manager (exported by ordinal `#1552`; PDB symbol `DwmGetRedirSurfacePresentFlags`); delegates to `win32u!NtUserHwndQueryRedirectionInfo`; reaches syscall(s) `NtUserHwndQueryRedirectionInfo`.
+By-ordinal export `DwmGetRedirSurfacePresentFlags` (ordinal #1552) in `user32.dll` implements dwm get redir surface present flags; invokes `win32u!NtUserHwndQueryRedirectionInfo`; reaches syscall(s) `NtUserHwndQueryRedirectionInfo`.
 
 - **Internal Behavior / Modes:** Executes 1 conditional branch(es) and 0 loop(s) across ~16 decompiled lines.
 - **Direct Callees:** `win32u!NtUserHwndQueryRedirectionInfo`
@@ -95,8 +95,8 @@ Retrieves redir surface present flags within the Desktop Window Manager (exporte
 
 | # | Parameter | Type | Dir | Size (x64/x86) | Description |
 | ---: | :--- | :--- | :---: | :---: | :--- |
-| 0 | `param` | `std::uintptr_t` | `in` | `8/4B` | Value parameter (`std::uintptr_t`) specifying param. |
-| 1 | `outValue` | `std::uint32_t*` | `out` | `8/4B` | Pointer (`std::uint32_t*`) to caller-supplied storage receiving out value on output. |
+| 0 | `windowSubject` | `std::uintptr_t` | `in` | `8/4B` | `std::uintptr_t` USER windowing argument consumed by `Ordinal_1552` when dispatching through `NtUserHwndQueryRedirectionInfo`. |
+| 1 | `windowValueOut` | `std::uint32_t*` | `out` | `8/4B` | Writable `std::uint32_t*` destination populated by `Ordinal_1552` with USER windowing output data. |
 
 - **Returns:** Returns `std::uintptr_t`.
 - **Possible Error / Status Codes:** `STATUS_INVALID_PARAMETER`, `STATUS_INVALID_INFO_CLASS`, `STATUS_ACCESS_DENIED`, `STATUS_INVALID_BUFFER_SIZE`, `STATUS_GRAPHICS_TRY_AGAIN_LATER`, `STATUS_NOT_IMPLEMENTED`
@@ -117,8 +117,8 @@ Build 26340 `Win32 USER subsystem` constant-return stub for `dummy imm unlock im
 
 | # | Parameter | Type | Dir | Size (x64/x86) | Description |
 | ---: | :--- | :--- | :---: | :---: | :--- |
-| 0 | `unused1` | `std::uintptr_t` | `in` | `8/4B` | Value parameter (`std::uintptr_t`) specifying unused1. |
-| 1 | `unused2` | `std::uintptr_t` | `in` | `8/4B` | Value parameter (`std::uintptr_t`) specifying unused2. |
+| 0 | `reservedAbiField` | `std::uintptr_t` | `in` | `8/4B` | Reserved `std::uintptr_t` ABI slot not read by `Ordinal_1554` in USER windowing; callers should pass zero for calling-convention compatibility. |
+| 1 | `reservedAbiFieldPrimary` | `std::uintptr_t` | `in` | `8/4B` | Reserved `std::uintptr_t` ABI slot not read by `Ordinal_1554` in USER windowing; callers should pass zero for calling-convention compatibility. |
 
 - **Returns:** Returns `std::int32_t`.
 - **Status and boundary behavior** None observed in Build 26340 binary control flow (direct scalar/pointer return).
@@ -131,7 +131,7 @@ if (res.has_value() && (*res != 0)) { /* consume *res */ }
 
 **Kind:** `OrdinalOnly` | **Ordinal:** `2001` | **RVA:** `0x60210` | **CC:** `stdcall` | **x86 stack:** `4B`
 
-Executes Security Reference Monitor `t magnification input transform` operation in `user32.dll` (exported by ordinal `#2001`; PDB symbol `SetMagnificationInputTransform`); delegates to `win32u!NtUserMagSetContextInformation`; reaches syscall(s) `NtAlertThreadByThreadIdEx`, `NtQueryVirtualMemory`, `NtSetInformationThread`; propagates failure codes via `SetLastError()`.
+By-ordinal export `SetMagnificationInputTransform` (ordinal #2001) in `user32.dll` configures magnification input transform; invokes `ntdll!RtlSetLastWin32Error`, `win32u!NtUserMagSetContextInformation`; reaches syscall(s) `NtAlertThreadByThreadIdEx`, `NtQueryVirtualMemory`.
 
 - **Internal Behavior / Modes:** Reports failure details via thread-local `SetLastError` / `RtlSetLastWin32Error`; Validates nullable/required pointer parameter(s) before body execution.
 - **Direct Callees:** `ntdll!RtlSetLastWin32Error`, `win32u!NtUserMagSetContextInformation`
@@ -141,7 +141,7 @@ Executes Security Reference Monitor `t magnification input transform` operation 
 
 | # | Parameter | Type | Dir | Size (x64/x86) | Description |
 | ---: | :--- | :--- | :---: | :---: | :--- |
-| 0 | `param` | `std::uintptr_t` | `in` | `8/4B` | Value parameter (`std::uintptr_t`) specifying param. |
+| 0 | `windowSubject` | `std::uintptr_t` | `in` | `8/4B` | `std::uintptr_t` USER windowing argument consumed by `Ordinal_2001` when dispatching through `RtlSetLastWin32Error`. |
 
 - **Returns:** `std::int32_t`: non-zero on success; `0` on failure with `GetLastError()` populated.
 - **Possible Error / Status Codes:** `ERROR_INVALID_PARAMETER`, `STATUS_STACK_BUFFER_OVERRUN`, `STATUS_INVALID_PARAMETER`, `STATUS_NOT_IMPLEMENTED`, `STATUS_RESOURCE_NOT_OWNED`, `STATUS_THREAD_IS_TERMINATING`, `STATUS_SUCCESS`, `STATUS_ACCESS_DENIED`, `STATUS_NOT_SUPPORTED`
@@ -154,7 +154,7 @@ if (res.has_value() && (*res != 0)) { /* consume *res */ }
 
 **Kind:** `OrdinalOnly` | **Ordinal:** `2002` | **RVA:** `0x5C2F0` | **CC:** `stdcall` | **x86 stack:** `4B`
 
-Retrieves magnification input transform within the Win32 USER subsystem (exported by ordinal `#2002`; PDB symbol `GetMagnificationInputTransform`); delegates to `win32u!NtUserMagGetContextInformation`; reaches syscall(s) `NtUserMagGetContextInformation`, `NtAlertThreadByThreadIdEx`, `NtQueryVirtualMemory`; propagates failure codes via `SetLastError()`.
+By-ordinal export `GetMagnificationInputTransform` (ordinal #2002) in `user32.dll` retrieves magnification input transform; invokes `win32u!NtUserMagGetContextInformation`, `ntdll!RtlSetLastWin32Error`; reaches syscall(s) `NtUserMagGetContextInformation`, `NtAlertThreadByThreadIdEx`.
 
 - **Internal Behavior / Modes:** Reports failure details via thread-local `SetLastError` / `RtlSetLastWin32Error`; Validates nullable/required pointer parameter(s) before body execution.
 - **Direct Callees:** `win32u!NtUserMagGetContextInformation`, `ntdll!RtlSetLastWin32Error`
@@ -164,7 +164,7 @@ Retrieves magnification input transform within the Win32 USER subsystem (exporte
 
 | # | Parameter | Type | Dir | Size (x64/x86) | Description |
 | ---: | :--- | :--- | :---: | :---: | :--- |
-| 0 | `param` | `std::uintptr_t` | `in` | `8/4B` | Value parameter (`std::uintptr_t`) specifying param. |
+| 0 | `windowSubject` | `std::uintptr_t` | `in` | `8/4B` | `std::uintptr_t` USER windowing argument consumed by `Ordinal_2002` when dispatching through `NtUserMagGetContextInformation`. |
 
 - **Returns:** `std::int32_t`: non-zero on success; `0` on failure with `GetLastError()` populated.
 - **Possible Error / Status Codes:** `ERROR_INVALID_PARAMETER`, `STATUS_INVALID_INFO_CLASS`, `STATUS_NO_MEMORY`, `STATUS_BUFFER_TOO_SMALL`, `STATUS_INVALID_PARAMETER`, `STATUS_INVALID_BUFFER_SIZE`, `STATUS_STACK_BUFFER_OVERRUN`, `STATUS_NOT_IMPLEMENTED`, `STATUS_RESOURCE_NOT_OWNED`
@@ -177,7 +177,7 @@ if (res.has_value() && (*res != 0)) { /* consume *res */ }
 
 **Kind:** `OrdinalOnly` | **Ordinal:** `2005` | **RVA:** `0x72CC0` | **CC:** `stdcall` | **x86 stack:** `4B`
 
-Updates or configures child window no activate within the USER window manager (exported by ordinal `#2005`; PDB symbol `NtUserSetChildWindowNoActivate`); delegates to `win32u!NtUserSetChildWindowNoActivate`; reaches syscall(s) `NtUserSetChildWindowNoActivate`.
+By-ordinal export `NtUserSetChildWindowNoActivate` (ordinal #2005) in `user32.dll` configures child window no activate; invokes `win32u!NtUserSetChildWindowNoActivate`; reaches syscall(s) `NtUserSetChildWindowNoActivate`.
 
 - **Internal Behavior / Modes:** Thin forwarding/tail-call wrapper delegating directly to inner implementation.
 - **Direct Callees:** `win32u!NtUserSetChildWindowNoActivate`
@@ -199,7 +199,7 @@ if (res.has_value() && (*res != 0)) { /* consume *res */ }
 
 **Kind:** `OrdinalOnly` | **Ordinal:** `2010` | **RVA:** `0x730D0` | **CC:** `stdcall` | **x86 stack:** `16B`
 
-Executes USER window manager `slicer control` operation in `user32.dll` (exported by ordinal `#2010`; PDB symbol `NtUserSlicerControl`); delegates to `win32u!NtUserSlicerControl` (executes USER window manager `slicer control` operation in `win32u.dll`; delegates to `win32k!W32GetSessionState`); reaches syscall(s) `NtUserSlicerControl`.
+By-ordinal export `NtUserSlicerControl` (ordinal #2010) in `user32.dll` implements slicer control; invokes `win32u!NtUserSlicerControl`; reaches syscall(s) `NtUserSlicerControl`.
 
 - **Internal Behavior / Modes:** Thin forwarding/tail-call wrapper delegating directly to inner implementation.
 - **Direct Callees:** `win32u!NtUserSlicerControl`
@@ -224,7 +224,7 @@ if (res.has_value()) { /* consume *res */ }
 
 **Kind:** `OrdinalOnly` | **Ordinal:** `2506` | **RVA:** `0x53620` | **CC:** `stdcall` | **x86 stack:** `12B`
 
-Executes Security Reference Monitor `nd gesture` operation in `user32.dll` (exported by ordinal `#2506`; PDB symbol `SendGesture`); delegates to `user32!ValidateHwnd`, `user32!_GETPTI`, `user32!PtiCurrent`, `ntdll!RtlEnterCriticalSection`; reaches syscall(s) `NtAlertThreadByThreadIdEx`, `NtQueryVirtualMemory`, `NtSetInformationThread`; synchronizes via `RtlEnterCriticalSection`.
+By-ordinal export `SendGesture` (ordinal #2506) in `user32.dll` sends gesture; invokes `user32!InputTraceLogging::PerfRegion::PerfRegion`, `user32!ValidateHwnd`, `user32!_GETPTI`; reaches syscall(s) `NtAlertThreadByThreadIdEx`, `NtQueryVirtualMemory`.
 
 - **Internal Behavior / Modes:** Reports failure details via thread-local `SetLastError` / `RtlSetLastWin32Error`; Acquires synchronization primitive(s): `RtlEnterCriticalSection`.
 - **Synchronization / Locks:** `RtlEnterCriticalSection`, `Critical Section`
@@ -250,7 +250,7 @@ if (res.has_value() && (*res != 0)) { /* consume *res */ }
 
 **Kind:** `OrdinalOnly` | **Ordinal:** `2507` | **RVA:** `0x72C70` | **CC:** `stdcall` | **x86 stack:** `4B`
 
-Updates or configures auto rotation within the USER window manager (exported by ordinal `#2507`; PDB symbol `NtUserSetAutoRotation`); delegates to `win32u!NtUserSetAutoRotation`; reaches syscall(s) `NtUserSetAutoRotation`.
+By-ordinal export `NtUserSetAutoRotation` (ordinal #2507) in `user32.dll` configures auto rotation; invokes `win32u!NtUserSetAutoRotation`; reaches syscall(s) `NtUserSetAutoRotation`.
 
 - **Internal Behavior / Modes:** Thin forwarding/tail-call wrapper delegating directly to inner implementation.
 - **Direct Callees:** `win32u!NtUserSetAutoRotation`
@@ -272,7 +272,7 @@ if (res.has_value() && (*res != 0)) { /* consume *res */ }
 
 **Kind:** `OrdinalOnly` | **Ordinal:** `2508` | **RVA:** `0x72900` | **CC:** `stdcall` | **x86 stack:** `8B`
 
-Promotes pointer within the USER window manager (exported by ordinal `#2508`; PDB symbol `NtUserPromotePointer`); delegates to `win32u!NtUserPromotePointer`; reaches syscall(s) `NtUserPromotePointer`.
+By-ordinal export `NtUserPromotePointer` (ordinal #2508) in `user32.dll` promotes pointer; invokes `win32u!NtUserPromotePointer`; reaches syscall(s) `NtUserPromotePointer`.
 
 - **Internal Behavior / Modes:** Thin forwarding/tail-call wrapper delegating directly to inner implementation.
 - **Direct Callees:** `win32u!NtUserPromotePointer`
@@ -281,7 +281,7 @@ Promotes pointer within the USER window manager (exported by ordinal `#2508`; PD
 
 | # | Parameter | Type | Dir | Size (x64/x86) | Description |
 | ---: | :--- | :--- | :---: | :---: | :--- |
-| 0 | `param` | `std::uintptr_t` | `in` | `8/4B` | Value parameter (`std::uintptr_t`) specifying param. |
+| 0 | `windowSubject` | `std::uintptr_t` | `in` | `8/4B` | `std::uintptr_t` USER windowing argument consumed by `Ordinal_2508` when dispatching through `NtUserPromotePointer`. |
 | 1 | `flags` | `std::uint32_t` | `in` | `4/4B` | Bitmask or mode selector (`std::uint32_t`) controlling flags behavior. |
 
 - **Returns:** Returns `std::uintptr_t`.
@@ -295,7 +295,7 @@ if (res.has_value()) { /* consume *res */ }
 
 **Kind:** `OrdinalOnly` | **Ordinal:** `2509` | **RVA:** `0x71C90` | **CC:** `stdcall` | **x86 stack:** `4B`
 
-Acquires iam key within the USER window manager (exported by ordinal `#2509`; PDB symbol `NtUserAcquireIAMKey`); delegates to `win32u!NtUserAcquireIAMKey`; reaches syscall(s) `NtUserAcquireIAMKey`.
+By-ordinal export `NtUserAcquireIAMKey` (ordinal #2509) in `user32.dll` acquires IAM key; invokes `win32u!NtUserAcquireIAMKey`; reaches syscall(s) `NtUserAcquireIAMKey`.
 
 - **Internal Behavior / Modes:** Thin forwarding/tail-call wrapper delegating directly to inner implementation.
 - **Direct Callees:** `win32u!NtUserAcquireIAMKey`
@@ -317,7 +317,7 @@ if (res.has_value()) { /* consume *res */ }
 
 **Kind:** `OrdinalOnly` | **Ordinal:** `2510` | **RVA:** `0x511B0` | **CC:** `stdcall` | **x86 stack:** `12B`
 
-Enables iam access within the Win32 USER subsystem (exported by ordinal `#2510`; PDB symbol `EnableIAMAccess`); delegates to `win32u!NtUserEnableIAMAccess`; reaches syscall(s) `NtUserEnableIAMAccess`.
+By-ordinal export `EnableIAMAccess` (ordinal #2510) in `user32.dll` enables IAM access; invokes `win32u!NtUserEnableIAMAccess`; reaches syscall(s) `NtUserEnableIAMAccess`.
 
 - **Internal Behavior / Modes:** Thin forwarding/tail-call wrapper delegating directly to inner implementation.
 - **Direct Callees:** `win32u!NtUserEnableIAMAccess`
@@ -341,7 +341,7 @@ if (res.has_value() && (*res != 0)) { /* consume *res */ }
 
 **Kind:** `OrdinalOnly` | **Ordinal:** `2511` | **RVA:** `0xACDB0` | **CC:** `stdcall` | **x86 stack:** `8B`
 
-Executes Security Reference Monitor `t shell special window` operation in `user32.dll` (exported by ordinal `#2511`; PDB symbol `SetShellSpecialWindow`); delegates to `win32u!NtUserSetShellSpecialWindow`; reaches syscall(s) `NtUserSetShellSpecialWindow`.
+By-ordinal export `SetShellSpecialWindow` (ordinal #2511) in `user32.dll` configures shell special window; invokes `win32u!NtUserSetShellSpecialWindow`; reaches syscall(s) `NtUserSetShellSpecialWindow`.
 
 - **Internal Behavior / Modes:** Thin forwarding/tail-call wrapper delegating directly to inner implementation.
 - **Direct Callees:** `win32u!NtUserSetShellSpecialWindow`
@@ -352,7 +352,7 @@ Executes Security Reference Monitor `t shell special window` operation in `user3
 | # | Parameter | Type | Dir | Size (x64/x86) | Description |
 | ---: | :--- | :--- | :---: | :---: | :--- |
 | 0 | `windowHandle` | `HWND` | `in` | `8/4B` | Handle (`HWND`) identifying the target window handle. |
-| 1 | `optionValue` | `std::uint32_t` | `in, opt` | `4/4B` | Value parameter (`std::uint32_t`) specifying option value. |
+| 1 | `windowOptions` | `std::uint32_t` | `in, opt` | `4/4B` | `std::uint32_t` USER windowing argument consumed by `Ordinal_2511` when dispatching through `NtUserSetShellSpecialWindow`. |
 
 - **Returns:** Returns `std::int32_t`.
 - **Status and boundary behavior** Propagates return/error status from invoked callee(s).
@@ -391,7 +391,7 @@ if (res.has_value() && (*res != 0)) { /* consume *res */ }
 
 **Kind:** `OrdinalOnly` | **Ordinal:** `2513` | **RVA:** `0x72C30` | **CC:** `stdcall` | **x86 stack:** `8B`
 
-Updates or configures active process for monitor within the USER window manager (exported by ordinal `#2513`; PDB symbol `NtUserSetActiveProcessForMonitor`); delegates to `win32u!NtUserSetActiveProcessForMonitor`; reaches syscall(s) `NtUserSetActiveProcessForMonitor`.
+By-ordinal export `NtUserSetActiveProcessForMonitor` (ordinal #2513) in `user32.dll` configures active process for monitor; invokes `win32u!NtUserSetActiveProcessForMonitor`; reaches syscall(s) `NtUserSetActiveProcessForMonitor`.
 
 - **Internal Behavior / Modes:** Thin forwarding/tail-call wrapper delegating directly to inner implementation.
 - **Direct Callees:** `win32u!NtUserSetActiveProcessForMonitor`
@@ -400,7 +400,7 @@ Updates or configures active process for monitor within the USER window manager 
 
 | # | Parameter | Type | Dir | Size (x64/x86) | Description |
 | ---: | :--- | :--- | :---: | :---: | :--- |
-| 0 | `optionValue` | `std::uint32_t` | `in, opt` | `4/4B` | Value parameter (`std::uint32_t`) specifying option value. |
+| 0 | `windowOptions` | `std::uint32_t` | `in, opt` | `4/4B` | `std::uint32_t` USER windowing argument consumed by `Ordinal_2513` when dispatching through `NtUserSetActiveProcessForMonitor`. |
 | 1 | `monitorHandle` | `HANDLE` | `in` | `8/4B` | Handle (`HANDLE`) identifying the target monitor handle. |
 
 - **Returns:** Returns `std::int32_t`.
@@ -414,7 +414,7 @@ if (res.has_value() && (*res != 0)) { /* consume *res */ }
 
 **Kind:** `OrdinalOnly` | **Ordinal:** `2514` | **RVA:** `0x76020` | **CC:** `stdcall` | **x86 stack:** `8B`
 
-Registers edgy within the Win32 USER subsystem (exported by ordinal `#2514`; PDB symbol `RegisterEdgy`); delegates to `win32u!NtUserRegisterEdgy`; reaches syscall(s) `NtUserRegisterEdgy`.
+By-ordinal export `RegisterEdgy` (ordinal #2514) in `user32.dll` registers edgy; invokes `win32u!NtUserRegisterEdgy`; reaches syscall(s) `NtUserRegisterEdgy`.
 
 - **Internal Behavior / Modes:** Thin forwarding/tail-call wrapper delegating directly to inner implementation.
 - **Direct Callees:** `win32u!NtUserRegisterEdgy`
@@ -424,8 +424,8 @@ Registers edgy within the Win32 USER subsystem (exported by ordinal `#2514`; PDB
 
 | # | Parameter | Type | Dir | Size (x64/x86) | Description |
 | ---: | :--- | :--- | :---: | :---: | :--- |
-| 0 | `param` | `std::uintptr_t` | `in` | `8/4B` | Value parameter (`std::uintptr_t`) specifying param. |
-| 1 | `contextValue` | `std::uintptr_t` | `in, opt` | `8/4B` | Value parameter (`std::uintptr_t`) specifying context value. |
+| 0 | `lpDevModeW` | `std::uintptr_t` | `in` | `8/4B` | `std::uintptr_t` argument (`lpDevModeW`) recovered from cross-module export declaration for USER windowing routine `Ordinal_2514`. |
+| 1 | `lpDevModeA` | `std::uintptr_t` | `in, opt` | `8/4B` | `std::uintptr_t` argument (`lpDevModeA`) recovered from cross-module export declaration for USER windowing routine `Ordinal_2514`. |
 
 - **Returns:** Returns `std::uintptr_t`.
 - **Status and boundary behavior** Propagates return/error status from invoked callee(s).
@@ -438,7 +438,7 @@ if (res.has_value()) { /* consume *res */ }
 
 **Kind:** `OrdinalOnly` | **Ordinal:** `2515` | **RVA:** `0x63520` | **CC:** `stdcall` | **x86 stack:** `8B`
 
-Unregisters edgy within the Win32 USER subsystem (exported by ordinal `#2515`; PDB symbol `UnregisterEdgy`); delegates to `win32u!NtUserRegisterEdgy`; reaches syscall(s) `NtUserRegisterEdgy`.
+By-ordinal export `UnregisterEdgy` (ordinal #2515) in `user32.dll` unregisters edgy; invokes `win32u!NtUserRegisterEdgy`; reaches syscall(s) `NtUserRegisterEdgy`.
 
 - **Internal Behavior / Modes:** Thin forwarding/tail-call wrapper delegating directly to inner implementation.
 - **Direct Callees:** `win32u!NtUserRegisterEdgy`
@@ -448,8 +448,8 @@ Unregisters edgy within the Win32 USER subsystem (exported by ordinal `#2515`; P
 
 | # | Parameter | Type | Dir | Size (x64/x86) | Description |
 | ---: | :--- | :--- | :---: | :---: | :--- |
-| 0 | `param` | `std::uintptr_t` | `in` | `8/4B` | Value parameter (`std::uintptr_t`) specifying param. |
-| 1 | `contextValue` | `std::uintptr_t` | `in, opt` | `8/4B` | Value parameter (`std::uintptr_t`) specifying context value. |
+| 0 | `lpDevModeA` | `std::uintptr_t` | `in` | `8/4B` | `std::uintptr_t` argument (`lpDevModeA`) recovered from cross-module export declaration for USER windowing routine `Ordinal_2515`. |
+| 1 | `lpDevModeW` | `std::uintptr_t` | `in, opt` | `8/4B` | `std::uintptr_t` argument (`lpDevModeW`) recovered from cross-module export declaration for USER windowing routine `Ordinal_2515`. |
 
 - **Returns:** Returns `std::uintptr_t`.
 - **Status and boundary behavior** Propagates return/error status from invoked callee(s).
@@ -462,7 +462,7 @@ if (res.has_value()) { /* consume *res */ }
 
 **Kind:** `OrdinalOnly` | **Ordinal:** `2516` | **RVA:** `0x71EA0` | **CC:** `stdcall` | **x86 stack:** `12B`
 
-Executes USER window manager `delegate capture pointers` operation in `user32.dll` (exported by ordinal `#2516`; PDB symbol `NtUserDelegateCapturePointers`); delegates to `win32u!NtUserDelegateCapturePointers` (executes USER window manager `delegate capture pointers` operation in `win32u.dll`; delegates to `win32kfull!DelegateCapturePointersMitOn`); reaches syscall(s) `NtUserDelegateCapturePointers`.
+By-ordinal export `NtUserDelegateCapturePointers` (ordinal #2516) in `user32.dll` implements delegate capture pointers; invokes `win32u!NtUserDelegateCapturePointers`; reaches syscall(s) `NtUserDelegateCapturePointers`.
 
 - **Internal Behavior / Modes:** Thin forwarding/tail-call wrapper delegating directly to inner implementation.
 - **Direct Callees:** `win32u!NtUserDelegateCapturePointers`
@@ -472,7 +472,7 @@ Executes USER window manager `delegate capture pointers` operation in `user32.dl
 | # | Parameter | Type | Dir | Size (x64/x86) | Description |
 | ---: | :--- | :--- | :---: | :---: | :--- |
 | 0 | `value` | `std::uint32_t` | `in` | `4/4B` | Value parameter (`std::uint32_t`) specifying value. |
-| 1 | `outputValue` | `std::uint32_t*` | `out` | `8/4B` | Pointer (`std::uint32_t*`) to caller-supplied storage receiving output value on output. |
+| 1 | `windowValueOut` | `std::uint32_t*` | `out` | `8/4B` | Writable `std::uint32_t*` destination populated by `Ordinal_2516` with USER windowing output data. |
 | 2 | `returnLength` | `std::uint32_t*` | `out, opt` | `8/4B` | Optional pointer receiving the number of bytes written (or required when `STATUS_BUFFER_TOO_SMALL` / `STATUS_INFO_LENGTH_MISMATCH` is returned). |
 
 - **Returns:** Returns `std::uintptr_t`.
@@ -488,7 +488,7 @@ if (res.has_value()) { /* consume *res */ }
 
 **Kind:** `OrdinalOnly` | **Ordinal:** `2517` | **RVA:** `0x72500` | **CC:** `stdcall` | **x86 stack:** `4B`
 
-Retrieves touch validation status within the USER window manager (exported by ordinal `#2517`; PDB symbol `NtUserGetTouchValidationStatus`); delegates to `win32u!NtUserGetTouchValidationStatus`; reaches syscall(s) `NtUserGetTouchValidationStatus`.
+By-ordinal export `NtUserGetTouchValidationStatus` (ordinal #2517) in `user32.dll` retrieves touch validation status; invokes `win32u!NtUserGetTouchValidationStatus`; reaches syscall(s) `NtUserGetTouchValidationStatus`.
 
 - **Internal Behavior / Modes:** Thin forwarding/tail-call wrapper delegating directly to inner implementation.
 - **Direct Callees:** `win32u!NtUserGetTouchValidationStatus`
@@ -510,7 +510,7 @@ if (res.has_value()) { /* consume *res */ }
 
 **Kind:** `OrdinalOnly` | **Ordinal:** `2518` | **RVA:** `0x2BB50` | **CC:** `stdcall` | **x86 stack:** `0B`
 
-Registers natural input handler within the Win32 USER subsystem (exported by ordinal `#2518`; PDB symbol `RegisterNaturalInputHandler`); delegates to `user32!LoadNaturalInputHandler`.
+By-ordinal export `RegisterNaturalInputHandler` (ordinal #2518) in `user32.dll` registers natural input handler; invokes `user32!LoadNaturalInputHandler`.
 
 - **Internal Behavior / Modes:** Validates nullable/required pointer parameter(s) before body execution.
 - **Direct Callees:** `user32!LoadNaturalInputHandler`
@@ -528,7 +528,7 @@ if (res.has_value()) { /* consume *res */ }
 
 **Kind:** `OrdinalOnly` | **Ordinal:** `2519` | **RVA:** `0x72020` | **CC:** `stdcall` | **x86 stack:** `4B`
 
-Enables mouse input for cursor suppression within the USER window manager (exported by ordinal `#2519`; PDB symbol `NtUserEnableMouseInputForCursorSuppression`); delegates to `win32u!NtUserEnableMouseInputForCursorSuppression`; reaches syscall(s) `NtUserEnableMouseInputForCursorSuppression`.
+By-ordinal export `NtUserEnableMouseInputForCursorSuppression` (ordinal #2519) in `user32.dll` enables mouse input for cursor suppression; invokes `win32u!NtUserEnableMouseInputForCursorSuppression`; reaches syscall(s) `NtUserEnableMouseInputForCursorSuppression`.
 
 - **Internal Behavior / Modes:** Thin forwarding/tail-call wrapper delegating directly to inner implementation.
 - **Direct Callees:** `win32u!NtUserEnableMouseInputForCursorSuppression`
@@ -550,7 +550,7 @@ if (res.has_value() && (*res != 0)) { /* consume *res */ }
 
 **Kind:** `OrdinalOnly` | **Ordinal:** `2520` | **RVA:** `0x72730` | **CC:** `stdcall` | **x86 stack:** `0B`
 
-Tests whether mouse input enabled within the USER window manager (exported by ordinal `#2520`; PDB symbol `NtUserIsMouseInputEnabled`); delegates to `win32u!NtUserIsMouseInputEnabled` (tests whether mouse input enabled within the USER window manager; synchronizes via `EnterSharedCrit`); reaches syscall(s) `NtUserIsMouseInputEnabled`.
+By-ordinal export `NtUserIsMouseInputEnabled` (ordinal #2520) in `user32.dll` tests whether mouse input enabled; invokes `win32u!NtUserIsMouseInputEnabled`; reaches syscall(s) `NtUserIsMouseInputEnabled`.
 
 - **Internal Behavior / Modes:** Thin forwarding/tail-call wrapper delegating directly to inner implementation.
 - **Direct Callees:** `win32u!NtUserIsMouseInputEnabled`
@@ -568,7 +568,7 @@ if (res.has_value()) { /* consume *res */ }
 
 **Kind:** `OrdinalOnly` | **Ordinal:** `2522` | **RVA:** `0x72C90` | **CC:** `stdcall` | **x86 stack:** `4B`
 
-Updates or configures brokered foreground within the USER window manager (exported by ordinal `#2522`; PDB symbol `NtUserSetBrokeredForeground`); delegates to `win32u!NtUserSetBrokeredForeground`; reaches syscall(s) `NtUserSetBrokeredForeground`.
+By-ordinal export `NtUserSetBrokeredForeground` (ordinal #2522) in `user32.dll` configures brokered foreground; invokes `win32u!NtUserSetBrokeredForeground`; reaches syscall(s) `NtUserSetBrokeredForeground`.
 
 - **Internal Behavior / Modes:** Thin forwarding/tail-call wrapper delegating directly to inner implementation.
 - **Direct Callees:** `win32u!NtUserSetBrokeredForeground`
@@ -590,7 +590,7 @@ if (res.has_value() && (*res != 0)) { /* consume *res */ }
 
 **Kind:** `OrdinalOnly` | **Ordinal:** `2523` | **RVA:** `0x107A0` | **CC:** `stdcall` | **x86 stack:** `8B`
 
-Executes Win32 USER subsystem `internal get window` operation in `user32.dll` (exported by ordinal `#2523`; PDB symbol `InternalGetWindow`); delegates to `user32!ValidateHwnd`, `user32!GetWindowWorker`; reaches syscall(s) `NtAlertThreadByThreadIdEx`, `NtQueryVirtualMemory`, `NtSetInformationThread`.
+By-ordinal export `InternalGetWindow` (ordinal #2523) in `user32.dll` implements internal get window; invokes `user32!ValidateHwnd`, `user32!GetWindowWorker`, `ntdll!RtlSetLastWin32Error`; reaches syscall(s) `NtAlertThreadByThreadIdEx`, `NtQueryVirtualMemory`.
 
 - **Internal Behavior / Modes:** Validates nullable/required pointer parameter(s) before body execution.
 - **Direct Callees:** `user32!ValidateHwnd`, `user32!GetWindowWorker`, `ntdll!RtlSetLastWin32Error`
@@ -601,7 +601,7 @@ Executes Win32 USER subsystem `internal get window` operation in `user32.dll` (e
 | # | Parameter | Type | Dir | Size (x64/x86) | Description |
 | ---: | :--- | :--- | :---: | :---: | :--- |
 | 0 | `context` | `void*` | `in, opt` | `8/4B` | Pointer (`void*`) referencing context storage. |
-| 1 | `param` | `std::uintptr_t` | `in` | `8/4B` | Value parameter (`std::uintptr_t`) specifying param. |
+| 1 | `windowAttribute` | `std::uintptr_t` | `in` | `8/4B` | `std::uintptr_t` USER windowing argument consumed by `Ordinal_2523` when dispatching through `ValidateHwnd`. |
 
 - **Returns:** `void*`: valid handle/pointer on success, or `nullptr` on failure.
 - **Possible Error / Status Codes:** `STATUS_STACK_BUFFER_OVERRUN`, `STATUS_INVALID_PARAMETER`, `STATUS_NOT_IMPLEMENTED`, `STATUS_RESOURCE_NOT_OWNED`, `STATUS_THREAD_IS_TERMINATING`, `STATUS_SUCCESS`, `STATUS_ACCESS_DENIED`, `STATUS_NOT_SUPPORTED`
@@ -614,7 +614,7 @@ if (res.has_value() && (*res != nullptr)) { /* consume *res */ }
 
 **Kind:** `OrdinalOnly` | **Ordinal:** `2524` | **RVA:** `0x75230` | **CC:** `stdcall` | **x86 stack:** `8B`
 
-Executes Win32 USER subsystem `internal enum windows` operation in `user32.dll` (exported by ordinal `#2524`; PDB symbol `InternalEnumWindows`); delegates to `user32!EnumWindowsWorker`.
+By-ordinal export `InternalEnumWindows` (ordinal #2524) in `user32.dll` implements internal enum windows; invokes `user32!EnumWindowsWorker`.
 
 - **Internal Behavior / Modes:** Thin forwarding/tail-call wrapper delegating directly to inner implementation.
 - **Direct Callees:** `user32!EnumWindowsWorker`
@@ -624,7 +624,7 @@ Executes Win32 USER subsystem `internal enum windows` operation in `user32.dll` 
 | # | Parameter | Type | Dir | Size (x64/x86) | Description |
 | ---: | :--- | :--- | :---: | :---: | :--- |
 | 0 | `context` | `void*` | `in, opt` | `8/4B` | Pointer (`void*`) referencing context storage. |
-| 1 | `param` | `std::uintptr_t` | `in` | `8/4B` | Value parameter (`std::uintptr_t`) specifying param. |
+| 1 | `__int64` | `std::uintptr_t` | `in` | `8/4B` | `std::uintptr_t` argument (`__int64`) recovered from cross-module export declaration for USER windowing routine `Ordinal_2524`. |
 
 - **Returns:** Returns `std::uintptr_t`.
 - **Status and boundary behavior** Propagates return/error status from invoked callee(s).
@@ -637,7 +637,7 @@ if (res.has_value()) { /* consume *res */ }
 
 **Kind:** `OrdinalOnly` | **Ordinal:** `2525` | **RVA:** `0x2A960` | **CC:** `stdcall` | **x86 stack:** `12B`
 
-Executes Win32 USER subsystem `internal enum child windows` operation in `user32.dll` (exported by ordinal `#2525`; PDB symbol `InternalEnumChildWindows`); delegates to `user32!EnumWindowsWorker`.
+By-ordinal export `InternalEnumChildWindows` (ordinal #2525) in `user32.dll` implements internal enum child windows; invokes `user32!EnumWindowsWorker`.
 
 - **Internal Behavior / Modes:** Thin forwarding/tail-call wrapper delegating directly to inner implementation.
 - **Direct Callees:** `user32!EnumWindowsWorker`
@@ -648,7 +648,7 @@ Executes Win32 USER subsystem `internal enum child windows` operation in `user32
 | ---: | :--- | :--- | :---: | :---: | :--- |
 | 0 | `window` | `HWND` | `in` | `8/4B` | Handle (`HWND`) identifying the target window. |
 | 1 | `context` | `void*` | `in, opt` | `8/4B` | Pointer (`void*`) referencing context storage. |
-| 2 | `param` | `std::uintptr_t` | `in` | `8/4B` | Value parameter (`std::uintptr_t`) specifying param. |
+| 2 | `__int64` | `std::uintptr_t` | `in` | `8/4B` | `std::uintptr_t` argument (`__int64`) recovered from cross-module export declaration for USER windowing routine `Ordinal_2525`. |
 
 - **Returns:** Returns `std::uintptr_t`.
 - **Status and boundary behavior** Propagates return/error status from invoked callee(s).
@@ -661,7 +661,7 @@ if (res.has_value()) { /* consume *res */ }
 
 **Kind:** `OrdinalOnly` | **Ordinal:** `2526` | **RVA:** `0x75200` | **CC:** `stdcall` | **x86 stack:** `12B`
 
-Executes Win32 USER subsystem `internal enum thread windows` operation in `user32.dll` (exported by ordinal `#2526`; PDB symbol `InternalEnumThreadWindows`); delegates to `user32!EnumWindowsWorker`.
+By-ordinal export `InternalEnumThreadWindows` (ordinal #2526) in `user32.dll` implements internal enum thread windows; invokes `user32!EnumWindowsWorker`.
 
 - **Internal Behavior / Modes:** Thin forwarding/tail-call wrapper delegating directly to inner implementation.
 - **Direct Callees:** `user32!EnumWindowsWorker`
@@ -672,7 +672,7 @@ Executes Win32 USER subsystem `internal enum thread windows` operation in `user3
 | ---: | :--- | :--- | :---: | :---: | :--- |
 | 0 | `flags` | `std::uint32_t` | `in` | `4/4B` | Bitmask or mode selector (`std::uint32_t`) controlling flags behavior. |
 | 1 | `context` | `void*` | `in, opt` | `8/4B` | Pointer (`void*`) referencing context storage. |
-| 2 | `param` | `std::uintptr_t` | `in` | `8/4B` | Value parameter (`std::uintptr_t`) specifying param. |
+| 2 | `__int64` | `std::uintptr_t` | `in` | `8/4B` | `std::uintptr_t` argument (`__int64`) recovered from cross-module export declaration for USER windowing routine `Ordinal_2526`. |
 
 - **Returns:** Returns `std::uintptr_t`.
 - **Status and boundary behavior** Propagates return/error status from invoked callee(s).
@@ -685,7 +685,7 @@ if (res.has_value()) { /* consume *res */ }
 
 **Kind:** `OrdinalOnly` | **Ordinal:** `2527` | **RVA:** `0x2A930` | **CC:** `stdcall` | **x86 stack:** `12B`
 
-Executes Win32 USER subsystem `internal enum desktop windows` operation in `user32.dll` (exported by ordinal `#2527`; PDB symbol `InternalEnumDesktopWindows`); delegates to `user32!EnumWindowsWorker`.
+By-ordinal export `InternalEnumDesktopWindows` (ordinal #2527) in `user32.dll` implements internal enum desktop windows; invokes `user32!EnumWindowsWorker`.
 
 - **Internal Behavior / Modes:** Thin forwarding/tail-call wrapper delegating directly to inner implementation.
 - **Direct Callees:** `user32!EnumWindowsWorker`
@@ -696,7 +696,7 @@ Executes Win32 USER subsystem `internal enum desktop windows` operation in `user
 | ---: | :--- | :--- | :---: | :---: | :--- |
 | 0 | `desktop` | `HDESK` | `in` | `8/4B` | Handle (`HDESK`) identifying the target desktop. |
 | 1 | `context` | `void*` | `in, opt` | `8/4B` | Pointer (`void*`) referencing context storage. |
-| 2 | `param` | `std::uintptr_t` | `in` | `8/4B` | Value parameter (`std::uintptr_t`) specifying param. |
+| 2 | `__int64` | `std::uintptr_t` | `in` | `8/4B` | `std::uintptr_t` argument (`__int64`) recovered from cross-module export declaration for USER windowing routine `Ordinal_2527`. |
 
 - **Returns:** Returns `std::uintptr_t`.
 - **Status and boundary behavior** Propagates return/error status from invoked callee(s).
@@ -709,7 +709,7 @@ if (res.has_value()) { /* consume *res */ }
 
 **Kind:** `OrdinalOnly` | **Ordinal:** `2529` | **RVA:** `0x71F00` | **CC:** `stdcall` | **x86 stack:** `4B`
 
-Disables immersive owner within the USER window manager (exported by ordinal `#2529`; PDB symbol `NtUserDisableImmersiveOwner`); delegates to `win32u!NtUserDisableImmersiveOwner`; reaches syscall(s) `NtUserDisableImmersiveOwner`.
+By-ordinal export `NtUserDisableImmersiveOwner` (ordinal #2529) in `user32.dll` disables immersive owner; invokes `win32u!NtUserDisableImmersiveOwner`; reaches syscall(s) `NtUserDisableImmersiveOwner`.
 
 - **Internal Behavior / Modes:** Thin forwarding/tail-call wrapper delegating directly to inner implementation.
 - **Direct Callees:** `win32u!NtUserDisableImmersiveOwner`
@@ -731,7 +731,7 @@ if (res.has_value()) { /* consume *res */ }
 
 **Kind:** `OrdinalOnly` | **Ordinal:** `2530` | **RVA:** `0x731C0` | **CC:** `stdcall` | **x86 stack:** `8B`
 
-Waits on available message ex within the USER window manager (exported by ordinal `#2530`; PDB symbol `NtUserWaitAvailableMessageEx`); delegates to `win32u!NtUserWaitAvailableMessageEx` (waits on available message ex within the USER window manager; delegates to `win32kfull!xxxSleepThread`; synchronizes via `EnterCrit`); reaches syscall(s) `NtUserWaitAvailableMessageEx`.
+By-ordinal export `NtUserWaitAvailableMessageEx` (ordinal #2530) in `user32.dll` waits on available message extended; invokes `win32u!NtUserWaitAvailableMessageEx`; reaches syscall(s) `NtUserWaitAvailableMessageEx`.
 
 - **Internal Behavior / Modes:** Thin forwarding/tail-call wrapper delegating directly to inner implementation.
 - **Direct Callees:** `win32u!NtUserWaitAvailableMessageEx`
@@ -754,7 +754,7 @@ if (res.has_value()) { /* consume *res */ }
 
 **Kind:** `OrdinalOnly` | **Ordinal:** `2531` | **RVA:** `0x72CA0` | **CC:** `stdcall` | **x86 stack:** `16B`
 
-Updates or configures calibration data within the USER window manager (exported by ordinal `#2531`; PDB symbol `NtUserSetCalibrationData`); delegates to `win32u!NtUserSetCalibrationData`; reaches syscall(s) `NtUserSetCalibrationData`.
+By-ordinal export `NtUserSetCalibrationData` (ordinal #2531) in `user32.dll` configures calibration data; invokes `win32u!NtUserSetCalibrationData`; reaches syscall(s) `NtUserSetCalibrationData`.
 
 - **Internal Behavior / Modes:** Thin forwarding/tail-call wrapper delegating directly to inner implementation.
 - **Direct Callees:** `win32u!NtUserSetCalibrationData`
@@ -779,7 +779,7 @@ if (res.has_value() && (*res != 0)) { /* consume *res */ }
 
 **Kind:** `OrdinalOnly` | **Ordinal:** `2532` | **RVA:** `0x72D80` | **CC:** `stdcall` | **x86 stack:** `8B`
 
-Updates or configures display mapping within the USER window manager (exported by ordinal `#2532`; PDB symbol `NtUserSetDisplayMapping`); delegates to `win32u!NtUserSetDisplayMapping`; reaches syscall(s) `NtUserSetDisplayMapping`.
+By-ordinal export `NtUserSetDisplayMapping` (ordinal #2532) in `user32.dll` configures display mapping; invokes `win32u!NtUserSetDisplayMapping`; reaches syscall(s) `NtUserSetDisplayMapping`.
 
 - **Internal Behavior / Modes:** Thin forwarding/tail-call wrapper delegating directly to inner implementation.
 - **Direct Callees:** `win32u!NtUserSetDisplayMapping`
@@ -802,7 +802,7 @@ if (res.has_value() && (*res != 0)) { /* consume *res */ }
 
 **Kind:** `OrdinalOnly` | **Ordinal:** `2533` | **RVA:** `0x71D30` | **CC:** `stdcall` | **x86 stack:** `0B`
 
-Checks whether current thread change foreground within the USER window manager (exported by ordinal `#2533`; PDB symbol `NtUserCanCurrentThreadChangeForeground`); delegates to `win32u!NtUserCanCurrentThreadChangeForeground`; reaches syscall(s) `NtUserCanCurrentThreadChangeForeground`.
+By-ordinal export `NtUserCanCurrentThreadChangeForeground` (ordinal #2533) in `user32.dll` implements can current thread change foreground; invokes `win32u!NtUserCanCurrentThreadChangeForeground`; reaches syscall(s) `NtUserCanCurrentThreadChangeForeground`.
 
 - **Internal Behavior / Modes:** Thin forwarding/tail-call wrapper delegating directly to inner implementation.
 - **Direct Callees:** `win32u!NtUserCanCurrentThreadChangeForeground`
@@ -820,7 +820,7 @@ if (res.has_value()) { /* consume *res */ }
 
 **Kind:** `OrdinalOnly` | **Ordinal:** `2534` | **RVA:** `0x31160` | **CC:** `stdcall` | **x86 stack:** `12B`
 
-Executes Win32 USER subsystem `internal clip cursor` operation in `user32.dll` (exported by ordinal `#2534`; PDB symbol `InternalClipCursor`); delegates to `user32!GetWindowThreadProcessId`, `kernel32!GetCurrentThreadId`, `win32u!NtUserLockCursor`, `user32!GetWindowRect`; reaches syscall(s) `NtAlertThreadByThreadIdEx`, `NtQueryVirtualMemory`, `NtSetInformationThread`; propagates failure codes via `SetLastError()`.
+By-ordinal export `InternalClipCursor` (ordinal #2534) in `user32.dll` implements internal clip cursor; invokes `user32!GetWindowThreadProcessId`, `kernel32!GetCurrentThreadId`, `ntdll!RtlSetLastWin32Error`; reaches syscall(s) `NtAlertThreadByThreadIdEx`, `NtQueryVirtualMemory`.
 
 - **Internal Behavior / Modes:** Reports failure details via thread-local `SetLastError` / `RtlSetLastWin32Error`; Validates nullable/required pointer parameter(s) before body execution.
 - **Direct Callees:** `user32!GetWindowThreadProcessId`, `kernel32!GetCurrentThreadId`, `ntdll!RtlSetLastWin32Error`, `win32u!NtUserLockCursor`, `user32!GetWindowRect`
@@ -860,7 +860,7 @@ CbNt::Layers::User32::InvokeOrdinal_2535().value();
 
 **Kind:** `OrdinalOnly` | **Ordinal:** `2536` | **RVA:** `0x19D40` | **CC:** `stdcall` | **x86 stack:** `8B`
 
-Executes Security Reference Monitor `t window services destroy callback` operation in `user32.dll` (exported by ordinal `#2536`; PDB symbol `SetWindowServicesDestroyCallback`); delegates to `ntdll!RtlAcquireSRWLockExclusive`, `user32!`anonymous namespace'::SetWindowServicesFlag`, `ntdll!RtlReleaseSRWLockExclusive`, `user32!WindowServicesCommon::AddModuleReference`; reaches syscall(s) `NtAlertThreadByThreadIdEx`, `NtTerminateProcess`, `NtWaitForAlertByThreadId`; synchronizes via `AcquireSRWLockExclusive`.
+By-ordinal export `SetWindowServicesDestroyCallback` (ordinal #2536) in `user32.dll` configures window services destroy callback; invokes `ntdll!RtlAcquireSRWLockExclusive`, `user32!`anonymous namespace'::SetWindowServicesFlag`, `ntdll!RtlReleaseSRWLockExclusive`; reaches syscall(s) `NtAlertThreadByThreadIdEx`, `NtTerminateProcess`.
 
 - **Internal Behavior / Modes:** Reports failure details via thread-local `SetLastError` / `RtlSetLastWin32Error`; Acquires synchronization primitive(s): `AcquireSRWLockExclusive`.
 - **Synchronization / Locks:** `AcquireSRWLockExclusive`, `SRW Lock`
@@ -885,7 +885,7 @@ if (res.has_value()) { /* consume *res */ }
 
 **Kind:** `OrdinalOnly` | **Ordinal:** `2537` | **RVA:** `0x72BF0` | **CC:** `stdcall` | **x86 stack:** `16B`
 
-Sends event message within the USER window manager (exported by ordinal `#2537`; PDB symbol `NtUserSendEventMessage`); delegates to `win32u!NtUserSendEventMessage`; reaches syscall(s) `NtUserSendEventMessage`.
+By-ordinal export `NtUserSendEventMessage` (ordinal #2537) in `user32.dll` sends event message; invokes `win32u!NtUserSendEventMessage`; reaches syscall(s) `NtUserSendEventMessage`.
 
 - **Internal Behavior / Modes:** Thin forwarding/tail-call wrapper delegating directly to inner implementation.
 - **Direct Callees:** `win32u!NtUserSendEventMessage`
@@ -897,7 +897,7 @@ Sends event message within the USER window manager (exported by ordinal `#2537`;
 | 0 | `windowHandle` | `HWND` | `in` | `8/4B` | Handle (`HWND`) identifying the target window handle. |
 | 1 | `flags` | `std::uint32_t` | `in` | `4/4B` | Bitmask or mode selector (`std::uint32_t`) controlling flags behavior. |
 | 2 | `flags2` | `std::uint32_t` | `in` | `4/4B` | Bitmask or mode selector (`std::uint32_t`) controlling flags2 behavior. |
-| 3 | `parameter` | `std::uintptr_t` | `in` | `8/4B` | Value parameter (`std::uintptr_t`) specifying parameter. |
+| 3 | `chSep` | `std::uintptr_t` | `in` | `8/4B` | `std::uintptr_t` argument (`chSep`) recovered from cross-module export declaration for USER windowing routine `Ordinal_2537`. |
 
 - **Returns:** Returns `std::uintptr_t`.
 - **Status and boundary behavior** Propagates return/error status from invoked callee(s).
@@ -910,7 +910,7 @@ if (res.has_value()) { /* consume *res */ }
 
 **Kind:** `OrdinalOnly` | **Ordinal:** `2538` | **RVA:** `0x727D0` | **CC:** `stdcall` | **x86 stack:** `4B`
 
-Executes USER window manager `layout completed` operation in `user32.dll` (exported by ordinal `#2538`; PDB symbol `NtUserLayoutCompleted`); delegates to `win32u!NtUserLayoutCompleted`; reaches syscall(s) `NtUserLayoutCompleted`.
+By-ordinal export `NtUserLayoutCompleted` (ordinal #2538) in `user32.dll` implements layout completed; invokes `win32u!NtUserLayoutCompleted`; reaches syscall(s) `NtUserLayoutCompleted`.
 
 - **Internal Behavior / Modes:** Thin forwarding/tail-call wrapper delegating directly to inner implementation.
 - **Direct Callees:** `win32u!NtUserLayoutCompleted`
@@ -932,7 +932,7 @@ if (res.has_value()) { /* consume *res */ }
 
 **Kind:** `OrdinalOnly` | **Ordinal:** `2539` | **RVA:** `0x725C0` | **CC:** `stdcall` | **x86 stack:** `4B`
 
-Hides pointer contact visualization within the USER window manager (exported by ordinal `#2539`; PDB symbol `NtUserHidePointerContactVisualization`); delegates to `win32u!NtUserHidePointerContactVisualization`; reaches syscall(s) `NtUserHidePointerContactVisualization`.
+By-ordinal export `NtUserHidePointerContactVisualization` (ordinal #2539) in `user32.dll` hides pointer contact visualization; invokes `win32u!NtUserHidePointerContactVisualization`; reaches syscall(s) `NtUserHidePointerContactVisualization`.
 
 - **Internal Behavior / Modes:** Thin forwarding/tail-call wrapper delegating directly to inner implementation.
 - **Direct Callees:** `win32u!NtUserHidePointerContactVisualization`
@@ -954,7 +954,7 @@ if (res.has_value()) { /* consume *res */ }
 
 **Kind:** `OrdinalOnly` | **Ordinal:** `2540` | **RVA:** `0xAF4F0` | **CC:** `stdcall` | **x86 stack:** `4B`
 
-Executes Security Reference Monitor `t cancel rotation delay hint window` operation in `user32.dll` (exported by ordinal `#2540`; PDB symbol `SetCancelRotationDelayHintWindow`); delegates to `win32u!NtUserSetCancelRotationDelayHintWindow`; reaches syscall(s) `NtUserSetCancelRotationDelayHintWindow`.
+By-ordinal export `SetCancelRotationDelayHintWindow` (ordinal #2540) in `user32.dll` configures cancel rotation delay hint window; invokes `win32u!NtUserSetCancelRotationDelayHintWindow`; reaches syscall(s) `NtUserSetCancelRotationDelayHintWindow`.
 
 - **Internal Behavior / Modes:** Thin forwarding/tail-call wrapper delegating directly to inner implementation.
 - **Direct Callees:** `win32u!NtUserSetCancelRotationDelayHintWindow`
@@ -977,7 +977,7 @@ if (res.has_value() && (*res != 0)) { /* consume *res */ }
 
 **Kind:** `OrdinalOnly` | **Ordinal:** `2541` | **RVA:** `0x72460` | **CC:** `stdcall` | **x86 stack:** `4B`
 
-Retrieves queue status readonly within the USER window manager (exported by ordinal `#2541`; PDB symbol `NtUserGetQueueStatusReadonly`); delegates to `win32u!NtUserGetQueueStatusReadonly` (retrieves queue status readonly within the USER window manager; invoked by `user32!NtUserGetQueueStatusReadonly_0`); reaches syscall(s) `NtUserGetQueueStatusReadonly`.
+By-ordinal export `NtUserGetQueueStatusReadonly` (ordinal #2541) in `user32.dll` retrieves queue status readonly; invokes `win32u!NtUserGetQueueStatusReadonly`; reaches syscall(s) `NtUserGetQueueStatusReadonly`.
 
 - **Internal Behavior / Modes:** Thin forwarding/tail-call wrapper delegating directly to inner implementation.
 - **Direct Callees:** `win32u!NtUserGetQueueStatusReadonly`
@@ -999,7 +999,7 @@ if (res.has_value()) { /* consume *res */ }
 
 **Kind:** `OrdinalOnly` | **Ordinal:** `2544` | **RVA:** `0x72080` | **CC:** `stdcall` | **x86 stack:** `4B`
 
-Enables touch pad within the USER window manager (exported by ordinal `#2544`; PDB symbol `NtUserEnableTouchPad`); delegates to `win32u!NtUserEnableTouchPad`; reaches syscall(s) `NtUserEnableTouchPad`.
+By-ordinal export `NtUserEnableTouchPad` (ordinal #2544) in `user32.dll` enables touch pad; invokes `win32u!NtUserEnableTouchPad`; reaches syscall(s) `NtUserEnableTouchPad`.
 
 - **Internal Behavior / Modes:** Thin forwarding/tail-call wrapper delegating directly to inner implementation.
 - **Direct Callees:** `win32u!NtUserEnableTouchPad`
@@ -1021,7 +1021,7 @@ if (res.has_value() && (*res != 0)) { /* consume *res */ }
 
 **Kind:** `OrdinalOnly` | **Ordinal:** `2545` | **RVA:** `0x72370` | **CC:** `stdcall` | **x86 stack:** `8B`
 
-Retrieves physical device rect within the USER window manager (exported by ordinal `#2545`; PDB symbol `NtUserGetPhysicalDeviceRect`); delegates to `win32u!NtUserGetPhysicalDeviceRect`; reaches syscall(s) `NtUserGetPhysicalDeviceRect`.
+By-ordinal export `NtUserGetPhysicalDeviceRect` (ordinal #2545) in `user32.dll` retrieves physical device rect; invokes `win32u!NtUserGetPhysicalDeviceRect`; reaches syscall(s) `NtUserGetPhysicalDeviceRect`.
 
 - **Internal Behavior / Modes:** Thin forwarding/tail-call wrapper delegating directly to inner implementation.
 - **Direct Callees:** `win32u!NtUserGetPhysicalDeviceRect`
@@ -1031,7 +1031,7 @@ Retrieves physical device rect within the USER window manager (exported by ordin
 | # | Parameter | Type | Dir | Size (x64/x86) | Description |
 | ---: | :--- | :--- | :---: | :---: | :--- |
 | 0 | `enabled` | `std::uintptr_t` | `in` | `8/4B` | Value parameter (`std::uintptr_t`) specifying enabled. |
-| 1 | `outputPointer` | `void*` | `out` | `8/4B` | Pointer (`void*`) to caller-supplied storage receiving output pointer on output. |
+| 1 | `windowResultPtr` | `void*` | `out` | `8/4B` | Writable `void*` destination populated by `Ordinal_2545` with USER windowing output data. |
 
 - **Returns:** Returns `std::uintptr_t`.
 - **Status and boundary behavior** Propagates return/error status from invoked callee(s).
@@ -1044,7 +1044,7 @@ if (res.has_value()) { /* consume *res */ }
 
 **Kind:** `OrdinalOnly` | **Ordinal:** `2546` | **RVA:** `0x72B90` | **CC:** `stdcall` | **x86 stack:** `4B`
 
-Registers touch pad capable within the USER window manager (exported by ordinal `#2546`; PDB symbol `NtUserRegisterTouchPadCapable`); delegates to `win32u!NtUserRegisterTouchPadCapable`; reaches syscall(s) `NtUserRegisterTouchPadCapable`.
+By-ordinal export `NtUserRegisterTouchPadCapable` (ordinal #2546) in `user32.dll` registers touch pad capable; invokes `win32u!NtUserRegisterTouchPadCapable`; reaches syscall(s) `NtUserRegisterTouchPadCapable`.
 
 - **Internal Behavior / Modes:** Thin forwarding/tail-call wrapper delegating directly to inner implementation.
 - **Direct Callees:** `win32u!NtUserRegisterTouchPadCapable`
@@ -1066,7 +1066,7 @@ if (res.has_value() && (*res != 0)) { /* consume *res */ }
 
 **Kind:** `OrdinalOnly` | **Ordinal:** `2548` | **RVA:** `0x75EA0` | **CC:** `stdcall` | **x86 stack:** `4B`
 
-Retrieves precision touch pad configuration within the user32 (exported by ordinal `#2548`; PDB symbol `GetPrecisionTouchPadConfiguration`); delegates to `user32!SystemParametersInfoW` (retrieves or sets the value of one of the system-wide parameters); reaches syscall(s) `NtUserLoadUserApiHook`.
+By-ordinal export `GetPrecisionTouchPadConfiguration` (ordinal #2548) in `user32.dll` retrieves precision touch pad configuration; invokes `user32!SystemParametersInfoW`; reaches syscall(s) `NtUserLoadUserApiHook`.
 
 - **Internal Behavior / Modes:** Thin forwarding/tail-call wrapper delegating directly to inner implementation.
 - **Direct Callees:** `user32!SystemParametersInfoW`
@@ -1088,7 +1088,7 @@ if (res.has_value() && (*res != 0)) { /* consume *res */ }
 
 **Kind:** `OrdinalOnly` | **Ordinal:** `2549` | **RVA:** `0x75EC0` | **CC:** `stdcall` | **x86 stack:** `4B`
 
-Updates or configures precision touch pad configuration within the user32 (exported by ordinal `#2549`; PDB symbol `SetPrecisionTouchPadConfiguration`); delegates to `user32!SystemParametersInfoW` (retrieves or sets the value of one of the system-wide parameters); reaches syscall(s) `NtUserLoadUserApiHook`.
+By-ordinal export `SetPrecisionTouchPadConfiguration` (ordinal #2549) in `user32.dll` configures precision touch pad configuration; invokes `user32!SystemParametersInfoW`; reaches syscall(s) `NtUserLoadUserApiHook`.
 
 - **Internal Behavior / Modes:** Thin forwarding/tail-call wrapper delegating directly to inner implementation.
 - **Direct Callees:** `user32!SystemParametersInfoW`
@@ -1110,7 +1110,7 @@ if (res.has_value() && (*res != 0)) { /* consume *res */ }
 
 **Kind:** `OrdinalOnly` | **Ordinal:** `2550` | **RVA:** `0x71DD0` | **CC:** `stdcall` | **x86 stack:** `20B`
 
-Executes USER window manager `composition input sink luid from point` operation in `user32.dll` (exported by ordinal `#2550`; PDB symbol `NtUserCompositionInputSinkLuidFromPoint`); delegates to `win32u!NtUserCompositionInputSinkLuidFromPoint`; reaches syscall(s) `NtUserCompositionInputSinkLuidFromPoint`.
+By-ordinal export `NtUserCompositionInputSinkLuidFromPoint` (ordinal #2550) in `user32.dll` implements composition input sink luid from point; invokes `win32u!NtUserCompositionInputSinkLuidFromPoint`; reaches syscall(s) `NtUserCompositionInputSinkLuidFromPoint`.
 
 - **Internal Behavior / Modes:** Thin forwarding/tail-call wrapper delegating directly to inner implementation.
 - **Direct Callees:** `win32u!NtUserCompositionInputSinkLuidFromPoint`
@@ -1119,7 +1119,7 @@ Executes USER window manager `composition input sink luid from point` operation 
 
 | # | Parameter | Type | Dir | Size (x64/x86) | Description |
 | ---: | :--- | :--- | :---: | :---: | :--- |
-| 0 | `parameter` | `std::uintptr_t` | `in` | `8/4B` | Value parameter (`std::uintptr_t`) specifying parameter. |
+| 0 | `windowSubject` | `std::uintptr_t` | `in` | `8/4B` | `std::uintptr_t` USER windowing argument consumed by `Ordinal_2550` when dispatching through `NtUserCompositionInputSinkLuidFromPoint`. |
 | 1 | `inputBuffer` | `const void*` | `in` | `8/4B` | Read-only pointer (`const void*`) supplying input buffer input data. |
 | 2 | `outputBuffer` | `void*` | `inout` | `8/4B` | Pointer (`void*`) to caller-supplied storage receiving output buffer on output. |
 | 3 | `outputBuffer2` | `void*` | `inout` | `8/4B` | Pointer (`void*`) to caller-supplied storage receiving output buffer2 on output. |
@@ -1136,7 +1136,7 @@ if (res.has_value()) { /* consume *res */ }
 
 **Kind:** `OrdinalOnly` | **Ordinal:** `2552` | **RVA:** `0xB46B0` | **CC:** `stdcall` | **x86 stack:** `8B`
 
-Registers keyboard correction callout within the Win32 USER subsystem (exported by ordinal `#2552`; PDB symbol `RegisterKeyboardCorrectionCallout`); delegates to `user32!MicrosoftTelemetryAssertTriggeredNoArgs`.
+By-ordinal export `RegisterKeyboardCorrectionCallout` (ordinal #2552) in `user32.dll` registers keyboard correction callout; invokes `user32!MicrosoftTelemetryAssertTriggeredNoArgs`.
 
 - **Internal Behavior / Modes:** Trivial constant-return stub returning `1`.
 - **Direct Callees:** `user32!MicrosoftTelemetryAssertTriggeredNoArgs`
@@ -1158,7 +1158,7 @@ if (res.has_value() && (*res != 0)) { /* consume *res */ }
 
 **Kind:** `OrdinalOnly` | **Ordinal:** `2553` | **RVA:** `0xB4840` | **CC:** `stdcall` | **x86 stack:** `32B`
 
-Executes Win32 USER subsystem `to unicode ex non destructive` operation in `user32.dll` (exported by ordinal `#2553`; PDB symbol `ToUnicodeExNonDestructive`); delegates to `user32!ValidateHwnd`, `user32!ToUnicodeEx`; reaches syscall(s) `NtAlertThreadByThreadIdEx`, `NtQueryVirtualMemory`, `NtSetInformationThread`; propagates failure codes via `SetLastError()`.
+By-ordinal export `ToUnicodeExNonDestructive` (ordinal #2553) in `user32.dll` implements to unicode extended non destructive; invokes `user32!ValidateHwnd`, `ntdll!RtlSetLastWin32Error`, `user32!ToUnicodeEx`; reaches syscall(s) `NtAlertThreadByThreadIdEx`, `NtQueryVirtualMemory`.
 
 - **Internal Behavior / Modes:** Reports failure details via thread-local `SetLastError` / `RtlSetLastWin32Error`.
 - **Direct Callees:** `user32!ValidateHwnd`, `ntdll!RtlSetLastWin32Error`, `user32!ToUnicodeEx`
@@ -1174,7 +1174,7 @@ Executes Win32 USER subsystem `to unicode ex non destructive` operation in `user
 | 4 | `buffer` | `wchar_t*` | `inout` | `8/4B` | Pointer to a writable UTF-16LE wide-character buffer for buffer. |
 | 5 | `value` | `std::int32_t` | `in` | `4/4B` | Value parameter (`std::int32_t`) specifying value. |
 | 6 | `value2` | `std::int32_t` | `in` | `4/4B` | Value parameter (`std::int32_t`) specifying value2. |
-| 7 | `param` | `HKL` | `in` | `8/4B` | Value parameter (`HKL`) specifying param. |
+| 7 | `dwhkl` | `HKL` | `in` | `8/4B` | `HKL` handle identifying the USER windowing object operated on by `Ordinal_2553`. |
 
 - **Returns:** `std::int32_t`: non-zero on success; `0` on failure with `GetLastError()` populated.
 - **Possible Error / Status Codes:** `ERROR_INVALID_PARAMETER`, `STATUS_STACK_BUFFER_OVERRUN`, `STATUS_INVALID_PARAMETER`, `STATUS_NOT_IMPLEMENTED`, `STATUS_RESOURCE_NOT_OWNED`, `STATUS_THREAD_IS_TERMINATING`, `STATUS_SUCCESS`, `STATUS_ACCESS_DENIED`, `STATUS_NOT_SUPPORTED`
@@ -1188,7 +1188,7 @@ if (res.has_value() && (*res != 0)) { /* consume *res */ }
 
 **Kind:** `OrdinalOnly` | **Ordinal:** `2554` | **RVA:** `0xB4650` | **CC:** `stdcall` | **x86 stack:** `12B`
 
-Executes Kernel Power Manager `st ui actions` operation in `user32.dll` (exported by ordinal `#2554`; PDB symbol `PostUIActions`); delegates to `user32!MicrosoftTelemetryAssertTriggeredNoArgs`; reaches syscall(s) `NtAlertThreadByThreadIdEx`, `NtQueryVirtualMemory`, `NtSetInformationThread`; propagates failure codes via `SetLastError()`.
+By-ordinal export `PostUIActions` (ordinal #2554) in `user32.dll` posts UI actions; invokes `user32!MicrosoftTelemetryAssertTriggeredNoArgs`, `ntdll!RtlSetLastWin32Error`; reaches syscall(s) `NtAlertThreadByThreadIdEx`, `NtQueryVirtualMemory`.
 
 - **Internal Behavior / Modes:** Reports failure details via thread-local `SetLastError` / `RtlSetLastWin32Error`; Validates nullable/required pointer parameter(s) before body execution.
 - **Direct Callees:** `user32!MicrosoftTelemetryAssertTriggeredNoArgs`, `ntdll!RtlSetLastWin32Error`
@@ -1197,9 +1197,9 @@ Executes Kernel Power Manager `st ui actions` operation in `user32.dll` (exporte
 
 | # | Parameter | Type | Dir | Size (x64/x86) | Description |
 | ---: | :--- | :--- | :---: | :---: | :--- |
-| 0 | `param` | `std::uintptr_t` | `in` | `8/4B` | Value parameter (`std::uintptr_t`) specifying param. |
+| 0 | `windowSubject` | `std::uintptr_t` | `in` | `8/4B` | `std::uintptr_t` USER windowing argument consumed by `Ordinal_2554` when dispatching through `MicrosoftTelemetryAssertTriggeredNoArgs`. |
 | 1 | `value` | `std::int32_t` | `in` | `4/4B` | Value parameter (`std::int32_t`) specifying value. |
-| 2 | `contextValue` | `std::uintptr_t` | `in, opt` | `8/4B` | Value parameter (`std::uintptr_t`) specifying context value. |
+| 2 | `windowControl` | `std::uintptr_t` | `in, opt` | `8/4B` | `std::uintptr_t` USER windowing argument consumed by `Ordinal_2554` when dispatching through `MicrosoftTelemetryAssertTriggeredNoArgs`. |
 
 - **Returns:** `std::int32_t`: non-zero on success; `0` on failure with `GetLastError()` populated.
 - **Possible Error / Status Codes:** `ERROR_INVALID_PARAMETER`, `STATUS_STACK_BUFFER_OVERRUN`, `STATUS_INVALID_PARAMETER`, `STATUS_NOT_IMPLEMENTED`, `STATUS_RESOURCE_NOT_OWNED`, `STATUS_THREAD_IS_TERMINATING`, `STATUS_SUCCESS`, `STATUS_ACCESS_DENIED`, `STATUS_NOT_SUPPORTED`
@@ -1212,7 +1212,7 @@ if (res.has_value() && (*res != 0)) { /* consume *res */ }
 
 **Kind:** `OrdinalOnly` | **Ordinal:** `2555` | **RVA:** `0x363D0` | **CC:** `stdcall` | **x86 stack:** `16B`
 
-Retrieves prefix count within the Win32 USER subsystem (exported by ordinal `#2555`; PDB symbol `GetPrefixCount`); invoked by `msutb!DT_GetExtentMinusPrefixesVert`, `msutb!PSMTextOutVert`, `user32!PSMGetTextExtent`.
+By-ordinal export `GetPrefixCount` (ordinal #2555) in `user32.dll` retrieves prefix count; is called by `msutb!DT_GetExtentMinusPrefixesVert`, `msutb!PSMTextOutVert`.
 
 - **Internal Behavior / Modes:** Validates nullable/required pointer parameter(s) before body execution.
 - **Callers (4 across corpus):** `msutb!DT_GetExtentMinusPrefixesVert`, `msutb!PSMTextOutVert`, `user32!PSMGetTextExtent`, `user32!UserLpkPSMTextOut`
@@ -1221,9 +1221,9 @@ Retrieves prefix count within the Win32 USER subsystem (exported by ordinal `#25
 | # | Parameter | Type | Dir | Size (x64/x86) | Description |
 | ---: | :--- | :--- | :---: | :---: | :--- |
 | 0 | `text` | `const wchar_t*` | `in` | `8/4B` | Pointer to a null-terminated UTF-16LE wide string specifying text. |
-| 1 | `param` | `std::uintptr_t` | `in` | `8/4B` | Value parameter (`std::uintptr_t`) specifying param. |
-| 2 | `contextValue` | `std::uintptr_t` | `in, opt` | `8/4B` | Value parameter (`std::uintptr_t`) specifying context value. |
-| 3 | `contextValue2` | `std::uintptr_t` | `in, opt` | `8/4B` | Value parameter (`std::uintptr_t`) specifying context value2. |
+| 1 | `wData` | `std::uintptr_t` | `in` | `8/4B` | `std::uintptr_t` argument (`wData`) recovered from cross-module export declaration for USER windowing routine `Ordinal_2555`. |
+| 2 | `__int64` | `std::uintptr_t` | `in, opt` | `8/4B` | `std::uintptr_t` argument (`__int64`) recovered from cross-module export declaration for USER windowing routine `Ordinal_2555`. |
+| 3 | `WPARAM` | `std::uintptr_t` | `in, opt` | `8/4B` | `std::uintptr_t` argument (`WPARAM`) recovered from cross-module export declaration for USER windowing routine `Ordinal_2555`. |
 
 - **Returns:** Returns `std::uintptr_t`.
 - **Status and boundary behavior** None observed in Build 26340 binary control flow (direct scalar/pointer return).
@@ -1236,7 +1236,7 @@ if (res.has_value()) { /* consume *res */ }
 
 **Kind:** `OrdinalOnly` | **Ordinal:** `2556` | **RVA:** `0x72C20` | **CC:** `stdcall` | **x86 stack:** `8B`
 
-Updates or configures activation filter within the USER window manager (exported by ordinal `#2556`; PDB symbol `NtUserSetActivationFilter`); delegates to `win32u!NtUserSetActivationFilter`; reaches syscall(s) `NtUserSetActivationFilter`.
+By-ordinal export `NtUserSetActivationFilter` (ordinal #2556) in `user32.dll` configures activation filter; invokes `win32u!NtUserSetActivationFilter`; reaches syscall(s) `NtUserSetActivationFilter`.
 
 - **Internal Behavior / Modes:** Thin forwarding/tail-call wrapper delegating directly to inner implementation.
 - **Direct Callees:** `win32u!NtUserSetActivationFilter`
@@ -1246,7 +1246,7 @@ Updates or configures activation filter within the USER window manager (exported
 | # | Parameter | Type | Dir | Size (x64/x86) | Description |
 | ---: | :--- | :--- | :---: | :---: | :--- |
 | 0 | `windowHandle` | `HWND` | `in` | `8/4B` | Handle (`HWND`) identifying the target window handle. |
-| 1 | `parameter` | `std::uintptr_t` | `in` | `8/4B` | Value parameter (`std::uintptr_t`) specifying parameter. |
+| 1 | `windowAttribute` | `std::uintptr_t` | `in` | `8/4B` | `std::uintptr_t` USER windowing argument consumed by `Ordinal_2556` when dispatching through `NtUserSetActivationFilter`. |
 
 - **Returns:** Returns `std::int32_t`.
 - **Status and boundary behavior** Propagates return/error status from invoked callee(s).
@@ -1259,7 +1259,7 @@ if (res.has_value() && (*res != 0)) { /* consume *res */ }
 
 **Kind:** `OrdinalOnly` | **Ordinal:** `2557` | **RVA:** `0x52CD0` | **CC:** `stdcall` | **x86 stack:** `12B`
 
-Transforms point within the Win32 USER subsystem (exported by ordinal `#2557`; PDB symbol `TransformPoint`); delegates to `user32!ValidateDpiAwarenessContextEx`, `win32u!NtUserTransformPoint`; reaches syscall(s) `NtUserTransformPoint`.
+By-ordinal export `TransformPoint` (ordinal #2557) in `user32.dll` transforms point; invokes `user32!ValidateDpiAwarenessContextEx`, `win32u!NtUserTransformPoint`; reaches syscall(s) `NtUserTransformPoint`.
 
 - **Internal Behavior / Modes:** Executes 2 conditional branch(es) and 0 loop(s) across ~21 decompiled lines.
 - **Direct Callees:** `user32!ValidateDpiAwarenessContextEx`, `win32u!NtUserTransformPoint`
@@ -1269,7 +1269,7 @@ Transforms point within the Win32 USER subsystem (exported by ordinal `#2557`; P
 
 | # | Parameter | Type | Dir | Size (x64/x86) | Description |
 | ---: | :--- | :--- | :---: | :---: | :--- |
-| 0 | `param` | `std::uintptr_t` | `in` | `8/4B` | Value parameter (`std::uintptr_t`) specifying param. |
+| 0 | `windowSubject` | `std::uintptr_t` | `in` | `8/4B` | `std::uintptr_t` USER windowing argument consumed by `Ordinal_2557` when dispatching through `ValidateDpiAwarenessContextEx`. |
 | 1 | `context` | `void*` | `in, opt` | `8/4B` | Pointer (`void*`) referencing context storage. |
 | 2 | `context2` | `void*` | `in, opt` | `8/4B` | Pointer (`void*`) referencing context2 storage. |
 
@@ -1284,7 +1284,7 @@ if (res.has_value()) { /* consume *res */ }
 
 **Kind:** `OrdinalOnly` | **Ordinal:** `2558` | **RVA:** `0x7870` | **CC:** `stdcall` | **x86 stack:** `12B`
 
-Transforms rect within the Win32 USER subsystem (exported by ordinal `#2558`; PDB symbol `TransformRect`); delegates to `user32!ValidateDpiAwarenessContextEx`, `win32u!NtUserTransformRect`; reaches syscall(s) `NtUserTransformRect`.
+By-ordinal export `TransformRect` (ordinal #2558) in `user32.dll` transforms rect; invokes `user32!ValidateDpiAwarenessContextEx`, `win32u!NtUserTransformRect`; reaches syscall(s) `NtUserTransformRect`.
 
 - **Internal Behavior / Modes:** Executes 2 conditional branch(es) and 0 loop(s) across ~21 decompiled lines.
 - **Direct Callees:** `user32!ValidateDpiAwarenessContextEx`, `win32u!NtUserTransformRect`
@@ -1294,7 +1294,7 @@ Transforms rect within the Win32 USER subsystem (exported by ordinal `#2558`; PD
 
 | # | Parameter | Type | Dir | Size (x64/x86) | Description |
 | ---: | :--- | :--- | :---: | :---: | :--- |
-| 0 | `param` | `std::uintptr_t` | `in` | `8/4B` | Value parameter (`std::uintptr_t`) specifying param. |
+| 0 | `windowSubject` | `std::uintptr_t` | `in` | `8/4B` | `std::uintptr_t` USER windowing argument consumed by `Ordinal_2558` when dispatching through `ValidateDpiAwarenessContextEx`. |
 | 1 | `context` | `void*` | `in, opt` | `8/4B` | Pointer (`void*`) referencing context storage. |
 | 2 | `context2` | `void*` | `in, opt` | `8/4B` | Pointer (`void*`) referencing context2 storage. |
 
@@ -1309,7 +1309,7 @@ if (res.has_value()) { /* consume *res */ }
 
 **Kind:** `OrdinalOnly` | **Ordinal:** `2559` | **RVA:** `0x72360` | **CC:** `stdcall` | **x86 stack:** `16B`
 
-Retrieves owner transformed monitor rect within the USER window manager (exported by ordinal `#2559`; PDB symbol `NtUserGetOwnerTransformedMonitorRect`); delegates to `win32u!NtUserGetOwnerTransformedMonitorRect`; reaches syscall(s) `NtUserGetOwnerTransformedMonitorRect`.
+By-ordinal export `NtUserGetOwnerTransformedMonitorRect` (ordinal #2559) in `user32.dll` retrieves owner transformed monitor rect; invokes `win32u!NtUserGetOwnerTransformedMonitorRect`; reaches syscall(s) `NtUserGetOwnerTransformedMonitorRect`.
 
 - **Internal Behavior / Modes:** Thin forwarding/tail-call wrapper delegating directly to inner implementation.
 - **Direct Callees:** `win32u!NtUserGetOwnerTransformedMonitorRect`
@@ -1321,7 +1321,7 @@ Retrieves owner transformed monitor rect within the USER window manager (exporte
 | 0 | `windowHandle` | `HWND` | `in` | `8/4B` | Handle (`HWND`) identifying the target window handle. |
 | 1 | `monitorHandle` | `HANDLE` | `in` | `8/4B` | Handle (`HANDLE`) identifying the target monitor handle. |
 | 2 | `value` | `std::int32_t` | `in` | `4/4B` | Value parameter (`std::int32_t`) specifying value. |
-| 3 | `outputPointer` | `void*` | `out` | `8/4B` | Pointer (`void*`) to caller-supplied storage receiving output pointer on output. |
+| 3 | `windowResultPtr` | `void*` | `out` | `8/4B` | Writable `void*` destination populated by `Ordinal_2559` with USER windowing output data. |
 
 - **Returns:** Returns `std::uintptr_t`.
 - **Status and boundary behavior** Propagates return/error status from invoked callee(s).
@@ -1334,7 +1334,7 @@ if (res.has_value()) { /* consume *res */ }
 
 **Kind:** `OrdinalOnly` | **Ordinal:** `2560` | **RVA:** `0x48470` | **CC:** `stdcall` | **x86 stack:** `20B`
 
-Retrieves himetric scale factor from pixel location within the Win32 USER subsystem (exported by ordinal `#2560`; PDB symbol `GetHimetricScaleFactorFromPixelLocation`); delegates to `win32u!NtUserGetThreadState`, `win32u!NtUserGetHimetricScaleFactorFromPixelLocation`; reaches syscall(s) `NtAlertThreadByThreadIdEx`, `NtQueryVirtualMemory`, `NtSetInformationThread`; propagates failure codes via `SetLastError()`.
+By-ordinal export `GetHimetricScaleFactorFromPixelLocation` (ordinal #2560) in `user32.dll` retrieves himetric scale factor from pixel location; invokes `ntdll!RtlSetLastWin32Error`, `win32u!NtUserGetThreadState`, `win32u!NtUserGetHimetricScaleFactorFromPixelLocation`; reaches syscall(s) `NtAlertThreadByThreadIdEx`, `NtQueryVirtualMemory`.
 
 - **Internal Behavior / Modes:** Accesses per-thread `TEB` state (`NtCurrentTeb()`); Reports failure details via thread-local `SetLastError` / `RtlSetLastWin32Error`.
 - **Direct Callees:** `ntdll!RtlSetLastWin32Error`, `win32u!NtUserGetThreadState`, `win32u!NtUserGetHimetricScaleFactorFromPixelLocation`
@@ -1360,7 +1360,7 @@ if (res.has_value() && (*res != 0)) { /* consume *res */ }
 
 **Kind:** `OrdinalOnly` | **Ordinal:** `2561` | **RVA:** `0x640A0` | **CC:** `stdcall` | **x86 stack:** `0B`
 
-Enables mouse in pointer for thread within the Win32 USER subsystem (exported by ordinal `#2561`; PDB symbol `EnableMouseInPointerForThread`); delegates to `win32u!NtUserEnableMouseInPointerForThread` (enables mouse in pointer for thread within the USER window manager; delegates to `win32kfull!PtiCurrent`; synchronizes via `EnterCrit`); reaches syscall(s) `NtUserEnableMouseInPointerForThread`.
+By-ordinal export `EnableMouseInPointerForThread` (ordinal #2561) in `user32.dll` enables mouse in pointer for thread; invokes `win32u!NtUserEnableMouseInPointerForThread`; reaches syscall(s) `NtUserEnableMouseInPointerForThread`.
 
 - **Internal Behavior / Modes:** Thin forwarding/tail-call wrapper delegating directly to inner implementation.
 - **Direct Callees:** `win32u!NtUserEnableMouseInPointerForThread`
@@ -1379,7 +1379,7 @@ if (res.has_value()) { /* consume *res */ }
 
 **Kind:** `OrdinalOnly` | **Ordinal:** `2563` | **RVA:** `0x71D90` | **CC:** `stdcall` | **x86 stack:** `0B`
 
-Clears foreground within the USER window manager (exported by ordinal `#2563`; PDB symbol `NtUserClearForeground`); delegates to `win32u!NtUserClearForeground` (clears foreground within the USER window manager; delegates to `win32k!W32GetSessionState`); reaches syscall(s) `NtUserClearForeground`.
+By-ordinal export `NtUserClearForeground` (ordinal #2563) in `user32.dll` clears foreground; invokes `win32u!NtUserClearForeground`; reaches syscall(s) `NtUserClearForeground`.
 
 - **Internal Behavior / Modes:** Thin forwarding/tail-call wrapper delegating directly to inner implementation.
 - **Direct Callees:** `win32u!NtUserClearForeground`
@@ -1397,7 +1397,7 @@ if (res.has_value()) { /* consume *res */ }
 
 **Kind:** `OrdinalOnly` | **Ordinal:** `2564` | **RVA:** `0x67210` | **CC:** `stdcall` | **x86 stack:** `8B`
 
-Registers window arrangement callout within the Win32 USER subsystem (exported by ordinal `#2564`; PDB symbol `RegisterWindowArrangementCallout`); delegates to `win32u!NtUserRegisterWindowArrangementCallout`; reaches syscall(s) `NtUserRegisterWindowArrangementCallout`.
+By-ordinal export `RegisterWindowArrangementCallout` (ordinal #2564) in `user32.dll` registers window arrangement callout; invokes `win32u!NtUserRegisterWindowArrangementCallout`; reaches syscall(s) `NtUserRegisterWindowArrangementCallout`.
 
 - **Internal Behavior / Modes:** Thin forwarding/tail-call wrapper delegating directly to inner implementation.
 - **Direct Callees:** `win32u!NtUserRegisterWindowArrangementCallout`
@@ -1421,7 +1421,7 @@ if (res.has_value() && (*res != 0)) { /* consume *res */ }
 
 **Kind:** `OrdinalOnly` | **Ordinal:** `2565` | **RVA:** `0x59AF0` | **CC:** `stdcall` | **x86 stack:** `0B`
 
-Tests whether current process gdi scaled x within the Win32 USER subsystem (exported by ordinal `#2565`; PDB symbol `IsCurrentProcessGdiScaledX`); delegates to `win32u!NtUserGetThreadState`; reaches syscall(s) `NtUserGetThreadState`.
+By-ordinal export `IsCurrentProcessGdiScaledX` (ordinal #2565) in `user32.dll` tests whether current process GDI scaled x; invokes `win32u!NtUserGetThreadState`; reaches syscall(s) `NtUserGetThreadState`.
 
 - **Internal Behavior / Modes:** Accesses per-thread `TEB` state (`NtCurrentTeb()`); Validates nullable/required pointer parameter(s) before body execution.
 - **Direct Callees:** `win32u!NtUserGetThreadState`
@@ -1439,7 +1439,7 @@ if (res.has_value()) { /* consume *res */ }
 
 **Kind:** `OrdinalOnly` | **Ordinal:** `2566` | **RVA:** `0xACDD0` | **CC:** `stdcall` | **x86 stack:** `16B`
 
-Executes Security Reference Monitor `t window arrangement` operation in `user32.dll` (exported by ordinal `#2566`; PDB symbol `SetWindowArrangement`); delegates to `win32u!NtUserShellSetWindowPos`; reaches syscall(s) `NtUserShellSetWindowPos`.
+By-ordinal export `SetWindowArrangement` (ordinal #2566) in `user32.dll` configures window arrangement; invokes `win32u!NtUserShellSetWindowPos`; reaches syscall(s) `NtUserShellSetWindowPos`.
 
 - **Internal Behavior / Modes:** Executes 1 conditional branch(es) and 0 loop(s) across ~12 decompiled lines.
 - **Direct Callees:** `win32u!NtUserShellSetWindowPos`
@@ -1448,9 +1448,9 @@ Executes Security Reference Monitor `t window arrangement` operation in `user32.
 
 | # | Parameter | Type | Dir | Size (x64/x86) | Description |
 | ---: | :--- | :--- | :---: | :---: | :--- |
-| 0 | `param` | `std::uintptr_t` | `in` | `8/4B` | Value parameter (`std::uintptr_t`) specifying param. |
-| 1 | `contextValue` | `std::uintptr_t` | `in, opt` | `8/4B` | Value parameter (`std::uintptr_t`) specifying context value. |
-| 2 | `contextValue2` | `std::uintptr_t` | `in, opt` | `8/4B` | Value parameter (`std::uintptr_t`) specifying context value2. |
+| 0 | `windowSubject` | `std::uintptr_t` | `in` | `8/4B` | `std::uintptr_t` USER windowing argument consumed by `Ordinal_2566` when dispatching through `NtUserShellSetWindowPos`. |
+| 1 | `windowAttribute` | `std::uintptr_t` | `in, opt` | `8/4B` | `std::uintptr_t` USER windowing argument consumed by `Ordinal_2566` when dispatching through `NtUserShellSetWindowPos`. |
+| 2 | `windowControl` | `std::uintptr_t` | `in, opt` | `8/4B` | `std::uintptr_t` USER windowing argument consumed by `Ordinal_2566` when dispatching through `NtUserShellSetWindowPos`. |
 | 3 | `ch` | `char` | `in` | `1/1B` | Value parameter (`char`) specifying ch. |
 
 - **Returns:** Returns `std::uintptr_t`.
@@ -1464,7 +1464,7 @@ if (res.has_value()) { /* consume *res */ }
 
 **Kind:** `OrdinalOnly` | **Ordinal:** `2567` | **RVA:** `0x65140` | **CC:** `stdcall` | **x86 stack:** `8B`
 
-Enables shell window management behavior within the Win32 USER subsystem (exported by ordinal `#2567`; PDB symbol `EnableShellWindowManagementBehavior`); delegates to `win32u!NtUserEnableShellWindowManagementBehavior`; reaches syscall(s) `NtUserEnableShellWindowManagementBehavior`.
+By-ordinal export `EnableShellWindowManagementBehavior` (ordinal #2567) in `user32.dll` enables shell window management behavior; invokes `win32u!NtUserEnableShellWindowManagementBehavior`; reaches syscall(s) `NtUserEnableShellWindowManagementBehavior`.
 
 - **Internal Behavior / Modes:** Thin forwarding/tail-call wrapper delegating directly to inner implementation.
 - **Direct Callees:** `win32u!NtUserEnableShellWindowManagementBehavior`
@@ -1474,7 +1474,7 @@ Enables shell window management behavior within the Win32 USER subsystem (export
 
 | # | Parameter | Type | Dir | Size (x64/x86) | Description |
 | ---: | :--- | :--- | :---: | :---: | :--- |
-| 0 | `parameter` | `std::uintptr_t` | `in` | `8/4B` | Value parameter (`std::uintptr_t`) specifying parameter. |
+| 0 | `windowSubject` | `std::uintptr_t` | `in` | `8/4B` | `std::uintptr_t` USER windowing argument consumed by `Ordinal_2567` when dispatching through `NtUserEnableShellWindowManagementBehavior`. |
 | 1 | `flags` | `std::uint32_t` | `in` | `4/4B` | Bitmask or mode selector (`std::uint32_t`) controlling flags behavior. |
 
 - **Returns:** Returns `std::int32_t`.
@@ -1488,7 +1488,7 @@ if (res.has_value() && (*res != 0)) { /* consume *res */ }
 
 **Kind:** `OrdinalOnly` | **Ordinal:** `2568` | **RVA:** `0x64CE0` | **CC:** `stdcall` | **x86 stack:** `8B`
 
-Executes Security Reference Monitor `t modern app window` operation in `user32.dll` (exported by ordinal `#2568`; PDB symbol `SetModernAppWindow`); delegates to `win32u!NtUserSetModernAppWindow`; reaches syscall(s) `NtUserSetModernAppWindow`.
+By-ordinal export `SetModernAppWindow` (ordinal #2568) in `user32.dll` configures modern app window; invokes `win32u!NtUserSetModernAppWindow`; reaches syscall(s) `NtUserSetModernAppWindow`.
 
 - **Internal Behavior / Modes:** Thin forwarding/tail-call wrapper delegating directly to inner implementation.
 - **Direct Callees:** `win32u!NtUserSetModernAppWindow`
@@ -1511,7 +1511,7 @@ if (res.has_value() && (*res != 0)) { /* consume *res */ }
 
 **Kind:** `OrdinalOnly` | **Ordinal:** `2569` | **RVA:** `0x545F0` | **CC:** `stdcall` | **x86 stack:** `4B`
 
-Retrieves modern app window within the Win32 USER subsystem (exported by ordinal `#2569`; PDB symbol `GetModernAppWindow`); delegates to `win32u!NtUserGetModernAppWindow`; reaches syscall(s) `NtUserGetModernAppWindow`.
+By-ordinal export `GetModernAppWindow` (ordinal #2569) in `user32.dll` retrieves modern app window; invokes `win32u!NtUserGetModernAppWindow`; reaches syscall(s) `NtUserGetModernAppWindow`.
 
 - **Internal Behavior / Modes:** Thin forwarding/tail-call wrapper delegating directly to inner implementation.
 - **Direct Callees:** `win32u!NtUserGetModernAppWindow`
@@ -1534,7 +1534,7 @@ if (res.has_value()) { /* consume *res */ }
 
 **Kind:** `OrdinalOnly` | **Ordinal:** `2570` | **RVA:** `0xB4770` | **CC:** `stdcall` | **x86 stack:** `8B`
 
-Executes Security Reference Monitor `t thread queue merge setting` operation in `user32.dll` (exported by ordinal `#2570`; PDB symbol `SetThreadQueueMergeSetting`); delegates to `win32u!NtUserGetThreadState`, `win32u!NtUserSetThreadQueueMergeSetting`; reaches syscall(s) `NtUserGetThreadState`, `NtUserSetThreadQueueMergeSetting`.
+By-ordinal export `SetThreadQueueMergeSetting` (ordinal #2570) in `user32.dll` configures thread queue merge setting; invokes `win32u!NtUserGetThreadState`, `win32u!NtUserSetThreadQueueMergeSetting`; reaches syscall(s) `NtUserGetThreadState`, `NtUserSetThreadQueueMergeSetting`.
 
 - **Internal Behavior / Modes:** Accesses per-thread `TEB` state (`NtCurrentTeb()`).
 - **Direct Callees:** `win32u!NtUserGetThreadState`, `win32u!NtUserSetThreadQueueMergeSetting`
@@ -1557,7 +1557,7 @@ if (res.has_value() && (*res != 0)) { /* consume *res */ }
 
 **Kind:** `OrdinalOnly` | **Ordinal:** `2572` | **RVA:** `0x15AD0` | **CC:** `stdcall` | **x86 stack:** `4B`
 
-Tests whether core window within the Win32 USER subsystem (exported by ordinal `#2572`; PDB symbol `IsCoreWindow`); delegates to `user32!ValidateHwnd`.
+By-ordinal export `IsCoreWindow` (ordinal #2572) in `user32.dll` tests whether core window; invokes `user32!ValidateHwnd`.
 
 - **Internal Behavior / Modes:** Validates nullable/required pointer parameter(s) before body execution.
 - **Direct Callees:** `user32!ValidateHwnd`
@@ -1579,7 +1579,7 @@ if (res.has_value()) { /* consume *res */ }
 
 **Kind:** `OrdinalOnly` | **Ordinal:** `2573` | **RVA:** `0x4E510` | **CC:** `stdcall` | **x86 stack:** `4B`
 
-Tests whether shell frame window within the Win32 USER subsystem (exported by ordinal `#2573`; PDB symbol `IsShellFrameWindow`); delegates to `user32!ValidateHwnd`; reaches syscall(s) `NtAlertThreadByThreadIdEx`, `NtQueryVirtualMemory`, `NtSetInformationThread`; propagates failure codes via `SetLastError()`.
+By-ordinal export `IsShellFrameWindow` (ordinal #2573) in `user32.dll` tests whether shell frame window; invokes `user32!ValidateHwnd`, `ntdll!RtlSetLastWin32Error`; reaches syscall(s) `NtAlertThreadByThreadIdEx`, `NtQueryVirtualMemory`.
 
 - **Internal Behavior / Modes:** Reports failure details via thread-local `SetLastError` / `RtlSetLastWin32Error`; Validates nullable/required pointer parameter(s) before body execution.
 - **Direct Callees:** `user32!ValidateHwnd`, `ntdll!RtlSetLastWin32Error`
@@ -1601,7 +1601,7 @@ if (auto res = CbNt::Layers::User32::InvokeOrdinal_2573(0U); !res.has_value()) {
 
 **Kind:** `OrdinalOnly` | **Ordinal:** `2574` | **RVA:** `0x179F0` | **CC:** `stdcall` | **x86 stack:** `4B`
 
-Tests whether shell managed window within the Win32 USER subsystem (exported by ordinal `#2574`; PDB symbol `IsShellManagedWindow`); delegates to `user32!ValidateHwnd`; reaches syscall(s) `NtAlertThreadByThreadIdEx`, `NtQueryVirtualMemory`, `NtSetInformationThread`; propagates failure codes via `SetLastError()`.
+By-ordinal export `IsShellManagedWindow` (ordinal #2574) in `user32.dll` tests whether shell managed window; invokes `user32!ValidateHwnd`, `ntdll!RtlSetLastWin32Error`; reaches syscall(s) `NtAlertThreadByThreadIdEx`, `NtQueryVirtualMemory`.
 
 - **Internal Behavior / Modes:** Reports failure details via thread-local `SetLastError` / `RtlSetLastWin32Error`; Validates nullable/required pointer parameter(s) before body execution.
 - **Direct Callees:** `user32!ValidateHwnd`, `ntdll!RtlSetLastWin32Error`
@@ -1623,7 +1623,7 @@ if (auto res = CbNt::Layers::User32::InvokeOrdinal_2574(0U); !res.has_value()) {
 
 **Kind:** `OrdinalOnly` | **Ordinal:** `2575` | **RVA:** `0xB42E0` | **CC:** `stdcall` | **x86 stack:** `4B`
 
-Executes Win32 USER subsystem `force focus based mouse wheel routing` operation in `user32.dll` (exported by ordinal `#2575`; PDB symbol `ForceFocusBasedMouseWheelRouting`); delegates to `win32u!NtUserSetProcessMousewheelRoutingMode`; reaches syscall(s) `NtUserSetProcessMousewheelRoutingMode`.
+By-ordinal export `ForceFocusBasedMouseWheelRouting` (ordinal #2575) in `user32.dll` implements force focus based mouse wheel routing; invokes `win32u!NtUserSetProcessMousewheelRoutingMode`; reaches syscall(s) `NtUserSetProcessMousewheelRoutingMode`.
 
 - **Internal Behavior / Modes:** Thin forwarding/tail-call wrapper delegating directly to inner implementation.
 - **Direct Callees:** `win32u!NtUserSetProcessMousewheelRoutingMode`
@@ -1645,7 +1645,7 @@ if (res.has_value() && (*res != 0)) { /* consume *res */ }
 
 **Kind:** `OrdinalOnly` | **Ordinal:** `2576` | **RVA:** `0x72D00` | **CC:** `stdcall` | **x86 stack:** `12B`
 
-Updates or configures core window partner within the USER window manager (exported by ordinal `#2576`; PDB symbol `NtUserSetCoreWindowPartner`); delegates to `win32u!NtUserSetCoreWindowPartner`; reaches syscall(s) `NtUserSetCoreWindowPartner`.
+By-ordinal export `NtUserSetCoreWindowPartner` (ordinal #2576) in `user32.dll` configures core window partner; invokes `win32u!NtUserSetCoreWindowPartner`; reaches syscall(s) `NtUserSetCoreWindowPartner`.
 
 - **Internal Behavior / Modes:** Thin forwarding/tail-call wrapper delegating directly to inner implementation.
 - **Direct Callees:** `win32u!NtUserSetCoreWindowPartner`
@@ -1669,7 +1669,7 @@ if (res.has_value() && (*res != 0)) { /* consume *res */ }
 
 **Kind:** `OrdinalOnly` | **Ordinal:** `2578` | **RVA:** `0x72870` | **CC:** `stdcall` | **x86 stack:** `8B`
 
-Executes USER window manager `navigate focus` operation in `user32.dll` (exported by ordinal `#2578`; PDB symbol `NtUserNavigateFocus`); delegates to `win32u!NtUserNavigateFocus`; reaches syscall(s) `NtUserNavigateFocus`.
+By-ordinal export `NtUserNavigateFocus` (ordinal #2578) in `user32.dll` implements navigate focus; invokes `win32u!NtUserNavigateFocus`; reaches syscall(s) `NtUserNavigateFocus`.
 
 - **Internal Behavior / Modes:** Thin forwarding/tail-call wrapper delegating directly to inner implementation.
 - **Direct Callees:** `win32u!NtUserNavigateFocus`
@@ -1679,7 +1679,7 @@ Executes USER window manager `navigate focus` operation in `user32.dll` (exporte
 | # | Parameter | Type | Dir | Size (x64/x86) | Description |
 | ---: | :--- | :--- | :---: | :---: | :--- |
 | 0 | `windowHandle` | `HWND` | `in` | `8/4B` | Handle (`HWND`) identifying the target window handle. |
-| 1 | `unusedArg2` | `std::uintptr_t` | `in` | `8/4B` | Value parameter (`std::uintptr_t`) specifying unused arg2. |
+| 1 | `reservedAbiField` | `std::uintptr_t` | `in` | `8/4B` | Reserved `std::uintptr_t` ABI slot not read by `Ordinal_2578` in USER windowing; callers should pass zero for calling-convention compatibility. |
 
 - **Returns:** Returns `std::uintptr_t`.
 - **Status and boundary behavior** Propagates return/error status from invoked callee(s).
@@ -1692,7 +1692,7 @@ if (res.has_value()) { /* consume *res */ }
 
 **Kind:** `OrdinalOnly` | **Ordinal:** `2579` | **RVA:** `0x72FC0` | **CC:** `stdcall` | **x86 stack:** `16B`
 
-Updates or configures window show state within the USER window manager (exported by ordinal `#2579`; PDB symbol `NtUserSetWindowShowState`); delegates to `win32u!NtUserSetWindowShowState`; reaches syscall(s) `NtUserSetWindowShowState`.
+By-ordinal export `NtUserSetWindowShowState` (ordinal #2579) in `user32.dll` configures window show state; invokes `win32u!NtUserSetWindowShowState`; reaches syscall(s) `NtUserSetWindowShowState`.
 
 - **Internal Behavior / Modes:** Thin forwarding/tail-call wrapper delegating directly to inner implementation.
 - **Direct Callees:** `win32u!NtUserSetWindowShowState`
@@ -1717,7 +1717,7 @@ if (res.has_value() && (*res != 0)) { /* consume *res */ }
 
 **Kind:** `OrdinalOnly` | **Ordinal:** `2581` | **RVA:** `0x5DBF0` | **CC:** `stdcall` | **x86 stack:** `4B`
 
-Retrieves window track info async within the Win32 USER subsystem (exported by ordinal `#2581`; PDB symbol `GetWindowTrackInfoAsync`); delegates to `win32u!NtUserGetWindowTrackInfoAsync`; reaches syscall(s) `NtUserGetWindowTrackInfoAsync`.
+By-ordinal export `GetWindowTrackInfoAsync` (ordinal #2581) in `user32.dll` retrieves window track info async; invokes `win32u!NtUserGetWindowTrackInfoAsync`; reaches syscall(s) `NtUserGetWindowTrackInfoAsync`.
 
 - **Internal Behavior / Modes:** Thin forwarding/tail-call wrapper delegating directly to inner implementation.
 - **Direct Callees:** `win32u!NtUserGetWindowTrackInfoAsync`
@@ -1740,7 +1740,7 @@ if (res.has_value()) { /* consume *res */ }
 
 **Kind:** `OrdinalOnly` | **Ordinal:** `2582` | **RVA:** `0x4DE20` | **CC:** `stdcall` | **x86 stack:** `4B`
 
-Executes Service Control Manager `hedule dispatch notification` operation in `user32.dll` (exported by ordinal `#2582`; PDB symbol `ScheduleDispatchNotification`); delegates to `win32u!NtUserScheduleDispatchNotification`; reaches syscall(s) `NtUserScheduleDispatchNotification`.
+By-ordinal export `ScheduleDispatchNotification` (ordinal #2582) in `user32.dll` implements schedule dispatch notification; invokes `win32u!NtUserScheduleDispatchNotification`; reaches syscall(s) `NtUserScheduleDispatchNotification`.
 
 - **Internal Behavior / Modes:** Thin forwarding/tail-call wrapper delegating directly to inner implementation.
 - **Direct Callees:** `win32u!NtUserScheduleDispatchNotification`
@@ -1763,7 +1763,7 @@ if (res.has_value()) { /* consume *res */ }
 
 **Kind:** `OrdinalOnly` | **Ordinal:** `2584` | **RVA:** `0xB4240` | **CC:** `stdcall` | **x86 stack:** `8B`
 
-Enables modern app window keyboard intercept within the Win32 USER subsystem (exported by ordinal `#2584`; PDB symbol `EnableModernAppWindowKeyboardIntercept`); delegates to `win32u!NtUserEnableModernAppWindowKeyboardIntercept`; reaches syscall(s) `NtUserEnableModernAppWindowKeyboardIntercept`.
+By-ordinal export `EnableModernAppWindowKeyboardIntercept` (ordinal #2584) in `user32.dll` enables modern app window keyboard intercept; invokes `win32u!NtUserEnableModernAppWindowKeyboardIntercept`; reaches syscall(s) `NtUserEnableModernAppWindowKeyboardIntercept`.
 
 - **Internal Behavior / Modes:** Thin forwarding/tail-call wrapper delegating directly to inner implementation.
 - **Direct Callees:** `win32u!NtUserEnableModernAppWindowKeyboardIntercept`
@@ -1774,7 +1774,7 @@ Enables modern app window keyboard intercept within the Win32 USER subsystem (ex
 | # | Parameter | Type | Dir | Size (x64/x86) | Description |
 | ---: | :--- | :--- | :---: | :---: | :--- |
 | 0 | `windowHandle` | `HWND` | `in` | `8/4B` | Handle (`HWND`) identifying the target window handle. |
-| 1 | `parameter` | `std::uintptr_t` | `in` | `8/4B` | Value parameter (`std::uintptr_t`) specifying parameter. |
+| 1 | `Enable` | `std::uintptr_t` | `in` | `8/4B` | `std::uintptr_t` argument (`Enable`) recovered from cross-module export declaration for USER windowing routine `Ordinal_2584`. |
 
 - **Returns:** Returns `std::int32_t`.
 - **Status and boundary behavior** Propagates return/error status from invoked callee(s).
@@ -1787,7 +1787,7 @@ if (res.has_value() && (*res != 0)) { /* consume *res */ }
 
 **Kind:** `OrdinalOnly` | **Ordinal:** `2585` | **RVA:** `0x73190` | **CC:** `stdcall` | **x86 stack:** `12B`
 
-Updates window tracking info within the USER window manager (exported by ordinal `#2585`; PDB symbol `NtUserUpdateWindowTrackingInfo`); delegates to `win32u!NtUserUpdateWindowTrackingInfo`; reaches syscall(s) `NtUserUpdateWindowTrackingInfo`.
+By-ordinal export `NtUserUpdateWindowTrackingInfo` (ordinal #2585) in `user32.dll` updates window tracking info; invokes `win32u!NtUserUpdateWindowTrackingInfo`; reaches syscall(s) `NtUserUpdateWindowTrackingInfo`.
 
 - **Internal Behavior / Modes:** Thin forwarding/tail-call wrapper delegating directly to inner implementation.
 - **Direct Callees:** `win32u!NtUserUpdateWindowTrackingInfo`
@@ -1811,7 +1811,7 @@ if (res.has_value() && (*res != 0)) { /* consume *res */ }
 
 **Kind:** `OrdinalOnly` | **Ordinal:** `2586` | **RVA:** `0x72E00` | **CC:** `stdcall` | **x86 stack:** `8B`
 
-Updates or configures input service state within the USER window manager (exported by ordinal `#2586`; PDB symbol `NtUserSetInputServiceState`); delegates to `win32u!NtUserSetInputServiceState`; reaches syscall(s) `NtUserSetInputServiceState`.
+By-ordinal export `NtUserSetInputServiceState` (ordinal #2586) in `user32.dll` configures input service state; invokes `win32u!NtUserSetInputServiceState`; reaches syscall(s) `NtUserSetInputServiceState`.
 
 - **Internal Behavior / Modes:** Thin forwarding/tail-call wrapper delegating directly to inner implementation.
 - **Direct Callees:** `win32u!NtUserSetInputServiceState`
@@ -1821,7 +1821,7 @@ Updates or configures input service state within the USER window manager (export
 | # | Parameter | Type | Dir | Size (x64/x86) | Description |
 | ---: | :--- | :--- | :---: | :---: | :--- |
 | 0 | `inputBuffer` | `void*` | `in` | `8/4B` | Pointer (`void*`) referencing input buffer storage. |
-| 1 | `optionValue` | `std::uint32_t` | `in, opt` | `4/4B` | Value parameter (`std::uint32_t`) specifying option value. |
+| 1 | `windowOptions` | `std::uint32_t` | `in, opt` | `4/4B` | `std::uint32_t` USER windowing argument consumed by `Ordinal_2586` when dispatching through `NtUserSetInputServiceState`. |
 
 - **Returns:** Returns `std::int32_t`.
 - **Status and boundary behavior** Propagates return/error status from invoked callee(s).
@@ -1834,7 +1834,7 @@ if (res.has_value() && (*res != 0)) { /* consume *res */ }
 
 **Kind:** `OrdinalOnly` | **Ordinal:** `2587` | **RVA:** `0x53A60` | **CC:** `stdcall` | **x86 stack:** `12B`
 
-Initializes d manip hook ex within the Win32 USER subsystem (exported by ordinal `#2587`; PDB symbol `InitDManipHookEx`); delegates to `user32!UnInitDManipHook`.
+By-ordinal export `InitDManipHookEx` (ordinal #2587) in `user32.dll` initializes d manip hook extended; invokes `user32!UnInitDManipHook`.
 
 - **Internal Behavior / Modes:** Validates nullable/required pointer parameter(s) before body execution.
 - **Direct Callees:** `user32!UnInitDManipHook`
@@ -1882,7 +1882,7 @@ if (res.has_value()) { /* consume *res */ }
 
 **Kind:** `OrdinalOnly` | **Ordinal:** `2589` | **RVA:** `0x722E0` | **CC:** `stdcall` | **x86 stack:** `8B`
 
-Retrieves interactive control info within the USER window manager (exported by ordinal `#2589`; PDB symbol `NtUserGetInteractiveControlInfo`); delegates to `win32u!NtUserGetInteractiveControlInfo`; reaches syscall(s) `NtUserGetInteractiveControlInfo`.
+By-ordinal export `NtUserGetInteractiveControlInfo` (ordinal #2589) in `user32.dll` retrieves interactive control info; invokes `win32u!NtUserGetInteractiveControlInfo`; reaches syscall(s) `NtUserGetInteractiveControlInfo`.
 
 - **Internal Behavior / Modes:** Thin forwarding/tail-call wrapper delegating directly to inner implementation.
 - **Direct Callees:** `win32u!NtUserGetInteractiveControlInfo`
@@ -1905,7 +1905,7 @@ if (res.has_value()) { /* consume *res */ }
 
 **Kind:** `OrdinalOnly` | **Ordinal:** `2590` | **RVA:** `0x722D0` | **CC:** `stdcall` | **x86 stack:** `8B`
 
-Retrieves interactive control device info within the USER window manager (exported by ordinal `#2590`; PDB symbol `NtUserGetInteractiveControlDeviceInfo`); delegates to `win32u!NtUserGetInteractiveControlDeviceInfo`; reaches syscall(s) `NtUserGetInteractiveControlDeviceInfo`.
+By-ordinal export `NtUserGetInteractiveControlDeviceInfo` (ordinal #2590) in `user32.dll` retrieves interactive control device info; invokes `win32u!NtUserGetInteractiveControlDeviceInfo`; reaches syscall(s) `NtUserGetInteractiveControlDeviceInfo`.
 
 - **Internal Behavior / Modes:** Thin forwarding/tail-call wrapper delegating directly to inner implementation.
 - **Direct Callees:** `win32u!NtUserGetInteractiveControlDeviceInfo`
@@ -1914,7 +1914,7 @@ Retrieves interactive control device info within the USER window manager (export
 
 | # | Parameter | Type | Dir | Size (x64/x86) | Description |
 | ---: | :--- | :--- | :---: | :---: | :--- |
-| 0 | `parameter` | `std::uintptr_t` | `in` | `8/4B` | Value parameter (`std::uintptr_t`) specifying parameter. |
+| 0 | `windowSubject` | `std::uintptr_t` | `in` | `8/4B` | `std::uintptr_t` USER windowing argument consumed by `Ordinal_2590` when dispatching through `NtUserGetInteractiveControlDeviceInfo`. |
 | 1 | `outputBuffer` | `void*` | `inout` | `8/4B` | Pointer (`void*`) to caller-supplied storage receiving output buffer on output. |
 
 - **Returns:** Returns `std::uintptr_t`.
@@ -1928,7 +1928,7 @@ if (res.has_value()) { /* consume *res */ }
 
 **Kind:** `OrdinalOnly` | **Ordinal:** `2591` | **RVA:** `0x72C10` | **CC:** `stdcall` | **x86 stack:** `12B`
 
-Sends interactive control haptics report within the USER window manager (exported by ordinal `#2591`; PDB symbol `NtUserSendInteractiveControlHapticsReport`); delegates to `win32u!NtUserSendInteractiveControlHapticsReport`; reaches syscall(s) `NtUserSendInteractiveControlHapticsReport`.
+By-ordinal export `NtUserSendInteractiveControlHapticsReport` (ordinal #2591) in `user32.dll` sends interactive control haptics report; invokes `win32u!NtUserSendInteractiveControlHapticsReport`; reaches syscall(s) `NtUserSendInteractiveControlHapticsReport`.
 
 - **Internal Behavior / Modes:** Thin forwarding/tail-call wrapper delegating directly to inner implementation.
 - **Direct Callees:** `win32u!NtUserSendInteractiveControlHapticsReport`
@@ -1937,9 +1937,9 @@ Sends interactive control haptics report within the USER window manager (exporte
 
 | # | Parameter | Type | Dir | Size (x64/x86) | Description |
 | ---: | :--- | :--- | :---: | :---: | :--- |
-| 0 | `parameter` | `std::uintptr_t` | `in` | `8/4B` | Value parameter (`std::uintptr_t`) specifying parameter. |
-| 1 | `parameter2` | `std::uintptr_t` | `in` | `8/4B` | Value parameter (`std::uintptr_t`) specifying parameter2. |
-| 2 | `parameter3` | `std::uintptr_t` | `in` | `8/4B` | Value parameter (`std::uintptr_t`) specifying parameter3. |
+| 0 | `windowSubject` | `std::uintptr_t` | `in` | `8/4B` | `std::uintptr_t` USER windowing argument consumed by `Ordinal_2591` when dispatching through `NtUserSendInteractiveControlHapticsReport`. |
+| 1 | `windowAttribute` | `std::uintptr_t` | `in` | `8/4B` | `std::uintptr_t` USER windowing argument consumed by `Ordinal_2591` when dispatching through `NtUserSendInteractiveControlHapticsReport`. |
+| 2 | `windowControl` | `std::uintptr_t` | `in` | `8/4B` | `std::uintptr_t` USER windowing argument consumed by `Ordinal_2591` when dispatching through `NtUserSendInteractiveControlHapticsReport`. |
 
 - **Returns:** Returns `std::uintptr_t`.
 - **Status and boundary behavior** Propagates return/error status from invoked callee(s).
@@ -1952,7 +1952,7 @@ if (res.has_value()) { /* consume *res */ }
 
 **Kind:** `OrdinalOnly` | **Ordinal:** `2592` | **RVA:** `0x72E10` | **CC:** `stdcall` | **x86 stack:** `12B`
 
-Updates or configures interactive control focus within the USER window manager (exported by ordinal `#2592`; PDB symbol `NtUserSetInteractiveControlFocus`); delegates to `win32u!NtUserSetInteractiveControlFocus`; reaches syscall(s) `NtUserSetInteractiveControlFocus`.
+By-ordinal export `NtUserSetInteractiveControlFocus` (ordinal #2592) in `user32.dll` configures interactive control focus; invokes `win32u!NtUserSetInteractiveControlFocus`; reaches syscall(s) `NtUserSetInteractiveControlFocus`.
 
 - **Internal Behavior / Modes:** Thin forwarding/tail-call wrapper delegating directly to inner implementation.
 - **Direct Callees:** `win32u!NtUserSetInteractiveControlFocus`
@@ -1976,7 +1976,7 @@ if (res.has_value() && (*res != 0)) { /* consume *res */ }
 
 **Kind:** `OrdinalOnly` | **Ordinal:** `2593` | **RVA:** `0x726D0` | **CC:** `stdcall` | **x86 stack:** `20B`
 
-Executes USER window manager `interactive control query usage` operation in `user32.dll` (exported by ordinal `#2593`; PDB symbol `NtUserInteractiveControlQueryUsage`); delegates to `win32u!NtUserInteractiveControlQueryUsage`; reaches syscall(s) `NtUserInteractiveControlQueryUsage`.
+By-ordinal export `NtUserInteractiveControlQueryUsage` (ordinal #2593) in `user32.dll` implements interactive control query usage; invokes `win32u!NtUserInteractiveControlQueryUsage`; reaches syscall(s) `NtUserInteractiveControlQueryUsage`.
 
 - **Internal Behavior / Modes:** Thin forwarding/tail-call wrapper delegating directly to inner implementation.
 - **Direct Callees:** `win32u!NtUserInteractiveControlQueryUsage`
@@ -1989,7 +1989,7 @@ Executes USER window manager `interactive control query usage` operation in `use
 | 1 | `wordValue` | `std::uint16_t` | `in` | `2/2B` | Value parameter (`std::uint16_t`) specifying word value. |
 | 2 | `wordValue2` | `std::uint16_t` | `in` | `2/2B` | Value parameter (`std::uint16_t`) specifying word value2. |
 | 3 | `wordValue3` | `std::uint16_t` | `in` | `2/2B` | Value parameter (`std::uint16_t`) specifying word value3. |
-| 4 | `outputPointer` | `void*` | `out` | `8/4B` | Pointer (`void*`) to caller-supplied storage receiving output pointer on output. |
+| 4 | `windowResultPtr` | `void*` | `out` | `8/4B` | Writable `void*` destination populated by `Ordinal_2593` with USER windowing output data. |
 
 - **Returns:** Returns `std::uintptr_t`.
 - **Status and boundary behavior** Propagates return/error status from invoked callee(s).
@@ -2002,7 +2002,7 @@ if (res.has_value()) { /* consume *res */ }
 
 **Kind:** `OrdinalOnly` | **Ordinal:** `2594` | **RVA:** `0x72E20` | **CC:** `stdcall` | **x86 stack:** `20B`
 
-Updates or configures interactive ctrl rotation angle within the USER window manager (exported by ordinal `#2594`; PDB symbol `NtUserSetInteractiveCtrlRotationAngle`); delegates to `win32u!NtUserSetInteractiveCtrlRotationAngle`; reaches syscall(s) `NtUserSetInteractiveCtrlRotationAngle`.
+By-ordinal export `NtUserSetInteractiveCtrlRotationAngle` (ordinal #2594) in `user32.dll` configures interactive ctrl rotation angle; invokes `win32u!NtUserSetInteractiveCtrlRotationAngle`; reaches syscall(s) `NtUserSetInteractiveCtrlRotationAngle`.
 
 - **Internal Behavior / Modes:** Thin forwarding/tail-call wrapper delegating directly to inner implementation.
 - **Direct Callees:** `win32u!NtUserSetInteractiveCtrlRotationAngle`
@@ -2028,7 +2028,7 @@ if (res.has_value() && (*res != 0)) { /* consume *res */ }
 
 **Kind:** `OrdinalOnly` | **Ordinal:** `2595` | **RVA:** `0x72EA0` | **CC:** `stdcall` | **x86 stack:** `12B`
 
-Updates or configures process interaction flags within the USER window manager (exported by ordinal `#2595`; PDB symbol `NtUserSetProcessInteractionFlags`); delegates to `win32u!NtUserSetProcessInteractionFlags` (updates or configures process interaction flags within the USER window manager; synchronizes via `EnterCrit`); reaches syscall(s) `NtUserSetProcessInteractionFlags`.
+By-ordinal export `NtUserSetProcessInteractionFlags` (ordinal #2595) in `user32.dll` configures process interaction flags; invokes `win32u!NtUserSetProcessInteractionFlags`; reaches syscall(s) `NtUserSetProcessInteractionFlags`.
 
 - **Internal Behavior / Modes:** Thin forwarding/tail-call wrapper delegating directly to inner implementation.
 - **Direct Callees:** `win32u!NtUserSetProcessInteractionFlags`
@@ -2037,9 +2037,9 @@ Updates or configures process interaction flags within the USER window manager (
 
 | # | Parameter | Type | Dir | Size (x64/x86) | Description |
 | ---: | :--- | :--- | :---: | :---: | :--- |
-| 0 | `parameter` | `std::uintptr_t` | `in` | `8/4B` | Value parameter (`std::uintptr_t`) specifying parameter. |
-| 1 | `parameter2` | `std::uintptr_t` | `in` | `8/4B` | Value parameter (`std::uintptr_t`) specifying parameter2. |
-| 2 | `parameter3` | `std::uintptr_t` | `in` | `8/4B` | Value parameter (`std::uintptr_t`) specifying parameter3. |
+| 0 | `windowSubject` | `std::uintptr_t` | `in` | `8/4B` | `std::uintptr_t` USER windowing argument consumed by `Ordinal_2595` when dispatching through `NtUserSetProcessInteractionFlags`. |
+| 1 | `windowAttribute` | `std::uintptr_t` | `in` | `8/4B` | `std::uintptr_t` USER windowing argument consumed by `Ordinal_2595` when dispatching through `NtUserSetProcessInteractionFlags`. |
+| 2 | `windowControl` | `std::uintptr_t` | `in` | `8/4B` | `std::uintptr_t` USER windowing argument consumed by `Ordinal_2595` when dispatching through `NtUserSetProcessInteractionFlags`. |
 
 - **Returns:** Returns `std::int32_t`.
 - **Status and boundary behavior** Propagates return/error status from invoked callee(s).
@@ -2052,7 +2052,7 @@ if (res.has_value() && (*res != 0)) { /* consume *res */ }
 
 **Kind:** `OrdinalOnly` | **Ordinal:** `2597` | **RVA:** `0x53A40` | **CC:** `stdcall` | **x86 stack:** `8B`
 
-Executes Security Reference Monitor `t cit info` operation in `user32.dll` (exported by ordinal `#2597`; PDB symbol `SetCITInfo`); delegates to `win32u!NtUserCitSetInfo`; reaches syscall(s) `NtUserCitSetInfo`.
+By-ordinal export `SetCITInfo` (ordinal #2597) in `user32.dll` configures CIT info; invokes `win32u!NtUserCitSetInfo`; reaches syscall(s) `NtUserCitSetInfo`.
 
 - **Internal Behavior / Modes:** Thin forwarding/tail-call wrapper delegating directly to inner implementation.
 - **Direct Callees:** `win32u!NtUserCitSetInfo`
@@ -2093,7 +2093,7 @@ if (res.has_value()) { /* consume *res */ }
 
 **Kind:** `OrdinalOnly` | **Ordinal:** `2599` | **RVA:** `0x4CBA0` | **CC:** `stdcall` | **x86 stack:** `0B`
 
-Tests whether deferred keyboard input within the Win32 USER subsystem (exported by ordinal `#2599`; PDB symbol `HasDeferredKeyboardInput`); delegates to `win32u!NtUserGetThreadState`; reaches syscall(s) `NtUserGetThreadState`.
+By-ordinal export `HasDeferredKeyboardInput` (ordinal #2599) in `user32.dll` checks whether deferred keyboard input; invokes `win32u!NtUserGetThreadState`; reaches syscall(s) `NtUserGetThreadState`.
 
 - **Internal Behavior / Modes:** Thin forwarding/tail-call wrapper delegating directly to inner implementation.
 - **Direct Callees:** `win32u!NtUserGetThreadState`
@@ -2112,7 +2112,7 @@ if (res.has_value()) { /* consume *res */ }
 
 **Kind:** `OrdinalOnly` | **Ordinal:** `2600` | **RVA:** `0x65120` | **CC:** `stdcall` | **x86 stack:** `4B`
 
-Executes Win32 USER subsystem `force enable numpad translation` operation in `user32.dll` (exported by ordinal `#2600`; PDB symbol `ForceEnableNumpadTranslation`); delegates to `win32u!NtUserForceEnableNumpadTranslation`; reaches syscall(s) `NtUserForceEnableNumpadTranslation`.
+By-ordinal export `ForceEnableNumpadTranslation` (ordinal #2600) in `user32.dll` implements force enable numpad translation; invokes `win32u!NtUserForceEnableNumpadTranslation`; reaches syscall(s) `NtUserForceEnableNumpadTranslation`.
 
 - **Internal Behavior / Modes:** Thin forwarding/tail-call wrapper delegating directly to inner implementation.
 - **Direct Callees:** `win32u!NtUserForceEnableNumpadTranslation`
@@ -2122,7 +2122,7 @@ Executes Win32 USER subsystem `force enable numpad translation` operation in `us
 
 | # | Parameter | Type | Dir | Size (x64/x86) | Description |
 | ---: | :--- | :--- | :---: | :---: | :--- |
-| 0 | `parameter` | `std::uintptr_t` | `in` | `8/4B` | Value parameter (`std::uintptr_t`) specifying parameter. |
+| 0 | `ForceNumlockTranslation` | `std::uintptr_t` | `in` | `8/4B` | `std::uintptr_t` argument (`ForceNumlockTranslation`) recovered from cross-module export declaration for USER windowing routine `Ordinal_2600`. |
 
 - **Returns:** Returns `std::uintptr_t`.
 - **Status and boundary behavior** Propagates return/error status from invoked callee(s).
@@ -2135,7 +2135,7 @@ if (res.has_value()) { /* consume *res */ }
 
 **Kind:** `OrdinalOnly` | **Ordinal:** `2606` | **RVA:** `0x72060` | **CC:** `stdcall` | **x86 stack:** `4B`
 
-Enables software cursor for screen capture within the USER window manager (exported by ordinal `#2606`; PDB symbol `NtUserEnableSoftwareCursorForScreenCapture`); delegates to `win32u!NtUserEnableSoftwareCursorForScreenCapture`; reaches syscall(s) `NtUserEnableSoftwareCursorForScreenCapture`.
+By-ordinal export `NtUserEnableSoftwareCursorForScreenCapture` (ordinal #2606) in `user32.dll` enables software cursor for screen capture; invokes `win32u!NtUserEnableSoftwareCursorForScreenCapture`; reaches syscall(s) `NtUserEnableSoftwareCursorForScreenCapture`.
 
 - **Internal Behavior / Modes:** Thin forwarding/tail-call wrapper delegating directly to inner implementation.
 - **Direct Callees:** `win32u!NtUserEnableSoftwareCursorForScreenCapture`
@@ -2144,7 +2144,7 @@ Enables software cursor for screen capture within the USER window manager (expor
 
 | # | Parameter | Type | Dir | Size (x64/x86) | Description |
 | ---: | :--- | :--- | :---: | :---: | :--- |
-| 0 | `optionValue` | `std::uint32_t` | `in, opt` | `4/4B` | Value parameter (`std::uint32_t`) specifying option value. |
+| 0 | `windowOptions` | `std::uint32_t` | `in, opt` | `4/4B` | `std::uint32_t` USER windowing argument consumed by `Ordinal_2606` when dispatching through `NtUserEnableSoftwareCursorForScreenCapture`. |
 
 - **Returns:** Returns `std::int32_t`.
 - **Status and boundary behavior** Propagates return/error status from invoked callee(s).
@@ -2157,7 +2157,7 @@ if (res.has_value() && (*res != 0)) { /* consume *res */ }
 
 **Kind:** `OrdinalOnly` | **Ordinal:** `2608` | **RVA:** `0x728F0` | **CC:** `stdcall` | **x86 stack:** `12B`
 
-Processes ink feedback command within the USER window manager (exported by ordinal `#2608`; PDB symbol `NtUserProcessInkFeedbackCommand`); delegates to `win32u!NtUserProcessInkFeedbackCommand`; reaches syscall(s) `NtUserProcessInkFeedbackCommand`.
+By-ordinal export `NtUserProcessInkFeedbackCommand` (ordinal #2608) in `user32.dll` processes ink feedback command; invokes `win32u!NtUserProcessInkFeedbackCommand`; reaches syscall(s) `NtUserProcessInkFeedbackCommand`.
 
 - **Internal Behavior / Modes:** Thin forwarding/tail-call wrapper delegating directly to inner implementation.
 - **Direct Callees:** `win32u!NtUserProcessInkFeedbackCommand`
@@ -2181,7 +2181,7 @@ if (res.has_value()) { /* consume *res */ }
 
 **Kind:** `OrdinalOnly` | **Ordinal:** `2609` | **RVA:** `0x722F0` | **CC:** `stdcall` | **x86 stack:** `12B`
 
-Retrieves interactive ctrl supported waveforms within the USER window manager (exported by ordinal `#2609`; PDB symbol `NtUserGetInteractiveCtrlSupportedWaveforms`); delegates to `win32u!NtUserGetInteractiveCtrlSupportedWaveforms`; reaches syscall(s) `NtUserGetInteractiveCtrlSupportedWaveforms`.
+By-ordinal export `NtUserGetInteractiveCtrlSupportedWaveforms` (ordinal #2609) in `user32.dll` retrieves interactive ctrl supported waveforms; invokes `win32u!NtUserGetInteractiveCtrlSupportedWaveforms`; reaches syscall(s) `NtUserGetInteractiveCtrlSupportedWaveforms`.
 
 - **Internal Behavior / Modes:** Thin forwarding/tail-call wrapper delegating directly to inner implementation.
 - **Direct Callees:** `win32u!NtUserGetInteractiveCtrlSupportedWaveforms`
@@ -2205,7 +2205,7 @@ if (res.has_value()) { /* consume *res */ }
 
 **Kind:** `OrdinalOnly` | **Ordinal:** `2610` | **RVA:** `0x71DE0` | **CC:** `stdcall` | **x86 stack:** `8B`
 
-Executes USER window manager `composition input sink view instance id from point` operation in `user32.dll` (exported by ordinal `#2610`; PDB symbol `NtUserCompositionInputSinkViewInstanceIdFromPoint`); delegates to `win32u!NtUserCompositionInputSinkViewInstanceIdFromPoint`; reaches syscall(s) `NtUserCompositionInputSinkViewInstanceIdFromPoint`.
+By-ordinal export `NtUserCompositionInputSinkViewInstanceIdFromPoint` (ordinal #2610) in `user32.dll` implements composition input sink view instance id from point; invokes `win32u!NtUserCompositionInputSinkViewInstanceIdFromPoint`; reaches syscall(s) `NtUserCompositionInputSinkViewInstanceIdFromPoint`.
 
 - **Internal Behavior / Modes:** Thin forwarding/tail-call wrapper delegating directly to inner implementation.
 - **Direct Callees:** `win32u!NtUserCompositionInputSinkViewInstanceIdFromPoint`
@@ -2228,7 +2228,7 @@ if (res.has_value()) { /* consume *res */ }
 
 **Kind:** `OrdinalOnly` | **Ordinal:** `2611` | **RVA:** `0x720A0` | **CC:** `stdcall` | **x86 stack:** `12B`
 
-Enables window resize optimization within the USER window manager (exported by ordinal `#2611`; PDB symbol `NtUserEnableWindowResizeOptimization`); delegates to `win32u!NtUserEnableWindowResizeOptimization`; reaches syscall(s) `NtUserEnableWindowResizeOptimization`.
+By-ordinal export `NtUserEnableWindowResizeOptimization` (ordinal #2611) in `user32.dll` enables window resize optimization; invokes `win32u!NtUserEnableWindowResizeOptimization`; reaches syscall(s) `NtUserEnableWindowResizeOptimization`.
 
 - **Internal Behavior / Modes:** Thin forwarding/tail-call wrapper delegating directly to inner implementation.
 - **Direct Callees:** `win32u!NtUserEnableWindowResizeOptimization`
@@ -2238,8 +2238,8 @@ Enables window resize optimization within the USER window manager (exported by o
 | # | Parameter | Type | Dir | Size (x64/x86) | Description |
 | ---: | :--- | :--- | :---: | :---: | :--- |
 | 0 | `windowHandle` | `HWND` | `in` | `8/4B` | Handle (`HWND`) identifying the target window handle. |
-| 1 | `parameter` | `std::uintptr_t` | `in` | `8/4B` | Value parameter (`std::uintptr_t`) specifying parameter. |
-| 2 | `parameter2` | `std::uintptr_t` | `in` | `8/4B` | Value parameter (`std::uintptr_t`) specifying parameter2. |
+| 1 | `windowAttribute` | `std::uintptr_t` | `in` | `8/4B` | `std::uintptr_t` USER windowing argument consumed by `Ordinal_2611` when dispatching through `NtUserEnableWindowResizeOptimization`. |
+| 2 | `windowControl` | `std::uintptr_t` | `in` | `8/4B` | `std::uintptr_t` USER windowing argument consumed by `Ordinal_2611` when dispatching through `NtUserEnableWindowResizeOptimization`. |
 
 - **Returns:** Returns `std::int32_t`.
 - **Status and boundary behavior** Propagates return/error status from invoked callee(s).
@@ -2252,7 +2252,7 @@ if (res.has_value() && (*res != 0)) { /* consume *res */ }
 
 **Kind:** `OrdinalOnly` | **Ordinal:** `2612` | **RVA:** `0x72600` | **CC:** `stdcall` | **x86 stack:** `4B`
 
-Initializes thread core messaging iocp within the USER window manager (exported by ordinal `#2612`; PDB symbol `NtUserInitThreadCoreMessagingIocp`); delegates to `win32u!NtUserInitThreadCoreMessagingIocp`; reaches syscall(s) `NtUserInitThreadCoreMessagingIocp`.
+By-ordinal export `NtUserInitThreadCoreMessagingIocp` (ordinal #2612) in `user32.dll` initializes thread core messaging iocp; invokes `win32u!NtUserInitThreadCoreMessagingIocp`; reaches syscall(s) `NtUserInitThreadCoreMessagingIocp`.
 
 - **Internal Behavior / Modes:** Thin forwarding/tail-call wrapper delegating directly to inner implementation.
 - **Direct Callees:** `win32u!NtUserInitThreadCoreMessagingIocp`
@@ -2274,7 +2274,7 @@ if (res.has_value()) { /* consume *res */ }
 
 **Kind:** `OrdinalOnly` | **Ordinal:** `2613` | **RVA:** `0x71F60` | **CC:** `stdcall` | **x86 stack:** `0B`
 
-Drains thread core messaging completions within the USER window manager (exported by ordinal `#2613`; PDB symbol `NtUserDrainThreadCoreMessagingCompletions`); delegates to `win32u!NtUserDrainThreadCoreMessagingCompletions`; reaches syscall(s) `NtUserDrainThreadCoreMessagingCompletions`.
+By-ordinal export `NtUserDrainThreadCoreMessagingCompletions` (ordinal #2613) in `user32.dll` drains thread core messaging completions; invokes `win32u!NtUserDrainThreadCoreMessagingCompletions`; reaches syscall(s) `NtUserDrainThreadCoreMessagingCompletions`.
 
 - **Internal Behavior / Modes:** Thin forwarding/tail-call wrapper delegating directly to inner implementation.
 - **Direct Callees:** `win32u!NtUserDrainThreadCoreMessagingCompletions`
@@ -2302,7 +2302,7 @@ Retrieves resize d composition synchronization object within the USER window man
 | # | Parameter | Type | Dir | Size (x64/x86) | Description |
 | ---: | :--- | :--- | :---: | :---: | :--- |
 | 0 | `windowHandle` | `HWND` | `in` | `8/4B` | Handle (`HWND`) identifying the target window handle. |
-| 1 | `outputPointer` | `void*` | `out` | `8/4B` | Pointer (`void*`) to caller-supplied storage receiving output pointer on output. |
+| 1 | `windowResultPtr` | `void*` | `out` | `8/4B` | Writable `void*` destination populated by `Ordinal_2614` with USER windowing output data. |
 
 - **Returns:** Returns `std::uintptr_t`.
 - **Possible Error / Status Codes:** `STATUS_INVALID_PARAMETER`
@@ -2315,7 +2315,7 @@ if (res.has_value()) { /* consume *res */ }
 
 **Kind:** `OrdinalOnly` | **Ordinal:** `2615` | **RVA:** `0x72050` | **CC:** `stdcall` | **x86 stack:** `8B`
 
-Enables resize layout synchronization within the USER window manager (exported by ordinal `#2615`; PDB symbol `NtUserEnableResizeLayoutSynchronization`); delegates to `win32u!NtUserEnableResizeLayoutSynchronization`; reaches syscall(s) `NtUserEnableResizeLayoutSynchronization`.
+By-ordinal export `NtUserEnableResizeLayoutSynchronization` (ordinal #2615) in `user32.dll` enables resize layout synchronization; invokes `win32u!NtUserEnableResizeLayoutSynchronization`; reaches syscall(s) `NtUserEnableResizeLayoutSynchronization`.
 
 - **Internal Behavior / Modes:** Thin forwarding/tail-call wrapper delegating directly to inner implementation.
 - **Direct Callees:** `win32u!NtUserEnableResizeLayoutSynchronization`
@@ -2338,7 +2338,7 @@ if (res.has_value() && (*res != 0)) { /* consume *res */ }
 
 **Kind:** `OrdinalOnly` | **Ordinal:** `2616` | **RVA:** `0x71CE0` | **CC:** `stdcall` | **x86 stack:** `4B`
 
-Begins layout update within the USER window manager (exported by ordinal `#2616`; PDB symbol `NtUserBeginLayoutUpdate`); delegates to `win32u!NtUserBeginLayoutUpdate`; reaches syscall(s) `NtUserBeginLayoutUpdate`.
+By-ordinal export `NtUserBeginLayoutUpdate` (ordinal #2616) in `user32.dll` begins layout update; invokes `win32u!NtUserBeginLayoutUpdate`; reaches syscall(s) `NtUserBeginLayoutUpdate`.
 
 - **Internal Behavior / Modes:** Thin forwarding/tail-call wrapper delegating directly to inner implementation.
 - **Direct Callees:** `win32u!NtUserBeginLayoutUpdate`
@@ -2360,7 +2360,7 @@ if (res.has_value()) { /* consume *res */ }
 
 **Kind:** `OrdinalOnly` | **Ordinal:** `2617` | **RVA:** `0x72760` | **CC:** `stdcall` | **x86 stack:** `4B`
 
-Tests whether resize layout synchronization enabled within the USER window manager (exported by ordinal `#2617`; PDB symbol `NtUserIsResizeLayoutSynchronizationEnabled`); delegates to `win32u!NtUserIsResizeLayoutSynchronizationEnabled`; reaches syscall(s) `NtUserIsResizeLayoutSynchronizationEnabled`.
+By-ordinal export `NtUserIsResizeLayoutSynchronizationEnabled` (ordinal #2617) in `user32.dll` tests whether resize layout synchronization enabled; invokes `win32u!NtUserIsResizeLayoutSynchronizationEnabled`; reaches syscall(s) `NtUserIsResizeLayoutSynchronizationEnabled`.
 
 - **Internal Behavior / Modes:** Thin forwarding/tail-call wrapper delegating directly to inner implementation.
 - **Direct Callees:** `win32u!NtUserIsResizeLayoutSynchronizationEnabled`
@@ -2382,7 +2382,7 @@ if (res.has_value() && (*res != 0)) { /* consume *res */ }
 
 **Kind:** `OrdinalOnly` | **Ordinal:** `2618` | **RVA:** `0x68620` | **CC:** `stdcall` | **x86 stack:** `20B`
 
-Executes Security Reference Monitor `t display config2` operation in `user32.dll` (exported by ordinal `#2618`; PDB symbol `SetDisplayConfig2`); delegates to `win32u!NtUserSetDisplayConfig`, `ntdll!RtlNtStatusToDosError`; reaches syscall(s) `NtUserSetDisplayConfig`, `NtAlertThreadByThreadIdEx`, `NtAllocateVirtualMemory`.
+By-ordinal export `SetDisplayConfig2` (ordinal #2618) in `user32.dll` configures display config 2; invokes `win32u!NtUserSetDisplayConfig`, `ntdll!RtlNtStatusToDosError`; reaches syscall(s) `NtUserSetDisplayConfig`, `NtAlertThreadByThreadIdEx`.
 
 - **Internal Behavior / Modes:** Maps `NTSTATUS` to Win32 error code via `RtlNtStatusToDosError`; Thin forwarding/tail-call wrapper delegating directly to inner implementation.
 - **Direct Callees:** `win32u!NtUserSetDisplayConfig`, `ntdll!RtlNtStatusToDosError`
@@ -2409,7 +2409,7 @@ if (res.has_value() && (*res != 0)) { /* consume *res */ }
 
 **Kind:** `OrdinalOnly` | **Ordinal:** `2619` | **RVA:** `0x578F0` | **CC:** `stdcall` | **x86 stack:** `20B`
 
-Queries display config2 within the Win32 USER subsystem (exported by ordinal `#2619`; PDB symbol `QueryDisplayConfig2`); delegates to `win32u!NtUserQueryDisplayConfig`, `ntdll!RtlNtStatusToDosError`; reaches syscall(s) `NtUserQueryDisplayConfig`, `NtAlertThreadByThreadIdEx`, `NtAllocateVirtualMemory`.
+By-ordinal export `QueryDisplayConfig2` (ordinal #2619) in `user32.dll` implements display config 2; invokes `win32u!NtUserQueryDisplayConfig`, `ntdll!RtlNtStatusToDosError`; reaches syscall(s) `NtUserQueryDisplayConfig`, `NtAlertThreadByThreadIdEx`.
 
 - **Internal Behavior / Modes:** Maps `NTSTATUS` to Win32 error code via `RtlNtStatusToDosError`; Thin forwarding/tail-call wrapper delegating directly to inner implementation.
 - **Direct Callees:** `win32u!NtUserQueryDisplayConfig`, `ntdll!RtlNtStatusToDosError`
@@ -2420,7 +2420,7 @@ Queries display config2 within the Win32 USER subsystem (exported by ordinal `#2
 | # | Parameter | Type | Dir | Size (x64/x86) | Description |
 | ---: | :--- | :--- | :---: | :---: | :--- |
 | 0 | `flags` | `std::uint32_t` | `in` | `4/4B` | Bitmask or mode selector (`std::uint32_t`) controlling flags behavior. |
-| 1 | `outputValue` | `std::uint32_t*` | `out` | `8/4B` | Pointer (`std::uint32_t*`) to caller-supplied storage receiving output value on output. |
+| 1 | `windowValueOut` | `std::uint32_t*` | `out` | `8/4B` | Writable `std::uint32_t*` destination populated by `Ordinal_2619` with USER windowing output data. |
 | 2 | `outputBuffer` | `void*` | `inout` | `8/4B` | Pointer (`void*`) to caller-supplied storage receiving output buffer on output. |
 | 3 | `outputBuffer2` | `void*` | `inout` | `8/4B` | Pointer (`void*`) to caller-supplied storage receiving output buffer2 on output. |
 | 4 | `outputBuffer3` | `void*` | `inout` | `8/4B` | Pointer (`void*`) to caller-supplied storage receiving output buffer3 on output. |
@@ -2437,7 +2437,7 @@ if (res.has_value()) { /* consume *res */ }
 
 **Kind:** `OrdinalOnly` | **Ordinal:** `2620` | **RVA:** `0x5FA50` | **CC:** `stdcall` | **x86 stack:** `24B`
 
-Executes Win32 USER subsystem `functionalize display config` operation in `user32.dll` (exported by ordinal `#2620`; PDB symbol `FunctionalizeDisplayConfig`); delegates to `win32u!NtUserFunctionalizeDisplayConfig`, `ntdll!RtlNtStatusToDosError`; reaches syscall(s) `NtUserFunctionalizeDisplayConfig`, `NtAlertThreadByThreadIdEx`, `NtAllocateVirtualMemory`.
+By-ordinal export `FunctionalizeDisplayConfig` (ordinal #2620) in `user32.dll` implements functionalize display config; invokes `win32u!NtUserFunctionalizeDisplayConfig`, `ntdll!RtlNtStatusToDosError`; reaches syscall(s) `NtUserFunctionalizeDisplayConfig`, `NtAlertThreadByThreadIdEx`.
 
 - **Internal Behavior / Modes:** Maps `NTSTATUS` to Win32 error code via `RtlNtStatusToDosError`; Thin forwarding/tail-call wrapper delegating directly to inner implementation.
 - **Direct Callees:** `win32u!NtUserFunctionalizeDisplayConfig`, `ntdll!RtlNtStatusToDosError`
@@ -2448,7 +2448,7 @@ Executes Win32 USER subsystem `functionalize display config` operation in `user3
 | # | Parameter | Type | Dir | Size (x64/x86) | Description |
 | ---: | :--- | :--- | :---: | :---: | :--- |
 | 0 | `flags` | `std::uint32_t` | `in` | `4/4B` | Bitmask or mode selector (`std::uint32_t`) controlling flags behavior. |
-| 1 | `outputPointer` | `void*` | `out` | `8/4B` | Pointer (`void*`) to caller-supplied storage receiving output pointer on output. |
+| 1 | `windowResultPtr` | `void*` | `out` | `8/4B` | Writable `void*` destination populated by `Ordinal_2620` with USER windowing output data. |
 | 2 | `outputBuffer` | `void*` | `inout` | `8/4B` | Pointer (`void*`) to caller-supplied storage receiving output buffer on output. |
 | 3 | `inputBlock16` | `const void*` | `in` | `8/4B` | Read-only pointer (`const void*`) supplying input block16 input data. |
 | 4 | `inputBlock16Length` | `std::uintptr_t` | `in` | `8/4B` | Count or size value (`std::uintptr_t`) specifying the extent of input block16 length. |
@@ -2465,7 +2465,7 @@ if (res.has_value()) { /* consume *res */ }
 
 **Kind:** `OrdinalOnly` | **Ordinal:** `2621` | **RVA:** `0x71E10` | **CC:** `stdcall` | **x86 stack:** `4B`
 
-Executes USER window manager `confirm resize commit` operation in `user32.dll` (exported by ordinal `#2621`; PDB symbol `NtUserConfirmResizeCommit`); delegates to `win32u!NtUserConfirmResizeCommit`; reaches syscall(s) `NtUserConfirmResizeCommit`.
+By-ordinal export `NtUserConfirmResizeCommit` (ordinal #2621) in `user32.dll` implements confirm resize commit; invokes `win32u!NtUserConfirmResizeCommit`; reaches syscall(s) `NtUserConfirmResizeCommit`.
 
 - **Internal Behavior / Modes:** Thin forwarding/tail-call wrapper delegating directly to inner implementation.
 - **Direct Callees:** `win32u!NtUserConfirmResizeCommit`
@@ -2487,7 +2487,7 @@ if (res.has_value()) { /* consume *res */ }
 
 **Kind:** `OrdinalOnly` | **Ordinal:** `2622` | **RVA:** `0x72F20` | **CC:** `stdcall` | **x86 stack:** `8B`
 
-Updates or configures target for resource brokering within the USER window manager (exported by ordinal `#2622`; PDB symbol `NtUserSetTargetForResourceBrokering`); delegates to `win32u!NtUserSetTargetForResourceBrokering` (updates or configures target for resource brokering within the USER window manager; delegates to `win32k!W32GetSessionState`); reaches syscall(s) `NtUserSetTargetForResourceBrokering`.
+By-ordinal export `NtUserSetTargetForResourceBrokering` (ordinal #2622) in `user32.dll` configures target for resource brokering; invokes `win32u!NtUserSetTargetForResourceBrokering`; reaches syscall(s) `NtUserSetTargetForResourceBrokering`.
 
 - **Internal Behavior / Modes:** Thin forwarding/tail-call wrapper delegating directly to inner implementation.
 - **Direct Callees:** `win32u!NtUserSetTargetForResourceBrokering`
@@ -2510,7 +2510,7 @@ if (res.has_value() && (*res != 0)) { /* consume *res */ }
 
 **Kind:** `OrdinalOnly` | **Ordinal:** `2627` | **RVA:** `0x72C80` | **CC:** `stdcall` | **x86 stack:** `8B`
 
-Updates or configures bridge window child within the USER window manager (exported by ordinal `#2627`; PDB symbol `NtUserSetBridgeWindowChild`); delegates to `win32u!NtUserSetBridgeWindowChild`; reaches syscall(s) `NtUserSetBridgeWindowChild`.
+By-ordinal export `NtUserSetBridgeWindowChild` (ordinal #2627) in `user32.dll` configures bridge window child; invokes `win32u!NtUserSetBridgeWindowChild`; reaches syscall(s) `NtUserSetBridgeWindowChild`.
 
 - **Internal Behavior / Modes:** Thin forwarding/tail-call wrapper delegating directly to inner implementation.
 - **Direct Callees:** `win32u!NtUserSetBridgeWindowChild`
@@ -2533,7 +2533,7 @@ if (res.has_value() && (*res != 0)) { /* consume *res */ }
 
 **Kind:** `OrdinalOnly` | **Ordinal:** `2633` | **RVA:** `0x71E60` | **CC:** `stdcall` | **x86 stack:** `12B`
 
-Creates activation object within the USER window manager (exported by ordinal `#2633`; PDB symbol `NtUserCreateActivationObject`); delegates to `win32u!NtUserCreateActivationObject`; reaches syscall(s) `NtUserCreateActivationObject`.
+By-ordinal export `NtUserCreateActivationObject` (ordinal #2633) in `user32.dll` creates activation object; invokes `win32u!NtUserCreateActivationObject`; reaches syscall(s) `NtUserCreateActivationObject`.
 
 - **Internal Behavior / Modes:** Thin forwarding/tail-call wrapper delegating directly to inner implementation.
 - **Direct Callees:** `win32u!NtUserCreateActivationObject`
@@ -2557,7 +2557,7 @@ if (res.has_value()) { /* consume *res */ }
 
 **Kind:** `OrdinalOnly` | **Ordinal:** `2634` | **RVA:** `0xB4750` | **CC:** `stdcall` | **x86 stack:** `4B`
 
-Executes Security Reference Monitor `t tsf event state` operation in `user32.dll` (exported by ordinal `#2634`; PDB symbol `SetTSFEventState`); delegates to `win32u!NtUserSetTSFEventState` (updates or configures tsf event state within the USER window manager; delegates to `win32kfull!PtiCurrent`; synchronizes via `EnterCrit`); reaches syscall(s) `NtUserSetTSFEventState`.
+By-ordinal export `SetTSFEventState` (ordinal #2634) in `user32.dll` configures TSF event state; invokes `win32u!NtUserSetTSFEventState`; reaches syscall(s) `NtUserSetTSFEventState`.
 
 - **Internal Behavior / Modes:** Thin forwarding/tail-call wrapper delegating directly to inner implementation.
 - **Direct Callees:** `win32u!NtUserSetTSFEventState`
@@ -2579,7 +2579,7 @@ if (res.has_value() && (*res != 0)) { /* consume *res */ }
 
 **Kind:** `OrdinalOnly` | **Ordinal:** `2635` | **RVA:** `0x45C90` | **CC:** `stdcall` | **x86 stack:** `4B`
 
-Tests whether window gdi scaled x within the Win32 USER subsystem (exported by ordinal `#2635`; PDB symbol `IsWindowGdiScaledX`); delegates to `user32!ValidateHwnd`, `win32u!NtUserGetThreadState`; reaches syscall(s) `NtUserGetThreadState`, `NtAlertThreadByThreadIdEx`, `NtQueryVirtualMemory`; propagates failure codes via `SetLastError()`.
+By-ordinal export `IsWindowGdiScaledX` (ordinal #2635) in `user32.dll` tests whether window GDI scaled x; invokes `user32!ValidateHwnd`, `win32u!NtUserGetThreadState`, `ntdll!RtlSetLastWin32Error`; reaches syscall(s) `NtUserGetThreadState`, `NtAlertThreadByThreadIdEx`.
 
 - **Internal Behavior / Modes:** Accesses per-thread `TEB` state (`NtCurrentTeb()`); Reports failure details via thread-local `SetLastError` / `RtlSetLastWin32Error`.
 - **Direct Callees:** `user32!ValidateHwnd`, `win32u!NtUserGetThreadState`, `ntdll!RtlSetLastWin32Error`
@@ -2602,7 +2602,7 @@ if (res.has_value() && (*res != 0)) { /* consume *res */ }
 
 **Kind:** `OrdinalOnly` | **Ordinal:** `2636` | **RVA:** `0x4E4B0` | **CC:** `stdcall` | **x86 stack:** `8B`
 
-Retrieves current dpi info for window within the Win32 USER subsystem (exported by ordinal `#2636`; PDB symbol `GetCurrentDpiInfoForWindow`); delegates to `win32u!NtUserGetCurrentDpiInfoForWindow`, `win32u!NtUserGetThreadState`; reaches syscall(s) `NtUserGetCurrentDpiInfoForWindow`, `NtUserGetThreadState`.
+By-ordinal export `GetCurrentDpiInfoForWindow` (ordinal #2636) in `user32.dll` retrieves current DPI info for window; invokes `win32u!NtUserGetCurrentDpiInfoForWindow`, `win32u!NtUserGetThreadState`; reaches syscall(s) `NtUserGetCurrentDpiInfoForWindow`, `NtUserGetThreadState`.
 
 - **Internal Behavior / Modes:** Accesses per-thread `TEB` state (`NtCurrentTeb()`); Validates nullable/required pointer parameter(s) before body execution.
 - **Direct Callees:** `win32u!NtUserGetCurrentDpiInfoForWindow`, `win32u!NtUserGetThreadState`
@@ -2612,8 +2612,8 @@ Retrieves current dpi info for window within the Win32 USER subsystem (exported 
 
 | # | Parameter | Type | Dir | Size (x64/x86) | Description |
 | ---: | :--- | :--- | :---: | :---: | :--- |
-| 0 | `param` | `std::uintptr_t` | `in` | `8/4B` | Value parameter (`std::uintptr_t`) specifying param. |
-| 1 | `contextValue` | `std::uintptr_t` | `in, opt` | `8/4B` | Value parameter (`std::uintptr_t`) specifying context value. |
+| 0 | `windowSubject` | `std::uintptr_t` | `in` | `8/4B` | `std::uintptr_t` USER windowing argument consumed by `Ordinal_2636` when dispatching through `NtUserGetCurrentDpiInfoForWindow`. |
+| 1 | `windowAttribute` | `std::uintptr_t` | `in, opt` | `8/4B` | `std::uintptr_t` USER windowing argument consumed by `Ordinal_2636` when dispatching through `NtUserGetCurrentDpiInfoForWindow`. |
 
 - **Returns:** Returns `std::uintptr_t`.
 - **Status and boundary behavior** Propagates return/error status from invoked callee(s).
@@ -2626,7 +2626,7 @@ if (res.has_value()) { /* consume *res */ }
 
 **Kind:** `OrdinalOnly` | **Ordinal:** `2637` | **RVA:** `0x72EF0` | **CC:** `stdcall` | **x86 stack:** `12B`
 
-Updates or configures shell cursor state within the NT executive (exported by ordinal `#2637`; PDB symbol `NtSetShellCursorState`); delegates to `win32u!NtSetShellCursorState`; reaches syscall(s) `NtSetShellCursorState`.
+By-ordinal export `NtSetShellCursorState` (ordinal #2637) in `user32.dll` configures shell cursor state; invokes `win32u!NtSetShellCursorState`; reaches syscall(s) `NtSetShellCursorState`.
 
 - **Internal Behavior / Modes:** Thin forwarding/tail-call wrapper delegating directly to inner implementation.
 - **Direct Callees:** `win32u!NtSetShellCursorState`
@@ -2637,7 +2637,7 @@ Updates or configures shell cursor state within the NT executive (exported by or
 | ---: | :--- | :--- | :---: | :---: | :--- |
 | 0 | `displayconfigRotation` | `std::uint32_t` | `in` | `4/4B` | Value parameter (`std::uint32_t`) specifying displayconfig rotation. |
 | 1 | `source` | `const void*` | `in` | `8/4B` | Read-only pointer (`const void*`) supplying source input data. |
-| 2 | `optionValue` | `std::uint32_t` | `in, opt` | `4/4B` | Value parameter (`std::uint32_t`) specifying option value. |
+| 2 | `windowOptions` | `std::uint32_t` | `in, opt` | `4/4B` | `std::uint32_t` USER windowing argument consumed by `Ordinal_2637` when dispatching through `NtSetShellCursorState`. |
 
 - **Returns:** Returns `std::uintptr_t`.
 - **Status and boundary behavior** Propagates return/error status from invoked callee(s).
@@ -2650,7 +2650,7 @@ if (res.has_value()) { /* consume *res */ }
 
 **Kind:** `OrdinalOnly` | **Ordinal:** `2638` | **RVA:** `0x71E00` | **CC:** `stdcall` | **x86 stack:** `12B`
 
-Configures input space within the NT executive (exported by ordinal `#2638`; PDB symbol `NtConfigureInputSpace`); delegates to `win32u!NtConfigureInputSpace`; reaches syscall(s) `NtConfigureInputSpace`.
+By-ordinal export `NtConfigureInputSpace` (ordinal #2638) in `user32.dll` implements configure input space; invokes `win32u!NtConfigureInputSpace`; reaches syscall(s) `NtConfigureInputSpace`.
 
 - **Internal Behavior / Modes:** Thin forwarding/tail-call wrapper delegating directly to inner implementation.
 - **Direct Callees:** `win32u!NtConfigureInputSpace`
@@ -2661,7 +2661,7 @@ Configures input space within the NT executive (exported by ordinal `#2638`; PDB
 | ---: | :--- | :--- | :---: | :---: | :--- |
 | 0 | `inputBuffer` | `const void*` | `in` | `8/4B` | Read-only pointer (`const void*`) supplying input buffer input data. |
 | 1 | `inputBuffer2` | `const void*` | `in` | `8/4B` | Read-only pointer (`const void*`) supplying input buffer2 input data. |
-| 2 | `optionValue` | `std::uint32_t` | `in, opt` | `4/4B` | Value parameter (`std::uint32_t`) specifying option value. |
+| 2 | `windowOptions` | `std::uint32_t` | `in, opt` | `4/4B` | `std::uint32_t` USER windowing argument consumed by `Ordinal_2638` when dispatching through `NtConfigureInputSpace`. |
 
 - **Returns:** Returns `std::uintptr_t`.
 - **Status and boundary behavior** Propagates return/error status from invoked callee(s).
@@ -2674,7 +2674,7 @@ if (res.has_value()) { /* consume *res */ }
 
 **Kind:** `OrdinalOnly` | **Ordinal:** `2639` | **RVA:** `0x72D20` | **CC:** `stdcall` | **x86 stack:** `8B`
 
-Updates or configures cursor input space within the NT executive (exported by ordinal `#2639`; PDB symbol `NtSetCursorInputSpace`); delegates to `win32u!NtSetCursorInputSpace`; reaches syscall(s) `NtSetCursorInputSpace`.
+By-ordinal export `NtSetCursorInputSpace` (ordinal #2639) in `user32.dll` configures cursor input space; invokes `win32u!NtSetCursorInputSpace`; reaches syscall(s) `NtSetCursorInputSpace`.
 
 - **Internal Behavior / Modes:** Thin forwarding/tail-call wrapper delegating directly to inner implementation.
 - **Direct Callees:** `win32u!NtSetCursorInputSpace`
@@ -2684,7 +2684,7 @@ Updates or configures cursor input space within the NT executive (exported by or
 | # | Parameter | Type | Dir | Size (x64/x86) | Description |
 | ---: | :--- | :--- | :---: | :---: | :--- |
 | 0 | `luid` | `std::uintptr_t` | `in` | `8/4B` | Value parameter (`std::uintptr_t`) specifying luid. |
-| 1 | `parameter` | `std::uintptr_t` | `in` | `8/4B` | Value parameter (`std::uintptr_t`) specifying parameter. |
+| 1 | `windowAttribute` | `std::uintptr_t` | `in` | `8/4B` | `std::uintptr_t` USER windowing argument consumed by `Ordinal_2639` when dispatching through `NtSetCursorInputSpace`. |
 
 - **Returns:** Returns `std::uintptr_t`.
 - **Status and boundary behavior** Propagates return/error status from invoked callee(s).
@@ -2697,7 +2697,7 @@ if (res.has_value()) { /* consume *res */ }
 
 **Kind:** `OrdinalOnly` | **Ordinal:** `2640` | **RVA:** `0xB3EE0` | **CC:** `stdcall` | **x86 stack:** `16B`
 
-Creates palm rejection delay zone within the Win32 USER subsystem (exported by ordinal `#2640`; PDB symbol `CreatePalmRejectionDelayZone`); delegates to `user32!Microsoft::WRL::ComPtr<...>::InternalRelease`, `user32!Microsoft::WRL::ComPtr<...>::As<...>`, `user32!CreatePalmRejectionDelayZoneInternal`.
+By-ordinal export `CreatePalmRejectionDelayZone` (ordinal #2640) in `user32.dll` creates palm rejection delay zone; invokes `user32!Microsoft::WRL::ComPtr<...>::InternalRelease`, `user32!Microsoft::WRL::ComPtr<...>::As<...>`, `user32!CreatePalmRejectionDelayZoneInternal`.
 
 - **Internal Behavior / Modes:** Validates nullable/required pointer parameter(s) before body execution.
 - **Direct Callees:** `user32!Microsoft::WRL::ComPtr<...>::InternalRelease`, `user32!Microsoft::WRL::ComPtr<...>::As<...>`, `user32!CreatePalmRejectionDelayZoneInternal`
@@ -2709,7 +2709,7 @@ Creates palm rejection delay zone within the Win32 USER subsystem (exported by o
 | 0 | `context` | `void*` | `in, opt` | `8/4B` | Pointer (`void*`) referencing context storage. |
 | 1 | `inputBuffer` | `const void*` | `in` | `8/4B` | Read-only pointer (`const void*`) supplying input buffer input data. |
 | 2 | `value` | `std::int32_t` | `in` | `4/4B` | Value parameter (`std::int32_t`) specifying value. |
-| 3 | `outValue` | `std::uint32_t*` | `out` | `8/4B` | Pointer (`std::uint32_t*`) to caller-supplied storage receiving out value on output. |
+| 3 | `windowValueOut` | `std::uint32_t*` | `out` | `8/4B` | Writable `std::uint32_t*` destination populated by `Ordinal_2640` with USER windowing output data. |
 
 - **Returns:** Returns `std::int32_t`.
 - **Possible Error / Status Codes:** `E_INVALIDARG`
@@ -2736,7 +2736,7 @@ Creates palm rejection delay zone with viewport clipping within the Win32 USER s
 | 2 | `context2` | `void*` | `in, opt` | `8/4B` | Pointer (`void*`) referencing context2 storage. |
 | 3 | `inputBuffer2` | `const void*` | `in` | `8/4B` | Read-only pointer (`const void*`) supplying input buffer2 input data. |
 | 4 | `value` | `std::int32_t` | `in` | `4/4B` | Value parameter (`std::int32_t`) specifying value. |
-| 5 | `outValue` | `std::uint32_t*` | `out` | `8/4B` | Pointer (`std::uint32_t*`) to caller-supplied storage receiving out value on output. |
+| 5 | `windowValueOut` | `std::uint32_t*` | `out` | `8/4B` | Writable `std::uint32_t*` destination populated by `Ordinal_2641` with USER windowing output data. |
 
 - **Returns:** Returns `std::int32_t`.
 - **Possible Error / Status Codes:** `E_INVALIDARG`
@@ -2750,7 +2750,7 @@ if (res.has_value() && (*res != 0)) { /* consume *res */ }
 
 **Kind:** `OrdinalOnly` | **Ordinal:** `2642` | **RVA:** `0x72120` | **CC:** `stdcall` | **x86 stack:** `8B`
 
-Executes USER window manager `force window to dpi for test` operation in `user32.dll` (exported by ordinal `#2642`; PDB symbol `NtUserForceWindowToDpiForTest`); delegates to `win32u!NtUserForceWindowToDpiForTest`; reaches syscall(s) `NtUserForceWindowToDpiForTest`.
+By-ordinal export `NtUserForceWindowToDpiForTest` (ordinal #2642) in `user32.dll` implements force window to DPI for test; invokes `win32u!NtUserForceWindowToDpiForTest`; reaches syscall(s) `NtUserForceWindowToDpiForTest`.
 
 - **Internal Behavior / Modes:** Thin forwarding/tail-call wrapper delegating directly to inner implementation.
 - **Direct Callees:** `win32u!NtUserForceWindowToDpiForTest`
@@ -2760,7 +2760,7 @@ Executes USER window manager `force window to dpi for test` operation in `user32
 | # | Parameter | Type | Dir | Size (x64/x86) | Description |
 | ---: | :--- | :--- | :---: | :---: | :--- |
 | 0 | `windowHandle` | `HWND` | `in` | `8/4B` | Handle (`HWND`) identifying the target window handle. |
-| 1 | `parameter` | `std::uintptr_t` | `in` | `8/4B` | Value parameter (`std::uintptr_t`) specifying parameter. |
+| 1 | `windowAttribute` | `std::uintptr_t` | `in` | `8/4B` | `std::uintptr_t` USER windowing argument consumed by `Ordinal_2642` when dispatching through `NtUserForceWindowToDpiForTest`. |
 
 - **Returns:** Returns `std::uintptr_t`.
 - **Status and boundary behavior** Propagates return/error status from invoked callee(s).
@@ -2773,7 +2773,7 @@ if (res.has_value()) { /* consume *res */ }
 
 **Kind:** `OrdinalOnly` | **Ordinal:** `2643` | **RVA:** `0x72BE0` | **CC:** `stdcall` | **x86 stack:** `4B`
 
-Restores window dpi changes within the USER window manager (exported by ordinal `#2643`; PDB symbol `NtUserRestoreWindowDpiChanges`); delegates to `win32u!NtUserRestoreWindowDpiChanges`; reaches syscall(s) `NtUserRestoreWindowDpiChanges`.
+By-ordinal export `NtUserRestoreWindowDpiChanges` (ordinal #2643) in `user32.dll` restores window DPI changes; invokes `win32u!NtUserRestoreWindowDpiChanges`; reaches syscall(s) `NtUserRestoreWindowDpiChanges`.
 
 - **Internal Behavior / Modes:** Thin forwarding/tail-call wrapper delegating directly to inner implementation.
 - **Direct Callees:** `win32u!NtUserRestoreWindowDpiChanges`
@@ -2795,7 +2795,7 @@ if (res.has_value()) { /* consume *res */ }
 
 **Kind:** `OrdinalOnly` | **Ordinal:** `2644` | **RVA:** `0x71E90` | **CC:** `stdcall` | **x86 stack:** `4B`
 
-Defers window dpi changes within the USER window manager (exported by ordinal `#2644`; PDB symbol `NtUserDeferWindowDpiChanges`); delegates to `win32u!NtUserDeferWindowDpiChanges`; reaches syscall(s) `NtUserDeferWindowDpiChanges`.
+By-ordinal export `NtUserDeferWindowDpiChanges` (ordinal #2644) in `user32.dll` implements defer window DPI changes; invokes `win32u!NtUserDeferWindowDpiChanges`; reaches syscall(s) `NtUserDeferWindowDpiChanges`.
 
 - **Internal Behavior / Modes:** Thin forwarding/tail-call wrapper delegating directly to inner implementation.
 - **Direct Callees:** `win32u!NtUserDeferWindowDpiChanges`
@@ -2817,7 +2817,7 @@ if (res.has_value()) { /* consume *res */ }
 
 **Kind:** `OrdinalOnly` | **Ordinal:** `2645` | **RVA:** `0xB4210` | **CC:** `stdcall` | **x86 stack:** `4B`
 
-Destroys palm rejection delay zone within the Win32 USER subsystem (exported by ordinal `#2645`; PDB symbol `DestroyPalmRejectionDelayZone`); delegates to `win32u!NtUserDestroyPalmRejectionDelayZone`; reaches syscall(s) `NtUserDestroyPalmRejectionDelayZone`.
+By-ordinal export `DestroyPalmRejectionDelayZone` (ordinal #2645) in `user32.dll` destroys palm rejection delay zone; invokes `win32u!NtUserDestroyPalmRejectionDelayZone`; reaches syscall(s) `NtUserDestroyPalmRejectionDelayZone`.
 
 - **Internal Behavior / Modes:** Straight-line execution (~7 decompiled lines, zero internal branches).
 - **Direct Callees:** `win32u!NtUserDestroyPalmRejectionDelayZone`
@@ -2840,7 +2840,7 @@ if (res.has_value() && (*res != 0)) { /* consume *res */ }
 
 **Kind:** `OrdinalOnly` | **Ordinal:** `2647` | **RVA:** `0x71DF0` | **CC:** `stdcall` | **x86 stack:** `20B`
 
-Configures activation object within the USER window manager (exported by ordinal `#2647`; PDB symbol `NtUserConfigureActivationObject`); delegates to `win32u!NtUserConfigureActivationObject`; reaches syscall(s) `NtUserConfigureActivationObject`.
+By-ordinal export `NtUserConfigureActivationObject` (ordinal #2647) in `user32.dll` implements configure activation object; invokes `win32u!NtUserConfigureActivationObject`; reaches syscall(s) `NtUserConfigureActivationObject`.
 
 - **Internal Behavior / Modes:** Thin forwarding/tail-call wrapper delegating directly to inner implementation.
 - **Direct Callees:** `win32u!NtUserConfigureActivationObject`
@@ -2866,7 +2866,7 @@ if (res.has_value()) { /* consume *res */ }
 
 **Kind:** `OrdinalOnly` | **Ordinal:** `2648` | **RVA:** `0x71EC0` | **CC:** `stdcall` | **x86 stack:** `4B`
 
-Destroys activation object within the USER window manager (exported by ordinal `#2648`; PDB symbol `NtUserDestroyActivationObject`); delegates to `win32u!NtUserDestroyActivationObject`; reaches syscall(s) `NtUserDestroyActivationObject`.
+By-ordinal export `NtUserDestroyActivationObject` (ordinal #2648) in `user32.dll` destroys activation object; invokes `win32u!NtUserDestroyActivationObject`; reaches syscall(s) `NtUserDestroyActivationObject`.
 
 - **Internal Behavior / Modes:** Thin forwarding/tail-call wrapper delegating directly to inner implementation.
 - **Direct Callees:** `win32u!NtUserDestroyActivationObject`
@@ -2888,7 +2888,7 @@ if (res.has_value() && (*res != 0)) { /* consume *res */ }
 
 **Kind:** `OrdinalOnly` | **Ordinal:** `2649` | **RVA:** `0x72DD0` | **CC:** `stdcall` | **x86 stack:** `4B`
 
-Updates or configures foreground window for application within the USER window manager (exported by ordinal `#2649`; PDB symbol `NtUserSetForegroundWindowForApplication`); delegates to `win32u!NtUserSetForegroundWindowForApplication`; reaches syscall(s) `NtUserSetForegroundWindowForApplication`.
+By-ordinal export `NtUserSetForegroundWindowForApplication` (ordinal #2649) in `user32.dll` configures foreground window for application; invokes `win32u!NtUserSetForegroundWindowForApplication`; reaches syscall(s) `NtUserSetForegroundWindowForApplication`.
 
 - **Internal Behavior / Modes:** Thin forwarding/tail-call wrapper delegating directly to inner implementation.
 - **Direct Callees:** `win32u!NtUserSetForegroundWindowForApplication`
@@ -2910,7 +2910,7 @@ if (res.has_value() && (*res != 0)) { /* consume *res */ }
 
 **Kind:** `OrdinalOnly` | **Ordinal:** `2650` | **RVA:** `0x722B0` | **CC:** `stdcall` | **x86 stack:** `16B`
 
-Retrieves input container id within the USER window manager (exported by ordinal `#2650`; PDB symbol `NtUserGetInputContainerId`); delegates to `win32u!NtUserGetInputContainerId`; reaches syscall(s) `NtUserGetInputContainerId`.
+By-ordinal export `NtUserGetInputContainerId` (ordinal #2650) in `user32.dll` retrieves input container id; invokes `win32u!NtUserGetInputContainerId`; reaches syscall(s) `NtUserGetInputContainerId`.
 
 - **Internal Behavior / Modes:** Thin forwarding/tail-call wrapper delegating directly to inner implementation.
 - **Direct Callees:** `win32u!NtUserGetInputContainerId`
@@ -2935,7 +2935,7 @@ if (res.has_value()) { /* consume *res */ }
 
 **Kind:** `OrdinalOnly` | **Ordinal:** `2651` | **RVA:** `0x71F30` | **CC:** `stdcall` | **x86 stack:** `8B`
 
-Executes USER window manager `downlevel touchpad` operation in `user32.dll` (exported by ordinal `#2651`; PDB symbol `NtUserDownlevelTouchpad`); delegates to `win32u!NtUserDownlevelTouchpad`; reaches syscall(s) `NtUserDownlevelTouchpad`.
+By-ordinal export `NtUserDownlevelTouchpad` (ordinal #2651) in `user32.dll` implements downlevel touchpad; invokes `win32u!NtUserDownlevelTouchpad`; reaches syscall(s) `NtUserDownlevelTouchpad`.
 
 - **Internal Behavior / Modes:** Thin forwarding/tail-call wrapper delegating directly to inner implementation.
 - **Direct Callees:** `win32u!NtUserDownlevelTouchpad`
@@ -2958,7 +2958,7 @@ if (res.has_value()) { /* consume *res */ }
 
 **Kind:** `OrdinalOnly` | **Ordinal:** `2652` | **RVA:** `0x72510` | **CC:** `stdcall` | **x86 stack:** `8B`
 
-Retrieves uniform space mapping within the USER window manager (exported by ordinal `#2652`; PDB symbol `NtUserGetUniformSpaceMapping`); delegates to `win32u!NtUserGetUniformSpaceMapping`; reaches syscall(s) `NtUserGetUniformSpaceMapping`.
+By-ordinal export `NtUserGetUniformSpaceMapping` (ordinal #2652) in `user32.dll` retrieves uniform space mapping; invokes `win32u!NtUserGetUniformSpaceMapping`; reaches syscall(s) `NtUserGetUniformSpaceMapping`.
 
 - **Internal Behavior / Modes:** Thin forwarding/tail-call wrapper delegating directly to inner implementation.
 - **Direct Callees:** `win32u!NtUserGetUniformSpaceMapping`
@@ -2968,7 +2968,7 @@ Retrieves uniform space mapping within the USER window manager (exported by ordi
 | # | Parameter | Type | Dir | Size (x64/x86) | Description |
 | ---: | :--- | :--- | :---: | :---: | :--- |
 | 0 | `uniformSpaceMappingContext` | `std::uintptr_t` | `in, opt` | `8/4B` | Value parameter (`std::uintptr_t`) specifying uniform space mapping context. |
-| 1 | `outputPointer` | `void*` | `out` | `8/4B` | Pointer (`void*`) to caller-supplied storage receiving output pointer on output. |
+| 1 | `windowResultPtr` | `void*` | `out` | `8/4B` | Writable `void*` destination populated by `Ordinal_2652` with USER windowing output data. |
 
 - **Returns:** Returns `std::uintptr_t`.
 - **Status and boundary behavior** Propagates return/error status from invoked callee(s).
@@ -2981,7 +2981,7 @@ if (res.has_value()) { /* consume *res */ }
 
 **Kind:** `OrdinalOnly` | **Ordinal:** `2653` | **RVA:** `0x72420` | **CC:** `stdcall` | **x86 stack:** `8B`
 
-Retrieves pointer proprietary id within the USER window manager (exported by ordinal `#2653`; PDB symbol `NtUserGetPointerProprietaryId`); delegates to `win32u!NtUserGetPointerProprietaryId`; reaches syscall(s) `NtUserGetPointerProprietaryId`.
+By-ordinal export `NtUserGetPointerProprietaryId` (ordinal #2653) in `user32.dll` retrieves pointer proprietary id; invokes `win32u!NtUserGetPointerProprietaryId`; reaches syscall(s) `NtUserGetPointerProprietaryId`.
 
 - **Internal Behavior / Modes:** Thin forwarding/tail-call wrapper delegating directly to inner implementation.
 - **Direct Callees:** `win32u!NtUserGetPointerProprietaryId`
@@ -3004,7 +3004,7 @@ if (res.has_value()) { /* consume *res */ }
 
 **Kind:** `OrdinalOnly` | **Ordinal:** `2656` | **RVA:** `0x72010` | **CC:** `stdcall` | **x86 stack:** `8B`
 
-Enables mouse in pointer for window within the USER window manager (exported by ordinal `#2656`; PDB symbol `NtUserEnableMouseInPointerForWindow`); delegates to `win32u!NtUserEnableMouseInPointerForWindow`; reaches syscall(s) `NtUserEnableMouseInPointerForWindow`.
+By-ordinal export `NtUserEnableMouseInPointerForWindow` (ordinal #2656) in `user32.dll` enables mouse in pointer for window; invokes `win32u!NtUserEnableMouseInPointerForWindow`; reaches syscall(s) `NtUserEnableMouseInPointerForWindow`.
 
 - **Internal Behavior / Modes:** Thin forwarding/tail-call wrapper delegating directly to inner implementation.
 - **Direct Callees:** `win32u!NtUserEnableMouseInPointerForWindow`
@@ -3027,7 +3027,7 @@ if (res.has_value() && (*res != 0)) { /* consume *res */ }
 
 **Kind:** `OrdinalOnly` | **Ordinal:** `2657` | **RVA:** `0x72EC0` | **CC:** `stdcall` | **x86 stack:** `4B`
 
-Updates or configures process mousewheel routing mode within the USER window manager (exported by ordinal `#2657`; PDB symbol `NtUserSetProcessMousewheelRoutingMode`); delegates to `win32u!NtUserSetProcessMousewheelRoutingMode`; reaches syscall(s) `NtUserSetProcessMousewheelRoutingMode`.
+By-ordinal export `NtUserSetProcessMousewheelRoutingMode` (ordinal #2657) in `user32.dll` configures process mousewheel routing mode; invokes `win32u!NtUserSetProcessMousewheelRoutingMode`; reaches syscall(s) `NtUserSetProcessMousewheelRoutingMode`.
 
 - **Internal Behavior / Modes:** Thin forwarding/tail-call wrapper delegating directly to inner implementation.
 - **Direct Callees:** `win32u!NtUserSetProcessMousewheelRoutingMode`
@@ -3049,7 +3049,7 @@ if (res.has_value() && (*res != 0)) { /* consume *res */ }
 
 **Kind:** `OrdinalOnly` | **Ordinal:** `2658` | **RVA:** `0x72D50` | **CC:** `stdcall` | **x86 stack:** `8B`
 
-Updates or configures desktop visual input sink within the USER window manager (exported by ordinal `#2658`; PDB symbol `NtUserSetDesktopVisualInputSink`); delegates to `win32u!NtUserSetDesktopVisualInputSink`; reaches syscall(s) `NtUserSetDesktopVisualInputSink`.
+By-ordinal export `NtUserSetDesktopVisualInputSink` (ordinal #2658) in `user32.dll` configures desktop visual input sink; invokes `win32u!NtUserSetDesktopVisualInputSink`; reaches syscall(s) `NtUserSetDesktopVisualInputSink`.
 
 - **Internal Behavior / Modes:** Thin forwarding/tail-call wrapper delegating directly to inner implementation.
 - **Direct Callees:** `win32u!NtUserSetDesktopVisualInputSink`
@@ -3079,7 +3079,7 @@ Checks banned one core transform api within the Win32 USER subsystem (exported b
 
 | # | Parameter | Type | Dir | Size (x64/x86) | Description |
 | ---: | :--- | :--- | :---: | :---: | :--- |
-| 0 | `unused1` | `std::uintptr_t` | `in` | `8/4B` | Value parameter (`std::uintptr_t`) specifying unused1. |
+| 0 | `reservedAbiField` | `std::uintptr_t` | `in` | `8/4B` | Reserved `std::uintptr_t` ABI slot not read by `Ordinal_2659` in USER windowing; callers should pass zero for calling-convention compatibility. |
 
 - **Returns:** None (`void`); does not return a status value.
 - **Status and boundary behavior** None (void return; no error channel observed in Build 26340).
@@ -3091,7 +3091,7 @@ if (auto res = CbNt::Layers::User32::InvokeOrdinal_2659(0ULL); !res.has_value())
 
 **Kind:** `OrdinalOnly` | **Ordinal:** `2661` | **RVA:** `0x72D90` | **CC:** `stdcall` | **x86 stack:** `8B`
 
-Updates or configures dpi for window within the USER window manager (exported by ordinal `#2661`; PDB symbol `NtUserSetDpiForWindow`); delegates to `win32u!NtUserSetDpiForWindow`; reaches syscall(s) `NtUserSetDpiForWindow`.
+By-ordinal export `NtUserSetDpiForWindow` (ordinal #2661) in `user32.dll` configures DPI for window; invokes `win32u!NtUserSetDpiForWindow`; reaches syscall(s) `NtUserSetDpiForWindow`.
 
 - **Internal Behavior / Modes:** Thin forwarding/tail-call wrapper delegating directly to inner implementation.
 - **Direct Callees:** `win32u!NtUserSetDpiForWindow`
@@ -3114,7 +3114,7 @@ if (res.has_value() && (*res != 0)) { /* consume *res */ }
 
 **Kind:** `OrdinalOnly` | **Ordinal:** `2669` | **RVA:** `0x72610` | **CC:** `stdcall` | **x86 stack:** `8B`
 
-Initializes thread core messaging iocp2 within the USER window manager (exported by ordinal `#2669`; PDB symbol `NtUserInitThreadCoreMessagingIocp2`); delegates to `win32u!NtUserInitThreadCoreMessagingIocp2`; reaches syscall(s) `NtUserInitThreadCoreMessagingIocp2`.
+By-ordinal export `NtUserInitThreadCoreMessagingIocp2` (ordinal #2669) in `user32.dll` initializes thread core messaging iocp 2; invokes `win32u!NtUserInitThreadCoreMessagingIocp2`; reaches syscall(s) `NtUserInitThreadCoreMessagingIocp2`.
 
 - **Internal Behavior / Modes:** Thin forwarding/tail-call wrapper delegating directly to inner implementation.
 - **Direct Callees:** `win32u!NtUserInitThreadCoreMessagingIocp2`
@@ -3137,7 +3137,7 @@ if (res.has_value()) { /* consume *res */ }
 
 **Kind:** `OrdinalOnly` | **Ordinal:** `2670` | **RVA:** `0x71F70` | **CC:** `stdcall` | **x86 stack:** `4B`
 
-Drains thread core messaging completions2 within the USER window manager (exported by ordinal `#2670`; PDB symbol `NtUserDrainThreadCoreMessagingCompletions2`); delegates to `win32u!NtUserDrainThreadCoreMessagingCompletions2`; reaches syscall(s) `NtUserDrainThreadCoreMessagingCompletions2`.
+By-ordinal export `NtUserDrainThreadCoreMessagingCompletions2` (ordinal #2670) in `user32.dll` drains thread core messaging completions 2; invokes `win32u!NtUserDrainThreadCoreMessagingCompletions2`; reaches syscall(s) `NtUserDrainThreadCoreMessagingCompletions2`.
 
 - **Internal Behavior / Modes:** Thin forwarding/tail-call wrapper delegating directly to inner implementation.
 - **Direct Callees:** `win32u!NtUserDrainThreadCoreMessagingCompletions2`
@@ -3175,7 +3175,7 @@ if (res.has_value()) { /* consume *res */ }
 
 **Kind:** `OrdinalOnly` | **Ordinal:** `2703` | **RVA:** `0x72740` | **CC:** `stdcall` | **x86 stack:** `4B`
 
-Tests whether non client dpi scaling enabled within the USER window manager (exported by ordinal `#2703`; PDB symbol `NtUserIsNonClientDpiScalingEnabled`); delegates to `win32u!NtUserIsNonClientDpiScalingEnabled`; reaches syscall(s) `NtUserIsNonClientDpiScalingEnabled`.
+By-ordinal export `NtUserIsNonClientDpiScalingEnabled` (ordinal #2703) in `user32.dll` tests whether non client DPI scaling enabled; invokes `win32u!NtUserIsNonClientDpiScalingEnabled`; reaches syscall(s) `NtUserIsNonClientDpiScalingEnabled`.
 
 - **Internal Behavior / Modes:** Thin forwarding/tail-call wrapper delegating directly to inner implementation.
 - **Direct Callees:** `win32u!NtUserIsNonClientDpiScalingEnabled`
@@ -3197,7 +3197,7 @@ if (res.has_value() && (*res != 0)) { /* consume *res */ }
 
 **Kind:** `OrdinalOnly` | **Ordinal:** `2704` | **RVA:** `0x71FF0` | **CC:** `stdcall` | **x86 stack:** `8B`
 
-Enables child window dpi message within the USER window manager (exported by ordinal `#2704`; PDB symbol `NtUserEnableChildWindowDpiMessage`); delegates to `win32u!NtUserEnableChildWindowDpiMessage`; reaches syscall(s) `NtUserEnableChildWindowDpiMessage`.
+By-ordinal export `NtUserEnableChildWindowDpiMessage` (ordinal #2704) in `user32.dll` enables child window DPI message; invokes `win32u!NtUserEnableChildWindowDpiMessage`; reaches syscall(s) `NtUserEnableChildWindowDpiMessage`.
 
 - **Internal Behavior / Modes:** Thin forwarding/tail-call wrapper delegating directly to inner implementation.
 - **Direct Callees:** `win32u!NtUserEnableChildWindowDpiMessage`
@@ -3207,7 +3207,7 @@ Enables child window dpi message within the USER window manager (exported by ord
 | # | Parameter | Type | Dir | Size (x64/x86) | Description |
 | ---: | :--- | :--- | :---: | :---: | :--- |
 | 0 | `windowHandle` | `HWND` | `in` | `8/4B` | Handle (`HWND`) identifying the target window handle. |
-| 1 | `unusedArg2` | `std::uintptr_t` | `in` | `8/4B` | Value parameter (`std::uintptr_t`) specifying unused arg2. |
+| 1 | `reservedAbiField` | `std::uintptr_t` | `in` | `8/4B` | Reserved `std::uintptr_t` ABI slot not read by `Ordinal_2704` in USER windowing; callers should pass zero for calling-convention compatibility. |
 
 - **Returns:** Returns `std::int32_t`.
 - **Status and boundary behavior** Propagates return/error status from invoked callee(s).
@@ -3220,7 +3220,7 @@ if (res.has_value() && (*res != 0)) { /* consume *res */ }
 
 **Kind:** `OrdinalOnly` | **Ordinal:** `2705` | **RVA:** `0x72700` | **CC:** `stdcall` | **x86 stack:** `4B`
 
-Tests whether child window dpi message enabled within the USER window manager (exported by ordinal `#2705`; PDB symbol `NtUserIsChildWindowDpiMessageEnabled`); delegates to `win32u!NtUserIsChildWindowDpiMessageEnabled`; reaches syscall(s) `NtUserIsChildWindowDpiMessageEnabled`.
+By-ordinal export `NtUserIsChildWindowDpiMessageEnabled` (ordinal #2705) in `user32.dll` tests whether child window DPI message enabled; invokes `win32u!NtUserIsChildWindowDpiMessageEnabled`; reaches syscall(s) `NtUserIsChildWindowDpiMessageEnabled`.
 
 - **Internal Behavior / Modes:** Thin forwarding/tail-call wrapper delegating directly to inner implementation.
 - **Direct Callees:** `win32u!NtUserIsChildWindowDpiMessageEnabled`
@@ -3242,7 +3242,7 @@ if (res.has_value() && (*res != 0)) { /* consume *res */ }
 
 **Kind:** `OrdinalOnly` | **Ordinal:** `2706` | **RVA:** `0x72790` | **CC:** `stdcall` | **x86 stack:** `4B`
 
-Tests whether window broadcasting dpi to children within the USER window manager (exported by ordinal `#2706`; PDB symbol `NtUserIsWindowBroadcastingDpiToChildren`); delegates to `win32u!NtUserIsWindowBroadcastingDpiToChildren`; reaches syscall(s) `NtUserIsWindowBroadcastingDpiToChildren`.
+By-ordinal export `NtUserIsWindowBroadcastingDpiToChildren` (ordinal #2706) in `user32.dll` tests whether window broadcasting DPI to children; invokes `win32u!NtUserIsWindowBroadcastingDpiToChildren`; reaches syscall(s) `NtUserIsWindowBroadcastingDpiToChildren`.
 
 - **Internal Behavior / Modes:** Thin forwarding/tail-call wrapper delegating directly to inner implementation.
 - **Direct Callees:** `win32u!NtUserIsWindowBroadcastingDpiToChildren`
@@ -3264,7 +3264,7 @@ if (res.has_value() && (*res != 0)) { /* consume *res */ }
 
 **Kind:** `OrdinalOnly` | **Ordinal:** `2707` | **RVA:** `0x48020` | **CC:** `stdcall` | **x86 stack:** `4B`
 
-Retrieves window dpi within the Win32 USER subsystem (exported by ordinal `#2707`; PDB symbol `GetWindowDPI`); delegates to `user32!ValidateHwnd`, `win32u!NtUserIsChildWindowDpiMessageEnabled`, `user32!GetDpiForCurrentProcess`; reaches syscall(s) `NtUserIsChildWindowDpiMessageEnabled`, `NtAlertThreadByThreadIdEx`, `NtQueryVirtualMemory`; propagates failure codes via `SetLastError()`.
+By-ordinal export `GetWindowDPI` (ordinal #2707) in `user32.dll` retrieves window DPI; invokes `user32!ValidateHwnd`, `win32u!NtUserIsChildWindowDpiMessageEnabled`, `user32!GetDpiForCurrentProcess`; reaches syscall(s) `NtUserIsChildWindowDpiMessageEnabled`, `NtAlertThreadByThreadIdEx`.
 
 - **Internal Behavior / Modes:** Reports failure details via thread-local `SetLastError` / `RtlSetLastWin32Error`; Validates nullable/required pointer parameter(s) before body execution.
 - **Direct Callees:** `user32!ValidateHwnd`, `win32u!NtUserIsChildWindowDpiMessageEnabled`, `user32!GetDpiForCurrentProcess`, `ntdll!RtlSetLastWin32Error`
@@ -3287,7 +3287,7 @@ if (res.has_value() && (*res != nullptr)) { /* consume *res */ }
 
 **Kind:** `OrdinalOnly` | **Ordinal:** `2708` | **RVA:** `0x71D10` | **CC:** `stdcall` | **x86 stack:** `8B`
 
-Broadcasts theme change event within the USER window manager (exported by ordinal `#2708`; PDB symbol `NtUserBroadcastThemeChangeEvent`); delegates to `win32u!NtUserBroadcastThemeChangeEvent`; reaches syscall(s) `NtUserBroadcastThemeChangeEvent`.
+By-ordinal export `NtUserBroadcastThemeChangeEvent` (ordinal #2708) in `user32.dll` implements broadcast theme change event; invokes `win32u!NtUserBroadcastThemeChangeEvent`; reaches syscall(s) `NtUserBroadcastThemeChangeEvent`.
 
 - **Internal Behavior / Modes:** Thin forwarding/tail-call wrapper delegating directly to inner implementation.
 - **Direct Callees:** `win32u!NtUserBroadcastThemeChangeEvent`
@@ -3297,7 +3297,7 @@ Broadcasts theme change event within the USER window manager (exported by ordina
 | # | Parameter | Type | Dir | Size (x64/x86) | Description |
 | ---: | :--- | :--- | :---: | :---: | :--- |
 | 0 | `themeChangeEventContext` | `std::uintptr_t` | `in, opt` | `8/4B` | Value parameter (`std::uintptr_t`) specifying theme change event context. |
-| 1 | `parameter` | `std::uintptr_t` | `in` | `8/4B` | Value parameter (`std::uintptr_t`) specifying parameter. |
+| 1 | `windowAttribute` | `std::uintptr_t` | `in` | `8/4B` | `std::uintptr_t` USER windowing argument consumed by `Ordinal_2708` when dispatching through `NtUserBroadcastThemeChangeEvent`. |
 
 - **Returns:** Returns `std::uintptr_t`.
 - **Status and boundary behavior** Propagates return/error status from invoked callee(s).
@@ -3310,7 +3310,7 @@ if (res.has_value()) { /* consume *res */ }
 
 **Kind:** `OrdinalOnly` | **Ordinal:** `2709` | **RVA:** `0x72090` | **CC:** `stdcall` | **x86 stack:** `8B`
 
-Enables window gdi scaled dpi message within the USER window manager (exported by ordinal `#2709`; PDB symbol `NtUserEnableWindowGDIScaledDpiMessage`); delegates to `win32u!NtUserEnableWindowGDIScaledDpiMessage`; reaches syscall(s) `NtUserEnableWindowGDIScaledDpiMessage`.
+By-ordinal export `NtUserEnableWindowGDIScaledDpiMessage` (ordinal #2709) in `user32.dll` enables window GDI scaled DPI message; invokes `win32u!NtUserEnableWindowGDIScaledDpiMessage`; reaches syscall(s) `NtUserEnableWindowGDIScaledDpiMessage`.
 
 - **Internal Behavior / Modes:** Thin forwarding/tail-call wrapper delegating directly to inner implementation.
 - **Direct Callees:** `win32u!NtUserEnableWindowGDIScaledDpiMessage`
@@ -3333,7 +3333,7 @@ if (res.has_value() && (*res != 0)) { /* consume *res */ }
 
 **Kind:** `OrdinalOnly` | **Ordinal:** `2710` | **RVA:** `0x727B0` | **CC:** `stdcall` | **x86 stack:** `4B`
 
-Tests whether window gdi scaled dpi message enabled within the USER window manager (exported by ordinal `#2710`; PDB symbol `NtUserIsWindowGDIScaledDpiMessageEnabled`); delegates to `win32u!NtUserIsWindowGDIScaledDpiMessageEnabled`; reaches syscall(s) `NtUserIsWindowGDIScaledDpiMessageEnabled`.
+By-ordinal export `NtUserIsWindowGDIScaledDpiMessageEnabled` (ordinal #2710) in `user32.dll` tests whether window GDI scaled DPI message enabled; invokes `win32u!NtUserIsWindowGDIScaledDpiMessageEnabled`; reaches syscall(s) `NtUserIsWindowGDIScaledDpiMessageEnabled`.
 
 - **Internal Behavior / Modes:** Thin forwarding/tail-call wrapper delegating directly to inner implementation.
 - **Direct Callees:** `win32u!NtUserIsWindowGDIScaledDpiMessageEnabled`
@@ -3355,7 +3355,7 @@ if (res.has_value() && (*res != 0)) { /* consume *res */ }
 
 **Kind:** `OrdinalOnly` | **Ordinal:** `2711` | **RVA:** `0x72140` | **CC:** `stdcall` | **x86 stack:** `0B`
 
-Retrieves active processes dpis within the USER window manager (exported by ordinal `#2711`; PDB symbol `NtUserGetActiveProcessesDpis`); delegates to `win32u!NtUserGetActiveProcessesDpis`; reaches syscall(s) `NtUserGetActiveProcessesDpis`.
+By-ordinal export `NtUserGetActiveProcessesDpis` (ordinal #2711) in `user32.dll` retrieves active processes dpis; invokes `win32u!NtUserGetActiveProcessesDpis`; reaches syscall(s) `NtUserGetActiveProcessesDpis`.
 
 - **Internal Behavior / Modes:** Thin forwarding/tail-call wrapper delegating directly to inner implementation.
 - **Direct Callees:** `win32u!NtUserGetActiveProcessesDpis`
@@ -3373,7 +3373,7 @@ if (res.has_value()) { /* consume *res */ }
 
 **Kind:** `OrdinalOnly` | **Ordinal:** `2712` | **RVA:** `0x163D0` | **CC:** `stdcall` | **x86 stack:** `4B`
 
-Retrieves real window owner within the Win32 USER subsystem (exported by ordinal `#2712`; PDB symbol `GetRealWindowOwner`); delegates to `kernel32!GetCurrentThreadId`, `user32!ValidateHwnd`, `win32u!NtUserQueryWindow`; reaches syscall(s) `NtAlertThreadByThreadIdEx`, `NtQueryVirtualMemory`, `NtSetInformationThread`; propagates failure codes via `SetLastError()`.
+By-ordinal export `GetRealWindowOwner` (ordinal #2712) in `user32.dll` retrieves real window owner; invokes `kernel32!GetCurrentThreadId`, `user32!ValidateHwnd`, `ntdll!RtlSetLastWin32Error`; reaches syscall(s) `NtAlertThreadByThreadIdEx`, `NtQueryVirtualMemory` and returns object handle.
 
 - **Internal Behavior / Modes:** Accesses per-thread `TEB` state (`NtCurrentTeb()`); Reports failure details via thread-local `SetLastError` / `RtlSetLastWin32Error`.
 - **Direct Callees:** `kernel32!GetCurrentThreadId`, `user32!ValidateHwnd`, `ntdll!RtlSetLastWin32Error`, `win32u!NtUserQueryWindow`
@@ -3396,7 +3396,7 @@ if (res.has_value() && (*res != nullptr)) { /* consume *res */ }
 
 **Kind:** `OrdinalOnly` | **Ordinal:** `2713` | **RVA:** `0x5AA00` | **CC:** `stdcall` | **x86 stack:** `0B`
 
-Retrieves dpi for session within the Win32 USER subsystem (exported by ordinal `#2713`; PDB symbol `GetDpiForSession`); invoked by `gdi32full!GetStockObject`.
+By-ordinal export `GetDpiForSession` (ordinal #2713) in `user32.dll` retrieves DPI for session; is called by `gdi32full!GetStockObject`.
 
 - **Internal Behavior / Modes:** Straight-line execution (~7 decompiled lines, zero internal branches).
 - **Callers (1 across corpus):** `gdi32full!GetStockObject`
@@ -3413,7 +3413,7 @@ if (res.has_value()) { /* consume *res */ }
 
 **Kind:** `OrdinalOnly` | **Ordinal:** `2714` | **RVA:** `0x745F0` | **CC:** `stdcall` | **x86 stack:** `0B`
 
-Retrieves oem checkbox size within the Win32 USER subsystem (exported by ordinal `#2714`; PDB symbol `GetOemCheckboxSize`); delegates to `win32u!NtUserGetOemBitmapSize`; reaches syscall(s) `NtUserGetOemBitmapSize`.
+By-ordinal export `GetOemCheckboxSize` (ordinal #2714) in `user32.dll` retrieves OEM checkbox size; invokes `win32u!NtUserGetOemBitmapSize`; reaches syscall(s) `NtUserGetOemBitmapSize`.
 
 - **Internal Behavior / Modes:** Straight-line execution (~11 decompiled lines, zero internal branches).
 - **Direct Callees:** `win32u!NtUserGetOemBitmapSize`
@@ -3432,7 +3432,7 @@ if (res.has_value()) { /* consume *res */ }
 
 **Kind:** `OrdinalOnly` | **Ordinal:** `2715` | **RVA:** `0x72810` | **CC:** `stdcall` | **x86 stack:** `8B`
 
-Executes USER window manager `logical to physical dpi point for window` operation in `user32.dll` (exported by ordinal `#2715`; PDB symbol `NtUserLogicalToPhysicalDpiPointForWindow`); delegates to `win32u!NtUserLogicalToPhysicalDpiPointForWindow`; reaches syscall(s) `NtUserLogicalToPhysicalDpiPointForWindow`.
+By-ordinal export `NtUserLogicalToPhysicalDpiPointForWindow` (ordinal #2715) in `user32.dll` implements logical to physical DPI point for window; invokes `win32u!NtUserLogicalToPhysicalDpiPointForWindow`; reaches syscall(s) `NtUserLogicalToPhysicalDpiPointForWindow`.
 
 - **Internal Behavior / Modes:** Thin forwarding/tail-call wrapper delegating directly to inner implementation.
 - **Direct Callees:** `win32u!NtUserLogicalToPhysicalDpiPointForWindow`
@@ -3442,7 +3442,7 @@ Executes USER window manager `logical to physical dpi point for window` operatio
 | # | Parameter | Type | Dir | Size (x64/x86) | Description |
 | ---: | :--- | :--- | :---: | :---: | :--- |
 | 0 | `windowHandle` | `HWND` | `in` | `8/4B` | Handle (`HWND`) identifying the target window handle. |
-| 1 | `outputPointer` | `void*` | `out` | `8/4B` | Pointer (`void*`) to caller-supplied storage receiving output pointer on output. |
+| 1 | `pObject` | `void*` | `out` | `8/4B` | Writable `void*` destination populated by `Ordinal_2715` with USER windowing output data. |
 
 - **Returns:** Returns `std::uintptr_t`.
 - **Status and boundary behavior** Propagates return/error status from invoked callee(s).
@@ -3455,7 +3455,7 @@ if (res.has_value()) { /* consume *res */ }
 
 **Kind:** `OrdinalOnly` | **Ordinal:** `2716` | **RVA:** `0x728B0` | **CC:** `stdcall` | **x86 stack:** `8B`
 
-Executes USER window manager `physical to logical dpi point for window` operation in `user32.dll` (exported by ordinal `#2716`; PDB symbol `NtUserPhysicalToLogicalDpiPointForWindow`); delegates to `win32u!NtUserPhysicalToLogicalDpiPointForWindow`; reaches syscall(s) `NtUserPhysicalToLogicalDpiPointForWindow`.
+By-ordinal export `NtUserPhysicalToLogicalDpiPointForWindow` (ordinal #2716) in `user32.dll` implements physical to logical DPI point for window; invokes `win32u!NtUserPhysicalToLogicalDpiPointForWindow`; reaches syscall(s) `NtUserPhysicalToLogicalDpiPointForWindow`.
 
 - **Internal Behavior / Modes:** Thin forwarding/tail-call wrapper delegating directly to inner implementation.
 - **Direct Callees:** `win32u!NtUserPhysicalToLogicalDpiPointForWindow`
@@ -3465,7 +3465,7 @@ Executes USER window manager `physical to logical dpi point for window` operatio
 | # | Parameter | Type | Dir | Size (x64/x86) | Description |
 | ---: | :--- | :--- | :---: | :---: | :--- |
 | 0 | `windowHandle` | `HWND` | `in` | `8/4B` | Handle (`HWND`) identifying the target window handle. |
-| 1 | `outputPointer` | `void*` | `out` | `8/4B` | Pointer (`void*`) to caller-supplied storage receiving output pointer on output. |
+| 1 | `pObject` | `void*` | `out` | `8/4B` | Writable `void*` destination populated by `Ordinal_2716` with USER windowing output data. |
 
 - **Returns:** Returns `std::uintptr_t`.
 - **Status and boundary behavior** Propagates return/error status from invoked callee(s).
@@ -3478,7 +3478,7 @@ if (res.has_value()) { /* consume *res */ }
 
 **Kind:** `OrdinalOnly` | **Ordinal:** `2805` | **RVA:** `0x72C60` | **CC:** `stdcall` | **x86 stack:** `12B`
 
-Updates or configures additional power throttling process within the USER window manager (exported by ordinal `#2805`; PDB symbol `NtUserSetAdditionalPowerThrottlingProcess`); delegates to `win32u!NtUserSetAdditionalPowerThrottlingProcess`; reaches syscall(s) `NtUserSetAdditionalPowerThrottlingProcess`.
+By-ordinal export `NtUserSetAdditionalPowerThrottlingProcess` (ordinal #2805) in `user32.dll` configures additional power throttling process; invokes `win32u!NtUserSetAdditionalPowerThrottlingProcess`; reaches syscall(s) `NtUserSetAdditionalPowerThrottlingProcess`.
 
 - **Internal Behavior / Modes:** Thin forwarding/tail-call wrapper delegating directly to inner implementation.
 - **Direct Callees:** `win32u!NtUserSetAdditionalPowerThrottlingProcess`
@@ -3513,7 +3513,7 @@ Calls win32u function<int   cdecl(enum coremessagingk endpoint id,tag msg routin
 | # | Parameter | Type | Dir | Size (x64/x86) | Description |
 | ---: | :--- | :--- | :---: | :---: | :--- |
 | 0 | `flags` | `std::uint32_t` | `in` | `4/4B` | Bitmask or mode selector (`std::uint32_t`) controlling flags behavior. |
-| 1 | `param` | `std::uintptr_t` | `in` | `8/4B` | Value parameter (`std::uintptr_t`) specifying param. |
+| 1 | `__int64` | `std::uintptr_t` | `in` | `8/4B` | `std::uintptr_t` argument (`__int64`) recovered from cross-module export declaration for USER windowing routine `Ordinal_2808`. |
 
 - **Returns:** Returns `std::int32_t`.
 - **Possible Error / Status Codes:** `ERROR_INVALID_PARAMETER`, `ERROR_MORE_DATA`, `ERROR_SOME_NOT_MAPPED`, `ERROR_INSUFFICIENT_BUFFER`, `ERROR_INVALID_CRUNTIME_PARAMETER`, `ERROR_CALL_NOT_IMPLEMENTED`, `ERROR_PROC_NOT_FOUND`, `ERROR_NO_SYSTEM_RESOURCES`, `ERROR_MOD_NOT_FOUND`, `ERROR_DLL_INIT_FAILED`, `STATUS_INVALID_PARAMETER`, `STATUS_BUFFER_OVERFLOW`, `STATUS_INVALID_PARAMETER_4`, `STATUS_SOME_NOT_MAPPED`, `STATUS_BUFFER_TOO_SMALL`, `STATUS_SUCCESS`, `STATUS_INVALID_CRUNTIME_PARAMETER`, `STATUS_NOT_IMPLEMENTED`
@@ -3536,7 +3536,7 @@ Calls win32u function<int   cdecl(tag input message data *),&`get latest input m
 
 | # | Parameter | Type | Dir | Size (x64/x86) | Description |
 | ---: | :--- | :--- | :---: | :---: | :--- |
-| 0 | `param` | `std::uintptr_t` | `in` | `8/4B` | Value parameter (`std::uintptr_t`) specifying param. |
+| 0 | `__int64` | `std::uintptr_t` | `in` | `8/4B` | `std::uintptr_t` argument (`__int64`) recovered from cross-module export declaration for USER windowing routine `Ordinal_2809`. |
 
 - **Returns:** Returns `std::int32_t`.
 - **Possible Error / Status Codes:** `ERROR_INVALID_PARAMETER`, `ERROR_MORE_DATA`, `ERROR_SOME_NOT_MAPPED`, `ERROR_INSUFFICIENT_BUFFER`, `ERROR_INVALID_CRUNTIME_PARAMETER`, `ERROR_CALL_NOT_IMPLEMENTED`, `ERROR_PROC_NOT_FOUND`, `ERROR_NO_SYSTEM_RESOURCES`, `ERROR_MOD_NOT_FOUND`, `ERROR_DLL_INIT_FAILED`, `STATUS_INVALID_PARAMETER`, `STATUS_BUFFER_OVERFLOW`, `STATUS_INVALID_PARAMETER_4`, `STATUS_SOME_NOT_MAPPED`, `STATUS_BUFFER_TOO_SMALL`, `STATUS_SUCCESS`, `STATUS_INVALID_CRUNTIME_PARAMETER`, `STATUS_NOT_IMPLEMENTED`
@@ -3568,7 +3568,7 @@ if (res.has_value()) { /* consume *res */ }
 
 **Kind:** `OrdinalOnly` | **Ordinal:** `2813` | **RVA:** `0x7AC20` | **CC:** `stdcall` | **Min Build:** `26340`
 
-Retrieves keyboard input thread id within the Win32 USER subsystem (exported by ordinal `#2813`; PDB symbol `GetKeyboardInputThreadId`); delegates to `kernelbase!GetModuleHandleW`, `kernelbase!GetProcAddress`; reaches syscall(s) `NtAlertThreadByThreadIdEx`, `NtClose`, `NtCreateEvent`; propagates failure codes via `SetLastError()`.
+By-ordinal export `GetKeyboardInputThreadId` (ordinal #2813) in `user32.dll` retrieves keyboard input thread id; invokes `kernelbase!GetModuleHandleW`, `kernelbase!GetProcAddress`, `ntdll!RtlSetLastWin32Error`; reaches syscall(s) `NtAlertThreadByThreadIdEx`, `NtClose`.
 
 - **Internal Behavior / Modes:** Reports failure details via thread-local `SetLastError` / `RtlSetLastWin32Error`; Validates nullable/required pointer parameter(s) before body execution.
 - **Synchronization / Locks:** `Interlocked Atomic`
@@ -3611,7 +3611,7 @@ if (res.has_value() && (*res != 0)) { /* consume *res */ }
 
 **Kind:** `OrdinalOnly` | **Ordinal:** `2815` | **RVA:** `0x75B90` | **CC:** `stdcall` | **Min Build:** `26340`
 
-Retrieves send message thread within the Win32 USER subsystem (exported by ordinal `#2815`; PDB symbol `GetSendMessageThread`); delegates to `win32u!NtUserGetThreadState`, `kernel32!OpenThreadStub`; reaches syscall(s) `NtAlertThreadByThreadIdEx`, `NtQueryVirtualMemory`, `NtSetInformationThread`; propagates failure codes via `SetLastError()`.
+By-ordinal export `GetSendMessageThread` (ordinal #2815) in `user32.dll` retrieves send message thread; invokes `ntdll!RtlSetLastWin32Error`, `win32u!NtUserGetThreadState`, `kernel32!OpenThreadStub`; reaches syscall(s) `NtAlertThreadByThreadIdEx`, `NtQueryVirtualMemory` and returns object handle.
 
 - **Internal Behavior / Modes:** Accesses per-thread `TEB` state (`NtCurrentTeb()`); Reports failure details via thread-local `SetLastError` / `RtlSetLastWin32Error`.
 - **Direct Callees:** `ntdll!RtlSetLastWin32Error`, `win32u!NtUserGetThreadState`, `kernel32!OpenThreadStub`
@@ -3753,7 +3753,7 @@ if (res.has_value() && (*res != 0)) { /* consume *res */ }
 
 **Kind:** `Function` | **Ordinal:** `1507` | **RVA:** `0x71CB0` | **CC:** `stdcall` | **x86 stack:** `8B`
 
-Adds visual identifier within the Win32 USER subsystem; delegates to `win32u!NtUserAddVisualIdentifier`; reaches syscall(s) `NtUserAddVisualIdentifier`.
+Routine `AddVisualIdentifier` in the USER windowing and input subsystem (`user32.dll`) adds visual identifier; invokes `win32u!NtUserAddVisualIdentifier`; reaches syscall(s) `NtUserAddVisualIdentifier`.
 
 - **Internal Behavior / Modes:** Thin forwarding/tail-call wrapper delegating directly to inner implementation.
 - **Direct Callees:** `win32u!NtUserAddVisualIdentifier`
@@ -3855,7 +3855,7 @@ if (res.has_value() && (*res != 0)) { /* consume *res */ }
 
 **Kind:** `Function` | **Ordinal:** `1511` | **RVA:** `0xB6920` | **CC:** `stdcall` | **x86 stack:** `16B`
 
-Executes Win32 USER subsystem `align rects` operation in `user32.dll`; delegates to `user32!RemoveOverlaps`, `user32!RemoveGaps`, `user32!OffsetRect`.
+Routine `AlignRects` in the USER windowing and input subsystem (`user32.dll`) implements align rects; invokes `user32!RemoveOverlaps`, `user32!RemoveGaps`, `user32!OffsetRect`.
 
 - **Internal Behavior / Modes:** Validates nullable/required pointer parameter(s) before body execution.
 - **Direct Callees:** `user32!RemoveOverlaps`, `user32!RemoveGaps`, `user32!OffsetRect`
@@ -3880,13 +3880,13 @@ if (res.has_value()) { /* consume *res */ }
 
 **Kind:** `Function` | **Ordinal:** `1512` | **RVA:** `0xB3C70` | **CC:** `stdcall` | **x86 stack:** `0B`
 
-Controls permission for foreground activation within the Win32 USER subsystem; delegates to `user32!MicrosoftTelemetryAssertTriggeredNoArgs`.
+Routine `AllowForegroundActivation` in the USER windowing and input subsystem (`user32.dll`) implements allow foreground activation; invokes `user32!MicrosoftTelemetryAssertTriggeredNoArgs`.
 
 - **Internal Behavior / Modes:** Thin forwarding/tail-call wrapper delegating directly to inner implementation.
 - **Direct Callees:** `user32!MicrosoftTelemetryAssertTriggeredNoArgs`
-- **Signature:** `std::int32_t CBNT_WINAPI AllowForegroundActivation()`
+- **Signature:** `void CBNT_WINAPI AllowForegroundActivation()`
 
-- **Returns:** Returns `std::int32_t`.
+- **Returns:** `void` (no return value).
 - **Status and boundary behavior** Propagates return/error status from invoked callee(s).
 ```cpp
 const auto res = CbNt::Layers::User32::InvokeAllowForegroundActivation();
@@ -4020,7 +4020,7 @@ bool ExampleAppendMenuW(HMENU emptyMenu)
 
 **Kind:** `Function` | **Ordinal:** `2681` | **RVA:** `0x71CC0` | **CC:** `stdcall` | **x86 stack:** `8B`
 
-Applies window action within the Win32 USER subsystem; delegates to `win32u!NtUserApplyWindowAction`; reaches syscall(s) `NtUserApplyWindowAction`.
+Routine `ApplyWindowAction` in the USER windowing and input subsystem (`user32.dll`) implements apply window action; invokes `win32u!NtUserApplyWindowAction`; reaches syscall(s) `NtUserApplyWindowAction`.
 
 - **Internal Behavior / Modes:** Thin forwarding/tail-call wrapper delegating directly to inner implementation.
 - **Direct Callees:** `win32u!NtUserApplyWindowAction`
@@ -4350,7 +4350,7 @@ if (res.has_value() && (*res != 0)) { /* consume *res */ }
 
 **Kind:** `Function` | **Ordinal:** `1530` | **RVA:** `0x2C990` | **CC:** `stdcall` | **x86 stack:** `12B`
 
-Constructs reason array within the Win32 USER subsystem; delegates to `ntdll!RtlAllocateHeap`, `user32!BuildPredefinedReasonArray`, `kernelbase!RegCreateKeyExW`, `kernelbase!RegQueryValueExW`; reaches syscall(s) `NtAlertThreadByThreadIdEx`, `NtAllocateVirtualMemory`, `NtContinueEx`.
+Routine `BuildReasonArray` in the USER windowing and input subsystem (`user32.dll`) constructs reason array; invokes `ntdll!RtlAllocateHeap`, `user32!BuildPredefinedReasonArray`, `kernelbase!RegCreateKeyExW`; reaches syscall(s) `NtAlertThreadByThreadIdEx`, `NtAllocateVirtualMemory`.
 
 - **Internal Behavior / Modes:** Handles standard pseudo-handle(s): `HKEY_LOCAL_MACHINE`; Dynamically allocates temporary or output heap memory.
 - **Direct Callees:** `ntdll!RtlAllocateHeap`, `user32!BuildPredefinedReasonArray`, `kernelbase!RegCreateKeyExW`, `kernelbase!RegQueryValueExW`, `user32!BuildUserDefinedReasonArray`, `kernelbase!RegCloseKey`, `ntdll!qsort`, `user32!DestroyReasons`, `ntdll!RtlFreeHeap`, `ntdll!memmove`
@@ -4375,7 +4375,7 @@ if (res.has_value() && (*res != 0)) { /* consume *res */ }
 
 **Kind:** `Function` | **Ordinal:** `1531` | **RVA:** `0xA2AA0` | **CC:** `stdcall` | **x86 stack:** `20B`
 
-Executes Win32 USER subsystem `calc menu bar` operation in `user32.dll`; delegates to `user32!AreUserModeMenusEnabled`, `user32!Menus::MenuLifetimeGuard::MenuLifetimeGuard`, `user32!Menus::CalcMenuBar`, `user32!Menus::MenuLifetimeGuard::~MenuLifetimeGuard`; reaches syscall(s) `NtUserCalcMenuBar`.
+Routine `CalcMenuBar` in the USER windowing and input subsystem (`user32.dll`) implements calc menu bar; invokes `user32!AreUserModeMenusEnabled`, `user32!Menus::MenuLifetimeGuard::MenuLifetimeGuard`, `user32!Menus::CalcMenuBar`; reaches syscall(s) `NtUserCalcMenuBar`.
 
 - **Internal Behavior / Modes:** Executes 1 conditional branch(es) and 0 loop(s) across ~15 decompiled lines.
 - **Direct Callees:** `user32!AreUserModeMenusEnabled`, `user32!Menus::MenuLifetimeGuard::MenuLifetimeGuard`, `user32!Menus::CalcMenuBar`, `user32!Menus::MenuLifetimeGuard::~MenuLifetimeGuard`, `win32u!NtUserCalcMenuBar`
@@ -4429,7 +4429,7 @@ if (res.has_value() && (*res != 0)) { /* consume *res */ }
 
 **Kind:** `Function` | **Ordinal:** `1533` | **RVA:** `0xAFAF0` | **CC:** `stdcall` | **x86 stack:** `8B`
 
-Calls msg filter within the Win32 USER subsystem; delegates to `win32u!NtUserGetThreadState`, `user32!RtlMBMessageWParamCharToWCS`, `win32u!NtUserCallMsgFilter`; reaches syscall(s) `NtUserGetThreadState`, `NtUserCallMsgFilter`.
+Routine `CallMsgFilter` in the USER windowing and input subsystem (`user32.dll`) invokes msg filter; invokes `win32u!NtUserGetThreadState`, `user32!RtlMBMessageWParamCharToWCS`, `win32u!NtUserCallMsgFilter`; reaches syscall(s) `NtUserGetThreadState`, `NtUserCallMsgFilter`.
 
 - **Internal Behavior / Modes:** Accesses per-thread `TEB` state (`NtCurrentTeb()`); Validates nullable/required pointer parameter(s) before body execution.
 - **Direct Callees:** `win32u!NtUserGetThreadState`, `user32!RtlMBMessageWParamCharToWCS`, `win32u!NtUserCallMsgFilter`
@@ -4578,7 +4578,7 @@ if (res.has_value()) { /* consume *res */ }
 
 **Kind:** `Function` | **Ordinal:** `1539` | **RVA:** `0x78DC0` | **CC:** `stdcall` | **x86 stack:** `0B`
 
-Cancels shutdown within the Win32 USER subsystem; delegates to `ntdll!CsrClientCallServer`, `ntdll!RtlNtStatusToDosError`; reaches syscall(s) `NtAlpcSendWaitReceivePort`, `NtAlertThreadByThreadIdEx`, `NtAllocateVirtualMemory`; propagates failure codes via `SetLastError()`.
+Routine `CancelShutdown` in the USER windowing and input subsystem (`user32.dll`) cancels shutdown; invokes `ntdll!memset`, `ntdll!CsrClientCallServer`, `ntdll!RtlNtStatusToDosError`; reaches syscall(s) `NtAlpcSendWaitReceivePort`, `NtAlertThreadByThreadIdEx`.
 
 - **Internal Behavior / Modes:** Maps `NTSTATUS` to Win32 error code via `RtlNtStatusToDosError`.
 - **Direct Callees:** `ntdll!memset`, `ntdll!CsrClientCallServer`, `ntdll!RtlNtStatusToDosError`, `ntdll!RtlSetLastWin32Error`
@@ -4596,7 +4596,7 @@ if (res.has_value() && (*res != 0)) { /* consume *res */ }
 
 **Kind:** `Function` | **Ordinal:** `1540` | **RVA:** `0xB3CA0` | **CC:** `stdcall` | **x86 stack:** `8B`
 
-Executes Win32 USER subsystem `cascade child windows` operation in `user32.dll`; delegates to `user32!ArrangeWindows`.
+Routine `CascadeChildWindows` in the USER windowing and input subsystem (`user32.dll`) implements cascade child windows; invokes `user32!ArrangeWindows`.
 
 - **Internal Behavior / Modes:** Straight-line execution (~13 decompiled lines, zero internal branches).
 - **Direct Callees:** `user32!ArrangeWindows`
@@ -4770,7 +4770,7 @@ if (res.has_value() && (*res != 0)) { /* consume *res */ }
 
 **Kind:** `Function` | **Ordinal:** `1547` | **RVA:** `0xA2B40` | **CC:** `stdcall` | **x86 stack:** `20B`
 
-Changes menu a within the Win32 USER subsystem (ANSI narrow-character variant); delegates to `user32!AreUserModeMenusEnabled`, `user32!Menus::MenuLifetimeGuard::MenuLifetimeGuard`, `user32!Menus::ChangeMenuWorker`, `user32!Menus::MenuLifetimeGuard::~MenuLifetimeGuard`.
+Routine `ChangeMenuA` in the USER windowing and input subsystem (`user32.dll`) modifies menu (ANSI multi-byte variant); invokes `user32!AreUserModeMenusEnabled`, `user32!Menus::MenuLifetimeGuard::MenuLifetimeGuard`, `user32!Menus::ChangeMenuWorker`.
 
 - **Internal Behavior / Modes:** Executes 1 conditional branch(es) and 0 loop(s) across ~15 decompiled lines.
 - **Direct Callees:** `user32!AreUserModeMenusEnabled`, `user32!Menus::MenuLifetimeGuard::MenuLifetimeGuard`, `user32!Menus::ChangeMenuWorker`, `user32!Menus::MenuLifetimeGuard::~MenuLifetimeGuard`, `user32!ChangeMenuAOld`
@@ -4795,7 +4795,7 @@ if (res.has_value() && (*res != 0)) { /* consume *res */ }
 
 **Kind:** `Function` | **Ordinal:** `1548` | **RVA:** `0xA2BE0` | **CC:** `stdcall` | **x86 stack:** `20B`
 
-Changes menu w within the Win32 USER subsystem (UTF-16 wide-character variant); delegates to `user32!AreUserModeMenusEnabled`, `user32!Menus::MenuLifetimeGuard::MenuLifetimeGuard`, `user32!Menus::ChangeMenuWorker`, `user32!Menus::MenuLifetimeGuard::~MenuLifetimeGuard`.
+Routine `ChangeMenuW` in the USER windowing and input subsystem (`user32.dll`) modifies menu (UTF-16 wide-character variant); invokes `user32!AreUserModeMenusEnabled`, `user32!Menus::MenuLifetimeGuard::MenuLifetimeGuard`, `user32!Menus::ChangeMenuWorker`.
 
 - **Internal Behavior / Modes:** Executes 1 conditional branch(es) and 0 loop(s) across ~15 decompiled lines.
 - **Direct Callees:** `user32!AreUserModeMenusEnabled`, `user32!Menus::MenuLifetimeGuard::MenuLifetimeGuard`, `user32!Menus::ChangeMenuWorker`, `user32!Menus::MenuLifetimeGuard::~MenuLifetimeGuard`, `user32!ChangeMenuWOld`
@@ -5323,7 +5323,7 @@ Checks banned one core transform api within the Win32 USER subsystem; operates d
 
 | # | Parameter | Type | Dir | Size (x64/x86) | Description |
 | ---: | :--- | :--- | :---: | :---: | :--- |
-| 0 | `unused1` | `std::uintptr_t` | `in` | `8/4B` | Value parameter (`std::uintptr_t`) specifying unused1. |
+| 0 | `reservedAbiField` | `std::uintptr_t` | `in` | `8/4B` | Reserved `std::uintptr_t` ABI slot not read by `CheckBannedOneCoreTransformApi` in USER windowing; callers should pass zero for calling-convention compatibility. |
 
 - **Returns:** None (`void`); does not return a status value.
 - **Status and boundary behavior** None (void return; no error channel observed in Build 26340).
@@ -5335,7 +5335,7 @@ if (auto res = CbNt::Layers::User32::InvokeCheckBannedOneCoreTransformApi(0ULL);
 
 **Kind:** `Function` | **Ordinal:** `1575` | **RVA:** `0x45BA0` | **CC:** `stdcall` | **x86 stack:** `0B`
 
-Checks dbcs enabled ext within the Win32 USER subsystem; invoked by `kernelbase!CharLowerA`, `kernelbase!CharNextA`, `kernelbase!CharPrevA`.
+Routine `CheckDBCSEnabledExt` in the USER windowing and input subsystem (`user32.dll`) checks DBCS enabled ext; is called by `kernelbase!CharLowerA`, `kernelbase!CharNextA`.
 
 - **Internal Behavior / Modes:** Straight-line execution (~7 decompiled lines, zero internal branches).
 - **Callers (6 across corpus):** `kernelbase!CharLowerA`, `kernelbase!CharNextA`, `kernelbase!CharPrevA`, `kernelbase!IS_DBCS_ENABLED`, `kernelbase!PathFindFileNameA`, `kernelbase!StrChrIA`
@@ -5441,7 +5441,7 @@ bool ExampleCheckMenuRadioItem(HMENU menu)
 
 **Kind:** `Function` | **Ordinal:** `1579` | **RVA:** `0x71D50` | **CC:** `stdcall` | **x86 stack:** `8B`
 
-Checks process for clipboard access within the Win32 USER subsystem; delegates to `win32u!NtUserCheckProcessForClipboardAccess`; reaches syscall(s) `NtUserCheckProcessForClipboardAccess`.
+Routine `CheckProcessForClipboardAccess` in the USER windowing and input subsystem (`user32.dll`) checks process for clipboard access; invokes `win32u!NtUserCheckProcessForClipboardAccess`; reaches syscall(s) `NtUserCheckProcessForClipboardAccess`.
 
 - **Internal Behavior / Modes:** Thin forwarding/tail-call wrapper delegating directly to inner implementation.
 - **Direct Callees:** `win32u!NtUserCheckProcessForClipboardAccess`
@@ -5466,7 +5466,7 @@ if (res.has_value() && (*res != 0)) { /* consume *res */ }
 
 **Kind:** `Function` | **Ordinal:** `1580` | **RVA:** `0x71D60` | **CC:** `stdcall` | **x86 stack:** `4B`
 
-Checks process session within the Win32 USER subsystem; delegates to `win32u!NtUserCheckProcessSession`; reaches syscall(s) `NtUserCheckProcessSession`.
+Routine `CheckProcessSession` in the USER windowing and input subsystem (`user32.dll`) checks process session; invokes `win32u!NtUserCheckProcessSession`; reaches syscall(s) `NtUserCheckProcessSession`.
 
 - **Internal Behavior / Modes:** Thin forwarding/tail-call wrapper delegating directly to inner implementation.
 - **Direct Callees:** `win32u!NtUserCheckProcessSession`
@@ -5519,7 +5519,7 @@ bool ExampleCheckRadioButton(HWND dialog)
 
 **Kind:** `Function` | **Ordinal:** `1582` | **RVA:** `0x71D70` | **CC:** `stdcall` | **x86 stack:** `8B`
 
-Checks window thread desktop within the Win32 USER subsystem; delegates to `win32u!NtUserCheckWindowThreadDesktop`; reaches syscall(s) `NtUserCheckWindowThreadDesktop`.
+Routine `CheckWindowThreadDesktop` in the USER windowing and input subsystem (`user32.dll`) checks window thread desktop; invokes `win32u!NtUserCheckWindowThreadDesktop`; reaches syscall(s) `NtUserCheckWindowThreadDesktop`.
 
 - **Internal Behavior / Modes:** Thin forwarding/tail-call wrapper delegating directly to inner implementation.
 - **Direct Callees:** `win32u!NtUserCheckWindowThreadDesktop`
@@ -5600,7 +5600,7 @@ bool ExampleChildWindowFromPointEx(HWND parent, HWND child)
 
 **Kind:** `Function` | **Ordinal:** `1585` | **RVA:** `0x73D70` | **CC:** `stdcall` | **x86 stack:** `16B`
 
-Executes Win32 USER subsystem `cli imm set hot key` operation in `user32.dll`; delegates to `user32!CliSaveImeHotKey`, `user32!Feature_KeyboardSettings_InputProfileHotKeys__private_Is`, `user32!CliImmSetHotKeyWorker`.
+Routine `CliImmSetHotKey` in the USER windowing and input subsystem (`user32.dll`) implements cli IMM set hot key; invokes `user32!CliSaveImeHotKey`, `user32!Feature_KeyboardSettings_InputProfileHotKeys__private_Is`, `user32!CliImmSetHotKeyWorker`.
 
 - **Internal Behavior / Modes:** Consults Windows feature-staging gate (`Feature_*` / WIL); Validates nullable/required pointer parameter(s) before body execution.
 - **Direct Callees:** `user32!CliSaveImeHotKey`, `user32!Feature_KeyboardSettings_InputProfileHotKeys__private_Is`, `user32!CliImmSetHotKeyWorker`
@@ -5625,7 +5625,7 @@ if (res.has_value()) { /* consume *res */ }
 
 **Kind:** `Function` | **Ordinal:** `1586` | **RVA:** `0x4D080` | **CC:** `stdcall` | **x86 stack:** `0B`
 
-Executes Win32 USER subsystem `client thread setup` operation in `user32.dll`; delegates to `kernel32!GetCurrentProcess`, `kernelbase!GetProcessMitigationPolicy`, `ntdll!RtlEnterCriticalSection`, `gdi32!GdiProcessSetup`; reaches syscall(s) `NtQueryInformationProcess`, `NtAllocateVirtualMemory`, `NtClose`; synchronizes via `RtlEnterCriticalSection`.
+Routine `ClientThreadSetup` in the USER windowing and input subsystem (`user32.dll`) implements client thread setup; invokes `kernel32!GetCurrentProcess`, `kernelbase!GetProcessMitigationPolicy`, `ntdll!RtlEnterCriticalSection`; reaches syscall(s) `NtQueryInformationProcess`, `NtAllocateVirtualMemory`.
 
 - **Internal Behavior / Modes:** Accesses per-thread `TEB` state (`NtCurrentTeb()`); Reports failure details via thread-local `SetLastError` / `RtlSetLastWin32Error`; Dynamically allocates temporary or output heap memory; Acquires synchronization primitive(s): `RtlEnterCriticalSection`; Consults Windows feature-staging gate (`Feature_*` / WIL).
 - **Synchronization / Locks:** `RtlEnterCriticalSection`, `Critical Section`, `Interlocked Atomic`
@@ -5833,7 +5833,7 @@ if (res.has_value() && (*res != 0)) { /* consume *res */ }
 
 **Kind:** `Function` | **Ordinal:** `1595` | **RVA:** `0x4F270` | **CC:** `stdcall` | **x86 stack:** `12B`
 
-Executes COM runtime `nsole control` operation in `user32.dll`; delegates to `win32u!NtUserConsoleControl`, `ntdll!CsrClientCallServer`; reaches syscall(s) `NtUserConsoleControl`, `NtAlpcSendWaitReceivePort`.
+Routine `ConsoleControl` in the USER windowing and input subsystem (`user32.dll`) implements console control; invokes `win32u!NtUserConsoleControl`, `ntdll!memset`, `ntdll!CsrClientCallServer`; reaches syscall(s) `NtUserConsoleControl`, `NtAlpcSendWaitReceivePort`.
 
 - **Internal Behavior / Modes:** Executes 1 conditional branch(es) and 0 loop(s) across ~24 decompiled lines.
 - **Direct Callees:** `win32u!NtUserConsoleControl`, `ntdll!memset`, `ntdll!CsrClientCallServer`
@@ -5857,7 +5857,7 @@ if (res.has_value() && (*res != 0)) { /* consume *res */ }
 
 **Kind:** `Function` | **Ordinal:** `1596` | **RVA:** `0x71E20` | **CC:** `stdcall` | **x86 stack:** `8B`
 
-Executes COM runtime `ntrol magnification` operation in `user32.dll`; delegates to `win32u!NtUserMagControl`; reaches syscall(s) `NtUserMagControl`.
+Routine `ControlMagnification` in the USER windowing and input subsystem (`user32.dll`) implements magnification; invokes `win32u!NtUserMagControl`; reaches syscall(s) `NtUserMagControl`.
 
 - **Internal Behavior / Modes:** Thin forwarding/tail-call wrapper delegating directly to inner implementation.
 - **Direct Callees:** `win32u!NtUserMagControl`
@@ -5881,7 +5881,7 @@ if (res.has_value()) { /* consume *res */ }
 
 **Kind:** `Function` | **Ordinal:** `2811` | **RVA:** `0x7AB80` | **CC:** `stdcall` | **Min Build:** `26340`
 
-Executes COM runtime `nvert primary pointer to mouse drag` operation in `user32.dll`; delegates to `kernelbase!GetModuleHandleW`, `kernelbase!GetProcAddress`; reaches syscall(s) `NtAlertThreadByThreadIdEx`, `NtClose`, `NtCreateEvent`; propagates failure codes via `SetLastError()`.
+Routine `ConvertPrimaryPointerToMouseDrag` in the USER windowing and input subsystem (`user32.dll`) converts primary pointer to mouse drag; invokes `kernelbase!GetModuleHandleW`, `kernelbase!GetProcAddress`, `ntdll!RtlSetLastWin32Error`; reaches syscall(s) `NtAlertThreadByThreadIdEx`, `NtClose`.
 
 - **Internal Behavior / Modes:** Reports failure details via thread-local `SetLastError` / `RtlSetLastWin32Error`; Validates nullable/required pointer parameter(s) before body execution.
 - **Synchronization / Locks:** `Interlocked Atomic`
@@ -5900,7 +5900,7 @@ if (res.has_value() && (*res != 0)) { /* consume *res */ }
 
 **Kind:** `Function` | **Ordinal:** `2675` | **RVA:** `0x71E30` | **CC:** `stdcall` | **x86 stack:** `4B`
 
-Executes COM runtime `nvert to intercept window` operation in `user32.dll`; delegates to `win32u!NtUserConvertToInterceptWindow`; reaches syscall(s) `NtUserConvertToInterceptWindow`.
+Routine `ConvertToInterceptWindow` in the USER windowing and input subsystem (`user32.dll`) converts to intercept window; invokes `win32u!NtUserConvertToInterceptWindow`; reaches syscall(s) `NtUserConvertToInterceptWindow`.
 
 - **Internal Behavior / Modes:** Thin forwarding/tail-call wrapper delegating directly to inner implementation.
 - **Direct Callees:** `win32u!NtUserConvertToInterceptWindow`
@@ -6165,7 +6165,7 @@ if (res.has_value()) { /* consume *res */ }
 
 **Kind:** `Function` | **Ordinal:** `1607` | **RVA:** `0x71E70` | **CC:** `stdcall` | **x86 stack:** `12B`
 
-Creates d composition hwnd target within the Win32 USER subsystem; delegates to `win32u!NtUserCreateDCompositionHwndTarget`; reaches syscall(s) `NtUserCreateDCompositionHwndTarget`.
+Routine `CreateDCompositionHwndTarget` in the USER windowing and input subsystem (`user32.dll`) creates d composition window target; invokes `win32u!NtUserCreateDCompositionHwndTarget`; reaches syscall(s) `NtUserCreateDCompositionHwndTarget`.
 
 - **Internal Behavior / Modes:** Thin forwarding/tail-call wrapper delegating directly to inner implementation.
 - **Direct Callees:** `win32u!NtUserCreateDCompositionHwndTarget`
@@ -6176,8 +6176,8 @@ Creates d composition hwnd target within the Win32 USER subsystem; delegates to 
 | # | Parameter | Type | Dir | Size (x64/x86) | Description |
 | ---: | :--- | :--- | :---: | :---: | :--- |
 | 0 | `windowHandle` | `HWND` | `in` | `8/4B` | Handle (`HWND`) identifying the target window handle. |
-| 1 | `optionValue` | `std::uint32_t` | `in, opt` | `4/4B` | Value parameter (`std::uint32_t`) specifying option value. |
-| 2 | `outputPointer` | `void*` | `out` | `8/4B` | Pointer (`void*`) to caller-supplied storage receiving output pointer on output. |
+| 1 | `windowOptions` | `std::uint32_t` | `in, opt` | `4/4B` | `std::uint32_t` USER windowing argument consumed by `CreateDCompositionHwndTarget` when dispatching through `NtUserCreateDCompositionHwndTarget`. |
+| 2 | `windowResultPtr` | `void*` | `out` | `8/4B` | Writable `void*` destination populated by `CreateDCompositionHwndTarget` with USER windowing output data. |
 
 - **Returns:** Returns `std::uintptr_t`.
 - **Possible Error / Status Codes:** `STATUS_INVALID_PARAMETER`
@@ -6329,7 +6329,7 @@ if (res.has_value() && (*res != nullptr)) { /* consume *res */ }
 
 **Kind:** `Function` | **Ordinal:** `1613` | **RVA:** `0x1EF20` | **CC:** `stdcall` | **x86 stack:** `24B`
 
-Creates dialog indirect param aor w within the Win32 USER subsystem (UTF-16 wide-character variant); delegates to `user32!GetSizeDialogTemplate`, `user32!InternalCreateDialog`.
+Routine `CreateDialogIndirectParamAorW` in the USER windowing and input subsystem (`user32.dll`) creates dialog indirect param aor (UTF-16 wide-character variant); invokes `user32!GetSizeDialogTemplate`, `user32!InternalCreateDialog` and returns object handle.
 
 - **Internal Behavior / Modes:** Validates nullable/required pointer parameter(s) before body execution.
 - **Direct Callees:** `user32!GetSizeDialogTemplate`, `user32!InternalCreateDialog`
@@ -6542,7 +6542,7 @@ if (res.has_value() && (*res != nullptr)) { /* consume *res */ }
 
 **Kind:** `Function` | **Ordinal:** `2817` | **RVA:** `0x71E80` | **CC:** `stdcall` | **Min Build:** `26340`
 
-Creates layout sync for hwnd within the Win32 USER subsystem; delegates to `win32u!NtUserCreateLayoutSyncForHwnd`; reaches syscall(s) `NtUserCreateLayoutSyncForHwnd`.
+Routine `CreateLayoutSyncForHwnd` in the USER windowing and input subsystem (`user32.dll`) creates layout sync for window; invokes `win32u!NtUserCreateLayoutSyncForHwnd`; reaches syscall(s) `NtUserCreateLayoutSyncForHwnd`.
 
 - **Internal Behavior / Modes:** Thin forwarding/tail-call wrapper delegating directly to inner implementation.
 - **Direct Callees:** `win32u!NtUserCreateLayoutSyncForHwnd`
@@ -6552,7 +6552,7 @@ Creates layout sync for hwnd within the Win32 USER subsystem; delegates to `win3
 | # | Parameter | Type | Dir | Size (x64/x86) | Description |
 | ---: | :--- | :--- | :---: | :---: | :--- |
 | 0 | `windowHandle` | `HWND` | `in` | `8/4B` | Handle (`HWND`) identifying the target window handle. |
-| 1 | `outputPointer` | `void*` | `out` | `8/4B` | Pointer (`void*`) to caller-supplied storage receiving output pointer on output. |
+| 1 | `windowResultPtr` | `void*` | `out` | `8/4B` | Writable `void*` destination populated by `CreateLayoutSyncForHwnd` with USER windowing output data. |
 
 - **Returns:** Returns `std::uintptr_t`.
 - **Status and boundary behavior** Propagates return/error status from invoked callee(s).
@@ -6695,7 +6695,7 @@ if (res.has_value() && (*res != nullptr)) { /* consume *res */ }
 
 **Kind:** `Function` | **Ordinal:** `2690` | **RVA:** `0xA7620` | **CC:** `stdcall` | **x86 stack:** `4B`
 
-Creates synthetic pointer device2 within the Win32 USER subsystem; delegates to `win32u!NtUserCreateSyntheticPointerDevice2`; reaches syscall(s) `NtUserCreateSyntheticPointerDevice2`.
+Routine `CreateSyntheticPointerDevice2` in the USER windowing and input subsystem (`user32.dll`) creates synthetic pointer device 2; invokes `win32u!NtUserCreateSyntheticPointerDevice2`; reaches syscall(s) `NtUserCreateSyntheticPointerDevice2`.
 
 - **Internal Behavior / Modes:** Executes 1 conditional branch(es) and 0 loop(s) across ~14 decompiled lines.
 - **Direct Callees:** `win32u!NtUserCreateSyntheticPointerDevice2`
@@ -6717,7 +6717,7 @@ if (res.has_value() && (*res != nullptr)) { /* consume *res */ }
 
 **Kind:** `Function` | **Ordinal:** `1626` | **RVA:** `0xB49F0` | **CC:** `stdcall` | **x86 stack:** `4B`
 
-Creates system threads within the Win32 USER subsystem; delegates to `win32u!NtUserCreateSystemThreads`; reaches syscall(s) `NtUserCreateSystemThreads`.
+Routine `CreateSystemThreads` in the USER windowing and input subsystem (`user32.dll`) creates system threads; invokes `win32u!NtUserCreateSystemThreads`; reaches syscall(s) `NtUserCreateSystemThreads`.
 
 - **Internal Behavior / Modes:** Trivial constant-return stub returning `0`.
 - **Direct Callees:** `win32u!NtUserCreateSystemThreads`
@@ -6813,7 +6813,7 @@ bool ExampleCreateWindowExW(HWND parent)
 
 **Kind:** `Function` | **Ordinal:** `1629` | **RVA:** `0x1C000` | **CC:** `stdcall` | **x86 stack:** `52B`
 
-Creates window in band within the Win32 USER subsystem; delegates to `user32!CreateWindowInternal`.
+Routine `CreateWindowInBand` in the USER windowing and input subsystem (`user32.dll`) creates window in band; invokes `user32!CreateWindowInternal` and returns object handle.
 
 - **Internal Behavior / Modes:** Straight-line execution (~36 decompiled lines, zero internal branches).
 - **Direct Callees:** `user32!CreateWindowInternal`
@@ -6833,7 +6833,7 @@ Creates window in band within the Win32 USER subsystem; delegates to `user32!Cre
 | 8 | `hWndParent` | `HWND` | `in` | `8/4B` | Handle (`HWND`) identifying the target wnd parent. |
 | 9 | `hMenu` | `HMENU` | `in` | `8/4B` | Handle (`HMENU`) identifying the target menu. |
 | 10 | `hInstance` | `HMODULE` | `in` | `8/4B` | Handle (`HMODULE`) identifying the target instance. |
-| 11 | `param` | `void*` | `in` | `8/4B` | Pointer (`void*`) referencing param storage. |
+| 11 | `lpParam` | `void*` | `in` | `8/4B` | `void*` argument forwarded by `CreateWindowInBand` directly into `CreateWindowInternal` (slot 11) during USER windowing processing. |
 | 12 | `flags` | `std::uint32_t` | `in` | `4/4B` | Bitmask or mode selector (`std::uint32_t`) controlling flags behavior. |
 
 - **Returns:** `HWND`: valid handle/pointer on success, or `nullptr` on failure.
@@ -6847,7 +6847,7 @@ if (res.has_value() && (*res != nullptr)) { /* consume *res */ }
 
 **Kind:** `Function` | **Ordinal:** `1630` | **RVA:** `0x1E520` | **CC:** `stdcall` | **x86 stack:** `56B`
 
-Creates window in band ex within the Win32 USER subsystem; delegates to `user32!CreateWindowInternal`.
+Routine `CreateWindowInBandEx` in the USER windowing and input subsystem (`user32.dll`) creates window in band extended; invokes `user32!CreateWindowInternal` and returns object handle.
 
 - **Internal Behavior / Modes:** Straight-line execution (~37 decompiled lines, zero internal branches).
 - **Direct Callees:** `user32!CreateWindowInternal`
@@ -6867,7 +6867,7 @@ Creates window in band ex within the Win32 USER subsystem; delegates to `user32!
 | 8 | `hWndParent` | `HWND` | `in` | `8/4B` | Handle (`HWND`) identifying the target wnd parent. |
 | 9 | `hMenu` | `HMENU` | `in` | `8/4B` | Handle (`HMENU`) identifying the target menu. |
 | 10 | `hInstance` | `HMODULE` | `in` | `8/4B` | Handle (`HMODULE`) identifying the target instance. |
-| 11 | `param` | `void*` | `in` | `8/4B` | Pointer (`void*`) referencing param storage. |
+| 11 | `lpParam` | `void*` | `in` | `8/4B` | `void*` argument forwarded by `CreateWindowInBandEx` directly into `CreateWindowInternal` (slot 11) during USER windowing processing. |
 | 12 | `flags` | `std::uint32_t` | `in` | `4/4B` | Bitmask or mode selector (`std::uint32_t`) controlling flags behavior. |
 | 13 | `flags2` | `std::uint32_t` | `in` | `4/4B` | Bitmask or mode selector (`std::uint32_t`) controlling flags2 behavior. |
 
@@ -6882,7 +6882,7 @@ if (res.has_value() && (*res != nullptr)) { /* consume *res */ }
 
 **Kind:** `Function` | **Ordinal:** `1631` | **RVA:** `0x5F370` | **CC:** `stdcall` | **x86 stack:** `4B`
 
-Creates window indirect within the Win32 USER subsystem; delegates to `user32!CreateWindowInternal`; reaches syscall(s) `NtAlertThreadByThreadIdEx`, `NtQueryVirtualMemory`, `NtSetInformationThread`; propagates failure codes via `SetLastError()`.
+Routine `CreateWindowIndirect` in the USER windowing and input subsystem (`user32.dll`) creates window indirect; invokes `ntdll!RtlSetLastWin32Error`, `user32!CreateWindowInternal`; reaches syscall(s) `NtAlertThreadByThreadIdEx`, `NtQueryVirtualMemory` and returns object handle.
 
 - **Internal Behavior / Modes:** Reports failure details via thread-local `SetLastError` / `RtlSetLastWin32Error`.
 - **Direct Callees:** `ntdll!RtlSetLastWin32Error`, `user32!CreateWindowInternal`
@@ -6892,7 +6892,7 @@ Creates window indirect within the Win32 USER subsystem; delegates to `user32!Cr
 
 | # | Parameter | Type | Dir | Size (x64/x86) | Description |
 | ---: | :--- | :--- | :---: | :---: | :--- |
-| 0 | `contextValue` | `std::uintptr_t` | `in, opt` | `8/4B` | Value parameter (`std::uintptr_t`) specifying context value. |
+| 0 | `__int64` | `std::uintptr_t` | `in, opt` | `8/4B` | `std::uintptr_t` structure address dereferenced by `CreateWindowIndirect` to read USER windowing fields. |
 
 - **Returns:** `HWND`: valid handle/pointer on success; `nullptr` (or `INVALID_HANDLE_VALUE`) on failure with `GetLastError()` set.
 - **Possible Error / Status Codes:** `ERROR_INVALID_PARAMETER`, `STATUS_OBJECT_NAME_EXISTS`, `STATUS_STACK_BUFFER_OVERRUN`, `STATUS_INVALID_PARAMETER`, `STATUS_NOT_IMPLEMENTED`, `STATUS_RESOURCE_NOT_OWNED`, `STATUS_THREAD_IS_TERMINATING`, `STATUS_SUCCESS`, `STATUS_ACCESS_DENIED`, `STATUS_NOT_SUPPORTED`
@@ -6954,7 +6954,7 @@ if (res.has_value()) { /* consume *res */ }
 
 **Kind:** `Function` | **Ordinal:** `1634` | **RVA:** `0x56370` | **CC:** `stdcall` | **x86 stack:** `24B`
 
-Broadcasts system message ex w within the CSRSS subsystem client (UTF-16 wide-character variant); delegates to `win32u!NtUserSetInformationThread`, `user32!BroadcastSystemMessageWorker`; reaches syscall(s) `NtUserSetInformationThread`.
+Routine `CsrBroadcastSystemMessageExW` in the USER windowing and input subsystem (`user32.dll`) implements broadcast system message extended (UTF-16 wide-character variant); invokes `win32u!NtUserSetInformationThread`, `user32!BroadcastSystemMessageWorker`; reaches syscall(s) `NtUserSetInformationThread`.
 
 - **Internal Behavior / Modes:** Executes 3 conditional branch(es) and 0 loop(s) across ~28 decompiled lines.
 - **Direct Callees:** `win32u!NtUserSetInformationThread`, `user32!BroadcastSystemMessageWorker`
@@ -6964,10 +6964,10 @@ Broadcasts system message ex w within the CSRSS subsystem client (UTF-16 wide-ch
 | # | Parameter | Type | Dir | Size (x64/x86) | Description |
 | ---: | :--- | :--- | :---: | :---: | :--- |
 | 0 | `value` | `std::int32_t` | `in` | `4/4B` | Value parameter (`std::int32_t`) specifying value. |
-| 1 | `outValue` | `std::uint32_t*` | `out` | `8/4B` | Pointer (`std::uint32_t*`) to caller-supplied storage receiving out value on output. |
+| 1 | `lpInfo` | `std::uint32_t*` | `out` | `8/4B` | `std::uint32_t*` argument forwarded by `CsrBroadcastSystemMessageExW` directly into `BroadcastSystemMessageWorker` (slot 1) during ALPC/CSR inter-process messaging processing. |
 | 2 | `flags` | `std::uint32_t` | `in` | `4/4B` | Bitmask or mode selector (`std::uint32_t`) controlling flags behavior. |
-| 3 | `contextValue` | `std::uintptr_t` | `in, opt` | `8/4B` | Value parameter (`std::uintptr_t`) specifying context value. |
-| 4 | `contextValue2` | `std::uintptr_t` | `in, opt` | `8/4B` | Value parameter (`std::uintptr_t`) specifying context value2. |
+| 3 | `__int64` | `std::uintptr_t` | `in, opt` | `8/4B` | `std::uintptr_t` argument forwarded by `CsrBroadcastSystemMessageExW` directly into `BroadcastSystemMessageWorker` (slot 3) during ALPC/CSR inter-process messaging processing. |
+| 4 | `__int64Primary` | `std::uintptr_t` | `in, opt` | `8/4B` | `std::uintptr_t` argument forwarded by `CsrBroadcastSystemMessageExW` directly into `BroadcastSystemMessageWorker` (slot 4) during ALPC/CSR inter-process messaging processing. |
 | 5 | `context` | `void*` | `in, opt` | `8/4B` | Pointer (`void*`) referencing context storage. |
 
 - **Returns:** Returns `std::int32_t`.
@@ -6982,7 +6982,7 @@ if (res.has_value() && (*res != 0)) { /* consume *res */ }
 
 **Kind:** `Function` | **Ordinal:** `1635` | **RVA:** `0x4E750` | **CC:** `stdcall` | **x86 stack:** `0B`
 
-Executes Win32 USER subsystem `ctx init user32` operation in `user32.dll`; delegates to `user32!InitClientDrawing`, `user32!LoadCursorsAndIcons`.
+Routine `CtxInitUser32` in the USER windowing and input subsystem (`user32.dll`) implements ctx init user 32; invokes `user32!InitClientDrawing`, `user32!LoadCursorsAndIcons`.
 
 - **Internal Behavior / Modes:** Reads process state from `PEB` (`NtCurrentPeb()`).
 - **Direct Callees:** `user32!InitClientDrawing`, `user32!LoadCursorsAndIcons`
@@ -7440,9 +7440,9 @@ Build 26340 `Win32 USER subsystem` constant-return stub for `dde get quality of 
 
 | # | Parameter | Type | Dir | Size (x64/x86) | Description |
 | ---: | :--- | :--- | :---: | :---: | :--- |
-| 0 | `unused1` | `std::uintptr_t` | `in` | `8/4B` | Value parameter (`std::uintptr_t`) specifying unused1. |
-| 1 | `unused2` | `std::uintptr_t` | `in` | `8/4B` | Value parameter (`std::uintptr_t`) specifying unused2. |
-| 2 | `unused3` | `std::uintptr_t` | `in` | `8/4B` | Value parameter (`std::uintptr_t`) specifying unused3. |
+| 0 | `reservedAbiField` | `std::uintptr_t` | `in` | `8/4B` | Reserved `std::uintptr_t` ABI slot not read by `DdeGetQualityOfService` in USER windowing; callers should pass zero for calling-convention compatibility. |
+| 1 | `reservedAbiFieldPrimary` | `std::uintptr_t` | `in` | `8/4B` | Reserved `std::uintptr_t` ABI slot not read by `DdeGetQualityOfService` in USER windowing; callers should pass zero for calling-convention compatibility. |
+| 2 | `reservedAbiFieldSecondary` | `std::uintptr_t` | `in` | `8/4B` | Reserved `std::uintptr_t` ABI slot not read by `DdeGetQualityOfService` in USER windowing; callers should pass zero for calling-convention compatibility. |
 
 - **Returns:** Returns `std::int32_t`.
 - **Status and boundary behavior** None observed in Build 26340 binary control flow (direct scalar/pointer return).
@@ -7826,7 +7826,7 @@ if (res.has_value() && (*res != 0)) { /* consume *res */ }
 
 **Kind:** `Forwarded` | **Ordinal:** `1669` | **CC:** `stdcall` | **x86 stack:** `0B` | **Forwards to:** `NTDLL.NtdllDialogWndProc_A`
 
-Executes NT executive `dll dialog wnd proc a` operation in `ntdll.dll`; delegates to `ntdll!UninitUser32Proc`; reaches syscall(s) `NtContinue`, `NtContinueEx`, `NtProtectVirtualMemory`. (Forwarded directly from `user32!DefDlgProcA` to `NTDLL.NtdllDialogWndProc_A`.)
+Export `DefDlgProcA` in `user32.dll` implements def dlg proc (ANSI multi-byte variant); it resolves at load time via PE export forwarding to `NTDLL.NtdllDialogWndProc_A`; reaches `ntdll!NtdllDialogWndProc_A` and transitions through `NtContinue`, `NtContinueEx`.
 
 - **Internal Behavior / Modes:** PE export forwarder resolving to `ntdll!NtdllDialogWndProc_A`; Thin forwarding/tail-call wrapper delegating directly to inner implementation.
 - **Direct Callees:** `ntdll!NtdllDialogWndProc_A`
@@ -8080,7 +8080,7 @@ if (res.has_value()) { /* consume *res */ }
 
 **Kind:** `Function` | **Ordinal:** `1679` | **RVA:** `0xB41B0` | **CC:** `stdcall` | **x86 stack:** `36B`
 
-Defers window pos and band within the Win32 USER subsystem; delegates to `win32u!NtUserDeferWindowPosAndBand`; reaches syscall(s) `NtUserDeferWindowPosAndBand`.
+Routine `DeferWindowPosAndBand` in the USER windowing and input subsystem (`user32.dll`) implements defer window pos and band; invokes `win32u!NtUserDeferWindowPosAndBand`; reaches syscall(s) `NtUserDeferWindowPosAndBand`.
 
 - **Internal Behavior / Modes:** Straight-line execution (~16 decompiled lines, zero internal branches).
 - **Direct Callees:** `win32u!NtUserDeferWindowPosAndBand`
@@ -8089,10 +8089,10 @@ Defers window pos and band within the Win32 USER subsystem; delegates to `win32u
 
 | # | Parameter | Type | Dir | Size (x64/x86) | Description |
 | ---: | :--- | :--- | :---: | :---: | :--- |
-| 0 | `contextValue` | `std::uintptr_t` | `in, opt` | `8/4B` | Value parameter (`std::uintptr_t`) specifying context value. |
-| 1 | `contextValue2` | `std::uintptr_t` | `in, opt` | `8/4B` | Value parameter (`std::uintptr_t`) specifying context value2. |
-| 2 | `contextValue3` | `std::uintptr_t` | `in, opt` | `8/4B` | Value parameter (`std::uintptr_t`) specifying context value3. |
-| 3 | `contextValue4` | `std::uintptr_t` | `in, opt` | `8/4B` | Value parameter (`std::uintptr_t`) specifying context value4. |
+| 0 | `__int64` | `std::uintptr_t` | `in, opt` | `8/4B` | `std::uintptr_t` argument forwarded by `DeferWindowPosAndBand` directly into `NtUserDeferWindowPosAndBand` (slot 0) during USER windowing processing. |
+| 1 | `__int64Primary` | `std::uintptr_t` | `in, opt` | `8/4B` | `std::uintptr_t` argument forwarded by `DeferWindowPosAndBand` directly into `NtUserDeferWindowPosAndBand` (slot 1) during USER windowing processing. |
+| 2 | `__int64Secondary` | `std::uintptr_t` | `in, opt` | `8/4B` | `std::uintptr_t` argument forwarded by `DeferWindowPosAndBand` directly into `NtUserDeferWindowPosAndBand` (slot 2) during USER windowing processing. |
+| 3 | `__int64Tertiary` | `std::uintptr_t` | `in, opt` | `8/4B` | `std::uintptr_t` argument forwarded by `DeferWindowPosAndBand` directly into `NtUserDeferWindowPosAndBand` (slot 3) during USER windowing processing. |
 | 4 | `value` | `std::int32_t` | `in` | `4/4B` | Value parameter (`std::int32_t`) specifying value. |
 | 5 | `value2` | `std::int32_t` | `in` | `4/4B` | Value parameter (`std::int32_t`) specifying value2. |
 | 6 | `value3` | `std::int32_t` | `in` | `4/4B` | Value parameter (`std::int32_t`) specifying value3. |
@@ -8110,7 +8110,7 @@ if (res.has_value()) { /* consume *res */ }
 
 **Kind:** `Function` | **Ordinal:** `2503` | **RVA:** `0x71EB0` | **CC:** `stdcall` | **x86 stack:** `24B`
 
-Executes Win32 USER subsystem `delegate input` operation in `user32.dll`; delegates to `win32u!NtUserDelegateInput`; reaches syscall(s) `NtUserDelegateInput`.
+Routine `DelegateInput` in the USER windowing and input subsystem (`user32.dll`) implements delegate input; invokes `win32u!NtUserDelegateInput`; reaches syscall(s) `NtUserDelegateInput`.
 
 - **Internal Behavior / Modes:** Thin forwarding/tail-call wrapper delegating directly to inner implementation.
 - **Direct Callees:** `win32u!NtUserDelegateInput`
@@ -8256,7 +8256,7 @@ if (res.has_value() && (*res != 0)) { /* consume *res */ }
 
 **Kind:** `Function` | **Ordinal:** `1685` | **RVA:** `0x71ED0` | **CC:** `stdcall` | **x86 stack:** `8B`
 
-Destroys d composition hwnd target within the Win32 USER subsystem; delegates to `win32u!NtUserDestroyDCompositionHwndTarget`; reaches syscall(s) `NtUserDestroyDCompositionHwndTarget`.
+Routine `DestroyDCompositionHwndTarget` in the USER windowing and input subsystem (`user32.dll`) destroys d composition window target; invokes `win32u!NtUserDestroyDCompositionHwndTarget`; reaches syscall(s) `NtUserDestroyDCompositionHwndTarget`.
 
 - **Internal Behavior / Modes:** Thin forwarding/tail-call wrapper delegating directly to inner implementation.
 - **Direct Callees:** `win32u!NtUserDestroyDCompositionHwndTarget`
@@ -8267,7 +8267,7 @@ Destroys d composition hwnd target within the Win32 USER subsystem; delegates to
 | # | Parameter | Type | Dir | Size (x64/x86) | Description |
 | ---: | :--- | :--- | :---: | :---: | :--- |
 | 0 | `windowHandle` | `HWND` | `in` | `8/4B` | Handle (`HWND`) identifying the target window handle. |
-| 1 | `optionValue` | `std::uint32_t` | `in, opt` | `4/4B` | Value parameter (`std::uint32_t`) specifying option value. |
+| 1 | `windowOptions` | `std::uint32_t` | `in, opt` | `4/4B` | `std::uint32_t` USER windowing argument consumed by `DestroyDCompositionHwndTarget` when dispatching through `NtUserDestroyDCompositionHwndTarget`. |
 
 - **Returns:** Returns `std::int32_t`.
 - **Possible Error / Status Codes:** `STATUS_INVALID_PARAMETER`
@@ -8330,7 +8330,7 @@ bool ExampleDestroyMenu(HMENU detachedMenu)
 
 **Kind:** `Function` | **Ordinal:** `1688` | **RVA:** `0x2CD50` | **CC:** `stdcall` | **x86 stack:** `4B`
 
-Destroys reasons within the Win32 USER subsystem; delegates to `ntdll!RtlFreeHeap` (the RtlFreeHeap routine frees a memory block that was allocated from a heap by RtlAllocateHeap ); reaches syscall(s) `NtAlertThreadByThreadIdEx`, `NtAllocateVirtualMemory`, `NtContinueEx`.
+Routine `DestroyReasons` in the USER windowing and input subsystem (`user32.dll`) destroys reasons; invokes `ntdll!RtlFreeHeap`; reaches syscall(s) `NtAlertThreadByThreadIdEx`, `NtAllocateVirtualMemory`.
 
 - **Internal Behavior / Modes:** Executes 2 conditional branch(es) and 1 loop(s) across ~31 decompiled lines.
 - **Direct Callees:** `ntdll!RtlFreeHeap`
@@ -8428,7 +8428,7 @@ if (res.has_value()) { /* consume *res */ }
 
 **Kind:** `Function` | **Ordinal:** `1692` | **RVA:** `0x60190` | **CC:** `stdcall` | **x86 stack:** `24B`
 
-Executes Win32 USER subsystem `dialog box indirect param aor w` operation in `user32.dll` (UTF-16 wide-character variant); delegates to `user32!GetSizeDialogTemplate`, `user32!InternalDialogBox`.
+Routine `DialogBoxIndirectParamAorW` in the USER windowing and input subsystem (`user32.dll`) implements dialog box indirect param aor (UTF-16 wide-character variant); invokes `user32!GetSizeDialogTemplate`, `user32!InternalDialogBox`.
 
 - **Internal Behavior / Modes:** Executes 1 conditional branch(es) and 0 loop(s) across ~22 decompiled lines.
 - **Direct Callees:** `user32!GetSizeDialogTemplate`, `user32!InternalDialogBox`
@@ -8642,7 +8642,7 @@ if (res.has_value() && (*res != 0)) { /* consume *res */ }
 
 **Kind:** `Function` | **Ordinal:** `1701` | **RVA:** `0x66140` | **CC:** `stdcall` | **x86 stack:** `4B`
 
-Displays exit windows warnings within the Win32 USER subsystem; delegates to `kernelbase!WTSGetServiceSessionId`, `ntdll!RtlGetActiveConsoleId`, `winsta!WinStationGetLoggedOnCount`, `user32!NeedsDisplayWarning`; reaches syscall(s) `NtOpenKey`, `NtQueryValueKey`, `NtClose`.
+Routine `DisplayExitWindowsWarnings` in the USER windowing and input subsystem (`user32.dll`) implements display exit windows warnings; invokes `kernelbase!WTSGetServiceSessionId`, `ntdll!RtlGetActiveConsoleId`, `winsta!WinStationGetLoggedOnCount`; reaches syscall(s) `NtOpenKey`, `NtQueryValueKey`.
 
 - **Internal Behavior / Modes:** Reads process state from `PEB` (`NtCurrentPeb()`); Validates nullable/required pointer parameter(s) before body execution.
 - **Direct Callees:** `kernelbase!WTSGetServiceSessionId`, `ntdll!RtlGetActiveConsoleId`, `winsta!WinStationGetLoggedOnCount`, `user32!NeedsDisplayWarning`, `ntdll!RtlInitUnicodeString`, `ntdll!NtOpenKey`, `ntdll!NtQueryValueKey`, `ntdll!NtClose`, `kernelbase!LoadStringBaseExW`, `user32!MessageBoxTimeoutW`
@@ -8883,7 +8883,7 @@ if (res.has_value() && (*res != 0)) { /* consume *res */ }
 
 **Kind:** `Function` | **Ordinal:** `1710` | **RVA:** `0x71F10` | **CC:** `stdcall` | **x86 stack:** `0B`
 
-Executes Win32 USER subsystem `do sound connect` operation in `user32.dll`; delegates to `win32u!NtUserDoSoundConnect`; reaches syscall(s) `NtUserDoSoundConnect`.
+Routine `DoSoundConnect` in the USER windowing and input subsystem (`user32.dll`) implements do sound connect; invokes `win32u!NtUserDoSoundConnect`; reaches syscall(s) `NtUserDoSoundConnect`.
 
 - **Internal Behavior / Modes:** Thin forwarding/tail-call wrapper delegating directly to inner implementation.
 - **Direct Callees:** `win32u!NtUserDoSoundConnect`
@@ -8902,7 +8902,7 @@ if (res.has_value()) { /* consume *res */ }
 
 **Kind:** `Function` | **Ordinal:** `1711` | **RVA:** `0x71F20` | **CC:** `stdcall` | **x86 stack:** `0B`
 
-Executes Win32 USER subsystem `do sound disconnect` operation in `user32.dll`; delegates to `win32u!NtUserDoSoundDisconnect` (executes USER window manager `do sound disconnect` operation in `win32u.dll`; delegates to `win32kfull!CUserPlaySound::DisconnectPlaySound`); reaches syscall(s) `NtUserDoSoundDisconnect`.
+Routine `DoSoundDisconnect` in the USER windowing and input subsystem (`user32.dll`) implements do sound disconnect; invokes `win32u!NtUserDoSoundDisconnect`; reaches syscall(s) `NtUserDoSoundDisconnect`.
 
 - **Internal Behavior / Modes:** Thin forwarding/tail-call wrapper delegating directly to inner implementation.
 - **Direct Callees:** `win32u!NtUserDoSoundDisconnect`
@@ -8945,7 +8945,7 @@ if (res.has_value() && (*res != 0)) { /* consume *res */ }
 
 **Kind:** `Function` | **Ordinal:** `1713` | **RVA:** `0x71F50` | **CC:** `stdcall` | **x86 stack:** `20B`
 
-Executes Win32 USER subsystem `drag object` operation in `user32.dll`; delegates to `win32u!NtUserDragObject`; reaches syscall(s) `NtUserDragObject`.
+Routine `DragObject` in the USER windowing and input subsystem (`user32.dll`) implements drag object; invokes `win32u!NtUserDragObject`; reaches syscall(s) `NtUserDragObject`.
 
 - **Internal Behavior / Modes:** Thin forwarding/tail-call wrapper delegating directly to inner implementation.
 - **Direct Callees:** `win32u!NtUserDragObject`
@@ -9023,7 +9023,7 @@ if (res.has_value() && (*res != 0)) { /* consume *res */ }
 
 **Kind:** `Function` | **Ordinal:** `1716` | **RVA:** `0xAFC10` | **CC:** `stdcall` | **x86 stack:** `28B`
 
-Draws caption temp a within the Win32 USER subsystem (ANSI narrow-character variant); delegates to `user32!IsMetaFile`, `gdi32!GdiConvertAndCheckDC`, `user32!RtlCaptureAnsiString`, `win32u!NtUserDrawCaptionTemp`; reaches syscall(s) `NtUserDrawCaptionTemp`, `NtAlertThreadByThreadIdEx`, `NtAllocateVirtualMemory`.
+Routine `DrawCaptionTempA` in the USER windowing and input subsystem (`user32.dll`) renders caption temp (ANSI multi-byte variant); invokes `user32!IsMetaFile`, `gdi32!GdiConvertAndCheckDC`, `user32!RtlCaptureAnsiString`; reaches syscall(s) `NtUserDrawCaptionTemp`, `NtAlertThreadByThreadIdEx`.
 
 - **Internal Behavior / Modes:** Executes 4 conditional branch(es) and 0 loop(s) across ~35 decompiled lines.
 - **Direct Callees:** `user32!IsMetaFile`, `gdi32!GdiConvertAndCheckDC`, `user32!RtlCaptureAnsiString`, `win32u!NtUserDrawCaptionTemp`, `ntdll!RtlFreeHeap`
@@ -9032,11 +9032,11 @@ Draws caption temp a within the Win32 USER subsystem (ANSI narrow-character vari
 
 | # | Parameter | Type | Dir | Size (x64/x86) | Description |
 | ---: | :--- | :--- | :---: | :---: | :--- |
-| 0 | `contextValue` | `std::uintptr_t` | `in, opt` | `8/4B` | Value parameter (`std::uintptr_t`) specifying context value. |
+| 0 | `WindowHandle` | `std::uintptr_t` | `in, opt` | `8/4B` | `std::uintptr_t` argument forwarded by `DrawCaptionTempA` directly into `NtUserDrawCaptionTemp` (slot 0) during USER windowing processing. |
 | 1 | `hdc` | `HDC` | `in` | `8/4B` | Handle (`HDC`) identifying the target hdc. |
-| 2 | `contextValue2` | `std::uintptr_t` | `in, opt` | `8/4B` | Value parameter (`std::uintptr_t`) specifying context value2. |
-| 3 | `contextValue3` | `std::uintptr_t` | `in, opt` | `8/4B` | Value parameter (`std::uintptr_t`) specifying context value3. |
-| 4 | `contextValue4` | `std::uintptr_t` | `in, opt` | `8/4B` | Value parameter (`std::uintptr_t`) specifying context value4. |
+| 2 | `CaptionTempData` | `std::uintptr_t` | `in, opt` | `8/4B` | `std::uintptr_t` argument forwarded by `DrawCaptionTempA` directly into `NtUserDrawCaptionTemp` (slot 2) during USER windowing processing. |
+| 3 | `FontIndirectW` | `std::uintptr_t` | `in, opt` | `8/4B` | `std::uintptr_t` argument forwarded by `DrawCaptionTempA` directly into `NtUserDrawCaptionTemp` (slot 3) during USER windowing processing. |
+| 4 | `ObjectHandle` | `std::uintptr_t` | `in, opt` | `8/4B` | `std::uintptr_t` argument forwarded by `DrawCaptionTempA` directly into `NtUserDrawCaptionTemp` (slot 4) during USER windowing processing. |
 | 5 | `text` | `const char*` | `in` | `8/4B` | Pointer to a null-terminated narrow/ANSI/UTF-8 string specifying text. |
 | 6 | `value` | `std::int32_t` | `in` | `4/4B` | Value parameter (`std::int32_t`) specifying value. |
 
@@ -9051,7 +9051,7 @@ if (res.has_value()) { /* consume *res */ }
 
 **Kind:** `Function` | **Ordinal:** `1717` | **RVA:** `0xB5A10` | **CC:** `stdcall` | **x86 stack:** `28B`
 
-Draws caption temp w within the Win32 USER subsystem (UTF-16 wide-character variant); delegates to `user32!IsMetaFile`, `gdi32!GdiConvertAndCheckDC`, `ntdll!RtlInitUnicodeString`, `win32u!NtUserDrawCaptionTemp`; reaches syscall(s) `NtUserDrawCaptionTemp`.
+Routine `DrawCaptionTempW` in the USER windowing and input subsystem (`user32.dll`) renders caption temp (UTF-16 wide-character variant); invokes `user32!IsMetaFile`, `gdi32!GdiConvertAndCheckDC`, `ntdll!RtlInitUnicodeString`; reaches syscall(s) `NtUserDrawCaptionTemp`.
 
 - **Internal Behavior / Modes:** Executes 2 conditional branch(es) and 0 loop(s) across ~37 decompiled lines.
 - **Direct Callees:** `user32!IsMetaFile`, `gdi32!GdiConvertAndCheckDC`, `ntdll!RtlInitUnicodeString`, `win32u!NtUserDrawCaptionTemp`
@@ -9060,11 +9060,11 @@ Draws caption temp w within the Win32 USER subsystem (UTF-16 wide-character vari
 
 | # | Parameter | Type | Dir | Size (x64/x86) | Description |
 | ---: | :--- | :--- | :---: | :---: | :--- |
-| 0 | `contextValue` | `std::uintptr_t` | `in, opt` | `8/4B` | Value parameter (`std::uintptr_t`) specifying context value. |
+| 0 | `WindowHandle` | `std::uintptr_t` | `in, opt` | `8/4B` | `std::uintptr_t` argument forwarded by `DrawCaptionTempW` directly into `NtUserDrawCaptionTemp` (slot 0) during USER windowing processing. |
 | 1 | `hdc` | `HDC` | `in` | `8/4B` | Handle (`HDC`) identifying the target hdc. |
-| 2 | `contextValue2` | `std::uintptr_t` | `in, opt` | `8/4B` | Value parameter (`std::uintptr_t`) specifying context value2. |
-| 3 | `contextValue3` | `std::uintptr_t` | `in, opt` | `8/4B` | Value parameter (`std::uintptr_t`) specifying context value3. |
-| 4 | `contextValue4` | `std::uintptr_t` | `in, opt` | `8/4B` | Value parameter (`std::uintptr_t`) specifying context value4. |
+| 2 | `CaptionTempData` | `std::uintptr_t` | `in, opt` | `8/4B` | `std::uintptr_t` argument forwarded by `DrawCaptionTempW` directly into `NtUserDrawCaptionTemp` (slot 2) during USER windowing processing. |
+| 3 | `FontIndirectW` | `std::uintptr_t` | `in, opt` | `8/4B` | `std::uintptr_t` argument forwarded by `DrawCaptionTempW` directly into `NtUserDrawCaptionTemp` (slot 3) during USER windowing processing. |
+| 4 | `ObjectHandle` | `std::uintptr_t` | `in, opt` | `8/4B` | `std::uintptr_t` argument forwarded by `DrawCaptionTempW` directly into `NtUserDrawCaptionTemp` (slot 4) during USER windowing processing. |
 | 5 | `sourceString` | `wchar_t*` | `in` | `8/4B` | Pointer to a writable UTF-16LE wide-character buffer for source string. |
 | 6 | `value` | `std::int32_t` | `in` | `4/4B` | Value parameter (`std::int32_t`) specifying value. |
 
@@ -9128,7 +9128,7 @@ if (res.has_value() && (*res != 0)) { /* consume *res */ }
 
 **Kind:** `Function` | **Ordinal:** `1720` | **RVA:** `0x458F0` | **CC:** `stdcall` | **x86 stack:** `16B`
 
-Draws frame within the Win32 USER subsystem; delegates to `gdi32!PolyPatBlt`.
+Routine `DrawFrame` in the USER windowing and input subsystem (`user32.dll`) renders frame; invokes `gdi32!PolyPatBlt`.
 
 - **Internal Behavior / Modes:** Executes 1 conditional branch(es) and 0 loop(s) across ~42 decompiled lines.
 - **Direct Callees:** `gdi32!PolyPatBlt`
@@ -9264,7 +9264,7 @@ bool ExampleDrawMenuBar(HWND parent)
 
 **Kind:** `Function` | **Ordinal:** `1725` | **RVA:** `0xA3000` | **CC:** `stdcall` | **x86 stack:** `20B`
 
-Draws menu bar temp within the Win32 USER subsystem; delegates to `user32!AreUserModeMenusEnabled`, `user32!Menus::MenuLifetimeGuard::MenuLifetimeGuard`, `win32u!NtUserDrawMenuBarTemp`, `user32!Menus::MenuLifetimeGuard::~MenuLifetimeGuard`; reaches syscall(s) `NtUserDrawMenuBarTemp`.
+Routine `DrawMenuBarTemp` in the USER windowing and input subsystem (`user32.dll`) renders menu bar temp; invokes `user32!AreUserModeMenusEnabled`, `user32!Menus::MenuLifetimeGuard::MenuLifetimeGuard`, `win32u!NtUserDrawMenuBarTemp`; reaches syscall(s) `NtUserDrawMenuBarTemp`.
 
 - **Internal Behavior / Modes:** Executes 1 conditional branch(es) and 0 loop(s) across ~15 decompiled lines.
 - **Direct Callees:** `user32!AreUserModeMenusEnabled`, `user32!Menus::MenuLifetimeGuard::MenuLifetimeGuard`, `win32u!NtUserDrawMenuBarTemp`, `user32!Menus::MenuLifetimeGuard::~MenuLifetimeGuard`, `user32!DrawMenuBarTempOld`
@@ -9472,9 +9472,9 @@ Build 26340 `Desktop Window Manager` constant-return stub for `get dx rgn` in `u
 
 | # | Parameter | Type | Dir | Size (x64/x86) | Description |
 | ---: | :--- | :--- | :---: | :---: | :--- |
-| 0 | `unused1` | `std::uintptr_t` | `in` | `8/4B` | Value parameter (`std::uintptr_t`) specifying unused1. |
-| 1 | `unused2` | `std::uintptr_t` | `in` | `8/4B` | Value parameter (`std::uintptr_t`) specifying unused2. |
-| 2 | `unused3` | `std::uintptr_t` | `in` | `8/4B` | Value parameter (`std::uintptr_t`) specifying unused3. |
+| 0 | `reservedAbiField` | `std::uintptr_t` | `in` | `8/4B` | Reserved `std::uintptr_t` ABI slot not read by `DwmGetDxRgn` in USER windowing; callers should pass zero for calling-convention compatibility. |
+| 1 | `reservedAbiFieldPrimary` | `std::uintptr_t` | `in` | `8/4B` | Reserved `std::uintptr_t` ABI slot not read by `DwmGetDxRgn` in USER windowing; callers should pass zero for calling-convention compatibility. |
+| 2 | `reservedAbiFieldSecondary` | `std::uintptr_t` | `in` | `8/4B` | Reserved `std::uintptr_t` ABI slot not read by `DwmGetDxRgn` in USER windowing; callers should pass zero for calling-convention compatibility. |
 
 - **Returns:** Returns `std::int32_t`.
 - **Status and boundary behavior** None observed in Build 26340 binary control flow (direct scalar/pointer return).
@@ -9487,7 +9487,7 @@ if (res.has_value() && (*res != 0)) { /* consume *res */ }
 
 **Kind:** `Function` | **Ordinal:** `1732` | **RVA:** `0x44500` | **CC:** `stdcall` | **x86 stack:** `24B`
 
-Retrieves dx shared surface within the Desktop Window Manager; delegates to `win32u!NtUserHwndQueryRedirectionInfo`; reaches syscall(s) `NtUserHwndQueryRedirectionInfo`.
+Routine `DwmGetDxSharedSurface` in the USER windowing and input subsystem (`user32.dll`) implements dwm get dx shared surface; invokes `win32u!NtUserHwndQueryRedirectionInfo`; reaches syscall(s) `NtUserHwndQueryRedirectionInfo`.
 
 - **Internal Behavior / Modes:** Validates nullable/required pointer parameter(s) before body execution.
 - **Direct Callees:** `win32u!NtUserHwndQueryRedirectionInfo`
@@ -9497,11 +9497,11 @@ Retrieves dx shared surface within the Desktop Window Manager; delegates to `win
 
 | # | Parameter | Type | Dir | Size (x64/x86) | Description |
 | ---: | :--- | :--- | :---: | :---: | :--- |
-| 0 | `contextValue` | `std::uintptr_t` | `in, opt` | `8/4B` | Value parameter (`std::uintptr_t`) specifying context value. |
+| 0 | `WindowHandle` | `std::uintptr_t` | `in, opt` | `8/4B` | `std::uintptr_t` argument forwarded by `DwmGetDxSharedSurface` directly into `NtUserHwndQueryRedirectionInfo` (slot 0) during USER windowing processing. |
 | 1 | `outQword` | `std::uint64_t*` | `out` | `8/4B` | Pointer (`std::uint64_t*`) to caller-supplied storage receiving out qword on output. |
 | 2 | `outQword2` | `std::uint64_t*` | `out` | `8/4B` | Pointer (`std::uint64_t*`) to caller-supplied storage receiving out qword2 on output. |
-| 3 | `outValue` | `std::uint32_t*` | `out` | `8/4B` | Pointer (`std::uint32_t*`) to caller-supplied storage receiving out value on output. |
-| 4 | `outValue2` | `std::uint32_t*` | `out` | `8/4B` | Pointer (`std::uint32_t*`) to caller-supplied storage receiving out value2 on output. |
+| 3 | `windowValueOut` | `std::uint32_t*` | `out` | `8/4B` | Writable `std::uint32_t*` destination populated by `DwmGetDxSharedSurface` with USER windowing output data. |
+| 4 | `windowValueOutPrimary` | `std::uint32_t*` | `out` | `8/4B` | Writable `std::uint32_t*` destination populated by `DwmGetDxSharedSurface` with USER windowing output data. |
 | 5 | `outQword3` | `std::uint64_t*` | `out` | `8/4B` | Pointer (`std::uint64_t*`) to caller-supplied storage receiving out qword3 on output. |
 
 - **Returns:** Returns `std::uintptr_t`.
@@ -9520,7 +9520,7 @@ if (res.has_value()) { /* consume *res */ }
 
 **Kind:** `Function` | **Ordinal:** `1733` | **RVA:** `0x71F90` | **CC:** `stdcall` | **x86 stack:** `0B`
 
-Retrieves remote session occlusion event within the Desktop Window Manager; delegates to `win32u!NtUserDwmGetRemoteSessionOcclusionEvent`; reaches syscall(s) `NtUserDwmGetRemoteSessionOcclusionEvent`.
+Routine `DwmGetRemoteSessionOcclusionEvent` in the USER windowing and input subsystem (`user32.dll`) implements dwm get remote session occlusion event; invokes `win32u!NtUserDwmGetRemoteSessionOcclusionEvent`; reaches syscall(s) `NtUserDwmGetRemoteSessionOcclusionEvent`.
 
 - **Internal Behavior / Modes:** Thin forwarding/tail-call wrapper delegating directly to inner implementation.
 - **Direct Callees:** `win32u!NtUserDwmGetRemoteSessionOcclusionEvent`
@@ -9539,7 +9539,7 @@ if (res.has_value()) { /* consume *res */ }
 
 **Kind:** `Function` | **Ordinal:** `1734` | **RVA:** `0x71FA0` | **CC:** `stdcall` | **x86 stack:** `0B`
 
-Retrieves remote session occlusion state within the Desktop Window Manager; delegates to `win32u!NtUserDwmGetRemoteSessionOcclusionState`; reaches syscall(s) `NtUserDwmGetRemoteSessionOcclusionState`.
+Routine `DwmGetRemoteSessionOcclusionState` in the USER windowing and input subsystem (`user32.dll`) implements dwm get remote session occlusion state; invokes `win32u!NtUserDwmGetRemoteSessionOcclusionState`; reaches syscall(s) `NtUserDwmGetRemoteSessionOcclusionState`.
 
 - **Internal Behavior / Modes:** Thin forwarding/tail-call wrapper delegating directly to inner implementation.
 - **Direct Callees:** `win32u!NtUserDwmGetRemoteSessionOcclusionState`
@@ -9558,7 +9558,7 @@ if (res.has_value()) { /* consume *res */ }
 
 **Kind:** `Function` | **Ordinal:** `1735` | **RVA:** `0x71FB0` | **CC:** `stdcall` | **x86 stack:** `0B`
 
-Executes Desktop Window Manager `kernel shutdown` operation in `user32.dll`; delegates to `win32u!NtUserDwmKernelShutdown`; reaches syscall(s) `NtUserDwmKernelShutdown`.
+Routine `DwmKernelShutdown` in the USER windowing and input subsystem (`user32.dll`) implements dwm kernel shutdown; invokes `win32u!NtUserDwmKernelShutdown`; reaches syscall(s) `NtUserDwmKernelShutdown`.
 
 - **Internal Behavior / Modes:** Thin forwarding/tail-call wrapper delegating directly to inner implementation.
 - **Direct Callees:** `win32u!NtUserDwmKernelShutdown`
@@ -9576,7 +9576,7 @@ if (res.has_value()) { /* consume *res */ }
 
 **Kind:** `Function` | **Ordinal:** `1736` | **RVA:** `0x71FC0` | **CC:** `stdcall` | **x86 stack:** `0B`
 
-Executes Desktop Window Manager `kernel startup` operation in `user32.dll`; delegates to `win32u!NtUserDwmKernelStartup`; reaches syscall(s) `NtUserDwmKernelStartup`.
+Routine `DwmKernelStartup` in the USER windowing and input subsystem (`user32.dll`) implements dwm kernel startup; invokes `win32u!NtUserDwmKernelStartup`; reaches syscall(s) `NtUserDwmKernelStartup`.
 
 - **Internal Behavior / Modes:** Thin forwarding/tail-call wrapper delegating directly to inner implementation.
 - **Direct Callees:** `win32u!NtUserDwmKernelStartup`
@@ -9594,7 +9594,7 @@ if (res.has_value()) { /* consume *res */ }
 
 **Kind:** `Function` | **Ordinal:** `1737` | **RVA:** `0x67E00` | **CC:** `stdcall` | **x86 stack:** `4B`
 
-Locks screen updates within the Desktop Window Manager; delegates to `win32u!NtUserDwmLockScreenUpdates`; reaches syscall(s) `NtUserDwmLockScreenUpdates`.
+Routine `DwmLockScreenUpdates` in the USER windowing and input subsystem (`user32.dll`) implements dwm lock screen updates; invokes `win32u!NtUserDwmLockScreenUpdates`; reaches syscall(s) `NtUserDwmLockScreenUpdates`.
 
 - **Internal Behavior / Modes:** Thin forwarding/tail-call wrapper delegating directly to inner implementation.
 - **Direct Callees:** `win32u!NtUserDwmLockScreenUpdates`
@@ -9617,7 +9617,7 @@ if (res.has_value()) { /* consume *res */ }
 
 **Kind:** `Function` | **Ordinal:** `1738` | **RVA:** `0x71FD0` | **CC:** `stdcall` | **x86 stack:** `8B`
 
-Validates window within the Desktop Window Manager; delegates to `win32u!NtUserDwmValidateWindow`; reaches syscall(s) `NtUserDwmValidateWindow`.
+Routine `DwmValidateWindow` in the USER windowing and input subsystem (`user32.dll`) implements dwm validate window; invokes `win32u!NtUserDwmValidateWindow`; reaches syscall(s) `NtUserDwmValidateWindow`.
 
 - **Internal Behavior / Modes:** Thin forwarding/tail-call wrapper delegating directly to inner implementation.
 - **Direct Callees:** `win32u!NtUserDwmValidateWindow`
@@ -9641,7 +9641,7 @@ if (res.has_value()) { /* consume *res */ }
 
 **Kind:** `Function` | **Ordinal:** `2680` | **RVA:** `0x71FE0` | **CC:** `stdcall` | **x86 stack:** `4B`
 
-Executes Desktop Window Manager `window notifications enabled` operation in `user32.dll`; delegates to `win32u!NtUserDwmWindowNotificationsEnabled`; reaches syscall(s) `NtUserDwmWindowNotificationsEnabled`.
+Routine `DwmWindowNotificationsEnabled` in the USER windowing and input subsystem (`user32.dll`) implements dwm window notifications enabled; invokes `win32u!NtUserDwmWindowNotificationsEnabled`; reaches syscall(s) `NtUserDwmWindowNotificationsEnabled`.
 
 - **Internal Behavior / Modes:** Thin forwarding/tail-call wrapper delegating directly to inner implementation.
 - **Direct Callees:** `win32u!NtUserDwmWindowNotificationsEnabled`
@@ -9663,7 +9663,7 @@ if (res.has_value()) { /* consume *res */ }
 
 **Kind:** `Function` | **Ordinal:** `1739` | **RVA:** `0x3C2D0` | **CC:** `stdcall` | **x86 stack:** `20B`
 
-Executes Win32 USER subsystem `edit wnd proc` operation in `user32.dll`; delegates to `user32!ECGetText`, `user32!ECCutText`, `user32!MLEditWndProc`, `user32!SLEditWndProc`; reaches syscall(s) `NtUserGetThreadState`.
+Routine `EditWndProc` in the USER windowing and input subsystem (`user32.dll`) implements edit wnd proc; invokes `user32!ECGetText`, `user32!ECCutText`, `user32!MLEditWndProc`; reaches syscall(s) `NtUserGetThreadState`.
 
 - **Internal Behavior / Modes:** Accesses per-thread `TEB` state (`NtCurrentTeb()`); Checks flag/bitmask branch(es): `Src & 0x2000`.
 - **Direct Callees:** `user32!ECGetText`, `user32!ECCutText`, `user32!MLEditWndProc`, `user32!SLEditWndProc`, `user32!ECSetText`, `user32!ECNcCreate`, `user32!ECSetFont`, `user32!ECEnableDisableIME`, `user32!ECNcDestroyHandler`, `user32!ECClearText`
@@ -9782,7 +9782,7 @@ if (res.has_value() && (*res != 0)) { /* consume *res */ }
 
 **Kind:** `Function` | **Ordinal:** `1744` | **RVA:** `0x72040` | **CC:** `stdcall` | **x86 stack:** `0B`
 
-Enables one core transform mode within the Win32 USER subsystem; delegates to `win32u!NtEnableOneCoreTransformMode` (enables one core transform mode within the NT executive; invoked by `user32!NtEnableOneCoreTransformMode_0`); reaches syscall(s) `NtEnableOneCoreTransformMode`.
+Routine `EnableOneCoreTransformMode` in the USER windowing and input subsystem (`user32.dll`) enables one core transform mode; invokes `win32u!NtEnableOneCoreTransformMode`; reaches syscall(s) `NtEnableOneCoreTransformMode`.
 
 - **Internal Behavior / Modes:** Thin forwarding/tail-call wrapper delegating directly to inner implementation.
 - **Direct Callees:** `win32u!NtEnableOneCoreTransformMode`
@@ -9830,7 +9830,7 @@ bool ExampleEnableScrollBar(HWND control)
 
 **Kind:** `Function` | **Ordinal:** `1746` | **RVA:** `0x6F360` | **CC:** `stdcall` | **x86 stack:** `4B`
 
-Enables session for mmcss within the Win32 USER subsystem; delegates to `win32u!NtUserEnableSessionForMMCSS` (enables session for mmcss within the USER window manager; delegates to `win32k!W32GetSessionState`); reaches syscall(s) `NtUserEnableSessionForMMCSS`.
+Routine `EnableSessionForMMCSS` in the USER windowing and input subsystem (`user32.dll`) enables session for MMCSS; invokes `win32u!NtUserEnableSessionForMMCSS`; reaches syscall(s) `NtUserEnableSessionForMMCSS`.
 
 - **Internal Behavior / Modes:** Thin forwarding/tail-call wrapper delegating directly to inner implementation.
 - **Direct Callees:** `win32u!NtUserEnableSessionForMMCSS`
@@ -9852,7 +9852,7 @@ if (res.has_value()) { /* consume *res */ }
 
 **Kind:** `Function` | **Ordinal:** `2818` | **RVA:** `0x72070` | **CC:** `stdcall` | **Min Build:** `26340`
 
-Enables synchronized layout within the Win32 USER subsystem; delegates to `win32u!NtUserEnableSynchronizedLayout`; reaches syscall(s) `NtUserEnableSynchronizedLayout`.
+Routine `EnableSynchronizedLayout` in the USER windowing and input subsystem (`user32.dll`) enables synchronized layout; invokes `win32u!NtUserEnableSynchronizedLayout`; reaches syscall(s) `NtUserEnableSynchronizedLayout`.
 
 - **Internal Behavior / Modes:** Thin forwarding/tail-call wrapper delegating directly to inner implementation.
 - **Direct Callees:** `win32u!NtUserEnableSynchronizedLayout`
@@ -9902,7 +9902,7 @@ bool ExampleEnableWindow(HWND disabledChild)
 
 **Kind:** `Function` | **Ordinal:** `2804` | **RVA:** `0x720B0` | **CC:** `stdcall` | **x86 stack:** `12B`
 
-Enables window shell window management behavior within the Win32 USER subsystem; delegates to `win32u!NtUserEnableWindowShellWindowManagementBehavior`; reaches syscall(s) `NtUserEnableWindowShellWindowManagementBehavior`.
+Routine `EnableWindowShellWindowManagementBehavior` in the USER windowing and input subsystem (`user32.dll`) enables window shell window management behavior; invokes `win32u!NtUserEnableWindowShellWindowManagementBehavior`; reaches syscall(s) `NtUserEnableWindowShellWindowManagementBehavior`.
 
 - **Internal Behavior / Modes:** Thin forwarding/tail-call wrapper delegating directly to inner implementation.
 - **Direct Callees:** `win32u!NtUserEnableWindowShellWindowManagementBehavior`
@@ -9914,7 +9914,7 @@ Enables window shell window management behavior within the Win32 USER subsystem;
 | ---: | :--- | :--- | :---: | :---: | :--- |
 | 0 | `windowHandle` | `HWND` | `in` | `8/4B` | Handle (`HWND`) identifying the target window handle. |
 | 1 | `flags` | `std::uintptr_t` | `in` | `8/4B` | Bitmask or mode selector (`std::uintptr_t`) controlling flags behavior. |
-| 2 | `parameter` | `std::uintptr_t` | `in` | `8/4B` | Value parameter (`std::uintptr_t`) specifying parameter. |
+| 2 | `windowControl` | `std::uintptr_t` | `in` | `8/4B` | `std::uintptr_t` USER windowing argument consumed by `EnableWindowShellWindowManagementBehavior` when dispatching through `NtUserEnableWindowShellWindowManagementBehavior`. |
 
 - **Returns:** Returns `std::int32_t`.
 - **Status and boundary behavior** Propagates return/error status from invoked callee(s).
@@ -9950,7 +9950,7 @@ if (res.has_value() && (*res != 0)) { /* consume *res */ }
 
 **Kind:** `Function` | **Ordinal:** `1749` | **RVA:** `0x720C0` | **CC:** `stdcall` | **x86 stack:** `8B`
 
-Completes defer window pos ex within the Win32 USER subsystem; delegates to `win32u!NtUserEndDeferWindowPosEx`; reaches syscall(s) `NtUserEndDeferWindowPosEx`.
+Routine `EndDeferWindowPosEx` in the USER windowing and input subsystem (`user32.dll`) completes defer window pos extended; invokes `win32u!NtUserEndDeferWindowPosEx`; reaches syscall(s) `NtUserEndDeferWindowPosEx`.
 
 - **Internal Behavior / Modes:** Thin forwarding/tail-call wrapper delegating directly to inner implementation.
 - **Direct Callees:** `win32u!NtUserEndDeferWindowPosEx`
@@ -9959,8 +9959,8 @@ Completes defer window pos ex within the Win32 USER subsystem; delegates to `win
 
 | # | Parameter | Type | Dir | Size (x64/x86) | Description |
 | ---: | :--- | :--- | :---: | :---: | :--- |
-| 0 | `contextValue` | `std::uintptr_t` | `in, opt` | `8/4B` | Value parameter (`std::uintptr_t`) specifying context value. |
-| 1 | `contextValue2` | `std::uintptr_t` | `in, opt` | `8/4B` | Value parameter (`std::uintptr_t`) specifying context value2. |
+| 0 | `__int64` | `std::uintptr_t` | `in, opt` | `8/4B` | `std::uintptr_t` argument (`__int64`) recovered from cross-module export declaration for USER windowing routine `EndDeferWindowPosEx`. |
+| 1 | `__int64Primary` | `std::uintptr_t` | `in, opt` | `8/4B` | `std::uintptr_t` argument (`__int64Primary`) recovered from cross-module export declaration for USER windowing routine `EndDeferWindowPosEx`. |
 
 - **Returns:** Returns `std::int32_t`.
 - **Status and boundary behavior** Propagates return/error status from invoked callee(s).
@@ -10071,7 +10071,7 @@ if (res.has_value() && (*res != 0)) { /* consume *res */ }
 
 **Kind:** `Function` | **Ordinal:** `2686` | **RVA:** `0x720E0` | **CC:** `stdcall` | **x86 stack:** `16B`
 
-Enters move size loop within the Win32 USER subsystem; delegates to `win32u!NtUserEnterMoveSizeLoop`; reaches syscall(s) `NtUserEnterMoveSizeLoop`.
+Routine `EnterMoveSizeLoop` in the USER windowing and input subsystem (`user32.dll`) enters move size loop; invokes `win32u!NtUserEnterMoveSizeLoop`; reaches syscall(s) `NtUserEnterMoveSizeLoop`.
 
 - **Internal Behavior / Modes:** Thin forwarding/tail-call wrapper delegating directly to inner implementation.
 - **Direct Callees:** `win32u!NtUserEnterMoveSizeLoop`
@@ -10095,7 +10095,7 @@ if (res.has_value() && (*res != 0)) { /* consume *res */ }
 
 **Kind:** `Function` | **Ordinal:** `1754` | **RVA:** `0xA7170` | **CC:** `stdcall` | **x86 stack:** `4B`
 
-Enters reader mode helper within the Win32 USER subsystem; delegates to `user32!ValidateHwnd`, `user32!FScrollEnabled`, `user32!EnterReaderMode`.
+Routine `EnterReaderModeHelper` in the USER windowing and input subsystem (`user32.dll`) enters reader mode helper; invokes `user32!ValidateHwnd`, `user32!FScrollEnabled`, `user32!EnterReaderMode`.
 
 - **Internal Behavior / Modes:** Validates nullable/required pointer parameter(s) before body execution.
 - **Direct Callees:** `user32!ValidateHwnd`, `user32!FScrollEnabled`, `user32!EnterReaderMode`
@@ -10627,7 +10627,7 @@ if (res.has_value() && (*res != 0)) { /* consume *res */ }
 
 **Kind:** `Function` | **Ordinal:** `1776` | **RVA:** `0xAEAE0` | **CC:** `stdcall` | **x86 stack:** `16B` | [Microsoft Learn](https://learn.microsoft.com/en-us/windows/win32/api/winuser/nf-winuser-evaluateproximitytopolygon)
 
-Returns the score of a polygon as the probable touch target (compared to all other polygons that intersect the touch contact area) and an adjusted touch point within the polygon.
+Returns the score of a polygon as the probable touch target (compared to all other polygons that intersect the touch contact area) and an adjusted touch point across the polygon.
 
 - **Internal Behavior / Modes:** Checks flag/bitmask branch(es): `idx3 & 0xFFFFFFFE`; Reports failure details via thread-local `SetLastError` / `RtlSetLastWin32Error`.
 - **Direct Callees:** `ntdll!memset`, `user32!_ValidatePointerTargetingInput`, `user32!TouchTargetingCreateContact`, `user32!TouchTargetingIntersectSegment`, `user32!TouchTargetingSnapToSegment`, `user32!TouchTargetingRank`, `user32!PtInRect`, `ntdll!RtlSetLastWin32Error`
@@ -10653,7 +10653,7 @@ if (res.has_value() && (*res != 0)) { /* consume *res */ }
 
 **Kind:** `Function` | **Ordinal:** `1777` | **RVA:** `0x366F0` | **CC:** `stdcall` | **x86 stack:** `12B` | [Microsoft Learn](https://learn.microsoft.com/en-us/windows/win32/api/winuser/nf-winuser-evaluateproximitytorect)
 
-Returns the score of a rectangle as the probable touch target, compared to all other rectangles that intersect the touch contact area, and an adjusted touch point within the rectangle.
+Returns the score of a rectangle as the probable touch target, compared to all other rectangles that intersect the touch contact area, and an adjusted touch point across the rectangle.
 
 - **Internal Behavior / Modes:** Reports failure details via thread-local `SetLastError` / `RtlSetLastWin32Error`; Validates nullable/required pointer parameter(s) before body execution.
 - **Direct Callees:** `ntdll!memset`, `user32!_ValidatePointerTargetingInput`, `user32!PtInRect`, `ntdll!RtlSetLastWin32Error`, `user32!TouchTargetingCreateContact`, `user32!TouchTargetingRankForRect`
@@ -10955,7 +10955,7 @@ if (res.has_value() && (*res != 0)) { /* consume *res */ }
 
 **Kind:** `Function` | **Ordinal:** `1789` | **RVA:** `0x72130` | **CC:** `stdcall` | **x86 stack:** `8B`
 
-Executes Win32 USER subsystem `frost crashed window` operation in `user32.dll`; delegates to `win32u!NtUserFrostCrashedWindow`; reaches syscall(s) `NtUserFrostCrashedWindow`.
+Routine `FrostCrashedWindow` in the USER windowing and input subsystem (`user32.dll`) implements frost crashed window; invokes `win32u!NtUserFrostCrashedWindow`; reaches syscall(s) `NtUserFrostCrashedWindow`.
 
 - **Internal Behavior / Modes:** Thin forwarding/tail-call wrapper delegating directly to inner implementation.
 - **Direct Callees:** `win32u!NtUserFrostCrashedWindow`
@@ -11104,7 +11104,7 @@ bool ExampleGetAncestor(HWND child, HWND root)
 
 **Kind:** `Function` | **Ordinal:** `1795` | **RVA:** `0x10F00` | **CC:** `stdcall` | **x86 stack:** `8B`
 
-Retrieves app compat flags within the Win32 USER subsystem; delegates to `win32u!NtUserGetThreadState`; reaches syscall(s) `NtUserGetThreadState`.
+Routine `GetAppCompatFlags` in the USER windowing and input subsystem (`user32.dll`) retrieves app compat flags; invokes `win32u!NtUserGetThreadState`; reaches syscall(s) `NtUserGetThreadState`.
 
 - **Internal Behavior / Modes:** Accesses per-thread `TEB` state (`NtCurrentTeb()`); Validates nullable/required pointer parameter(s) before body execution.
 - **Direct Callees:** `win32u!NtUserGetThreadState`
@@ -11128,7 +11128,7 @@ if (res.has_value()) { /* consume *res */ }
 
 **Kind:** `Function` | **Ordinal:** `1796` | **RVA:** `0x6100` | **CC:** `stdcall` | **x86 stack:** `4B`
 
-Retrieves app compat flags2 within the Win32 USER subsystem; delegates to `win32u!NtUserGetThreadState`; reaches syscall(s) `NtUserGetThreadState`.
+Routine `GetAppCompatFlags2` in the USER windowing and input subsystem (`user32.dll`) retrieves app compat flags 2; invokes `win32u!NtUserGetThreadState`; reaches syscall(s) `NtUserGetThreadState`.
 
 - **Internal Behavior / Modes:** Accesses per-thread `TEB` state (`NtCurrentTeb()`).
 - **Direct Callees:** `win32u!NtUserGetThreadState`
@@ -11670,7 +11670,7 @@ if (res.has_value() && (*res != 0)) { /* consume *res */ }
 
 **Kind:** `Function` | **Ordinal:** `1817` | **RVA:** `0x721B0` | **CC:** `stdcall` | **x86 stack:** `8B`
 
-Retrieves clipboard access token within the Win32 USER subsystem; delegates to `win32u!NtUserGetClipboardAccessToken`; reaches syscall(s) `NtUserGetClipboardAccessToken`.
+Routine `GetClipboardAccessToken` in the USER windowing and input subsystem (`user32.dll`) retrieves clipboard access token; invokes `win32u!NtUserGetClipboardAccessToken`; reaches syscall(s) `NtUserGetClipboardAccessToken`.
 
 - **Internal Behavior / Modes:** Thin forwarding/tail-call wrapper delegating directly to inner implementation.
 - **Direct Callees:** `win32u!NtUserGetClipboardAccessToken`
@@ -11680,7 +11680,7 @@ Retrieves clipboard access token within the Win32 USER subsystem; delegates to `
 
 | # | Parameter | Type | Dir | Size (x64/x86) | Description |
 | ---: | :--- | :--- | :---: | :---: | :--- |
-| 0 | `outputPointer` | `void*` | `out` | `8/4B` | Pointer (`void*`) to caller-supplied storage receiving output pointer on output. |
+| 0 | `windowResultPtr` | `void*` | `out` | `8/4B` | Writable `void*` destination populated by `GetClipboardAccessToken` with USER windowing output data. |
 | 1 | `desiredAccess` | `std::uint32_t` | `in` | `4/4B` | Bitmask of `ACCESS_MASK` rights requested for the operation. |
 
 - **Returns:** Returns `std::uintptr_t`.
@@ -11770,7 +11770,7 @@ if (res.has_value() && (*res != 0)) { /* consume *res */ }
 
 **Kind:** `Function` | **Ordinal:** `2668` | **RVA:** `0x721C0` | **CC:** `stdcall` | **x86 stack:** `8B`
 
-Retrieves clipboard metadata within the Win32 USER subsystem; delegates to `win32u!NtUserGetClipboardMetadata`; reaches syscall(s) `NtUserGetClipboardMetadata`.
+Routine `GetClipboardMetadata` in the USER windowing and input subsystem (`user32.dll`) retrieves clipboard metadata; invokes `win32u!NtUserGetClipboardMetadata`; reaches syscall(s) `NtUserGetClipboardMetadata`.
 
 - **Internal Behavior / Modes:** Thin forwarding/tail-call wrapper delegating directly to inner implementation.
 - **Direct Callees:** `win32u!NtUserGetClipboardMetadata`
@@ -11904,7 +11904,7 @@ if (res.has_value() && (*res != 0)) { /* consume *res */ }
 
 **Kind:** `Function` | **Ordinal:** `2683` | **RVA:** `0xB1ED0` | **CC:** `stdcall` | **x86 stack:** `0B`
 
-Retrieves current monitor topology id within the Win32 USER subsystem; delegates to `win32u!ABI_Get_currentMonitorTopologyId`.
+Routine `GetCurrentMonitorTopologyId` in the USER windowing and input subsystem (`user32.dll`) retrieves current monitor topology id; invokes `win32u!ABI_Get_currentMonitorTopologyId`.
 
 - **Internal Behavior / Modes:** Thin forwarding/tail-call wrapper delegating directly to inner implementation.
 - **Direct Callees:** `win32u!ABI_Get_currentMonitorTopologyId`
@@ -11940,7 +11940,7 @@ if (res.has_value()) { /* consume *res */ }
 
 **Kind:** `Function` | **Ordinal:** `1827` | **RVA:** `0x51930` | **CC:** `stdcall` | **x86 stack:** `20B`
 
-Retrieves cursor frame info within the Win32 USER subsystem; delegates to `user32!LoadIcoCur`, `win32u!NtUserGetCursorFrameInfo`; reaches syscall(s) `NtUserGetCursorFrameInfo`.
+Routine `GetCursorFrameInfo` in the USER windowing and input subsystem (`user32.dll`) retrieves cursor frame info; invokes `user32!LoadIcoCur`, `win32u!NtUserGetCursorFrameInfo`; reaches syscall(s) `NtUserGetCursorFrameInfo`.
 
 - **Internal Behavior / Modes:** Validates nullable/required pointer parameter(s) before body execution.
 - **Direct Callees:** `user32!LoadIcoCur`, `win32u!NtUserGetCursorFrameInfo`
@@ -11950,11 +11950,11 @@ Retrieves cursor frame info within the Win32 USER subsystem; delegates to `user3
 
 | # | Parameter | Type | Dir | Size (x64/x86) | Description |
 | ---: | :--- | :--- | :---: | :---: | :--- |
-| 0 | `contextValue` | `std::uintptr_t` | `in, opt` | `8/4B` | Value parameter (`std::uintptr_t`) specifying context value. |
-| 1 | `contextValue2` | `std::uintptr_t` | `in, opt` | `8/4B` | Value parameter (`std::uintptr_t`) specifying context value2. |
+| 0 | `windowTarget` | `std::uintptr_t` | `in, opt` | `8/4B` | `std::uintptr_t` argument forwarded by `GetCursorFrameInfo` directly into `NtUserGetCursorFrameInfo` (slot 0) during USER windowing processing. |
+| 1 | `sourceString` | `std::uintptr_t` | `in, opt` | `8/4B` | `std::uintptr_t` argument forwarded by `GetCursorFrameInfo` directly into `LoadIcoCur` (slot 1) during USER windowing processing. |
 | 2 | `flags` | `std::uint32_t` | `in` | `4/4B` | Bitmask or mode selector (`std::uint32_t`) controlling flags behavior. |
-| 3 | `contextValue3` | `std::uintptr_t` | `in, opt` | `8/4B` | Value parameter (`std::uintptr_t`) specifying context value3. |
-| 4 | `contextValue4` | `std::uintptr_t` | `in, opt` | `8/4B` | Value parameter (`std::uintptr_t`) specifying context value4. |
+| 3 | `windowExtent` | `std::uintptr_t` | `in, opt` | `8/4B` | `std::uintptr_t` argument forwarded by `GetCursorFrameInfo` directly into `NtUserGetCursorFrameInfo` (slot 2) during USER windowing processing. |
+| 4 | `windowContext` | `std::uintptr_t` | `in, opt` | `8/4B` | `std::uintptr_t` argument forwarded by `GetCursorFrameInfo` directly into `NtUserGetCursorFrameInfo` (slot 3) during USER windowing processing. |
 
 - **Returns:** Returns `std::uintptr_t`.
 - **Status and boundary behavior** Propagates return/error status from invoked callee(s).
@@ -12073,7 +12073,7 @@ bool ExampleGetDCEx(HWND window)
 
 **Kind:** `Function` | **Ordinal:** `1832` | **RVA:** `0x72220` | **CC:** `stdcall` | **x86 stack:** `8B`
 
-Retrieves d composition hwnd bitmap within the Win32 USER subsystem; delegates to `win32u!NtUserGetDCompositionHwndBitmap`; reaches syscall(s) `NtUserGetDCompositionHwndBitmap`.
+Routine `GetDCompositionHwndBitmap` in the USER windowing and input subsystem (`user32.dll`) retrieves d composition window bitmap; invokes `win32u!NtUserGetDCompositionHwndBitmap`; reaches syscall(s) `NtUserGetDCompositionHwndBitmap` and returns object handle.
 
 - **Internal Behavior / Modes:** Thin forwarding/tail-call wrapper delegating directly to inner implementation.
 - **Direct Callees:** `win32u!NtUserGetDCompositionHwndBitmap`
@@ -12084,7 +12084,7 @@ Retrieves d composition hwnd bitmap within the Win32 USER subsystem; delegates t
 | # | Parameter | Type | Dir | Size (x64/x86) | Description |
 | ---: | :--- | :--- | :---: | :---: | :--- |
 | 0 | `windowHandle` | `HWND` | `in` | `8/4B` | Handle (`HWND`) identifying the target window handle. |
-| 1 | `outputPointer` | `void*` | `out` | `8/4B` | Pointer (`void*`) to caller-supplied storage receiving output pointer on output. |
+| 1 | `windowResultPtr` | `void*` | `out` | `8/4B` | Writable `void*` destination populated by `GetDCompositionHwndBitmap` with USER windowing output data. |
 
 - **Returns:** `HANDLE`: valid handle/pointer on success, or `nullptr` on failure.
 - **Possible Error / Status Codes:** `STATUS_INVALID_PARAMETER`
@@ -12097,7 +12097,7 @@ if (res.has_value() && (*res != nullptr)) { /* consume *res */ }
 
 **Kind:** `Function` | **Ordinal:** `1833` | **RVA:** `0x72230` | **CC:** `stdcall` | **x86 stack:** `8B`
 
-Retrieves desktop id within the Win32 USER subsystem; delegates to `win32u!NtUserGetDesktopID`; reaches syscall(s) `NtUserGetDesktopID`.
+Routine `GetDesktopID` in the USER windowing and input subsystem (`user32.dll`) retrieves desktop ID; invokes `win32u!NtUserGetDesktopID`; reaches syscall(s) `NtUserGetDesktopID`.
 
 - **Internal Behavior / Modes:** Thin forwarding/tail-call wrapper delegating directly to inner implementation.
 - **Direct Callees:** `win32u!NtUserGetDesktopID`
@@ -12399,7 +12399,7 @@ bool ExampleGetDlgItemTextW(HWND parent)
 
 **Kind:** `Function` | **Ordinal:** `1845` | **RVA:** `0x72260` | **CC:** `stdcall` | **x86 stack:** `0B` | [Microsoft Learn](https://learn.microsoft.com/en-us/windows/win32/api/winuser/nf-winuser-getdoubleclicktime)
 
-Retrieves the current double-click time for the mouse. A double-click is a series of two clicks of the mouse button, the second occurring within a specified time after the first.
+Retrieves the current double-click time for the mouse. A double-click is a series of two clicks of the mouse button, the second occurring across a specified time after the first.
 
 - **Internal Behavior / Modes:** Thin forwarding/tail-call wrapper delegating directly to inner implementation.
 - **Direct Callees:** `win32u!NtUserGetDoubleClickTime`
@@ -12418,7 +12418,7 @@ if (res.has_value()) { /* consume *res */ }
 
 **Kind:** `Function` | **Ordinal:** `1846` | **RVA:** `0x7A430` | **CC:** `stdcall` | **x86 stack:** `4B`
 
-Retrieves dpi awareness context for process within the Win32 USER subsystem; delegates to `win32u!NtUserGetProcessDpiAwarenessContext`; reaches syscall(s) `NtUserGetProcessDpiAwarenessContext`.
+Routine `GetDpiAwarenessContextForProcess` in the USER windowing and input subsystem (`user32.dll`) retrieves DPI awareness context for process; invokes `win32u!NtUserGetProcessDpiAwarenessContext`; reaches syscall(s) `NtUserGetProcessDpiAwarenessContext`.
 
 - **Internal Behavior / Modes:** Straight-line execution (~7 decompiled lines, zero internal branches).
 - **Direct Callees:** `win32u!NtUserGetProcessDpiAwarenessContext`
@@ -12440,7 +12440,7 @@ if (res.has_value()) { /* consume *res */ }
 
 **Kind:** `Function` | **Ordinal:** `1847` | **RVA:** `0x4A720` | **CC:** `stdcall` | **x86 stack:** `16B`
 
-Retrieves dpi for monitor internal within the Win32 USER subsystem; delegates to `win32u!NtUserGetDpiForMonitor`; reaches syscall(s) `NtUserGetDpiForMonitor`, `NtAlertThreadByThreadIdEx`, `NtQueryVirtualMemory`; propagates failure codes via `SetLastError()`.
+Routine `GetDpiForMonitorInternal` in the USER windowing and input subsystem (`user32.dll`) retrieves DPI for monitor internal; invokes `win32u!NtUserGetDpiForMonitor`, `ntdll!RtlSetLastWin32Error`; reaches syscall(s) `NtUserGetDpiForMonitor`, `NtAlertThreadByThreadIdEx`.
 
 - **Internal Behavior / Modes:** Reports failure details via thread-local `SetLastError` / `RtlSetLastWin32Error`.
 - **Direct Callees:** `win32u!NtUserGetDpiForMonitor`, `ntdll!RtlSetLastWin32Error`
@@ -12514,7 +12514,7 @@ bool ExampleGetDpiForWindow(HWND parent, HWND child)
 
 **Kind:** `Function` | **Ordinal:** `1850` | **RVA:** `0x7A450` | **CC:** `stdcall` | **x86 stack:** `4B` | [Microsoft Learn](https://learn.microsoft.com/en-us/windows/win32/api/winuser/nf-winuser-getdpifromdpiawarenesscontext)
 
-Retrieves the DPI from a given DPI_AWARENESS_CONTEXT handle. This enables you to determine the DPI of a thread without needed to examine a window created within that thread.
+Retrieves the DPI from a given DPI_AWARENESS_CONTEXT handle. This enables you to determine the DPI of a thread without needed to examine a window created across that thread.
 
 - **Internal Behavior / Modes:** Validates nullable/required pointer parameter(s) before body execution.
 - **Direct Callees:** `user32!ValidateDpiAwarenessContextEx`
@@ -12535,7 +12535,7 @@ if (res.has_value()) { /* consume *res */ }
 
 **Kind:** `Function` | **Ordinal:** `1851` | **RVA:** `0x72270` | **CC:** `stdcall` | **x86 stack:** `8B`
 
-Retrieves extended pointer device property within the Win32 USER subsystem; delegates to `win32u!NtUserGetExtendedPointerDeviceProperty`; reaches syscall(s) `NtUserGetExtendedPointerDeviceProperty`.
+Routine `GetExtendedPointerDeviceProperty` in the USER windowing and input subsystem (`user32.dll`) retrieves extended pointer device property; invokes `win32u!NtUserGetExtendedPointerDeviceProperty`; reaches syscall(s) `NtUserGetExtendedPointerDeviceProperty`.
 
 - **Internal Behavior / Modes:** Thin forwarding/tail-call wrapper delegating directly to inner implementation.
 - **Direct Callees:** `win32u!NtUserGetExtendedPointerDeviceProperty`
@@ -12702,7 +12702,7 @@ if (res.has_value() && (*res != 0)) { /* consume *res */ }
 
 **Kind:** `Function` | **Ordinal:** `1858` | **RVA:** `0x722A0` | **CC:** `stdcall` | **x86 stack:** `8B`
 
-Retrieves gui resources within the Win32 USER subsystem; delegates to `win32u!NtUserGetGuiResources`; reaches syscall(s) `NtUserGetGuiResources`.
+Routine `GetGuiResources` in the USER windowing and input subsystem (`user32.dll`) retrieves gui resources; invokes `win32u!NtUserGetGuiResources`; reaches syscall(s) `NtUserGetGuiResources`.
 
 - **Internal Behavior / Modes:** Thin forwarding/tail-call wrapper delegating directly to inner implementation.
 - **Direct Callees:** `win32u!NtUserGetGuiResources`
@@ -12797,7 +12797,7 @@ if (res.has_value() && (*res != 0)) { /* consume *res */ }
 
 **Kind:** `Function` | **Ordinal:** `1862` | **RVA:** `0xB4300` | **CC:** `stdcall` | **x86 stack:** `0B`
 
-Retrieves input desktop within the Win32 USER subsystem; delegates to `win32u!NtUserGetInputDesktop` (retrieves input desktop within the USER window manager; delegates to `win32kfull!_GetInputDesktop`; synchronizes via `EnterCrit`); reaches syscall(s) `NtUserGetInputDesktop`.
+Routine `GetInputDesktop` in the USER windowing and input subsystem (`user32.dll`) retrieves input desktop; invokes `win32u!NtUserGetInputDesktop`; reaches syscall(s) `NtUserGetInputDesktop`.
 
 - **Internal Behavior / Modes:** Thin forwarding/tail-call wrapper delegating directly to inner implementation.
 - **Direct Callees:** `win32u!NtUserGetInputDesktop`
@@ -12815,7 +12815,7 @@ if (res.has_value()) { /* consume *res */ }
 
 **Kind:** `Function` | **Ordinal:** `1863` | **RVA:** `0x722C0` | **CC:** `stdcall` | **x86 stack:** `8B`
 
-Retrieves input locale info within the Win32 USER subsystem; delegates to `win32u!NtUserGetInputLocaleInfo`; reaches syscall(s) `NtUserGetInputLocaleInfo`.
+Routine `GetInputLocaleInfo` in the USER windowing and input subsystem (`user32.dll`) retrieves input locale info; invokes `win32u!NtUserGetInputLocaleInfo`; reaches syscall(s) `NtUserGetInputLocaleInfo`.
 
 - **Internal Behavior / Modes:** Thin forwarding/tail-call wrapper delegating directly to inner implementation.
 - **Direct Callees:** `win32u!NtUserGetInputLocaleInfo`
@@ -12858,7 +12858,7 @@ if (res.has_value() && (*res != 0)) { /* consume *res */ }
 
 **Kind:** `Function` | **Ordinal:** `1865` | **RVA:** `0x760F0` | **CC:** `stdcall` | **x86 stack:** `12B`
 
-Retrieves internal window pos within the Win32 USER subsystem; delegates to `win32u!NtUserGetWindowPlacement`; reaches syscall(s) `NtUserGetWindowPlacement`.
+Routine `GetInternalWindowPos` in the USER windowing and input subsystem (`user32.dll`) retrieves internal window pos; invokes `win32u!NtUserGetWindowPlacement`; reaches syscall(s) `NtUserGetWindowPlacement`.
 
 - **Internal Behavior / Modes:** Validates nullable/required pointer parameter(s) before body execution.
 - **Direct Callees:** `win32u!NtUserGetWindowPlacement`
@@ -13222,7 +13222,7 @@ bool ExampleGetListBoxInfo(HWND multiColumnList, UINT expectedRows)
 
 **Kind:** `Function` | **Ordinal:** `1880` | **RVA:** `0x8B340` | **CC:** `stdcall` | **x86 stack:** `4B`
 
-Retrieves magnification desktop color effect within the Win32 USER subsystem; delegates to `win32u!NtUserMagGetContextInformation`; reaches syscall(s) `NtUserMagGetContextInformation`.
+Routine `GetMagnificationDesktopColorEffect` in the USER windowing and input subsystem (`user32.dll`) retrieves magnification desktop color effect; invokes `ntdll!memset`, `win32u!NtUserMagGetContextInformation`; reaches syscall(s) `NtUserMagGetContextInformation`.
 
 - **Internal Behavior / Modes:** Validates nullable/required pointer parameter(s) before body execution.
 - **Direct Callees:** `ntdll!memset`, `win32u!NtUserMagGetContextInformation`
@@ -13232,7 +13232,7 @@ Retrieves magnification desktop color effect within the Win32 USER subsystem; de
 
 | # | Parameter | Type | Dir | Size (x64/x86) | Description |
 | ---: | :--- | :--- | :---: | :---: | :--- |
-| 0 | `contextValue` | `std::uintptr_t` | `in, opt` | `8/4B` | Value parameter (`std::uintptr_t`) specifying context value. |
+| 0 | `windowState` | `std::uintptr_t` | `in, opt` | `8/4B` | `std::uintptr_t` structure address dereferenced by `GetMagnificationDesktopColorEffect` to read USER windowing fields. |
 
 - **Returns:** Returns `std::uintptr_t`.
 - **Possible Error / Status Codes:** `STATUS_INVALID_INFO_CLASS`, `STATUS_NO_MEMORY`, `STATUS_BUFFER_TOO_SMALL`, `STATUS_INVALID_PARAMETER`, `STATUS_INVALID_BUFFER_SIZE`
@@ -13245,7 +13245,7 @@ if (res.has_value()) { /* consume *res */ }
 
 **Kind:** `Function` | **Ordinal:** `1881` | **RVA:** `0x8B430` | **CC:** `stdcall` | **x86 stack:** `12B`
 
-Retrieves magnification desktop magnification within the Win32 USER subsystem; delegates to `win32u!NtUserMagGetContextInformation`; reaches syscall(s) `NtUserMagGetContextInformation`.
+Routine `GetMagnificationDesktopMagnification` in the USER windowing and input subsystem (`user32.dll`) retrieves magnification desktop magnification; invokes `win32u!NtUserMagGetContextInformation`; reaches syscall(s) `NtUserMagGetContextInformation`.
 
 - **Internal Behavior / Modes:** Executes 1 conditional branch(es) and 0 loop(s) across ~24 decompiled lines.
 - **Direct Callees:** `win32u!NtUserMagGetContextInformation`
@@ -13257,7 +13257,7 @@ Retrieves magnification desktop magnification within the Win32 USER subsystem; d
 | ---: | :--- | :--- | :---: | :---: | :--- |
 | 0 | `outQword` | `std::uint64_t*` | `out` | `8/4B` | Pointer (`std::uint64_t*`) to caller-supplied storage receiving out qword on output. |
 | 1 | `outInt` | `std::int32_t*` | `out` | `8/4B` | Pointer (`std::int32_t*`) to caller-supplied storage receiving out int on output. |
-| 2 | `outValue` | `std::uint32_t*` | `out` | `8/4B` | Pointer (`std::uint32_t*`) to caller-supplied storage receiving out value on output. |
+| 2 | `windowValueOut` | `std::uint32_t*` | `out` | `8/4B` | Writable `std::uint32_t*` destination populated by `GetMagnificationDesktopMagnification` with USER windowing output data. |
 
 - **Returns:** Returns `std::uintptr_t`.
 - **Possible Error / Status Codes:** `STATUS_INVALID_INFO_CLASS`, `STATUS_NO_MEMORY`, `STATUS_BUFFER_TOO_SMALL`, `STATUS_INVALID_PARAMETER`, `STATUS_INVALID_BUFFER_SIZE`
@@ -13273,7 +13273,7 @@ if (res.has_value()) { /* consume *res */ }
 
 **Kind:** `Function` | **Ordinal:** `1882` | **RVA:** `0x8B4D0` | **CC:** `stdcall` | **Min Build:** `26340`
 
-Retrieves magnification desktop monitor magnification within the Win32 USER subsystem; delegates to `user32!wil::details::FeatureImpl<...>::__private_IsEnabled`, `win32u!NtUserMagGetContextInformation`; reaches syscall(s) `NtUserMagGetContextInformation`.
+Routine `GetMagnificationDesktopMonitorMagnification` in the USER windowing and input subsystem (`user32.dll`) retrieves magnification desktop monitor magnification; invokes `user32!wil::details::FeatureImpl<...>::__private_IsEnabled`, `win32u!NtUserMagGetContextInformation`; reaches syscall(s) `NtUserMagGetContextInformation`.
 
 - **Internal Behavior / Modes:** Consults Windows feature-staging gate (`Feature_*` / WIL).
 - **Direct Callees:** `user32!wil::details::FeatureImpl<...>::__private_IsEnabled`, `win32u!NtUserMagGetContextInformation`
@@ -13302,7 +13302,7 @@ if (res.has_value() && (*res != 0)) { /* consume *res */ }
 
 **Kind:** `Function` | **Ordinal:** `1883` | **RVA:** `0x8B590` | **CC:** `stdcall` | **x86 stack:** `4B`
 
-Retrieves magnification desktop sampling mode within the Win32 USER subsystem; delegates to `win32u!NtUserMagGetContextInformation`; reaches syscall(s) `NtUserMagGetContextInformation`.
+Routine `GetMagnificationDesktopSamplingMode` in the USER windowing and input subsystem (`user32.dll`) retrieves magnification desktop sampling mode; invokes `win32u!NtUserMagGetContextInformation`; reaches syscall(s) `NtUserMagGetContextInformation`.
 
 - **Internal Behavior / Modes:** Executes 1 conditional branch(es) and 0 loop(s) across ~16 decompiled lines.
 - **Direct Callees:** `win32u!NtUserMagGetContextInformation`
@@ -13311,7 +13311,7 @@ Retrieves magnification desktop sampling mode within the Win32 USER subsystem; d
 
 | # | Parameter | Type | Dir | Size (x64/x86) | Description |
 | ---: | :--- | :--- | :---: | :---: | :--- |
-| 0 | `outValue` | `std::uint32_t*` | `out` | `8/4B` | Pointer (`std::uint32_t*`) to caller-supplied storage receiving out value on output. |
+| 0 | `windowValueOut` | `std::uint32_t*` | `out` | `8/4B` | Writable `std::uint32_t*` destination populated by `GetMagnificationDesktopSamplingMode` with USER windowing output data. |
 
 - **Returns:** Returns `std::uintptr_t`.
 - **Possible Error / Status Codes:** `STATUS_INVALID_INFO_CLASS`, `STATUS_NO_MEMORY`, `STATUS_BUFFER_TOO_SMALL`, `STATUS_INVALID_PARAMETER`, `STATUS_INVALID_BUFFER_SIZE`
@@ -13325,7 +13325,7 @@ if (res.has_value()) { /* consume *res */ }
 
 **Kind:** `Function` | **Ordinal:** `1884` | **RVA:** `0x8B5F0` | **CC:** `stdcall` | **Min Build:** `26340`
 
-Retrieves magnification input transform for monitor within the Win32 USER subsystem; delegates to `user32!wil::details::FeatureImpl<...>::__private_IsEnabled`, `win32u!NtUserMagGetContextInformation`, `user32!IsRectEmptyInl`; reaches syscall(s) `NtUserMagGetContextInformation`, `NtAlertThreadByThreadIdEx`, `NtQueryVirtualMemory`; propagates failure codes via `SetLastError()`.
+Routine `GetMagnificationInputTransformForMonitor` in the USER windowing and input subsystem (`user32.dll`) retrieves magnification input transform for monitor; invokes `user32!wil::details::FeatureImpl<...>::__private_IsEnabled`, `win32u!NtUserMagGetContextInformation`, `user32!IsRectEmptyInl`; reaches syscall(s) `NtUserMagGetContextInformation`, `NtAlertThreadByThreadIdEx`.
 
 - **Internal Behavior / Modes:** Reports failure details via thread-local `SetLastError` / `RtlSetLastWin32Error`; Consults Windows feature-staging gate (`Feature_*` / WIL).
 - **Direct Callees:** `user32!wil::details::FeatureImpl<...>::__private_IsEnabled`, `win32u!NtUserMagGetContextInformation`, `user32!IsRectEmptyInl`, `ntdll!RtlSetLastWin32Error`
@@ -13352,7 +13352,7 @@ if (res.has_value() && (*res != 0)) { /* consume *res */ }
 
 **Kind:** `Function` | **Ordinal:** `1885` | **RVA:** `0x72340` | **CC:** `stdcall` | **x86 stack:** `16B`
 
-Retrieves magnification lens ctx information within the Win32 USER subsystem; delegates to `win32u!NtUserMagGetContextInformation`; reaches syscall(s) `NtUserMagGetContextInformation`.
+Routine `GetMagnificationLensCtxInformation` in the USER windowing and input subsystem (`user32.dll`) retrieves magnification lens ctx information; invokes `win32u!NtUserMagGetContextInformation`; reaches syscall(s) `NtUserMagGetContextInformation`.
 
 - **Internal Behavior / Modes:** Thin forwarding/tail-call wrapper delegating directly to inner implementation.
 - **Direct Callees:** `win32u!NtUserMagGetContextInformation`
@@ -13365,7 +13365,7 @@ Retrieves magnification lens ctx information within the Win32 USER subsystem; de
 | 0 | `windowHandle` | `HWND` | `in` | `8/4B` | Handle (`HWND`) identifying the target window handle. |
 | 1 | `operationClass` | `std::uint32_t` | `in` | `4/4B` | Value parameter (`std::uint32_t`) specifying operation class. |
 | 2 | `inputBuffer` | `const void*` | `in` | `8/4B` | Read-only pointer (`const void*`) supplying input buffer input data. |
-| 3 | `outputPointer` | `void*` | `out` | `8/4B` | Pointer (`void*`) to caller-supplied storage receiving output pointer on output. |
+| 3 | `windowResultPtr` | `void*` | `out` | `8/4B` | Writable `void*` destination populated by `GetMagnificationLensCtxInformation` with USER windowing output data. |
 
 - **Returns:** Returns `std::uintptr_t`.
 - **Possible Error / Status Codes:** `STATUS_INVALID_INFO_CLASS`, `STATUS_NO_MEMORY`, `STATUS_BUFFER_TOO_SMALL`, `STATUS_INVALID_PARAMETER`, `STATUS_INVALID_BUFFER_SIZE`
@@ -14161,7 +14161,7 @@ if (res.has_value() && (*res != 0)) { /* consume *res */ }
 
 **Kind:** `Function` | **Ordinal:** `1916` | **RVA:** `0x723B0` | **CC:** `stdcall` | **x86 stack:** `8B`
 
-Retrieves pointer device input space within the Win32 USER subsystem; delegates to `win32u!NtUserGetPointerDeviceInputSpace`; reaches syscall(s) `NtUserGetPointerDeviceInputSpace`.
+Routine `GetPointerDeviceInputSpace` in the USER windowing and input subsystem (`user32.dll`) retrieves pointer device input space; invokes `win32u!NtUserGetPointerDeviceInputSpace`; reaches syscall(s) `NtUserGetPointerDeviceInputSpace`.
 
 - **Internal Behavior / Modes:** Thin forwarding/tail-call wrapper delegating directly to inner implementation.
 - **Direct Callees:** `win32u!NtUserGetPointerDeviceInputSpace`
@@ -14185,7 +14185,7 @@ if (res.has_value()) { /* consume *res */ }
 
 **Kind:** `Function` | **Ordinal:** `1917` | **RVA:** `0x723C0` | **CC:** `stdcall` | **x86 stack:** `8B`
 
-Retrieves pointer device orientation within the Win32 USER subsystem; delegates to `win32u!NtUserGetPointerDeviceOrientation`; reaches syscall(s) `NtUserGetPointerDeviceOrientation`.
+Routine `GetPointerDeviceOrientation` in the USER windowing and input subsystem (`user32.dll`) retrieves pointer device orientation; invokes `win32u!NtUserGetPointerDeviceOrientation`; reaches syscall(s) `NtUserGetPointerDeviceOrientation`.
 
 - **Internal Behavior / Modes:** Thin forwarding/tail-call wrapper delegating directly to inner implementation.
 - **Direct Callees:** `win32u!NtUserGetPointerDeviceOrientation`
@@ -14417,7 +14417,7 @@ if (res.has_value() && (*res != 0)) { /* consume *res */ }
 
 **Kind:** `Function` | **Ordinal:** `1925` | **RVA:** `0x72400` | **CC:** `stdcall` | **x86 stack:** `12B`
 
-Retrieves pointer frame times within the Win32 USER subsystem; delegates to `win32u!NtUserGetPointerFrameTimes`; reaches syscall(s) `NtUserGetPointerFrameTimes`.
+Routine `GetPointerFrameTimes` in the USER windowing and input subsystem (`user32.dll`) retrieves pointer frame times; invokes `win32u!NtUserGetPointerFrameTimes`; reaches syscall(s) `NtUserGetPointerFrameTimes`.
 
 - **Internal Behavior / Modes:** Thin forwarding/tail-call wrapper delegating directly to inner implementation.
 - **Direct Callees:** `win32u!NtUserGetPointerFrameTimes`
@@ -14496,7 +14496,7 @@ if (res.has_value() && (*res != 0)) { /* consume *res */ }
 
 **Kind:** `Function` | **Ordinal:** `2693` | **RVA:** `0x75EE0` | **CC:** `stdcall` | **x86 stack:** `12B`
 
-Retrieves pointer frame touchpad info within the Win32 USER subsystem; delegates to `win32u!NtUserGetPointerInfoList`; reaches syscall(s) `NtUserGetPointerInfoList`.
+Routine `GetPointerFrameTouchpadInfo` in the USER windowing and input subsystem (`user32.dll`) retrieves pointer frame touchpad info; invokes `win32u!NtUserGetPointerInfoList`; reaches syscall(s) `NtUserGetPointerInfoList`.
 
 - **Internal Behavior / Modes:** Thin forwarding/tail-call wrapper delegating directly to inner implementation.
 - **Direct Callees:** `win32u!NtUserGetPointerInfoList`
@@ -14521,7 +14521,7 @@ if (res.has_value() && (*res != 0)) { /* consume *res */ }
 
 **Kind:** `Function` | **Ordinal:** `2694` | **RVA:** `0x75F30` | **CC:** `stdcall` | **x86 stack:** `16B`
 
-Retrieves pointer frame touchpad info history within the Win32 USER subsystem; delegates to `win32u!NtUserGetPointerInfoList`; reaches syscall(s) `NtUserGetPointerInfoList`.
+Routine `GetPointerFrameTouchpadInfoHistory` in the USER windowing and input subsystem (`user32.dll`) retrieves pointer frame touchpad info history; invokes `win32u!NtUserGetPointerInfoList`; reaches syscall(s) `NtUserGetPointerInfoList`.
 
 - **Internal Behavior / Modes:** Thin forwarding/tail-call wrapper delegating directly to inner implementation.
 - **Direct Callees:** `win32u!NtUserGetPointerInfoList`
@@ -14531,9 +14531,9 @@ Retrieves pointer frame touchpad info history within the Win32 USER subsystem; d
 
 | # | Parameter | Type | Dir | Size (x64/x86) | Description |
 | ---: | :--- | :--- | :---: | :---: | :--- |
-| 0 | `contextValue` | `std::uintptr_t` | `in, opt` | `8/4B` | Value parameter (`std::uintptr_t`) specifying context value. |
-| 1 | `contextValue2` | `std::uintptr_t` | `in, opt` | `8/4B` | Value parameter (`std::uintptr_t`) specifying context value2. |
-| 2 | `contextValue3` | `std::uintptr_t` | `in, opt` | `8/4B` | Value parameter (`std::uintptr_t`) specifying context value3. |
+| 0 | `PointerId` | `std::uintptr_t` | `in, opt` | `8/4B` | `std::uintptr_t` argument forwarded by `GetPointerFrameTouchpadInfoHistory` directly into `NtUserGetPointerInfoList` (slot 0) during USER windowing processing. |
+| 1 | `EntriesCount` | `std::uintptr_t` | `in, opt` | `8/4B` | `std::uintptr_t` argument forwarded by `GetPointerFrameTouchpadInfoHistory` directly into `NtUserGetPointerInfoList` (slot 5) during USER windowing processing. |
+| 2 | `PointerCount` | `std::uintptr_t` | `in, opt` | `8/4B` | `std::uintptr_t` argument forwarded by `GetPointerFrameTouchpadInfoHistory` directly into `NtUserGetPointerInfoList` (slot 6) during USER windowing processing. |
 | 3 | `address` | `POINTER_TOUCH_INFO*` | `in` | `8/4B` | Value parameter (`std::uintptr_t`) specifying address. |
 
 - **Returns:** Returns `std::uintptr_t`.
@@ -14722,7 +14722,7 @@ if (res.has_value() && (*res != 0)) { /* consume *res */ }
 
 **Kind:** `Function` | **Ordinal:** `2691` | **RVA:** `0x75F70` | **CC:** `stdcall` | **x86 stack:** `8B`
 
-Retrieves pointer touchpad info within the Win32 USER subsystem; delegates to `win32u!NtUserGetPointerInfoList`; reaches syscall(s) `NtUserGetPointerInfoList`.
+Routine `GetPointerTouchpadInfo` in the USER windowing and input subsystem (`user32.dll`) retrieves pointer touchpad info; invokes `win32u!NtUserGetPointerInfoList`; reaches syscall(s) `NtUserGetPointerInfoList`.
 
 - **Internal Behavior / Modes:** Straight-line execution (~12 decompiled lines, zero internal branches).
 - **Direct Callees:** `win32u!NtUserGetPointerInfoList`
@@ -14746,7 +14746,7 @@ if (res.has_value() && (*res != 0)) { /* consume *res */ }
 
 **Kind:** `Function` | **Ordinal:** `2692` | **RVA:** `0x75FD0` | **CC:** `stdcall` | **x86 stack:** `12B`
 
-Retrieves pointer touchpad info history within the Win32 USER subsystem; delegates to `win32u!NtUserGetPointerInfoList`; reaches syscall(s) `NtUserGetPointerInfoList`.
+Routine `GetPointerTouchpadInfoHistory` in the USER windowing and input subsystem (`user32.dll`) retrieves pointer touchpad info history; invokes `win32u!NtUserGetPointerInfoList`; reaches syscall(s) `NtUserGetPointerInfoList`.
 
 - **Internal Behavior / Modes:** Thin forwarding/tail-call wrapper delegating directly to inner implementation.
 - **Direct Callees:** `win32u!NtUserGetPointerInfoList`
@@ -14844,7 +14844,7 @@ if (res.has_value() && (*res != 0)) { /* consume *res */ }
 
 **Kind:** `Function` | **Ordinal:** `1938` | **RVA:** `0x4DCF0` | **CC:** `stdcall` | **x86 stack:** `8B`
 
-Retrieves process dpi awareness internal within the Win32 USER subsystem; delegates to `win32u!NtUserGetProcessDpiAwarenessContext`; reaches syscall(s) `NtUserGetProcessDpiAwarenessContext`, `NtAlertThreadByThreadIdEx`, `NtQueryVirtualMemory`; propagates failure codes via `SetLastError()`.
+Routine `GetProcessDpiAwarenessInternal` in the USER windowing and input subsystem (`user32.dll`) retrieves process DPI awareness internal; invokes `win32u!NtUserGetProcessDpiAwarenessContext`, `ntdll!RtlSetLastWin32Error`; reaches syscall(s) `NtUserGetProcessDpiAwarenessContext`, `NtAlertThreadByThreadIdEx`.
 
 - **Internal Behavior / Modes:** Reports failure details via thread-local `SetLastError` / `RtlSetLastWin32Error`.
 - **Direct Callees:** `win32u!NtUserGetProcessDpiAwarenessContext`, `ntdll!RtlSetLastWin32Error`
@@ -14854,7 +14854,7 @@ Retrieves process dpi awareness internal within the Win32 USER subsystem; delega
 
 | # | Parameter | Type | Dir | Size (x64/x86) | Description |
 | ---: | :--- | :--- | :---: | :---: | :--- |
-| 0 | `contextValue` | `std::uintptr_t` | `in, opt` | `8/4B` | Value parameter (`std::uintptr_t`) specifying context value. |
+| 0 | `Handle` | `std::uintptr_t` | `in, opt` | `8/4B` | `std::uintptr_t` argument forwarded by `GetProcessDpiAwarenessInternal` directly into `NtUserGetProcessDpiAwarenessContext` (slot 0) during USER windowing processing. |
 | 1 | `outInt` | `std::int32_t*` | `out` | `8/4B` | Pointer (`std::int32_t*`) to caller-supplied storage receiving out int on output. |
 
 - **Returns:** `std::int32_t`: non-zero on success; `0` on failure with `GetLastError()` populated.
@@ -14869,7 +14869,7 @@ if (res.has_value() && (*res != 0)) { /* consume *res */ }
 
 **Kind:** `Function` | **Ordinal:** `2521` | **RVA:** `0x72440` | **CC:** `stdcall` | **x86 stack:** `8B`
 
-Retrieves process ui context information within the Win32 USER subsystem; delegates to `win32u!NtUserGetProcessUIContextInformation`; reaches syscall(s) `NtUserGetProcessUIContextInformation`.
+Routine `GetProcessUIContextInformation` in the USER windowing and input subsystem (`user32.dll`) retrieves process UI context information; invokes `win32u!NtUserGetProcessUIContextInformation`; reaches syscall(s) `NtUserGetProcessUIContextInformation`.
 
 - **Internal Behavior / Modes:** Thin forwarding/tail-call wrapper delegating directly to inner implementation.
 - **Direct Callees:** `win32u!NtUserGetProcessUIContextInformation`
@@ -14912,7 +14912,7 @@ if (res.has_value()) { /* consume *res */ }
 
 **Kind:** `Function` | **Ordinal:** `1940` | **RVA:** `0xB4340` | **CC:** `stdcall` | **x86 stack:** `0B`
 
-Retrieves progman window within the Win32 USER subsystem; delegates to `win32u!NtUserGetThreadState`; reaches syscall(s) `NtUserGetThreadState`.
+Routine `GetProgmanWindow` in the USER windowing and input subsystem (`user32.dll`) retrieves progman window; invokes `win32u!NtUserGetThreadState`; reaches syscall(s) `NtUserGetThreadState`.
 
 - **Internal Behavior / Modes:** Accesses per-thread `TEB` state (`NtCurrentTeb()`).
 - **Direct Callees:** `win32u!NtUserGetThreadState`
@@ -15169,7 +15169,7 @@ if (res.has_value() && (*res != 0)) { /* consume *res */ }
 
 **Kind:** `Function` | **Ordinal:** `1950` | **RVA:** `0x2BA20` | **CC:** `stdcall` | **x86 stack:** `12B`
 
-Retrieves reason title from reason code within the Win32 USER subsystem; delegates to `user32!BuildReasonArray`, `user32!StringCchCopyW`, `user32!DestroyReasons`, `kernelbase!LoadStringBaseExW`; reaches syscall(s) `NtAlertThreadByThreadIdEx`, `NtAllocateVirtualMemory`, `NtContinueEx`.
+Routine `GetReasonTitleFromReasonCode` in the USER windowing and input subsystem (`user32.dll`) retrieves reason title from reason code; invokes `ntdll!memset`, `user32!BuildReasonArray`, `user32!StringCchCopyW`; reaches syscall(s) `NtAlertThreadByThreadIdEx`, `NtAllocateVirtualMemory`.
 
 - **Internal Behavior / Modes:** Validates nullable/required pointer parameter(s) before body execution.
 - **Direct Callees:** `ntdll!memset`, `user32!BuildReasonArray`, `user32!StringCchCopyW`, `user32!DestroyReasons`, `kernelbase!LoadStringBaseExW`
@@ -15343,7 +15343,7 @@ bool ExampleGetScrollRange(HWND control)
 
 **Kind:** `Function` | **Ordinal:** `1956` | **RVA:** `0x68030` | **CC:** `stdcall` | **x86 stack:** `4B`
 
-Retrieves send message receiver within the Win32 USER subsystem; delegates to `win32u!NtUserGetSendMessageReceiver`; reaches syscall(s) `NtUserGetSendMessageReceiver`.
+Routine `GetSendMessageReceiver` in the USER windowing and input subsystem (`user32.dll`) retrieves send message receiver; invokes `win32u!NtUserGetSendMessageReceiver`; reaches syscall(s) `NtUserGetSendMessageReceiver` and returns object handle.
 
 - **Internal Behavior / Modes:** Thin forwarding/tail-call wrapper delegating directly to inner implementation.
 - **Direct Callees:** `win32u!NtUserGetSendMessageReceiver`
@@ -15365,7 +15365,7 @@ if (res.has_value() && (*res != nullptr)) { /* consume *res */ }
 
 **Kind:** `Function` | **Ordinal:** `1957` | **RVA:** `0x5C3A0` | **CC:** `stdcall` | **x86 stack:** `0B`
 
-Retrieves shell change notify window within the Win32 USER subsystem; delegates to `win32u!NtUserGetThreadState`; reaches syscall(s) `NtUserGetThreadState`.
+Routine `GetShellChangeNotifyWindow` in the USER windowing and input subsystem (`user32.dll`) retrieves shell change notify window; invokes `win32u!NtUserGetThreadState`; reaches syscall(s) `NtUserGetThreadState` and returns object handle.
 
 - **Internal Behavior / Modes:** Accesses per-thread `TEB` state (`NtCurrentTeb()`); Validates nullable/required pointer parameter(s) before body execution.
 - **Direct Callees:** `win32u!NtUserGetThreadState`
@@ -15626,7 +15626,7 @@ if (res.has_value()) { /* consume *res */ }
 
 **Kind:** `Function` | **Ordinal:** `1968` | **RVA:** `0x63990` | **CC:** `stdcall` | **x86 stack:** `0B`
 
-Retrieves taskman window within the Win32 USER subsystem; delegates to `win32u!NtUserGetThreadState`; reaches syscall(s) `NtUserGetThreadState`.
+Routine `GetTaskmanWindow` in the USER windowing and input subsystem (`user32.dll`) retrieves taskman window; invokes `win32u!NtUserGetThreadState`; reaches syscall(s) `NtUserGetThreadState`.
 
 - **Internal Behavior / Modes:** Accesses per-thread `TEB` state (`NtCurrentTeb()`).
 - **Direct Callees:** `win32u!NtUserGetThreadState`
@@ -15735,7 +15735,7 @@ bool ExampleGetTitleBarInfo(HWND parent)
 
 **Kind:** `Function` | **Ordinal:** `1973` | **RVA:** `0x724F0` | **CC:** `stdcall` | **x86 stack:** `4B`
 
-Retrieves top level window within the Win32 USER subsystem; delegates to `win32u!NtUserGetTopLevelWindow` (retrieves top level window within the USER window manager; delegates to `win32kfull!_GetTopLevelWindow`; synchronizes via `EnterSharedCrit`); reaches syscall(s) `NtUserGetTopLevelWindow`.
+Routine `GetTopLevelWindow` in the USER windowing and input subsystem (`user32.dll`) retrieves top level window; invokes `win32u!NtUserGetTopLevelWindow`; reaches syscall(s) `NtUserGetTopLevelWindow`.
 
 - **Internal Behavior / Modes:** Thin forwarding/tail-call wrapper delegating directly to inner implementation.
 - **Direct Callees:** `win32u!NtUserGetTopLevelWindow`
@@ -15995,7 +15995,7 @@ if (res.has_value() && (*res != 0)) { /* consume *res */ }
 
 **Kind:** `Function` | **Ordinal:** `1983` | **RVA:** `0xB43C0` | **CC:** `stdcall` | **x86 stack:** `4B`
 
-Retrieves win station info within the Win32 USER subsystem; delegates to `win32u!NtUserGetWinStationInfo` (retrieves win station info within the USER window manager; delegates to `win32kfull!_GetWinStationInfo`; synchronizes via `EnterCrit`); reaches syscall(s) `NtUserGetWinStationInfo`.
+Routine `GetWinStationInfo` in the USER windowing and input subsystem (`user32.dll`) retrieves win station info; invokes `win32u!NtUserGetWinStationInfo`; reaches syscall(s) `NtUserGetWinStationInfo`.
 
 - **Internal Behavior / Modes:** Thin forwarding/tail-call wrapper delegating directly to inner implementation.
 - **Direct Callees:** `win32u!NtUserGetWinStationInfo`
@@ -16045,7 +16045,7 @@ bool ExampleGetWindow(HWND first, HWND second)
 
 **Kind:** `Function` | **Ordinal:** `1985` | **RVA:** `0x46260` | **CC:** `stdcall` | **x86 stack:** `8B`
 
-Retrieves window band within the Win32 USER subsystem; delegates to `user32!ValidateHwnd`; reaches syscall(s) `NtAlertThreadByThreadIdEx`, `NtQueryVirtualMemory`, `NtSetInformationThread`; propagates failure codes via `SetLastError()`.
+Routine `GetWindowBand` in the USER windowing and input subsystem (`user32.dll`) retrieves window band; invokes `user32!ValidateHwnd`, `ntdll!RtlSetLastWin32Error`; reaches syscall(s) `NtAlertThreadByThreadIdEx`, `NtQueryVirtualMemory`.
 
 - **Internal Behavior / Modes:** Reports failure details via thread-local `SetLastError` / `RtlSetLastWin32Error`; Validates nullable/required pointer parameter(s) before body execution.
 - **Direct Callees:** `user32!ValidateHwnd`, `ntdll!RtlSetLastWin32Error`
@@ -16069,7 +16069,7 @@ if (res.has_value() && (*res != 0)) { /* consume *res */ }
 
 **Kind:** `Function` | **Ordinal:** `1986` | **RVA:** `0x3F5D0` | **CC:** `stdcall` | **x86 stack:** `8B`
 
-Retrieves window composition attribute within the Win32 USER subsystem; delegates to `win32u!NtUserValidateHandleSecure`, `win32u!NtUserGetWindowCompositionAttribute`, `user32!IsAppCloaked`, `win32u!NtUserMapDesktopObject`; reaches syscall(s) `NtUserValidateHandleSecure`, `NtAlertThreadByThreadIdEx`, `NtQueryVirtualMemory`; propagates failure codes via `SetLastError()`.
+Routine `GetWindowCompositionAttribute` in the USER windowing and input subsystem (`user32.dll`) retrieves window composition attribute; invokes `win32u!NtUserValidateHandleSecure`, `ntdll!RtlSetLastWin32Error`, `win32u!NtUserGetWindowCompositionAttribute`; reaches syscall(s) `NtUserValidateHandleSecure`, `NtAlertThreadByThreadIdEx`.
 
 - **Internal Behavior / Modes:** Accesses per-thread `TEB` state (`NtCurrentTeb()`); Dispatches `switch (v12)` across 15 case(s) (incl. `2`, `3`, `4`, `6`, `7`, `9`); Maps `NTSTATUS` to Win32 error code via `RtlNtStatusToDosError`.
 - **Direct Callees:** `win32u!NtUserValidateHandleSecure`, `ntdll!RtlSetLastWin32Error`, `win32u!NtUserGetWindowCompositionAttribute`, `user32!IsAppCloaked`, `win32u!NtUserMapDesktopObject`, `ntdll!RtlNtStatusToDosError`
@@ -16093,7 +16093,7 @@ if (res.has_value() && (*res != 0)) { /* consume *res */ }
 
 **Kind:** `Function` | **Ordinal:** `1987` | **RVA:** `0x72530` | **CC:** `stdcall` | **x86 stack:** `8B`
 
-Retrieves window composition info within the Win32 USER subsystem; delegates to `win32u!NtUserGetWindowCompositionInfo`; reaches syscall(s) `NtUserGetWindowCompositionInfo`.
+Routine `GetWindowCompositionInfo` in the USER windowing and input subsystem (`user32.dll`) retrieves window composition info; invokes `win32u!NtUserGetWindowCompositionInfo`; reaches syscall(s) `NtUserGetWindowCompositionInfo`.
 
 - **Internal Behavior / Modes:** Thin forwarding/tail-call wrapper delegating directly to inner implementation.
 - **Direct Callees:** `win32u!NtUserGetWindowCompositionInfo`
@@ -16398,7 +16398,7 @@ bool ExampleGetWindowLongW(HWND child)
 
 **Kind:** `Function` | **Ordinal:** `1999` | **RVA:** `0x72570` | **CC:** `stdcall` | **x86 stack:** `8B`
 
-Retrieves window minimize rect within the Win32 USER subsystem; delegates to `win32u!NtUserGetWindowMinimizeRect`; reaches syscall(s) `NtUserGetWindowMinimizeRect`.
+Routine `GetWindowMinimizeRect` in the USER windowing and input subsystem (`user32.dll`) retrieves window minimize rect; invokes `win32u!NtUserGetWindowMinimizeRect`; reaches syscall(s) `NtUserGetWindowMinimizeRect`.
 
 - **Internal Behavior / Modes:** Thin forwarding/tail-call wrapper delegating directly to inner implementation.
 - **Direct Callees:** `win32u!NtUserGetWindowMinimizeRect`
@@ -16409,7 +16409,7 @@ Retrieves window minimize rect within the Win32 USER subsystem; delegates to `wi
 | # | Parameter | Type | Dir | Size (x64/x86) | Description |
 | ---: | :--- | :--- | :---: | :---: | :--- |
 | 0 | `windowHandle` | `HWND` | `in` | `8/4B` | Handle (`HWND`) identifying the target window handle. |
-| 1 | `outputPointer` | `void*` | `out` | `8/4B` | Pointer (`void*`) to caller-supplied storage receiving output pointer on output. |
+| 1 | `windowResultPtr` | `void*` | `out` | `8/4B` | Writable `void*` destination populated by `GetWindowMinimizeRect` with USER windowing output data. |
 
 - **Returns:** Returns `std::uintptr_t`.
 - **Status and boundary behavior** Propagates return/error status from invoked callee(s).
@@ -16422,7 +16422,7 @@ if (res.has_value()) { /* consume *res */ }
 
 **Kind:** `Function` | **Ordinal:** `2000` | **RVA:** `0xB5EF0` | **CC:** `stdcall` | **x86 stack:** `12B`
 
-Retrieves window module file name within the Win32 USER subsystem; delegates to `user32!ValidateHwnd`, `kernelbase!GetModuleFileNameA`; reaches syscall(s) `NtAlertThreadByThreadIdEx`, `NtAllocateVirtualMemory`, `NtContinueEx`.
+Routine `GetWindowModuleFileName` in the USER windowing and input subsystem (`user32.dll`) retrieves window module file name; invokes `user32!ValidateHwnd`, `kernelbase!GetModuleFileNameA`; reaches syscall(s) `NtAlertThreadByThreadIdEx`, `NtAllocateVirtualMemory`.
 
 - **Internal Behavior / Modes:** Validates nullable/required pointer parameter(s) before body execution.
 - **Direct Callees:** `user32!ValidateHwnd`, `kernelbase!GetModuleFileNameA`
@@ -16527,7 +16527,7 @@ bool ExampleGetWindowPlacement(HWND parent)
 
 **Kind:** `Function` | **Ordinal:** `2007` | **RVA:** `0xAF490` | **CC:** `stdcall` | **x86 stack:** `8B`
 
-Retrieves window process handle within the Win32 USER subsystem; delegates to `user32!GetWindowThreadProcessId`, `kernel32!OpenProcessStub`, `win32u!NtUserGetWindowProcessHandle`; reaches syscall(s) `NtAlertThreadByThreadIdEx`, `NtQueryVirtualMemory`, `NtSetInformationThread`.
+Routine `GetWindowProcessHandle` in the USER windowing and input subsystem (`user32.dll`) retrieves window process handle; invokes `user32!GetWindowThreadProcessId`, `kernel32!OpenProcessStub`, `win32u!NtUserGetWindowProcessHandle`; reaches syscall(s) `NtAlertThreadByThreadIdEx`, `NtQueryVirtualMemory` and returns object handle.
 
 - **Internal Behavior / Modes:** Validates nullable/required pointer parameter(s) before body execution.
 - **Direct Callees:** `user32!GetWindowThreadProcessId`, `kernel32!OpenProcessStub`, `win32u!NtUserGetWindowProcessHandle`
@@ -16637,7 +16637,7 @@ bool ExampleGetWindowRgnBox(HWND window)
 
 **Kind:** `Function` | **Ordinal:** `2012` | **RVA:** `0x72590` | **CC:** `stdcall` | **x86 stack:** `12B`
 
-Retrieves window rgn ex within the Win32 USER subsystem; delegates to `win32u!NtUserGetWindowRgnEx`; reaches syscall(s) `NtUserGetWindowRgnEx`.
+Routine `GetWindowRgnEx` in the USER windowing and input subsystem (`user32.dll`) retrieves window rgn extended; invokes `win32u!NtUserGetWindowRgnEx`; reaches syscall(s) `NtUserGetWindowRgnEx`.
 
 - **Internal Behavior / Modes:** Thin forwarding/tail-call wrapper delegating directly to inner implementation.
 - **Direct Callees:** `win32u!NtUserGetWindowRgnEx`
@@ -16829,7 +16829,7 @@ bool ExampleGetWindowWord(HWND childWithExtraBytes)
 
 **Kind:** `Function` | **Ordinal:** `2019` | **RVA:** `0x725A0` | **CC:** `stdcall` | **x86 stack:** `4B`
 
-Executes Win32 USER subsystem `ghost window from hung window` operation in `user32.dll`; delegates to `win32u!NtUserGhostWindowFromHungWindow`; reaches syscall(s) `NtUserGhostWindowFromHungWindow`.
+Routine `GhostWindowFromHungWindow` in the USER windowing and input subsystem (`user32.dll`) implements ghost window from hung window; invokes `win32u!NtUserGhostWindowFromHungWindow`; reaches syscall(s) `NtUserGhostWindowFromHungWindow` and returns object handle.
 
 - **Internal Behavior / Modes:** Thin forwarding/tail-call wrapper delegating directly to inner implementation.
 - **Direct Callees:** `win32u!NtUserGhostWindowFromHungWindow`
@@ -16912,7 +16912,7 @@ if (res.has_value() && (*res != 0)) { /* consume *res */ }
 
 **Kind:** `Function` | **Ordinal:** `2505` | **RVA:** `0x725B0` | **CC:** `stdcall` | **x86 stack:** `8B`
 
-Handles delegated input within the Win32 USER subsystem; delegates to `win32u!NtUserHandleDelegatedInput`; reaches syscall(s) `NtUserHandleDelegatedInput`.
+Routine `HandleDelegatedInput` in the USER windowing and input subsystem (`user32.dll`) handles delegated input; invokes `win32u!NtUserHandleDelegatedInput`; reaches syscall(s) `NtUserHandleDelegatedInput`.
 
 - **Internal Behavior / Modes:** Thin forwarding/tail-call wrapper delegating directly to inner implementation.
 - **Direct Callees:** `win32u!NtUserHandleDelegatedInput`
@@ -16985,7 +16985,7 @@ if (res.has_value() && (*res != 0)) { /* consume *res */ }
 
 **Kind:** `Function` | **Ordinal:** `2024` | **RVA:** `0x725D0` | **CC:** `stdcall` | **x86 stack:** `4B`
 
-Executes Win32 USER subsystem `hung window from ghost window` operation in `user32.dll`; delegates to `win32u!NtUserHungWindowFromGhostWindow`; reaches syscall(s) `NtUserHungWindowFromGhostWindow`.
+Routine `HungWindowFromGhostWindow` in the USER windowing and input subsystem (`user32.dll`) implements hung window from ghost window; invokes `win32u!NtUserHungWindowFromGhostWindow`; reaches syscall(s) `NtUserHungWindowFromGhostWindow` and returns object handle.
 
 - **Internal Behavior / Modes:** Thin forwarding/tail-call wrapper delegating directly to inner implementation.
 - **Direct Callees:** `win32u!NtUserHungWindowFromGhostWindow`
@@ -17008,7 +17008,7 @@ if (res.has_value() && (*res != nullptr)) { /* consume *res */ }
 
 **Kind:** `Function` | **Ordinal:** `2025` | **RVA:** `0xB01E0` | **CC:** `stdcall` | **x86 stack:** `8B`
 
-Executes Win32 USER subsystem `imp get imea` operation in `user32.dll`; operates directly in `user32.dll` with `2` parameter(s).
+Routine `IMPGetIMEA` in the USER windowing and input subsystem (`user32.dll`) implements IMP get IMEA, taking 2 argument(s) including `window`, `context`.
 
 - **Internal Behavior / Modes:** Straight-line execution (~7 decompiled lines, zero internal branches).
 - **Signature:** `std::int32_t CBNT_WINAPI IMPGetIMEA(HWND window, void* context)`
@@ -17029,7 +17029,7 @@ if (res.has_value() && (*res != 0)) { /* consume *res */ }
 
 **Kind:** `Function` | **Ordinal:** `2026` | **RVA:** `0xB0200` | **CC:** `stdcall` | **x86 stack:** `8B`
 
-Executes Win32 USER subsystem `imp get imew` operation in `user32.dll`; operates directly in `user32.dll` with `2` parameter(s).
+Routine `IMPGetIMEW` in the USER windowing and input subsystem (`user32.dll`) implements IMP get IMEW, taking 2 argument(s) including `window`, `context`.
 
 - **Internal Behavior / Modes:** Straight-line execution (~7 decompiled lines, zero internal branches).
 - **Signature:** `std::int32_t CBNT_WINAPI IMPGetIMEW(HWND window, void* context)`
@@ -17050,7 +17050,7 @@ if (res.has_value() && (*res != 0)) { /* consume *res */ }
 
 **Kind:** `Function` | **Ordinal:** `2027` | **RVA:** `0xB0220` | **CC:** `stdcall` | **x86 stack:** `4B`
 
-Executes Win32 USER subsystem `imp query imea` operation in `user32.dll`; operates directly in `user32.dll` with `1` parameter(s).
+Routine `IMPQueryIMEA` in the USER windowing and input subsystem (`user32.dll`) implements IMP query IMEA, taking 1 argument(s) including `objectContext`.
 
 - **Internal Behavior / Modes:** Straight-line execution (~7 decompiled lines, zero internal branches).
 - **Signature:** `std::int32_t CBNT_WINAPI IMPQueryIMEA(void* objectContext)`
@@ -17070,7 +17070,7 @@ if (res.has_value() && (*res != 0)) { /* consume *res */ }
 
 **Kind:** `Function` | **Ordinal:** `2028` | **RVA:** `0xB0240` | **CC:** `stdcall` | **x86 stack:** `4B`
 
-Executes Win32 USER subsystem `imp query imew` operation in `user32.dll`; operates directly in `user32.dll` with `1` parameter(s).
+Routine `IMPQueryIMEW` in the USER windowing and input subsystem (`user32.dll`) implements IMP query IMEW, taking 1 argument(s) including `objectContext`.
 
 - **Internal Behavior / Modes:** Straight-line execution (~7 decompiled lines, zero internal branches).
 - **Signature:** `std::int32_t CBNT_WINAPI IMPQueryIMEW(void* objectContext)`
@@ -17090,7 +17090,7 @@ if (res.has_value() && (*res != 0)) { /* consume *res */ }
 
 **Kind:** `Function` | **Ordinal:** `2029` | **RVA:** `0xB0260` | **CC:** `stdcall` | **x86 stack:** `8B`
 
-Executes Win32 USER subsystem `imp set imea` operation in `user32.dll`; operates directly in `user32.dll` with `2` parameter(s).
+Routine `IMPSetIMEA` in the USER windowing and input subsystem (`user32.dll`) implements IMP set IMEA, taking 2 argument(s) including `window`, `context`.
 
 - **Internal Behavior / Modes:** Straight-line execution (~7 decompiled lines, zero internal branches).
 - **Signature:** `std::int32_t CBNT_WINAPI IMPSetIMEA(HWND window, void* context)`
@@ -17111,7 +17111,7 @@ if (res.has_value() && (*res != 0)) { /* consume *res */ }
 
 **Kind:** `Function` | **Ordinal:** `2030` | **RVA:** `0xB0280` | **CC:** `stdcall` | **x86 stack:** `8B`
 
-Executes Win32 USER subsystem `imp set imew` operation in `user32.dll`; operates directly in `user32.dll` with `2` parameter(s).
+Routine `IMPSetIMEW` in the USER windowing and input subsystem (`user32.dll`) implements IMP set IMEW, taking 2 argument(s) including `window`, `context`.
 
 - **Internal Behavior / Modes:** Straight-line execution (~7 decompiled lines, zero internal branches).
 - **Signature:** `std::int32_t CBNT_WINAPI IMPSetIMEW(HWND window, void* context)`
@@ -17220,7 +17220,7 @@ if (res.has_value() && (*res != 0)) { /* consume *res */ }
 
 **Kind:** `Function` | **Ordinal:** `2035` | **RVA:** `0x725F0` | **CC:** `stdcall` | **x86 stack:** `8B`
 
-Executes Win32 USER subsystem `inherit window monitor` operation in `user32.dll`; delegates to `win32u!NtUserInheritWindowMonitor`; reaches syscall(s) `NtUserInheritWindowMonitor`.
+Routine `InheritWindowMonitor` in the USER windowing and input subsystem (`user32.dll`) implements inherit window monitor; invokes `win32u!NtUserInheritWindowMonitor`; reaches syscall(s) `NtUserInheritWindowMonitor`.
 
 - **Internal Behavior / Modes:** Thin forwarding/tail-call wrapper delegating directly to inner implementation.
 - **Direct Callees:** `win32u!NtUserInheritWindowMonitor`
@@ -17244,7 +17244,7 @@ if (res.has_value() && (*res != 0)) { /* consume *res */ }
 
 **Kind:** `Function` | **Ordinal:** `2036` | **RVA:** `0x53A80` | **CC:** `stdcall` | **x86 stack:** `0B`
 
-Initializes d manip hook within the Win32 USER subsystem; delegates to `win32u!NtUserGetDManipHookInitFunction`, `kernelbase!GetModuleHandleExW`, `kernelbase!WideCharToMultiByte`, `kernelbase!GetProcAddress`; reaches syscall(s) `NtUserGetDManipHookInitFunction`, `NtAlertThreadByThreadIdEx`, `NtQueryVirtualMemory`; synchronizes via `RtlEnterCriticalSection`.
+Routine `InitDManipHook` in the USER windowing and input subsystem (`user32.dll`) initializes d manip hook; invokes `ntdll!memset`, `win32u!NtUserGetDManipHookInitFunction`, `kernelbase!GetModuleHandleExW`; reaches syscall(s) `NtUserGetDManipHookInitFunction`, `NtAlertThreadByThreadIdEx`.
 
 - **Internal Behavior / Modes:** Performs multi-byte / UTF-16 character encoding conversion; Acquires synchronization primitive(s): `RtlEnterCriticalSection`.
 - **Synchronization / Locks:** `RtlEnterCriticalSection`, `Critical Section`
@@ -17263,7 +17263,7 @@ if (res.has_value() && (*res != 0)) { /* consume *res */ }
 
 **Kind:** `Function` | **Ordinal:** `2037` | **RVA:** `0x72620` | **CC:** `stdcall` | **x86 stack:** `8B`
 
-Initializes generic hid injection within the Win32 USER subsystem; delegates to `win32u!NtUserInitializeGenericHidInjection`; reaches syscall(s) `NtUserInitializeGenericHidInjection`.
+Routine `InitializeGenericHidInjection` in the USER windowing and input subsystem (`user32.dll`) initializes generic HID injection; invokes `win32u!NtUserInitializeGenericHidInjection`; reaches syscall(s) `NtUserInitializeGenericHidInjection`.
 
 - **Internal Behavior / Modes:** Thin forwarding/tail-call wrapper delegating directly to inner implementation.
 - **Direct Callees:** `win32u!NtUserInitializeGenericHidInjection`
@@ -17274,7 +17274,7 @@ Initializes generic hid injection within the Win32 USER subsystem; delegates to 
 | # | Parameter | Type | Dir | Size (x64/x86) | Description |
 | ---: | :--- | :--- | :---: | :---: | :--- |
 | 0 | `genericHidInjectionContext` | `std::uintptr_t` | `in, opt` | `8/4B` | Value parameter (`std::uintptr_t`) specifying generic hid injection context. |
-| 1 | `outputPointer` | `void*` | `out` | `8/4B` | Pointer (`void*`) to caller-supplied storage receiving output pointer on output. |
+| 1 | `windowResultPtr` | `void*` | `out` | `8/4B` | Writable `void*` destination populated by `InitializeGenericHidInjection` with USER windowing output data. |
 
 - **Returns:** Returns `std::uintptr_t`.
 - **Possible Error / Status Codes:** `STATUS_DEVICE_BUSY`
@@ -17287,7 +17287,7 @@ if (res.has_value()) { /* consume *res */ }
 
 **Kind:** `Function` | **Ordinal:** `2038` | **RVA:** `0x72630` | **CC:** `stdcall` | **x86 stack:** `28B`
 
-Initializes input device injection within the Win32 USER subsystem; delegates to `win32u!NtUserInitializeInputDeviceInjection`; reaches syscall(s) `NtUserInitializeInputDeviceInjection`.
+Routine `InitializeInputDeviceInjection` in the USER windowing and input subsystem (`user32.dll`) initializes input device injection; invokes `win32u!NtUserInitializeInputDeviceInjection`; reaches syscall(s) `NtUserInitializeInputDeviceInjection`.
 
 - **Internal Behavior / Modes:** Thin forwarding/tail-call wrapper delegating directly to inner implementation.
 - **Direct Callees:** `win32u!NtUserInitializeInputDeviceInjection`
@@ -17300,10 +17300,10 @@ Initializes input device injection within the Win32 USER subsystem; delegates to
 | 0 | `numberOfBytes` | `std::size_t` | `in` | `8/4B` | Count or size value (`std::size_t`) specifying the extent of number of bytes. |
 | 1 | `numberOfBytes2` | `std::size_t` | `in` | `8/4B` | Count or size value (`std::size_t`) specifying the extent of number of bytes2. |
 | 2 | `inputBuffer` | `const void*` | `in` | `8/4B` | Read-only pointer (`const void*`) supplying input buffer input data. |
-| 3 | `optionValue` | `std::uint32_t` | `in, opt` | `4/4B` | Value parameter (`std::uint32_t`) specifying option value. |
+| 3 | `windowOptions` | `std::uint32_t` | `in, opt` | `4/4B` | `std::uint32_t` USER windowing argument consumed by `InitializeInputDeviceInjection` when dispatching through `NtUserInitializeInputDeviceInjection`. |
 | 4 | `enabled` | `std::uintptr_t` | `in` | `8/4B` | Value parameter (`std::uintptr_t`) specifying enabled. |
-| 5 | `parameter` | `std::uintptr_t` | `in` | `8/4B` | Value parameter (`std::uintptr_t`) specifying parameter. |
-| 6 | `outputValue64` | `std::uint64_t*` | `out` | `8/4B` | Pointer (`std::uint64_t*`) to caller-supplied storage receiving output value64 on output. |
+| 5 | `windowAuxData` | `std::uintptr_t` | `in` | `8/4B` | `std::uintptr_t` USER windowing argument consumed by `InitializeInputDeviceInjection` when dispatching through `NtUserInitializeInputDeviceInjection`. |
+| 6 | `windowOutput64` | `std::uint64_t*` | `out` | `8/4B` | Writable `std::uint64_t*` destination populated by `InitializeInputDeviceInjection` with USER windowing output data. |
 
 - **Returns:** Returns `std::uintptr_t`.
 - **Possible Error / Status Codes:** `STATUS_NO_MEMORY`, `STATUS_DEVICE_BUSY`
@@ -17317,7 +17317,7 @@ if (res.has_value()) { /* consume *res */ }
 
 **Kind:** `Function` | **Ordinal:** `2039` | **RVA:** `0x4DA50` | **CC:** `stdcall` | **x86 stack:** `4B`
 
-Initializes lpk hooks within the Win32 USER subsystem; invoked by `gdi32full!GdiInitializeLanguagePack`.
+Routine `InitializeLpkHooks` in the USER windowing and input subsystem (`user32.dll`) initializes lpk hooks; is called by `gdi32full!GdiInitializeLanguagePack`.
 
 - **Internal Behavior / Modes:** Executes 4 conditional branch(es) and 0 loop(s) across ~37 decompiled lines.
 - **Callers (1 across corpus):** `gdi32full!GdiInitializeLanguagePack`
@@ -17325,7 +17325,7 @@ Initializes lpk hooks within the Win32 USER subsystem; invoked by `gdi32full!Gdi
 
 | # | Parameter | Type | Dir | Size (x64/x86) | Description |
 | ---: | :--- | :--- | :---: | :---: | :--- |
-| 0 | `contextValue` | `std::uintptr_t` | `in, opt` | `8/4B` | Value parameter (`std::uintptr_t`) specifying context value. |
+| 0 | `windowState` | `std::uintptr_t` | `in, opt` | `8/4B` | `std::uintptr_t` structure address dereferenced by `InitializeLpkHooks` to read USER windowing fields. |
 
 - **Returns:** Returns `std::uintptr_t`.
 - **Status and boundary behavior** None observed in Build 26340 binary control flow (direct scalar/pointer return).
@@ -17338,7 +17338,7 @@ if (res.has_value()) { /* consume *res */ }
 
 **Kind:** `Function` | **Ordinal:** `2040` | **RVA:** `0x685D0` | **CC:** `stdcall` | **x86 stack:** `20B`
 
-Initializes pointer device injection within the Win32 USER subsystem; delegates to `win32u!NtUserCreateSyntheticPointerDevice2`; reaches syscall(s) `NtUserCreateSyntheticPointerDevice2`.
+Routine `InitializePointerDeviceInjection` in the USER windowing and input subsystem (`user32.dll`) initializes pointer device injection; invokes `win32u!NtUserCreateSyntheticPointerDevice2`; reaches syscall(s) `NtUserCreateSyntheticPointerDevice2`.
 
 - **Internal Behavior / Modes:** Straight-line execution (~20 decompiled lines, zero internal branches).
 - **Direct Callees:** `win32u!NtUserCreateSyntheticPointerDevice2`
@@ -17366,7 +17366,7 @@ if (res.has_value() && (*res != 0)) { /* consume *res */ }
 
 **Kind:** `Function` | **Ordinal:** `2041` | **RVA:** `0xA7660` | **CC:** `stdcall` | **x86 stack:** `24B`
 
-Initializes pointer device injection ex within the Win32 USER subsystem; delegates to `user32!InitializePointerDeviceInjection`; reaches syscall(s) `NtUserCreateSyntheticPointerDevice2`.
+Routine `InitializePointerDeviceInjectionEx` in the USER windowing and input subsystem (`user32.dll`) initializes pointer device injection extended; invokes `user32!InitializePointerDeviceInjection`; reaches syscall(s) `NtUserCreateSyntheticPointerDevice2`.
 
 - **Internal Behavior / Modes:** Straight-line execution (~13 decompiled lines, zero internal branches).
 - **Direct Callees:** `user32!InitializePointerDeviceInjection`
@@ -17418,7 +17418,7 @@ if (res.has_value() && (*res != 0)) { /* consume *res */ }
 
 **Kind:** `Function` | **Ordinal:** `2043` | **RVA:** `0x72650` | **CC:** `stdcall` | **x86 stack:** `12B`
 
-Executes Win32 USER subsystem `inject device input` operation in `user32.dll`; delegates to `win32u!NtUserInjectDeviceInput`; reaches syscall(s) `NtUserInjectDeviceInput`.
+Routine `InjectDeviceInput` in the USER windowing and input subsystem (`user32.dll`) injects device input; invokes `win32u!NtUserInjectDeviceInput`; reaches syscall(s) `NtUserInjectDeviceInput`.
 
 - **Internal Behavior / Modes:** Thin forwarding/tail-call wrapper delegating directly to inner implementation.
 - **Direct Callees:** `win32u!NtUserInjectDeviceInput`
@@ -17430,7 +17430,7 @@ Executes Win32 USER subsystem `inject device input` operation in `user32.dll`; d
 | ---: | :--- | :--- | :---: | :---: | :--- |
 | 0 | `objectHandle` | `HANDLE` | `in` | `8/4B` | Handle (`HANDLE`) identifying the target object handle. |
 | 1 | `source` | `const void*` | `in` | `8/4B` | Read-only pointer (`const void*`) supplying source input data. |
-| 2 | `optionValue` | `std::uint32_t` | `in, opt` | `4/4B` | Value parameter (`std::uint32_t`) specifying option value. |
+| 2 | `windowOptions` | `std::uint32_t` | `in, opt` | `4/4B` | `std::uint32_t` USER windowing argument consumed by `InjectDeviceInput` when dispatching through `NtUserInjectDeviceInput`. |
 
 - **Returns:** Returns `std::uintptr_t`.
 - **Possible Error / Status Codes:** `STATUS_NO_MEMORY`
@@ -17443,7 +17443,7 @@ if (res.has_value()) { /* consume *res */ }
 
 **Kind:** `Function` | **Ordinal:** `2044` | **RVA:** `0x72660` | **CC:** `stdcall` | **x86 stack:** `12B`
 
-Executes Win32 USER subsystem `inject generic hid input` operation in `user32.dll`; delegates to `win32u!NtUserInjectGenericHidInput`; reaches syscall(s) `NtUserInjectGenericHidInput`.
+Routine `InjectGenericHidInput` in the USER windowing and input subsystem (`user32.dll`) injects generic HID input; invokes `win32u!NtUserInjectGenericHidInput`; reaches syscall(s) `NtUserInjectGenericHidInput`.
 
 - **Internal Behavior / Modes:** Thin forwarding/tail-call wrapper delegating directly to inner implementation.
 - **Direct Callees:** `win32u!NtUserInjectGenericHidInput`
@@ -17468,7 +17468,7 @@ if (res.has_value()) { /* consume *res */ }
 
 **Kind:** `Function` | **Ordinal:** `2045` | **RVA:** `0x72670` | **CC:** `stdcall` | **x86 stack:** `8B`
 
-Executes Win32 USER subsystem `inject keyboard input` operation in `user32.dll`; delegates to `win32u!NtUserInjectKeyboardInput`; reaches syscall(s) `NtUserInjectKeyboardInput`.
+Routine `InjectKeyboardInput` in the USER windowing and input subsystem (`user32.dll`) injects keyboard input; invokes `win32u!NtUserInjectKeyboardInput`; reaches syscall(s) `NtUserInjectKeyboardInput`.
 
 - **Internal Behavior / Modes:** Thin forwarding/tail-call wrapper delegating directly to inner implementation.
 - **Direct Callees:** `win32u!NtUserInjectKeyboardInput`
@@ -17492,7 +17492,7 @@ if (res.has_value()) { /* consume *res */ }
 
 **Kind:** `Function` | **Ordinal:** `2046` | **RVA:** `0x72680` | **CC:** `stdcall` | **x86 stack:** `8B`
 
-Executes Win32 USER subsystem `inject mouse input` operation in `user32.dll`; delegates to `win32u!NtUserInjectMouseInput`; reaches syscall(s) `NtUserInjectMouseInput`.
+Routine `InjectMouseInput` in the USER windowing and input subsystem (`user32.dll`) injects mouse input; invokes `win32u!NtUserInjectMouseInput`; reaches syscall(s) `NtUserInjectMouseInput`.
 
 - **Internal Behavior / Modes:** Thin forwarding/tail-call wrapper delegating directly to inner implementation.
 - **Direct Callees:** `win32u!NtUserInjectMouseInput`
@@ -17516,7 +17516,7 @@ if (res.has_value()) { /* consume *res */ }
 
 **Kind:** `Function` | **Ordinal:** `2047` | **RVA:** `0x72690` | **CC:** `stdcall` | **x86 stack:** `12B`
 
-Executes Win32 USER subsystem `inject pointer input` operation in `user32.dll`; delegates to `win32u!NtUserInjectPointerInput`; reaches syscall(s) `NtUserInjectPointerInput`.
+Routine `InjectPointerInput` in the USER windowing and input subsystem (`user32.dll`) injects pointer input; invokes `win32u!NtUserInjectPointerInput`; reaches syscall(s) `NtUserInjectPointerInput`.
 
 - **Internal Behavior / Modes:** Thin forwarding/tail-call wrapper delegating directly to inner implementation.
 - **Direct Callees:** `win32u!NtUserInjectPointerInput`
@@ -17590,7 +17590,7 @@ if (res.has_value() && (*res != 0)) { /* consume *res */ }
 
 **Kind:** `Function` | **Ordinal:** `2803` | **RVA:** `0x726B0` | **CC:** `stdcall` | **Min Build:** `26340`
 
-Executes Win32 USER subsystem `inject touchpad action` operation in `user32.dll`; delegates to `win32u!NtUserInjectTouchpadAction`; reaches syscall(s) `NtUserInjectTouchpadAction`.
+Routine `InjectTouchpadAction` in the USER windowing and input subsystem (`user32.dll`) injects touchpad action; invokes `win32u!NtUserInjectTouchpadAction`; reaches syscall(s) `NtUserInjectTouchpadAction`.
 
 - **Internal Behavior / Modes:** Thin forwarding/tail-call wrapper delegating directly to inner implementation.
 - **Direct Callees:** `win32u!NtUserInjectTouchpadAction`
@@ -17613,7 +17613,7 @@ if (res.has_value() && (*res != 0)) { /* consume *res */ }
 
 **Kind:** `Function` | **Ordinal:** `2050` | **RVA:** `0x726C0` | **CC:** `stdcall` | **x86 stack:** `20B`
 
-Executes Win32 USER subsystem `input space region from point` operation in `user32.dll`; delegates to `win32u!NtInputSpaceRegionFromPoint`; reaches syscall(s) `NtInputSpaceRegionFromPoint`.
+Routine `InputSpaceRegionFromPoint` in the USER windowing and input subsystem (`user32.dll`) implements input space region from point; invokes `win32u!NtInputSpaceRegionFromPoint`; reaches syscall(s) `NtInputSpaceRegionFromPoint`.
 
 - **Internal Behavior / Modes:** Thin forwarding/tail-call wrapper delegating directly to inner implementation.
 - **Direct Callees:** `win32u!NtInputSpaceRegionFromPoint`
@@ -17764,7 +17764,7 @@ bool ExampleInsertMenuW(HMENU menu)
 
 **Kind:** `Function` | **Ordinal:** `2055` | **RVA:** `0x63770` | **CC:** `stdcall` | **x86 stack:** `8B`
 
-Executes Win32 USER subsystem `internal get window icon` operation in `user32.dll`; delegates to `win32u!NtUserInternalGetWindowIcon`; reaches syscall(s) `NtUserInternalGetWindowIcon`.
+Routine `InternalGetWindowIcon` in the USER windowing and input subsystem (`user32.dll`) implements internal get window icon; invokes `win32u!NtUserInternalGetWindowIcon`; reaches syscall(s) `NtUserInternalGetWindowIcon`.
 
 - **Internal Behavior / Modes:** Thin forwarding/tail-call wrapper delegating directly to inner implementation.
 - **Direct Callees:** `win32u!NtUserInternalGetWindowIcon`
@@ -18145,7 +18145,7 @@ if (res.has_value() && (*res != 0)) { /* consume *res */ }
 
 **Kind:** `Function` | **Ordinal:** `2071` | **RVA:** `0x11000` | **CC:** `stdcall` | **x86 stack:** `8B`
 
-Tests whether dialog message within the Win32 USER subsystem; delegates to `user32!IsDialogMessageW`, `user32!RtlMBMessageWParamCharToWCS`, `user32!ValidateHwndNoRip`, `user32!ValidateHwnd`; reaches syscall(s) `NtUserGetThreadState`, `NtUserCallMsgFilter`, `NtUserTranslateMessage`.
+Routine `IsDialogMessage` in the USER windowing and input subsystem (`user32.dll`) tests whether dialog message; invokes `user32!IsDialogMessageW`, `user32!RtlMBMessageWParamCharToWCS`, `user32!ValidateHwndNoRip`; reaches syscall(s) `NtUserGetThreadState`, `NtUserCallMsgFilter`.
 
 - **Internal Behavior / Modes:** Accesses per-thread `TEB` state (`NtCurrentTeb()`); Checks flag/bitmask branch(es): `p_wParam & 0xFF00`, `p_wParam & 0x80000000`.
 - **Direct Callees:** `user32!IsDialogMessageW`, `user32!RtlMBMessageWParamCharToWCS`, `user32!ValidateHwndNoRip`, `user32!ValidateHwnd`, `user32!GetParentDialog`, `user32!_IsChild`, `kernelbase!IsDBCSLeadByteEx`
@@ -18337,7 +18337,7 @@ if (res.has_value() && (*res != 0)) { /* consume *res */ }
 
 **Kind:** `Function` | **Ordinal:** `2080` | **RVA:** `0x54260` | **CC:** `stdcall` | **x86 stack:** `4B`
 
-Tests whether in desktop window band within the Win32 USER subsystem; delegates to `user32!ValidateHwnd`.
+Routine `IsInDesktopWindowBand` in the USER windowing and input subsystem (`user32.dll`) tests whether in desktop window band; invokes `user32!ValidateHwnd`.
 
 - **Internal Behavior / Modes:** Validates nullable/required pointer parameter(s) before body execution.
 - **Direct Callees:** `user32!ValidateHwnd`
@@ -18359,7 +18359,7 @@ if (res.has_value() && (*res != nullptr)) { /* consume *res */ }
 
 **Kind:** `Function` | **Ordinal:** `2676` | **RVA:** `0x72710` | **CC:** `stdcall` | **x86 stack:** `8B`
 
-Tests whether intercept window within the Win32 USER subsystem; delegates to `win32u!NtUserIsInterceptWindow`; reaches syscall(s) `NtUserIsInterceptWindow`.
+Routine `IsInterceptWindow` in the USER windowing and input subsystem (`user32.dll`) tests whether intercept window; invokes `win32u!NtUserIsInterceptWindow`; reaches syscall(s) `NtUserIsInterceptWindow`.
 
 - **Internal Behavior / Modes:** Thin forwarding/tail-call wrapper delegating directly to inner implementation.
 - **Direct Callees:** `win32u!NtUserIsInterceptWindow`
@@ -18427,7 +18427,7 @@ if (res.has_value() && (*res != 0)) { /* consume *res */ }
 
 **Kind:** `Function` | **Ordinal:** `2083` | **RVA:** `0x72750` | **CC:** `stdcall` | **x86 stack:** `0B`
 
-Tests whether one core transform mode within the Win32 USER subsystem; delegates to `win32u!NtIsOneCoreTransformMode` (tests whether one core transform mode within the NT executive; invoked by `user32!NtIsOneCoreTransformMode_0`); reaches syscall(s) `NtIsOneCoreTransformMode`.
+Routine `IsOneCoreTransformMode` in the USER windowing and input subsystem (`user32.dll`) tests whether one core transform mode; invokes `win32u!NtIsOneCoreTransformMode`; reaches syscall(s) `NtIsOneCoreTransformMode`.
 
 - **Internal Behavior / Modes:** Thin forwarding/tail-call wrapper delegating directly to inner implementation.
 - **Direct Callees:** `win32u!NtIsOneCoreTransformMode`
@@ -18486,7 +18486,7 @@ if (res.has_value() && (*res != 0)) { /* consume *res */ }
 
 **Kind:** `Function` | **Ordinal:** `2086` | **RVA:** `0x5E050` | **CC:** `stdcall` | **x86 stack:** `0B`
 
-Tests whether set enabled within the Win32 USER subsystem; delegates to `kernelbase!RegOpenKeyExW`, `kernelbase!GetVersionExW`, `user32!IsActiveSessionCountLimited`, `kernelbase!RegQueryValueExW`; reaches syscall(s) `NtAlertThreadByThreadIdEx`, `NtTerminateProcess`, `NtWaitForAlertByThreadId`.
+Routine `IsSETEnabled` in the USER windowing and input subsystem (`user32.dll`) tests whether SET enabled; invokes `ntdll!memset`, `kernelbase!RegOpenKeyExW`, `kernelbase!GetVersionExW`; reaches syscall(s) `NtAlertThreadByThreadIdEx`, `NtTerminateProcess`.
 
 - **Internal Behavior / Modes:** Handles standard pseudo-handle(s): `HKEY_LOCAL_MACHINE`; Validates nullable/required pointer parameter(s) before body execution.
 - **Direct Callees:** `ntdll!memset`, `kernelbase!RegOpenKeyExW`, `kernelbase!GetVersionExW`, `user32!IsActiveSessionCountLimited`, `kernelbase!RegQueryValueExW`, `kernelbase!RegCloseKey`
@@ -18505,7 +18505,7 @@ if (res.has_value() && (*res != 0)) { /* consume *res */ }
 
 **Kind:** `Function` | **Ordinal:** `2087` | **RVA:** `0x4CDB0` | **CC:** `stdcall` | **x86 stack:** `4B`
 
-Tests whether server side window within the Win32 USER subsystem; delegates to `user32!ValidateHwnd`.
+Routine `IsServerSideWindow` in the USER windowing and input subsystem (`user32.dll`) tests whether server side window; invokes `user32!ValidateHwnd`.
 
 - **Internal Behavior / Modes:** Validates nullable/required pointer parameter(s) before body execution.
 - **Direct Callees:** `user32!ValidateHwnd`
@@ -18527,7 +18527,7 @@ if (res.has_value() && (*res != nullptr)) { /* consume *res */ }
 
 **Kind:** `Function` | **Ordinal:** `2088` | **RVA:** `0x7A80` | **CC:** `stdcall` | **x86 stack:** `0B`
 
-Tests whether thread desktop composited within the Win32 USER subsystem; delegates to `win32u!NtUserGetThreadState`; reaches syscall(s) `NtUserGetThreadState`.
+Routine `IsThreadDesktopComposited` in the USER windowing and input subsystem (`user32.dll`) tests whether thread desktop composited; invokes `win32u!NtUserGetThreadState`; reaches syscall(s) `NtUserGetThreadState`.
 
 - **Internal Behavior / Modes:** Accesses per-thread `TEB` state (`NtCurrentTeb()`); Validates nullable/required pointer parameter(s) before body execution.
 - **Direct Callees:** `win32u!NtUserGetThreadState`
@@ -18546,7 +18546,7 @@ if (res.has_value() && (*res != 0)) { /* consume *res */ }
 
 **Kind:** `Function` | **Ordinal:** `2528` | **RVA:** `0x4DCD0` | **CC:** `stdcall` | **x86 stack:** `4B`
 
-Tests whether thread message queue attached within the Win32 USER subsystem; delegates to `win32u!NtUserThreadMessageQueueAttached`; reaches syscall(s) `NtUserThreadMessageQueueAttached`.
+Routine `IsThreadMessageQueueAttached` in the USER windowing and input subsystem (`user32.dll`) tests whether thread message queue attached; invokes `win32u!NtUserThreadMessageQueueAttached`; reaches syscall(s) `NtUserThreadMessageQueueAttached`.
 
 - **Internal Behavior / Modes:** Thin forwarding/tail-call wrapper delegating directly to inner implementation.
 - **Direct Callees:** `win32u!NtUserThreadMessageQueueAttached`
@@ -18569,7 +18569,7 @@ if (res.has_value()) { /* consume *res */ }
 
 **Kind:** `Function` | **Ordinal:** `2089` | **RVA:** `0xAF270` | **CC:** `stdcall` | **x86 stack:** `4B`
 
-Tests whether thread tsf event aware within the Win32 USER subsystem; delegates to `user32!TSFRangeFromEvent`.
+Routine `IsThreadTSFEventAware` in the USER windowing and input subsystem (`user32.dll`) tests whether thread TSF event aware; invokes `user32!TSFRangeFromEvent`.
 
 - **Internal Behavior / Modes:** Accesses per-thread `TEB` state (`NtCurrentTeb()`); Validates nullable/required pointer parameter(s) before body execution.
 - **Direct Callees:** `user32!TSFRangeFromEvent`
@@ -18591,7 +18591,7 @@ if (res.has_value() && (*res != 0)) { /* consume *res */ }
 
 **Kind:** `Function` | **Ordinal:** `2090` | **RVA:** `0x72770` | **CC:** `stdcall` | **x86 stack:** `4B`
 
-Tests whether top level window within the Win32 USER subsystem; delegates to `win32u!NtUserIsTopLevelWindow`; reaches syscall(s) `NtUserIsTopLevelWindow`.
+Routine `IsTopLevelWindow` in the USER windowing and input subsystem (`user32.dll`) tests whether top level window; invokes `win32u!NtUserIsTopLevelWindow`; reaches syscall(s) `NtUserIsTopLevelWindow`.
 
 - **Internal Behavior / Modes:** Thin forwarding/tail-call wrapper delegating directly to inner implementation.
 - **Direct Callees:** `win32u!NtUserIsTopLevelWindow`
@@ -18734,7 +18734,7 @@ if (res.has_value() && (*res != 0)) { /* consume *res */ }
 
 **Kind:** `Function` | **Ordinal:** `2685` | **RVA:** `0x727A0` | **CC:** `stdcall` | **x86 stack:** `4B`
 
-Tests whether window display change suppressed within the Win32 USER subsystem; delegates to `win32u!NtUserIsWindowDisplayChangeSuppressed`; reaches syscall(s) `NtUserIsWindowDisplayChangeSuppressed`.
+Routine `IsWindowDisplayChangeSuppressed` in the USER windowing and input subsystem (`user32.dll`) tests whether window display change suppressed; invokes `win32u!NtUserIsWindowDisplayChangeSuppressed`; reaches syscall(s) `NtUserIsWindowDisplayChangeSuppressed`.
 
 - **Internal Behavior / Modes:** Thin forwarding/tail-call wrapper delegating directly to inner implementation.
 - **Direct Callees:** `win32u!NtUserIsWindowDisplayChangeSuppressed`
@@ -18783,7 +18783,7 @@ bool ExampleIsWindowEnabled(HWND child)
 
 **Kind:** `Function` | **Ordinal:** `2097` | **RVA:** `0x4AE10` | **CC:** `stdcall` | **x86 stack:** `4B`
 
-Tests whether window in destroy within the Win32 USER subsystem; delegates to `user32!ValidateHwnd`.
+Routine `IsWindowInDestroy` in the USER windowing and input subsystem (`user32.dll`) tests whether window in destroy; invokes `user32!ValidateHwnd`.
 
 - **Internal Behavior / Modes:** Validates nullable/required pointer parameter(s) before body execution.
 - **Direct Callees:** `user32!ValidateHwnd`
@@ -18805,7 +18805,7 @@ if (res.has_value() && (*res != nullptr)) { /* consume *res */ }
 
 **Kind:** `Function` | **Ordinal:** `2098` | **RVA:** `0x4DEA0` | **CC:** `stdcall` | **x86 stack:** `4B`
 
-Tests whether window redirected for print within the Win32 USER subsystem; delegates to `user32!ValidateHwnd`.
+Routine `IsWindowRedirectedForPrint` in the USER windowing and input subsystem (`user32.dll`) tests whether window redirected for print; invokes `user32!ValidateHwnd`.
 
 - **Internal Behavior / Modes:** Validates nullable/required pointer parameter(s) before body execution.
 - **Direct Callees:** `user32!ValidateHwnd`
@@ -19255,7 +19255,7 @@ if (res.has_value()) { /* consume *res */ }
 
 **Kind:** `Function` | **Ordinal:** `2117` | **RVA:** `0xB4550` | **CC:** `stdcall` | **x86 stack:** `12B`
 
-Loads keyboard layout ex within the Win32 USER subsystem; delegates to `user32!LoadKeyboardLayoutWorker`.
+Routine `LoadKeyboardLayoutEx` in the USER windowing and input subsystem (`user32.dll`) loads keyboard layout extended; invokes `user32!LoadKeyboardLayoutWorker`.
 
 - **Internal Behavior / Modes:** Validates nullable/required pointer parameter(s) before body execution.
 - **Direct Callees:** `user32!LoadKeyboardLayoutWorker`
@@ -19302,7 +19302,7 @@ if (res.has_value()) { /* consume *res */ }
 
 **Kind:** `Function` | **Ordinal:** `2119` | **RVA:** `0x666B0` | **CC:** `stdcall` | **x86 stack:** `0B`
 
-Loads local fonts within the Win32 USER subsystem; delegates to `win32u!NtUserLW_LoadFonts`; reaches syscall(s) `NtUserLW_LoadFonts`.
+Routine `LoadLocalFonts` in the USER windowing and input subsystem (`user32.dll`) loads local fonts; invokes `win32u!NtUserLW_LoadFonts`; reaches syscall(s) `NtUserLW_LoadFonts`.
 
 - **Internal Behavior / Modes:** Thin forwarding/tail-call wrapper delegating directly to inner implementation.
 - **Direct Callees:** `win32u!NtUserLW_LoadFonts`
@@ -19413,7 +19413,7 @@ if (res.has_value() && (*res != nullptr)) { /* consume *res */ }
 
 **Kind:** `Function` | **Ordinal:** `2124` | **RVA:** `0x61B10` | **CC:** `stdcall` | **x86 stack:** `0B`
 
-Loads remote fonts within the Win32 USER subsystem; delegates to `win32u!NtUserLW_LoadFonts`, `gdi32!NtGdiEnableEudc_0`; reaches syscall(s) `NtUserLW_LoadFonts`.
+Routine `LoadRemoteFonts` in the USER windowing and input subsystem (`user32.dll`) loads remote fonts; invokes `win32u!NtUserLW_LoadFonts`, `gdi32!NtGdiEnableEudc_0`; reaches syscall(s) `NtUserLW_LoadFonts`.
 
 - **Internal Behavior / Modes:** Thin forwarding/tail-call wrapper delegating directly to inner implementation.
 - **Direct Callees:** `win32u!NtUserLW_LoadFonts`, `gdi32!NtGdiEnableEudc_0`
@@ -19509,7 +19509,7 @@ if (res.has_value() && (*res != 0)) { /* consume *res */ }
 
 **Kind:** `Function` | **Ordinal:** `2128` | **RVA:** `0x727E0` | **CC:** `stdcall` | **x86 stack:** `4B`
 
-Locks window station within the Win32 USER subsystem; delegates to `win32u!NtUserLockWindowStation` (locks window station within the USER window manager; delegates to `win32kfull!_LockWindowStation`; synchronizes via `EnterCrit`); reaches syscall(s) `NtUserLockWindowStation`.
+Routine `LockWindowStation` in the USER windowing and input subsystem (`user32.dll`) locks window station; invokes `win32u!NtUserLockWindowStation`; reaches syscall(s) `NtUserLockWindowStation`.
 
 - **Internal Behavior / Modes:** Thin forwarding/tail-call wrapper delegating directly to inner implementation.
 - **Direct Callees:** `win32u!NtUserLockWindowStation`
@@ -19672,7 +19672,7 @@ if (res.has_value() && (*res != 0)) { /* consume *res */ }
 
 **Kind:** `Function` | **Ordinal:** `2135` | **RVA:** `0x46460` | **CC:** `stdcall` | **x86 stack:** `24B`
 
-Executes Win32 USER subsystem `mb to wcs ex` operation in `user32.dll`; delegates to `ntdll!RtlMultiByteToUnicodeN`, `ntdll!RtlAllocateHeap`, `kernelbase!MultiByteToWideChar`, `ntdll!RtlFreeHeap`; reaches syscall(s) `NtAlertThreadByThreadIdEx`, `NtAllocateVirtualMemory`, `NtContinueEx`.
+Routine `MBToWCSEx` in the USER windowing and input subsystem (`user32.dll`) implements MB to WCS extended; invokes `ntdll!RtlMultiByteToUnicodeN`, `ntdll!RtlAllocateHeap`, `kernelbase!MultiByteToWideChar`; reaches syscall(s) `NtAlertThreadByThreadIdEx`, `NtAllocateVirtualMemory`.
 
 - **Internal Behavior / Modes:** Performs multi-byte / UTF-16 character encoding conversion; Dynamically allocates temporary or output heap memory.
 - **Direct Callees:** `ntdll!RtlMultiByteToUnicodeN`, `ntdll!RtlAllocateHeap`, `kernelbase!MultiByteToWideChar`, `ntdll!RtlFreeHeap`
@@ -19700,7 +19700,7 @@ if (res.has_value()) { /* consume *res */ }
 
 **Kind:** `Function` | **Ordinal:** `2136` | **RVA:** `0x46100` | **CC:** `stdcall` | **x86 stack:** `20B`
 
-Executes Win32 USER subsystem `mb to wcs ext` operation in `user32.dll`; delegates to `ntdll!RtlMultiByteToUnicodeN`, `ntdll!RtlAllocateHeap`, `ntdll!RtlFreeHeap`; reaches syscall(s) `NtAlertThreadByThreadIdEx`, `NtAllocateVirtualMemory`, `NtContinueEx`.
+Routine `MBToWCSExt` in the USER windowing and input subsystem (`user32.dll`) implements MB to WCS ext; invokes `ntdll!RtlMultiByteToUnicodeN`, `ntdll!RtlAllocateHeap`, `ntdll!RtlFreeHeap`; reaches syscall(s) `NtAlertThreadByThreadIdEx`, `NtAllocateVirtualMemory`.
 
 - **Internal Behavior / Modes:** Dynamically allocates temporary or output heap memory; Validates nullable/required pointer parameter(s) before body execution.
 - **Direct Callees:** `ntdll!RtlMultiByteToUnicodeN`, `ntdll!RtlAllocateHeap`, `ntdll!RtlFreeHeap`
@@ -19728,7 +19728,7 @@ if (res.has_value()) { /* consume *res */ }
 
 **Kind:** `Function` | **Ordinal:** `2137` | **RVA:** `0xA6200` | **CC:** `stdcall` | **x86 stack:** `4B`
 
-Executes Win32 USER subsystem `mb get string` operation in `user32.dll`; invoked by `winsrvext!HardErrorHandler`.
+Routine `MB_GetString` in the USER windowing and input subsystem (`user32.dll`) implements get string; is called by `winsrvext!HardErrorHandler`.
 
 - **Internal Behavior / Modes:** Executes 1 conditional branch(es) and 0 loop(s) across ~10 decompiled lines.
 - **Callers (1 across corpus):** `winsrvext!HardErrorHandler`
@@ -19749,7 +19749,7 @@ if (res.has_value()) { /* consume *res */ }
 
 **Kind:** `Function` | **Ordinal:** `2138` | **RVA:** `0x667B0` | **CC:** `stdcall` | **x86 stack:** `0B`
 
-Executes Win32 USER subsystem `mit get cursor update handle` operation in `user32.dll`; delegates to `win32u!NtMITGetCursorUpdateHandle`; reaches syscall(s) `NtMITGetCursorUpdateHandle`.
+Routine `MITGetCursorUpdateHandle` in the USER windowing and input subsystem (`user32.dll`) implements MIT input get cursor update handle; invokes `win32u!NtMITGetCursorUpdateHandle`; reaches syscall(s) `NtMITGetCursorUpdateHandle`.
 
 - **Internal Behavior / Modes:** Consults Windows feature-staging gate (`Feature_*` / WIL); Thin forwarding/tail-call wrapper delegating directly to inner implementation.
 - **Direct Callees:** `win32u!NtMITGetCursorUpdateHandle`
@@ -19768,7 +19768,7 @@ if (res.has_value() && (*res != nullptr)) { /* consume *res */ }
 
 **Kind:** `Function` | **Ordinal:** `2139` | **RVA:** `0x67900` | **CC:** `stdcall` | **x86 stack:** `4B`
 
-Executes Win32 USER subsystem `mit set last input recipient` operation in `user32.dll`; delegates to `win32u!NtMITSetLastInputRecipient`; reaches syscall(s) `NtMITSetLastInputRecipient`.
+Routine `MITSetLastInputRecipient` in the USER windowing and input subsystem (`user32.dll`) implements MIT input set last input recipient; invokes `win32u!NtMITSetLastInputRecipient`; reaches syscall(s) `NtMITSetLastInputRecipient`.
 
 - **Internal Behavior / Modes:** Thin forwarding/tail-call wrapper delegating directly to inner implementation.
 - **Direct Callees:** `win32u!NtMITSetLastInputRecipient`
@@ -19791,7 +19791,7 @@ if (res.has_value() && (*res != 0)) { /* consume *res */ }
 
 **Kind:** `Function` | **Ordinal:** `2140` | **RVA:** `0xA76B0` | **CC:** `stdcall` | **x86 stack:** `4B`
 
-Executes Win32 USER subsystem `mit synthesize touch input` operation in `user32.dll`; delegates to `win32u!NtMITSynthesizeTouchInput`; reaches syscall(s) `NtMITSynthesizeTouchInput`.
+Routine `MITSynthesizeTouchInput` in the USER windowing and input subsystem (`user32.dll`) implements MIT input synthesize touch input; invokes `win32u!NtMITSynthesizeTouchInput`; reaches syscall(s) `NtMITSynthesizeTouchInput`.
 
 - **Internal Behavior / Modes:** Thin forwarding/tail-call wrapper delegating directly to inner implementation.
 - **Direct Callees:** `win32u!NtMITSynthesizeTouchInput`
@@ -19814,7 +19814,7 @@ if (res.has_value() && (*res != 0)) { /* consume *res */ }
 
 **Kind:** `Function` | **Ordinal:** `2141` | **RVA:** `0xAF2F0` | **CC:** `stdcall` | **x86 stack:** `4B`
 
-Constructs thread tsf event aware within the Win32 USER subsystem; delegates to `win32u!NtUserSetTSFEventState` (updates or configures tsf event state within the USER window manager; delegates to `win32kfull!PtiCurrent`; synchronizes via `EnterCrit`); reaches syscall(s) `NtUserSetTSFEventState`.
+Routine `MakeThreadTSFEventAware` in the USER windowing and input subsystem (`user32.dll`) implements make thread TSF event aware; invokes `win32u!NtUserSetTSFEventState`; reaches syscall(s) `NtUserSetTSFEventState`.
 
 - **Internal Behavior / Modes:** Accesses per-thread `TEB` state (`NtCurrentTeb()`); Checks flag/bitmask branch(es): `StateFlags & 0xFFFFE8FC`.
 - **Direct Callees:** `win32u!NtUserSetTSFEventState`
@@ -19860,7 +19860,7 @@ if (res.has_value() && (*res != 0)) { /* consume *res */ }
 
 **Kind:** `Function` | **Ordinal:** `2143` | **RVA:** `0x72840` | **CC:** `stdcall` | **x86 stack:** `20B`
 
-Maps points by visual identifier within the Win32 USER subsystem; delegates to `win32u!NtUserMapPointsByVisualIdentifier`; reaches syscall(s) `NtUserMapPointsByVisualIdentifier`.
+Routine `MapPointsByVisualIdentifier` in the USER windowing and input subsystem (`user32.dll`) maps points by visual identifier; invokes `win32u!NtUserMapPointsByVisualIdentifier`; reaches syscall(s) `NtUserMapPointsByVisualIdentifier`.
 
 - **Internal Behavior / Modes:** Thin forwarding/tail-call wrapper delegating directly to inner implementation.
 - **Direct Callees:** `win32u!NtUserMapPointsByVisualIdentifier`
@@ -19985,7 +19985,7 @@ if (res.has_value()) { /* consume *res */ }
 
 **Kind:** `Function` | **Ordinal:** `2148` | **RVA:** `0x72850` | **CC:** `stdcall` | **x86 stack:** `28B`
 
-Maps visual relative points within the Win32 USER subsystem; delegates to `win32u!NtMapVisualRelativePoints`; reaches syscall(s) `NtMapVisualRelativePoints`.
+Routine `MapVisualRelativePoints` in the USER windowing and input subsystem (`user32.dll`) maps visual relative points; invokes `win32u!NtMapVisualRelativePoints`; reaches syscall(s) `NtMapVisualRelativePoints`.
 
 - **Internal Behavior / Modes:** Thin forwarding/tail-call wrapper delegating directly to inner implementation.
 - **Direct Callees:** `win32u!NtMapVisualRelativePoints`
@@ -20070,7 +20070,7 @@ if (res.has_value() && (*res != 0)) { /* consume *res */ }
 
 **Kind:** `Function` | **Ordinal:** `2151` | **RVA:** `0x75C30` | **CC:** `stdcall` | **x86 stack:** `20B`
 
-Executes Win32 USER subsystem `menu window proc a` operation in `user32.dll` (ANSI narrow-character variant); delegates to `win32u!NtUserMessageCall`; reaches syscall(s) `NtUserMessageCall`.
+Routine `MenuWindowProcA` in the USER windowing and input subsystem (`user32.dll`) implements menu window proc (ANSI multi-byte variant); invokes `win32u!NtUserMessageCall`; reaches syscall(s) `NtUserMessageCall`.
 
 - **Internal Behavior / Modes:** Executes 1 conditional branch(es) and 0 loop(s) across ~10 decompiled lines.
 - **Direct Callees:** `win32u!NtUserMessageCall`
@@ -20079,11 +20079,11 @@ Executes Win32 USER subsystem `menu window proc a` operation in `user32.dll` (AN
 
 | # | Parameter | Type | Dir | Size (x64/x86) | Description |
 | ---: | :--- | :--- | :---: | :---: | :--- |
-| 0 | `contextValue` | `std::uintptr_t` | `in, opt` | `8/4B` | Value parameter (`std::uintptr_t`) specifying context value. |
-| 1 | `contextValue2` | `std::uintptr_t` | `in, opt` | `8/4B` | Value parameter (`std::uintptr_t`) specifying context value2. |
+| 0 | `WindowHandle` | `std::uintptr_t` | `in, opt` | `8/4B` | `std::uintptr_t` argument forwarded by `MenuWindowProcA` directly into `NtUserMessageCall` (slot 0) during USER windowing processing. |
+| 1 | `FuFlags` | `std::uintptr_t` | `in, opt` | `8/4B` | `std::uintptr_t` argument forwarded by `MenuWindowProcA` directly into `NtUserMessageCall` (slot 4) during USER windowing processing. |
 | 2 | `flags` | `std::uint32_t` | `in` | `4/4B` | Bitmask or mode selector (`std::uint32_t`) controlling flags behavior. |
-| 3 | `contextValue3` | `std::uintptr_t` | `in, opt` | `8/4B` | Value parameter (`std::uintptr_t`) specifying context value3. |
-| 4 | `contextValue4` | `std::uintptr_t` | `in, opt` | `8/4B` | Value parameter (`std::uintptr_t`) specifying context value4. |
+| 3 | `WParam` | `std::uintptr_t` | `in, opt` | `8/4B` | `std::uintptr_t` argument forwarded by `MenuWindowProcA` directly into `NtUserMessageCall` (slot 2) during USER windowing processing. |
+| 4 | `LParam` | `std::uintptr_t` | `in, opt` | `8/4B` | `std::uintptr_t` argument forwarded by `MenuWindowProcA` directly into `NtUserMessageCall` (slot 3) during USER windowing processing. |
 
 - **Returns:** Returns `std::uintptr_t`.
 - **Status and boundary behavior** Propagates return/error status from invoked callee(s).
@@ -20096,7 +20096,7 @@ if (res.has_value()) { /* consume *res */ }
 
 **Kind:** `Function` | **Ordinal:** `2152` | **RVA:** `0x75CB0` | **CC:** `stdcall` | **x86 stack:** `20B`
 
-Executes Win32 USER subsystem `menu window proc w` operation in `user32.dll` (UTF-16 wide-character variant); delegates to `win32u!NtUserMessageCall`; reaches syscall(s) `NtUserMessageCall`.
+Routine `MenuWindowProcW` in the USER windowing and input subsystem (`user32.dll`) implements menu window proc (UTF-16 wide-character variant); invokes `win32u!NtUserMessageCall`; reaches syscall(s) `NtUserMessageCall`.
 
 - **Internal Behavior / Modes:** Executes 1 conditional branch(es) and 0 loop(s) across ~10 decompiled lines.
 - **Direct Callees:** `win32u!NtUserMessageCall`
@@ -20105,11 +20105,11 @@ Executes Win32 USER subsystem `menu window proc w` operation in `user32.dll` (UT
 
 | # | Parameter | Type | Dir | Size (x64/x86) | Description |
 | ---: | :--- | :--- | :---: | :---: | :--- |
-| 0 | `contextValue` | `std::uintptr_t` | `in, opt` | `8/4B` | Value parameter (`std::uintptr_t`) specifying context value. |
-| 1 | `contextValue2` | `std::uintptr_t` | `in, opt` | `8/4B` | Value parameter (`std::uintptr_t`) specifying context value2. |
+| 0 | `WindowHandle` | `std::uintptr_t` | `in, opt` | `8/4B` | `std::uintptr_t` argument forwarded by `MenuWindowProcW` directly into `NtUserMessageCall` (slot 0) during USER windowing processing. |
+| 1 | `FuFlags` | `std::uintptr_t` | `in, opt` | `8/4B` | `std::uintptr_t` argument forwarded by `MenuWindowProcW` directly into `NtUserMessageCall` (slot 4) during USER windowing processing. |
 | 2 | `flags` | `std::uint32_t` | `in` | `4/4B` | Bitmask or mode selector (`std::uint32_t`) controlling flags behavior. |
-| 3 | `contextValue3` | `std::uintptr_t` | `in, opt` | `8/4B` | Value parameter (`std::uintptr_t`) specifying context value3. |
-| 4 | `contextValue4` | `std::uintptr_t` | `in, opt` | `8/4B` | Value parameter (`std::uintptr_t`) specifying context value4. |
+| 3 | `WParam` | `std::uintptr_t` | `in, opt` | `8/4B` | `std::uintptr_t` argument forwarded by `MenuWindowProcW` directly into `NtUserMessageCall` (slot 2) during USER windowing processing. |
+| 4 | `LParam` | `std::uintptr_t` | `in, opt` | `8/4B` | `std::uintptr_t` argument forwarded by `MenuWindowProcW` directly into `NtUserMessageCall` (slot 3) during USER windowing processing. |
 
 - **Returns:** Returns `std::uintptr_t`.
 - **Status and boundary behavior** Propagates return/error status from invoked callee(s).
@@ -20272,7 +20272,7 @@ if (res.has_value() && (*res != 0)) { /* consume *res */ }
 
 **Kind:** `Function` | **Ordinal:** `2159` | **RVA:** `0xA6380` | **CC:** `stdcall` | **x86 stack:** `24B`
 
-Executes Win32 USER subsystem `message box timeout a` operation in `user32.dll` (ANSI narrow-character variant); delegates to `user32!MBToWCSEx`, `ntdll!RtlFreeHeap`, `user32!MessageBoxTimeoutW`; reaches syscall(s) `NtAlertThreadByThreadIdEx`, `NtAllocateVirtualMemory`, `NtContinueEx`.
+Routine `MessageBoxTimeoutA` in the USER windowing and input subsystem (`user32.dll`) implements message box timeout (ANSI multi-byte variant); invokes `user32!MBToWCSEx`, `ntdll!RtlFreeHeap`, `user32!MessageBoxTimeoutW`; reaches syscall(s) `NtAlertThreadByThreadIdEx`, `NtAllocateVirtualMemory`.
 
 - **Internal Behavior / Modes:** Accesses per-thread `TEB` state (`NtCurrentTeb()`); Validates nullable/required pointer parameter(s) before body execution.
 - **Synchronization / Locks:** `Interlocked Atomic`
@@ -20301,7 +20301,7 @@ if (res.has_value()) { /* consume *res */ }
 
 **Kind:** `Function` | **Ordinal:** `2160` | **RVA:** `0x5CBC0` | **CC:** `stdcall` | **x86 stack:** `24B`
 
-Executes Win32 USER subsystem `message box timeout w` operation in `user32.dll` (UTF-16 wide-character variant); delegates to `win32u!NtUserGetThreadState`, `user32!SetThreadDpiAwarenessContext`, `user32!MessageBoxWorker`; reaches syscall(s) `NtUserGetThreadState`, `NtUserTraceLoggingSendMixedModeTelemetry`, `NtAlertThreadByThreadIdEx`.
+Routine `MessageBoxTimeoutW` in the USER windowing and input subsystem (`user32.dll`) implements message box timeout (UTF-16 wide-character variant); invokes `ntdll!memset`, `win32u!NtUserGetThreadState`, `user32!SetThreadDpiAwarenessContext`; reaches syscall(s) `NtUserGetThreadState`, `NtUserTraceLoggingSendMixedModeTelemetry`.
 
 - **Internal Behavior / Modes:** Accesses per-thread `TEB` state (`NtCurrentTeb()`); Validates nullable/required pointer parameter(s) before body execution.
 - **Synchronization / Locks:** `Interlocked Atomic`
@@ -20578,7 +20578,7 @@ if (res.has_value()) { /* consume *res */ }
 
 **Kind:** `Function` | **Ordinal:** `2170` | **RVA:** `0xB4580` | **CC:** `stdcall` | **x86 stack:** `8B`
 
-Delivers notification for overlay window within the Win32 USER subsystem; delegates to `win32u!NtUserNotifyOverlayWindow`; reaches syscall(s) `NtUserNotifyOverlayWindow`.
+Routine `NotifyOverlayWindow` in the USER windowing and input subsystem (`user32.dll`) dispatches notification for overlay window; invokes `win32u!NtUserNotifyOverlayWindow`; reaches syscall(s) `NtUserNotifyOverlayWindow`.
 
 - **Internal Behavior / Modes:** Thin forwarding/tail-call wrapper delegating directly to inner implementation.
 - **Direct Callees:** `win32u!NtUserNotifyOverlayWindow`
@@ -20894,7 +20894,7 @@ if (res.has_value()) { /* consume *res */ }
 
 **Kind:** `Function` | **Ordinal:** `2183` | **RVA:** `0x72890` | **CC:** `stdcall` | **x86 stack:** `16B`
 
-Opens a handle or reference to thread desktop within the Win32 USER subsystem; delegates to `win32u!NtUserOpenThreadDesktop`; reaches syscall(s) `NtUserOpenThreadDesktop`.
+Routine `OpenThreadDesktop` in the USER windowing and input subsystem (`user32.dll`) opens thread desktop; invokes `win32u!NtUserOpenThreadDesktop`; reaches syscall(s) `NtUserOpenThreadDesktop`.
 
 - **Internal Behavior / Modes:** Thin forwarding/tail-call wrapper delegating directly to inner implementation.
 - **Direct Callees:** `win32u!NtUserOpenThreadDesktop`
@@ -20905,9 +20905,9 @@ Opens a handle or reference to thread desktop within the Win32 USER subsystem; d
 | # | Parameter | Type | Dir | Size (x64/x86) | Description |
 | ---: | :--- | :--- | :---: | :---: | :--- |
 | 0 | `threadId` | `HANDLE` | `in` | `8/4B` | Handle (`HANDLE`) identifying the target thread id. |
-| 1 | `parameter` | `std::uintptr_t` | `in` | `8/4B` | Value parameter (`std::uintptr_t`) specifying parameter. |
-| 2 | `parameter2` | `std::uintptr_t` | `in` | `8/4B` | Value parameter (`std::uintptr_t`) specifying parameter2. |
-| 3 | `parameter3` | `std::uintptr_t` | `in` | `8/4B` | Value parameter (`std::uintptr_t`) specifying parameter3. |
+| 1 | `windowAttribute` | `std::uintptr_t` | `in` | `8/4B` | `std::uintptr_t` USER windowing argument consumed by `OpenThreadDesktop` when dispatching through `NtUserOpenThreadDesktop`. |
+| 2 | `windowControl` | `std::uintptr_t` | `in` | `8/4B` | `std::uintptr_t` USER windowing argument consumed by `OpenThreadDesktop` when dispatching through `NtUserOpenThreadDesktop`. |
+| 3 | `windowExtent` | `std::uintptr_t` | `in` | `8/4B` | `std::uintptr_t` USER windowing argument consumed by `OpenThreadDesktop` when dispatching through `NtUserOpenThreadDesktop`. |
 
 - **Returns:** Returns `std::int32_t`.
 - **Status and boundary behavior** Propagates return/error status from invoked callee(s).
@@ -21036,7 +21036,7 @@ if (res.has_value() && (*res != 0)) { /* consume *res */ }
 
 **Kind:** `Function` | **Ordinal:** `2189` | **RVA:** `0xA34C0` | **CC:** `stdcall` | **x86 stack:** `24B`
 
-Paints menu bar within the Win32 USER subsystem; delegates to `user32!AreUserModeMenusEnabled`, `user32!Menus::MenuLifetimeGuard::MenuLifetimeGuard`, `user32!Menus::PaintMenuBar`, `user32!Menus::MenuLifetimeGuard::~MenuLifetimeGuard`; reaches syscall(s) `NtUserPaintMenuBar`.
+Routine `PaintMenuBar` in the USER windowing and input subsystem (`user32.dll`) paints menu bar; invokes `user32!AreUserModeMenusEnabled`, `user32!Menus::MenuLifetimeGuard::MenuLifetimeGuard`, `user32!Menus::PaintMenuBar`; reaches syscall(s) `NtUserPaintMenuBar`.
 
 - **Internal Behavior / Modes:** Executes 1 conditional branch(es) and 0 loop(s) across ~15 decompiled lines.
 - **Direct Callees:** `user32!AreUserModeMenusEnabled`, `user32!Menus::MenuLifetimeGuard::MenuLifetimeGuard`, `user32!Menus::PaintMenuBar`, `user32!Menus::MenuLifetimeGuard::~MenuLifetimeGuard`, `win32u!NtUserPaintMenuBar`
@@ -21064,7 +21064,7 @@ if (res.has_value()) { /* consume *res */ }
 
 **Kind:** `Function` | **Ordinal:** `2190` | **RVA:** `0x728A0` | **CC:** `stdcall` | **x86 stack:** `12B`
 
-Paints monitor within the Win32 USER subsystem; delegates to `win32u!NtUserPaintMonitor`; reaches syscall(s) `NtUserPaintMonitor`.
+Routine `PaintMonitor` in the USER windowing and input subsystem (`user32.dll`) paints monitor; invokes `win32u!NtUserPaintMonitor`; reaches syscall(s) `NtUserPaintMonitor`.
 
 - **Internal Behavior / Modes:** Thin forwarding/tail-call wrapper delegating directly to inner implementation.
 - **Direct Callees:** `win32u!NtUserPaintMonitor`
@@ -21340,7 +21340,7 @@ if (res.has_value() && (*res != 0)) { /* consume *res */ }
 
 **Kind:** `Function` | **Ordinal:** `2201` | **RVA:** `0x7FAE0` | **CC:** `stdcall` | **x86 stack:** `20B`
 
-Executes Win32 USER subsystem `private extract icon ex a` operation in `user32.dll` (ANSI narrow-character variant); delegates to `user32!MBToWCSEx`, `user32!PrivateExtractIconExW`, `ntdll!RtlFreeHeap`; reaches syscall(s) `NtAlertThreadByThreadIdEx`, `NtAllocateVirtualMemory`, `NtContinueEx`.
+Routine `PrivateExtractIconExA` in the USER windowing and input subsystem (`user32.dll`) implements private extract icon extended (ANSI multi-byte variant); invokes `user32!MBToWCSEx`, `user32!PrivateExtractIconExW`, `ntdll!RtlFreeHeap`; reaches syscall(s) `NtAlertThreadByThreadIdEx`, `NtAllocateVirtualMemory`.
 
 - **Internal Behavior / Modes:** Executes 1 conditional branch(es) and 0 loop(s) across ~24 decompiled lines.
 - **Direct Callees:** `user32!MBToWCSEx`, `user32!PrivateExtractIconExW`, `ntdll!RtlFreeHeap`
@@ -21366,7 +21366,7 @@ if (res.has_value()) { /* consume *res */ }
 
 **Kind:** `Function` | **Ordinal:** `2202` | **RVA:** `0x62FC0` | **CC:** `stdcall` | **x86 stack:** `20B`
 
-Executes Win32 USER subsystem `private extract icon ex w` operation in `user32.dll` (UTF-16 wide-character variant); delegates to `user32!PrivateExtractIconsW`, `user32!GetSystemMetrics`; reaches syscall(s) `NtAlertThreadByThreadIdEx`, `NtProtectVirtualMemory`, `NtQueryPerformanceCounter`.
+Routine `PrivateExtractIconExW` in the USER windowing and input subsystem (`user32.dll`) implements private extract icon extended (UTF-16 wide-character variant); invokes `user32!PrivateExtractIconsW`, `user32!GetSystemMetrics`; reaches syscall(s) `NtAlertThreadByThreadIdEx`, `NtProtectVirtualMemory`.
 
 - **Internal Behavior / Modes:** Validates nullable/required pointer parameter(s) before body execution.
 - **Direct Callees:** `user32!PrivateExtractIconsW`, `user32!GetSystemMetrics`
@@ -21454,7 +21454,7 @@ if (res.has_value()) { /* consume *res */ }
 
 **Kind:** `Function` | **Ordinal:** `2205` | **RVA:** `0x604B0` | **CC:** `stdcall` | **x86 stack:** `4B`
 
-Executes Win32 USER subsystem `private register ics proc` operation in `user32.dll`; operates directly in `user32.dll` with `1` parameter(s).
+Routine `PrivateRegisterICSProc` in the USER windowing and input subsystem (`user32.dll`) implements private register ICS proc, taking 1 argument(s) including `context`.
 
 - **Internal Behavior / Modes:** Validates nullable/required pointer parameter(s) before body execution.
 - **Signature:** `std::int32_t CBNT_WINAPI PrivateRegisterICSProc(void* context)`
@@ -21496,7 +21496,7 @@ if (res.has_value() && (*res != 0)) { /* consume *res */ }
 
 **Kind:** `Function` | **Ordinal:** `2207` | **RVA:** `0x72910` | **CC:** `stdcall` | **x86 stack:** `0B`
 
-Queries bsdr window within the Win32 USER subsystem; delegates to `win32u!NtUserQueryBSDRWindow` (queries bsdr window within the USER window manager; synchronizes via `EnterSharedCrit`); reaches syscall(s) `NtUserQueryBSDRWindow`.
+Routine `QueryBSDRWindow` in the USER windowing and input subsystem (`user32.dll`) implements BSDR window; invokes `win32u!NtUserQueryBSDRWindow`; reaches syscall(s) `NtUserQueryBSDRWindow`.
 
 - **Internal Behavior / Modes:** Thin forwarding/tail-call wrapper delegating directly to inner implementation.
 - **Direct Callees:** `win32u!NtUserQueryBSDRWindow`
@@ -21551,7 +21551,7 @@ Build 26340 `Win32 USER subsystem` constant-return stub for `query send message`
 
 | # | Parameter | Type | Dir | Size (x64/x86) | Description |
 | ---: | :--- | :--- | :---: | :---: | :--- |
-| 0 | `unused1` | `std::uintptr_t` | `in` | `8/4B` | Value parameter (`std::uintptr_t`) specifying unused1. |
+| 0 | `reservedAbiField` | `std::uintptr_t` | `in` | `8/4B` | Reserved `std::uintptr_t` ABI slot not read by `QuerySendMessage` in USER windowing; callers should pass zero for calling-convention compatibility. |
 
 - **Returns:** Returns `std::int32_t`.
 - **Status and boundary behavior** None observed in Build 26340 binary control flow (direct scalar/pointer return).
@@ -21564,7 +21564,7 @@ if (res.has_value() && (*res != 0)) { /* consume *res */ }
 
 **Kind:** `Function` | **Ordinal:** `2209` | **RVA:** `0x72920` | **CC:** `stdcall` | **x86 stack:** `32B`
 
-Executes Win32 USER subsystem `rim add input observer` operation in `user32.dll`; delegates to `win32u!NtRIMAddInputObserver`; reaches syscall(s) `NtRIMAddInputObserver`.
+Routine `RIMAddInputObserver` in the USER windowing and input subsystem (`user32.dll`) implements Raw Input Manager add input observer; invokes `win32u!NtRIMAddInputObserver`; reaches syscall(s) `NtRIMAddInputObserver`.
 
 - **Internal Behavior / Modes:** Thin forwarding/tail-call wrapper delegating directly to inner implementation.
 - **Direct Callees:** `win32u!NtRIMAddInputObserver`
@@ -21574,13 +21574,13 @@ Executes Win32 USER subsystem `rim add input observer` operation in `user32.dll`
 | # | Parameter | Type | Dir | Size (x64/x86) | Description |
 | ---: | :--- | :--- | :---: | :---: | :--- |
 | 0 | `rimHandle` | `std::uintptr_t` | `in` | `8/4B` | Value parameter (`std::uintptr_t`) specifying rim handle. |
-| 1 | `parameter` | `std::uintptr_t` | `in` | `8/4B` | Value parameter (`std::uintptr_t`) specifying parameter. |
+| 1 | `windowAttribute` | `std::uintptr_t` | `in` | `8/4B` | `std::uintptr_t` USER windowing argument consumed by `RIMAddInputObserver` when dispatching through `NtRIMAddInputObserver`. |
 | 2 | `objectHandle` | `HANDLE` | `in` | `8/4B` | Handle (`HANDLE`) identifying the target object handle. |
-| 3 | `parameter2` | `std::uintptr_t` | `in` | `8/4B` | Value parameter (`std::uintptr_t`) specifying parameter2. |
-| 4 | `parameter3` | `std::uintptr_t` | `in` | `8/4B` | Value parameter (`std::uintptr_t`) specifying parameter3. |
-| 5 | `parameter4` | `std::uintptr_t` | `in` | `8/4B` | Value parameter (`std::uintptr_t`) specifying parameter4. |
+| 3 | `windowExtent` | `std::uintptr_t` | `in` | `8/4B` | `std::uintptr_t` USER windowing argument consumed by `RIMAddInputObserver` when dispatching through `NtRIMAddInputObserver`. |
+| 4 | `windowContext` | `std::uintptr_t` | `in` | `8/4B` | `std::uintptr_t` USER windowing argument consumed by `RIMAddInputObserver` when dispatching through `NtRIMAddInputObserver`. |
+| 5 | `windowAuxData` | `std::uintptr_t` | `in` | `8/4B` | `std::uintptr_t` USER windowing argument consumed by `RIMAddInputObserver` when dispatching through `NtRIMAddInputObserver`. |
 | 6 | `enabled` | `std::uintptr_t` | `in` | `8/4B` | Value parameter (`std::uintptr_t`) specifying enabled. |
-| 7 | `outputPointer` | `void*` | `out` | `8/4B` | Pointer (`void*`) to caller-supplied storage receiving output pointer on output. |
+| 7 | `windowResultPtr` | `void*` | `out` | `8/4B` | Writable `void*` destination populated by `RIMAddInputObserver` with USER windowing output data. |
 
 - **Returns:** Returns `std::int32_t`.
 - **Possible Error / Status Codes:** `STATUS_ACCESS_DENIED`, `STATUS_INVALID_PARAMETER`
@@ -21593,7 +21593,7 @@ if (res.has_value() && (*res != 0)) { /* consume *res */ }
 
 **Kind:** `Function` | **Ordinal:** `2210` | **RVA:** `0x72930` | **CC:** `stdcall` | **x86 stack:** `12B`
 
-Executes Win32 USER subsystem `rim are sibling devices` operation in `user32.dll`; delegates to `win32u!NtRIMAreSiblingDevices`; reaches syscall(s) `NtRIMAreSiblingDevices`.
+Routine `RIMAreSiblingDevices` in the USER windowing and input subsystem (`user32.dll`) implements Raw Input Manager are sibling devices; invokes `win32u!NtRIMAreSiblingDevices`; reaches syscall(s) `NtRIMAreSiblingDevices`.
 
 - **Internal Behavior / Modes:** Thin forwarding/tail-call wrapper delegating directly to inner implementation.
 - **Direct Callees:** `win32u!NtRIMAreSiblingDevices`
@@ -21617,7 +21617,7 @@ if (res.has_value() && (*res != 0)) { /* consume *res */ }
 
 **Kind:** `Function` | **Ordinal:** `2211` | **RVA:** `0x72940` | **CC:** `stdcall` | **x86 stack:** `36B`
 
-Executes Win32 USER subsystem `rim device io control` operation in `user32.dll`; delegates to `win32u!NtRIMDeviceIoControl`; reaches syscall(s) `NtRIMDeviceIoControl`.
+Routine `RIMDeviceIoControl` in the USER windowing and input subsystem (`user32.dll`) implements Raw Input Manager device I/O control; invokes `win32u!NtRIMDeviceIoControl`; reaches syscall(s) `NtRIMDeviceIoControl`.
 
 - **Internal Behavior / Modes:** Thin forwarding/tail-call wrapper delegating directly to inner implementation.
 - **Direct Callees:** `win32u!NtRIMDeviceIoControl`
@@ -21648,7 +21648,7 @@ if (res.has_value() && (*res != 0)) { /* consume *res */ }
 
 **Kind:** `Function` | **Ordinal:** `2212` | **RVA:** `0x72950` | **CC:** `stdcall` | **x86 stack:** `12B`
 
-Executes Win32 USER subsystem `rim enable monitor mapping for device` operation in `user32.dll`; delegates to `win32u!NtRIMEnableMonitorMappingForDevice`; reaches syscall(s) `NtRIMEnableMonitorMappingForDevice`.
+Routine `RIMEnableMonitorMappingForDevice` in the USER windowing and input subsystem (`user32.dll`) implements Raw Input Manager enable monitor mapping for device; invokes `win32u!NtRIMEnableMonitorMappingForDevice`; reaches syscall(s) `NtRIMEnableMonitorMappingForDevice`.
 
 - **Internal Behavior / Modes:** Thin forwarding/tail-call wrapper delegating directly to inner implementation.
 - **Direct Callees:** `win32u!NtRIMEnableMonitorMappingForDevice`
@@ -21659,7 +21659,7 @@ Executes Win32 USER subsystem `rim enable monitor mapping for device` operation 
 | ---: | :--- | :--- | :---: | :---: | :--- |
 | 0 | `objectHandle` | `HANDLE` | `in` | `8/4B` | Handle (`HANDLE`) identifying the target object handle. |
 | 1 | `objectHandle2` | `HANDLE` | `in` | `8/4B` | Handle (`HANDLE`) identifying the target object handle2. |
-| 2 | `unusedArg3` | `std::uintptr_t` | `in` | `8/4B` | Value parameter (`std::uintptr_t`) specifying unused arg3. |
+| 2 | `reservedAbiField` | `std::uintptr_t` | `in` | `8/4B` | Reserved `std::uintptr_t` ABI slot not read by `RIMEnableMonitorMappingForDevice` in USER windowing; callers should pass zero for calling-convention compatibility. |
 
 - **Returns:** Returns `std::int32_t`.
 - **Status and boundary behavior** Propagates return/error status from invoked callee(s).
@@ -21672,7 +21672,7 @@ if (res.has_value() && (*res != 0)) { /* consume *res */ }
 
 **Kind:** `Function` | **Ordinal:** `2213` | **RVA:** `0x72960` | **CC:** `stdcall` | **x86 stack:** `8B`
 
-Executes Win32 USER subsystem `rim free input buffer` operation in `user32.dll`; delegates to `win32u!NtRIMFreeInputBuffer` (releases input buffer within the Raw Input Manager; delegates to `win32kbase!RIMFreeInputBuffer`); reaches syscall(s) `NtRIMFreeInputBuffer`.
+Routine `RIMFreeInputBuffer` in the USER windowing and input subsystem (`user32.dll`) implements Raw Input Manager free input buffer; invokes `win32u!NtRIMFreeInputBuffer`; reaches syscall(s) `NtRIMFreeInputBuffer`.
 
 - **Internal Behavior / Modes:** Thin forwarding/tail-call wrapper delegating directly to inner implementation.
 - **Direct Callees:** `win32u!NtRIMFreeInputBuffer`
@@ -21696,7 +21696,7 @@ if (res.has_value() && (*res != 0)) { /* consume *res */ }
 
 **Kind:** `Function` | **Ordinal:** `2214` | **RVA:** `0x72970` | **CC:** `stdcall` | **x86 stack:** `16B`
 
-Executes Win32 USER subsystem `rim get device preparsed data` operation in `user32.dll`; delegates to `win32u!NtRIMGetDevicePreparsedData` (retrieves device preparsed data within the Raw Input Manager; delegates to `win32kbase!RIMGetDevicePreparsedData`); reaches syscall(s) `NtRIMGetDevicePreparsedData`.
+Routine `RIMGetDevicePreparsedData` in the USER windowing and input subsystem (`user32.dll`) implements Raw Input Manager get device preparsed data; invokes `win32u!NtRIMGetDevicePreparsedData`; reaches syscall(s) `NtRIMGetDevicePreparsedData`.
 
 - **Internal Behavior / Modes:** Thin forwarding/tail-call wrapper delegating directly to inner implementation.
 - **Direct Callees:** `win32u!NtRIMGetDevicePreparsedData`
@@ -21722,7 +21722,7 @@ if (res.has_value() && (*res != 0)) { /* consume *res */ }
 
 **Kind:** `Function` | **Ordinal:** `2215` | **RVA:** `0x72980` | **CC:** `stdcall` | **x86 stack:** `12B`
 
-Executes Win32 USER subsystem `rim get device preparsed data lockfree` operation in `user32.dll`; delegates to `win32u!NtRIMGetDevicePreparsedDataLockfree` (retrieves device preparsed data lockfree within the Raw Input Manager; delegates to `win32kbase!RIMGetDevicePreparsedDataLockfree`); reaches syscall(s) `NtRIMGetDevicePreparsedDataLockfree`.
+Routine `RIMGetDevicePreparsedDataLockfree` in the USER windowing and input subsystem (`user32.dll`) implements Raw Input Manager get device preparsed data lockfree; invokes `win32u!NtRIMGetDevicePreparsedDataLockfree`; reaches syscall(s) `NtRIMGetDevicePreparsedDataLockfree`.
 
 - **Internal Behavior / Modes:** Thin forwarding/tail-call wrapper delegating directly to inner implementation.
 - **Direct Callees:** `win32u!NtRIMGetDevicePreparsedDataLockfree`
@@ -21746,7 +21746,7 @@ if (res.has_value() && (*res != 0)) { /* consume *res */ }
 
 **Kind:** `Function` | **Ordinal:** `2216` | **RVA:** `0x72990` | **CC:** `stdcall` | **x86 stack:** `12B`
 
-Executes Win32 USER subsystem `rim get device properties` operation in `user32.dll`; delegates to `win32u!NtRIMGetDeviceProperties` (retrieves device properties within the Raw Input Manager; delegates to `win32kbase!RIMGetDeviceProperties`); reaches syscall(s) `NtRIMGetDeviceProperties`.
+Routine `RIMGetDeviceProperties` in the USER windowing and input subsystem (`user32.dll`) implements Raw Input Manager get device properties; invokes `win32u!NtRIMGetDeviceProperties`; reaches syscall(s) `NtRIMGetDeviceProperties`.
 
 - **Internal Behavior / Modes:** Thin forwarding/tail-call wrapper delegating directly to inner implementation.
 - **Direct Callees:** `win32u!NtRIMGetDeviceProperties`
@@ -21771,7 +21771,7 @@ if (res.has_value() && (*res != 0)) { /* consume *res */ }
 
 **Kind:** `Function` | **Ordinal:** `2217` | **RVA:** `0x729A0` | **CC:** `stdcall` | **x86 stack:** `8B`
 
-Executes Win32 USER subsystem `rim get device properties lockfree` operation in `user32.dll`; delegates to `win32u!NtRIMGetDevicePropertiesLockfree` (retrieves device properties lockfree within the Raw Input Manager; delegates to `win32kbase!RIMGetDevicePropertiesLockfree`); reaches syscall(s) `NtRIMGetDevicePropertiesLockfree`.
+Routine `RIMGetDevicePropertiesLockfree` in the USER windowing and input subsystem (`user32.dll`) implements Raw Input Manager get device properties lockfree; invokes `win32u!NtRIMGetDevicePropertiesLockfree`; reaches syscall(s) `NtRIMGetDevicePropertiesLockfree`.
 
 - **Internal Behavior / Modes:** Thin forwarding/tail-call wrapper delegating directly to inner implementation.
 - **Direct Callees:** `win32u!NtRIMGetDevicePropertiesLockfree`
@@ -21794,7 +21794,7 @@ if (res.has_value() && (*res != 0)) { /* consume *res */ }
 
 **Kind:** `Function` | **Ordinal:** `2218` | **RVA:** `0x729B0` | **CC:** `stdcall` | **x86 stack:** `12B`
 
-Executes Win32 USER subsystem `rim get physical device rect` operation in `user32.dll`; delegates to `win32u!NtRIMGetPhysicalDeviceRect`; reaches syscall(s) `NtRIMGetPhysicalDeviceRect`.
+Routine `RIMGetPhysicalDeviceRect` in the USER windowing and input subsystem (`user32.dll`) implements Raw Input Manager get physical device rect; invokes `win32u!NtRIMGetPhysicalDeviceRect`; reaches syscall(s) `NtRIMGetPhysicalDeviceRect`.
 
 - **Internal Behavior / Modes:** Thin forwarding/tail-call wrapper delegating directly to inner implementation.
 - **Direct Callees:** `win32u!NtRIMGetPhysicalDeviceRect`
@@ -21818,7 +21818,7 @@ if (res.has_value() && (*res != 0)) { /* consume *res */ }
 
 **Kind:** `Function` | **Ordinal:** `2219` | **RVA:** `0x729C0` | **CC:** `stdcall` | **x86 stack:** `12B`
 
-Executes Win32 USER subsystem `rim get source process id` operation in `user32.dll`; delegates to `win32u!NtRIMGetSourceProcessId` (retrieves source process id within the Raw Input Manager; delegates to `win32kbase!RIMGetSourceProcessId`); reaches syscall(s) `NtRIMGetSourceProcessId`.
+Routine `RIMGetSourceProcessId` in the USER windowing and input subsystem (`user32.dll`) implements Raw Input Manager get source process id; invokes `win32u!NtRIMGetSourceProcessId`; reaches syscall(s) `NtRIMGetSourceProcessId`.
 
 - **Internal Behavior / Modes:** Thin forwarding/tail-call wrapper delegating directly to inner implementation.
 - **Direct Callees:** `win32u!NtRIMGetSourceProcessId`
@@ -21842,7 +21842,7 @@ if (res.has_value() && (*res != 0)) { /* consume *res */ }
 
 **Kind:** `Function` | **Ordinal:** `2220` | **RVA:** `0x729D0` | **CC:** `stdcall` | **x86 stack:** `4B`
 
-Executes Win32 USER subsystem `rim observe next input` operation in `user32.dll`; delegates to `win32u!NtRIMObserveNextInput` (executes Raw Input Manager `observe next input` operation in `win32u.dll`; delegates to `win32kbase!rimObsObserveNextInput`); reaches syscall(s) `NtRIMObserveNextInput`.
+Routine `RIMObserveNextInput` in the USER windowing and input subsystem (`user32.dll`) implements Raw Input Manager observe next input; invokes `win32u!NtRIMObserveNextInput`; reaches syscall(s) `NtRIMObserveNextInput`.
 
 - **Internal Behavior / Modes:** Thin forwarding/tail-call wrapper delegating directly to inner implementation.
 - **Direct Callees:** `win32u!NtRIMObserveNextInput`
@@ -21864,7 +21864,7 @@ if (res.has_value() && (*res != 0)) { /* consume *res */ }
 
 **Kind:** `Function` | **Ordinal:** `2663` | **RVA:** `0x729E0` | **CC:** `stdcall` | **x86 stack:** `4B`
 
-Executes Win32 USER subsystem `rim on async pnp work notification` operation in `user32.dll`; delegates to `win32u!NtRIMOnAsyncPnpWorkNotification`; reaches syscall(s) `NtRIMOnAsyncPnpWorkNotification`.
+Routine `RIMOnAsyncPnpWorkNotification` in the USER windowing and input subsystem (`user32.dll`) implements Raw Input Manager on async PnP work notification; invokes `win32u!NtRIMOnAsyncPnpWorkNotification`; reaches syscall(s) `NtRIMOnAsyncPnpWorkNotification`.
 
 - **Internal Behavior / Modes:** Thin forwarding/tail-call wrapper delegating directly to inner implementation.
 - **Direct Callees:** `win32u!NtRIMOnAsyncPnpWorkNotification`
@@ -21887,7 +21887,7 @@ if (res.has_value() && (*res != 0)) { /* consume *res */ }
 
 **Kind:** `Function` | **Ordinal:** `2221` | **RVA:** `0x729F0` | **CC:** `stdcall` | **x86 stack:** `4B`
 
-Executes Win32 USER subsystem `rim on pnp notification` operation in `user32.dll`; delegates to `win32u!NtRIMOnPnpNotification`; reaches syscall(s) `NtRIMOnPnpNotification`.
+Routine `RIMOnPnpNotification` in the USER windowing and input subsystem (`user32.dll`) implements Raw Input Manager on PnP notification; invokes `win32u!NtRIMOnPnpNotification`; reaches syscall(s) `NtRIMOnPnpNotification`.
 
 - **Internal Behavior / Modes:** Thin forwarding/tail-call wrapper delegating directly to inner implementation.
 - **Direct Callees:** `win32u!NtRIMOnPnpNotification`
@@ -21910,7 +21910,7 @@ if (res.has_value() && (*res != 0)) { /* consume *res */ }
 
 **Kind:** `Function` | **Ordinal:** `2222` | **RVA:** `0x72A00` | **CC:** `stdcall` | **x86 stack:** `4B`
 
-Executes Win32 USER subsystem `rim on timer notification` operation in `user32.dll`; delegates to `win32u!NtRIMOnTimerNotification`; reaches syscall(s) `NtRIMOnTimerNotification`.
+Routine `RIMOnTimerNotification` in the USER windowing and input subsystem (`user32.dll`) implements Raw Input Manager on timer notification; invokes `win32u!NtRIMOnTimerNotification`; reaches syscall(s) `NtRIMOnTimerNotification`.
 
 - **Internal Behavior / Modes:** Thin forwarding/tail-call wrapper delegating directly to inner implementation.
 - **Direct Callees:** `win32u!NtRIMOnTimerNotification`
@@ -21932,7 +21932,7 @@ if (res.has_value() && (*res != 0)) { /* consume *res */ }
 
 **Kind:** `Function` | **Ordinal:** `2223` | **RVA:** `0x72A10` | **CC:** `stdcall` | **x86 stack:** `8B`
 
-Executes Win32 USER subsystem `rim query device path` operation in `user32.dll`; delegates to `win32u!NtRIMQueryDevicePath`; reaches syscall(s) `NtRIMQueryDevicePath`.
+Routine `RIMQueryDevicePath` in the USER windowing and input subsystem (`user32.dll`) implements Raw Input Manager query device path; invokes `win32u!NtRIMQueryDevicePath`; reaches syscall(s) `NtRIMQueryDevicePath`.
 
 - **Internal Behavior / Modes:** Thin forwarding/tail-call wrapper delegating directly to inner implementation.
 - **Direct Callees:** `win32u!NtRIMQueryDevicePath`
@@ -21942,7 +21942,7 @@ Executes Win32 USER subsystem `rim query device path` operation in `user32.dll`;
 | # | Parameter | Type | Dir | Size (x64/x86) | Description |
 | ---: | :--- | :--- | :---: | :---: | :--- |
 | 0 | `inputBuffer` | `const std::uint32_t*` | `in` | `8/4B` | Read-only pointer (`const std::uint32_t*`) supplying input buffer input data. |
-| 1 | `outputPointer` | `void*` | `out` | `8/4B` | Pointer (`void*`) to caller-supplied storage receiving output pointer on output. |
+| 1 | `windowResultPtr` | `void*` | `out` | `8/4B` | Writable `void*` destination populated by `RIMQueryDevicePath` with USER windowing output data. |
 
 - **Returns:** Returns `std::int32_t`.
 - **Possible Error / Status Codes:** `STATUS_INSUFFICIENT_RESOURCES`, `STATUS_INVALID_PARAMETER`, `STATUS_NOT_FOUND`
@@ -21955,7 +21955,7 @@ if (res.has_value() && (*res != 0)) { /* consume *res */ }
 
 **Kind:** `Function` | **Ordinal:** `2224` | **RVA:** `0x72A20` | **CC:** `stdcall` | **x86 stack:** `28B`
 
-Executes Win32 USER subsystem `rim read input` operation in `user32.dll`; delegates to `win32u!NtRIMReadInput` (reads input within the Raw Input Manager; delegates to `win32kbase!RIMReadInput`); reaches syscall(s) `NtRIMReadInput`.
+Routine `RIMReadInput` in the USER windowing and input subsystem (`user32.dll`) implements Raw Input Manager read input; invokes `win32u!NtRIMReadInput`; reaches syscall(s) `NtRIMReadInput`.
 
 - **Internal Behavior / Modes:** Thin forwarding/tail-call wrapper delegating directly to inner implementation.
 - **Direct Callees:** `win32u!NtRIMReadInput`
@@ -21985,7 +21985,7 @@ if (res.has_value() && (*res != 0)) { /* consume *res */ }
 
 **Kind:** `Function` | **Ordinal:** `2225` | **RVA:** `0xA7680` | **CC:** `stdcall` | **x86 stack:** `36B`
 
-Executes Win32 USER subsystem `rim register for input` operation in `user32.dll`; delegates to `kernelbase!RaiseFailFastException` (raises an exception that bypasses all exception handlers (frame or vector based)); reaches syscall(s) `NtQuerySystemInformation`, `NtRaiseHardError`, `NtRaiseException`.
+Routine `RIMRegisterForInput` in the USER windowing and input subsystem (`user32.dll`) implements Raw Input Manager register for input; invokes `kernelbase!RaiseFailFastException`; reaches syscall(s) `NtQuerySystemInformation`, `NtRaiseHardError`.
 
 - **Internal Behavior / Modes:** Straight-line execution (~18 decompiled lines, zero internal branches).
 - **Direct Callees:** `kernelbase!RaiseFailFastException`
@@ -22015,7 +22015,7 @@ if (res.has_value() && (*res != 0)) { /* consume *res */ }
 
 **Kind:** `Function` | **Ordinal:** `2662` | **RVA:** `0x72A30` | **CC:** `stdcall` | **x86 stack:** `40B`
 
-Executes Win32 USER subsystem `rim register for input ex` operation in `user32.dll`; delegates to `win32u!NtRIMRegisterForInputEx` (registers for input ex within the Raw Input Manager; synchronizes via `EnterCrit`); reaches syscall(s) `NtRIMRegisterForInputEx`.
+Routine `RIMRegisterForInputEx` in the USER windowing and input subsystem (`user32.dll`) implements Raw Input Manager register for input extended; invokes `win32u!NtRIMRegisterForInputEx`; reaches syscall(s) `NtRIMRegisterForInputEx`.
 
 - **Internal Behavior / Modes:** Thin forwarding/tail-call wrapper delegating directly to inner implementation.
 - **Direct Callees:** `win32u!NtRIMRegisterForInputEx`
@@ -22026,15 +22026,15 @@ Executes Win32 USER subsystem `rim register for input ex` operation in `user32.d
 | # | Parameter | Type | Dir | Size (x64/x86) | Description |
 | ---: | :--- | :--- | :---: | :---: | :--- |
 | 0 | `forInputContext` | `std::uintptr_t` | `in, opt` | `8/4B` | Value parameter (`std::uintptr_t`) specifying for input context. |
-| 1 | `parameter` | `std::uintptr_t` | `in` | `8/4B` | Value parameter (`std::uintptr_t`) specifying parameter. |
-| 2 | `parameter2` | `std::uintptr_t` | `in` | `8/4B` | Value parameter (`std::uintptr_t`) specifying parameter2. |
-| 3 | `parameter3` | `std::uintptr_t` | `in` | `8/4B` | Value parameter (`std::uintptr_t`) specifying parameter3. |
-| 4 | `parameter4` | `std::uintptr_t` | `in` | `8/4B` | Value parameter (`std::uintptr_t`) specifying parameter4. |
-| 5 | `parameter5` | `std::uintptr_t` | `in` | `8/4B` | Value parameter (`std::uintptr_t`) specifying parameter5. |
-| 6 | `parameter6` | `std::uintptr_t` | `in` | `8/4B` | Value parameter (`std::uintptr_t`) specifying parameter6. |
-| 7 | `parameter7` | `std::uintptr_t` | `in` | `8/4B` | Value parameter (`std::uintptr_t`) specifying parameter7. |
-| 8 | `parameter8` | `std::uintptr_t` | `in` | `8/4B` | Value parameter (`std::uintptr_t`) specifying parameter8. |
-| 9 | `parameter9` | `std::uintptr_t` | `in` | `8/4B` | Value parameter (`std::uintptr_t`) specifying parameter9. |
+| 1 | `windowAttribute` | `std::uintptr_t` | `in` | `8/4B` | `std::uintptr_t` USER windowing argument consumed by `RIMRegisterForInputEx` when dispatching through `NtRIMRegisterForInputEx`. |
+| 2 | `windowControl` | `std::uintptr_t` | `in` | `8/4B` | `std::uintptr_t` USER windowing argument consumed by `RIMRegisterForInputEx` when dispatching through `NtRIMRegisterForInputEx`. |
+| 3 | `windowExtent` | `std::uintptr_t` | `in` | `8/4B` | `std::uintptr_t` USER windowing argument consumed by `RIMRegisterForInputEx` when dispatching through `NtRIMRegisterForInputEx`. |
+| 4 | `windowContext` | `std::uintptr_t` | `in` | `8/4B` | `std::uintptr_t` USER windowing argument consumed by `RIMRegisterForInputEx` when dispatching through `NtRIMRegisterForInputEx`. |
+| 5 | `windowAuxData` | `std::uintptr_t` | `in` | `8/4B` | `std::uintptr_t` USER windowing argument consumed by `RIMRegisterForInputEx` when dispatching through `NtRIMRegisterForInputEx`. |
+| 6 | `windowTag` | `std::uintptr_t` | `in` | `8/4B` | `std::uintptr_t` USER windowing argument consumed by `RIMRegisterForInputEx` when dispatching through `NtRIMRegisterForInputEx`. |
+| 7 | `windowExtra` | `std::uintptr_t` | `in` | `8/4B` | `std::uintptr_t` USER windowing argument consumed by `RIMRegisterForInputEx` when dispatching through `NtRIMRegisterForInputEx`. |
+| 8 | `windowSubject` | `std::uintptr_t` | `in` | `8/4B` | `std::uintptr_t` USER windowing argument consumed by `RIMRegisterForInputEx` when dispatching through `NtRIMRegisterForInputEx`. |
+| 9 | `windowAttributePrimary` | `std::uintptr_t` | `in` | `8/4B` | `std::uintptr_t` USER windowing argument consumed by `RIMRegisterForInputEx` when dispatching through `NtRIMRegisterForInputEx`. |
 
 - **Returns:** Returns `std::int32_t`.
 - **Possible Error / Status Codes:** `STATUS_ACCESS_DENIED`
@@ -22047,7 +22047,7 @@ if (res.has_value() && (*res != 0)) { /* consume *res */ }
 
 **Kind:** `Function` | **Ordinal:** `2226` | **RVA:** `0x72A40` | **CC:** `stdcall` | **x86 stack:** `4B`
 
-Executes Win32 USER subsystem `rim remove input observer` operation in `user32.dll`; delegates to `win32u!NtRIMRemoveInputObserver` (removes input observer within the Raw Input Manager; invoked by `user32!NtRIMRemoveInputObserver_0`); reaches syscall(s) `NtRIMRemoveInputObserver`.
+Routine `RIMRemoveInputObserver` in the USER windowing and input subsystem (`user32.dll`) implements Raw Input Manager remove input observer; invokes `win32u!NtRIMRemoveInputObserver`; reaches syscall(s) `NtRIMRemoveInputObserver`.
 
 - **Internal Behavior / Modes:** Thin forwarding/tail-call wrapper delegating directly to inner implementation.
 - **Direct Callees:** `win32u!NtRIMRemoveInputObserver`
@@ -22069,7 +22069,7 @@ if (res.has_value() && (*res != 0)) { /* consume *res */ }
 
 **Kind:** `Function` | **Ordinal:** `2227` | **RVA:** `0x72A50` | **CC:** `stdcall` | **x86 stack:** `12B`
 
-Executes Win32 USER subsystem `rim set extended device property` operation in `user32.dll`; delegates to `win32u!NtRIMSetExtendedDeviceProperty`; reaches syscall(s) `NtRIMSetExtendedDeviceProperty`.
+Routine `RIMSetExtendedDeviceProperty` in the USER windowing and input subsystem (`user32.dll`) implements Raw Input Manager set extended device property; invokes `win32u!NtRIMSetExtendedDeviceProperty`; reaches syscall(s) `NtRIMSetExtendedDeviceProperty`.
 
 - **Internal Behavior / Modes:** Thin forwarding/tail-call wrapper delegating directly to inner implementation.
 - **Direct Callees:** `win32u!NtRIMSetExtendedDeviceProperty`
@@ -22094,7 +22094,7 @@ if (res.has_value() && (*res != 0)) { /* consume *res */ }
 
 **Kind:** `Function` | **Ordinal:** `2228` | **RVA:** `0x72A60` | **CC:** `stdcall` | **x86 stack:** `4B`
 
-Executes Win32 USER subsystem `rim set test mode status` operation in `user32.dll`; delegates to `win32u!NtRIMSetTestModeStatus`; reaches syscall(s) `NtRIMSetTestModeStatus`.
+Routine `RIMSetTestModeStatus` in the USER windowing and input subsystem (`user32.dll`) implements Raw Input Manager set test mode status; invokes `win32u!NtRIMSetTestModeStatus`; reaches syscall(s) `NtRIMSetTestModeStatus`.
 
 - **Internal Behavior / Modes:** Thin forwarding/tail-call wrapper delegating directly to inner implementation.
 - **Direct Callees:** `win32u!NtRIMSetTestModeStatus`
@@ -22116,7 +22116,7 @@ if (res.has_value() && (*res != 0)) { /* consume *res */ }
 
 **Kind:** `Function` | **Ordinal:** `2229` | **RVA:** `0x72A70` | **CC:** `stdcall` | **x86 stack:** `4B`
 
-Executes Win32 USER subsystem `rim unregister for input` operation in `user32.dll`; delegates to `win32u!NtRIMUnregisterForInput`; reaches syscall(s) `NtRIMUnregisterForInput`.
+Routine `RIMUnregisterForInput` in the USER windowing and input subsystem (`user32.dll`) implements Raw Input Manager unregister for input; invokes `win32u!NtRIMUnregisterForInput`; reaches syscall(s) `NtRIMUnregisterForInput`.
 
 - **Internal Behavior / Modes:** Thin forwarding/tail-call wrapper delegating directly to inner implementation.
 - **Direct Callees:** `win32u!NtRIMUnregisterForInput`
@@ -22139,7 +22139,7 @@ if (res.has_value() && (*res != 0)) { /* consume *res */ }
 
 **Kind:** `Function` | **Ordinal:** `2230` | **RVA:** `0x72A80` | **CC:** `stdcall` | **x86 stack:** `16B`
 
-Executes Win32 USER subsystem `rim update input observer registration` operation in `user32.dll`; delegates to `win32u!NtRIMUpdateInputObserverRegistration`; reaches syscall(s) `NtRIMUpdateInputObserverRegistration`.
+Routine `RIMUpdateInputObserverRegistration` in the USER windowing and input subsystem (`user32.dll`) implements Raw Input Manager update input observer registration; invokes `win32u!NtRIMUpdateInputObserverRegistration`; reaches syscall(s) `NtRIMUpdateInputObserverRegistration`.
 
 - **Internal Behavior / Modes:** Thin forwarding/tail-call wrapper delegating directly to inner implementation.
 - **Direct Callees:** `win32u!NtRIMUpdateInputObserverRegistration`
@@ -22149,8 +22149,8 @@ Executes Win32 USER subsystem `rim update input observer registration` operation
 | # | Parameter | Type | Dir | Size (x64/x86) | Description |
 | ---: | :--- | :--- | :---: | :---: | :--- |
 | 0 | `rawInputManagerHandle` | `HANDLE` | `in` | `8/4B` | Handle (`HANDLE`) identifying the target raw input manager handle. |
-| 1 | `parameter` | `std::uintptr_t` | `in` | `8/4B` | Value parameter (`std::uintptr_t`) specifying parameter. |
-| 2 | `parameter2` | `std::uintptr_t` | `in` | `8/4B` | Value parameter (`std::uintptr_t`) specifying parameter2. |
+| 1 | `windowAttribute` | `std::uintptr_t` | `in` | `8/4B` | `std::uintptr_t` USER windowing argument consumed by `RIMUpdateInputObserverRegistration` when dispatching through `NtRIMUpdateInputObserverRegistration`. |
+| 2 | `windowControl` | `std::uintptr_t` | `in` | `8/4B` | `std::uintptr_t` USER windowing argument consumed by `RIMUpdateInputObserverRegistration` when dispatching through `NtRIMUpdateInputObserverRegistration`. |
 | 3 | `outputBuffer` | `void*` | `inout` | `8/4B` | Pointer (`void*`) to caller-supplied storage receiving output buffer on output. |
 
 - **Returns:** Returns `std::int32_t`.
@@ -22164,7 +22164,7 @@ if (res.has_value() && (*res != 0)) { /* consume *res */ }
 
 **Kind:** `Function` | **Ordinal:** `2687` | **RVA:** `0x72A90` | **CC:** `stdcall` | **x86 stack:** `8B`
 
-Raises lower shell window within the Win32 USER subsystem; delegates to `win32u!NtUserRaiseLowerShellWindow`; reaches syscall(s) `NtUserRaiseLowerShellWindow`.
+Routine `RaiseLowerShellWindow` in the USER windowing and input subsystem (`user32.dll`) implements raise lower shell window; invokes `win32u!NtUserRaiseLowerShellWindow`; reaches syscall(s) `NtUserRaiseLowerShellWindow`.
 
 - **Internal Behavior / Modes:** Thin forwarding/tail-call wrapper delegating directly to inner implementation.
 - **Direct Callees:** `win32u!NtUserRaiseLowerShellWindow`
@@ -22216,7 +22216,7 @@ bool ExampleRealChildWindowFromPoint(HWND parent, HWND child)
 
 **Kind:** `Function` | **Ordinal:** `2232` | **RVA:** `0x37570` | **CC:** `stdcall` | **x86 stack:** `12B`
 
-Executes Win32 USER subsystem `real get window class` operation in `user32.dll`; delegates to `ntdll!RtlAllocateHeap`, `win32u!NtUserGetClassName`, `user32!WCSToMBEx`, `ntdll!RtlFreeHeap`; reaches syscall(s) `NtAlertThreadByThreadIdEx`, `NtAllocateVirtualMemory`, `NtContinueEx`.
+Routine `RealGetWindowClass` in the USER windowing and input subsystem (`user32.dll`) implements real get window class; invokes `ntdll!RtlAllocateHeap`, `win32u!NtUserGetClassName`, `user32!WCSToMBEx`; reaches syscall(s) `NtAlertThreadByThreadIdEx`, `NtAllocateVirtualMemory`.
 
 - **Internal Behavior / Modes:** Dynamically allocates temporary or output heap memory; Validates nullable/required pointer parameter(s) before body execution.
 - **Direct Callees:** `ntdll!RtlAllocateHeap`, `win32u!NtUserGetClassName`, `user32!WCSToMBEx`, `ntdll!RtlFreeHeap`
@@ -22300,7 +22300,7 @@ bool ExampleRealGetWindowClassW(HWND child)
 
 **Kind:** `Function` | **Ordinal:** `2235` | **RVA:** `0xA7490` | **CC:** `stdcall` | **x86 stack:** `4B`
 
-Executes Win32 USER subsystem `reason code needs bug id` operation in `user32.dll`; invoked by `shutdownext!sub_180002924`.
+Routine `ReasonCodeNeedsBugID` in the USER windowing and input subsystem (`user32.dll`) implements reason code needs bug ID; is called by `shutdownext!sub_180002924`.
 
 - **Internal Behavior / Modes:** Straight-line execution (~7 decompiled lines, zero internal branches).
 - **Callers (1 across corpus):** `shutdownext!sub_180002924`
@@ -22321,7 +22321,7 @@ if (res.has_value() && (*res != 0)) { /* consume *res */ }
 
 **Kind:** `Function` | **Ordinal:** `2236` | **RVA:** `0xA74A0` | **CC:** `stdcall` | **x86 stack:** `4B`
 
-Executes Win32 USER subsystem `reason code needs comment` operation in `user32.dll`; invoked by `shutdownext!sub_180002924`, `shutdownux!_Shutdown_InitReasonControls`, `shutdownux!_Shutdown_OnCommand`.
+Routine `ReasonCodeNeedsComment` in the USER windowing and input subsystem (`user32.dll`) implements reason code needs comment; is called by `shutdownext!sub_180002924`, `shutdownux!_Shutdown_InitReasonControls`.
 
 - **Internal Behavior / Modes:** Straight-line execution (~7 decompiled lines, zero internal branches).
 - **Callers (3 across corpus):** `shutdownext!sub_180002924`, `shutdownux!_Shutdown_InitReasonControls`, `shutdownux!_Shutdown_OnCommand`
@@ -22342,7 +22342,7 @@ if (res.has_value() && (*res != 0)) { /* consume *res */ }
 
 **Kind:** `Function` | **Ordinal:** `2237` | **RVA:** `0x2C010` | **CC:** `stdcall` | **x86 stack:** `4B`
 
-Records shutdown reason within the Win32 USER subsystem; delegates to `ntdll!NtOpenThreadToken`, `user32!TestShutdownPrivilege`, `ntdll!NtClose`, `ntdll!RtlAllocateHeap`; reaches syscall(s) `NtOpenThreadToken`, `NtClose`, `NtAlertThreadByThreadIdEx`; propagates failure codes via `SetLastError()`.
+Routine `RecordShutdownReason` in the USER windowing and input subsystem (`user32.dll`) implements record shutdown reason; invokes `ntdll!memset`, `ntdll!NtOpenThreadToken`, `user32!TestShutdownPrivilege`; reaches syscall(s) `NtOpenThreadToken`, `NtClose`.
 
 - **Internal Behavior / Modes:** Handles standard pseudo-handle(s): `NtCurrentThread`, `NtCurrentProcess`; Reads process state from `PEB` (`NtCurrentPeb()`); Dispatches `switch (baseAddress[3])` across 4 case(s) (incl. `1`, `2`, `3`, `4`); Reports failure details via thread-local `SetLastError` / `RtlSetLastWin32Error`; Dynamically allocates temporary or output heap memory; Emits ETW / TraceLogging telemetry event(s).
 - **Synchronization / Locks:** `Event / Wait`
@@ -22353,7 +22353,7 @@ Records shutdown reason within the Win32 USER subsystem; delegates to `ntdll!NtO
 
 | # | Parameter | Type | Dir | Size (x64/x86) | Description |
 | ---: | :--- | :--- | :---: | :---: | :--- |
-| 0 | `contextValue` | `std::uintptr_t` | `in, opt` | `8/4B` | Value parameter (`std::uintptr_t`) specifying context value. |
+| 0 | `windowState` | `std::uintptr_t` | `in, opt` | `8/4B` | `std::uintptr_t` structure address dereferenced by `RecordShutdownReason` to read USER windowing fields. |
 
 - **Returns:** `std::uintptr_t`: non-zero on success; `0` on failure with `GetLastError()` populated.
 - **Possible Error / Status Codes:** `ERROR_INVALID_PARAMETER`, `ERROR_INVALID_HANDLE`, `ERROR_NO_SYSTEM_RESOURCES`, `ERROR_INVALID_SECURITY_DESCR`, `ERROR_INVALID_NAME`, `ERROR_BAD_PATHNAME`, `ERROR_PATH_NOT_FOUND`, `ERROR_ACCESS_DENIED`, `ERROR_STACK_BUFFER_OVERRUN`, `ERROR_CALL_NOT_IMPLEMENTED`, `STATUS_NO_TOKEN`, `STATUS_SUCCESS`, `STATUS_CANT_OPEN_ANONYMOUS`, `STATUS_INSUFFICIENT_RESOURCES`, `STATUS_UNSUCCESSFUL`, `STATUS_INVALID_HANDLE`, `STATUS_HANDLE_NOT_CLOSABLE`, `STATUS_NO_MEMORY`
@@ -22396,7 +22396,7 @@ bool ExampleRedrawWindow(HWND ownedWindow, HRGN patch)
 
 **Kind:** `Function` | **Ordinal:** `2239` | **RVA:** `0x72AC0` | **CC:** `stdcall` | **x86 stack:** `8B`
 
-Registers bsdr window within the Win32 USER subsystem; delegates to `win32u!NtUserRegisterBSDRWindow`; reaches syscall(s) `NtUserRegisterBSDRWindow`.
+Routine `RegisterBSDRWindow` in the USER windowing and input subsystem (`user32.dll`) registers BSDR window; invokes `win32u!NtUserRegisterBSDRWindow`; reaches syscall(s) `NtUserRegisterBSDRWindow`.
 
 - **Internal Behavior / Modes:** Thin forwarding/tail-call wrapper delegating directly to inner implementation.
 - **Direct Callees:** `win32u!NtUserRegisterBSDRWindow`
@@ -22407,7 +22407,7 @@ Registers bsdr window within the Win32 USER subsystem; delegates to `win32u!NtUs
 | # | Parameter | Type | Dir | Size (x64/x86) | Description |
 | ---: | :--- | :--- | :---: | :---: | :--- |
 | 0 | `windowHandle` | `HWND` | `in` | `8/4B` | Handle (`HWND`) identifying the target window handle. |
-| 1 | `optionValue` | `std::uint32_t` | `in, opt` | `4/4B` | Value parameter (`std::uint32_t`) specifying option value. |
+| 1 | `registryOptions` | `std::uint32_t` | `in, opt` | `4/4B` | `std::uint32_t` registry key or value argument consumed by `RegisterBSDRWindow` when dispatching through `NtUserRegisterBSDRWindow`. |
 
 - **Returns:** Returns `std::int32_t`.
 - **Status and boundary behavior** Propagates return/error status from invoked callee(s).
@@ -22572,7 +22572,7 @@ if (res.has_value()) { /* consume *res */ }
 
 **Kind:** `Function` | **Ordinal:** `2682` | **RVA:** `0x72AD0` | **CC:** `stdcall` | **x86 stack:** `8B`
 
-Registers cloaked notification within the Win32 USER subsystem; delegates to `win32u!NtUserRegisterCloakedNotification`; reaches syscall(s) `NtUserRegisterCloakedNotification`.
+Routine `RegisterCloakedNotification` in the USER windowing and input subsystem (`user32.dll`) registers cloaked notification; invokes `win32u!NtUserRegisterCloakedNotification`; reaches syscall(s) `NtUserRegisterCloakedNotification`.
 
 - **Internal Behavior / Modes:** Thin forwarding/tail-call wrapper delegating directly to inner implementation.
 - **Direct Callees:** `win32u!NtUserRegisterCloakedNotification`
@@ -22595,7 +22595,7 @@ if (res.has_value() && (*res != 0)) { /* consume *res */ }
 
 **Kind:** `Function` | **Ordinal:** `2246` | **RVA:** `0x72AE0` | **CC:** `stdcall` | **x86 stack:** `0B`
 
-Registers d manip hook within the Win32 USER subsystem; delegates to `win32u!NtUserRegisterDManipHook`; reaches syscall(s) `NtUserRegisterDManipHook`.
+Routine `RegisterDManipHook` in the USER windowing and input subsystem (`user32.dll`) registers d manip hook; invokes `win32u!NtUserRegisterDManipHook`; reaches syscall(s) `NtUserRegisterDManipHook`.
 
 - **Internal Behavior / Modes:** Thin forwarding/tail-call wrapper delegating directly to inner implementation.
 - **Direct Callees:** `win32u!NtUserRegisterDManipHook`
@@ -22664,7 +22664,7 @@ if (res.has_value()) { /* consume *res */ }
 
 **Kind:** `Function` | **Ordinal:** `2249` | **RVA:** `0x72AF0` | **CC:** `stdcall` | **x86 stack:** `8B`
 
-Registers error reporting dialog within the Win32 USER subsystem; delegates to `win32u!NtUserRegisterErrorReportingDialog`; reaches syscall(s) `NtUserRegisterErrorReportingDialog`.
+Routine `RegisterErrorReportingDialog` in the USER windowing and input subsystem (`user32.dll`) registers error reporting dialog; invokes `win32u!NtUserRegisterErrorReportingDialog`; reaches syscall(s) `NtUserRegisterErrorReportingDialog`.
 
 - **Internal Behavior / Modes:** Thin forwarding/tail-call wrapper delegating directly to inner implementation.
 - **Direct Callees:** `win32u!NtUserRegisterErrorReportingDialog`
@@ -22674,7 +22674,7 @@ Registers error reporting dialog within the Win32 USER subsystem; delegates to `
 | # | Parameter | Type | Dir | Size (x64/x86) | Description |
 | ---: | :--- | :--- | :---: | :---: | :--- |
 | 0 | `windowHandle` | `HWND` | `in` | `8/4B` | Handle (`HWND`) identifying the target window handle. |
-| 1 | `parameter` | `std::uintptr_t` | `in` | `8/4B` | Value parameter (`std::uintptr_t`) specifying parameter. |
+| 1 | `registryAttribute` | `std::uintptr_t` | `in` | `8/4B` | `std::uintptr_t` registry key or value argument consumed by `RegisterErrorReportingDialog` when dispatching through `NtUserRegisterErrorReportingDialog`. |
 
 - **Returns:** Returns `std::int32_t`.
 - **Status and boundary behavior** Propagates return/error status from invoked callee(s).
@@ -22687,7 +22687,7 @@ if (res.has_value() && (*res != 0)) { /* consume *res */ }
 
 **Kind:** `Function` | **Ordinal:** `2667` | **RVA:** `0x72B00` | **CC:** `stdcall` | **x86 stack:** `4B`
 
-Registers for custom dock targets within the Win32 USER subsystem; delegates to `win32u!NtUserRegisterForCustomDockTargets`; reaches syscall(s) `NtUserRegisterForCustomDockTargets`.
+Routine `RegisterForCustomDockTargets` in the USER windowing and input subsystem (`user32.dll`) registers for custom dock targets; invokes `win32u!NtUserRegisterForCustomDockTargets`; reaches syscall(s) `NtUserRegisterForCustomDockTargets`.
 
 - **Internal Behavior / Modes:** Thin forwarding/tail-call wrapper delegating directly to inner implementation.
 - **Direct Callees:** `win32u!NtUserRegisterForCustomDockTargets`
@@ -22710,7 +22710,7 @@ if (res.has_value() && (*res != 0)) { /* consume *res */ }
 
 **Kind:** `Function` | **Ordinal:** `2666` | **RVA:** `0x72B10` | **CC:** `stdcall` | **x86 stack:** `8B`
 
-Registers for tooltip dismiss notification within the Win32 USER subsystem; delegates to `win32u!NtUserRegisterForTooltipDismissNotification`; reaches syscall(s) `NtUserRegisterForTooltipDismissNotification`.
+Routine `RegisterForTooltipDismissNotification` in the USER windowing and input subsystem (`user32.dll`) registers for tooltip dismiss notification; invokes `win32u!NtUserRegisterForTooltipDismissNotification`; reaches syscall(s) `NtUserRegisterForTooltipDismissNotification`.
 
 - **Internal Behavior / Modes:** Thin forwarding/tail-call wrapper delegating directly to inner implementation.
 - **Direct Callees:** `win32u!NtUserRegisterForTooltipDismissNotification`
@@ -22733,7 +22733,7 @@ if (res.has_value() && (*res != 0)) { /* consume *res */ }
 
 **Kind:** `Function` | **Ordinal:** `2250` | **RVA:** `0xB4690` | **CC:** `stdcall` | **x86 stack:** `8B`
 
-Registers frost window within the Win32 USER subsystem; delegates to `win32u!NtUserRegisterSiblingFrostWindow`; reaches syscall(s) `NtUserRegisterSiblingFrostWindow`.
+Routine `RegisterFrostWindow` in the USER windowing and input subsystem (`user32.dll`) registers frost window; invokes `win32u!NtUserRegisterSiblingFrostWindow`; reaches syscall(s) `NtUserRegisterSiblingFrostWindow`.
 
 - **Internal Behavior / Modes:** Thin forwarding/tail-call wrapper delegating directly to inner implementation.
 - **Direct Callees:** `win32u!NtUserRegisterSiblingFrostWindow`
@@ -22757,7 +22757,7 @@ if (res.has_value()) { /* consume *res */ }
 
 **Kind:** `Function` | **Ordinal:** `2251` | **RVA:** `0x67390` | **CC:** `stdcall` | **x86 stack:** `8B`
 
-Registers ghost window within the Win32 USER subsystem; delegates to `win32u!NtUserRegisterGhostWindow` (registers ghost window within the USER window manager; delegates to `win32kfull!xxxRegisterGhostWindow`; synchronizes via `EnterCrit`); reaches syscall(s) `NtUserRegisterGhostWindow`.
+Routine `RegisterGhostWindow` in the USER windowing and input subsystem (`user32.dll`) registers ghost window; invokes `win32u!NtUserRegisterGhostWindow`; reaches syscall(s) `NtUserRegisterGhostWindow`.
 
 - **Internal Behavior / Modes:** Thin forwarding/tail-call wrapper delegating directly to inner implementation.
 - **Direct Callees:** `win32u!NtUserRegisterGhostWindow`
@@ -22807,7 +22807,7 @@ if (res.has_value() && (*res != 0)) { /* consume *res */ }
 
 **Kind:** `Function` | **Ordinal:** `2253` | **RVA:** `0x5E910` | **CC:** `stdcall` | **x86 stack:** `8B`
 
-Registers logon process within the Win32 USER subsystem; delegates to `win32u!NtUserRegisterLogonProcess`; reaches syscall(s) `NtUserRegisterLogonProcess`.
+Routine `RegisterLogonProcess` in the USER windowing and input subsystem (`user32.dll`) registers logon process; invokes `win32u!NtUserRegisterLogonProcess`; reaches syscall(s) `NtUserRegisterLogonProcess`.
 
 - **Internal Behavior / Modes:** Straight-line execution (~11 decompiled lines, zero internal branches).
 - **Direct Callees:** `win32u!NtUserRegisterLogonProcess`
@@ -22831,7 +22831,7 @@ if (res.has_value()) { /* consume *res */ }
 
 **Kind:** `Function` | **Ordinal:** `2254` | **RVA:** `0x5B090` | **CC:** `stdcall` | **x86 stack:** `4B`
 
-Registers message pump hook within the Win32 USER subsystem; delegates to `ntdll!RtlEnterCriticalSection`, `win32u!NtUserDoInitMessagePumpHook`, `ntdll!RtlLeaveCriticalSection`, `ntdll!memmove`; reaches syscall(s) `NtAllocateVirtualMemory`, `NtClose`, `NtContinueEx`; synchronizes via `RtlEnterCriticalSection`.
+Routine `RegisterMessagePumpHook` in the USER windowing and input subsystem (`user32.dll`) registers message pump hook; invokes `ntdll!RtlEnterCriticalSection`, `win32u!NtUserDoInitMessagePumpHook`, `ntdll!RtlLeaveCriticalSection`; reaches syscall(s) `NtAllocateVirtualMemory`, `NtClose`.
 
 - **Internal Behavior / Modes:** Reports failure details via thread-local `SetLastError` / `RtlSetLastWin32Error`; Acquires synchronization primitive(s): `RtlEnterCriticalSection`.
 - **Synchronization / Locks:** `RtlEnterCriticalSection`, `Critical Section`, `Event / Wait`, `Interlocked Atomic`
@@ -22977,7 +22977,7 @@ if (res.has_value() && (*res != 0)) { /* consume *res */ }
 
 **Kind:** `Function` | **Ordinal:** `2260` | **RVA:** `0x72B50` | **CC:** `stdcall` | **x86 stack:** `4B`
 
-Registers services process within the Win32 USER subsystem; delegates to `win32u!NtUserRegisterServicesProcess`; reaches syscall(s) `NtUserRegisterServicesProcess`.
+Routine `RegisterServicesProcess` in the USER windowing and input subsystem (`user32.dll`) registers services process; invokes `win32u!NtUserRegisterServicesProcess`; reaches syscall(s) `NtUserRegisterServicesProcess`.
 
 - **Internal Behavior / Modes:** Thin forwarding/tail-call wrapper delegating directly to inner implementation.
 - **Direct Callees:** `win32u!NtUserRegisterServicesProcess`
@@ -22999,7 +22999,7 @@ if (res.has_value() && (*res != 0)) { /* consume *res */ }
 
 **Kind:** `Function` | **Ordinal:** `2261` | **RVA:** `0x72B60` | **CC:** `stdcall` | **x86 stack:** `4B`
 
-Registers session port within the Win32 USER subsystem; delegates to `win32u!NtUserRegisterSessionPort`; reaches syscall(s) `NtUserRegisterSessionPort`.
+Routine `RegisterSessionPort` in the USER windowing and input subsystem (`user32.dll`) registers session port; invokes `win32u!NtUserRegisterSessionPort`; reaches syscall(s) `NtUserRegisterSessionPort`.
 
 - **Internal Behavior / Modes:** Thin forwarding/tail-call wrapper delegating directly to inner implementation.
 - **Direct Callees:** `win32u!NtUserRegisterSessionPort`
@@ -23069,7 +23069,7 @@ if (res.has_value()) { /* consume *res */ }
 
 **Kind:** `Function` | **Ordinal:** `2264` | **RVA:** `0xB46D0` | **CC:** `stdcall` | **x86 stack:** `8B`
 
-Registers system thread within the Win32 USER subsystem; delegates to `win32u!NtUserRegisterSystemThread` (registers system thread within the USER window manager; delegates to `win32kfull!PtiCurrent`; synchronizes via `EnterCrit`); reaches syscall(s) `NtUserRegisterSystemThread`.
+Routine `RegisterSystemThread` in the USER windowing and input subsystem (`user32.dll`) registers system thread; invokes `win32u!NtUserRegisterSystemThread`; reaches syscall(s) `NtUserRegisterSystemThread`.
 
 - **Internal Behavior / Modes:** Validates nullable/required pointer parameter(s) before body execution.
 - **Direct Callees:** `win32u!NtUserRegisterSystemThread`
@@ -23093,7 +23093,7 @@ if (res.has_value()) { /* consume *res */ }
 
 **Kind:** `Function` | **Ordinal:** `2265` | **RVA:** `0x72B70` | **CC:** `stdcall` | **x86 stack:** `4B`
 
-Registers tasklist within the Win32 USER subsystem; delegates to `win32u!NtUserRegisterTasklist`; reaches syscall(s) `NtUserRegisterTasklist`.
+Routine `RegisterTasklist` in the USER windowing and input subsystem (`user32.dll`) registers tasklist; invokes `win32u!NtUserRegisterTasklist`; reaches syscall(s) `NtUserRegisterTasklist`.
 
 - **Internal Behavior / Modes:** Thin forwarding/tail-call wrapper delegating directly to inner implementation.
 - **Direct Callees:** `win32u!NtUserRegisterTasklist`
@@ -23163,7 +23163,7 @@ if (res.has_value() && (*res != 0)) { /* consume *res */ }
 
 **Kind:** `Function` | **Ordinal:** `2688` | **RVA:** `0x72B90` | **CC:** `stdcall` | **x86 stack:** `4B`
 
-Registers touchpad capable thread within the Win32 USER subsystem; delegates to `win32u!NtUserRegisterTouchPadCapable`; reaches syscall(s) `NtUserRegisterTouchPadCapable`.
+Routine `RegisterTouchpadCapableThread` in the USER windowing and input subsystem (`user32.dll`) registers touchpad capable thread; invokes `win32u!NtUserRegisterTouchPadCapable`; reaches syscall(s) `NtUserRegisterTouchPadCapable`.
 
 - **Internal Behavior / Modes:** Thin forwarding/tail-call wrapper delegating directly to inner implementation.
 - **Direct Callees:** `win32u!NtUserRegisterTouchPadCapable`
@@ -23185,7 +23185,7 @@ if (res.has_value() && (*res != 0)) { /* consume *res */ }
 
 **Kind:** `Function` | **Ordinal:** `2689` | **RVA:** `0x72BA0` | **CC:** `stdcall` | **x86 stack:** `8B`
 
-Registers touchpad capable window within the Win32 USER subsystem; delegates to `win32u!NtUserRegisterTouchpadCapableWindow`; reaches syscall(s) `NtUserRegisterTouchpadCapableWindow`.
+Routine `RegisterTouchpadCapableWindow` in the USER windowing and input subsystem (`user32.dll`) registers touchpad capable window; invokes `win32u!NtUserRegisterTouchpadCapableWindow`; reaches syscall(s) `NtUserRegisterTouchpadCapableWindow`.
 
 - **Internal Behavior / Modes:** Thin forwarding/tail-call wrapper delegating directly to inner implementation.
 - **Direct Callees:** `win32u!NtUserRegisterTouchpadCapableWindow`
@@ -23208,7 +23208,7 @@ if (res.has_value() && (*res != 0)) { /* consume *res */ }
 
 **Kind:** `Function` | **Ordinal:** `2268` | **RVA:** `0x5D470` | **CC:** `stdcall` | **x86 stack:** `4B`
 
-Registers user api hook within the Win32 USER subsystem; delegates to `ntdll!RtlInitUnicodeString`, `win32u!NtUserRegisterUserApiHook`; reaches syscall(s) `NtUserRegisterUserApiHook`.
+Routine `RegisterUserApiHook` in the USER windowing and input subsystem (`user32.dll`) registers user API hook; invokes `ntdll!RtlInitUnicodeString`, `win32u!NtUserRegisterUserApiHook`; reaches syscall(s) `NtUserRegisterUserApiHook`.
 
 - **Internal Behavior / Modes:** Executes 1 conditional branch(es) and 0 loop(s) across ~60 decompiled lines.
 - **Direct Callees:** `ntdll!RtlInitUnicodeString`, `win32u!NtUserRegisterUserApiHook`
@@ -23218,7 +23218,7 @@ Registers user api hook within the Win32 USER subsystem; delegates to `ntdll!Rtl
 
 | # | Parameter | Type | Dir | Size (x64/x86) | Description |
 | ---: | :--- | :--- | :---: | :---: | :--- |
-| 0 | `contextValue` | `std::uintptr_t` | `in, opt` | `8/4B` | Value parameter (`std::uintptr_t`) specifying context value. |
+| 0 | `registryState` | `std::uintptr_t` | `in, opt` | `8/4B` | `std::uintptr_t` structure address dereferenced by `RegisterUserApiHook` to read registry key or value fields. |
 
 - **Returns:** Returns `std::uintptr_t`.
 - **Status and boundary behavior** Propagates return/error status from invoked callee(s).
@@ -23326,7 +23326,7 @@ bool ExampleReleaseDC(HWND window)
 
 **Kind:** `Function` | **Ordinal:** `2273` | **RVA:** `0x72BB0` | **CC:** `stdcall` | **x86 stack:** `0B`
 
-Releases dwm hit test waiters within the Win32 USER subsystem; delegates to `win32u!NtUserReleaseDwmHitTestWaiters` (releases dwm hit test waiters within the USER window manager; delegates to `win32k!W32GetSessionState`); reaches syscall(s) `NtUserReleaseDwmHitTestWaiters`.
+Routine `ReleaseDwmHitTestWaiters` in the USER windowing and input subsystem (`user32.dll`) releases dwm hit test waiters; invokes `win32u!NtUserReleaseDwmHitTestWaiters`; reaches syscall(s) `NtUserReleaseDwmHitTestWaiters`.
 
 - **Internal Behavior / Modes:** Thin forwarding/tail-call wrapper delegating directly to inner implementation.
 - **Direct Callees:** `win32u!NtUserReleaseDwmHitTestWaiters`
@@ -23367,7 +23367,7 @@ if (res.has_value() && (*res != 0)) { /* consume *res */ }
 
 **Kind:** `Function` | **Ordinal:** `2275` | **RVA:** `0x71EE0` | **CC:** `stdcall` | **x86 stack:** `4B`
 
-Removes injection device within the Win32 USER subsystem; delegates to `win32u!NtUserRemoveInjectionDevice`; reaches syscall(s) `NtUserRemoveInjectionDevice`.
+Routine `RemoveInjectionDevice` in the USER windowing and input subsystem (`user32.dll`) removes injection device; invokes `win32u!NtUserRemoveInjectionDevice`; reaches syscall(s) `NtUserRemoveInjectionDevice`.
 
 - **Internal Behavior / Modes:** Thin forwarding/tail-call wrapper delegating directly to inner implementation.
 - **Direct Callees:** `win32u!NtUserRemoveInjectionDevice`
@@ -23475,7 +23475,7 @@ bool ExampleRemovePropW(HWND window, HANDLE expected)
 
 **Kind:** `Function` | **Ordinal:** `2279` | **RVA:** `0xAF350` | **CC:** `stdcall` | **x86 stack:** `4B`
 
-Removes thread tsf event awareness within the Win32 USER subsystem; delegates to `win32u!NtUserSetTSFEventState` (updates or configures tsf event state within the USER window manager; delegates to `win32kfull!PtiCurrent`; synchronizes via `EnterCrit`); reaches syscall(s) `NtUserSetTSFEventState`.
+Routine `RemoveThreadTSFEventAwareness` in the USER windowing and input subsystem (`user32.dll`) removes thread TSF event awareness; invokes `win32u!NtUserSetTSFEventState`; reaches syscall(s) `NtUserSetTSFEventState`.
 
 - **Internal Behavior / Modes:** Accesses per-thread `TEB` state (`NtCurrentTeb()`); Checks flag/bitmask branch(es): `stateFlags & 0xFFFFE8FC`.
 - **Direct Callees:** `win32u!NtUserSetTSFEventState`
@@ -23498,7 +23498,7 @@ if (res.has_value()) { /* consume *res */ }
 
 **Kind:** `Function` | **Ordinal:** `2280` | **RVA:** `0x72BC0` | **CC:** `stdcall` | **x86 stack:** `4B`
 
-Removes visual identifier within the Win32 USER subsystem; delegates to `win32u!NtUserRemoveVisualIdentifier`; reaches syscall(s) `NtUserRemoveVisualIdentifier`.
+Routine `RemoveVisualIdentifier` in the USER windowing and input subsystem (`user32.dll`) removes visual identifier; invokes `win32u!NtUserRemoveVisualIdentifier`; reaches syscall(s) `NtUserRemoveVisualIdentifier`.
 
 - **Internal Behavior / Modes:** Thin forwarding/tail-call wrapper delegating directly to inner implementation.
 - **Direct Callees:** `win32u!NtUserRemoveVisualIdentifier`
@@ -23543,7 +23543,7 @@ if (res.has_value() && (*res != 0)) { /* consume *res */ }
 
 **Kind:** `Function` | **Ordinal:** `2551` | **RVA:** `0x58980` | **CC:** `stdcall` | **x86 stack:** `20B`
 
-Reports inertia within the Win32 USER subsystem; delegates to `win32u!NtUserReportInertia`; reaches syscall(s) `NtUserReportInertia`.
+Routine `ReportInertia` in the USER windowing and input subsystem (`user32.dll`) reports inertia; invokes `win32u!NtUserReportInertia`; reaches syscall(s) `NtUserReportInertia`.
 
 - **Internal Behavior / Modes:** Thin forwarding/tail-call wrapper delegating directly to inner implementation.
 - **Direct Callees:** `win32u!NtUserReportInertia`
@@ -23553,11 +23553,11 @@ Reports inertia within the Win32 USER subsystem; delegates to `win32u!NtUserRepo
 
 | # | Parameter | Type | Dir | Size (x64/x86) | Description |
 | ---: | :--- | :--- | :---: | :---: | :--- |
-| 0 | `contextValue` | `std::uintptr_t` | `in, opt` | `8/4B` | Value parameter (`std::uintptr_t`) specifying context value. |
-| 1 | `contextValue2` | `std::uintptr_t` | `in, opt` | `8/4B` | Value parameter (`std::uintptr_t`) specifying context value2. |
-| 2 | `contextValue3` | `std::uintptr_t` | `in, opt` | `8/4B` | Value parameter (`std::uintptr_t`) specifying context value3. |
+| 0 | `WindowHandle` | `std::uintptr_t` | `in, opt` | `8/4B` | `std::uintptr_t` argument forwarded by `ReportInertia` directly into `NtUserReportInertia` (slot 0) during USER windowing processing. |
+| 1 | `StartInertia` | `std::uintptr_t` | `in, opt` | `8/4B` | `std::uintptr_t` argument forwarded by `ReportInertia` directly into `NtUserReportInertia` (slot 1) during USER windowing processing. |
+| 2 | `WindowHandle2` | `std::uintptr_t` | `in, opt` | `8/4B` | `std::uintptr_t` argument forwarded by `ReportInertia` directly into `NtUserReportInertia` (slot 2) during USER windowing processing. |
 | 3 | `src` | `std::uintptr_t` | `in` | `8/4B` | Value parameter (`std::uintptr_t`) specifying src. |
-| 4 | `contextValue4` | `std::uintptr_t` | `in, opt` | `8/4B` | Value parameter (`std::uintptr_t`) specifying context value4. |
+| 4 | `OutputBuffer` | `std::uintptr_t` | `in, opt` | `8/4B` | `std::uintptr_t` argument forwarded by `ReportInertia` directly into `NtUserReportInertia` (slot 5) during USER windowing processing. |
 
 - **Returns:** Returns `std::uintptr_t`.
 - **Status and boundary behavior** Propagates return/error status from invoked callee(s).
@@ -23570,7 +23570,7 @@ if (res.has_value()) { /* consume *res */ }
 
 **Kind:** `Function` | **Ordinal:** `2695` | **RVA:** `0x76060` | **CC:** `stdcall` | **Min Build:** `26340`
 
-Reports window content inertia within the Win32 USER subsystem; delegates to `win32u!NtUserReportInertia`; reaches syscall(s) `NtUserReportInertia`.
+Routine `ReportWindowContentInertia` in the USER windowing and input subsystem (`user32.dll`) reports window content inertia; invokes `win32u!NtUserReportInertia`; reaches syscall(s) `NtUserReportInertia`.
 
 - **Internal Behavior / Modes:** Straight-line execution (~12 decompiled lines, zero internal branches).
 - **Direct Callees:** `win32u!NtUserReportInertia`
@@ -23593,7 +23593,7 @@ if (res.has_value() && (*res != 0)) { /* consume *res */ }
 
 **Kind:** `Function` | **Ordinal:** `2282` | **RVA:** `0x72BD0` | **CC:** `stdcall` | **x86 stack:** `4B`
 
-Resolves desktop for wow within the Win32 USER subsystem; delegates to `win32u!NtUserResolveDesktopForWOW`; reaches syscall(s) `NtUserResolveDesktopForWOW`.
+Routine `ResolveDesktopForWOW` in the USER windowing and input subsystem (`user32.dll`) resolves desktop for WoW64; invokes `win32u!NtUserResolveDesktopForWOW`; reaches syscall(s) `NtUserResolveDesktopForWOW`.
 
 - **Internal Behavior / Modes:** Thin forwarding/tail-call wrapper delegating directly to inner implementation.
 - **Direct Callees:** `win32u!NtUserResolveDesktopForWOW`
@@ -23602,7 +23602,7 @@ Resolves desktop for wow within the Win32 USER subsystem; delegates to `win32u!N
 
 | # | Parameter | Type | Dir | Size (x64/x86) | Description |
 | ---: | :--- | :--- | :---: | :---: | :--- |
-| 0 | `outputPointer` | `void*` | `out` | `8/4B` | Pointer (`void*`) to caller-supplied storage receiving output pointer on output. |
+| 0 | `windowResultPtr` | `void*` | `out` | `8/4B` | Writable `void*` destination populated by `ResolveDesktopForWOW` with USER windowing output data. |
 
 - **Returns:** Returns `std::uintptr_t`.
 - **Possible Error / Status Codes:** `STATUS_NO_MEMORY`
@@ -23670,7 +23670,7 @@ bool ExampleScreenToClient(HWND child, POINT screenOrigin)
 
 **Kind:** `Function` | **Ordinal:** `2285` | **RVA:** `0x8D400` | **CC:** `stdcall` | **x86 stack:** `12B`
 
-Executes Service Control Manager `roll children` operation in `user32.dll`; delegates to `user32!ScrollMDIChildren`.
+Routine `ScrollChildren` in the USER windowing and input subsystem (`user32.dll`) implements scroll children; invokes `user32!ScrollMDIChildren`.
 
 - **Internal Behavior / Modes:** Straight-line execution (~7 decompiled lines, zero internal branches).
 - **Direct Callees:** `user32!ScrollMDIChildren`
@@ -24156,7 +24156,7 @@ if (res.has_value() && (*res != nullptr)) { /* consume *res */ }
 
 **Kind:** `Function` | **Ordinal:** `2665` | **RVA:** `0x72C50` | **CC:** `stdcall` | **x86 stack:** `12B`
 
-Executes Security Reference Monitor `t additional foreground boost processes` operation in `user32.dll`; delegates to `win32u!NtUserSetAdditionalForegroundBoostProcesses`; reaches syscall(s) `NtUserSetAdditionalForegroundBoostProcesses`.
+Routine `SetAdditionalForegroundBoostProcesses` in the USER windowing and input subsystem (`user32.dll`) configures additional foreground boost processes; invokes `win32u!NtUserSetAdditionalForegroundBoostProcesses`; reaches syscall(s) `NtUserSetAdditionalForegroundBoostProcesses`.
 
 - **Internal Behavior / Modes:** Thin forwarding/tail-call wrapper delegating directly to inner implementation.
 - **Direct Callees:** `win32u!NtUserSetAdditionalForegroundBoostProcesses`
@@ -24453,7 +24453,7 @@ if (res.has_value()) { /* consume *res */ }
 
 **Kind:** `Function` | **Ordinal:** `2571` | **RVA:** `0x72CF0` | **CC:** `stdcall` | **x86 stack:** `8B`
 
-Executes Security Reference Monitor `t core window` operation in `user32.dll`; delegates to `win32u!NtUserSetCoreWindow`; reaches syscall(s) `NtUserSetCoreWindow`.
+Routine `SetCoreWindow` in the USER windowing and input subsystem (`user32.dll`) configures core window; invokes `win32u!NtUserSetCoreWindow`; reaches syscall(s) `NtUserSetCoreWindow`.
 
 - **Internal Behavior / Modes:** Thin forwarding/tail-call wrapper delegating directly to inner implementation.
 - **Direct Callees:** `win32u!NtUserSetCoreWindow`
@@ -24476,7 +24476,7 @@ if (res.has_value() && (*res != 0)) { /* consume *res */ }
 
 **Kind:** `Function` | **Ordinal:** `2542` | **RVA:** `0x72D10` | **CC:** `stdcall` | **x86 stack:** `12B`
 
-Executes Security Reference Monitor `t covered window states` operation in `user32.dll`; delegates to `win32u!NtUserSetCoveredWindowStates`; reaches syscall(s) `NtUserSetCoveredWindowStates`.
+Routine `SetCoveredWindowStates` in the USER windowing and input subsystem (`user32.dll`) configures covered window states; invokes `win32u!NtUserSetCoveredWindowStates`; reaches syscall(s) `NtUserSetCoveredWindowStates`.
 
 - **Internal Behavior / Modes:** Thin forwarding/tail-call wrapper delegating directly to inner implementation.
 - **Direct Callees:** `win32u!NtUserSetCoveredWindowStates`
@@ -24530,8 +24530,8 @@ Build 26340 `Security Reference Monitor` constant-return stub for `t cursor cont
 
 | # | Parameter | Type | Dir | Size (x64/x86) | Description |
 | ---: | :--- | :--- | :---: | :---: | :--- |
-| 0 | `unused1` | `std::uintptr_t` | `in` | `8/4B` | Value parameter (`std::uintptr_t`) specifying unused1. |
-| 1 | `unused2` | `std::uintptr_t` | `in` | `8/4B` | Value parameter (`std::uintptr_t`) specifying unused2. |
+| 0 | `reservedAbiField` | `std::uintptr_t` | `in` | `8/4B` | Reserved `std::uintptr_t` ABI slot not read by `SetCursorContents` in USER windowing; callers should pass zero for calling-convention compatibility. |
+| 1 | `reservedAbiFieldPrimary` | `std::uintptr_t` | `in` | `8/4B` | Reserved `std::uintptr_t` ABI slot not read by `SetCursorContents` in USER windowing; callers should pass zero for calling-convention compatibility. |
 
 - **Returns:** Returns `std::int32_t`.
 - **Status and boundary behavior** None observed in Build 26340 binary control flow (direct scalar/pointer return).
@@ -24568,7 +24568,7 @@ if (res.has_value() && (*res != 0)) { /* consume *res */ }
 
 **Kind:** `Function` | **Ordinal:** `2317` | **RVA:** `0x6D690` | **CC:** `stdcall` | **x86 stack:** `4B`
 
-Executes Security Reference Monitor `t debug error level` operation in `user32.dll`; operates directly in `user32.dll` with `1` parameter(s).
+Routine `SetDebugErrorLevel` in the USER windowing and input subsystem (`user32.dll`) configures debug error level, taking 1 argument(s) including `dwLevel`.
 
 - **Internal Behavior / Modes:** Straight-line execution (~8 decompiled lines, zero internal branches).
 - **Signature:** `void CBNT_WINAPI SetDebugErrorLevel(std::uint32_t dwLevel)`
@@ -24587,7 +24587,7 @@ if (auto res = CbNt::Layers::User32::InvokeSetDebugErrorLevel(0U); !res.has_valu
 
 **Kind:** `Function` | **Ordinal:** `2318` | **RVA:** `0xB46F0` | **CC:** `stdcall` | **x86 stack:** `4B`
 
-Executes Security Reference Monitor `t desk wallpaper` operation in `user32.dll`; delegates to `user32!SystemParametersInfoA` (retrieves or sets the value of one of the system-wide parameters); reaches syscall(s) `NtUserLoadUserApiHook`.
+Routine `SetDeskWallpaper` in the USER windowing and input subsystem (`user32.dll`) configures desk wallpaper; invokes `user32!SystemParametersInfoA`; reaches syscall(s) `NtUserLoadUserApiHook`.
 
 - **Internal Behavior / Modes:** Thin forwarding/tail-call wrapper delegating directly to inner implementation.
 - **Direct Callees:** `user32!SystemParametersInfoA`
@@ -24609,7 +24609,7 @@ if (res.has_value() && (*res != 0)) { /* consume *res */ }
 
 **Kind:** `Function` | **Ordinal:** `2319` | **RVA:** `0x72D40` | **CC:** `stdcall` | **x86 stack:** `4B`
 
-Executes Security Reference Monitor `t desktop color transform` operation in `user32.dll`; delegates to `win32u!NtUserSetDesktopColorTransform`; reaches syscall(s) `NtUserSetDesktopColorTransform`.
+Routine `SetDesktopColorTransform` in the USER windowing and input subsystem (`user32.dll`) configures desktop color transform; invokes `win32u!NtUserSetDesktopColorTransform`; reaches syscall(s) `NtUserSetDesktopColorTransform`.
 
 - **Internal Behavior / Modes:** Thin forwarding/tail-call wrapper delegating directly to inner implementation.
 - **Direct Callees:** `win32u!NtUserSetDesktopColorTransform`
@@ -24842,7 +24842,7 @@ if (res.has_value() && (*res != 0)) { /* consume *res */ }
 
 **Kind:** `Function` | **Ordinal:** `2328` | **RVA:** `0x72DA0` | **CC:** `stdcall` | **x86 stack:** `12B`
 
-Executes Security Reference Monitor `t feature report response` operation in `user32.dll`; delegates to `win32u!NtUserSetFeatureReportResponse`; reaches syscall(s) `NtUserSetFeatureReportResponse`.
+Routine `SetFeatureReportResponse` in the USER windowing and input subsystem (`user32.dll`) configures feature report response; invokes `win32u!NtUserSetFeatureReportResponse`; reaches syscall(s) `NtUserSetFeatureReportResponse`.
 
 - **Internal Behavior / Modes:** Thin forwarding/tail-call wrapper delegating directly to inner implementation.
 - **Direct Callees:** `win32u!NtUserSetFeatureReportResponse`
@@ -24853,7 +24853,7 @@ Executes Security Reference Monitor `t feature report response` operation in `us
 | ---: | :--- | :--- | :---: | :---: | :--- |
 | 0 | `objectHandle` | `HANDLE` | `in` | `8/4B` | Handle (`HANDLE`) identifying the target object handle. |
 | 1 | `source` | `const void*` | `in` | `8/4B` | Read-only pointer (`const void*`) supplying source input data. |
-| 2 | `optionValue` | `std::uint32_t` | `in, opt` | `4/4B` | Value parameter (`std::uint32_t`) specifying option value. |
+| 2 | `windowOptions` | `std::uint32_t` | `in, opt` | `4/4B` | `std::uint32_t` USER windowing argument consumed by `SetFeatureReportResponse` when dispatching through `NtUserSetFeatureReportResponse`. |
 
 - **Returns:** Returns `std::int32_t`.
 - **Possible Error / Status Codes:** `STATUS_NO_MEMORY`
@@ -24889,7 +24889,7 @@ if (res.has_value() && (*res != nullptr)) { /* consume *res */ }
 
 **Kind:** `Function` | **Ordinal:** `2330` | **RVA:** `0x72DC0` | **CC:** `stdcall` | **x86 stack:** `8B`
 
-Executes Security Reference Monitor `t foreground redirection for activation object` operation in `user32.dll`; delegates to `win32u!NtUserSetForegroundRedirectionForActivationObject`; reaches syscall(s) `NtUserSetForegroundRedirectionForActivationObject`.
+Routine `SetForegroundRedirectionForActivationObject` in the USER windowing and input subsystem (`user32.dll`) configures foreground redirection for activation object; invokes `win32u!NtUserSetForegroundRedirectionForActivationObject`; reaches syscall(s) `NtUserSetForegroundRedirectionForActivationObject`.
 
 - **Internal Behavior / Modes:** Thin forwarding/tail-call wrapper delegating directly to inner implementation.
 - **Direct Callees:** `win32u!NtUserSetForegroundRedirectionForActivationObject`
@@ -24936,7 +24936,7 @@ if (res.has_value() && (*res != 0)) { /* consume *res */ }
 
 **Kind:** `Function` | **Ordinal:** `2332` | **RVA:** `0x72DE0` | **CC:** `stdcall` | **x86 stack:** `12B`
 
-Executes Security Reference Monitor `t fullscreen magnifier offsets dwm updated` operation in `user32.dll`; delegates to `win32u!NtUserSetFullscreenMagnifierOffsetsDWMUpdated`; reaches syscall(s) `NtUserSetFullscreenMagnifierOffsetsDWMUpdated`.
+Routine `SetFullscreenMagnifierOffsetsDWMUpdated` in the USER windowing and input subsystem (`user32.dll`) configures fullscreen magnifier offsets DWM updated; invokes `win32u!NtUserSetFullscreenMagnifierOffsetsDWMUpdated`; reaches syscall(s) `NtUserSetFullscreenMagnifierOffsetsDWMUpdated`.
 
 - **Internal Behavior / Modes:** Thin forwarding/tail-call wrapper delegating directly to inner implementation.
 - **Direct Callees:** `win32u!NtUserSetFullscreenMagnifierOffsetsDWMUpdated`
@@ -24945,9 +24945,9 @@ Executes Security Reference Monitor `t fullscreen magnifier offsets dwm updated`
 
 | # | Parameter | Type | Dir | Size (x64/x86) | Description |
 | ---: | :--- | :--- | :---: | :---: | :--- |
-| 0 | `parameter` | `std::uintptr_t` | `in` | `8/4B` | Value parameter (`std::uintptr_t`) specifying parameter. |
-| 1 | `parameter2` | `std::uintptr_t` | `in` | `8/4B` | Value parameter (`std::uintptr_t`) specifying parameter2. |
-| 2 | `parameter3` | `std::uintptr_t` | `in` | `8/4B` | Value parameter (`std::uintptr_t`) specifying parameter3. |
+| 0 | `windowTarget` | `std::uintptr_t` | `in` | `8/4B` | `std::uintptr_t` USER windowing argument consumed by `SetFullscreenMagnifierOffsetsDWMUpdated` when dispatching through `NtUserSetFullscreenMagnifierOffsetsDWMUpdated`. |
+| 1 | `windowAttribute` | `std::uintptr_t` | `in` | `8/4B` | `std::uintptr_t` USER windowing argument consumed by `SetFullscreenMagnifierOffsetsDWMUpdated` when dispatching through `NtUserSetFullscreenMagnifierOffsetsDWMUpdated`. |
+| 2 | `windowControl` | `std::uintptr_t` | `in` | `8/4B` | `std::uintptr_t` USER windowing argument consumed by `SetFullscreenMagnifierOffsetsDWMUpdated` when dispatching through `NtUserSetFullscreenMagnifierOffsetsDWMUpdated`. |
 
 - **Returns:** Returns `std::int32_t`.
 - **Status and boundary behavior** Propagates return/error status from invoked callee(s).
@@ -24987,7 +24987,7 @@ if (res.has_value() && (*res != 0)) { /* consume *res */ }
 
 **Kind:** `Function` | **Ordinal:** `2334` | **RVA:** `0x72E30` | **CC:** `stdcall` | **x86 stack:** `16B`
 
-Executes Security Reference Monitor `t internal window pos` operation in `user32.dll`; delegates to `win32u!NtUserSetInternalWindowPos`; reaches syscall(s) `NtUserSetInternalWindowPos`.
+Routine `SetInternalWindowPos` in the USER windowing and input subsystem (`user32.dll`) configures internal window pos; invokes `win32u!NtUserSetInternalWindowPos`; reaches syscall(s) `NtUserSetInternalWindowPos`.
 
 - **Internal Behavior / Modes:** Thin forwarding/tail-call wrapper delegating directly to inner implementation.
 - **Direct Callees:** `win32u!NtUserSetInternalWindowPos`
@@ -25089,7 +25089,7 @@ bool ExampleSetLayeredWindowAttributes(HWND layered)
 
 **Kind:** `Function` | **Ordinal:** `2338` | **RVA:** `0x8B6E0` | **CC:** `stdcall` | **x86 stack:** `4B`
 
-Executes Security Reference Monitor `t magnification desktop color effect` operation in `user32.dll`; delegates to `win32u!NtUserMagSetContextInformation`; reaches syscall(s) `NtUserMagSetContextInformation`.
+Routine `SetMagnificationDesktopColorEffect` in the USER windowing and input subsystem (`user32.dll`) configures magnification desktop color effect; invokes `ntdll!memset`, `win32u!NtUserMagSetContextInformation`; reaches syscall(s) `NtUserMagSetContextInformation`.
 
 - **Internal Behavior / Modes:** Validates nullable/required pointer parameter(s) before body execution.
 - **Direct Callees:** `ntdll!memset`, `win32u!NtUserMagSetContextInformation`
@@ -25112,7 +25112,7 @@ if (res.has_value()) { /* consume *res */ }
 
 **Kind:** `Function` | **Ordinal:** `2339` | **RVA:** `0x5CAC0` | **CC:** `stdcall` | **x86 stack:** `16B`
 
-Executes Security Reference Monitor `t magnification desktop magnification` operation in `user32.dll`; delegates to `win32u!NtUserMagSetContextInformation`; reaches syscall(s) `NtUserMagSetContextInformation`.
+Routine `SetMagnificationDesktopMagnification` in the USER windowing and input subsystem (`user32.dll`) configures magnification desktop magnification; invokes `win32u!NtUserMagSetContextInformation`; reaches syscall(s) `NtUserMagSetContextInformation`.
 
 - **Internal Behavior / Modes:** Straight-line execution (~14 decompiled lines, zero internal branches).
 - **Direct Callees:** `win32u!NtUserMagSetContextInformation`
@@ -25137,7 +25137,7 @@ if (res.has_value()) { /* consume *res */ }
 
 **Kind:** `Function` | **Ordinal:** `2340` | **RVA:** `0x72E60` | **CC:** `stdcall` | **x86 stack:** `4B`
 
-Executes Security Reference Monitor `t magnification desktop magnifier offsets dwm updated` operation in `user32.dll`; delegates to `win32u!NtUserSetMagnificationDesktopMagnifierOffsetsDWMUpdated`; reaches syscall(s) `NtUserSetMagnificationDesktopMagnifierOffsetsDWMUpdated`.
+Routine `SetMagnificationDesktopMagnifierOffsetsDWMUpdated` in the USER windowing and input subsystem (`user32.dll`) configures magnification desktop magnifier offsets DWM updated; invokes `win32u!NtUserSetMagnificationDesktopMagnifierOffsetsDWMUpdated`; reaches syscall(s) `NtUserSetMagnificationDesktopMagnifierOffsetsDWMUpdated`.
 
 - **Internal Behavior / Modes:** Thin forwarding/tail-call wrapper delegating directly to inner implementation.
 - **Direct Callees:** `win32u!NtUserSetMagnificationDesktopMagnifierOffsetsDWMUpdated`
@@ -25159,7 +25159,7 @@ if (res.has_value() && (*res != 0)) { /* consume *res */ }
 
 **Kind:** `Function` | **Ordinal:** `2341` | **RVA:** `0x8B7C0` | **CC:** `stdcall` | **Min Build:** `26340`
 
-Executes Security Reference Monitor `t magnification desktop monitor transform list` operation in `user32.dll`; delegates to `user32!wil::details::FeatureImpl<...>::__private_IsEnabled`, `ntdll!RtlAllocateHeap`, `win32u!NtUserMagSetContextInformation`, `ntdll!RtlFreeHeap`; reaches syscall(s) `NtAlertThreadByThreadIdEx`, `NtAllocateVirtualMemory`, `NtContinueEx`; propagates failure codes via `SetLastError()`.
+Routine `SetMagnificationDesktopMonitorTransformList` in the USER windowing and input subsystem (`user32.dll`) configures magnification desktop monitor transform list; invokes `user32!wil::details::FeatureImpl<...>::__private_IsEnabled`, `ntdll!RtlAllocateHeap`, `win32u!NtUserMagSetContextInformation`; reaches syscall(s) `NtAlertThreadByThreadIdEx`, `NtAllocateVirtualMemory`.
 
 - **Internal Behavior / Modes:** Reports failure details via thread-local `SetLastError` / `RtlSetLastWin32Error`; Dynamically allocates temporary or output heap memory; Consults Windows feature-staging gate (`Feature_*` / WIL).
 - **Direct Callees:** `user32!wil::details::FeatureImpl<...>::__private_IsEnabled`, `ntdll!RtlAllocateHeap`, `win32u!NtUserMagSetContextInformation`, `ntdll!RtlFreeHeap`, `ntdll!RtlSetLastWin32Error`
@@ -25183,7 +25183,7 @@ if (res.has_value() && (*res != 0)) { /* consume *res */ }
 
 **Kind:** `Function` | **Ordinal:** `2342` | **RVA:** `0x60FF0` | **CC:** `stdcall` | **x86 stack:** `4B`
 
-Executes Security Reference Monitor `t magnification desktop sampling mode` operation in `user32.dll`; delegates to `win32u!NtUserMagSetContextInformation`; reaches syscall(s) `NtUserMagSetContextInformation`.
+Routine `SetMagnificationDesktopSamplingMode` in the USER windowing and input subsystem (`user32.dll`) configures magnification desktop sampling mode; invokes `win32u!NtUserMagSetContextInformation`; reaches syscall(s) `NtUserMagSetContextInformation`.
 
 - **Internal Behavior / Modes:** Validates nullable/required pointer parameter(s) before body execution.
 - **Direct Callees:** `win32u!NtUserMagSetContextInformation`
@@ -25207,7 +25207,7 @@ if (res.has_value()) { /* consume *res */ }
 
 **Kind:** `Function` | **Ordinal:** `2343` | **RVA:** `0x8B8F0` | **CC:** `stdcall` | **Min Build:** `26340`
 
-Executes Security Reference Monitor `t magnification input transform list` operation in `user32.dll`; delegates to `user32!wil::details::FeatureImpl<...>::__private_IsEnabled`, `ntdll!RtlAllocateHeap`, `win32u!NtUserMagSetContextInformation`, `ntdll!RtlFreeHeap`; reaches syscall(s) `NtAlertThreadByThreadIdEx`, `NtAllocateVirtualMemory`, `NtContinueEx`; propagates failure codes via `SetLastError()`.
+Routine `SetMagnificationInputTransformList` in the USER windowing and input subsystem (`user32.dll`) configures magnification input transform list; invokes `user32!wil::details::FeatureImpl<...>::__private_IsEnabled`, `ntdll!RtlAllocateHeap`, `win32u!NtUserMagSetContextInformation`; reaches syscall(s) `NtAlertThreadByThreadIdEx`, `NtAllocateVirtualMemory`.
 
 - **Internal Behavior / Modes:** Reports failure details via thread-local `SetLastError` / `RtlSetLastWin32Error`; Dynamically allocates temporary or output heap memory; Consults Windows feature-staging gate (`Feature_*` / WIL).
 - **Direct Callees:** `user32!wil::details::FeatureImpl<...>::__private_IsEnabled`, `ntdll!RtlAllocateHeap`, `win32u!NtUserMagSetContextInformation`, `ntdll!RtlFreeHeap`, `ntdll!RtlSetLastWin32Error`
@@ -25231,7 +25231,7 @@ if (res.has_value() && (*res != 0)) { /* consume *res */ }
 
 **Kind:** `Function` | **Ordinal:** `2344` | **RVA:** `0x72E70` | **CC:** `stdcall` | **x86 stack:** `16B`
 
-Executes Security Reference Monitor `t magnification lens ctx information` operation in `user32.dll`; delegates to `win32u!NtUserMagSetContextInformation`; reaches syscall(s) `NtUserMagSetContextInformation`.
+Routine `SetMagnificationLensCtxInformation` in the USER windowing and input subsystem (`user32.dll`) configures magnification lens ctx information; invokes `win32u!NtUserMagSetContextInformation`; reaches syscall(s) `NtUserMagSetContextInformation`.
 
 - **Internal Behavior / Modes:** Thin forwarding/tail-call wrapper delegating directly to inner implementation.
 - **Direct Callees:** `win32u!NtUserMagSetContextInformation`
@@ -25257,7 +25257,7 @@ if (res.has_value()) { /* consume *res */ }
 
 **Kind:** `Function` | **Ordinal:** `2806` | **RVA:** `0x7AD10` | **CC:** `stdcall` | **x86 stack:** `4B`
 
-Executes Security Reference Monitor `t max touchpad sensitivity` operation in `user32.dll`; delegates to `kernelbase!GetModuleHandleW`, `kernelbase!GetProcAddress`; reaches syscall(s) `NtAlertThreadByThreadIdEx`, `NtClose`, `NtCreateEvent`.
+Routine `SetMaxTouchpadSensitivity` in the USER windowing and input subsystem (`user32.dll`) configures max touchpad sensitivity; invokes `kernelbase!GetModuleHandleW`, `kernelbase!GetProcAddress`, `ntdll!RtlSetLastWin32Error`; reaches syscall(s) `NtAlertThreadByThreadIdEx`, `NtClose`.
 
 - **Internal Behavior / Modes:** Thin forwarding/tail-call wrapper delegating directly to inner implementation.
 - **Synchronization / Locks:** `Interlocked Atomic`
@@ -25532,7 +25532,7 @@ if (res.has_value() && (*res != 0)) { /* consume *res */ }
 
 **Kind:** `Function` | **Ordinal:** `2354` | **RVA:** `0x72E80` | **CC:** `stdcall` | **x86 stack:** `8B`
 
-Executes Security Reference Monitor `t mirror rendering` operation in `user32.dll`; delegates to `win32u!NtUserSetMirrorRendering`; reaches syscall(s) `NtUserSetMirrorRendering`.
+Routine `SetMirrorRendering` in the USER windowing and input subsystem (`user32.dll`) configures mirror rendering; invokes `win32u!NtUserSetMirrorRendering`; reaches syscall(s) `NtUserSetMirrorRendering`.
 
 - **Internal Behavior / Modes:** Thin forwarding/tail-call wrapper delegating directly to inner implementation.
 - **Direct Callees:** `win32u!NtUserSetMirrorRendering`
@@ -25604,7 +25604,7 @@ if (res.has_value() && (*res != 0)) { /* consume *res */ }
 
 **Kind:** `Function` | **Ordinal:** `2357` | **RVA:** `0x72E90` | **CC:** `stdcall` | **x86 stack:** `12B`
 
-Executes Security Reference Monitor `t pointer device input space` operation in `user32.dll`; delegates to `win32u!NtSetPointerDeviceInputSpace`; reaches syscall(s) `NtSetPointerDeviceInputSpace`.
+Routine `SetPointerDeviceInputSpace` in the USER windowing and input subsystem (`user32.dll`) configures pointer device input space; invokes `win32u!NtSetPointerDeviceInputSpace`; reaches syscall(s) `NtSetPointerDeviceInputSpace`.
 
 - **Internal Behavior / Modes:** Thin forwarding/tail-call wrapper delegating directly to inner implementation.
 - **Direct Callees:** `win32u!NtSetPointerDeviceInputSpace`
@@ -25694,7 +25694,7 @@ if (res.has_value() && (*res != 0)) { /* consume *res */ }
 
 **Kind:** `Function` | **Ordinal:** `2361` | **RVA:** `0x562E0` | **CC:** `stdcall` | **x86 stack:** `4B`
 
-Executes Security Reference Monitor `t process dpi awareness internal` operation in `user32.dll`; delegates to `user32!SetProcessDpiAwarenessContext` (sets the current process to a specified dots per inch (dpi) awareness context); reaches syscall(s) `NtUserSetProcessDpiAwarenessContext`, `NtAlertThreadByThreadIdEx`, `NtQueryVirtualMemory`; propagates failure codes via `SetLastError()`.
+Routine `SetProcessDpiAwarenessInternal` in the USER windowing and input subsystem (`user32.dll`) configures process DPI awareness internal; invokes `user32!SetProcessDpiAwarenessContext`, `ntdll!RtlSetLastWin32Error`; reaches syscall(s) `NtUserSetProcessDpiAwarenessContext`, `NtAlertThreadByThreadIdEx`.
 
 - **Internal Behavior / Modes:** Dispatches `switch (a1)` across 3 case(s) (incl. `0`, `2`, `1`); Reports failure details via thread-local `SetLastError` / `RtlSetLastWin32Error`.
 - **Direct Callees:** `user32!SetProcessDpiAwarenessContext`, `ntdll!RtlSetLastWin32Error`
@@ -25717,7 +25717,7 @@ if (res.has_value() && (*res != 0)) { /* consume *res */ }
 
 **Kind:** `Function` | **Ordinal:** `2362` | **RVA:** `0x72EB0` | **CC:** `stdcall` | **x86 stack:** `8B`
 
-Executes Security Reference Monitor `t process launch foreground policy` operation in `user32.dll`; delegates to `win32u!NtUserSetProcessLaunchForegroundPolicy`; reaches syscall(s) `NtUserSetProcessLaunchForegroundPolicy`.
+Routine `SetProcessLaunchForegroundPolicy` in the USER windowing and input subsystem (`user32.dll`) configures process launch foreground policy; invokes `win32u!NtUserSetProcessLaunchForegroundPolicy`; reaches syscall(s) `NtUserSetProcessLaunchForegroundPolicy`.
 
 - **Internal Behavior / Modes:** Thin forwarding/tail-call wrapper delegating directly to inner implementation.
 - **Direct Callees:** `win32u!NtUserSetProcessLaunchForegroundPolicy`
@@ -25786,7 +25786,7 @@ if (res.has_value() && (*res != 0)) { /* consume *res */ }
 
 **Kind:** `Function` | **Ordinal:** `2365` | **RVA:** `0xB4730` | **CC:** `stdcall` | **x86 stack:** `4B`
 
-Executes Security Reference Monitor `t progman window` operation in `user32.dll`; delegates to `win32u!NtUserSetProgmanWindow`; reaches syscall(s) `NtUserSetProgmanWindow`.
+Routine `SetProgmanWindow` in the USER windowing and input subsystem (`user32.dll`) configures progman window; invokes `win32u!NtUserSetProgmanWindow`; reaches syscall(s) `NtUserSetProgmanWindow`.
 
 - **Internal Behavior / Modes:** Thin forwarding/tail-call wrapper delegating directly to inner implementation.
 - **Direct Callees:** `win32u!NtUserSetProgmanWindow`
@@ -26007,7 +26007,7 @@ bool ExampleSetScrollRange(HWND control)
 
 **Kind:** `Function` | **Ordinal:** `2373` | **RVA:** `0x67370` | **CC:** `stdcall` | **x86 stack:** `4B`
 
-Executes Security Reference Monitor `t shell change notify window` operation in `user32.dll`; delegates to `win32u!NtUserSetShellChangeNotifyHWND`; reaches syscall(s) `NtUserSetShellChangeNotifyHWND`.
+Routine `SetShellChangeNotifyWindow` in the USER windowing and input subsystem (`user32.dll`) configures shell change notify window; invokes `win32u!NtUserSetShellChangeNotifyHWND`; reaches syscall(s) `NtUserSetShellChangeNotifyHWND`.
 
 - **Internal Behavior / Modes:** Thin forwarding/tail-call wrapper delegating directly to inner implementation.
 - **Direct Callees:** `win32u!NtUserSetShellChangeNotifyHWND`
@@ -26030,7 +26030,7 @@ if (res.has_value()) { /* consume *res */ }
 
 **Kind:** `Function` | **Ordinal:** `2374` | **RVA:** `0x67310` | **CC:** `stdcall` | **x86 stack:** `4B`
 
-Executes Security Reference Monitor `t shell window` operation in `user32.dll`; delegates to `win32u!NtUserSetShellWindowEx`; reaches syscall(s) `NtUserSetShellWindowEx`.
+Routine `SetShellWindow` in the USER windowing and input subsystem (`user32.dll`) configures shell window; invokes `win32u!NtUserSetShellWindowEx`; reaches syscall(s) `NtUserSetShellWindowEx`.
 
 - **Internal Behavior / Modes:** Thin forwarding/tail-call wrapper delegating directly to inner implementation.
 - **Direct Callees:** `win32u!NtUserSetShellWindowEx`
@@ -26040,7 +26040,7 @@ Executes Security Reference Monitor `t shell window` operation in `user32.dll`; 
 
 | # | Parameter | Type | Dir | Size (x64/x86) | Description |
 | ---: | :--- | :--- | :---: | :---: | :--- |
-| 0 | `contextValue` | `std::uintptr_t` | `in, opt` | `8/4B` | Value parameter (`std::uintptr_t`) specifying context value. |
+| 0 | `windowTarget` | `std::uintptr_t` | `in, opt` | `8/4B` | `std::uintptr_t` argument forwarded by `SetShellWindow` directly into `NtUserSetShellWindowEx` (slot 0) during USER windowing processing. |
 
 - **Returns:** Returns `std::uintptr_t`.
 - **Status and boundary behavior** Propagates return/error status from invoked callee(s).
@@ -26053,7 +26053,7 @@ if (res.has_value()) { /* consume *res */ }
 
 **Kind:** `Function` | **Ordinal:** `2375` | **RVA:** `0x72F00` | **CC:** `stdcall` | **x86 stack:** `8B`
 
-Executes Security Reference Monitor `t shell window ex` operation in `user32.dll`; delegates to `win32u!NtUserSetShellWindowEx`; reaches syscall(s) `NtUserSetShellWindowEx`.
+Routine `SetShellWindowEx` in the USER windowing and input subsystem (`user32.dll`) configures shell window extended; invokes `win32u!NtUserSetShellWindowEx`; reaches syscall(s) `NtUserSetShellWindowEx`.
 
 - **Internal Behavior / Modes:** Thin forwarding/tail-call wrapper delegating directly to inner implementation.
 - **Direct Callees:** `win32u!NtUserSetShellWindowEx`
@@ -26063,7 +26063,7 @@ Executes Security Reference Monitor `t shell window ex` operation in `user32.dll
 | # | Parameter | Type | Dir | Size (x64/x86) | Description |
 | ---: | :--- | :--- | :---: | :---: | :--- |
 | 0 | `windowHandle` | `HWND` | `in` | `8/4B` | Handle (`HWND`) identifying the target window handle. |
-| 1 | `unusedArg2` | `std::uintptr_t` | `in` | `8/4B` | Value parameter (`std::uintptr_t`) specifying unused arg2. |
+| 1 | `reservedAbiField` | `std::uintptr_t` | `in` | `8/4B` | Reserved `std::uintptr_t` ABI slot not read by `SetShellWindowEx` in USER windowing; callers should pass zero for calling-convention compatibility. |
 
 - **Returns:** Returns `std::int32_t`.
 - **Status and boundary behavior** Propagates return/error status from invoked callee(s).
@@ -26101,7 +26101,7 @@ if (res.has_value() && (*res != 0)) { /* consume *res */ }
 
 **Kind:** `Function` | **Ordinal:** `2377` | **RVA:** `0xA6D40` | **CC:** `stdcall` | **x86 stack:** `12B`
 
-Executes Security Reference Monitor `t sys colors temp` operation in `user32.dll`; delegates to `win32u!NtUserSetSysColors`, `ntdll!RtlFreeHeap`, `ntdll!RtlAllocateHeap`, `ntdll!memmove`; reaches syscall(s) `NtUserSetSysColors`, `NtAlertThreadByThreadIdEx`, `NtAllocateVirtualMemory`; propagates failure codes via `SetLastError()`.
+Routine `SetSysColorsTemp` in the USER windowing and input subsystem (`user32.dll`) configures sys colors temp; invokes `ntdll!memset`, `win32u!NtUserSetSysColors`, `ntdll!RtlFreeHeap`; reaches syscall(s) `NtUserSetSysColors`, `NtAlertThreadByThreadIdEx`.
 
 - **Internal Behavior / Modes:** Reports failure details via thread-local `SetLastError` / `RtlSetLastWin32Error`; Dynamically allocates temporary or output heap memory.
 - **Direct Callees:** `ntdll!memset`, `win32u!NtUserSetSysColors`, `ntdll!RtlFreeHeap`, `ntdll!RtlSetLastWin32Error`, `ntdll!RtlAllocateHeap`, `ntdll!memmove`
@@ -26110,9 +26110,9 @@ Executes Security Reference Monitor `t sys colors temp` operation in `user32.dll
 
 | # | Parameter | Type | Dir | Size (x64/x86) | Description |
 | ---: | :--- | :--- | :---: | :---: | :--- |
-| 0 | `contextValue` | `std::uintptr_t` | `in, opt` | `8/4B` | Value parameter (`std::uintptr_t`) specifying context value. |
-| 1 | `contextValue2` | `std::uintptr_t` | `in, opt` | `8/4B` | Value parameter (`std::uintptr_t`) specifying context value2. |
-| 2 | `contextValue3` | `std::uintptr_t` | `in, opt` | `8/4B` | Value parameter (`std::uintptr_t`) specifying context value3. |
+| 0 | `LpaRgbValues` | `std::uintptr_t` | `in, opt` | `8/4B` | `std::uintptr_t` argument forwarded by `SetSysColorsTemp` directly into `NtUserSetSysColors` (slot 2) during USER windowing processing. |
+| 1 | `reservedAbiField` | `std::uintptr_t` | `in, opt` | `8/4B` | Reserved `std::uintptr_t` ABI slot not read by `SetSysColorsTemp` in USER windowing; callers should pass zero for calling-convention compatibility. |
+| 2 | `Elements` | `std::uintptr_t` | `in, opt` | `8/4B` | `std::uintptr_t` argument forwarded by `SetSysColorsTemp` directly into `NtUserSetSysColors` (slot 0) during USER windowing processing. |
 
 - **Returns:** `std::int32_t`: non-zero on success; `0` on failure with `GetLastError()` populated.
 - **Possible Error / Status Codes:** `STATUS_NO_MEMORY`, `STATUS_INVALID_PARAMETER`, `STATUS_RETURN_ADDRESS_HIJACK_ATTEMPT`, `STATUS_NOT_SUPPORTED`, `STATUS_NOT_IMPLEMENTED`, `STATUS_RESOURCE_NOT_OWNED`, `STATUS_THREAD_IS_TERMINATING`, `STATUS_SUCCESS`
@@ -26148,7 +26148,7 @@ if (res.has_value() && (*res != 0)) { /* consume *res */ }
 
 **Kind:** `Function` | **Ordinal:** `2379` | **RVA:** `0x72F10` | **CC:** `stdcall` | **x86 stack:** `8B`
 
-Executes Security Reference Monitor `t system menu` operation in `user32.dll`; delegates to `win32u!NtUserSetSystemMenu`; reaches syscall(s) `NtUserSetSystemMenu`.
+Routine `SetSystemMenu` in the USER windowing and input subsystem (`user32.dll`) configures system menu; invokes `win32u!NtUserSetSystemMenu`; reaches syscall(s) `NtUserSetSystemMenu`.
 
 - **Internal Behavior / Modes:** Thin forwarding/tail-call wrapper delegating directly to inner implementation.
 - **Direct Callees:** `win32u!NtUserSetSystemMenu`
@@ -26171,7 +26171,7 @@ if (res.has_value() && (*res != 0)) { /* consume *res */ }
 
 **Kind:** `Function` | **Ordinal:** `2380` | **RVA:** `0x66790` | **CC:** `stdcall` | **x86 stack:** `4B`
 
-Executes Security Reference Monitor `t taskman window` operation in `user32.dll`; delegates to `win32u!NtUserSetTaskmanWindow`; reaches syscall(s) `NtUserSetTaskmanWindow`.
+Routine `SetTaskmanWindow` in the USER windowing and input subsystem (`user32.dll`) configures taskman window; invokes `win32u!NtUserSetTaskmanWindow`; reaches syscall(s) `NtUserSetTaskmanWindow`.
 
 - **Internal Behavior / Modes:** Thin forwarding/tail-call wrapper delegating directly to inner implementation.
 - **Direct Callees:** `win32u!NtUserSetTaskmanWindow`
@@ -26284,7 +26284,7 @@ if (res.has_value()) { /* consume *res */ }
 
 **Kind:** `Function` | **Ordinal:** `2384` | **RVA:** `0x72F30` | **CC:** `stdcall` | **x86 stack:** `8B`
 
-Executes Security Reference Monitor `t thread input blocked` operation in `user32.dll`; delegates to `win32u!NtUserSetThreadInputBlocked`; reaches syscall(s) `NtUserSetThreadInputBlocked`.
+Routine `SetThreadInputBlocked` in the USER windowing and input subsystem (`user32.dll`) configures thread input blocked; invokes `win32u!NtUserSetThreadInputBlocked`; reaches syscall(s) `NtUserSetThreadInputBlocked`.
 
 - **Internal Behavior / Modes:** Thin forwarding/tail-call wrapper delegating directly to inner implementation.
 - **Direct Callees:** `win32u!NtUserSetThreadInputBlocked`
@@ -26334,7 +26334,7 @@ if (res.has_value()) { /* consume *res */ }
 
 **Kind:** `Function` | **Ordinal:** `2672` | **RVA:** `0x72F40` | **CC:** `stdcall` | **x86 stack:** `16B`
 
-Executes Security Reference Monitor `t user object capability` operation in `user32.dll`; delegates to `win32u!NtUserSetUserObjectCapability`; reaches syscall(s) `NtUserSetUserObjectCapability`.
+Routine `SetUserObjectCapability` in the USER windowing and input subsystem (`user32.dll`) configures user object capability; invokes `win32u!NtUserSetUserObjectCapability`; reaches syscall(s) `NtUserSetUserObjectCapability`.
 
 - **Internal Behavior / Modes:** Thin forwarding/tail-call wrapper delegating directly to inner implementation.
 - **Direct Callees:** `win32u!NtUserSetUserObjectCapability`
@@ -26346,7 +26346,7 @@ Executes Security Reference Monitor `t user object capability` operation in `use
 | ---: | :--- | :--- | :---: | :---: | :--- |
 | 0 | `objectHandle` | `HANDLE` | `in` | `8/4B` | Handle (`HANDLE`) identifying the target object handle. |
 | 1 | `value` | `std::uint32_t` | `in` | `4/4B` | Value parameter (`std::uint32_t`) specifying value. |
-| 2 | `parameter` | `std::uintptr_t` | `in` | `8/4B` | Value parameter (`std::uintptr_t`) specifying parameter. |
+| 2 | `windowControl` | `std::uintptr_t` | `in` | `8/4B` | `std::uintptr_t` USER windowing argument consumed by `SetUserObjectCapability` when dispatching through `NtUserSetUserObjectCapability`. |
 | 3 | `enabled` | `std::uintptr_t` | `in` | `8/4B` | Value parameter (`std::uintptr_t`) specifying enabled. |
 
 - **Returns:** Returns `std::int32_t`.
@@ -26468,7 +26468,7 @@ if (res.has_value()) { /* consume *res */ }
 
 **Kind:** `Function` | **Ordinal:** `2390` | **RVA:** `0x72F50` | **CC:** `stdcall` | **x86 stack:** `12B`
 
-Executes Security Reference Monitor `t window band` operation in `user32.dll`; delegates to `win32u!NtUserSetWindowBand`; reaches syscall(s) `NtUserSetWindowBand`.
+Routine `SetWindowBand` in the USER windowing and input subsystem (`user32.dll`) configures window band; invokes `win32u!NtUserSetWindowBand`; reaches syscall(s) `NtUserSetWindowBand`.
 
 - **Internal Behavior / Modes:** Thin forwarding/tail-call wrapper delegating directly to inner implementation.
 - **Direct Callees:** `win32u!NtUserSetWindowBand`
@@ -26493,7 +26493,7 @@ if (res.has_value() && (*res != 0)) { /* consume *res */ }
 
 **Kind:** `Function` | **Ordinal:** `2391` | **RVA:** `0x52D70` | **CC:** `stdcall` | **x86 stack:** `8B`
 
-Executes Security Reference Monitor `t window composition attribute` operation in `user32.dll`; delegates to `win32u!NtUserSetWindowCompositionAttribute`; reaches syscall(s) `NtUserSetWindowCompositionAttribute`.
+Routine `SetWindowCompositionAttribute` in the USER windowing and input subsystem (`user32.dll`) configures window composition attribute; invokes `win32u!NtUserSetWindowCompositionAttribute`; reaches syscall(s) `NtUserSetWindowCompositionAttribute`.
 
 - **Internal Behavior / Modes:** Thin forwarding/tail-call wrapper delegating directly to inner implementation.
 - **Direct Callees:** `win32u!NtUserSetWindowCompositionAttribute`
@@ -26517,7 +26517,7 @@ if (res.has_value() && (*res != 0)) { /* consume *res */ }
 
 **Kind:** `Function` | **Ordinal:** `2392` | **RVA:** `0x72F60` | **CC:** `stdcall` | **x86 stack:** `28B`
 
-Executes Security Reference Monitor `t window composition transition` operation in `user32.dll`; delegates to `win32u!NtUserSetWindowCompositionTransition`; reaches syscall(s) `NtUserSetWindowCompositionTransition`.
+Routine `SetWindowCompositionTransition` in the USER windowing and input subsystem (`user32.dll`) configures window composition transition; invokes `win32u!NtUserSetWindowCompositionTransition`; reaches syscall(s) `NtUserSetWindowCompositionTransition`.
 
 - **Internal Behavior / Modes:** Thin forwarding/tail-call wrapper delegating directly to inner implementation.
 - **Direct Callees:** `win32u!NtUserSetWindowCompositionTransition`
@@ -26528,12 +26528,12 @@ Executes Security Reference Monitor `t window composition transition` operation 
 | # | Parameter | Type | Dir | Size (x64/x86) | Description |
 | ---: | :--- | :--- | :---: | :---: | :--- |
 | 0 | `windowHandle` | `HWND` | `in` | `8/4B` | Handle (`HWND`) identifying the target window handle. |
-| 1 | `parameter` | `std::uintptr_t` | `in` | `8/4B` | Value parameter (`std::uintptr_t`) specifying parameter. |
+| 1 | `Target` | `std::uintptr_t` | `in` | `8/4B` | `std::uintptr_t` argument (`Target`) recovered from SSA caller analysis for USER windowing routine `SetWindowCompositionTransition`. |
 | 2 | `inputData` | `std::uintptr_t` | `in` | `8/4B` | Value parameter (`std::uintptr_t`) specifying input data. |
 | 3 | `inputData2` | `std::uintptr_t` | `in` | `8/4B` | Value parameter (`std::uintptr_t`) specifying input data2. |
 | 4 | `length` | `std::uintptr_t` | `in` | `8/4B` | Count or size value (`std::uintptr_t`) specifying the extent of length. |
-| 5 | `parameter2` | `std::uintptr_t` | `in` | `8/4B` | Value parameter (`std::uintptr_t`) specifying parameter2. |
-| 6 | `parameter3` | `std::uintptr_t` | `in` | `8/4B` | Value parameter (`std::uintptr_t`) specifying parameter3. |
+| 5 | `windowAuxData` | `std::uintptr_t` | `in` | `8/4B` | `std::uintptr_t` USER windowing argument consumed by `SetWindowCompositionTransition` when dispatching through `NtUserSetWindowCompositionTransition`. |
+| 6 | `windowTag` | `std::uintptr_t` | `in` | `8/4B` | `std::uintptr_t` USER windowing argument consumed by `SetWindowCompositionTransition` when dispatching through `NtUserSetWindowCompositionTransition`. |
 
 - **Returns:** Returns `std::int32_t`.
 - **Possible Error / Status Codes:** `STATUS_INVALID_HANDLE`, `STATUS_INVALID_PARAMETER`
@@ -26730,7 +26730,7 @@ bool ExampleSetWindowLongW(HWND ownedChild)
 
 **Kind:** `Function` | **Ordinal:** `2673` | **RVA:** `0x72F90` | **CC:** `stdcall` | **x86 stack:** `16B`
 
-Executes Security Reference Monitor `t window message capability` operation in `user32.dll`; delegates to `win32u!NtUserSetWindowMessageCapability`; reaches syscall(s) `NtUserSetWindowMessageCapability`.
+Routine `SetWindowMessageCapability` in the USER windowing and input subsystem (`user32.dll`) configures window message capability; invokes `win32u!NtUserSetWindowMessageCapability`; reaches syscall(s) `NtUserSetWindowMessageCapability`.
 
 - **Internal Behavior / Modes:** Thin forwarding/tail-call wrapper delegating directly to inner implementation.
 - **Direct Callees:** `win32u!NtUserSetWindowMessageCapability`
@@ -26741,7 +26741,7 @@ Executes Security Reference Monitor `t window message capability` operation in `
 | ---: | :--- | :--- | :---: | :---: | :--- |
 | 0 | `windowHandle` | `HWND` | `in` | `8/4B` | Handle (`HWND`) identifying the target window handle. |
 | 1 | `value` | `std::uint32_t` | `in` | `4/4B` | Value parameter (`std::uint32_t`) specifying value. |
-| 2 | `parameter` | `std::uintptr_t` | `in` | `8/4B` | Value parameter (`std::uintptr_t`) specifying parameter. |
+| 2 | `windowControl` | `std::uintptr_t` | `in` | `8/4B` | `std::uintptr_t` USER windowing argument consumed by `SetWindowMessageCapability` when dispatching through `NtUserSetWindowMessageCapability`. |
 | 3 | `enabled` | `std::uintptr_t` | `in` | `8/4B` | Value parameter (`std::uintptr_t`) specifying enabled. |
 
 - **Returns:** Returns `std::int32_t`.
@@ -26851,7 +26851,7 @@ bool ExampleSetWindowRgn(HWND window)
 
 **Kind:** `Function` | **Ordinal:** `2403` | **RVA:** `0xA6BD0` | **CC:** `stdcall` | **x86 stack:** `12B`
 
-Executes Security Reference Monitor `t window rgn ex` operation in `user32.dll`; delegates to `win32u!NtUserSetWindowRgnEx`, `gdi32!DeleteObject`; reaches syscall(s) `NtUserSetWindowRgnEx`.
+Routine `SetWindowRgnEx` in the USER windowing and input subsystem (`user32.dll`) configures window rgn extended; invokes `win32u!NtUserSetWindowRgnEx`, `gdi32!DeleteObject`; reaches syscall(s) `NtUserSetWindowRgnEx`.
 
 - **Internal Behavior / Modes:** Validates nullable/required pointer parameter(s) before body execution.
 - **Direct Callees:** `win32u!NtUserSetWindowRgnEx`, `gdi32!DeleteObject`
@@ -26875,7 +26875,7 @@ if (res.has_value() && (*res != 0)) { /* consume *res */ }
 
 **Kind:** `Function` | **Ordinal:** `2404` | **RVA:** `0x60880` | **CC:** `stdcall` | **x86 stack:** `16B`
 
-Executes Security Reference Monitor `t window station user` operation in `user32.dll`; delegates to `win32u!NtUserSetWindowStationUser`, `user32!Logon`; reaches syscall(s) `NtUserSetWindowStationUser`.
+Routine `SetWindowStationUser` in the USER windowing and input subsystem (`user32.dll`) configures window station user; invokes `win32u!NtUserSetWindowStationUser`, `user32!Logon`; reaches syscall(s) `NtUserSetWindowStationUser`.
 
 - **Internal Behavior / Modes:** Executes 2 conditional branch(es) and 0 loop(s) across ~25 decompiled lines.
 - **Direct Callees:** `win32u!NtUserSetWindowStationUser`, `user32!Logon`
@@ -26986,7 +26986,7 @@ bool ExampleSetWindowWord(HWND ownedChildWithExtraBytes)
 
 **Kind:** `Function` | **Ordinal:** `2408` | **RVA:** `0x75290` | **CC:** `stdcall` | **x86 stack:** `8B`
 
-Executes Security Reference Monitor `t windows hook a` operation in `user32.dll` (ANSI narrow-character variant); delegates to `win32u!NtUserSetWindowsHookAW`; reaches syscall(s) `NtUserSetWindowsHookAW`.
+Routine `SetWindowsHookA` in the USER windowing and input subsystem (`user32.dll`) configures windows hook (ANSI multi-byte variant); invokes `win32u!NtUserSetWindowsHookAW`; reaches syscall(s) `NtUserSetWindowsHookAW`.
 
 - **Internal Behavior / Modes:** Thin forwarding/tail-call wrapper delegating directly to inner implementation.
 - **Direct Callees:** `win32u!NtUserSetWindowsHookAW`
@@ -27035,7 +27035,7 @@ if (res.has_value()) { /* consume *res */ }
 
 **Kind:** `Function` | **Ordinal:** `2410` | **RVA:** `0x4AEC0` | **CC:** `stdcall` | **x86 stack:** `20B`
 
-Executes Security Reference Monitor `t windows hook ex aw` operation in `user32.dll`; delegates to `kernelbase!GetModuleFileNameW`, `ntdll!RtlInitUnicodeString`, `win32u!NtUserSetWindowsHookEx`, `kernel32!GetCurrentThreadId`; reaches syscall(s) `NtAlertThreadByThreadIdEx`, `NtTerminateProcess`, `NtWaitForAlertByThreadId`.
+Routine `SetWindowsHookExAW` in the USER windowing and input subsystem (`user32.dll`) configures windows hook extended AW; invokes `kernelbase!GetModuleFileNameW`, `ntdll!RtlInitUnicodeString`, `win32u!NtUserSetWindowsHookEx`; reaches syscall(s) `NtAlertThreadByThreadIdEx`, `NtTerminateProcess`.
 
 - **Internal Behavior / Modes:** Validates nullable/required pointer parameter(s) before body execution.
 - **Direct Callees:** `kernelbase!GetModuleFileNameW`, `ntdll!RtlInitUnicodeString`, `win32u!NtUserSetWindowsHookEx`, `kernel32!GetCurrentThreadId`, `user32!CLocalHookManager::AddHook`
@@ -27088,7 +27088,7 @@ if (res.has_value()) { /* consume *res */ }
 
 **Kind:** `Function` | **Ordinal:** `2412` | **RVA:** `0x752B0` | **CC:** `stdcall` | **x86 stack:** `8B`
 
-Executes Security Reference Monitor `t windows hook w` operation in `user32.dll` (UTF-16 wide-character variant); delegates to `win32u!NtUserSetWindowsHookAW`; reaches syscall(s) `NtUserSetWindowsHookAW`.
+Routine `SetWindowsHookW` in the USER windowing and input subsystem (`user32.dll`) configures windows hook (UTF-16 wide-character variant); invokes `win32u!NtUserSetWindowsHookAW`; reaches syscall(s) `NtUserSetWindowsHookAW`.
 
 - **Internal Behavior / Modes:** Thin forwarding/tail-call wrapper delegating directly to inner implementation.
 - **Direct Callees:** `win32u!NtUserSetWindowsHookAW`
@@ -27111,7 +27111,7 @@ if (res.has_value()) { /* consume *res */ }
 
 **Kind:** `Function` | **Ordinal:** `2674` | **RVA:** `0x72FE0` | **CC:** `stdcall` | **x86 stack:** `8B`
 
-Executes Win32 USER subsystem `shell foreground boost process` operation in `user32.dll`; delegates to `win32u!NtUserShellForegroundBoostProcess`; reaches syscall(s) `NtUserShellForegroundBoostProcess`.
+Routine `ShellForegroundBoostProcess` in the USER windowing and input subsystem (`user32.dll`) implements shell foreground boost process; invokes `win32u!NtUserShellForegroundBoostProcess`; reaches syscall(s) `NtUserShellForegroundBoostProcess` and returns object handle.
 
 - **Internal Behavior / Modes:** Thin forwarding/tail-call wrapper delegating directly to inner implementation.
 - **Direct Callees:** `win32u!NtUserShellForegroundBoostProcess`
@@ -27135,7 +27135,7 @@ if (res.has_value() && (*res != nullptr)) { /* consume *res */ }
 
 **Kind:** `Function` | **Ordinal:** `2800` | **RVA:** `0x72FF0` | **CC:** `stdcall` | **x86 stack:** `12B`
 
-Executes Win32 USER subsystem `shell handwriting delegate input` operation in `user32.dll`; delegates to `win32u!NtUserShellHandwritingDelegateInput`; reaches syscall(s) `NtUserShellHandwritingDelegateInput`.
+Routine `ShellHandwritingDelegateInput` in the USER windowing and input subsystem (`user32.dll`) implements shell handwriting delegate input; invokes `win32u!NtUserShellHandwritingDelegateInput`; reaches syscall(s) `NtUserShellHandwritingDelegateInput`.
 
 - **Internal Behavior / Modes:** Thin forwarding/tail-call wrapper delegating directly to inner implementation.
 - **Direct Callees:** `win32u!NtUserShellHandwritingDelegateInput`
@@ -27146,8 +27146,8 @@ Executes Win32 USER subsystem `shell handwriting delegate input` operation in `u
 | # | Parameter | Type | Dir | Size (x64/x86) | Description |
 | ---: | :--- | :--- | :---: | :---: | :--- |
 | 0 | `enabled` | `std::uintptr_t` | `in` | `8/4B` | Value parameter (`std::uintptr_t`) specifying enabled. |
-| 1 | `parameter` | `std::uintptr_t` | `in` | `8/4B` | Value parameter (`std::uintptr_t`) specifying parameter. |
-| 2 | `parameter2` | `std::uintptr_t` | `in` | `8/4B` | Value parameter (`std::uintptr_t`) specifying parameter2. |
+| 1 | `shellAttribute` | `std::uintptr_t` | `in` | `8/4B` | `std::uintptr_t` Shell item, path, or association argument consumed by `ShellHandwritingDelegateInput` when dispatching through `NtUserShellHandwritingDelegateInput`. |
+| 2 | `shellControl` | `std::uintptr_t` | `in` | `8/4B` | `std::uintptr_t` Shell item, path, or association argument consumed by `ShellHandwritingDelegateInput` when dispatching through `NtUserShellHandwritingDelegateInput`. |
 
 - **Returns:** Returns `std::uintptr_t`.
 - **Status and boundary behavior** Propagates return/error status from invoked callee(s).
@@ -27160,7 +27160,7 @@ if (res.has_value()) { /* consume *res */ }
 
 **Kind:** `Function` | **Ordinal:** `2802` | **RVA:** `0x73000` | **CC:** `stdcall` | **x86 stack:** `8B`
 
-Executes Win32 USER subsystem `shell handwriting handle delegated input` operation in `user32.dll`; delegates to `win32u!NtUserShellHandwritingHandleDelegatedInput`; reaches syscall(s) `NtUserShellHandwritingHandleDelegatedInput`.
+Routine `ShellHandwritingHandleDelegatedInput` in the USER windowing and input subsystem (`user32.dll`) implements shell handwriting handle delegated input; invokes `win32u!NtUserShellHandwritingHandleDelegatedInput`; reaches syscall(s) `NtUserShellHandwritingHandleDelegatedInput`.
 
 - **Internal Behavior / Modes:** Thin forwarding/tail-call wrapper delegating directly to inner implementation.
 - **Direct Callees:** `win32u!NtUserShellHandwritingHandleDelegatedInput`
@@ -27184,7 +27184,7 @@ if (res.has_value()) { /* consume *res */ }
 
 **Kind:** `Function` | **Ordinal:** `2801` | **RVA:** `0x73010` | **CC:** `stdcall` | **x86 stack:** `8B`
 
-Executes Win32 USER subsystem `shell handwriting undelegate input` operation in `user32.dll`; delegates to `win32u!NtUserShellHandwritingUndelegateInput`; reaches syscall(s) `NtUserShellHandwritingUndelegateInput`.
+Routine `ShellHandwritingUndelegateInput` in the USER windowing and input subsystem (`user32.dll`) implements shell handwriting undelegate input; invokes `win32u!NtUserShellHandwritingUndelegateInput`; reaches syscall(s) `NtUserShellHandwritingUndelegateInput`.
 
 - **Internal Behavior / Modes:** Thin forwarding/tail-call wrapper delegating directly to inner implementation.
 - **Direct Callees:** `win32u!NtUserShellHandwritingUndelegateInput`
@@ -27208,7 +27208,7 @@ if (res.has_value()) { /* consume *res */ }
 
 **Kind:** `Function` | **Ordinal:** `2664` | **RVA:** `0x73020` | **CC:** `stdcall` | **x86 stack:** `12B`
 
-Executes Win32 USER subsystem `shell migrate window` operation in `user32.dll`; delegates to `win32u!NtUserShellMigrateWindow`; reaches syscall(s) `NtUserShellMigrateWindow`.
+Routine `ShellMigrateWindow` in the USER windowing and input subsystem (`user32.dll`) implements shell migrate window; invokes `win32u!NtUserShellMigrateWindow`; reaches syscall(s) `NtUserShellMigrateWindow`.
 
 - **Internal Behavior / Modes:** Thin forwarding/tail-call wrapper delegating directly to inner implementation.
 - **Direct Callees:** `win32u!NtUserShellMigrateWindow`
@@ -27232,7 +27232,7 @@ if (res.has_value()) { /* consume *res */ }
 
 **Kind:** `Function` | **Ordinal:** `2671` | **RVA:** `0x73030` | **CC:** `stdcall` | **x86 stack:** `20B`
 
-Executes Win32 USER subsystem `shell register hot key` operation in `user32.dll`; delegates to `win32u!NtUserShellRegisterHotKey`; reaches syscall(s) `NtUserShellRegisterHotKey`.
+Routine `ShellRegisterHotKey` in the USER windowing and input subsystem (`user32.dll`) implements shell register hot key; invokes `win32u!NtUserShellRegisterHotKey`; reaches syscall(s) `NtUserShellRegisterHotKey`.
 
 - **Internal Behavior / Modes:** Thin forwarding/tail-call wrapper delegating directly to inner implementation.
 - **Direct Callees:** `win32u!NtUserShellRegisterHotKey`
@@ -27259,7 +27259,7 @@ if (res.has_value()) { /* consume *res */ }
 
 **Kind:** `Function` | **Ordinal:** `2413` | **RVA:** `0x73040` | **CC:** `stdcall` | **x86 stack:** `24B`
 
-Executes Win32 USER subsystem `shell set window pos` operation in `user32.dll`; delegates to `win32u!NtUserShellSetWindowPos`; reaches syscall(s) `NtUserShellSetWindowPos`.
+Routine `ShellSetWindowPos` in the USER windowing and input subsystem (`user32.dll`) implements shell set window pos; invokes `win32u!NtUserShellSetWindowPos`; reaches syscall(s) `NtUserShellSetWindowPos`.
 
 - **Internal Behavior / Modes:** Thin forwarding/tail-call wrapper delegating directly to inner implementation.
 - **Direct Callees:** `win32u!NtUserShellSetWindowPos`
@@ -27386,7 +27386,7 @@ bool ExampleShowScrollBar(HWND view)
 
 **Kind:** `Function` | **Ordinal:** `2418` | **RVA:** `0xB47F0` | **CC:** `stdcall` | **x86 stack:** `4B`
 
-Shows start glass within the Win32 USER subsystem; delegates to `win32u!NtUserShowStartGlass`; reaches syscall(s) `NtUserShowStartGlass`.
+Routine `ShowStartGlass` in the USER windowing and input subsystem (`user32.dll`) shows start glass; invokes `win32u!NtUserShowStartGlass`; reaches syscall(s) `NtUserShowStartGlass`.
 
 - **Internal Behavior / Modes:** Thin forwarding/tail-call wrapper delegating directly to inner implementation.
 - **Direct Callees:** `win32u!NtUserShowStartGlass`
@@ -27408,7 +27408,7 @@ if (res.has_value()) { /* consume *res */ }
 
 **Kind:** `Function` | **Ordinal:** `2419` | **RVA:** `0x73060` | **CC:** `stdcall` | **x86 stack:** `4B`
 
-Shows system cursor within the Win32 USER subsystem; delegates to `win32u!NtUserShowSystemCursor`; reaches syscall(s) `NtUserShowSystemCursor`.
+Routine `ShowSystemCursor` in the USER windowing and input subsystem (`user32.dll`) shows system cursor; invokes `win32u!NtUserShowSystemCursor`; reaches syscall(s) `NtUserShowSystemCursor`.
 
 - **Internal Behavior / Modes:** Thin forwarding/tail-call wrapper delegating directly to inner implementation.
 - **Direct Callees:** `win32u!NtUserShowSystemCursor`
@@ -27553,7 +27553,7 @@ if (res.has_value() && (*res != 0)) { /* consume *res */ }
 
 **Kind:** `Function` | **Ordinal:** `2425` | **RVA:** `0x730B0` | **CC:** `stdcall` | **x86 stack:** `0B`
 
-Signals redirection start complete within the Win32 USER subsystem; delegates to `win32u!NtUserSignalRedirectionStartComplete`; reaches syscall(s) `NtUserSignalRedirectionStartComplete`.
+Routine `SignalRedirectionStartComplete` in the USER windowing and input subsystem (`user32.dll`) signals redirection start complete; invokes `win32u!NtUserSignalRedirectionStartComplete`; reaches syscall(s) `NtUserSignalRedirectionStartComplete`.
 
 - **Internal Behavior / Modes:** Thin forwarding/tail-call wrapper delegating directly to inner implementation.
 - **Direct Callees:** `win32u!NtUserSignalRedirectionStartComplete`
@@ -27594,7 +27594,7 @@ if (res.has_value() && (*res != 0)) { /* consume *res */ }
 
 **Kind:** `Function` | **Ordinal:** `2427` | **RVA:** `0x214B0` | **CC:** `stdcall` | **x86 stack:** `4B`
 
-Executes Win32 USER subsystem `soft modal message box` operation in `user32.dll`; delegates to `user32!LoadIcoCur`, `win32u!NtUserGetDCEx`, `user32!GetDpiForSystem`, `user32!GetMessageBoxFontForDpi`; reaches syscall(s) `NtUserGetDCEx`, `NtUserGetThreadState`, `NtUserReleaseDC`.
+Routine `SoftModalMessageBox` in the USER windowing and input subsystem (`user32.dll`) implements soft modal message box; invokes `user32!LoadIcoCur`, `win32u!NtUserGetDCEx`, `user32!GetDpiForSystem`; reaches syscall(s) `NtUserGetDCEx`, `NtUserGetThreadState`.
 
 - **Internal Behavior / Modes:** Accesses per-thread `TEB` state (`NtCurrentTeb()`); Dynamically allocates temporary or output heap memory.
 - **Direct Callees:** `user32!LoadIcoCur`, `win32u!NtUserGetDCEx`, `user32!GetDpiForSystem`, `user32!GetMessageBoxFontForDpi`, `gdi32!SelectObject`, `user32!UserGetCharDimensionsEx`, `user32!MB_GetMaxButtonSize`, `user32!GetDpiDependentMetric`, `user32!GetDialogMonitor`, `user32!GetMonitorWorkRect`
@@ -27659,7 +27659,7 @@ if (res.has_value() && (*res != 0)) { /* consume *res */ }
 
 **Kind:** `Function` | **Ordinal:** `2684` | **RVA:** `0x730F0` | **CC:** `stdcall` | **x86 stack:** `8B`
 
-Executes Win32 USER subsystem `suppress window display change` operation in `user32.dll`; delegates to `win32u!NtUserSuppressWindowDisplayChange`; reaches syscall(s) `NtUserSuppressWindowDisplayChange`.
+Routine `SuppressWindowDisplayChange` in the USER windowing and input subsystem (`user32.dll`) implements suppress window display change; invokes `win32u!NtUserSuppressWindowDisplayChange`; reaches syscall(s) `NtUserSuppressWindowDisplayChange`.
 
 - **Internal Behavior / Modes:** Thin forwarding/tail-call wrapper delegating directly to inner implementation.
 - **Direct Callees:** `win32u!NtUserSuppressWindowDisplayChange`
@@ -27728,7 +27728,7 @@ if (res.has_value() && (*res != 0)) { /* consume *res */ }
 
 **Kind:** `Function` | **Ordinal:** `2432` | **RVA:** `0x63E50` | **CC:** `stdcall` | **x86 stack:** `12B`
 
-Switches desktop with fade within the Win32 USER subsystem; delegates to `win32u!NtUserSwitchDesktop`; reaches syscall(s) `NtUserSwitchDesktop`.
+Routine `SwitchDesktopWithFade` in the USER windowing and input subsystem (`user32.dll`) switches desktop with fade; invokes `win32u!NtUserSwitchDesktop`; reaches syscall(s) `NtUserSwitchDesktop`.
 
 - **Internal Behavior / Modes:** Thin forwarding/tail-call wrapper delegating directly to inner implementation.
 - **Direct Callees:** `win32u!NtUserSwitchDesktop`
@@ -27913,7 +27913,7 @@ if (res.has_value() && (*res != 0)) { /* consume *res */ }
 
 **Kind:** `Function` | **Ordinal:** `2439` | **RVA:** `0xB4810` | **CC:** `stdcall` | **x86 stack:** `8B`
 
-Executes Win32 USER subsystem `tile child windows` operation in `user32.dll`; delegates to `user32!ArrangeWindows`.
+Routine `TileChildWindows` in the USER windowing and input subsystem (`user32.dll`) implements tile child windows; invokes `user32!ArrangeWindows`.
 
 - **Internal Behavior / Modes:** Straight-line execution (~13 decompiled lines, zero internal branches).
 - **Direct Callees:** `user32!ArrangeWindows`
@@ -28155,7 +28155,7 @@ if (res.has_value() && (*res != 0)) { /* consume *res */ }
 
 **Kind:** `Function` | **Ordinal:** `2448` | **RVA:** `0x47170` | **CC:** `stdcall` | **x86 stack:** `12B`
 
-Translates accelerator within the Win32 USER subsystem; delegates to `user32!RtlMBMessageWParamCharToWCS`, `win32u!NtUserTranslateAccelerator`; reaches syscall(s) `NtUserTranslateAccelerator`.
+Routine `TranslateAccelerator` in the USER windowing and input subsystem (`user32.dll`) translates accelerator; invokes `user32!RtlMBMessageWParamCharToWCS`, `win32u!NtUserTranslateAccelerator`; reaches syscall(s) `NtUserTranslateAccelerator`.
 
 - **Internal Behavior / Modes:** Validates nullable/required pointer parameter(s) before body execution.
 - **Direct Callees:** `user32!RtlMBMessageWParamCharToWCS`, `win32u!NtUserTranslateAccelerator`
@@ -28277,7 +28277,7 @@ if (res.has_value() && (*res != 0)) { /* consume *res */ }
 
 **Kind:** `Function` | **Ordinal:** `2453` | **RVA:** `0x3F570` | **CC:** `stdcall` | **x86 stack:** `8B`
 
-Translates message ex within the Win32 USER subsystem; delegates to `win32u!NtUserTranslateMessage` (translates message within the USER window manager; delegates to `win32kfull!xxxTranslateMessage`; synchronizes via `EnterCrit`); reaches syscall(s) `NtUserTranslateMessage`, `NtAlertThreadByThreadIdEx`, `NtQueryVirtualMemory`; propagates failure codes via `SetLastError()`.
+Routine `TranslateMessageEx` in the USER windowing and input subsystem (`user32.dll`) translates message extended; invokes `win32u!NtUserTranslateMessage`, `ntdll!RtlSetLastWin32Error`; reaches syscall(s) `NtUserTranslateMessage`, `NtAlertThreadByThreadIdEx`.
 
 - **Internal Behavior / Modes:** Reports failure details via thread-local `SetLastError` / `RtlSetLastWin32Error`.
 - **Direct Callees:** `win32u!NtUserTranslateMessage`, `ntdll!RtlSetLastWin32Error`
@@ -28286,8 +28286,8 @@ Translates message ex within the Win32 USER subsystem; delegates to `win32u!NtUs
 
 | # | Parameter | Type | Dir | Size (x64/x86) | Description |
 | ---: | :--- | :--- | :---: | :---: | :--- |
-| 0 | `contextValue` | `std::uintptr_t` | `in, opt` | `8/4B` | Value parameter (`std::uintptr_t`) specifying context value. |
-| 1 | `contextValue2` | `std::uintptr_t` | `in, opt` | `8/4B` | Value parameter (`std::uintptr_t`) specifying context value2. |
+| 0 | `__int64` | `std::uintptr_t` | `in, opt` | `8/4B` | `std::uintptr_t` argument forwarded by `TranslateMessageEx` directly into `NtUserTranslateMessage` (slot 0) during USER windowing processing. |
+| 1 | `__int64Primary` | `std::uintptr_t` | `in, opt` | `8/4B` | `std::uintptr_t` argument forwarded by `TranslateMessageEx` directly into `NtUserTranslateMessage` (slot 1) during USER windowing processing. |
 
 - **Returns:** `std::int32_t`: non-zero on success; `0` on failure with `GetLastError()` populated.
 - **Possible Error / Status Codes:** `ERROR_INVALID_PARAMETER`, `STATUS_STACK_BUFFER_OVERRUN`, `STATUS_INVALID_PARAMETER`, `STATUS_NOT_IMPLEMENTED`, `STATUS_RESOURCE_NOT_OWNED`, `STATUS_THREAD_IS_TERMINATING`, `STATUS_SUCCESS`, `STATUS_ACCESS_DENIED`, `STATUS_NOT_SUPPORTED`
@@ -28300,7 +28300,7 @@ if (res.has_value() && (*res != 0)) { /* consume *res */ }
 
 **Kind:** `Function` | **Ordinal:** `2504` | **RVA:** `0x73110` | **CC:** `stdcall` | **x86 stack:** `8B`
 
-Executes Win32 USER subsystem `undelegate input` operation in `user32.dll`; delegates to `win32u!NtUserUndelegateInput`; reaches syscall(s) `NtUserUndelegateInput`.
+Routine `UndelegateInput` in the USER windowing and input subsystem (`user32.dll`) implements undelegate input; invokes `win32u!NtUserUndelegateInput`; reaches syscall(s) `NtUserUndelegateInput`.
 
 - **Internal Behavior / Modes:** Thin forwarding/tail-call wrapper delegating directly to inner implementation.
 - **Direct Callees:** `win32u!NtUserUndelegateInput`
@@ -28347,7 +28347,7 @@ if (res.has_value() && (*res != 0)) { /* consume *res */ }
 
 **Kind:** `Function` | **Ordinal:** `2455` | **RVA:** `0xB48C0` | **CC:** `stdcall` | **x86 stack:** `8B`
 
-Unhooks windows hook within the Win32 USER subsystem; delegates to `win32u!NtUserUnhookWindowsHook` (unhooks windows hook within the USER window manager; delegates to `win32kfull!zzzUnhookWindowsHook`; synchronizes via `EnterSharedCrit`); reaches syscall(s) `NtUserUnhookWindowsHook`.
+Routine `UnhookWindowsHook` in the USER windowing and input subsystem (`user32.dll`) implements unhook windows hook; invokes `win32u!NtUserUnhookWindowsHook`; reaches syscall(s) `NtUserUnhookWindowsHook`.
 
 - **Internal Behavior / Modes:** Thin forwarding/tail-call wrapper delegating directly to inner implementation.
 - **Direct Callees:** `win32u!NtUserUnhookWindowsHook`
@@ -28439,7 +28439,7 @@ if (res.has_value() && (*res != 0)) { /* consume *res */ }
 
 **Kind:** `Function` | **Ordinal:** `2459` | **RVA:** `0x73130` | **CC:** `stdcall` | **x86 stack:** `4B`
 
-Unlocks window station within the Win32 USER subsystem; delegates to `win32u!NtUserUnlockWindowStation` (unlocks window station within the USER window manager; delegates to `win32kfull!_UnlockWindowStation`; synchronizes via `EnterCrit`); reaches syscall(s) `NtUserUnlockWindowStation`.
+Routine `UnlockWindowStation` in the USER windowing and input subsystem (`user32.dll`) unlocks window station; invokes `win32u!NtUserUnlockWindowStation`; reaches syscall(s) `NtUserUnlockWindowStation`.
 
 - **Internal Behavior / Modes:** Thin forwarding/tail-call wrapper delegating directly to inner implementation.
 - **Direct Callees:** `win32u!NtUserUnlockWindowStation`
@@ -28589,7 +28589,7 @@ if (res.has_value() && (*res != 0)) { /* consume *res */ }
 
 **Kind:** `Function` | **Ordinal:** `2465` | **RVA:** `0x5DD90` | **CC:** `stdcall` | **x86 stack:** `0B`
 
-Unregisters message pump hook within the Win32 USER subsystem; delegates to `ntdll!RtlEnterCriticalSection`, `win32u!NtUserDoUninitMessagePumpHook`, `ntdll!RtlLeaveCriticalSection`; reaches syscall(s) `NtAllocateVirtualMemory`, `NtClose`, `NtContinueEx`; synchronizes via `RtlEnterCriticalSection`.
+Routine `UnregisterMessagePumpHook` in the USER windowing and input subsystem (`user32.dll`) unregisters message pump hook; invokes `ntdll!RtlEnterCriticalSection`, `win32u!NtUserDoUninitMessagePumpHook`, `ntdll!RtlLeaveCriticalSection`; reaches syscall(s) `NtAllocateVirtualMemory`, `NtClose`.
 
 - **Internal Behavior / Modes:** Acquires synchronization primitive(s): `RtlEnterCriticalSection`.
 - **Synchronization / Locks:** `RtlEnterCriticalSection`, `Critical Section`, `Event / Wait`, `Interlocked Atomic`
@@ -28679,7 +28679,7 @@ if (res.has_value() && (*res != 0)) { /* consume *res */ }
 
 **Kind:** `Function` | **Ordinal:** `2469` | **RVA:** `0x73150` | **CC:** `stdcall` | **x86 stack:** `0B`
 
-Unregisters session port within the Win32 USER subsystem; delegates to `win32u!NtUserUnregisterSessionPort`; reaches syscall(s) `NtUserUnregisterSessionPort`.
+Routine `UnregisterSessionPort` in the USER windowing and input subsystem (`user32.dll`) unregisters session port; invokes `win32u!NtUserUnregisterSessionPort`; reaches syscall(s) `NtUserUnregisterSessionPort`.
 
 - **Internal Behavior / Modes:** Thin forwarding/tail-call wrapper delegating directly to inner implementation.
 - **Direct Callees:** `win32u!NtUserUnregisterSessionPort`
@@ -28742,7 +28742,7 @@ if (res.has_value() && (*res != 0)) { /* consume *res */ }
 
 **Kind:** `Function` | **Ordinal:** `2472` | **RVA:** `0x73160` | **CC:** `stdcall` | **x86 stack:** `0B`
 
-Unregisters user api hook within the Win32 USER subsystem; delegates to `win32u!NtUserUnregisterUserApiHook`; reaches syscall(s) `NtUserUnregisterUserApiHook`.
+Routine `UnregisterUserApiHook` in the USER windowing and input subsystem (`user32.dll`) unregisters user API hook; invokes `win32u!NtUserUnregisterUserApiHook`; reaches syscall(s) `NtUserUnregisterUserApiHook`.
 
 - **Internal Behavior / Modes:** Thin forwarding/tail-call wrapper delegating directly to inner implementation.
 - **Direct Callees:** `win32u!NtUserUnregisterUserApiHook`
@@ -28760,7 +28760,7 @@ if (res.has_value()) { /* consume *res */ }
 
 **Kind:** `Function` | **Ordinal:** `2473` | **RVA:** `0x73170` | **CC:** `stdcall` | **x86 stack:** `20B`
 
-Updates default desktop thumbnail within the Win32 USER subsystem; delegates to `win32u!NtUserUpdateDefaultDesktopThumbnail`; reaches syscall(s) `NtUserUpdateDefaultDesktopThumbnail`.
+Routine `UpdateDefaultDesktopThumbnail` in the USER windowing and input subsystem (`user32.dll`) updates default desktop thumbnail; invokes `win32u!NtUserUpdateDefaultDesktopThumbnail`; reaches syscall(s) `NtUserUpdateDefaultDesktopThumbnail`.
 
 - **Internal Behavior / Modes:** Thin forwarding/tail-call wrapper delegating directly to inner implementation.
 - **Direct Callees:** `win32u!NtUserUpdateDefaultDesktopThumbnail`
@@ -28774,7 +28774,7 @@ Updates default desktop thumbnail within the Win32 USER subsystem; delegates to 
 | 1 | `inputData` | `std::uintptr_t` | `in` | `8/4B` | Value parameter (`std::uintptr_t`) specifying input data. |
 | 2 | `inputData2` | `std::uintptr_t` | `in` | `8/4B` | Value parameter (`std::uintptr_t`) specifying input data2. |
 | 3 | `length` | `std::uintptr_t` | `in` | `8/4B` | Count or size value (`std::uintptr_t`) specifying the extent of length. |
-| 4 | `parameter` | `std::uintptr_t` | `in` | `8/4B` | Value parameter (`std::uintptr_t`) specifying parameter. |
+| 4 | `windowContext` | `std::uintptr_t` | `in` | `8/4B` | `std::uintptr_t` USER windowing argument consumed by `UpdateDefaultDesktopThumbnail` when dispatching through `NtUserUpdateDefaultDesktopThumbnail`. |
 
 - **Returns:** Returns `std::int32_t`.
 - **Possible Error / Status Codes:** `STATUS_ACCESS_DENIED`, `STATUS_INVALID_HANDLE`
@@ -28819,7 +28819,7 @@ if (res.has_value() && (*res != 0)) { /* consume *res */ }
 
 **Kind:** `Function` | **Ordinal:** `2475` | **RVA:** `0x4F610` | **CC:** `stdcall` | **x86 stack:** `8B`
 
-Updates layered window indirect within the Win32 USER subsystem; delegates to `win32u!NtUserUpdateLayeredWindow`; reaches syscall(s) `NtUserUpdateLayeredWindow`, `NtAlertThreadByThreadIdEx`, `NtQueryVirtualMemory`; propagates failure codes via `SetLastError()`.
+Routine `UpdateLayeredWindowIndirect` in the USER windowing and input subsystem (`user32.dll`) updates layered window indirect; invokes `win32u!NtUserUpdateLayeredWindow`, `ntdll!RtlSetLastWin32Error`; reaches syscall(s) `NtUserUpdateLayeredWindow`, `NtAlertThreadByThreadIdEx`.
 
 - **Internal Behavior / Modes:** Reports failure details via thread-local `SetLastError` / `RtlSetLastWin32Error`; Validates nullable/required pointer parameter(s) before body execution.
 - **Direct Callees:** `win32u!NtUserUpdateLayeredWindow`, `ntdll!RtlSetLastWin32Error`
@@ -28843,7 +28843,7 @@ if (res.has_value() && (*res != 0)) { /* consume *res */ }
 
 **Kind:** `Function` | **Ordinal:** `2476` | **RVA:** `0x2D870` | **CC:** `stdcall` | **x86 stack:** `4B`
 
-Updates per user system parameters within the Win32 USER subsystem; delegates to `user32!UpdatePerUserImmEnabling`, `user32!CliImmInitializeHotKeys`, `user32!GetRemoteKeyboardLayout`, `user32!LoadKeyboardLayoutWorker`; reaches syscall(s) `NtClose`, `NtUnmapViewOfSection`, `NtAlertThreadByThreadIdEx`.
+Routine `UpdatePerUserSystemParameters` in the USER windowing and input subsystem (`user32.dll`) updates per user system parameters; invokes `user32!UpdatePerUserImmEnabling`, `user32!CliImmInitializeHotKeys`, `user32!GetRemoteKeyboardLayout`; reaches syscall(s) `NtClose`, `NtUnmapViewOfSection`.
 
 - **Internal Behavior / Modes:** Validates nullable/required pointer parameter(s) before body execution.
 - **Direct Callees:** `user32!UpdatePerUserImmEnabling`, `user32!CliImmInitializeHotKeys`, `user32!GetRemoteKeyboardLayout`, `user32!LoadKeyboardLayoutWorker`, `user32!LoadPreloadKeyboardLayouts`, `ntdll!LdrFlushAlternateResourceModules`, `win32u!NtUserUpdatePerUserSystemParameters`, `user32!WPP_SF_`, `user32!LoadAndSendWatermarkStrings`, `user32!GetActiveKeyboardName`
@@ -28893,7 +28893,7 @@ bool ExampleUpdateWindow(HWND window)
 
 **Kind:** `Function` | **Ordinal:** `2478` | **RVA:** `0x73180` | **CC:** `stdcall` | **x86 stack:** `8B`
 
-Updates window input sink hints within the Win32 USER subsystem; delegates to `win32u!NtUserUpdateWindowInputSinkHints` (updates window input sink hints within the USER window manager; delegates to `win32kfull!RtlCopyFromUser`); reaches syscall(s) `NtUserUpdateWindowInputSinkHints`.
+Routine `UpdateWindowInputSinkHints` in the USER windowing and input subsystem (`user32.dll`) updates window input sink hints; invokes `win32u!NtUserUpdateWindowInputSinkHints`; reaches syscall(s) `NtUserUpdateWindowInputSinkHints`.
 
 - **Internal Behavior / Modes:** Thin forwarding/tail-call wrapper delegating directly to inner implementation.
 - **Direct Callees:** `win32u!NtUserUpdateWindowInputSinkHints`
@@ -28917,7 +28917,7 @@ if (res.has_value() && (*res != 0)) { /* consume *res */ }
 
 **Kind:** `Function` | **Ordinal:** `2479` | **RVA:** `0x32DA0` | **CC:** `stdcall` | **x86 stack:** `4B`
 
-Executes USER window manager `32 initialize imm entry table` operation in `user32.dll`; delegates to `user32!_InitializeImmEntryTable`, `user32!GetImmFileName`, `user32!AppModelPolicy_GetPolicy_Internal`, `kernelbase!LoadLibraryExW`; reaches syscall(s) `NtAlertThreadByThreadIdEx`, `NtClose`, `NtContinue`.
+Routine `User32InitializeImmEntryTable` in the USER windowing and input subsystem (`user32.dll`) implements user 32 initialize IMM entry table; invokes `user32!_InitializeImmEntryTable`, `user32!GetImmFileName`, `user32!AppModelPolicy_GetPolicy_Internal`; reaches syscall(s) `NtAlertThreadByThreadIdEx`, `NtClose`.
 
 - **Internal Behavior / Modes:** Validates nullable/required pointer parameter(s) before body execution.
 - **Direct Callees:** `user32!_InitializeImmEntryTable`, `user32!GetImmFileName`, `user32!AppModelPolicy_GetPolicy_Internal`, `kernelbase!LoadLibraryExW`
@@ -28940,7 +28940,7 @@ if (res.has_value() && (*res != 0)) { /* consume *res */ }
 
 **Kind:** `Function` | **Ordinal:** `2480` | **RVA:** `0x4E550` | **CC:** `stdcall` | **x86 stack:** `12B`
 
-Executes USER window manager `client dll initialize` operation in `user32.dll`; delegates to `user32!_DllMainCRTStartupForGS2`, `user32!_UserClientDllInitialize`.
+Routine `UserClientDllInitialize` in the USER windowing and input subsystem (`user32.dll`) implements client dll initialize; invokes `user32!_DllMainCRTStartupForGS2`, `user32!_UserClientDllInitialize`.
 
 - **Internal Behavior / Modes:** Thin forwarding/tail-call wrapper delegating directly to inner implementation.
 - **Direct Callees:** `user32!_DllMainCRTStartupForGS2`, `user32!_UserClientDllInitialize`
@@ -28987,7 +28987,7 @@ if (res.has_value() && (*res != 0)) { /* consume *res */ }
 
 **Kind:** `Function` | **Ordinal:** `2482` | **RVA:** `0x79010` | **CC:** `stdcall` | **x86 stack:** `24B`
 
-Executes USER window manager `lpk psm text out` operation in `user32.dll`; delegates to `ntdll!RtlAllocateHeap`, `user32!GetPrefixCount`, `gdi32!TextOutW`, `gdi32!GetTextMetricsWStub`; reaches syscall(s) `NtAlertThreadByThreadIdEx`, `NtAllocateVirtualMemory`, `NtContinueEx`.
+Routine `UserLpkPSMTextOut` in the USER windowing and input subsystem (`user32.dll`) implements lpk PSM text out; invokes `ntdll!RtlAllocateHeap`, `user32!GetPrefixCount`, `gdi32!TextOutW`; reaches syscall(s) `NtAlertThreadByThreadIdEx`, `NtAllocateVirtualMemory`.
 
 - **Internal Behavior / Modes:** Dynamically allocates temporary or output heap memory.
 - **Direct Callees:** `ntdll!RtlAllocateHeap`, `user32!GetPrefixCount`, `gdi32!TextOutW`, `gdi32!GetTextMetricsWStub`, `gdi32!GetTextExtentPointWStub`, `user32!SetRect`, `gdi32!GetTextColorStub`, `gdi32!SetBkColorStub`, `gdi32!ExtTextOutW`, `ntdll!RtlFreeHeap`
@@ -29014,7 +29014,7 @@ if (res.has_value() && (*res != 0)) { /* consume *res */ }
 
 **Kind:** `Function` | **Ordinal:** `2483` | **RVA:** `0x79270` | **CC:** `stdcall` | **x86 stack:** `48B`
 
-Executes USER window manager `lpk tabbed text out` operation in `user32.dll`; delegates to `gdi32!GetBkMode`, `gdi32!GetViewportExtEx`, `gdi32!GetWindowExtEx`, `gdi32!GetTextExtentPointWStub`.
+Routine `UserLpkTabbedTextOut` in the USER windowing and input subsystem (`user32.dll`) implements lpk tabbed text out; invokes `gdi32!GetBkMode`, `gdi32!GetViewportExtEx`, `gdi32!GetWindowExtEx`.
 
 - **Internal Behavior / Modes:** Validates nullable/required pointer parameter(s) before body execution.
 - **Direct Callees:** `gdi32!GetBkMode`, `gdi32!GetViewportExtEx`, `gdi32!GetWindowExtEx`, `gdi32!GetTextExtentPointWStub`, `gdi32!ExtTextOutW`
@@ -29046,7 +29046,7 @@ if (res.has_value() && (*res != 0)) { /* consume *res */ }
 
 **Kind:** `Function` | **Ordinal:** `2484` | **RVA:** `0x61AF0` | **CC:** `stdcall` | **x86 stack:** `4B`
 
-Executes USER window manager `realize palette` operation in `user32.dll`; delegates to `win32u!NtUserRealizePalette`; reaches syscall(s) `NtUserRealizePalette`.
+Routine `UserRealizePalette` in the USER windowing and input subsystem (`user32.dll`) implements realize palette; invokes `win32u!NtUserRealizePalette`; reaches syscall(s) `NtUserRealizePalette`.
 
 - **Internal Behavior / Modes:** Thin forwarding/tail-call wrapper delegating directly to inner implementation.
 - **Direct Callees:** `win32u!NtUserRealizePalette`
@@ -29268,7 +29268,7 @@ if (res.has_value()) { /* consume *res */ }
 
 **Kind:** `Function` | **Ordinal:** `2494` | **RVA:** `0x37870` | **CC:** `stdcall` | **x86 stack:** `24B`
 
-Executes Win32 USER subsystem `wcs to mb ex` operation in `user32.dll`; delegates to `ntdll!RtlUnicodeToMultiByteN`, `ntdll!RtlFreeHeap`, `kernelbase!WideCharToMultiByte`, `ntdll!RtlAllocateHeap`; reaches syscall(s) `NtAlertThreadByThreadIdEx`, `NtAllocateVirtualMemory`, `NtContinueEx`.
+Routine `WCSToMBEx` in the USER windowing and input subsystem (`user32.dll`) implements WCS to MB extended; invokes `ntdll!RtlUnicodeToMultiByteN`, `ntdll!RtlFreeHeap`, `kernelbase!WideCharToMultiByte`; reaches syscall(s) `NtAlertThreadByThreadIdEx`, `NtAllocateVirtualMemory`.
 
 - **Internal Behavior / Modes:** Performs multi-byte / UTF-16 character encoding conversion; Dynamically allocates temporary or output heap memory.
 - **Direct Callees:** `ntdll!RtlUnicodeToMultiByteN`, `ntdll!RtlFreeHeap`, `kernelbase!WideCharToMultiByte`, `ntdll!RtlAllocateHeap`
@@ -29317,7 +29317,7 @@ if (res.has_value() && (*res != 0)) { /* consume *res */ }
 
 **Kind:** `Function` | **Ordinal:** `2496` | **RVA:** `0xB0300` | **CC:** `stdcall` | **x86 stack:** `4B`
 
-Executes Win32 USER subsystem `winnls get enable status` operation in `user32.dll`; operates directly in `user32.dll` with `1` parameter(s).
+Routine `WINNLSGetEnableStatus` in the USER windowing and input subsystem (`user32.dll`) implements WINNLS get enable status, taking 1 argument(s) including `window`.
 
 - **Internal Behavior / Modes:** Straight-line execution (~7 decompiled lines, zero internal branches).
 - **Signature:** `std::int32_t CBNT_WINAPI WINNLSGetEnableStatus(HWND window)`
@@ -29381,7 +29381,7 @@ if (res.has_value()) { /* consume *res */ }
 
 **Kind:** `Function` | **Ordinal:** `2499` | **RVA:** `0x731D0` | **CC:** `stdcall` | **x86 stack:** `0B`
 
-Waits on for redirection start complete within the Win32 USER subsystem; delegates to `win32u!NtUserWaitForRedirectionStartComplete`; reaches syscall(s) `NtUserWaitForRedirectionStartComplete`.
+Routine `WaitForRedirectionStartComplete` in the USER windowing and input subsystem (`user32.dll`) waits on for redirection start complete; invokes `win32u!NtUserWaitForRedirectionStartComplete`; reaches syscall(s) `NtUserWaitForRedirectionStartComplete`.
 
 - **Internal Behavior / Modes:** Thin forwarding/tail-call wrapper delegating directly to inner implementation.
 - **Direct Callees:** `win32u!NtUserWaitForRedirectionStartComplete`
@@ -29543,7 +29543,7 @@ if (res.has_value() && (*res != nullptr)) { /* consume *res */ }
 
 **Kind:** `Function` | **Ordinal:** `2577` | **RVA:** `0xAF0F0` | **CC:** `stdcall` | **x86 stack:** `8B`
 
-Executes Win32 USER subsystem `user test token for interactive` operation in `user32.dll`; delegates to `ntdll!NtQueryInformationToken`, `ntdll!RtlAllocateHeap`, `win32u!NtUserTestForInteractiveUser`, `ntdll!RtlFreeHeap`; reaches syscall(s) `NtQueryInformationToken`, `NtAlertThreadByThreadIdEx`, `NtAllocateVirtualMemory`.
+Routine `_UserTestTokenForInteractive` in the USER windowing and input subsystem (`user32.dll`) implements test token for interactive; invokes `ntdll!NtQueryInformationToken`, `ntdll!RtlAllocateHeap`, `win32u!NtUserTestForInteractiveUser`; reaches syscall(s) `NtQueryInformationToken`, `NtAlertThreadByThreadIdEx`.
 
 - **Internal Behavior / Modes:** Dynamically allocates temporary or output heap memory; Validates nullable/required pointer parameter(s) before body execution.
 - **Direct Callees:** `ntdll!NtQueryInformationToken`, `ntdll!RtlAllocateHeap`, `win32u!NtUserTestForInteractiveUser`, `ntdll!RtlFreeHeap`

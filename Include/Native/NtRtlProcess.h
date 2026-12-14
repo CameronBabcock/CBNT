@@ -789,21 +789,22 @@ using TFnRtlDeNormalizeProcessParams = NtStatus(CBNT_NTAPI*)(ULongPtr outputBuff
 /// @return `NtStatus`.
 /// @note Clean-room binary reconstruction (SysWOW64 ret=8B, callconv=NTAPI).
 /// @note Kernel path: `NtAlertThreadByThreadIdEx`, `NtAllocateVirtualMemory`, `NtContinue`, `NtContinueEx`, `NtProtectVirtualMemory`, `NtQueryDebugFilterState`, `NtQueryPerformanceCounter`, `NtQueryVirtualMemory`
-using TFnRtlDeactivateActivationContext = NtStatus(CBNT_NTAPI*)(std::uint32_t flags, void* exceptionRecord);
+using TFnRtlDeactivateActivationContext = void(CBNT_NTAPI*)(std::uint32_t flags, void* exceptionRecord);
 /// @brief Dynamically resolves `RtlDeactivateActivationContext` (build-adaptive, lock-free cached).
 [[nodiscard]] inline std::expected<TFnRtlDeactivateActivationContext, NativeError> ResolveRtlDeactivateActivationContext() noexcept
 {
     static std::atomic<void*> s_cache{ nullptr };
     return ResolveExportCached<TFnRtlDeactivateActivationContext>(s_cache, ModuleNames::NtDll, "RtlDeactivateActivationContext");
 }
-[[nodiscard]] inline std::expected<NtStatus, NativeError> InvokeRtlDeactivateActivationContext(std::uint32_t flags, void* exceptionRecord) noexcept
+[[nodiscard]] inline std::expected<void, NativeError> InvokeRtlDeactivateActivationContext(std::uint32_t flags, void* exceptionRecord) noexcept
 {
     const auto fn = ResolveRtlDeactivateActivationContext();
     if (!fn)
     {
         return std::unexpected{ fn.error() };
     }
-    return (*fn)(flags, exceptionRecord);
+    (*fn)(flags, exceptionRecord);
+    return {};
 }
 
 /// @brief Exported ntdll routine `RtlDeactivateActivationContextUnsafeFast` (manual-audited, ordinal 903, RVA 0x2F720).
@@ -1778,7 +1779,7 @@ using TFnRtlImageRvaToVa = NtStatus(CBNT_NTAPI*)(void* objectPointer, void* base
 /// @param initialSp [in] Source type `ULONG_PTR`.
 /// @return `NtStatus`.
 /// @note Clean-room binary reconstruction (SysWOW64 ret=20B, callconv=NTAPI).
-using TFnRtlInitializeContext = NtStatus(CBNT_NTAPI*)(
+using TFnRtlInitializeContext = void(CBNT_NTAPI*)(
     ULongPtr unusedArg1,
     ULongPtr context,
     ULongPtr parameter,
@@ -1790,7 +1791,7 @@ using TFnRtlInitializeContext = NtStatus(CBNT_NTAPI*)(
     static std::atomic<void*> s_cache{ nullptr };
     return ResolveExportCached<TFnRtlInitializeContext>(s_cache, ModuleNames::NtDll, "RtlInitializeContext");
 }
-[[nodiscard]] inline std::expected<NtStatus, NativeError> InvokeRtlInitializeContext(
+[[nodiscard]] inline std::expected<void, NativeError> InvokeRtlInitializeContext(
     ULongPtr unusedArg1,
     ULongPtr context,
     ULongPtr parameter,
@@ -1802,7 +1803,8 @@ using TFnRtlInitializeContext = NtStatus(CBNT_NTAPI*)(
     {
         return std::unexpected{ fn.error() };
     }
-    return (*fn)(unusedArg1, context, parameter, initialPc, initialSp);
+    (*fn)(unusedArg1, context, parameter, initialPc, initialSp);
+    return {};
 }
 
 /// @brief Exported ntdll routine `RtlInitializeExtendedContext` (clean-room binary inference, ordinal 1196, RVA 0xC5DA0).
@@ -3202,21 +3204,22 @@ using TFnRtlRestoreContext = void(__cdecl*)(void* contextRecord, void* exception
 /// @note Clean-room binary reconstruction (SysWOW64 ret=4B, callconv=NTAPI).
 /// @note Kernel path: `NtAlertThreadByThreadIdEx`, `NtAllocateVirtualMemory`, `NtContinue`, `NtProtectVirtualMemory`, `NtQueryDebugFilterState`, `NtQueryPerformanceCounter`, `NtQueryVirtualMemory`, `NtRaiseException`
 /// @note Win32 callers: `kernelbase!RestoreThreadPreferredUILanguages`
-using TFnRtlRestoreThreadPreferredUILanguages = NtStatus(CBNT_NTAPI*)(void* baseAddress);
+using TFnRtlRestoreThreadPreferredUILanguages = void(CBNT_NTAPI*)(void* baseAddress);
 /// @brief Dynamically resolves `RtlRestoreThreadPreferredUILanguages` (build-adaptive, lock-free cached).
 [[nodiscard]] inline std::expected<TFnRtlRestoreThreadPreferredUILanguages, NativeError> ResolveRtlRestoreThreadPreferredUILanguages() noexcept
 {
     static std::atomic<void*> s_cache{ nullptr };
     return ResolveExportCached<TFnRtlRestoreThreadPreferredUILanguages>(s_cache, ModuleNames::NtDll, "RtlRestoreThreadPreferredUILanguages");
 }
-[[nodiscard]] inline std::expected<NtStatus, NativeError> InvokeRtlRestoreThreadPreferredUILanguages(void* baseAddress) noexcept
+[[nodiscard]] inline std::expected<void, NativeError> InvokeRtlRestoreThreadPreferredUILanguages(void* baseAddress) noexcept
 {
     const auto fn = ResolveRtlRestoreThreadPreferredUILanguages();
     if (!fn)
     {
         return std::unexpected{ fn.error() };
     }
-    return (*fn)(baseAddress);
+    (*fn)(baseAddress);
+    return {};
 }
 
 /// @brief Exported ntdll routine `RtlSetCurrentDirectory_U` (clean-room binary inference, ordinal 1500, RVA 0xFA600).

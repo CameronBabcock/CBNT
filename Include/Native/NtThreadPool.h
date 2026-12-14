@@ -1417,21 +1417,22 @@ using TFnTpTimerOutstandingCallbackCount = ULongPtr(CBNT_NTAPI*)(void* contextSt
 /// @return `NtStatus`.
 /// @note Clean-room binary reconstruction (SysWOW64 ret=0B, callconv=NTAPI).
 /// @note Kernel path: `NtClose`, `NtSetInformationWorkerFactory`, `NtWaitForMultipleObjects`
-using TFnTpTrimPools = NtStatus(CBNT_NTAPI*)();
+using TFnTpTrimPools = void(CBNT_NTAPI*)();
 /// @brief Dynamically resolves `TpTrimPools` (build-adaptive, lock-free cached).
 [[nodiscard]] inline std::expected<TFnTpTrimPools, NativeError> ResolveTpTrimPools() noexcept
 {
     static std::atomic<void*> s_cache{ nullptr };
     return ResolveExportCached<TFnTpTrimPools>(s_cache, ModuleNames::NtDll, "TpTrimPools");
 }
-[[nodiscard]] inline std::expected<NtStatus, NativeError> InvokeTpTrimPools() noexcept
+[[nodiscard]] inline std::expected<void, NativeError> InvokeTpTrimPools() noexcept
 {
     const auto fn = ResolveTpTrimPools();
     if (!fn)
     {
         return std::unexpected{ fn.error() };
     }
-    return (*fn)();
+    (*fn)();
+    return {};
 }
 
 /// @brief Exported ntdll routine `TpWaitForAlpcCompletion` (manual-audited, ordinal 1815, RVA 0xC2790).

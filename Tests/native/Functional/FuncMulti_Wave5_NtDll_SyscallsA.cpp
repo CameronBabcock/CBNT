@@ -1239,7 +1239,7 @@ const Fix::ChildSpecRegistrar g_regW5NtSaProcThreadSync("w5_nt_sa_proc_thread_sy
 // Test 1: Sync, Timer, KeyedEvent, IOCP & WaitCompletionPacket RAII Lifecycle
 // ============================================================================
 
-TEST(FuncMulti_Wave5_NtDll_SyscallsA, SyncWaitCompletionAndTimerObjects)
+TEST(Func_Wave5_NtDll_SyscallsA, SyncWaitCompletionAndTimerObjects)
 {
     Fix::ScopedHandleLeakGuard handleGuard;
     {
@@ -1399,7 +1399,7 @@ TEST(FuncMulti_Wave5_NtDll_SyscallsA, SyncWaitCompletionAndTimerObjects)
 //         Reserve Objects, Duplicate/Compare, Atoms & UI Language Query
 // ============================================================================
 
-TEST(FuncMulti_Wave5_NtDll_SyscallsA, ObjectsDirectoriesSymlinksNamespacesAndAtoms)
+TEST(Func_Wave5_NtDll_SyscallsA, ObjectsDirectoriesSymlinksNamespacesAndAtoms)
 {
     Fix::ScopedHandleLeakGuard handleGuard;
     {
@@ -1580,7 +1580,7 @@ TEST(FuncMulti_Wave5_NtDll_SyscallsA, ObjectsDirectoriesSymlinksNamespacesAndAto
 // Test 3: Virtual Memory, Sections, Extend, Flush & WriteWatch RAII Round-Trip
 // ============================================================================
 
-TEST(FuncMulti_Wave5_NtDll_SyscallsA, VirtualMemorySectionsWriteWatchAndFlushes)
+TEST(Func_Wave5_NtDll_SyscallsA, VirtualMemorySectionsWriteWatchAndFlushes)
 {
     Fix::ScopedHandleLeakGuard handleGuard;
     {
@@ -1945,7 +1945,7 @@ TEST(FuncMulti_Wave5_NtDll_SyscallsA, VirtualMemorySectionsWriteWatchAndFlushes)
 //         CancelIo/Ex/Sync, DirectoryNotify/Ex, DeviceIoControl & FsControl
 // ============================================================================
 
-TEST(FuncMulti_Wave5_NtDll_SyscallsA, FileIoPipesMailslotsAndDirectoryNotify)
+TEST(Func_Wave5_NtDll_SyscallsA, FileIoPipesMailslotsAndDirectoryNotify)
 {
     Fix::ScopedHandleLeakGuard handleGuard;
     {
@@ -2384,7 +2384,7 @@ TEST(FuncMulti_Wave5_NtDll_SyscallsA, FileIoPipesMailslotsAndDirectoryNotify)
 // Test 5: Registry Keys, Transacted Keys, Notify & Volatile KTM Transactions
 // ============================================================================
 
-TEST(FuncMulti_Wave5_NtDll_SyscallsA, RegistryKeysNotifyAndKtmTransactions)
+TEST(Func_Wave5_NtDll_SyscallsA, RegistryKeysNotifyAndKtmTransactions)
 {
     Fix::ScopedHandleLeakGuard handleGuard;
     {
@@ -2696,8 +2696,8 @@ TEST(FuncMulti_Wave5_NtDll_SyscallsA, RegistryKeysNotifyAndKtmTransactions)
             ExpectNtOk(NT::InvokeNtCreateTransaction(txSupNt.Put(), kTxAllAccess, &anonOa, nullptr, nullptr, 0U, 0U, 0U, nullptr, nullptr), "NtCreateTransaction[sup_nt]");
             if (NT::InvokeNtCreateEnlistment(enSupNt.Put(), kEnlistmentAllAccess, rmNt.Get(), txSupNt.Get(), &anonOa, kEnlistmentSuperior, kTxNotifyBasicMask, nullptr).value_or(-1) >= 0 && enSupNt.IsValid())
             {
-                static_cast<void>(NT::InvokeNtPrePrepareEnlistment(enSupNt.Get(), nullptr));
-                static_cast<void>(NT::InvokeNtPrepareEnlistment(enSupNt.Get(), nullptr));
+                ExpectStatusZeroOrNeg(NT::InvokeNtPrePrepareEnlistment(enSupNt.Get(), nullptr), "NtPrePrepareEnlistment[superior]");
+                ExpectStatusZeroOrNeg(NT::InvokeNtPrepareEnlistment(enSupNt.Get(), nullptr), "NtPrepareEnlistment[superior]");
                 ExpectStatusZeroOrNeg(NT::InvokeNtCommitEnlistment(enSupNt.Get(), nullptr), "NtCommitEnlistment[superior]");
             }
             else
@@ -2753,8 +2753,8 @@ TEST(FuncMulti_Wave5_NtDll_SyscallsA, RegistryKeysNotifyAndKtmTransactions)
             ExpectNtOk(NT::InvokeNtCreateTransaction(txSupZw.Put(), kTxAllAccess, &anonOa, nullptr, nullptr, 0U, 0U, 0U, nullptr, nullptr), "NtCreateTransaction[sup_zw]");
             if (NT::InvokeZwCreateEnlistment(enSupZw.Put(), kEnlistmentAllAccess, rmZw.Get(), txSupZw.Get(), &anonOa, kEnlistmentSuperior, kTxNotifyBasicMask, nullptr).value_or(-1) >= 0 && enSupZw.IsValid())
             {
-                static_cast<void>(NT::InvokeNtPrePrepareEnlistment(enSupZw.Get(), nullptr));
-                static_cast<void>(NT::InvokeNtPrepareEnlistment(enSupZw.Get(), nullptr));
+                ExpectStatusZeroOrNeg(NT::InvokeNtPrePrepareEnlistment(enSupZw.Get(), nullptr), "NtPrePrepareEnlistment[superior_zw]");
+                ExpectStatusZeroOrNeg(NT::InvokeNtPrepareEnlistment(enSupZw.Get(), nullptr), "NtPrepareEnlistment[superior_zw]");
                 ExpectStatusZeroOrNeg(NT::InvokeZwCommitEnlistment(enSupZw.Get(), nullptr), "ZwCommitEnlistment[superior]");
             }
             else
@@ -2772,7 +2772,7 @@ TEST(FuncMulti_Wave5_NtDll_SyscallsA, RegistryKeysNotifyAndKtmTransactions)
 //         Security Contexts & Legacy LPC Port Boundaries
 // ============================================================================
 
-TEST(FuncMulti_Wave5_NtDll_SyscallsA, AlpcLiveRoundTripAndLegacyLpcPorts)
+TEST(Func_Wave5_NtDll_SyscallsA, AlpcLiveRoundTripAndLegacyLpcPorts)
 {
     Fix::ScopedHandleLeakGuard handleGuard;
     {
@@ -3244,7 +3244,7 @@ TEST(FuncMulti_Wave5_NtDll_SyscallsA, AlpcLiveRoundTripAndLegacyLpcPorts)
 // Test 7: Security AccessCheck, AccessCheckByType, Token Compare/Filter/LowBox & LUID
 // ============================================================================
 
-TEST(FuncMulti_Wave5_NtDll_SyscallsA, SecurityAccessCheckTokensAndLuids)
+TEST(Func_Wave5_NtDll_SyscallsA, SecurityAccessCheckTokensAndLuids)
 {
     Fix::ScopedHandleLeakGuard handleGuard;
     {
@@ -3384,7 +3384,7 @@ TEST(FuncMulti_Wave5_NtDll_SyscallsA, SecurityAccessCheckTokensAndLuids)
 // Test 8: Read-Only Process/Thread Queries, Context, Jobs, UUIDs & Time/Power
 // ============================================================================
 
-TEST(FuncMulti_Wave5_NtDll_SyscallsA, ProcessThreadQueriesJobsAndTimePower)
+TEST(Func_Wave5_NtDll_SyscallsA, ProcessThreadQueriesJobsAndTimePower)
 {
     Fix::ScopedHandleLeakGuard handleGuard;
     {
@@ -3586,7 +3586,7 @@ TEST(FuncMulti_Wave5_NtDll_SyscallsA, ProcessThreadQueriesJobsAndTimePower)
 // Tests 9-12: Isolated Low-IL --child-exec Drivers (Zero Host/VM/CI Mutation)
 // ============================================================================
 
-TEST(FuncMulti_Wave5_NtDll_SyscallsA, ChildLowIlBootFirmwareHiveDisplayAndHotPatch)
+TEST(Func_Wave5_NtDll_SyscallsA, ChildLowIlBootFirmwareHiveDisplayAndHotPatch)
 {
     const Fix::ChildProbeResult res = Fix::RunSelfChildProbe("w5_nt_sa_boot_fw_hive", 15000U);
     ASSERT_TRUE(res.launched) << "launchError=" << res.launchError;
@@ -3594,7 +3594,7 @@ TEST(FuncMulti_Wave5_NtDll_SyscallsA, ChildLowIlBootFirmwareHiveDisplayAndHotPat
     EXPECT_EQ(res.exitCode, 0U) << res.output;
 }
 
-TEST(FuncMulti_Wave5_NtDll_SyscallsA, ChildLowIlSecurityAuditTokensImpersonateAndWnf)
+TEST(Func_Wave5_NtDll_SyscallsA, ChildLowIlSecurityAuditTokensImpersonateAndWnf)
 {
     const Fix::ChildProbeResult res = Fix::RunSelfChildProbe("w5_nt_sa_sec_audit_wnf", 15000U);
     ASSERT_TRUE(res.launched) << "launchError=" << res.launchError;
@@ -3602,7 +3602,7 @@ TEST(FuncMulti_Wave5_NtDll_SyscallsA, ChildLowIlSecurityAuditTokensImpersonateAn
     EXPECT_EQ(res.exitCode, 0U) << res.output;
 }
 
-TEST(FuncMulti_Wave5_NtDll_SyscallsA, ChildLowIlEnclaveCrossVmPartitionsAweAndDebug)
+TEST(Func_Wave5_NtDll_SyscallsA, ChildLowIlEnclaveCrossVmPartitionsAweAndDebug)
 {
     const Fix::ChildProbeResult res = Fix::RunSelfChildProbe("w5_nt_sa_enclave_part_dbg", 15000U);
     ASSERT_TRUE(res.launched) << "launchError=" << res.launchError;
@@ -3610,7 +3610,7 @@ TEST(FuncMulti_Wave5_NtDll_SyscallsA, ChildLowIlEnclaveCrossVmPartitionsAweAndDe
     EXPECT_EQ(res.exitCode, 0U) << res.output;
 }
 
-TEST(FuncMulti_Wave5_NtDll_SyscallsA, ChildLowIlProcessThreadStateAlertContinueAndSync)
+TEST(Func_Wave5_NtDll_SyscallsA, ChildLowIlProcessThreadStateAlertContinueAndSync)
 {
     const Fix::ChildProbeResult res = Fix::RunSelfChildProbe("w5_nt_sa_proc_thread_sync", 15000U);
     ASSERT_TRUE(res.launched) << "launchError=" << res.launchError;

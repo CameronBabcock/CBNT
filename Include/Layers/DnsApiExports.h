@@ -5302,20 +5302,21 @@ using TFnNetInfo_BuildEx = std::int32_t(CBNT_WINAPI*)(std::uint32_t flags, std::
     return (*fn)(flags, outValue, context);
 }
 /// @brief Dynamic wrapper for `NetInfo_Clean` (ord=314 | minBuild=26100 | abi=cross_dll_oracle_verified | syswow64Ret=8B).
-using TFnNetInfo_Clean = char(CBNT_WINAPI*)(void** outPointer, std::int32_t value);
+using TFnNetInfo_Clean =void(CBNT_WINAPI*)(void** outPointer, std::int32_t value);
 [[nodiscard]] inline std::expected<TFnNetInfo_Clean, LoadError> ResolveNetInfo_Clean() noexcept
 {
     static std::atomic<void*> s_cache{ nullptr };
     return ResolveLayerExportCached<TFnNetInfo_Clean>(s_cache, ModuleName, "NetInfo_Clean");
 }
-[[nodiscard]] inline std::expected<char, LoadError> InvokeNetInfo_Clean(void** outPointer, std::int32_t value) noexcept
+[[nodiscard]] inline std::expected<void, LoadError> InvokeNetInfo_Clean(void** outPointer, std::int32_t value) noexcept
 {
     const auto fn = ResolveNetInfo_Clean();
     if (!fn)
     {
         return std::unexpected{ fn.error() };
     }
-    return (*fn)(outPointer, value);
+    (*fn)(outPointer, value);
+    return {};
 }
 /// @brief Dynamic wrapper for `NetInfo_Copy` (ord=315 | minBuild=26100 | abi=cross_dll_oracle_verified | syswow64Ret=4B).
 using TFnNetInfo_Copy = void**(CBNT_WINAPI*)(void** outPointer);
@@ -5479,20 +5480,21 @@ using TFnNetInfo_IsTcpipConfigChange = std::uintptr_t(CBNT_WINAPI*)(std::uintptr
     return (*fn)(contextValue);
 }
 /// @brief Dynamic wrapper for `NetInfo_ResetServerPriorities` (ord=325 | minBuild=26100 | abi=cross_dll_oracle_verified | syswow64Ret=8B).
-using TFnNetInfo_ResetServerPriorities = char(CBNT_WINAPI*)(void** outPointer, std::int32_t value);
+using TFnNetInfo_ResetServerPriorities =void(CBNT_WINAPI*)(void** outPointer, std::int32_t value);
 [[nodiscard]] inline std::expected<TFnNetInfo_ResetServerPriorities, LoadError> ResolveNetInfo_ResetServerPriorities() noexcept
 {
     static std::atomic<void*> s_cache{ nullptr };
     return ResolveLayerExportCached<TFnNetInfo_ResetServerPriorities>(s_cache, ModuleName, "NetInfo_ResetServerPriorities");
 }
-[[nodiscard]] inline std::expected<char, LoadError> InvokeNetInfo_ResetServerPriorities(void** outPointer, std::int32_t value) noexcept
+[[nodiscard]] inline std::expected<void, LoadError> InvokeNetInfo_ResetServerPriorities(void** outPointer, std::int32_t value) noexcept
 {
     const auto fn = ResolveNetInfo_ResetServerPriorities();
     if (!fn)
     {
         return std::unexpected{ fn.error() };
     }
-    return (*fn)(outPointer, value);
+    (*fn)(outPointer, value);
+    return {};
 }
 /// @brief Dynamic wrapper for `NetInfo_UpdateDnsInterfaceConfigChange` (ord=326 | minBuild=26100 | abi=decomp_oracle_verified | syswow64Ret=4B).
 using TFnNetInfo_UpdateDnsInterfaceConfigChange = std::uintptr_t(CBNT_WINAPI*)(std::uintptr_t contextValue);

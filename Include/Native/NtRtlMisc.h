@@ -516,7 +516,7 @@ using TFnRtlAreBitsSet = NtBoolean(CBNT_NTAPI*)(void* objectPointer, ULongPtr fl
 /// @return `NtStatus`.
 /// @note Clean-room binary reconstruction (SysWOW64 ret=16B, callconv=NTAPI).
 /// @note Kernel path: `NtContinue`, `NtContinueEx`, `NtProtectVirtualMemory`, `NtQueryDebugFilterState`, `NtQueryPerformanceCounter`, `NtRaiseException`, `NtTerminateProcess`, `NtTerminateThread`
-using TFnRtlAssert = NtStatus(CBNT_NTAPI*)(
+using TFnRtlAssert = void(CBNT_NTAPI*)(
     ULongPtr assertContext,
     ULongPtr parameter,
     ULongPtr parameter2,
@@ -527,7 +527,7 @@ using TFnRtlAssert = NtStatus(CBNT_NTAPI*)(
     static std::atomic<void*> s_cache{ nullptr };
     return ResolveExportCached<TFnRtlAssert>(s_cache, ModuleNames::NtDll, "RtlAssert");
 }
-[[nodiscard]] inline std::expected<NtStatus, NativeError> InvokeRtlAssert(
+[[nodiscard]] inline std::expected<void, NativeError> InvokeRtlAssert(
     ULongPtr assertContext,
     ULongPtr parameter,
     ULongPtr parameter2,
@@ -538,7 +538,8 @@ using TFnRtlAssert = NtStatus(CBNT_NTAPI*)(
     {
         return std::unexpected{ fn.error() };
     }
-    return (*fn)(assertContext, parameter, parameter2, parameter3);
+    (*fn)(assertContext, parameter, parameter2, parameter3);
+    return {};
 }
 
 /// @brief Exported ntdll routine `RtlCallEnclave` (clean-room binary inference, ordinal 784, RVA 0x16A5E0).
@@ -7827,7 +7828,7 @@ using TFnRtlpTimeFieldsToTime = NtStatus(CBNT_NTAPI*)(
 /// @return `NtStatus`.
 /// @note Clean-room binary reconstruction (SysWOW64 ret=12B, callconv=NTAPI).
 /// @note Win32 callers: `kernelbase!FileTimeToSystemTime`, `kernelbase!GetLocalTime`, `kernelbase!SystemTimeToTzSpecificLocalTime`, `kernelbase!TzSpecificLocalTimeToSystemTime`
-using TFnRtlpTimeToTimeFields = NtStatus(CBNT_NTAPI*)(
+using TFnRtlpTimeToTimeFields = void(CBNT_NTAPI*)(
     const void* timeZoneInformation,
     void* timeZoneInformation2,
     ULongPtr timeZoneInformation2Length);
@@ -7837,7 +7838,7 @@ using TFnRtlpTimeToTimeFields = NtStatus(CBNT_NTAPI*)(
     static std::atomic<void*> s_cache{ nullptr };
     return ResolveExportCached<TFnRtlpTimeToTimeFields>(s_cache, ModuleNames::NtDll, "RtlpTimeToTimeFields");
 }
-[[nodiscard]] inline std::expected<NtStatus, NativeError> InvokeRtlpTimeToTimeFields(
+[[nodiscard]] inline std::expected<void, NativeError> InvokeRtlpTimeToTimeFields(
     const void* timeZoneInformation,
     void* timeZoneInformation2,
     ULongPtr timeZoneInformation2Length) noexcept
@@ -7847,7 +7848,8 @@ using TFnRtlpTimeToTimeFields = NtStatus(CBNT_NTAPI*)(
     {
         return std::unexpected{ fn.error() };
     }
-    return (*fn)(timeZoneInformation, timeZoneInformation2, timeZoneInformation2Length);
+    (*fn)(timeZoneInformation, timeZoneInformation2, timeZoneInformation2Length);
+    return {};
 }
 
 /// @brief Exported ntdll routine `RtlpVerifyAndCommitUILanguageSettings` (clean-room binary inference, ordinal 1743, RVA 0x1469F0).

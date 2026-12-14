@@ -253,8 +253,8 @@ int ChildUcrtPurecall()
     {
         return 121;
     }
-    static_cast<void>(UCRT::Invoke_purecall());
-    return 0;
+    const auto rPc = UCRT::Invoke_purecall();
+    return (rPc.has_value() && *rPc == 0) ? 99 : 0;
 }
 
 int ChildUcrtOPurecall()
@@ -263,8 +263,8 @@ int ChildUcrtOPurecall()
     {
         return 121;
     }
-    static_cast<void>(UCRT::Invoke_o_purecall());
-    return 0;
+    const auto rOPc = UCRT::Invoke_o_purecall();
+    return (rOPc.has_value() && *rOPc == 0) ? 99 : 0;
 }
 
 int ChildUcrtOTerminate()

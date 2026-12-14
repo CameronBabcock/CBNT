@@ -3937,20 +3937,21 @@ using TFnAlignRects = std::uintptr_t(CBNT_WINAPI*)(void* rect, std::uint32_t fla
     return (*fn)(rect, flags, flags2, ch);
 }
 /// @brief Dynamic wrapper for `AllowForegroundActivation` (ord=1512 | minBuild=26100 | abi=decomp_oracle_verified | syswow64Ret=0B).
-using TFnAllowForegroundActivation = std::int32_t(CBNT_WINAPI*)();
+using TFnAllowForegroundActivation = void(CBNT_WINAPI*)();
 [[nodiscard]] inline std::expected<TFnAllowForegroundActivation, LoadError> ResolveAllowForegroundActivation() noexcept
 {
     static std::atomic<void*> s_cache{ nullptr };
     return ResolveLayerExportCached<TFnAllowForegroundActivation>(s_cache, ModuleName, "AllowForegroundActivation");
 }
-[[nodiscard]] inline std::expected<std::int32_t, LoadError> InvokeAllowForegroundActivation() noexcept
+[[nodiscard]] inline std::expected<void, LoadError> InvokeAllowForegroundActivation() noexcept
 {
     const auto fn = ResolveAllowForegroundActivation();
     if (!fn)
     {
         return std::unexpected{ fn.error() };
     }
-    return (*fn)();
+    (*fn)();
+    return {};
 }
 /// @brief Dynamic wrapper for `AllowSetForegroundWindow` (ord=1513 | minBuild=26100 | abi=sdk_oracle_verified | syswow64Ret=4B).
 using TFnAllowSetForegroundWindow = std::int32_t(CBNT_WINAPI*)(std::uint32_t dwProcessId);

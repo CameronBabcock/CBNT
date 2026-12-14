@@ -10,7 +10,7 @@ Bottom-up clean-room MSDN-style + Build `10.0.26340.10032` control-flow referenc
 
 **Kind:** `Function` | **Ordinal:** `11` | **RVA:** `0xAB170` | **CC:** `stdcall` | **x86 stack:** `0B`
 
-Executes DNS client resolver `adaptive timeout clear interface specific configuration` operation in `dnsapi.dll`; delegates to `dnsapi!Dns_IsCallerDns`, `ucrtbase!memset`, `dnsapi!Dns_GetCallerBinary`, `dnsapi!_tlgCreate1Sz_wchar_t`.
+Routine `AdaptiveTimeout_ClearInterfaceSpecificConfiguration` in the Windows DNS client library (`dnsapi.dll`) implements adaptive timeout clear interface specific configuration; invokes `dnsapi!Dns_IsCallerDns`, `ucrtbase!memset`, `dnsapi!Dns_GetCallerBinary`.
 
 - **Internal Behavior / Modes:** Emits ETW / TraceLogging telemetry event(s); Validates nullable/required pointer parameter(s) before body execution.
 - **Direct Callees:** `dnsapi!Dns_IsCallerDns`, `ucrtbase!memset`, `dnsapi!Dns_GetCallerBinary`, `dnsapi!_tlgCreate1Sz_wchar_t`, `dnsapi!_tlgWriteAgg`
@@ -27,7 +27,7 @@ if (auto res = CbNt::Layers::DnsApi::InvokeAdaptiveTimeout_ClearInterfaceSpecifi
 
 **Kind:** `Function` | **Ordinal:** `12` | **RVA:** `0xAB2E0` | **CC:** `stdcall` | **x86 stack:** `0B`
 
-Executes DNS client resolver `adaptive timeout reset adaptive timeout` operation in `dnsapi.dll`; delegates to `dnsapi!Dns_IsCallerDns`, `ucrtbase!memset`, `dnsapi!Dns_GetCallerBinary`, `dnsapi!_tlgCreate1Sz_wchar_t`; reaches syscall(s) `NtAllocateVirtualMemory`, `NtClose`, `NtContinueEx`; synchronizes via `EnterCriticalSection`.
+Routine `AdaptiveTimeout_ResetAdaptiveTimeout` in the Windows DNS client library (`dnsapi.dll`) implements adaptive timeout reset adaptive timeout; invokes `dnsapi!Dns_IsCallerDns`, `ucrtbase!memset`, `dnsapi!Dns_GetCallerBinary`; reaches syscall(s) `NtAllocateVirtualMemory`, `NtClose`.
 
 - **Internal Behavior / Modes:** Acquires synchronization primitive(s): `EnterCriticalSection`; Emits ETW / TraceLogging telemetry event(s).
 - **Synchronization / Locks:** `EnterCriticalSection`, `Critical Section`
@@ -46,7 +46,7 @@ if (auto res = CbNt::Layers::DnsApi::InvokeAdaptiveTimeout_ResetAdaptiveTimeout(
 
 **Kind:** `Function` | **Ordinal:** `13` | **RVA:** `0x2E8F0` | **CC:** `stdcall` | **x86 stack:** `16B`
 
-Adds ref query blob ex within the DNS client resolver; delegates to `dnsapi!Dns_IsCallerDns`, `ucrtbase!memset`, `dnsapi!Dns_GetCallerBinary`, `dnsapi!_tlgCreate1Sz_wchar_t`.
+Routine `AddRefQueryBlobEx` in the Windows DNS client library (`dnsapi.dll`) adds ref query blob extended; invokes `dnsapi!Dns_IsCallerDns`, `ucrtbase!memset`, `dnsapi!Dns_GetCallerBinary`.
 
 - **Internal Behavior / Modes:** Emits ETW / TraceLogging telemetry event(s); Validates nullable/required pointer parameter(s) before body execution.
 - **Synchronization / Locks:** `Interlocked Atomic`
@@ -58,7 +58,7 @@ Adds ref query blob ex within the DNS client resolver; delegates to `dnsapi!Dns_
 | ---: | :--- | :--- | :---: | :---: | :--- |
 | 0 | `mem` | `std::int32_t*` | `in` | `8/4B` | Pointer (`std::int32_t*`) referencing mem storage. |
 | 1 | `text` | `const char*` | `in` | `8/4B` | Pointer to a null-terminated narrow/ANSI/UTF-8 string specifying text. |
-| 2 | `contextValue` | `std::uintptr_t` | `in, opt` | `8/4B` | Value parameter (`std::uintptr_t`) specifying context value. |
+| 2 | `__int64` | `std::uintptr_t` | `in, opt` | `8/4B` | `std::uintptr_t` argument (`__int64`) recovered from cross-module export declaration for DNS client routine `AddRefQueryBlobEx`. |
 | 3 | `value` | `std::int32_t` | `in` | `4/4B` | Value parameter (`std::int32_t`) specifying value. |
 
 - **Returns:** None (`void`); does not return a status value.
@@ -94,7 +94,7 @@ const auto entry = CbNt::Layers::DnsApi::ResolveBreakRecordsIntoBlob();
 
 **Kind:** `Function` | **Ordinal:** `15` | **RVA:** `0xAB000` | **CC:** `stdcall` | **x86 stack:** `0B`
 
-Executes COM runtime `alesce update net version` operation in `dnsapi.dll`; delegates to `dnsapi!Dns_IsCallerDns`, `ucrtbase!memset`, `dnsapi!Dns_GetCallerBinary`, `dnsapi!_tlgCreate1Sz_wchar_t`.
+Routine `Coalesce_UpdateNetVersion` in the Windows DNS client library (`dnsapi.dll`) implements coalesce update net version; invokes `dnsapi!Dns_IsCallerDns`, `ucrtbase!memset`, `dnsapi!Dns_GetCallerBinary`.
 
 - **Internal Behavior / Modes:** Emits ETW / TraceLogging telemetry event(s); Validates nullable/required pointer parameter(s) before body execution.
 - **Synchronization / Locks:** `Interlocked Atomic`
@@ -153,7 +153,7 @@ const auto entry = CbNt::Layers::DnsApi::ResolveCreateSendBlob();
 
 **Kind:** `Function` | **Ordinal:** `18` | **RVA:** `0x2EAB0` | **CC:** `stdcall` | **x86 stack:** `16B`
 
-Decrements reference count for query blob ex within the DNS client resolver; delegates to `dnsapi!Dns_IsCallerDns`, `ucrtbase!memset`, `dnsapi!Dns_GetCallerBinary`, `dnsapi!_tlgCreate1Sz_wchar_t`; reaches syscall(s) `NtAlertThreadByThreadIdEx`, `NtAllocateVirtualMemory`, `NtContinueEx`.
+Routine `DeRefQueryBlobEx` in the Windows DNS client library (`dnsapi.dll`) implements de ref query blob extended; invokes `dnsapi!Dns_IsCallerDns`, `ucrtbase!memset`, `dnsapi!Dns_GetCallerBinary`; reaches syscall(s) `NtAlertThreadByThreadIdEx`, `NtAllocateVirtualMemory`.
 
 - **Internal Behavior / Modes:** Emits ETW / TraceLogging telemetry event(s); Validates nullable/required pointer parameter(s) before body execution.
 - **Synchronization / Locks:** `Interlocked Atomic`
@@ -166,7 +166,7 @@ Decrements reference count for query blob ex within the DNS client resolver; del
 | ---: | :--- | :--- | :---: | :---: | :--- |
 | 0 | `mem` | `std::int32_t*` | `in` | `8/4B` | Pointer (`std::int32_t*`) referencing mem storage. |
 | 1 | `text` | `const char*` | `in` | `8/4B` | Pointer to a null-terminated narrow/ANSI/UTF-8 string specifying text. |
-| 2 | `contextValue` | `std::uintptr_t` | `in, opt` | `8/4B` | Value parameter (`std::uintptr_t`) specifying context value. |
+| 2 | `dnsControl` | `std::uintptr_t` | `in, opt` | `8/4B` | `std::uintptr_t` DNS client argument consumed by `DeRefQueryBlobEx` when dispatching through `Dns_IsCallerDns`. |
 | 3 | `value` | `std::int32_t` | `in` | `4/4B` | Value parameter (`std::int32_t`) specifying value. |
 
 - **Returns:** None (`void`); does not return a status value.
@@ -180,7 +180,7 @@ if (auto res = CbNt::Layers::DnsApi::InvokeDeRefQueryBlobEx(&memVal, "", 0ULL, 0
 
 **Kind:** `Function` | **Ordinal:** `19` | **RVA:** `0x6FF20` | **CC:** `stdcall` | **x86 stack:** `0B`
 
-Delays sort da serverlist within the DNS client resolver; delegates to `dnsapi!Dns_IsCallerDns`, `ucrtbase!memset`, `dnsapi!Dns_GetCallerBinary`, `dnsapi!_tlgCreate1Sz_wchar_t`.
+Routine `DelaySortDAServerlist` in the Windows DNS client library (`dnsapi.dll`) implements delay sort DA serverlist; invokes `dnsapi!Dns_IsCallerDns`, `ucrtbase!memset`, `dnsapi!Dns_GetCallerBinary`.
 
 - **Internal Behavior / Modes:** Emits ETW / TraceLogging telemetry event(s); Validates nullable/required pointer parameter(s) before body execution.
 - **Synchronization / Locks:** `Interlocked Atomic`
@@ -349,7 +349,7 @@ const auto entry = CbNt::Layers::DnsApi::ResolveDnsAllocateRecord();
 
 **Kind:** `Function` | **Ordinal:** `27` | **RVA:** `0x409C0` | **CC:** `stdcall` | **x86 stack:** `4B`
 
-Executes DNS client resolver `api alloc` operation in `dnsapi.dll`; delegates to `ntdll!RtlAllocateHeap`, `kernelbase!GetProcessHeap`; reaches syscall(s) `NtAlertThreadByThreadIdEx`, `NtAllocateVirtualMemory`, `NtContinueEx`.
+Routine `DnsApiAlloc` in the Windows DNS client library (`dnsapi.dll`) implements API alloc; invokes `ntdll!RtlAllocateHeap`, `dnsapi!WPP_SF_i`, `kernelbase!GetProcessHeap`; reaches syscall(s) `NtAlertThreadByThreadIdEx`, `NtAllocateVirtualMemory`.
 
 - **Internal Behavior / Modes:** Dynamically allocates temporary or output heap memory; Validates nullable/required pointer parameter(s) before body execution.
 - **Direct Callees:** `ntdll!RtlAllocateHeap`, `dnsapi!WPP_SF_i`, `kernelbase!GetProcessHeap`
@@ -372,7 +372,7 @@ if (res.has_value() && (*res != nullptr)) { /* consume *res */ }
 
 **Kind:** `Function` | **Ordinal:** `28` | **RVA:** `0x409C0` | **CC:** `stdcall` | **x86 stack:** `4B`
 
-Executes DNS client resolver `api alloc zero` operation in `dnsapi.dll`; delegates to `ntdll!RtlAllocateHeap`, `kernelbase!GetProcessHeap`; reaches syscall(s) `NtAlertThreadByThreadIdEx`, `NtAllocateVirtualMemory`, `NtContinueEx`.
+Routine `DnsApiAllocZero` in the Windows DNS client library (`dnsapi.dll`) implements API alloc zero; invokes `ntdll!RtlAllocateHeap`, `dnsapi!WPP_SF_i`, `kernelbase!GetProcessHeap`; reaches syscall(s) `NtAlertThreadByThreadIdEx`, `NtAllocateVirtualMemory`.
 
 - **Internal Behavior / Modes:** Dynamically allocates temporary or output heap memory; Validates nullable/required pointer parameter(s) before body execution.
 - **Direct Callees:** `ntdll!RtlAllocateHeap`, `dnsapi!WPP_SF_i`, `kernelbase!GetProcessHeap`
@@ -395,7 +395,7 @@ if (res.has_value() && (*res != nullptr)) { /* consume *res */ }
 
 **Kind:** `Function` | **Ordinal:** `29` | **RVA:** `0x283D0` | **CC:** `stdcall` | **x86 stack:** `4B`
 
-Executes DNS client resolver `api free` operation in `dnsapi.dll`; delegates to `ntdll!RtlFreeHeap`, `kernelbase!GetProcessHeap`; reaches syscall(s) `NtAlertThreadByThreadIdEx`, `NtAllocateVirtualMemory`, `NtContinueEx`.
+Routine `DnsApiFree` in the Windows DNS client library (`dnsapi.dll`) implements API free; invokes `ntdll!RtlFreeHeap`, `kernelbase!GetProcessHeap`; reaches syscall(s) `NtAlertThreadByThreadIdEx`, `NtAllocateVirtualMemory`.
 
 - **Internal Behavior / Modes:** Validates nullable/required pointer parameter(s) before body execution.
 - **Direct Callees:** `ntdll!RtlFreeHeap`, `kernelbase!GetProcessHeap`
@@ -439,7 +439,7 @@ const auto entry = CbNt::Layers::DnsApi::ResolveDnsApiHeapReset();
 
 **Kind:** `Function` | **Ordinal:** `31` | **RVA:** `0x6F160` | **CC:** `stdcall` | **x86 stack:** `8B`
 
-Executes DNS client resolver `api on network change` operation in `dnsapi.dll`; delegates to `dnsapi!Dns_IsCallerDns`, `ucrtbase!memset`, `dnsapi!Dns_GetCallerBinary`, `dnsapi!_tlgCreate1Sz_wchar_t`.
+Routine `DnsApiOnNetworkChange` in the Windows DNS client library (`dnsapi.dll`) implements API on network change; invokes `dnsapi!WPP_SF_i`, `dnsapi!Dns_IsCallerDns`, `ucrtbase!memset`.
 
 - **Internal Behavior / Modes:** Checks flag/bitmask branch(es): `Type & 0xF`; Emits ETW / TraceLogging telemetry event(s).
 - **Synchronization / Locks:** `Interlocked Atomic`
@@ -462,7 +462,7 @@ if (res.has_value()) { /* consume *res */ }
 
 **Kind:** `Function` | **Ordinal:** `32` | **RVA:** `0x83FC0` | **CC:** `stdcall` | **x86 stack:** `8B`
 
-Executes DNS client resolver `api realloc` operation in `dnsapi.dll`; delegates to `ucrtbase!memset`, `dnsapi!Dns_GetCallerBinary`, `dnsapi!_tlgCreate1Sz_wchar_t`, `kernelbase!GetProcessHeap`; reaches syscall(s) `NtAlertThreadByThreadIdEx`, `NtAllocateVirtualMemory`, `NtContinueEx`.
+Routine `DnsApiRealloc` in the Windows DNS client library (`dnsapi.dll`) implements API realloc; invokes `ucrtbase!memset`, `dnsapi!Dns_GetCallerBinary`, `dnsapi!_tlgCreate1Sz_wchar_t`; reaches syscall(s) `NtAlertThreadByThreadIdEx`, `NtAllocateVirtualMemory`.
 
 - **Internal Behavior / Modes:** Emits ETW / TraceLogging telemetry event(s); Validates nullable/required pointer parameter(s) before body execution.
 - **Direct Callees:** `ucrtbase!memset`, `dnsapi!Dns_GetCallerBinary`, `dnsapi!_tlgCreate1Sz_wchar_t`, `dnsapi!_tlgWriteAgg`, `kernelbase!GetProcessHeap`, `ntdll!RtlReAllocateHeap`
@@ -554,7 +554,7 @@ const auto entry = CbNt::Layers::DnsApi::ResolveDnsAsyncRegisterInit();
 
 **Kind:** `Function` | **Ordinal:** `36` | **RVA:** `0x8AA00` | **CC:** `stdcall` | **x86 stack:** `0B`
 
-Executes DNS client resolver `async register term` operation in `dnsapi.dll`; delegates to `ucrtbase!memset`, `dnsapi!Dns_GetCallerBinary`, `dnsapi!_tlgCreate1Sz_wchar_t`.
+Routine `DnsAsyncRegisterTerm` in the Windows DNS client library (`dnsapi.dll`) implements async register term; invokes `ucrtbase!memset`, `dnsapi!Dns_GetCallerBinary`, `dnsapi!_tlgCreate1Sz_wchar_t`.
 
 - **Internal Behavior / Modes:** Emits ETW / TraceLogging telemetry event(s); Validates nullable/required pointer parameter(s) before body execution.
 - **Direct Callees:** `ucrtbase!memset`, `dnsapi!Dns_GetCallerBinary`, `dnsapi!_tlgCreate1Sz_wchar_t`, `dnsapi!_tlgWriteAgg`
@@ -617,7 +617,7 @@ if (res.has_value() && (*res != 0)) { /* consume *res */ }
 
 **Kind:** `Function` | **Ordinal:** `39` | **RVA:** `0xC0CA0` | **CC:** `stdcall` | **x86 stack:** `4B`
 
-Cancels query raw within the DNS client resolver; delegates to `dnsapi!DnsCancelQuery` (the DnsCancelQuery function can be used to cancel a pending query to the DNS namespace); reaches syscall(s) `NtAllocateVirtualMemory`, `NtClose`, `NtContinueEx`.
+Routine `DnsCancelQueryRaw` in the Windows DNS client library (`dnsapi.dll`) cancels query raw; invokes `dnsapi!WPP_SF_q`, `dnsapi!DnsCancelQuery`, `dnsapi!WPP_SF_d`; reaches syscall(s) `NtAllocateVirtualMemory`, `NtClose`.
 
 - **Internal Behavior / Modes:** Executes 2 conditional branch(es) and 0 loop(s) across ~13 decompiled lines.
 - **Direct Callees:** `dnsapi!WPP_SF_q`, `dnsapi!DnsCancelQuery`, `dnsapi!WPP_SF_d`
@@ -702,7 +702,7 @@ const auto entry = CbNt::Layers::DnsApi::ResolveDnsCleanupTcpConnections();
 
 **Kind:** `Function` | **Ordinal:** `43` | **RVA:** `0xB6C60` | **CC:** `stdcall` | **x86 stack:** `4B`
 
-Executes DNS client resolver `connection delete policy entries` operation in `dnsapi.dll`; delegates to `dnsapi!DnsConnectionDeletePolicyEntriesCommon`, `dnsapi!ReleaseDnsRpcBindingHandle`, `dnsapi!Dns_ConnectionDeletePolicyEntriesPrivate`, `dnsapi!GetDnsRpcBindingHandleRef`.
+Routine `DnsConnectionDeletePolicyEntries` in the Windows DNS client library (`dnsapi.dll`) implements connection delete policy entries; invokes `dnsapi!WPP_SF_d`, `dnsapi!DnsConnectionDeletePolicyEntriesCommon`, `dnsapi!ReleaseDnsRpcBindingHandle`.
 
 - **Internal Behavior / Modes:** Validates nullable/required pointer parameter(s) before body execution.
 - **Direct Callees:** `dnsapi!WPP_SF_d`, `dnsapi!DnsConnectionDeletePolicyEntriesCommon`, `dnsapi!ReleaseDnsRpcBindingHandle`, `dnsapi!Dns_ConnectionDeletePolicyEntriesPrivate`, `dnsapi!GetDnsRpcBindingHandleRef`, `dnsapi!ReleaseAndRebindDnsRpcGlobalBindingHandle`, `dnsapi!R_DnsDeleteConnectionPolicyInfo`, `dnsapi!TraceRpcException`
@@ -724,7 +724,7 @@ if (res.has_value()) { /* consume *res */ }
 
 **Kind:** `Function` | **Ordinal:** `44` | **RVA:** `0xB6DE0` | **CC:** `stdcall` | **Min Build:** `26340`
 
-Executes DNS client resolver `connection delete policy entries by app sid` operation in `dnsapi.dll`; delegates to `dnsapi!WxIsSidBufferParamsValid`, `dnsapi!DnsConnectionDeletePolicyEntriesCommon`, `dnsapi!WX_WIN32_FROM_HR`.
+Routine `DnsConnectionDeletePolicyEntriesByAppSid` in the Windows DNS client library (`dnsapi.dll`) implements connection delete policy entries by app SID; invokes `dnsapi!WPP_SF_dq`, `dnsapi!WxIsSidBufferParamsValid`, `dnsapi!DnsConnectionDeletePolicyEntriesCommon`; reports status codes such as `ERROR_CALL_NOT_IMPLEMENTED`.
 
 - **Internal Behavior / Modes:** Validates nullable/required pointer parameter(s) before body execution.
 - **Direct Callees:** `dnsapi!WPP_SF_dq`, `dnsapi!WxIsSidBufferParamsValid`, `dnsapi!DnsConnectionDeletePolicyEntriesCommon`, `dnsapi!WPP_SF_d`, `dnsapi!WX_WIN32_FROM_HR`
@@ -747,7 +747,7 @@ if (res.has_value()) { /* consume *res */ }
 
 **Kind:** `Function` | **Ordinal:** `45` | **RVA:** `0xB6EC0` | **CC:** `stdcall` | **x86 stack:** `8B`
 
-Executes DNS client resolver `connection delete policy entries private` operation in `dnsapi.dll`; delegates to `dnsapi!Dns_IsCallerDns`, `ucrtbase!memset`, `dnsapi!Dns_GetCallerBinary`, `dnsapi!Dns_ConnectionDeletePolicyEntriesPrivate`.
+Routine `DnsConnectionDeletePolicyEntriesPrivate` in the Windows DNS client library (`dnsapi.dll`) implements connection delete policy entries private; invokes `dnsapi!Dns_IsCallerDns`, `ucrtbase!memset`, `dnsapi!Dns_GetCallerBinary`.
 
 - **Internal Behavior / Modes:** Emits ETW / TraceLogging telemetry event(s); Validates nullable/required pointer parameter(s) before body execution.
 - **Direct Callees:** `dnsapi!Dns_IsCallerDns`, `ucrtbase!memset`, `dnsapi!Dns_GetCallerBinary`, `dnsapi!_tlgWriteTemplate<...>::Write<_tlgWrapperByVal<...>,_tlg`, `dnsapi!Dns_ConnectionDeletePolicyEntriesPrivate`
@@ -770,7 +770,7 @@ if (res.has_value()) { /* consume *res */ }
 
 **Kind:** `Function` | **Ordinal:** `46` | **RVA:** `0xB7020` | **CC:** `stdcall` | **x86 stack:** `8B`
 
-Executes DNS client resolver `connection delete proxy info` operation in `dnsapi.dll`; delegates to `dnsapi!_OpenProxyRegistryKey`, `dnsapi!_NormalizeConnectionName`, `dnsapi!WxOpenRegistryKey`, `dnsapi!CWxString::Format`; reaches syscall(s) `NtAlertThreadByThreadIdEx`, `NtTerminateProcess`, `NtWaitForAlertByThreadId`.
+Routine `DnsConnectionDeleteProxyInfo` in the Windows DNS client library (`dnsapi.dll`) implements connection delete proxy info; invokes `dnsapi!WPP_SF_Sd`, `dnsapi!_OpenProxyRegistryKey`, `dnsapi!_NormalizeConnectionName`; reaches syscall(s) `NtAlertThreadByThreadIdEx`, `NtTerminateProcess`.
 
 - **Internal Behavior / Modes:** Validates nullable/required pointer parameter(s) before body execution.
 - **Direct Callees:** `dnsapi!WPP_SF_Sd`, `dnsapi!_OpenProxyRegistryKey`, `dnsapi!_NormalizeConnectionName`, `dnsapi!WxOpenRegistryKey`, `dnsapi!CWxString::Format`, `kernelbase!RegDeleteKeyExW`, `kernelbase!RegQueryInfoKeyA`, `dnsapi!WPP_SF_S`, `kernelbase!RegCloseKey`, `dnsapi!WPP_SF_d`
@@ -793,7 +793,7 @@ if (res.has_value()) { /* consume *res */ }
 
 **Kind:** `Function` | **Ordinal:** `47` | **RVA:** `0xB7030` | **CC:** `stdcall` | **x86 stack:** `4B`
 
-Executes DNS client resolver `connection free name list` operation in `dnsapi.dll`; delegates to `dnsapi!WxFreeHeapEx`.
+Routine `DnsConnectionFreeNameList` in the Windows DNS client library (`dnsapi.dll`) implements connection free name list; invokes `dnsapi!WPP_SF_q`, `dnsapi!WxFreeHeapEx`, `dnsapi!WPP_SF_`.
 
 - **Internal Behavior / Modes:** Validates nullable/required pointer parameter(s) before body execution.
 - **Direct Callees:** `dnsapi!WPP_SF_q`, `dnsapi!WxFreeHeapEx`, `dnsapi!WPP_SF_`
@@ -814,7 +814,7 @@ if (auto res = CbNt::Layers::DnsApi::InvokeDnsConnectionFreeNameList(nullptr); !
 
 **Kind:** `Function` | **Ordinal:** `48` | **RVA:** `0x666B0` | **CC:** `stdcall` | **x86 stack:** `4B`
 
-Executes DNS client resolver `connection free proxy info` operation in `dnsapi.dll`; delegates to `dnsapi!_FreeProxyInfo`.
+Routine `DnsConnectionFreeProxyInfo` in the Windows DNS client library (`dnsapi.dll`) implements connection free proxy info; invokes `dnsapi!_FreeProxyInfo`, `dnsapi!WPP_SF_q`, `dnsapi!WPP_SF_`.
 
 - **Internal Behavior / Modes:** Validates nullable/required pointer parameter(s) before body execution.
 - **Direct Callees:** `dnsapi!_FreeProxyInfo`, `dnsapi!WPP_SF_q`, `dnsapi!WPP_SF_`
@@ -834,7 +834,7 @@ if (auto res = CbNt::Layers::DnsApi::InvokeDnsConnectionFreeProxyInfo(nullptr); 
 
 **Kind:** `Function` | **Ordinal:** `49` | **RVA:** `0x52F60` | **CC:** `stdcall` | **x86 stack:** `4B`
 
-Executes DNS client resolver `connection free proxy info ex` operation in `dnsapi.dll`; delegates to `dnsapi!WxConnectionFreeProxyInfo`, `dnsapi!WxHeapFree<unsigned short>`, `kernelbase!CloseHandle`; reaches syscall(s) `NtAllocateVirtualMemory`, `NtClose`, `NtQueryInformationToken`.
+Routine `DnsConnectionFreeProxyInfoEx` in the Windows DNS client library (`dnsapi.dll`) implements connection free proxy info extended; invokes `dnsapi!WxConnectionFreeProxyInfo`, `dnsapi!WxHeapFree<unsigned short>`, `kernelbase!CloseHandle`; reaches syscall(s) `NtAllocateVirtualMemory`, `NtClose`.
 
 - **Internal Behavior / Modes:** Validates nullable/required pointer parameter(s) before body execution.
 - **Direct Callees:** `dnsapi!WxConnectionFreeProxyInfo`, `dnsapi!WxHeapFree<unsigned short>`, `kernelbase!CloseHandle`
@@ -856,7 +856,7 @@ if (auto res = CbNt::Layers::DnsApi::InvokeDnsConnectionFreeProxyInfoEx(nullptr)
 
 **Kind:** `Function` | **Ordinal:** `50` | **RVA:** `0xB70B0` | **CC:** `stdcall` | **x86 stack:** `4B`
 
-Executes DNS client resolver `connection free proxy list` operation in `dnsapi.dll`; delegates to `dnsapi!_FreeProxyInfo`, `dnsapi!WxFreeHeapEx`.
+Routine `DnsConnectionFreeProxyList` in the Windows DNS client library (`dnsapi.dll`) implements connection free proxy list; invokes `dnsapi!WPP_SF_q`, `dnsapi!_FreeProxyInfo`, `dnsapi!WxFreeHeapEx`.
 
 - **Internal Behavior / Modes:** Validates nullable/required pointer parameter(s) before body execution.
 - **Direct Callees:** `dnsapi!WPP_SF_q`, `dnsapi!_FreeProxyInfo`, `dnsapi!WxFreeHeapEx`, `dnsapi!WPP_SF_`
@@ -876,7 +876,7 @@ if (auto res = CbNt::Layers::DnsApi::InvokeDnsConnectionFreeProxyList(nullptr); 
 
 **Kind:** `Function` | **Ordinal:** `51` | **RVA:** `0x50F60` | **CC:** `stdcall` | **x86 stack:** `24B`
 
-Executes DNS client resolver `connection get handle for host url private` operation in `dnsapi.dll`; delegates to `dnsapi!Dns_IsCallerDns`, `ucrtbase!memset`, `dnsapi!Dns_GetCallerBinary`, `dnsapi!DnsConnectionManager::InitializeOnce`.
+Routine `DnsConnectionGetHandleForHostUrlPrivate` in the Windows DNS client library (`dnsapi.dll`) implements connection get handle for host URL private; invokes `dnsapi!WPP_SF_SS`, `dnsapi!Dns_IsCallerDns`, `ucrtbase!memset`; reports status codes such as `S_OK`, `ERROR_CALL_NOT_IMPLEMENTED`.
 
 - **Internal Behavior / Modes:** Emits ETW / TraceLogging telemetry event(s); Validates nullable/required pointer parameter(s) before body execution.
 - **Direct Callees:** `dnsapi!WPP_SF_SS`, `dnsapi!Dns_IsCallerDns`, `ucrtbase!memset`, `dnsapi!Dns_GetCallerBinary`, `dnsapi!_tlgWriteTemplate<...>::Write<_tlgWrapperByVal<...>,_tlg`, `dnsapi!DnsConnectionManager::InitializeOnce`, `dnsapi!DnsConnectionManager::GetConnectionHandleForUrl`, `dnsapi!WPP_SF_d`, `dnsapi!WX_WIN32_FROM_HR`
@@ -889,7 +889,7 @@ Executes DNS client resolver `connection get handle for host url private` operat
 | 1 | `stringCopy_W` | `const wchar_t*` | `in` | `8/4B` | Pointer to a null-terminated UTF-16LE wide string specifying string copy w. |
 | 2 | `context` | `void*` | `in, opt` | `8/4B` | Pointer (`void*`) referencing context storage. |
 | 3 | `flags` | `std::uint32_t` | `in` | `4/4B` | Bitmask or mode selector (`std::uint32_t`) controlling flags behavior. |
-| 4 | `outValue` | `std::uint32_t*` | `out` | `8/4B` | Pointer (`std::uint32_t*`) to caller-supplied storage receiving out value on output. |
+| 4 | `dnsValueOut` | `std::uint32_t*` | `out` | `8/4B` | `std::uint32_t*` argument forwarded by `DnsConnectionGetHandleForHostUrlPrivate` directly into `GetConnectionHandleForUrl` (slot 4) during DNS query or adapter configuration processing. |
 | 5 | `outPointer` | `void**` | `out` | `8/4B` | Address of a pointer variable (`void**`) that receives the returned out pointer. |
 
 - **Returns:** `std::uint32_t`: Win32/RPC/DNS status code (`0` = `ERROR_SUCCESS`) or boolean/count.
@@ -905,7 +905,7 @@ if (res.has_value()) { /* consume *res */ }
 
 **Kind:** `Function` | **Ordinal:** `52` | **RVA:** `0xB70C0` | **CC:** `stdcall` | **x86 stack:** `4B`
 
-Executes DNS client resolver `connection get name list` operation in `dnsapi.dll`; delegates to `dnsapi!_OpenProxyRegistryKey`, `kernelbase!RegQueryInfoKeyA`, `dnsapi!WxAllocZero<unsigned char,WxHeapAllocator>`, `kernelbase!RegEnumKeyExW`; reaches syscall(s) `NtAlertThreadByThreadIdEx`, `NtTerminateProcess`, `NtWaitForAlertByThreadId`.
+Routine `DnsConnectionGetNameList` in the Windows DNS client library (`dnsapi.dll`) implements connection get name list; invokes `dnsapi!WPP_SF_q`, `dnsapi!_OpenProxyRegistryKey`, `kernelbase!RegQueryInfoKeyA`; reaches syscall(s) `NtAlertThreadByThreadIdEx`, `NtTerminateProcess`.
 
 - **Internal Behavior / Modes:** Dynamically allocates temporary or output heap memory; Validates nullable/required pointer parameter(s) before body execution.
 - **Direct Callees:** `dnsapi!WPP_SF_q`, `dnsapi!_OpenProxyRegistryKey`, `kernelbase!RegQueryInfoKeyA`, `dnsapi!WxAllocZero<unsigned char,WxHeapAllocator>`, `kernelbase!RegEnumKeyExW`, `dnsapi!WPP_SF_d`, `dnsapi!WX_WIN32_FROM_HR`, `dnsapi!WxFreeHeapEx`, `kernelbase!RegCloseKey`
@@ -927,7 +927,7 @@ if (res.has_value()) { /* consume *res */ }
 
 **Kind:** `Function` | **Ordinal:** `53` | **RVA:** `0x64D00` | **CC:** `stdcall` | **x86 stack:** `12B`
 
-Executes DNS client resolver `connection get proxy info` operation in `dnsapi.dll`; delegates to `dnsapi!_OpenProxyRegistryKey`, `dnsapi!_NormalizeConnectionName`, `dnsapi!CWxString::Format`, `kernelbase!RegOpenKeyExW`; reaches syscall(s) `NtAlertThreadByThreadIdEx`, `NtTerminateProcess`, `NtWaitForAlertByThreadId`.
+Routine `DnsConnectionGetProxyInfo` in the Windows DNS client library (`dnsapi.dll`) implements connection get proxy info; invokes `dnsapi!_OpenProxyRegistryKey`, `dnsapi!_NormalizeConnectionName`, `dnsapi!CWxString::Format`; reaches syscall(s) `NtAlertThreadByThreadIdEx`, `NtTerminateProcess`.
 
 - **Internal Behavior / Modes:** Validates nullable/required pointer parameter(s) before body execution.
 - **Direct Callees:** `dnsapi!_OpenProxyRegistryKey`, `dnsapi!_NormalizeConnectionName`, `dnsapi!CWxString::Format`, `kernelbase!RegOpenKeyExW`, `kernelbase!RegCloseKey`, `dnsapi!WX_WIN32_FROM_HR`, `dnsapi!CWxString::_Release`, `dnsapi!WPP_SF_d`, `dnsapi!WPP_SF_Sdq`, `dnsapi!WPP_SF_qSDlq`
@@ -951,7 +951,7 @@ if (res.has_value()) { /* consume *res */ }
 
 **Kind:** `Function` | **Ordinal:** `54` | **RVA:** `0xB70D0` | **CC:** `stdcall` | **x86 stack:** `20B`
 
-Executes DNS client resolver `connection get proxy info for host url` operation in `dnsapi.dll`; delegates to `dnsapi!DnsConnectionGetProxyInfoForHostUrlEx`, `dnsapi!WX_WIN32_FROM_HR`.
+Routine `DnsConnectionGetProxyInfoForHostUrl` in the Windows DNS client library (`dnsapi.dll`) implements connection get proxy info for host URL; invokes `dnsapi!DnsConnectionGetProxyInfoForHostUrlEx`, `dnsapi!WX_WIN32_FROM_HR`.
 
 - **Internal Behavior / Modes:** Executes 1 conditional branch(es) and 0 loop(s) across ~23 decompiled lines.
 - **Direct Callees:** `dnsapi!DnsConnectionGetProxyInfoForHostUrlEx`, `dnsapi!WX_WIN32_FROM_HR`
@@ -976,7 +976,7 @@ if (res.has_value()) { /* consume *res */ }
 
 **Kind:** `Function` | **Ordinal:** `55` | **RVA:** `0x41A0` | **CC:** `stdcall` | **x86 stack:** `24B`
 
-Executes DNS client resolver `connection get proxy info for host url ex` operation in `dnsapi.dll`; delegates to `dnsapi!DnsConnectionManager::InitializeOnce`, `dnsapi!DnsConnectionManager::GetConnectionConfigForUrl`, `dnsapi!WX_WIN32_FROM_HR`.
+Routine `DnsConnectionGetProxyInfoForHostUrlEx` in the Windows DNS client library (`dnsapi.dll`) implements connection get proxy info for host URL extended; invokes `dnsapi!DnsConnectionManager::InitializeOnce`, `dnsapi!DnsConnectionManager::GetConnectionConfigForUrl`, `dnsapi!WX_WIN32_FROM_HR`; reports status codes such as `S_OK`.
 
 - **Internal Behavior / Modes:** Executes 2 conditional branch(es) and 0 loop(s) across ~33 decompiled lines.
 - **Direct Callees:** `dnsapi!DnsConnectionManager::InitializeOnce`, `dnsapi!DnsConnectionManager::GetConnectionConfigForUrl`, `dnsapi!WX_WIN32_FROM_HR`
@@ -1004,7 +1004,7 @@ if (res.has_value()) { /* consume *res */ }
 
 **Kind:** `Function` | **Ordinal:** `56` | **RVA:** `0xB7120` | **CC:** `stdcall` | **x86 stack:** `8B`
 
-Executes DNS client resolver `connection get proxy list` operation in `dnsapi.dll`; delegates to `dnsapi!_OpenProxyRegistryKey`, `dnsapi!_NormalizeConnectionName`, `dnsapi!WxOpenRegistryKey`, `kernelbase!RegQueryInfoKeyA`; reaches syscall(s) `NtAlertThreadByThreadIdEx`, `NtTerminateProcess`, `NtWaitForAlertByThreadId`.
+Routine `DnsConnectionGetProxyList` in the Windows DNS client library (`dnsapi.dll`) implements connection get proxy list; invokes `dnsapi!WPP_SF_Sq`, `dnsapi!_OpenProxyRegistryKey`, `dnsapi!_NormalizeConnectionName`; reaches syscall(s) `NtAlertThreadByThreadIdEx`, `NtTerminateProcess`.
 
 - **Internal Behavior / Modes:** Dynamically allocates temporary or output heap memory; Validates nullable/required pointer parameter(s) before body execution.
 - **Direct Callees:** `dnsapi!WPP_SF_Sq`, `dnsapi!_OpenProxyRegistryKey`, `dnsapi!_NormalizeConnectionName`, `dnsapi!WxOpenRegistryKey`, `kernelbase!RegQueryInfoKeyA`, `dnsapi!WxAllocZero<unsigned char,WxHeapAllocator>`, `kernelbase!RegEnumKeyExW`, `dnsapi!WxGetRegistryDword`, `dnsapi!WxGetRegistryString`, `dnsapi!CWxString::ExtendBuffer`
@@ -1027,7 +1027,7 @@ if (res.has_value()) { /* consume *res */ }
 
 **Kind:** `Function` | **Ordinal:** `57` | **RVA:** `0xB7130` | **CC:** `stdcall` | **x86 stack:** `8B`
 
-Executes DNS client resolver `connection set policy entries` operation in `dnsapi.dll`; delegates to `dnsapi!DnsConnectionSetPolicyEntriesCommon`, `dnsapi!WxIsSidBufferParamsValid`, `dnsapi!WX_WIN32_FROM_HR`.
+Routine `DnsConnectionSetPolicyEntries` in the Windows DNS client library (`dnsapi.dll`) implements connection set policy entries; invokes `dnsapi!DnsConnectionSetPolicyEntriesCommon`, `dnsapi!WPP_SF_dq`, `dnsapi!WPP_SF_`; reports status codes such as `E_INVALIDARG`.
 
 - **Internal Behavior / Modes:** Validates nullable/required pointer parameter(s) before body execution.
 - **Direct Callees:** `dnsapi!DnsConnectionSetPolicyEntriesCommon`, `dnsapi!WPP_SF_dq`, `dnsapi!WPP_SF_`, `dnsapi!WxIsSidBufferParamsValid`, `dnsapi!WPP_SF_d`, `dnsapi!WX_WIN32_FROM_HR`
@@ -1050,7 +1050,7 @@ if (res.has_value()) { /* consume *res */ }
 
 **Kind:** `Function` | **Ordinal:** `58` | **RVA:** `0xB7280` | **CC:** `stdcall` | **x86 stack:** `12B`
 
-Executes DNS client resolver `connection set policy entries private` operation in `dnsapi.dll`; delegates to `dnsapi!Dns_IsCallerDns`, `ucrtbase!memset`, `dnsapi!Dns_GetCallerBinary`, `dnsapi!Dns_ConnectionSetPolicyEntriesPrivate`.
+Routine `DnsConnectionSetPolicyEntriesPrivate` in the Windows DNS client library (`dnsapi.dll`) implements connection set policy entries private; invokes `dnsapi!Dns_IsCallerDns`, `ucrtbase!memset`, `dnsapi!Dns_GetCallerBinary`.
 
 - **Internal Behavior / Modes:** Emits ETW / TraceLogging telemetry event(s); Validates nullable/required pointer parameter(s) before body execution.
 - **Direct Callees:** `dnsapi!Dns_IsCallerDns`, `ucrtbase!memset`, `dnsapi!Dns_GetCallerBinary`, `dnsapi!_tlgWriteTemplate<...>::Write<_tlgWrapperByVal<...>,_tlg`, `dnsapi!Dns_ConnectionSetPolicyEntriesPrivate`
@@ -1074,7 +1074,7 @@ if (res.has_value()) { /* consume *res */ }
 
 **Kind:** `Function` | **Ordinal:** `59` | **RVA:** `0xB73E0` | **CC:** `stdcall` | **x86 stack:** `12B`
 
-Executes DNS client resolver `connection set proxy info` operation in `dnsapi.dll`; delegates to `dnsapi!_OpenProxyRegistryKey`, `dnsapi!_NormalizeConnectionName`, `dnsapi!_CheckForDuplicateFriendlyName`, `dnsapi!WxOpenRegistryKey`; reaches syscall(s) `NtAlertThreadByThreadIdEx`, `NtTerminateProcess`, `NtWaitForAlertByThreadId`.
+Routine `DnsConnectionSetProxyInfo` in the Windows DNS client library (`dnsapi.dll`) implements connection set proxy info; invokes `dnsapi!WPP_SF_Sdq`, `dnsapi!_OpenProxyRegistryKey`, `dnsapi!_NormalizeConnectionName`; reaches syscall(s) `NtAlertThreadByThreadIdEx`, `NtTerminateProcess`.
 
 - **Internal Behavior / Modes:** Validates nullable/required pointer parameter(s) before body execution.
 - **Direct Callees:** `dnsapi!WPP_SF_Sdq`, `dnsapi!_OpenProxyRegistryKey`, `dnsapi!_NormalizeConnectionName`, `dnsapi!_CheckForDuplicateFriendlyName`, `dnsapi!WxOpenRegistryKey`, `dnsapi!CWxString::Format`, `kernelbase!RegDeleteKeyExW`, `kernelbase!RegSetValueExW`, `dnsapi!WxSetRegistryString`, `kernelbase!RegCloseKey`
@@ -1098,7 +1098,7 @@ if (res.has_value()) { /* consume *res */ }
 
 **Kind:** `Function` | **Ordinal:** `60` | **RVA:** `0x47F0` | **CC:** `stdcall` | **x86 stack:** `4B`
 
-Executes DNS client resolver `connection update if index table` operation in `dnsapi.dll`; delegates to `dnsapi!DnsConnectionManager::InitializeOnce`, `dnsapi!DnsConnectionManager::ConnectionUpdateIfIndexTable`, `dnsapi!WX_WIN32_FROM_HR`.
+Routine `DnsConnectionUpdateIfIndexTable` in the Windows DNS client library (`dnsapi.dll`) implements connection update if index table; invokes `dnsapi!DnsConnectionManager::InitializeOnce`, `dnsapi!DnsConnectionManager::ConnectionUpdateIfIndexTable`, `dnsapi!WX_WIN32_FROM_HR`; reports status codes such as `S_OK`.
 
 - **Internal Behavior / Modes:** Executes 2 conditional branch(es) and 0 loop(s) across ~20 decompiled lines.
 - **Direct Callees:** `dnsapi!DnsConnectionManager::InitializeOnce`, `dnsapi!DnsConnectionManager::ConnectionUpdateIfIndexTable`, `dnsapi!WX_WIN32_FROM_HR`
@@ -1228,7 +1228,7 @@ const auto entry = CbNt::Layers::DnsApi::ResolveDnsDeRegisterLocal();
 
 **Kind:** `Function` | **Ordinal:** `66` | **RVA:** `0x82590` | **CC:** `stdcall` | **x86 stack:** `8B`
 
-Deletes settings within the DNS client resolver; delegates to `dnsapi!GetDnsRpcBindingHandleRef`, `dnsapi!ReleaseAndRebindDnsRpcGlobalBindingHandle`, `rpcrt4!NdrClientCall3`, `dnsapi!TraceRpcException`.
+Routine `DnsDeleteSettings` in the Windows DNS client library (`dnsapi.dll`) deletes settings; invokes `dnsapi!GetDnsRpcBindingHandleRef`, `dnsapi!ReleaseAndRebindDnsRpcGlobalBindingHandle`, `rpcrt4!NdrClientCall3`.
 
 - **Internal Behavior / Modes:** Marshals arguments over RPC client stub (`NdrClientCall*`); Validates nullable/required pointer parameter(s) before body execution.
 - **Direct Callees:** `dnsapi!GetDnsRpcBindingHandleRef`, `dnsapi!ReleaseAndRebindDnsRpcGlobalBindingHandle`, `rpcrt4!NdrClientCall3`, `dnsapi!WPP_SF_d`, `dnsapi!TraceRpcException`, `dnsapi!ReleaseDnsRpcBindingHandle`
@@ -1250,7 +1250,7 @@ if (res.has_value()) { /* consume *res */ }
 
 **Kind:** `Function` | **Ordinal:** `67` | **RVA:** `0x826D0` | **CC:** `stdcall` | **x86 stack:** `8B`
 
-Deletes well known server property within the DNS client resolver; delegates to `dnsapi!GetDnsRpcBindingHandleRef`, `dnsapi!ReleaseAndRebindDnsRpcGlobalBindingHandle`, `rpcrt4!NdrClientCall3`, `dnsapi!TraceRpcException`.
+Routine `DnsDeleteWellKnownServerProperty` in the Windows DNS client library (`dnsapi.dll`) deletes well known server property; invokes `dnsapi!GetDnsRpcBindingHandleRef`, `dnsapi!ReleaseAndRebindDnsRpcGlobalBindingHandle`, `rpcrt4!NdrClientCall3`.
 
 - **Internal Behavior / Modes:** Marshals arguments over RPC client stub (`NdrClientCall*`); Validates nullable/required pointer parameter(s) before body execution.
 - **Direct Callees:** `dnsapi!GetDnsRpcBindingHandleRef`, `dnsapi!ReleaseAndRebindDnsRpcGlobalBindingHandle`, `rpcrt4!NdrClientCall3`, `dnsapi!WPP_SF_d`, `dnsapi!TraceRpcException`, `dnsapi!ReleaseDnsRpcBindingHandle`
@@ -1259,7 +1259,7 @@ Deletes well known server property within the DNS client resolver; delegates to 
 
 | # | Parameter | Type | Dir | Size (x64/x86) | Description |
 | ---: | :--- | :--- | :---: | :---: | :--- |
-| 0 | `contextValue` | `std::uintptr_t` | `in, opt` | `8/4B` | Value parameter (`std::uintptr_t`) specifying context value. |
+| 0 | `dnsTarget` | `std::uintptr_t` | `in, opt` | `8/4B` | `std::uintptr_t` argument forwarded by `DnsDeleteWellKnownServerProperty` directly into `NdrClientCall3` (slot 4) during DNS query or adapter configuration processing. |
 | 1 | `value` | `std::int32_t` | `in` | `4/4B` | Value parameter (`std::int32_t`) specifying value. |
 
 - **Returns:** `std::uint32_t`: Win32/RPC/DNS status code (`0` = `ERROR_SUCCESS`) or boolean/count.
@@ -1273,7 +1273,7 @@ if (res.has_value()) { /* consume *res */ }
 
 **Kind:** `Function` | **Ordinal:** `68` | **RVA:** `0x41DF0` | **CC:** `stdcall` | **x86 stack:** `4B`
 
-Executes DNS client resolver `dhcp register addrs` operation in `dnsapi.dll`; delegates to `dnsapi!DnsDhcpTriggerAdapterRegistration`, `kernelbase!SetEvent`; reaches syscall(s) `NtSetEvent`.
+Routine `DnsDhcpRegisterAddrs` in the Windows DNS client library (`dnsapi.dll`) implements dhcp register addrs; invokes `dnsapi!DnsDhcpTriggerAdapterRegistration`, `kernelbase!SetEvent`, `dnsapi!WPP_SF_qSSqD`; reaches syscall(s) `NtSetEvent`.
 
 - **Internal Behavior / Modes:** Validates nullable/required pointer parameter(s) before body execution.
 - **Synchronization / Locks:** `Event / Wait`
@@ -1284,7 +1284,7 @@ Executes DNS client resolver `dhcp register addrs` operation in `dnsapi.dll`; de
 
 | # | Parameter | Type | Dir | Size (x64/x86) | Description |
 | ---: | :--- | :--- | :---: | :---: | :--- |
-| 0 | `param` | `std::uintptr_t` | `in` | `8/4B` | Value parameter (`std::uintptr_t`) specifying param. |
+| 0 | `dnsSubject` | `std::uintptr_t` | `in` | `8/4B` | `std::uintptr_t` DNS query or adapter configuration argument consumed by `DnsDhcpRegisterAddrs` when dispatching through `DnsDhcpTriggerAdapterRegistration`. |
 
 - **Returns:** `std::uint32_t`: Win32/RPC/DNS status code (`0` = `ERROR_SUCCESS`) or boolean/count.
 - **Possible Error / Status Codes:** `ERROR_INVALID_PARAMETER`, `ERROR_INVALID_HANDLE`, `ERROR_ACCESS_DENIED`, `ERROR_NO_SYSTEM_RESOURCES`, `STATUS_SUCCESS`, `STATUS_OBJECT_TYPE_MISMATCH`, `STATUS_ACCESS_DENIED`, `STATUS_INSUFFICIENT_RESOURCES`, `STATUS_INVALID_HANDLE`
@@ -1326,7 +1326,7 @@ const auto entry = CbNt::Layers::DnsApi::ResolveDnsDhcpRegisterHostAddrs();
 
 **Kind:** `Function` | **Ordinal:** `70` | **RVA:** `0x7FC80` | **CC:** `stdcall` | **x86 stack:** `0B`
 
-Executes DNS client resolver `dhcp register init` operation in `dnsapi.dll`; delegates to `dnsapi!DnsQueryConfigDword` (queries config dword within the DNS client resolver; delegates to `dnsapi!Reg_GetDword`).
+Routine `DnsDhcpRegisterInit` in the Windows DNS client library (`dnsapi.dll`) implements dhcp register init; invokes `dnsapi!DnsQueryConfigDword`.
 
 - **Internal Behavior / Modes:** Thin forwarding/tail-call wrapper delegating directly to inner implementation.
 - **Direct Callees:** `dnsapi!DnsQueryConfigDword`
@@ -1361,7 +1361,7 @@ if (res.has_value()) { /* consume *res */ }
 
 **Kind:** `Function` | **Ordinal:** `72` | **RVA:** `0x7FCC0` | **CC:** `stdcall` | **x86 stack:** `0B`
 
-Executes DNS client resolver `dhcp remove registrations` operation in `dnsapi.dll`; delegates to `dnsapi!DnsResolverOp`.
+Routine `DnsDhcpRemoveRegistrations` in the Windows DNS client library (`dnsapi.dll`) implements dhcp remove registrations; invokes `dnsapi!WPP_SF_`, `dnsapi!DnsResolverOp`, `dnsapi!WPP_SF_d`.
 
 - **Internal Behavior / Modes:** Executes 2 conditional branch(es) and 0 loop(s) across ~13 decompiled lines.
 - **Direct Callees:** `dnsapi!WPP_SF_`, `dnsapi!DnsResolverOp`, `dnsapi!WPP_SF_d`
@@ -1399,7 +1399,7 @@ const auto entry = CbNt::Layers::DnsApi::ResolveDnsDhcpSrvRegisterHostAddr();
 
 **Kind:** `Function` | **Ordinal:** `74` | **RVA:** `0x808C0` | **CC:** `stdcall` | **x86 stack:** `4B`
 
-Executes DNS client resolver `dhcp srv register host addr ex` operation in `dnsapi.dll`; delegates to `dnsapi!DhcpSrv_RegisterHostAddr`.
+Routine `DnsDhcpSrvRegisterHostAddrEx` in the Windows DNS client library (`dnsapi.dll`) implements dhcp srv register host addr extended; invokes `dnsapi!DhcpSrv_RegisterHostAddr`; reports status codes such as `ERROR_INVALID_PARAMETER`.
 
 - **Internal Behavior / Modes:** Executes 1 conditional branch(es) and 0 loop(s) across ~22 decompiled lines.
 - **Direct Callees:** `dnsapi!DhcpSrv_RegisterHostAddr`
@@ -1408,7 +1408,7 @@ Executes DNS client resolver `dhcp srv register host addr ex` operation in `dnsa
 
 | # | Parameter | Type | Dir | Size (x64/x86) | Description |
 | ---: | :--- | :--- | :---: | :---: | :--- |
-| 0 | `contextValue` | `std::uintptr_t` | `in, opt` | `8/4B` | Value parameter (`std::uintptr_t`) specifying context value. |
+| 0 | `__int64` | `std::uintptr_t` | `in, opt` | `8/4B` | `std::uintptr_t` structure address dereferenced by `DnsDhcpSrvRegisterHostAddrEx` to read DNS query or adapter configuration fields. |
 
 - **Returns:** `std::uint32_t`: Win32/RPC/DNS status code (`0` = `ERROR_SUCCESS`) or boolean/count.
 - **Possible Error / Status Codes:** `ERROR_INVALID_PARAMETER`
@@ -1452,7 +1452,7 @@ const auto entry = CbNt::Layers::DnsApi::ResolveDnsDhcpSrvRegisterHostName();
 
 **Kind:** `Function` | **Ordinal:** `76` | **RVA:** `0x80930` | **CC:** `stdcall` | **x86 stack:** `60B`
 
-Executes DNS client resolver `dhcp srv register host name ex` operation in `dnsapi.dll`; delegates to `ucrtbase!memset`, `dnsapi!Dns_CreateIpArray`, `ucrtbase!memmove`, `dnsapi!DnsAddrArray_CreateFromIp4Array`; reaches syscall(s) `NtAlertThreadByThreadIdEx`, `NtAllocateVirtualMemory`, `NtContinueEx`.
+Routine `DnsDhcpSrvRegisterHostNameEx` in the Windows DNS client library (`dnsapi.dll`) implements dhcp srv register host name extended; invokes `ucrtbase!memset`, `dnsapi!Dns_CreateIpArray`, `ucrtbase!memmove`; reaches syscall(s) `NtAlertThreadByThreadIdEx`, `NtAllocateVirtualMemory`.
 
 - **Internal Behavior / Modes:** Validates nullable/required pointer parameter(s) before body execution.
 - **Direct Callees:** `ucrtbase!memset`, `dnsapi!Dns_CreateIpArray`, `ucrtbase!memmove`, `dnsapi!DnsAddrArray_CreateFromIp4Array`, `dnsapi!DnsAddr_BuildFromIp4`, `dnsapi!DnsDhcpSrvRegisterHostAddrEx`, `dnsapi!DnsApiFree`
@@ -1506,7 +1506,7 @@ const auto entry = CbNt::Layers::DnsApi::ResolveDnsDhcpSrvRegisterInit();
 
 **Kind:** `Function` | **Ordinal:** `78` | **RVA:** `0x80AA0` | **CC:** `stdcall` | **x86 stack:** `12B`
 
-Executes DNS client resolver `dhcp srv register init ex` operation in `dnsapi.dll`; delegates to `ntdll!RtlEnterCriticalSection`, `kernelbase!CreateEventW`, `kernelbase!GetLastError`, `kernelbase!CreateSemaphoreExW`; reaches syscall(s) `NtAllocateVirtualMemory`, `NtClose`, `NtContinueEx`; synchronizes via `EnterCriticalSection`.
+Routine `DnsDhcpSrvRegisterInitEx` in the Windows DNS client library (`dnsapi.dll`) implements dhcp srv register init extended; invokes `ntdll!RtlEnterCriticalSection`, `kernelbase!CreateEventW`, `kernelbase!GetLastError`; reaches syscall(s) `NtAllocateVirtualMemory`, `NtClose`.
 
 - **Internal Behavior / Modes:** Acquires synchronization primitive(s): `EnterCriticalSection`; Validates nullable/required pointer parameter(s) before body execution.
 - **Synchronization / Locks:** `EnterCriticalSection`, `Critical Section`
@@ -1552,7 +1552,7 @@ const auto entry = CbNt::Layers::DnsApi::ResolveDnsDhcpSrvRegisterInitialize();
 
 **Kind:** `Function` | **Ordinal:** `80` | **RVA:** `0x80DE0` | **CC:** `stdcall` | **x86 stack:** `0B`
 
-Executes DNS client resolver `dhcp srv register term` operation in `dnsapi.dll`; delegates to `ntdll!RtlEnterCriticalSection`, `kernelbase!SetEvent`, `kernelbase!WaitForSingleObject`, `kernelbase!CloseHandle`; reaches syscall(s) `NtAllocateVirtualMemory`, `NtClose`, `NtContinueEx`; synchronizes via `EnterCriticalSection`, `WaitForSingleObject`.
+Routine `DnsDhcpSrvRegisterTerm` in the Windows DNS client library (`dnsapi.dll`) implements dhcp srv register term; invokes `dnsapi!WPP_SF_`, `ntdll!RtlEnterCriticalSection`, `kernelbase!SetEvent`; reaches syscall(s) `NtAllocateVirtualMemory`, `NtClose`.
 
 - **Internal Behavior / Modes:** Acquires synchronization primitive(s): `EnterCriticalSection`, `WaitForSingleObject`; Validates nullable/required pointer parameter(s) before body execution.
 - **Synchronization / Locks:** `EnterCriticalSection`, `WaitForSingleObject`, `Critical Section`, `Event / Wait`
@@ -1572,7 +1572,7 @@ if (res.has_value()) { /* consume *res */ }
 
 **Kind:** `Function` | **Ordinal:** `81` | **RVA:** `0x88E70` | **CC:** `stdcall` | **x86 stack:** `8B`
 
-Disables idn encoding within the DNS client resolver; delegates to `dnsapi!DnsValidateName_W`, `dnsapi!StringCbCopyW`, `dnsapi!StringCbLengthW`, `dnsapi!DnsGetPolicyTableInfo`; reaches syscall(s) `NtAlertThreadByThreadId`, `NtWaitForAlertByThreadId`, `NtContinue`.
+Routine `DnsDisableIdnEncoding` in the Windows DNS client library (`dnsapi.dll`) disables idn encoding; invokes `dnsapi!DnsValidateName_W`, `dnsapi!StringCbCopyW`, `dnsapi!StringCbLengthW`; reaches syscall(s) `NtAlertThreadByThreadId`, `NtWaitForAlertByThreadId`.
 
 - **Internal Behavior / Modes:** Validates nullable/required pointer parameter(s) before body execution.
 - **Direct Callees:** `dnsapi!DnsValidateName_W`, `dnsapi!StringCbCopyW`, `dnsapi!StringCbLengthW`, `dnsapi!DnsGetPolicyTableInfo`, `dnsapi!wcsicmp_ThatWorks`, `rpcrt4!UuidCreate`, `dnsapi!Dns_GuidToString`, `dnsapi!CreatePersistedRegistryKeyHelper`, `kernelbase!RegCreateKeyExW`, `kernelbase!RegSetValueExW`
@@ -1688,7 +1688,7 @@ const auto entry = CbNt::Layers::DnsApi::ResolveDnsFindAuthoritativeZone();
 
 **Kind:** `Function` | **Ordinal:** `86` | **RVA:** `0x7A590` | **CC:** `stdcall` | **x86 stack:** `0B`
 
-Flushes resolver cache within the DNS client resolver; delegates to `dnsapi!GetDnsRpcBindingHandleRef`, `dnsapi!ReleaseAndRebindDnsRpcGlobalBindingHandle`, `rpcrt4!NdrClientCall3`, `dnsapi!TraceRpcException`.
+Routine `DnsFlushResolverCache` in the Windows DNS client library (`dnsapi.dll`) flushes resolver cache; invokes `dnsapi!WPP_SF_`, `dnsapi!GetDnsRpcBindingHandleRef`, `dnsapi!ReleaseAndRebindDnsRpcGlobalBindingHandle`.
 
 - **Internal Behavior / Modes:** Marshals arguments over RPC client stub (`NdrClientCall*`); Validates nullable/required pointer parameter(s) before body execution.
 - **Direct Callees:** `dnsapi!WPP_SF_`, `dnsapi!GetDnsRpcBindingHandleRef`, `dnsapi!ReleaseAndRebindDnsRpcGlobalBindingHandle`, `rpcrt4!NdrClientCall3`, `dnsapi!TraceRpcException`, `dnsapi!WPP_SF_d`, `dnsapi!ReleaseDnsRpcBindingHandle`
@@ -1706,7 +1706,7 @@ if (res.has_value()) { /* consume *res */ }
 
 **Kind:** `Function` | **Ordinal:** `87` | **RVA:** `0x68690` | **CC:** `stdcall` | **x86 stack:** `4B`
 
-Flushes resolver cache entry a within the DNS client resolver; delegates to `dnsapi!FlushResolverCacheEntryNarrow`.
+Routine `DnsFlushResolverCacheEntry_A` in the Windows DNS client library (`dnsapi.dll`) flushes resolver cache entry (ANSI); invokes `dnsapi!FlushResolverCacheEntryNarrow`.
 
 - **Internal Behavior / Modes:** Thin forwarding/tail-call wrapper delegating directly to inner implementation.
 - **Direct Callees:** `dnsapi!FlushResolverCacheEntryNarrow`
@@ -1728,7 +1728,7 @@ if (res.has_value()) { /* consume *res */ }
 
 **Kind:** `Function` | **Ordinal:** `88` | **RVA:** `0x857E0` | **CC:** `stdcall` | **x86 stack:** `4B`
 
-Flushes resolver cache entry utf8 within the DNS client resolver; delegates to `ucrtbase!memset`, `dnsapi!Dns_GetCallerBinary`, `dnsapi!_tlgCreate1Sz_wchar_t`, `dnsapi!FlushResolverCacheEntryNarrow`.
+Routine `DnsFlushResolverCacheEntry_UTF8` in the Windows DNS client library (`dnsapi.dll`) flushes resolver cache entry 8; invokes `ucrtbase!memset`, `dnsapi!Dns_GetCallerBinary`, `dnsapi!_tlgCreate1Sz_wchar_t`.
 
 - **Internal Behavior / Modes:** Emits ETW / TraceLogging telemetry event(s); Validates nullable/required pointer parameter(s) before body execution.
 - **Direct Callees:** `ucrtbase!memset`, `dnsapi!Dns_GetCallerBinary`, `dnsapi!_tlgCreate1Sz_wchar_t`, `dnsapi!_tlgWriteAgg`, `dnsapi!FlushResolverCacheEntryNarrow`
@@ -1749,7 +1749,7 @@ if (res.has_value()) { /* consume *res */ }
 
 **Kind:** `Function` | **Ordinal:** `89` | **RVA:** `0x652C0` | **CC:** `stdcall` | **x86 stack:** `4B`
 
-Flushes resolver cache entry w within the DNS client resolver; delegates to `dnsapi!GetDnsRpcBindingHandleRef`, `dnsapi!ReleaseAndRebindDnsRpcGlobalBindingHandle`, `rpcrt4!NdrClientCall3`, `dnsapi!TraceRpcException`.
+Routine `DnsFlushResolverCacheEntry_W` in the Windows DNS client library (`dnsapi.dll`) flushes resolver cache entry (UTF-16); invokes `dnsapi!WPP_SF_S`, `dnsapi!GetDnsRpcBindingHandleRef`, `dnsapi!ReleaseAndRebindDnsRpcGlobalBindingHandle`.
 
 - **Internal Behavior / Modes:** Checks flag/bitmask branch(es): `kSimd_DnsFlushResolverCacheEntry_W_BF60 & 0x40`; Marshals arguments over RPC client stub (`NdrClientCall*`).
 - **Direct Callees:** `dnsapi!WPP_SF_S`, `dnsapi!GetDnsRpcBindingHandleRef`, `dnsapi!ReleaseAndRebindDnsRpcGlobalBindingHandle`, `rpcrt4!NdrClientCall3`, `dnsapi!WPP_SF_d`, `dnsapi!TraceRpcException`, `dnsapi!ReleaseDnsRpcBindingHandle`
@@ -1794,7 +1794,7 @@ if (auto res = CbNt::Layers::DnsApi::InvokeDnsFree(nullptr, 0U); !res.has_value(
 
 **Kind:** `Function` | **Ordinal:** `91` | **RVA:** `0x4B6F0` | **CC:** `stdcall` | **x86 stack:** `8B`
 
-Releases adapters info within the DNS client resolver; delegates to `ntdll!RtlFreeHeap`, `kernelbase!GetProcessHeap`; reaches syscall(s) `NtAlertThreadByThreadIdEx`, `NtAllocateVirtualMemory`, `NtContinueEx`.
+Routine `DnsFreeAdaptersInfo` in the Windows DNS client library (`dnsapi.dll`) frees adapters info; invokes `ntdll!RtlFreeHeap`, `kernelbase!GetProcessHeap`; reaches syscall(s) `NtAlertThreadByThreadIdEx`, `NtAllocateVirtualMemory`.
 
 - **Internal Behavior / Modes:** Validates nullable/required pointer parameter(s) before body execution.
 - **Direct Callees:** `ntdll!RtlFreeHeap`, `kernelbase!GetProcessHeap`
@@ -1839,7 +1839,7 @@ const auto entry = CbNt::Layers::DnsApi::ResolveDnsFreeConfigStructure();
 
 **Kind:** `Function` | **Ordinal:** `93` | **RVA:** `0x52840` | **CC:** `stdcall` | **x86 stack:** `8B`
 
-Releases custom servers within the DNS client resolver; delegates to `ntdll!RtlFreeHeap`, `kernelbase!GetProcessHeap`, `dnsapi!DnsApiFree`; reaches syscall(s) `NtAlertThreadByThreadIdEx`, `NtAllocateVirtualMemory`, `NtContinueEx`.
+Routine `DnsFreeCustomServers` in the Windows DNS client library (`dnsapi.dll`) frees custom servers; invokes `ntdll!RtlFreeHeap`, `kernelbase!GetProcessHeap`, `dnsapi!DnsApiFree`; reaches syscall(s) `NtAlertThreadByThreadIdEx`, `NtAllocateVirtualMemory`.
 
 - **Internal Behavior / Modes:** Validates nullable/required pointer parameter(s) before body execution.
 - **Direct Callees:** `ntdll!RtlFreeHeap`, `kernelbase!GetProcessHeap`, `dnsapi!DnsApiFree`
@@ -1849,7 +1849,7 @@ Releases custom servers within the DNS client resolver; delegates to `ntdll!RtlF
 
 | # | Parameter | Type | Dir | Size (x64/x86) | Description |
 | ---: | :--- | :--- | :---: | :---: | :--- |
-| 0 | `outValue` | `std::uint32_t*` | `out` | `8/4B` | Pointer (`std::uint32_t*`) to caller-supplied storage receiving out value on output. |
+| 0 | `dnsValueOut` | `std::uint32_t*` | `out` | `8/4B` | Writable `std::uint32_t*` destination populated by `DnsFreeCustomServers` with DNS query or adapter configuration output data. |
 | 1 | `outPointer` | `void**` | `out` | `8/4B` | Address of a pointer variable (`void**`) that receives the returned out pointer. |
 
 - **Returns:** `std::int32_t`: Win32/RPC/DNS status code (`0` = `ERROR_SUCCESS`) or boolean/count.
@@ -1865,7 +1865,7 @@ if (res.has_value() && (*res != 0)) { /* consume *res */ }
 
 **Kind:** `Function` | **Ordinal:** `94` | **RVA:** `0x82830` | **CC:** `stdcall` | **x86 stack:** `8B`
 
-Releases network servers within the DNS client resolver; delegates to `dnsapi!DnsApiFree`; reaches syscall(s) `NtAlertThreadByThreadIdEx`, `NtAllocateVirtualMemory`, `NtContinueEx`.
+Routine `DnsFreeNetworkServers` in the Windows DNS client library (`dnsapi.dll`) frees network servers; invokes `dnsapi!DnsApiFree`; reaches syscall(s) `NtAlertThreadByThreadIdEx`, `NtAllocateVirtualMemory`.
 
 - **Internal Behavior / Modes:** Validates nullable/required pointer parameter(s) before body execution.
 - **Direct Callees:** `dnsapi!DnsApiFree`
@@ -1874,7 +1874,7 @@ Releases network servers within the DNS client resolver; delegates to `dnsapi!Dn
 
 | # | Parameter | Type | Dir | Size (x64/x86) | Description |
 | ---: | :--- | :--- | :---: | :---: | :--- |
-| 0 | `outValue` | `std::uint32_t*` | `out` | `8/4B` | Pointer (`std::uint32_t*`) to caller-supplied storage receiving out value on output. |
+| 0 | `dnsValueOut` | `std::uint32_t*` | `out` | `8/4B` | `std::uint32_t*` argument forwarded by `DnsFreeNetworkServers` directly into `DnsFreeNetworkServersInternal` (slot 0) during DNS query or adapter configuration processing. |
 | 1 | `outPointer` | `void**` | `out` | `8/4B` | Address of a pointer variable (`void**`) that receives the returned out pointer. |
 
 - **Returns:** None (`void`); does not return a status value.
@@ -1889,7 +1889,7 @@ if (auto res = CbNt::Layers::DnsApi::InvokeDnsFreeNetworkServers(&outValueVal, &
 
 **Kind:** `Function` | **Ordinal:** `95` | **RVA:** `0x5CE0` | **CC:** `stdcall` | **x86 stack:** `4B`
 
-Releases nrpt rule within the DNS client resolver; delegates to `dnsapi!DnsApiFree`; reaches syscall(s) `NtAlertThreadByThreadIdEx`, `NtAllocateVirtualMemory`, `NtContinueEx`.
+Routine `DnsFreeNrptRule` in the Windows DNS client library (`dnsapi.dll`) frees nrpt rule; invokes `dnsapi!DnsApiFree`, `dnsapi!WPP_SF_`, `dnsapi!WPP_SF_q`; reaches syscall(s) `NtAlertThreadByThreadIdEx`, `NtAllocateVirtualMemory`.
 
 - **Internal Behavior / Modes:** Validates nullable/required pointer parameter(s) before body execution.
 - **Direct Callees:** `dnsapi!DnsApiFree`, `dnsapi!WPP_SF_`, `dnsapi!WPP_SF_q`
@@ -1911,7 +1911,7 @@ if (auto res = CbNt::Layers::DnsApi::InvokeDnsFreeNrptRule(0ULL); !res.has_value
 
 **Kind:** `Function` | **Ordinal:** `96` | **RVA:** `0x6A640` | **CC:** `stdcall` | **x86 stack:** `8B`
 
-Releases nrpt rule names list within the DNS client resolver; delegates to `dnsapi!DnsApiFree`; reaches syscall(s) `NtAlertThreadByThreadIdEx`, `NtAllocateVirtualMemory`, `NtContinueEx`.
+Routine `DnsFreeNrptRuleNamesList` in the Windows DNS client library (`dnsapi.dll`) frees nrpt rule names list; invokes `dnsapi!DnsApiFree`; reaches syscall(s) `NtAlertThreadByThreadIdEx`, `NtAllocateVirtualMemory`.
 
 - **Internal Behavior / Modes:** Validates nullable/required pointer parameter(s) before body execution.
 - **Direct Callees:** `dnsapi!DnsApiFree`
@@ -1934,7 +1934,7 @@ if (auto res = CbNt::Layers::DnsApi::InvokeDnsFreeNrptRuleNamesList(nullptr, 0U)
 
 **Kind:** `Function` | **Ordinal:** `97` | **RVA:** `0x60FE0` | **CC:** `stdcall` | **x86 stack:** `4B`
 
-Releases policy config within the DNS client resolver; delegates to `dnsapi!DnsApiFree`; reaches syscall(s) `NtAlertThreadByThreadIdEx`, `NtAllocateVirtualMemory`, `NtContinueEx`.
+Routine `DnsFreePolicyConfig` in the Windows DNS client library (`dnsapi.dll`) frees policy config; invokes `dnsapi!DnsApiFree`, `dnsapi!WPP_SF_q`, `dnsapi!WPP_SF_`; reaches syscall(s) `NtAlertThreadByThreadIdEx`, `NtAllocateVirtualMemory`.
 
 - **Internal Behavior / Modes:** Validates nullable/required pointer parameter(s) before body execution.
 - **Direct Callees:** `dnsapi!DnsApiFree`, `dnsapi!WPP_SF_q`, `dnsapi!WPP_SF_`
@@ -1978,7 +1978,7 @@ const auto entry = CbNt::Layers::DnsApi::ResolveDnsFreeProxyName();
 
 **Kind:** `Function` | **Ordinal:** `99` | **RVA:** `0x3FA60` | **CC:** `stdcall` | **x86 stack:** `4B`
 
-Releases well known server property within the DNS client resolver; delegates to `dnsapi!DnsFreeServerPropertyDoh`.
+Routine `DnsFreeWellKnownServerProperty` in the Windows DNS client library (`dnsapi.dll`) frees well known server property; invokes `dnsapi!DnsFreeServerPropertyDoh`, `dnsapi!WPP_SF_q`, `dnsapi!WPP_SF_`.
 
 - **Internal Behavior / Modes:** Validates nullable/required pointer parameter(s) before body execution.
 - **Direct Callees:** `dnsapi!DnsFreeServerPropertyDoh`, `dnsapi!WPP_SF_q`, `dnsapi!WPP_SF_`
@@ -2000,7 +2000,7 @@ if (auto res = CbNt::Layers::DnsApi::InvokeDnsFreeWellKnownServerProperty(&memOu
 
 **Kind:** `Function` | **Ordinal:** `100` | **RVA:** `0x82840` | **CC:** `stdcall` | **x86 stack:** `8B`
 
-Releases well known server property ex within the DNS client resolver; delegates to `dnsapi!DnsFreeServerPropertyDoh`.
+Routine `DnsFreeWellKnownServerPropertyEx` in the Windows DNS client library (`dnsapi.dll`) frees well known server property extended; invokes `dnsapi!WPP_SF_q`, `dnsapi!WPP_SF_`, `dnsapi!DnsFreeServerPropertyDoh`.
 
 - **Internal Behavior / Modes:** Validates nullable/required pointer parameter(s) before body execution.
 - **Direct Callees:** `dnsapi!WPP_SF_q`, `dnsapi!WPP_SF_`, `dnsapi!DnsFreeServerPropertyDoh`
@@ -2023,7 +2023,7 @@ if (auto res = CbNt::Layers::DnsApi::InvokeDnsFreeWellKnownServerPropertyEx(&mem
 
 **Kind:** `Function` | **Ordinal:** `101` | **RVA:** `0x828F0` | **CC:** `stdcall` | **x86 stack:** `8B`
 
-Releases well known servers within the DNS client resolver; delegates to `dnsapi!DnsApiFree`, `dnsapi!DnsFreeWellKnownServerPropertyEx`; reaches syscall(s) `NtAlertThreadByThreadIdEx`, `NtAllocateVirtualMemory`, `NtContinueEx`.
+Routine `DnsFreeWellKnownServers` in the Windows DNS client library (`dnsapi.dll`) frees well known servers; invokes `dnsapi!DnsApiFree`, `dnsapi!DnsFreeWellKnownServerPropertyEx`; reaches syscall(s) `NtAlertThreadByThreadIdEx`, `NtAllocateVirtualMemory`.
 
 - **Internal Behavior / Modes:** Validates nullable/required pointer parameter(s) before body execution.
 - **Direct Callees:** `dnsapi!DnsApiFree`, `dnsapi!DnsFreeWellKnownServerPropertyEx`
@@ -2047,7 +2047,7 @@ if (auto res = CbNt::Layers::DnsApi::InvokeDnsFreeWellKnownServers(0U, &outPoint
 
 **Kind:** `Function` | **Ordinal:** `102` | **RVA:** `0x943A0` | **CC:** `stdcall` | **x86 stack:** `4B`
 
-Releases zt client cert config within the DNS client resolver; delegates to `ucrtbase!memset`, `dnsapi!Dns_GetCallerBinary`, `dnsapi!_tlgCreate1Sz_wchar_t`, `dnsapi!DnsFreeZtClientCertConfigMembers`; reaches syscall(s) `NtAlertThreadByThreadIdEx`, `NtAllocateVirtualMemory`, `NtContinueEx`.
+Routine `DnsFreeZtClientCertConfig` in the Windows DNS client library (`dnsapi.dll`) frees zt client certificate config; invokes `ucrtbase!memset`, `dnsapi!Dns_GetCallerBinary`, `dnsapi!_tlgCreate1Sz_wchar_t`; reaches syscall(s) `NtAlertThreadByThreadIdEx`, `NtAllocateVirtualMemory`.
 
 - **Internal Behavior / Modes:** Emits ETW / TraceLogging telemetry event(s); Validates nullable/required pointer parameter(s) before body execution.
 - **Direct Callees:** `ucrtbase!memset`, `dnsapi!Dns_GetCallerBinary`, `dnsapi!_tlgCreate1Sz_wchar_t`, `dnsapi!_tlgWriteAgg`, `dnsapi!DnsFreeZtClientCertConfigMembers`, `dnsapi!DnsApiFree`
@@ -2069,7 +2069,7 @@ if (auto res = CbNt::Layers::DnsApi::InvokeDnsFreeZtClientCertConfig(nullptr); !
 
 **Kind:** `Function` | **Ordinal:** `103` | **RVA:** `0x94520` | **CC:** `stdcall` | **x86 stack:** `4B`
 
-Releases zt config within the DNS client resolver; delegates to `ucrtbase!memset`, `dnsapi!Dns_GetCallerBinary`, `dnsapi!_tlgCreate1Sz_wchar_t`, `dnsapi!DnsApiFree`; reaches syscall(s) `NtAlertThreadByThreadIdEx`, `NtAllocateVirtualMemory`, `NtContinueEx`.
+Routine `DnsFreeZtConfig` in the Windows DNS client library (`dnsapi.dll`) frees zt config; invokes `ucrtbase!memset`, `dnsapi!Dns_GetCallerBinary`, `dnsapi!_tlgCreate1Sz_wchar_t`; reaches syscall(s) `NtAlertThreadByThreadIdEx`, `NtAllocateVirtualMemory`.
 
 - **Internal Behavior / Modes:** Emits ETW / TraceLogging telemetry event(s); Validates nullable/required pointer parameter(s) before body execution.
 - **Direct Callees:** `ucrtbase!memset`, `dnsapi!Dns_GetCallerBinary`, `dnsapi!_tlgCreate1Sz_wchar_t`, `dnsapi!_tlgWriteAgg`, `dnsapi!DnsApiFree`
@@ -2091,7 +2091,7 @@ if (auto res = CbNt::Layers::DnsApi::InvokeDnsFreeZtConfig(nullptr); !res.has_va
 
 **Kind:** `Function` | **Ordinal:** `104` | **RVA:** `0x94680` | **CC:** `stdcall` | **x86 stack:** `8B`
 
-Releases zt rules within the DNS client resolver; delegates to `ucrtbase!memset`, `dnsapi!Dns_GetCallerBinary`, `dnsapi!_tlgCreate1Sz_wchar_t`, `dnsapi!DnsFreeZtRuleMembers`; reaches syscall(s) `NtAlertThreadByThreadIdEx`, `NtAllocateVirtualMemory`, `NtContinueEx`.
+Routine `DnsFreeZtRules` in the Windows DNS client library (`dnsapi.dll`) frees zt rules; invokes `ucrtbase!memset`, `dnsapi!Dns_GetCallerBinary`, `dnsapi!_tlgCreate1Sz_wchar_t`; reaches syscall(s) `NtAlertThreadByThreadIdEx`, `NtAllocateVirtualMemory`.
 
 - **Internal Behavior / Modes:** Emits ETW / TraceLogging telemetry event(s); Validates nullable/required pointer parameter(s) before body execution.
 - **Direct Callees:** `ucrtbase!memset`, `dnsapi!Dns_GetCallerBinary`, `dnsapi!_tlgCreate1Sz_wchar_t`, `dnsapi!_tlgWriteAgg`, `dnsapi!DnsFreeZtRuleMembers`, `dnsapi!DnsApiFree`
@@ -2115,7 +2115,7 @@ if (auto res = CbNt::Layers::DnsApi::InvokeDnsFreeZtRules(0U, bufferBuf); !res.h
 
 **Kind:** `Function` | **Ordinal:** `105` | **RVA:** `0x94810` | **CC:** `stdcall` | **x86 stack:** `4B`
 
-Releases zt settings within the DNS client resolver; delegates to `dnsapi!ZtFreeTrustedServers`, `dnsapi!DnsFreeZtRuleMembers`, `dnsapi!DnsApiFree`, `dnsapi!DnsFreeZtClientCertConfigMembers`; reaches syscall(s) `NtAlertThreadByThreadIdEx`, `NtAllocateVirtualMemory`, `NtContinueEx`.
+Routine `DnsFreeZtSettings` in the Windows DNS client library (`dnsapi.dll`) frees zt settings; invokes `dnsapi!ZtFreeTrustedServers`, `dnsapi!DnsFreeZtRuleMembers`, `dnsapi!DnsApiFree`; reaches syscall(s) `NtAlertThreadByThreadIdEx`, `NtAllocateVirtualMemory`.
 
 - **Internal Behavior / Modes:** Validates nullable/required pointer parameter(s) before body execution.
 - **Direct Callees:** `dnsapi!ZtFreeTrustedServers`, `dnsapi!DnsFreeZtRuleMembers`, `dnsapi!DnsApiFree`, `dnsapi!DnsFreeZtClientCertConfigMembers`, `dnsapi!DnsFreeZtTrustedServers`, `dnsapi!DnsFreeZtRules`, `dnsapi!DnsFreeZtTrustedCa`, `dnsapi!DnsFreeZtClientCertConfig`, `dnsapi!DnsFreeZtConfig`, `dnsapi!ZtFreeProbeConfig`
@@ -2138,7 +2138,7 @@ if (auto res = CbNt::Layers::DnsApi::InvokeDnsFreeZtSettings(&memVal); !res.has_
 
 **Kind:** `Function` | **Ordinal:** `106` | **RVA:** `0x94960` | **CC:** `stdcall` | **x86 stack:** `4B`
 
-Releases zt trusted ca within the DNS client resolver; delegates to `ucrtbase!memset`, `dnsapi!Dns_GetCallerBinary`, `dnsapi!_tlgCreate1Sz_wchar_t`, `dnsapi!DnsApiFree`; reaches syscall(s) `NtAlertThreadByThreadIdEx`, `NtAllocateVirtualMemory`, `NtContinueEx`.
+Routine `DnsFreeZtTrustedCa` in the Windows DNS client library (`dnsapi.dll`) frees zt trusted ca; invokes `ucrtbase!memset`, `dnsapi!Dns_GetCallerBinary`, `dnsapi!_tlgCreate1Sz_wchar_t`; reaches syscall(s) `NtAlertThreadByThreadIdEx`, `NtAllocateVirtualMemory`.
 
 - **Internal Behavior / Modes:** Emits ETW / TraceLogging telemetry event(s); Validates nullable/required pointer parameter(s) before body execution.
 - **Direct Callees:** `ucrtbase!memset`, `dnsapi!Dns_GetCallerBinary`, `dnsapi!_tlgCreate1Sz_wchar_t`, `dnsapi!_tlgWriteAgg`, `dnsapi!DnsApiFree`
@@ -2160,7 +2160,7 @@ if (auto res = CbNt::Layers::DnsApi::InvokeDnsFreeZtTrustedCa(nullptr); !res.has
 
 **Kind:** `Function` | **Ordinal:** `107` | **RVA:** `0x94AF0` | **CC:** `stdcall` | **x86 stack:** `8B`
 
-Releases zt trusted servers within the DNS client resolver; delegates to `ucrtbase!memset`, `dnsapi!Dns_GetCallerBinary`, `dnsapi!_tlgCreate1Sz_wchar_t`, `dnsapi!DnsFreeZtTrustedServerMembers`; reaches syscall(s) `NtAlertThreadByThreadIdEx`, `NtAllocateVirtualMemory`, `NtContinueEx`.
+Routine `DnsFreeZtTrustedServers` in the Windows DNS client library (`dnsapi.dll`) frees zt trusted servers; invokes `ucrtbase!memset`, `dnsapi!Dns_GetCallerBinary`, `dnsapi!_tlgCreate1Sz_wchar_t`; reaches syscall(s) `NtAlertThreadByThreadIdEx`, `NtAllocateVirtualMemory`.
 
 - **Internal Behavior / Modes:** Emits ETW / TraceLogging telemetry event(s); Validates nullable/required pointer parameter(s) before body execution.
 - **Direct Callees:** `ucrtbase!memset`, `dnsapi!Dns_GetCallerBinary`, `dnsapi!_tlgCreate1Sz_wchar_t`, `dnsapi!_tlgWriteAgg`, `dnsapi!DnsFreeZtTrustedServerMembers`, `dnsapi!DnsApiFree`
@@ -2184,7 +2184,7 @@ if (auto res = CbNt::Layers::DnsApi::InvokeDnsFreeZtTrustedServers(0U, bufferBuf
 
 **Kind:** `Function` | **Ordinal:** `108` | **RVA:** `0x42B10` | **CC:** `stdcall` | **x86 stack:** `24B`
 
-Retrieves adapters info within the DNS client resolver; delegates to `dnsapi!GetDnsRpcBindingHandleRef`, `rpcrt4!NdrClientCall3`, `dnsapi!TraceRpcException`, `dnsapi!ReleaseDnsRpcBindingHandle`.
+Routine `DnsGetAdaptersInfo` in the Windows DNS client library (`dnsapi.dll`) retrieves adapters info; invokes `dnsapi!GetDnsRpcBindingHandleRef`, `rpcrt4!NdrClientCall3`, `dnsapi!WPP_SF_d`.
 
 - **Internal Behavior / Modes:** Marshals arguments over RPC client stub (`NdrClientCall*`); Validates nullable/required pointer parameter(s) before body execution.
 - **Direct Callees:** `dnsapi!GetDnsRpcBindingHandleRef`, `rpcrt4!NdrClientCall3`, `dnsapi!WPP_SF_d`, `dnsapi!TraceRpcException`, `dnsapi!ReleaseDnsRpcBindingHandle`, `dnsapi!WPP_SF_DID`, `dnsapi!ReleaseAndRebindDnsRpcGlobalBindingHandle`
@@ -2233,7 +2233,7 @@ const auto entry = CbNt::Layers::DnsApi::ResolveDnsGetApplicationIdentifier();
 
 **Kind:** `Function` | **Ordinal:** `110` | **RVA:** `0x64490` | **CC:** `stdcall` | **x86 stack:** `12B`
 
-Retrieves application settings within the DNS client resolver; delegates to `ntdll!RtlAcquireSRWLockShared`, `dnsapi!CopyCustomServers`, `ntdll!RtlReleaseSRWLockShared`; reaches syscall(s) `NtAlertThreadByThreadIdEx`, `NtTerminateProcess`, `NtWaitForAlertByThreadId`; synchronizes via `AcquireSRWLockShared`.
+Routine `DnsGetApplicationSettings` in the Windows DNS client library (`dnsapi.dll`) retrieves application settings; invokes `dnsapi!WPP_SF_qq`, `dnsapi!WPP_SF_Dd`, `ntdll!RtlAcquireSRWLockShared`; reaches syscall(s) `NtAlertThreadByThreadIdEx`, `NtTerminateProcess`.
 
 - **Internal Behavior / Modes:** Acquires synchronization primitive(s): `AcquireSRWLockShared`; Validates nullable/required pointer parameter(s) before body execution.
 - **Synchronization / Locks:** `AcquireSRWLockShared`, `SRW Lock`
@@ -2243,9 +2243,9 @@ Retrieves application settings within the DNS client resolver; delegates to `ntd
 
 | # | Parameter | Type | Dir | Size (x64/x86) | Description |
 | ---: | :--- | :--- | :---: | :---: | :--- |
-| 0 | `outValue` | `std::uint32_t*` | `out` | `8/4B` | Pointer (`std::uint32_t*`) to caller-supplied storage receiving out value on output. |
+| 0 | `lpMem` | `std::uint32_t*` | `out` | `8/4B` | `std::uint32_t*` argument forwarded by `DnsGetApplicationSettings` directly into `CopyCustomServers` (slot 2) during DNS query or adapter configuration processing. |
 | 1 | `outQword` | `std::uint64_t*` | `out` | `8/4B` | Pointer (`std::uint64_t*`) to caller-supplied storage receiving out qword on output. |
-| 2 | `contextValue` | `std::uintptr_t` | `in, opt` | `8/4B` | Value parameter (`std::uintptr_t`) specifying context value. |
+| 2 | `dnsState` | `std::uintptr_t` | `in, opt` | `8/4B` | `std::uintptr_t` structure address dereferenced by `DnsGetApplicationSettings` to read DNS query or adapter configuration fields. |
 
 - **Returns:** Returns `std::uintptr_t`.
 - **Possible Error / Status Codes:** `STATUS_THREAD_IS_TERMINATING`, `STATUS_SUCCESS`, `STATUS_ACCESS_DENIED`, `STATUS_NOT_SUPPORTED`, `STATUS_WAIT_1`, `STATUS_OBJECT_NAME_EXISTS`, `STATUS_SERIAL_MORE_WRITES`, `STATUS_INVALID_HANDLE`
@@ -2283,7 +2283,7 @@ const auto entry = CbNt::Layers::DnsApi::ResolveDnsGetBufferLengthForStringCopy(
 
 **Kind:** `Function` | **Ordinal:** `112` | **RVA:** `0x449D0` | **CC:** `stdcall` | **x86 stack:** `4B`
 
-Retrieves cache data table within the DNS client resolver; delegates to `dnsapi!DnsGetCacheDataTableEx`.
+Routine `DnsGetCacheDataTable` in the Windows DNS client library (`dnsapi.dll`) retrieves cache data table; invokes `dnsapi!DnsGetCacheDataTableEx`.
 
 - **Internal Behavior / Modes:** Validates nullable/required pointer parameter(s) before body execution.
 - **Direct Callees:** `dnsapi!DnsGetCacheDataTableEx`
@@ -2306,7 +2306,7 @@ if (res.has_value()) { /* consume *res */ }
 
 **Kind:** `Function` | **Ordinal:** `113` | **RVA:** `0x44A10` | **CC:** `stdcall` | **x86 stack:** `12B`
 
-Retrieves cache data table ex within the DNS client resolver; delegates to `dnsapi!GetDnsRpcBindingHandleRef`, `dnsapi!ReleaseAndRebindDnsRpcGlobalBindingHandle`, `rpcrt4!NdrClientCall3`, `dnsapi!TraceRpcException`.
+Routine `DnsGetCacheDataTableEx` in the Windows DNS client library (`dnsapi.dll`) retrieves cache data table extended; invokes `dnsapi!WPP_SF_iq`, `dnsapi!GetDnsRpcBindingHandleRef`, `dnsapi!ReleaseAndRebindDnsRpcGlobalBindingHandle`.
 
 - **Internal Behavior / Modes:** Marshals arguments over RPC client stub (`NdrClientCall*`); Validates nullable/required pointer parameter(s) before body execution.
 - **Direct Callees:** `dnsapi!WPP_SF_iq`, `dnsapi!GetDnsRpcBindingHandleRef`, `dnsapi!ReleaseAndRebindDnsRpcGlobalBindingHandle`, `rpcrt4!NdrClientCall3`, `dnsapi!WPP_SF_d`, `dnsapi!TraceRpcException`, `dnsapi!ReleaseDnsRpcBindingHandle`, `dnsapi!WPP_SF_qD`
@@ -2330,7 +2330,7 @@ if (res.has_value()) { /* consume *res */ }
 
 **Kind:** `Function` | **Ordinal:** `114` | **RVA:** `0x82960` | **CC:** `stdcall` | **x86 stack:** `12B`
 
-Retrieves cache records within the DNS client resolver; delegates to `dnsapi!Dns_IsCallerIpconfig`, `dnsapi!GetDnsRpcBindingHandleRef`, `dnsapi!ReleaseAndRebindDnsRpcGlobalBindingHandle`, `rpcrt4!NdrClientCall3`.
+Routine `DnsGetCacheRecords` in the Windows DNS client library (`dnsapi.dll`) retrieves cache records; invokes `dnsapi!WPP_SF_iq`, `dnsapi!Dns_IsCallerIpconfig`, `dnsapi!GetDnsRpcBindingHandleRef`.
 
 - **Internal Behavior / Modes:** Marshals arguments over RPC client stub (`NdrClientCall*`); Validates nullable/required pointer parameter(s) before body execution.
 - **Direct Callees:** `dnsapi!WPP_SF_iq`, `dnsapi!Dns_IsCallerIpconfig`, `dnsapi!GetDnsRpcBindingHandleRef`, `dnsapi!ReleaseAndRebindDnsRpcGlobalBindingHandle`, `rpcrt4!NdrClientCall3`, `dnsapi!WPP_SF_d`, `dnsapi!TraceRpcException`, `dnsapi!Rpc_ProcessQueryRecords`, `dnsapi!ReleaseDnsRpcBindingHandle`
@@ -2353,7 +2353,7 @@ if (res.has_value()) { /* consume *res */ }
 
 **Kind:** `Function` | **Ordinal:** `115` | **RVA:** `0xBA500` | **CC:** `stdcall` | **x86 stack:** `12B`
 
-Retrieves ddr info within the DNS client resolver; delegates to `dnsapi!DnsGetDdrInfoPrivate`, `dnsapi!WX_WIN32_FROM_HR`.
+Routine `DnsGetDdrInfo` in the Windows DNS client library (`dnsapi.dll`) retrieves ddr info; invokes `dnsapi!WPP_SF_qqq`, `dnsapi!WPP_SF_Sddd`, `dnsapi!DnsGetDdrInfoPrivate`; reports status codes such as `E_INVALIDARG`.
 
 - **Internal Behavior / Modes:** Validates nullable/required pointer parameter(s) before body execution.
 - **Direct Callees:** `dnsapi!WPP_SF_qqq`, `dnsapi!WPP_SF_Sddd`, `dnsapi!DnsGetDdrInfoPrivate`, `dnsapi!WX_WIN32_FROM_HR`, `dnsapi!WPP_SF_Dd`
@@ -2363,7 +2363,7 @@ Retrieves ddr info within the DNS client resolver; delegates to `dnsapi!DnsGetDd
 | # | Parameter | Type | Dir | Size (x64/x86) | Description |
 | ---: | :--- | :--- | :---: | :---: | :--- |
 | 0 | `wideBuffer` | `wchar_t*` | `inout` | `8/4B` | Pointer to a writable UTF-16LE wide-character buffer for wide buffer. |
-| 1 | `parameter` | `std::uint32_t*` | `in, opt` | `8/4B` | Pointer (`std::uint32_t*`) referencing parameter storage. |
+| 1 | `dnsDataPtr` | `std::uint32_t*` | `in, opt` | `8/4B` | `std::uint32_t*` argument forwarded by `DnsGetDdrInfo` directly into `WPP_SF_qqq` (slot 4) during DNS query or adapter configuration processing. |
 | 2 | `pCancelHandle` | `void*` | `inout, opt` | `8/4B` | Pointer (`void*`) referencing cancel handle storage. |
 
 - **Returns:** `std::uint32_t`: Win32/RPC/DNS status code (`0` = `ERROR_SUCCESS`) or boolean/count.
@@ -2379,7 +2379,7 @@ if (res.has_value()) { /* consume *res */ }
 
 **Kind:** `Function` | **Ordinal:** `116` | **RVA:** `0xBA690` | **CC:** `stdcall` | **x86 stack:** `4B`
 
-Retrieves ddr info cancel within the DNS client resolver; delegates to `dnsapi!DnsCancelQuery` (the DnsCancelQuery function can be used to cancel a pending query to the DNS namespace); reaches syscall(s) `NtAllocateVirtualMemory`, `NtClose`, `NtContinueEx`.
+Routine `DnsGetDdrInfoCancel` in the Windows DNS client library (`dnsapi.dll`) retrieves ddr info cancel; invokes `dnsapi!WPP_SF_q`, `dnsapi!DnsCancelQuery`, `dnsapi!WPP_SF_d`; reaches syscall(s) `NtAllocateVirtualMemory`, `NtClose`.
 
 - **Internal Behavior / Modes:** Executes 2 conditional branch(es) and 0 loop(s) across ~13 decompiled lines.
 - **Direct Callees:** `dnsapi!WPP_SF_q`, `dnsapi!DnsCancelQuery`, `dnsapi!WPP_SF_d`
@@ -2402,7 +2402,7 @@ if (res.has_value()) { /* consume *res */ }
 
 **Kind:** `Function` | **Ordinal:** `117` | **RVA:** `0xC45F0` | **CC:** `stdcall` | **x86 stack:** `12B`
 
-Retrieves ddr info internal within the DNS client resolver; delegates to `dnsapi!Dns_IsCallerDns`, `ucrtbase!memset`, `dnsapi!Dns_GetCallerBinary`, `dnsapi!WxZeroOut<_DDR_SERVER_INFO_RPC>`.
+Routine `DnsGetDdrInfoInternal` in the Windows DNS client library (`dnsapi.dll`) retrieves ddr info internal; invokes `dnsapi!WPP_SF__SOCKADDR_dq`, `dnsapi!Dns_IsCallerDns`, `ucrtbase!memset`; reports status codes such as `E_INVALIDARG`, `ERROR_CALL_NOT_IMPLEMENTED`.
 
 - **Internal Behavior / Modes:** Emits ETW / TraceLogging telemetry event(s); Validates nullable/required pointer parameter(s) before body execution.
 - **Direct Callees:** `dnsapi!WPP_SF__SOCKADDR_dq`, `dnsapi!Dns_IsCallerDns`, `ucrtbase!memset`, `dnsapi!Dns_GetCallerBinary`, `dnsapi!_tlgWriteTemplate<...>::Write<_tlgWrapperByVal<...>,_tlg`, `dnsapi!WxZeroOut<_DDR_SERVER_INFO_RPC>`, `dnsapi!DnsConvertSockAddrToServerKey`, `dnsapi!DdrServerNode::CreateInstance`, `dnsapi!AutoCritSec::Lock`, `dnsapi!DdrInitOnDemand`
@@ -2467,7 +2467,7 @@ const auto entry = CbNt::Layers::DnsApi::ResolveDnsGetDomainName();
 
 **Kind:** `Function` | **Ordinal:** `120` | **RVA:** `0x41C70` | **CC:** `stdcall` | **x86 stack:** `20B`
 
-Retrieves interface settings within the DNS client resolver; delegates to `dnsapi!GetDnsRpcBindingHandleRef`, `rpcrt4!NdrClientCall3`, `dnsapi!TraceRpcException`, `dnsapi!ReleaseDnsRpcBindingHandle`.
+Routine `DnsGetInterfaceSettings` in the Windows DNS client library (`dnsapi.dll`) retrieves interface settings; invokes `dnsapi!GetDnsRpcBindingHandleRef`, `rpcrt4!NdrClientCall3`, `dnsapi!WPP_SF_d`.
 
 - **Internal Behavior / Modes:** Marshals arguments over RPC client stub (`NdrClientCall*`); Validates nullable/required pointer parameter(s) before body execution.
 - **Direct Callees:** `dnsapi!GetDnsRpcBindingHandleRef`, `rpcrt4!NdrClientCall3`, `dnsapi!WPP_SF_d`, `dnsapi!TraceRpcException`, `dnsapi!ReleaseDnsRpcBindingHandle`, `dnsapi!ReleaseAndRebindDnsRpcGlobalBindingHandle`
@@ -2490,7 +2490,7 @@ if (res.has_value()) { /* consume *res */ }
 
 **Kind:** `Function` | **Ordinal:** `121` | **RVA:** `0xB710` | **CC:** `stdcall` | **x86 stack:** `20B`
 
-Retrieves interface settings in proc within the DNS client resolver; delegates to `ucrtbase!memset`, `dnsapi!Dns_IsCallerDns`, `dnsapi!Dns_GetCallerBinary`, `dnsapi!_tlgCreate1Sz_wchar_t`.
+Routine `DnsGetInterfaceSettingsInProc` in the Windows DNS client library (`dnsapi.dll`) retrieves interface settings in proc; invokes `ucrtbase!memset`, `dnsapi!WPP_SF__guid_`, `dnsapi!Dns_IsCallerDns`.
 
 - **Internal Behavior / Modes:** Emits ETW / TraceLogging telemetry event(s); Validates nullable/required pointer parameter(s) before body execution.
 - **Direct Callees:** `ucrtbase!memset`, `dnsapi!WPP_SF__guid_`, `dnsapi!Dns_IsCallerDns`, `dnsapi!Dns_GetCallerBinary`, `dnsapi!_tlgCreate1Sz_wchar_t`, `dnsapi!_tlgWriteAgg`, `dnsapi!Dns_GuidToString`, `dnsapi!WPP_SF_`, `dnsapi!StringCchPrintfExW`, `dnsapi!WPP_SF_d`
@@ -2533,7 +2533,7 @@ const auto entry = CbNt::Layers::DnsApi::ResolveDnsGetLastFailedUpdateInfo();
 
 **Kind:** `Function` | **Ordinal:** `123` | **RVA:** `0x82D40` | **CC:** `stdcall` | **x86 stack:** `24B`
 
-Retrieves network servers within the DNS client resolver; delegates to `dnsapi!GetDnsRpcBindingHandleRef`, `dnsapi!ReleaseAndRebindDnsRpcGlobalBindingHandle`, `rpcrt4!NdrClientCall3`, `dnsapi!TraceRpcException`.
+Routine `DnsGetNetworkServers` in the Windows DNS client library (`dnsapi.dll`) retrieves network servers; invokes `dnsapi!WPP_SF__guid_`, `dnsapi!GetDnsRpcBindingHandleRef`, `dnsapi!ReleaseAndRebindDnsRpcGlobalBindingHandle`.
 
 - **Internal Behavior / Modes:** Marshals arguments over RPC client stub (`NdrClientCall*`); Validates nullable/required pointer parameter(s) before body execution.
 - **Direct Callees:** `dnsapi!WPP_SF__guid_`, `dnsapi!GetDnsRpcBindingHandleRef`, `dnsapi!ReleaseAndRebindDnsRpcGlobalBindingHandle`, `rpcrt4!NdrClientCall3`, `dnsapi!WPP_SF_d`, `dnsapi!TraceRpcException`, `dnsapi!ReleaseDnsRpcBindingHandle`
@@ -2559,7 +2559,7 @@ if (res.has_value()) { /* consume *res */ }
 
 **Kind:** `Function` | **Ordinal:** `124` | **RVA:** `0x893E0` | **CC:** `stdcall` | **x86 stack:** `8B`
 
-Retrieves nrpt rule within the DNS client resolver; delegates to `ucrtbase!memset`, `dnsapi!CreatePersistedRegistryKeyHelper`, `kernelbase!RegOpenKeyExW`, `dnsapi!Dns_ReadNrptRuleFromRegistry`; reaches syscall(s) `NtAlertThreadByThreadIdEx`, `NtTerminateProcess`, `NtWaitForAlertByThreadId`.
+Routine `DnsGetNrptRule` in the Windows DNS client library (`dnsapi.dll`) retrieves nrpt rule; invokes `ucrtbase!memset`, `dnsapi!WPP_SF_qq`, `dnsapi!CreatePersistedRegistryKeyHelper`; reaches syscall(s) `NtAlertThreadByThreadIdEx`, `NtTerminateProcess`.
 
 - **Internal Behavior / Modes:** Validates nullable/required pointer parameter(s) before body execution.
 - **Direct Callees:** `ucrtbase!memset`, `dnsapi!WPP_SF_qq`, `dnsapi!CreatePersistedRegistryKeyHelper`, `kernelbase!RegOpenKeyExW`, `dnsapi!WPP_SF_S`, `dnsapi!Dns_ReadNrptRuleFromRegistry`, `dnsapi!WPP_SF_`, `dnsapi!DnsFreeNrptRule`, `kernelbase!RegCloseKey`, `dnsapi!WPP_SF_d`
@@ -2582,7 +2582,7 @@ if (res.has_value() && (*res != 0)) { /* consume *res */ }
 
 **Kind:** `Function` | **Ordinal:** `125` | **RVA:** `0x61ED0` | **CC:** `stdcall` | **x86 stack:** `8B`
 
-Retrieves nrpt rule names list within the DNS client resolver; delegates to `ucrtbase!memset`, `ntdll!RtlGetPersistedStateLocation`, `dnsapi!StringCbCopyW`, `dnsapi!WX_WIN32_FROM_HR`; reaches syscall(s) `NtAlertThreadByThreadIdEx`, `NtClose`, `NtOpenKey`.
+Routine `DnsGetNrptRuleNamesList` in the Windows DNS client library (`dnsapi.dll`) retrieves nrpt rule names list; invokes `ucrtbase!memset`, `ntdll!RtlGetPersistedStateLocation`, `dnsapi!StringCbCopyW`; reaches syscall(s) `NtAlertThreadByThreadIdEx`, `NtClose`.
 
 - **Internal Behavior / Modes:** Handles standard pseudo-handle(s): `HKEY_LOCAL_MACHINE`; Validates nullable/required pointer parameter(s) before body execution.
 - **Direct Callees:** `ucrtbase!memset`, `ntdll!RtlGetPersistedStateLocation`, `dnsapi!StringCbCopyW`, `dnsapi!WX_WIN32_FROM_HR`, `kernelbase!RegCloseKey`, `kernelbase!RegQueryInfoKeyW`, `dnsapi!Dns_Allocate`, `kernelbase!RegEnumKeyExW`, `kernelbase!RegOpenKeyExInternalW`, `dnsapi!DnsFreeNrptRuleNamesList`
@@ -2593,7 +2593,7 @@ Retrieves nrpt rule names list within the DNS client resolver; delegates to `ucr
 | # | Parameter | Type | Dir | Size (x64/x86) | Description |
 | ---: | :--- | :--- | :---: | :---: | :--- |
 | 0 | `outQword` | `std::uint64_t*` | `out` | `8/4B` | Pointer (`std::uint64_t*`) to caller-supplied storage receiving out qword on output. |
-| 1 | `outValue` | `std::uint32_t*` | `out` | `8/4B` | Pointer (`std::uint32_t*`) to caller-supplied storage receiving out value on output. |
+| 1 | `dnsValueOut` | `std::uint32_t*` | `out` | `8/4B` | Writable `std::uint32_t*` destination populated by `DnsGetNrptRuleNamesList` with DNS query or adapter configuration output data. |
 
 - **Returns:** `std::int32_t`: Win32/RPC/DNS status code (`0` = `ERROR_SUCCESS`) or boolean/count.
 - **Possible Error / Status Codes:** `ERROR_SUCCESS`, `ERROR_STACK_BUFFER_OVERRUN`, `ERROR_INVALID_PARAMETER`, `ERROR_CALL_NOT_IMPLEMENTED`, `ERROR_NOT_OWNER`, `ERROR_ACCESS_DENIED`, `ERROR_NOT_SUPPORTED`, `ERROR_GEN_FAILURE`, `ERROR_MORE_DATA`, `ERROR_NOACCESS`, `STATUS_INVALID_PARAMETER_3`, `STATUS_OBJECT_NAME_NOT_FOUND`, `STATUS_INTEGER_OVERFLOW`, `STATUS_NO_MEMORY`, `STATUS_BUFFER_OVERFLOW`, `STATUS_OBJECT_TYPE_MISMATCH`, `STATUS_BUFFER_TOO_SMALL`, `STATUS_SUCCESS`
@@ -2608,7 +2608,7 @@ if (res.has_value() && (*res != 0)) { /* consume *res */ }
 
 **Kind:** `Function` | **Ordinal:** `126` | **RVA:** `0x82F50` | **CC:** `stdcall` | **x86 stack:** `16B`
 
-Retrieves policy table info within the DNS client resolver; delegates to `dnsapi!DnsGetPolicyTableInfoRpc`.
+Routine `DnsGetPolicyTableInfo` in the Windows DNS client library (`dnsapi.dll`) retrieves policy table info; invokes `dnsapi!WPP_SF_SDqq`, `dnsapi!DnsGetPolicyTableInfoRpc`, `dnsapi!WPP_SF_d`; reports status codes such as `ERROR_INVALID_PARAMETER`.
 
 - **Internal Behavior / Modes:** Validates nullable/required pointer parameter(s) before body execution.
 - **Direct Callees:** `dnsapi!WPP_SF_SDqq`, `dnsapi!DnsGetPolicyTableInfoRpc`, `dnsapi!WPP_SF_d`
@@ -2635,7 +2635,7 @@ if (res.has_value()) { /* consume *res */ }
 
 **Kind:** `Function` | **Ordinal:** `127` | **RVA:** `0xA9240` | **CC:** `stdcall` | **x86 stack:** `16B`
 
-Retrieves policy table info private within the DNS client resolver; delegates to `dnsapi!Dns_IsCallerDns`, `ucrtbase!memset`, `dnsapi!Dns_GetCallerBinary`, `dnsapi!_tlgCreate1Sz_wchar_t`.
+Routine `DnsGetPolicyTableInfoPrivate` in the Windows DNS client library (`dnsapi.dll`) retrieves policy table info private; invokes `dnsapi!WPP_SF_SDqq`, `dnsapi!Dns_IsCallerDns`, `ucrtbase!memset`.
 
 - **Internal Behavior / Modes:** Emits ETW / TraceLogging telemetry event(s); Validates nullable/required pointer parameter(s) before body execution.
 - **Synchronization / Locks:** `Interlocked Atomic`
@@ -2664,7 +2664,7 @@ if (res.has_value()) { /* consume *res */ }
 
 **Kind:** `Function` | **Ordinal:** `128` | **RVA:** `0x8C830` | **CC:** `stdcall` | **x86 stack:** `0B`
 
-Retrieves primary domain name a within the DNS client resolver; delegates to `ucrtbase!memset`, `dnsapi!Dns_GetCallerBinary`, `dnsapi!_tlgCreate1Sz_wchar_t`.
+Routine `DnsGetPrimaryDomainName_A` in the Windows DNS client library (`dnsapi.dll`) retrieves primary domain name (ANSI); invokes `ucrtbase!memset`, `dnsapi!Dns_GetCallerBinary`, `dnsapi!_tlgCreate1Sz_wchar_t`.
 
 - **Internal Behavior / Modes:** Emits ETW / TraceLogging telemetry event(s); Validates nullable/required pointer parameter(s) before body execution.
 - **Direct Callees:** `ucrtbase!memset`, `dnsapi!Dns_GetCallerBinary`, `dnsapi!_tlgCreate1Sz_wchar_t`, `dnsapi!_tlgWriteAgg`
@@ -2681,7 +2681,7 @@ if (res.has_value()) { /* consume *res */ }
 
 **Kind:** `Function` | **Ordinal:** `129` | **RVA:** `0xA9480` | **CC:** `stdcall` | **x86 stack:** `16B`
 
-Retrieves proxy info private within the DNS client resolver; delegates to `ucrtbase!memset`, `dnsapi!Dns_IsCallerDns`, `dnsapi!Dns_GetCallerBinary`, `dnsapi!_tlgCreate1Sz_wchar_t`.
+Routine `DnsGetProxyInfoPrivate` in the Windows DNS client library (`dnsapi.dll`) retrieves proxy info private; invokes `ucrtbase!memset`, `dnsapi!Dns_IsCallerDns`, `dnsapi!Dns_GetCallerBinary`; reports status codes such as `ERROR_CALL_NOT_IMPLEMENTED`, `ERROR_INVALID_PARAMETER`.
 
 - **Internal Behavior / Modes:** Emits ETW / TraceLogging telemetry event(s); Validates nullable/required pointer parameter(s) before body execution.
 - **Direct Callees:** `ucrtbase!memset`, `dnsapi!Dns_IsCallerDns`, `dnsapi!Dns_GetCallerBinary`, `dnsapi!_tlgCreate1Sz_wchar_t`, `dnsapi!_tlgWriteAgg`, `dnsapi!Dns_StringToDnsAddrEx`, `dnsapi!Dns_AddressToReverseName_W`, `kernelbase!GetLastError`, `dnsapi!FindDnsPolicyConfigInfoPrivate`, `dnsapi!DnsPolicyGetProxyType`
@@ -2691,9 +2691,9 @@ Retrieves proxy info private within the DNS client resolver; delegates to `ucrtb
 | # | Parameter | Type | Dir | Size (x64/x86) | Description |
 | ---: | :--- | :--- | :---: | :---: | :--- |
 | 0 | `addressString` | `wchar_t*` | `in` | `8/4B` | Pointer to a writable UTF-16LE wide-character buffer for address string. |
-| 1 | `contextValue` | `std::uintptr_t` | `in, opt` | `8/4B` | Value parameter (`std::uintptr_t`) specifying context value. |
-| 2 | `contextValue2` | `std::uintptr_t` | `in, opt` | `8/4B` | Value parameter (`std::uintptr_t`) specifying context value2. |
-| 3 | `outValue` | `std::uint32_t*` | `out` | `8/4B` | Pointer (`std::uint32_t*`) to caller-supplied storage receiving out value on output. |
+| 1 | `dnsState` | `std::uintptr_t` | `in, opt` | `8/4B` | `std::uintptr_t` structure address dereferenced by `DnsGetProxyInfoPrivate` to read DNS query or adapter configuration fields. |
+| 2 | `dnsStatePrimary` | `std::uintptr_t` | `in, opt` | `8/4B` | `std::uintptr_t` structure address dereferenced by `DnsGetProxyInfoPrivate` to read DNS query or adapter configuration fields. |
+| 3 | `dnsValueOut` | `std::uint32_t*` | `out` | `8/4B` | Writable `std::uint32_t*` destination populated by `DnsGetProxyInfoPrivate` with DNS query or adapter configuration output data. |
 
 - **Returns:** `std::uint32_t`: Win32/RPC/DNS status code (`0` = `ERROR_SUCCESS`) or boolean/count.
 - **Possible Error / Status Codes:** `ERROR_CALL_NOT_IMPLEMENTED`, `ERROR_INVALID_PARAMETER`
@@ -2735,7 +2735,7 @@ if (res.has_value()) { /* consume *res */ }
 
 **Kind:** `Function` | **Ordinal:** `131` | **RVA:** `0x6AEC0` | **CC:** `stdcall` | **x86 stack:** `28B`
 
-Retrieves proxy information ex within the DNS client resolver; delegates to `kernelbase!GetTickCount64`, `dnsapi!DnsGetProxyInformationRpc`, `dnsapi!DnsFreeProxyName`; reaches syscall(s) `NtAlertThreadByThreadIdEx`, `NtAllocateVirtualMemory`, `NtContinueEx`.
+Routine `DnsGetProxyInformationEx` in the Windows DNS client library (`dnsapi.dll`) retrieves proxy information extended; invokes `kernelbase!GetTickCount64`, `dnsapi!DnsGetProxyInformationRpc`, `dnsapi!WPP_SF_d`; reaches syscall(s) `NtAlertThreadByThreadIdEx`, `NtAllocateVirtualMemory`.
 
 - **Internal Behavior / Modes:** Validates nullable/required pointer parameter(s) before body execution.
 - **Synchronization / Locks:** `Interlocked Atomic`
@@ -2789,7 +2789,7 @@ const auto entry = CbNt::Layers::DnsApi::ResolveDnsGetQueryRetryTimeouts();
 
 **Kind:** `Function` | **Ordinal:** `133` | **RVA:** `0x42500` | **CC:** `stdcall` | **x86 stack:** `4B`
 
-Retrieves settings within the DNS client resolver; delegates to `dnsapi!GetDnsRpcBindingHandleRef`, `rpcrt4!NdrClientCall3`, `dnsapi!TraceRpcException`, `dnsapi!ReleaseDnsRpcBindingHandle`.
+Routine `DnsGetSettings` in the Windows DNS client library (`dnsapi.dll`) retrieves settings; invokes `dnsapi!GetDnsRpcBindingHandleRef`, `rpcrt4!NdrClientCall3`, `dnsapi!WPP_SF_d`.
 
 - **Internal Behavior / Modes:** Marshals arguments over RPC client stub (`NdrClientCall*`); Validates nullable/required pointer parameter(s) before body execution.
 - **Direct Callees:** `dnsapi!GetDnsRpcBindingHandleRef`, `rpcrt4!NdrClientCall3`, `dnsapi!WPP_SF_d`, `dnsapi!TraceRpcException`, `dnsapi!ReleaseDnsRpcBindingHandle`, `dnsapi!ReleaseAndRebindDnsRpcGlobalBindingHandle`
@@ -2798,7 +2798,7 @@ Retrieves settings within the DNS client resolver; delegates to `dnsapi!GetDnsRp
 
 | # | Parameter | Type | Dir | Size (x64/x86) | Description |
 | ---: | :--- | :--- | :---: | :---: | :--- |
-| 0 | `contextValue` | `std::uintptr_t` | `in, opt` | `8/4B` | Value parameter (`std::uintptr_t`) specifying context value. |
+| 0 | `dnsTarget` | `std::uintptr_t` | `in, opt` | `8/4B` | `std::uintptr_t` argument forwarded by `DnsGetSettings` directly into `NdrClientCall3` (slot 4) during DNS query or adapter configuration processing. |
 
 - **Returns:** `std::uint32_t`: Win32/RPC/DNS status code (`0` = `ERROR_SUCCESS`) or boolean/count.
 - **Status and boundary behavior** Propagates return/error status from invoked callee(s).
@@ -2811,7 +2811,7 @@ if (res.has_value()) { /* consume *res */ }
 
 **Kind:** `Function` | **Ordinal:** `134` | **RVA:** `0x44490` | **CC:** `stdcall` | **x86 stack:** `12B`
 
-Retrieves well known server property within the DNS client resolver; delegates to `dnsapi!GetDnsRpcBindingHandleRef`, `rpcrt4!NdrClientCall3`, `dnsapi!TraceRpcException`, `dnsapi!ReleaseDnsRpcBindingHandle`.
+Routine `DnsGetWellKnownServerProperty` in the Windows DNS client library (`dnsapi.dll`) retrieves well known server property; invokes `dnsapi!GetDnsRpcBindingHandleRef`, `rpcrt4!NdrClientCall3`, `dnsapi!WPP_SF_d`.
 
 - **Internal Behavior / Modes:** Marshals arguments over RPC client stub (`NdrClientCall*`); Validates nullable/required pointer parameter(s) before body execution.
 - **Direct Callees:** `dnsapi!GetDnsRpcBindingHandleRef`, `rpcrt4!NdrClientCall3`, `dnsapi!WPP_SF_d`, `dnsapi!TraceRpcException`, `dnsapi!ReleaseDnsRpcBindingHandle`, `dnsapi!ReleaseAndRebindDnsRpcGlobalBindingHandle`
@@ -2820,7 +2820,7 @@ Retrieves well known server property within the DNS client resolver; delegates t
 
 | # | Parameter | Type | Dir | Size (x64/x86) | Description |
 | ---: | :--- | :--- | :---: | :---: | :--- |
-| 0 | `contextValue` | `std::uintptr_t` | `in, opt` | `8/4B` | Value parameter (`std::uintptr_t`) specifying context value. |
+| 0 | `dnsTarget` | `std::uintptr_t` | `in, opt` | `8/4B` | `std::uintptr_t` argument forwarded by `DnsGetWellKnownServerProperty` directly into `NdrClientCall3` (slot 4) during DNS query or adapter configuration processing. |
 | 1 | `value` | `std::int32_t` | `in` | `4/4B` | Value parameter (`std::int32_t`) specifying value. |
 | 2 | `outQword` | `std::uint64_t*` | `out` | `8/4B` | Pointer (`std::uint64_t*`) to caller-supplied storage receiving out qword on output. |
 
@@ -2836,7 +2836,7 @@ if (res.has_value()) { /* consume *res */ }
 
 **Kind:** `Function` | **Ordinal:** `135` | **RVA:** `0x83040` | **CC:** `stdcall` | **x86 stack:** `16B`
 
-Retrieves well known servers within the DNS client resolver; delegates to `dnsapi!GetDnsRpcBindingHandleRef`, `dnsapi!ReleaseAndRebindDnsRpcGlobalBindingHandle`, `rpcrt4!NdrClientCall3`, `dnsapi!TraceRpcException`.
+Routine `DnsGetWellKnownServers` in the Windows DNS client library (`dnsapi.dll`) retrieves well known servers; invokes `dnsapi!GetDnsRpcBindingHandleRef`, `dnsapi!ReleaseAndRebindDnsRpcGlobalBindingHandle`, `rpcrt4!NdrClientCall3`.
 
 - **Internal Behavior / Modes:** Marshals arguments over RPC client stub (`NdrClientCall*`); Validates nullable/required pointer parameter(s) before body execution.
 - **Direct Callees:** `dnsapi!GetDnsRpcBindingHandleRef`, `dnsapi!ReleaseAndRebindDnsRpcGlobalBindingHandle`, `rpcrt4!NdrClientCall3`, `dnsapi!WPP_SF_d`, `dnsapi!TraceRpcException`, `dnsapi!ReleaseDnsRpcBindingHandle`
@@ -2862,7 +2862,7 @@ if (res.has_value()) { /* consume *res */ }
 
 **Kind:** `Function` | **Ordinal:** `136` | **RVA:** `0x94C80` | **CC:** `stdcall` | **x86 stack:** `16B`
 
-Retrieves zt client cert config within the DNS client resolver; delegates to `ucrtbase!memset`, `dnsapi!Dns_GetCallerBinary`, `dnsapi!_tlgCreate1Sz_wchar_t`, `dnsapi!GetDnsRpcBindingHandleRef`.
+Routine `DnsGetZtClientCertConfig` in the Windows DNS client library (`dnsapi.dll`) retrieves zt client certificate config; invokes `ucrtbase!memset`, `dnsapi!Dns_GetCallerBinary`, `dnsapi!_tlgCreate1Sz_wchar_t`.
 
 - **Internal Behavior / Modes:** Marshals arguments over RPC client stub (`NdrClientCall*`); Emits ETW / TraceLogging telemetry event(s).
 - **Direct Callees:** `ucrtbase!memset`, `dnsapi!Dns_GetCallerBinary`, `dnsapi!_tlgCreate1Sz_wchar_t`, `dnsapi!_tlgWriteAgg`, `dnsapi!GetDnsRpcBindingHandleRef`, `dnsapi!ReleaseAndRebindDnsRpcGlobalBindingHandle`, `rpcrt4!NdrClientCall3`, `dnsapi!WPP_SF_d`, `dnsapi!TraceRpcException`, `dnsapi!ReleaseDnsRpcBindingHandle`
@@ -2888,7 +2888,7 @@ if (res.has_value()) { /* consume *res */ }
 
 **Kind:** `Function` | **Ordinal:** `137` | **RVA:** `0x94FB0` | **CC:** `stdcall` | **x86 stack:** `12B`
 
-Retrieves zt config within the DNS client resolver; delegates to `ucrtbase!memset`, `dnsapi!Dns_GetCallerBinary`, `dnsapi!_tlgCreate1Sz_wchar_t`, `dnsapi!Dns_Allocate`; reaches syscall(s) `NtAlertThreadByThreadIdEx`, `NtAllocateVirtualMemory`, `NtContinueEx`.
+Routine `DnsGetZtConfig` in the Windows DNS client library (`dnsapi.dll`) retrieves zt config; invokes `dnsapi!WPP_SF_ddq`, `ucrtbase!memset`, `dnsapi!Dns_GetCallerBinary`; reaches syscall(s) `NtAlertThreadByThreadIdEx`, `NtAllocateVirtualMemory`.
 
 - **Internal Behavior / Modes:** Marshals arguments over RPC client stub (`NdrClientCall*`); Emits ETW / TraceLogging telemetry event(s).
 - **Direct Callees:** `dnsapi!WPP_SF_ddq`, `ucrtbase!memset`, `dnsapi!Dns_GetCallerBinary`, `dnsapi!_tlgCreate1Sz_wchar_t`, `dnsapi!_tlgWriteAgg`, `dnsapi!Dns_Allocate`, `dnsapi!GetDnsRpcBindingHandleRef`, `dnsapi!ReleaseAndRebindDnsRpcGlobalBindingHandle`, `rpcrt4!NdrClientCall3`, `dnsapi!WPP_SF_d`
@@ -2914,7 +2914,7 @@ if (res.has_value()) { /* consume *res */ }
 
 **Kind:** `Function` | **Ordinal:** `138` | **RVA:** `0x95310` | **CC:** `stdcall` | **x86 stack:** `8B`
 
-Retrieves zt filter ids within the DNS client resolver; delegates to `dnsapi!GetDnsRpcBindingHandleRef`, `dnsapi!ReleaseAndRebindDnsRpcGlobalBindingHandle`, `rpcrt4!NdrClientCall3`, `dnsapi!TraceRpcException`.
+Routine `DnsGetZtFilterIds` in the Windows DNS client library (`dnsapi.dll`) retrieves zt filter ids; invokes `dnsapi!GetDnsRpcBindingHandleRef`, `dnsapi!ReleaseAndRebindDnsRpcGlobalBindingHandle`, `rpcrt4!NdrClientCall3`.
 
 - **Internal Behavior / Modes:** Marshals arguments over RPC client stub (`NdrClientCall*`); Validates nullable/required pointer parameter(s) before body execution.
 - **Direct Callees:** `dnsapi!GetDnsRpcBindingHandleRef`, `dnsapi!ReleaseAndRebindDnsRpcGlobalBindingHandle`, `rpcrt4!NdrClientCall3`, `dnsapi!WPP_SF_d`, `dnsapi!TraceRpcException`, `dnsapi!ReleaseDnsRpcBindingHandle`
@@ -2922,8 +2922,8 @@ Retrieves zt filter ids within the DNS client resolver; delegates to `dnsapi!Get
 
 | # | Parameter | Type | Dir | Size (x64/x86) | Description |
 | ---: | :--- | :--- | :---: | :---: | :--- |
-| 0 | `contextValue` | `std::uintptr_t` | `in, opt` | `8/4B` | Value parameter (`std::uintptr_t`) specifying context value. |
-| 1 | `contextValue2` | `std::uintptr_t` | `in, opt` | `8/4B` | Value parameter (`std::uintptr_t`) specifying context value2. |
+| 0 | `dnsTarget` | `std::uintptr_t` | `in, opt` | `8/4B` | `std::uintptr_t` argument forwarded by `DnsGetZtFilterIds` directly into `NdrClientCall3` (slot 4) during DNS query or adapter configuration processing. |
+| 1 | `dnsAttribute` | `std::uintptr_t` | `in, opt` | `8/4B` | `std::uintptr_t` argument forwarded by `DnsGetZtFilterIds` directly into `NdrClientCall3` (slot 5) during DNS query or adapter configuration processing. |
 
 - **Returns:** `std::uint32_t`: Win32/RPC/DNS status code (`0` = `ERROR_SUCCESS`) or boolean/count.
 - **Status and boundary behavior** Propagates return/error status from invoked callee(s).
@@ -2936,7 +2936,7 @@ if (res.has_value()) { /* consume *res */ }
 
 **Kind:** `Function` | **Ordinal:** `139` | **RVA:** `0x95470` | **CC:** `stdcall` | **x86 stack:** `24B`
 
-Retrieves zt rules within the DNS client resolver; delegates to `ucrtbase!memset`, `dnsapi!Dns_GetCallerBinary`, `dnsapi!_tlgCreate1Sz_wchar_t`, `dnsapi!GetDnsRpcBindingHandleRef`.
+Routine `DnsGetZtRules` in the Windows DNS client library (`dnsapi.dll`) retrieves zt rules; invokes `ucrtbase!memset`, `dnsapi!Dns_GetCallerBinary`, `dnsapi!_tlgCreate1Sz_wchar_t`.
 
 - **Internal Behavior / Modes:** Marshals arguments over RPC client stub (`NdrClientCall*`); Emits ETW / TraceLogging telemetry event(s).
 - **Direct Callees:** `ucrtbase!memset`, `dnsapi!Dns_GetCallerBinary`, `dnsapi!_tlgCreate1Sz_wchar_t`, `dnsapi!_tlgWriteAgg`, `dnsapi!GetDnsRpcBindingHandleRef`, `dnsapi!ReleaseAndRebindDnsRpcGlobalBindingHandle`, `rpcrt4!NdrClientCall3`, `dnsapi!WPP_SF_d`, `dnsapi!TraceRpcException`, `dnsapi!ReleaseDnsRpcBindingHandle`
@@ -2964,7 +2964,7 @@ if (res.has_value()) { /* consume *res */ }
 
 **Kind:** `Function` | **Ordinal:** `140` | **RVA:** `0x957C0` | **CC:** `stdcall` | **Min Build:** `26340`
 
-Retrieves zt settings within the DNS client resolver; delegates to `dnsapi!GetDnsRpcBindingHandleRef`, `dnsapi!ReleaseAndRebindDnsRpcGlobalBindingHandle`, `rpcrt4!NdrClientCall3`, `dnsapi!TraceRpcException`.
+Routine `DnsGetZtSettings` in the Windows DNS client library (`dnsapi.dll`) retrieves zt settings; invokes `dnsapi!GetDnsRpcBindingHandleRef`, `dnsapi!ReleaseAndRebindDnsRpcGlobalBindingHandle`, `rpcrt4!NdrClientCall3`.
 
 - **Internal Behavior / Modes:** Marshals arguments over RPC client stub (`NdrClientCall*`); Validates nullable/required pointer parameter(s) before body execution.
 - **Direct Callees:** `dnsapi!GetDnsRpcBindingHandleRef`, `dnsapi!ReleaseAndRebindDnsRpcGlobalBindingHandle`, `rpcrt4!NdrClientCall3`, `dnsapi!WPP_SF_d`, `dnsapi!TraceRpcException`, `dnsapi!ReleaseDnsRpcBindingHandle`
@@ -2990,7 +2990,7 @@ if (res.has_value()) { /* consume *res */ }
 
 **Kind:** `Function` | **Ordinal:** `141` | **RVA:** `0x959B0` | **CC:** `stdcall` | **x86 stack:** `20B`
 
-Retrieves zt trusted ca within the DNS client resolver; delegates to `ucrtbase!memset`, `dnsapi!Dns_GetCallerBinary`, `dnsapi!_tlgCreate1Sz_wchar_t`, `dnsapi!GetDnsRpcBindingHandleRef`.
+Routine `DnsGetZtTrustedCa` in the Windows DNS client library (`dnsapi.dll`) retrieves zt trusted ca; invokes `ucrtbase!memset`, `dnsapi!Dns_GetCallerBinary`, `dnsapi!_tlgCreate1Sz_wchar_t`.
 
 - **Internal Behavior / Modes:** Marshals arguments over RPC client stub (`NdrClientCall*`); Emits ETW / TraceLogging telemetry event(s).
 - **Direct Callees:** `ucrtbase!memset`, `dnsapi!Dns_GetCallerBinary`, `dnsapi!_tlgCreate1Sz_wchar_t`, `dnsapi!_tlgWriteAgg`, `dnsapi!GetDnsRpcBindingHandleRef`, `dnsapi!ReleaseAndRebindDnsRpcGlobalBindingHandle`, `rpcrt4!NdrClientCall3`, `dnsapi!WPP_SF_d`, `dnsapi!TraceRpcException`, `dnsapi!ReleaseDnsRpcBindingHandle`
@@ -3016,7 +3016,7 @@ if (res.has_value()) { /* consume *res */ }
 
 **Kind:** `Function` | **Ordinal:** `142` | **RVA:** `0x95CD0` | **CC:** `stdcall` | **x86 stack:** `24B`
 
-Retrieves zt trusted servers within the DNS client resolver; delegates to `ucrtbase!memset`, `dnsapi!Dns_GetCallerBinary`, `dnsapi!_tlgCreate1Sz_wchar_t`, `dnsapi!GetDnsRpcBindingHandleRef`.
+Routine `DnsGetZtTrustedServers` in the Windows DNS client library (`dnsapi.dll`) retrieves zt trusted servers; invokes `ucrtbase!memset`, `dnsapi!Dns_GetCallerBinary`, `dnsapi!_tlgCreate1Sz_wchar_t`.
 
 - **Internal Behavior / Modes:** Marshals arguments over RPC client stub (`NdrClientCall*`); Emits ETW / TraceLogging telemetry event(s).
 - **Direct Callees:** `ucrtbase!memset`, `dnsapi!Dns_GetCallerBinary`, `dnsapi!_tlgCreate1Sz_wchar_t`, `dnsapi!_tlgWriteAgg`, `dnsapi!GetDnsRpcBindingHandleRef`, `dnsapi!ReleaseAndRebindDnsRpcGlobalBindingHandle`, `rpcrt4!NdrClientCall3`, `dnsapi!WPP_SF_d`, `dnsapi!TraceRpcException`, `dnsapi!ReleaseDnsRpcBindingHandle`
@@ -3058,7 +3058,7 @@ const auto address = CbNt::Layers::DnsApi::ResolveDnsGlobalsData().value();
 
 **Kind:** `Function` | **Ordinal:** `144` | **RVA:** `0x837D0` | **CC:** `stdcall` | **x86 stack:** `20B`
 
-Executes DNS client resolver `ip6 address to reverse name w` operation in `dnsapi.dll` (UTF-16 wide-character variant); delegates to `dnsapi!Dns_Ip6AddressToReverseName_W`.
+Routine `DnsIp6AddressToReverseNameW` in the Windows DNS client library (`dnsapi.dll`) implements IP 6 address to reverse name (UTF-16 wide-character variant); invokes `dnsapi!Dns_Ip6AddressToReverseName_W`.
 
 - **Internal Behavior / Modes:** Thin forwarding/tail-call wrapper delegating directly to inner implementation.
 - **Direct Callees:** `dnsapi!Dns_Ip6AddressToReverseName_W`
@@ -3082,7 +3082,7 @@ if (res.has_value() && (*res != nullptr)) { /* consume *res */ }
 
 **Kind:** `Function` | **Ordinal:** `145` | **RVA:** `0x7BFA0` | **CC:** `stdcall` | **x86 stack:** `8B`
 
-Executes DNS client resolver `ip6 reverse name to address w` operation in `dnsapi.dll` (UTF-16 wide-character variant); delegates to `ucrtbase!memset`, `ucrtbase!_o__wcsnicmp`, `iphlpapi!ParseNetworkString`; reaches syscall(s) `NtAlertThreadByThreadIdEx`, `NtQueryVirtualMemory`, `NtSetInformationThread`.
+Routine `DnsIp6ReverseNameToAddressW` in the Windows DNS client library (`dnsapi.dll`) implements IP 6 reverse name to address (UTF-16 wide-character variant); invokes `ucrtbase!memset`, `ucrtbase!_o__wcsnicmp`, `iphlpapi!ParseNetworkString`; reaches syscall(s) `NtAlertThreadByThreadIdEx`, `NtQueryVirtualMemory`.
 
 - **Internal Behavior / Modes:** Validates nullable/required pointer parameter(s) before body execution.
 - **Direct Callees:** `ucrtbase!memset`, `ucrtbase!_o__wcsnicmp`, `iphlpapi!ParseNetworkString`, `dnsapi!WPP_SF_`, `dnsapi!WPP_SF_S`
@@ -3168,7 +3168,7 @@ const auto entry = CbNt::Layers::DnsApi::ResolveDnsIsAMailboxType();
 
 **Kind:** `Function` | **Ordinal:** `149` | **RVA:** `0x83800` | **CC:** `stdcall` | **x86 stack:** `16B`
 
-Tests whether flat record within the DNS client resolver; invoked by `dnsrslvr!DnsZtRecordCountIpAddresses`, `dnsrslvr!FillZtAddressesFromSVCBandHTTPSRecord`.
+Routine `DnsIsFlatRecord` in the Windows DNS client library (`dnsapi.dll`) tests whether flat record; invokes `dnsapi!WPP_SF_Dl`, `dnsapi!WPP_SF_Di`.
 
 - **Internal Behavior / Modes:** Validates nullable/required pointer parameter(s) before body execution.
 - **Direct Callees:** `dnsapi!WPP_SF_Dl`, `dnsapi!WPP_SF_Di`
@@ -3254,7 +3254,7 @@ const auto entry = CbNt::Layers::DnsApi::ResolveDnsIsStringCountValidForTextType
 
 **Kind:** `Function` | **Ordinal:** `10` | **RVA:** `0x831E0` | **CC:** `stdcall` | **x86 stack:** `0B`
 
-Tests whether zt enabled within the DNS client resolver; delegates to `dnsapi!DnsGetZtSettings`, `dnsapi!DnsGetZtConfig`, `dnsapi!DnsFreeZtSettings`, `dnsapi!DnsFreeZtConfig`; reaches syscall(s) `NtAlertThreadByThreadIdEx`, `NtAllocateVirtualMemory`, `NtContinueEx`.
+Routine `DnsIsZtEnabled` in the Windows DNS client library (`dnsapi.dll`) tests whether zt enabled; invokes `dnsapi!WPP_SF_`, `dnsapi!DnsGetZtSettings`, `dnsapi!DnsGetZtConfig`; reaches syscall(s) `NtAlertThreadByThreadIdEx`, `NtAllocateVirtualMemory`.
 
 - **Internal Behavior / Modes:** Validates nullable/required pointer parameter(s) before body execution.
 - **Direct Callees:** `dnsapi!WPP_SF_`, `dnsapi!DnsGetZtSettings`, `dnsapi!DnsGetZtConfig`, `dnsapi!WPP_SF_d`, `dnsapi!DnsFreeZtSettings`, `dnsapi!DnsFreeZtConfig`
@@ -3272,7 +3272,7 @@ if (res.has_value() && (*res != 0)) { /* consume *res */ }
 
 **Kind:** `Function` | **Ordinal:** `153` | **RVA:** `0x9D5E0` | **CC:** `stdcall` | **x86 stack:** `16B`
 
-Logs event within the DNS client resolver; delegates to `dnsapi!Dns_IsCallerDns`, `ucrtbase!memset`, `dnsapi!Dns_GetCallerBinary`, `dnsapi!_tlgCreate1Sz_wchar_t`; reaches syscall(s) `NtAllocateVirtualMemory`, `NtQueryInformationToken`, `NtQueryPerformanceCounter`.
+Routine `DnsLogEvent` in the Windows DNS client library (`dnsapi.dll`) records event; invokes `dnsapi!Dns_IsCallerDns`, `ucrtbase!memset`, `dnsapi!Dns_GetCallerBinary`; reaches syscall(s) `NtAllocateVirtualMemory`, `NtQueryInformationToken`.
 
 - **Internal Behavior / Modes:** Emits ETW / TraceLogging telemetry event(s); Validates nullable/required pointer parameter(s) before body execution.
 - **Direct Callees:** `dnsapi!Dns_IsCallerDns`, `ucrtbase!memset`, `dnsapi!Dns_GetCallerBinary`, `dnsapi!_tlgCreate1Sz_wchar_t`, `dnsapi!_tlgWriteAgg`, `ntdll!EtwEventEnabled`, `ntdll!EtwEventWrite`, `dnsapi!WPP_SF_d`
@@ -3398,7 +3398,7 @@ if (res.has_value() && (*res != 0)) { /* consume *res */ }
 
 **Kind:** `Function` | **Ordinal:** `158` | **RVA:** `0x83890` | **CC:** `stdcall` | **x86 stack:** `12B`
 
-Executes DNS client resolver `name compare ex a` operation in `dnsapi.dll`; delegates to `ucrtbase!memset`, `dnsapi!Dns_GetCallerBinary`, `dnsapi!_tlgCreate1Sz_wchar_t`, `dnsapi!Dns_NameCompareEx`.
+Routine `DnsNameCompareEx_A` in the Windows DNS client library (`dnsapi.dll`) implements name compare extended (ANSI); invokes `ucrtbase!memset`, `dnsapi!Dns_GetCallerBinary`, `dnsapi!_tlgCreate1Sz_wchar_t`.
 
 - **Internal Behavior / Modes:** Emits ETW / TraceLogging telemetry event(s); Validates nullable/required pointer parameter(s) before body execution.
 - **Direct Callees:** `ucrtbase!memset`, `dnsapi!Dns_GetCallerBinary`, `dnsapi!_tlgCreate1Sz_wchar_t`, `dnsapi!_tlgWriteAgg`, `dnsapi!Dns_NameCompareEx`
@@ -3421,7 +3421,7 @@ if (res.has_value() && (*res != 0)) { /* consume *res */ }
 
 **Kind:** `Function` | **Ordinal:** `159` | **RVA:** `0x83A10` | **CC:** `stdcall` | **x86 stack:** `12B`
 
-Executes DNS client resolver `name compare ex utf8` operation in `dnsapi.dll`; delegates to `ucrtbase!memset`, `dnsapi!Dns_GetCallerBinary`, `dnsapi!_tlgCreate1Sz_wchar_t`, `dnsapi!Dns_NameCompareEx`.
+Routine `DnsNameCompareEx_UTF8` in the Windows DNS client library (`dnsapi.dll`) implements name compare extended 8; invokes `ucrtbase!memset`, `dnsapi!Dns_GetCallerBinary`, `dnsapi!_tlgCreate1Sz_wchar_t`.
 
 - **Internal Behavior / Modes:** Emits ETW / TraceLogging telemetry event(s); Validates nullable/required pointer parameter(s) before body execution.
 - **Direct Callees:** `ucrtbase!memset`, `dnsapi!Dns_GetCallerBinary`, `dnsapi!_tlgCreate1Sz_wchar_t`, `dnsapi!_tlgWriteAgg`, `dnsapi!Dns_NameCompareEx`
@@ -3444,7 +3444,7 @@ if (res.has_value() && (*res != 0)) { /* consume *res */ }
 
 **Kind:** `Function` | **Ordinal:** `160` | **RVA:** `0x83B90` | **CC:** `stdcall` | **x86 stack:** `12B`
 
-Executes DNS client resolver `name compare ex w` operation in `dnsapi.dll`; delegates to `dnsapi!Dns_NameCompareEx`.
+Routine `DnsNameCompareEx_W` in the Windows DNS client library (`dnsapi.dll`) implements name compare extended (UTF-16); invokes `dnsapi!Dns_NameCompareEx`.
 
 - **Internal Behavior / Modes:** Thin forwarding/tail-call wrapper delegating directly to inner implementation.
 - **Direct Callees:** `dnsapi!Dns_NameCompareEx`
@@ -3455,7 +3455,7 @@ Executes DNS client resolver `name compare ex w` operation in `dnsapi.dll`; dele
 | ---: | :--- | :--- | :---: | :---: | :--- |
 | 0 | `wideCharStr` | `const wchar_t*` | `in` | `8/4B` | Pointer to a null-terminated UTF-16LE wide string specifying wide char str. |
 | 1 | `string2` | `const wchar_t*` | `in` | `8/4B` | Pointer to a null-terminated UTF-16LE wide string specifying string2. |
-| 2 | `contextValue` | `std::uintptr_t` | `in, opt` | `8/4B` | Value parameter (`std::uintptr_t`) specifying context value. |
+| 2 | `dnsControl` | `std::uintptr_t` | `in, opt` | `8/4B` | `std::uintptr_t` argument forwarded by `DnsNameCompareEx_W` directly into `Dns_NameCompareEx` (slot 2) during DNS query or adapter configuration processing. |
 
 - **Returns:** Returns `std::uintptr_t`.
 - **Status and boundary behavior** Propagates return/error status from invoked callee(s).
@@ -3490,7 +3490,7 @@ if (res.has_value() && (*res != 0)) { /* consume *res */ }
 
 **Kind:** `Function` | **Ordinal:** `162` | **RVA:** `0x67490` | **CC:** `stdcall` | **x86 stack:** `8B`
 
-Executes DNS client resolver `name compare utf8` operation in `dnsapi.dll`; delegates to `dnsapi!Dns_StringCopy`, `kernelbase!CompareStringW`; reaches syscall(s) `NtAlertThreadByThreadIdEx`, `NtTerminateProcess`, `NtWaitForAlertByThreadId`.
+Routine `DnsNameCompare_UTF8` in the Windows DNS client library (`dnsapi.dll`) implements name compare 8; invokes `dnsapi!Dns_StringCopy`, `kernelbase!CompareStringW`; reaches syscall(s) `NtAlertThreadByThreadIdEx`, `NtTerminateProcess`.
 
 - **Internal Behavior / Modes:** Validates nullable/required pointer parameter(s) before body execution.
 - **Direct Callees:** `dnsapi!Dns_StringCopy`, `kernelbase!CompareStringW`
@@ -3632,7 +3632,7 @@ const auto entry = CbNt::Layers::DnsApi::ResolveDnsNetworkInformation_CreateFrom
 
 **Kind:** `Function` | **Ordinal:** `168` | **RVA:** `0xA9870` | **CC:** `stdcall` | **x86 stack:** `0B`
 
-Delivers notification for proxy config change private within the DNS client resolver; delegates to `dnsapi!Dns_IsCallerDns`, `ucrtbase!memset`, `dnsapi!Dns_GetCallerBinary`, `dnsapi!_tlgCreate1Sz_wchar_t`; reaches syscall(s) `NtTraceEvent`, `NtUpdateWnfStateData`, `NtAlertThreadByThreadIdEx`.
+Routine `DnsNotifyProxyConfigChangePrivate` in the Windows DNS client library (`dnsapi.dll`) dispatches notification for proxy config change private; invokes `dnsapi!WPP_SF_`, `dnsapi!Dns_IsCallerDns`, `ucrtbase!memset`; reaches syscall(s) `NtTraceEvent`, `NtUpdateWnfStateData`.
 
 - **Internal Behavior / Modes:** Emits ETW / TraceLogging telemetry event(s); Validates nullable/required pointer parameter(s) before body execution.
 - **Synchronization / Locks:** `Interlocked Atomic`
@@ -3652,7 +3652,7 @@ if (res.has_value() && (*res != 0)) { /* consume *res */ }
 
 **Kind:** `Function` | **Ordinal:** `169` | **RVA:** `0x5CA90` | **CC:** `stdcall` | **x86 stack:** `8B`
 
-Delivers notification for resolver within the DNS client resolver; delegates to `dnsapi!Dns_SendServiceControl`, `dnsapi!Dns_IsMicrosoftDnsServer`, `kernelbase!GetTickCount`, `kernelbase!Sleep`; reaches syscall(s) `NtAlertThreadByThreadIdEx`, `NtQueryVirtualMemory`, `NtSetInformationThread`.
+Routine `DnsNotifyResolver` in the Windows DNS client library (`dnsapi.dll`) dispatches notification for resolver; invokes `dnsapi!Dns_SendServiceControl`, `dnsapi!Dns_IsMicrosoftDnsServer`, `kernelbase!GetTickCount`; reaches syscall(s) `NtAlertThreadByThreadIdEx`, `NtQueryVirtualMemory`.
 
 - **Internal Behavior / Modes:** Validates nullable/required pointer parameter(s) before body execution.
 - **Direct Callees:** `dnsapi!Dns_SendServiceControl`, `dnsapi!Dns_IsMicrosoftDnsServer`, `kernelbase!GetTickCount`, `dnsapi!WPP_SF_Dqd`, `kernelbase!Sleep`
@@ -3697,7 +3697,7 @@ const auto entry = CbNt::Layers::DnsApi::ResolveDnsNotifyResolverClusterIp();
 
 **Kind:** `Function` | **Ordinal:** `171` | **RVA:** `0x65A20` | **CC:** `stdcall` | **x86 stack:** `16B`
 
-Delivers notification for resolver ex within the DNS client resolver; delegates to `dnsapi!DnsResolverOp`.
+Routine `DnsNotifyResolverEx` in the Windows DNS client library (`dnsapi.dll`) dispatches notification for resolver extended; invokes `dnsapi!DnsResolverOp`, `dnsapi!WPP_SF_DDDq`.
 
 - **Internal Behavior / Modes:** Thin forwarding/tail-call wrapper delegating directly to inner implementation.
 - **Direct Callees:** `dnsapi!DnsResolverOp`, `dnsapi!WPP_SF_DDDq`
@@ -3706,10 +3706,10 @@ Delivers notification for resolver ex within the DNS client resolver; delegates 
 
 | # | Parameter | Type | Dir | Size (x64/x86) | Description |
 | ---: | :--- | :--- | :---: | :---: | :--- |
-| 0 | `contextValue` | `std::uintptr_t` | `in, opt` | `8/4B` | Value parameter (`std::uintptr_t`) specifying context value. |
-| 1 | `contextValue2` | `std::uintptr_t` | `in, opt` | `8/4B` | Value parameter (`std::uintptr_t`) specifying context value2. |
-| 2 | `contextValue3` | `std::uintptr_t` | `in, opt` | `8/4B` | Value parameter (`std::uintptr_t`) specifying context value3. |
-| 3 | `contextValue4` | `std::uintptr_t` | `in, opt` | `8/4B` | Value parameter (`std::uintptr_t`) specifying context value4. |
+| 0 | `__int64` | `std::uintptr_t` | `in, opt` | `8/4B` | `std::uintptr_t` argument forwarded by `DnsNotifyResolverEx` directly into `DnsResolverOp` (slot 0) during DNS query or adapter configuration processing. |
+| 1 | `__int64Primary` | `std::uintptr_t` | `in, opt` | `8/4B` | `std::uintptr_t` argument forwarded by `DnsNotifyResolverEx` directly into `DnsResolverOp` (slot 1) during DNS query or adapter configuration processing. |
+| 2 | `__int64Secondary` | `std::uintptr_t` | `in, opt` | `8/4B` | `std::uintptr_t` argument (`__int64Secondary`) recovered from cross-module export declaration for DNS query or adapter configuration routine `DnsNotifyResolverEx`. |
+| 3 | `__int64Tertiary` | `std::uintptr_t` | `in, opt` | `8/4B` | `std::uintptr_t` argument (`__int64Tertiary`) recovered from cross-module export declaration for DNS query or adapter configuration routine `DnsNotifyResolverEx`. |
 
 - **Returns:** `std::uint32_t`: Win32/RPC/DNS status code (`0` = `ERROR_SUCCESS`) or boolean/count.
 - **Status and boundary behavior** Propagates return/error status from invoked callee(s).
@@ -3751,7 +3751,7 @@ if (res.has_value() && (*res != 0)) { /* consume *res */ }
 
 **Kind:** `Function` | **Ordinal:** `173` | **RVA:** `0x6BCB0` | **CC:** `stdcall` | **x86 stack:** `12B`
 
-Queries config alloc ex within the DNS client resolver; delegates to `dnsapi!DnsQueryConfig`, `dnsapi!DnsGetConfigRpc`, `dnsapi!Dns_GetNetinfoProperties`, `dnsapi!Config_GetSearchList`; reaches syscall(s) `NtAlertThreadByThreadIdEx`, `NtAllocateVirtualMemory`, `NtContinueEx`; propagates failure codes via `SetLastError()`.
+Routine `DnsQueryConfigAllocEx` in the Windows DNS client library (`dnsapi.dll`) queries config alloc extended; invokes `dnsapi!WPP_SF_dDSd`, `dnsapi!DnsQueryConfig`, `dnsapi!DnsGetConfigRpc`; reaches syscall(s) `NtAlertThreadByThreadIdEx`, `NtAllocateVirtualMemory`.
 
 - **Internal Behavior / Modes:** Dispatches `switch (Config)` across 4 case(s) (incl. `65539`, `65860`, `65861`, `66048`); Reports failure details via thread-local `SetLastError` / `RtlSetLastWin32Error`.
 - **Direct Callees:** `dnsapi!WPP_SF_dDSd`, `dnsapi!DnsQueryConfig`, `dnsapi!DnsGetConfigRpc`, `dnsapi!Dns_GetNetinfoProperties`, `dnsapi!Config_GetSearchList`, `dnsapi!DnsFreeConfigRpc`, `ntdll!RtlSetLastWin32Error`
@@ -3763,7 +3763,7 @@ Queries config alloc ex within the DNS client resolver; delegates to `dnsapi!Dns
 | ---: | :--- | :--- | :---: | :---: | :--- |
 | 0 | `config` | `std::uint32_t` | `in` | `4/4B` | Value parameter (`std::uint32_t`) specifying config. |
 | 1 | `pwsAdapterName` | `const wchar_t*` | `in` | `8/4B` | Pointer to a null-terminated UTF-16LE wide string specifying pws adapter name. |
-| 2 | `contextValue` | `std::uintptr_t` | `in, opt` | `8/4B` | Value parameter (`std::uintptr_t`) specifying context value. |
+| 2 | `dnsControl` | `std::uintptr_t` | `in, opt` | `8/4B` | `std::uintptr_t` DNS query or adapter configuration argument consumed by `DnsQueryConfigAllocEx` when dispatching through `WPP_SF_dDSd`. |
 
 - **Returns:** `std::uintptr_t`: non-zero on success; `0` on failure with `GetLastError()` populated.
 - **Possible Error / Status Codes:** `ERROR_INVALID_PARAMETER`, `ERROR_NOT_ENOUGH_MEMORY`, `STATUS_NO_MEMORY`, `STATUS_SUCCESS`, `STATUS_INVALID_CID`, `STATUS_ACCESS_DENIED`, `STATUS_INFO_LENGTH_MISMATCH`, `STATUS_INVALID_PARAMETER`, `STATUS_PRIVILEGE_NOT_HELD`, `STATUS_PROCESS_IS_TERMINATING`
@@ -3776,7 +3776,7 @@ if (res.has_value()) { /* consume *res */ }
 
 **Kind:** `Function` | **Ordinal:** `174` | **RVA:** `0x56E40` | **CC:** `stdcall` | **x86 stack:** `8B`
 
-Queries config dword within the DNS client resolver; delegates to `dnsapi!Reg_GetDword`.
+Routine `DnsQueryConfigDword` in the Windows DNS client library (`dnsapi.dll`) queries config dword; invokes `dnsapi!WPP_SF_dS`, `dnsapi!Reg_GetDword`, `dnsapi!WPP_SF_DddS`.
 
 - **Internal Behavior / Modes:** Validates nullable/required pointer parameter(s) before body execution.
 - **Direct Callees:** `dnsapi!WPP_SF_dS`, `dnsapi!Reg_GetDword`, `dnsapi!WPP_SF_DddS`
@@ -3884,7 +3884,7 @@ const auto entry = CbNt::Layers::DnsApi::ResolveDnsQueryExW();
 
 **Kind:** `Function` | **Ordinal:** `179` | **RVA:** `0xC0D10` | **CC:** `stdcall` | **x86 stack:** `8B`
 
-Queries raw within the DNS client resolver; delegates to `ucrtbase!memset`, `ntdll!RtlQueryPerformanceCounter`, `dnsapi!DnsRawValidateDnsQueryRawParameters`, `dnsapi!DnsRawExtractQueryInfo`; reaches syscall(s) `NtQueryPerformanceCounter`, `NtAlertThreadByThreadIdEx`, `NtAllocateVirtualMemory`.
+Routine `DnsQueryRaw` in the Windows DNS client library (`dnsapi.dll`) queries raw; invokes `ucrtbase!memset`, `dnsapi!WPP_SF_qq`, `ntdll!RtlQueryPerformanceCounter`; reaches syscall(s) `NtQueryPerformanceCounter`, `NtAlertThreadByThreadIdEx`.
 
 - **Internal Behavior / Modes:** Validates nullable/required pointer parameter(s) before body execution.
 - **Direct Callees:** `ucrtbase!memset`, `dnsapi!WPP_SF_qq`, `ntdll!RtlQueryPerformanceCounter`, `dnsapi!DnsRawValidateDnsQueryRawParameters`, `dnsapi!DnsRawExtractQueryInfo`, `dnsapi!GetCustomServersFromSettings`, `dnsapi!DnsRawCreateQueryResult`, `dnsapi!DnsRawCreatePrivateResult`, `dnsapi!Query_PrivateExW`, `dnsapi!DnsRawStartInlineCompletion`
@@ -3908,7 +3908,7 @@ if (res.has_value() && (*res != 0)) { /* consume *res */ }
 
 **Kind:** `Function` | **Ordinal:** `180` | **RVA:** `0xC10F0` | **CC:** `stdcall` | **x86 stack:** `4B`
 
-Queries raw result free within the DNS client resolver; delegates to `dnsapi!DnsRawFreeQueryRawResultMembers`, `dnsapi!DnsApiFree`; reaches syscall(s) `NtAlertThreadByThreadIdEx`, `NtAllocateVirtualMemory`, `NtContinueEx`.
+Routine `DnsQueryRawResultFree` in the Windows DNS client library (`dnsapi.dll`) queries raw result free; invokes `dnsapi!DnsRawFreeQueryRawResultMembers`, `dnsapi!DnsApiFree`; reaches syscall(s) `NtAlertThreadByThreadIdEx`, `NtAllocateVirtualMemory`.
 
 - **Internal Behavior / Modes:** Validates nullable/required pointer parameter(s) before body execution.
 - **Direct Callees:** `dnsapi!DnsRawFreeQueryRawResultMembers`, `dnsapi!DnsApiFree`
@@ -4041,7 +4041,7 @@ const auto entry = CbNt::Layers::DnsApi::ResolveDnsRecordBuild_UTF8();
 
 **Kind:** `Function` | **Ordinal:** `185` | **RVA:** `0x83BC0` | **CC:** `stdcall` | **x86 stack:** `28B`
 
-Records build w within the DNS client resolver; delegates to `dnsapi!Dns_AllocateRecord`, `dnsapi!DnsPrint_Record`, `dnsapi!Dns_RecordTableIndexForType`, `kernelbase!GetLastError`; reaches syscall(s) `NtAlertThreadByThreadIdEx`, `NtQueryVirtualMemory`, `NtSetInformationThread`; propagates failure codes via `SetLastError()`.
+Routine `DnsRecordBuild_W` in the Windows DNS client library (`dnsapi.dll`) implements record build (UTF-16); invokes `dnsapi!WPP_SF_qSdddd`, `dnsapi!Dns_AllocateRecord`, `dnsapi!DnsPrint_Record`; reaches syscall(s) `NtAlertThreadByThreadIdEx`, `NtQueryVirtualMemory` and returns object handle.
 
 - **Internal Behavior / Modes:** Reports failure details via thread-local `SetLastError` / `RtlSetLastWin32Error`; Validates nullable/required pointer parameter(s) before body execution.
 - **Direct Callees:** `dnsapi!WPP_SF_qSdddd`, `dnsapi!Dns_AllocateRecord`, `dnsapi!DnsPrint_Record`, `dnsapi!Dns_RecordTableIndexForType`, `kernelbase!GetLastError`, `dnsapi!WPP_SF_Dd`, `ntdll!RtlSetLastWin32Error`, `dnsapi!WPP_SF_d`
@@ -4050,13 +4050,13 @@ Records build w within the DNS client resolver; delegates to `dnsapi!Dns_Allocat
 
 | # | Parameter | Type | Dir | Size (x64/x86) | Description |
 | ---: | :--- | :--- | :---: | :---: | :--- |
-| 0 | `contextValue` | `std::uintptr_t` | `in, opt` | `8/4B` | Value parameter (`std::uintptr_t`) specifying context value. |
+| 0 | `__int64` | `std::uintptr_t` | `in, opt` | `8/4B` | `std::uintptr_t` argument forwarded by `DnsRecordBuild_W` directly into `Dns_RecordBuild_W` (slot 0) during DNS query or adapter configuration processing. |
 | 1 | `wideText` | `const wchar_t*` | `in` | `8/4B` | Pointer to a null-terminated UTF-16LE wide string specifying wide text. |
-| 2 | `contextValue2` | `std::uintptr_t` | `in, opt` | `8/4B` | Value parameter (`std::uintptr_t`) specifying context value2. |
+| 2 | `__int64Primary` | `std::uintptr_t` | `in, opt` | `8/4B` | `std::uintptr_t` argument forwarded by `DnsRecordBuild_W` directly into `Dns_RecordBuild_W` (slot 2) during DNS query or adapter configuration processing. |
 | 3 | `value` | `std::int32_t` | `in` | `4/4B` | Value parameter (`std::int32_t`) specifying value. |
 | 4 | `byteValue` | `std::uint8_t` | `in` | `1/1B` | Value parameter (`std::uint8_t`) specifying byte value. |
 | 5 | `flags` | `std::uint32_t` | `in` | `4/4B` | Bitmask or mode selector (`std::uint32_t`) controlling flags behavior. |
-| 6 | `contextValue3` | `std::uintptr_t` | `in, opt` | `8/4B` | Value parameter (`std::uintptr_t`) specifying context value3. |
+| 6 | `__int64Secondary` | `std::uintptr_t` | `in, opt` | `8/4B` | `std::uintptr_t` argument forwarded by `DnsRecordBuild_W` directly into `Dns_RecordBuild_W` (slot 6) during DNS query or adapter configuration processing. |
 
 - **Returns:** `std::uint16_t*`: valid handle/pointer on success; `nullptr` (or `INVALID_HANDLE_VALUE`) on failure with `GetLastError()` set.
 - **Possible Error / Status Codes:** `DNS_ERROR_INVALID_TYPE`, `ERROR_INVALID_DATA`, `STATUS_STACK_BUFFER_OVERRUN`, `STATUS_INVALID_PARAMETER`, `STATUS_NOT_IMPLEMENTED`, `STATUS_RESOURCE_NOT_OWNED`, `STATUS_THREAD_IS_TERMINATING`, `STATUS_SUCCESS`, `STATUS_ACCESS_DENIED`, `STATUS_NOT_SUPPORTED`
@@ -4135,7 +4135,7 @@ if (auto res = CbNt::Layers::DnsApi::InvokeDnsRecordListFree(nullptr, 0U); !res.
 
 **Kind:** `Function` | **Ordinal:** `189` | **RVA:** `0x697B0` | **CC:** `stdcall` | **x86 stack:** `4B`
 
-Records list unmap v4 mapped aaaa in place within the DNS client resolver; delegates to `dnsapi!IP6_IS_ADDR_V4MAPPED`, `dnsapi!Dns_UnmapV4MappedToARecord`.
+Routine `DnsRecordListUnmapV4MappedAAAAInPlace` in the Windows DNS client library (`dnsapi.dll`) implements record list unmap 4 mapped AAAA in place; invokes `dnsapi!IP6_IS_ADDR_V4MAPPED`, `dnsapi!WPP_SF_q`, `dnsapi!Dns_UnmapV4MappedToARecord`.
 
 - **Internal Behavior / Modes:** Executes 2 conditional branch(es) and 1 loop(s) across ~23 decompiled lines.
 - **Direct Callees:** `dnsapi!IP6_IS_ADDR_V4MAPPED`, `dnsapi!WPP_SF_q`, `dnsapi!Dns_UnmapV4MappedToARecord`
@@ -4143,7 +4143,7 @@ Records list unmap v4 mapped aaaa in place within the DNS client resolver; deleg
 
 | # | Parameter | Type | Dir | Size (x64/x86) | Description |
 | ---: | :--- | :--- | :---: | :---: | :--- |
-| 0 | `param` | `std::uintptr_t` | `in` | `8/4B` | Value parameter (`std::uintptr_t`) specifying param. |
+| 0 | `lpMem` | `std::uintptr_t` | `in` | `8/4B` | `std::uintptr_t` argument forwarded by `DnsRecordListUnmapV4MappedAAAAInPlace` directly into `Dns_RecordListUnmapV4MappedAAAAInPlace` (slot 0) during DNS query or adapter configuration processing. |
 
 - **Returns:** Returns `std::uintptr_t`.
 - **Status and boundary behavior** Propagates return/error status from invoked callee(s).
@@ -4332,7 +4332,7 @@ const auto entry = CbNt::Layers::DnsApi::ResolveDnsReleaseContextHandle();
 
 **Kind:** `Function` | **Ordinal:** `198` | **RVA:** `0x64D10` | **CC:** `stdcall` | **x86 stack:** `4B`
 
-Removes nrpt rule within the DNS client resolver; delegates to `ucrtbase!memset`, `ntdll!RtlGetPersistedStateLocation`, `dnsapi!HRESULT_FROM_NTSTATUS`, `dnsapi!StringCbCopyW`; reaches syscall(s) `NtAlertThreadByThreadIdEx`, `NtClose`, `NtOpenKey`.
+Routine `DnsRemoveNrptRule` in the Windows DNS client library (`dnsapi.dll`) removes nrpt rule; invokes `dnsapi!WPP_SF_S`, `ucrtbase!memset`, `dnsapi!WPP_SF_SSSqd`; reaches syscall(s) `NtAlertThreadByThreadIdEx`, `NtClose`.
 
 - **Internal Behavior / Modes:** Handles standard pseudo-handle(s): `HKEY_LOCAL_MACHINE`; Validates nullable/required pointer parameter(s) before body execution.
 - **Direct Callees:** `dnsapi!WPP_SF_S`, `ucrtbase!memset`, `dnsapi!WPP_SF_SSSqd`, `ntdll!RtlGetPersistedStateLocation`, `dnsapi!WPP_SF_SSSd`, `dnsapi!HRESULT_FROM_NTSTATUS`, `dnsapi!StringCbCopyW`, `dnsapi!WPP_SF_d`, `dnsapi!WPP_SF_SSSS`, `dnsapi!WX_WIN32_FROM_HR`
@@ -4355,7 +4355,7 @@ if (res.has_value() && (*res != 0)) { /* consume *res */ }
 
 **Kind:** `Function` | **Ordinal:** `199` | **RVA:** `0x8E3C0` | **CC:** `stdcall` | **x86 stack:** `0B`
 
-Removes registrations within the DNS client resolver; delegates to `ucrtbase!memset`, `dnsapi!Dns_GetCallerBinary`, `dnsapi!_tlgCreate1Sz_wchar_t`.
+Routine `DnsRemoveRegistrations` in the Windows DNS client library (`dnsapi.dll`) removes registrations; invokes `ucrtbase!memset`, `dnsapi!Dns_GetCallerBinary`, `dnsapi!_tlgCreate1Sz_wchar_t`.
 
 - **Internal Behavior / Modes:** Emits ETW / TraceLogging telemetry event(s); Validates nullable/required pointer parameter(s) before body execution.
 - **Direct Callees:** `ucrtbase!memset`, `dnsapi!Dns_GetCallerBinary`, `dnsapi!_tlgCreate1Sz_wchar_t`, `dnsapi!_tlgWriteAgg`
@@ -4472,7 +4472,7 @@ const auto entry = CbNt::Layers::DnsApi::ResolveDnsResetQueryRetryTimeouts();
 
 **Kind:** `Function` | **Ordinal:** `204` | **RVA:** `0x420F0` | **CC:** `stdcall` | **x86 stack:** `12B`
 
-Executes DNS client resolver `resolver op` operation in `dnsapi.dll`; delegates to `dnsapi!GetDnsRpcBindingHandleRef`, `rpcrt4!NdrClientCall3`, `dnsapi!TraceRpcException`, `dnsapi!ReleaseDnsRpcBindingHandle`.
+Routine `DnsResolverOp` in the Windows DNS client library (`dnsapi.dll`) implements resolver op; invokes `dnsapi!GetDnsRpcBindingHandleRef`, `rpcrt4!NdrClientCall3`, `dnsapi!WPP_SF_d`.
 
 - **Internal Behavior / Modes:** Marshals arguments over RPC client stub (`NdrClientCall*`); Validates nullable/required pointer parameter(s) before body execution.
 - **Direct Callees:** `dnsapi!GetDnsRpcBindingHandleRef`, `rpcrt4!NdrClientCall3`, `dnsapi!WPP_SF_d`, `dnsapi!TraceRpcException`, `dnsapi!ReleaseDnsRpcBindingHandle`, `dnsapi!WPP_SF_DDS`, `dnsapi!ReleaseAndRebindDnsRpcGlobalBindingHandle`
@@ -4481,8 +4481,8 @@ Executes DNS client resolver `resolver op` operation in `dnsapi.dll`; delegates 
 
 | # | Parameter | Type | Dir | Size (x64/x86) | Description |
 | ---: | :--- | :--- | :---: | :---: | :--- |
-| 0 | `contextValue` | `std::uintptr_t` | `in, opt` | `8/4B` | Value parameter (`std::uintptr_t`) specifying context value. |
-| 1 | `contextValue2` | `std::uintptr_t` | `in, opt` | `8/4B` | Value parameter (`std::uintptr_t`) specifying context value2. |
+| 0 | `dnsSubject` | `std::uintptr_t` | `in, opt` | `8/4B` | `std::uintptr_t` DNS query or adapter configuration argument consumed by `DnsResolverOp` when dispatching through `GetDnsRpcBindingHandleRef`. |
+| 1 | `ch` | `std::uintptr_t` | `in, opt` | `8/4B` | `std::uintptr_t` argument (`ch`) recovered from binary symbol analysis for DNS query or adapter configuration routine `DnsResolverOp`. |
 | 2 | `wideText` | `const wchar_t*` | `in` | `8/4B` | Pointer to a null-terminated UTF-16LE wide string specifying wide text. |
 
 - **Returns:** `std::uint32_t`: Win32/RPC/DNS status code (`0` = `ERROR_SUCCESS`) or boolean/count.
@@ -4496,7 +4496,7 @@ if (res.has_value()) { /* consume *res */ }
 
 **Kind:** `Function` | **Ordinal:** `205` | **RVA:** `0x44DB0` | **CC:** `stdcall` | **x86 stack:** `32B`
 
-Executes DNS client resolver `resolver query hvsi` operation in `dnsapi.dll`; delegates to `ntdll!RtlQueryPerformanceCounter`, `dnsapi!SyncResolverQueryRpc`, `dnsapi!Dns_FreeMsgBufRpc`, `dnsapi!Trace_LogQueryDuration`; reaches syscall(s) `NtQueryPerformanceCounter`.
+Routine `DnsResolverQueryHvsi` in the Windows DNS client library (`dnsapi.dll`) implements resolver query hvsi; invokes `ntdll!RtlQueryPerformanceCounter`, `dnsapi!WPP_SF_SDDDD`, `dnsapi!SyncResolverQueryRpc`; reaches syscall(s) `NtQueryPerformanceCounter`.
 
 - **Internal Behavior / Modes:** Validates nullable/required pointer parameter(s) before body execution.
 - **Direct Callees:** `ntdll!RtlQueryPerformanceCounter`, `dnsapi!WPP_SF_SDDDD`, `dnsapi!SyncResolverQueryRpc`, `dnsapi!WPP_SF_Dd`, `dnsapi!WPP_SF_d`, `dnsapi!Dns_FreeMsgBufRpc`, `dnsapi!Trace_LogQueryDuration`
@@ -4510,9 +4510,9 @@ Executes DNS client resolver `resolver query hvsi` operation in `dnsapi.dll`; de
 | 2 | `value` | `std::int32_t` | `in` | `4/4B` | Value parameter (`std::int32_t`) specifying value. |
 | 3 | `value2` | `std::int32_t` | `in` | `4/4B` | Value parameter (`std::int32_t`) specifying value2. |
 | 4 | `value3` | `std::int32_t` | `in` | `4/4B` | Value parameter (`std::int32_t`) specifying value3. |
-| 5 | `contextValue` | `std::uintptr_t` | `in, opt` | `8/4B` | Value parameter (`std::uintptr_t`) specifying context value. |
-| 6 | `contextValue2` | `std::uintptr_t` | `in, opt` | `8/4B` | Value parameter (`std::uintptr_t`) specifying context value2. |
-| 7 | `contextValue3` | `std::uintptr_t` | `in, opt` | `8/4B` | Value parameter (`std::uintptr_t`) specifying context value3. |
+| 5 | `dnsAuxData` | `std::uintptr_t` | `in, opt` | `8/4B` | `std::uintptr_t` argument forwarded by `DnsResolverQueryHvsi` directly into `SyncResolverQueryRpc` (slot 8) during DNS query or adapter configuration processing. |
+| 6 | `dnsTag` | `std::uintptr_t` | `in, opt` | `8/4B` | `std::uintptr_t` argument forwarded by `DnsResolverQueryHvsi` directly into `SyncResolverQueryRpc` (slot 9) during DNS query or adapter configuration processing. |
+| 7 | `dnsExtra` | `std::uintptr_t` | `in, opt` | `8/4B` | `std::uintptr_t` argument forwarded by `DnsResolverQueryHvsi` directly into `SyncResolverQueryRpc` (slot 10) during DNS query or adapter configuration processing. |
 
 - **Returns:** `std::int32_t`: Win32/RPC/DNS status code (`0` = `ERROR_SUCCESS`) or boolean/count.
 - **Possible Error / Status Codes:** `STATUS_SUCCESS`, `STATUS_WX86_EXCEPTION_CONTINUE`, `STATUS_DATATYPE_MISALIGNMENT`
@@ -4783,7 +4783,7 @@ if (res.has_value() && (*res != 0)) { /* consume *res */ }
 
 **Kind:** `Function` | **Ordinal:** `217` | **RVA:** `0x84860` | **CC:** `stdcall` | **x86 stack:** `12B`
 
-Updates or configures application settings within the DNS client resolver; delegates to `dnsapi!TraceCustomServers`, `dnsapi!ValidateCustomServers`, `dnsapi!CopyCustomServers`, `ntdll!RtlAcquireSRWLockExclusive`; reaches syscall(s) `NtAlertThreadByThreadIdEx`, `NtTerminateProcess`, `NtWaitForAlertByThreadId`; synchronizes via `AcquireSRWLockExclusive`.
+Routine `DnsSetApplicationSettings` in the Windows DNS client library (`dnsapi.dll`) configures application settings; invokes `dnsapi!WPP_SF_dqq`, `dnsapi!TraceCustomServers`, `dnsapi!ValidateCustomServers`; reaches syscall(s) `NtAlertThreadByThreadIdEx`, `NtTerminateProcess`.
 
 - **Internal Behavior / Modes:** Acquires synchronization primitive(s): `AcquireSRWLockExclusive`; Validates nullable/required pointer parameter(s) before body execution.
 - **Synchronization / Locks:** `AcquireSRWLockExclusive`, `SRW Lock`
@@ -4795,7 +4795,7 @@ Updates or configures application settings within the DNS client resolver; deleg
 | ---: | :--- | :--- | :---: | :---: | :--- |
 | 0 | `value` | `std::int32_t` | `in` | `4/4B` | Value parameter (`std::int32_t`) specifying value. |
 | 1 | `mem` | `const wchar_t*` | `in` | `8/4B` | Pointer to a null-terminated UTF-16LE wide string specifying mem. |
-| 2 | `contextValue` | `std::uintptr_t` | `in, opt` | `8/4B` | Value parameter (`std::uintptr_t`) specifying context value. |
+| 2 | `dnsState` | `std::uintptr_t` | `in, opt` | `8/4B` | `std::uintptr_t` structure address dereferenced by `DnsSetApplicationSettings` to read DNS query or adapter configuration fields. |
 
 - **Returns:** Returns `std::uintptr_t`.
 - **Possible Error / Status Codes:** `STATUS_THREAD_IS_TERMINATING`, `STATUS_SUCCESS`, `STATUS_ALERTED`, `STATUS_TIMEOUT`, `STATUS_KERNEL_APC`, `STATUS_USER_APC`, `STATUS_INVALID_CID`, `STATUS_ACCESS_DENIED`
@@ -4808,7 +4808,7 @@ if (res.has_value()) { /* consume *res */ }
 
 **Kind:** `Function` | **Ordinal:** `218` | **RVA:** `0x6A720` | **CC:** `stdcall` | **x86 stack:** `12B`
 
-Updates or configures config dword within the DNS client resolver; delegates to `dnsapi!DnsSetConfigValue`.
+Routine `DnsSetConfigDword` in the Windows DNS client library (`dnsapi.dll`) configures config dword; invokes `dnsapi!DnsSetConfigValue`.
 
 - **Internal Behavior / Modes:** Thin forwarding/tail-call wrapper delegating directly to inner implementation.
 - **Direct Callees:** `dnsapi!DnsSetConfigValue`
@@ -4832,7 +4832,7 @@ if (res.has_value() && (*res != 0)) { /* consume *res */ }
 
 **Kind:** `Function` | **Ordinal:** `219` | **RVA:** `0x7FBC0` | **CC:** `stdcall` | **x86 stack:** `20B`
 
-Updates or configures config value within the DNS client resolver; delegates to `dnsapi!GetConfigToRegistryMapping`, `dnsapi!Reg_SetValue`, `dnsapi!DnsNotifyResolverEx`.
+Routine `DnsSetConfigValue` in the Windows DNS client library (`dnsapi.dll`) configures config value; invokes `dnsapi!WPP_SF_Sdd`, `dnsapi!GetConfigToRegistryMapping`, `dnsapi!Reg_SetValue`.
 
 - **Internal Behavior / Modes:** Validates nullable/required pointer parameter(s) before body execution.
 - **Direct Callees:** `dnsapi!WPP_SF_Sdd`, `dnsapi!GetConfigToRegistryMapping`, `dnsapi!Reg_SetValue`, `dnsapi!DnsNotifyResolverEx`
@@ -4858,7 +4858,7 @@ if (res.has_value() && (*res != 0)) { /* consume *res */ }
 
 **Kind:** `Function` | **Ordinal:** `220` | **RVA:** `0x41740` | **CC:** `stdcall` | **x86 stack:** `20B`
 
-Updates or configures interface settings within the DNS client resolver; delegates to `dnsapi!GetDnsRpcBindingHandleRef`, `rpcrt4!NdrClientCall3`, `dnsapi!TraceRpcException`, `dnsapi!ReleaseDnsRpcBindingHandle`.
+Routine `DnsSetInterfaceSettings` in the Windows DNS client library (`dnsapi.dll`) configures interface settings; invokes `dnsapi!GetDnsRpcBindingHandleRef`, `rpcrt4!NdrClientCall3`, `dnsapi!WPP_SF_d`.
 
 - **Internal Behavior / Modes:** Marshals arguments over RPC client stub (`NdrClientCall*`); Validates nullable/required pointer parameter(s) before body execution.
 - **Direct Callees:** `dnsapi!GetDnsRpcBindingHandleRef`, `rpcrt4!NdrClientCall3`, `dnsapi!WPP_SF_d`, `dnsapi!TraceRpcException`, `dnsapi!ReleaseDnsRpcBindingHandle`, `dnsapi!ReleaseAndRebindDnsRpcGlobalBindingHandle`
@@ -4903,7 +4903,7 @@ const auto entry = CbNt::Layers::DnsApi::ResolveDnsSetNrptRule();
 
 **Kind:** `Function` | **Ordinal:** `222` | **RVA:** `0x89600` | **CC:** `stdcall` | **x86 stack:** `16B`
 
-Updates or configures nrpt rules within the DNS client resolver; delegates to `dnsapi!Dns_SetNrptRulesPrivate`, `dnsapi!Dns_CheckNrptRuleIntegrity`, `dnsapi!Dns_Allocate`, `dnsapi!CopyNrptRule`; reaches syscall(s) `NtAlertThreadByThreadIdEx`, `NtAllocateVirtualMemory`, `NtContinueEx`.
+Routine `DnsSetNrptRules` in the Windows DNS client library (`dnsapi.dll`) configures nrpt rules; invokes `dnsapi!WPP_SF_dqql`, `dnsapi!Dns_SetNrptRulesPrivate`, `dnsapi!WPP_SF_d`; reaches syscall(s) `NtAlertThreadByThreadIdEx`, `NtAllocateVirtualMemory`.
 
 - **Internal Behavior / Modes:** Validates nullable/required pointer parameter(s) before body execution.
 - **Direct Callees:** `dnsapi!WPP_SF_dqql`, `dnsapi!Dns_SetNrptRulesPrivate`, `dnsapi!WPP_SF_d`, `dnsapi!Dns_CheckNrptRuleIntegrity`, `dnsapi!Dns_Allocate`, `dnsapi!CopyNrptRule`, `dnsapi!PrepareNrptRuleForRpc`, `dnsapi!DnsSetNrptRulesRpc`, `dnsapi!DnsFreeNrptRule`, `dnsapi!DnsApiFree`
@@ -4913,9 +4913,9 @@ Updates or configures nrpt rules within the DNS client resolver; delegates to `d
 
 | # | Parameter | Type | Dir | Size (x64/x86) | Description |
 | ---: | :--- | :--- | :---: | :---: | :--- |
-| 0 | `contextValue` | `std::uintptr_t` | `in, opt` | `8/4B` | Value parameter (`std::uintptr_t`) specifying context value. |
-| 1 | `contextValue2` | `std::uintptr_t` | `in, opt` | `8/4B` | Value parameter (`std::uintptr_t`) specifying context value2. |
-| 2 | `contextValue3` | `std::uintptr_t` | `in, opt` | `8/4B` | Value parameter (`std::uintptr_t`) specifying context value3. |
+| 0 | `dnsTarget` | `std::uintptr_t` | `in, opt` | `8/4B` | `std::uintptr_t` DNS query or adapter configuration argument consumed by `DnsSetNrptRules` when dispatching through `WPP_SF_dqql`. |
+| 1 | `dnsAttribute` | `std::uintptr_t` | `in, opt` | `8/4B` | `std::uintptr_t` argument forwarded by `DnsSetNrptRules` directly into `Dns_SetNrptRulesPrivate` (slot 1) during DNS query or adapter configuration processing. |
+| 2 | `dnsControl` | `std::uintptr_t` | `in, opt` | `8/4B` | `std::uintptr_t` argument forwarded by `DnsSetNrptRules` directly into `Dns_SetNrptRulesPrivate` (slot 2) during DNS query or adapter configuration processing. |
 | 3 | `flags` | `std::uint32_t` | `in` | `4/4B` | Bitmask or mode selector (`std::uint32_t`) controlling flags behavior. |
 
 - **Returns:** `std::int32_t`: Win32/RPC/DNS status code (`0` = `ERROR_SUCCESS`) or boolean/count.
@@ -4954,7 +4954,7 @@ const auto entry = CbNt::Layers::DnsApi::ResolveDnsSetQueryRetryTimeouts();
 
 **Kind:** `Function` | **Ordinal:** `224` | **RVA:** `0x83320` | **CC:** `stdcall` | **x86 stack:** `4B`
 
-Updates or configures settings within the DNS client resolver; delegates to `dnsapi!GetDnsRpcBindingHandleRef`, `dnsapi!ReleaseAndRebindDnsRpcGlobalBindingHandle`, `rpcrt4!NdrClientCall3`, `dnsapi!TraceRpcException`.
+Routine `DnsSetSettings` in the Windows DNS client library (`dnsapi.dll`) configures settings; invokes `dnsapi!GetDnsRpcBindingHandleRef`, `dnsapi!ReleaseAndRebindDnsRpcGlobalBindingHandle`, `rpcrt4!NdrClientCall3`.
 
 - **Internal Behavior / Modes:** Marshals arguments over RPC client stub (`NdrClientCall*`); Validates nullable/required pointer parameter(s) before body execution.
 - **Direct Callees:** `dnsapi!GetDnsRpcBindingHandleRef`, `dnsapi!ReleaseAndRebindDnsRpcGlobalBindingHandle`, `rpcrt4!NdrClientCall3`, `dnsapi!WPP_SF_d`, `dnsapi!TraceRpcException`, `dnsapi!ReleaseDnsRpcBindingHandle`
@@ -4963,7 +4963,7 @@ Updates or configures settings within the DNS client resolver; delegates to `dns
 
 | # | Parameter | Type | Dir | Size (x64/x86) | Description |
 | ---: | :--- | :--- | :---: | :---: | :--- |
-| 0 | `contextValue` | `std::uintptr_t` | `in, opt` | `8/4B` | Value parameter (`std::uintptr_t`) specifying context value. |
+| 0 | `dnsTarget` | `std::uintptr_t` | `in, opt` | `8/4B` | `std::uintptr_t` argument forwarded by `DnsSetSettings` directly into `NdrClientCall3` (slot 4) during DNS query or adapter configuration processing. |
 
 - **Returns:** `std::uint32_t`: Win32/RPC/DNS status code (`0` = `ERROR_SUCCESS`) or boolean/count.
 - **Status and boundary behavior** Propagates return/error status from invoked callee(s).
@@ -4976,7 +4976,7 @@ if (res.has_value()) { /* consume *res */ }
 
 **Kind:** `Function` | **Ordinal:** `225` | **RVA:** `0x83460` | **CC:** `stdcall` | **x86 stack:** `12B`
 
-Updates or configures well known server property within the DNS client resolver; delegates to `dnsapi!GetDnsRpcBindingHandleRef`, `dnsapi!ReleaseAndRebindDnsRpcGlobalBindingHandle`, `rpcrt4!NdrClientCall3`, `dnsapi!TraceRpcException`.
+Routine `DnsSetWellKnownServerProperty` in the Windows DNS client library (`dnsapi.dll`) configures well known server property; invokes `dnsapi!GetDnsRpcBindingHandleRef`, `dnsapi!ReleaseAndRebindDnsRpcGlobalBindingHandle`, `rpcrt4!NdrClientCall3`.
 
 - **Internal Behavior / Modes:** Marshals arguments over RPC client stub (`NdrClientCall*`); Validates nullable/required pointer parameter(s) before body execution.
 - **Direct Callees:** `dnsapi!GetDnsRpcBindingHandleRef`, `dnsapi!ReleaseAndRebindDnsRpcGlobalBindingHandle`, `rpcrt4!NdrClientCall3`, `dnsapi!WPP_SF_d`, `dnsapi!TraceRpcException`, `dnsapi!ReleaseDnsRpcBindingHandle`
@@ -4985,9 +4985,9 @@ Updates or configures well known server property within the DNS client resolver;
 
 | # | Parameter | Type | Dir | Size (x64/x86) | Description |
 | ---: | :--- | :--- | :---: | :---: | :--- |
-| 0 | `contextValue` | `std::uintptr_t` | `in, opt` | `8/4B` | Value parameter (`std::uintptr_t`) specifying context value. |
+| 0 | `dnsTarget` | `std::uintptr_t` | `in, opt` | `8/4B` | `std::uintptr_t` argument forwarded by `DnsSetWellKnownServerProperty` directly into `NdrClientCall3` (slot 4) during DNS query or adapter configuration processing. |
 | 1 | `value` | `std::int32_t` | `in` | `4/4B` | Value parameter (`std::int32_t`) specifying value. |
-| 2 | `contextValue2` | `std::uintptr_t` | `in, opt` | `8/4B` | Value parameter (`std::uintptr_t`) specifying context value2. |
+| 2 | `dnsControl` | `std::uintptr_t` | `in, opt` | `8/4B` | `std::uintptr_t` argument forwarded by `DnsSetWellKnownServerProperty` directly into `NdrClientCall3` (slot 6) during DNS query or adapter configuration processing. |
 
 - **Returns:** `std::uint32_t`: Win32/RPC/DNS status code (`0` = `ERROR_SUCCESS`) or boolean/count.
 - **Status and boundary behavior** Propagates return/error status from invoked callee(s).
@@ -5000,7 +5000,7 @@ if (res.has_value()) { /* consume *res */ }
 
 **Kind:** `Function` | **Ordinal:** `226` | **RVA:** `0x96020` | **CC:** `stdcall` | **x86 stack:** `12B`
 
-Updates or configures zt settings within the DNS client resolver; delegates to `dnsapi!GetZtHelperRpcBindingHandleRef`, `dnsapi!ReleaseAndRebindZtHelperRpcGlobalBindingHandle`, `rpcrt4!NdrClientCall3`, `dnsapi!TraceRpcException`.
+Routine `DnsSetZtSettings` in the Windows DNS client library (`dnsapi.dll`) configures zt settings; invokes `dnsapi!GetZtHelperRpcBindingHandleRef`, `dnsapi!ReleaseAndRebindZtHelperRpcGlobalBindingHandle`, `rpcrt4!NdrClientCall3`.
 
 - **Internal Behavior / Modes:** Marshals arguments over RPC client stub (`NdrClientCall*`); Validates nullable/required pointer parameter(s) before body execution.
 - **Direct Callees:** `dnsapi!GetZtHelperRpcBindingHandleRef`, `dnsapi!ReleaseAndRebindZtHelperRpcGlobalBindingHandle`, `rpcrt4!NdrClientCall3`, `dnsapi!WPP_SF_d`, `dnsapi!TraceRpcException`, `dnsapi!ReleaseZtHelperRpcBindingHandle`
@@ -5069,7 +5069,7 @@ if (res.has_value() && (*res != 0)) { /* consume *res */ }
 
 **Kind:** `Function` | **Ordinal:** `229` | **RVA:** `0x83C40` | **CC:** `fastcall` | **x86 stack:** `4B`
 
-Executes DNS client resolver `status string` operation in `dnsapi.dll`; invoked by `netid!sub_180013720`.
+Routine `DnsStatusString` in the Windows DNS client library (`dnsapi.dll`) implements status string; is called by `netid!sub_180013720`.
 
 - **Internal Behavior / Modes:** Validates nullable/required pointer parameter(s) before body execution.
 - **Callers (1 across corpus):** `netid!sub_180013720`
@@ -5136,7 +5136,7 @@ const auto entry = CbNt::Layers::DnsApi::ResolveDnsStringCopyAllocateEx();
 
 **Kind:** `Function` | **Ordinal:** `232` | **RVA:** `0x7CF90` | **CC:** `stdcall` | **x86 stack:** `24B`
 
-Executes DNS client resolver `string to address` operation in `dnsapi.dll`; delegates to `dnsapi!Dns_Ip4StringToAddress_W`, `dnsapi!Dns_Ip6ReverseNameToAddress_W`, `dnsapi!Dns_StringCopy`, `dnsapi!Dns_Ip4StringToAddress_A`; reaches syscall(s) `NtAlertThreadByThreadIdEx`, `NtQueryVirtualMemory`, `NtSetInformationThread`; propagates failure codes via `SetLastError()`.
+Routine `DnsStringToAddress` in the Windows DNS client library (`dnsapi.dll`) implements string to address; invokes `ntdll!RtlSetLastWin32Error`, `dnsapi!Dns_Ip4StringToAddress_W`, `dnsapi!Dns_Ip6ReverseNameToAddress_W`; reaches syscall(s) `NtAlertThreadByThreadIdEx`, `NtQueryVirtualMemory`.
 
 - **Internal Behavior / Modes:** Reports failure details via thread-local `SetLastError` / `RtlSetLastWin32Error`; Validates nullable/required pointer parameter(s) before body execution.
 - **Direct Callees:** `ntdll!RtlSetLastWin32Error`, `dnsapi!Dns_Ip4StringToAddress_W`, `dnsapi!Dns_Ip6ReverseNameToAddress_W`, `dnsapi!Dns_StringCopy`, `dnsapi!Dns_Ip4StringToAddress_A`, `dnsapi!Dns_Ip6StringToAddress_W`, `dnsapi!Dns_Ip6StringToAddress_A`, `dnsapi!WPP_SF_Ss`, `dnsapi!Dns_Ip4ReverseNameToAddress_W`, `dnsapi!WPP_SF__IPV4_`
@@ -5166,7 +5166,7 @@ if (res.has_value()) { /* consume *res */ }
 
 **Kind:** `Function` | **Ordinal:** `233` | **RVA:** `0x6F350` | **CC:** `stdcall` | **x86 stack:** `12B`
 
-Records trace telemetry for server config within the DNS client resolver; delegates to `dnsapi!Dns_IsCallerDns`, `ucrtbase!memset`, `dnsapi!Dns_GetCallerBinary`, `dnsapi!_tlgCreate1Sz_wchar_t`; reaches syscall(s) `NtAlertThreadByThreadIdEx`, `NtTerminateProcess`, `NtWaitForAlertByThreadId`; synchronizes via `AcquireSRWLockExclusive`.
+Routine `DnsTraceServerConfig` in the Windows DNS client library (`dnsapi.dll`) traces server config; invokes `dnsapi!Dns_IsCallerDns`, `ucrtbase!memset`, `dnsapi!Dns_GetCallerBinary`; reaches syscall(s) `NtAlertThreadByThreadIdEx`, `NtTerminateProcess`.
 
 - **Internal Behavior / Modes:** Acquires synchronization primitive(s): `AcquireSRWLockExclusive`; Emits ETW / TraceLogging telemetry event(s).
 - **Synchronization / Locks:** `AcquireSRWLockExclusive`, `SRW Lock`
@@ -5239,7 +5239,7 @@ const auto entry = CbNt::Layers::DnsApi::ResolveDnsUpdate();
 
 **Kind:** `Function` | **Ordinal:** `236` | **RVA:** `0x85950` | **CC:** `stdcall` | **x86 stack:** `4B`
 
-Updates captive portal presence within the DNS client resolver; delegates to `dnsapi!Dns_IsCallerDns`, `ucrtbase!memset`, `dnsapi!Dns_GetCallerBinary`, `dnsapi!_tlgCreate1Sz_wchar_t`; reaches syscall(s) `NtAlertThreadByThreadIdEx`, `NtTerminateProcess`, `NtWaitForAlertByThreadId`; synchronizes via `AcquireSRWLockExclusive`.
+Routine `DnsUpdateCaptivePortalPresence` in the Windows DNS client library (`dnsapi.dll`) updates captive portal presence; invokes `dnsapi!WPP_SF_d`, `dnsapi!Dns_IsCallerDns`, `ucrtbase!memset`; reaches syscall(s) `NtAlertThreadByThreadIdEx`, `NtTerminateProcess`.
 
 - **Internal Behavior / Modes:** Acquires synchronization primitive(s): `AcquireSRWLockExclusive`; Emits ETW / TraceLogging telemetry event(s).
 - **Synchronization / Locks:** `AcquireSRWLockExclusive`, `SRW Lock`
@@ -5262,7 +5262,7 @@ if (auto res = CbNt::Layers::DnsApi::InvokeDnsUpdateCaptivePortalPresence(0U); !
 
 **Kind:** `Function` | **Ordinal:** `237` | **RVA:** `0x700A0` | **CC:** `stdcall` | **x86 stack:** `0B`
 
-Updates machine presence within the DNS client resolver; delegates to `dnsapi!Dns_IsCallerDns`, `ucrtbase!memset`, `dnsapi!Dns_GetCallerBinary`, `dnsapi!_tlgCreate1Sz_wchar_t`; reaches syscall(s) `NtAlertThreadByThreadIdEx`, `NtTerminateProcess`, `NtWaitForAlertByThreadId`; synchronizes via `AcquireSRWLockExclusive`.
+Routine `DnsUpdateMachinePresence` in the Windows DNS client library (`dnsapi.dll`) updates machine presence; invokes `dnsapi!WPP_SF_`, `dnsapi!Dns_IsCallerDns`, `ucrtbase!memset`; reaches syscall(s) `NtAlertThreadByThreadIdEx`, `NtTerminateProcess`.
 
 - **Internal Behavior / Modes:** Acquires synchronization primitive(s): `AcquireSRWLockExclusive`; Emits ETW / TraceLogging telemetry event(s).
 - **Synchronization / Locks:** `AcquireSRWLockExclusive`, `SRW Lock`
@@ -5282,7 +5282,7 @@ if (res.has_value()) { /* consume *res */ }
 
 **Kind:** `Function` | **Ordinal:** `238` | **RVA:** `0x879E0` | **CC:** `stdcall` | **x86 stack:** `16B`
 
-Updates test a within the DNS client resolver; delegates to `ucrtbase!memset`, `dnsapi!Dns_GetCallerBinary`, `dnsapi!_tlgCreate1Sz_wchar_t`, `dnsapi!Dns_StringCopyAllocate_New`; reaches syscall(s) `NtAlertThreadByThreadIdEx`, `NtAllocateVirtualMemory`, `NtContinueEx`.
+Routine `DnsUpdateTest_A` in the Windows DNS client library (`dnsapi.dll`) updates test (ANSI); invokes `dnsapi!WPP_SF_s`, `ucrtbase!memset`, `dnsapi!Dns_GetCallerBinary`; reaches syscall(s) `NtAlertThreadByThreadIdEx`, `NtAllocateVirtualMemory`.
 
 - **Internal Behavior / Modes:** Emits ETW / TraceLogging telemetry event(s); Validates nullable/required pointer parameter(s) before body execution.
 - **Direct Callees:** `dnsapi!WPP_SF_s`, `ucrtbase!memset`, `dnsapi!Dns_GetCallerBinary`, `dnsapi!_tlgCreate1Sz_wchar_t`, `dnsapi!_tlgWriteAgg`, `dnsapi!Dns_StringCopyAllocate_New`, `dnsapi!DnsUpdateTest_W`, `dnsapi!DnsApiFree`
@@ -5308,7 +5308,7 @@ if (res.has_value()) { /* consume *res */ }
 
 **Kind:** `Function` | **Ordinal:** `239` | **RVA:** `0x87BB0` | **CC:** `stdcall` | **x86 stack:** `16B`
 
-Updates test utf8 within the DNS client resolver; delegates to `ucrtbase!memset`, `dnsapi!Dns_GetCallerBinary`, `dnsapi!_tlgCreate1Sz_wchar_t`, `dnsapi!Dns_StringCopyAllocate_New`; reaches syscall(s) `NtAlertThreadByThreadIdEx`, `NtAllocateVirtualMemory`, `NtContinueEx`.
+Routine `DnsUpdateTest_UTF8` in the Windows DNS client library (`dnsapi.dll`) updates test 8; invokes `dnsapi!WPP_SF_s`, `ucrtbase!memset`, `dnsapi!Dns_GetCallerBinary`; reaches syscall(s) `NtAlertThreadByThreadIdEx`, `NtAllocateVirtualMemory`.
 
 - **Internal Behavior / Modes:** Emits ETW / TraceLogging telemetry event(s); Validates nullable/required pointer parameter(s) before body execution.
 - **Direct Callees:** `dnsapi!WPP_SF_s`, `ucrtbase!memset`, `dnsapi!Dns_GetCallerBinary`, `dnsapi!_tlgCreate1Sz_wchar_t`, `dnsapi!_tlgWriteAgg`, `dnsapi!Dns_StringCopyAllocate_New`, `dnsapi!DnsUpdateTest_W`, `dnsapi!DnsApiFree`
@@ -5334,7 +5334,7 @@ if (res.has_value()) { /* consume *res */ }
 
 **Kind:** `Function` | **Ordinal:** `240` | **RVA:** `0x87D80` | **CC:** `stdcall` | **x86 stack:** `16B`
 
-Updates test w within the DNS client resolver; delegates to `ucrtbase!memset`, `dnsapi!Update_Rpc`, `dnsapi!Update_Private`.
+Routine `DnsUpdateTest_W` in the Windows DNS client library (`dnsapi.dll`) updates test (UTF-16); invokes `ucrtbase!memset`, `dnsapi!WPP_SF_S`, `dnsapi!Update_Rpc`.
 
 - **Internal Behavior / Modes:** Validates nullable/required pointer parameter(s) before body execution.
 - **Direct Callees:** `ucrtbase!memset`, `dnsapi!WPP_SF_S`, `dnsapi!Update_Rpc`, `dnsapi!Update_Private`, `dnsapi!WPP_SF_d`
@@ -5477,7 +5477,7 @@ if (res.has_value() && (*res != 0)) { /* consume *res */ }
 
 **Kind:** `Function` | **Ordinal:** `246` | **RVA:** `0x88690` | **CC:** `stdcall` | **x86 stack:** `12B`
 
-Validates server array a within the DNS client resolver; delegates to `ucrtbase!memset`, `dnsapi!Dns_GetCallerBinary`, `dnsapi!_tlgCreate1Sz_wchar_t`, `dnsapi!Dns_Allocate`; reaches syscall(s) `NtAlertThreadByThreadIdEx`, `NtAllocateVirtualMemory`, `NtContinueEx`.
+Routine `DnsValidateServerArray_A` in the Windows DNS client library (`dnsapi.dll`) validates server array (ANSI); invokes `ucrtbase!memset`, `dnsapi!Dns_GetCallerBinary`, `dnsapi!_tlgCreate1Sz_wchar_t`; reaches syscall(s) `NtAlertThreadByThreadIdEx`, `NtAllocateVirtualMemory`.
 
 - **Internal Behavior / Modes:** Emits ETW / TraceLogging telemetry event(s); Validates nullable/required pointer parameter(s) before body execution.
 - **Direct Callees:** `ucrtbase!memset`, `dnsapi!Dns_GetCallerBinary`, `dnsapi!_tlgCreate1Sz_wchar_t`, `dnsapi!_tlgWriteAgg`, `dnsapi!Dns_Allocate`, `dnsapi!Dns_StringCopyU`, `dnsapi!DnsValidateServerArray_W`, `dnsapi!DnsApiFree`
@@ -5486,7 +5486,7 @@ Validates server array a within the DNS client resolver; delegates to `ucrtbase!
 
 | # | Parameter | Type | Dir | Size (x64/x86) | Description |
 | ---: | :--- | :--- | :---: | :---: | :--- |
-| 0 | `contextValue` | `std::uintptr_t` | `in, opt` | `8/4B` | Value parameter (`std::uintptr_t`) specifying context value. |
+| 0 | `dnsSubject` | `std::uintptr_t` | `in, opt` | `8/4B` | `std::uintptr_t` argument forwarded by `DnsValidateServerArray_A` directly into `DnsValidateServerArray_W` (slot 0) during DNS query or adapter configuration processing. |
 | 1 | `wideCharStr` | `const wchar_t*` | `in` | `8/4B` | Pointer to a null-terminated UTF-16LE wide string specifying wide char str. |
 | 2 | `value` | `std::int32_t` | `in` | `4/4B` | Value parameter (`std::int32_t`) specifying value. |
 
@@ -5501,7 +5501,7 @@ if (res.has_value()) { /* consume *res */ }
 
 **Kind:** `Function` | **Ordinal:** `247` | **RVA:** `0x88880` | **CC:** `stdcall` | **x86 stack:** `12B`
 
-Validates server array w within the DNS client resolver; delegates to `dnsapi!DnsValidateServer_W`; reaches syscall(s) `NtAlertThreadByThreadIdEx`, `NtAllocateVirtualMemory`, `NtContinueEx`.
+Routine `DnsValidateServerArray_W` in the Windows DNS client library (`dnsapi.dll`) validates server array (UTF-16); invokes `dnsapi!DnsValidateServer_W`; reaches syscall(s) `NtAlertThreadByThreadIdEx`, `NtAllocateVirtualMemory`.
 
 - **Internal Behavior / Modes:** Validates nullable/required pointer parameter(s) before body execution.
 - **Direct Callees:** `dnsapi!DnsValidateServer_W`
@@ -5511,7 +5511,7 @@ Validates server array w within the DNS client resolver; delegates to `dnsapi!Dn
 
 | # | Parameter | Type | Dir | Size (x64/x86) | Description |
 | ---: | :--- | :--- | :---: | :---: | :--- |
-| 0 | `contextValue` | `std::uintptr_t` | `in, opt` | `8/4B` | Value parameter (`std::uintptr_t`) specifying context value. |
+| 0 | `dnsState` | `std::uintptr_t` | `in, opt` | `8/4B` | `std::uintptr_t` structure address dereferenced by `DnsValidateServerArray_W` to read DNS query or adapter configuration fields. |
 | 1 | `addressString` | `const wchar_t*` | `in` | `8/4B` | Pointer to a null-terminated UTF-16LE wide string specifying address string. |
 | 2 | `value` | `std::int32_t` | `in` | `4/4B` | Value parameter (`std::int32_t`) specifying value. |
 
@@ -5551,7 +5551,7 @@ if (res.has_value() && (*res != 0)) { /* consume *res */ }
 
 **Kind:** `Function` | **Ordinal:** `249` | **RVA:** `0x889A0` | **CC:** `stdcall` | **x86 stack:** `12B`
 
-Validates server a within the DNS client resolver; delegates to `ucrtbase!memset`, `dnsapi!Dns_GetCallerBinary`, `dnsapi!_tlgCreate1Sz_wchar_t`, `dnsapi!Dns_Allocate`; reaches syscall(s) `NtAlertThreadByThreadIdEx`, `NtAllocateVirtualMemory`, `NtContinueEx`.
+Routine `DnsValidateServer_A` in the Windows DNS client library (`dnsapi.dll`) validates server (ANSI); invokes `ucrtbase!memset`, `dnsapi!Dns_GetCallerBinary`, `dnsapi!_tlgCreate1Sz_wchar_t`; reaches syscall(s) `NtAlertThreadByThreadIdEx`, `NtAllocateVirtualMemory`.
 
 - **Internal Behavior / Modes:** Emits ETW / TraceLogging telemetry event(s); Validates nullable/required pointer parameter(s) before body execution.
 - **Direct Callees:** `ucrtbase!memset`, `dnsapi!Dns_GetCallerBinary`, `dnsapi!_tlgCreate1Sz_wchar_t`, `dnsapi!_tlgWriteAgg`, `dnsapi!Dns_Allocate`, `dnsapi!Dns_StringCopyU`, `dnsapi!DnsValidateServer_W`, `dnsapi!DnsApiFree`
@@ -5560,7 +5560,7 @@ Validates server a within the DNS client resolver; delegates to `ucrtbase!memset
 
 | # | Parameter | Type | Dir | Size (x64/x86) | Description |
 | ---: | :--- | :--- | :---: | :---: | :--- |
-| 0 | `contextValue` | `std::uintptr_t` | `in, opt` | `8/4B` | Value parameter (`std::uintptr_t`) specifying context value. |
+| 0 | `dnsSubject` | `std::uintptr_t` | `in, opt` | `8/4B` | `std::uintptr_t` argument forwarded by `DnsValidateServer_A` directly into `DnsValidateServer_W` (slot 0) during DNS query or adapter configuration processing. |
 | 1 | `wideCharStr` | `const wchar_t*` | `in` | `8/4B` | Pointer to a null-terminated UTF-16LE wide string specifying wide char str. |
 | 2 | `value` | `std::int32_t` | `in` | `4/4B` | Value parameter (`std::int32_t`) specifying value. |
 
@@ -5575,7 +5575,7 @@ if (res.has_value()) { /* consume *res */ }
 
 **Kind:** `Function` | **Ordinal:** `250` | **RVA:** `0x88B90` | **CC:** `stdcall` | **x86 stack:** `12B`
 
-Validates server w within the DNS client resolver; delegates to `ucrtbase!memset`, `kernelbase!GetTickCount`, `dnsapi!Query_Shim`, `dnsapi!DnsFree`; reaches syscall(s) `NtAlertThreadByThreadIdEx`, `NtAllocateVirtualMemory`, `NtContinueEx`.
+Routine `DnsValidateServer_W` in the Windows DNS client library (`dnsapi.dll`) validates server (UTF-16); invokes `ucrtbase!memset`, `kernelbase!GetTickCount`, `dnsapi!Query_Shim`; reaches syscall(s) `NtAlertThreadByThreadIdEx`, `NtAllocateVirtualMemory`.
 
 - **Internal Behavior / Modes:** Emits ETW / TraceLogging telemetry event(s); Validates nullable/required pointer parameter(s) before body execution.
 - **Direct Callees:** `ucrtbase!memset`, `kernelbase!GetTickCount`, `dnsapi!Query_Shim`, `dnsapi!DnsFree`, `dnsapi!McTemplateU0qbr0_EtwEventWriteTransfer`
@@ -5585,7 +5585,7 @@ Validates server w within the DNS client resolver; delegates to `ucrtbase!memset
 
 | # | Parameter | Type | Dir | Size (x64/x86) | Description |
 | ---: | :--- | :--- | :---: | :---: | :--- |
-| 0 | `contextValue` | `std::uintptr_t` | `in, opt` | `8/4B` | Value parameter (`std::uintptr_t`) specifying context value. |
+| 0 | `dnsState` | `std::uintptr_t` | `in, opt` | `8/4B` | `std::uintptr_t` argument forwarded by `DnsValidateServer_W` directly into `McTemplateU0qbr0_EtwEventWriteTransfer` (slot 3) during DNS query or adapter configuration processing. |
 | 1 | `addressString` | `const wchar_t*` | `in, opt` | `8/4B` | Pointer to a null-terminated UTF-16LE wide string specifying address string. |
 | 2 | `value` | `std::int32_t` | `in` | `4/4B` | Value parameter (`std::int32_t`) specifying value. |
 
@@ -5696,7 +5696,7 @@ const auto entry = CbNt::Layers::DnsApi::ResolveDnsWriteReverseNameStringForIpAd
 
 **Kind:** `Function` | **Ordinal:** `255` | **RVA:** `0x83F30` | **CC:** `stdcall` | **x86 stack:** `8B`
 
-Writes reverse name string for ip address w within the DNS client resolver (UTF-16 wide-character variant); delegates to `dnsapi!Dns_SprintfPointerW`.
+Routine `DnsWriteReverseNameStringForIpAddressW` in the Windows DNS client library (`dnsapi.dll`) writes reverse name string for IP address (UTF-16 wide-character variant); invokes `dnsapi!Dns_SprintfPointerW`, `dnsapi!WPP_SF_`.
 
 - **Internal Behavior / Modes:** Executes 1 conditional branch(es) and 0 loop(s) across ~16 decompiled lines.
 - **Direct Callees:** `dnsapi!Dns_SprintfPointerW`, `dnsapi!WPP_SF_`
@@ -5719,7 +5719,7 @@ if (res.has_value() && (*res != nullptr)) { /* consume *res */ }
 
 **Kind:** `Function` | **Ordinal:** `256` | **RVA:** `0x96180` | **CC:** `stdcall` | **x86 stack:** `24B`
 
-Executes DNS client resolver `zt helper get settings` operation in `dnsapi.dll`; delegates to `dnsapi!GetZtHelperRpcBindingHandleRef`, `dnsapi!ReleaseAndRebindZtHelperRpcGlobalBindingHandle`, `rpcrt4!NdrClientCall3`, `dnsapi!TraceRpcException`.
+Routine `DnsZtHelperGetSettings` in the Windows DNS client library (`dnsapi.dll`) implements zt helper get settings; invokes `dnsapi!GetZtHelperRpcBindingHandleRef`, `dnsapi!ReleaseAndRebindZtHelperRpcGlobalBindingHandle`, `rpcrt4!NdrClientCall3`.
 
 - **Internal Behavior / Modes:** Marshals arguments over RPC client stub (`NdrClientCall*`); Validates nullable/required pointer parameter(s) before body execution.
 - **Direct Callees:** `dnsapi!GetZtHelperRpcBindingHandleRef`, `dnsapi!ReleaseAndRebindZtHelperRpcGlobalBindingHandle`, `rpcrt4!NdrClientCall3`, `dnsapi!WPP_SF_d`, `dnsapi!TraceRpcException`, `dnsapi!ReleaseZtHelperRpcBindingHandle`
@@ -5745,7 +5745,7 @@ if (res.has_value()) { /* consume *res */ }
 
 **Kind:** `Function` | **Ordinal:** `257` | **RVA:** `0x96330` | **CC:** `stdcall` | **x86 stack:** `8B`
 
-Executes DNS client resolver `zt helper process client certs` operation in `dnsapi.dll`; delegates to `dnsapi!GetZtHelperRpcBindingHandleRef`, `dnsapi!ReleaseAndRebindZtHelperRpcGlobalBindingHandle`, `rpcrt4!NdrClientCall3`, `dnsapi!TraceRpcException`.
+Routine `DnsZtHelperProcessClientCerts` in the Windows DNS client library (`dnsapi.dll`) implements zt helper process client certs; invokes `dnsapi!GetZtHelperRpcBindingHandleRef`, `dnsapi!ReleaseAndRebindZtHelperRpcGlobalBindingHandle`, `rpcrt4!NdrClientCall3`.
 
 - **Internal Behavior / Modes:** Marshals arguments over RPC client stub (`NdrClientCall*`); Validates nullable/required pointer parameter(s) before body execution.
 - **Direct Callees:** `dnsapi!GetZtHelperRpcBindingHandleRef`, `dnsapi!ReleaseAndRebindZtHelperRpcGlobalBindingHandle`, `rpcrt4!NdrClientCall3`, `dnsapi!WPP_SF_d`, `dnsapi!TraceRpcException`, `dnsapi!ReleaseZtHelperRpcBindingHandle`
@@ -5755,7 +5755,7 @@ Executes DNS client resolver `zt helper process client certs` operation in `dnsa
 | # | Parameter | Type | Dir | Size (x64/x86) | Description |
 | ---: | :--- | :--- | :---: | :---: | :--- |
 | 0 | `flags` | `std::uint32_t` | `in` | `4/4B` | Bitmask or mode selector (`std::uint32_t`) controlling flags behavior. |
-| 1 | `contextValue` | `std::uintptr_t` | `in, opt` | `8/4B` | Value parameter (`std::uintptr_t`) specifying context value. |
+| 1 | `dnsAttribute` | `std::uintptr_t` | `in, opt` | `8/4B` | `std::uintptr_t` argument forwarded by `DnsZtHelperProcessClientCerts` directly into `NdrClientCall3` (slot 5) during DNS query or adapter configuration processing. |
 
 - **Returns:** Returns `std::uintptr_t`.
 - **Status and boundary behavior** Propagates return/error status from invoked callee(s).
@@ -5768,7 +5768,7 @@ if (res.has_value()) { /* consume *res */ }
 
 **Kind:** `Function` | **Ordinal:** `258` | **RVA:** `0x964A0` | **CC:** `stdcall` | **Min Build:** `26340`
 
-Executes DNS client resolver `zt helper promote config` operation in `dnsapi.dll`; delegates to `dnsapi!GetZtHelperRpcBindingHandleRef`, `dnsapi!ReleaseAndRebindZtHelperRpcGlobalBindingHandle`, `rpcrt4!NdrClientCall3`, `dnsapi!TraceRpcException`.
+Routine `DnsZtHelperPromoteConfig` in the Windows DNS client library (`dnsapi.dll`) implements zt helper promote config; invokes `dnsapi!GetZtHelperRpcBindingHandleRef`, `dnsapi!ReleaseAndRebindZtHelperRpcGlobalBindingHandle`, `rpcrt4!NdrClientCall3`.
 
 - **Internal Behavior / Modes:** Marshals arguments over RPC client stub (`NdrClientCall*`); Validates nullable/required pointer parameter(s) before body execution.
 - **Direct Callees:** `dnsapi!GetZtHelperRpcBindingHandleRef`, `dnsapi!ReleaseAndRebindZtHelperRpcGlobalBindingHandle`, `rpcrt4!NdrClientCall3`, `dnsapi!WPP_SF_d`, `dnsapi!TraceRpcException`, `dnsapi!ReleaseZtHelperRpcBindingHandle`
@@ -5777,8 +5777,8 @@ Executes DNS client resolver `zt helper promote config` operation in `dnsapi.dll
 
 | # | Parameter | Type | Dir | Size (x64/x86) | Description |
 | ---: | :--- | :--- | :---: | :---: | :--- |
-| 0 | `param` | `std::uintptr_t` | `in` | `8/4B` | Value parameter (`std::uintptr_t`) specifying param. |
-| 1 | `outValue` | `std::uint32_t*` | `out` | `8/4B` | Pointer (`std::uint32_t*`) to caller-supplied storage receiving out value on output. |
+| 0 | `dnsSubject` | `std::uintptr_t` | `in` | `8/4B` | `std::uintptr_t` argument forwarded by `DnsZtHelperPromoteConfig` directly into `NdrClientCall3` (slot 4) during DNS query or adapter configuration processing. |
+| 1 | `dnsValueOut` | `std::uint32_t*` | `out` | `8/4B` | `std::uint32_t*` argument forwarded by `DnsZtHelperPromoteConfig` directly into `NdrClientCall3` (slot 7) during DNS query or adapter configuration processing. |
 
 - **Returns:** Returns `std::uintptr_t`.
 - **Status and boundary behavior** Propagates return/error status from invoked callee(s).
@@ -5792,7 +5792,7 @@ if (res.has_value()) { /* consume *res */ }
 
 **Kind:** `Function` | **Ordinal:** `259` | **RVA:** `0x835E0` | **CC:** `stdcall` | **x86 stack:** `12B`
 
-Executes DNS client resolver `zt notify dnscache` operation in `dnsapi.dll`; delegates to `dnsapi!GetDnsRpcBindingHandleRef`, `dnsapi!ReleaseAndRebindDnsRpcGlobalBindingHandle`, `rpcrt4!NdrClientCall3`, `dnsapi!TraceRpcException`.
+Routine `DnsZtNotifyDnscache` in the Windows DNS client library (`dnsapi.dll`) implements zt notify dnscache; invokes `dnsapi!WPP_SF_dqq`, `dnsapi!GetDnsRpcBindingHandleRef`, `dnsapi!ReleaseAndRebindDnsRpcGlobalBindingHandle`.
 
 - **Internal Behavior / Modes:** Marshals arguments over RPC client stub (`NdrClientCall*`); Validates nullable/required pointer parameter(s) before body execution.
 - **Direct Callees:** `dnsapi!WPP_SF_dqq`, `dnsapi!GetDnsRpcBindingHandleRef`, `dnsapi!ReleaseAndRebindDnsRpcGlobalBindingHandle`, `rpcrt4!NdrClientCall3`, `dnsapi!WPP_SF_d`, `dnsapi!TraceRpcException`, `dnsapi!ReleaseDnsRpcBindingHandle`
@@ -5801,9 +5801,9 @@ Executes DNS client resolver `zt notify dnscache` operation in `dnsapi.dll`; del
 
 | # | Parameter | Type | Dir | Size (x64/x86) | Description |
 | ---: | :--- | :--- | :---: | :---: | :--- |
-| 0 | `contextValue` | `std::uintptr_t` | `in, opt` | `8/4B` | Value parameter (`std::uintptr_t`) specifying context value. |
+| 0 | `dnsSubject` | `std::uintptr_t` | `in, opt` | `8/4B` | `std::uintptr_t` DNS query or adapter configuration argument consumed by `DnsZtNotifyDnscache` when dispatching through `WPP_SF_dqq`. |
 | 1 | `wideText` | `const wchar_t*` | `in` | `8/4B` | Pointer to a null-terminated UTF-16LE wide string specifying wide text. |
-| 2 | `contextValue2` | `std::uintptr_t` | `in, opt` | `8/4B` | Value parameter (`std::uintptr_t`) specifying context value2. |
+| 2 | `dnsControl` | `std::uintptr_t` | `in, opt` | `8/4B` | `std::uintptr_t` argument forwarded by `DnsZtNotifyDnscache` directly into `NdrClientCall3` (slot 6) during DNS query or adapter configuration processing. |
 
 - **Returns:** `std::uint32_t`: Win32/RPC/DNS status code (`0` = `ERROR_SUCCESS`) or boolean/count.
 - **Status and boundary behavior** Propagates return/error status from invoked callee(s).
@@ -5858,7 +5858,7 @@ const auto entry = CbNt::Layers::DnsApi::ResolveDns_AllocateMsgBuf();
 
 **Kind:** `Function` | **Ordinal:** `262` | **RVA:** `0x1C620` | **CC:** `stdcall` | **x86 stack:** `28B`
 
-Executes DNS client resolver `dns build packet` operation in `dnsapi.dll`; delegates to `dnsapi!Dns_BuildPacketInternal`.
+Routine `Dns_BuildPacket` in the Windows DNS client library (`dnsapi.dll`) implements DNS build packet; invokes `dnsapi!Dns_BuildPacketInternal`.
 
 - **Internal Behavior / Modes:** Straight-line execution (~17 decompiled lines, zero internal branches).
 - **Direct Callees:** `dnsapi!Dns_BuildPacketInternal`
@@ -5887,7 +5887,7 @@ if (res.has_value()) { /* consume *res */ }
 
 **Kind:** `Function` | **Ordinal:** `263` | **RVA:** `0x9C4D0` | **CC:** `stdcall` | **x86 stack:** `0B`
 
-Executes DNS client resolver `dns cache service cleanup` operation in `dnsapi.dll`; delegates to `dnsapi!Dns_IsCallerDns`, `ucrtbase!memset`, `dnsapi!Dns_GetCallerBinary`, `dnsapi!_tlgCreate1Sz_wchar_t`; reaches syscall(s) `NtAlertThreadByThreadIdEx`, `NtSetInformationThread`, `NtRaiseException`; synchronizes via `AcquireSRWLockExclusive`.
+Routine `Dns_CacheServiceCleanup` in the Windows DNS client library (`dnsapi.dll`) implements DNS cache service cleanup; invokes `dnsapi!WPP_SF_`, `dnsapi!Dns_IsCallerDns`, `ucrtbase!memset`; reaches syscall(s) `NtAlertThreadByThreadIdEx`, `NtSetInformationThread`.
 
 - **Internal Behavior / Modes:** Acquires synchronization primitive(s): `AcquireSRWLockExclusive`; Emits ETW / TraceLogging telemetry event(s).
 - **Synchronization / Locks:** `AcquireSRWLockExclusive`, `SRW Lock`
@@ -5907,7 +5907,7 @@ if (res.has_value()) { /* consume *res */ }
 
 **Kind:** `Function` | **Ordinal:** `264` | **RVA:** `0x8F770` | **CC:** `stdcall` | **x86 stack:** `0B`
 
-Executes DNS client resolver `dns cache service init` operation in `dnsapi.dll`; delegates to `ucrtbase!memset`, `dnsapi!Dns_GetCallerBinary`, `dnsapi!_tlgCreate1Sz_wchar_t`.
+Routine `Dns_CacheServiceInit` in the Windows DNS client library (`dnsapi.dll`) implements DNS cache service init; invokes `ucrtbase!memset`, `dnsapi!Dns_GetCallerBinary`, `dnsapi!_tlgCreate1Sz_wchar_t`.
 
 - **Internal Behavior / Modes:** Emits ETW / TraceLogging telemetry event(s); Validates nullable/required pointer parameter(s) before body execution.
 - **Direct Callees:** `ucrtbase!memset`, `dnsapi!Dns_GetCallerBinary`, `dnsapi!_tlgCreate1Sz_wchar_t`, `dnsapi!_tlgWriteAgg`
@@ -5924,7 +5924,7 @@ if (res.has_value()) { /* consume *res */ }
 
 **Kind:** `Function` | **Ordinal:** `265` | **RVA:** `0x9C750` | **CC:** `stdcall` | **x86 stack:** `12B`
 
-Executes DNS client resolver `dns cache service init ex` operation in `dnsapi.dll`; delegates to `ucrtbase!memset`, `dnsapi!Dns_IsCallerDns`, `dnsapi!Dns_GetCallerBinary`, `dnsapi!_tlgCreate1Sz_wchar_t`; reaches syscall(s) `NtOpenProcessToken`, `NtClose`, `NtOpenThreadToken`; synchronizes via `AcquireSRWLockExclusive`.
+Routine `Dns_CacheServiceInitEx` in the Windows DNS client library (`dnsapi.dll`) implements DNS cache service init extended; invokes `ucrtbase!memset`, `dnsapi!WPP_SF_dqd`, `dnsapi!Dns_IsCallerDns`; reaches syscall(s) `NtOpenProcessToken`, `NtClose`.
 
 - **Internal Behavior / Modes:** Acquires synchronization primitive(s): `AcquireSRWLockExclusive`; Emits ETW / TraceLogging telemetry event(s).
 - **Synchronization / Locks:** `AcquireSRWLockExclusive`, `SRW Lock`
@@ -5950,7 +5950,7 @@ if (res.has_value()) { /* consume *res */ }
 
 **Kind:** `Function` | **Ordinal:** `266` | **RVA:** `0x9CCC0` | **CC:** `stdcall` | **x86 stack:** `0B`
 
-Executes DNS client resolver `dns cache service stop issued` operation in `dnsapi.dll`; delegates to `dnsapi!Dns_IsCallerDns`, `ucrtbase!memset`, `dnsapi!Dns_GetCallerBinary`, `dnsapi!_tlgCreate1Sz_wchar_t`.
+Routine `Dns_CacheServiceStopIssued` in the Windows DNS client library (`dnsapi.dll`) implements DNS cache service stop issued; invokes `dnsapi!Dns_IsCallerDns`, `ucrtbase!memset`, `dnsapi!Dns_GetCallerBinary`.
 
 - **Internal Behavior / Modes:** Emits ETW / TraceLogging telemetry event(s); Validates nullable/required pointer parameter(s) before body execution.
 - **Direct Callees:** `dnsapi!Dns_IsCallerDns`, `ucrtbase!memset`, `dnsapi!Dns_GetCallerBinary`, `dnsapi!_tlgCreate1Sz_wchar_t`, `dnsapi!_tlgWriteAgg`
@@ -5967,7 +5967,7 @@ if (auto res = CbNt::Layers::DnsApi::InvokeDns_CacheServiceStopIssued(); !res.ha
 
 **Kind:** `Function` | **Ordinal:** `267` | **RVA:** `0x8F8C0` | **CC:** `stdcall` | **x86 stack:** `0B`
 
-Executes DNS client resolver `dns cleanup winsock` operation in `dnsapi.dll`; delegates to `ucrtbase!memset`, `dnsapi!Dns_GetCallerBinary`, `dnsapi!_tlgCreate1Sz_wchar_t`.
+Routine `Dns_CleanupWinsock` in the Windows DNS client library (`dnsapi.dll`) implements DNS cleanup winsock; invokes `ucrtbase!memset`, `dnsapi!Dns_GetCallerBinary`, `dnsapi!_tlgCreate1Sz_wchar_t`.
 
 - **Internal Behavior / Modes:** Emits ETW / TraceLogging telemetry event(s); Validates nullable/required pointer parameter(s) before body execution.
 - **Direct Callees:** `ucrtbase!memset`, `dnsapi!Dns_GetCallerBinary`, `dnsapi!_tlgCreate1Sz_wchar_t`, `dnsapi!_tlgWriteAgg`
@@ -6139,7 +6139,7 @@ const auto entry = CbNt::Layers::DnsApi::ResolveDns_FindAuthoritativeZoneLib();
 
 **Kind:** `Function` | **Ordinal:** `275` | **RVA:** `0x83FA0` | **CC:** `stdcall` | **x86 stack:** `4B`
 
-Executes DNS client resolver `dns free msg buf` operation in `dnsapi.dll`; delegates to `dnsapi!Dns_FreeMsgBufKeepHead`, `ntdll!RtlDeleteCriticalSection`, `dnsapi!DnsApiFree`; reaches syscall(s) `NtClose`, `NtSetInformationThread`, `NtAlertThreadByThreadIdEx`.
+Routine `Dns_FreeMsgBuf` in the Windows DNS client library (`dnsapi.dll`) implements DNS free msg buf; invokes `dnsapi!WPP_SF_q`, `dnsapi!Dns_FreeMsgBufKeepHead`, `ntdll!RtlDeleteCriticalSection`; reaches syscall(s) `NtClose`, `NtSetInformationThread`.
 
 - **Internal Behavior / Modes:** Validates nullable/required pointer parameter(s) before body execution.
 - **Direct Callees:** `dnsapi!WPP_SF_q`, `dnsapi!Dns_FreeMsgBufKeepHead`, `ntdll!RtlDeleteCriticalSection`, `dnsapi!DnsApiFree`
@@ -6222,7 +6222,7 @@ const auto entry = CbNt::Layers::DnsApi::ResolveDns_InitializeMsgRemoteSockaddr(
 
 **Kind:** `Function` | **Ordinal:** `279` | **RVA:** `0x90730` | **CC:** `stdcall` | **x86 stack:** `0B`
 
-Executes DNS client resolver `dns initialize winsock` operation in `dnsapi.dll`; delegates to `ucrtbase!memset`, `dnsapi!Dns_GetCallerBinary`, `dnsapi!_tlgCreate1Sz_wchar_t`.
+Routine `Dns_InitializeWinsock` in the Windows DNS client library (`dnsapi.dll`) implements DNS initialize winsock; invokes `ucrtbase!memset`, `dnsapi!Dns_GetCallerBinary`, `dnsapi!_tlgCreate1Sz_wchar_t`.
 
 - **Internal Behavior / Modes:** Emits ETW / TraceLogging telemetry event(s); Validates nullable/required pointer parameter(s) before body execution.
 - **Direct Callees:** `ucrtbase!memset`, `dnsapi!Dns_GetCallerBinary`, `dnsapi!_tlgCreate1Sz_wchar_t`, `dnsapi!_tlgWriteAgg`
@@ -6261,7 +6261,7 @@ const auto entry = CbNt::Layers::DnsApi::ResolveDns_OpenTcpConnectionAndSend();
 
 **Kind:** `Function` | **Ordinal:** `281` | **RVA:** `0x83FB0` | **CC:** `stdcall` | **x86 stack:** `20B`
 
-Executes DNS client resolver `dns parse message` operation in `dnsapi.dll`; delegates to `ucrtbase!memset`, `dnsapi!Dns_MapRcodeToStatus`, `dnsapi!DnsPrint_PacketName`, `dnsapi!Dns_ReadPacketNameImpl_New`; reaches syscall(s) `NtAlertThreadByThreadIdEx`, `NtAllocateVirtualMemory`, `NtContinueEx`.
+Routine `Dns_ParseMessage` in the Windows DNS client library (`dnsapi.dll`) implements DNS parse message; invokes `ucrtbase!memset`, `dnsapi!WPP_SF_qD`, `dnsapi!Dns_MapRcodeToStatus`; reaches syscall(s) `NtAlertThreadByThreadIdEx`, `NtAllocateVirtualMemory`.
 
 - **Internal Behavior / Modes:** Checks flag/bitmask branch(es): `kSimd_Packet_ParseMessage_BF60 & 0x20`; Validates nullable/required pointer parameter(s) before body execution.
 - **Direct Callees:** `ucrtbase!memset`, `dnsapi!WPP_SF_qD`, `dnsapi!Dns_MapRcodeToStatus`, `dnsapi!WPP_SF_d`, `dnsapi!DnsPrint_PacketName`, `dnsapi!Dns_ReadPacketNameImpl_New`, `dnsapi!WPP_SF_sddd`, `dnsapi!Dns_StringCopyAllocate_New`, `dnsapi!Packet_ReadRecordStructureFromPacket`, `dnsapi!IsDnsRecordTypeSupported_New`
@@ -6404,7 +6404,7 @@ const auto entry = CbNt::Layers::DnsApi::ResolveDns_ReadRecordStructureFromPacke
 
 **Kind:** `Function` | **Ordinal:** `287` | **RVA:** `0x9EE60` | **CC:** `stdcall` | **x86 stack:** `4B`
 
-Executes DNS client resolver `dns recv tcp` operation in `dnsapi.dll`; delegates to `ucrtbase!memset`, `dnsapi!Dns_IsCallerDns`, `dnsapi!Dns_GetCallerBinary`, `dnsapi!_tlgCreate1Sz_wchar_t`; reaches syscall(s) `NtAlertThreadByThreadIdEx`, `NtQueryVirtualMemory`, `NtSetInformationThread`.
+Routine `Dns_RecvTcp` in the Windows DNS client library (`dnsapi.dll`) implements DNS recv TCP; invokes `ucrtbase!memset`, `dnsapi!Dns_IsCallerDns`, `dnsapi!Dns_GetCallerBinary`; reaches syscall(s) `NtAlertThreadByThreadIdEx`, `NtQueryVirtualMemory`.
 
 - **Internal Behavior / Modes:** Emits ETW / TraceLogging telemetry event(s); Validates nullable/required pointer parameter(s) before body execution.
 - **Direct Callees:** `ucrtbase!memset`, `dnsapi!Dns_IsCallerDns`, `dnsapi!Dns_GetCallerBinary`, `dnsapi!_tlgCreate1Sz_wchar_t`, `dnsapi!_tlgWriteAgg`, `dnsapi!WPP_SF_qPddd`, `ws2_32!select`, `ws2_32!WSAGetLastError`, `dnsapi!WPP_SF_d`, `dnsapi!Trace_LogRecvEvent`
@@ -6764,7 +6764,7 @@ const auto entry = CbNt::Layers::DnsApi::ResolveExtraInfo_Init();
 
 **Kind:** `Function` | **Ordinal:** `303` | **RVA:** `0x96640` | **CC:** `stdcall` | **x86 stack:** `12B`
 
-Executes DNS client resolver `faz are server lists in same name space` operation in `dnsapi.dll`; delegates to `dnsapi!Dns_IsCallerDns`, `ucrtbase!memset`, `dnsapi!Dns_GetCallerBinary`, `dnsapi!_tlgCreate1Sz_wchar_t`.
+Routine `Faz_AreServerListsInSameNameSpace` in the Windows DNS client library (`dnsapi.dll`) implements faz are server lists in same name space; invokes `dnsapi!WPP_SF_`, `dnsapi!Dns_IsCallerDns`, `ucrtbase!memset`.
 
 - **Internal Behavior / Modes:** Emits ETW / TraceLogging telemetry event(s); Validates nullable/required pointer parameter(s) before body execution.
 - **Direct Callees:** `dnsapi!WPP_SF_`, `dnsapi!Dns_IsCallerDns`, `ucrtbase!memset`, `dnsapi!Dns_GetCallerBinary`, `dnsapi!_tlgCreate1Sz_wchar_t`, `dnsapi!_tlgWriteAgg`, `dnsapi!DnsAddrArray_IsIntersection`, `dnsapi!Faz_PrivateEx`, `dnsapi!Faz_CompareTwoAdaptersForSameNameSpace`, `dnsapi!NetInfo_Free`
@@ -6789,7 +6789,7 @@ if (res.has_value() && (*res != 0)) { /* consume *res */ }
 
 **Kind:** `Function` | **Ordinal:** `304` | **RVA:** `0xA9B20` | **CC:** `stdcall` | **x86 stack:** `0B`
 
-Flushes dns policy unreachable status within the DNS client resolver; delegates to `dnsapi!Dns_IsCallerDns`, `ucrtbase!memset`, `dnsapi!Dns_GetCallerBinary`, `dnsapi!_tlgCreate1Sz_wchar_t`; reaches syscall(s) `NtAlertThreadByThreadIdEx`, `NtTerminateProcess`, `NtWaitForAlertByThreadId`; synchronizes via `AcquireSRWLockExclusive`.
+Routine `FlushDnsPolicyUnreachableStatus` in the Windows DNS client library (`dnsapi.dll`) flushes DNS policy unreachable status; invokes `dnsapi!WPP_SF_`, `dnsapi!Dns_IsCallerDns`, `ucrtbase!memset`; reaches syscall(s) `NtAlertThreadByThreadIdEx`, `NtTerminateProcess`.
 
 - **Internal Behavior / Modes:** Acquires synchronization primitive(s): `AcquireSRWLockExclusive`; Emits ETW / TraceLogging telemetry event(s).
 - **Synchronization / Locks:** `AcquireSRWLockExclusive`, `SRW Lock`
@@ -6808,7 +6808,7 @@ if (auto res = CbNt::Layers::DnsApi::InvokeFlushDnsPolicyUnreachableStatus(); !r
 
 **Kind:** `Function` | **Ordinal:** `305` | **RVA:** `0x92410` | **CC:** `stdcall` | **x86 stack:** `0B`
 
-Retrieves current time in seconds within the DNS client resolver; delegates to `ucrtbase!memset`, `dnsapi!Dns_GetCallerBinary`, `dnsapi!_tlgCreate1Sz_wchar_t`.
+Routine `GetCurrentTimeInSeconds` in the Windows DNS client library (`dnsapi.dll`) retrieves current time in seconds; invokes `ucrtbase!memset`, `dnsapi!Dns_GetCallerBinary`, `dnsapi!_tlgCreate1Sz_wchar_t`.
 
 - **Internal Behavior / Modes:** Emits ETW / TraceLogging telemetry event(s); Validates nullable/required pointer parameter(s) before body execution.
 - **Direct Callees:** `ucrtbase!memset`, `dnsapi!Dns_GetCallerBinary`, `dnsapi!_tlgCreate1Sz_wchar_t`, `dnsapi!_tlgWriteAgg`
@@ -6926,7 +6926,7 @@ const auto entry = CbNt::Layers::DnsApi::ResolveLocal_GetRecordsForLocalName();
 
 **Kind:** `Function` | **Ordinal:** `311` | **RVA:** `0x6C7F0` | **CC:** `stdcall` | **x86 stack:** `20B`
 
-Executes DNS client resolver `local get records for local name ex` operation in `dnsapi.dll`; delegates to `dnsapi!Dns_IsCallerDns`, `ucrtbase!memset`, `dnsapi!Dns_GetCallerBinary`, `dnsapi!_tlgCreate1Sz_wchar_t`.
+Routine `Local_GetRecordsForLocalNameEx` in the Windows DNS client library (`dnsapi.dll`) implements local get records for local name extended; invokes `dnsapi!Dns_IsCallerDns`, `ucrtbase!memset`, `dnsapi!Dns_GetCallerBinary`.
 
 - **Internal Behavior / Modes:** Emits ETW / TraceLogging telemetry event(s); Validates nullable/required pointer parameter(s) before body execution.
 - **Direct Callees:** `dnsapi!Dns_IsCallerDns`, `ucrtbase!memset`, `dnsapi!Dns_GetCallerBinary`, `dnsapi!_tlgCreate1Sz_wchar_t`, `dnsapi!_tlgWriteAgg`, `dnsapi!local_GetLocalPtrRecord`, `dnsapi!local_GetLocalAddressRecord`
@@ -6938,7 +6938,7 @@ Executes DNS client resolver `local get records for local name ex` operation in 
 | 0 | `mem` | `std::int32_t*` | `in` | `8/4B` | Pointer (`std::int32_t*`) referencing mem storage. |
 | 1 | `string2` | `wchar_t` | `in` | `2/2B` | Value parameter (`wchar_t`) specifying string2. |
 | 2 | `wideText` | `const wchar_t*` | `in` | `8/4B` | Pointer to a null-terminated UTF-16LE wide string specifying wide text. |
-| 3 | `contextValue` | `std::uintptr_t` | `in, opt` | `8/4B` | Value parameter (`std::uintptr_t`) specifying context value. |
+| 3 | `dnsExtent` | `std::uintptr_t` | `in, opt` | `8/4B` | `std::uintptr_t` argument forwarded by `Local_GetRecordsForLocalNameEx` directly into `local_GetLocalAddressRecord` (slot 3) during DNS client processing. |
 | 4 | `value` | `std::int32_t` | `in` | `4/4B` | Value parameter (`std::int32_t`) specifying value. |
 
 - **Returns:** Returns `std::uintptr_t`.
@@ -6974,7 +6974,7 @@ const auto entry = CbNt::Layers::DnsApi::ResolveNetInfo_Build();
 
 **Kind:** `Function` | **Ordinal:** `313` | **RVA:** `0x6C9E0` | **CC:** `stdcall` | **x86 stack:** `12B`
 
-Executes DNS client resolver `net info build ex` operation in `dnsapi.dll`; delegates to `dnsapi!Dns_IsCallerDns`, `ucrtbase!memset`, `dnsapi!Dns_GetCallerBinary`, `dnsapi!_tlgCreate1Sz_wchar_t`.
+Routine `NetInfo_BuildEx` in the Windows DNS client library (`dnsapi.dll`) implements net info build extended; invokes `dnsapi!Dns_IsCallerDns`, `ucrtbase!memset`, `dnsapi!Dns_GetCallerBinary`.
 
 - **Internal Behavior / Modes:** Checks flag/bitmask branch(es): `g_NetInfo_BuildExState_B72C & 0x10000000`; Emits ETW / TraceLogging telemetry event(s).
 - **Direct Callees:** `dnsapi!Dns_IsCallerDns`, `ucrtbase!memset`, `dnsapi!Dns_GetCallerBinary`, `dnsapi!_tlgCreate1Sz_wchar_t`, `dnsapi!_tlgWriteAgg`, `dnsapi!NetInfo_BuildEx2`, `dnsapi!WPP_SF_d`, `dnsapi!Reg_OpenSession`, `dnsapi!WPP_SF_`, `dnsapi!Reg_ReadGlobalInfo`
@@ -6984,7 +6984,7 @@ Executes DNS client resolver `net info build ex` operation in `dnsapi.dll`; dele
 | # | Parameter | Type | Dir | Size (x64/x86) | Description |
 | ---: | :--- | :--- | :---: | :---: | :--- |
 | 0 | `flags` | `std::uint32_t` | `in` | `4/4B` | Bitmask or mode selector (`std::uint32_t`) controlling flags behavior. |
-| 1 | `outValue` | `std::uint32_t*` | `out` | `8/4B` | Pointer (`std::uint32_t*`) to caller-supplied storage receiving out value on output. |
+| 1 | `dnsValueOut` | `std::uint32_t*` | `out` | `8/4B` | `std::uint32_t*` argument forwarded by `NetInfo_BuildEx` directly into `NetInfo_BuildEx2` (slot 2) during DNS query or adapter configuration processing. |
 | 2 | `context` | `void*` | `in, opt` | `8/4B` | Pointer (`void*`) referencing context storage. |
 
 - **Returns:** `std::int32_t`: Win32/RPC/DNS status code (`0` = `ERROR_SUCCESS`) or boolean/count.
@@ -6999,19 +6999,19 @@ if (res.has_value() && (*res != 0)) { /* consume *res */ }
 
 **Kind:** `Function` | **Ordinal:** `314` | **RVA:** `0x2FF00` | **CC:** `stdcall` | **x86 stack:** `8B`
 
-Executes DNS client resolver `net info clean` operation in `dnsapi.dll`; delegates to `dnsapi!Dns_IsCallerDns`, `ucrtbase!memset`, `dnsapi!Dns_GetCallerBinary`, `dnsapi!_tlgCreate1Sz_wchar_t`.
+Routine `NetInfo_Clean` in the Windows DNS client library (`dnsapi.dll`) implements net info clean; invokes `dnsapi!WPP_SF_qD`, `dnsapi!Dns_IsCallerDns`, `ucrtbase!memset`.
 
 - **Internal Behavior / Modes:** Emits ETW / TraceLogging telemetry event(s); Validates nullable/required pointer parameter(s) before body execution.
 - **Direct Callees:** `dnsapi!WPP_SF_qD`, `dnsapi!Dns_IsCallerDns`, `ucrtbase!memset`, `dnsapi!Dns_GetCallerBinary`, `dnsapi!_tlgCreate1Sz_wchar_t`, `dnsapi!_tlgWriteAgg`, `dnsapi!WPP_SF_`
 - **Callers (6 across corpus):** `dnsapi!Query_NextName`, `dnsapi!Query_ProcessQuery`, `dnsapi!Query_SendDualAddressQuery`, `dnsapi!Query_Start`, `dnsapi!sendUdpToNextDnsServers`, `dnsrslvr!UpdateNetworkInfo`
-- **Signature:** `char CBNT_WINAPI NetInfo_Clean(void** outPointer, std::int32_t value)`
+- **Signature:** `void CBNT_WINAPI NetInfo_Clean(void** outPointer, std::int32_t value)`
 
 | # | Parameter | Type | Dir | Size (x64/x86) | Description |
 | ---: | :--- | :--- | :---: | :---: | :--- |
 | 0 | `outPointer` | `void**` | `out` | `8/4B` | Address of a pointer variable (`void**`) that receives the returned out pointer. |
 | 1 | `value` | `std::int32_t` | `in` | `4/4B` | Value parameter (`std::int32_t`) specifying value. |
 
-- **Returns:** Returns `char`.
+- **Returns:** `void` (no return value).
 - **Status and boundary behavior** Propagates return/error status from invoked callee(s).
 ```cpp
 void* outPointerOut = nullptr;
@@ -7023,7 +7023,7 @@ if (res.has_value()) { /* consume *res */ }
 
 **Kind:** `Function` | **Ordinal:** `315` | **RVA:** `0x6CFD0` | **CC:** `stdcall` | **x86 stack:** `4B`
 
-Executes DNS client resolver `net info copy` operation in `dnsapi.dll`; delegates to `dnsapi!Dns_IsCallerDns`, `ucrtbase!memset`, `dnsapi!Dns_GetCallerBinary`, `dnsapi!_tlgCreate1Sz_wchar_t`.
+Routine `NetInfo_Copy` in the Windows DNS client library (`dnsapi.dll`) implements net info copy; invokes `dnsapi!Dns_IsCallerDns`, `ucrtbase!memset`, `dnsapi!Dns_GetCallerBinary`.
 
 - **Internal Behavior / Modes:** Emits ETW / TraceLogging telemetry event(s); Validates nullable/required pointer parameter(s) before body execution.
 - **Direct Callees:** `dnsapi!Dns_IsCallerDns`, `ucrtbase!memset`, `dnsapi!Dns_GetCallerBinary`, `dnsapi!_tlgCreate1Sz_wchar_t`, `dnsapi!_tlgWriteAgg`, `dnsapi!NetInfo_CopyInternal`
@@ -7046,7 +7046,7 @@ if (res.has_value() && (*res != nullptr)) { /* consume *res */ }
 
 **Kind:** `Function` | **Ordinal:** `316` | **RVA:** `0x98B40` | **CC:** `stdcall` | **x86 stack:** `8B`
 
-Executes DNS client resolver `net info copy network index` operation in `dnsapi.dll`; delegates to `dnsapi!Dns_IsCallerDns`, `ucrtbase!memset`, `dnsapi!Dns_GetCallerBinary`, `dnsapi!_tlgCreate1Sz_wchar_t`.
+Routine `NetInfo_CopyNetworkIndex` in the Windows DNS client library (`dnsapi.dll`) implements net info copy network index; invokes `dnsapi!Dns_IsCallerDns`, `ucrtbase!memset`, `dnsapi!Dns_GetCallerBinary`.
 
 - **Internal Behavior / Modes:** Emits ETW / TraceLogging telemetry event(s); Validates nullable/required pointer parameter(s) before body execution.
 - **Direct Callees:** `dnsapi!Dns_IsCallerDns`, `ucrtbase!memset`, `dnsapi!Dns_GetCallerBinary`, `dnsapi!_tlgCreate1Sz_wchar_t`, `dnsapi!_tlgWriteAgg`, `dnsapi!NetInfo_CopyNode`
@@ -7070,7 +7070,7 @@ if (res.has_value() && (*res != nullptr)) { /* consume *res */ }
 
 **Kind:** `Function` | **Ordinal:** `317` | **RVA:** `0x6D160` | **CC:** `stdcall` | **x86 stack:** `8B`
 
-Executes DNS client resolver `net info create per network netinfo` operation in `dnsapi.dll`; delegates to `dnsapi!Dns_IsCallerDns`, `ucrtbase!memset`, `dnsapi!Dns_GetCallerBinary`, `dnsapi!_tlgCreate1Sz_wchar_t`.
+Routine `NetInfo_CreatePerNetworkNetinfo` in the Windows DNS client library (`dnsapi.dll`) implements net info create per network netinfo; invokes `dnsapi!WPP_SF_qq`, `dnsapi!Dns_IsCallerDns`, `ucrtbase!memset`.
 
 - **Internal Behavior / Modes:** Emits ETW / TraceLogging telemetry event(s); Validates nullable/required pointer parameter(s) before body execution.
 - **Direct Callees:** `dnsapi!WPP_SF_qq`, `dnsapi!Dns_IsCallerDns`, `ucrtbase!memset`, `dnsapi!Dns_GetCallerBinary`, `dnsapi!_tlgCreate1Sz_wchar_t`, `dnsapi!_tlgWriteAgg`, `dnsapi!AdapterInfo_GetNetworkAdapterList`, `dnsapi!NetInfo_CopyNonAdapterInfo`, `dnsapi!AdapterInfo_IsDnsIgnored`, `dnsapi!AdapterInfo_Copy`
@@ -7094,7 +7094,7 @@ if (res.has_value()) { /* consume *res */ }
 
 **Kind:** `Function` | **Ordinal:** `318` | **RVA:** `0x27890` | **CC:** `stdcall` | **x86 stack:** `4B`
 
-Executes DNS client resolver `net info free` operation in `dnsapi.dll`; delegates to `dnsapi!Dns_IsCallerDns`, `ucrtbase!memset`, `dnsapi!Dns_GetCallerBinary`, `dnsapi!_tlgCreate1Sz_wchar_t`.
+Routine `NetInfo_Free` in the Windows DNS client library (`dnsapi.dll`) implements net info free; invokes `dnsapi!Dns_IsCallerDns`, `ucrtbase!memset`, `dnsapi!Dns_GetCallerBinary`.
 
 - **Internal Behavior / Modes:** Emits ETW / TraceLogging telemetry event(s); Validates nullable/required pointer parameter(s) before body execution.
 - **Direct Callees:** `dnsapi!Dns_IsCallerDns`, `ucrtbase!memset`, `dnsapi!Dns_GetCallerBinary`, `dnsapi!_tlgCreate1Sz_wchar_t`, `dnsapi!_tlgWriteAgg`, `dnsapi!NetInfo_FreeNode`
@@ -7115,7 +7115,7 @@ if (auto res = CbNt::Layers::DnsApi::InvokeNetInfo_Free(nullptr); !res.has_value
 
 **Kind:** `Function` | **Ordinal:** `319` | **RVA:** `0x99530` | **CC:** `stdcall` | **x86 stack:** `12B`
 
-Executes DNS client resolver `net info get adapter by address` operation in `dnsapi.dll`; delegates to `dnsapi!Dns_IsCallerDns`, `ucrtbase!memset`, `dnsapi!Dns_GetCallerBinary`, `dnsapi!_tlgCreate1Sz_wchar_t`; reaches syscall(s) `NtAlertThreadByThreadIdEx`, `NtQueryVirtualMemory`, `NtSetInformationThread`; propagates failure codes via `SetLastError()`.
+Routine `NetInfo_GetAdapterByAddress` in the Windows DNS client library (`dnsapi.dll`) implements net info get adapter by address; invokes `dnsapi!WPP_SF_qqD`, `dnsapi!Dns_IsCallerDns`, `ucrtbase!memset`; reaches syscall(s) `NtAlertThreadByThreadIdEx`, `NtQueryVirtualMemory`.
 
 - **Internal Behavior / Modes:** Reports failure details via thread-local `SetLastError` / `RtlSetLastWin32Error`; Emits ETW / TraceLogging telemetry event(s).
 - **Direct Callees:** `dnsapi!WPP_SF_qqD`, `dnsapi!Dns_IsCallerDns`, `ucrtbase!memset`, `dnsapi!Dns_GetCallerBinary`, `dnsapi!_tlgCreate1Sz_wchar_t`, `dnsapi!_tlgWriteAgg`, `dnsapi!DnsAddrArray_ContainsAddr`, `ntdll!RtlSetLastWin32Error`
@@ -7140,7 +7140,7 @@ if (res.has_value() && (*res != 0)) { /* consume *res */ }
 
 **Kind:** `Function` | **Ordinal:** `320` | **RVA:** `0x4D690` | **CC:** `stdcall` | **x86 stack:** `12B`
 
-Executes DNS client resolver `net info get adapter by interface index` operation in `dnsapi.dll`; delegates to `dnsapi!Dns_IsCallerDns`, `ucrtbase!memset`, `dnsapi!Dns_GetCallerBinary`, `dnsapi!_tlgCreate1Sz_wchar_t`; reaches syscall(s) `NtAlertThreadByThreadIdEx`, `NtQueryVirtualMemory`, `NtSetInformationThread`; propagates failure codes via `SetLastError()`.
+Routine `NetInfo_GetAdapterByInterfaceIndex` in the Windows DNS client library (`dnsapi.dll`) implements net info get adapter by interface index; invokes `dnsapi!WPP_SF_qDD`, `dnsapi!Dns_IsCallerDns`, `ucrtbase!memset`; reaches syscall(s) `NtAlertThreadByThreadIdEx`, `NtQueryVirtualMemory`.
 
 - **Internal Behavior / Modes:** Reports failure details via thread-local `SetLastError` / `RtlSetLastWin32Error`; Emits ETW / TraceLogging telemetry event(s).
 - **Direct Callees:** `dnsapi!WPP_SF_qDD`, `dnsapi!Dns_IsCallerDns`, `ucrtbase!memset`, `dnsapi!Dns_GetCallerBinary`, `dnsapi!_tlgCreate1Sz_wchar_t`, `dnsapi!_tlgWriteAgg`, `ntdll!RtlSetLastWin32Error`
@@ -7165,7 +7165,7 @@ if (res.has_value() && (*res != 0)) { /* consume *res */ }
 
 **Kind:** `Function` | **Ordinal:** `321` | **RVA:** `0x6D610` | **CC:** `stdcall` | **x86 stack:** `8B`
 
-Executes DNS client resolver `net info get adapter by name` operation in `dnsapi.dll`; delegates to `dnsapi!Dns_IsCallerDns`, `ucrtbase!memset`, `dnsapi!Dns_GetCallerBinary`, `dnsapi!_tlgCreate1Sz_wchar_t`; reaches syscall(s) `NtAlertThreadByThreadIdEx`, `NtQueryVirtualMemory`, `NtSetInformationThread`; propagates failure codes via `SetLastError()`.
+Routine `NetInfo_GetAdapterByName` in the Windows DNS client library (`dnsapi.dll`) implements net info get adapter by name; invokes `dnsapi!WPP_SF_q`, `dnsapi!Dns_IsCallerDns`, `ucrtbase!memset`; reaches syscall(s) `NtAlertThreadByThreadIdEx`, `NtQueryVirtualMemory`.
 
 - **Internal Behavior / Modes:** Reports failure details via thread-local `SetLastError` / `RtlSetLastWin32Error`; Emits ETW / TraceLogging telemetry event(s).
 - **Direct Callees:** `dnsapi!WPP_SF_q`, `dnsapi!Dns_IsCallerDns`, `ucrtbase!memset`, `dnsapi!Dns_GetCallerBinary`, `dnsapi!_tlgCreate1Sz_wchar_t`, `dnsapi!_tlgWriteAgg`, `dnsapi!wcsicmp_ThatWorks`, `ntdll!RtlSetLastWin32Error`
@@ -7190,7 +7190,7 @@ if (res.has_value() && (*res != 0)) { /* consume *res */ }
 
 **Kind:** `Function` | **Ordinal:** `322` | **RVA:** `0x1FAD0` | **CC:** `stdcall` | **x86 stack:** `8B`
 
-Executes DNS client resolver `net info is addr config` operation in `dnsapi.dll`; delegates to `dnsapi!Dns_IsCallerDns`, `ucrtbase!memset`, `dnsapi!Dns_GetCallerBinary`, `dnsapi!_tlgCreate1Sz_wchar_t`.
+Routine `NetInfo_IsAddrConfig` in the Windows DNS client library (`dnsapi.dll`) implements net info is addr config; invokes `dnsapi!Dns_IsCallerDns`, `ucrtbase!memset`, `dnsapi!Dns_GetCallerBinary`.
 
 - **Internal Behavior / Modes:** Emits ETW / TraceLogging telemetry event(s); Validates nullable/required pointer parameter(s) before body execution.
 - **Direct Callees:** `dnsapi!Dns_IsCallerDns`, `ucrtbase!memset`, `dnsapi!Dns_GetCallerBinary`, `dnsapi!_tlgCreate1Sz_wchar_t`, `dnsapi!_tlgWriteAgg`
@@ -7234,7 +7234,7 @@ const auto entry = CbNt::Layers::DnsApi::ResolveNetInfo_IsForUpdate();
 
 **Kind:** `Function` | **Ordinal:** `324` | **RVA:** `0x99730` | **CC:** `stdcall` | **x86 stack:** `4B`
 
-Executes DNS client resolver `net info is tcpip config change` operation in `dnsapi.dll`; delegates to `dnsapi!Dns_IsCallerDns`, `ucrtbase!memset`, `dnsapi!Dns_GetCallerBinary`, `dnsapi!_tlgCreate1Sz_wchar_t`; reaches syscall(s) `NtAlertThreadByThreadIdEx`, `NtAllocateVirtualMemory`, `NtContinueEx`.
+Routine `NetInfo_IsTcpipConfigChange` in the Windows DNS client library (`dnsapi.dll`) implements net info is tcpip config change; invokes `dnsapi!Dns_IsCallerDns`, `ucrtbase!memset`, `dnsapi!Dns_GetCallerBinary`; reaches syscall(s) `NtAlertThreadByThreadIdEx`, `NtAllocateVirtualMemory`.
 
 - **Internal Behavior / Modes:** Emits ETW / TraceLogging telemetry event(s); Validates nullable/required pointer parameter(s) before body execution.
 - **Direct Callees:** `dnsapi!Dns_IsCallerDns`, `ucrtbase!memset`, `dnsapi!Dns_GetCallerBinary`, `dnsapi!_tlgCreate1Sz_wchar_t`, `dnsapi!_tlgWriteAgg`, `dnsapi!AdapterInfo_GetStaticDnsServerConfig`, `dnsapi!wcsicmp_ThatWorks`, `dnsapi!DnsApiFree`
@@ -7244,7 +7244,7 @@ Executes DNS client resolver `net info is tcpip config change` operation in `dns
 
 | # | Parameter | Type | Dir | Size (x64/x86) | Description |
 | ---: | :--- | :--- | :---: | :---: | :--- |
-| 0 | `contextValue` | `std::uintptr_t` | `in, opt` | `8/4B` | Value parameter (`std::uintptr_t`) specifying context value. |
+| 0 | `dnsState` | `std::uintptr_t` | `in, opt` | `8/4B` | `std::uintptr_t` structure address dereferenced by `NetInfo_IsTcpipConfigChange` to read DNS query or adapter configuration fields. |
 
 - **Returns:** Returns `std::uintptr_t`.
 - **Possible Error / Status Codes:** `STATUS_INVALID_PARAMETER`, `STATUS_RETURN_ADDRESS_HIJACK_ATTEMPT`, `STATUS_NOT_SUPPORTED`, `STATUS_NOT_IMPLEMENTED`, `STATUS_RESOURCE_NOT_OWNED`, `STATUS_THREAD_IS_TERMINATING`, `STATUS_SUCCESS`, `STATUS_ACCESS_DENIED`
@@ -7257,19 +7257,19 @@ if (res.has_value()) { /* consume *res */ }
 
 **Kind:** `Function` | **Ordinal:** `325` | **RVA:** `0x6D800` | **CC:** `stdcall` | **x86 stack:** `8B`
 
-Executes DNS client resolver `net info reset server priorities` operation in `dnsapi.dll`; delegates to `dnsapi!Dns_IsCallerDns`, `ucrtbase!memset`, `dnsapi!Dns_GetCallerBinary`, `dnsapi!_tlgCreate1Sz_wchar_t`.
+Routine `NetInfo_ResetServerPriorities` in the Windows DNS client library (`dnsapi.dll`) implements net info reset server priorities; invokes `dnsapi!WPP_SF_qD`, `dnsapi!Dns_IsCallerDns`, `ucrtbase!memset`.
 
 - **Internal Behavior / Modes:** Emits ETW / TraceLogging telemetry event(s); Validates nullable/required pointer parameter(s) before body execution.
 - **Direct Callees:** `dnsapi!WPP_SF_qD`, `dnsapi!Dns_IsCallerDns`, `ucrtbase!memset`, `dnsapi!Dns_GetCallerBinary`, `dnsapi!_tlgCreate1Sz_wchar_t`, `dnsapi!_tlgWriteAgg`, `dnsapi!Dns_SockAddrIsLoopback`, `dnsapi!DnsAddr_IsIp6DefaultDns`, `dnsapi!LocalIp_IsAddrLocal`
 - **Callers (4 across corpus):** `dnsapi!NetInfo_BuildEx`, `dnsapi!NetInfo_BuildEx2`, `dnsrslvr!GrabNetworkInfo`, `dnsrslvr!NetInfo_CheckCacheValidity`
-- **Signature:** `char CBNT_WINAPI NetInfo_ResetServerPriorities(void** outPointer, std::int32_t value)`
+- **Signature:** `void CBNT_WINAPI NetInfo_ResetServerPriorities(void** outPointer, std::int32_t value)`
 
 | # | Parameter | Type | Dir | Size (x64/x86) | Description |
 | ---: | :--- | :--- | :---: | :---: | :--- |
 | 0 | `outPointer` | `void**` | `out` | `8/4B` | Address of a pointer variable (`void**`) that receives the returned out pointer. |
 | 1 | `value` | `std::int32_t` | `in` | `4/4B` | Value parameter (`std::int32_t`) specifying value. |
 
-- **Returns:** Returns `char`.
+- **Returns:** `void` (no return value).
 - **Status and boundary behavior** Propagates return/error status from invoked callee(s).
 ```cpp
 void* outPointerOut = nullptr;
@@ -7281,7 +7281,7 @@ if (res.has_value()) { /* consume *res */ }
 
 **Kind:** `Function` | **Ordinal:** `326` | **RVA:** `0x99970` | **CC:** `stdcall` | **x86 stack:** `4B`
 
-Executes DNS client resolver `net info update dns interface config change` operation in `dnsapi.dll`; delegates to `dnsapi!Dns_IsCallerDns`, `ucrtbase!memset`, `dnsapi!Dns_GetCallerBinary`, `dnsapi!_tlgCreate1Sz_wchar_t`.
+Routine `NetInfo_UpdateDnsInterfaceConfigChange` in the Windows DNS client library (`dnsapi.dll`) implements net info update DNS interface config change; invokes `dnsapi!Dns_IsCallerDns`, `ucrtbase!memset`, `dnsapi!Dns_GetCallerBinary`.
 
 - **Internal Behavior / Modes:** Emits ETW / TraceLogging telemetry event(s); Validates nullable/required pointer parameter(s) before body execution.
 - **Direct Callees:** `dnsapi!Dns_IsCallerDns`, `ucrtbase!memset`, `dnsapi!Dns_GetCallerBinary`, `dnsapi!_tlgCreate1Sz_wchar_t`, `dnsapi!_tlgWriteAgg`, `dnsapi!AdapterInfo_UpdateDnsInterfaceConfig`
@@ -7290,7 +7290,7 @@ Executes DNS client resolver `net info update dns interface config change` opera
 
 | # | Parameter | Type | Dir | Size (x64/x86) | Description |
 | ---: | :--- | :--- | :---: | :---: | :--- |
-| 0 | `contextValue` | `std::uintptr_t` | `in, opt` | `8/4B` | Value parameter (`std::uintptr_t`) specifying context value. |
+| 0 | `dnsState` | `std::uintptr_t` | `in, opt` | `8/4B` | `std::uintptr_t` structure address dereferenced by `NetInfo_UpdateDnsInterfaceConfigChange` to read DNS query or adapter configuration fields. |
 
 - **Returns:** Returns `std::uintptr_t`.
 - **Status and boundary behavior** Propagates return/error status from invoked callee(s).
@@ -7303,7 +7303,7 @@ if (res.has_value()) { /* consume *res */ }
 
 **Kind:** `Function` | **Ordinal:** `327` | **RVA:** `0x99B30` | **CC:** `stdcall` | **x86 stack:** `28B`
 
-Executes DNS client resolver `net info update network properties` operation in `dnsapi.dll`; delegates to `dnsapi!Dns_IsCallerDns`, `ucrtbase!memset`, `dnsapi!Dns_GetCallerBinary`, `dnsapi!_tlgCreate1Sz_wchar_t`.
+Routine `NetInfo_UpdateNetworkProperties` in the Windows DNS client library (`dnsapi.dll`) implements net info update network properties; invokes `dnsapi!Dns_IsCallerDns`, `ucrtbase!memset`, `dnsapi!Dns_GetCallerBinary`.
 
 - **Internal Behavior / Modes:** Emits ETW / TraceLogging telemetry event(s); Validates nullable/required pointer parameter(s) before body execution.
 - **Direct Callees:** `dnsapi!Dns_IsCallerDns`, `ucrtbase!memset`, `dnsapi!Dns_GetCallerBinary`, `dnsapi!_tlgCreate1Sz_wchar_t`, `dnsapi!_tlgWriteAgg`, `dnsapi!WPP_SF_`, `dnsapi!WPP_SF_d`, `dnsapi!NetInfo_GetPerNetworkAdapter`
@@ -7316,9 +7316,9 @@ Executes DNS client resolver `net info update network properties` operation in `
 | 1 | `value` | `std::int32_t` | `in` | `4/4B` | Value parameter (`std::int32_t`) specifying value. |
 | 2 | `value2` | `std::int32_t` | `in` | `4/4B` | Value parameter (`std::int32_t`) specifying value2. |
 | 3 | `context` | `void*` | `in, opt` | `8/4B` | Pointer (`void*`) referencing context storage. |
-| 4 | `contextValue` | `std::uintptr_t` | `in, opt` | `8/4B` | Value parameter (`std::uintptr_t`) specifying context value. |
+| 4 | `__int64` | `std::uintptr_t` | `in, opt` | `8/4B` | `std::uintptr_t` structure address dereferenced by `NetInfo_UpdateNetworkProperties` to read DNS query or adapter configuration fields. |
 | 5 | `outInt64` | `std::int64_t*` | `out` | `8/4B` | Pointer (`std::int64_t*`) to caller-supplied storage receiving out int64 on output. |
-| 6 | `outValue` | `std::uint32_t*` | `out` | `8/4B` | Pointer (`std::uint32_t*`) to caller-supplied storage receiving out value on output. |
+| 6 | `dnsValueOut` | `std::uint32_t*` | `out` | `8/4B` | Writable `std::uint32_t*` destination populated by `NetInfo_UpdateNetworkProperties` with DNS query or adapter configuration output data. |
 
 - **Returns:** Returns `std::uintptr_t`.
 - **Status and boundary behavior** Propagates return/error status from invoked callee(s).
@@ -7333,7 +7333,7 @@ if (res.has_value()) { /* consume *res */ }
 
 **Kind:** `Function` | **Ordinal:** `328` | **RVA:** `0x6DA60` | **CC:** `stdcall` | **x86 stack:** `12B`
 
-Executes DNS client resolver `net info update server reachability` operation in `dnsapi.dll`; delegates to `dnsapi!Dns_IsCallerDns`, `ucrtbase!memset`, `dnsapi!Dns_GetCallerBinary`, `dnsapi!_tlgCreate1Sz_wchar_t`.
+Routine `NetInfo_UpdateServerReachability` in the Windows DNS client library (`dnsapi.dll`) implements net info update server reachability; invokes `dnsapi!Dns_IsCallerDns`, `ucrtbase!memset`, `dnsapi!Dns_GetCallerBinary`.
 
 - **Internal Behavior / Modes:** Emits ETW / TraceLogging telemetry event(s); Validates nullable/required pointer parameter(s) before body execution.
 - **Direct Callees:** `dnsapi!Dns_IsCallerDns`, `ucrtbase!memset`, `dnsapi!Dns_GetCallerBinary`, `dnsapi!_tlgCreate1Sz_wchar_t`, `dnsapi!_tlgWriteAgg`, `dnsapi!WPP_SF_qD`, `dnsapi!netinfo_StrikeOutUnreachableDnsServers`, `dnsapi!WPP_SF_d`
@@ -7343,7 +7343,7 @@ Executes DNS client resolver `net info update server reachability` operation in 
 | # | Parameter | Type | Dir | Size (x64/x86) | Description |
 | ---: | :--- | :--- | :---: | :---: | :--- |
 | 0 | `mem` | `std::uintptr_t` | `in` | `8/4B` | Value parameter (`std::uintptr_t`) specifying mem. |
-| 1 | `contextValue` | `std::uintptr_t` | `in, opt` | `8/4B` | Value parameter (`std::uintptr_t`) specifying context value. |
+| 1 | `reservedAbiField` | `std::uintptr_t` | `in, opt` | `8/4B` | Reserved `std::uintptr_t` ABI slot not read by `NetInfo_UpdateServerReachability` in DNS query or adapter configuration; callers should pass zero for calling-convention compatibility. |
 | 2 | `buffer` | `char*` | `inout` | `8/4B` | Pointer to a writable narrow character buffer for buffer. |
 
 - **Returns:** Returns `std::uintptr_t`.
@@ -7387,7 +7387,7 @@ const auto entry = CbNt::Layers::DnsApi::ResolveQueryDirectEx();
 
 **Kind:** `Function` | **Ordinal:** `330` | **RVA:** `0x6DF20` | **CC:** `stdcall` | **x86 stack:** `12B`
 
-Queries cancel within the DNS client resolver; delegates to `dnsapi!Dns_IsCallerDns`, `ucrtbase!memset`, `dnsapi!Dns_GetCallerBinary`, `dnsapi!_tlgCreate1Sz_wchar_t`; reaches syscall(s) `NtAllocateVirtualMemory`, `NtClose`, `NtContinueEx`; synchronizes via `EnterCriticalSection`.
+Routine `Query_Cancel` in the Windows DNS client library (`dnsapi.dll`) queries cancel; invokes `dnsapi!WPP_SF_qDD`, `dnsapi!Dns_IsCallerDns`, `ucrtbase!memset`; reaches syscall(s) `NtAllocateVirtualMemory`, `NtClose`.
 
 - **Internal Behavior / Modes:** Acquires synchronization primitive(s): `EnterCriticalSection`; Emits ETW / TraceLogging telemetry event(s).
 - **Synchronization / Locks:** `EnterCriticalSection`, `Critical Section`
@@ -7414,7 +7414,7 @@ if (res.has_value()) { /* consume *res */ }
 
 **Kind:** `Function` | **Ordinal:** `331` | **RVA:** `0x84F00` | **CC:** `stdcall` | **x86 stack:** `4B`
 
-Queries in proc set completion within the DNS client resolver; delegates to `dnsapi!Dns_IsCallerDns`, `ucrtbase!memset`, `dnsapi!Dns_GetCallerBinary`, `dnsapi!_tlgCreate1Sz_wchar_t`; reaches syscall(s) `NtAllocateVirtualMemory`, `NtClose`, `NtContinueEx`; synchronizes via `EnterCriticalSection`.
+Routine `Query_InProcSetCompletion` in the Windows DNS client library (`dnsapi.dll`) queries in proc set completion; invokes `dnsapi!Dns_IsCallerDns`, `ucrtbase!memset`, `dnsapi!Dns_GetCallerBinary`; reaches syscall(s) `NtAllocateVirtualMemory`, `NtClose`.
 
 - **Internal Behavior / Modes:** Checks flag/bitmask branch(es): `prevValue & 0x800`; Acquires synchronization primitive(s): `EnterCriticalSection`; Emits ETW / TraceLogging telemetry event(s).
 - **Synchronization / Locks:** `EnterCriticalSection`, `Critical Section`, `Interlocked Atomic`
@@ -7437,7 +7437,7 @@ if (auto res = CbNt::Layers::DnsApi::InvokeQuery_InProcSetCompletion(nullptr); !
 
 **Kind:** `Function` | **Ordinal:** `332` | **RVA:** `0x6E270` | **CC:** `stdcall` | **x86 stack:** `4B`
 
-Queries main within the DNS client resolver; delegates to `dnsapi!Dns_IsCallerDns`, `ucrtbase!memset`, `dnsapi!Dns_GetCallerBinary`, `dnsapi!_tlgCreate1Sz_wchar_t`; reaches syscall(s) `NtAllocateVirtualMemory`, `NtClose`, `NtContinueEx`; synchronizes via `EnterCriticalSection`.
+Routine `Query_Main` in the Windows DNS client library (`dnsapi.dll`) queries main; invokes `dnsapi!Dns_IsCallerDns`, `ucrtbase!memset`, `dnsapi!Dns_GetCallerBinary`; reaches syscall(s) `NtAllocateVirtualMemory`, `NtClose`.
 
 - **Internal Behavior / Modes:** Checks flag/bitmask branch(es): `NameAttributesW & 0x1000000`; Acquires synchronization primitive(s): `EnterCriticalSection`; Emits ETW / TraceLogging telemetry event(s).
 - **Synchronization / Locks:** `EnterCriticalSection`, `Critical Section`
@@ -7462,7 +7462,7 @@ if (res.has_value()) { /* consume *res */ }
 
 **Kind:** `Function` | **Ordinal:** `333` | **RVA:** `0x9BE20` | **CC:** `stdcall` | **x86 stack:** `8B`
 
-Executes DNS client resolver `reg free update info` operation in `dnsapi.dll`; delegates to `dnsapi!Dns_IsCallerDns`, `ucrtbase!memset`, `dnsapi!Dns_GetCallerBinary`, `dnsapi!_tlgCreate1Sz_wchar_t`; reaches syscall(s) `NtAlertThreadByThreadIdEx`, `NtAllocateVirtualMemory`, `NtContinueEx`.
+Routine `Reg_FreeUpdateInfo` in the Windows DNS client library (`dnsapi.dll`) implements reg free update info; invokes `dnsapi!WPP_SF_q`, `dnsapi!Dns_IsCallerDns`, `ucrtbase!memset`; reaches syscall(s) `NtAlertThreadByThreadIdEx`, `NtAllocateVirtualMemory`.
 
 - **Internal Behavior / Modes:** Emits ETW / TraceLogging telemetry event(s); Validates nullable/required pointer parameter(s) before body execution.
 - **Direct Callees:** `dnsapi!WPP_SF_q`, `dnsapi!Dns_IsCallerDns`, `ucrtbase!memset`, `dnsapi!Dns_GetCallerBinary`, `dnsapi!_tlgCreate1Sz_wchar_t`, `dnsapi!_tlgWriteAgg`, `dnsapi!DnsApiFree`
@@ -7511,7 +7511,7 @@ const auto entry = CbNt::Layers::DnsApi::ResolveReg_GetValueEx();
 
 **Kind:** `Function` | **Ordinal:** `335` | **RVA:** `0x4F740` | **CC:** `stdcall` | **x86 stack:** `8B`
 
-Executes DNS client resolver `reg read globals ex` operation in `dnsapi.dll`; delegates to `dnsapi!Dns_IsCallerDns`, `ucrtbase!memset`, `dnsapi!Dns_GetCallerBinary`, `dnsapi!_tlgCreate1Sz_wchar_t`; reaches syscall(s) `NtAllocateVirtualMemory`, `NtClose`, `NtContinueEx`; synchronizes via `EnterCriticalSection`, `AcquireSRWLockShared`.
+Routine `Reg_ReadGlobalsEx` in the Windows DNS client library (`dnsapi.dll`) implements reg read globals extended; invokes `dnsapi!WPP_SF_dq`, `dnsapi!Dns_IsCallerDns`, `ucrtbase!memset`; reaches syscall(s) `NtAllocateVirtualMemory`, `NtClose`.
 
 - **Internal Behavior / Modes:** Acquires synchronization primitive(s): `EnterCriticalSection`, `AcquireSRWLockShared`; Emits ETW / TraceLogging telemetry event(s).
 - **Synchronization / Locks:** `EnterCriticalSection`, `AcquireSRWLockShared`, `Critical Section`, `SRW Lock`
@@ -7536,7 +7536,7 @@ if (res.has_value() && (*res != 0)) { /* consume *res */ }
 
 **Kind:** `Function` | **Ordinal:** `336` | **RVA:** `0x9C070` | **CC:** `stdcall` | **x86 stack:** `8B`
 
-Executes DNS client resolver `reg read update info` operation in `dnsapi.dll`; delegates to `dnsapi!Dns_IsCallerDns`, `ucrtbase!memset`, `dnsapi!Dns_GetCallerBinary`, `dnsapi!_tlgCreate1Sz_wchar_t`; reaches syscall(s) `NtAlertThreadByThreadIdEx`, `NtTerminateProcess`, `NtWaitForAlertByThreadId`.
+Routine `Reg_ReadUpdateInfo` in the Windows DNS client library (`dnsapi.dll`) implements reg read update info; invokes `dnsapi!WPP_SF_Sq`, `dnsapi!Dns_IsCallerDns`, `ucrtbase!memset`; reaches syscall(s) `NtAlertThreadByThreadIdEx`, `NtTerminateProcess`.
 
 - **Internal Behavior / Modes:** Emits ETW / TraceLogging telemetry event(s); Validates nullable/required pointer parameter(s) before body execution.
 - **Direct Callees:** `dnsapi!WPP_SF_Sq`, `dnsapi!Dns_IsCallerDns`, `ucrtbase!memset`, `dnsapi!Dns_GetCallerBinary`, `dnsapi!_tlgCreate1Sz_wchar_t`, `dnsapi!_tlgWriteAgg`, `dnsapi!Reg_OpenSession`, `dnsapi!Reg_ReadGlobalInfo`, `dnsapi!Reg_ReadAdapterInfoEx`, `dnsapi!WPP_SF_S`
@@ -7560,7 +7560,7 @@ if (res.has_value() && (*res != 0)) { /* consume *res */ }
 
 **Kind:** `Function` | **Ordinal:** `337` | **RVA:** `0xB0310` | **CC:** `stdcall` | **x86 stack:** `4B`
 
-Executes Security Reference Monitor `curity context list timeout` operation in `dnsapi.dll`; delegates to `ucrtbase!memset`, `dnsapi!Dns_GetCallerBinary`, `dnsapi!_tlgCreate1Sz_wchar_t`, `dnsapi!Dns_IsCallerDns`.
+Routine `Security_ContextListTimeout` in the Windows DNS client library (`dnsapi.dll`) implements security context list timeout; invokes `ucrtbase!memset`, `dnsapi!Dns_GetCallerBinary`, `dnsapi!_tlgCreate1Sz_wchar_t`.
 
 - **Internal Behavior / Modes:** Emits ETW / TraceLogging telemetry event(s); Validates nullable/required pointer parameter(s) before body execution.
 - **Direct Callees:** `ucrtbase!memset`, `dnsapi!Dns_GetCallerBinary`, `dnsapi!_tlgCreate1Sz_wchar_t`, `dnsapi!_tlgWriteAgg`, `dnsapi!Dns_IsCallerDns`, `dnsapi!Dns_TimeoutSecurityContextList`
@@ -7623,7 +7623,7 @@ const auto entry = CbNt::Layers::DnsApi::ResolveSend_MessagePrivate();
 
 **Kind:** `Function` | **Ordinal:** `340` | **RVA:** `0x45490` | **CC:** `stdcall` | **x86 stack:** `16B`
 
-Executes Security Reference Monitor `nd message private ex` operation in `dnsapi.dll`; delegates to `dnsapi!Dns_IsCallerDns`, `ucrtbase!memset`, `dnsapi!Dns_GetCallerBinary`, `dnsapi!_tlgCreate1Sz_wchar_t`.
+Routine `Send_MessagePrivateEx` in the Windows DNS client library (`dnsapi.dll`) sends message private extended; invokes `dnsapi!Dns_IsCallerDns`, `ucrtbase!memset`, `dnsapi!Dns_GetCallerBinary`; reports status codes such as `ERROR_CALL_NOT_IMPLEMENTED`.
 
 - **Internal Behavior / Modes:** Emits ETW / TraceLogging telemetry event(s); Validates nullable/required pointer parameter(s) before body execution.
 - **Direct Callees:** `dnsapi!Dns_IsCallerDns`, `ucrtbase!memset`, `dnsapi!Dns_GetCallerBinary`, `dnsapi!_tlgCreate1Sz_wchar_t`, `dnsapi!_tlgWriteAgg`, `dnsapi!WPP_SF_qPqdd`, `dnsapi!Send_SetMsgRemoteSockaddr`, `dnsapi!DnsEtwTraceSendQueryToDnsServer`, `dnsapi!Send_IsServerOptExclude`, `dnsapi!WPP_SF_`
@@ -7634,7 +7634,7 @@ Executes Security Reference Monitor `nd message private ex` operation in `dnsapi
 | ---: | :--- | :--- | :---: | :---: | :--- |
 | 0 | `msgBuf_New` | `void*` | `in` | `8/4B` | Pointer (`void*`) referencing msg buf new storage. |
 | 1 | `buf1` | `void*` | `inout, opt` | `8/4B` | Pointer (`void*`) referencing buf1 storage. |
-| 2 | `contextValue` | `std::uintptr_t` | `in, opt` | `8/4B` | Value parameter (`std::uintptr_t`) specifying context value. |
+| 2 | `dnsControl` | `std::uintptr_t` | `in, opt` | `8/4B` | `std::uintptr_t` DNS client argument consumed by `Send_MessagePrivateEx` when dispatching through `Dns_IsCallerDns`. |
 | 3 | `value` | `std::int32_t` | `in` | `4/4B` | Value parameter (`std::int32_t`) specifying value. |
 
 - **Returns:** `std::uint32_t`: Win32/RPC/DNS status code (`0` = `ERROR_SUCCESS`) or boolean/count.
@@ -7670,7 +7670,7 @@ const auto entry = CbNt::Layers::DnsApi::ResolveSend_OpenTcpConnectionAndSend();
 
 **Kind:** `Function` | **Ordinal:** `342` | **RVA:** `0x93520` | **CC:** `stdcall` | **x86 stack:** `0B`
 
-Executes DNS client resolver `socket cache cleanup` operation in `dnsapi.dll`; delegates to `ucrtbase!memset`, `dnsapi!Dns_GetCallerBinary`, `dnsapi!_tlgCreate1Sz_wchar_t`.
+Routine `Socket_CacheCleanup` in the Windows DNS client library (`dnsapi.dll`) implements socket cache cleanup; invokes `ucrtbase!memset`, `dnsapi!Dns_GetCallerBinary`, `dnsapi!_tlgCreate1Sz_wchar_t`.
 
 - **Internal Behavior / Modes:** Emits ETW / TraceLogging telemetry event(s); Validates nullable/required pointer parameter(s) before body execution.
 - **Direct Callees:** `ucrtbase!memset`, `dnsapi!Dns_GetCallerBinary`, `dnsapi!_tlgCreate1Sz_wchar_t`, `dnsapi!_tlgWriteAgg`
@@ -7707,7 +7707,7 @@ const auto entry = CbNt::Layers::DnsApi::ResolveSocket_CacheInit();
 
 **Kind:** `Function` | **Ordinal:** `344` | **RVA:** `0x937C0` | **CC:** `stdcall` | **x86 stack:** `0B`
 
-Executes DNS client resolver `socket cleanup winsock` operation in `dnsapi.dll`; delegates to `ucrtbase!memset`, `dnsapi!Dns_GetCallerBinary`, `dnsapi!_tlgCreate1Sz_wchar_t`.
+Routine `Socket_CleanupWinsock` in the Windows DNS client library (`dnsapi.dll`) implements socket cleanup winsock; invokes `ucrtbase!memset`, `dnsapi!Dns_GetCallerBinary`, `dnsapi!_tlgCreate1Sz_wchar_t`.
 
 - **Internal Behavior / Modes:** Emits ETW / TraceLogging telemetry event(s); Validates nullable/required pointer parameter(s) before body execution.
 - **Direct Callees:** `ucrtbase!memset`, `dnsapi!Dns_GetCallerBinary`, `dnsapi!_tlgCreate1Sz_wchar_t`, `dnsapi!_tlgWriteAgg`
@@ -7724,7 +7724,7 @@ if (res.has_value()) { /* consume *res */ }
 
 **Kind:** `Function` | **Ordinal:** `345` | **RVA:** `0x176D0` | **CC:** `stdcall` | **x86 stack:** `4B`
 
-Executes DNS client resolver `socket clear message sockets` operation in `dnsapi.dll`; delegates to `dnsapi!Dns_IsCallerDns`, `ucrtbase!memset`, `dnsapi!Dns_GetCallerBinary`, `dnsapi!_tlgCreate1Sz_wchar_t`.
+Routine `Socket_ClearMessageSockets` in the Windows DNS client library (`dnsapi.dll`) implements socket clear message sockets; invokes `dnsapi!Dns_IsCallerDns`, `ucrtbase!memset`, `dnsapi!Dns_GetCallerBinary`.
 
 - **Internal Behavior / Modes:** Emits ETW / TraceLogging telemetry event(s); Validates nullable/required pointer parameter(s) before body execution.
 - **Direct Callees:** `dnsapi!Dns_IsCallerDns`, `ucrtbase!memset`, `dnsapi!Dns_GetCallerBinary`, `dnsapi!_tlgCreate1Sz_wchar_t`, `dnsapi!_tlgWriteAgg`
@@ -7746,7 +7746,7 @@ if (auto res = CbNt::Layers::DnsApi::InvokeSocket_ClearMessageSockets(&outQwordV
 
 **Kind:** `Function` | **Ordinal:** `346` | **RVA:** `0x6F740` | **CC:** `stdcall` | **x86 stack:** `8B`
 
-Executes DNS client resolver `socket close ex` operation in `dnsapi.dll`; delegates to `dnsapi!Dns_IsCallerDns`, `ucrtbase!memset`, `dnsapi!Dns_GetCallerBinary`, `dnsapi!_tlgCreate1Sz_wchar_t`; reaches syscall(s) `NtAlertThreadByThreadIdEx`, `NtQueryVirtualMemory`, `NtSetInformationThread`.
+Routine `Socket_CloseEx` in the Windows DNS client library (`dnsapi.dll`) implements socket close extended; invokes `dnsapi!WPP_SF_Pl`, `dnsapi!Dns_IsCallerDns`, `ucrtbase!memset`; reaches syscall(s) `NtAlertThreadByThreadIdEx`, `NtQueryVirtualMemory`.
 
 - **Internal Behavior / Modes:** Emits ETW / TraceLogging telemetry event(s); Validates nullable/required pointer parameter(s) before body execution.
 - **Direct Callees:** `dnsapi!WPP_SF_Pl`, `dnsapi!Dns_IsCallerDns`, `ucrtbase!memset`, `dnsapi!Dns_GetCallerBinary`, `dnsapi!_tlgCreate1Sz_wchar_t`, `dnsapi!_tlgWriteAgg`, `ws2_32!shutdown`, `ws2_32!closesocket`, `dnsapi!DnsShutdownWinsock`, `dnsapi!WPP_SF_`
@@ -7756,8 +7756,8 @@ Executes DNS client resolver `socket close ex` operation in `dnsapi.dll`; delega
 
 | # | Parameter | Type | Dir | Size (x64/x86) | Description |
 | ---: | :--- | :--- | :---: | :---: | :--- |
-| 0 | `param` | `std::uintptr_t` | `in` | `8/4B` | Value parameter (`std::uintptr_t`) specifying param. |
-| 1 | `contextValue` | `std::uintptr_t` | `in, opt` | `8/4B` | Value parameter (`std::uintptr_t`) specifying context value. |
+| 0 | `socketTarget` | `std::uintptr_t` | `in` | `8/4B` | `std::uintptr_t` argument forwarded by `Socket_CloseEx` directly into `shutdown` (slot 0) during Winsock provider or socket processing. |
+| 1 | `socketAttribute` | `std::uintptr_t` | `in, opt` | `8/4B` | `std::uintptr_t` Winsock provider or socket argument consumed by `Socket_CloseEx` when dispatching through `WPP_SF_Pl`. |
 
 - **Returns:** None (`void`); does not return a status value.
 - **Possible Error / Status Codes:** `SOCKET_ERROR`, `WSAECONNABORTED`, `WSAECONNRESET`, `WSAEINPROGRESS`, `WSAEINVAL`, `WSAENETDOWN`, `WSAENOTCONN`, `WSAENOTSOCK`, `WSANOTINITIALISED`, `WSAEINTR`, `STATUS_STACK_BUFFER_OVERRUN`, `STATUS_INVALID_PARAMETER`, `STATUS_NOT_IMPLEMENTED`, `STATUS_RESOURCE_NOT_OWNED`, `STATUS_THREAD_IS_TERMINATING`, `STATUS_SUCCESS`, `STATUS_ACCESS_DENIED`, `STATUS_NOT_SUPPORTED`
@@ -7789,7 +7789,7 @@ const auto entry = CbNt::Layers::DnsApi::ResolveSocket_CloseMessageSockets();
 
 **Kind:** `Function` | **Ordinal:** `348` | **RVA:** `0xA6270` | **CC:** `stdcall` | **x86 stack:** `20B`
 
-Executes DNS client resolver `socket create` operation in `dnsapi.dll`; delegates to `dnsapi!Dns_IsCallerDns`, `ucrtbase!memset`, `dnsapi!Dns_GetCallerBinary`, `dnsapi!_tlgCreate1Sz_wchar_t`.
+Routine `Socket_Create` in the Windows DNS client library (`dnsapi.dll`) implements socket create; invokes `dnsapi!Dns_IsCallerDns`, `ucrtbase!memset`, `dnsapi!Dns_GetCallerBinary`.
 
 - **Internal Behavior / Modes:** Emits ETW / TraceLogging telemetry event(s); Validates nullable/required pointer parameter(s) before body execution.
 - **Direct Callees:** `dnsapi!Dns_IsCallerDns`, `ucrtbase!memset`, `dnsapi!Dns_GetCallerBinary`, `dnsapi!_tlgCreate1Sz_wchar_t`, `dnsapi!_tlgWriteAgg`, `dnsapi!Socket_CreateEx`
@@ -7860,7 +7860,7 @@ const auto entry = CbNt::Layers::DnsApi::ResolveSocket_InitWinsock();
 
 **Kind:** `Function` | **Ordinal:** `351` | **RVA:** `0xA6410` | **CC:** `stdcall` | **x86 stack:** `20B`
 
-Executes DNS client resolver `socket join multicast` operation in `dnsapi.dll`; delegates to `dnsapi!Dns_IsCallerDns`, `ucrtbase!memset`, `dnsapi!Dns_GetCallerBinary`, `dnsapi!_tlgCreate1Sz_wchar_t`; reaches syscall(s) `NtAlertThreadByThreadIdEx`, `NtQueryVirtualMemory`, `NtSetInformationThread`.
+Routine `Socket_JoinMulticast` in the Windows DNS client library (`dnsapi.dll`) implements socket join multicast; invokes `dnsapi!WPP_SF_Pdqdd`, `dnsapi!Dns_IsCallerDns`, `ucrtbase!memset`; reaches syscall(s) `NtAlertThreadByThreadIdEx`, `NtQueryVirtualMemory`.
 
 - **Internal Behavior / Modes:** Emits ETW / TraceLogging telemetry event(s); Validates nullable/required pointer parameter(s) before body execution.
 - **Direct Callees:** `dnsapi!WPP_SF_Pdqdd`, `dnsapi!Dns_IsCallerDns`, `ucrtbase!memset`, `dnsapi!Dns_GetCallerBinary`, `dnsapi!_tlgCreate1Sz_wchar_t`, `dnsapi!_tlgWriteAgg`, `ws2_32!htonl`, `ws2_32!setsockopt`, `ws2_32!WSAGetLastError`, `dnsapi!WPP_SF_Pd`
@@ -7872,7 +7872,7 @@ Executes DNS client resolver `socket join multicast` operation in `dnsapi.dll`; 
 | ---: | :--- | :--- | :---: | :---: | :--- |
 | 0 | `s` | `std::uintptr_t` | `in` | `8/4B` | Value parameter (`std::uintptr_t`) specifying s. |
 | 1 | `hostlong` | `std::uint32_t` | `in` | `4/4B` | Value parameter (`std::uint32_t`) specifying hostlong. |
-| 2 | `contextValue` | `std::uintptr_t` | `in, opt` | `8/4B` | Value parameter (`std::uintptr_t`) specifying context value. |
+| 2 | `socketState` | `std::uintptr_t` | `in, opt` | `8/4B` | `std::uintptr_t` structure address dereferenced by `Socket_JoinMulticast` to read Winsock provider or socket fields. |
 | 3 | `value` | `std::int32_t` | `in` | `4/4B` | Value parameter (`std::int32_t`) specifying value. |
 | 4 | `value2` | `std::int32_t` | `in` | `4/4B` | Value parameter (`std::int32_t`) specifying value2. |
 
@@ -7887,7 +7887,7 @@ if (res.has_value()) { /* consume *res */ }
 
 **Kind:** `Function` | **Ordinal:** `352` | **RVA:** `0x6F940` | **CC:** `stdcall` | **x86 stack:** `40B`
 
-Executes DNS client resolver `socket recv from` operation in `dnsapi.dll`; delegates to `dnsapi!Dns_IsCallerDns`, `ucrtbase!memset`, `dnsapi!Dns_GetCallerBinary`, `dnsapi!_tlgCreate1Sz_wchar_t`; reaches syscall(s) `NtAlertThreadByThreadIdEx`, `NtAllocateVirtualMemory`, `NtContinue`.
+Routine `Socket_RecvFrom` in the Windows DNS client library (`dnsapi.dll`) implements socket recv from; invokes `dnsapi!Dns_IsCallerDns`, `ucrtbase!memset`, `dnsapi!Dns_GetCallerBinary`; reaches syscall(s) `NtAlertThreadByThreadIdEx`, `NtAllocateVirtualMemory`.
 
 - **Internal Behavior / Modes:** Emits ETW / TraceLogging telemetry event(s); Validates nullable/required pointer parameter(s) before body execution.
 - **Direct Callees:** `dnsapi!Dns_IsCallerDns`, `ucrtbase!memset`, `dnsapi!Dns_GetCallerBinary`, `dnsapi!_tlgCreate1Sz_wchar_t`, `dnsapi!_tlgWriteAgg`, `ws2_32!WSAIoctl`, `ucrtbase!memmove`, `dnsapi!WPP_SF_q`
@@ -7899,14 +7899,14 @@ Executes DNS client resolver `socket recv from` operation in `dnsapi.dll`; deleg
 | ---: | :--- | :--- | :---: | :---: | :--- |
 | 0 | `mem` | `std::uintptr_t` | `in` | `8/4B` | Value parameter (`std::uintptr_t`) specifying mem. |
 | 1 | `value` | `std::int32_t` | `in` | `4/4B` | Value parameter (`std::int32_t`) specifying value. |
-| 2 | `contextValue` | `std::uintptr_t` | `in, opt` | `8/4B` | Value parameter (`std::uintptr_t`) specifying context value. |
+| 2 | `reservedAbiField` | `std::uintptr_t` | `in, opt` | `8/4B` | Reserved `std::uintptr_t` ABI slot not read by `Socket_RecvFrom` in Winsock provider or socket; callers should pass zero for calling-convention compatibility. |
 | 3 | `value2` | `std::int32_t` | `in` | `4/4B` | Value parameter (`std::int32_t`) specifying value2. |
 | 4 | `outInt` | `std::int32_t*` | `out` | `8/4B` | Pointer (`std::int32_t*`) to caller-supplied storage receiving out int on output. |
 | 5 | `src` | `const wchar_t*` | `in` | `8/4B` | Pointer to a null-terminated UTF-16LE wide string specifying src. |
 | 6 | `outInt2` | `std::int32_t*` | `out` | `8/4B` | Pointer (`std::int32_t*`) to caller-supplied storage receiving out int2 on output. |
 | 7 | `dst` | `char*` | `inout` | `8/4B` | Pointer to a writable narrow character buffer for dst. |
-| 8 | `contextValue2` | `std::uintptr_t` | `in, opt` | `8/4B` | Value parameter (`std::uintptr_t`) specifying context value2. |
-| 9 | `outValue` | `std::uint32_t*` | `out` | `8/4B` | Pointer (`std::uint32_t*`) to caller-supplied storage receiving out value on output. |
+| 8 | `socketSubject` | `std::uintptr_t` | `in, opt` | `8/4B` | `std::uintptr_t` Winsock provider or socket argument consumed by `Socket_RecvFrom` when dispatching through `Dns_IsCallerDns`. |
+| 9 | `socketValueOut` | `std::uint32_t*` | `out` | `8/4B` | Writable `std::uint32_t*` destination populated by `Socket_RecvFrom` with Winsock provider or socket output data. |
 
 - **Returns:** `std::uint32_t`: Win32/RPC/DNS status code (`0` = `ERROR_SUCCESS`) or boolean/count.
 - **Possible Error / Status Codes:** `SOCKET_ERROR`, `WSA_IO_PENDING`, `WSAENETDOWN`, `WSAEFAULT`, `WSAEINVAL`, `WSAEINPROGRESS`, `WSAENOTSOCK`, `WSAEOPNOTSUPP`, `STATUS_INVALID_PARAMETER`, `STATUS_PENDING`, `STATUS_BUFFER_OVERFLOW`, `STATUS_SUCCESS`, `STATUS_STACK_BUFFER_OVERRUN`, `STATUS_NOT_IMPLEMENTED`, `STATUS_RESOURCE_NOT_OWNED`, `STATUS_THREAD_IS_TERMINATING`
@@ -7923,7 +7923,7 @@ if (res.has_value()) { /* consume *res */ }
 
 **Kind:** `Function` | **Ordinal:** `353` | **RVA:** `0x13810` | **CC:** `stdcall` | **x86 stack:** `16B`
 
-Executes DNS client resolver `socket set multicast interface` operation in `dnsapi.dll`; delegates to `dnsapi!Dns_IsCallerDns`, `ucrtbase!memset`, `dnsapi!Dns_GetCallerBinary`, `dnsapi!_tlgCreate1Sz_wchar_t`; reaches syscall(s) `NtAlertThreadByThreadIdEx`, `NtQueryVirtualMemory`, `NtSetInformationThread`.
+Routine `Socket_SetMulticastInterface` in the Windows DNS client library (`dnsapi.dll`) implements socket set multicast interface; invokes `dnsapi!WPP_SF_Pddd`, `dnsapi!Dns_IsCallerDns`, `ucrtbase!memset`; reaches syscall(s) `NtAlertThreadByThreadIdEx`, `NtQueryVirtualMemory`.
 
 - **Internal Behavior / Modes:** Emits ETW / TraceLogging telemetry event(s); Validates nullable/required pointer parameter(s) before body execution.
 - **Direct Callees:** `dnsapi!WPP_SF_Pddd`, `dnsapi!Dns_IsCallerDns`, `ucrtbase!memset`, `dnsapi!Dns_GetCallerBinary`, `dnsapi!_tlgCreate1Sz_wchar_t`, `dnsapi!_tlgWriteAgg`, `ws2_32!htonl`, `ws2_32!setsockopt`, `ws2_32!WSAGetLastError`, `dnsapi!WPP_SF_Pd`
@@ -7934,8 +7934,8 @@ Executes DNS client resolver `socket set multicast interface` operation in `dnsa
 | # | Parameter | Type | Dir | Size (x64/x86) | Description |
 | ---: | :--- | :--- | :---: | :---: | :--- |
 | 0 | `s` | `std::uintptr_t` | `in` | `8/4B` | Value parameter (`std::uintptr_t`) specifying s. |
-| 1 | `contextValue` | `std::uintptr_t` | `in, opt` | `8/4B` | Value parameter (`std::uintptr_t`) specifying context value. |
-| 2 | `contextValue2` | `std::uintptr_t` | `in, opt` | `8/4B` | Value parameter (`std::uintptr_t`) specifying context value2. |
+| 1 | `socketAttribute` | `std::uintptr_t` | `in, opt` | `8/4B` | `std::uintptr_t` Winsock provider or socket argument consumed by `Socket_SetMulticastInterface` when dispatching through `WPP_SF_Pddd`. |
+| 2 | `socketControl` | `std::uintptr_t` | `in, opt` | `8/4B` | `std::uintptr_t` Winsock provider or socket argument consumed by `Socket_SetMulticastInterface` when dispatching through `WPP_SF_Pddd`. |
 | 3 | `hostlong` | `std::uint32_t` | `in` | `4/4B` | Value parameter (`std::uint32_t`) specifying hostlong. |
 
 - **Returns:** Returns `std::uintptr_t`.
@@ -7949,7 +7949,7 @@ if (res.has_value()) { /* consume *res */ }
 
 **Kind:** `Function` | **Ordinal:** `354` | **RVA:** `0xA6690` | **CC:** `stdcall` | **x86 stack:** `12B`
 
-Executes DNS client resolver `socket set multicast loop back` operation in `dnsapi.dll`; delegates to `dnsapi!Dns_IsCallerDns`, `ucrtbase!memset`, `dnsapi!Dns_GetCallerBinary`, `dnsapi!_tlgCreate1Sz_wchar_t`; reaches syscall(s) `NtAlertThreadByThreadIdEx`, `NtAllocateVirtualMemory`, `NtContinue`.
+Routine `Socket_SetMulticastLoopBack` in the Windows DNS client library (`dnsapi.dll`) implements socket set multicast loop back; invokes `dnsapi!WPP_SF_Pdd`, `dnsapi!Dns_IsCallerDns`, `ucrtbase!memset`; reaches syscall(s) `NtAlertThreadByThreadIdEx`, `NtAllocateVirtualMemory`.
 
 - **Internal Behavior / Modes:** Emits ETW / TraceLogging telemetry event(s); Validates nullable/required pointer parameter(s) before body execution.
 - **Direct Callees:** `dnsapi!WPP_SF_Pdd`, `dnsapi!Dns_IsCallerDns`, `ucrtbase!memset`, `dnsapi!Dns_GetCallerBinary`, `dnsapi!_tlgCreate1Sz_wchar_t`, `dnsapi!_tlgWriteAgg`, `ws2_32!WSAIoctl`, `ws2_32!WSAGetLastError`, `dnsapi!WPP_SF_Pd`
@@ -7960,8 +7960,8 @@ Executes DNS client resolver `socket set multicast loop back` operation in `dnsa
 | # | Parameter | Type | Dir | Size (x64/x86) | Description |
 | ---: | :--- | :--- | :---: | :---: | :--- |
 | 0 | `s` | `std::uintptr_t` | `in` | `8/4B` | Value parameter (`std::uintptr_t`) specifying s. |
-| 1 | `contextValue` | `std::uintptr_t` | `in, opt` | `8/4B` | Value parameter (`std::uintptr_t`) specifying context value. |
-| 2 | `contextValue2` | `std::uintptr_t` | `in, opt` | `8/4B` | Value parameter (`std::uintptr_t`) specifying context value2. |
+| 1 | `__int64` | `std::uintptr_t` | `in, opt` | `8/4B` | `std::uintptr_t` argument (`__int64`) recovered from cross-module export declaration for Winsock provider or socket routine `Socket_SetMulticastLoopBack`. |
+| 2 | `__int64Primary` | `std::uintptr_t` | `in, opt` | `8/4B` | `std::uintptr_t` argument (`__int64Primary`) recovered from cross-module export declaration for Winsock provider or socket routine `Socket_SetMulticastLoopBack`. |
 
 - **Returns:** Returns `std::uintptr_t`.
 - **Possible Error / Status Codes:** `SOCKET_ERROR`, `WSA_IO_PENDING`, `WSAENETDOWN`, `WSAEFAULT`, `WSAEINVAL`, `WSAEINPROGRESS`, `WSAENOTSOCK`, `WSAEOPNOTSUPP`, `STATUS_INVALID_PARAMETER`, `STATUS_PENDING`, `STATUS_BUFFER_OVERFLOW`, `STATUS_SUCCESS`, `STATUS_STACK_BUFFER_OVERRUN`, `STATUS_NOT_IMPLEMENTED`, `STATUS_RESOURCE_NOT_OWNED`, `STATUS_THREAD_IS_TERMINATING`
@@ -7974,7 +7974,7 @@ if (res.has_value()) { /* consume *res */ }
 
 **Kind:** `Function` | **Ordinal:** `355` | **RVA:** `0x6FC90` | **CC:** `stdcall` | **x86 stack:** `20B`
 
-Executes DNS client resolver `socket set ttl` operation in `dnsapi.dll`; delegates to `dnsapi!Dns_IsCallerDns`, `ucrtbase!memset`, `dnsapi!Dns_GetCallerBinary`, `dnsapi!_tlgCreate1Sz_wchar_t`; reaches syscall(s) `NtAlertThreadByThreadIdEx`, `NtQueryVirtualMemory`, `NtSetInformationThread`.
+Routine `Socket_SetTtl` in the Windows DNS client library (`dnsapi.dll`) implements socket set ttl; invokes `dnsapi!WPP_SF_Pdddd`, `dnsapi!Dns_IsCallerDns`, `ucrtbase!memset`; reaches syscall(s) `NtAlertThreadByThreadIdEx`, `NtQueryVirtualMemory`.
 
 - **Internal Behavior / Modes:** Emits ETW / TraceLogging telemetry event(s); Validates nullable/required pointer parameter(s) before body execution.
 - **Direct Callees:** `dnsapi!WPP_SF_Pdddd`, `dnsapi!Dns_IsCallerDns`, `ucrtbase!memset`, `dnsapi!Dns_GetCallerBinary`, `dnsapi!_tlgCreate1Sz_wchar_t`, `dnsapi!_tlgWriteAgg`, `ws2_32!setsockopt`, `ws2_32!WSAGetLastError`, `dnsapi!WPP_SF_Pd`
@@ -7985,8 +7985,8 @@ Executes DNS client resolver `socket set ttl` operation in `dnsapi.dll`; delegat
 | # | Parameter | Type | Dir | Size (x64/x86) | Description |
 | ---: | :--- | :--- | :---: | :---: | :--- |
 | 0 | `s` | `std::uintptr_t` | `in` | `8/4B` | Value parameter (`std::uintptr_t`) specifying s. |
-| 1 | `contextValue` | `std::uintptr_t` | `in, opt` | `8/4B` | Value parameter (`std::uintptr_t`) specifying context value. |
-| 2 | `contextValue2` | `std::uintptr_t` | `in, opt` | `8/4B` | Value parameter (`std::uintptr_t`) specifying context value2. |
+| 1 | `__int64` | `std::uintptr_t` | `in, opt` | `8/4B` | `std::uintptr_t` argument (`__int64`) recovered from cross-module export declaration for Winsock provider or socket routine `Socket_SetTtl`. |
+| 2 | `__int64Primary` | `std::uintptr_t` | `in, opt` | `8/4B` | `std::uintptr_t` argument (`__int64Primary`) recovered from cross-module export declaration for Winsock provider or socket routine `Socket_SetTtl`. |
 | 3 | `value` | `std::int32_t` | `in` | `4/4B` | Value parameter (`std::int32_t`) specifying value. |
 | 4 | `value2` | `std::int32_t` | `in` | `4/4B` | Value parameter (`std::int32_t`) specifying value2. |
 
@@ -8001,7 +8001,7 @@ if (res.has_value()) { /* consume *res */ }
 
 **Kind:** `Function` | **Ordinal:** `356` | **RVA:** `0xA68A0` | **CC:** `stdcall` | **x86 stack:** `4B`
 
-Executes DNS client resolver `socket tcp listen` operation in `dnsapi.dll`; delegates to `dnsapi!Dns_IsCallerDns`, `ucrtbase!memset`, `dnsapi!Dns_GetCallerBinary`, `dnsapi!_tlgCreate1Sz_wchar_t`; reaches syscall(s) `NtAlertThreadByThreadIdEx`, `NtQueryVirtualMemory`, `NtSetInformationThread`.
+Routine `Socket_TcpListen` in the Windows DNS client library (`dnsapi.dll`) implements socket TCP listen; invokes `dnsapi!WPP_SF_q`, `dnsapi!Dns_IsCallerDns`, `ucrtbase!memset`; reaches syscall(s) `NtAlertThreadByThreadIdEx`, `NtQueryVirtualMemory`.
 
 - **Internal Behavior / Modes:** Emits ETW / TraceLogging telemetry event(s); Validates nullable/required pointer parameter(s) before body execution.
 - **Direct Callees:** `dnsapi!WPP_SF_q`, `dnsapi!Dns_IsCallerDns`, `ucrtbase!memset`, `dnsapi!Dns_GetCallerBinary`, `dnsapi!_tlgCreate1Sz_wchar_t`, `dnsapi!_tlgWriteAgg`, `ws2_32!listen`, `ws2_32!WSAGetLastError`, `dnsapi!WPP_SF_Pd`
@@ -8045,7 +8045,7 @@ const auto entry = CbNt::Layers::DnsApi::ResolveThreadPool_QueueWork();
 
 **Kind:** `Function` | **Ordinal:** `358` | **RVA:** `0x93E60` | **CC:** `stdcall` | **x86 stack:** `0B`
 
-Records trace telemetry for reset within the DNS client resolver; delegates to `ucrtbase!memset`, `dnsapi!Dns_GetCallerBinary`, `dnsapi!_tlgCreate1Sz_wchar_t`.
+Routine `Trace_Reset` in the Windows DNS client library (`dnsapi.dll`) traces reset; invokes `ucrtbase!memset`, `dnsapi!Dns_GetCallerBinary`, `dnsapi!_tlgCreate1Sz_wchar_t`.
 
 - **Internal Behavior / Modes:** Emits ETW / TraceLogging telemetry event(s); Validates nullable/required pointer parameter(s) before body execution.
 - **Direct Callees:** `ucrtbase!memset`, `dnsapi!Dns_GetCallerBinary`, `dnsapi!_tlgCreate1Sz_wchar_t`, `dnsapi!_tlgWriteAgg`
@@ -8062,7 +8062,7 @@ if (res.has_value()) { /* consume *res */ }
 
 **Kind:** `Function` | **Ordinal:** `359` | **RVA:** `0xA7C80` | **CC:** `stdcall` | **x86 stack:** `20B`
 
-Updates replace address records w within the DNS client resolver (UTF-16 wide-character variant); delegates to `dnsapi!Dns_IsCallerDns`, `ucrtbase!memset`, `dnsapi!Dns_GetCallerBinary`, `dnsapi!_tlgCreate1Sz_wchar_t`.
+Routine `Update_ReplaceAddressRecordsW` in the Windows DNS client library (`dnsapi.dll`) updates replace address records (UTF-16 wide-character variant); invokes `dnsapi!Dns_IsCallerDns`, `ucrtbase!memset`, `dnsapi!Dns_GetCallerBinary`.
 
 - **Internal Behavior / Modes:** Emits ETW / TraceLogging telemetry event(s); Validates nullable/required pointer parameter(s) before body execution.
 - **Direct Callees:** `dnsapi!Dns_IsCallerDns`, `ucrtbase!memset`, `dnsapi!Dns_GetCallerBinary`, `dnsapi!_tlgCreate1Sz_wchar_t`, `dnsapi!_tlgWriteAgg`, `dnsapi!up_ReplaceAddressRecordsPrivate`
@@ -8073,9 +8073,9 @@ Updates replace address records w within the DNS client resolver (UTF-16 wide-ch
 | ---: | :--- | :--- | :---: | :---: | :--- |
 | 0 | `pRecordSet` | `std::uint64_t*` | `in` | `8/4B` | Pointer (`std::uint64_t*`) referencing record set storage. |
 | 1 | `value` | `std::int32_t` | `in` | `4/4B` | Value parameter (`std::int32_t`) specifying value. |
-| 2 | `contextValue` | `std::uintptr_t` | `in, opt` | `8/4B` | Value parameter (`std::uintptr_t`) specifying context value. |
+| 2 | `dnsControl` | `std::uintptr_t` | `in, opt` | `8/4B` | `std::uintptr_t` argument forwarded by `Update_ReplaceAddressRecordsW` directly into `up_ReplaceAddressRecordsPrivate` (slot 2) during DNS client processing. |
 | 3 | `pExtra` | `std::uint32_t*` | `in` | `8/4B` | Pointer (`std::uint32_t*`) referencing extra storage. |
-| 4 | `contextValue2` | `std::uintptr_t` | `in, opt` | `8/4B` | Value parameter (`std::uintptr_t`) specifying context value2. |
+| 4 | `dnsContext` | `std::uintptr_t` | `in, opt` | `8/4B` | `std::uintptr_t` argument forwarded by `Update_ReplaceAddressRecordsW` directly into `up_ReplaceAddressRecordsPrivate` (slot 4) during DNS client processing. |
 
 - **Returns:** `std::uint32_t`: Win32/RPC/DNS status code (`0` = `ERROR_SUCCESS`) or boolean/count.
 - **Status and boundary behavior** Propagates return/error status from invoked callee(s).
@@ -8090,7 +8090,7 @@ if (res.has_value()) { /* consume *res */ }
 
 **Kind:** `Function` | **Ordinal:** `360` | **RVA:** `0x93FB0` | **CC:** `stdcall` | **x86 stack:** `0B`
 
-Executes DNS client resolver `util is ip6 running` operation in `dnsapi.dll`; delegates to `ucrtbase!memset`, `dnsapi!Dns_GetCallerBinary`, `dnsapi!_tlgCreate1Sz_wchar_t`.
+Routine `Util_IsIp6Running` in the Windows DNS client library (`dnsapi.dll`) implements util is IP 6 running; invokes `ucrtbase!memset`, `dnsapi!Dns_GetCallerBinary`, `dnsapi!_tlgCreate1Sz_wchar_t`.
 
 - **Internal Behavior / Modes:** Emits ETW / TraceLogging telemetry event(s); Validates nullable/required pointer parameter(s) before body execution.
 - **Direct Callees:** `ucrtbase!memset`, `dnsapi!Dns_GetCallerBinary`, `dnsapi!_tlgCreate1Sz_wchar_t`, `dnsapi!_tlgWriteAgg`
@@ -8107,7 +8107,7 @@ if (res.has_value()) { /* consume *res */ }
 
 **Kind:** `Function` | **Ordinal:** `361` | **RVA:** `0x94100` | **CC:** `stdcall` | **x86 stack:** `0B`
 
-Executes DNS client resolver `util is running on xbox one` operation in `dnsapi.dll`; delegates to `ucrtbase!memset`, `dnsapi!Dns_GetCallerBinary`, `dnsapi!_tlgCreate1Sz_wchar_t`.
+Routine `Util_IsRunningOnXboxOne` in the Windows DNS client library (`dnsapi.dll`) implements util is running on xbox one; invokes `ucrtbase!memset`, `dnsapi!Dns_GetCallerBinary`, `dnsapi!_tlgCreate1Sz_wchar_t`.
 
 - **Internal Behavior / Modes:** Emits ETW / TraceLogging telemetry event(s); Validates nullable/required pointer parameter(s) before body execution.
 - **Direct Callees:** `ucrtbase!memset`, `dnsapi!Dns_GetCallerBinary`, `dnsapi!_tlgCreate1Sz_wchar_t`, `dnsapi!_tlgWriteAgg`

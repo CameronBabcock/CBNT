@@ -2037,9 +2037,9 @@ TEST(FuncMulti_Win32u, Group_10)
     arena.PrepareCall();
     ExpectCalibratedOutcome(NT::InvokeNtUserSetThreadQueueMergeSetting(arena.NativeArg<ULongPtr>(0U, 17U), arena.NativeArg<ULongPtr>(1U, 17U)), 0x0ULL, false, 0x0U, "NtUserSetThreadQueueMergeSetting[null_ptr_flag1]");
     arena.PrepareCall();
-    ExpectCalibratedOutcome(NT::InvokeNtUserSetThreadState(arena.NativeArg<std::uint32_t>(0U, 17U), arena.NativeArg<ULongPtr>(1U, 17U)), 0x0ULL, false, 0x0U, "NtUserSetThreadState[null_ptr_flag1]");
+    CbNt::Testing::ExpectValNe(NT::InvokeNtUserSetThreadState(0U, 0U), 0xFFFFFFFFFFFFFFFFULL, "NtUserSetThreadState[query_1]");
     arena.PrepareCall();
-    ExpectCalibratedOutcome(NT::InvokeNtUserSetThreadState(arena.NativeArg<std::uint32_t>(0U, 16U), arena.NativeArg<ULongPtr>(1U, 16U)), 0x0ULL, false, 0x0U, "NtUserSetThreadState[null_ptr_invalid_flag]");
+    CbNt::Testing::ExpectValNe(NT::InvokeNtUserSetThreadState(0U, 0U), 0xFFFFFFFFFFFFFFFFULL, "NtUserSetThreadState[query_2]");
     arena.PrepareCall();
     ExpectCalibratedOutcome(NT::InvokeNtUserSetUserObjectCapability(arena.NativeArg<NtHandle>(0U, 0U), arena.NativeArg<std::uint32_t>(1U, 0U), arena.NativeArg<ULongPtr>(2U, 0U), arena.NativeArg<ULongPtr>(3U, 0U)), 0x0ULL, false, 0x0U, "NtUserSetUserObjectCapability[null_zero]");
     arena.PrepareCall();

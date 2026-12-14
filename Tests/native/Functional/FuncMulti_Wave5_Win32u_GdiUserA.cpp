@@ -599,7 +599,7 @@ int ChildGdiOpmMonitorAndGlobal()
     ChildNtErr(v, opmC2, "NtGdiCreateOPMProtectedOutput[null_name_out]");
     if (outPtr != nullptr)
     {
-        static_cast<void>(NT::InvokeNtGdiDestroyOPMProtectedOutput(outPtr));
+        CbNt::Testing::ExpectStatusZeroOrNeg(NT::InvokeNtGdiDestroyOPMProtectedOutput(outPtr), "NtGdiDestroyOPMProtectedOutput");
         outPtr = nullptr;
     }
 
@@ -689,7 +689,7 @@ int ChildGdiOpmMonitorAndGlobal()
         "NtGdiGetPhysicalMonitorFromTarget[bogus]");
     if (physMonOut != nullptr)
     {
-        static_cast<void>(NT::InvokeNtGdiDestroyPhysicalMonitor(physMonOut));
+        CbNt::Testing::ExpectBoolFlag(NT::InvokeNtGdiDestroyPhysicalMonitor(physMonOut), "NtGdiDestroyPhysicalMonitor");
     }
 
     ChildNtErr(v, NT::InvokeNtGdiGetPhysicalMonitors(0U, 0U, 0U, 0U), "NtGdiGetPhysicalMonitors[null]");
@@ -1747,7 +1747,7 @@ int ChildUserInputCursorPointerAndTimers()
         ChildBoolFlag(v, rLockCur1, "NtUserLockCursor[restricted_1]");
         if (rLockCur1.has_value() && *rLockCur1 != 0)
         {
-            static_cast<void>(NT::InvokeNtUserLockCursor(0U));
+            CbNt::Testing::ExpectBoolFlag(NT::InvokeNtUserLockCursor(0U), "NtUserLockCursor[unlock]");
         }
 
         // All 11 Input Injection syscalls strictly under Low-IL with zero-count / invalid handles
@@ -1806,7 +1806,7 @@ const Fix::ChildSpecRegistrar g_regW5W32uGuaInputCur{ "w5_w32u_gua_user_input_cu
 // Test 1: In-Process Safe GDI Drawing, Paths, Regions, Palettes, Transforms,
 //         Halftone, Text/Fonts & UMPD Eng* RAII (50 NtGdi* syscalls, 0 GDI leaks)
 // ============================================================================
-TEST(FuncMulti_Wave5_Win32u_GdiUserA, GdiDrawingPathsRegionsPalettesAndFontsRaii)
+TEST(Func_Wave5_Win32u_GdiUserA, GdiDrawingPathsRegionsPalettesAndFontsRaii)
 {
     // Prime gdi32/win32k process-wide lookaside caches (brush, DC, region, pen, font, stock) before snapshotting GDI handle count.
     if (const HBRUSH warmBrush = ::CreateSolidBrush(RGB(0, 0, 0)); warmBrush != nullptr) ::DeleteObject(warmBrush);
@@ -2211,7 +2211,7 @@ TEST(FuncMulti_Wave5_Win32u_GdiUserA, GdiDrawingPathsRegionsPalettesAndFontsRaii
             CheckValNe(rLockLive, INVALID_HANDLE_VALUE, "NtGdiEngLockSurface[surface]");
             if (rLockLive.has_value() && *rLockLive != nullptr)
             {
-                static_cast<void>(NT::InvokeNtGdiEngUnlockSurface(*rLockLive));
+                CbNt::Testing::ExpectValNe(NT::InvokeNtGdiEngUnlockSurface(*rLockLive), ~0ULL, "NtGdiEngUnlockSurface");
             }
 
             if (devBmpGuard.Get() != nullptr)
@@ -2318,7 +2318,7 @@ TEST(FuncMulti_Wave5_Win32u_GdiUserA, GdiDrawingPathsRegionsPalettesAndFontsRaii
 // Test 2: In-Process Safe USER Read-Only Queries & Owned-Window / Accel / DC
 //         RAII Lifecycles (42 NtUser* syscalls, 0 GDI/USER handle leaks)
 // ============================================================================
-TEST(FuncMulti_Wave5_Win32u_GdiUserA, UserSafeWindowQueriesAccelAndPaintingRaii)
+TEST(Func_Wave5_Win32u_GdiUserA, UserSafeWindowQueriesAccelAndPaintingRaii)
 {
     // Prime one-time per-process/per-thread GDI & USER caches (solid-brush lookaside, DCE cache,
     // DIB/DC cache, Default IME window, accelerator & STATIC class) before snapshotting handles.
@@ -2707,7 +2707,7 @@ TEST(FuncMulti_Wave5_Win32u_GdiUserA, UserSafeWindowQueriesAccelAndPaintingRaii)
 // ============================================================================
 // Test 3: Child-Isolated Low-IL NtGdi* OPM / COPP / DDCCI / PhysicalMonitor / Global
 // ============================================================================
-TEST(FuncMulti_Wave5_Win32u_GdiUserA, ChildIsolatedGdiOpmMonitorAndGlobal)
+TEST(Func_Wave5_Win32u_GdiUserA, ChildIsolatedGdiOpmMonitorAndGlobal)
 {
     const auto rChild = Fix::RunSelfChildProbe("w5_w32u_gua_gdi_opm", 15000U);
     ASSERT_TRUE(rChild.launched) << rChild.output;
@@ -2718,7 +2718,7 @@ TEST(FuncMulti_Wave5_Win32u_GdiUserA, ChildIsolatedGdiOpmMonitorAndGlobal)
 // ============================================================================
 // Test 4: Child-Isolated Low-IL NtUser* Display / Desktop / WinSta / DWM / Hooks
 // ============================================================================
-TEST(FuncMulti_Wave5_Win32u_GdiUserA, ChildIsolatedUserDisplayDesktopDwmAndHooks)
+TEST(Func_Wave5_Win32u_GdiUserA, ChildIsolatedUserDisplayDesktopDwmAndHooks)
 {
     const auto rChild = Fix::RunSelfChildProbe("w5_w32u_gua_user_disp_desk", 15000U);
     ASSERT_TRUE(rChild.launched) << rChild.output;
@@ -2729,7 +2729,7 @@ TEST(FuncMulti_Wave5_Win32u_GdiUserA, ChildIsolatedUserDisplayDesktopDwmAndHooks
 // ============================================================================
 // Test 5: Child-Isolated Low-IL NtUser* Input / Cursor / Pointer / Injection / Timers
 // ============================================================================
-TEST(FuncMulti_Wave5_Win32u_GdiUserA, ChildIsolatedUserInputCursorPointerAndTimers)
+TEST(Func_Wave5_Win32u_GdiUserA, ChildIsolatedUserInputCursorPointerAndTimers)
 {
     const auto rChild = Fix::RunSelfChildProbe("w5_w32u_gua_user_input_cur", 15000U);
     ASSERT_TRUE(rChild.launched) << rChild.output;

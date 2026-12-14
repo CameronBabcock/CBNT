@@ -228,7 +228,7 @@ TEST(Func_CapWin32u, NtGdiPathsBrushesBitmapsTextAndMetrics)
 
     // E. Safe misc GDI & DdQuery/Eng syscalls
     CbNt::Testing::ExpectBoolTrue(InvokeNtGdiInit(), "InvokeNtGdiInit");
-    CbNt::Testing::ExpectVoidAbiCall(InvokeNtGdiInit2(), "InvokeNtGdiInit2");
+    CbNt::Testing::ExpectValNe(InvokeNtGdiInit2(), 0ULL, "InvokeNtGdiInit2");
     CbNt::Testing::ExpectValNe(InvokeNtGdiDdQueryVisRgnUniqueness(), 0ULL, "InvokeNtGdiDdQueryVisRgnUniqueness");
     std::array<std::uint32_t, 4> engPalColors = { 0x000000U, 0xFF0000U, 0x00FF00U, 0x0000FFU };
     const ULongPtr engPal = InvokeNtGdiEngCreatePalette(1U /*PAL_INDEXED*/, 4U, engPalColors.data(), 0U, 0U, 0U).value_or(0U);

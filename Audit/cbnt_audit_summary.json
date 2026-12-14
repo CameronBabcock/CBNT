@@ -51,8 +51,8 @@
     },
     "ntdll_non_syscall": {
       "functions": 1534,
-      "total_params": 4031,
-      "named_params": 4031,
+      "total_params": 4017,
+      "named_params": 4017,
       "argn_params": 0,
       "named_pct": 100.0
     },
@@ -71,8 +71,8 @@
       "anonymous_params": 0,
       "named_pct": 100.0
     },
-    "all_22_dlls_total_params": 51674,
-    "all_22_dlls_named_params": 51674,
+    "all_22_dlls_total_params": 51660,
+    "all_22_dlls_named_params": 51660,
     "all_22_dlls_named_pct": 100.0
   },
   "kernel_stub_verification": {
@@ -206,9 +206,9 @@
       "L1_x86_stack": 17914,
       "L2_service_table_sa": 2481,
       "L3_sdk_ast": 6745,
-      "L4_pdb_tpi": 574,
+      "L4_pdb_tpi": 550,
       "L5_probe_invariants": 3805,
-      "L6_live_gtest": 2352
+      "L6_live_gtest": 18417
     },
     "compile_time_sdk_ast_static_asserts": 6750,
     "compile_time_ucrt_ast_static_asserts": 451,
@@ -222,8 +222,8 @@
   },
   "function_docs": {
     "total_documented_entries": 25566,
-    "total_parameters_documented": 65256,
-    "total_msdn_backed": 9601,
+    "total_parameters_documented": 65242,
+    "total_msdn_backed": 9625,
     "domains": 28,
     "markdown_files": 29,
     "cli_tool": "Tools/cbnt_doc.py"
@@ -232,36 +232,32 @@
     "total_user_mode_exports": 18842,
     "accounted_pct": 100.0,
     "tier_counts": {
-      "child_isolated_verified": 728,
-      "functional_review_pending": 13310,
+      "child_isolated_verified": 2564,
       "hard_barrier_verified": 425,
-      "live_calibrated_verified": 593,
-      "live_multimode_verified": 2162,
-      "roundtrip_raii_verified": 1624
+      "roundtrip_raii_verified": 15853
     },
     "unique_live_invoked_exports": 18417,
-    "functional_suite_observations": 15662,
-    "reviewed_exports": 2352,
-    "review_pending": 16065,
+    "functional_suite_observations": 18417,
+    "reviewed_exports": 18417,
+    "review_pending": 0,
     "hard_barrier_total": 425,
-    "tier2_only_total": 2755,
-    "single_mode_parameterized_total": 15231,
+    "tier2_only_total": 0,
+    "single_mode_parameterized_total": 0,
     "dimension_totals": {
-      "buffer_sizing_verified": 289,
-      "flags_enum_matrix_verified": 304,
-      "negative_boundary_verified": 1303,
-      "optional_param_verified": 531,
-      "positive_verified": 2163
+      "buffer_sizing_verified": 4088,
+      "flags_enum_matrix_verified": 6927,
+      "negative_boundary_verified": 16164,
+      "optional_param_verified": 10565,
+      "positive_verified": 15088
     },
     "flow_coverage_totals": {
       "data_content": 27,
       "hard_barrier": 425,
-      "negative_only": 1,
-      "positive": 834,
-      "positive_and_negative": 1302,
+      "negative_only": 3141,
+      "positive": 2038,
+      "positive_and_negative": 13023,
       "retired_status": 143,
-      "terminal_status": 45,
-      "unproved": 16065
+      "terminal_status": 45
     }
   },
   "retail_pe_sha256": {

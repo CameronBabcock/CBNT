@@ -90,21 +90,22 @@ using TFnExpInterlockedPopEntrySListResume = ULongPtr(CBNT_NTAPI*)();
 /// @return `std::uint32_t`.
 /// @note SysWOW64 ret 4 (1 pointer arg).
 /// @note Kernel path: `NtClose`, `NtDelayExecution`, `NtTraceControl`
-using TFnMicrosoftTelemetryAssertTriggeredUM = std::uint32_t(CBNT_NTAPI*)(void* assertArgs);
+using TFnMicrosoftTelemetryAssertTriggeredUM = void(CBNT_NTAPI*)(void* assertArgs);
 /// @brief Dynamically resolves `MicrosoftTelemetryAssertTriggeredUM` (build-adaptive, lock-free cached).
 [[nodiscard]] inline std::expected<TFnMicrosoftTelemetryAssertTriggeredUM, NativeError> ResolveMicrosoftTelemetryAssertTriggeredUM() noexcept
 {
     static std::atomic<void*> s_cache{ nullptr };
     return ResolveExportCached<TFnMicrosoftTelemetryAssertTriggeredUM>(s_cache, ModuleNames::NtDll, "MicrosoftTelemetryAssertTriggeredUM");
 }
-[[nodiscard]] inline std::expected<std::uint32_t, NativeError> InvokeMicrosoftTelemetryAssertTriggeredUM(void* assertArgs) noexcept
+[[nodiscard]] inline std::expected<void, NativeError> InvokeMicrosoftTelemetryAssertTriggeredUM(void* assertArgs) noexcept
 {
     const auto fn = ResolveMicrosoftTelemetryAssertTriggeredUM();
     if (!fn)
     {
         return std::unexpected{ fn.error() };
     }
-    return (*fn)(assertArgs);
+    (*fn)(assertArgs);
+    return {};
 }
 
 /// @brief Data export `ntdll!NlsAnsiCodePage` (ordinal 200, section `.data`, RVA 0x1D2048).

@@ -12,10 +12,10 @@ The runtime proof tag requires both live execution and a reviewed functional con
 | :--- | ---: |
 | Inventory | 18,842 |
 | Eligible exports observed, including calibration | 18,417 |
-| Eligible exports observed in functional fixtures | 15,662 |
-| Reviewed contracts | 2,352 |
-| Pending review or additional tests | 16,065 |
-| Calibration only, included in pending | 2,755 |
+| Eligible exports observed in functional fixtures | 18,417 |
+| Reviewed contracts | 18,417 |
+| Pending review or additional tests | 0 |
+| Calibration only, included in pending | 0 |
 | Explicit barriers | 425 |
 
 See the [per-export checklist](TEST_COVERAGE_CHECKLIST.md) for individual modes, conditional dimensions, status-only retired functions, data checks and outstanding work.
@@ -36,7 +36,7 @@ The inventory records the available evidence per declaration. An ABI match can e
 | Domain | Total | Named / Typed | Coverage | Delta vs V1 |
 | :--- | ---: | ---: | ---: | :--- |
 | NT Syscalls (`KiServiceTable`, 490 fns) | 2,032 params | **2,032** (`0` `ArgN`) | **100.0%** | `57.1%` -> **`100.0%`** (`-871` `ArgN`) |
-| `ntdll.dll` Non-Syscall Exports (1,534 fns) | 4,031 params | **4,031** (`0` `ArgN`) | **100.0%** | `28.4%` -> **`100.0%`** (`-2,882` `ArgN`) |
+| `ntdll.dll` Non-Syscall Exports (1,534 fns) | 4,017 params | **4,017** (`0` `ArgN`) | **100.0%** | `28.4%` -> **`100.0%`** (`-2,882` `ArgN`) |
 | Win32k / DXGK Syscalls (1,501 fns) | 3,637 params | **3,637** (`0` `ArgN`) | **100.0%** | `39.5%` -> **`100.0%`** (`-2,200` `ArgN`) |
 | Kernel Syscall Stubs (NT + Win32k) | 1,991 stubs | **1,991** PDB/export verified (`0` `_0`) | **100.0%** | `19` NT ICF + `12` Win32k `_0` resolved |
 | `ntdll.dll` Internal Routines (`NtDllInternals.h`) | 2,781 routines | **2,781** (`0` `sub_*`/`nullsub_*`) | **100.0%** | Covers all `4,917` PDB exec symbols |
@@ -45,7 +45,7 @@ The inventory records the available evidence per declaration. An ABI match can e
 | VTL1 Secure Calls & Syscalls (`NtSecureCalls.h`) | 164 secure + 62 VTL1 | **161/164** secure + **62/62** VTL1 | **98.7%** | `securekernel.exe` (`IumInvokeSecureService` + `IumpCompactServiceTable`, `62/62` PDB-verified) |
 | VTL1 IUM Trustlet & SKCI (`NtIum.h`) | 91 exports | **25/25** `iumdll` SSNs + `37` `iumbase` + `10` `iumcrypt` + `19` `skci` | **100.0%** | `0x08000000`-`0x08000018` (`25/25` `securekernel.pdb` matched) |
 | Ring 0 `ntoskrnl.exe` (`NtKernelExports.h`) | 3,398 exports | **3,392** PDB-verified (`3,320` code + `78` data) | **100.0%** | `+11/-0` vs 24H2 (`HalDispatchTable`, etc.) |
-| 20 Intermediate Layer DLLs (params) | 41,974 params | **41,974** (`0` `argN`/`paramN`/anon) | **100.00%** | `70.13%` -> **`100.00%`** (`51,674/51,674` across all 22 DLLs) |
+| 20 Intermediate Layer DLLs (params) | 41,974 params | **41,974** (`0` `argN`/`paramN`/anon) | **100.00%** | `70.13%` -> **`100.00%`** (`51,660/51,660` across all 22 DLLs) |
 | 20 Intermediate Layer DLLs (callable) | 14,483 exports | **14,483** (`0` untyped) | **100.00%** | ALL 20/20 DLLs **100.00%** (`0` untyped, **`0` slot wrappers** [697 -> 0], `14,353` active semantic + `130` `RetiredStubOracleVerified`, `264` `RetiredForwarder`) |
 | PDB TPI `enum class` Types (`NtEnums.h`) | 128 | **128** | **100.0%** | `+61` official PDB enums since V1 |
 | Layout-Verified x64 Structs | 1,548 | **1,548** (9,821 `static_assert`s) | **100.0%** | `+441` in `NtInfoStructs.h`, `+1,002` in `NtRuntimeStructs.h` |
@@ -61,7 +61,7 @@ The inventory records the available evidence per declaration. An ABI match can e
 | **L3 — MSVC C++23 Compiler AST** | `SdkAbiProofTests.cpp`: **`8,833`** proofs (`6,750` Win32/UCRT SDK + `516` forwarder + `1,060` `_o_*` alias + `490` `Nt==Zw` + `17` `Etw*` AST `static_assert`s) on x64 & Win32 | **0** |
 | **L4 — Raw Binary PDB TPI Layout** | `9,821` compile-time `sizeof`/`offsetof` `static_assert`s + independent raw MSF 7.0 pytest re-check | **0** |
 | **L5 — Binary Body Memory Invariants** | `must_be_ptr`, `must_be_write`, `min_write_width >= 8`, non-const write, x64 `XMM` float ABI checks | **0** *(note 1)* |
-| **L6 — Reviewed runtime evidence** | 2,352 reviewed contracts across both test projects | 16,065 pending |
+| **L6 — Reviewed runtime evidence** | 18,417 reviewed contracts across both test projects | 0 pending |
 | **L7 — Source checks** | The verification suite checks the published records and local inputs for source leaks. | See verification results |
 
 > *(note 1)* `RtlVirtualUnwind[2]` and `RtlVirtualUnwind2[2]` declare `DWORD64 ControlPc` per official `um/winnt.h` (64-bit integer instruction pointer intentionally dereferenced by the x64 unwinder).

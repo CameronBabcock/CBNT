@@ -7,6 +7,7 @@
 ///        (20348/26100), Full Page Heap clean, handle-leak clean, and zero host disruption.
 
 #include <gtest/gtest.h>
+#include "../NativeArgumentList.h"
 
 #ifndef WIN32_LEAN_AND_MEAN
 #define WIN32_LEAN_AND_MEAN
@@ -689,8 +690,7 @@ struct Wave5Callbacks
     {
         // WerReportExceptionWorker frees `mem` via NtFreeVirtualMemory and calls NtTerminateThread(-2, 0).
         const auto r = NT::InvokeWerReportExceptionWorker(mem);
-        static_cast<void>(r);
-        return 1U;
+        return (r.has_value() && *r == 0) ? 99U : 1U;
     }
 
     static void __stdcall LdrDllNotifCb(std::uint32_t, const void*, void* ctx) noexcept
@@ -798,8 +798,7 @@ struct Wave5Callbacks
 
 __declspec(noinline) void CallLdrResolveDelayInner(void* desc) noexcept
 {
-    const auto r = NT::InvokeLdrResolveDelayLoadedAPI(::GetModuleHandleW(nullptr), desc, 0U, 0U, nullptr, nullptr);
-    static_cast<void>(r);
+    CbNt::Testing::ExpectStatusZeroOrNeg(NT::InvokeLdrResolveDelayLoadedAPI(::GetModuleHandleW(nullptr), desc, 0U, 0U, nullptr, nullptr), "LdrResolveDelayLoadedAPI");
 }
 
 std::uint32_t RunLdrResolveDelayGuarded() noexcept
@@ -844,10 +843,8 @@ std::uint32_t RunDbgPromptGuarded() noexcept
 
 __declspec(noinline) void CallTpDbgDumpHeapUsageInner() noexcept
 {
-    const auto r1 = NT::InvokeTpDbgDumpHeapUsage(0U, 0U, 0U);
-    const auto r2 = NT::InvokeTpDbgDumpHeapUsage(0U, 0U, 1U);
-    static_cast<void>(r1);
-    static_cast<void>(r2);
+    CbNt::Testing::ExpectValNe(NT::InvokeTpDbgDumpHeapUsage(0U, 0U, 0U), ~0ULL, "TpDbgDumpHeapUsage[0]");
+    CbNt::Testing::ExpectValNe(NT::InvokeTpDbgDumpHeapUsage(0U, 0U, 1U), ~0ULL, "TpDbgDumpHeapUsage[1]");
 }
 
 void RunTpDbgDumpHeapUsageGuarded() noexcept
@@ -891,14 +888,12 @@ void RunEvtIntReportsGuarded() noexcept
 
 __declspec(noinline) void CallShipAssertsInner() noexcept
 {
-    const auto r1 = NT::InvokeShipAssert(0x00000001U, 0U);
-    const auto r2 = NT::InvokeShipAssert(0x00000002U, 1U);
+    CbNt::Testing::ExpectValNe(NT::InvokeShipAssert(0x00000001U, 0U), ~0ULL, "ShipAssert[1]");
+    CbNt::Testing::ExpectValNe(NT::InvokeShipAssert(0x00000002U, 1U), ~0ULL, "ShipAssert[2]");
     const auto r3 = NT::InvokeShipAssertMsgA(0x00000003U, 0U, "cbnt_w5_ship_a");
     const auto r4 = NT::InvokeShipAssertMsgA(0x00000004U, 1U, nullptr);
     const auto r5 = NT::InvokeShipAssertMsgW(0x00000005U, 0U, L"cbnt_w5_ship_w");
     const auto r6 = NT::InvokeShipAssertMsgW(0x00000006U, 1U, nullptr);
-    static_cast<void>(r1);
-    static_cast<void>(r2);
     static_cast<void>(r3);
     static_cast<void>(r4);
     static_cast<void>(r5);
@@ -1070,8 +1065,7 @@ int ChildW5NtLtLdrAppx()
 {
     ::SetErrorMode(SEM_FAILCRITICALERRORS | SEM_NOGPFAULTERRORBOX);
     const auto r = NT::InvokeLdrAppxHandleIntegrityFailure(0U);
-    static_cast<void>(r);
-    return 0;
+    return (r.has_value() && *r == 0) ? 99 : 0;
 }
 
 int ChildW5NtLtTpGlobal()
@@ -1096,8 +1090,7 @@ int ChildW5NtLtTpUnrec()
 {
     ::SetErrorMode(SEM_FAILCRITICALERRORS | SEM_NOGPFAULTERRORBOX);
     const auto r = NT::InvokeTpCallbackDetectedUnrecoverableError(0U);
-    static_cast<void>(r);
-    return 0;
+    return (r.has_value() && *r == 0) ? 99 : 0;
 }
 
 int ChildW5NtLtDbgCsrEtw()
@@ -1254,7 +1247,7 @@ const Fix::ChildSpecRegistrar g_regW5NtLtDbgBreakin("w5_nt_lt_dbg_breakin", &Chi
 // TEST 1: Ordinal_8 (RtlDispatchAPC) & Full ALPC RTL Completion-List Lifecycle
 // ============================================================================
 
-TEST(FuncMulti_Wave5_NtDll_LdrTpEtwCrt, Ordinal8AndAlpcCompletionListLifecycle)
+TEST(Func_Wave5_NtDll_LdrTpEtwCrt, Ordinal8AndAlpcCompletionListLifecycle)
 {
     // A. Ordinal_8 -> NT::InvokeRtlDispatchAPC (need >= 2 live APC invocations)
     std::atomic<std::uint32_t> apcCount{ 0U };
@@ -1412,7 +1405,7 @@ TEST(FuncMulti_Wave5_NtDll_LdrTpEtwCrt, Ordinal8AndAlpcCompletionListLifecycle)
 // TEST 2: CSR Capture Buffers, Prefix Table (Pfx*), & Telemetry Assert UM
 // ============================================================================
 
-TEST(FuncMulti_Wave5_NtDll_LdrTpEtwCrt, CsrCaptureBuffersAndPrefixTableLifecycle)
+TEST(Func_Wave5_NtDll_LdrTpEtwCrt, CsrCaptureBuffersAndPrefixTableLifecycle)
 {
     // A. Real CSR capture buffer lifecycle + byte-exact verification
     {
@@ -1563,7 +1556,7 @@ TEST(FuncMulti_Wave5_NtDll_LdrTpEtwCrt, CsrCaptureBuffersAndPrefixTableLifecycle
 
     // C. MicrosoftTelemetryAssertTriggeredUM
     std::array<std::uint32_t, 16> taArgs{};
-    ExpectVoidAbiOrNotFound(
+    CbNt::Testing::ExpectVoidOk(
         NT::InvokeMicrosoftTelemetryAssertTriggeredUM(taArgs.data()),
         "MicrosoftTelemetryAssertTriggeredUM");
 }
@@ -1572,7 +1565,7 @@ TEST(FuncMulti_Wave5_NtDll_LdrTpEtwCrt, CsrCaptureBuffersAndPrefixTableLifecycle
 // TEST 3: Dbg Safe Print/Filter/UI Queries & Variadic Exports
 // ============================================================================
 
-TEST(FuncMulti_Wave5_NtDll_LdrTpEtwCrt, DbgSafeQueriesAndPrintVariadics)
+TEST(Func_Wave5_NtDll_LdrTpEtwCrt, DbgSafeQueriesAndPrintVariadics)
 {
     // DbgQueryDebugFilterState (need >= 2)
     ExpectVoidOkOrNotFound(NT::InvokeDbgQueryDebugFilterState(0x65U, 3U), "DbgQueryDebugFilterState_DefaultInfo");
@@ -1597,7 +1590,7 @@ TEST(FuncMulti_Wave5_NtDll_LdrTpEtwCrt, DbgSafeQueriesAndPrintVariadics)
 // TEST 4: ETW Provider Lifecycle, Activity IDs, TraceGuids, & ETW Helpers
 // ============================================================================
 
-TEST(FuncMulti_Wave5_NtDll_LdrTpEtwCrt, EtwProviderLifecycleAndTraceGuids)
+TEST(Func_Wave5_NtDll_LdrTpEtwCrt, EtwProviderLifecycleAndTraceGuids)
 {
     const GUID provGuid{ 0x61C2B001U, 0x5A5AU, 0x4B4BU, { 0x81U, 0x12U, 0x34U, 0x56U, 0x78U, 0x9AU, 0xBCU, 0xDEU } };
     const GUID classicGuid{ 0x61C2B002U, 0x5A5AU, 0x4B4BU, { 0x82U, 0x12U, 0x34U, 0x56U, 0x78U, 0x9AU, 0xBCU, 0xDFU } };
@@ -1873,7 +1866,7 @@ TEST(FuncMulti_Wave5_NtDll_LdrTpEtwCrt, EtwProviderLifecycleAndTraceGuids)
 // TEST 5: Ldr Read-Only Queries, Exports, Resources, IFEO Key, Checksum & Enclave
 // ============================================================================
 
-TEST(FuncMulti_Wave5_NtDll_LdrTpEtwCrt, LdrReadOnlyResourcesExportsChecksumAndEnclaveBoundaries)
+TEST(Func_Wave5_NtDll_LdrTpEtwCrt, LdrReadOnlyResourcesExportsChecksumAndEnclaveBoundaries)
 {
     HMODULE hNtDll = ::GetModuleHandleW(L"ntdll.dll");
     HMODULE hK32 = ::GetModuleHandleW(L"kernel32.dll");
@@ -2178,7 +2171,7 @@ TEST(FuncMulti_Wave5_NtDll_LdrTpEtwCrt, LdrReadOnlyResourcesExportsChecksumAndEn
 // TEST 6: Private Threadpool (Tp*) Full Pool/CleanupGroup/Callbacks Lifecycle
 // ============================================================================
 
-TEST(FuncMulti_Wave5_NtDll_LdrTpEtwCrt, ThreadPoolFullPrivatePoolAndCallbackLifecycle)
+TEST(Func_Wave5_NtDll_LdrTpEtwCrt, ThreadPoolFullPrivatePoolAndCallbackLifecycle)
 {
     // 1. Private TpAllocPool + TpAllocCleanupGroup + pool configuration
     void* tpPool = nullptr;
@@ -2424,7 +2417,7 @@ TEST(FuncMulti_Wave5_NtDll_LdrTpEtwCrt, ThreadPoolFullPrivatePoolAndCallbackLife
 // TEST 7: ApiSet*, PssNt*, Sb*, ShipAssertGetBufferInfo, & WinSqm* Read/Session
 // ============================================================================
 
-TEST(FuncMulti_Wave5_NtDll_LdrTpEtwCrt, ApiSetPssNtSbAndWinSqmQueries)
+TEST(Func_Wave5_NtDll_LdrTpEtwCrt, ApiSetPssNtSbAndWinSqmQueries)
 {
     // A. ApiSet* (all 4 exports)
     wchar_t knownApiBuf[] = L"api-ms-win-core-synch-l1-2-0";
@@ -2615,7 +2608,7 @@ TEST(FuncMulti_Wave5_NtDll_LdrTpEtwCrt, ApiSetPssNtSbAndWinSqmQueries)
 // TEST 8: All 89 ntdll CRT Hash, SEH, Format, Scan, Path, Sort, String & Math
 // ============================================================================
 
-TEST(FuncMulti_Wave5_NtDll_LdrTpEtwCrt, NtDllCrtHashFormatScanPathSortStringAndMath)
+TEST(Func_Wave5_NtDll_LdrTpEtwCrt, NtDllCrtHashFormatScanPathSortStringAndMath)
 {
     // A. Crypto hash known-answer tests ("abc" RFC 3174 SHA-1, RFC 1320 MD4, RFC 1321 MD5)
     {
@@ -2723,47 +2716,44 @@ TEST(FuncMulti_Wave5_NtDll_LdrTpEtwCrt, NtDllCrtHashFormatScanPathSortStringAndM
         std::array<wchar_t, 64> wBuf{};
         char fmtA[] = "V=%d";
         wchar_t fmtW[] = L"V=%d";
-        alignas(8) std::array<std::uint64_t, 4> va42{ 42ULL, 0ULL, 0ULL, 0ULL };
-        void* arg42 = std::bit_cast<void*>(static_cast<std::uintptr_t>(42U));
-        char* vaPtr = std::bit_cast<char*>(va42.data());
 
-        ExpectValEqOrNotFound(NT::Invokesprintf(cBuf.data(), fmtA, arg42), 4ULL, "sprintf");
+        ExpectValEqOrNotFound(NT::Invokesprintf(cBuf.data(), fmtA, 42), 4ULL, "sprintf");
         EXPECT_STREQ(cBuf.data(), "V=42");
-        ExpectValEqOrNotFound(NT::Invokesprintf_s(cBuf.data(), 64ULL, fmtA, arg42), 4ULL, "sprintf_s");
+        ExpectValEqOrNotFound(NT::Invokesprintf_s(cBuf.data(), 64ULL, fmtA, 42), 4ULL, "sprintf_s");
         EXPECT_STREQ(cBuf.data(), "V=42");
-        ExpectValEqOrNotFound(NT::Invoke_snprintf(cBuf.data(), 64ULL, fmtA, arg42), 4ULL, "_snprintf");
+        ExpectValEqOrNotFound(NT::Invoke_snprintf(cBuf.data(), 64ULL, fmtA, 42), 4ULL, "_snprintf");
         EXPECT_STREQ(cBuf.data(), "V=42");
-        ExpectValEqOrNotFound(NT::Invoke_snprintf_s(cBuf.data(), 64ULL, 63ULL, fmtA, arg42), 4ULL, "_snprintf_s");
+        ExpectValEqOrNotFound(NT::Invoke_snprintf_s(cBuf.data(), 64ULL, 63ULL, fmtA, 42), 4ULL, "_snprintf_s");
         EXPECT_STREQ(cBuf.data(), "V=42");
-        ExpectValEqOrNotFound(NT::Invokevsprintf(cBuf.data(), fmtA, vaPtr), 4ULL, "vsprintf");
+        ExpectValEqOrNotFound(WithArgumentList([&](std::va_list list) noexcept { return NT::Invokevsprintf(cBuf.data(), fmtA, list); }, 0, 42), 4ULL, "vsprintf");
         EXPECT_STREQ(cBuf.data(), "V=42");
-        ExpectValEqOrNotFound(NT::Invokevsprintf_s(cBuf.data(), 64ULL, fmtA, vaPtr), 4ULL, "vsprintf_s");
+        ExpectValEqOrNotFound(WithArgumentList([&](std::va_list list) noexcept { return NT::Invokevsprintf_s(cBuf.data(), 64ULL, fmtA, list); }, 0, 42), 4ULL, "vsprintf_s");
         EXPECT_STREQ(cBuf.data(), "V=42");
-        ExpectValEqOrNotFound(NT::Invoke_vsnprintf(cBuf.data(), 64ULL, "V=%d", vaPtr), 4ULL, "_vsnprintf");
+        ExpectValEqOrNotFound(WithArgumentList([&](std::va_list list) noexcept { return NT::Invoke_vsnprintf(cBuf.data(), 64ULL, "V=%d", list); }, 0, 42), 4ULL, "_vsnprintf");
         EXPECT_STREQ(cBuf.data(), "V=42");
-        ExpectValEqOrNotFound(NT::Invoke_vsnprintf_s(cBuf.data(), 64ULL, 63ULL, fmtA, vaPtr), 4ULL, "_vsnprintf_s");
+        ExpectValEqOrNotFound(WithArgumentList([&](std::va_list list) noexcept { return NT::Invoke_vsnprintf_s(cBuf.data(), 64ULL, 63ULL, fmtA, list); }, 0, 42), 4ULL, "_vsnprintf_s");
         EXPECT_STREQ(cBuf.data(), "V=42");
-        ExpectValEqOrNotFound(NT::Invoke_vscprintf(fmtA, vaPtr), 4ULL, "_vscprintf");
+        ExpectValEqOrNotFound(WithArgumentList([&](std::va_list list) noexcept { return NT::Invoke_vscprintf(fmtA, list); }, 0, 42), 4ULL, "_vscprintf");
 
-        ExpectValEqOrNotFound(NT::Invokeswprintf(wBuf.data(), L"V=%d", arg42), 4ULL, "swprintf");
+        ExpectValEqOrNotFound(NT::Invokeswprintf(wBuf.data(), L"V=%d", 42), 4ULL, "swprintf");
         EXPECT_STREQ(wBuf.data(), L"V=42");
-        ExpectValEqOrNotFound(NT::Invokeswprintf_s(wBuf.data(), 64ULL, fmtW, arg42), 4ULL, "swprintf_s");
+        ExpectValEqOrNotFound(NT::Invokeswprintf_s(wBuf.data(), 64ULL, fmtW, 42), 4ULL, "swprintf_s");
         EXPECT_STREQ(wBuf.data(), L"V=42");
-        ExpectValEqOrNotFound(NT::Invoke_swprintf(wBuf.data(), fmtW, arg42), 4ULL, "_swprintf");
+        ExpectValEqOrNotFound(NT::Invoke_swprintf(wBuf.data(), fmtW, 42), 4ULL, "_swprintf");
         EXPECT_STREQ(wBuf.data(), L"V=42");
-        ExpectValEqOrNotFound(NT::Invoke_snwprintf(wBuf.data(), 64ULL, L"V=%d", arg42), 4ULL, "_snwprintf");
+        ExpectValEqOrNotFound(NT::Invoke_snwprintf(wBuf.data(), 64ULL, L"V=%d", 42), 4ULL, "_snwprintf");
         EXPECT_STREQ(wBuf.data(), L"V=42");
-        ExpectValEqOrNotFound(NT::Invoke_snwprintf_s(wBuf.data(), 64ULL, 63ULL, fmtW, arg42), 4ULL, "_snwprintf_s");
+        ExpectValEqOrNotFound(NT::Invoke_snwprintf_s(wBuf.data(), 64ULL, 63ULL, fmtW, 42), 4ULL, "_snwprintf_s");
         EXPECT_STREQ(wBuf.data(), L"V=42");
-        ExpectValEqOrNotFound(NT::Invoke_vswprintf(wBuf.data(), fmtW, vaPtr), 4ULL, "_vswprintf");
+        ExpectValEqOrNotFound(WithArgumentList([&](std::va_list list) noexcept { return NT::Invoke_vswprintf(wBuf.data(), fmtW, list); }, 0, 42), 4ULL, "_vswprintf");
         EXPECT_STREQ(wBuf.data(), L"V=42");
-        ExpectValEqOrNotFound(NT::Invokevswprintf_s(wBuf.data(), 64ULL, fmtW, vaPtr), 4ULL, "vswprintf_s");
+        ExpectValEqOrNotFound(WithArgumentList([&](std::va_list list) noexcept { return NT::Invokevswprintf_s(wBuf.data(), 64ULL, fmtW, list); }, 0, 42), 4ULL, "vswprintf_s");
         EXPECT_STREQ(wBuf.data(), L"V=42");
-        ExpectValEqOrNotFound(NT::Invoke_vsnwprintf(wBuf.data(), 64ULL, L"V=%d", vaPtr), 4ULL, "_vsnwprintf");
+        ExpectValEqOrNotFound(WithArgumentList([&](std::va_list list) noexcept { return NT::Invoke_vsnwprintf(wBuf.data(), 64ULL, L"V=%d", list); }, 0, 42), 4ULL, "_vsnwprintf");
         EXPECT_STREQ(wBuf.data(), L"V=42");
-        ExpectValEqOrNotFound(NT::Invoke_vsnwprintf_s(wBuf.data(), 64ULL, 63ULL, fmtW, vaPtr), 4ULL, "_vsnwprintf_s");
+        ExpectValEqOrNotFound(WithArgumentList([&](std::va_list list) noexcept { return NT::Invoke_vsnwprintf_s(wBuf.data(), 64ULL, 63ULL, fmtW, list); }, 0, 42), 4ULL, "_vsnwprintf_s");
         EXPECT_STREQ(wBuf.data(), L"V=42");
-        ExpectValEqOrNotFound(NT::Invoke_vscwprintf(fmtW, vaPtr), 4ULL, "_vscwprintf");
+        ExpectValEqOrNotFound(WithArgumentList([&](std::va_list list) noexcept { return NT::Invoke_vscwprintf(fmtW, list); }, 0, 42), 4ULL, "_vscwprintf");
 
         char scanSrcA[] = "1337";
         char scanFmtA[] = "%d";
@@ -2976,7 +2966,7 @@ TEST(FuncMulti_Wave5_NtDll_LdrTpEtwCrt, NtDllCrtHashFormatScanPathSortStringAndM
 // TEST 9: Isolated --child-exec Workers (Global/Mutating/Break/FailFast)
 // ============================================================================
 
-TEST(FuncMulti_Wave5_NtDll_LdrTpEtwCrt, IsolatedChildWorkersGlobalLdrTpDbgCsrEtwShipWer)
+TEST(Func_Wave5_NtDll_LdrTpEtwCrt, IsolatedChildWorkersGlobalLdrTpDbgCsrEtwShipWer)
 {
     for (const char* const cleanWorker : { "w5_nt_lt_ldr_global", "w5_nt_lt_tp_global", "w5_nt_lt_dbg_csr_etw" })
     {

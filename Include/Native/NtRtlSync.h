@@ -441,21 +441,22 @@ using TFnRtlDeleteAtomFromAtomTable = NtStatus(CBNT_NTAPI*)(void* contextStruct,
 /// @note Clean-room binary reconstruction (SysWOW64 ret=4B, callconv=NTAPI).
 /// @note Kernel path: `NtAlertThreadByThreadIdEx`, `NtSetInformationThread`, `NtTerminateProcess`, `NtWaitForAlertByThreadId`
 /// @note Win32 callers: `kernelbase!DeleteSynchronizationBarrier`
-using TFnRtlDeleteBarrier = NtStatus(CBNT_NTAPI*)(void* barrier);
+using TFnRtlDeleteBarrier = void(CBNT_NTAPI*)(void* barrier);
 /// @brief Dynamically resolves `RtlDeleteBarrier` (build-adaptive, lock-free cached).
 [[nodiscard]] inline std::expected<TFnRtlDeleteBarrier, NativeError> ResolveRtlDeleteBarrier() noexcept
 {
     static std::atomic<void*> s_cache{ nullptr };
     return ResolveExportCached<TFnRtlDeleteBarrier>(s_cache, ModuleNames::NtDll, "RtlDeleteBarrier");
 }
-[[nodiscard]] inline std::expected<NtStatus, NativeError> InvokeRtlDeleteBarrier(void* barrier) noexcept
+[[nodiscard]] inline std::expected<void, NativeError> InvokeRtlDeleteBarrier(void* barrier) noexcept
 {
     const auto fn = ResolveRtlDeleteBarrier();
     if (!fn)
     {
         return std::unexpected{ fn.error() };
     }
-    return (*fn)(barrier);
+    (*fn)(barrier);
+    return {};
 }
 
 /// @brief Exported ntdll routine `RtlDeleteResource` (clean-room binary inference, ordinal 927, RVA 0x69890).

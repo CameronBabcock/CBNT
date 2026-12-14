@@ -10,7 +10,7 @@ Bottom-up clean-room MSDN-style + Build `10.0.26340.10032` control-flow referenc
 
 **Kind:** `OrdinalOnly` | **Ordinal:** `1000` | **RVA:** `0x9AAD0` | **CC:** `stdcall` | **x86 stack:** `0B`
 
-Uninitializes ndr ole within the RPC runtime internal (exported by ordinal `#1000`; PDB symbol `I_RpcUninitializeNdrOle`); delegates to `ntdll!RtlEnterCriticalSection`, `ntdll!RtlLeaveCriticalSection`; reaches syscall(s) `NtAllocateVirtualMemory`, `NtClose`, `NtContinueEx`; synchronizes via `EnterCriticalSection`.
+By-ordinal export `I_RpcUninitializeNdrOle` (ordinal #1000) in `rpcrt4.dll` tears down NDR OLE; invokes `ntdll!RtlEnterCriticalSection`, `ntdll!RtlLeaveCriticalSection`; reaches syscall(s) `NtAllocateVirtualMemory`, `NtClose`.
 
 - **Internal Behavior / Modes:** Acquires synchronization primitive(s): `EnterCriticalSection`.
 - **Synchronization / Locks:** `EnterCriticalSection`, `Critical Section`
@@ -235,7 +235,7 @@ if (res.has_value() && (*res != 0)) { /* consume *res */ }
 
 **Kind:** `Function` | **Ordinal:** `1031` | **RVA:** `0x66380` | **CC:** `stdcall` | **x86 stack:** `20B`
 
-Creates proxy from type info within the Microsoft RPC runtime; delegates to `rpcrt4!NdrpLoadNdrOleExtension`.
+Routine `CreateProxyFromTypeInfo` in the Microsoft RPC and NDR marshaling runtime (`rpcrt4.dll`) creates proxy from type info; invokes `rpcrt4!NdrpLoadNdrOleExtension`; reports status codes such as `S_OK`.
 
 - **Internal Behavior / Modes:** Validates nullable/required pointer parameter(s) before body execution.
 - **Direct Callees:** `rpcrt4!NdrpLoadNdrOleExtension`
@@ -244,11 +244,11 @@ Creates proxy from type info within the Microsoft RPC runtime; delegates to `rpc
 
 | # | Parameter | Type | Dir | Size (x64/x86) | Description |
 | ---: | :--- | :--- | :---: | :---: | :--- |
-| 0 | `contextValue` | `std::uintptr_t` | `in, opt` | `8/4B` | Value parameter (`std::uintptr_t`) specifying context value. |
-| 1 | `contextValue2` | `std::uintptr_t` | `in, opt` | `8/4B` | Value parameter (`std::uintptr_t`) specifying context value2. |
-| 2 | `contextValue3` | `std::uintptr_t` | `in, opt` | `8/4B` | Value parameter (`std::uintptr_t`) specifying context value3. |
-| 3 | `contextValue4` | `std::uintptr_t` | `in, opt` | `8/4B` | Value parameter (`std::uintptr_t`) specifying context value4. |
-| 4 | `contextValue5` | `std::uintptr_t` | `in, opt` | `8/4B` | Value parameter (`std::uintptr_t`) specifying context value5. |
+| 0 | `__int64` | `std::uintptr_t` | `in, opt` | `8/4B` | `std::uintptr_t` argument (`__int64`) recovered from cross-module export declaration for RPC/NDR marshaling routine `CreateProxyFromTypeInfo`. |
+| 1 | `__int64Primary` | `std::uintptr_t` | `in, opt` | `8/4B` | `std::uintptr_t` argument (`__int64Primary`) recovered from cross-module export declaration for RPC/NDR marshaling routine `CreateProxyFromTypeInfo`. |
+| 2 | `__int64Secondary` | `std::uintptr_t` | `in, opt` | `8/4B` | `std::uintptr_t` argument (`__int64Secondary`) recovered from cross-module export declaration for RPC/NDR marshaling routine `CreateProxyFromTypeInfo`. |
+| 3 | `__int64Tertiary` | `std::uintptr_t` | `in, opt` | `8/4B` | `std::uintptr_t` argument (`__int64Tertiary`) recovered from cross-module export declaration for RPC/NDR marshaling routine `CreateProxyFromTypeInfo`. |
+| 4 | `__int64Quaternary` | `std::uintptr_t` | `in, opt` | `8/4B` | `std::uintptr_t` argument (`__int64Quaternary`) recovered from cross-module export declaration for RPC/NDR marshaling routine `CreateProxyFromTypeInfo`. |
 
 - **Returns:** `std::int32_t`: Win32/RPC/DNS status code (`0` = `ERROR_SUCCESS`) or boolean/count.
 - **Possible Error / Status Codes:** `S_OK`
@@ -261,7 +261,7 @@ if (res.has_value() && (*res != 0)) { /* consume *res */ }
 
 **Kind:** `Function` | **Ordinal:** `1032` | **RVA:** `0x661E0` | **CC:** `stdcall` | **x86 stack:** `16B`
 
-Creates stub from type info within the Microsoft RPC runtime; delegates to `rpcrt4!NdrpLoadNdrOleExtension`.
+Routine `CreateStubFromTypeInfo` in the Microsoft RPC and NDR marshaling runtime (`rpcrt4.dll`) creates stub from type info; invokes `rpcrt4!NdrpLoadNdrOleExtension`; reports status codes such as `S_OK`.
 
 - **Internal Behavior / Modes:** Validates nullable/required pointer parameter(s) before body execution.
 - **Direct Callees:** `rpcrt4!NdrpLoadNdrOleExtension`
@@ -270,10 +270,10 @@ Creates stub from type info within the Microsoft RPC runtime; delegates to `rpcr
 
 | # | Parameter | Type | Dir | Size (x64/x86) | Description |
 | ---: | :--- | :--- | :---: | :---: | :--- |
-| 0 | `contextValue` | `std::uintptr_t` | `in, opt` | `8/4B` | Value parameter (`std::uintptr_t`) specifying context value. |
-| 1 | `contextValue2` | `std::uintptr_t` | `in, opt` | `8/4B` | Value parameter (`std::uintptr_t`) specifying context value2. |
-| 2 | `contextValue3` | `std::uintptr_t` | `in, opt` | `8/4B` | Value parameter (`std::uintptr_t`) specifying context value3. |
-| 3 | `contextValue4` | `std::uintptr_t` | `in, opt` | `8/4B` | Value parameter (`std::uintptr_t`) specifying context value4. |
+| 0 | `__int64` | `std::uintptr_t` | `in, opt` | `8/4B` | `std::uintptr_t` argument (`__int64`) recovered from cross-module export declaration for RPC/NDR marshaling routine `CreateStubFromTypeInfo`. |
+| 1 | `__int64Primary` | `std::uintptr_t` | `in, opt` | `8/4B` | `std::uintptr_t` argument (`__int64Primary`) recovered from cross-module export declaration for RPC/NDR marshaling routine `CreateStubFromTypeInfo`. |
+| 2 | `__int64Secondary` | `std::uintptr_t` | `in, opt` | `8/4B` | `std::uintptr_t` argument (`__int64Secondary`) recovered from cross-module export declaration for RPC/NDR marshaling routine `CreateStubFromTypeInfo`. |
+| 3 | `__int64Tertiary` | `std::uintptr_t` | `in, opt` | `8/4B` | `std::uintptr_t` argument (`__int64Tertiary`) recovered from cross-module export declaration for RPC/NDR marshaling routine `CreateStubFromTypeInfo`. |
 
 - **Returns:** `std::int32_t`: Win32/RPC/DNS status code (`0` = `ERROR_SUCCESS`) or boolean/count.
 - **Possible Error / Status Codes:** `S_OK`
@@ -463,7 +463,7 @@ if (res.has_value() && (*res != nullptr)) { /* consume *res */ }
 
 **Kind:** `Function` | **Ordinal:** `1041` | **RVA:** `0x439C0` | **CC:** `stdcall` | **x86 stack:** `8B`
 
-Executes RPC runtime internal `async abort call` operation in `rpcrt4.dll`; delegates to `ntdll!RtlAcquireSRWLockExclusive`, `rpcrt4!ThreadSelf`, `rpcrt4!GENERIC_OBJECT::InvalidHandle`, `rpcrt4!REFERENCED_OBJECT::AddReference`; reaches syscall(s) `NtAlertThreadByThreadIdEx`, `NtTerminateProcess`, `NtWaitForAlertByThreadId`; synchronizes via `AcquireSRWLockExclusive`.
+Routine `I_RpcAsyncAbortCall` in the Microsoft RPC and NDR marshaling runtime (`rpcrt4.dll`) implements async abort call; invokes `ntdll!RtlAcquireSRWLockExclusive`, `rpcrt4!ThreadSelf`, `rpcrt4!GENERIC_OBJECT::InvalidHandle`; reaches syscall(s) `NtAlertThreadByThreadIdEx`, `NtTerminateProcess`.
 
 - **Internal Behavior / Modes:** Acquires synchronization primitive(s): `AcquireSRWLockExclusive`; Validates nullable/required pointer parameter(s) before body execution.
 - **Synchronization / Locks:** `AcquireSRWLockExclusive`, `SRW Lock`
@@ -488,7 +488,7 @@ if (res.has_value() && (*res != 0)) { /* consume *res */ }
 
 **Kind:** `Function` | **Ordinal:** `1042` | **RVA:** `0x743F0` | **CC:** `stdcall` | **x86 stack:** `8B`
 
-Executes RPC runtime internal `async set handle` operation in `rpcrt4.dll`; delegates to `ntdll!RtlAcquireSRWLockExclusive`, `ntdll!RtlReleaseSRWLockExclusive`, `rpcrt4!GENERIC_OBJECT::InvalidHandle`, `rpcrt4!RpcStringBindingParseW`; reaches syscall(s) `NtAlertThreadByThreadIdEx`, `NtTerminateProcess`, `NtWaitForAlertByThreadId`; synchronizes via `AcquireSRWLockExclusive`.
+Routine `I_RpcAsyncSetHandle` in the Microsoft RPC and NDR marshaling runtime (`rpcrt4.dll`) implements async set handle; invokes `ntdll!RtlAcquireSRWLockExclusive`, `ntdll!RtlReleaseSRWLockExclusive`, `rpcrt4!GENERIC_OBJECT::InvalidHandle`; reaches syscall(s) `NtAlertThreadByThreadIdEx`, `NtTerminateProcess`.
 
 - **Internal Behavior / Modes:** Acquires synchronization primitive(s): `AcquireSRWLockExclusive`; Emits ETW / TraceLogging telemetry event(s).
 - **Synchronization / Locks:** `AcquireSRWLockExclusive`, `SRW Lock`
@@ -513,7 +513,7 @@ if (res.has_value() && (*res != 0)) { /* consume *res */ }
 
 **Kind:** `Function` | **Ordinal:** `1043` | **RVA:** `0x34820` | **CC:** `stdcall` | **x86 stack:** `4B`
 
-Executes RPC runtime internal `b cache allocate` operation in `rpcrt4.dll`; delegates to `rpcrt4!ThreadSelf`, `rpcrt4!BCACHE::Allocate`.
+Routine `I_RpcBCacheAllocate` in the Microsoft RPC and NDR marshaling runtime (`rpcrt4.dll`) implements b cache allocate; invokes `rpcrt4!ThreadSelf`, `rpcrt4!BCACHE::Allocate`.
 
 - **Internal Behavior / Modes:** Validates nullable/required pointer parameter(s) before body execution.
 - **Direct Callees:** `rpcrt4!ThreadSelf`, `rpcrt4!BCACHE::Allocate`
@@ -535,7 +535,7 @@ if (res.has_value() && (*res != nullptr)) { /* consume *res */ }
 
 **Kind:** `Function` | **Ordinal:** `1044` | **RVA:** `0x363C0` | **CC:** `stdcall` | **x86 stack:** `4B`
 
-Executes RPC runtime internal `b cache free` operation in `rpcrt4.dll`; delegates to `rpcrt4!BCACHE::Free`.
+Routine `I_RpcBCacheFree` in the Microsoft RPC and NDR marshaling runtime (`rpcrt4.dll`) implements b cache free; invokes `rpcrt4!BCACHE::Free`.
 
 - **Internal Behavior / Modes:** Validates nullable/required pointer parameter(s) before body execution.
 - **Direct Callees:** `rpcrt4!BCACHE::Free`
@@ -556,7 +556,7 @@ if (auto res = CbNt::Layers::RpcRt4::InvokeI_RpcBCacheFree(nullptr); !res.has_va
 
 **Kind:** `Function` | **Ordinal:** `1045` | **RVA:** `0x8E320` | **CC:** `stdcall` | **x86 stack:** `8B`
 
-Executes RPC runtime internal `binding copy` operation in `rpcrt4.dll`; delegates to `rpcrt4!PerformRpcInitialization`.
+Routine `I_RpcBindingCopy` in the Microsoft RPC and NDR marshaling runtime (`rpcrt4.dll`) implements binding copy; invokes `rpcrt4!PerformRpcInitialization`; reports status codes such as `RPC_S_INVALID_BINDING`.
 
 - **Internal Behavior / Modes:** Validates nullable/required pointer parameter(s) before body execution.
 - **Direct Callees:** `rpcrt4!PerformRpcInitialization`
@@ -578,7 +578,7 @@ if (res.has_value() && (*res != 0)) { /* consume *res */ }
 
 **Kind:** `Function` | **Ordinal:** `1046` | **RVA:** `0xA5F90` | **CC:** `stdcall` | **x86 stack:** `16B`
 
-Executes RPC runtime internal `binding create np` operation in `rpcrt4.dll`; delegates to `rpcrt4!PerformRpcInitialization`, `ntdll!_wcsnicmp`, `rpcrt4!DuplicateString2`, `rpcrt4!AllocWrapper`; reaches syscall(s) `NtAlertThreadByThreadIdEx`, `NtContinueEx`, `NtProtectVirtualMemory`.
+Routine `I_RpcBindingCreateNP` in the Microsoft RPC and NDR marshaling runtime (`rpcrt4.dll`) implements binding create NP; invokes `rpcrt4!PerformRpcInitialization`, `ntdll!_wcsnicmp`, `rpcrt4!DuplicateString2`; reaches syscall(s) `NtAlertThreadByThreadIdEx`, `NtContinueEx`.
 
 - **Internal Behavior / Modes:** Validates nullable/required pointer parameter(s) before body execution.
 - **Direct Callees:** `rpcrt4!PerformRpcInitialization`, `ntdll!_wcsnicmp`, `rpcrt4!DuplicateString2`, `rpcrt4!AllocWrapper`, `ntdll!memmove`, `kernelbase!GetComputerNameExW`, `rpcrt4!RpcStringBindingComposeW`, `rpcrt4!RpcBindingFromStringBindingW`, `rpcrt4!RpcStringFreeW`, `rpcrt4!FreeWrapper`
@@ -604,7 +604,7 @@ if (res.has_value() && (*res != 0)) { /* consume *res */ }
 
 **Kind:** `Function` | **Ordinal:** `1047` | **RVA:** `0xB30B0` | **CC:** `stdcall` | **x86 stack:** `8B`
 
-Executes RPC runtime internal `binding handle to async handle` operation in `rpcrt4.dll`; delegates to `rpcrt4!PerformRpcInitialization`, `rpcrt4!GENERIC_OBJECT::InvalidHandle`.
+Routine `I_RpcBindingHandleToAsyncHandle` in the Microsoft RPC and NDR marshaling runtime (`rpcrt4.dll`) implements binding handle to async handle; invokes `rpcrt4!PerformRpcInitialization`, `rpcrt4!GENERIC_OBJECT::InvalidHandle`; reports status codes such as `RPC_S_INVALID_BINDING`.
 
 - **Internal Behavior / Modes:** Validates nullable/required pointer parameter(s) before body execution.
 - **Direct Callees:** `rpcrt4!PerformRpcInitialization`, `rpcrt4!GENERIC_OBJECT::InvalidHandle`
@@ -627,7 +627,7 @@ if (res.has_value() && (*res != 0)) { /* consume *res */ }
 
 **Kind:** `Function` | **Ordinal:** `1048` | **RVA:** `0x3F210` | **CC:** `stdcall` | **x86 stack:** `16B`
 
-Executes RPC runtime internal `binding inq client token attributes` operation in `rpcrt4.dll`; delegates to `rpcrt4!ThreadSelf`, `rpcrt4!PerformRpcInitialization`.
+Routine `I_RpcBindingInqClientTokenAttributes` in the Microsoft RPC and NDR marshaling runtime (`rpcrt4.dll`) implements binding inq client token attributes; invokes `rpcrt4!ThreadSelf`, `rpcrt4!PerformRpcInitialization`; reports status codes such as `RPC_S_NO_CALL_ACTIVE`, `RPC_S_INVALID_BINDING`.
 
 - **Internal Behavior / Modes:** Validates nullable/required pointer parameter(s) before body execution.
 - **Direct Callees:** `rpcrt4!ThreadSelf`, `rpcrt4!PerformRpcInitialization`
@@ -652,7 +652,7 @@ if (res.has_value() && (*res != 0)) { /* consume *res */ }
 
 **Kind:** `Function` | **Ordinal:** `1001` | **RVA:** `0x86A40` | **CC:** `stdcall` | **x86 stack:** `8B`
 
-Executes RPC runtime internal `binding inq current modified id` operation in `rpcrt4.dll`; delegates to `rpcrt4!LRPC_ADDRESS::GetCurrentModifiedId`, `rpcrt4!RpcpGetThreadContext`.
+Routine `I_RpcBindingInqCurrentModifiedId` in the Microsoft RPC and NDR marshaling runtime (`rpcrt4.dll`) implements binding inq current modified id; invokes `rpcrt4!LRPC_ADDRESS::GetCurrentModifiedId`, `rpcrt4!RpcpGetThreadContext`.
 
 - **Internal Behavior / Modes:** Validates nullable/required pointer parameter(s) before body execution.
 - **Direct Callees:** `rpcrt4!LRPC_ADDRESS::GetCurrentModifiedId`, `rpcrt4!RpcpGetThreadContext`
@@ -676,7 +676,7 @@ if (res.has_value()) { /* consume *res */ }
 
 **Kind:** `Forwarded` | **Ordinal:** `1049` | **CC:** `stdcall` | **x86 stack:** `8B` | **Forwards to:** `RPCRT4.I_RpcBindingInqDynamicEndpointW`
 
-Executes RPC runtime internal `binding inq dynamic endpoint w` operation in `rpcrt4.dll` (UTF-16 wide-character variant); delegates to `rpcrt4!I_RpcBindingInqDynamicEndpointW`. (Forwarded directly from `rpcrt4!I_RpcBindingInqDynamicEndpoint` to `RPCRT4.I_RpcBindingInqDynamicEndpointW`.)
+Export `I_RpcBindingInqDynamicEndpoint` in `rpcrt4.dll` implements binding inq dynamic endpoint; it resolves at load time via PE export forwarding to `RPCRT4.I_RpcBindingInqDynamicEndpointW`; reaches `rpcrt4!I_RpcBindingInqDynamicEndpointW`.
 
 - **Internal Behavior / Modes:** PE export forwarder resolving to `rpcrt4!I_RpcBindingInqDynamicEndpointW`; Validates nullable/required pointer parameter(s) before body execution.
 - **Direct Callees:** `rpcrt4!I_RpcBindingInqDynamicEndpointW`
@@ -698,7 +698,7 @@ if (res.has_value() && (*res != 0)) { /* consume *res */ }
 
 **Kind:** `Function` | **Ordinal:** `1050` | **RVA:** `0xAD180` | **CC:** `stdcall` | **x86 stack:** `8B`
 
-Executes RPC runtime internal `binding inq dynamic endpoint a` operation in `rpcrt4.dll` (ANSI narrow-character variant); operates directly in `rpcrt4.dll` with `2` parameter(s).
+Routine `I_RpcBindingInqDynamicEndpointA` in the Microsoft RPC and NDR marshaling runtime (`rpcrt4.dll`) implements binding inq dynamic endpoint (ANSI multi-byte variant), taking 2 argument(s) including `binding`, `dynamicEndpoint`.
 
 - **Internal Behavior / Modes:** Straight-line execution (~12 decompiled lines, zero internal branches).
 - **Signature:** `std::int32_t CBNT_WINAPI I_RpcBindingInqDynamicEndpointA(void* binding, std::uint8_t** dynamicEndpoint)`
@@ -719,7 +719,7 @@ if (res.has_value() && (*res != 0)) { /* consume *res */ }
 
 **Kind:** `Function` | **Ordinal:** `1051` | **RVA:** `0x42E80` | **CC:** `stdcall` | **x86 stack:** `8B`
 
-Executes RPC runtime internal `binding inq dynamic endpoint w` operation in `rpcrt4.dll` (UTF-16 wide-character variant); delegates to `rpcrt4!GENERIC_OBJECT::InvalidHandle`, `rpcrt4!PerformRpcInitialization`.
+Routine `I_RpcBindingInqDynamicEndpointW` in the Microsoft RPC and NDR marshaling runtime (`rpcrt4.dll`) implements binding inq dynamic endpoint (UTF-16 wide-character variant); invokes `rpcrt4!GENERIC_OBJECT::InvalidHandle`, `rpcrt4!PerformRpcInitialization`; reports status codes such as `RPC_S_INVALID_BINDING`.
 
 - **Internal Behavior / Modes:** Validates nullable/required pointer parameter(s) before body execution.
 - **Direct Callees:** `rpcrt4!GENERIC_OBJECT::InvalidHandle`, `rpcrt4!PerformRpcInitialization`
@@ -766,7 +766,7 @@ if (res.has_value() && (*res != 0)) { /* consume *res */ }
 
 **Kind:** `Function` | **Ordinal:** `1053` | **RVA:** `0xB3120` | **CC:** `stdcall` | **x86 stack:** `12B`
 
-Executes RPC runtime internal `binding inq marshalled target info` operation in `rpcrt4.dll`; delegates to `rpcrt4!PerformRpcInitialization`, `rpcrt4!GENERIC_OBJECT::InvalidHandle`, `rpcrt4!OSF_CCALL::GetCallSecurityContext`, `rpcrt4!SECURITY_CONTEXT::InqMarshalledTargetInfo`.
+Routine `I_RpcBindingInqMarshalledTargetInfo` in the Microsoft RPC and NDR marshaling runtime (`rpcrt4.dll`) implements binding inq marshalled target info; invokes `rpcrt4!PerformRpcInitialization`, `rpcrt4!GENERIC_OBJECT::InvalidHandle`, `rpcrt4!OSF_CCALL::GetCallSecurityContext`; reports status codes such as `RPC_S_INVALID_BINDING`.
 
 - **Internal Behavior / Modes:** Validates nullable/required pointer parameter(s) before body execution.
 - **Direct Callees:** `rpcrt4!PerformRpcInitialization`, `rpcrt4!GENERIC_OBJECT::InvalidHandle`, `rpcrt4!OSF_CCALL::GetCallSecurityContext`, `rpcrt4!SECURITY_CONTEXT::InqMarshalledTargetInfo`
@@ -791,7 +791,7 @@ if (res.has_value() && (*res != 0)) { /* consume *res */ }
 
 **Kind:** `Function` | **Ordinal:** `1054` | **RVA:** `0xAFDF0` | **CC:** `stdcall` | **x86 stack:** `8B`
 
-Executes RPC runtime internal `binding inq security context` operation in `rpcrt4.dll`; delegates to `rpcrt4!PerformRpcInitialization`, `rpcrt4!GENERIC_OBJECT::InvalidHandle`.
+Routine `I_RpcBindingInqSecurityContext` in the Microsoft RPC and NDR marshaling runtime (`rpcrt4.dll`) implements binding inq security context; invokes `rpcrt4!PerformRpcInitialization`, `rpcrt4!GENERIC_OBJECT::InvalidHandle`; reports status codes such as `RPC_S_INVALID_BINDING`.
 
 - **Internal Behavior / Modes:** Validates nullable/required pointer parameter(s) before body execution.
 - **Direct Callees:** `rpcrt4!PerformRpcInitialization`, `rpcrt4!GENERIC_OBJECT::InvalidHandle`
@@ -814,7 +814,7 @@ if (res.has_value() && (*res != 0)) { /* consume *res */ }
 
 **Kind:** `Function` | **Ordinal:** `1055` | **RVA:** `0xAFE50` | **CC:** `stdcall` | **x86 stack:** `8B`
 
-Executes RPC runtime internal `binding inq security context key info` operation in `rpcrt4.dll`; delegates to `rpcrt4!PerformRpcInitialization`, `rpcrt4!ThreadSelf`, `rpcrt4!RpcpGetThreadContext`, `rpcrt4!GENERIC_OBJECT::InvalidHandle`.
+Routine `I_RpcBindingInqSecurityContextKeyInfo` in the Microsoft RPC and NDR marshaling runtime (`rpcrt4.dll`) implements binding inq security context key info; invokes `rpcrt4!PerformRpcInitialization`, `rpcrt4!ThreadSelf`, `rpcrt4!RpcpGetThreadContext`; reports status codes such as `ERROR_OUTOFMEMORY`, `RPC_S_NO_CALL_ACTIVE`.
 
 - **Internal Behavior / Modes:** Validates nullable/required pointer parameter(s) before body execution.
 - **Direct Callees:** `rpcrt4!PerformRpcInitialization`, `rpcrt4!ThreadSelf`, `rpcrt4!RpcpGetThreadContext`, `rpcrt4!GENERIC_OBJECT::InvalidHandle`
@@ -837,7 +837,7 @@ if (res.has_value() && (*res != 0)) { /* consume *res */ }
 
 **Kind:** `Function` | **Ordinal:** `1056` | **RVA:** `0x3F560` | **CC:** `stdcall` | **x86 stack:** `8B`
 
-Executes RPC runtime internal `binding inq transport type` operation in `rpcrt4.dll`; delegates to `rpcrt4!PerformRpcInitialization`, `rpcrt4!RpcpGetThreadContext`.
+Routine `I_RpcBindingInqTransportType` in the Microsoft RPC and NDR marshaling runtime (`rpcrt4.dll`) implements binding inq transport type; invokes `rpcrt4!PerformRpcInitialization`, `rpcrt4!RpcpGetThreadContext`; reports status codes such as `RPC_S_NO_CALL_ACTIVE`, `RPC_S_INVALID_BINDING`.
 
 - **Internal Behavior / Modes:** Validates nullable/required pointer parameter(s) before body execution.
 - **Direct Callees:** `rpcrt4!PerformRpcInitialization`, `rpcrt4!RpcpGetThreadContext`
@@ -861,7 +861,7 @@ if (res.has_value() && (*res != 0)) { /* consume *res */ }
 
 **Kind:** `Function` | **Ordinal:** `1057` | **RVA:** `0xB31A0` | **CC:** `stdcall` | **x86 stack:** `8B`
 
-Executes RPC runtime internal `binding inq wire id for snego` operation in `rpcrt4.dll`; delegates to `rpcrt4!PerformRpcInitialization`, `rpcrt4!GENERIC_OBJECT::InvalidHandle`, `rpcrt4!OSF_CCALL::GetCallSecurityContext`, `rpcrt4!SECURITY_CONTEXT::GetWireIdForSnego`.
+Routine `I_RpcBindingInqWireIdForSnego` in the Microsoft RPC and NDR marshaling runtime (`rpcrt4.dll`) implements binding inq wire id for snego; invokes `rpcrt4!PerformRpcInitialization`, `rpcrt4!GENERIC_OBJECT::InvalidHandle`, `rpcrt4!OSF_CCALL::GetCallSecurityContext`; reports status codes such as `RPC_S_INVALID_BINDING`.
 
 - **Internal Behavior / Modes:** Validates nullable/required pointer parameter(s) before body execution.
 - **Direct Callees:** `rpcrt4!PerformRpcInitialization`, `rpcrt4!GENERIC_OBJECT::InvalidHandle`, `rpcrt4!OSF_CCALL::GetCallSecurityContext`, `rpcrt4!SECURITY_CONTEXT::GetWireIdForSnego`
@@ -884,7 +884,7 @@ if (res.has_value() && (*res != 0)) { /* consume *res */ }
 
 **Kind:** `Function` | **Ordinal:** `1058` | **RVA:** `0x40E20` | **CC:** `stdcall` | **x86 stack:** `8B`
 
-Executes RPC runtime internal `binding is client local` operation in `rpcrt4.dll`; delegates to `rpcrt4!RpcpGetThreadContext`, `rpcrt4!PerformRpcInitialization`, `rpcrt4!GENERIC_OBJECT::InvalidHandle`.
+Routine `I_RpcBindingIsClientLocal` in the Microsoft RPC and NDR marshaling runtime (`rpcrt4.dll`) implements binding is client local; invokes `rpcrt4!RpcpGetThreadContext`, `rpcrt4!PerformRpcInitialization`, `rpcrt4!GENERIC_OBJECT::InvalidHandle`; reports status codes such as `RPC_S_INVALID_BINDING`, `RPC_S_NO_CALL_ACTIVE`.
 
 - **Internal Behavior / Modes:** Validates nullable/required pointer parameter(s) before body execution.
 - **Direct Callees:** `rpcrt4!RpcpGetThreadContext`, `rpcrt4!PerformRpcInitialization`, `rpcrt4!GENERIC_OBJECT::InvalidHandle`
@@ -908,7 +908,7 @@ if (res.has_value() && (*res != 0)) { /* consume *res */ }
 
 **Kind:** `Function` | **Ordinal:** `1059` | **RVA:** `0xAE600` | **CC:** `stdcall` | **x86 stack:** `8B`
 
-Executes RPC runtime internal `binding is server local` operation in `rpcrt4.dll`; delegates to `rpcrt4!PerformRpcInitialization`, `rpcrt4!GENERIC_OBJECT::InvalidHandle`.
+Routine `I_RpcBindingIsServerLocal` in the Microsoft RPC and NDR marshaling runtime (`rpcrt4.dll`) implements binding is server local; invokes `rpcrt4!PerformRpcInitialization`, `rpcrt4!GENERIC_OBJECT::InvalidHandle`; reports status codes such as `RPC_S_INVALID_BINDING`.
 
 - **Internal Behavior / Modes:** Validates nullable/required pointer parameter(s) before body execution.
 - **Direct Callees:** `rpcrt4!PerformRpcInitialization`, `rpcrt4!GENERIC_OBJECT::InvalidHandle`
@@ -932,7 +932,7 @@ if (res.has_value() && (*res != 0)) { /* consume *res */ }
 
 **Kind:** `Function` | **Ordinal:** `1060` | **RVA:** `0x9EF10` | **CC:** `stdcall` | **x86 stack:** `12B`
 
-Executes RPC runtime internal `binding set private option` operation in `rpcrt4.dll`; delegates to `rpcrt4!PerformRpcInitialization`, `rpcrt4!GENERIC_OBJECT::InvalidHandle`.
+Routine `I_RpcBindingSetPrivateOption` in the Microsoft RPC and NDR marshaling runtime (`rpcrt4.dll`) implements binding set private option; invokes `rpcrt4!PerformRpcInitialization`, `rpcrt4!GENERIC_OBJECT::InvalidHandle`; reports status codes such as `ERROR_INVALID_PARAMETER`.
 
 - **Internal Behavior / Modes:** Validates nullable/required pointer parameter(s) before body execution.
 - **Direct Callees:** `rpcrt4!PerformRpcInitialization`, `rpcrt4!GENERIC_OBJECT::InvalidHandle`
@@ -943,7 +943,7 @@ Executes RPC runtime internal `binding set private option` operation in `rpcrt4.
 | ---: | :--- | :--- | :---: | :---: | :--- |
 | 0 | `hBinding` | `void*` | `in` | `8/4B` | Pointer (`void*`) referencing binding storage. |
 | 1 | `option` | `std::uint32_t` | `in, opt` | `4/4B` | Value parameter (`std::uint32_t`) specifying option. |
-| 2 | `optionValue` | `std::uintptr_t` | `in, opt` | `8/4B` | Value parameter (`std::uintptr_t`) specifying option value. |
+| 2 | `rpcOptions` | `std::uintptr_t` | `in, opt` | `8/4B` | `std::uintptr_t` RPC binding or NDR marshaling argument consumed by `I_RpcBindingSetPrivateOption` when dispatching through `PerformRpcInitialization`. |
 
 - **Returns:** `std::int32_t`: Win32/RPC/DNS status code (`0` = `ERROR_SUCCESS`) or boolean/count.
 - **Possible Error / Status Codes:** `ERROR_INVALID_PARAMETER`
@@ -956,7 +956,7 @@ if (res.has_value() && (*res != 0)) { /* consume *res */ }
 
 **Kind:** `Function` | **Ordinal:** `1061` | **RVA:** `0xB3240` | **CC:** `stdcall` | **x86 stack:** `8B`
 
-Executes RPC runtime internal `binding to static string binding w` operation in `rpcrt4.dll` (UTF-16 wide-character variant); delegates to `rpcrt4!PerformRpcInitialization`, `rpcrt4!GENERIC_OBJECT::InvalidHandle`, `rpcrt4!SVR_BINDING_HANDLE::ToStaticStringBinding`.
+Routine `I_RpcBindingToStaticStringBindingW` in the Microsoft RPC and NDR marshaling runtime (`rpcrt4.dll`) implements binding to static string binding (UTF-16 wide-character variant); invokes `rpcrt4!PerformRpcInitialization`, `rpcrt4!GENERIC_OBJECT::InvalidHandle`, `rpcrt4!SVR_BINDING_HANDLE::ToStaticStringBinding`; reports status codes such as `RPC_S_INVALID_BINDING`.
 
 - **Internal Behavior / Modes:** Validates nullable/required pointer parameter(s) before body execution.
 - **Direct Callees:** `rpcrt4!PerformRpcInitialization`, `rpcrt4!GENERIC_OBJECT::InvalidHandle`, `rpcrt4!SVR_BINDING_HANDLE::ToStaticStringBinding`
@@ -979,7 +979,7 @@ if (res.has_value() && (*res != 0)) { /* consume *res */ }
 
 **Kind:** `Function` | **Ordinal:** `1062` | **RVA:** `0xAFA40` | **CC:** `stdcall` | **x86 stack:** `16B`
 
-Executes RPC runtime internal `cert process and provision` operation in `rpcrt4.dll`; delegates to `rpcrt4!IsProcessAndProvisionCertificatePresent`, `rpcrtremote!ProcessAndProvisionCertificate`, `rpcrt4!RPC_STATUSFromHRESULT`.
+Routine `I_RpcCertProcessAndProvision` in the Microsoft RPC and NDR marshaling runtime (`rpcrt4.dll`) implements certificate process and provision; invokes `rpcrt4!IsProcessAndProvisionCertificatePresent`, `rpcrtremote!ProcessAndProvisionCertificate`, `rpcrt4!RPC_STATUSFromHRESULT`.
 
 - **Internal Behavior / Modes:** Executes 2 conditional branch(es) and 0 loop(s) across ~19 decompiled lines.
 - **Direct Callees:** `rpcrt4!IsProcessAndProvisionCertificatePresent`, `rpcrtremote!ProcessAndProvisionCertificate`, `rpcrt4!RPC_STATUSFromHRESULT`
@@ -988,8 +988,8 @@ Executes RPC runtime internal `cert process and provision` operation in `rpcrt4.
 
 | # | Parameter | Type | Dir | Size (x64/x86) | Description |
 | ---: | :--- | :--- | :---: | :---: | :--- |
-| 0 | `contextValue` | `std::uintptr_t` | `in, opt` | `8/4B` | Value parameter (`std::uintptr_t`) specifying context value. |
-| 1 | `contextValue2` | `std::uintptr_t` | `in, opt` | `8/4B` | Value parameter (`std::uintptr_t`) specifying context value2. |
+| 0 | `rpcSubject` | `std::uintptr_t` | `in, opt` | `8/4B` | `std::uintptr_t` argument forwarded by `I_RpcCertProcessAndProvision` directly into `ProcessAndProvisionCertificate` (slot 0) during RPC binding or NDR marshaling processing. |
+| 1 | `rpcAttribute` | `std::uintptr_t` | `in, opt` | `8/4B` | `std::uintptr_t` argument forwarded by `I_RpcCertProcessAndProvision` directly into `ProcessAndProvisionCertificate` (slot 1) during RPC binding or NDR marshaling processing. |
 | 2 | `flags` | `std::uint32_t` | `in` | `4/4B` | Bitmask or mode selector (`std::uint32_t`) controlling flags behavior. |
 | 3 | `outQword` | `std::uint64_t*` | `out` | `8/4B` | Pointer (`std::uint64_t*`) to caller-supplied storage receiving out qword on output. |
 
@@ -1005,7 +1005,7 @@ if (res.has_value()) { /* consume *res */ }
 
 **Kind:** `Function` | **Ordinal:** `1063` | **RVA:** `0x98450` | **CC:** `stdcall` | **x86 stack:** `4B`
 
-Clears mutex within the RPC runtime internal; delegates to `ntdll!RtlLeaveCriticalSection`; reaches syscall(s) `NtAlertThreadByThreadIdEx`, `NtClose`, `NtContinue`.
+Routine `I_RpcClearMutex` in the Microsoft RPC and NDR marshaling runtime (`rpcrt4.dll`) clears mutex; invokes `ntdll!RtlLeaveCriticalSection`; reaches syscall(s) `NtAlertThreadByThreadIdEx`, `NtClose`.
 
 - **Internal Behavior / Modes:** Thin forwarding/tail-call wrapper delegating directly to inner implementation.
 - **Synchronization / Locks:** `Critical Section`
@@ -1028,7 +1028,7 @@ if (auto res = CbNt::Layers::RpcRt4::InvokeI_RpcClearMutex(nullptr); !res.has_va
 
 **Kind:** `Function` | **Ordinal:** `1064` | **RVA:** `0xAE200` | **CC:** `stdcall` | **x86 stack:** `12B`
 
-Completes and free within the RPC runtime internal; delegates to `ntdll!RtlAcquireSRWLockExclusive`, `ntdll!RtlReleaseSRWLockExclusive`, `rpcrt4!LRPC_FAST_CCALL::ForceCallFailure`, `rpcrt4!RpcAsyncCompleteCall`; reaches syscall(s) `NtAlertThreadByThreadIdEx`, `NtTerminateProcess`, `NtWaitForAlertByThreadId`; synchronizes via `AcquireSRWLockExclusive`.
+Routine `I_RpcCompleteAndFree` in the Microsoft RPC and NDR marshaling runtime (`rpcrt4.dll`) implements complete and free; invokes `ntdll!RtlAcquireSRWLockExclusive`, `ntdll!RtlReleaseSRWLockExclusive`, `rpcrt4!LRPC_FAST_CCALL::ForceCallFailure`; reaches syscall(s) `NtAlertThreadByThreadIdEx`, `NtTerminateProcess`.
 
 - **Internal Behavior / Modes:** Acquires synchronization primitive(s): `AcquireSRWLockExclusive`.
 - **Synchronization / Locks:** `AcquireSRWLockExclusive`, `SRW Lock`
@@ -1053,7 +1053,7 @@ if (res.has_value() && (*res != 0)) { /* consume *res */ }
 
 **Kind:** `Function` | **Ordinal:** `1065` | **RVA:** `0xB3450` | **CC:** `stdcall` | **x86 stack:** `4B`
 
-Deletes mutex within the RPC runtime internal; delegates to `rpcrt4!MUTEX::`scalar deleting destructor'`.
+Routine `I_RpcDeleteMutex` in the Microsoft RPC and NDR marshaling runtime (`rpcrt4.dll`) deletes mutex; invokes `rpcrt4!MUTEX::`scalar deleting destructor'`.
 
 - **Internal Behavior / Modes:** Validates nullable/required pointer parameter(s) before body execution.
 - **Direct Callees:** `rpcrt4!MUTEX::`scalar deleting destructor'`
@@ -1080,7 +1080,7 @@ Build 26340 `RPC runtime internal` constant-return stub for `enable wmi trace` i
 
 | # | Parameter | Type | Dir | Size (x64/x86) | Description |
 | ---: | :--- | :--- | :---: | :---: | :--- |
-| 0 | `contextValue` | `std::uintptr_t` | `in, opt` | `8/4B` | Value parameter (`std::uintptr_t`) specifying context value. |
+| 0 | `reservedAbiField` | `std::uintptr_t` | `in, opt` | `8/4B` | Reserved `std::uintptr_t` ABI slot not read by `I_RpcEnableWmiTrace` in RPC binding or NDR marshaling; callers should pass zero for calling-convention compatibility. |
 | 1 | `outQword` | `std::uint64_t*` | `out` | `8/4B` | Pointer (`std::uint64_t*`) to caller-supplied storage receiving out qword on output. |
 
 - **Returns:** Returns `std::uintptr_t`.
@@ -1095,7 +1095,7 @@ if (res.has_value()) { /* consume *res */ }
 
 **Kind:** `Function` | **Ordinal:** `1067` | **RVA:** `0x1D2A0` | **CC:** `stdcall` | **x86 stack:** `4B`
 
-Executes RPC runtime internal `exception filter` operation in `rpcrt4.dll`; delegates to `rpcrt4!RpcpIsFatalError`.
+Routine `I_RpcExceptionFilter` in the Microsoft RPC and NDR marshaling runtime (`rpcrt4.dll`) implements exception filter; invokes `rpcrt4!RpcpIsFatalError`.
 
 - **Internal Behavior / Modes:** Thin forwarding/tail-call wrapper delegating directly to inner implementation.
 - **Direct Callees:** `rpcrt4!RpcpIsFatalError`
@@ -1117,7 +1117,7 @@ if (res.has_value() && (*res != 0)) { /* consume *res */ }
 
 **Kind:** `Function` | **Ordinal:** `1068` | **RVA:** `0xB79A0` | **CC:** `stdcall` | **x86 stack:** `20B`
 
-Filters dcom activation within the RPC runtime internal; delegates to `rpcrt4!RpcpGetThreadContext`, `rpcrt4!GENERIC_OBJECT::InvalidHandle`, `rpcrt4!FwExtCliConnectToBFEIfNecessary`, `rpcrt4!OSF_SCALL::FwFilter`.
+Routine `I_RpcFilterDCOMActivation` in the Microsoft RPC and NDR marshaling runtime (`rpcrt4.dll`) implements filter DCOM activation; invokes `rpcrt4!RpcpGetThreadContext`, `rpcrt4!GENERIC_OBJECT::InvalidHandle`, `rpcrt4!FwExtCliConnectToBFEIfNecessary`.
 
 - **Internal Behavior / Modes:** Validates nullable/required pointer parameter(s) before body execution.
 - **Direct Callees:** `rpcrt4!RpcpGetThreadContext`, `rpcrt4!GENERIC_OBJECT::InvalidHandle`, `rpcrt4!FwExtCliConnectToBFEIfNecessary`, `rpcrt4!OSF_SCALL::FwFilter`
@@ -1144,7 +1144,7 @@ if (res.has_value()) { /* consume *res */ }
 
 **Kind:** `Function` | **Ordinal:** `1002` | **RVA:** `0xAE160` | **CC:** `stdcall`
 
-Executes RPC runtime internal `fix transfer syntax` operation in `rpcrt4.dll`; delegates to `rpcrt4!RpcpReportFatalError`.
+Routine `I_RpcFixTransferSyntax` in the Microsoft RPC and NDR marshaling runtime (`rpcrt4.dll`) implements fix transfer syntax; invokes `rpcrt4!RpcpReportFatalError`.
 
 - **Internal Behavior / Modes:** Validates nullable/required pointer parameter(s) before body execution.
 - **Direct Callees:** `rpcrt4!RpcpReportFatalError`
@@ -1186,7 +1186,7 @@ if (auto res = CbNt::Layers::RpcRt4::InvokeI_RpcFree(nullptr); !res.has_value())
 
 **Kind:** `Function` | **Ordinal:** `1070` | **RVA:** `0x86540` | **CC:** `stdcall` | **x86 stack:** `4B`
 
-Releases buffer within the RPC runtime internal; invoked by `combase!CMessageCall::~CMessageCall`, `combase!CMessageCall::ClientFreeRpcBuffer`, `combase!StandardComClientCall::Finalize`.
+Routine `I_RpcFreeBuffer` in the Microsoft RPC and NDR marshaling runtime (`rpcrt4.dll`) frees buffer; invokes `rpcrt4!McGenEventWrite_EtwEventWriteTransfer`; reports status codes such as `ERROR_SUCCESS`.
 
 - **Internal Behavior / Modes:** Emits ETW / TraceLogging telemetry event(s).
 - **Direct Callees:** `rpcrt4!McGenEventWrite_EtwEventWriteTransfer`
@@ -1208,7 +1208,7 @@ if (res.has_value() && (*res != 0)) { /* consume *res */ }
 
 **Kind:** `Function` | **Ordinal:** `1071` | **RVA:** `0xB7E80` | **CC:** `stdcall` | **x86 stack:** `4B`
 
-Releases pipe buffer within the RPC runtime internal; invoked by `rpcrt4!NdrMarkNextActivePipe`.
+Routine `I_RpcFreePipeBuffer` in the Microsoft RPC and NDR marshaling runtime (`rpcrt4.dll`) frees pipe buffer; is called by `rpcrt4!NdrMarkNextActivePipe`; reports status codes such as `ERROR_SUCCESS`.
 
 - **Internal Behavior / Modes:** Straight-line execution (~10 decompiled lines, zero internal branches).
 - **Callers (1 across corpus):** `rpcrt4!NdrMarkNextActivePipe`
@@ -1229,7 +1229,7 @@ if (res.has_value() && (*res != 0)) { /* consume *res */ }
 
 **Kind:** `Function` | **Ordinal:** `1072` | **RVA:** `0x962B0` | **CC:** `stdcall` | **x86 stack:** `8B`
 
-Releases system handle within the RPC runtime internal; delegates to `kernelbase!CloseHandle`, `ws2_32!closesocket`; reaches syscall(s) `NtAllocateVirtualMemory`, `NtClose`, `NtQueryInformationToken`.
+Routine `I_RpcFreeSystemHandle` in the Microsoft RPC and NDR marshaling runtime (`rpcrt4.dll`) frees system handle; invokes `kernelbase!CloseHandle`, `ws2_32!closesocket`; reaches syscall(s) `NtAllocateVirtualMemory`, `NtClose`.
 
 - **Internal Behavior / Modes:** Checks flag/bitmask branch(es): `Handle & 0xFFFFFFFC`.
 - **Direct Callees:** `kernelbase!CloseHandle`, `ws2_32!closesocket`
@@ -1252,7 +1252,7 @@ if (auto res = CbNt::Layers::RpcRt4::InvokeI_RpcFreeSystemHandle(0U, nullptr); !
 
 **Kind:** `Function` | **Ordinal:** `1073` | **RVA:** `0x889E0` | **CC:** `stdcall`
 
-Releases system handle collection within the RPC runtime internal; invoked by `combase!CMessageCall::CheckSystemHandleLeak`, `combase!StandardComClientCall::CheckSystemHandleLeak`, `combase!StandardComServerCall::CheckSystemHandleLeak`.
+Routine `I_RpcFreeSystemHandleCollection` in the Microsoft RPC and NDR marshaling runtime (`rpcrt4.dll`) frees system handle collection; is called by `combase!CMessageCall::CheckSystemHandleLeak`, `combase!StandardComClientCall::CheckSystemHandleLeak`.
 
 - **Internal Behavior / Modes:** Checks flag/bitmask branch(es): `FreeFlags & 0xFFFFFFF8`.
 - **Callers (4 across corpus):** `combase!CMessageCall::CheckSystemHandleLeak`, `combase!StandardComClientCall::CheckSystemHandleLeak`, `combase!StandardComServerCall::CheckSystemHandleLeak`, `combase!CMessageCall::CleanupAllSystemHandles`
@@ -1274,7 +1274,7 @@ if (res.has_value()) { /* consume *res */ }
 
 **Kind:** `Function` | **Ordinal:** `1003` | **RVA:** `0xAE380` | **CC:** `stdcall` | **x86 stack:** `0B`
 
-Executes RPC runtime internal `fw this is the manager` operation in `rpcrt4.dll`; delegates to `rpcrt4!LoadFirewallExtensionInternal`.
+Routine `I_RpcFwThisIsTheManager` in the Microsoft RPC and NDR marshaling runtime (`rpcrt4.dll`) implements fw this is the manager; invokes `rpcrt4!LoadFirewallExtensionInternal`.
 
 - **Internal Behavior / Modes:** Executes 1 conditional branch(es) and 0 loop(s) across ~8 decompiled lines.
 - **Direct Callees:** `rpcrt4!LoadFirewallExtensionInternal`
@@ -1290,7 +1290,7 @@ if (auto res = CbNt::Layers::RpcRt4::InvokeI_RpcFwThisIsTheManager(); !res.has_v
 
 **Kind:** `Function` | **Ordinal:** `1074` | **RVA:** `0x7A740` | **CC:** `stdcall` | **x86 stack:** `4B`
 
-Retrieves buffer within the RPC runtime internal; delegates to `rpcrt4!ThreadSelf`, `rpcrt4!FreeEEInfoRecord`, `rpcrt4!IsEEInfoEtwEnabled`, `rpcrt4!LogEEInfoToEtw`.
+Routine `I_RpcGetBuffer` in the Microsoft RPC and NDR marshaling runtime (`rpcrt4.dll`) retrieves buffer; invokes `rpcrt4!ThreadSelf`, `rpcrt4!FreeEEInfoRecord`, `rpcrt4!McTemplateU0q_EtwEventWriteTransfer`; reports status codes such as `RPC_S_INVALID_BINDING`, `ERROR_OUTOFMEMORY`.
 
 - **Internal Behavior / Modes:** Emits ETW / TraceLogging telemetry event(s); Validates nullable/required pointer parameter(s) before body execution.
 - **Direct Callees:** `rpcrt4!ThreadSelf`, `rpcrt4!FreeEEInfoRecord`, `rpcrt4!McTemplateU0q_EtwEventWriteTransfer`, `rpcrt4!IsEEInfoEtwEnabled`, `rpcrt4!LogEEInfoToEtw`, `rpcrt4!BINDING_HANDLE::GetImpersonationLevel`, `rpcrt4!McTemplateU0jqqzzzqqq_EtwEventWriteTransfer`
@@ -1312,7 +1312,7 @@ if (res.has_value() && (*res != 0)) { /* consume *res */ }
 
 **Kind:** `Function` | **Ordinal:** `1075` | **RVA:** `0x338D0` | **CC:** `stdcall` | **x86 stack:** `8B`
 
-Retrieves buffer with object within the RPC runtime internal; delegates to `rpcrt4!ThreadSelf`, `rpcrt4!FreeEEInfoRecord`, `rpcrt4!RPC_UUID::IsNullUuid`, `rpcrt4!IsEEInfoEtwEnabled`.
+Routine `I_RpcGetBufferWithObject` in the Microsoft RPC and NDR marshaling runtime (`rpcrt4.dll`) retrieves buffer with object; invokes `rpcrt4!ThreadSelf`, `rpcrt4!FreeEEInfoRecord`, `rpcrt4!RPC_UUID::IsNullUuid`; reports status codes such as `RPC_S_INVALID_BINDING`, `ERROR_OUTOFMEMORY`.
 
 - **Internal Behavior / Modes:** Emits ETW / TraceLogging telemetry event(s); Validates nullable/required pointer parameter(s) before body execution.
 - **Direct Callees:** `rpcrt4!ThreadSelf`, `rpcrt4!FreeEEInfoRecord`, `rpcrt4!RPC_UUID::IsNullUuid`, `rpcrt4!McTemplateU0q_EtwEventWriteTransfer`, `rpcrt4!IsEEInfoEtwEnabled`, `rpcrt4!LogEEInfoToEtw`, `rpcrt4!BINDING_HANDLE::GetImpersonationLevel`, `rpcrt4!McGenEventWrite_EtwEventWriteTransfer`
@@ -1335,7 +1335,7 @@ if (res.has_value() && (*res != 0)) { /* consume *res */ }
 
 **Kind:** `Function` | **Ordinal:** `1076` | **RVA:** `0xA3140` | **CC:** `stdcall` | **x86 stack:** `0B`
 
-Retrieves current call handle within the RPC runtime internal; delegates to `rpcrt4!ThreadSelf`.
+Routine `I_RpcGetCurrentCallHandle` in the Microsoft RPC and NDR marshaling runtime (`rpcrt4.dll`) retrieves current call handle; invokes `rpcrt4!ThreadSelf`.
 
 - **Internal Behavior / Modes:** Validates nullable/required pointer parameter(s) before body execution.
 - **Direct Callees:** `rpcrt4!ThreadSelf`
@@ -1352,7 +1352,7 @@ if (res.has_value() && (*res != nullptr)) { /* consume *res */ }
 
 **Kind:** `Function` | **Ordinal:** `1077` | **RVA:** `0xAE670` | **CC:** `stdcall` | **x86 stack:** `4B`
 
-Retrieves default sd within the RPC runtime internal; delegates to `rpcrt4!PerformRpcInitialization`, `rpcrt4!RpcpCopySecurityDescriptor`.
+Routine `I_RpcGetDefaultSD` in the Microsoft RPC and NDR marshaling runtime (`rpcrt4.dll`) retrieves default security descriptor; invokes `rpcrt4!PerformRpcInitialization`, `rpcrt4!RpcpCopySecurityDescriptor`.
 
 - **Internal Behavior / Modes:** Validates nullable/required pointer parameter(s) before body execution.
 - **Direct Callees:** `rpcrt4!PerformRpcInitialization`, `rpcrt4!RpcpCopySecurityDescriptor`
@@ -1374,7 +1374,7 @@ if (res.has_value() && (*res != 0)) { /* consume *res */ }
 
 **Kind:** `Function` | **Ordinal:** `1078` | **RVA:** `0xB8190` | **CC:** `stdcall` | **x86 stack:** `0B`
 
-Retrieves extended error within the RPC runtime internal; delegates to `rpcrt4!PerformRpcInitialization`, `rpcrt4!ThreadSelf`.
+Routine `I_RpcGetExtendedError` in the Microsoft RPC and NDR marshaling runtime (`rpcrt4.dll`) retrieves extended error; invokes `rpcrt4!PerformRpcInitialization`, `rpcrt4!ThreadSelf`; reports status codes such as `ERROR_OUTOFMEMORY`.
 
 - **Internal Behavior / Modes:** Validates nullable/required pointer parameter(s) before body execution.
 - **Direct Callees:** `rpcrt4!PerformRpcInitialization`, `rpcrt4!ThreadSelf`
@@ -1392,7 +1392,7 @@ if (res.has_value() && (*res != 0)) { /* consume *res */ }
 
 **Kind:** `Function` | **Ordinal:** `1079` | **RVA:** `0xB3470` | **CC:** `stdcall` | **x86 stack:** `4B`
 
-Retrieves port allocation data within the RPC runtime internal; delegates to `kernelbase!RegOpenKeyExW`, `kernelbase!RegGetValueW`, `rpcrt4!VerifyStackAvailable`, `ntdll!_alloca_probe`; reaches syscall(s) `NtAlertThreadByThreadIdEx`, `NtTerminateProcess`, `NtWaitForAlertByThreadId`.
+Routine `I_RpcGetPortAllocationData` in the Microsoft RPC and NDR marshaling runtime (`rpcrt4.dll`) retrieves port allocation data; invokes `kernelbase!RegOpenKeyExW`, `kernelbase!RegGetValueW`, `rpcrt4!VerifyStackAvailable`; reaches syscall(s) `NtAlertThreadByThreadIdEx`, `NtTerminateProcess`.
 
 - **Internal Behavior / Modes:** Handles standard pseudo-handle(s): `HKEY_LOCAL_MACHINE`; Validates nullable/required pointer parameter(s) before body execution.
 - **Direct Callees:** `kernelbase!RegOpenKeyExW`, `kernelbase!RegGetValueW`, `rpcrt4!VerifyStackAvailable`, `kernelbase!RegCloseKey`, `ntdll!wcstol`, `rpcrt4!AllocWrapper`, `rpcrt4!FreeWrapper`, `ntdll!wcschr`
@@ -1402,7 +1402,7 @@ Retrieves port allocation data within the RPC runtime internal; delegates to `ke
 
 | # | Parameter | Type | Dir | Size (x64/x86) | Description |
 | ---: | :--- | :--- | :---: | :---: | :--- |
-| 0 | `contextValue` | `std::uintptr_t` | `in, opt` | `8/4B` | Value parameter (`std::uintptr_t`) specifying context value. |
+| 0 | `__int64` | `std::uintptr_t` | `in, opt` | `8/4B` | `std::uintptr_t` structure address dereferenced by `I_RpcGetPortAllocationData` to read RPC binding or NDR marshaling fields. |
 
 - **Returns:** None (`void`); does not return a status value.
 - **Possible Error / Status Codes:** `ERROR_SUCCESS`, `ERROR_FILE_NOT_FOUND`, `ERROR_INVALID_HANDLE`, `ERROR_INVALID_PARAMETER`, `ERROR_NOACCESS`, `ERROR_MORE_DATA`, `ERROR_NO_MORE_FILES`, `ERROR_WAKE_SYSTEM_DEBUGGER`, `ERROR_ACCESS_DENIED`, `ERROR_STACK_BUFFER_OVERRUN`, `STATUS_SINGLE_STEP`, `STATUS_GUARD_PAGE_VIOLATION`, `STATUS_DATATYPE_MISALIGNMENT`, `STATUS_BREAKPOINT`, `STATUS_BUFFER_OVERFLOW`, `STATUS_NO_MORE_FILES`, `STATUS_WAKE_SYSTEM_DEBUGGER`, `STATUS_THREAD_IS_TERMINATING`
@@ -1414,7 +1414,7 @@ if (auto res = CbNt::Layers::RpcRt4::InvokeI_RpcGetPortAllocationData(0ULL); !re
 
 **Kind:** `Function` | **Ordinal:** `1080` | **RVA:** `0x91A00` | **CC:** `stdcall` | **x86 stack:** `20B`
 
-Retrieves system handle within the RPC runtime internal; invoked by `combase!CMessageCall::GetSystemHandle`.
+Routine `I_RpcGetSystemHandle` in the Microsoft RPC and NDR marshaling runtime (`rpcrt4.dll`) retrieves system handle; is called by `combase!CMessageCall::GetSystemHandle`; reports status codes such as `ERROR_SUCCESS`.
 
 - **Internal Behavior / Modes:** Validates nullable/required pointer parameter(s) before body execution.
 - **Callers (1 across corpus):** `combase!CMessageCall::GetSystemHandle`
@@ -1439,7 +1439,7 @@ if (res.has_value() && (*res != 0)) { /* consume *res */ }
 
 **Kind:** `Function` | **Ordinal:** `1081` | **RVA:** `0x9CFC0` | **CC:** `stdcall` | **x86 stack:** `16B`
 
-Executes RPC runtime internal `if inq transfer syntaxes` operation in `rpcrt4.dll`; operates directly in `rpcrt4.dll` with `4` parameter(s).
+Routine `I_RpcIfInqTransferSyntaxes` in the Microsoft RPC and NDR marshaling runtime (`rpcrt4.dll`) implements if inq transfer syntaxes; reports status codes such as `ERROR_INSUFFICIENT_BUFFER`, `ERROR_SUCCESS`.
 
 - **Internal Behavior / Modes:** Validates nullable/required pointer parameter(s) before body execution.
 - **Signature:** `std::int32_t CBNT_WINAPI I_RpcIfInqTransferSyntaxes(void* rpcIfHandle, void* transferSyntaxes, std::uint32_t transferSyntaxSize, std::uint32_t* transferSyntaxCount)`
@@ -1540,7 +1540,7 @@ if (auto res = CbNt::Layers::RpcRt4::InvokeI_RpcInitNdrImports(&outPointerOut); 
 
 **Kind:** `Function` | **Ordinal:** `1082` | **RVA:** `0x9C6B0` | **CC:** `stdcall` | **x86 stack:** `28B`
 
-Logs event within the RPC runtime internal; delegates to `rpcrt4!LogEvent`.
+Routine `I_RpcLogEvent` in the Microsoft RPC and NDR marshaling runtime (`rpcrt4.dll`) records event; invokes `rpcrt4!LogEvent`.
 
 - **Internal Behavior / Modes:** Straight-line execution (~7 decompiled lines, zero internal branches).
 - **Direct Callees:** `rpcrt4!LogEvent`
@@ -1567,7 +1567,7 @@ if (auto res = CbNt::Layers::RpcRt4::InvokeI_RpcLogEvent(0U, 0U, nullptr, nullpt
 
 **Kind:** `Function` | **Ordinal:** `1083` | **RVA:** `0x75AE0` | **CC:** `stdcall` | **x86 stack:** `4B`
 
-Maps win32 status within the RPC runtime internal; invoked by `advapi32!BackupEventLogW_Client`, `advapi32!ClearEventLogW_Client`, `advapi32!CloseEventLog_Client`.
+Routine `I_RpcMapWin32Status` in the Microsoft RPC and NDR marshaling runtime (`rpcrt4.dll`) maps win 32 status; is called by `advapi32!BackupEventLogW_Client`, `advapi32!ClearEventLogW_Client`; reports status codes such as `STATUS_UNSUCCESSFUL`.
 
 - **Internal Behavior / Modes:** Executes 2 conditional branch(es) and 1 loop(s) across ~23 decompiled lines.
 - **Callers (847 across corpus):** `advapi32!BackupEventLogW_Client`, `advapi32!ClearEventLogW_Client`, `advapi32!CloseEventLog_Client`, `advapi32!DeregisterEventSource_Client`, `advapi32!GetEventLogInformation_Client`, `advapi32!GetNumberOfEventLogRecords_Client`
@@ -1588,7 +1588,7 @@ if (res.has_value() && (*res != 0)) { /* consume *res */ }
 
 **Kind:** `Function` | **Ordinal:** `1084` | **RVA:** `0xAFEE0` | **CC:** `stdcall` | **x86 stack:** `24B`
 
-Marshals binding handle and interface for ndf within the RPC runtime internal; delegates to `rpcrt4!GENERIC_OBJECT::InvalidHandle`.
+Routine `I_RpcMarshalBindingHandleAndInterfaceForNDF` in the Microsoft RPC and NDR marshaling runtime (`rpcrt4.dll`) marshals binding handle and interface for NDF; invokes `rpcrt4!GENERIC_OBJECT::InvalidHandle`.
 
 - **Internal Behavior / Modes:** Executes 1 conditional branch(es) and 0 loop(s) across ~14 decompiled lines.
 - **Direct Callees:** `rpcrt4!GENERIC_OBJECT::InvalidHandle`
@@ -1615,7 +1615,7 @@ if (res.has_value() && (*res != 0)) { /* consume *res */ }
 
 **Kind:** `Function` | **Ordinal:** `1085` | **RVA:** `0xA0470` | **CC:** `stdcall` | **x86 stack:** `0B`
 
-Executes RPC runtime internal `mgmt enable dedicated thread pool` operation in `rpcrt4.dll`; invoked by `combase!CGlobalOptions::Set`.
+Routine `I_RpcMgmtEnableDedicatedThreadPool` in the Microsoft RPC and NDR marshaling runtime (`rpcrt4.dll`) implements mgmt enable dedicated thread pool; is called by `combase!CGlobalOptions::Set`; reports status codes such as `RPC_S_CANNOT_SUPPORT`.
 
 - **Internal Behavior / Modes:** Executes 1 conditional branch(es) and 0 loop(s) across ~13 decompiled lines.
 - **Callers (1 across corpus):** `combase!CGlobalOptions::Set`
@@ -1632,7 +1632,7 @@ if (res.has_value() && (*res != 0)) { /* consume *res */ }
 
 **Kind:** `Function` | **Ordinal:** `1008` | **RVA:** `0x9B720` | **CC:** `stdcall` | **x86 stack:** `0B`
 
-Executes RPC runtime internal `mgmt query dedicated thread pool` operation in `rpcrt4.dll`; invoked by `combase!CGlobalOptions::Query`, `combase!ChannelProcessInitialize`.
+Routine `I_RpcMgmtQueryDedicatedThreadPool` in the Microsoft RPC and NDR marshaling runtime (`rpcrt4.dll`) implements mgmt query dedicated thread pool; is called by `combase!CGlobalOptions::Query`, `combase!ChannelProcessInitialize`.
 
 - **Internal Behavior / Modes:** Straight-line execution (~7 decompiled lines, zero internal branches).
 - **Callers (2 across corpus):** `combase!CGlobalOptions::Query`, `combase!ChannelProcessInitialize`
@@ -1649,15 +1649,15 @@ if (res.has_value()) { /* consume *res */ }
 
 **Kind:** `Function` | **Ordinal:** `1086` | **RVA:** `0xA8D60` | **CC:** `stdcall` | **x86 stack:** `8B`
 
-Executes RPC runtime internal `ndrc get wire representation` operation in `rpcrt4.dll`; operates directly in `rpcrt4.dll` with `2` parameter(s).
+Routine `I_RpcNDRCGetWireRepresentation` in the Microsoft RPC and NDR marshaling runtime (`rpcrt4.dll`) implements NDRC get wire representation, taking 2 argument(s) including `rpcState`, `rpcStatePrimary`.
 
 - **Internal Behavior / Modes:** Straight-line execution (~9 decompiled lines, zero internal branches).
 - **Signature:** `std::uintptr_t CBNT_WINAPI I_RpcNDRCGetWireRepresentation(std::uintptr_t contextValue, std::uintptr_t contextValue2)`
 
 | # | Parameter | Type | Dir | Size (x64/x86) | Description |
 | ---: | :--- | :--- | :---: | :---: | :--- |
-| 0 | `contextValue` | `std::uintptr_t` | `in, opt` | `8/4B` | Value parameter (`std::uintptr_t`) specifying context value. |
-| 1 | `contextValue2` | `std::uintptr_t` | `in, opt` | `8/4B` | Value parameter (`std::uintptr_t`) specifying context value2. |
+| 0 | `rpcState` | `std::uintptr_t` | `in, opt` | `8/4B` | `std::uintptr_t` structure address dereferenced by `I_RpcNDRCGetWireRepresentation` to read RPC binding or NDR marshaling fields. |
+| 1 | `rpcStatePrimary` | `std::uintptr_t` | `in, opt` | `8/4B` | `std::uintptr_t` structure address dereferenced by `I_RpcNDRCGetWireRepresentation` to read RPC binding or NDR marshaling fields. |
 
 - **Returns:** Returns `std::uintptr_t`.
 - **Status and boundary behavior** None observed in Build 26340 binary control flow (direct scalar/pointer return).
@@ -1670,7 +1670,7 @@ if (res.has_value()) { /* consume *res */ }
 
 **Kind:** `Function` | **Ordinal:** `1087` | **RVA:** `0xC33F0` | **CC:** `stdcall` | **x86 stack:** `8B`
 
-Executes RPC runtime internal `ndrs context emergency cleanup` operation in `rpcrt4.dll`; delegates to `rpcrt4!NDRSContextEmergencyCleanup`.
+Routine `I_RpcNDRSContextEmergencyCleanup` in the Microsoft RPC and NDR marshaling runtime (`rpcrt4.dll`) implements NDRS context emergency cleanup; invokes `rpcrt4!NDRSContextEmergencyCleanup`.
 
 - **Internal Behavior / Modes:** Straight-line execution (~7 decompiled lines, zero internal branches).
 - **Direct Callees:** `rpcrt4!NDRSContextEmergencyCleanup`
@@ -1691,7 +1691,7 @@ if (auto res = CbNt::Layers::RpcRt4::InvokeI_RpcNDRSContextEmergencyCleanup(null
 
 **Kind:** `Function` | **Ordinal:** `1088` | **RVA:** `0x34190` | **CC:** `stdcall` | **x86 stack:** `4B`
 
-Executes RPC runtime internal `negotiate transfer syntax` operation in `rpcrt4.dll`; delegates to `rpcrt4!ThreadSelf`, `rpcrt4!FreeEEInfoRecord`, `rpcrt4!BINDING_HANDLE::GetImpersonationLevel`, `rpcrt4!IsEEInfoEtwEnabled`.
+Routine `I_RpcNegotiateTransferSyntax` in the Microsoft RPC and NDR marshaling runtime (`rpcrt4.dll`) implements negotiate transfer syntax; invokes `rpcrt4!ThreadSelf`, `rpcrt4!FreeEEInfoRecord`, `rpcrt4!BINDING_HANDLE::GetImpersonationLevel`; reports status codes such as `ERROR_OUTOFMEMORY`, `RPC_S_INVALID_BINDING`.
 
 - **Internal Behavior / Modes:** Emits ETW / TraceLogging telemetry event(s); Validates nullable/required pointer parameter(s) before body execution.
 - **Direct Callees:** `rpcrt4!ThreadSelf`, `rpcrt4!FreeEEInfoRecord`, `rpcrt4!BINDING_HANDLE::GetImpersonationLevel`, `rpcrt4!McGenEventWrite_EtwEventWriteTransfer`, `rpcrt4!IsEEInfoEtwEnabled`, `rpcrt4!LogEEInfoToEtw`, `rpcrt4!McTemplateU0q_EtwEventWriteTransfer`
@@ -1713,7 +1713,7 @@ if (res.has_value() && (*res != 0)) { /* consume *res */ }
 
 **Kind:** `Forwarded` | **Ordinal:** `1089` | **CC:** `stdcall` | **x86 stack:** `12B` | **Forwards to:** `RPCRT4.I_RpcNsBindingSetEntryNameW`
 
-Executes RPC runtime internal `ns binding set entry name w` operation in `rpcrt4.dll` (UTF-16 wide-character variant); delegates to `rpcrt4!I_RpcNsBindingSetEntryNameW`. (Forwarded directly from `rpcrt4!I_RpcNsBindingSetEntryName` to `RPCRT4.I_RpcNsBindingSetEntryNameW`.)
+Export `I_RpcNsBindingSetEntryName` in `rpcrt4.dll` implements ns binding set entry name; it resolves at load time via PE export forwarding to `RPCRT4.I_RpcNsBindingSetEntryNameW`; reaches `rpcrt4!I_RpcNsBindingSetEntryNameW`.
 
 - **Internal Behavior / Modes:** PE export forwarder resolving to `rpcrt4!I_RpcNsBindingSetEntryNameW`; Emits ETW / TraceLogging telemetry event(s).
 - **Direct Callees:** `rpcrt4!I_RpcNsBindingSetEntryNameW`
@@ -1736,7 +1736,7 @@ if (res.has_value() && (*res != 0)) { /* consume *res */ }
 
 **Kind:** `Function` | **Ordinal:** `1090` | **RVA:** `0xAD180` | **CC:** `stdcall` | **x86 stack:** `12B`
 
-Executes RPC runtime internal `ns binding set entry name a` operation in `rpcrt4.dll` (ANSI narrow-character variant); operates directly in `rpcrt4.dll` with `3` parameter(s).
+Routine `I_RpcNsBindingSetEntryNameA` in the Microsoft RPC and NDR marshaling runtime (`rpcrt4.dll`) implements ns binding set entry name (ANSI multi-byte variant), taking 3 argument(s) including `binding`, `entryNameSyntax`, `entryName`.
 
 - **Internal Behavior / Modes:** Straight-line execution (~12 decompiled lines, zero internal branches).
 - **Signature:** `std::int32_t CBNT_WINAPI I_RpcNsBindingSetEntryNameA(void* binding, std::uint32_t entryNameSyntax, std::uint8_t* entryName)`
@@ -1758,7 +1758,7 @@ if (res.has_value() && (*res != 0)) { /* consume *res */ }
 
 **Kind:** `Function` | **Ordinal:** `1091` | **RVA:** `0xAFF40` | **CC:** `stdcall` | **x86 stack:** `12B`
 
-Executes RPC runtime internal `ns binding set entry name w` operation in `rpcrt4.dll` (UTF-16 wide-character variant); delegates to `rpcrt4!ShouldSkipLogging`, `kernel32!GetCurrentProcessId`, `kernelbase!GetCommandLineW`.
+Routine `I_RpcNsBindingSetEntryNameW` in the Microsoft RPC and NDR marshaling runtime (`rpcrt4.dll`) implements ns binding set entry name (UTF-16 wide-character variant); invokes `rpcrt4!ShouldSkipLogging`, `kernel32!GetCurrentProcessId`, `kernelbase!GetCommandLineW`; reports status codes such as `RPC_S_CANNOT_SUPPORT`.
 
 - **Internal Behavior / Modes:** Emits ETW / TraceLogging telemetry event(s).
 - **Direct Callees:** `rpcrt4!ShouldSkipLogging`, `kernel32!GetCurrentProcessId`, `kernelbase!GetCommandLineW`, `rpcrt4!McTemplateU0zd_EtwEventWriteTransfer`
@@ -1782,7 +1782,7 @@ if (res.has_value() && (*res != 0)) { /* consume *res */ }
 
 **Kind:** `Function` | **Ordinal:** `1092` | **RVA:** `0xAFF40` | **CC:** `stdcall` | **x86 stack:** `12B`
 
-Executes RPC runtime internal `ns interface exported` operation in `rpcrt4.dll`; delegates to `rpcrt4!ShouldSkipLogging`, `kernel32!GetCurrentProcessId`, `kernelbase!GetCommandLineW`.
+Routine `I_RpcNsInterfaceExported` in the Microsoft RPC and NDR marshaling runtime (`rpcrt4.dll`) implements ns interface exported; invokes `rpcrt4!ShouldSkipLogging`, `kernel32!GetCurrentProcessId`, `kernelbase!GetCommandLineW`.
 
 - **Internal Behavior / Modes:** Emits ETW / TraceLogging telemetry event(s).
 - **Direct Callees:** `rpcrt4!ShouldSkipLogging`, `kernel32!GetCurrentProcessId`, `kernelbase!GetCommandLineW`, `rpcrt4!McTemplateU0zd_EtwEventWriteTransfer`
@@ -1806,7 +1806,7 @@ if (res.has_value() && (*res != 0)) { /* consume *res */ }
 
 **Kind:** `Function` | **Ordinal:** `1093` | **RVA:** `0xAFF40` | **CC:** `stdcall` | **x86 stack:** `12B`
 
-Executes RPC runtime internal `ns interface unexported` operation in `rpcrt4.dll`; delegates to `rpcrt4!ShouldSkipLogging`, `kernel32!GetCurrentProcessId`, `kernelbase!GetCommandLineW`.
+Routine `I_RpcNsInterfaceUnexported` in the Microsoft RPC and NDR marshaling runtime (`rpcrt4.dll`) implements ns interface unexported; invokes `rpcrt4!ShouldSkipLogging`, `kernel32!GetCurrentProcessId`, `kernelbase!GetCommandLineW`.
 
 - **Internal Behavior / Modes:** Emits ETW / TraceLogging telemetry event(s).
 - **Direct Callees:** `rpcrt4!ShouldSkipLogging`, `kernel32!GetCurrentProcessId`, `kernelbase!GetCommandLineW`, `rpcrt4!McTemplateU0zd_EtwEventWriteTransfer`
@@ -1830,7 +1830,7 @@ if (res.has_value() && (*res != 0)) { /* consume *res */ }
 
 **Kind:** `Function` | **Ordinal:** `1094` | **RVA:** `0x8CD20` | **CC:** `stdcall` | **x86 stack:** `12B`
 
-Opens a handle or reference to client process within the RPC runtime internal; delegates to `ntdll!NtAlpcOpenSenderProcess`, `rpcrt4!RpcpGetThreadContext`; reaches syscall(s) `NtAlpcOpenSenderProcess`.
+Routine `I_RpcOpenClientProcess` in the Microsoft RPC and NDR marshaling runtime (`rpcrt4.dll`) opens client process; invokes `ntdll!NtAlpcOpenSenderProcess`, `rpcrt4!RpcpGetThreadContext`; reaches syscall(s) `NtAlpcOpenSenderProcess`.
 
 - **Internal Behavior / Modes:** Validates nullable/required pointer parameter(s) before body execution.
 - **Direct Callees:** `ntdll!NtAlpcOpenSenderProcess`, `rpcrt4!RpcpGetThreadContext`
@@ -1856,7 +1856,7 @@ if (res.has_value() && (*res != 0)) { /* consume *res */ }
 
 **Kind:** `Function` | **Ordinal:** `1009` | **RVA:** `0x42760` | **CC:** `stdcall` | **x86 stack:** `12B`
 
-Opens a handle or reference to client thread within the RPC runtime internal; delegates to `rpcrt4!RpcpGetThreadContext`, `rpcrt4!GENERIC_OBJECT::InvalidHandle`, `ntdll!NtAlpcOpenSenderThread`; reaches syscall(s) `NtAlpcOpenSenderThread`.
+Routine `I_RpcOpenClientThread` in the Microsoft RPC and NDR marshaling runtime (`rpcrt4.dll`) opens client thread; invokes `rpcrt4!RpcpGetThreadContext`, `rpcrt4!GENERIC_OBJECT::InvalidHandle`, `ntdll!NtAlpcOpenSenderThread`; reaches syscall(s) `NtAlpcOpenSenderThread`.
 
 - **Internal Behavior / Modes:** Validates nullable/required pointer parameter(s) before body execution.
 - **Direct Callees:** `rpcrt4!RpcpGetThreadContext`, `rpcrt4!GENERIC_OBJECT::InvalidHandle`, `ntdll!NtAlpcOpenSenderThread`
@@ -1882,7 +1882,7 @@ if (res.has_value() && (*res != 0)) { /* consume *res */ }
 
 **Kind:** `Function` | **Ordinal:** `1095` | **RVA:** `0x29DC0` | **CC:** `stdcall` | **x86 stack:** `8B`
 
-Parses security within the RPC runtime internal; delegates to `ntdll!_wcsnicmp` (compares or transforms strings for ordering/collation).
+Routine `I_RpcParseSecurity` in the Microsoft RPC and NDR marshaling runtime (`rpcrt4.dll`) parses security; invokes `ntdll!_wcsnicmp`.
 
 - **Internal Behavior / Modes:** Executes 12 conditional branch(es) and 0 loop(s) across ~86 decompiled lines.
 - **Direct Callees:** `ntdll!_wcsnicmp`
@@ -1892,7 +1892,7 @@ Parses security within the RPC runtime internal; delegates to `ntdll!_wcsnicmp` 
 | # | Parameter | Type | Dir | Size (x64/x86) | Description |
 | ---: | :--- | :--- | :---: | :---: | :--- |
 | 0 | `str1` | `const wchar_t*` | `in` | `8/4B` | Pointer to a null-terminated UTF-16LE wide string specifying str1. |
-| 1 | `contextValue` | `std::uintptr_t` | `in, opt` | `8/4B` | Value parameter (`std::uintptr_t`) specifying context value. |
+| 1 | `rpcState` | `std::uintptr_t` | `in, opt` | `8/4B` | `std::uintptr_t` structure address dereferenced by `I_RpcParseSecurity` to read RPC binding or NDR marshaling fields. |
 
 - **Returns:** `void*`: valid handle/pointer on success, or `nullptr` on failure.
 - **Status and boundary behavior** Propagates return/error status from invoked callee(s).
@@ -1926,7 +1926,7 @@ if (auto res = CbNt::Layers::RpcRt4::InvokeI_RpcPauseExecution(0U); !res.has_val
 
 **Kind:** `Function` | **Ordinal:** `1097` | **RVA:** `0xA9470` | **CC:** `stdcall` | **x86 stack:** `8B`
 
-Reallocates pipe buffer within the RPC runtime internal; delegates to `rpcrt4!ThreadSelf`, `rpcrt4!RpcpPurgeEEInfo`.
+Routine `I_RpcReallocPipeBuffer` in the Microsoft RPC and NDR marshaling runtime (`rpcrt4.dll`) implements realloc pipe buffer; invokes `rpcrt4!ThreadSelf`, `rpcrt4!RpcpPurgeEEInfo`; reports status codes such as `ERROR_OUTOFMEMORY`.
 
 - **Internal Behavior / Modes:** Executes 1 conditional branch(es) and 0 loop(s) across ~17 decompiled lines.
 - **Direct Callees:** `rpcrt4!ThreadSelf`, `rpcrt4!RpcpPurgeEEInfo`
@@ -1972,7 +1972,7 @@ if (res.has_value() && (*res != 0)) { /* consume *res */ }
 
 **Kind:** `Function` | **Ordinal:** `1099` | **RVA:** `0xBADF0` | **CC:** `stdcall` | **x86 stack:** `12B`
 
-Records callout failure within the RPC runtime internal; delegates to `rpcrt4!ThreadSelf`, `rpcrt4!RpcpErrorAddRecord`, `rpcrt4!RpcpErrorAddRecord`, `rpcrt4!RpcpErrorAddRecord`.
+Routine `I_RpcRecordCalloutFailure` in the Microsoft RPC and NDR marshaling runtime (`rpcrt4.dll`) implements record callout failure; invokes `rpcrt4!ThreadSelf`, `rpcrt4!RpcpErrorAddRecord`.
 
 - **Internal Behavior / Modes:** Executes 4 conditional branch(es) and 0 loop(s) across ~47 decompiled lines.
 - **Direct Callees:** `rpcrt4!ThreadSelf`, `rpcrt4!RpcpErrorAddRecord`
@@ -1994,7 +1994,7 @@ if (auto res = CbNt::Layers::RpcRt4::InvokeI_RpcRecordCalloutFailure(0, nullptr,
 
 **Kind:** `Function` | **Ordinal:** `1100` | **RVA:** `0x7A670` | **CC:** `stdcall` | **x86 stack:** `4B`
 
-Requests mutex within the RPC runtime internal; delegates to `ntdll!RtlEnterCriticalSection`, `rpcrt4!AllocWrapper`, `ntdll!RtlInitializeCriticalSectionAndSpinCount`, `rpcrt4!MUTEX::`scalar deleting destructor'`; reaches syscall(s) `NtAllocateVirtualMemory`, `NtClose`, `NtContinueEx`; synchronizes via `RtlEnterCriticalSection`.
+Routine `I_RpcRequestMutex` in the Microsoft RPC and NDR marshaling runtime (`rpcrt4.dll`) implements request mutex; invokes `ntdll!RtlEnterCriticalSection`, `rpcrt4!AllocWrapper`, `ntdll!RtlInitializeCriticalSectionAndSpinCount`; reaches syscall(s) `NtAllocateVirtualMemory`, `NtClose`.
 
 - **Internal Behavior / Modes:** Acquires synchronization primitive(s): `RtlEnterCriticalSection`; Validates nullable/required pointer parameter(s) before body execution.
 - **Synchronization / Locks:** `RtlEnterCriticalSection`, `Critical Section`, `Interlocked Atomic`
@@ -2017,7 +2017,7 @@ if (auto res = CbNt::Layers::RpcRt4::InvokeI_RpcRequestMutex(nullptr); !res.has_
 
 **Kind:** `Function` | **Ordinal:** `1101` | **RVA:** `0x9C3F0` | **CC:** `stdcall` | **x86 stack:** `8B`
 
-Executes RPC runtime internal `snch option` operation in `rpcrt4.dll`; delegates to `rpcrt4!ThreadSelf`, `rpcrt4!PerformRpcInitialization`.
+Routine `I_RpcSNCHOption` in the Microsoft RPC and NDR marshaling runtime (`rpcrt4.dll`) implements SNCH option; invokes `rpcrt4!ThreadSelf`, `rpcrt4!PerformRpcInitialization`; reports status codes such as `ERROR_OUTOFMEMORY`.
 
 - **Internal Behavior / Modes:** Validates nullable/required pointer parameter(s) before body execution.
 - **Direct Callees:** `rpcrt4!ThreadSelf`, `rpcrt4!PerformRpcInitialization`
@@ -2062,7 +2062,7 @@ if (res.has_value() && (*res != 0)) { /* consume *res */ }
 
 **Kind:** `Function` | **Ordinal:** `1103` | **RVA:** `0x34A10` | **CC:** `stdcall` | **x86 stack:** `4B`
 
-Sends receive within the RPC runtime internal; delegates to `rpcrt4!ThreadSelf`, `rpcrt4!FreeEEInfoRecord`, `rpcrt4!IsEEInfoEtwEnabled`, `rpcrt4!LogEEInfoToEtw`.
+Routine `I_RpcSendReceive` in the Microsoft RPC and NDR marshaling runtime (`rpcrt4.dll`) sends receive; invokes `rpcrt4!ThreadSelf`, `rpcrt4!FreeEEInfoRecord`, `rpcrt4!IsEEInfoEtwEnabled`; reports status codes such as `ERROR_OUTOFMEMORY`, `STATUS_SUCCESS`.
 
 - **Internal Behavior / Modes:** Marshals arguments over RPC client stub (`NdrClientCall*`); Emits ETW / TraceLogging telemetry event(s).
 - **Direct Callees:** `rpcrt4!ThreadSelf`, `rpcrt4!FreeEEInfoRecord`, `rpcrt4!IsEEInfoEtwEnabled`, `rpcrt4!LogEEInfoToEtw`, `rpcrt4!McTemplateU0q_EtwEventWriteTransfer`
@@ -2084,7 +2084,7 @@ if (res.has_value() && (*res != 0)) { /* consume *res */ }
 
 **Kind:** `Function` | **Ordinal:** `1104` | **RVA:** `0xBB160` | **CC:** `stdcall` | **x86 stack:** `8B`
 
-Executes RPC runtime internal `server allocate ip port` operation in `rpcrt4.dll`; delegates to `rpcrt4!SqmPortAllocation`, `rpcrt4!RpcBindingFromStringBindingW`, `rpcrt4!RpcBindingSetAuthInfoExW`, `rpcrt4!NdrClientCall3`; reaches syscall(s) `NtAlertThreadByThreadIdEx`, `NtQueryVirtualMemory`, `NtSetInformationThread`; synchronizes via `RtlEnterCriticalSection`.
+Routine `I_RpcServerAllocateIpPort` in the Microsoft RPC and NDR marshaling runtime (`rpcrt4.dll`) implements server allocate IP port; invokes `rpcrt4!SqmPortAllocation`, `rpcrt4!RpcBindingFromStringBindingW`, `rpcrt4!RpcBindingSetAuthInfoExW`; reaches syscall(s) `NtAlertThreadByThreadIdEx`, `NtQueryVirtualMemory`.
 
 - **Internal Behavior / Modes:** Marshals arguments over RPC client stub (`NdrClientCall*`); Acquires synchronization primitive(s): `RtlEnterCriticalSection`.
 - **Synchronization / Locks:** `RtlEnterCriticalSection`, `Critical Section`
@@ -2109,7 +2109,7 @@ if (res.has_value() && (*res != 0)) { /* consume *res */ }
 
 **Kind:** `Function` | **Ordinal:** `1105` | **RVA:** `0xB9D80` | **CC:** `stdcall` | **x86 stack:** `4B`
 
-Executes RPC runtime internal `server check client restriction` operation in `rpcrt4.dll`; delegates to `rpcrt4!GENERIC_OBJECT::InvalidHandle`, `rpcrt4!IsSecureClient`.
+Routine `I_RpcServerCheckClientRestriction` in the Microsoft RPC and NDR marshaling runtime (`rpcrt4.dll`) implements server check client restriction; invokes `rpcrt4!GENERIC_OBJECT::InvalidHandle`, `rpcrt4!IsSecureClient`; reports status codes such as `ERROR_ACCESS_DENIED`, `ERROR_SUCCESS`.
 
 - **Internal Behavior / Modes:** Validates nullable/required pointer parameter(s) before body execution.
 - **Direct Callees:** `rpcrt4!GENERIC_OBJECT::InvalidHandle`, `rpcrt4!IsSecureClient`
@@ -2148,7 +2148,7 @@ if (res.has_value() && (*res != 0)) { /* consume *res */ }
 
 **Kind:** `Function` | **Ordinal:** `1107` | **RVA:** `0x92750` | **CC:** `stdcall` | **x86 stack:** `8B`
 
-Executes RPC runtime internal `server get association id` operation in `rpcrt4.dll`; delegates to `rpcrt4!RpcpGetThreadContext`.
+Routine `I_RpcServerGetAssociationID` in the Microsoft RPC and NDR marshaling runtime (`rpcrt4.dll`) implements server get association ID; invokes `rpcrt4!RpcpGetThreadContext`; reports status codes such as `ERROR_SUCCESS`, `RPC_S_INVALID_BINDING`.
 
 - **Internal Behavior / Modes:** Validates nullable/required pointer parameter(s) before body execution.
 - **Direct Callees:** `rpcrt4!RpcpGetThreadContext`
@@ -2172,7 +2172,7 @@ if (res.has_value() && (*res != 0)) { /* consume *res */ }
 
 **Kind:** `Function` | **Ordinal:** `1108` | **RVA:** `0xAE6B0` | **CC:** `stdcall` | **x86 stack:** `0B`
 
-Executes RPC runtime internal `server inq address change fn` operation in `rpcrt4.dll`; operates directly in `rpcrt4.dll` with `0` parameter(s).
+Routine `I_RpcServerInqAddressChangeFn` in the Microsoft RPC and NDR marshaling runtime (`rpcrt4.dll`) implements server inq address change fn with no parameters and a `void` return.
 
 - **Internal Behavior / Modes:** Straight-line execution (~7 decompiled lines, zero internal branches).
 - **Signature:** `void* CBNT_WINAPI I_RpcServerInqAddressChangeFn()`
@@ -2188,7 +2188,7 @@ if (res.has_value() && (*res != nullptr)) { /* consume *res */ }
 
 **Kind:** `Function` | **Ordinal:** `1109` | **RVA:** `0x41200` | **CC:** `stdcall` | **x86 stack:** `16B`
 
-Executes RPC runtime internal `server inq local conn address` operation in `rpcrt4.dll`; delegates to `rpcrt4!ThreadSelf`, `rpcrt4!RpcpPurgeEEInfoFromThreadIfNecessary`, `rpcrt4!RpcpGetThreadContext`, `rpcrt4!PerformRpcInitialization`.
+Routine `I_RpcServerInqLocalConnAddress` in the Microsoft RPC and NDR marshaling runtime (`rpcrt4.dll`) implements server inq local conn address; invokes `rpcrt4!ThreadSelf`, `rpcrt4!RpcpPurgeEEInfoFromThreadIfNecessary`, `rpcrt4!RpcpGetThreadContext`; reports status codes such as `ERROR_OUTOFMEMORY`, `RPC_S_INVALID_BINDING`.
 
 - **Internal Behavior / Modes:** Validates nullable/required pointer parameter(s) before body execution.
 - **Direct Callees:** `rpcrt4!ThreadSelf`, `rpcrt4!RpcpPurgeEEInfoFromThreadIfNecessary`, `rpcrt4!RpcpGetThreadContext`, `rpcrt4!PerformRpcInitialization`, `rpcrt4!GENERIC_OBJECT::InvalidHandle`
@@ -2215,7 +2215,7 @@ if (res.has_value() && (*res != 0)) { /* consume *res */ }
 
 **Kind:** `Function` | **Ordinal:** `1110` | **RVA:** `0x41450` | **CC:** `stdcall` | **x86 stack:** `16B`
 
-Executes RPC runtime internal `server inq remote conn address` operation in `rpcrt4.dll`; delegates to `rpcrt4!ThreadSelf`, `rpcrt4!RpcpPurgeEEInfoFromThreadIfNecessary`, `rpcrt4!RpcpGetThreadContext`, `rpcrt4!PerformRpcInitialization`.
+Routine `I_RpcServerInqRemoteConnAddress` in the Microsoft RPC and NDR marshaling runtime (`rpcrt4.dll`) implements server inq remote conn address; invokes `rpcrt4!ThreadSelf`, `rpcrt4!RpcpPurgeEEInfoFromThreadIfNecessary`, `rpcrt4!RpcpGetThreadContext`; reports status codes such as `ERROR_OUTOFMEMORY`, `RPC_S_INVALID_BINDING`.
 
 - **Internal Behavior / Modes:** Validates nullable/required pointer parameter(s) before body execution.
 - **Direct Callees:** `rpcrt4!ThreadSelf`, `rpcrt4!RpcpPurgeEEInfoFromThreadIfNecessary`, `rpcrt4!RpcpGetThreadContext`, `rpcrt4!PerformRpcInitialization`, `rpcrt4!OSF_SCONNECTION::InqRemoteConnAddress`, `rpcrt4!GENERIC_OBJECT::InvalidHandle`
@@ -2242,7 +2242,7 @@ if (res.has_value() && (*res != 0)) { /* consume *res */ }
 
 **Kind:** `Function` | **Ordinal:** `1111` | **RVA:** `0xB7EB0` | **CC:** `stdcall` | **x86 stack:** `4B`
 
-Executes RPC runtime internal `server inq transport type` operation in `rpcrt4.dll`; delegates to `rpcrt4!RpcpGetThreadContext`.
+Routine `I_RpcServerInqTransportType` in the Microsoft RPC and NDR marshaling runtime (`rpcrt4.dll`) implements server inq transport type; invokes `rpcrt4!RpcpGetThreadContext`; reports status codes such as `RPC_S_NO_CALL_ACTIVE`, `ERROR_SUCCESS`.
 
 - **Internal Behavior / Modes:** Validates nullable/required pointer parameter(s) before body execution.
 - **Direct Callees:** `rpcrt4!RpcpGetThreadContext`
@@ -2265,7 +2265,7 @@ if (res.has_value() && (*res != 0)) { /* consume *res */ }
 
 **Kind:** `Function` | **Ordinal:** `1112` | **RVA:** `0xAE6C0` | **CC:** `stdcall` | **x86 stack:** `8B`
 
-Executes RPC runtime internal `server is client disconnected` operation in `rpcrt4.dll`; delegates to `rpcrt4!PerformRpcInitialization`, `rpcrt4!RpcpGetThreadContext`, `rpcrt4!GENERIC_OBJECT::InvalidHandle`.
+Routine `I_RpcServerIsClientDisconnected` in the Microsoft RPC and NDR marshaling runtime (`rpcrt4.dll`) implements server is client disconnected; invokes `rpcrt4!PerformRpcInitialization`, `rpcrt4!RpcpGetThreadContext`, `rpcrt4!GENERIC_OBJECT::InvalidHandle`.
 
 - **Internal Behavior / Modes:** Validates nullable/required pointer parameter(s) before body execution.
 - **Direct Callees:** `rpcrt4!PerformRpcInitialization`, `rpcrt4!RpcpGetThreadContext`, `rpcrt4!GENERIC_OBJECT::InvalidHandle`
@@ -2274,7 +2274,7 @@ Executes RPC runtime internal `server is client disconnected` operation in `rpcr
 | # | Parameter | Type | Dir | Size (x64/x86) | Description |
 | ---: | :--- | :--- | :---: | :---: | :--- |
 | 0 | `outHandle` | `HANDLE*` | `out` | `8/4B` | Pointer (`HANDLE*`) to caller-supplied storage receiving out handle on output. |
-| 1 | `contextValue` | `std::uintptr_t` | `in, opt` | `8/4B` | Value parameter (`std::uintptr_t`) specifying context value. |
+| 1 | `__int64` | `std::uintptr_t` | `in, opt` | `8/4B` | `std::uintptr_t` argument (`__int64`) recovered from cross-module export declaration for RPC binding or NDR marshaling routine `I_RpcServerIsClientDisconnected`. |
 
 - **Returns:** Returns `std::uintptr_t`.
 - **Status and boundary behavior** Propagates return/error status from invoked callee(s).
@@ -2288,7 +2288,7 @@ if (res.has_value()) { /* consume *res */ }
 
 **Kind:** `Function` | **Ordinal:** `1113` | **RVA:** `0xAE740` | **CC:** `stdcall` | **x86 stack:** `4B`
 
-Executes RPC runtime internal `server register forward function` operation in `rpcrt4.dll`; delegates to `rpcrt4!PerformRpcInitialization`.
+Routine `I_RpcServerRegisterForwardFunction` in the Microsoft RPC and NDR marshaling runtime (`rpcrt4.dll`) implements server register forward function; invokes `rpcrt4!PerformRpcInitialization`; reports status codes such as `ERROR_SUCCESS`.
 
 - **Internal Behavior / Modes:** Validates nullable/required pointer parameter(s) before body execution.
 - **Direct Callees:** `rpcrt4!PerformRpcInitialization`
@@ -2331,7 +2331,7 @@ if (res.has_value() && (*res != 0)) { /* consume *res */ }
 
 **Kind:** `Function` | **Ordinal:** `1115` | **RVA:** `0xAE7A0` | **CC:** `stdcall` | **x86 stack:** `12B`
 
-Executes RPC runtime internal `server start service` operation in `rpcrt4.dll`; delegates to `rpcrt4!RPC_SERVER::IsEndpointRegistered`, `rpcrt4!RpcServerUseProtseqEpW`, `rpcrt4!RpcServerRegisterIfEx`.
+Routine `I_RpcServerStartService` in the Microsoft RPC and NDR marshaling runtime (`rpcrt4.dll`) implements server start service; invokes `rpcrt4!RPC_SERVER::IsEndpointRegistered`, `rpcrt4!RpcServerUseProtseqEpW`, `rpcrt4!RpcServerRegisterIfEx`.
 
 - **Internal Behavior / Modes:** Validates nullable/required pointer parameter(s) before body execution.
 - **Direct Callees:** `rpcrt4!RPC_SERVER::IsEndpointRegistered`, `rpcrt4!RpcServerUseProtseqEpW`, `rpcrt4!RpcServerRegisterIfEx`
@@ -2354,7 +2354,7 @@ if (res.has_value() && (*res != 0)) { /* consume *res */ }
 
 **Kind:** `Function` | **Ordinal:** `1116` | **RVA:** `0xAD180` | **CC:** `stdcall` | **x86 stack:** `8B`
 
-Executes RPC runtime internal `server subscribe for disconnect notification` operation in `rpcrt4.dll`; operates directly in `rpcrt4.dll` with `2` parameter(s).
+Routine `I_RpcServerSubscribeForDisconnectNotification` in the Microsoft RPC and NDR marshaling runtime (`rpcrt4.dll`) implements server subscribe for disconnect notification, taking 2 argument(s) including `binding`, `hEvent`.
 
 - **Internal Behavior / Modes:** Straight-line execution (~12 decompiled lines, zero internal branches).
 - **Signature:** `std::int32_t CBNT_WINAPI I_RpcServerSubscribeForDisconnectNotification(void* binding, void* hEvent)`
@@ -2375,7 +2375,7 @@ if (res.has_value() && (*res != 0)) { /* consume *res */ }
 
 **Kind:** `Function` | **Ordinal:** `1117` | **RVA:** `0x424A0` | **CC:** `stdcall` | **x86 stack:** `12B`
 
-Executes RPC runtime internal `server subscribe for disconnect notification2` operation in `rpcrt4.dll`; delegates to `rpcrt4!GENERIC_OBJECT::InvalidHandle`, `kernel32!GetCurrentProcess`, `kernelbase!DuplicateHandle`, `rpcrt4!NDRSContextUnmarshall2`; reaches syscall(s) `NtDuplicateObject`, `NtAlertThreadByThreadIdEx`, `NtTerminateProcess`.
+Routine `I_RpcServerSubscribeForDisconnectNotification2` in the Microsoft RPC and NDR marshaling runtime (`rpcrt4.dll`) implements server subscribe for disconnect notification 2; invokes `rpcrt4!GENERIC_OBJECT::InvalidHandle`, `kernel32!GetCurrentProcess`, `kernelbase!DuplicateHandle`; reaches syscall(s) `NtDuplicateObject`, `NtAlertThreadByThreadIdEx`.
 
 - **Internal Behavior / Modes:** Validates nullable/required pointer parameter(s) before body execution.
 - **Direct Callees:** `rpcrt4!GENERIC_OBJECT::InvalidHandle`, `kernel32!GetCurrentProcess`, `kernelbase!DuplicateHandle`, `rpcrt4!NDRSContextUnmarshall2`, `rpcrt4!NDRSContextMarshall2`, `kernelbase!CloseHandle`, `kernelbase!GetLastError`, `rpcrt4!RpcpGetThreadContext`
@@ -2400,7 +2400,7 @@ if (res.has_value() && (*res != 0)) { /* consume *res */ }
 
 **Kind:** `Function` | **Ordinal:** `1010` | **RVA:** `0xAE550` | **CC:** `stdcall` | **x86 stack:** `16B`
 
-Executes RPC runtime internal `server turn on off keepalives` operation in `rpcrt4.dll`; delegates to `rpcrt4!PerformRpcInitialization`, `rpcrt4!GENERIC_OBJECT::InvalidHandle`, `rpcrt4!RpcpGetThreadContext`.
+Routine `I_RpcServerTurnOnOffKeepalives` in the Microsoft RPC and NDR marshaling runtime (`rpcrt4.dll`) implements server turn on off keepalives; invokes `rpcrt4!PerformRpcInitialization`, `rpcrt4!GENERIC_OBJECT::InvalidHandle`, `rpcrt4!RpcpGetThreadContext`.
 
 - **Internal Behavior / Modes:** Validates nullable/required pointer parameter(s) before body execution.
 - **Direct Callees:** `rpcrt4!PerformRpcInitialization`, `rpcrt4!GENERIC_OBJECT::InvalidHandle`, `rpcrt4!RpcpGetThreadContext`
@@ -2424,7 +2424,7 @@ if (res.has_value() && (*res != 0)) { /* consume *res */ }
 
 **Kind:** `Function` | **Ordinal:** `1118` | **RVA:** `0x42640` | **CC:** `stdcall` | **x86 stack:** `20B`
 
-Executes RPC runtime internal `server unsubscribe for disconnect notification` operation in `rpcrt4.dll`; delegates to `rpcrt4!GENERIC_OBJECT::InvalidHandle`, `rpcrt4!NDRSContextUnmarshall2`, `kernelbase!CloseHandle`, `rpcrt4!NDRSContextMarshall2`; reaches syscall(s) `NtAlertThreadByThreadIdEx`, `NtTerminateProcess`, `NtWaitForAlertByThreadId`.
+Routine `I_RpcServerUnsubscribeForDisconnectNotification` in the Microsoft RPC and NDR marshaling runtime (`rpcrt4.dll`) implements server unsubscribe for disconnect notification; invokes `rpcrt4!GENERIC_OBJECT::InvalidHandle`, `rpcrt4!NDRSContextUnmarshall2`, `kernelbase!CloseHandle`; reaches syscall(s) `NtAlertThreadByThreadIdEx`, `NtTerminateProcess`.
 
 - **Internal Behavior / Modes:** Validates nullable/required pointer parameter(s) before body execution.
 - **Direct Callees:** `rpcrt4!GENERIC_OBJECT::InvalidHandle`, `rpcrt4!NDRSContextUnmarshall2`, `kernelbase!CloseHandle`, `rpcrt4!NDRSContextMarshall2`, `rpcrt4!RpcpGetThreadContext`
@@ -2448,7 +2448,7 @@ if (res.has_value() && (*res != 0)) { /* consume *res */ }
 
 **Kind:** `Function` | **Ordinal:** `1119` | **RVA:** `0xBB2E0` | **CC:** `stdcall` | **x86 stack:** `20B`
 
-Executes RPC runtime internal `server use protseq2 a` operation in `rpcrt4.dll`; delegates to `rpcrt4!PerformRpcInitialization`, `kernelbase!lstrlenA`, `rpcrt4!VerifyStackAvailable`, `ntdll!_alloca_probe`.
+Routine `I_RpcServerUseProtseq2A` in the Microsoft RPC and NDR marshaling runtime (`rpcrt4.dll`) implements server use protseq 2 (ANSI); invokes `rpcrt4!PerformRpcInitialization`, `kernelbase!lstrlenA`, `rpcrt4!VerifyStackAvailable`.
 
 - **Internal Behavior / Modes:** Validates nullable/required pointer parameter(s) before body execution.
 - **Direct Callees:** `rpcrt4!PerformRpcInitialization`, `kernelbase!lstrlenA`, `rpcrt4!VerifyStackAvailable`, `ntdll!RtlMultiByteToUnicodeN`, `rpcrt4!CHeapUnicode::Attach`, `rpcrt4!I_RpcServerUseProtseq2W`, `rpcrt4!CHeapUnicode::~CHeapUnicode`, `rpcrt4!CStackUnicode::~CStackUnicode`
@@ -2474,7 +2474,7 @@ if (res.has_value() && (*res != 0)) { /* consume *res */ }
 
 **Kind:** `Function` | **Ordinal:** `1120` | **RVA:** `0x46020` | **CC:** `stdcall` | **x86 stack:** `20B`
 
-Executes RPC runtime internal `server use protseq2 w` operation in `rpcrt4.dll`; delegates to `rpcrt4!PerformRpcInitialization`, `rpcrt4!ThreadSelf`, `rpcrt4!RpcpPurgeEEInfoFromThreadIfNecessary`, `rpcrt4!RPC_SERVER::UseRpcProtocolSequence`.
+Routine `I_RpcServerUseProtseq2W` in the Microsoft RPC and NDR marshaling runtime (`rpcrt4.dll`) implements server use protseq 2 (UTF-16); invokes `rpcrt4!PerformRpcInitialization`, `rpcrt4!ThreadSelf`, `rpcrt4!RpcpPurgeEEInfoFromThreadIfNecessary`; reports status codes such as `ERROR_OUTOFMEMORY`, `RPC_S_INVALID_BOUND`.
 
 - **Internal Behavior / Modes:** Validates nullable/required pointer parameter(s) before body execution.
 - **Direct Callees:** `rpcrt4!PerformRpcInitialization`, `rpcrt4!ThreadSelf`, `rpcrt4!RpcpPurgeEEInfoFromThreadIfNecessary`, `rpcrt4!RPC_SERVER::UseRpcProtocolSequence`
@@ -2500,7 +2500,7 @@ if (res.has_value() && (*res != 0)) { /* consume *res */ }
 
 **Kind:** `Function` | **Ordinal:** `1121` | **RVA:** `0x9E970` | **CC:** `stdcall` | **x86 stack:** `24B`
 
-Executes RPC runtime internal `server use protseq ep2 a` operation in `rpcrt4.dll`; delegates to `rpcrt4!PerformRpcInitialization`, `ntdll!RtlFreeAnsiString`, `kernelbase!lstrlenA`, `rpcrt4!VerifyStackAvailable`.
+Routine `I_RpcServerUseProtseqEp2A` in the Microsoft RPC and NDR marshaling runtime (`rpcrt4.dll`) implements server use protseq ep 2 (ANSI); invokes `rpcrt4!PerformRpcInitialization`, `ntdll!RtlFreeAnsiString`, `kernelbase!lstrlenA`.
 
 - **Internal Behavior / Modes:** Validates nullable/required pointer parameter(s) before body execution.
 - **Direct Callees:** `rpcrt4!PerformRpcInitialization`, `ntdll!RtlFreeAnsiString`, `kernelbase!lstrlenA`, `rpcrt4!VerifyStackAvailable`, `ntdll!RtlMultiByteToUnicodeN`, `rpcrt4!CHeapUnicode::Attach`, `rpcrt4!CHeapUnicode::~CHeapUnicode`, `rpcrt4!CStackUnicode::~CStackUnicode`, `rpcrt4!I_RpcServerUseProtseqEp2W`
@@ -2527,7 +2527,7 @@ if (res.has_value() && (*res != 0)) { /* consume *res */ }
 
 **Kind:** `Function` | **Ordinal:** `1122` | **RVA:** `0x442F0` | **CC:** `stdcall` | **x86 stack:** `24B`
 
-Executes RPC runtime internal `server use protseq ep2 w` operation in `rpcrt4.dll`; delegates to `rpcrt4!RPC_SERVER::UseRpcProtocolSequence`, `rpcrt4!PerformRpcInitialization`.
+Routine `I_RpcServerUseProtseqEp2W` in the Microsoft RPC and NDR marshaling runtime (`rpcrt4.dll`) implements server use protseq ep 2 (UTF-16); invokes `rpcrt4!RPC_SERVER::UseRpcProtocolSequence`, `rpcrt4!PerformRpcInitialization`; reports status codes such as `RPC_S_INVALID_BOUND`.
 
 - **Internal Behavior / Modes:** Validates nullable/required pointer parameter(s) before body execution.
 - **Direct Callees:** `rpcrt4!RPC_SERVER::UseRpcProtocolSequence`, `rpcrt4!PerformRpcInitialization`
@@ -2554,7 +2554,7 @@ if (res.has_value() && (*res != 0)) { /* consume *res */ }
 
 **Kind:** `Function` | **Ordinal:** `1123` | **RVA:** `0xAE820` | **CC:** `stdcall` | **x86 stack:** `0B`
 
-Executes RPC runtime internal `session strict context handle` operation in `rpcrt4.dll`; delegates to `rpcrt4!RpcpGetThreadContext`, `rpcrt4!GENERIC_OBJECT::InvalidHandle`.
+Routine `I_RpcSessionStrictContextHandle` in the Microsoft RPC and NDR marshaling runtime (`rpcrt4.dll`) implements session strict context handle; invokes `rpcrt4!RpcpGetThreadContext`, `rpcrt4!GENERIC_OBJECT::InvalidHandle`.
 
 - **Internal Behavior / Modes:** Validates nullable/required pointer parameter(s) before body execution.
 - **Direct Callees:** `rpcrt4!RpcpGetThreadContext`, `rpcrt4!GENERIC_OBJECT::InvalidHandle`
@@ -2570,7 +2570,7 @@ if (auto res = CbNt::Layers::RpcRt4::InvokeI_RpcSessionStrictContextHandle(); !r
 
 **Kind:** `Function` | **Ordinal:** `1124` | **RVA:** `0x9D540` | **CC:** `stdcall` | **x86 stack:** `4B`
 
-Updates or configures dcom app id within the RPC runtime internal; invoked by `combase!CGlobalOptions::Set`, `combase!CoInitializeSecurity`.
+Routine `I_RpcSetDCOMAppId` in the Microsoft RPC and NDR marshaling runtime (`rpcrt4.dll`) configures DCOM app id; is called by `combase!CGlobalOptions::Set`, `combase!CoInitializeSecurity`.
 
 - **Internal Behavior / Modes:** Straight-line execution (~11 decompiled lines, zero internal branches).
 - **Callers (2 across corpus):** `combase!CGlobalOptions::Set`, `combase!CoInitializeSecurity`
@@ -2590,7 +2590,7 @@ if (auto res = CbNt::Layers::RpcRt4::InvokeI_RpcSetDCOMAppId(nullptr); !res.has_
 
 **Kind:** `Function` | **Ordinal:** `1125` | **RVA:** `0x92470` | **CC:** `stdcall` | **x86 stack:** `20B`
 
-Updates or configures system handle within the RPC runtime internal; invoked by `combase!CMessageCall::SetSystemHandle`, `combase!CMessageCall::SetSystemHandlesOnRpcForRetry`.
+Routine `I_RpcSetSystemHandle` in the Microsoft RPC and NDR marshaling runtime (`rpcrt4.dll`) configures system handle; is called by `combase!CMessageCall::SetSystemHandle`, `combase!CMessageCall::SetSystemHandlesOnRpcForRetry`.
 
 - **Internal Behavior / Modes:** Straight-line execution (~20 decompiled lines, zero internal branches).
 - **Callers (2 across corpus):** `combase!CMessageCall::SetSystemHandle`, `combase!CMessageCall::SetSystemHandlesOnRpcForRetry`
@@ -2616,7 +2616,7 @@ if (res.has_value() && (*res != 0)) { /* consume *res */ }
 
 **Kind:** `Function` | **Ordinal:** `1126` | **RVA:** `0xC3410` | **CC:** `stdcall` | **x86 stack:** `0B`
 
-Executes RPC runtime internal `ss dont serialize context` operation in `rpcrt4.dll`; operates directly in `rpcrt4.dll` with `0` parameter(s).
+Routine `I_RpcSsDontSerializeContext` in the Microsoft RPC and NDR marshaling runtime (`rpcrt4.dll`) implements ss dont serialize context with no parameters and a `void` return.
 
 - **Internal Behavior / Modes:** Straight-line execution (~7 decompiled lines, zero internal branches).
 - **Signature:** `void CBNT_WINAPI I_RpcSsDontSerializeContext()`
@@ -2631,7 +2631,7 @@ if (auto res = CbNt::Layers::RpcRt4::InvokeI_RpcSsDontSerializeContext(); !res.h
 
 **Kind:** `Function` | **Ordinal:** `1127` | **RVA:** `0xB8A00` | **CC:** `stdcall` | **x86 stack:** `12B`
 
-Executes RPC runtime internal `system function001` operation in `rpcrt4.dll`; delegates to `rpcrt4!PerformRpcInitialization`, `rpcrt4!ThreadSelf`, `rpcrt4!RpcpPurgeEEInfoFromThreadIfNecessary`, `rpcrt4!RpcBindingFromStringBindingA`.
+Routine `I_RpcSystemFunction001` in the Microsoft RPC and NDR marshaling runtime (`rpcrt4.dll`) implements system function 001; invokes `rpcrt4!PerformRpcInitialization`, `rpcrt4!ThreadSelf`, `rpcrt4!RpcpPurgeEEInfoFromThreadIfNecessary`; reports status codes such as `ERROR_OUTOFMEMORY`, `RPC_S_CANNOT_SUPPORT`.
 
 - **Internal Behavior / Modes:** Dispatches `switch (a1)` across 16 case(s) (incl. `6`, `7`, `8`, `9`, `2`, `3`); Marshals arguments over RPC client stub (`NdrClientCall*`).
 - **Direct Callees:** `rpcrt4!PerformRpcInitialization`, `rpcrt4!ThreadSelf`, `rpcrt4!RpcpPurgeEEInfoFromThreadIfNecessary`, `rpcrt4!RpcBindingFromStringBindingA`, `rpcrt4!NdrClientCall3`, `rpcrt4!RpcBindingFree`, `rpcrt4!LoadHttpExtensionIfNecessary`, `rpcrt4!RPC_INTERFACE::InquireInterfaceId`
@@ -2657,7 +2657,7 @@ if (res.has_value()) { /* consume *res */ }
 
 **Kind:** `Function` | **Ordinal:** `1128` | **RVA:** `0x9D230` | **CC:** `stdcall` | **x86 stack:** `16B`
 
-Executes RPC runtime internal `system handle type specific work` operation in `rpcrt4.dll`; delegates to `rpcrt4!RpcpGetFileDeviceType`, `rpcrt4!RpcpErrorAddRecord`, `ws2_32!WSAIoctl`, `kernelbase!GetLastError`; reaches syscall(s) `NtAlertThreadByThreadIdEx`, `NtAllocateVirtualMemory`, `NtContinue`.
+Routine `I_RpcSystemHandleTypeSpecificWork` in the Microsoft RPC and NDR marshaling runtime (`rpcrt4.dll`) implements system handle type specific work; invokes `rpcrt4!RpcpGetFileDeviceType`, `rpcrt4!RpcpErrorAddRecord`, `ws2_32!WSAIoctl`; reaches syscall(s) `NtAlertThreadByThreadIdEx`, `NtAllocateVirtualMemory`.
 
 - **Internal Behavior / Modes:** Validates nullable/required pointer parameter(s) before body execution.
 - **Direct Callees:** `rpcrt4!RpcpGetFileDeviceType`, `rpcrt4!RpcpErrorAddRecord`, `ws2_32!WSAIoctl`, `kernelbase!GetLastError`, `rpcrt4!RpcpNamedPipeHandleDisableImpersonation`
@@ -2682,7 +2682,7 @@ if (res.has_value() && (*res != 0)) { /* consume *res */ }
 
 **Kind:** `Function` | **Ordinal:** `1129` | **RVA:** `0x9C6A0` | **CC:** `stdcall` | **x86 stack:** `8B`
 
-Executes RPC runtime internal `trans connection allocate packet` operation in `rpcrt4.dll`; delegates to `rpcrt4!BCACHE::Allocate`.
+Routine `I_RpcTransConnectionAllocatePacket` in the Microsoft RPC and NDR marshaling runtime (`rpcrt4.dll`) implements trans connection allocate packet; invokes `rpcrt4!BCACHE::Allocate`.
 
 - **Internal Behavior / Modes:** Straight-line execution (~7 decompiled lines, zero internal branches).
 - **Direct Callees:** `rpcrt4!BCACHE::Allocate`
@@ -2704,7 +2704,7 @@ if (res.has_value() && (*res != nullptr)) { /* consume *res */ }
 
 **Kind:** `Function` | **Ordinal:** `1130` | **RVA:** `0x9CCD0` | **CC:** `stdcall` | **x86 stack:** `8B`
 
-Executes RPC runtime internal `trans connection free packet` operation in `rpcrt4.dll`; delegates to `rpcrt4!I_RpcBCacheFree` (executes RPC runtime internal `b cache free` operation in `rpcrt4.dll`; delegates to `rpcrt4!BCACHE::Free`).
+Routine `I_RpcTransConnectionFreePacket` in the Microsoft RPC and NDR marshaling runtime (`rpcrt4.dll`) implements trans connection free packet; invokes `rpcrt4!I_RpcBCacheFree`.
 
 - **Internal Behavior / Modes:** Straight-line execution (~7 decompiled lines, zero internal branches).
 - **Direct Callees:** `rpcrt4!I_RpcBCacheFree`
@@ -2725,7 +2725,7 @@ if (auto res = CbNt::Layers::RpcRt4::InvokeI_RpcTransConnectionFreePacket(nullpt
 
 **Kind:** `Function` | **Ordinal:** `1131` | **RVA:** `0xA0BF0` | **CC:** `stdcall` | **x86 stack:** `16B`
 
-Executes RPC runtime internal `trans connection realloc packet` operation in `rpcrt4.dll`; delegates to `rpcrt4!BCACHE::Allocate`, `ntdll!memmove`, `rpcrt4!I_RpcBCacheFree`.
+Routine `I_RpcTransConnectionReallocPacket` in the Microsoft RPC and NDR marshaling runtime (`rpcrt4.dll`) implements trans connection realloc packet; invokes `rpcrt4!BCACHE::Allocate`, `ntdll!memmove`, `rpcrt4!I_RpcBCacheFree`.
 
 - **Internal Behavior / Modes:** Validates nullable/required pointer parameter(s) before body execution.
 - **Direct Callees:** `rpcrt4!BCACHE::Allocate`, `ntdll!memmove`, `rpcrt4!I_RpcBCacheFree`
@@ -2751,17 +2751,17 @@ if (res.has_value()) { /* consume *res */ }
 
 **Kind:** `Function` | **Ordinal:** `1132` | **RVA:** `0xAD180` | **CC:** `stdcall` | **x86 stack:** `16B`
 
-Executes RPC runtime internal `trans datagram allocate` operation in `rpcrt4.dll`; operates directly in `rpcrt4.dll` with `4` parameter(s).
+Routine `I_RpcTransDatagramAllocate` in the Microsoft RPC and NDR marshaling runtime (`rpcrt4.dll`) implements trans datagram allocate, taking 4 argument(s) including `reservedAbiField`, `reservedAbiFieldPrimary`, `reservedAbiFieldSecondary`.
 
 - **Internal Behavior / Modes:** Straight-line execution (~12 decompiled lines, zero internal branches).
 - **Signature:** `std::int32_t CBNT_WINAPI I_RpcTransDatagramAllocate(std::uintptr_t unused1, std::uintptr_t unused2, std::uintptr_t unused3, std::uintptr_t unused4)`
 
 | # | Parameter | Type | Dir | Size (x64/x86) | Description |
 | ---: | :--- | :--- | :---: | :---: | :--- |
-| 0 | `unused1` | `std::uintptr_t` | `in` | `8/4B` | Value parameter (`std::uintptr_t`) specifying unused1. |
-| 1 | `unused2` | `std::uintptr_t` | `in` | `8/4B` | Value parameter (`std::uintptr_t`) specifying unused2. |
-| 2 | `unused3` | `std::uintptr_t` | `in` | `8/4B` | Value parameter (`std::uintptr_t`) specifying unused3. |
-| 3 | `unused4` | `std::uintptr_t` | `in` | `8/4B` | Value parameter (`std::uintptr_t`) specifying unused4. |
+| 0 | `reservedAbiField` | `std::uintptr_t` | `in` | `8/4B` | Reserved `std::uintptr_t` ABI slot not read by `I_RpcTransDatagramAllocate` in RPC binding or NDR marshaling; callers should pass zero for calling-convention compatibility. |
+| 1 | `reservedAbiFieldPrimary` | `std::uintptr_t` | `in` | `8/4B` | Reserved `std::uintptr_t` ABI slot not read by `I_RpcTransDatagramAllocate` in RPC binding or NDR marshaling; callers should pass zero for calling-convention compatibility. |
+| 2 | `reservedAbiFieldSecondary` | `std::uintptr_t` | `in` | `8/4B` | Reserved `std::uintptr_t` ABI slot not read by `I_RpcTransDatagramAllocate` in RPC binding or NDR marshaling; callers should pass zero for calling-convention compatibility. |
+| 3 | `reservedAbiFieldTertiary` | `std::uintptr_t` | `in` | `8/4B` | Reserved `std::uintptr_t` ABI slot not read by `I_RpcTransDatagramAllocate` in RPC binding or NDR marshaling; callers should pass zero for calling-convention compatibility. |
 
 - **Returns:** `std::int32_t`: Win32/RPC/DNS status code (`0` = `ERROR_SUCCESS`) or boolean/count.
 - **Status and boundary behavior** None observed in Build 26340 binary control flow (direct scalar/pointer return).
@@ -2774,17 +2774,17 @@ if (res.has_value() && (*res != 0)) { /* consume *res */ }
 
 **Kind:** `Function` | **Ordinal:** `1133` | **RVA:** `0xAD180` | **CC:** `stdcall` | **x86 stack:** `16B`
 
-Executes RPC runtime internal `trans datagram allocate2` operation in `rpcrt4.dll`; operates directly in `rpcrt4.dll` with `4` parameter(s).
+Routine `I_RpcTransDatagramAllocate2` in the Microsoft RPC and NDR marshaling runtime (`rpcrt4.dll`) implements trans datagram allocate 2, taking 4 argument(s) including `reservedAbiField`, `reservedAbiFieldPrimary`, `reservedAbiFieldSecondary`.
 
 - **Internal Behavior / Modes:** Straight-line execution (~12 decompiled lines, zero internal branches).
 - **Signature:** `std::int32_t CBNT_WINAPI I_RpcTransDatagramAllocate2(std::uintptr_t unused1, std::uintptr_t unused2, std::uintptr_t unused3, std::uintptr_t unused4)`
 
 | # | Parameter | Type | Dir | Size (x64/x86) | Description |
 | ---: | :--- | :--- | :---: | :---: | :--- |
-| 0 | `unused1` | `std::uintptr_t` | `in` | `8/4B` | Value parameter (`std::uintptr_t`) specifying unused1. |
-| 1 | `unused2` | `std::uintptr_t` | `in` | `8/4B` | Value parameter (`std::uintptr_t`) specifying unused2. |
-| 2 | `unused3` | `std::uintptr_t` | `in` | `8/4B` | Value parameter (`std::uintptr_t`) specifying unused3. |
-| 3 | `unused4` | `std::uintptr_t` | `in` | `8/4B` | Value parameter (`std::uintptr_t`) specifying unused4. |
+| 0 | `reservedAbiField` | `std::uintptr_t` | `in` | `8/4B` | Reserved `std::uintptr_t` ABI slot not read by `I_RpcTransDatagramAllocate2` in RPC binding or NDR marshaling; callers should pass zero for calling-convention compatibility. |
+| 1 | `reservedAbiFieldPrimary` | `std::uintptr_t` | `in` | `8/4B` | Reserved `std::uintptr_t` ABI slot not read by `I_RpcTransDatagramAllocate2` in RPC binding or NDR marshaling; callers should pass zero for calling-convention compatibility. |
+| 2 | `reservedAbiFieldSecondary` | `std::uintptr_t` | `in` | `8/4B` | Reserved `std::uintptr_t` ABI slot not read by `I_RpcTransDatagramAllocate2` in RPC binding or NDR marshaling; callers should pass zero for calling-convention compatibility. |
+| 3 | `reservedAbiFieldTertiary` | `std::uintptr_t` | `in` | `8/4B` | Reserved `std::uintptr_t` ABI slot not read by `I_RpcTransDatagramAllocate2` in RPC binding or NDR marshaling; callers should pass zero for calling-convention compatibility. |
 
 - **Returns:** `std::int32_t`: Win32/RPC/DNS status code (`0` = `ERROR_SUCCESS`) or boolean/count.
 - **Status and boundary behavior** None observed in Build 26340 binary control flow (direct scalar/pointer return).
@@ -2797,15 +2797,15 @@ if (res.has_value() && (*res != 0)) { /* consume *res */ }
 
 **Kind:** `Function` | **Ordinal:** `1134` | **RVA:** `0xAD180` | **CC:** `stdcall` | **x86 stack:** `8B`
 
-Executes RPC runtime internal `trans datagram free` operation in `rpcrt4.dll`; operates directly in `rpcrt4.dll` with `2` parameter(s).
+Routine `I_RpcTransDatagramFree` in the Microsoft RPC and NDR marshaling runtime (`rpcrt4.dll`) implements trans datagram free, taking 2 argument(s) including `reservedAbiField`, `reservedAbiFieldPrimary`.
 
 - **Internal Behavior / Modes:** Straight-line execution (~12 decompiled lines, zero internal branches).
 - **Signature:** `std::int32_t CBNT_WINAPI I_RpcTransDatagramFree(std::uintptr_t unused1, std::uintptr_t unused2)`
 
 | # | Parameter | Type | Dir | Size (x64/x86) | Description |
 | ---: | :--- | :--- | :---: | :---: | :--- |
-| 0 | `unused1` | `std::uintptr_t` | `in` | `8/4B` | Value parameter (`std::uintptr_t`) specifying unused1. |
-| 1 | `unused2` | `std::uintptr_t` | `in` | `8/4B` | Value parameter (`std::uintptr_t`) specifying unused2. |
+| 0 | `reservedAbiField` | `std::uintptr_t` | `in` | `8/4B` | Reserved `std::uintptr_t` ABI slot not read by `I_RpcTransDatagramFree` in RPC binding or NDR marshaling; callers should pass zero for calling-convention compatibility. |
+| 1 | `reservedAbiFieldPrimary` | `std::uintptr_t` | `in` | `8/4B` | Reserved `std::uintptr_t` ABI slot not read by `I_RpcTransDatagramFree` in RPC binding or NDR marshaling; callers should pass zero for calling-convention compatibility. |
 
 - **Returns:** `std::int32_t`: Win32/RPC/DNS status code (`0` = `ERROR_SUCCESS`) or boolean/count.
 - **Status and boundary behavior** None observed in Build 26340 binary control flow (direct scalar/pointer return).
@@ -2818,7 +2818,7 @@ if (res.has_value() && (*res != 0)) { /* consume *res */ }
 
 **Kind:** `Function` | **Ordinal:** `1135` | **RVA:** `0x9B190` | **CC:** `stdcall` | **x86 stack:** `0B`
 
-Executes RPC runtime internal `trans get thread event` operation in `rpcrt4.dll`; delegates to `rpcrt4!RpcpGetThreadPointer`.
+Routine `I_RpcTransGetThreadEvent` in the Microsoft RPC and NDR marshaling runtime (`rpcrt4.dll`) implements trans get thread event; invokes `rpcrt4!RpcpGetThreadPointer`.
 
 - **Internal Behavior / Modes:** Straight-line execution (~7 decompiled lines, zero internal branches).
 - **Direct Callees:** `rpcrt4!RpcpGetThreadPointer`
@@ -2836,7 +2836,7 @@ if (res.has_value()) { /* consume *res */ }
 
 **Kind:** `Function` | **Ordinal:** `1136` | **RVA:** `0x13AE0` | **CC:** `stdcall` | **x86 stack:** `0B`
 
-Executes RPC runtime internal `trans get thread event thread optional` operation in `rpcrt4.dll`; delegates to `rpcrt4!RpcpGetThreadPointer`.
+Routine `I_RpcTransGetThreadEventThreadOptional` in the Microsoft RPC and NDR marshaling runtime (`rpcrt4.dll`) implements trans get thread event thread optional; invokes `rpcrt4!RpcpGetThreadPointer`.
 
 - **Internal Behavior / Modes:** Validates nullable/required pointer parameter(s) before body execution.
 - **Direct Callees:** `rpcrt4!RpcpGetThreadPointer`
@@ -2854,7 +2854,7 @@ if (res.has_value()) { /* consume *res */ }
 
 **Kind:** `Function` | **Ordinal:** `1137` | **RVA:** `0xA4770` | **CC:** `stdcall` | **x86 stack:** `8B`
 
-Executes RPC runtime internal `trans io cancelled` operation in `rpcrt4.dll`; delegates to `rpcrt4!RpcpGetThreadPointer`, `rpcrt4!OSF_CCONNECTION::CallCancelled`.
+Routine `I_RpcTransIoCancelled` in the Microsoft RPC and NDR marshaling runtime (`rpcrt4.dll`) implements trans I/O cancelled; invokes `rpcrt4!RpcpGetThreadPointer`, `rpcrt4!OSF_CCONNECTION::CallCancelled`.
 
 - **Internal Behavior / Modes:** Executes 1 conditional branch(es) and 0 loop(s) across ~13 decompiled lines.
 - **Direct Callees:** `rpcrt4!RpcpGetThreadPointer`, `rpcrt4!OSF_CCONNECTION::CallCancelled`
@@ -2878,7 +2878,7 @@ if (res.has_value() && (*res != 0)) { /* consume *res */ }
 
 **Kind:** `Function` | **Ordinal:** `1138` | **RVA:** `0x168B0` | **CC:** `stdcall` | **x86 stack:** `4B`
 
-Executes RPC runtime internal `trans server new connection` operation in `rpcrt4.dll`; delegates to `rpcrt4!OSF_ADDRESS::NewConnection`.
+Routine `I_RpcTransServerNewConnection` in the Microsoft RPC and NDR marshaling runtime (`rpcrt4.dll`) implements trans server new connection; invokes `rpcrt4!OSF_ADDRESS::NewConnection`.
 
 - **Internal Behavior / Modes:** Validates nullable/required pointer parameter(s) before body execution.
 - **Direct Callees:** `rpcrt4!OSF_ADDRESS::NewConnection`
@@ -2887,7 +2887,7 @@ Executes RPC runtime internal `trans server new connection` operation in `rpcrt4
 
 | # | Parameter | Type | Dir | Size (x64/x86) | Description |
 | ---: | :--- | :--- | :---: | :---: | :--- |
-| 0 | `contextValue` | `std::uintptr_t` | `in, opt` | `8/4B` | Value parameter (`std::uintptr_t`) specifying context value. |
+| 0 | `__int64` | `std::uintptr_t` | `in, opt` | `8/4B` | `std::uintptr_t` argument (`__int64`) recovered from cross-module export declaration for RPC binding or NDR marshaling routine `I_RpcTransServerNewConnection`. |
 
 - **Returns:** `void*`: valid handle/pointer on success, or `nullptr` on failure.
 - **Status and boundary behavior** Propagates return/error status from invoked callee(s).
@@ -2917,7 +2917,7 @@ if (res.has_value() && (*res != 0)) { /* consume *res */ }
 
 **Kind:** `Function` | **Ordinal:** `1011` | **RVA:** `0xAF670` | **CC:** `stdcall` | **x86 stack:** `0B`
 
-Executes RPC runtime internal `verifier corruption expected` operation in `rpcrt4.dll`; operates directly in `rpcrt4.dll` with `0` parameter(s).
+Routine `I_RpcVerifierCorruptionExpected` in the Microsoft RPC and NDR marshaling runtime (`rpcrt4.dll`) implements verifier corruption expected with 0 parameter(s).
 
 - **Internal Behavior / Modes:** Straight-line execution (~7 decompiled lines, zero internal branches).
 - **Signature:** `std::int32_t CBNT_WINAPI I_RpcVerifierCorruptionExpected()`
@@ -2933,7 +2933,7 @@ if (res.has_value() && (*res != 0)) { /* consume *res */ }
 
 **Kind:** `Function` | **Ordinal:** `1140` | **RVA:** `0xBBE50` | **CC:** `stdcall` | **x86 stack:** `4B`
 
-Executes Microsoft RPC runtime `i uuid create` operation in `rpcrt4.dll`; delegates to `rpcrt4!UuidCreateSequential` (the UuidCreateSequential function creates a new UUID ).
+Routine `I_UuidCreate` in the Microsoft RPC and NDR marshaling runtime (`rpcrt4.dll`) implements UUID create; invokes `rpcrt4!UuidCreateSequential`; reports status codes such as `ERROR_SUCCESS`.
 
 - **Internal Behavior / Modes:** Executes 1 conditional branch(es) and 0 loop(s) across ~12 decompiled lines.
 - **Direct Callees:** `rpcrt4!UuidCreateSequential`
@@ -3189,7 +3189,7 @@ if (res.has_value() && (*res != 0)) { /* consume *res */ }
 
 **Kind:** `Function` | **Ordinal:** `1150` | **RVA:** `0x65000` | **CC:** `stdcall`
 
-Executes Microsoft RPC runtime `ndrc context binding` operation in `rpcrt4.dll`; delegates to `rpcrt4!RpcRaiseException` (use the RpcRaiseException function to raise an exception).
+Routine `NDRCContextBinding` in the Microsoft RPC and NDR marshaling runtime (`rpcrt4.dll`) implements NDRC context binding; invokes `rpcrt4!RpcRaiseException`.
 
 - **Internal Behavior / Modes:** Executes 1 conditional branch(es) and 0 loop(s) across ~9 decompiled lines.
 - **Direct Callees:** `rpcrt4!RpcRaiseException`
@@ -3211,7 +3211,7 @@ if (res.has_value() && (*res != nullptr)) { /* consume *res */ }
 
 **Kind:** `Function` | **Ordinal:** `1151` | **RVA:** `0x88950` | **CC:** `stdcall`
 
-Executes Microsoft RPC runtime `ndrc context marshall` operation in `rpcrt4.dll`; delegates to `rpcrt4!RpcRaiseException` (use the RpcRaiseException function to raise an exception).
+Routine `NDRCContextMarshall` in the Microsoft RPC and NDR marshaling runtime (`rpcrt4.dll`) implements NDRC context marshall; invokes `rpcrt4!RpcRaiseException`.
 
 - **Internal Behavior / Modes:** Accesses per-thread `TEB` state (`NtCurrentTeb()`); Validates nullable/required pointer parameter(s) before body execution.
 - **Direct Callees:** `rpcrt4!RpcRaiseException`
@@ -3233,7 +3233,7 @@ if (auto res = CbNt::Layers::RpcRt4::InvokeNDRCContextMarshall(nullptr, nullptr)
 
 **Kind:** `Function` | **Ordinal:** `1152` | **RVA:** `0xC3270` | **CC:** `stdcall` | **x86 stack:** `16B`
 
-Executes Microsoft RPC runtime `ndrc context unmarshall` operation in `rpcrt4.dll`; delegates to `rpcrt4!NDRCContextUnmarshallInternal`.
+Routine `NDRCContextUnmarshall` in the Microsoft RPC and NDR marshaling runtime (`rpcrt4.dll`) implements NDRC context unmarshall; invokes `rpcrt4!NDRCContextUnmarshallInternal`.
 
 - **Internal Behavior / Modes:** Straight-line execution (~11 decompiled lines, zero internal branches).
 - **Direct Callees:** `rpcrt4!NDRCContextUnmarshallInternal`
@@ -3256,7 +3256,7 @@ if (auto res = CbNt::Layers::RpcRt4::InvokeNDRCContextUnmarshall(nullptr, nullpt
 
 **Kind:** `Function` | **Ordinal:** `1153` | **RVA:** `0xC3430` | **CC:** `stdcall` | **x86 stack:** `12B`
 
-Executes Microsoft RPC runtime `ndrs context marshall` operation in `rpcrt4.dll`; delegates to `rpcrt4!RpcpGetThreadContext`, `rpcrt4!NDRSContextMarshall2`; reaches syscall(s) `NtAlertThreadByThreadIdEx`, `NtTerminateProcess`, `NtWaitForAlertByThreadId`.
+Routine `NDRSContextMarshall` in the Microsoft RPC and NDR marshaling runtime (`rpcrt4.dll`) implements NDRS context marshall; invokes `rpcrt4!RpcpGetThreadContext`, `rpcrt4!NDRSContextMarshall2`; reaches syscall(s) `NtAlertThreadByThreadIdEx`, `NtTerminateProcess`.
 
 - **Internal Behavior / Modes:** Straight-line execution (~10 decompiled lines, zero internal branches).
 - **Direct Callees:** `rpcrt4!RpcpGetThreadContext`, `rpcrt4!NDRSContextMarshall2`
@@ -3279,7 +3279,7 @@ if (auto res = CbNt::Layers::RpcRt4::InvokeNDRSContextMarshall(nullptr, nullptr,
 
 **Kind:** `Function` | **Ordinal:** `1154` | **RVA:** `0x1ACD0` | **CC:** `stdcall` | **x86 stack:** `24B`
 
-Executes Microsoft RPC runtime `ndrs context marshall2` operation in `rpcrt4.dll`; delegates to `rpcrt4!UuidCreate`, `rpcrt4!NDRSRundownContextHandle`, `rpcrt4!ServerContextHandle::`scalar deleting destructor'`, `rpcrt4!RpcpErrorAddRecord`; reaches syscall(s) `NtAlertThreadByThreadIdEx`, `NtTerminateProcess`, `NtWaitForAlertByThreadId`; synchronizes via `RtlAcquireSRWLockExclusive`.
+Routine `NDRSContextMarshall2` in the Microsoft RPC and NDR marshaling runtime (`rpcrt4.dll`) implements NDRS context marshall 2; invokes `rpcrt4!UuidCreate`, `rpcrt4!NDRSRundownContextHandle`, `rpcrt4!ServerContextHandle::`scalar deleting destructor'`; reaches syscall(s) `NtAlertThreadByThreadIdEx`, `NtTerminateProcess`.
 
 - **Internal Behavior / Modes:** Checks flag/bitmask branch(es): `Flags & 0x80000000`; Acquires synchronization primitive(s): `RtlAcquireSRWLockExclusive`.
 - **Synchronization / Locks:** `RtlAcquireSRWLockExclusive`, `SRW Lock`
@@ -3307,7 +3307,7 @@ if (auto res = CbNt::Layers::RpcRt4::InvokeNDRSContextMarshall2(nullptr, nullptr
 
 **Kind:** `Function` | **Ordinal:** `1155` | **RVA:** `0xC3480` | **CC:** `stdcall` | **x86 stack:** `16B`
 
-Executes Microsoft RPC runtime `ndrs context marshall ex` operation in `rpcrt4.dll`; delegates to `rpcrt4!NDRSContextMarshall2`; reaches syscall(s) `NtAlertThreadByThreadIdEx`, `NtTerminateProcess`, `NtWaitForAlertByThreadId`.
+Routine `NDRSContextMarshallEx` in the Microsoft RPC and NDR marshaling runtime (`rpcrt4.dll`) implements NDRS context marshall extended; invokes `rpcrt4!NDRSContextMarshall2`; reaches syscall(s) `NtAlertThreadByThreadIdEx`, `NtTerminateProcess`.
 
 - **Internal Behavior / Modes:** Straight-line execution (~11 decompiled lines, zero internal branches).
 - **Direct Callees:** `rpcrt4!NDRSContextMarshall2`
@@ -3331,7 +3331,7 @@ if (auto res = CbNt::Layers::RpcRt4::InvokeNDRSContextMarshallEx(nullptr, nullpt
 
 **Kind:** `Function` | **Ordinal:** `1156` | **RVA:** `0xC34A0` | **CC:** `stdcall` | **x86 stack:** `8B`
 
-Executes Microsoft RPC runtime `ndrs context unmarshall` operation in `rpcrt4.dll`; delegates to `rpcrt4!RpcpGetThreadContext`, `rpcrt4!NDRSContextUnmarshall2`; reaches syscall(s) `NtAlertThreadByThreadIdEx`, `NtTerminateProcess`, `NtWaitForAlertByThreadId`.
+Routine `NDRSContextUnmarshall` in the Microsoft RPC and NDR marshaling runtime (`rpcrt4.dll`) implements NDRS context unmarshall; invokes `rpcrt4!RpcpGetThreadContext`, `rpcrt4!NDRSContextUnmarshall2`; reaches syscall(s) `NtAlertThreadByThreadIdEx`, `NtTerminateProcess`.
 
 - **Internal Behavior / Modes:** Thin forwarding/tail-call wrapper delegating directly to inner implementation.
 - **Direct Callees:** `rpcrt4!RpcpGetThreadContext`, `rpcrt4!NDRSContextUnmarshall2`
@@ -3354,7 +3354,7 @@ if (res.has_value() && (*res != nullptr)) { /* consume *res */ }
 
 **Kind:** `Function` | **Ordinal:** `1157` | **RVA:** `0x30E90` | **CC:** `stdcall` | **x86 stack:** `20B`
 
-Executes Microsoft RPC runtime `ndrs context unmarshall2` operation in `rpcrt4.dll`; delegates to `rpcrt4!AllocWrapper`, `ntdll!RtlRunOnceInitialize`, `ntdll!memmove`, `ntdll!RtlAcquireSRWLockShared`; reaches syscall(s) `NtAlertThreadByThreadIdEx`, `NtTerminateProcess`, `NtWaitForAlertByThreadId`; synchronizes via `RtlAcquireSRWLockShared`.
+Routine `NDRSContextUnmarshall2` in the Microsoft RPC and NDR marshaling runtime (`rpcrt4.dll`) implements NDRS context unmarshall 2; invokes `rpcrt4!AllocWrapper`, `ntdll!RtlRunOnceInitialize`, `ntdll!memmove`; reaches syscall(s) `NtAlertThreadByThreadIdEx`, `NtTerminateProcess`.
 
 - **Internal Behavior / Modes:** Accesses per-thread `TEB` state (`NtCurrentTeb()`); Checks flag/bitmask branch(es): `DataRepresentation & 0xF0`, `Flags & 0x30000000`, `prevCount & 0xFFFFFFFC`; Acquires synchronization primitive(s): `RtlAcquireSRWLockShared`; Emits ETW / TraceLogging telemetry event(s).
 - **Synchronization / Locks:** `RtlAcquireSRWLockShared`, `Interlocked Atomic`, `SRW Lock`
@@ -3382,7 +3382,7 @@ if (res.has_value() && (*res != nullptr)) { /* consume *res */ }
 
 **Kind:** `Function` | **Ordinal:** `1158` | **RVA:** `0xC34E0` | **CC:** `stdcall` | **x86 stack:** `12B`
 
-Executes Microsoft RPC runtime `ndrs context unmarshall ex` operation in `rpcrt4.dll`; delegates to `rpcrt4!NDRSContextUnmarshall2`; reaches syscall(s) `NtAlertThreadByThreadIdEx`, `NtTerminateProcess`, `NtWaitForAlertByThreadId`.
+Routine `NDRSContextUnmarshallEx` in the Microsoft RPC and NDR marshaling runtime (`rpcrt4.dll`) implements NDRS context unmarshall extended; invokes `rpcrt4!NDRSContextUnmarshall2`; reaches syscall(s) `NtAlertThreadByThreadIdEx`, `NtTerminateProcess`.
 
 - **Internal Behavior / Modes:** Straight-line execution (~10 decompiled lines, zero internal branches).
 - **Direct Callees:** `rpcrt4!NDRSContextUnmarshall2`
@@ -3433,7 +3433,7 @@ if (auto fn = CbNt::Layers::RpcRt4::ResolveNdr64AsyncClientCall(); fn.has_value(
 
 **Kind:** `Function` | **Ordinal:** `1160` | **RVA:** `0xD5010` | **CC:** `stdcall`
 
-Executes RPC/NDR marshaling `64 async server call64` operation in `rpcrt4.dll`; delegates to `rpcrt4!Ndr64AsyncServerWorker`.
+Routine `Ndr64AsyncServerCall64` in the Microsoft RPC and NDR marshaling runtime (`rpcrt4.dll`) implements NDR 64 async server call 64; invokes `rpcrt4!Ndr64AsyncServerWorker`.
 
 - **Internal Behavior / Modes:** Straight-line execution (~7 decompiled lines, zero internal branches).
 - **Direct Callees:** `rpcrt4!Ndr64AsyncServerWorker`
@@ -3474,7 +3474,7 @@ if (auto res = CbNt::Layers::RpcRt4::InvokeNdr64AsyncServerCallAll(nullptr); !re
 
 **Kind:** `Function` | **Ordinal:** `1162` | **RVA:** `0xC5EB0` | **CC:** `cdecl`
 
-Executes RPC/NDR marshaling `64 dcom async client call` operation in `rpcrt4.dll`; delegates to `rpcrt4!NdrpLoadNdrOleExtension`.
+Routine `Ndr64DcomAsyncClientCall` in the Microsoft RPC and NDR marshaling runtime (`rpcrt4.dll`) implements NDR 64 dcom async client call; invokes `rpcrt4!NdrpLoadNdrOleExtension`; reports status codes such as `S_OK`.
 
 - **Internal Behavior / Modes:** Validates nullable/required pointer parameter(s) before body execution.
 - **Direct Callees:** `rpcrt4!NdrpLoadNdrOleExtension`
@@ -3499,7 +3499,7 @@ if (auto fn = CbNt::Layers::RpcRt4::ResolveNdr64DcomAsyncClientCall(); fn.has_va
 
 **Kind:** `Function` | **Ordinal:** `1163` | **RVA:** `0xC5F30` | **CC:** `stdcall`
 
-Executes RPC/NDR marshaling `64 dcom async stub call` operation in `rpcrt4.dll`; delegates to `rpcrt4!NdrpLoadNdrOleExtension`.
+Routine `Ndr64DcomAsyncStubCall` in the Microsoft RPC and NDR marshaling runtime (`rpcrt4.dll`) implements NDR 64 dcom async stub call; invokes `rpcrt4!NdrpLoadNdrOleExtension`.
 
 - **Internal Behavior / Modes:** Validates nullable/required pointer parameter(s) before body execution.
 - **Direct Callees:** `rpcrt4!NdrpLoadNdrOleExtension`
@@ -3595,7 +3595,7 @@ if (auto res = CbNt::Layers::RpcRt4::InvokeNdrAsyncServerCall(nullptr); !res.has
 
 **Kind:** `Function` | **Ordinal:** `1167` | **RVA:** `0x91FC0` | **CC:** `stdcall` | **x86 stack:** `12B`
 
-Executes RPC/NDR marshaling `byte count pointer buffer size` operation in `rpcrt4.dll`; delegates to `rpcrt4!NdrSimpleStructBufferSize`, `rpcrt4!NdrComplexArrayBufferSize`, `rpcrt4!NdrConformantArrayBufferSize`, `rpcrt4!RpcRaiseException`.
+Routine `NdrByteCountPointerBufferSize` in the Microsoft RPC and NDR marshaling runtime (`rpcrt4.dll`) implements byte count pointer buffer size; invokes `rpcrt4!NdrSimpleStructBufferSize`, `rpcrt4!NdrComplexArrayBufferSize`, `rpcrt4!NdrConformantArrayBufferSize`.
 
 - **Internal Behavior / Modes:** Executes 5 conditional branch(es) and 0 loop(s) across ~46 decompiled lines.
 - **Direct Callees:** `rpcrt4!NdrSimpleStructBufferSize`, `rpcrt4!NdrComplexArrayBufferSize`, `rpcrt4!NdrConformantArrayBufferSize`, `rpcrt4!RpcRaiseException`
@@ -3617,7 +3617,7 @@ if (auto res = CbNt::Layers::RpcRt4::InvokeNdrByteCountPointerBufferSize(nullptr
 
 **Kind:** `Function` | **Ordinal:** `1168` | **RVA:** `0x94DA0` | **CC:** `stdcall` | **x86 stack:** `12B`
 
-Executes RPC/NDR marshaling `byte count pointer free` operation in `rpcrt4.dll`; operates directly in `rpcrt4.dll` with `3` parameter(s).
+Routine `NdrByteCountPointerFree` in the Microsoft RPC and NDR marshaling runtime (`rpcrt4.dll`) implements byte count pointer free, taking 3 argument(s) including `pStubMsg`, `pMemory`, `pFormat`.
 
 - **Internal Behavior / Modes:** Validates nullable/required pointer parameter(s) before body execution.
 - **Signature:** `void CBNT_WINAPI NdrByteCountPointerFree(void* pStubMsg, std::uint8_t* pMemory, const std::uint8_t* pFormat)`
@@ -3638,7 +3638,7 @@ if (auto res = CbNt::Layers::RpcRt4::InvokeNdrByteCountPointerFree(nullptr, null
 
 **Kind:** `Function` | **Ordinal:** `1169` | **RVA:** `0x8B0A0` | **CC:** `stdcall` | **x86 stack:** `12B`
 
-Executes RPC/NDR marshaling `byte count pointer marshall` operation in `rpcrt4.dll`; delegates to `rpcrt4!NdrSimpleStructMarshall`, `rpcrt4!NdrpRangeMarshall`, `rpcrt4!NdrComplexArrayMarshall`, `rpcrt4!RpcRaiseException`.
+Routine `NdrByteCountPointerMarshall` in the Microsoft RPC and NDR marshaling runtime (`rpcrt4.dll`) implements byte count pointer marshall; invokes `rpcrt4!NdrSimpleStructMarshall`, `rpcrt4!NdrpRangeMarshall`, `rpcrt4!NdrComplexArrayMarshall`.
 
 - **Internal Behavior / Modes:** Executes 5 conditional branch(es) and 0 loop(s) across ~42 decompiled lines.
 - **Direct Callees:** `rpcrt4!NdrSimpleStructMarshall`, `rpcrt4!NdrpRangeMarshall`, `rpcrt4!NdrComplexArrayMarshall`, `rpcrt4!RpcRaiseException`, `rpcrt4!NdrpSimpleTypeLongMarshall`
@@ -3661,7 +3661,7 @@ if (res.has_value() && (*res != nullptr)) { /* consume *res */ }
 
 **Kind:** `Function` | **Ordinal:** `1170` | **RVA:** `0x47E90` | **CC:** `stdcall`
 
-Executes RPC/NDR marshaling `byte count pointer unmarshall` operation in `rpcrt4.dll`; delegates to `rpcrt4!NdrpComputeConformance`, `rpcrt4!NdrSimpleStructMemorySize`, `rpcrt4!RpcRaiseException`, `rpcrt4!NdrUserMarshalMemorySize`.
+Routine `NdrByteCountPointerUnmarshall` in the Microsoft RPC and NDR marshaling runtime (`rpcrt4.dll`) implements byte count pointer unmarshall; invokes `rpcrt4!NdrpComputeConformance`, `rpcrt4!NdrSimpleStructMemorySize`, `rpcrt4!RpcRaiseException`.
 
 - **Internal Behavior / Modes:** Executes 12 conditional branch(es) and 0 loop(s) across ~120 decompiled lines.
 - **Direct Callees:** `rpcrt4!NdrpComputeConformance`, `rpcrt4!NdrSimpleStructMemorySize`, `rpcrt4!RpcRaiseException`, `rpcrt4!NdrUserMarshalMemorySize`, `rpcrt4!NdrNonEncapsulatedUnionMemorySize`, `rpcrt4!NdrComplexStructUnmarshall`, `rpcrt4!NdrComplexArrayUnmarshall`, `rpcrt4!NdrSimpleStructUnmarshall`, `rpcrt4!NdrSimpleTypeUnmarshall`
@@ -3806,7 +3806,7 @@ if (auto fn = CbNt::Layers::RpcRt4::ResolveNdrClientCall3(); fn.has_value())
 
 **Kind:** `Function` | **Ordinal:** `1176` | **RVA:** `0xC3DA0` | **CC:** `stdcall` | **x86 stack:** `12B`
 
-Executes RPC/NDR marshaling `client context marshall` operation in `rpcrt4.dll`; delegates to `rpcrt4!Feature_958368058__private_IsEnabledDeviceUsageNoInline`, `rpcrt4!NDRCContextMarshall`, `rpcrt4!RpcRaiseException`.
+Routine `NdrClientContextMarshall` in the Microsoft RPC and NDR marshaling runtime (`rpcrt4.dll`) implements client context marshall; invokes `rpcrt4!Feature_958368058__private_IsEnabledDeviceUsageNoInline`, `ntdll!memset`, `rpcrt4!NDRCContextMarshall`.
 
 - **Internal Behavior / Modes:** Consults Windows feature-staging gate (`Feature_*` / WIL); Validates nullable/required pointer parameter(s) before body execution.
 - **Direct Callees:** `rpcrt4!Feature_958368058__private_IsEnabledDeviceUsageNoInline`, `ntdll!memset`, `rpcrt4!NDRCContextMarshall`, `rpcrt4!RpcRaiseException`
@@ -3828,7 +3828,7 @@ if (auto res = CbNt::Layers::RpcRt4::InvokeNdrClientContextMarshall(nullptr, nul
 
 **Kind:** `Function` | **Ordinal:** `1177` | **RVA:** `0xC5160` | **CC:** `stdcall` | **x86 stack:** `12B`
 
-Executes RPC/NDR marshaling `client context unmarshall` operation in `rpcrt4.dll`; delegates to `rpcrt4!NDRCContextUnmarshallInternal`, `rpcrt4!RpcRaiseException`.
+Routine `NdrClientContextUnmarshall` in the Microsoft RPC and NDR marshaling runtime (`rpcrt4.dll`) implements client context unmarshall; invokes `rpcrt4!NDRCContextUnmarshallInternal`, `rpcrt4!RpcRaiseException`.
 
 - **Internal Behavior / Modes:** Executes 1 conditional branch(es) and 0 loop(s) across ~22 decompiled lines.
 - **Direct Callees:** `rpcrt4!NDRCContextUnmarshallInternal`, `rpcrt4!RpcRaiseException`
@@ -3850,7 +3850,7 @@ if (auto res = CbNt::Layers::RpcRt4::InvokeNdrClientContextUnmarshall(nullptr, n
 
 **Kind:** `Function` | **Ordinal:** `1178` | **RVA:** `0x88C20` | **CC:** `stdcall` | **x86 stack:** `16B`
 
-Executes RPC/NDR marshaling `client initialize` operation in `rpcrt4.dll`; operates directly in `rpcrt4.dll` with `4` parameter(s).
+Routine `NdrClientInitialize` in the Microsoft RPC and NDR marshaling runtime (`rpcrt4.dll`) implements client initialize, taking 4 argument(s) including `pRpcMsg`, `pStubMsg`, `pStubDescriptor`.
 
 - **Internal Behavior / Modes:** Straight-line execution (~49 decompiled lines, zero internal branches).
 - **Signature:** `void CBNT_WINAPI NdrClientInitialize(void* pRpcMsg, void* pStubMsg, void* pStubDescriptor, std::uint32_t procNum)`
@@ -3872,7 +3872,7 @@ if (auto res = CbNt::Layers::RpcRt4::InvokeNdrClientInitialize(nullptr, nullptr,
 
 **Kind:** `Function` | **Ordinal:** `1179` | **RVA:** `0x887D0` | **CC:** `stdcall` | **x86 stack:** `16B`
 
-Executes RPC/NDR marshaling `client initialize new` operation in `rpcrt4.dll`; delegates to `rpcrt4!RpcRaiseException` (use the RpcRaiseException function to raise an exception).
+Routine `NdrClientInitializeNew` in the Microsoft RPC and NDR marshaling runtime (`rpcrt4.dll`) implements client initialize new; invokes `rpcrt4!RpcRaiseException`.
 
 - **Internal Behavior / Modes:** Validates nullable/required pointer parameter(s) before body execution.
 - **Direct Callees:** `rpcrt4!RpcRaiseException`
@@ -3919,7 +3919,7 @@ if (auto res = CbNt::Layers::RpcRt4::InvokeNdrComplexArrayBufferSize(nullptr, nu
 
 **Kind:** `Function` | **Ordinal:** `1181` | **RVA:** `0x51AE0` | **CC:** `stdcall` | **x86 stack:** `12B`
 
-Executes RPC/NDR marshaling `complex array free` operation in `rpcrt4.dll`; delegates to `rpcrt4!NdrpComputeConformance`, `rpcrt4!NdrpMemoryIncrement`, `rpcrt4!NdrConformantArrayFree`, `rpcrt4!NdrPointerFree`.
+Routine `NdrComplexArrayFree` in the Microsoft RPC and NDR marshaling runtime (`rpcrt4.dll`) implements complex array free; invokes `rpcrt4!NdrpComputeConformance`, `rpcrt4!NdrpMemoryIncrement`, `rpcrt4!NdrConformantArrayFree`.
 
 - **Internal Behavior / Modes:** Validates nullable/required pointer parameter(s) before body execution.
 - **Direct Callees:** `rpcrt4!NdrpComputeConformance`, `rpcrt4!NdrpMemoryIncrement`, `rpcrt4!NdrConformantArrayFree`, `rpcrt4!NdrPointerFree`, `rpcrt4!NdrpComputeVariance`
@@ -3966,7 +3966,7 @@ if (res.has_value() && (*res != nullptr)) { /* consume *res */ }
 
 **Kind:** `Function` | **Ordinal:** `1183` | **RVA:** `0x57B20` | **CC:** `stdcall`
 
-Executes RPC/NDR marshaling `complex array memory size` operation in `rpcrt4.dll`; delegates to `rpcrt4!NdrpComplexArrayMemorySize`, `rpcrt4!NdrComplexArrayMemorySize`, `rpcrt4!RpcRaiseException`.
+Routine `NdrComplexArrayMemorySize` in the Microsoft RPC and NDR marshaling runtime (`rpcrt4.dll`) implements complex array memory size; invokes `rpcrt4!NdrpComplexArrayMemorySize`, `rpcrt4!NdrComplexArrayMemorySize`, `rpcrt4!RpcRaiseException`.
 
 - **Internal Behavior / Modes:** Validates nullable/required pointer parameter(s) before body execution.
 - **Direct Callees:** `rpcrt4!NdrpComplexArrayMemorySize`, `rpcrt4!NdrComplexArrayMemorySize`, `rpcrt4!RpcRaiseException`
@@ -4038,7 +4038,7 @@ if (auto res = CbNt::Layers::RpcRt4::InvokeNdrComplexStructBufferSize(nullptr, n
 
 **Kind:** `Function` | **Ordinal:** `1186` | **RVA:** `0x50F20` | **CC:** `stdcall` | **x86 stack:** `12B`
 
-Executes RPC/NDR marshaling `complex struct free` operation in `rpcrt4.dll`; delegates to `rpcrt4!NdrConformantArrayFree`, `rpcrt4!NdrpMemoryIncrement`, `rpcrt4!RpcRaiseException`, `rpcrt4!EnQueueElement<NDR_POINTER_CONTEXT<...>,NDR_FREE_POINTER`.
+Routine `NdrComplexStructFree` in the Microsoft RPC and NDR marshaling runtime (`rpcrt4.dll`) implements complex struct free; invokes `rpcrt4!NdrConformantArrayFree`, `rpcrt4!NdrpMemoryIncrement`, `rpcrt4!RpcRaiseException`.
 
 - **Internal Behavior / Modes:** Validates nullable/required pointer parameter(s) before body execution.
 - **Direct Callees:** `rpcrt4!NdrConformantArrayFree`, `rpcrt4!NdrpMemoryIncrement`, `rpcrt4!RpcRaiseException`, `rpcrt4!EnQueueElement<NDR_POINTER_CONTEXT<...>,NDR_FREE_POINTER`, `rpcrt4!NdrComplexArrayFree`, `rpcrt4!NdrSupplementFree`, `rpcrt4!NdrFullPointerFree`
@@ -4084,7 +4084,7 @@ if (res.has_value() && (*res != nullptr)) { /* consume *res */ }
 
 **Kind:** `Function` | **Ordinal:** `1188` | **RVA:** `0x66F60` | **CC:** `stdcall` | **x86 stack:** `8B`
 
-Executes RPC/NDR marshaling `complex struct memory size` operation in `rpcrt4.dll`; delegates to `rpcrt4!RpcRaiseException`, `rpcrt4!NdrSimpleStructMemorySize`, `rpcrt4!NdrpLoadNdrOleExtension`, `rpcrt4!NdrUserMarshalMemorySize`.
+Routine `NdrComplexStructMemorySize` in the Microsoft RPC and NDR marshaling runtime (`rpcrt4.dll`) implements complex struct memory size; invokes `rpcrt4!RpcRaiseException`, `rpcrt4!NdrSimpleStructMemorySize`, `rpcrt4!NdrpLoadNdrOleExtension`.
 
 - **Internal Behavior / Modes:** Validates nullable/required pointer parameter(s) before body execution.
 - **Direct Callees:** `rpcrt4!RpcRaiseException`, `rpcrt4!NdrSimpleStructMemorySize`, `rpcrt4!NdrpLoadNdrOleExtension`, `rpcrt4!NdrUserMarshalMemorySize`, `rpcrt4!NdrNonEncapsulatedUnionMemorySize`, `rpcrt4!NdrComplexStructMemorySize`, `rpcrt4!FixWireRepForDComVerGTE54`, `rpcrt4!NdrpArrayDimensions`, `rpcrt4!EnQueueElement<NDR_POINTER_CONTEXT<...>,NDR_MEMSIZE_POIN`, `rpcrt4!NdrFullPointerQueryRefId`
@@ -4156,7 +4156,7 @@ if (auto res = CbNt::Layers::RpcRt4::InvokeNdrConformantArrayBufferSize(nullptr,
 
 **Kind:** `Function` | **Ordinal:** `1191` | **RVA:** `0x4F320` | **CC:** `stdcall` | **x86 stack:** `12B`
 
-Executes RPC/NDR marshaling `conformant array free` operation in `rpcrt4.dll`; delegates to `rpcrt4!NdrpComputeConformance`, `rpcrt4!NdrpEmbeddedPointerFree`.
+Routine `NdrConformantArrayFree` in the Microsoft RPC and NDR marshaling runtime (`rpcrt4.dll`) implements conformant array free; invokes `rpcrt4!NdrpComputeConformance`, `rpcrt4!NdrpEmbeddedPointerFree`.
 
 - **Internal Behavior / Modes:** Validates nullable/required pointer parameter(s) before body execution.
 - **Direct Callees:** `rpcrt4!NdrpComputeConformance`, `rpcrt4!NdrpEmbeddedPointerFree`
@@ -4202,7 +4202,7 @@ if (res.has_value() && (*res != nullptr)) { /* consume *res */ }
 
 **Kind:** `Function` | **Ordinal:** `1193` | **RVA:** `0x91B20` | **CC:** `stdcall` | **x86 stack:** `8B`
 
-Executes RPC/NDR marshaling `conformant array memory size` operation in `rpcrt4.dll`; delegates to `rpcrt4!NdrpConformantArrayMemorySize`, `rpcrt4!RpcRaiseException`.
+Routine `NdrConformantArrayMemorySize` in the Microsoft RPC and NDR marshaling runtime (`rpcrt4.dll`) implements conformant array memory size; invokes `rpcrt4!NdrpConformantArrayMemorySize`, `rpcrt4!RpcRaiseException`.
 
 - **Internal Behavior / Modes:** Executes 1 conditional branch(es) and 0 loop(s) across ~17 decompiled lines.
 - **Direct Callees:** `rpcrt4!NdrpConformantArrayMemorySize`, `rpcrt4!RpcRaiseException`
@@ -4295,7 +4295,7 @@ if (res.has_value() && (*res != nullptr)) { /* consume *res */ }
 
 **Kind:** `Function` | **Ordinal:** `1197` | **RVA:** `0x903A0` | **CC:** `stdcall` | **x86 stack:** `8B`
 
-Executes RPC/NDR marshaling `conformant string memory size` operation in `rpcrt4.dll`; delegates to `rpcrt4!NdrpConformantStringMemorySize`, `rpcrt4!RpcRaiseException`.
+Routine `NdrConformantStringMemorySize` in the Microsoft RPC and NDR marshaling runtime (`rpcrt4.dll`) implements conformant string memory size; invokes `rpcrt4!NdrpConformantStringMemorySize`, `rpcrt4!RpcRaiseException`.
 
 - **Internal Behavior / Modes:** Validates nullable/required pointer parameter(s) before body execution.
 - **Direct Callees:** `rpcrt4!NdrpConformantStringMemorySize`, `rpcrt4!RpcRaiseException`
@@ -4343,7 +4343,7 @@ if (res.has_value() && (*res != nullptr)) { /* consume *res */ }
 
 **Kind:** `Function` | **Ordinal:** `1199` | **RVA:** `0x54750` | **CC:** `stdcall` | **x86 stack:** `12B`
 
-Executes RPC/NDR marshaling `conformant struct buffer size` operation in `rpcrt4.dll`; delegates to `rpcrt4!NdrpComputeConformance`, `rpcrt4!RpcRaiseException`, `rpcrt4!NdrpEmbeddedPointerBufferSize`.
+Routine `NdrConformantStructBufferSize` in the Microsoft RPC and NDR marshaling runtime (`rpcrt4.dll`) implements conformant struct buffer size; invokes `rpcrt4!NdrpComputeConformance`, `rpcrt4!RpcRaiseException`, `rpcrt4!NdrpEmbeddedPointerBufferSize`.
 
 - **Internal Behavior / Modes:** Validates nullable/required pointer parameter(s) before body execution.
 - **Direct Callees:** `rpcrt4!NdrpComputeConformance`, `rpcrt4!RpcRaiseException`, `rpcrt4!NdrpEmbeddedPointerBufferSize`
@@ -4365,7 +4365,7 @@ if (auto res = CbNt::Layers::RpcRt4::InvokeNdrConformantStructBufferSize(nullptr
 
 **Kind:** `Function` | **Ordinal:** `1200` | **RVA:** `0xC3B00` | **CC:** `stdcall` | **x86 stack:** `12B`
 
-Executes RPC/NDR marshaling `conformant struct free` operation in `rpcrt4.dll`; delegates to `rpcrt4!NdrpComputeConformance`, `rpcrt4!NdrpEmbeddedPointerFree`.
+Routine `NdrConformantStructFree` in the Microsoft RPC and NDR marshaling runtime (`rpcrt4.dll`) implements conformant struct free; invokes `rpcrt4!NdrpComputeConformance`, `rpcrt4!NdrpEmbeddedPointerFree`.
 
 - **Internal Behavior / Modes:** Executes 2 conditional branch(es) and 0 loop(s) across ~19 decompiled lines.
 - **Direct Callees:** `rpcrt4!NdrpComputeConformance`, `rpcrt4!NdrpEmbeddedPointerFree`
@@ -4387,7 +4387,7 @@ if (auto res = CbNt::Layers::RpcRt4::InvokeNdrConformantStructFree(nullptr, null
 
 **Kind:** `Function` | **Ordinal:** `1201` | **RVA:** `0x88510` | **CC:** `stdcall` | **x86 stack:** `12B`
 
-Executes RPC/NDR marshaling `conformant struct marshall` operation in `rpcrt4.dll`; delegates to `rpcrt4!NdrpComputeConformance`, `ntdll!memmove`, `rpcrt4!NdrpEmbeddedPointerMarshall`.
+Routine `NdrConformantStructMarshall` in the Microsoft RPC and NDR marshaling runtime (`rpcrt4.dll`) implements conformant struct marshall; invokes `rpcrt4!NdrpComputeConformance`, `ntdll!memmove`, `rpcrt4!NdrpEmbeddedPointerMarshall`.
 
 - **Internal Behavior / Modes:** Validates nullable/required pointer parameter(s) before body execution.
 - **Direct Callees:** `rpcrt4!NdrpComputeConformance`, `ntdll!memmove`, `rpcrt4!NdrpEmbeddedPointerMarshall`
@@ -4410,7 +4410,7 @@ if (res.has_value() && (*res != nullptr)) { /* consume *res */ }
 
 **Kind:** `Function` | **Ordinal:** `1202` | **RVA:** `0x5B5C0` | **CC:** `stdcall` | **x86 stack:** `8B`
 
-Executes RPC/NDR marshaling `conformant struct memory size` operation in `rpcrt4.dll`; delegates to `rpcrt4!NdrpCheckBound`, `rpcrt4!NdrpConformanceRangeSizeCheck`, `rpcrt4!MultiplyWithOverflowCheck`, `rpcrt4!RpcRaiseException`.
+Routine `NdrConformantStructMemorySize` in the Microsoft RPC and NDR marshaling runtime (`rpcrt4.dll`) implements conformant struct memory size; invokes `rpcrt4!NdrpCheckBound`, `rpcrt4!NdrpConformanceRangeSizeCheck`, `rpcrt4!MultiplyWithOverflowCheck`.
 
 - **Internal Behavior / Modes:** Validates nullable/required pointer parameter(s) before body execution.
 - **Direct Callees:** `rpcrt4!NdrpCheckBound`, `rpcrt4!NdrpConformanceRangeSizeCheck`, `rpcrt4!MultiplyWithOverflowCheck`, `rpcrt4!RpcRaiseException`, `rpcrt4!NdrpEmbeddedPointerMemorySize`
@@ -4432,7 +4432,7 @@ if (res.has_value()) { /* consume *res */ }
 
 **Kind:** `Function` | **Ordinal:** `1203` | **RVA:** `0x59960` | **CC:** `stdcall` | **x86 stack:** `16B`
 
-Executes RPC/NDR marshaling `conformant struct unmarshall` operation in `rpcrt4.dll`; delegates to `rpcrt4!NdrpValidateCorrelatedValue`, `ntdll!memmove`, `rpcrt4!RpcRaiseException`, `rpcrt4!NdrConformantStructComputeConformanceSetup`.
+Routine `NdrConformantStructUnmarshall` in the Microsoft RPC and NDR marshaling runtime (`rpcrt4.dll`) implements conformant struct unmarshall; invokes `rpcrt4!NdrpValidateCorrelatedValue`, `ntdll!memmove`, `rpcrt4!RpcRaiseException`.
 
 - **Internal Behavior / Modes:** Reads process state from `PEB` (`NtCurrentPeb()`); Checks flag/bitmask branch(es): `uFlags2 & 0x11`.
 - **Direct Callees:** `rpcrt4!NdrpValidateCorrelatedValue`, `ntdll!memmove`, `rpcrt4!RpcRaiseException`, `rpcrt4!NdrConformantStructComputeConformanceSetup`, `rpcrt4!NdrpValidateComputeConformanceValue`, `rpcrt4!NdrFullPointerInsertRefId`, `rpcrt4!NdrpAddCorrelationData`, `rpcrt4!NdrpCheckClientTopLevelConformance`, `rpcrt4!NdrpUserMemoryValidate`, `rpcrt4!NdrpEmbeddedPointerUnmarshall`
@@ -4457,7 +4457,7 @@ if (res.has_value() && (*res != nullptr)) { /* consume *res */ }
 
 **Kind:** `Function` | **Ordinal:** `1204` | **RVA:** `0x946A0` | **CC:** `stdcall` | **x86 stack:** `12B`
 
-Executes RPC/NDR marshaling `conformant varying array buffer size` operation in `rpcrt4.dll`; delegates to `rpcrt4!RpcRaiseException`, `rpcrt4!NdrpConformantVaryingArrayBufferSize`.
+Routine `NdrConformantVaryingArrayBufferSize` in the Microsoft RPC and NDR marshaling runtime (`rpcrt4.dll`) implements conformant varying array buffer size; invokes `rpcrt4!RpcRaiseException`, `rpcrt4!NdrpConformantVaryingArrayBufferSize`.
 
 - **Internal Behavior / Modes:** Executes 2 conditional branch(es) and 0 loop(s) across ~24 decompiled lines.
 - **Direct Callees:** `rpcrt4!RpcRaiseException`, `rpcrt4!NdrpConformantVaryingArrayBufferSize`
@@ -4479,7 +4479,7 @@ if (auto res = CbNt::Layers::RpcRt4::InvokeNdrConformantVaryingArrayBufferSize(n
 
 **Kind:** `Function` | **Ordinal:** `1205` | **RVA:** `0x92130` | **CC:** `stdcall` | **x86 stack:** `12B`
 
-Executes RPC/NDR marshaling `conformant varying array free` operation in `rpcrt4.dll`; delegates to `rpcrt4!NdrpComputeConformance`, `rpcrt4!NdrpComputeVariance`, `rpcrt4!NdrpEmbeddedPointerFree`.
+Routine `NdrConformantVaryingArrayFree` in the Microsoft RPC and NDR marshaling runtime (`rpcrt4.dll`) implements conformant varying array free; invokes `rpcrt4!NdrpComputeConformance`, `rpcrt4!NdrpComputeVariance`, `rpcrt4!NdrpEmbeddedPointerFree`.
 
 - **Internal Behavior / Modes:** Validates nullable/required pointer parameter(s) before body execution.
 - **Direct Callees:** `rpcrt4!NdrpComputeConformance`, `rpcrt4!NdrpComputeVariance`, `rpcrt4!NdrpEmbeddedPointerFree`
@@ -4501,7 +4501,7 @@ if (auto res = CbNt::Layers::RpcRt4::InvokeNdrConformantVaryingArrayFree(nullptr
 
 **Kind:** `Function` | **Ordinal:** `1206` | **RVA:** `0x82160` | **CC:** `stdcall` | **x86 stack:** `12B`
 
-Executes RPC/NDR marshaling `conformant varying array marshall` operation in `rpcrt4.dll`; delegates to `rpcrt4!NdrpConformantVaryingArrayMarshall`.
+Routine `NdrConformantVaryingArrayMarshall` in the Microsoft RPC and NDR marshaling runtime (`rpcrt4.dll`) implements conformant varying array marshall; invokes `rpcrt4!NdrpConformantVaryingArrayMarshall`.
 
 - **Internal Behavior / Modes:** Straight-line execution (~16 decompiled lines, zero internal branches).
 - **Direct Callees:** `rpcrt4!NdrpConformantVaryingArrayMarshall`
@@ -4524,7 +4524,7 @@ if (res.has_value() && (*res != nullptr)) { /* consume *res */ }
 
 **Kind:** `Function` | **Ordinal:** `1207` | **RVA:** `0xA5A90` | **CC:** `stdcall` | **x86 stack:** `8B`
 
-Executes RPC/NDR marshaling `conformant varying array memory size` operation in `rpcrt4.dll`; delegates to `rpcrt4!NdrpConformantVaryingArrayMemorySize`, `rpcrt4!RpcRaiseException`.
+Routine `NdrConformantVaryingArrayMemorySize` in the Microsoft RPC and NDR marshaling runtime (`rpcrt4.dll`) implements conformant varying array memory size; invokes `rpcrt4!NdrpConformantVaryingArrayMemorySize`, `rpcrt4!RpcRaiseException`.
 
 - **Internal Behavior / Modes:** Executes 1 conditional branch(es) and 0 loop(s) across ~17 decompiled lines.
 - **Direct Callees:** `rpcrt4!NdrpConformantVaryingArrayMemorySize`, `rpcrt4!RpcRaiseException`
@@ -4546,7 +4546,7 @@ if (res.has_value()) { /* consume *res */ }
 
 **Kind:** `Function` | **Ordinal:** `1208` | **RVA:** `0x5B1B0` | **CC:** `stdcall` | **x86 stack:** `16B`
 
-Executes RPC/NDR marshaling `conformant varying array unmarshall` operation in `rpcrt4.dll`; delegates to `rpcrt4!NdrpConformantVaryingArrayUnmarshall`, `rpcrt4!MultiplyWithOverflowCheck`, `rpcrt4!NdrpUserMemoryValidate`, `rpcrt4!NdrFullPointerInsertRefId`.
+Routine `NdrConformantVaryingArrayUnmarshall` in the Microsoft RPC and NDR marshaling runtime (`rpcrt4.dll`) implements conformant varying array unmarshall; invokes `rpcrt4!NdrpConformantVaryingArrayUnmarshall`, `rpcrt4!MultiplyWithOverflowCheck`, `rpcrt4!NdrpUserMemoryValidate`.
 
 - **Internal Behavior / Modes:** Validates nullable/required pointer parameter(s) before body execution.
 - **Direct Callees:** `rpcrt4!NdrpConformantVaryingArrayUnmarshall`, `rpcrt4!MultiplyWithOverflowCheck`, `rpcrt4!NdrpUserMemoryValidate`, `rpcrt4!NdrFullPointerInsertRefId`, `rpcrt4!RpcRaiseException`
@@ -4571,7 +4571,7 @@ if (res.has_value() && (*res != nullptr)) { /* consume *res */ }
 
 **Kind:** `Function` | **Ordinal:** `1209` | **RVA:** `0xC4380` | **CC:** `stdcall` | **x86 stack:** `12B`
 
-Executes RPC/NDR marshaling `conformant varying struct buffer size` operation in `rpcrt4.dll`; delegates to `rpcrt4!NdrpEmbeddedPointerBufferSize`, `rpcrt4!RpcRaiseException`.
+Routine `NdrConformantVaryingStructBufferSize` in the Microsoft RPC and NDR marshaling runtime (`rpcrt4.dll`) implements conformant varying struct buffer size; invokes `rpcrt4!NdrpEmbeddedPointerBufferSize`, `rpcrt4!RpcRaiseException`.
 
 - **Internal Behavior / Modes:** Validates nullable/required pointer parameter(s) before body execution.
 - **Direct Callees:** `rpcrt4!NdrpEmbeddedPointerBufferSize`, `rpcrt4!RpcRaiseException`
@@ -4593,7 +4593,7 @@ if (auto res = CbNt::Layers::RpcRt4::InvokeNdrConformantVaryingStructBufferSize(
 
 **Kind:** `Function` | **Ordinal:** `1210` | **RVA:** `0xC3B70` | **CC:** `stdcall` | **x86 stack:** `12B`
 
-Executes RPC/NDR marshaling `conformant varying struct free` operation in `rpcrt4.dll`; delegates to `rpcrt4!NdrpComputeConformance`, `rpcrt4!NdrpComputeVariance`, `rpcrt4!NdrpEmbeddedPointerFree`.
+Routine `NdrConformantVaryingStructFree` in the Microsoft RPC and NDR marshaling runtime (`rpcrt4.dll`) implements conformant varying struct free; invokes `rpcrt4!NdrpComputeConformance`, `rpcrt4!NdrpComputeVariance`, `rpcrt4!NdrpEmbeddedPointerFree`.
 
 - **Internal Behavior / Modes:** Executes 3 conditional branch(es) and 0 loop(s) across ~28 decompiled lines.
 - **Direct Callees:** `rpcrt4!NdrpComputeConformance`, `rpcrt4!NdrpComputeVariance`, `rpcrt4!NdrpEmbeddedPointerFree`
@@ -4615,7 +4615,7 @@ if (auto res = CbNt::Layers::RpcRt4::InvokeNdrConformantVaryingStructFree(nullpt
 
 **Kind:** `Function` | **Ordinal:** `1211` | **RVA:** `0xC3E30` | **CC:** `stdcall` | **x86 stack:** `12B`
 
-Executes RPC/NDR marshaling `conformant varying struct marshall` operation in `rpcrt4.dll`; delegates to `ntdll!memmove`, `rpcrt4!NdrpConformantVaryingArrayMarshall`, `rpcrt4!NdrpConformantStringMarshall`, `rpcrt4!NdrpEmbeddedPointerMarshall`.
+Routine `NdrConformantVaryingStructMarshall` in the Microsoft RPC and NDR marshaling runtime (`rpcrt4.dll`) implements conformant varying struct marshall; invokes `ntdll!memmove`, `rpcrt4!NdrpConformantVaryingArrayMarshall`, `rpcrt4!NdrpConformantStringMarshall`.
 
 - **Internal Behavior / Modes:** Validates nullable/required pointer parameter(s) before body execution.
 - **Direct Callees:** `ntdll!memmove`, `rpcrt4!NdrpConformantVaryingArrayMarshall`, `rpcrt4!NdrpConformantStringMarshall`, `rpcrt4!NdrpEmbeddedPointerMarshall`
@@ -4638,7 +4638,7 @@ if (res.has_value() && (*res != nullptr)) { /* consume *res */ }
 
 **Kind:** `Function` | **Ordinal:** `1212` | **RVA:** `0xC7EE0` | **CC:** `stdcall` | **x86 stack:** `8B`
 
-Executes RPC/NDR marshaling `conformant varying struct memory size` operation in `rpcrt4.dll`; delegates to `rpcrt4!NdrpConformantVaryingArrayMemorySize`, `rpcrt4!NdrpConformantStringMemorySize`, `rpcrt4!NdrpEmbeddedPointerMemorySize`, `rpcrt4!RpcRaiseException`.
+Routine `NdrConformantVaryingStructMemorySize` in the Microsoft RPC and NDR marshaling runtime (`rpcrt4.dll`) implements conformant varying struct memory size; invokes `rpcrt4!NdrpConformantVaryingArrayMemorySize`, `rpcrt4!NdrpConformantStringMemorySize`, `rpcrt4!NdrpEmbeddedPointerMemorySize`.
 
 - **Internal Behavior / Modes:** Validates nullable/required pointer parameter(s) before body execution.
 - **Direct Callees:** `rpcrt4!NdrpConformantVaryingArrayMemorySize`, `rpcrt4!NdrpConformantStringMemorySize`, `rpcrt4!NdrpEmbeddedPointerMemorySize`, `rpcrt4!RpcRaiseException`
@@ -4660,7 +4660,7 @@ if (res.has_value()) { /* consume *res */ }
 
 **Kind:** `Function` | **Ordinal:** `1213` | **RVA:** `0xC51C0` | **CC:** `stdcall` | **x86 stack:** `16B`
 
-Executes RPC/NDR marshaling `conformant varying struct unmarshall` operation in `rpcrt4.dll`; delegates to `rpcrt4!NdrConformantVaryingStructComputeConformanceSetup`, `rpcrt4!NdrpCheckBound`, `rpcrt4!NdrpCheckCorrelation`, `rpcrt4!MultiplyWithOverflowCheck`.
+Routine `NdrConformantVaryingStructUnmarshall` in the Microsoft RPC and NDR marshaling runtime (`rpcrt4.dll`) implements conformant varying struct unmarshall; invokes `rpcrt4!NdrConformantVaryingStructComputeConformanceSetup`, `rpcrt4!NdrpCheckBound`, `rpcrt4!NdrpCheckCorrelation`.
 
 - **Internal Behavior / Modes:** Checks flag/bitmask branch(es): `uFlags2 & 0x11`; Consults Windows feature-staging gate (`Feature_*` / WIL).
 - **Direct Callees:** `rpcrt4!NdrConformantVaryingStructComputeConformanceSetup`, `rpcrt4!NdrpCheckBound`, `rpcrt4!NdrpCheckCorrelation`, `rpcrt4!MultiplyWithOverflowCheck`, `rpcrt4!Feature_4038823224__private_IsEnabledDeviceUsageNoInline`, `rpcrt4!NdrpGetDisableClientHardeningAndLog`, `rpcrt4!NdrpCheckClientTopLevelConformance`, `rpcrt4!NdrpValidateComputeConformanceValue`, `rpcrt4!NdrpStringStructLen`, `rpcrt4!NdrpGetLHBackwardCompatOption`
@@ -4753,7 +4753,7 @@ if (auto res = CbNt::Layers::RpcRt4::InvokeNdrConvert(nullptr, nullptr); !res.ha
 
 **Kind:** `Function` | **Ordinal:** `1217` | **RVA:** `0x77120` | **CC:** `stdcall` | **x86 stack:** `12B`
 
-Converts 2 within the RPC/NDR marshaling; delegates to `rpcrt4!NdrSimpleTypeConvert`.
+Routine `NdrConvert2` in the Microsoft RPC and NDR marshaling runtime (`rpcrt4.dll`) implements convert 2; invokes `rpcrt4!NdrSimpleTypeConvert`.
 
 - **Internal Behavior / Modes:** Checks flag/bitmask branch(es): `pFormat & 0x800`; Validates nullable/required pointer parameter(s) before body execution.
 - **Direct Callees:** `rpcrt4!NdrSimpleTypeConvert`
@@ -4776,7 +4776,7 @@ if (auto res = CbNt::Layers::RpcRt4::InvokeNdrConvert2(nullptr, nullptr, 0); !re
 
 **Kind:** `Function` | **Ordinal:** `1218` | **RVA:** `0x896F0` | **CC:** `stdcall` | **x86 stack:** `4B`
 
-Executes RPC/NDR marshaling `correlation free` operation in `rpcrt4.dll`; delegates to `rpcrt4!FreeWrapper`.
+Routine `NdrCorrelationFree` in the Microsoft RPC and NDR marshaling runtime (`rpcrt4.dll`) implements correlation free; invokes `rpcrt4!FreeWrapper`.
 
 - **Internal Behavior / Modes:** Validates nullable/required pointer parameter(s) before body execution.
 - **Direct Callees:** `rpcrt4!FreeWrapper`
@@ -4797,7 +4797,7 @@ if (auto res = CbNt::Layers::RpcRt4::InvokeNdrCorrelationFree(nullptr); !res.has
 
 **Kind:** `Function` | **Ordinal:** `1219` | **RVA:** `0x852B0` | **CC:** `stdcall` | **x86 stack:** `16B`
 
-Executes RPC/NDR marshaling `correlation initialize` operation in `rpcrt4.dll`; invoked by `combase!NdrpBeginDcomAsyncClientCall`, `combase!NdrpFinishDcomAsyncClientCall`, `combase!NdrDcomAsyncStubCall`.
+Routine `NdrCorrelationInitialize` in the Microsoft RPC and NDR marshaling runtime (`rpcrt4.dll`) implements correlation initialize; is called by `combase!NdrpBeginDcomAsyncClientCall`, `combase!NdrpFinishDcomAsyncClientCall`.
 
 - **Internal Behavior / Modes:** Executes 1 conditional branch(es) and 0 loop(s) across ~21 decompiled lines.
 - **Callers (8 across corpus):** `combase!NdrpBeginDcomAsyncClientCall`, `combase!NdrpFinishDcomAsyncClientCall`, `combase!NdrDcomAsyncStubCall`, `ole32!CallFrame::GetMarshalSizeMax`, `ole32!CallFrame::Marshal`, `ole32!CallFrame::Unmarshal`
@@ -4820,7 +4820,7 @@ if (auto res = CbNt::Layers::RpcRt4::InvokeNdrCorrelationInitialize(nullptr, nul
 
 **Kind:** `Function` | **Ordinal:** `1220` | **RVA:** `0x8C560` | **CC:** `stdcall` | **x86 stack:** `4B`
 
-Executes RPC/NDR marshaling `correlation pass` operation in `rpcrt4.dll`; delegates to `rpcrt4!NdrpValidateCorrelatedValue`.
+Routine `NdrCorrelationPass` in the Microsoft RPC and NDR marshaling runtime (`rpcrt4.dll`) implements correlation pass; invokes `rpcrt4!NdrpValidateCorrelatedValue`.
 
 - **Internal Behavior / Modes:** Executes 1 conditional branch(es) and 1 loop(s) across ~28 decompiled lines.
 - **Direct Callees:** `rpcrt4!NdrpValidateCorrelatedValue`
@@ -4840,7 +4840,7 @@ if (auto res = CbNt::Layers::RpcRt4::InvokeNdrCorrelationPass(nullptr); !res.has
 
 **Kind:** `Function` | **Ordinal:** `1221` | **RVA:** `0xC5FB0` | **CC:** `stdcall` | **x86 stack:** `8B`
 
-Creates server interface from stub within the RPC/NDR marshaling; delegates to `rpcrt4!NdrpLoadNdrOleExtension`.
+Routine `NdrCreateServerInterfaceFromStub` in the Microsoft RPC and NDR marshaling runtime (`rpcrt4.dll`) creates server interface from stub; invokes `rpcrt4!NdrpLoadNdrOleExtension`.
 
 - **Internal Behavior / Modes:** Validates nullable/required pointer parameter(s) before body execution.
 - **Direct Callees:** `rpcrt4!NdrpLoadNdrOleExtension`
@@ -4886,7 +4886,7 @@ if (auto fn = CbNt::Layers::RpcRt4::ResolveNdrDcomAsyncClientCall(); fn.has_valu
 
 **Kind:** `Function` | **Ordinal:** `1223` | **RVA:** `0xC6080` | **CC:** `stdcall` | **x86 stack:** `16B`
 
-Executes RPC/NDR marshaling `dcom async stub call` operation in `rpcrt4.dll`; delegates to `rpcrt4!NdrpLoadNdrOleExtension`.
+Routine `NdrDcomAsyncStubCall` in the Microsoft RPC and NDR marshaling runtime (`rpcrt4.dll`) implements dcom async stub call; invokes `rpcrt4!NdrpLoadNdrOleExtension`.
 
 - **Internal Behavior / Modes:** Validates nullable/required pointer parameter(s) before body execution.
 - **Direct Callees:** `rpcrt4!NdrpLoadNdrOleExtension`
@@ -5012,7 +5012,7 @@ if (res.has_value() && (*res != 0)) { /* consume *res */ }
 
 **Kind:** `Function` | **Ordinal:** `1228` | **RVA:** `0xA62D0` | **CC:** `stdcall` | **x86 stack:** `12B`
 
-Executes RPC/NDR marshaling `encapsulated union buffer size` operation in `rpcrt4.dll`; delegates to `rpcrt4!RpcRaiseException`, `rpcrt4!NdrpUnionBufferSize`.
+Routine `NdrEncapsulatedUnionBufferSize` in the Microsoft RPC and NDR marshaling runtime (`rpcrt4.dll`) implements encapsulated union buffer size; invokes `rpcrt4!RpcRaiseException`, `rpcrt4!NdrpUnionBufferSize`.
 
 - **Internal Behavior / Modes:** Executes 1 conditional branch(es) and 0 loop(s) across ~52 decompiled lines.
 - **Direct Callees:** `rpcrt4!RpcRaiseException`, `rpcrt4!NdrpUnionBufferSize`
@@ -5034,7 +5034,7 @@ if (auto res = CbNt::Layers::RpcRt4::InvokeNdrEncapsulatedUnionBufferSize(nullpt
 
 **Kind:** `Function` | **Ordinal:** `1229` | **RVA:** `0xC3C10` | **CC:** `stdcall` | **x86 stack:** `12B`
 
-Executes RPC/NDR marshaling `encapsulated union free` operation in `rpcrt4.dll`; delegates to `rpcrt4!RpcRaiseException`, `rpcrt4!NdrpUnionFree`.
+Routine `NdrEncapsulatedUnionFree` in the Microsoft RPC and NDR marshaling runtime (`rpcrt4.dll`) implements encapsulated union free; invokes `rpcrt4!RpcRaiseException`, `rpcrt4!NdrpUnionFree`.
 
 - **Internal Behavior / Modes:** Validates nullable/required pointer parameter(s) before body execution.
 - **Direct Callees:** `rpcrt4!RpcRaiseException`, `rpcrt4!NdrpUnionFree`
@@ -5056,7 +5056,7 @@ if (auto res = CbNt::Layers::RpcRt4::InvokeNdrEncapsulatedUnionFree(nullptr, nul
 
 **Kind:** `Function` | **Ordinal:** `1230` | **RVA:** `0xA6370` | **CC:** `stdcall` | **x86 stack:** `12B`
 
-Executes RPC/NDR marshaling `encapsulated union marshall` operation in `rpcrt4.dll`; delegates to `rpcrt4!RpcRaiseException`, `rpcrt4!NdrpUnionMarshall`.
+Routine `NdrEncapsulatedUnionMarshall` in the Microsoft RPC and NDR marshaling runtime (`rpcrt4.dll`) implements encapsulated union marshall; invokes `rpcrt4!RpcRaiseException`, `rpcrt4!NdrpUnionMarshall`.
 
 - **Internal Behavior / Modes:** Executes 6 conditional branch(es) and 0 loop(s) across ~55 decompiled lines.
 - **Direct Callees:** `rpcrt4!RpcRaiseException`, `rpcrt4!NdrpUnionMarshall`
@@ -5079,7 +5079,7 @@ if (res.has_value() && (*res != nullptr)) { /* consume *res */ }
 
 **Kind:** `Function` | **Ordinal:** `1231` | **RVA:** `0xA8C50` | **CC:** `stdcall` | **x86 stack:** `8B`
 
-Executes RPC/NDR marshaling `encapsulated union memory size` operation in `rpcrt4.dll`; delegates to `rpcrt4!RpcRaiseException`, `rpcrt4!NdrpUnionMemorySize`.
+Routine `NdrEncapsulatedUnionMemorySize` in the Microsoft RPC and NDR marshaling runtime (`rpcrt4.dll`) implements encapsulated union memory size; invokes `rpcrt4!RpcRaiseException`, `rpcrt4!NdrpUnionMemorySize`.
 
 - **Internal Behavior / Modes:** Executes 2 conditional branch(es) and 0 loop(s) across ~22 decompiled lines.
 - **Direct Callees:** `rpcrt4!RpcRaiseException`, `rpcrt4!NdrpUnionMemorySize`
@@ -5101,7 +5101,7 @@ if (res.has_value()) { /* consume *res */ }
 
 **Kind:** `Function` | **Ordinal:** `1232` | **RVA:** `0xC5820` | **CC:** `stdcall` | **x86 stack:** `16B`
 
-Executes RPC/NDR marshaling `encapsulated union unmarshall` operation in `rpcrt4.dll`; delegates to `rpcrt4!NdrSafeAllocate`, `rpcrt4!NdrFullPointerInsertRefId`, `rpcrt4!NdrSimpleTypeUnmarshall`, `rpcrt4!NdrpUnionUnmarshall`.
+Routine `NdrEncapsulatedUnionUnmarshall` in the Microsoft RPC and NDR marshaling runtime (`rpcrt4.dll`) implements encapsulated union unmarshall; invokes `rpcrt4!NdrSafeAllocate`, `ntdll!memset`, `rpcrt4!NdrFullPointerInsertRefId`.
 
 - **Internal Behavior / Modes:** Validates nullable/required pointer parameter(s) before body execution.
 - **Direct Callees:** `rpcrt4!NdrSafeAllocate`, `ntdll!memset`, `rpcrt4!NdrFullPointerInsertRefId`, `rpcrt4!NdrSimpleTypeUnmarshall`, `rpcrt4!NdrpUnionUnmarshall`
@@ -5126,7 +5126,7 @@ if (res.has_value() && (*res != nullptr)) { /* consume *res */ }
 
 **Kind:** `Function` | **Ordinal:** `1233` | **RVA:** `0x8CE60` | **CC:** `stdcall` | **x86 stack:** `12B`
 
-Executes RPC/NDR marshaling `fixed array buffer size` operation in `rpcrt4.dll`; delegates to `rpcrt4!RpcRaiseException`, `rpcrt4!NdrpEmbeddedPointerBufferSize`.
+Routine `NdrFixedArrayBufferSize` in the Microsoft RPC and NDR marshaling runtime (`rpcrt4.dll`) implements fixed array buffer size; invokes `rpcrt4!RpcRaiseException`, `rpcrt4!NdrpEmbeddedPointerBufferSize`.
 
 - **Internal Behavior / Modes:** Executes 4 conditional branch(es) and 0 loop(s) across ~43 decompiled lines.
 - **Direct Callees:** `rpcrt4!RpcRaiseException`, `rpcrt4!NdrpEmbeddedPointerBufferSize`
@@ -5148,7 +5148,7 @@ if (auto res = CbNt::Layers::RpcRt4::InvokeNdrFixedArrayBufferSize(nullptr, null
 
 **Kind:** `Function` | **Ordinal:** `1234` | **RVA:** `0x92860` | **CC:** `stdcall` | **x86 stack:** `12B`
 
-Executes RPC/NDR marshaling `fixed array free` operation in `rpcrt4.dll`; delegates to `rpcrt4!NdrpEmbeddedPointerFree`.
+Routine `NdrFixedArrayFree` in the Microsoft RPC and NDR marshaling runtime (`rpcrt4.dll`) implements fixed array free; invokes `rpcrt4!NdrpEmbeddedPointerFree`.
 
 - **Internal Behavior / Modes:** Validates nullable/required pointer parameter(s) before body execution.
 - **Direct Callees:** `rpcrt4!NdrpEmbeddedPointerFree`
@@ -5170,7 +5170,7 @@ if (auto res = CbNt::Layers::RpcRt4::InvokeNdrFixedArrayFree(nullptr, nullptr, n
 
 **Kind:** `Function` | **Ordinal:** `1235` | **RVA:** `0x8CF10` | **CC:** `stdcall` | **x86 stack:** `12B`
 
-Executes RPC/NDR marshaling `fixed array marshall` operation in `rpcrt4.dll`; delegates to `ntdll!memmove`, `rpcrt4!NdrpEmbeddedPointerMarshall`.
+Routine `NdrFixedArrayMarshall` in the Microsoft RPC and NDR marshaling runtime (`rpcrt4.dll`) implements fixed array marshall; invokes `ntdll!memmove`, `rpcrt4!NdrpEmbeddedPointerMarshall`.
 
 - **Internal Behavior / Modes:** Executes 4 conditional branch(es) and 0 loop(s) across ~54 decompiled lines.
 - **Direct Callees:** `ntdll!memmove`, `rpcrt4!NdrpEmbeddedPointerMarshall`
@@ -5193,7 +5193,7 @@ if (res.has_value() && (*res != nullptr)) { /* consume *res */ }
 
 **Kind:** `Function` | **Ordinal:** `1236` | **RVA:** `0x8DDA0` | **CC:** `stdcall` | **x86 stack:** `8B`
 
-Executes RPC/NDR marshaling `fixed array memory size` operation in `rpcrt4.dll`; delegates to `rpcrt4!RpcRaiseException`, `rpcrt4!NdrpEmbeddedPointerMemorySize`.
+Routine `NdrFixedArrayMemorySize` in the Microsoft RPC and NDR marshaling runtime (`rpcrt4.dll`) implements fixed array memory size; invokes `rpcrt4!RpcRaiseException`, `rpcrt4!NdrpEmbeddedPointerMemorySize`.
 
 - **Internal Behavior / Modes:** Executes 4 conditional branch(es) and 0 loop(s) across ~44 decompiled lines.
 - **Direct Callees:** `rpcrt4!RpcRaiseException`, `rpcrt4!NdrpEmbeddedPointerMemorySize`
@@ -5215,7 +5215,7 @@ if (res.has_value()) { /* consume *res */ }
 
 **Kind:** `Function` | **Ordinal:** `1237` | **RVA:** `0x8D940` | **CC:** `stdcall`
 
-Executes RPC/NDR marshaling `fixed array unmarshall` operation in `rpcrt4.dll`; delegates to `ntdll!memmove`, `rpcrt4!NdrSafeAllocate`, `rpcrt4!NdrFullPointerInsertRefId`, `rpcrt4!NdrpEmbeddedPointerUnmarshall`.
+Routine `NdrFixedArrayUnmarshall` in the Microsoft RPC and NDR marshaling runtime (`rpcrt4.dll`) implements fixed array unmarshall; invokes `ntdll!memmove`, `rpcrt4!NdrSafeAllocate`, `rpcrt4!NdrFullPointerInsertRefId`.
 
 - **Internal Behavior / Modes:** Validates nullable/required pointer parameter(s) before body execution.
 - **Direct Callees:** `ntdll!memmove`, `rpcrt4!NdrSafeAllocate`, `rpcrt4!NdrFullPointerInsertRefId`, `rpcrt4!NdrpEmbeddedPointerUnmarshall`, `rpcrt4!RpcRaiseException`
@@ -5240,7 +5240,7 @@ if (res.has_value() && (*res != nullptr)) { /* consume *res */ }
 
 **Kind:** `Function` | **Ordinal:** `1238` | **RVA:** `0x61D40` | **CC:** `stdcall` | **x86 stack:** `4B`
 
-Releases buffer within the RPC/NDR marshaling; invoked by `rpcrt4!NdrpAsyncHandlePipeError`, `rpcrt4!NdrpClientCall2`, `rpcrt4!NdrpFreeAsyncMsg`.
+Routine `NdrFreeBuffer` in the Microsoft RPC and NDR marshaling runtime (`rpcrt4.dll`) frees buffer; invokes `rpcrt4!McGenEventWrite_EtwEventWriteTransfer`.
 
 - **Internal Behavior / Modes:** Emits ETW / TraceLogging telemetry event(s); Validates nullable/required pointer parameter(s) before body execution.
 - **Direct Callees:** `rpcrt4!McGenEventWrite_EtwEventWriteTransfer`
@@ -5261,7 +5261,7 @@ if (auto res = CbNt::Layers::RpcRt4::InvokeNdrFreeBuffer(nullptr); !res.has_valu
 
 **Kind:** `Function` | **Ordinal:** `1012` | **RVA:** `0x60940` | **CC:** `stdcall` | **x86 stack:** `8B`
 
-Executes RPC/NDR marshaling `full pointer free` operation in `rpcrt4.dll`; delegates to `rpcrt4!RpcRaiseException`, `rpcrt4!I_RpcAllocate`.
+Routine `NdrFullPointerFree` in the Microsoft RPC and NDR marshaling runtime (`rpcrt4.dll`) implements full pointer free; invokes `rpcrt4!RpcRaiseException`, `rpcrt4!I_RpcAllocate`.
 
 - **Internal Behavior / Modes:** Validates nullable/required pointer parameter(s) before body execution.
 - **Direct Callees:** `rpcrt4!RpcRaiseException`, `rpcrt4!I_RpcAllocate`
@@ -5284,7 +5284,7 @@ if (res.has_value() && (*res != 0)) { /* consume *res */ }
 
 **Kind:** `Function` | **Ordinal:** `1013` | **RVA:** `0xC3580` | **CC:** `stdcall`
 
-Executes RPC/NDR marshaling `full pointer insert ref id` operation in `rpcrt4.dll`; delegates to `rpcrt4!NDRHash<_REFID_TO_FULLPTR_ELEMENT>::Lookup`, `rpcrt4!I_RpcAllocate`, `rpcrt4!RpcRaiseException`.
+Routine `NdrFullPointerInsertRefId` in the Microsoft RPC and NDR marshaling runtime (`rpcrt4.dll`) implements full pointer insert ref id; invokes `rpcrt4!NDRHash<_REFID_TO_FULLPTR_ELEMENT>::Lookup`, `rpcrt4!I_RpcAllocate`, `rpcrt4!RpcRaiseException`.
 
 - **Internal Behavior / Modes:** Validates nullable/required pointer parameter(s) before body execution.
 - **Direct Callees:** `rpcrt4!NDRHash<_REFID_TO_FULLPTR_ELEMENT>::Lookup`, `rpcrt4!I_RpcAllocate`, `rpcrt4!RpcRaiseException`
@@ -5308,7 +5308,7 @@ if (auto res = CbNt::Layers::RpcRt4::InvokeNdrFullPointerInsertRefId(nullptr, 0U
 
 **Kind:** `Function` | **Ordinal:** `1014` | **RVA:** `0xC3630` | **CC:** `stdcall`
 
-Executes RPC/NDR marshaling `full pointer query pointer` operation in `rpcrt4.dll`; delegates to `rpcrt4!NDRHash<_FULL_PTR_TO_REFID_ELEMENT>::Lookup`, `rpcrt4!I_RpcAllocate`, `rpcrt4!NDRHash<_REFID_TO_FULLPTR_ELEMENT>::Lookup`, `rpcrt4!RpcRaiseException`.
+Routine `NdrFullPointerQueryPointer` in the Microsoft RPC and NDR marshaling runtime (`rpcrt4.dll`) implements full pointer query pointer; invokes `rpcrt4!NDRHash<_FULL_PTR_TO_REFID_ELEMENT>::Lookup`, `rpcrt4!I_RpcAllocate`, `rpcrt4!NDRHash<_REFID_TO_FULLPTR_ELEMENT>::Lookup`.
 
 - **Internal Behavior / Modes:** Validates nullable/required pointer parameter(s) before body execution.
 - **Direct Callees:** `rpcrt4!NDRHash<_FULL_PTR_TO_REFID_ELEMENT>::Lookup`, `rpcrt4!I_RpcAllocate`, `rpcrt4!NDRHash<_REFID_TO_FULLPTR_ELEMENT>::Lookup`, `rpcrt4!RpcRaiseException`
@@ -5321,7 +5321,7 @@ Executes RPC/NDR marshaling `full pointer query pointer` operation in `rpcrt4.dl
 | 1 | `context` | `void*` | `in, opt` | `8/4B` | Pointer (`void*`) referencing context storage. |
 | 2 | `outputBytes` | `std::uint8_t*` | `out` | `8/4B` | Pointer (`std::uint8_t*`) to caller-supplied storage receiving output bytes on output. |
 | 3 | `byteValue` | `std::uint8_t` | `in` | `1/1B` | Value parameter (`std::uint8_t`) specifying byte value. |
-| 4 | `outValue` | `std::uint32_t*` | `out` | `8/4B` | Pointer (`std::uint32_t*`) to caller-supplied storage receiving out value on output. |
+| 4 | `rpcValueOut` | `std::uint32_t*` | `out` | `8/4B` | Writable `std::uint32_t*` destination populated by `NdrFullPointerQueryPointer` with RPC binding or NDR marshaling output data. |
 
 - **Returns:** `std::int32_t`: Win32/RPC/DNS status code (`0` = `ERROR_SUCCESS`) or boolean/count.
 - **Status and boundary behavior** Propagates return/error status from invoked callee(s).
@@ -5335,7 +5335,7 @@ if (res.has_value() && (*res != 0)) { /* consume *res */ }
 
 **Kind:** `Function` | **Ordinal:** `1015` | **RVA:** `0xC3800` | **CC:** `stdcall`
 
-Executes RPC/NDR marshaling `full pointer query ref id` operation in `rpcrt4.dll`; delegates to `rpcrt4!NDRHash<_REFID_TO_FULLPTR_ELEMENT>::Lookup`, `rpcrt4!I_RpcAllocate`, `rpcrt4!RpcRaiseException`.
+Routine `NdrFullPointerQueryRefId` in the Microsoft RPC and NDR marshaling runtime (`rpcrt4.dll`) implements full pointer query ref id; invokes `rpcrt4!NDRHash<_REFID_TO_FULLPTR_ELEMENT>::Lookup`, `rpcrt4!I_RpcAllocate`, `rpcrt4!RpcRaiseException`.
 
 - **Internal Behavior / Modes:** Validates nullable/required pointer parameter(s) before body execution.
 - **Direct Callees:** `rpcrt4!NDRHash<_REFID_TO_FULLPTR_ELEMENT>::Lookup`, `rpcrt4!I_RpcAllocate`, `rpcrt4!RpcRaiseException`
@@ -5363,7 +5363,7 @@ if (res.has_value() && (*res != 0)) { /* consume *res */ }
 
 **Kind:** `Function` | **Ordinal:** `1239` | **RVA:** `0x627E0` | **CC:** `stdcall` | **x86 stack:** `4B`
 
-Executes RPC/NDR marshaling `full pointer xlat free` operation in `rpcrt4.dll`; delegates to `rpcrt4!FreeWrapper`, `rpcrt4!NDRHash<...>::~NDRHash<...>`, `rpcrt4!NDRHash<...>::~NDRHash<...>`.
+Routine `NdrFullPointerXlatFree` in the Microsoft RPC and NDR marshaling runtime (`rpcrt4.dll`) implements full pointer xlat free; invokes `rpcrt4!FreeWrapper`, `rpcrt4!NDRHash<...>::~NDRHash<...>`.
 
 - **Internal Behavior / Modes:** Validates nullable/required pointer parameter(s) before body execution.
 - **Direct Callees:** `rpcrt4!FreeWrapper`, `rpcrt4!NDRHash<...>::~NDRHash<...>`
@@ -5384,7 +5384,7 @@ if (auto res = CbNt::Layers::RpcRt4::InvokeNdrFullPointerXlatFree(nullptr); !res
 
 **Kind:** `Function` | **Ordinal:** `1240` | **RVA:** `0x638C0` | **CC:** `stdcall` | **x86 stack:** `8B`
 
-Executes RPC/NDR marshaling `full pointer xlat init` operation in `rpcrt4.dll`; delegates to `rpcrt4!I_RpcAllocate`, `rpcrt4!AllocWrapper`, `rpcrt4!NDRHash<_REFID_TO_FULLPTR_ELEMENT>::Init`, `rpcrt4!NDRHash<_FULL_PTR_TO_REFID_ELEMENT>::Init`.
+Routine `NdrFullPointerXlatInit` in the Microsoft RPC and NDR marshaling runtime (`rpcrt4.dll`) implements full pointer xlat init; invokes `rpcrt4!I_RpcAllocate`, `rpcrt4!AllocWrapper`, `rpcrt4!NDRHash<_REFID_TO_FULLPTR_ELEMENT>::Init`.
 
 - **Internal Behavior / Modes:** Checks flag/bitmask branch(es): `NumberOfPointers & 0x80000000`; Validates nullable/required pointer parameter(s) before body execution.
 - **Direct Callees:** `rpcrt4!I_RpcAllocate`, `rpcrt4!AllocWrapper`, `rpcrt4!NDRHash<_REFID_TO_FULLPTR_ELEMENT>::Init`, `rpcrt4!NDRHash<_FULL_PTR_TO_REFID_ELEMENT>::Init`, `rpcrt4!NdrFullPointerXlatFree`, `rpcrt4!RpcRaiseException`
@@ -5407,7 +5407,7 @@ if (res.has_value() && (*res != nullptr)) { /* consume *res */ }
 
 **Kind:** `Function` | **Ordinal:** `1241` | **RVA:** `0xC6170` | **CC:** `stdcall` | **x86 stack:** `12B`
 
-Retrieves base interface from stub within the RPC/NDR marshaling; delegates to `rpcrt4!NdrpLoadNdrOleExtension`.
+Routine `NdrGetBaseInterfaceFromStub` in the Microsoft RPC and NDR marshaling runtime (`rpcrt4.dll`) retrieves base interface from stub; invokes `rpcrt4!NdrpLoadNdrOleExtension`; reports status codes such as `S_OK`.
 
 - **Internal Behavior / Modes:** Validates nullable/required pointer parameter(s) before body execution.
 - **Direct Callees:** `rpcrt4!NdrpLoadNdrOleExtension`
@@ -5415,9 +5415,9 @@ Retrieves base interface from stub within the RPC/NDR marshaling; delegates to `
 
 | # | Parameter | Type | Dir | Size (x64/x86) | Description |
 | ---: | :--- | :--- | :---: | :---: | :--- |
-| 0 | `contextValue` | `std::uintptr_t` | `in, opt` | `8/4B` | Value parameter (`std::uintptr_t`) specifying context value. |
-| 1 | `contextValue2` | `std::uintptr_t` | `in, opt` | `8/4B` | Value parameter (`std::uintptr_t`) specifying context value2. |
-| 2 | `contextValue3` | `std::uintptr_t` | `in, opt` | `8/4B` | Value parameter (`std::uintptr_t`) specifying context value3. |
+| 0 | `__int64` | `std::uintptr_t` | `in, opt` | `8/4B` | `std::uintptr_t` argument (`__int64`) recovered from cross-module export declaration for RPC binding or NDR marshaling routine `NdrGetBaseInterfaceFromStub`. |
+| 1 | `__int64Primary` | `std::uintptr_t` | `in, opt` | `8/4B` | `std::uintptr_t` argument (`__int64Primary`) recovered from cross-module export declaration for RPC binding or NDR marshaling routine `NdrGetBaseInterfaceFromStub`. |
+| 2 | `__int64Secondary` | `std::uintptr_t` | `in, opt` | `8/4B` | `std::uintptr_t` argument (`__int64Secondary`) recovered from cross-module export declaration for RPC binding or NDR marshaling routine `NdrGetBaseInterfaceFromStub`. |
 
 - **Returns:** `std::int32_t`: Win32/RPC/DNS status code (`0` = `ERROR_SUCCESS`) or boolean/count.
 - **Possible Error / Status Codes:** `S_OK`
@@ -5430,7 +5430,7 @@ if (res.has_value() && (*res != 0)) { /* consume *res */ }
 
 **Kind:** `Function` | **Ordinal:** `1242` | **RVA:** `0x2A1B0` | **CC:** `stdcall` | **x86 stack:** `12B`
 
-Retrieves buffer within the RPC/NDR marshaling; delegates to `rpcrt4!ThreadSelf`, `rpcrt4!FreeEEInfoChain`, `rpcrt4!RpcRaiseException`, `rpcrt4!IsEEInfoEtwEnabled`.
+Routine `NdrGetBuffer` in the Microsoft RPC and NDR marshaling runtime (`rpcrt4.dll`) retrieves buffer; invokes `rpcrt4!ThreadSelf`, `rpcrt4!FreeEEInfoChain`, `rpcrt4!RpcRaiseException`.
 
 - **Internal Behavior / Modes:** Emits ETW / TraceLogging telemetry event(s); Validates nullable/required pointer parameter(s) before body execution.
 - **Direct Callees:** `rpcrt4!ThreadSelf`, `rpcrt4!FreeEEInfoChain`, `rpcrt4!RpcRaiseException`, `rpcrt4!McTemplateU0q_EtwEventWriteTransfer`, `rpcrt4!IsEEInfoEtwEnabled`, `rpcrt4!LogEEInfoToEtw`, `rpcrt4!BINDING_HANDLE::GetImpersonationLevel`, `rpcrt4!McTemplateU0jqqzzzqqq_EtwEventWriteTransfer`
@@ -5454,7 +5454,7 @@ if (res.has_value() && (*res != nullptr)) { /* consume *res */ }
 
 **Kind:** `Function` | **Ordinal:** `1243` | **RVA:** `0xC61E0` | **CC:** `stdcall` | **x86 stack:** `8B`
 
-Retrieves dcom protocol version within the RPC/NDR marshaling; delegates to `rpcrt4!NdrpLoadNdrOleExtension`.
+Routine `NdrGetDcomProtocolVersion` in the Microsoft RPC and NDR marshaling runtime (`rpcrt4.dll`) retrieves dcom protocol version; invokes `rpcrt4!NdrpLoadNdrOleExtension`; reports status codes such as `S_OK`.
 
 - **Internal Behavior / Modes:** Validates nullable/required pointer parameter(s) before body execution.
 - **Direct Callees:** `rpcrt4!NdrpLoadNdrOleExtension`
@@ -5476,7 +5476,7 @@ if (res.has_value() && (*res != 0)) { /* consume *res */ }
 
 **Kind:** `Function` | **Ordinal:** `1244` | **RVA:** `0xCA2F0` | **CC:** `stdcall` | **x86 stack:** `4B`
 
-Retrieves simple type buffer alignment within the RPC/NDR marshaling; invoked by `ole32!CallFrame::MarshalParam`, `ole32!Interceptor::Unmarshal`, `ole32!CallFrame::UnmarshalParam`.
+Routine `NdrGetSimpleTypeBufferAlignment` in the Microsoft RPC and NDR marshaling runtime (`rpcrt4.dll`) retrieves simple type buffer alignment; is called by `ole32!CallFrame::MarshalParam`, `ole32!Interceptor::Unmarshal`.
 
 - **Internal Behavior / Modes:** Straight-line execution (~7 decompiled lines, zero internal branches).
 - **Callers (3 across corpus):** `ole32!CallFrame::MarshalParam`, `ole32!Interceptor::Unmarshal`, `ole32!CallFrame::UnmarshalParam`
@@ -5497,7 +5497,7 @@ if (res.has_value()) { /* consume *res */ }
 
 **Kind:** `Function` | **Ordinal:** `1245` | **RVA:** `0xCA310` | **CC:** `stdcall` | **x86 stack:** `4B`
 
-Retrieves simple type buffer size within the RPC/NDR marshaling; invoked by `ole32!CallFrame::MarshalParam`, `ole32!Interceptor::Unmarshal`, `ole32!CallFrame::UnmarshalParam`.
+Routine `NdrGetSimpleTypeBufferSize` in the Microsoft RPC and NDR marshaling runtime (`rpcrt4.dll`) retrieves simple type buffer size; is called by `ole32!CallFrame::MarshalParam`, `ole32!Interceptor::Unmarshal`.
 
 - **Internal Behavior / Modes:** Straight-line execution (~7 decompiled lines, zero internal branches).
 - **Callers (3 across corpus):** `ole32!CallFrame::MarshalParam`, `ole32!Interceptor::Unmarshal`, `ole32!CallFrame::UnmarshalParam`
@@ -5518,7 +5518,7 @@ if (res.has_value()) { /* consume *res */ }
 
 **Kind:** `Function` | **Ordinal:** `1246` | **RVA:** `0x9E620` | **CC:** `stdcall` | **x86 stack:** `4B`
 
-Retrieves simple type memory size within the RPC/NDR marshaling; invoked by `ole32!CallFrame::Copy`, `ole32!CallFrame::CopyWorker`, `ole32!CallFrame::Free`.
+Routine `NdrGetSimpleTypeMemorySize` in the Microsoft RPC and NDR marshaling runtime (`rpcrt4.dll`) retrieves simple type memory size; is called by `ole32!CallFrame::Copy`, `ole32!CallFrame::CopyWorker`.
 
 - **Internal Behavior / Modes:** Straight-line execution (~11 decompiled lines, zero internal branches).
 - **Callers (10 across corpus):** `ole32!CallFrame::Copy`, `ole32!CallFrame::CopyWorker`, `ole32!CallFrame::Free`, `ole32!CallFrame::FreeWorker`, `ole32!CallFrame::MemoryIncrement`, `ole32!CallFrame::OutCopy`
@@ -5539,7 +5539,7 @@ if (res.has_value()) { /* consume *res */ }
 
 **Kind:** `Function` | **Ordinal:** `1247` | **RVA:** `0x84230` | **CC:** `stdcall` | **x86 stack:** `4B`
 
-Retrieves type flags within the RPC/NDR marshaling; invoked by `combase!WinrtTypeSerializerNdrHelper::GetMemorySize`, `combase!NdrpCheckFirstElementForUDT`, `combase!NdrpCloneInOnlyCorrArgs`.
+Routine `NdrGetTypeFlags` in the Microsoft RPC and NDR marshaling runtime (`rpcrt4.dll`) retrieves type flags; is called by `combase!WinrtTypeSerializerNdrHelper::GetMemorySize`, `combase!NdrpCheckFirstElementForUDT`.
 
 - **Internal Behavior / Modes:** Straight-line execution (~7 decompiled lines, zero internal branches).
 - **Callers (12 across corpus):** `combase!WinrtTypeSerializerNdrHelper::GetMemorySize`, `combase!NdrpCheckFirstElementForUDT`, `combase!NdrpCloneInOnlyCorrArgs`, `ole32!CallFrame::CopyWorker`, `ole32!CallFrame::Free`, `ole32!CallFrame::FreeParam`
@@ -5651,7 +5651,7 @@ if (res.has_value() && (*res != nullptr)) { /* consume *res */ }
 
 **Kind:** `Function` | **Ordinal:** `1252` | **RVA:** `0xC80F0` | **CC:** `stdcall` | **x86 stack:** `8B`
 
-Executes RPC/NDR marshaling `interface pointer memory size` operation in `rpcrt4.dll`; delegates to `rpcrt4!RpcRaiseException` (use the RpcRaiseException function to raise an exception).
+Routine `NdrInterfacePointerMemorySize` in the Microsoft RPC and NDR marshaling runtime (`rpcrt4.dll`) implements interface pointer memory size; invokes `rpcrt4!RpcRaiseException`.
 
 - **Internal Behavior / Modes:** Validates nullable/required pointer parameter(s) before body execution.
 - **Direct Callees:** `rpcrt4!RpcRaiseException`
@@ -5700,7 +5700,7 @@ if (res.has_value() && (*res != nullptr)) { /* consume *res */ }
 
 **Kind:** `Function` | **Ordinal:** `1254` | **RVA:** `0x96AD0` | **CC:** `stdcall` | **x86 stack:** `16B`
 
-Maps comm and fault status within the RPC/NDR marshaling; invoked by `rpcrt4!NdrAsyncClientCall`, `rpcrt4!NdrClientMapCommFault`.
+Routine `NdrMapCommAndFaultStatus` in the Microsoft RPC and NDR marshaling runtime (`rpcrt4.dll`) maps comm and fault status; is called by `rpcrt4!NdrAsyncClientCall`, `rpcrt4!NdrClientMapCommFault`; reports status codes such as `ERROR_SUCCESS`.
 
 - **Internal Behavior / Modes:** Validates nullable/required pointer parameter(s) before body execution.
 - **Callers (2 across corpus):** `rpcrt4!NdrAsyncClientCall`, `rpcrt4!NdrClientMapCommFault`
@@ -5726,7 +5726,7 @@ if (res.has_value() && (*res != 0)) { /* consume *res */ }
 
 **Kind:** `Function` | **Ordinal:** `1255` | **RVA:** `0xC6AF0` | **CC:** `cdecl` | **x86 stack:** `0B`
 
-Executes RPC/NDR marshaling `mes proc encode decode` operation in `rpcrt4.dll`; delegates to `rpcrt4!NdrpValidateMesHandle`, `rpcrt4!NdrFullPointerXlatInit`, `rpcrt4!NdrpAllocPicklingBuffer`, `rpcrt4!NdrpProcHeaderMarshall`.
+Routine `NdrMesProcEncodeDecode` in the Microsoft RPC and NDR marshaling runtime (`rpcrt4.dll`) implements mes proc encode decode; invokes `rpcrt4!NdrpValidateMesHandle`, `rpcrt4!NdrFullPointerXlatInit`, `rpcrt4!NdrpAllocPicklingBuffer`.
 
 - **Internal Behavior / Modes:** Consults Windows feature-staging gate (`Feature_*` / WIL); Validates nullable/required pointer parameter(s) before body execution.
 - **Direct Callees:** `rpcrt4!NdrpValidateMesHandle`, `rpcrt4!NdrFullPointerXlatInit`, `rpcrt4!NdrpAllocPicklingBuffer`, `rpcrt4!NdrpProcHeaderMarshall`, `rpcrt4!NdrpSimpleTypeLongMarshall`, `rpcrt4!Feature_958368058__private_IsEnabledDeviceUsageNoInline`, `ntdll!memset`, `rpcrt4!NdrpWritePicklingBuffer`, `rpcrt4!NdrpProcHeaderUnmarshall`, `rpcrt4!NdrpDataBufferInit`
@@ -5776,7 +5776,7 @@ if (auto fn = CbNt::Layers::RpcRt4::ResolveNdrMesProcEncodeDecode2(); fn.has_val
 
 **Kind:** `Function` | **Ordinal:** `1257` | **RVA:** `0xD0920` | **CC:** `cdecl`
 
-Executes RPC/NDR marshaling `mes proc encode decode3` operation in `rpcrt4.dll`; delegates to `rpcrt4!Ndr64pValidateMesHandle`, `rpcrt4!NdrMesProcDecode3`, `rpcrt4!NdrMesProcEncode3`.
+Routine `NdrMesProcEncodeDecode3` in the Microsoft RPC and NDR marshaling runtime (`rpcrt4.dll`) implements mes proc encode decode 3; invokes `rpcrt4!Ndr64pValidateMesHandle`, `rpcrt4!NdrMesProcDecode3`, `rpcrt4!NdrMesProcEncode3`.
 
 - **Internal Behavior / Modes:** Executes 1 conditional branch(es) and 0 loop(s) across ~24 decompiled lines.
 - **Direct Callees:** `rpcrt4!Ndr64pValidateMesHandle`, `rpcrt4!NdrMesProcDecode3`, `rpcrt4!NdrMesProcEncode3`
@@ -5803,7 +5803,7 @@ if (auto fn = CbNt::Layers::RpcRt4::ResolveNdrMesProcEncodeDecode3(); fn.has_val
 
 **Kind:** `Function` | **Ordinal:** `1258` | **RVA:** `0xC71D0` | **CC:** `stdcall` | **x86 stack:** `4B`
 
-Executes RPC/NDR marshaling `mes simple type align size` operation in `rpcrt4.dll`; delegates to `rpcrt4!NdrpValidateMesHandle`, `rpcrt4!RpcRaiseException`, `rpcrt4!NdrpCommonTypeHeaderSize`.
+Routine `NdrMesSimpleTypeAlignSize` in the Microsoft RPC and NDR marshaling runtime (`rpcrt4.dll`) implements mes simple type align size; invokes `rpcrt4!NdrpValidateMesHandle`, `rpcrt4!RpcRaiseException`, `rpcrt4!NdrpCommonTypeHeaderSize`.
 
 - **Internal Behavior / Modes:** Executes 2 conditional branch(es) and 0 loop(s) across ~24 decompiled lines.
 - **Direct Callees:** `rpcrt4!NdrpValidateMesHandle`, `rpcrt4!RpcRaiseException`, `rpcrt4!NdrpCommonTypeHeaderSize`
@@ -5825,7 +5825,7 @@ if (res.has_value()) { /* consume *res */ }
 
 **Kind:** `Function` | **Ordinal:** `1259` | **RVA:** `0xD0980` | **CC:** `stdcall`
 
-Executes RPC/NDR marshaling `mes simple type align size all` operation in `rpcrt4.dll`; delegates to `rpcrt4!RpcRaiseException`, `rpcrt4!Ndr64pValidateMesHandle`, `rpcrt4!ValidateMesSimpleTypeAll`, `rpcrt4!NdrpCommonTypeHeaderSize`.
+Routine `NdrMesSimpleTypeAlignSizeAll` in the Microsoft RPC and NDR marshaling runtime (`rpcrt4.dll`) implements mes simple type align size all; invokes `rpcrt4!RpcRaiseException`, `rpcrt4!Ndr64pValidateMesHandle`, `rpcrt4!ValidateMesSimpleTypeAll`.
 
 - **Internal Behavior / Modes:** Executes 7 conditional branch(es) and 0 loop(s) across ~49 decompiled lines.
 - **Direct Callees:** `rpcrt4!RpcRaiseException`, `rpcrt4!Ndr64pValidateMesHandle`, `rpcrt4!ValidateMesSimpleTypeAll`, `rpcrt4!NdrpCommonTypeHeaderSize`, `rpcrt4!Ndr64pCommonTypeHeaderSize`
@@ -5848,7 +5848,7 @@ if (res.has_value()) { /* consume *res */ }
 
 **Kind:** `Function` | **Ordinal:** `1260` | **RVA:** `0xC7230` | **CC:** `stdcall` | **x86 stack:** `12B`
 
-Executes RPC/NDR marshaling `mes simple type decode` operation in `rpcrt4.dll`; delegates to `rpcrt4!NdrpValidateMesHandle`, `rpcrt4!NdrpCommonTypeHeaderUnmarshall`, `rpcrt4!NdrpReadPicklingBuffer`, `rpcrt4!NdrSimpleTypeConvert`.
+Routine `NdrMesSimpleTypeDecode` in the Microsoft RPC and NDR marshaling runtime (`rpcrt4.dll`) implements mes simple type decode; invokes `rpcrt4!NdrpValidateMesHandle`, `rpcrt4!NdrpCommonTypeHeaderUnmarshall`, `rpcrt4!NdrpReadPicklingBuffer`.
 
 - **Internal Behavior / Modes:** Dispatches `switch (Size)` across 7 case(s) (incl. `9`, `10`, `14`, `16`, `11`, `12`).
 - **Direct Callees:** `rpcrt4!NdrpValidateMesHandle`, `rpcrt4!NdrpCommonTypeHeaderUnmarshall`, `rpcrt4!NdrpReadPicklingBuffer`, `rpcrt4!NdrSimpleTypeConvert`
@@ -5870,7 +5870,7 @@ if (auto res = CbNt::Layers::RpcRt4::InvokeNdrMesSimpleTypeDecode(nullptr, nullp
 
 **Kind:** `Function` | **Ordinal:** `1261` | **RVA:** `0xD0A40` | **CC:** `stdcall`
 
-Executes RPC/NDR marshaling `mes simple type decode all` operation in `rpcrt4.dll`; delegates to `rpcrt4!RpcRaiseException`, `rpcrt4!Ndr64pValidateMesHandle`, `rpcrt4!Ndr64pCommonTypeHeaderUnmarshall`, `rpcrt4!NdrpReadPicklingBuffer`.
+Routine `NdrMesSimpleTypeDecodeAll` in the Microsoft RPC and NDR marshaling runtime (`rpcrt4.dll`) implements mes simple type decode all; invokes `rpcrt4!RpcRaiseException`, `rpcrt4!Ndr64pValidateMesHandle`, `rpcrt4!Ndr64pCommonTypeHeaderUnmarshall`.
 
 - **Internal Behavior / Modes:** Dispatches `switch (Size)` across 6 case(s) (incl. `9`, `10`, `14`, `16`, `11`, `12`).
 - **Direct Callees:** `rpcrt4!RpcRaiseException`, `rpcrt4!Ndr64pValidateMesHandle`, `rpcrt4!Ndr64pCommonTypeHeaderUnmarshall`, `rpcrt4!NdrpReadPicklingBuffer`, `rpcrt4!ValidateMesSimpleTypeAll`, `rpcrt4!NdrSimpleTypeConvert`
@@ -5893,7 +5893,7 @@ if (auto res = CbNt::Layers::RpcRt4::InvokeNdrMesSimpleTypeDecodeAll(nullptr, nu
 
 **Kind:** `Function` | **Ordinal:** `1262` | **RVA:** `0xC7370` | **CC:** `stdcall` | **x86 stack:** `16B`
 
-Executes RPC/NDR marshaling `mes simple type encode` operation in `rpcrt4.dll`; delegates to `rpcrt4!NdrpValidateMesHandle`, `rpcrt4!NdrMesSimpleTypeAlignSize`, `rpcrt4!NdrpAllocPicklingBuffer`, `rpcrt4!NdrpCommonTypeHeaderMarshall`.
+Routine `NdrMesSimpleTypeEncode` in the Microsoft RPC and NDR marshaling runtime (`rpcrt4.dll`) implements mes simple type encode; invokes `rpcrt4!NdrpValidateMesHandle`, `rpcrt4!NdrMesSimpleTypeAlignSize`, `rpcrt4!NdrpAllocPicklingBuffer`.
 
 - **Internal Behavior / Modes:** Dispatches `switch (Size)` across 4 case(s) (incl. `1`, `2`, `4`, `8`).
 - **Direct Callees:** `rpcrt4!NdrpValidateMesHandle`, `rpcrt4!NdrMesSimpleTypeAlignSize`, `rpcrt4!NdrpAllocPicklingBuffer`, `rpcrt4!NdrpCommonTypeHeaderMarshall`, `rpcrt4!NdrpWritePicklingBuffer`
@@ -5916,7 +5916,7 @@ if (auto res = CbNt::Layers::RpcRt4::InvokeNdrMesSimpleTypeEncode(nullptr, nullp
 
 **Kind:** `Function` | **Ordinal:** `1263` | **RVA:** `0xD0BF0` | **CC:** `stdcall`
 
-Executes RPC/NDR marshaling `mes simple type encode all` operation in `rpcrt4.dll`; delegates to `rpcrt4!Ndr64pValidateMesHandle`, `rpcrt4!NdrMesSimpleTypeAlignSizeAll`, `rpcrt4!NdrpAllocPicklingBuffer`, `rpcrt4!NdrpCommonTypeHeaderMarshall`.
+Routine `NdrMesSimpleTypeEncodeAll` in the Microsoft RPC and NDR marshaling runtime (`rpcrt4.dll`) implements mes simple type encode all; invokes `rpcrt4!Ndr64pValidateMesHandle`, `rpcrt4!NdrMesSimpleTypeAlignSizeAll`, `rpcrt4!NdrpAllocPicklingBuffer`.
 
 - **Internal Behavior / Modes:** Dispatches `switch (Size)` across 4 case(s) (incl. `1`, `2`, `4`, `8`); Validates nullable/required pointer parameter(s) before body execution.
 - **Direct Callees:** `rpcrt4!Ndr64pValidateMesHandle`, `rpcrt4!NdrMesSimpleTypeAlignSizeAll`, `rpcrt4!NdrpAllocPicklingBuffer`, `rpcrt4!NdrpCommonTypeHeaderMarshall`, `rpcrt4!Ndr64pCommonTypeHeaderMarshall`, `rpcrt4!NdrpWritePicklingBuffer`, `rpcrt4!RpcRaiseException`
@@ -5939,7 +5939,7 @@ if (auto res = CbNt::Layers::RpcRt4::InvokeNdrMesSimpleTypeEncodeAll(nullptr, nu
 
 **Kind:** `Function` | **Ordinal:** `1264` | **RVA:** `0x51DD0` | **CC:** `stdcall` | **x86 stack:** `16B`
 
-Executes RPC/NDR marshaling `mes type align size` operation in `rpcrt4.dll`; delegates to `rpcrt4!NdrpValidateMesHandle`, `rpcrt4!RpcRaiseException`, `rpcrt4!NdrSimpleStructBufferSize`, `rpcrt4!NdrComplexArrayBufferSize`.
+Routine `NdrMesTypeAlignSize` in the Microsoft RPC and NDR marshaling runtime (`rpcrt4.dll`) implements mes type align size; invokes `rpcrt4!NdrpValidateMesHandle`, `rpcrt4!RpcRaiseException`, `rpcrt4!NdrSimpleStructBufferSize`.
 
 - **Internal Behavior / Modes:** Validates nullable/required pointer parameter(s) before body execution.
 - **Direct Callees:** `rpcrt4!NdrpValidateMesHandle`, `rpcrt4!RpcRaiseException`, `rpcrt4!NdrSimpleStructBufferSize`, `rpcrt4!NdrComplexArrayBufferSize`, `rpcrt4!NdrConformantArrayBufferSize`
@@ -5963,7 +5963,7 @@ if (res.has_value()) { /* consume *res */ }
 
 **Kind:** `Function` | **Ordinal:** `1265` | **RVA:** `0x54310` | **CC:** `stdcall` | **x86 stack:** `20B`
 
-Executes RPC/NDR marshaling `mes type align size2` operation in `rpcrt4.dll`; delegates to `rpcrt4!NdrpValidateMesHandle`, `rpcrt4!RpcRaiseException`, `rpcrt4!NdrComplexArrayBufferSize`, `rpcrt4!NdrConformantArrayBufferSize`.
+Routine `NdrMesTypeAlignSize2` in the Microsoft RPC and NDR marshaling runtime (`rpcrt4.dll`) implements mes type align size 2; invokes `ntdll!memset`, `rpcrt4!NdrpValidateMesHandle`, `rpcrt4!RpcRaiseException`; reports status codes such as `ERROR_ARITHMETIC_OVERFLOW`.
 
 - **Internal Behavior / Modes:** Validates nullable/required pointer parameter(s) before body execution.
 - **Direct Callees:** `ntdll!memset`, `rpcrt4!NdrpValidateMesHandle`, `rpcrt4!RpcRaiseException`, `rpcrt4!NdrComplexArrayBufferSize`, `rpcrt4!NdrConformantArrayBufferSize`, `rpcrt4!NdrpEmbeddedPointerBufferSize`, `rpcrt4!BCACHE::Free`
@@ -5989,7 +5989,7 @@ if (res.has_value()) { /* consume *res */ }
 
 **Kind:** `Function` | **Ordinal:** `1266` | **RVA:** `0x60FE0` | **CC:** `stdcall`
 
-Executes RPC/NDR marshaling `mes type align size3` operation in `rpcrt4.dll`; delegates to `rpcrt4!RpcRaiseException`, `rpcrt4!Ndr64pMesTypeInit`.
+Routine `NdrMesTypeAlignSize3` in the Microsoft RPC and NDR marshaling runtime (`rpcrt4.dll`) implements mes type align size 3; invokes `ntdll!memset`, `rpcrt4!RpcRaiseException`, `rpcrt4!Ndr64pMesTypeInit`.
 
 - **Internal Behavior / Modes:** Validates nullable/required pointer parameter(s) before body execution.
 - **Direct Callees:** `ntdll!memset`, `rpcrt4!RpcRaiseException`, `rpcrt4!Ndr64pMesTypeInit`
@@ -6016,7 +6016,7 @@ if (res.has_value()) { /* consume *res */ }
 
 **Kind:** `Function` | **Ordinal:** `1267` | **RVA:** `0x51F50` | **CC:** `stdcall` | **x86 stack:** `16B`
 
-Executes RPC/NDR marshaling `mes type decode` operation in `rpcrt4.dll`; delegates to `rpcrt4!NdrpValidateMesHandle`, `rpcrt4!NdrpCommonTypeHeaderUnmarshall`, `rpcrt4!NdrComplexStructUnmarshall`, `rpcrt4!NdrComplexArrayUnmarshall`.
+Routine `NdrMesTypeDecode` in the Microsoft RPC and NDR marshaling runtime (`rpcrt4.dll`) implements mes type decode; invokes `rpcrt4!NdrpValidateMesHandle`, `rpcrt4!NdrpCommonTypeHeaderUnmarshall`, `rpcrt4!NdrComplexStructUnmarshall`.
 
 - **Internal Behavior / Modes:** Validates nullable/required pointer parameter(s) before body execution.
 - **Direct Callees:** `rpcrt4!NdrpValidateMesHandle`, `rpcrt4!NdrpCommonTypeHeaderUnmarshall`, `rpcrt4!NdrComplexStructUnmarshall`, `rpcrt4!NdrComplexArrayUnmarshall`, `rpcrt4!NdrSimpleStructUnmarshall`, `rpcrt4!RpcRaiseException`, `rpcrt4!NdrSimpleTypeConvert`
@@ -6039,7 +6039,7 @@ if (auto res = CbNt::Layers::RpcRt4::InvokeNdrMesTypeDecode(nullptr, nullptr, nu
 
 **Kind:** `Function` | **Ordinal:** `1268` | **RVA:** `0x523E0` | **CC:** `stdcall` | **x86 stack:** `20B`
 
-Executes RPC/NDR marshaling `mes type decode2` operation in `rpcrt4.dll`; delegates to `rpcrt4!NdrpValidateMesHandle`, `rpcrt4!NdrpCommonTypeHeaderUnmarshall`, `rpcrt4!NdrpValidateCorrelatedValue`, `rpcrt4!NdrComplexStructUnmarshall`.
+Routine `NdrMesTypeDecode2` in the Microsoft RPC and NDR marshaling runtime (`rpcrt4.dll`) implements mes type decode 2; invokes `ntdll!memset`, `rpcrt4!NdrpValidateMesHandle`, `rpcrt4!NdrpCommonTypeHeaderUnmarshall`.
 
 - **Internal Behavior / Modes:** Validates nullable/required pointer parameter(s) before body execution.
 - **Direct Callees:** `ntdll!memset`, `rpcrt4!NdrpValidateMesHandle`, `rpcrt4!NdrpCommonTypeHeaderUnmarshall`, `rpcrt4!NdrpValidateCorrelatedValue`, `rpcrt4!NdrComplexStructUnmarshall`, `rpcrt4!NdrComplexArrayUnmarshall`, `rpcrt4!NdrSimpleStructUnmarshall`, `rpcrt4!RpcRaiseException`, `rpcrt4!NdrSimpleTypeConvert`, `rpcrt4!NdrpFreeMemoryList`
@@ -6064,7 +6064,7 @@ if (auto res = CbNt::Layers::RpcRt4::InvokeNdrMesTypeDecode2(nullptr, nullptr, n
 
 **Kind:** `Function` | **Ordinal:** `1269` | **RVA:** `0x61770` | **CC:** `stdcall`
 
-Executes RPC/NDR marshaling `mes type decode3` operation in `rpcrt4.dll`; delegates to `rpcrt4!Ndr64pCommonTypeHeaderUnmarshall`, `rpcrt4!RpcRaiseException`, `rpcrt4!Ndr64pMesTypeInit`.
+Routine `NdrMesTypeDecode3` in the Microsoft RPC and NDR marshaling runtime (`rpcrt4.dll`) implements mes type decode 3; invokes `ntdll!memset`, `rpcrt4!Ndr64pCommonTypeHeaderUnmarshall`, `rpcrt4!RpcRaiseException`.
 
 - **Internal Behavior / Modes:** Validates nullable/required pointer parameter(s) before body execution.
 - **Direct Callees:** `ntdll!memset`, `rpcrt4!Ndr64pCommonTypeHeaderUnmarshall`, `rpcrt4!RpcRaiseException`, `rpcrt4!Ndr64pMesTypeInit`
@@ -6090,7 +6090,7 @@ if (auto res = CbNt::Layers::RpcRt4::InvokeNdrMesTypeDecode3(nullptr, nullptr, n
 
 **Kind:** `Function` | **Ordinal:** `1270` | **RVA:** `0x49C90` | **CC:** `stdcall` | **x86 stack:** `16B`
 
-Executes RPC/NDR marshaling `mes type encode` operation in `rpcrt4.dll`; delegates to `rpcrt4!NdrpValidateMesHandle`, `rpcrt4!RpcRaiseException`, `ntdll!memmove`, `rpcrt4!NdrpSimpleTypeLongMarshall`.
+Routine `NdrMesTypeEncode` in the Microsoft RPC and NDR marshaling runtime (`rpcrt4.dll`) implements mes type encode; invokes `rpcrt4!NdrpValidateMesHandle`, `rpcrt4!RpcRaiseException`, `ntdll!memmove`.
 
 - **Internal Behavior / Modes:** Validates nullable/required pointer parameter(s) before body execution.
 - **Direct Callees:** `rpcrt4!NdrpValidateMesHandle`, `rpcrt4!RpcRaiseException`, `ntdll!memmove`, `rpcrt4!NdrpSimpleTypeLongMarshall`, `rpcrt4!NdrSafeAllocate`, `rpcrt4!NdrpEmbeddedPointerMarshall`, `rpcrt4!NdrComplexArrayMarshall`, `rpcrt4!NdrComplexArrayBufferSize`, `rpcrt4!NdrConformantArrayBufferSize`, `rpcrt4!NdrpEmbeddedPointerBufferSize`
@@ -6113,7 +6113,7 @@ if (auto res = CbNt::Layers::RpcRt4::InvokeNdrMesTypeEncode(nullptr, nullptr, nu
 
 **Kind:** `Function` | **Ordinal:** `1271` | **RVA:** `0x4A270` | **CC:** `stdcall` | **x86 stack:** `20B`
 
-Executes RPC/NDR marshaling `mes type encode2` operation in `rpcrt4.dll`; delegates to `rpcrt4!NdrpValidateMesHandle`, `rpcrt4!RpcRaiseException`, `ntdll!memmove`, `rpcrt4!NdrpSimpleTypeLongMarshall`.
+Routine `NdrMesTypeEncode2` in the Microsoft RPC and NDR marshaling runtime (`rpcrt4.dll`) implements mes type encode 2; invokes `ntdll!memset`, `rpcrt4!NdrpValidateMesHandle`, `rpcrt4!RpcRaiseException`; reports status codes such as `ERROR_ARITHMETIC_OVERFLOW`.
 
 - **Internal Behavior / Modes:** Validates nullable/required pointer parameter(s) before body execution.
 - **Direct Callees:** `ntdll!memset`, `rpcrt4!NdrpValidateMesHandle`, `rpcrt4!RpcRaiseException`, `ntdll!memmove`, `rpcrt4!NdrpSimpleTypeLongMarshall`, `rpcrt4!NdrSafeAllocate`, `rpcrt4!NdrpEmbeddedPointerMarshall`, `rpcrt4!NdrComplexArrayMarshall`, `rpcrt4!NdrComplexArrayBufferSize`, `rpcrt4!NdrConformantArrayBufferSize`
@@ -6138,7 +6138,7 @@ if (auto res = CbNt::Layers::RpcRt4::InvokeNdrMesTypeEncode2(nullptr, nullptr, n
 
 **Kind:** `Function` | **Ordinal:** `1272` | **RVA:** `0x61150` | **CC:** `stdcall`
 
-Executes RPC/NDR marshaling `mes type encode3` operation in `rpcrt4.dll`; delegates to `rpcrt4!RpcRaiseException`, `rpcrt4!Ndr64pMesTypeInit`.
+Routine `NdrMesTypeEncode3` in the Microsoft RPC and NDR marshaling runtime (`rpcrt4.dll`) implements mes type encode 3; invokes `ntdll!memset`, `rpcrt4!RpcRaiseException`, `rpcrt4!Ndr64pMesTypeInit`.
 
 - **Internal Behavior / Modes:** Validates nullable/required pointer parameter(s) before body execution.
 - **Direct Callees:** `ntdll!memset`, `rpcrt4!RpcRaiseException`, `rpcrt4!Ndr64pMesTypeInit`
@@ -6164,7 +6164,7 @@ if (auto res = CbNt::Layers::RpcRt4::InvokeNdrMesTypeEncode3(nullptr, nullptr, n
 
 **Kind:** `Function` | **Ordinal:** `1273` | **RVA:** `0x85020` | **CC:** `stdcall` | **x86 stack:** `20B`
 
-Executes RPC/NDR marshaling `mes type free2` operation in `rpcrt4.dll`; delegates to `rpcrt4!NdrCorrelationInitialize`, `rpcrt4!NdrMesTypeFree`, `rpcrt4!I_RpcBCacheFree`.
+Routine `NdrMesTypeFree2` in the Microsoft RPC and NDR marshaling runtime (`rpcrt4.dll`) implements mes type free 2; invokes `ntdll!memset`, `rpcrt4!NdrCorrelationInitialize`, `rpcrt4!NdrMesTypeFree`.
 
 - **Internal Behavior / Modes:** Executes 2 conditional branch(es) and 1 loop(s) across ~49 decompiled lines.
 - **Direct Callees:** `ntdll!memset`, `rpcrt4!NdrCorrelationInitialize`, `rpcrt4!NdrMesTypeFree`, `rpcrt4!I_RpcBCacheFree`
@@ -6189,7 +6189,7 @@ if (auto res = CbNt::Layers::RpcRt4::InvokeNdrMesTypeFree2(nullptr, nullptr, nul
 
 **Kind:** `Function` | **Ordinal:** `1274` | **RVA:** `0x94540` | **CC:** `stdcall`
 
-Executes RPC/NDR marshaling `mes type free3` operation in `rpcrt4.dll`; delegates to `rpcrt4!RpcRaiseException`, `rpcrt4!Ndr64pMesTypeInit`.
+Routine `NdrMesTypeFree3` in the Microsoft RPC and NDR marshaling runtime (`rpcrt4.dll`) implements mes type free 3; invokes `ntdll!memset`, `rpcrt4!RpcRaiseException`, `rpcrt4!Ndr64pMesTypeInit`.
 
 - **Internal Behavior / Modes:** Validates nullable/required pointer parameter(s) before body execution.
 - **Direct Callees:** `ntdll!memset`, `rpcrt4!RpcRaiseException`, `rpcrt4!Ndr64pMesTypeInit`
@@ -6215,7 +6215,7 @@ if (auto res = CbNt::Layers::RpcRt4::InvokeNdrMesTypeFree3(nullptr, nullptr, nul
 
 **Kind:** `Function` | **Ordinal:** `1275` | **RVA:** `0x9DD50` | **CC:** `stdcall` | **x86 stack:** `12B`
 
-Executes RPC/NDR marshaling `non conformant string buffer size` operation in `rpcrt4.dll`; delegates to `rpcrt4!RpcRaiseException`, `rpcrt4!NdrpStringStructLen`.
+Routine `NdrNonConformantStringBufferSize` in the Microsoft RPC and NDR marshaling runtime (`rpcrt4.dll`) implements non conformant string buffer size; invokes `rpcrt4!RpcRaiseException`, `rpcrt4!NdrpStringStructLen`.
 
 - **Internal Behavior / Modes:** Validates nullable/required pointer parameter(s) before body execution.
 - **Direct Callees:** `rpcrt4!RpcRaiseException`, `rpcrt4!NdrpStringStructLen`
@@ -6237,7 +6237,7 @@ if (auto res = CbNt::Layers::RpcRt4::InvokeNdrNonConformantStringBufferSize(null
 
 **Kind:** `Function` | **Ordinal:** `1276` | **RVA:** `0x9D130` | **CC:** `stdcall` | **x86 stack:** `12B`
 
-Executes RPC/NDR marshaling `non conformant string marshall` operation in `rpcrt4.dll`; delegates to `ntdll!memmove`, `rpcrt4!RpcRaiseException`, `rpcrt4!NdrpStringStructLen`.
+Routine `NdrNonConformantStringMarshall` in the Microsoft RPC and NDR marshaling runtime (`rpcrt4.dll`) implements non conformant string marshall; invokes `ntdll!memmove`, `rpcrt4!RpcRaiseException`, `rpcrt4!NdrpStringStructLen`.
 
 - **Internal Behavior / Modes:** Executes 1 conditional branch(es) and 2 loop(s) across ~60 decompiled lines.
 - **Direct Callees:** `ntdll!memmove`, `rpcrt4!RpcRaiseException`, `rpcrt4!NdrpStringStructLen`
@@ -6260,7 +6260,7 @@ if (res.has_value() && (*res != nullptr)) { /* consume *res */ }
 
 **Kind:** `Function` | **Ordinal:** `1277` | **RVA:** `0x9D420` | **CC:** `stdcall` | **x86 stack:** `8B`
 
-Executes RPC/NDR marshaling `non conformant string memory size` operation in `rpcrt4.dll`; delegates to `rpcrt4!RpcRaiseException`, `rpcrt4!MultiplyWithOverflowCheck`.
+Routine `NdrNonConformantStringMemorySize` in the Microsoft RPC and NDR marshaling runtime (`rpcrt4.dll`) implements non conformant string memory size; invokes `rpcrt4!RpcRaiseException`, `rpcrt4!MultiplyWithOverflowCheck`.
 
 - **Internal Behavior / Modes:** Executes 9 conditional branch(es) and 0 loop(s) across ~62 decompiled lines.
 - **Direct Callees:** `rpcrt4!RpcRaiseException`, `rpcrt4!MultiplyWithOverflowCheck`
@@ -6282,7 +6282,7 @@ if (res.has_value()) { /* consume *res */ }
 
 **Kind:** `Function` | **Ordinal:** `1278` | **RVA:** `0x9D270` | **CC:** `stdcall` | **x86 stack:** `16B`
 
-Executes RPC/NDR marshaling `non conformant string unmarshall` operation in `rpcrt4.dll`; delegates to `rpcrt4!RpcRaiseException`, `ntdll!memmove`, `rpcrt4!MultiplyWithOverflowCheck`, `rpcrt4!NdrSafeAllocate`.
+Routine `NdrNonConformantStringUnmarshall` in the Microsoft RPC and NDR marshaling runtime (`rpcrt4.dll`) implements non conformant string unmarshall; invokes `rpcrt4!RpcRaiseException`, `ntdll!memmove`, `rpcrt4!MultiplyWithOverflowCheck`.
 
 - **Internal Behavior / Modes:** Validates nullable/required pointer parameter(s) before body execution.
 - **Direct Callees:** `rpcrt4!RpcRaiseException`, `ntdll!memmove`, `rpcrt4!MultiplyWithOverflowCheck`, `rpcrt4!NdrSafeAllocate`, `rpcrt4!NdrFullPointerInsertRefId`
@@ -6307,7 +6307,7 @@ if (res.has_value() && (*res != nullptr)) { /* consume *res */ }
 
 **Kind:** `Function` | **Ordinal:** `1279` | **RVA:** `0x83A20` | **CC:** `stdcall` | **x86 stack:** `12B`
 
-Executes RPC/NDR marshaling `non encapsulated union buffer size` operation in `rpcrt4.dll`; delegates to `rpcrt4!NdrpComputeConformance`, `rpcrt4!RpcRaiseException`, `rpcrt4!NdrpPointerBufferSize`, `rpcrt4!NdrSimpleStructBufferSize`.
+Routine `NdrNonEncapsulatedUnionBufferSize` in the Microsoft RPC and NDR marshaling runtime (`rpcrt4.dll`) implements non encapsulated union buffer size; invokes `rpcrt4!NdrpComputeConformance`, `rpcrt4!RpcRaiseException`, `rpcrt4!NdrpPointerBufferSize`.
 
 - **Internal Behavior / Modes:** Validates nullable/required pointer parameter(s) before body execution.
 - **Direct Callees:** `rpcrt4!NdrpComputeConformance`, `rpcrt4!RpcRaiseException`, `rpcrt4!NdrpPointerBufferSize`, `rpcrt4!NdrSimpleStructBufferSize`, `rpcrt4!NdrComplexArrayBufferSize`, `rpcrt4!NdrConformantArrayBufferSize`
@@ -6329,7 +6329,7 @@ if (auto res = CbNt::Layers::RpcRt4::InvokeNdrNonEncapsulatedUnionBufferSize(nul
 
 **Kind:** `Function` | **Ordinal:** `1280` | **RVA:** `0x8D7C0` | **CC:** `stdcall` | **x86 stack:** `12B`
 
-Executes RPC/NDR marshaling `non encapsulated union free` operation in `rpcrt4.dll`; delegates to `rpcrt4!NdrpComputeConformance`, `rpcrt4!NdrConformantArrayFree`, `rpcrt4!NdrComplexArrayFree`, `rpcrt4!NdrSupplementFree`.
+Routine `NdrNonEncapsulatedUnionFree` in the Microsoft RPC and NDR marshaling runtime (`rpcrt4.dll`) implements non encapsulated union free; invokes `rpcrt4!NdrpComputeConformance`, `rpcrt4!NdrConformantArrayFree`, `rpcrt4!NdrComplexArrayFree`.
 
 - **Internal Behavior / Modes:** Validates nullable/required pointer parameter(s) before body execution.
 - **Direct Callees:** `rpcrt4!NdrpComputeConformance`, `rpcrt4!NdrConformantArrayFree`, `rpcrt4!NdrComplexArrayFree`, `rpcrt4!NdrSupplementFree`
@@ -6351,7 +6351,7 @@ if (auto res = CbNt::Layers::RpcRt4::InvokeNdrNonEncapsulatedUnionFree(nullptr, 
 
 **Kind:** `Function` | **Ordinal:** `1281` | **RVA:** `0x4ADC0` | **CC:** `stdcall` | **x86 stack:** `12B`
 
-Executes RPC/NDR marshaling `non encapsulated union marshall` operation in `rpcrt4.dll`; delegates to `rpcrt4!NdrpComputeConformance`, `rpcrt4!NdrpSimpleTypeLongMarshall`, `rpcrt4!NdrSimpleStructMarshall`, `rpcrt4!NdrpRangeMarshall`.
+Routine `NdrNonEncapsulatedUnionMarshall` in the Microsoft RPC and NDR marshaling runtime (`rpcrt4.dll`) implements non encapsulated union marshall; invokes `rpcrt4!NdrpComputeConformance`, `rpcrt4!NdrpSimpleTypeLongMarshall`, `rpcrt4!NdrSimpleStructMarshall`.
 
 - **Internal Behavior / Modes:** Validates nullable/required pointer parameter(s) before body execution.
 - **Direct Callees:** `rpcrt4!NdrpComputeConformance`, `rpcrt4!NdrpSimpleTypeLongMarshall`, `rpcrt4!NdrSimpleStructMarshall`, `rpcrt4!NdrpRangeMarshall`, `rpcrt4!NdrpPointerMarshall`, `rpcrt4!RpcRaiseException`, `rpcrt4!NdrComplexArrayMarshall`
@@ -6374,7 +6374,7 @@ if (res.has_value() && (*res != nullptr)) { /* consume *res */ }
 
 **Kind:** `Function` | **Ordinal:** `1282` | **RVA:** `0x48240` | **CC:** `stdcall` | **x86 stack:** `8B`
 
-Executes RPC/NDR marshaling `non encapsulated union memory size` operation in `rpcrt4.dll`; delegates to `rpcrt4!NdrpUnionMemorySize`.
+Routine `NdrNonEncapsulatedUnionMemorySize` in the Microsoft RPC and NDR marshaling runtime (`rpcrt4.dll`) implements non encapsulated union memory size; invokes `rpcrt4!NdrpUnionMemorySize`.
 
 - **Internal Behavior / Modes:** Straight-line execution (~12 decompiled lines, zero internal branches).
 - **Direct Callees:** `rpcrt4!NdrpUnionMemorySize`
@@ -6397,7 +6397,7 @@ if (res.has_value()) { /* consume *res */ }
 
 **Kind:** `Function` | **Ordinal:** `1283` | **RVA:** `0x5A150` | **CC:** `stdcall` | **x86 stack:** `16B`
 
-Executes RPC/NDR marshaling `non encapsulated union unmarshall` operation in `rpcrt4.dll`; delegates to `rpcrt4!NdrpUnionUnmarshall`, `rpcrt4!NdrSafeAllocate`, `rpcrt4!NdrFullPointerInsertRefId`.
+Routine `NdrNonEncapsulatedUnionUnmarshall` in the Microsoft RPC and NDR marshaling runtime (`rpcrt4.dll`) implements non encapsulated union unmarshall; invokes `rpcrt4!NdrpUnionUnmarshall`, `rpcrt4!NdrSafeAllocate`, `ntdll!memset`.
 
 - **Internal Behavior / Modes:** Validates nullable/required pointer parameter(s) before body execution.
 - **Direct Callees:** `rpcrt4!NdrpUnionUnmarshall`, `rpcrt4!NdrSafeAllocate`, `ntdll!memset`, `rpcrt4!NdrFullPointerInsertRefId`
@@ -6422,7 +6422,7 @@ if (res.has_value() && (*res != nullptr)) { /* consume *res */ }
 
 **Kind:** `Function` | **Ordinal:** `1284` | **RVA:** `0xB2E70` | **CC:** `stdcall` | **x86 stack:** `12B`
 
-Executes RPC/NDR marshaling `ns get buffer` operation in `rpcrt4.dll`; delegates to `rpcrt4!RpcRaiseException` (use the RpcRaiseException function to raise an exception).
+Routine `NdrNsGetBuffer` in the Microsoft RPC and NDR marshaling runtime (`rpcrt4.dll`) implements ns get buffer; invokes `rpcrt4!RpcRaiseException`.
 
 - **Internal Behavior / Modes:** Straight-line execution (~11 decompiled lines, zero internal branches).
 - **Direct Callees:** `rpcrt4!RpcRaiseException`
@@ -6446,7 +6446,7 @@ if (res.has_value() && (*res != nullptr)) { /* consume *res */ }
 
 **Kind:** `Function` | **Ordinal:** `1285` | **RVA:** `0xB2E70` | **CC:** `stdcall` | **x86 stack:** `12B`
 
-Executes RPC/NDR marshaling `ns send receive` operation in `rpcrt4.dll`; delegates to `rpcrt4!RpcRaiseException` (use the RpcRaiseException function to raise an exception).
+Routine `NdrNsSendReceive` in the Microsoft RPC and NDR marshaling runtime (`rpcrt4.dll`) implements ns send receive; invokes `rpcrt4!RpcRaiseException`.
 
 - **Internal Behavior / Modes:** Straight-line execution (~11 decompiled lines, zero internal branches).
 - **Direct Callees:** `rpcrt4!RpcRaiseException`
@@ -6513,7 +6513,7 @@ if (auto res = CbNt::Layers::RpcRt4::InvokeNdrOleFree(nullptr); !res.has_value()
 
 **Kind:** `Function` | **Ordinal:** `1288` | **RVA:** `0x4F410` | **CC:** `stdcall` | **x86 stack:** `12B`
 
-Executes RPC/NDR marshaling `out init` operation in `rpcrt4.dll`; delegates to `rpcrt4!NdrpMemoryIncrement`, `rpcrt4!RpcRaiseException`, `rpcrt4!NDRSContextUnmarshall2`, `rpcrt4!NdrSaveContextHandle`; reaches syscall(s) `NtAlertThreadByThreadIdEx`, `NtTerminateProcess`, `NtWaitForAlertByThreadId`.
+Routine `NdrOutInit` in the Microsoft RPC and NDR marshaling runtime (`rpcrt4.dll`) implements out init; invokes `rpcrt4!NdrpMemoryIncrement`, `rpcrt4!RpcRaiseException`, `rpcrt4!NDRSContextUnmarshall2`; reaches syscall(s) `NtAlertThreadByThreadIdEx`, `NtTerminateProcess`.
 
 - **Internal Behavior / Modes:** Validates nullable/required pointer parameter(s) before body execution.
 - **Direct Callees:** `rpcrt4!NdrpMemoryIncrement`, `rpcrt4!RpcRaiseException`, `rpcrt4!NDRSContextUnmarshall2`, `rpcrt4!NdrSaveContextHandle`, `ntdll!memset`
@@ -6538,7 +6538,7 @@ if (auto res = CbNt::Layers::RpcRt4::InvokeNdrOutInit(nullptr, nullptr, &ppMemor
 
 **Kind:** `Function` | **Ordinal:** `1289` | **RVA:** `0xC44A0` | **CC:** `stdcall` | **x86 stack:** `8B`
 
-Executes RPC/NDR marshaling `partial ignore client buffer size` operation in `rpcrt4.dll`; delegates to `rpcrt4!RpcRaiseException` (use the RpcRaiseException function to raise an exception).
+Routine `NdrPartialIgnoreClientBufferSize` in the Microsoft RPC and NDR marshaling runtime (`rpcrt4.dll`) implements partial ignore client buffer size; invokes `rpcrt4!RpcRaiseException`.
 
 - **Internal Behavior / Modes:** Executes 1 conditional branch(es) and 0 loop(s) across ~13 decompiled lines.
 - **Direct Callees:** `rpcrt4!RpcRaiseException`
@@ -6559,7 +6559,7 @@ if (auto res = CbNt::Layers::RpcRt4::InvokeNdrPartialIgnoreClientBufferSize(null
 
 **Kind:** `Function` | **Ordinal:** `1290` | **RVA:** `0xC3F80` | **CC:** `stdcall` | **x86 stack:** `8B`
 
-Executes RPC/NDR marshaling `partial ignore client marshall` operation in `rpcrt4.dll`; delegates to `rpcrt4!Feature_958368058__private_IsEnabledDeviceUsageNoInline`.
+Routine `NdrPartialIgnoreClientMarshall` in the Microsoft RPC and NDR marshaling runtime (`rpcrt4.dll`) implements partial ignore client marshall; invokes `rpcrt4!Feature_958368058__private_IsEnabledDeviceUsageNoInline`, `ntdll!memset`.
 
 - **Internal Behavior / Modes:** Consults Windows feature-staging gate (`Feature_*` / WIL); Validates nullable/required pointer parameter(s) before body execution.
 - **Direct Callees:** `rpcrt4!Feature_958368058__private_IsEnabledDeviceUsageNoInline`, `ntdll!memset`
@@ -6580,7 +6580,7 @@ if (auto res = CbNt::Layers::RpcRt4::InvokeNdrPartialIgnoreClientMarshall(nullpt
 
 **Kind:** `Function` | **Ordinal:** `1291` | **RVA:** `0xCA330` | **CC:** `stdcall` | **x86 stack:** `12B`
 
-Executes RPC/NDR marshaling `partial ignore server initialize` operation in `rpcrt4.dll`; delegates to `rpcrt4!NdrOutInit`; reaches syscall(s) `NtAlertThreadByThreadIdEx`, `NtTerminateProcess`, `NtWaitForAlertByThreadId`.
+Routine `NdrPartialIgnoreServerInitialize` in the Microsoft RPC and NDR marshaling runtime (`rpcrt4.dll`) implements partial ignore server initialize; invokes `rpcrt4!NdrOutInit`; reaches syscall(s) `NtAlertThreadByThreadIdEx`, `NtTerminateProcess`.
 
 - **Internal Behavior / Modes:** Executes 1 conditional branch(es) and 0 loop(s) across ~8 decompiled lines.
 - **Direct Callees:** `rpcrt4!NdrOutInit`
@@ -6604,7 +6604,7 @@ if (auto res = CbNt::Layers::RpcRt4::InvokeNdrPartialIgnoreServerInitialize(null
 
 **Kind:** `Function` | **Ordinal:** `1292` | **RVA:** `0xC5920` | **CC:** `stdcall` | **x86 stack:** `8B`
 
-Executes RPC/NDR marshaling `partial ignore server unmarshall` operation in `rpcrt4.dll`; delegates to `rpcrt4!RpcRaiseException` (use the RpcRaiseException function to raise an exception).
+Routine `NdrPartialIgnoreServerUnmarshall` in the Microsoft RPC and NDR marshaling runtime (`rpcrt4.dll`) implements partial ignore server unmarshall; invokes `rpcrt4!RpcRaiseException`.
 
 - **Internal Behavior / Modes:** Executes 1 conditional branch(es) and 0 loop(s) across ~16 decompiled lines.
 - **Direct Callees:** `rpcrt4!RpcRaiseException`
@@ -6694,7 +6694,7 @@ if (res.has_value() && (*res != nullptr)) { /* consume *res */ }
 
 **Kind:** `Function` | **Ordinal:** `1296` | **RVA:** `0xC8180` | **CC:** `stdcall` | **x86 stack:** `8B`
 
-Executes RPC/NDR marshaling `pointer memory size` operation in `rpcrt4.dll`; delegates to `rpcrt4!RpcRaiseException`, `rpcrt4!NdrpPointerMemorySize`.
+Routine `NdrPointerMemorySize` in the Microsoft RPC and NDR marshaling runtime (`rpcrt4.dll`) implements pointer memory size; invokes `rpcrt4!RpcRaiseException`, `rpcrt4!NdrpPointerMemorySize`.
 
 - **Internal Behavior / Modes:** Executes 2 conditional branch(es) and 0 loop(s) across ~20 decompiled lines.
 - **Direct Callees:** `rpcrt4!RpcRaiseException`, `rpcrt4!NdrpPointerMemorySize`
@@ -6849,7 +6849,7 @@ if (auto res = CbNt::Layers::RpcRt4::InvokeNdrProxySendReceive(nullptr, nullptr)
 
 **Kind:** `Function` | **Ordinal:** `1303` | **RVA:** `0x81080` | **CC:** `stdcall` | **x86 stack:** `16B`
 
-Executes RPC/NDR marshaling `range unmarshall` operation in `rpcrt4.dll`; delegates to `rpcrt4!RpcRaiseException`, `rpcrt4!NdrSafeAllocate`.
+Routine `NdrRangeUnmarshall` in the Microsoft RPC and NDR marshaling runtime (`rpcrt4.dll`) implements range unmarshall; invokes `rpcrt4!RpcRaiseException`, `rpcrt4!NdrSafeAllocate`.
 
 - **Internal Behavior / Modes:** Dispatches `switch ((int)v7)` across 9 case(s) (incl. `1`, `2`, `4`, `3`, `5`, `13`); Validates nullable/required pointer parameter(s) before body execution.
 - **Direct Callees:** `rpcrt4!RpcRaiseException`, `rpcrt4!NdrSafeAllocate`
@@ -6874,7 +6874,7 @@ if (res.has_value() && (*res != nullptr)) { /* consume *res */ }
 
 **Kind:** `Function` | **Ordinal:** `1304` | **RVA:** `0xCA850` | **CC:** `stdcall` | **x86 stack:** `4B`
 
-Executes RPC/NDR marshaling `rpc sm client allocate` operation in `rpcrt4.dll`; delegates to `rpcrt4!GetAllocContext`, `rpcrt4!DefaultAllocate`, `ntdll!RtlEnterCriticalSection`, `ntdll!RtlLeaveCriticalSection`; reaches syscall(s) `NtAllocateVirtualMemory`, `NtClose`, `NtContinueEx`; synchronizes via `EnterCriticalSection`.
+Routine `NdrRpcSmClientAllocate` in the Microsoft RPC and NDR marshaling runtime (`rpcrt4.dll`) implements RPC sm client allocate; invokes `rpcrt4!GetAllocContext`, `rpcrt4!DefaultAllocate`, `ntdll!RtlEnterCriticalSection`; reaches syscall(s) `NtAllocateVirtualMemory`, `NtClose`.
 
 - **Internal Behavior / Modes:** Acquires synchronization primitive(s): `EnterCriticalSection`; Validates nullable/required pointer parameter(s) before body execution.
 - **Synchronization / Locks:** `EnterCriticalSection`, `Critical Section`
@@ -6897,7 +6897,7 @@ if (res.has_value() && (*res != nullptr)) { /* consume *res */ }
 
 **Kind:** `Function` | **Ordinal:** `1305` | **RVA:** `0xCA8C0` | **CC:** `stdcall` | **x86 stack:** `4B`
 
-Executes RPC/NDR marshaling `rpc sm client free` operation in `rpcrt4.dll`; delegates to `rpcrt4!GetAllocContext`, `rpcrt4!DefaultFree`, `ntdll!RtlEnterCriticalSection`, `ntdll!RtlLeaveCriticalSection`; reaches syscall(s) `NtAllocateVirtualMemory`, `NtClose`, `NtContinueEx`; synchronizes via `EnterCriticalSection`.
+Routine `NdrRpcSmClientFree` in the Microsoft RPC and NDR marshaling runtime (`rpcrt4.dll`) implements RPC sm client free; invokes `rpcrt4!GetAllocContext`, `rpcrt4!DefaultFree`, `ntdll!RtlEnterCriticalSection`; reaches syscall(s) `NtAllocateVirtualMemory`, `NtClose`.
 
 - **Internal Behavior / Modes:** Acquires synchronization primitive(s): `EnterCriticalSection`; Validates nullable/required pointer parameter(s) before body execution.
 - **Synchronization / Locks:** `EnterCriticalSection`, `Critical Section`
@@ -6920,7 +6920,7 @@ if (auto res = CbNt::Layers::RpcRt4::InvokeNdrRpcSmClientFree(nullptr); !res.has
 
 **Kind:** `Function` | **Ordinal:** `1306` | **RVA:** `0xCA940` | **CC:** `stdcall` | **x86 stack:** `4B`
 
-Executes RPC/NDR marshaling `rpc sm set client to osf` operation in `rpcrt4.dll`; operates directly in `rpcrt4.dll` with `1` parameter(s).
+Routine `NdrRpcSmSetClientToOsf` in the Microsoft RPC and NDR marshaling runtime (`rpcrt4.dll`) implements RPC sm set client to osf, taking 1 argument(s) including `pMessage`.
 
 - **Internal Behavior / Modes:** Straight-line execution (~8 decompiled lines, zero internal branches).
 - **Signature:** `void CBNT_WINAPI NdrRpcSmSetClientToOsf(void* pMessage)`
@@ -6939,7 +6939,7 @@ if (auto res = CbNt::Layers::RpcRt4::InvokeNdrRpcSmSetClientToOsf(nullptr); !res
 
 **Kind:** `Function` | **Ordinal:** `1307` | **RVA:** `0xCA970` | **CC:** `stdcall` | **x86 stack:** `4B`
 
-Executes RPC/NDR marshaling `rpc ss default allocate` operation in `rpcrt4.dll`; delegates to `rpcrt4!AllocWrapper`, `rpcrt4!PerformRpcInitialization`.
+Routine `NdrRpcSsDefaultAllocate` in the Microsoft RPC and NDR marshaling runtime (`rpcrt4.dll`) implements RPC ss default allocate; invokes `rpcrt4!AllocWrapper`, `rpcrt4!PerformRpcInitialization`.
 
 - **Internal Behavior / Modes:** Validates nullable/required pointer parameter(s) before body execution.
 - **Direct Callees:** `rpcrt4!AllocWrapper`, `rpcrt4!PerformRpcInitialization`
@@ -6961,7 +6961,7 @@ if (res.has_value() && (*res != nullptr)) { /* consume *res */ }
 
 **Kind:** `Function` | **Ordinal:** `1308` | **RVA:** `0x91B10` | **CC:** `stdcall` | **x86 stack:** `4B`
 
-Executes RPC/NDR marshaling `rpc ss default free` operation in `rpcrt4.dll`; delegates to `ntdll!RtlFreeHeap` (the RtlFreeHeap routine frees a memory block that was allocated from a heap by RtlAllocateHeap ); reaches syscall(s) `NtAlertThreadByThreadIdEx`, `NtAllocateVirtualMemory`, `NtContinueEx`.
+Routine `NdrRpcSsDefaultFree` in the Microsoft RPC and NDR marshaling runtime (`rpcrt4.dll`) implements RPC ss default free; invokes `ntdll!RtlFreeHeap`, `rpcrt4!McGenEventWrite_EtwEventWriteTransfer`; reaches syscall(s) `NtAlertThreadByThreadIdEx`, `NtAllocateVirtualMemory`.
 
 - **Internal Behavior / Modes:** Emits ETW / TraceLogging telemetry event(s); Validates nullable/required pointer parameter(s) before body execution.
 - **Direct Callees:** `ntdll!RtlFreeHeap`, `rpcrt4!McGenEventWrite_EtwEventWriteTransfer`
@@ -6982,7 +6982,7 @@ if (auto res = CbNt::Layers::RpcRt4::InvokeNdrRpcSsDefaultFree(nullptr); !res.ha
 
 **Kind:** `Function` | **Ordinal:** `1309` | **RVA:** `0x99A70` | **CC:** `stdcall` | **x86 stack:** `4B`
 
-Executes RPC/NDR marshaling `rpc ss disable allocate` operation in `rpcrt4.dll`; delegates to `rpcrt4!NdrpDisableAllocate`.
+Routine `NdrRpcSsDisableAllocate` in the Microsoft RPC and NDR marshaling runtime (`rpcrt4.dll`) implements RPC ss disable allocate; invokes `rpcrt4!NdrpDisableAllocate`.
 
 - **Internal Behavior / Modes:** Straight-line execution (~9 decompiled lines, zero internal branches).
 - **Direct Callees:** `rpcrt4!NdrpDisableAllocate`
@@ -7002,7 +7002,7 @@ if (auto res = CbNt::Layers::RpcRt4::InvokeNdrRpcSsDisableAllocate(nullptr); !re
 
 **Kind:** `Function` | **Ordinal:** `1310` | **RVA:** `0xA94C0` | **CC:** `stdcall` | **x86 stack:** `4B`
 
-Executes RPC/NDR marshaling `rpc ss enable allocate` operation in `rpcrt4.dll`; delegates to `ntdll!RtlEndStrongEnumerationHashTable`, `rpcrt4!NdrpEnableAllocate`.
+Routine `NdrRpcSsEnableAllocate` in the Microsoft RPC and NDR marshaling runtime (`rpcrt4.dll`) implements RPC ss enable allocate; invokes `ntdll!RtlEndStrongEnumerationHashTable`, `rpcrt4!NdrpEnableAllocate`.
 
 - **Internal Behavior / Modes:** Validates nullable/required pointer parameter(s) before body execution.
 - **Direct Callees:** `ntdll!RtlEndStrongEnumerationHashTable`, `rpcrt4!NdrpEnableAllocate`
@@ -7023,7 +7023,7 @@ if (auto res = CbNt::Layers::RpcRt4::InvokeNdrRpcSsEnableAllocate(nullptr); !res
 
 **Kind:** `Function` | **Ordinal:** `1311` | **RVA:** `0x7A570` | **CC:** `stdcall` | **x86 stack:** `8B`
 
-Sends receive within the RPC/NDR marshaling; delegates to `rpcrt4!ThreadSelf`, `rpcrt4!FreeEEInfoRecord`, `rpcrt4!RpcRaiseException`, `rpcrt4!IsEEInfoEtwEnabled`.
+Routine `NdrSendReceive` in the Microsoft RPC and NDR marshaling runtime (`rpcrt4.dll`) sends receive; invokes `rpcrt4!ThreadSelf`, `rpcrt4!FreeEEInfoRecord`, `rpcrt4!RpcRaiseException`; reports status codes such as `STATUS_SUCCESS`.
 
 - **Internal Behavior / Modes:** Emits ETW / TraceLogging telemetry event(s); Validates nullable/required pointer parameter(s) before body execution.
 - **Direct Callees:** `rpcrt4!ThreadSelf`, `rpcrt4!FreeEEInfoRecord`, `rpcrt4!RpcRaiseException`, `rpcrt4!IsEEInfoEtwEnabled`, `rpcrt4!LogEEInfoToEtw`, `rpcrt4!McTemplateU0q_EtwEventWriteTransfer`
@@ -7087,7 +7087,7 @@ if (auto res = CbNt::Layers::RpcRt4::InvokeNdrServerCallAll(nullptr); !res.has_v
 
 **Kind:** `Function` | **Ordinal:** `1314` | **RVA:** `0xD0DF0` | **CC:** `stdcall`
 
-Executes RPC/NDR marshaling `server call ndr64` operation in `rpcrt4.dll`; delegates to `rpcrt4!Ndr64StubWorker`.
+Routine `NdrServerCallNdr64` in the Microsoft RPC and NDR marshaling runtime (`rpcrt4.dll`) implements server call NDR 64; invokes `rpcrt4!Ndr64StubWorker`.
 
 - **Internal Behavior / Modes:** Straight-line execution (~19 decompiled lines, zero internal branches).
 - **Direct Callees:** `rpcrt4!Ndr64StubWorker`
@@ -7108,7 +7108,7 @@ if (auto res = CbNt::Layers::RpcRt4::InvokeNdrServerCallNdr64(nullptr); !res.has
 
 **Kind:** `Function` | **Ordinal:** `1315` | **RVA:** `0xC4000` | **CC:** `stdcall` | **x86 stack:** `12B`
 
-Executes RPC/NDR marshaling `server context marshall` operation in `rpcrt4.dll`; delegates to `rpcrt4!Feature_958368058__private_IsEnabledDeviceUsageNoInline`, `rpcrt4!NDRSContextMarshall2`; reaches syscall(s) `NtAlertThreadByThreadIdEx`, `NtTerminateProcess`, `NtWaitForAlertByThreadId`.
+Routine `NdrServerContextMarshall` in the Microsoft RPC and NDR marshaling runtime (`rpcrt4.dll`) implements server context marshall; invokes `rpcrt4!Feature_958368058__private_IsEnabledDeviceUsageNoInline`, `ntdll!memset`, `rpcrt4!NDRSContextMarshall2`; reaches syscall(s) `NtAlertThreadByThreadIdEx`, `NtTerminateProcess`.
 
 - **Internal Behavior / Modes:** Consults Windows feature-staging gate (`Feature_*` / WIL).
 - **Direct Callees:** `rpcrt4!Feature_958368058__private_IsEnabledDeviceUsageNoInline`, `ntdll!memset`, `rpcrt4!NDRSContextMarshall2`
@@ -7131,7 +7131,7 @@ if (auto res = CbNt::Layers::RpcRt4::InvokeNdrServerContextMarshall(nullptr, nul
 
 **Kind:** `Function` | **Ordinal:** `1316` | **RVA:** `0x99940` | **CC:** `stdcall` | **x86 stack:** `16B`
 
-Executes RPC/NDR marshaling `server context new marshall` operation in `rpcrt4.dll`; delegates to `rpcrt4!Feature_958368058__private_IsEnabledDeviceUsageNoInline`, `rpcrt4!NDRSContextMarshall2`; reaches syscall(s) `NtAlertThreadByThreadIdEx`, `NtTerminateProcess`, `NtWaitForAlertByThreadId`.
+Routine `NdrServerContextNewMarshall` in the Microsoft RPC and NDR marshaling runtime (`rpcrt4.dll`) implements server context new marshall; invokes `rpcrt4!Feature_958368058__private_IsEnabledDeviceUsageNoInline`, `ntdll!memset`, `rpcrt4!NDRSContextMarshall2`; reaches syscall(s) `NtAlertThreadByThreadIdEx`, `NtTerminateProcess`.
 
 - **Internal Behavior / Modes:** Checks flag/bitmask branch(es): `pStubMsg & 0x18`, `pStubMsg & 0x10`; Consults Windows feature-staging gate (`Feature_*` / WIL).
 - **Direct Callees:** `rpcrt4!Feature_958368058__private_IsEnabledDeviceUsageNoInline`, `ntdll!memset`, `rpcrt4!NDRSContextMarshall2`
@@ -7156,7 +7156,7 @@ if (auto res = CbNt::Layers::RpcRt4::InvokeNdrServerContextNewMarshall(nullptr, 
 
 **Kind:** `Function` | **Ordinal:** `1317` | **RVA:** `0x64910` | **CC:** `stdcall` | **x86 stack:** `8B`
 
-Executes RPC/NDR marshaling `server context new unmarshall` operation in `rpcrt4.dll`; delegates to `rpcrt4!RpcRaiseException`, `rpcrt4!NDRSContextUnmarshall2`; reaches syscall(s) `NtAlertThreadByThreadIdEx`, `NtTerminateProcess`, `NtWaitForAlertByThreadId`.
+Routine `NdrServerContextNewUnmarshall` in the Microsoft RPC and NDR marshaling runtime (`rpcrt4.dll`) implements server context new unmarshall; invokes `rpcrt4!RpcRaiseException`, `rpcrt4!NDRSContextUnmarshall2`; reaches syscall(s) `NtAlertThreadByThreadIdEx`, `NtTerminateProcess`.
 
 - **Internal Behavior / Modes:** Validates nullable/required pointer parameter(s) before body execution.
 - **Direct Callees:** `rpcrt4!RpcRaiseException`, `rpcrt4!NDRSContextUnmarshall2`
@@ -7180,7 +7180,7 @@ if (res.has_value() && (*res != nullptr)) { /* consume *res */ }
 
 **Kind:** `Function` | **Ordinal:** `1318` | **RVA:** `0xC5970` | **CC:** `stdcall` | **x86 stack:** `4B`
 
-Executes RPC/NDR marshaling `server context unmarshall` operation in `rpcrt4.dll`; delegates to `rpcrt4!NDRSContextUnmarshall2`, `rpcrt4!RpcRaiseException`; reaches syscall(s) `NtAlertThreadByThreadIdEx`, `NtTerminateProcess`, `NtWaitForAlertByThreadId`.
+Routine `NdrServerContextUnmarshall` in the Microsoft RPC and NDR marshaling runtime (`rpcrt4.dll`) implements server context unmarshall; invokes `rpcrt4!NDRSContextUnmarshall2`, `rpcrt4!RpcRaiseException`; reaches syscall(s) `NtAlertThreadByThreadIdEx`, `NtTerminateProcess`.
 
 - **Internal Behavior / Modes:** Validates nullable/required pointer parameter(s) before body execution.
 - **Direct Callees:** `rpcrt4!NDRSContextUnmarshall2`, `rpcrt4!RpcRaiseException`
@@ -7202,7 +7202,7 @@ if (res.has_value() && (*res != nullptr)) { /* consume *res */ }
 
 **Kind:** `Function` | **Ordinal:** `1319` | **RVA:** `0x34AB0` | **CC:** `stdcall` | **x86 stack:** `12B`
 
-Executes RPC/NDR marshaling `server initialize` operation in `rpcrt4.dll`; delegates to `rpcrt4!ThreadSelf`, `rpcrt4!RpcRaiseException`.
+Routine `NdrServerInitialize` in the Microsoft RPC and NDR marshaling runtime (`rpcrt4.dll`) implements server initialize; invokes `rpcrt4!ThreadSelf`, `rpcrt4!RpcRaiseException`.
 
 - **Internal Behavior / Modes:** Validates nullable/required pointer parameter(s) before body execution.
 - **Direct Callees:** `rpcrt4!ThreadSelf`, `rpcrt4!RpcRaiseException`
@@ -7226,7 +7226,7 @@ if (res.has_value() && (*res != nullptr)) { /* consume *res */ }
 
 **Kind:** `Function` | **Ordinal:** `1320` | **RVA:** `0x957D0` | **CC:** `stdcall` | **x86 stack:** `8B`
 
-Executes RPC/NDR marshaling `server initialize marshall` operation in `rpcrt4.dll`; invoked by `rpcrt4!Ndr64ComplexStructFree`, `rpcrt4!RpcInvokeCheckICall`.
+Routine `NdrServerInitializeMarshall` in the Microsoft RPC and NDR marshaling runtime (`rpcrt4.dll`) implements server initialize marshall; is called by `rpcrt4!Ndr64ComplexStructFree`, `rpcrt4!RpcInvokeCheckICall`.
 
 - **Internal Behavior / Modes:** Straight-line execution (~7 decompiled lines, zero internal branches).
 - **Callers (2 across corpus):** `rpcrt4!Ndr64ComplexStructFree`, `rpcrt4!RpcInvokeCheckICall`
@@ -7247,7 +7247,7 @@ if (auto res = CbNt::Layers::RpcRt4::InvokeNdrServerInitializeMarshall(nullptr, 
 
 **Kind:** `Function` | **Ordinal:** `1321` | **RVA:** `0x7A170` | **CC:** `stdcall` | **x86 stack:** `12B`
 
-Executes RPC/NDR marshaling `server initialize new` operation in `rpcrt4.dll`; delegates to `rpcrt4!ThreadSelf`, `rpcrt4!RpcRaiseException`, `rpcrt4!I_RpcReceive`.
+Routine `NdrServerInitializeNew` in the Microsoft RPC and NDR marshaling runtime (`rpcrt4.dll`) implements server initialize new; invokes `rpcrt4!ThreadSelf`, `rpcrt4!RpcRaiseException`, `rpcrt4!I_RpcReceive`.
 
 - **Internal Behavior / Modes:** Validates nullable/required pointer parameter(s) before body execution.
 - **Direct Callees:** `rpcrt4!ThreadSelf`, `rpcrt4!RpcRaiseException`, `rpcrt4!I_RpcReceive`
@@ -7270,7 +7270,7 @@ if (res.has_value() && (*res != nullptr)) { /* consume *res */ }
 
 **Kind:** `Function` | **Ordinal:** `1322` | **RVA:** `0xA6410` | **CC:** `stdcall` | **x86 stack:** `16B`
 
-Executes RPC/NDR marshaling `server initialize partial` operation in `rpcrt4.dll`; delegates to `rpcrt4!NdrServerInitialize`, `rpcrt4!RpcRaiseException`, `rpcrt4!MakeSureWeHaveNonPipeArgs`.
+Routine `NdrServerInitializePartial` in the Microsoft RPC and NDR marshaling runtime (`rpcrt4.dll`) implements server initialize partial; invokes `rpcrt4!NdrServerInitialize`, `rpcrt4!RpcRaiseException`, `rpcrt4!MakeSureWeHaveNonPipeArgs`.
 
 - **Internal Behavior / Modes:** Validates nullable/required pointer parameter(s) before body execution.
 - **Direct Callees:** `rpcrt4!NdrServerInitialize`, `rpcrt4!RpcRaiseException`, `rpcrt4!MakeSureWeHaveNonPipeArgs`
@@ -7294,7 +7294,7 @@ if (auto res = CbNt::Layers::RpcRt4::InvokeNdrServerInitializePartial(nullptr, n
 
 **Kind:** `Function` | **Ordinal:** `1323` | **RVA:** `0xC7920` | **CC:** `stdcall` | **x86 stack:** `12B`
 
-Executes RPC/NDR marshaling `server initialize unmarshall` operation in `rpcrt4.dll`; delegates to `rpcrt4!NdrServerInitialize` (executes RPC/NDR marshaling `server initialize` operation in `rpcrt4.dll`; delegates to `rpcrt4!ThreadSelf`, `rpcrt4!RpcRaiseException`).
+Routine `NdrServerInitializeUnmarshall` in the Microsoft RPC and NDR marshaling runtime (`rpcrt4.dll`) implements server initialize unmarshall; invokes `rpcrt4!NdrServerInitialize`.
 
 - **Internal Behavior / Modes:** Straight-line execution (~10 decompiled lines, zero internal branches).
 - **Direct Callees:** `rpcrt4!NdrServerInitialize`
@@ -7340,7 +7340,7 @@ if (auto res = CbNt::Layers::RpcRt4::InvokeNdrSimpleStructBufferSize(nullptr, nu
 
 **Kind:** `Function` | **Ordinal:** `1325` | **RVA:** `0xC3CE0` | **CC:** `stdcall` | **x86 stack:** `12B`
 
-Executes RPC/NDR marshaling `simple struct free` operation in `rpcrt4.dll`; delegates to `rpcrt4!NdrpEmbeddedPointerFree`.
+Routine `NdrSimpleStructFree` in the Microsoft RPC and NDR marshaling runtime (`rpcrt4.dll`) implements simple struct free; invokes `rpcrt4!NdrpEmbeddedPointerFree`.
 
 - **Internal Behavior / Modes:** Executes 1 conditional branch(es) and 0 loop(s) across ~8 decompiled lines.
 - **Direct Callees:** `rpcrt4!NdrpEmbeddedPointerFree`
@@ -7386,7 +7386,7 @@ if (res.has_value() && (*res != nullptr)) { /* consume *res */ }
 
 **Kind:** `Function` | **Ordinal:** `1327` | **RVA:** `0x48910` | **CC:** `stdcall` | **x86 stack:** `8B`
 
-Executes RPC/NDR marshaling `simple struct memory size` operation in `rpcrt4.dll`; delegates to `rpcrt4!RpcRaiseException`, `rpcrt4!NdrpEmbeddedPointerMemorySize`.
+Routine `NdrSimpleStructMemorySize` in the Microsoft RPC and NDR marshaling runtime (`rpcrt4.dll`) implements simple struct memory size; invokes `rpcrt4!RpcRaiseException`, `rpcrt4!NdrpEmbeddedPointerMemorySize`.
 
 - **Internal Behavior / Modes:** Executes 3 conditional branch(es) and 0 loop(s) across ~34 decompiled lines.
 - **Direct Callees:** `rpcrt4!RpcRaiseException`, `rpcrt4!NdrpEmbeddedPointerMemorySize`
@@ -7602,7 +7602,7 @@ if (auto res = CbNt::Layers::RpcRt4::InvokeNdrStubInitialize(nullptr, nullptr, n
 
 **Kind:** `Function` | **Ordinal:** `1336` | **RVA:** `0xC6490` | **CC:** `stdcall` | **x86 stack:** `12B`
 
-Executes RPC/NDR marshaling `stub initialize marshall` operation in `rpcrt4.dll`; delegates to `rpcrt4!NdrpLoadNdrOleExtension`, `rpcrt4!RpcRaiseException`.
+Routine `NdrStubInitializeMarshall` in the Microsoft RPC and NDR marshaling runtime (`rpcrt4.dll`) implements stub initialize marshall; invokes `rpcrt4!NdrpLoadNdrOleExtension`, `rpcrt4!RpcRaiseException`.
 
 - **Internal Behavior / Modes:** Validates nullable/required pointer parameter(s) before body execution.
 - **Direct Callees:** `rpcrt4!NdrpLoadNdrOleExtension`, `rpcrt4!RpcRaiseException`
@@ -7610,9 +7610,9 @@ Executes RPC/NDR marshaling `stub initialize marshall` operation in `rpcrt4.dll`
 
 | # | Parameter | Type | Dir | Size (x64/x86) | Description |
 | ---: | :--- | :--- | :---: | :---: | :--- |
-| 0 | `contextValue` | `std::uintptr_t` | `in, opt` | `8/4B` | Value parameter (`std::uintptr_t`) specifying context value. |
-| 1 | `contextValue2` | `std::uintptr_t` | `in, opt` | `8/4B` | Value parameter (`std::uintptr_t`) specifying context value2. |
-| 2 | `contextValue3` | `std::uintptr_t` | `in, opt` | `8/4B` | Value parameter (`std::uintptr_t`) specifying context value3. |
+| 0 | `rpcSubject` | `std::uintptr_t` | `in, opt` | `8/4B` | `std::uintptr_t` RPC binding or NDR marshaling argument consumed by `NdrStubInitializeMarshall` when dispatching through `NdrpLoadNdrOleExtension`. |
+| 1 | `rpcAttribute` | `std::uintptr_t` | `in, opt` | `8/4B` | `std::uintptr_t` RPC binding or NDR marshaling argument consumed by `NdrStubInitializeMarshall` when dispatching through `NdrpLoadNdrOleExtension`. |
+| 2 | `rpcControl` | `std::uintptr_t` | `in, opt` | `8/4B` | `std::uintptr_t` RPC binding or NDR marshaling argument consumed by `NdrStubInitializeMarshall` when dispatching through `NdrpLoadNdrOleExtension`. |
 
 - **Returns:** Returns `std::uintptr_t`.
 - **Status and boundary behavior** Propagates return/error status from invoked callee(s).
@@ -7639,7 +7639,7 @@ const auto address = CbNt::Layers::RpcRt4::ResolveNdrTypeFlagsData().value();
 
 **Kind:** `Function` | **Ordinal:** `1338` | **RVA:** `0x88A10` | **CC:** `stdcall` | **x86 stack:** `12B`
 
-Executes RPC/NDR marshaling `type free` operation in `rpcrt4.dll`; delegates to `rpcrt4!NdrConformantArrayFree`, `rpcrt4!NdrComplexArrayFree`, `rpcrt4!NdrSupplementFree`.
+Routine `NdrTypeFree` in the Microsoft RPC and NDR marshaling runtime (`rpcrt4.dll`) implements type free; invokes `rpcrt4!NdrConformantArrayFree`, `rpcrt4!NdrComplexArrayFree`, `rpcrt4!NdrSupplementFree`.
 
 - **Internal Behavior / Modes:** Executes 3 conditional branch(es) and 0 loop(s) across ~28 decompiled lines.
 - **Direct Callees:** `rpcrt4!NdrConformantArrayFree`, `rpcrt4!NdrComplexArrayFree`, `rpcrt4!NdrSupplementFree`
@@ -7661,7 +7661,7 @@ if (auto res = CbNt::Layers::RpcRt4::InvokeNdrTypeFree(nullptr, nullptr, nullptr
 
 **Kind:** `Function` | **Ordinal:** `1339` | **RVA:** `0x4B440` | **CC:** `stdcall` | **x86 stack:** `12B`
 
-Executes RPC/NDR marshaling `type marshall` operation in `rpcrt4.dll`; delegates to `ntdll!memmove`, `rpcrt4!NdrpSimpleTypeLongMarshall`, `rpcrt4!NdrpEmbeddedPointerMarshall`, `rpcrt4!NdrComplexArrayMarshall`.
+Routine `NdrTypeMarshall` in the Microsoft RPC and NDR marshaling runtime (`rpcrt4.dll`) implements type marshall; invokes `ntdll!memmove`, `rpcrt4!NdrpSimpleTypeLongMarshall`, `rpcrt4!NdrpEmbeddedPointerMarshall`.
 
 - **Internal Behavior / Modes:** Executes 6 conditional branch(es) and 0 loop(s) across ~56 decompiled lines.
 - **Direct Callees:** `ntdll!memmove`, `rpcrt4!NdrpSimpleTypeLongMarshall`, `rpcrt4!NdrpEmbeddedPointerMarshall`, `rpcrt4!NdrComplexArrayMarshall`
@@ -7685,7 +7685,7 @@ if (res.has_value() && (*res != nullptr)) { /* consume *res */ }
 
 **Kind:** `Function` | **Ordinal:** `1340` | **RVA:** `0x53F10` | **CC:** `stdcall` | **x86 stack:** `12B`
 
-Executes RPC/NDR marshaling `type size` operation in `rpcrt4.dll`; delegates to `rpcrt4!ULongAdd`, `rpcrt4!RpcRaiseException`, `rpcrt4!NdrComplexArrayBufferSize`, `rpcrt4!NdrConformantArrayBufferSize`.
+Routine `NdrTypeSize` in the Microsoft RPC and NDR marshaling runtime (`rpcrt4.dll`) implements type size; invokes `rpcrt4!ULongAdd`, `rpcrt4!RpcRaiseException`, `rpcrt4!NdrComplexArrayBufferSize`.
 
 - **Internal Behavior / Modes:** Executes 6 conditional branch(es) and 0 loop(s) across ~37 decompiled lines.
 - **Direct Callees:** `rpcrt4!ULongAdd`, `rpcrt4!RpcRaiseException`, `rpcrt4!NdrComplexArrayBufferSize`, `rpcrt4!NdrConformantArrayBufferSize`, `rpcrt4!NdrpEmbeddedPointerBufferSize`
@@ -7708,7 +7708,7 @@ if (auto res = CbNt::Layers::RpcRt4::InvokeNdrTypeSize(nullptr, nullptr, nullptr
 
 **Kind:** `Function` | **Ordinal:** `1341` | **RVA:** `0x84910` | **CC:** `stdcall` | **x86 stack:** `16B`
 
-Executes RPC/NDR marshaling `type unmarshall` operation in `rpcrt4.dll`; delegates to `rpcrt4!NdrComplexStructUnmarshall`, `rpcrt4!NdrComplexArrayUnmarshall`, `rpcrt4!NdrSimpleStructUnmarshall`.
+Routine `NdrTypeUnmarshall` in the Microsoft RPC and NDR marshaling runtime (`rpcrt4.dll`) implements type unmarshall; invokes `rpcrt4!NdrComplexStructUnmarshall`, `rpcrt4!NdrComplexArrayUnmarshall`, `rpcrt4!NdrSimpleStructUnmarshall`.
 
 - **Internal Behavior / Modes:** Executes 3 conditional branch(es) and 0 loop(s) across ~24 decompiled lines.
 - **Direct Callees:** `rpcrt4!NdrComplexStructUnmarshall`, `rpcrt4!NdrComplexArrayUnmarshall`, `rpcrt4!NdrSimpleStructUnmarshall`
@@ -7734,7 +7734,7 @@ if (res.has_value() && (*res != nullptr)) { /* consume *res */ }
 
 **Kind:** `Function` | **Ordinal:** `1342` | **RVA:** `0x4BFF0` | **CC:** `stdcall` | **x86 stack:** `12B`
 
-Executes RPC/NDR marshaling `unmarshall basetype inline` operation in `rpcrt4.dll`; delegates to `rpcrt4!RpcRaiseException` (use the RpcRaiseException function to raise an exception).
+Routine `NdrUnmarshallBasetypeInline` in the Microsoft RPC and NDR marshaling runtime (`rpcrt4.dll`) implements unmarshall basetype inline; invokes `rpcrt4!RpcRaiseException`.
 
 - **Internal Behavior / Modes:** Executes 13 conditional branch(es) and 0 loop(s) across ~109 decompiled lines.
 - **Direct Callees:** `rpcrt4!RpcRaiseException`
@@ -7744,7 +7744,7 @@ Executes RPC/NDR marshaling `unmarshall basetype inline` operation in `rpcrt4.dl
 | # | Parameter | Type | Dir | Size (x64/x86) | Description |
 | ---: | :--- | :--- | :---: | :---: | :--- |
 | 0 | `pStubMsg` | `void*` | `in` | `8/4B` | Pointer (`void*`) referencing stub msg storage. |
-| 1 | `outValue` | `std::uint32_t*` | `out` | `8/4B` | Pointer (`std::uint32_t*`) to caller-supplied storage receiving out value on output. |
+| 1 | `rpcValueOut` | `std::uint32_t*` | `out` | `8/4B` | Writable `std::uint32_t*` destination populated by `NdrUnmarshallBasetypeInline` with RPC binding or NDR marshaling output data. |
 | 2 | `byteValue` | `std::uint8_t` | `in` | `1/1B` | Value parameter (`std::uint8_t`) specifying byte value. |
 
 - **Returns:** Returns `std::uintptr_t`.
@@ -7825,7 +7825,7 @@ if (res.has_value() && (*res != nullptr)) { /* consume *res */ }
 
 **Kind:** `Function` | **Ordinal:** `1346` | **RVA:** `0x489C0` | **CC:** `stdcall`
 
-Executes RPC/NDR marshaling `user marshal memory size` operation in `rpcrt4.dll`; delegates to `rpcrt4!RpcRaiseException`, `rpcrt4!NdrSimpleStructMemorySize`, `rpcrt4!NdrUserMarshalMemorySize`, `rpcrt4!NdrNonEncapsulatedUnionMemorySize`.
+Routine `NdrUserMarshalMemorySize` in the Microsoft RPC and NDR marshaling runtime (`rpcrt4.dll`) implements user marshal memory size; invokes `rpcrt4!RpcRaiseException`, `rpcrt4!NdrSimpleStructMemorySize`, `rpcrt4!NdrUserMarshalMemorySize`.
 
 - **Internal Behavior / Modes:** Validates nullable/required pointer parameter(s) before body execution.
 - **Direct Callees:** `rpcrt4!RpcRaiseException`, `rpcrt4!NdrSimpleStructMemorySize`, `rpcrt4!NdrUserMarshalMemorySize`, `rpcrt4!NdrNonEncapsulatedUnionMemorySize`
@@ -7848,7 +7848,7 @@ if (res.has_value()) { /* consume *res */ }
 
 **Kind:** `Function` | **Ordinal:** `1347` | **RVA:** `0xCA290` | **CC:** `stdcall` | **x86 stack:** `12B`
 
-Executes RPC/NDR marshaling `user marshal simple type convert` operation in `rpcrt4.dll`; delegates to `rpcrt4!NdrSimpleTypeConvert`, `rpcrt4!RpcRaiseException`.
+Routine `NdrUserMarshalSimpleTypeConvert` in the Microsoft RPC and NDR marshaling runtime (`rpcrt4.dll`) implements user marshal simple type convert; invokes `rpcrt4!NdrSimpleTypeConvert`, `rpcrt4!RpcRaiseException`.
 
 - **Internal Behavior / Modes:** Executes 1 conditional branch(es) and 0 loop(s) across ~28 decompiled lines.
 - **Direct Callees:** `rpcrt4!NdrSimpleTypeConvert`, `rpcrt4!RpcRaiseException`
@@ -7897,7 +7897,7 @@ if (res.has_value() && (*res != nullptr)) { /* consume *res */ }
 
 **Kind:** `Function` | **Ordinal:** `1349` | **RVA:** `0x82060` | **CC:** `stdcall` | **x86 stack:** `12B`
 
-Executes RPC/NDR marshaling `varying array buffer size` operation in `rpcrt4.dll`; delegates to `rpcrt4!NdrpComputeVariance`, `rpcrt4!RpcRaiseException`, `rpcrt4!NdrpEmbeddedPointerBufferSize`.
+Routine `NdrVaryingArrayBufferSize` in the Microsoft RPC and NDR marshaling runtime (`rpcrt4.dll`) implements varying array buffer size; invokes `rpcrt4!NdrpComputeVariance`, `rpcrt4!RpcRaiseException`, `rpcrt4!NdrpEmbeddedPointerBufferSize`.
 
 - **Internal Behavior / Modes:** Checks flag/bitmask branch(es): `ActualCount & 0x80000000`.
 - **Direct Callees:** `rpcrt4!NdrpComputeVariance`, `rpcrt4!RpcRaiseException`, `rpcrt4!NdrpEmbeddedPointerBufferSize`
@@ -7919,7 +7919,7 @@ if (auto res = CbNt::Layers::RpcRt4::InvokeNdrVaryingArrayBufferSize(nullptr, nu
 
 **Kind:** `Function` | **Ordinal:** `1350` | **RVA:** `0x98BF0` | **CC:** `stdcall` | **x86 stack:** `12B`
 
-Executes RPC/NDR marshaling `varying array free` operation in `rpcrt4.dll`; delegates to `rpcrt4!NdrpComputeVariance`, `rpcrt4!NdrpEmbeddedPointerFree`.
+Routine `NdrVaryingArrayFree` in the Microsoft RPC and NDR marshaling runtime (`rpcrt4.dll`) implements varying array free; invokes `rpcrt4!NdrpComputeVariance`, `rpcrt4!NdrpEmbeddedPointerFree`.
 
 - **Internal Behavior / Modes:** Validates nullable/required pointer parameter(s) before body execution.
 - **Direct Callees:** `rpcrt4!NdrpComputeVariance`, `rpcrt4!NdrpEmbeddedPointerFree`
@@ -7941,7 +7941,7 @@ if (auto res = CbNt::Layers::RpcRt4::InvokeNdrVaryingArrayFree(nullptr, nullptr,
 
 **Kind:** `Function` | **Ordinal:** `1351` | **RVA:** `0x81F20` | **CC:** `stdcall` | **x86 stack:** `12B`
 
-Executes RPC/NDR marshaling `varying array marshall` operation in `rpcrt4.dll`; delegates to `rpcrt4!NdrpComputeVariance`, `ntdll!memmove`, `rpcrt4!NdrpEmbeddedPointerMarshall`.
+Routine `NdrVaryingArrayMarshall` in the Microsoft RPC and NDR marshaling runtime (`rpcrt4.dll`) implements varying array marshall; invokes `rpcrt4!NdrpComputeVariance`, `ntdll!memmove`, `rpcrt4!NdrpEmbeddedPointerMarshall`.
 
 - **Internal Behavior / Modes:** Validates nullable/required pointer parameter(s) before body execution.
 - **Direct Callees:** `rpcrt4!NdrpComputeVariance`, `ntdll!memmove`, `rpcrt4!NdrpEmbeddedPointerMarshall`
@@ -7964,7 +7964,7 @@ if (res.has_value() && (*res != nullptr)) { /* consume *res */ }
 
 **Kind:** `Function` | **Ordinal:** `1352` | **RVA:** `0x5B9E0` | **CC:** `stdcall` | **x86 stack:** `8B`
 
-Executes RPC/NDR marshaling `varying array memory size` operation in `rpcrt4.dll`; delegates to `rpcrt4!NdrpCheckBound`, `rpcrt4!RpcRaiseException`, `rpcrt4!MultiplyWithOverflowCheck`, `rpcrt4!NdrpEmbeddedPointerMemorySize`.
+Routine `NdrVaryingArrayMemorySize` in the Microsoft RPC and NDR marshaling runtime (`rpcrt4.dll`) implements varying array memory size; invokes `rpcrt4!NdrpCheckBound`, `rpcrt4!RpcRaiseException`, `rpcrt4!MultiplyWithOverflowCheck`.
 
 - **Internal Behavior / Modes:** Executes 11 conditional branch(es) and 0 loop(s) across ~95 decompiled lines.
 - **Direct Callees:** `rpcrt4!NdrpCheckBound`, `rpcrt4!RpcRaiseException`, `rpcrt4!MultiplyWithOverflowCheck`, `rpcrt4!NdrpEmbeddedPointerMemorySize`
@@ -7986,7 +7986,7 @@ if (res.has_value()) { /* consume *res */ }
 
 **Kind:** `Function` | **Ordinal:** `1353` | **RVA:** `0x5BB50` | **CC:** `stdcall` | **x86 stack:** `16B`
 
-Executes RPC/NDR marshaling `varying array unmarshall` operation in `rpcrt4.dll`; delegates to `rpcrt4!NdrpCheckBound`, `rpcrt4!NdrpCheckCorrelation`, `rpcrt4!MultiplyWithOverflowCheck`, `ntdll!memmove`.
+Routine `NdrVaryingArrayUnmarshall` in the Microsoft RPC and NDR marshaling runtime (`rpcrt4.dll`) implements varying array unmarshall; invokes `rpcrt4!NdrpCheckBound`, `rpcrt4!NdrpCheckCorrelation`, `rpcrt4!MultiplyWithOverflowCheck`.
 
 - **Internal Behavior / Modes:** Validates nullable/required pointer parameter(s) before body execution.
 - **Direct Callees:** `rpcrt4!NdrpCheckBound`, `rpcrt4!NdrpCheckCorrelation`, `rpcrt4!MultiplyWithOverflowCheck`, `ntdll!memmove`, `rpcrt4!RpcRaiseException`, `rpcrt4!NdrSafeAllocate`, `rpcrt4!NdrFullPointerInsertRefId`, `rpcrt4!NdrpEmbeddedPointerUnmarshall`
@@ -8011,7 +8011,7 @@ if (res.has_value() && (*res != nullptr)) { /* consume *res */ }
 
 **Kind:** `Function` | **Ordinal:** `1354` | **RVA:** `0xC44D0` | **CC:** `stdcall` | **x86 stack:** `12B`
 
-Executes RPC/NDR marshaling `xmit or rep as buffer size` operation in `rpcrt4.dll`; delegates to `rpcrt4!RpcRaiseException`, `rpcrt4!NdrSimpleStructBufferSize`, `rpcrt4!NdrComplexArrayBufferSize`, `rpcrt4!NdrConformantArrayBufferSize`.
+Routine `NdrXmitOrRepAsBufferSize` in the Microsoft RPC and NDR marshaling runtime (`rpcrt4.dll`) implements xmit or rep as buffer size; invokes `rpcrt4!RpcRaiseException`, `rpcrt4!NdrSimpleStructBufferSize`, `rpcrt4!NdrComplexArrayBufferSize`.
 
 - **Internal Behavior / Modes:** Validates nullable/required pointer parameter(s) before body execution.
 - **Direct Callees:** `rpcrt4!RpcRaiseException`, `rpcrt4!NdrSimpleStructBufferSize`, `rpcrt4!NdrComplexArrayBufferSize`, `rpcrt4!NdrConformantArrayBufferSize`
@@ -8033,7 +8033,7 @@ if (auto res = CbNt::Layers::RpcRt4::InvokeNdrXmitOrRepAsBufferSize(nullptr, nul
 
 **Kind:** `Function` | **Ordinal:** `1355` | **RVA:** `0xC3D00` | **CC:** `stdcall` | **x86 stack:** `12B`
 
-Executes RPC/NDR marshaling `xmit or rep as free` operation in `rpcrt4.dll`; operates directly in `rpcrt4.dll` with `3` parameter(s).
+Routine `NdrXmitOrRepAsFree` in the Microsoft RPC and NDR marshaling runtime (`rpcrt4.dll`) implements xmit or rep as free, taking 3 argument(s) including `pStubMsg`, `pMemory`, `pFormat`.
 
 - **Internal Behavior / Modes:** Executes 1 conditional branch(es) and 0 loop(s) across ~16 decompiled lines.
 - **Signature:** `void CBNT_WINAPI NdrXmitOrRepAsFree(void* pStubMsg, std::uint8_t* pMemory, const std::uint8_t* pFormat)`
@@ -8054,7 +8054,7 @@ if (auto res = CbNt::Layers::RpcRt4::InvokeNdrXmitOrRepAsFree(nullptr, nullptr, 
 
 **Kind:** `Function` | **Ordinal:** `1356` | **RVA:** `0xC4090` | **CC:** `stdcall` | **x86 stack:** `12B`
 
-Executes RPC/NDR marshaling `xmit or rep as marshall` operation in `rpcrt4.dll`; delegates to `rpcrt4!RpcRaiseException`, `rpcrt4!NdrpSimpleTypeLongMarshall`, `rpcrt4!NdrSimpleStructMarshall`, `rpcrt4!NdrpRangeMarshall`.
+Routine `NdrXmitOrRepAsMarshall` in the Microsoft RPC and NDR marshaling runtime (`rpcrt4.dll`) implements xmit or rep as marshall; invokes `rpcrt4!RpcRaiseException`, `rpcrt4!NdrpSimpleTypeLongMarshall`, `rpcrt4!NdrSimpleStructMarshall`.
 
 - **Internal Behavior / Modes:** Validates nullable/required pointer parameter(s) before body execution.
 - **Direct Callees:** `rpcrt4!RpcRaiseException`, `rpcrt4!NdrpSimpleTypeLongMarshall`, `rpcrt4!NdrSimpleStructMarshall`, `rpcrt4!NdrpRangeMarshall`, `rpcrt4!NdrComplexArrayMarshall`
@@ -8077,7 +8077,7 @@ if (res.has_value() && (*res != nullptr)) { /* consume *res */ }
 
 **Kind:** `Function` | **Ordinal:** `1357` | **RVA:** `0xC81D0` | **CC:** `stdcall` | **x86 stack:** `8B`
 
-Executes RPC/NDR marshaling `xmit or rep as memory size` operation in `rpcrt4.dll`; delegates to `rpcrt4!NdrSimpleStructMemorySize`, `rpcrt4!NdrUserMarshalMemorySize`, `rpcrt4!NdrNonEncapsulatedUnionMemorySize`, `rpcrt4!RpcRaiseException`.
+Routine `NdrXmitOrRepAsMemorySize` in the Microsoft RPC and NDR marshaling runtime (`rpcrt4.dll`) implements xmit or rep as memory size; invokes `rpcrt4!NdrSimpleStructMemorySize`, `rpcrt4!NdrUserMarshalMemorySize`, `rpcrt4!NdrNonEncapsulatedUnionMemorySize`.
 
 - **Internal Behavior / Modes:** Validates nullable/required pointer parameter(s) before body execution.
 - **Direct Callees:** `rpcrt4!NdrSimpleStructMemorySize`, `rpcrt4!NdrUserMarshalMemorySize`, `rpcrt4!NdrNonEncapsulatedUnionMemorySize`, `rpcrt4!RpcRaiseException`
@@ -8099,7 +8099,7 @@ if (res.has_value()) { /* consume *res */ }
 
 **Kind:** `Function` | **Ordinal:** `1358` | **RVA:** `0xC59E0` | **CC:** `stdcall` | **x86 stack:** `16B`
 
-Executes RPC/NDR marshaling `xmit or rep as unmarshall` operation in `rpcrt4.dll`; delegates to `rpcrt4!NdrpXmitOrRepAsPtrUnmarshall`, `rpcrt4!NdrSafeAllocate`, `rpcrt4!NdrSimpleTypeUnmarshall`, `rpcrt4!NdrComplexStructUnmarshall`.
+Routine `NdrXmitOrRepAsUnmarshall` in the Microsoft RPC and NDR marshaling runtime (`rpcrt4.dll`) implements xmit or rep as unmarshall; invokes `rpcrt4!NdrpXmitOrRepAsPtrUnmarshall`, `rpcrt4!NdrSafeAllocate`, `ntdll!memset`.
 
 - **Internal Behavior / Modes:** Validates nullable/required pointer parameter(s) before body execution.
 - **Direct Callees:** `rpcrt4!NdrpXmitOrRepAsPtrUnmarshall`, `rpcrt4!NdrSafeAllocate`, `ntdll!memset`, `rpcrt4!NdrSimpleTypeUnmarshall`, `rpcrt4!NdrComplexStructUnmarshall`, `rpcrt4!NdrComplexArrayUnmarshall`, `rpcrt4!NdrSimpleStructUnmarshall`, `rpcrt4!NdrComplexArrayFree`, `rpcrt4!NdrConformantArrayFree`, `rpcrt4!NdrSupplementFree`
@@ -8124,7 +8124,7 @@ if (res.has_value() && (*res != nullptr)) { /* consume *res */ }
 
 **Kind:** `Function` | **Ordinal:** `1016` | **RVA:** `0x1040` | **CC:** `stdcall`
 
-Executes Microsoft RPC runtime `ndrp client call2` operation in `rpcrt4.dll`; delegates to `rpcrt4!MulNdrpInitializeContextFromProc`, `rpcrt4!NDRCContextBinding`, `rpcrt4!RpcRaiseException`, `rpcrt4!NdrpClientInit`; reaches syscall(s) `NtContinue`, `NtContinueEx`, `NtProtectVirtualMemory`.
+Routine `NdrpClientCall2` in the Microsoft RPC and NDR marshaling runtime (`rpcrt4.dll`) implements client call 2; invokes `ntdll!memset`, `rpcrt4!MulNdrpInitializeContextFromProc`, `rpcrt4!NDRCContextBinding`; reaches syscall(s) `NtContinue`, `NtContinueEx`.
 
 - **Internal Behavior / Modes:** Accesses per-thread `TEB` state (`NtCurrentTeb()`); Validates nullable/required pointer parameter(s) before body execution.
 - **Direct Callees:** `ntdll!memset`, `rpcrt4!MulNdrpInitializeContextFromProc`, `rpcrt4!NDRCContextBinding`, `rpcrt4!RpcRaiseException`, `rpcrt4!NdrpClientInit`, `rpcrt4!ThreadSelf`, `rpcrt4!NdrpClientMarshal`, `rpcrt4!NdrpClientUnMarshal`, `rpcrt4!ImplicitBindHandleMgr`, `rpcrt4!NdrpLoadNdrOleExtension`
@@ -8150,7 +8150,7 @@ if (res.has_value()) { /* consume *res */ }
 
 **Kind:** `Function` | **Ordinal:** `1359` | **RVA:** `0xC6500` | **CC:** `stdcall` | **x86 stack:** `16B`
 
-Executes Microsoft RPC runtime `ndrp create proxy` operation in `rpcrt4.dll`; delegates to `rpcrt4!NdrpLoadNdrOleExtension`.
+Routine `NdrpCreateProxy` in the Microsoft RPC and NDR marshaling runtime (`rpcrt4.dll`) creates proxy; invokes `rpcrt4!NdrpLoadNdrOleExtension`; reports status codes such as `S_OK`.
 
 - **Internal Behavior / Modes:** Validates nullable/required pointer parameter(s) before body execution.
 - **Direct Callees:** `rpcrt4!NdrpLoadNdrOleExtension`
@@ -8158,10 +8158,10 @@ Executes Microsoft RPC runtime `ndrp create proxy` operation in `rpcrt4.dll`; de
 
 | # | Parameter | Type | Dir | Size (x64/x86) | Description |
 | ---: | :--- | :--- | :---: | :---: | :--- |
-| 0 | `contextValue` | `std::uintptr_t` | `in, opt` | `8/4B` | Value parameter (`std::uintptr_t`) specifying context value. |
-| 1 | `contextValue2` | `std::uintptr_t` | `in, opt` | `8/4B` | Value parameter (`std::uintptr_t`) specifying context value2. |
-| 2 | `contextValue3` | `std::uintptr_t` | `in, opt` | `8/4B` | Value parameter (`std::uintptr_t`) specifying context value3. |
-| 3 | `contextValue4` | `std::uintptr_t` | `in, opt` | `8/4B` | Value parameter (`std::uintptr_t`) specifying context value4. |
+| 0 | `__int64` | `std::uintptr_t` | `in, opt` | `8/4B` | `std::uintptr_t` argument (`__int64`) recovered from cross-module export declaration for RPC binding or NDR marshaling routine `NdrpCreateProxy`. |
+| 1 | `__int64Primary` | `std::uintptr_t` | `in, opt` | `8/4B` | `std::uintptr_t` argument (`__int64Primary`) recovered from cross-module export declaration for RPC binding or NDR marshaling routine `NdrpCreateProxy`. |
+| 2 | `__int64Secondary` | `std::uintptr_t` | `in, opt` | `8/4B` | `std::uintptr_t` argument (`__int64Secondary`) recovered from cross-module export declaration for RPC binding or NDR marshaling routine `NdrpCreateProxy`. |
+| 3 | `__int64Tertiary` | `std::uintptr_t` | `in, opt` | `8/4B` | `std::uintptr_t` argument (`__int64Tertiary`) recovered from cross-module export declaration for RPC binding or NDR marshaling routine `NdrpCreateProxy`. |
 
 - **Returns:** `std::int32_t`: Win32/RPC/DNS status code (`0` = `ERROR_SUCCESS`) or boolean/count.
 - **Possible Error / Status Codes:** `S_OK`
@@ -8174,7 +8174,7 @@ if (res.has_value() && (*res != 0)) { /* consume *res */ }
 
 **Kind:** `Function` | **Ordinal:** `1360` | **RVA:** `0xC6580` | **CC:** `stdcall` | **x86 stack:** `12B`
 
-Executes Microsoft RPC runtime `ndrp create stub` operation in `rpcrt4.dll`; delegates to `rpcrt4!NdrpLoadNdrOleExtension`.
+Routine `NdrpCreateStub` in the Microsoft RPC and NDR marshaling runtime (`rpcrt4.dll`) creates stub; invokes `rpcrt4!NdrpLoadNdrOleExtension`; reports status codes such as `S_OK`.
 
 - **Internal Behavior / Modes:** Validates nullable/required pointer parameter(s) before body execution.
 - **Direct Callees:** `rpcrt4!NdrpLoadNdrOleExtension`
@@ -8182,9 +8182,9 @@ Executes Microsoft RPC runtime `ndrp create stub` operation in `rpcrt4.dll`; del
 
 | # | Parameter | Type | Dir | Size (x64/x86) | Description |
 | ---: | :--- | :--- | :---: | :---: | :--- |
-| 0 | `contextValue` | `std::uintptr_t` | `in, opt` | `8/4B` | Value parameter (`std::uintptr_t`) specifying context value. |
-| 1 | `contextValue2` | `std::uintptr_t` | `in, opt` | `8/4B` | Value parameter (`std::uintptr_t`) specifying context value2. |
-| 2 | `contextValue3` | `std::uintptr_t` | `in, opt` | `8/4B` | Value parameter (`std::uintptr_t`) specifying context value3. |
+| 0 | `__int64` | `std::uintptr_t` | `in, opt` | `8/4B` | `std::uintptr_t` argument (`__int64`) recovered from cross-module export declaration for RPC binding or NDR marshaling routine `NdrpCreateStub`. |
+| 1 | `__int64Primary` | `std::uintptr_t` | `in, opt` | `8/4B` | `std::uintptr_t` argument (`__int64Primary`) recovered from cross-module export declaration for RPC binding or NDR marshaling routine `NdrpCreateStub`. |
+| 2 | `__int64Secondary` | `std::uintptr_t` | `in, opt` | `8/4B` | `std::uintptr_t` argument (`__int64Secondary`) recovered from cross-module export declaration for RPC binding or NDR marshaling routine `NdrpCreateStub`. |
 
 - **Returns:** `std::int32_t`: Win32/RPC/DNS status code (`0` = `ERROR_SUCCESS`) or boolean/count.
 - **Possible Error / Status Codes:** `S_OK`
@@ -8197,7 +8197,7 @@ if (res.has_value() && (*res != 0)) { /* consume *res */ }
 
 **Kind:** `Function` | **Ordinal:** `1361` | **RVA:** `0x67FD0` | **CC:** `stdcall` | **x86 stack:** `24B`
 
-Executes Microsoft RPC runtime `ndrp get proc format string` operation in `rpcrt4.dll`; delegates to `rpcrt4!NdrpLoadNdrOleExtension`.
+Routine `NdrpGetProcFormatString` in the Microsoft RPC and NDR marshaling runtime (`rpcrt4.dll`) retrieves proc format string; invokes `rpcrt4!NdrpLoadNdrOleExtension`; reports status codes such as `S_OK`.
 
 - **Internal Behavior / Modes:** Validates nullable/required pointer parameter(s) before body execution.
 - **Direct Callees:** `rpcrt4!NdrpLoadNdrOleExtension`
@@ -8206,12 +8206,12 @@ Executes Microsoft RPC runtime `ndrp get proc format string` operation in `rpcrt
 
 | # | Parameter | Type | Dir | Size (x64/x86) | Description |
 | ---: | :--- | :--- | :---: | :---: | :--- |
-| 0 | `contextValue` | `std::uintptr_t` | `in, opt` | `8/4B` | Value parameter (`std::uintptr_t`) specifying context value. |
-| 1 | `contextValue2` | `std::uintptr_t` | `in, opt` | `8/4B` | Value parameter (`std::uintptr_t`) specifying context value2. |
-| 2 | `contextValue3` | `std::uintptr_t` | `in, opt` | `8/4B` | Value parameter (`std::uintptr_t`) specifying context value3. |
+| 0 | `__int64` | `std::uintptr_t` | `in, opt` | `8/4B` | `std::uintptr_t` argument (`__int64`) recovered from cross-module export declaration for RPC binding or NDR marshaling routine `NdrpGetProcFormatString`. |
+| 1 | `__int64Primary` | `std::uintptr_t` | `in, opt` | `8/4B` | `std::uintptr_t` argument (`__int64Primary`) recovered from cross-module export declaration for RPC binding or NDR marshaling routine `NdrpGetProcFormatString`. |
+| 2 | `__int64Secondary` | `std::uintptr_t` | `in, opt` | `8/4B` | `std::uintptr_t` argument (`__int64Secondary`) recovered from cross-module export declaration for RPC binding or NDR marshaling routine `NdrpGetProcFormatString`. |
 | 3 | `codeUnit` | `std::uint16_t` | `in` | `2/2B` | Value parameter (`std::uint16_t`) specifying code unit. |
-| 4 | `contextValue4` | `std::uintptr_t` | `in, opt` | `8/4B` | Value parameter (`std::uintptr_t`) specifying context value4. |
-| 5 | `contextValue5` | `std::uintptr_t` | `in, opt` | `8/4B` | Value parameter (`std::uintptr_t`) specifying context value5. |
+| 4 | `__int64Tertiary` | `std::uintptr_t` | `in, opt` | `8/4B` | `std::uintptr_t` argument (`__int64Tertiary`) recovered from cross-module export declaration for RPC binding or NDR marshaling routine `NdrpGetProcFormatString`. |
+| 5 | `__int64Quaternary` | `std::uintptr_t` | `in, opt` | `8/4B` | `std::uintptr_t` argument (`__int64Quaternary`) recovered from cross-module export declaration for RPC binding or NDR marshaling routine `NdrpGetProcFormatString`. |
 
 - **Returns:** `std::int32_t`: Win32/RPC/DNS status code (`0` = `ERROR_SUCCESS`) or boolean/count.
 - **Possible Error / Status Codes:** `S_OK`
@@ -8224,7 +8224,7 @@ if (res.has_value() && (*res != 0)) { /* consume *res */ }
 
 **Kind:** `Function` | **Ordinal:** `1362` | **RVA:** `0x68070` | **CC:** `stdcall` | **x86 stack:** `12B`
 
-Executes Microsoft RPC runtime `ndrp get type format string` operation in `rpcrt4.dll`; delegates to `rpcrt4!NdrpLoadNdrOleExtension`.
+Routine `NdrpGetTypeFormatString` in the Microsoft RPC and NDR marshaling runtime (`rpcrt4.dll`) retrieves type format string; invokes `rpcrt4!NdrpLoadNdrOleExtension`; reports status codes such as `S_OK`.
 
 - **Internal Behavior / Modes:** Validates nullable/required pointer parameter(s) before body execution.
 - **Direct Callees:** `rpcrt4!NdrpLoadNdrOleExtension`
@@ -8233,9 +8233,9 @@ Executes Microsoft RPC runtime `ndrp get type format string` operation in `rpcrt
 
 | # | Parameter | Type | Dir | Size (x64/x86) | Description |
 | ---: | :--- | :--- | :---: | :---: | :--- |
-| 0 | `contextValue` | `std::uintptr_t` | `in, opt` | `8/4B` | Value parameter (`std::uintptr_t`) specifying context value. |
-| 1 | `contextValue2` | `std::uintptr_t` | `in, opt` | `8/4B` | Value parameter (`std::uintptr_t`) specifying context value2. |
-| 2 | `contextValue3` | `std::uintptr_t` | `in, opt` | `8/4B` | Value parameter (`std::uintptr_t`) specifying context value3. |
+| 0 | `__int64` | `std::uintptr_t` | `in, opt` | `8/4B` | `std::uintptr_t` argument (`__int64`) recovered from cross-module export declaration for RPC binding or NDR marshaling routine `NdrpGetTypeFormatString`. |
+| 1 | `__int64Primary` | `std::uintptr_t` | `in, opt` | `8/4B` | `std::uintptr_t` argument (`__int64Primary`) recovered from cross-module export declaration for RPC binding or NDR marshaling routine `NdrpGetTypeFormatString`. |
+| 2 | `__int64Secondary` | `std::uintptr_t` | `in, opt` | `8/4B` | `std::uintptr_t` argument (`__int64Secondary`) recovered from cross-module export declaration for RPC binding or NDR marshaling routine `NdrpGetTypeFormatString`. |
 
 - **Returns:** `std::int32_t`: Win32/RPC/DNS status code (`0` = `ERROR_SUCCESS`) or boolean/count.
 - **Possible Error / Status Codes:** `S_OK`
@@ -8248,7 +8248,7 @@ if (res.has_value() && (*res != 0)) { /* consume *res */ }
 
 **Kind:** `Function` | **Ordinal:** `1363` | **RVA:** `0x65D00` | **CC:** `stdcall` | **x86 stack:** `4B`
 
-Executes Microsoft RPC runtime `ndrp get type gen cookie` operation in `rpcrt4.dll`; delegates to `rpcrt4!NdrpLoadNdrOleExtension`.
+Routine `NdrpGetTypeGenCookie` in the Microsoft RPC and NDR marshaling runtime (`rpcrt4.dll`) retrieves type gen cookie; invokes `rpcrt4!NdrpLoadNdrOleExtension`; reports status codes such as `S_OK`.
 
 - **Internal Behavior / Modes:** Validates nullable/required pointer parameter(s) before body execution.
 - **Direct Callees:** `rpcrt4!NdrpLoadNdrOleExtension`
@@ -8257,7 +8257,7 @@ Executes Microsoft RPC runtime `ndrp get type gen cookie` operation in `rpcrt4.d
 
 | # | Parameter | Type | Dir | Size (x64/x86) | Description |
 | ---: | :--- | :--- | :---: | :---: | :--- |
-| 0 | `contextValue` | `std::uintptr_t` | `in, opt` | `8/4B` | Value parameter (`std::uintptr_t`) specifying context value. |
+| 0 | `__int64` | `std::uintptr_t` | `in, opt` | `8/4B` | `std::uintptr_t` argument (`__int64`) recovered from cross-module export declaration for RPC binding or NDR marshaling routine `NdrpGetTypeGenCookie`. |
 
 - **Returns:** `std::int32_t`: Win32/RPC/DNS status code (`0` = `ERROR_SUCCESS`) or boolean/count.
 - **Possible Error / Status Codes:** `S_OK`
@@ -8270,7 +8270,7 @@ if (res.has_value() && (*res != 0)) { /* consume *res */ }
 
 **Kind:** `Function` | **Ordinal:** `1364` | **RVA:** `0x51500` | **CC:** `stdcall` | **x86 stack:** `12B`
 
-Executes Microsoft RPC runtime `ndrp memory increment` operation in `rpcrt4.dll`; delegates to `rpcrt4!NdrpMemoryIncrement`, `rpcrt4!NdrpComputeConformance`, `rpcrt4!MultiplyWithOverflowCheck`, `rpcrt4!RpcRaiseException`.
+Routine `NdrpMemoryIncrement` in the Microsoft RPC and NDR marshaling runtime (`rpcrt4.dll`) implements memory increment; invokes `rpcrt4!NdrpMemoryIncrement`, `rpcrt4!NdrpComputeConformance`, `rpcrt4!MultiplyWithOverflowCheck`.
 
 - **Internal Behavior / Modes:** Validates nullable/required pointer parameter(s) before body execution.
 - **Direct Callees:** `rpcrt4!NdrpMemoryIncrement`, `rpcrt4!NdrpComputeConformance`, `rpcrt4!MultiplyWithOverflowCheck`, `rpcrt4!RpcRaiseException`
@@ -8294,7 +8294,7 @@ if (res.has_value()) { /* consume *res */ }
 
 **Kind:** `Function` | **Ordinal:** `1365` | **RVA:** `0x65D60` | **CC:** `stdcall` | **x86 stack:** `4B`
 
-Executes Microsoft RPC runtime `ndrp release type format string` operation in `rpcrt4.dll`; delegates to `rpcrt4!NdrpLoadNdrOleExtension`.
+Routine `NdrpReleaseTypeFormatString` in the Microsoft RPC and NDR marshaling runtime (`rpcrt4.dll`) releases type format string; invokes `rpcrt4!NdrpLoadNdrOleExtension`; reports status codes such as `S_OK`.
 
 - **Internal Behavior / Modes:** Validates nullable/required pointer parameter(s) before body execution.
 - **Direct Callees:** `rpcrt4!NdrpLoadNdrOleExtension`
@@ -8303,7 +8303,7 @@ Executes Microsoft RPC runtime `ndrp release type format string` operation in `r
 
 | # | Parameter | Type | Dir | Size (x64/x86) | Description |
 | ---: | :--- | :--- | :---: | :---: | :--- |
-| 0 | `contextValue` | `std::uintptr_t` | `in, opt` | `8/4B` | Value parameter (`std::uintptr_t`) specifying context value. |
+| 0 | `__int64` | `std::uintptr_t` | `in, opt` | `8/4B` | `std::uintptr_t` argument (`__int64`) recovered from cross-module export declaration for RPC binding or NDR marshaling routine `NdrpReleaseTypeFormatString`. |
 
 - **Returns:** `std::int32_t`: Win32/RPC/DNS status code (`0` = `ERROR_SUCCESS`) or boolean/count.
 - **Possible Error / Status Codes:** `S_OK`
@@ -8316,7 +8316,7 @@ if (res.has_value() && (*res != 0)) { /* consume *res */ }
 
 **Kind:** `Function` | **Ordinal:** `1366` | **RVA:** `0xC65F0` | **CC:** `stdcall` | **x86 stack:** `4B`
 
-Executes Microsoft RPC runtime `ndrp release type gen cookie` operation in `rpcrt4.dll`; delegates to `rpcrt4!NdrpLoadNdrOleExtension`.
+Routine `NdrpReleaseTypeGenCookie` in the Microsoft RPC and NDR marshaling runtime (`rpcrt4.dll`) releases type gen cookie; invokes `rpcrt4!NdrpLoadNdrOleExtension`; reports status codes such as `S_OK`.
 
 - **Internal Behavior / Modes:** Validates nullable/required pointer parameter(s) before body execution.
 - **Direct Callees:** `rpcrt4!NdrpLoadNdrOleExtension`
@@ -8325,7 +8325,7 @@ Executes Microsoft RPC runtime `ndrp release type gen cookie` operation in `rpcr
 
 | # | Parameter | Type | Dir | Size (x64/x86) | Description |
 | ---: | :--- | :--- | :---: | :---: | :--- |
-| 0 | `contextValue` | `std::uintptr_t` | `in, opt` | `8/4B` | Value parameter (`std::uintptr_t`) specifying context value. |
+| 0 | `__int64` | `std::uintptr_t` | `in, opt` | `8/4B` | `std::uintptr_t` argument (`__int64`) recovered from cross-module export declaration for RPC binding or NDR marshaling routine `NdrpReleaseTypeGenCookie`. |
 
 - **Returns:** `std::int32_t`: Win32/RPC/DNS status code (`0` = `ERROR_SUCCESS`) or boolean/count.
 - **Possible Error / Status Codes:** `S_OK`
@@ -8338,7 +8338,7 @@ if (res.has_value() && (*res != 0)) { /* consume *res */ }
 
 **Kind:** `Function` | **Ordinal:** `1367` | **RVA:** `0x65DC0` | **CC:** `stdcall` | **x86 stack:** `12B`
 
-Executes Microsoft RPC runtime `ndrp var vt of type desc` operation in `rpcrt4.dll`; delegates to `rpcrt4!NdrpLoadNdrOleExtension`.
+Routine `NdrpVarVtOfTypeDesc` in the Microsoft RPC and NDR marshaling runtime (`rpcrt4.dll`) implements var vt of type desc; invokes `rpcrt4!NdrpLoadNdrOleExtension`; reports status codes such as `S_OK`.
 
 - **Internal Behavior / Modes:** Validates nullable/required pointer parameter(s) before body execution.
 - **Direct Callees:** `rpcrt4!NdrpLoadNdrOleExtension`
@@ -8347,9 +8347,9 @@ Executes Microsoft RPC runtime `ndrp var vt of type desc` operation in `rpcrt4.d
 
 | # | Parameter | Type | Dir | Size (x64/x86) | Description |
 | ---: | :--- | :--- | :---: | :---: | :--- |
-| 0 | `contextValue` | `std::uintptr_t` | `in, opt` | `8/4B` | Value parameter (`std::uintptr_t`) specifying context value. |
-| 1 | `contextValue2` | `std::uintptr_t` | `in, opt` | `8/4B` | Value parameter (`std::uintptr_t`) specifying context value2. |
-| 2 | `contextValue3` | `std::uintptr_t` | `in, opt` | `8/4B` | Value parameter (`std::uintptr_t`) specifying context value3. |
+| 0 | `__int64` | `std::uintptr_t` | `in, opt` | `8/4B` | `std::uintptr_t` argument (`__int64`) recovered from cross-module export declaration for RPC binding or NDR marshaling routine `NdrpVarVtOfTypeDesc`. |
+| 1 | `__int64Primary` | `std::uintptr_t` | `in, opt` | `8/4B` | `std::uintptr_t` argument (`__int64Primary`) recovered from cross-module export declaration for RPC binding or NDR marshaling routine `NdrpVarVtOfTypeDesc`. |
+| 2 | `__int64Secondary` | `std::uintptr_t` | `in, opt` | `8/4B` | `std::uintptr_t` argument (`__int64Secondary`) recovered from cross-module export declaration for RPC binding or NDR marshaling routine `NdrpVarVtOfTypeDesc`. |
 
 - **Returns:** `std::int32_t`: Win32/RPC/DNS status code (`0` = `ERROR_SUCCESS`) or boolean/count.
 - **Possible Error / Status Codes:** `S_OK`
@@ -8910,7 +8910,7 @@ if (res.has_value() && (*res != 0)) { /* consume *res */ }
 
 **Kind:** `Function` | **Ordinal:** `1389` | **RVA:** `0xB32C0` | **CC:** `stdcall` | **x86 stack:** `8B`
 
-Executes RPC runtime `binding inq max calls` operation in `rpcrt4.dll`; delegates to `rpcrt4!PerformRpcInitialization`, `rpcrt4!GENERIC_OBJECT::InvalidHandle`, `rpcrt4!SVR_BINDING_HANDLE::InsureRealBindingHandle`.
+Routine `RpcBindingInqMaxCalls` in the Microsoft RPC and NDR marshaling runtime (`rpcrt4.dll`) implements binding inq max calls; invokes `rpcrt4!PerformRpcInitialization`, `rpcrt4!GENERIC_OBJECT::InvalidHandle`, `rpcrt4!SVR_BINDING_HANDLE::InsureRealBindingHandle`; reports status codes such as `RPC_S_INVALID_BINDING`, `ERROR_SUCCESS`.
 
 - **Internal Behavior / Modes:** Validates nullable/required pointer parameter(s) before body execution.
 - **Direct Callees:** `rpcrt4!PerformRpcInitialization`, `rpcrt4!GENERIC_OBJECT::InvalidHandle`, `rpcrt4!SVR_BINDING_HANDLE::InsureRealBindingHandle`
@@ -9368,7 +9368,7 @@ if (res.has_value() && (*res != 0)) { /* consume *res */ }
 
 **Kind:** `Function` | **Ordinal:** `1017` | **RVA:** `0xAF990` | **CC:** `stdcall` | **x86 stack:** `8B`
 
-Executes RPC runtime `cert match principal name` operation in `rpcrt4.dll`; delegates to `rpcrt4!PerformRpcInitialization`, `rpcrt4!IsProcessAndProvisionCertificatePresent`, `rpcrtremote!MatchPrincipalName`, `rpcrt4!RPC_STATUSFromHRESULT`.
+Routine `RpcCertMatchPrincipalName` in the Microsoft RPC and NDR marshaling runtime (`rpcrt4.dll`) implements certificate match principal name; invokes `rpcrt4!PerformRpcInitialization`, `rpcrt4!IsProcessAndProvisionCertificatePresent`, `rpcrtremote!MatchPrincipalName`.
 
 - **Internal Behavior / Modes:** Validates nullable/required pointer parameter(s) before body execution.
 - **Direct Callees:** `rpcrt4!PerformRpcInitialization`, `rpcrt4!IsProcessAndProvisionCertificatePresent`, `rpcrtremote!MatchPrincipalName`, `rpcrt4!RPC_STATUSFromHRESULT`
@@ -9879,7 +9879,7 @@ if (res.has_value() && (*res != 0)) { /* consume *res */ }
 
 **Kind:** `Function` | **Ordinal:** `1429` | **RVA:** `0x40B50` | **CC:** `stdcall` | **x86 stack:** `4B`
 
-Impersonates client2 within the RPC runtime; delegates to `rpcrt4!ThreadSelf`, `rpcrt4!RpcpPurgeEEInfoFromThreadIfNecessary`, `rpcrt4!PerformRpcInitialization`, `rpcrt4!RpcpGetThreadContext`.
+Routine `RpcImpersonateClient2` in the Microsoft RPC and NDR marshaling runtime (`rpcrt4.dll`) impersonates client 2; invokes `rpcrt4!ThreadSelf`, `rpcrt4!RpcpPurgeEEInfoFromThreadIfNecessary`, `rpcrt4!PerformRpcInitialization`; reports status codes such as `ERROR_OUTOFMEMORY`, `RPC_S_INVALID_BINDING`.
 
 - **Internal Behavior / Modes:** Validates nullable/required pointer parameter(s) before body execution.
 - **Direct Callees:** `rpcrt4!ThreadSelf`, `rpcrt4!RpcpPurgeEEInfoFromThreadIfNecessary`, `rpcrt4!PerformRpcInitialization`, `rpcrt4!RpcpGetThreadContext`
@@ -11748,7 +11748,7 @@ if (res.has_value() && (*res != 0)) { /* consume *res */ }
 
 **Kind:** `Function` | **Ordinal:** `1509` | **RVA:** `0xB8280` | **CC:** `stdcall` | **x86 stack:** `0B`
 
-Executes RPC runtime `server yield` operation in `rpcrt4.dll`; delegates to `rpcrt4!RpcpGetThreadPointer`, `ntdll!NtDelayExecution`; reaches syscall(s) `NtDelayExecution`.
+Routine `RpcServerYield` in the Microsoft RPC and NDR marshaling runtime (`rpcrt4.dll`) implements server yield; invokes `rpcrt4!RpcpGetThreadPointer`, `ntdll!NtDelayExecution`; reaches syscall(s) `NtDelayExecution`.
 
 - **Internal Behavior / Modes:** Validates nullable/required pointer parameter(s) before body execution.
 - **Direct Callees:** `rpcrt4!RpcpGetThreadPointer`, `ntdll!NtDelayExecution`
@@ -11765,7 +11765,7 @@ if (auto res = CbNt::Layers::RpcRt4::InvokeRpcServerYield(); !res.has_value()) {
 
 **Kind:** `Function` | **Ordinal:** `1510` | **RVA:** `0xCA980` | **CC:** `stdcall` | **x86 stack:** `8B` | [Microsoft Learn](https://learn.microsoft.com/en-us/windows/win32/api/rpcndr/nf-rpcndr-rpcsmallocate)
 
-The RpcSmAllocate function allocates memory within the RPC stub memory management function and returns a pointer to the allocated memory or NULL .
+The RpcSmAllocate function allocates memory across the RPC stub memory management function and returns a pointer to the allocated memory or NULL .
 
 - **Internal Behavior / Modes:** Straight-line execution (~11 decompiled lines, zero internal branches).
 - **Direct Callees:** `rpcrt4!RpcSsAllocate`
@@ -11834,7 +11834,7 @@ if (res.has_value() && (*res != 0)) { /* consume *res */ }
 
 **Kind:** `Function` | **Ordinal:** `1513` | **RVA:** `0xCA9F0` | **CC:** `stdcall` | **x86 stack:** `0B` | [Microsoft Learn](https://learn.microsoft.com/en-us/windows/win32/api/rpcndr/nf-rpcndr-rpcsmdisableallocate)
 
-The RpcSmDisableAllocate function frees resources and memory within the stub memory–management environment.
+The RpcSmDisableAllocate function frees resources and memory across the stub memory–management environment.
 
 - **Internal Behavior / Modes:** Trivial constant-return stub returning `ERROR_SUCCESS`.
 - **Direct Callees:** `rpcrt4!NdrpDisableAllocate`
@@ -11984,7 +11984,7 @@ if (res.has_value() && (*res != 0)) { /* consume *res */ }
 
 **Kind:** `Function` | **Ordinal:** `1520` | **RVA:** `0xCAB10` | **CC:** `stdcall` | **x86 stack:** `4B` | [Microsoft Learn](https://learn.microsoft.com/en-us/windows/win32/api/rpcndr/nf-rpcndr-rpcssallocate)
 
-The RpcSsAllocate function allocates memory within the RPC stub memory-management function, and returns a pointer to the allocated memory or NULL .
+The RpcSsAllocate function allocates memory across the RPC stub memory-management function, and returns a pointer to the allocated memory or NULL .
 
 - **Internal Behavior / Modes:** Acquires synchronization primitive(s): `EnterCriticalSection`; Validates nullable/required pointer parameter(s) before body execution.
 - **Synchronization / Locks:** `EnterCriticalSection`, `Critical Section`
@@ -12077,7 +12077,7 @@ if (auto res = CbNt::Layers::RpcRt4::InvokeRpcSsDestroyClientContext(&contextHan
 
 **Kind:** `Function` | **Ordinal:** `1524` | **RVA:** `0xCABA0` | **CC:** `stdcall` | **x86 stack:** `0B` | [Microsoft Learn](https://learn.microsoft.com/en-us/windows/win32/api/rpcndr/nf-rpcndr-rpcssdisableallocate)
 
-The RpcSsDisableAllocate function frees resources and memory within the stub memory–management environment.
+The RpcSsDisableAllocate function frees resources and memory across the stub memory–management environment.
 
 - **Internal Behavior / Modes:** Straight-line execution (~7 decompiled lines, zero internal branches).
 - **Direct Callees:** `rpcrt4!NdrpDisableAllocate`
@@ -12147,7 +12147,7 @@ if (auto res = CbNt::Layers::RpcRt4::InvokeRpcSsFree(nullptr); !res.has_value())
 
 **Kind:** `Function` | **Ordinal:** `1528` | **RVA:** `0x9B810` | **CC:** `stdcall` | **x86 stack:** `8B`
 
-Executes RPC runtime `ss get context binding` operation in `rpcrt4.dll`; invoked by `lsasrv!LsapRtlValidateControllerTrustedDomain`, `ntdsapi!DsBindingSetTimeout`, `rpcrt4!NDRCCopyContextHandle`.
+Routine `RpcSsGetContextBinding` in the Microsoft RPC and NDR marshaling runtime (`rpcrt4.dll`) implements ss get context binding; is called by `lsasrv!LsapRtlValidateControllerTrustedDomain`, `ntdsapi!DsBindingSetTimeout`; reports status codes such as `ERROR_INVALID_PARAMETER`.
 
 - **Internal Behavior / Modes:** Executes 1 conditional branch(es) and 0 loop(s) across ~13 decompiled lines.
 - **Callers (6 across corpus):** `lsasrv!LsapRtlValidateControllerTrustedDomain`, `ntdsapi!DsBindingSetTimeout`, `rpcrt4!NDRCCopyContextHandle`, `rpcrt4!RpcBindingSetOption`, `rpcss!CrossContainerOidSetContext::~CrossContainerOidSetCo`, `sechost!ScCheckProtocol`
@@ -12497,7 +12497,7 @@ const auto address = CbNt::Layers::RpcRt4::ResolveSimpleTypeMemorySizeData().val
 
 **Kind:** `Function` | **Ordinal:** `1544` | **RVA:** `0x3ACC0` | **CC:** `stdcall` | **x86 stack:** `24B`
 
-Executes Microsoft RPC runtime `tower construct` operation in `rpcrt4.dll`; delegates to `ntdll!_wcsicmp`, `rpcrt4!AllocWrapper`, `ntdll!memmove`, `rpcrt4!FreeWrapper`.
+Routine `TowerConstruct` in the Microsoft RPC and NDR marshaling runtime (`rpcrt4.dll`) implements tower construct; invokes `ntdll!_wcsicmp`, `rpcrt4!AllocWrapper`, `ntdll!memset`.
 
 - **Internal Behavior / Modes:** Validates nullable/required pointer parameter(s) before body execution.
 - **Direct Callees:** `ntdll!_wcsicmp`, `rpcrt4!AllocWrapper`, `ntdll!memset`, `ntdll!memmove`, `rpcrt4!FreeWrapper`, `ntdll!_wcsnicmp`, `rpcrt4!OsfTowerConstruct`
@@ -12525,7 +12525,7 @@ if (res.has_value()) { /* consume *res */ }
 
 **Kind:** `Function` | **Ordinal:** `1545` | **RVA:** `0x87800` | **CC:** `stdcall` | **x86 stack:** `24B`
 
-Executes Microsoft RPC runtime `tower explode` operation in `rpcrt4.dll`; delegates to `rpcrt4!AllocWrapper`, `ntdll!memmove`, `rpcrt4!FreeWrapper`, `rpcrt4!OsfTowerExplode`.
+Routine `TowerExplode` in the Microsoft RPC and NDR marshaling runtime (`rpcrt4.dll`) implements tower explode; invokes `rpcrt4!AllocWrapper`, `ntdll!memmove`, `rpcrt4!FreeWrapper`.
 
 - **Internal Behavior / Modes:** Validates nullable/required pointer parameter(s) before body execution.
 - **Direct Callees:** `rpcrt4!AllocWrapper`, `ntdll!memmove`, `rpcrt4!FreeWrapper`, `rpcrt4!OsfTowerExplode`
@@ -12534,7 +12534,7 @@ Executes Microsoft RPC runtime `tower explode` operation in `rpcrt4.dll`; delega
 
 | # | Parameter | Type | Dir | Size (x64/x86) | Description |
 | ---: | :--- | :--- | :---: | :---: | :--- |
-| 0 | `outValue` | `std::uint32_t*` | `out` | `8/4B` | Pointer (`std::uint32_t*`) to caller-supplied storage receiving out value on output. |
+| 0 | `rpcValueOut` | `std::uint32_t*` | `out` | `8/4B` | Writable `std::uint32_t*` destination populated by `TowerExplode` with RPC/NDR marshaling output data. |
 | 1 | `ifId` | `void*` | `in, opt` | `8/4B` | Pointer (`void*`) referencing if id storage. |
 | 2 | `context` | `void*` | `in, opt` | `8/4B` | Pointer (`void*`) referencing context storage. |
 | 3 | `outPointer` | `void**` | `out` | `8/4B` | Address of a pointer variable (`void**`) that receives the returned out pointer. |
