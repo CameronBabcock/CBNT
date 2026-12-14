@@ -279,6 +279,9 @@
     <ClCompile Include="GeneratedChecks\Validate_ucrtbase_h.cpp">
       <Filter>Source Files\GeneratedChecks</Filter>
     </ClCompile>
+    <ClCompile Include="GeneratedChecks\Validate_UcrtCharacterExamples.cpp">
+      <Filter>Source Files\GeneratedChecks</Filter>
+    </ClCompile>
     <ClCompile Include="GeneratedChecks\Validate_user32_h.cpp">
       <Filter>Source Files\GeneratedChecks</Filter>
     </ClCompile>

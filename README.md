@@ -72,7 +72,7 @@ nuget pack Packaging\cbnt.nuspec
 - **Typed dynamic resolution:** Every binding returns `std::expected`, caches resolved pointers atomically, pins loaded system DLLs, and preserves `GetLastError()` across lazy loads.
 - **No macro leakage:** Modules export C++ types, `constexpr` constants, and strong Windows handles (`HWND`, `HKEY`, `SC_HANDLE`, `HDC`) without leaking `<Windows.h>` preprocessor macros.
 - **Verified against Microsoft sources:** Signatures and struct layouts are validated against the Windows 11 SDK, Microsoft public PDBs, SysWOW64 stack-cleanup tables, and compile-time `static_assert` checks on both x64 and Win32.
-- Across 18,842 exports in 22 DLLs, 18,417 eligible exports were observed and 425 had explicit barriers. 1,715 have reviewed functional contracts. Of the 16,702 still under review, 2,804 ran only in calibration. The [checklist](Audit/TEST_COVERAGE_CHECKLIST.md) separates positive, boundary, sizing, flag and optional-argument evidence.
+- Across 18,842 exports in 22 DLLs, 18,417 eligible exports were observed and 425 had explicit barriers. 1,990 have reviewed functional contracts. Of the 16,427 still under review, 2,804 ran only in calibration. The [checklist](Audit/TEST_COVERAGE_CHECKLIST.md) separates positive, boundary, sizing, flag and optional-argument evidence.
 
 ## Build & Test
 

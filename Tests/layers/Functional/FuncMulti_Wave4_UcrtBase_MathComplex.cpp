@@ -78,11 +78,11 @@ public:
         }
     }
 
-    [[nodiscard]] void* Get() const noexcept { return m_locale; }
+    [[nodiscard]] _locale_t Get() const noexcept { return m_locale; }
     [[nodiscard]] bool Valid() const noexcept { return m_locale != nullptr; }
 
 private:
-    void* m_locale{ nullptr };
+    _locale_t m_locale{ nullptr };
 };
 
 class ScopedCrtFd final
@@ -1094,14 +1094,14 @@ TEST(FuncMulti_Wave4_UcrtBase_MathComplex, FloatStringConversionsAndLocaleParsin
         EXPECT_EQ(*endA, 'x');
         ExpectFloatNear(UCRT::Invoke_strtof_l(kNumA, &endA, cLoc.Get()), 12.75f, kTolF, "_strtof_l");
         EXPECT_EQ(*endA, 'x');
-        ExpectDoubleNear(UCRT::Invoke_strtold_l(kNumA, &endA, cLoc.Get()), 12.75, kTolD, "_strtold_l");
+        EXPECT_EQ(UCRT::Invoke_strtold_l(kNumA, &endA, cLoc.Get()).value(), 12.75L);
         EXPECT_EQ(*endA, 'x');
 
         ExpectDoubleNear(UCRT::Invoke_o_strtod_l(kNumA, &endA, cLoc.Get()), 12.75, kTolD, "_o__strtod_l");
         EXPECT_EQ(*endA, 'x');
         ExpectFloatNear(UCRT::Invoke_o_strtof_l(kNumA, &endA, cLoc.Get()), 12.75f, kTolF, "_o__strtof_l");
         EXPECT_EQ(*endA, 'x');
-        ExpectDoubleNear(UCRT::Invoke_o_strtold_l(kNumA, &endA, cLoc.Get()), 12.75, kTolD, "_o__strtold_l");
+        EXPECT_EQ(UCRT::Invoke_o_strtold_l(kNumA, &endA, cLoc.Get()).value(), 12.75L);
         EXPECT_EQ(*endA, 'x');
     }
 
@@ -1133,14 +1133,14 @@ TEST(FuncMulti_Wave4_UcrtBase_MathComplex, FloatStringConversionsAndLocaleParsin
         EXPECT_EQ(*endW, L'a');
         ExpectFloatNear(UCRT::Invoke_wcstof_l(kNumW, &endW, cLoc.Get()), -4.25f, kTolF, "_wcstof_l");
         EXPECT_EQ(*endW, L'a');
-        ExpectDoubleNear(UCRT::Invoke_wcstold_l(kNumW, &endW, cLoc.Get()), -4.25, kTolD, "_wcstold_l");
+        EXPECT_EQ(UCRT::Invoke_wcstold_l(kNumW, &endW, cLoc.Get()).value(), -4.25L);
         EXPECT_EQ(*endW, L'a');
 
         ExpectDoubleNear(UCRT::Invoke_o_wcstod_l(kNumW, &endW, cLoc.Get()), -4.25, kTolD, "_o__wcstod_l");
         EXPECT_EQ(*endW, L'a');
         ExpectFloatNear(UCRT::Invoke_o_wcstof_l(kNumW, &endW, cLoc.Get()), -4.25f, kTolF, "_o__wcstof_l");
         EXPECT_EQ(*endW, L'a');
-        ExpectDoubleNear(UCRT::Invoke_o_wcstold_l(kNumW, &endW, cLoc.Get()), -4.25, kTolD, "_o__wcstold_l");
+        EXPECT_EQ(UCRT::Invoke_o_wcstold_l(kNumW, &endW, cLoc.Get()).value(), -4.25L);
         EXPECT_EQ(*endW, L'a');
     }
 }

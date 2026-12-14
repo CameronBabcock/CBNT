@@ -30,11 +30,11 @@ public:
         const auto r = Invoke_create_locale(0, "C");
         if (r.has_value()) { m_loc = *r; }
     }
-    ~ScopedCrtLoc() noexcept { if (m_loc != nullptr) { static_cast<void>(Invoke_free_locale(m_loc)); } }
-    [[nodiscard]] void* Get() const noexcept { return m_loc; }
+    ~ScopedCrtLoc() noexcept { if (m_loc != nullptr) { Invoke_free_locale(m_loc).value(); } }
+    [[nodiscard]] _locale_t Get() const noexcept { return m_loc; }
     [[nodiscard]] bool Valid() const noexcept { return m_loc != nullptr; }
 private:
-    void* m_loc{ nullptr };
+    _locale_t m_loc{ nullptr };
 };
 
 int __cdecl CmpInt32(const void* const a, const void* const b) noexcept
@@ -480,8 +480,8 @@ TEST(Func_UcrtBase_StrAndStdlib, MultibyteStringFamilyWithLocaleAndOneCoreTwins)
     { std::uint8_t d[] = { 'a', ',', 'b', 0 }; const std::uint8_t sep[] = { ',', 0 }; ASSERT_NE(Invoke_o_mbstok_l(d, sep, loc.Get()).value(), nullptr); }
     { std::uint8_t d[] = { 'a', ',', 'b', 0 }; const std::uint8_t sep[] = { ',', 0 }; void* ctx = nullptr; ASSERT_NE(Invoke_mbstok_s(d, sep, &ctx).value(), nullptr); }
     { std::uint8_t d[] = { 'a', ',', 'b', 0 }; const std::uint8_t sep[] = { ',', 0 }; void* ctx = nullptr; ASSERT_NE(Invoke_o_mbstok_s(d, sep, &ctx).value(), nullptr); }
-    { std::uint8_t d[] = { 'a', ',', 'b', 0 }; const std::uint8_t sep[] = { ',', 0 }; void* ctx = nullptr; ASSERT_NE(Invoke_mbstok_s_l(d, sep, &ctx, loc.Get()).value(), nullptr); }
-    { std::uint8_t d[] = { 'a', ',', 'b', 0 }; const std::uint8_t sep[] = { ',', 0 }; void* ctx = nullptr; ASSERT_NE(Invoke_o_mbstok_s_l(d, sep, &ctx, loc.Get()).value(), nullptr); }
+    { std::uint8_t d[] = { 'a', ',', 'b', 0 }; const std::uint8_t sep[] = { ',', 0 }; unsigned char* ctx = nullptr; ASSERT_NE(Invoke_mbstok_s_l(d, sep, &ctx, loc.Get()).value(), nullptr); }
+    { std::uint8_t d[] = { 'a', ',', 'b', 0 }; const std::uint8_t sep[] = { ',', 0 }; unsigned char* ctx = nullptr; ASSERT_NE(Invoke_o_mbstok_s_l(d, sep, &ctx, loc.Get()).value(), nullptr); }
     { std::uint8_t* p = Invoke_mbsdup(kAbc).value(); ASSERT_NE(p, nullptr); EXPECT_EQ(p[2], 'c'); static_cast<void>(Invokefree(p)); }
 }
 
@@ -852,10 +852,10 @@ TEST(Func_UcrtBase_StrAndStdlib, HeapBitDivSortSearchFenvErrnoAndLocaleQueries)
         { std::uint32_t* dep = Invoke_doserrno().value(); ASSERT_NE(dep, nullptr); EXPECT_EQ(*dep, 5U); *dep = 0U; }
         EXPECT_NE(Invokelocaleconv().value(), nullptr);
         EXPECT_NE(Invoke_o_localeconv().value(), nullptr);
-        { void* cl = Invoke_get_current_locale().value(); ASSERT_NE(cl, nullptr); static_cast<void>(Invoke_free_locale(cl)); }
-        { void* wl = Invoke_wcreate_locale(0, L"C").value(); ASSERT_NE(wl, nullptr); static_cast<void>(Invoke_free_locale(wl)); }
-        { void* wl = Invoke_o_wcreate_locale(0, L"C").value(); ASSERT_NE(wl, nullptr); static_cast<void>(Invoke_free_locale(wl)); }
-        { void* ol = Invoke_o_create_locale(0, "C").value(); ASSERT_NE(ol, nullptr); static_cast<void>(Invoke_o_free_locale(ol)); }
+        { _locale_t cl = Invoke_get_current_locale().value(); ASSERT_NE(cl, nullptr); Invoke_free_locale(cl).value(); }
+        { _locale_t wl = Invoke_wcreate_locale(0, L"C").value(); ASSERT_NE(wl, nullptr); Invoke_free_locale(wl).value(); }
+        { _locale_t wl = Invoke_o_wcreate_locale(0, L"C").value(); ASSERT_NE(wl, nullptr); Invoke_free_locale(wl).value(); }
+        { _locale_t ol = Invoke_o_create_locale(0, "C").value(); ASSERT_NE(ol, nullptr); Invoke_o_free_locale(ol).value(); }
         { char* d = Invoke_Getdays().value(); ASSERT_NE(d, nullptr); EXPECT_NE(std::strstr(d, "Sun"), nullptr); static_cast<void>(Invokefree(d)); }
         { char* d = Invoke_o_Getdays().value(); ASSERT_NE(d, nullptr); EXPECT_NE(std::strstr(d, "Sun"), nullptr); static_cast<void>(Invokefree(d)); }
         { char* m = Invoke_Getmonths().value(); ASSERT_NE(m, nullptr); EXPECT_NE(std::strstr(m, "Jan"), nullptr); static_cast<void>(Invokefree(m)); }

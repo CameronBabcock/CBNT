@@ -40,13 +40,13 @@ public:
     {
         if (m_loc != nullptr)
         {
-            static_cast<void>(Invoke_free_locale(m_loc));
+            Invoke_free_locale(m_loc).value();
         }
     }
-    [[nodiscard]] void* Get() const noexcept { return m_loc; }
+    [[nodiscard]] _locale_t Get() const noexcept { return m_loc; }
     [[nodiscard]] bool Valid() const noexcept { return m_loc != nullptr; }
 private:
-    void* m_loc{ nullptr };
+    _locale_t m_loc{ nullptr };
 };
 
 template <typename T>
@@ -624,8 +624,8 @@ TEST(Func_UcrtBase_MathAndChar, FloatStringParsingAndFormattingRoundTrips)
     { char* end = nullptr; EXPECT_NEAR(Invoke_o_strtod_l("42.25xyz", &end, loc.Get()).value(), 42.25, 1e-5); ASSERT_NE(end, nullptr); EXPECT_EQ(*end, 'x'); }
     { char* end = nullptr; EXPECT_NEAR(Invoke_strtof_l("42.25xyz", &end, loc.Get()).value(), 42.25f, 1e-5f); ASSERT_NE(end, nullptr); EXPECT_EQ(*end, 'x'); }
     { char* end = nullptr; EXPECT_NEAR(Invoke_o_strtof_l("42.25xyz", &end, loc.Get()).value(), 42.25f, 1e-5f); ASSERT_NE(end, nullptr); EXPECT_EQ(*end, 'x'); }
-    { char* end = nullptr; EXPECT_NEAR(Invoke_strtold_l("42.25xyz", &end, loc.Get()).value(), 42.25, 1e-5); ASSERT_NE(end, nullptr); EXPECT_EQ(*end, 'x'); }
-    { char* end = nullptr; EXPECT_NEAR(Invoke_o_strtold_l("42.25xyz", &end, loc.Get()).value(), 42.25, 1e-5); ASSERT_NE(end, nullptr); EXPECT_EQ(*end, 'x'); }
+    { char* end = nullptr; EXPECT_EQ(Invoke_strtold_l("42.25xyz", &end, loc.Get()).value(), 42.25L); ASSERT_NE(end, nullptr); EXPECT_EQ(*end, 'x'); }
+    { char* end = nullptr; EXPECT_EQ(Invoke_o_strtold_l("42.25xyz", &end, loc.Get()).value(), 42.25L); ASSERT_NE(end, nullptr); EXPECT_EQ(*end, 'x'); }
     { wchar_t* end = nullptr; EXPECT_NEAR(Invokewcstod(L"42.25xyz", &end).value(), 42.25, 1e-5); ASSERT_NE(end, nullptr); EXPECT_EQ(*end, L'x'); }
     { wchar_t* end = nullptr; EXPECT_NEAR(Invoke_o_wcstod(L"42.25xyz", &end).value(), 42.25, 1e-5); ASSERT_NE(end, nullptr); EXPECT_EQ(*end, L'x'); }
     { wchar_t* end = nullptr; EXPECT_NEAR(Invokewcstof(L"42.25xyz", &end).value(), 42.25f, 1e-5f); ASSERT_NE(end, nullptr); EXPECT_EQ(*end, L'x'); }
@@ -636,8 +636,8 @@ TEST(Func_UcrtBase_MathAndChar, FloatStringParsingAndFormattingRoundTrips)
     { wchar_t* end = nullptr; EXPECT_NEAR(Invoke_o_wcstod_l(L"42.25xyz", &end, loc.Get()).value(), 42.25, 1e-5); ASSERT_NE(end, nullptr); EXPECT_EQ(*end, L'x'); }
     { wchar_t* end = nullptr; EXPECT_NEAR(Invoke_wcstof_l(L"42.25xyz", &end, loc.Get()).value(), 42.25f, 1e-5f); ASSERT_NE(end, nullptr); EXPECT_EQ(*end, L'x'); }
     { wchar_t* end = nullptr; EXPECT_NEAR(Invoke_o_wcstof_l(L"42.25xyz", &end, loc.Get()).value(), 42.25f, 1e-5f); ASSERT_NE(end, nullptr); EXPECT_EQ(*end, L'x'); }
-    { wchar_t* end = nullptr; EXPECT_NEAR(Invoke_wcstold_l(L"42.25xyz", &end, loc.Get()).value(), 42.25, 1e-5); ASSERT_NE(end, nullptr); EXPECT_EQ(*end, L'x'); }
-    { wchar_t* end = nullptr; EXPECT_NEAR(Invoke_o_wcstold_l(L"42.25xyz", &end, loc.Get()).value(), 42.25, 1e-5); ASSERT_NE(end, nullptr); EXPECT_EQ(*end, L'x'); }
+    { wchar_t* end = nullptr; EXPECT_EQ(Invoke_wcstold_l(L"42.25xyz", &end, loc.Get()).value(), 42.25L); ASSERT_NE(end, nullptr); EXPECT_EQ(*end, L'x'); }
+    { wchar_t* end = nullptr; EXPECT_EQ(Invoke_o_wcstold_l(L"42.25xyz", &end, loc.Get()).value(), 42.25L); ASSERT_NE(end, nullptr); EXPECT_EQ(*end, L'x'); }
     {
         std::int32_t dec = 0; std::int32_t sign = 0;
         const char* p = Invoke_ecvt(-12.5, 4, &dec, &sign).value(); ASSERT_NE(p, nullptr); EXPECT_STREQ(p, "1250"); EXPECT_EQ(dec, 2); EXPECT_NE(sign, 0);

@@ -86,16 +86,6 @@ struct LocalStdTypeInfoData
     char decoratedName[32]{ ".H" };
 };
 
-struct LocalCrtDouble
-{
-    double x{ 0.0 };
-};
-
-struct LocalCrtFloat
-{
-    float f{ 0.0f };
-};
-
 struct LocalFrameInfo
 {
     void* pExceptionObject{ nullptr };
@@ -340,16 +330,16 @@ public:
     {
         if (m_loc != nullptr)
         {
-            static_cast<void>(UCRT::Invoke_free_locale(m_loc));
+            UCRT::Invoke_free_locale(m_loc).value();
             m_loc = nullptr;
         }
     }
 
-    [[nodiscard]] void* Get() const noexcept { return m_loc; }
+    [[nodiscard]] _locale_t Get() const noexcept { return m_loc; }
     [[nodiscard]] bool Valid() const noexcept { return m_loc != nullptr; }
 
 private:
-    void* m_loc{ nullptr };
+    _locale_t m_loc{ nullptr };
 };
 
 class ScopedCrtFile final
@@ -1975,22 +1965,24 @@ TEST(FuncMulti_Wave4_UcrtBase_StdioString, PureStringsCaseConversionsAndNumberPa
 {
     ScopedCLocale locGuard("C");
     ASSERT_TRUE(locGuard.Valid());
-    void* const loc = locGuard.Get();
+    _locale_t const loc = locGuard.Get();
 
     // A. Locale-aware string-to-float & string-to-integer parsers (15)
     {
-        LocalCrtDouble dblOut{};
+        _CRT_DOUBLE dblOut{};
         std::array<char, 16> dblStr{ '3', '.', '2', '5', '\0' };
         ExpectValEq(UCRT::Invoke_atodbl_l(&dblOut, dblStr.data(), loc), 0ULL, "_atodbl_l");
         EXPECT_DOUBLE_EQ(dblOut.x, 3.25);
 
-        LocalCrtFloat fltOut{};
+        _CRT_FLOAT fltOut{};
         ExpectValEq(UCRT::Invoke_atoflt_l(&fltOut, "1.5", loc), 0ULL, "_atoflt_l");
         EXPECT_FLOAT_EQ(fltOut.f, 1.5f);
 
-        std::array<std::uint8_t, 16> ldblOut{};
+        _LDOUBLE ldblOut{};
         std::array<char, 16> ldblStr{ '2', '.', '5', '\0' };
-        ExpectValEq(UCRT::Invoke_atoldbl_l(ldblOut.data(), ldblStr.data(), loc), 0ULL, "_atoldbl_l");
+        ExpectValEq(UCRT::Invoke_atoldbl_l(&ldblOut, ldblStr.data(), loc), 0ULL, "_atoldbl_l");
+        EXPECT_EQ(std::to_array(ldblOut.ld),
+            (std::array<unsigned char, 10>{ 0U, 0U, 0U, 0U, 0U, 0U, 0U, 0xA0U, 0U, 0x40U }));
 
         ExpectValEq(UCRT::Invoke_atoi_l("-1234", loc), static_cast<std::uint64_t>(static_cast<std::int64_t>(-1234)), "_atoi_l");
         ExpectValEq(UCRT::Invoke_atol_l("56789", loc), 56789ULL, "_atol_l");
@@ -2199,7 +2191,7 @@ TEST(FuncMulti_Wave4_UcrtBase_StdioString, MbcsLocaleClassificationStringAndRest
 {
     ScopedCLocale locGuard("C");
     ASSERT_TRUE(locGuard.Valid());
-    void* const loc = locGuard.Get();
+    _locale_t const loc = locGuard.Get();
 
     // A. Locale MB_CUR_MAX, classification, & single-char conversions (31)
     {
@@ -2391,7 +2383,7 @@ TEST(FuncMulti_Wave4_UcrtBase_StdioString, MbcsLocaleClassificationStringAndRest
         EXPECT_NE(ctx1, nullptr);
 
         auto tokS2 = MakeU8Buf<16>("m1,m2");
-        void* ctx2 = nullptr;
+        unsigned char* ctx2 = nullptr;
         const auto rt2 = UCRT::Invoke_mbstok_s_l(tokS2.data(), delim.data(), &ctx2, loc);
         ASSERT_TRUE(rt2.has_value());
         EXPECT_TRUE(U8StrEq(*rt2, "m1"));
@@ -2462,7 +2454,7 @@ TEST(FuncMulti_Wave4_UcrtBase_StdioString, PureTimeDateSortSearchDivRandAndSubno
 {
     ScopedCLocale locGuard("C");
     ASSERT_TRUE(locGuard.Valid());
-    void* const loc = locGuard.Get();
+    _locale_t const loc = locGuard.Get();
 
     // A. Pure stack-buffered time/date APIs (22)
     {

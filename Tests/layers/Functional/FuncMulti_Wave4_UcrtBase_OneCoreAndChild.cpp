@@ -89,11 +89,6 @@ struct LocalOnExitTable
     void* end{ nullptr };
 };
 
-struct LocalCrtDouble
-{
-    double x{ 0.0 };
-};
-
 template <std::size_t N>
 [[nodiscard]] std::array<std::uint8_t, N> MakeU8Buf(std::string_view text) noexcept
 {
@@ -199,24 +194,24 @@ private:
 class ScopedOneCoreLocale final
 {
 public:
-    explicit ScopedOneCoreLocale(void* loc = nullptr) noexcept : m_loc(loc) {}
+    explicit ScopedOneCoreLocale(_locale_t loc = nullptr) noexcept : m_loc(loc) {}
     ScopedOneCoreLocale(const ScopedOneCoreLocale&) = delete;
     ScopedOneCoreLocale& operator=(const ScopedOneCoreLocale&) = delete;
     ~ScopedOneCoreLocale() noexcept { Reset(); }
 
-    void Reset(void* next = nullptr) noexcept
+    void Reset(_locale_t next = nullptr) noexcept
     {
         if (m_loc != nullptr)
         {
-            static_cast<void>(UCRT::Invoke_o_free_locale(m_loc));
+            UCRT::Invoke_o_free_locale(m_loc).value();
         }
         m_loc = next;
     }
 
-    [[nodiscard]] void* Get() const noexcept { return m_loc; }
+    [[nodiscard]] _locale_t Get() const noexcept { return m_loc; }
 
 private:
-    void* m_loc{ nullptr };
+    _locale_t m_loc{ nullptr };
 };
 
 class ScopedOneCoreFile final
@@ -1644,14 +1639,16 @@ TEST(FuncMulti_Wave4_UcrtBase_OneCoreAndChild, OneCorePureStringsSortConvertAndT
         ExpectValEq(UCRT::Invoke_o_ui64tow(9876543210ULL, wb.data(), 10), wb.data(), "_o__ui64tow");
         EXPECT_STREQ(wb.data(), L"9876543210");
 
-        LocalCrtDouble dblOut{};
+        _CRT_DOUBLE dblOut{};
         std::array<char, 16> dblStr{ '3', '.', '2', '5', '\0' };
         ExpectValEq(UCRT::Invoke_o_atodbl_l(&dblOut, dblStr.data(), guardLocA.Get()), 0ULL, "_o__atodbl_l");
         EXPECT_DOUBLE_EQ(dblOut.x, 3.25);
 
-        std::array<std::uint8_t, 16> ldblOut{};
+        _LDOUBLE ldblOut{};
         std::array<char, 16> ldblStr{ '2', '.', '5', '\0' };
-        ExpectValEq(UCRT::Invoke_o_atoldbl_l(ldblOut.data(), ldblStr.data(), guardLocA.Get()), 0ULL, "_o__atoldbl_l");
+        ExpectValEq(UCRT::Invoke_o_atoldbl_l(&ldblOut, ldblStr.data(), guardLocA.Get()), 0ULL, "_o__atoldbl_l");
+        EXPECT_EQ(std::to_array(ldblOut.ld),
+            (std::array<unsigned char, 10>{ 0U, 0U, 0U, 0U, 0U, 0U, 0U, 0xA0U, 0U, 0x40U }));
 
         std::array<std::uint16_t, 4> dnormWords{ 0U, 0U, 0U, 0x0003U };
         const auto dnormShift = UCRT::Invoke_o_dnorm(dnormWords.data());
@@ -1759,7 +1756,7 @@ TEST(FuncMulti_Wave4_UcrtBase_OneCoreAndChild, OneCoreMbcsAndLocaleWrappers)
     ASSERT_TRUE(locRes.has_value());
     ASSERT_NE(*locRes, nullptr);
     ScopedOneCoreLocale locGuard(*locRes);
-    void* const loc = locGuard.Get();
+    _locale_t const loc = locGuard.Get();
 
     // A. Classification & single-char conversions under deterministic "C" locale
     {
@@ -1907,7 +1904,7 @@ TEST(FuncMulti_Wave4_UcrtBase_OneCoreAndChild, OneCoreMbcsAndLocaleWrappers)
         EXPECT_NE(ctx1, nullptr);
 
         auto tokS2 = MakeU8Buf<16>("m1,m2");
-        void* ctx2 = nullptr;
+        unsigned char* ctx2 = nullptr;
         const auto rt2 = UCRT::Invoke_o_mbstok_s_l(tokS2.data(), delim.data(), &ctx2, loc);
         ASSERT_TRUE(rt2.has_value());
         EXPECT_TRUE(U8StrEq(*rt2, "m1"));

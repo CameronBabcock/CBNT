@@ -4,9 +4,14 @@
 /// @file UcrtBaseExports.h
 /// @brief Complete Build 10.0.26340.10032 C++23 export catalog & oracle-verified dynamic resolvers for ucrtbase.dll.
 /// @note Universal C Runtime (above kernelbase.dll + ntdll.dll).
-///       Total exports: 2484 | Typed wrappers: 2481/2481 (100.0%: 2481 semantic + 0 guarded oracle slot-count) | SysWOW64 oracle-verified: 258 | Data: 3 | Untyped: 0 | Forwarded: 0 | Undocumented: 2277 | Added in 26340: 0.
+///       Total exports: 2484 | Typed wrappers: 2481/2481 (100.0%: 2481 semantic + 0 guarded oracle slot-count) | SysWOW64 oracle-verified: 258 | Data: 3 | Untyped: 0 | Forwarded: 0 | Undocumented: 2007 | Added in 26340: 0.
 
 #include "LayerCommon.h"
+
+#include <locale.h>
+#include <stdlib.h>
+#include <stdarg.h>
+#include <wctype.h>
 
 #include <array>
 #include <cstddef>
@@ -27,7 +32,7 @@ inline constexpr std::size_t kDataExportCount = 3U;
 inline constexpr std::size_t kRetiredForwarderCount = 0U;
 inline constexpr std::size_t kUntypedExportCount = 0U;
 inline constexpr std::size_t kForwardedCount = 0U;
-inline constexpr std::size_t kUndocumentedCount = 2277U;
+inline constexpr std::size_t kUndocumentedCount = 2007U;
 inline constexpr std::size_t kAddedIn26340Count = 0U;
 
 inline constexpr std::array<ExportDescriptor, 2484U> kExports{{
@@ -107,11 +112,11 @@ inline constexpr std::array<ExportDescriptor, 2484U> kExports{{
     ExportDescriptor{ "__initialize_lconv_for_unsigned_char", 74U, ExportKind::Function, DocStatus::Undocumented, 26100U, 0, true, "", "GeneralExports", AbiSource::PdbIpiVerified, 0, false },
     ExportDescriptor{ "__intrinsic_setjmp", 75U, ExportKind::Function, DocStatus::Undocumented, 26100U, 2, true, "", "GeneralExports", AbiSource::ManualOracleVerified, 0, false },
     ExportDescriptor{ "__intrinsic_setjmpex", 76U, ExportKind::Function, DocStatus::Undocumented, 26100U, 2, true, "", "GeneralExports", AbiSource::ManualOracleVerified, -1, false },
-    ExportDescriptor{ "__isascii", 77U, ExportKind::Function, DocStatus::Undocumented, 26100U, 1, true, "", "GeneralExports", AbiSource::UcrtSdkHeader, 0, false },
-    ExportDescriptor{ "__iscsym", 78U, ExportKind::Function, DocStatus::Undocumented, 26100U, 1, true, "", "GeneralExports", AbiSource::UcrtSdkHeader, 0, false },
-    ExportDescriptor{ "__iscsymf", 79U, ExportKind::Function, DocStatus::Undocumented, 26100U, 1, true, "", "GeneralExports", AbiSource::UcrtSdkHeader, 0, false },
-    ExportDescriptor{ "__iswcsym", 80U, ExportKind::Function, DocStatus::Undocumented, 26100U, 1, true, "", "StringAndMemory", AbiSource::UcrtSdkHeader, 0, false },
-    ExportDescriptor{ "__iswcsymf", 81U, ExportKind::Function, DocStatus::Undocumented, 26100U, 1, true, "", "StringAndMemory", AbiSource::UcrtSdkHeader, 0, false },
+    ExportDescriptor{ "__isascii", 77U, ExportKind::Function, DocStatus::Documented, 26100U, 1, true, "", "GeneralExports", AbiSource::UcrtSdkHeader, 0, false },
+    ExportDescriptor{ "__iscsym", 78U, ExportKind::Function, DocStatus::Documented, 26100U, 1, true, "", "GeneralExports", AbiSource::UcrtSdkHeader, 0, false },
+    ExportDescriptor{ "__iscsymf", 79U, ExportKind::Function, DocStatus::Documented, 26100U, 1, true, "", "GeneralExports", AbiSource::UcrtSdkHeader, 0, false },
+    ExportDescriptor{ "__iswcsym", 80U, ExportKind::Function, DocStatus::Documented, 26100U, 1, true, "", "StringAndMemory", AbiSource::UcrtSdkHeader, 0, false },
+    ExportDescriptor{ "__iswcsymf", 81U, ExportKind::Function, DocStatus::Documented, 26100U, 1, true, "", "StringAndMemory", AbiSource::UcrtSdkHeader, 0, false },
     ExportDescriptor{ "__p___argc", 82U, ExportKind::Function, DocStatus::Undocumented, 26100U, 0, true, "", "GeneralExports", AbiSource::UcrtSdkHeader, 0, false },
     ExportDescriptor{ "__p___argv", 83U, ExportKind::Function, DocStatus::Undocumented, 26100U, 0, true, "", "GeneralExports", AbiSource::UcrtSdkHeader, 0, false },
     ExportDescriptor{ "__p___wargv", 84U, ExportKind::Function, DocStatus::Undocumented, 26100U, 0, true, "", "GeneralExports", AbiSource::UcrtSdkHeader, 0, false },
@@ -162,7 +167,7 @@ inline constexpr std::array<ExportDescriptor, 2484U> kExports{{
     ExportDescriptor{ "__threadhandle", 129U, ExportKind::Function, DocStatus::Undocumented, 26100U, 0, true, "", "GeneralExports", AbiSource::UcrtSdkHeader, 0, false },
     ExportDescriptor{ "__threadid", 130U, ExportKind::Function, DocStatus::Undocumented, 26100U, 0, true, "", "GeneralExports", AbiSource::UcrtSdkHeader, 0, false },
     ExportDescriptor{ "__timezone", 131U, ExportKind::Function, DocStatus::Undocumented, 26100U, 0, true, "", "StdioAndLocale", AbiSource::UcrtSdkHeader, 0, false },
-    ExportDescriptor{ "__toascii", 132U, ExportKind::Function, DocStatus::Undocumented, 26100U, 1, true, "", "GeneralExports", AbiSource::UcrtSdkHeader, 0, false },
+    ExportDescriptor{ "__toascii", 132U, ExportKind::Function, DocStatus::Documented, 26100U, 1, true, "", "GeneralExports", AbiSource::UcrtSdkHeader, 0, false },
     ExportDescriptor{ "__tzname", 133U, ExportKind::Function, DocStatus::Undocumented, 26100U, 0, true, "", "GeneralExports", AbiSource::UcrtSdkHeader, 0, false },
     ExportDescriptor{ "__unDName", 134U, ExportKind::Function, DocStatus::Undocumented, 26100U, 6, true, "", "GeneralExports", AbiSource::PdbIpiVerified, 0, false },
     ExportDescriptor{ "__unDNameEx", 135U, ExportKind::Function, DocStatus::Undocumented, 26100U, 7, true, "", "GeneralExports", AbiSource::PdbIpiVerified, 0, false },
@@ -184,17 +189,17 @@ inline constexpr std::array<ExportDescriptor, 2484U> kExports{{
     ExportDescriptor{ "_aligned_recalloc", 151U, ExportKind::Function, DocStatus::Undocumented, 26100U, 4, true, "", "HeapAndAlloc", AbiSource::PdbIpiVerified, 0, false },
     ExportDescriptor{ "_assert", 152U, ExportKind::Function, DocStatus::Undocumented, 26100U, 3, true, "", "GeneralExports", AbiSource::ManualOracleVerified, 0, false },
     ExportDescriptor{ "_atodbl", 153U, ExportKind::Function, DocStatus::Undocumented, 26100U, 2, true, "", "GeneralExports", AbiSource::UcrtSdkHeader, 0, false },
-    ExportDescriptor{ "_atodbl_l", 154U, ExportKind::Function, DocStatus::Undocumented, 26100U, 3, true, "", "GeneralExports", AbiSource::UcrtSdkHeader, 0, false },
-    ExportDescriptor{ "_atof_l", 155U, ExportKind::Function, DocStatus::Undocumented, 26100U, 2, true, "", "GeneralExports", AbiSource::UcrtSdkHeader, 0, false },
+    ExportDescriptor{ "_atodbl_l", 154U, ExportKind::Function, DocStatus::Documented, 26100U, 3, true, "", "GeneralExports", AbiSource::UcrtSdkHeader, 0, false },
+    ExportDescriptor{ "_atof_l", 155U, ExportKind::Function, DocStatus::Documented, 26100U, 2, true, "", "GeneralExports", AbiSource::UcrtSdkHeader, 0, false },
     ExportDescriptor{ "_atoflt", 156U, ExportKind::Function, DocStatus::Undocumented, 26100U, 2, true, "", "GeneralExports", AbiSource::UcrtSdkHeader, 0, false },
-    ExportDescriptor{ "_atoflt_l", 157U, ExportKind::Function, DocStatus::Undocumented, 26100U, 3, true, "", "GeneralExports", AbiSource::UcrtSdkHeader, 0, false },
+    ExportDescriptor{ "_atoflt_l", 157U, ExportKind::Function, DocStatus::Documented, 26100U, 3, true, "", "GeneralExports", AbiSource::UcrtSdkHeader, 0, false },
     ExportDescriptor{ "_atoi64", 158U, ExportKind::Function, DocStatus::Undocumented, 26100U, 1, true, "", "GeneralExports", AbiSource::UcrtSdkHeader, 0, false },
-    ExportDescriptor{ "_atoi64_l", 159U, ExportKind::Function, DocStatus::Undocumented, 26100U, 2, true, "", "GeneralExports", AbiSource::UcrtSdkHeader, 0, false },
-    ExportDescriptor{ "_atoi_l", 160U, ExportKind::Function, DocStatus::Undocumented, 26100U, 2, true, "", "GeneralExports", AbiSource::UcrtSdkHeader, 0, false },
-    ExportDescriptor{ "_atol_l", 161U, ExportKind::Function, DocStatus::Undocumented, 26100U, 2, true, "", "GeneralExports", AbiSource::UcrtSdkHeader, 0, false },
+    ExportDescriptor{ "_atoi64_l", 159U, ExportKind::Function, DocStatus::Documented, 26100U, 2, true, "", "GeneralExports", AbiSource::UcrtSdkHeader, 0, false },
+    ExportDescriptor{ "_atoi_l", 160U, ExportKind::Function, DocStatus::Documented, 26100U, 2, true, "", "GeneralExports", AbiSource::UcrtSdkHeader, 0, false },
+    ExportDescriptor{ "_atol_l", 161U, ExportKind::Function, DocStatus::Documented, 26100U, 2, true, "", "GeneralExports", AbiSource::UcrtSdkHeader, 0, false },
     ExportDescriptor{ "_atoldbl", 162U, ExportKind::Function, DocStatus::Undocumented, 26100U, 2, true, "", "GeneralExports", AbiSource::UcrtSdkHeader, 0, false },
-    ExportDescriptor{ "_atoldbl_l", 163U, ExportKind::Function, DocStatus::Undocumented, 26100U, 3, true, "", "GeneralExports", AbiSource::UcrtSdkHeader, 0, false },
-    ExportDescriptor{ "_atoll_l", 164U, ExportKind::Function, DocStatus::Undocumented, 26100U, 2, true, "", "GeneralExports", AbiSource::UcrtSdkHeader, 0, false },
+    ExportDescriptor{ "_atoldbl_l", 163U, ExportKind::Function, DocStatus::Documented, 26100U, 3, true, "", "GeneralExports", AbiSource::UcrtSdkHeader, 0, false },
+    ExportDescriptor{ "_atoll_l", 164U, ExportKind::Function, DocStatus::Documented, 26100U, 2, true, "", "GeneralExports", AbiSource::UcrtSdkHeader, 0, false },
     ExportDescriptor{ "_beep", 165U, ExportKind::Function, DocStatus::Undocumented, 26100U, 2, true, "", "GeneralExports", AbiSource::UcrtSdkHeader, 0, false },
     ExportDescriptor{ "_beginthread", 166U, ExportKind::Function, DocStatus::Undocumented, 26100U, 3, true, "", "GeneralExports", AbiSource::PdbIpiVerified, 0, false },
     ExportDescriptor{ "_beginthreadex", 167U, ExportKind::Function, DocStatus::Undocumented, 26100U, 6, true, "", "GeneralExports", AbiSource::PdbIpiVerified, 0, false },
@@ -231,7 +236,7 @@ inline constexpr std::array<ExportDescriptor, 2484U> kExports{{
     ExportDescriptor{ "_cputs", 198U, ExportKind::Function, DocStatus::Undocumented, 26100U, 1, true, "", "GeneralExports", AbiSource::UcrtSdkHeader, 0, false },
     ExportDescriptor{ "_cputws", 199U, ExportKind::Function, DocStatus::Undocumented, 26100U, 1, true, "", "GeneralExports", AbiSource::UcrtSdkHeader, 0, false },
     ExportDescriptor{ "_creat", 200U, ExportKind::Function, DocStatus::Undocumented, 26100U, 2, true, "", "GeneralExports", AbiSource::UcrtSdkHeader, 0, false },
-    ExportDescriptor{ "_create_locale", 201U, ExportKind::Function, DocStatus::Undocumented, 26100U, 2, true, "", "StdioAndLocale", AbiSource::UcrtSdkHeader, 0, false },
+    ExportDescriptor{ "_create_locale", 201U, ExportKind::Function, DocStatus::Documented, 26100U, 2, true, "", "StdioAndLocale", AbiSource::UcrtSdkHeader, 0, false },
     ExportDescriptor{ "_crt_at_quick_exit", 202U, ExportKind::Function, DocStatus::Undocumented, 26100U, 1, true, "", "GeneralExports", AbiSource::UcrtSdkHeader, 0, false },
     ExportDescriptor{ "_crt_atexit", 203U, ExportKind::Function, DocStatus::Documented, 26100U, 1, true, "", "GeneralExports", AbiSource::UcrtSdkHeader, 0, false },
     ExportDescriptor{ "_ctime32", 204U, ExportKind::Function, DocStatus::Undocumented, 26100U, 1, true, "", "StdioAndLocale", AbiSource::UcrtSdkHeader, 0, false },
@@ -322,7 +327,7 @@ inline constexpr std::array<ExportDescriptor, 2484U> kExports{{
     ExportDescriptor{ "_fread_nolock", 289U, ExportKind::Function, DocStatus::Undocumented, 26100U, 4, true, "", "StdioAndLocale", AbiSource::UcrtSdkHeader, 0, false },
     ExportDescriptor{ "_fread_nolock_s", 290U, ExportKind::Function, DocStatus::Undocumented, 26100U, 5, true, "", "StdioAndLocale", AbiSource::UcrtSdkHeader, 0, false },
     ExportDescriptor{ "_free_base", 291U, ExportKind::Function, DocStatus::Undocumented, 26100U, 1, true, "", "HeapAndAlloc", AbiSource::UcrtSdkHeader, 0, false },
-    ExportDescriptor{ "_free_locale", 292U, ExportKind::Function, DocStatus::Undocumented, 26100U, 1, true, "", "HeapAndAlloc", AbiSource::UcrtSdkHeader, 0, false },
+    ExportDescriptor{ "_free_locale", 292U, ExportKind::Function, DocStatus::Documented, 26100U, 1, true, "", "HeapAndAlloc", AbiSource::UcrtSdkHeader, 0, false },
     ExportDescriptor{ "_fseek_nolock", 293U, ExportKind::Function, DocStatus::Undocumented, 26100U, 3, true, "", "GeneralExports", AbiSource::UcrtSdkHeader, 0, false },
     ExportDescriptor{ "_fseeki64", 294U, ExportKind::Function, DocStatus::Undocumented, 26100U, 3, true, "", "GeneralExports", AbiSource::UcrtSdkHeader, 0, false },
     ExportDescriptor{ "_fseeki64_nolock", 295U, ExportKind::Function, DocStatus::Undocumented, 26100U, 3, true, "", "GeneralExports", AbiSource::UcrtSdkHeader, 0, false },
@@ -345,7 +350,7 @@ inline constexpr std::array<ExportDescriptor, 2484U> kExports{{
     ExportDescriptor{ "_gcvt", 312U, ExportKind::Function, DocStatus::Undocumented, 26100U, 3, true, "", "GeneralExports", AbiSource::UcrtSdkHeader, 0, false },
     ExportDescriptor{ "_gcvt_s", 313U, ExportKind::Function, DocStatus::Undocumented, 26100U, 4, true, "", "GeneralExports", AbiSource::UcrtSdkHeader, 0, false },
     ExportDescriptor{ "_get_FMA3_enable", 314U, ExportKind::Function, DocStatus::Undocumented, 26100U, 0, true, "", "GeneralExports", AbiSource::UcrtSdkHeader, -1, false },
-    ExportDescriptor{ "_get_current_locale", 315U, ExportKind::Function, DocStatus::Undocumented, 26100U, 0, true, "", "StdioAndLocale", AbiSource::UcrtSdkHeader, 0, false },
+    ExportDescriptor{ "_get_current_locale", 315U, ExportKind::Function, DocStatus::Documented, 26100U, 0, true, "", "StdioAndLocale", AbiSource::UcrtSdkHeader, 0, false },
     ExportDescriptor{ "_get_daylight", 316U, ExportKind::Function, DocStatus::Undocumented, 26100U, 1, true, "", "GeneralExports", AbiSource::UcrtSdkHeader, 0, false },
     ExportDescriptor{ "_get_doserrno", 317U, ExportKind::Function, DocStatus::Undocumented, 26100U, 1, true, "", "GeneralExports", AbiSource::UcrtSdkHeader, 0, false },
     ExportDescriptor{ "_get_dstbias", 318U, ExportKind::Function, DocStatus::Undocumented, 26100U, 1, true, "", "GeneralExports", AbiSource::UcrtSdkHeader, 0, false },
@@ -413,101 +418,101 @@ inline constexpr std::array<ExportDescriptor, 2484U> kExports{{
     ExportDescriptor{ "_invalid_parameter_noinfo_noreturn", 380U, ExportKind::Function, DocStatus::Undocumented, 26100U, 0, true, "", "GeneralExports", AbiSource::UcrtSdkHeader, 0, false },
     ExportDescriptor{ "_invoke_watson", 381U, ExportKind::Function, DocStatus::Undocumented, 26100U, 5, true, "", "GeneralExports", AbiSource::UcrtSdkHeader, 0, false },
     ExportDescriptor{ "_is_exception_typeof", 382U, ExportKind::Function, DocStatus::Undocumented, 26100U, 2, true, "", "GeneralExports", AbiSource::UcrtSdkHeader, 0, false },
-    ExportDescriptor{ "_isalnum_l", 383U, ExportKind::Function, DocStatus::Undocumented, 26100U, 2, true, "", "GeneralExports", AbiSource::UcrtSdkHeader, 0, false },
-    ExportDescriptor{ "_isalpha_l", 384U, ExportKind::Function, DocStatus::Undocumented, 26100U, 2, true, "", "GeneralExports", AbiSource::UcrtSdkHeader, 0, false },
+    ExportDescriptor{ "_isalnum_l", 383U, ExportKind::Function, DocStatus::Documented, 26100U, 2, true, "", "GeneralExports", AbiSource::UcrtSdkHeader, 0, false },
+    ExportDescriptor{ "_isalpha_l", 384U, ExportKind::Function, DocStatus::Documented, 26100U, 2, true, "", "GeneralExports", AbiSource::UcrtSdkHeader, 0, false },
     ExportDescriptor{ "_isatty", 385U, ExportKind::Function, DocStatus::Undocumented, 26100U, 1, true, "", "GeneralExports", AbiSource::UcrtSdkHeader, 0, false },
-    ExportDescriptor{ "_isblank_l", 386U, ExportKind::Function, DocStatus::Undocumented, 26100U, 2, true, "", "GeneralExports", AbiSource::UcrtSdkHeader, 0, false },
-    ExportDescriptor{ "_iscntrl_l", 387U, ExportKind::Function, DocStatus::Undocumented, 26100U, 2, true, "", "GeneralExports", AbiSource::UcrtSdkHeader, 0, false },
-    ExportDescriptor{ "_isctype", 388U, ExportKind::Function, DocStatus::Undocumented, 26100U, 2, true, "", "GeneralExports", AbiSource::UcrtSdkHeader, 0, false },
-    ExportDescriptor{ "_isctype_l", 389U, ExportKind::Function, DocStatus::Undocumented, 26100U, 3, true, "", "GeneralExports", AbiSource::UcrtSdkHeader, 0, false },
-    ExportDescriptor{ "_isdigit_l", 390U, ExportKind::Function, DocStatus::Undocumented, 26100U, 2, true, "", "GeneralExports", AbiSource::UcrtSdkHeader, 0, false },
-    ExportDescriptor{ "_isgraph_l", 391U, ExportKind::Function, DocStatus::Undocumented, 26100U, 2, true, "", "GeneralExports", AbiSource::UcrtSdkHeader, 0, false },
-    ExportDescriptor{ "_isleadbyte_l", 392U, ExportKind::Function, DocStatus::Undocumented, 26100U, 2, true, "", "GeneralExports", AbiSource::UcrtSdkHeader, 0, false },
-    ExportDescriptor{ "_islower_l", 393U, ExportKind::Function, DocStatus::Undocumented, 26100U, 2, true, "", "GeneralExports", AbiSource::UcrtSdkHeader, 0, false },
-    ExportDescriptor{ "_ismbbalnum", 394U, ExportKind::Function, DocStatus::Undocumented, 26100U, 1, true, "", "GeneralExports", AbiSource::UcrtSdkHeader, 0, false },
-    ExportDescriptor{ "_ismbbalnum_l", 395U, ExportKind::Function, DocStatus::Undocumented, 26100U, 2, true, "", "GeneralExports", AbiSource::UcrtSdkHeader, 0, false },
-    ExportDescriptor{ "_ismbbalpha", 396U, ExportKind::Function, DocStatus::Undocumented, 26100U, 1, true, "", "GeneralExports", AbiSource::UcrtSdkHeader, 0, false },
-    ExportDescriptor{ "_ismbbalpha_l", 397U, ExportKind::Function, DocStatus::Undocumented, 26100U, 2, true, "", "GeneralExports", AbiSource::UcrtSdkHeader, 0, false },
-    ExportDescriptor{ "_ismbbblank", 398U, ExportKind::Function, DocStatus::Undocumented, 26100U, 1, true, "", "GeneralExports", AbiSource::UcrtSdkHeader, 0, false },
-    ExportDescriptor{ "_ismbbblank_l", 399U, ExportKind::Function, DocStatus::Undocumented, 26100U, 2, true, "", "GeneralExports", AbiSource::UcrtSdkHeader, 0, false },
-    ExportDescriptor{ "_ismbbgraph", 400U, ExportKind::Function, DocStatus::Undocumented, 26100U, 1, true, "", "GeneralExports", AbiSource::UcrtSdkHeader, 0, false },
-    ExportDescriptor{ "_ismbbgraph_l", 401U, ExportKind::Function, DocStatus::Undocumented, 26100U, 2, true, "", "GeneralExports", AbiSource::UcrtSdkHeader, 0, false },
-    ExportDescriptor{ "_ismbbkalnum", 402U, ExportKind::Function, DocStatus::Undocumented, 26100U, 1, true, "", "GeneralExports", AbiSource::UcrtSdkHeader, 0, false },
-    ExportDescriptor{ "_ismbbkalnum_l", 403U, ExportKind::Function, DocStatus::Undocumented, 26100U, 2, true, "", "GeneralExports", AbiSource::UcrtSdkHeader, 0, false },
-    ExportDescriptor{ "_ismbbkana", 404U, ExportKind::Function, DocStatus::Undocumented, 26100U, 1, true, "", "GeneralExports", AbiSource::UcrtSdkHeader, 0, false },
-    ExportDescriptor{ "_ismbbkana_l", 405U, ExportKind::Function, DocStatus::Undocumented, 26100U, 2, true, "", "GeneralExports", AbiSource::UcrtSdkHeader, 0, false },
-    ExportDescriptor{ "_ismbbkprint", 406U, ExportKind::Function, DocStatus::Undocumented, 26100U, 1, true, "", "StdioAndLocale", AbiSource::UcrtSdkHeader, 0, false },
-    ExportDescriptor{ "_ismbbkprint_l", 407U, ExportKind::Function, DocStatus::Undocumented, 26100U, 2, true, "", "StdioAndLocale", AbiSource::UcrtSdkHeader, 0, false },
-    ExportDescriptor{ "_ismbbkpunct", 408U, ExportKind::Function, DocStatus::Undocumented, 26100U, 1, true, "", "GeneralExports", AbiSource::UcrtSdkHeader, 0, false },
-    ExportDescriptor{ "_ismbbkpunct_l", 409U, ExportKind::Function, DocStatus::Undocumented, 26100U, 2, true, "", "GeneralExports", AbiSource::UcrtSdkHeader, 0, false },
-    ExportDescriptor{ "_ismbblead", 410U, ExportKind::Function, DocStatus::Undocumented, 26100U, 1, true, "", "GeneralExports", AbiSource::UcrtSdkHeader, 0, false },
-    ExportDescriptor{ "_ismbblead_l", 411U, ExportKind::Function, DocStatus::Undocumented, 26100U, 2, true, "", "GeneralExports", AbiSource::UcrtSdkHeader, 0, false },
-    ExportDescriptor{ "_ismbbprint", 412U, ExportKind::Function, DocStatus::Undocumented, 26100U, 1, true, "", "StdioAndLocale", AbiSource::UcrtSdkHeader, 0, false },
-    ExportDescriptor{ "_ismbbprint_l", 413U, ExportKind::Function, DocStatus::Undocumented, 26100U, 2, true, "", "StdioAndLocale", AbiSource::UcrtSdkHeader, 0, false },
-    ExportDescriptor{ "_ismbbpunct", 414U, ExportKind::Function, DocStatus::Undocumented, 26100U, 1, true, "", "GeneralExports", AbiSource::UcrtSdkHeader, 0, false },
-    ExportDescriptor{ "_ismbbpunct_l", 415U, ExportKind::Function, DocStatus::Undocumented, 26100U, 2, true, "", "GeneralExports", AbiSource::UcrtSdkHeader, 0, false },
-    ExportDescriptor{ "_ismbbtrail", 416U, ExportKind::Function, DocStatus::Undocumented, 26100U, 1, true, "", "GeneralExports", AbiSource::UcrtSdkHeader, 0, false },
-    ExportDescriptor{ "_ismbbtrail_l", 417U, ExportKind::Function, DocStatus::Undocumented, 26100U, 2, true, "", "GeneralExports", AbiSource::UcrtSdkHeader, 0, false },
-    ExportDescriptor{ "_ismbcalnum", 418U, ExportKind::Function, DocStatus::Undocumented, 26100U, 1, true, "", "GeneralExports", AbiSource::UcrtSdkHeader, 0, false },
-    ExportDescriptor{ "_ismbcalnum_l", 419U, ExportKind::Function, DocStatus::Undocumented, 26100U, 2, true, "", "GeneralExports", AbiSource::UcrtSdkHeader, 0, false },
-    ExportDescriptor{ "_ismbcalpha", 420U, ExportKind::Function, DocStatus::Undocumented, 26100U, 1, true, "", "GeneralExports", AbiSource::UcrtSdkHeader, 0, false },
-    ExportDescriptor{ "_ismbcalpha_l", 421U, ExportKind::Function, DocStatus::Undocumented, 26100U, 2, true, "", "GeneralExports", AbiSource::UcrtSdkHeader, 0, false },
-    ExportDescriptor{ "_ismbcblank", 422U, ExportKind::Function, DocStatus::Undocumented, 26100U, 1, true, "", "GeneralExports", AbiSource::UcrtSdkHeader, 0, false },
-    ExportDescriptor{ "_ismbcblank_l", 423U, ExportKind::Function, DocStatus::Undocumented, 26100U, 2, true, "", "GeneralExports", AbiSource::UcrtSdkHeader, 0, false },
-    ExportDescriptor{ "_ismbcdigit", 424U, ExportKind::Function, DocStatus::Undocumented, 26100U, 1, true, "", "GeneralExports", AbiSource::UcrtSdkHeader, 0, false },
-    ExportDescriptor{ "_ismbcdigit_l", 425U, ExportKind::Function, DocStatus::Undocumented, 26100U, 2, true, "", "GeneralExports", AbiSource::UcrtSdkHeader, 0, false },
-    ExportDescriptor{ "_ismbcgraph", 426U, ExportKind::Function, DocStatus::Undocumented, 26100U, 1, true, "", "GeneralExports", AbiSource::UcrtSdkHeader, 0, false },
-    ExportDescriptor{ "_ismbcgraph_l", 427U, ExportKind::Function, DocStatus::Undocumented, 26100U, 2, true, "", "GeneralExports", AbiSource::UcrtSdkHeader, 0, false },
-    ExportDescriptor{ "_ismbchira", 428U, ExportKind::Function, DocStatus::Undocumented, 26100U, 1, true, "", "GeneralExports", AbiSource::UcrtSdkHeader, 0, false },
-    ExportDescriptor{ "_ismbchira_l", 429U, ExportKind::Function, DocStatus::Undocumented, 26100U, 2, true, "", "GeneralExports", AbiSource::UcrtSdkHeader, 0, false },
-    ExportDescriptor{ "_ismbckata", 430U, ExportKind::Function, DocStatus::Undocumented, 26100U, 1, true, "", "GeneralExports", AbiSource::UcrtSdkHeader, 0, false },
-    ExportDescriptor{ "_ismbckata_l", 431U, ExportKind::Function, DocStatus::Undocumented, 26100U, 2, true, "", "GeneralExports", AbiSource::UcrtSdkHeader, 0, false },
-    ExportDescriptor{ "_ismbcl0", 432U, ExportKind::Function, DocStatus::Undocumented, 26100U, 1, true, "", "GeneralExports", AbiSource::UcrtSdkHeader, 0, false },
-    ExportDescriptor{ "_ismbcl0_l", 433U, ExportKind::Function, DocStatus::Undocumented, 26100U, 2, true, "", "GeneralExports", AbiSource::UcrtSdkHeader, 0, false },
-    ExportDescriptor{ "_ismbcl1", 434U, ExportKind::Function, DocStatus::Undocumented, 26100U, 1, true, "", "GeneralExports", AbiSource::UcrtSdkHeader, 0, false },
-    ExportDescriptor{ "_ismbcl1_l", 435U, ExportKind::Function, DocStatus::Undocumented, 26100U, 2, true, "", "GeneralExports", AbiSource::UcrtSdkHeader, 0, false },
-    ExportDescriptor{ "_ismbcl2", 436U, ExportKind::Function, DocStatus::Undocumented, 26100U, 1, true, "", "GeneralExports", AbiSource::UcrtSdkHeader, 0, false },
-    ExportDescriptor{ "_ismbcl2_l", 437U, ExportKind::Function, DocStatus::Undocumented, 26100U, 2, true, "", "GeneralExports", AbiSource::UcrtSdkHeader, 0, false },
-    ExportDescriptor{ "_ismbclegal", 438U, ExportKind::Function, DocStatus::Undocumented, 26100U, 1, true, "", "GeneralExports", AbiSource::UcrtSdkHeader, 0, false },
-    ExportDescriptor{ "_ismbclegal_l", 439U, ExportKind::Function, DocStatus::Undocumented, 26100U, 2, true, "", "GeneralExports", AbiSource::UcrtSdkHeader, 0, false },
-    ExportDescriptor{ "_ismbclower", 440U, ExportKind::Function, DocStatus::Undocumented, 26100U, 1, true, "", "GeneralExports", AbiSource::UcrtSdkHeader, 0, false },
-    ExportDescriptor{ "_ismbclower_l", 441U, ExportKind::Function, DocStatus::Undocumented, 26100U, 2, true, "", "GeneralExports", AbiSource::UcrtSdkHeader, 0, false },
-    ExportDescriptor{ "_ismbcprint", 442U, ExportKind::Function, DocStatus::Undocumented, 26100U, 1, true, "", "StdioAndLocale", AbiSource::UcrtSdkHeader, 0, false },
-    ExportDescriptor{ "_ismbcprint_l", 443U, ExportKind::Function, DocStatus::Undocumented, 26100U, 2, true, "", "StdioAndLocale", AbiSource::UcrtSdkHeader, 0, false },
-    ExportDescriptor{ "_ismbcpunct", 444U, ExportKind::Function, DocStatus::Undocumented, 26100U, 1, true, "", "GeneralExports", AbiSource::UcrtSdkHeader, 0, false },
-    ExportDescriptor{ "_ismbcpunct_l", 445U, ExportKind::Function, DocStatus::Undocumented, 26100U, 2, true, "", "GeneralExports", AbiSource::UcrtSdkHeader, 0, false },
-    ExportDescriptor{ "_ismbcspace", 446U, ExportKind::Function, DocStatus::Undocumented, 26100U, 1, true, "", "GeneralExports", AbiSource::UcrtSdkHeader, 0, false },
-    ExportDescriptor{ "_ismbcspace_l", 447U, ExportKind::Function, DocStatus::Undocumented, 26100U, 2, true, "", "GeneralExports", AbiSource::UcrtSdkHeader, 0, false },
-    ExportDescriptor{ "_ismbcsymbol", 448U, ExportKind::Function, DocStatus::Undocumented, 26100U, 1, true, "", "GeneralExports", AbiSource::UcrtSdkHeader, 0, false },
-    ExportDescriptor{ "_ismbcsymbol_l", 449U, ExportKind::Function, DocStatus::Undocumented, 26100U, 2, true, "", "GeneralExports", AbiSource::UcrtSdkHeader, 0, false },
-    ExportDescriptor{ "_ismbcupper", 450U, ExportKind::Function, DocStatus::Undocumented, 26100U, 1, true, "", "GeneralExports", AbiSource::UcrtSdkHeader, 0, false },
-    ExportDescriptor{ "_ismbcupper_l", 451U, ExportKind::Function, DocStatus::Undocumented, 26100U, 2, true, "", "GeneralExports", AbiSource::UcrtSdkHeader, 0, false },
+    ExportDescriptor{ "_isblank_l", 386U, ExportKind::Function, DocStatus::Documented, 26100U, 2, true, "", "GeneralExports", AbiSource::UcrtSdkHeader, 0, false },
+    ExportDescriptor{ "_iscntrl_l", 387U, ExportKind::Function, DocStatus::Documented, 26100U, 2, true, "", "GeneralExports", AbiSource::UcrtSdkHeader, 0, false },
+    ExportDescriptor{ "_isctype", 388U, ExportKind::Function, DocStatus::Documented, 26100U, 2, true, "", "GeneralExports", AbiSource::UcrtSdkHeader, 0, false },
+    ExportDescriptor{ "_isctype_l", 389U, ExportKind::Function, DocStatus::Documented, 26100U, 3, true, "", "GeneralExports", AbiSource::UcrtSdkHeader, 0, false },
+    ExportDescriptor{ "_isdigit_l", 390U, ExportKind::Function, DocStatus::Documented, 26100U, 2, true, "", "GeneralExports", AbiSource::UcrtSdkHeader, 0, false },
+    ExportDescriptor{ "_isgraph_l", 391U, ExportKind::Function, DocStatus::Documented, 26100U, 2, true, "", "GeneralExports", AbiSource::UcrtSdkHeader, 0, false },
+    ExportDescriptor{ "_isleadbyte_l", 392U, ExportKind::Function, DocStatus::Documented, 26100U, 2, true, "", "GeneralExports", AbiSource::UcrtSdkHeader, 0, false },
+    ExportDescriptor{ "_islower_l", 393U, ExportKind::Function, DocStatus::Documented, 26100U, 2, true, "", "GeneralExports", AbiSource::UcrtSdkHeader, 0, false },
+    ExportDescriptor{ "_ismbbalnum", 394U, ExportKind::Function, DocStatus::Documented, 26100U, 1, true, "", "GeneralExports", AbiSource::UcrtSdkHeader, 0, false },
+    ExportDescriptor{ "_ismbbalnum_l", 395U, ExportKind::Function, DocStatus::Documented, 26100U, 2, true, "", "GeneralExports", AbiSource::UcrtSdkHeader, 0, false },
+    ExportDescriptor{ "_ismbbalpha", 396U, ExportKind::Function, DocStatus::Documented, 26100U, 1, true, "", "GeneralExports", AbiSource::UcrtSdkHeader, 0, false },
+    ExportDescriptor{ "_ismbbalpha_l", 397U, ExportKind::Function, DocStatus::Documented, 26100U, 2, true, "", "GeneralExports", AbiSource::UcrtSdkHeader, 0, false },
+    ExportDescriptor{ "_ismbbblank", 398U, ExportKind::Function, DocStatus::Documented, 26100U, 1, true, "", "GeneralExports", AbiSource::UcrtSdkHeader, 0, false },
+    ExportDescriptor{ "_ismbbblank_l", 399U, ExportKind::Function, DocStatus::Documented, 26100U, 2, true, "", "GeneralExports", AbiSource::UcrtSdkHeader, 0, false },
+    ExportDescriptor{ "_ismbbgraph", 400U, ExportKind::Function, DocStatus::Documented, 26100U, 1, true, "", "GeneralExports", AbiSource::UcrtSdkHeader, 0, false },
+    ExportDescriptor{ "_ismbbgraph_l", 401U, ExportKind::Function, DocStatus::Documented, 26100U, 2, true, "", "GeneralExports", AbiSource::UcrtSdkHeader, 0, false },
+    ExportDescriptor{ "_ismbbkalnum", 402U, ExportKind::Function, DocStatus::Documented, 26100U, 1, true, "", "GeneralExports", AbiSource::UcrtSdkHeader, 0, false },
+    ExportDescriptor{ "_ismbbkalnum_l", 403U, ExportKind::Function, DocStatus::Documented, 26100U, 2, true, "", "GeneralExports", AbiSource::UcrtSdkHeader, 0, false },
+    ExportDescriptor{ "_ismbbkana", 404U, ExportKind::Function, DocStatus::Documented, 26100U, 1, true, "", "GeneralExports", AbiSource::UcrtSdkHeader, 0, false },
+    ExportDescriptor{ "_ismbbkana_l", 405U, ExportKind::Function, DocStatus::Documented, 26100U, 2, true, "", "GeneralExports", AbiSource::UcrtSdkHeader, 0, false },
+    ExportDescriptor{ "_ismbbkprint", 406U, ExportKind::Function, DocStatus::Documented, 26100U, 1, true, "", "StdioAndLocale", AbiSource::UcrtSdkHeader, 0, false },
+    ExportDescriptor{ "_ismbbkprint_l", 407U, ExportKind::Function, DocStatus::Documented, 26100U, 2, true, "", "StdioAndLocale", AbiSource::UcrtSdkHeader, 0, false },
+    ExportDescriptor{ "_ismbbkpunct", 408U, ExportKind::Function, DocStatus::Documented, 26100U, 1, true, "", "GeneralExports", AbiSource::UcrtSdkHeader, 0, false },
+    ExportDescriptor{ "_ismbbkpunct_l", 409U, ExportKind::Function, DocStatus::Documented, 26100U, 2, true, "", "GeneralExports", AbiSource::UcrtSdkHeader, 0, false },
+    ExportDescriptor{ "_ismbblead", 410U, ExportKind::Function, DocStatus::Documented, 26100U, 1, true, "", "GeneralExports", AbiSource::UcrtSdkHeader, 0, false },
+    ExportDescriptor{ "_ismbblead_l", 411U, ExportKind::Function, DocStatus::Documented, 26100U, 2, true, "", "GeneralExports", AbiSource::UcrtSdkHeader, 0, false },
+    ExportDescriptor{ "_ismbbprint", 412U, ExportKind::Function, DocStatus::Documented, 26100U, 1, true, "", "StdioAndLocale", AbiSource::UcrtSdkHeader, 0, false },
+    ExportDescriptor{ "_ismbbprint_l", 413U, ExportKind::Function, DocStatus::Documented, 26100U, 2, true, "", "StdioAndLocale", AbiSource::UcrtSdkHeader, 0, false },
+    ExportDescriptor{ "_ismbbpunct", 414U, ExportKind::Function, DocStatus::Documented, 26100U, 1, true, "", "GeneralExports", AbiSource::UcrtSdkHeader, 0, false },
+    ExportDescriptor{ "_ismbbpunct_l", 415U, ExportKind::Function, DocStatus::Documented, 26100U, 2, true, "", "GeneralExports", AbiSource::UcrtSdkHeader, 0, false },
+    ExportDescriptor{ "_ismbbtrail", 416U, ExportKind::Function, DocStatus::Documented, 26100U, 1, true, "", "GeneralExports", AbiSource::UcrtSdkHeader, 0, false },
+    ExportDescriptor{ "_ismbbtrail_l", 417U, ExportKind::Function, DocStatus::Documented, 26100U, 2, true, "", "GeneralExports", AbiSource::UcrtSdkHeader, 0, false },
+    ExportDescriptor{ "_ismbcalnum", 418U, ExportKind::Function, DocStatus::Documented, 26100U, 1, true, "", "GeneralExports", AbiSource::UcrtSdkHeader, 0, false },
+    ExportDescriptor{ "_ismbcalnum_l", 419U, ExportKind::Function, DocStatus::Documented, 26100U, 2, true, "", "GeneralExports", AbiSource::UcrtSdkHeader, 0, false },
+    ExportDescriptor{ "_ismbcalpha", 420U, ExportKind::Function, DocStatus::Documented, 26100U, 1, true, "", "GeneralExports", AbiSource::UcrtSdkHeader, 0, false },
+    ExportDescriptor{ "_ismbcalpha_l", 421U, ExportKind::Function, DocStatus::Documented, 26100U, 2, true, "", "GeneralExports", AbiSource::UcrtSdkHeader, 0, false },
+    ExportDescriptor{ "_ismbcblank", 422U, ExportKind::Function, DocStatus::Documented, 26100U, 1, true, "", "GeneralExports", AbiSource::UcrtSdkHeader, 0, false },
+    ExportDescriptor{ "_ismbcblank_l", 423U, ExportKind::Function, DocStatus::Documented, 26100U, 2, true, "", "GeneralExports", AbiSource::UcrtSdkHeader, 0, false },
+    ExportDescriptor{ "_ismbcdigit", 424U, ExportKind::Function, DocStatus::Documented, 26100U, 1, true, "", "GeneralExports", AbiSource::UcrtSdkHeader, 0, false },
+    ExportDescriptor{ "_ismbcdigit_l", 425U, ExportKind::Function, DocStatus::Documented, 26100U, 2, true, "", "GeneralExports", AbiSource::UcrtSdkHeader, 0, false },
+    ExportDescriptor{ "_ismbcgraph", 426U, ExportKind::Function, DocStatus::Documented, 26100U, 1, true, "", "GeneralExports", AbiSource::UcrtSdkHeader, 0, false },
+    ExportDescriptor{ "_ismbcgraph_l", 427U, ExportKind::Function, DocStatus::Documented, 26100U, 2, true, "", "GeneralExports", AbiSource::UcrtSdkHeader, 0, false },
+    ExportDescriptor{ "_ismbchira", 428U, ExportKind::Function, DocStatus::Documented, 26100U, 1, true, "", "GeneralExports", AbiSource::UcrtSdkHeader, 0, false },
+    ExportDescriptor{ "_ismbchira_l", 429U, ExportKind::Function, DocStatus::Documented, 26100U, 2, true, "", "GeneralExports", AbiSource::UcrtSdkHeader, 0, false },
+    ExportDescriptor{ "_ismbckata", 430U, ExportKind::Function, DocStatus::Documented, 26100U, 1, true, "", "GeneralExports", AbiSource::UcrtSdkHeader, 0, false },
+    ExportDescriptor{ "_ismbckata_l", 431U, ExportKind::Function, DocStatus::Documented, 26100U, 2, true, "", "GeneralExports", AbiSource::UcrtSdkHeader, 0, false },
+    ExportDescriptor{ "_ismbcl0", 432U, ExportKind::Function, DocStatus::Documented, 26100U, 1, true, "", "GeneralExports", AbiSource::UcrtSdkHeader, 0, false },
+    ExportDescriptor{ "_ismbcl0_l", 433U, ExportKind::Function, DocStatus::Documented, 26100U, 2, true, "", "GeneralExports", AbiSource::UcrtSdkHeader, 0, false },
+    ExportDescriptor{ "_ismbcl1", 434U, ExportKind::Function, DocStatus::Documented, 26100U, 1, true, "", "GeneralExports", AbiSource::UcrtSdkHeader, 0, false },
+    ExportDescriptor{ "_ismbcl1_l", 435U, ExportKind::Function, DocStatus::Documented, 26100U, 2, true, "", "GeneralExports", AbiSource::UcrtSdkHeader, 0, false },
+    ExportDescriptor{ "_ismbcl2", 436U, ExportKind::Function, DocStatus::Documented, 26100U, 1, true, "", "GeneralExports", AbiSource::UcrtSdkHeader, 0, false },
+    ExportDescriptor{ "_ismbcl2_l", 437U, ExportKind::Function, DocStatus::Documented, 26100U, 2, true, "", "GeneralExports", AbiSource::UcrtSdkHeader, 0, false },
+    ExportDescriptor{ "_ismbclegal", 438U, ExportKind::Function, DocStatus::Documented, 26100U, 1, true, "", "GeneralExports", AbiSource::UcrtSdkHeader, 0, false },
+    ExportDescriptor{ "_ismbclegal_l", 439U, ExportKind::Function, DocStatus::Documented, 26100U, 2, true, "", "GeneralExports", AbiSource::UcrtSdkHeader, 0, false },
+    ExportDescriptor{ "_ismbclower", 440U, ExportKind::Function, DocStatus::Documented, 26100U, 1, true, "", "GeneralExports", AbiSource::UcrtSdkHeader, 0, false },
+    ExportDescriptor{ "_ismbclower_l", 441U, ExportKind::Function, DocStatus::Documented, 26100U, 2, true, "", "GeneralExports", AbiSource::UcrtSdkHeader, 0, false },
+    ExportDescriptor{ "_ismbcprint", 442U, ExportKind::Function, DocStatus::Documented, 26100U, 1, true, "", "StdioAndLocale", AbiSource::UcrtSdkHeader, 0, false },
+    ExportDescriptor{ "_ismbcprint_l", 443U, ExportKind::Function, DocStatus::Documented, 26100U, 2, true, "", "StdioAndLocale", AbiSource::UcrtSdkHeader, 0, false },
+    ExportDescriptor{ "_ismbcpunct", 444U, ExportKind::Function, DocStatus::Documented, 26100U, 1, true, "", "GeneralExports", AbiSource::UcrtSdkHeader, 0, false },
+    ExportDescriptor{ "_ismbcpunct_l", 445U, ExportKind::Function, DocStatus::Documented, 26100U, 2, true, "", "GeneralExports", AbiSource::UcrtSdkHeader, 0, false },
+    ExportDescriptor{ "_ismbcspace", 446U, ExportKind::Function, DocStatus::Documented, 26100U, 1, true, "", "GeneralExports", AbiSource::UcrtSdkHeader, 0, false },
+    ExportDescriptor{ "_ismbcspace_l", 447U, ExportKind::Function, DocStatus::Documented, 26100U, 2, true, "", "GeneralExports", AbiSource::UcrtSdkHeader, 0, false },
+    ExportDescriptor{ "_ismbcsymbol", 448U, ExportKind::Function, DocStatus::Documented, 26100U, 1, true, "", "GeneralExports", AbiSource::UcrtSdkHeader, 0, false },
+    ExportDescriptor{ "_ismbcsymbol_l", 449U, ExportKind::Function, DocStatus::Documented, 26100U, 2, true, "", "GeneralExports", AbiSource::UcrtSdkHeader, 0, false },
+    ExportDescriptor{ "_ismbcupper", 450U, ExportKind::Function, DocStatus::Documented, 26100U, 1, true, "", "GeneralExports", AbiSource::UcrtSdkHeader, 0, false },
+    ExportDescriptor{ "_ismbcupper_l", 451U, ExportKind::Function, DocStatus::Documented, 26100U, 2, true, "", "GeneralExports", AbiSource::UcrtSdkHeader, 0, false },
     ExportDescriptor{ "_ismbslead", 452U, ExportKind::Function, DocStatus::Undocumented, 26100U, 2, true, "", "StringAndMemory", AbiSource::UcrtSdkHeader, 0, false },
-    ExportDescriptor{ "_ismbslead_l", 453U, ExportKind::Function, DocStatus::Undocumented, 26100U, 3, true, "", "StringAndMemory", AbiSource::UcrtSdkHeader, 0, false },
+    ExportDescriptor{ "_ismbslead_l", 453U, ExportKind::Function, DocStatus::Documented, 26100U, 3, true, "", "StringAndMemory", AbiSource::UcrtSdkHeader, 0, false },
     ExportDescriptor{ "_ismbstrail", 454U, ExportKind::Function, DocStatus::Undocumented, 26100U, 2, true, "", "StringAndMemory", AbiSource::UcrtSdkHeader, 0, false },
-    ExportDescriptor{ "_ismbstrail_l", 455U, ExportKind::Function, DocStatus::Undocumented, 26100U, 3, true, "", "StringAndMemory", AbiSource::UcrtSdkHeader, 0, false },
+    ExportDescriptor{ "_ismbstrail_l", 455U, ExportKind::Function, DocStatus::Documented, 26100U, 3, true, "", "StringAndMemory", AbiSource::UcrtSdkHeader, 0, false },
     ExportDescriptor{ "_isnan", 456U, ExportKind::Function, DocStatus::Documented, 26100U, 1, true, "", "GeneralExports", AbiSource::UcrtSdkHeader, 0, false },
     ExportDescriptor{ "_isnanf", 457U, ExportKind::Function, DocStatus::Documented, 26100U, 1, true, "", "GeneralExports", AbiSource::UcrtSdkHeader, -1, false },
-    ExportDescriptor{ "_isprint_l", 458U, ExportKind::Function, DocStatus::Undocumented, 26100U, 2, true, "", "StdioAndLocale", AbiSource::UcrtSdkHeader, 0, false },
-    ExportDescriptor{ "_ispunct_l", 459U, ExportKind::Function, DocStatus::Undocumented, 26100U, 2, true, "", "GeneralExports", AbiSource::UcrtSdkHeader, 0, false },
-    ExportDescriptor{ "_isspace_l", 460U, ExportKind::Function, DocStatus::Undocumented, 26100U, 2, true, "", "GeneralExports", AbiSource::UcrtSdkHeader, 0, false },
-    ExportDescriptor{ "_isupper_l", 461U, ExportKind::Function, DocStatus::Undocumented, 26100U, 2, true, "", "GeneralExports", AbiSource::UcrtSdkHeader, 0, false },
-    ExportDescriptor{ "_iswalnum_l", 462U, ExportKind::Function, DocStatus::Undocumented, 26100U, 2, true, "", "GeneralExports", AbiSource::UcrtSdkHeader, 0, false },
-    ExportDescriptor{ "_iswalpha_l", 463U, ExportKind::Function, DocStatus::Undocumented, 26100U, 2, true, "", "GeneralExports", AbiSource::UcrtSdkHeader, 0, false },
-    ExportDescriptor{ "_iswblank_l", 464U, ExportKind::Function, DocStatus::Undocumented, 26100U, 2, true, "", "GeneralExports", AbiSource::UcrtSdkHeader, 0, false },
-    ExportDescriptor{ "_iswcntrl_l", 465U, ExportKind::Function, DocStatus::Undocumented, 26100U, 2, true, "", "GeneralExports", AbiSource::UcrtSdkHeader, 0, false },
-    ExportDescriptor{ "_iswcsym_l", 466U, ExportKind::Function, DocStatus::Undocumented, 26100U, 2, true, "", "StringAndMemory", AbiSource::UcrtSdkHeader, 0, false },
-    ExportDescriptor{ "_iswcsymf_l", 467U, ExportKind::Function, DocStatus::Undocumented, 26100U, 2, true, "", "StringAndMemory", AbiSource::UcrtSdkHeader, 0, false },
-    ExportDescriptor{ "_iswctype_l", 468U, ExportKind::Function, DocStatus::Undocumented, 26100U, 3, true, "", "GeneralExports", AbiSource::UcrtSdkHeader, 0, false },
-    ExportDescriptor{ "_iswdigit_l", 469U, ExportKind::Function, DocStatus::Undocumented, 26100U, 2, true, "", "GeneralExports", AbiSource::UcrtSdkHeader, 0, false },
-    ExportDescriptor{ "_iswgraph_l", 470U, ExportKind::Function, DocStatus::Undocumented, 26100U, 2, true, "", "GeneralExports", AbiSource::UcrtSdkHeader, 0, false },
-    ExportDescriptor{ "_iswlower_l", 471U, ExportKind::Function, DocStatus::Undocumented, 26100U, 2, true, "", "GeneralExports", AbiSource::UcrtSdkHeader, 0, false },
-    ExportDescriptor{ "_iswprint_l", 472U, ExportKind::Function, DocStatus::Undocumented, 26100U, 2, true, "", "StdioAndLocale", AbiSource::UcrtSdkHeader, 0, false },
-    ExportDescriptor{ "_iswpunct_l", 473U, ExportKind::Function, DocStatus::Undocumented, 26100U, 2, true, "", "GeneralExports", AbiSource::UcrtSdkHeader, 0, false },
-    ExportDescriptor{ "_iswspace_l", 474U, ExportKind::Function, DocStatus::Undocumented, 26100U, 2, true, "", "GeneralExports", AbiSource::UcrtSdkHeader, 0, false },
-    ExportDescriptor{ "_iswupper_l", 475U, ExportKind::Function, DocStatus::Undocumented, 26100U, 2, true, "", "GeneralExports", AbiSource::UcrtSdkHeader, 0, false },
-    ExportDescriptor{ "_iswxdigit_l", 476U, ExportKind::Function, DocStatus::Undocumented, 26100U, 2, true, "", "GeneralExports", AbiSource::UcrtSdkHeader, 0, false },
-    ExportDescriptor{ "_isxdigit_l", 477U, ExportKind::Function, DocStatus::Undocumented, 26100U, 2, true, "", "GeneralExports", AbiSource::UcrtSdkHeader, 0, false },
+    ExportDescriptor{ "_isprint_l", 458U, ExportKind::Function, DocStatus::Documented, 26100U, 2, true, "", "StdioAndLocale", AbiSource::UcrtSdkHeader, 0, false },
+    ExportDescriptor{ "_ispunct_l", 459U, ExportKind::Function, DocStatus::Documented, 26100U, 2, true, "", "GeneralExports", AbiSource::UcrtSdkHeader, 0, false },
+    ExportDescriptor{ "_isspace_l", 460U, ExportKind::Function, DocStatus::Documented, 26100U, 2, true, "", "GeneralExports", AbiSource::UcrtSdkHeader, 0, false },
+    ExportDescriptor{ "_isupper_l", 461U, ExportKind::Function, DocStatus::Documented, 26100U, 2, true, "", "GeneralExports", AbiSource::UcrtSdkHeader, 0, false },
+    ExportDescriptor{ "_iswalnum_l", 462U, ExportKind::Function, DocStatus::Documented, 26100U, 2, true, "", "GeneralExports", AbiSource::UcrtSdkHeader, 0, false },
+    ExportDescriptor{ "_iswalpha_l", 463U, ExportKind::Function, DocStatus::Documented, 26100U, 2, true, "", "GeneralExports", AbiSource::UcrtSdkHeader, 0, false },
+    ExportDescriptor{ "_iswblank_l", 464U, ExportKind::Function, DocStatus::Documented, 26100U, 2, true, "", "GeneralExports", AbiSource::UcrtSdkHeader, 0, false },
+    ExportDescriptor{ "_iswcntrl_l", 465U, ExportKind::Function, DocStatus::Documented, 26100U, 2, true, "", "GeneralExports", AbiSource::UcrtSdkHeader, 0, false },
+    ExportDescriptor{ "_iswcsym_l", 466U, ExportKind::Function, DocStatus::Documented, 26100U, 2, true, "", "StringAndMemory", AbiSource::UcrtSdkHeader, 0, false },
+    ExportDescriptor{ "_iswcsymf_l", 467U, ExportKind::Function, DocStatus::Documented, 26100U, 2, true, "", "StringAndMemory", AbiSource::UcrtSdkHeader, 0, false },
+    ExportDescriptor{ "_iswctype_l", 468U, ExportKind::Function, DocStatus::Documented, 26100U, 3, true, "", "GeneralExports", AbiSource::UcrtSdkHeader, 0, false },
+    ExportDescriptor{ "_iswdigit_l", 469U, ExportKind::Function, DocStatus::Documented, 26100U, 2, true, "", "GeneralExports", AbiSource::UcrtSdkHeader, 0, false },
+    ExportDescriptor{ "_iswgraph_l", 470U, ExportKind::Function, DocStatus::Documented, 26100U, 2, true, "", "GeneralExports", AbiSource::UcrtSdkHeader, 0, false },
+    ExportDescriptor{ "_iswlower_l", 471U, ExportKind::Function, DocStatus::Documented, 26100U, 2, true, "", "GeneralExports", AbiSource::UcrtSdkHeader, 0, false },
+    ExportDescriptor{ "_iswprint_l", 472U, ExportKind::Function, DocStatus::Documented, 26100U, 2, true, "", "StdioAndLocale", AbiSource::UcrtSdkHeader, 0, false },
+    ExportDescriptor{ "_iswpunct_l", 473U, ExportKind::Function, DocStatus::Documented, 26100U, 2, true, "", "GeneralExports", AbiSource::UcrtSdkHeader, 0, false },
+    ExportDescriptor{ "_iswspace_l", 474U, ExportKind::Function, DocStatus::Documented, 26100U, 2, true, "", "GeneralExports", AbiSource::UcrtSdkHeader, 0, false },
+    ExportDescriptor{ "_iswupper_l", 475U, ExportKind::Function, DocStatus::Documented, 26100U, 2, true, "", "GeneralExports", AbiSource::UcrtSdkHeader, 0, false },
+    ExportDescriptor{ "_iswxdigit_l", 476U, ExportKind::Function, DocStatus::Documented, 26100U, 2, true, "", "GeneralExports", AbiSource::UcrtSdkHeader, 0, false },
+    ExportDescriptor{ "_isxdigit_l", 477U, ExportKind::Function, DocStatus::Documented, 26100U, 2, true, "", "GeneralExports", AbiSource::UcrtSdkHeader, 0, false },
     ExportDescriptor{ "_itoa", 478U, ExportKind::Function, DocStatus::Documented, 26100U, 3, true, "", "GeneralExports", AbiSource::PdbIpiVerified, 0, false },
     ExportDescriptor{ "_itoa_s", 479U, ExportKind::Function, DocStatus::Documented, 26100U, 4, true, "", "GeneralExports", AbiSource::UcrtSdkHeader, 0, false },
     ExportDescriptor{ "_itow", 480U, ExportKind::Function, DocStatus::Documented, 26100U, 3, true, "", "GeneralExports", AbiSource::PdbIpiVerified, 0, false },
@@ -553,145 +558,145 @@ inline constexpr std::array<ExportDescriptor, 2484U> kExports{{
     ExportDescriptor{ "_makepath", 520U, ExportKind::Function, DocStatus::Undocumented, 26100U, 5, true, "", "GeneralExports", AbiSource::PdbIpiVerified, 0, false },
     ExportDescriptor{ "_makepath_s", 521U, ExportKind::Function, DocStatus::Undocumented, 26100U, 6, true, "", "GeneralExports", AbiSource::UcrtSdkHeader, 0, false },
     ExportDescriptor{ "_malloc_base", 522U, ExportKind::Function, DocStatus::Undocumented, 26100U, 1, true, "", "HeapAndAlloc", AbiSource::UcrtSdkHeader, 0, false },
-    ExportDescriptor{ "_mbbtombc", 523U, ExportKind::Function, DocStatus::Undocumented, 26100U, 1, true, "", "GeneralExports", AbiSource::UcrtSdkHeader, 0, false },
-    ExportDescriptor{ "_mbbtombc_l", 524U, ExportKind::Function, DocStatus::Undocumented, 26100U, 2, true, "", "GeneralExports", AbiSource::UcrtSdkHeader, 0, false },
-    ExportDescriptor{ "_mbbtype", 525U, ExportKind::Function, DocStatus::Undocumented, 26100U, 2, true, "", "GeneralExports", AbiSource::UcrtSdkHeader, 0, false },
-    ExportDescriptor{ "_mbbtype_l", 526U, ExportKind::Function, DocStatus::Undocumented, 26100U, 3, true, "", "GeneralExports", AbiSource::UcrtSdkHeader, 0, false },
+    ExportDescriptor{ "_mbbtombc", 523U, ExportKind::Function, DocStatus::Documented, 26100U, 1, true, "", "GeneralExports", AbiSource::UcrtSdkHeader, 0, false },
+    ExportDescriptor{ "_mbbtombc_l", 524U, ExportKind::Function, DocStatus::Documented, 26100U, 2, true, "", "GeneralExports", AbiSource::UcrtSdkHeader, 0, false },
+    ExportDescriptor{ "_mbbtype", 525U, ExportKind::Function, DocStatus::Documented, 26100U, 2, true, "", "GeneralExports", AbiSource::UcrtSdkHeader, 0, false },
+    ExportDescriptor{ "_mbbtype_l", 526U, ExportKind::Function, DocStatus::Documented, 26100U, 3, true, "", "GeneralExports", AbiSource::UcrtSdkHeader, 0, false },
     ExportDescriptor{ "_mbcasemap", 527U, ExportKind::Data, DocStatus::Undocumented, 26100U, -1, false, "", "GeneralExports", AbiSource::PeDataExport, -1, false },
     ExportDescriptor{ "_mbccpy", 528U, ExportKind::Function, DocStatus::Undocumented, 26100U, 2, true, "", "GeneralExports", AbiSource::UcrtSdkHeader, 0, false },
-    ExportDescriptor{ "_mbccpy_l", 529U, ExportKind::Function, DocStatus::Undocumented, 26100U, 3, true, "", "GeneralExports", AbiSource::UcrtSdkHeader, 0, false },
+    ExportDescriptor{ "_mbccpy_l", 529U, ExportKind::Function, DocStatus::Documented, 26100U, 3, true, "", "GeneralExports", AbiSource::UcrtSdkHeader, 0, false },
     ExportDescriptor{ "_mbccpy_s", 530U, ExportKind::Function, DocStatus::Undocumented, 26100U, 4, true, "", "GeneralExports", AbiSource::UcrtSdkHeader, 0, false },
-    ExportDescriptor{ "_mbccpy_s_l", 531U, ExportKind::Function, DocStatus::Undocumented, 26100U, 5, true, "", "GeneralExports", AbiSource::UcrtSdkHeader, 0, false },
-    ExportDescriptor{ "_mbcjistojms", 532U, ExportKind::Function, DocStatus::Undocumented, 26100U, 1, true, "", "GeneralExports", AbiSource::UcrtSdkHeader, 0, false },
-    ExportDescriptor{ "_mbcjistojms_l", 533U, ExportKind::Function, DocStatus::Undocumented, 26100U, 2, true, "", "GeneralExports", AbiSource::UcrtSdkHeader, 0, false },
-    ExportDescriptor{ "_mbcjmstojis", 534U, ExportKind::Function, DocStatus::Undocumented, 26100U, 1, true, "", "GeneralExports", AbiSource::UcrtSdkHeader, 0, false },
-    ExportDescriptor{ "_mbcjmstojis_l", 535U, ExportKind::Function, DocStatus::Undocumented, 26100U, 2, true, "", "GeneralExports", AbiSource::UcrtSdkHeader, 0, false },
+    ExportDescriptor{ "_mbccpy_s_l", 531U, ExportKind::Function, DocStatus::Documented, 26100U, 5, true, "", "GeneralExports", AbiSource::UcrtSdkHeader, 0, false },
+    ExportDescriptor{ "_mbcjistojms", 532U, ExportKind::Function, DocStatus::Documented, 26100U, 1, true, "", "GeneralExports", AbiSource::UcrtSdkHeader, 0, false },
+    ExportDescriptor{ "_mbcjistojms_l", 533U, ExportKind::Function, DocStatus::Documented, 26100U, 2, true, "", "GeneralExports", AbiSource::UcrtSdkHeader, 0, false },
+    ExportDescriptor{ "_mbcjmstojis", 534U, ExportKind::Function, DocStatus::Documented, 26100U, 1, true, "", "GeneralExports", AbiSource::UcrtSdkHeader, 0, false },
+    ExportDescriptor{ "_mbcjmstojis_l", 535U, ExportKind::Function, DocStatus::Documented, 26100U, 2, true, "", "GeneralExports", AbiSource::UcrtSdkHeader, 0, false },
     ExportDescriptor{ "_mbclen", 536U, ExportKind::Function, DocStatus::Undocumented, 26100U, 1, true, "", "GeneralExports", AbiSource::UcrtSdkHeader, 0, false },
-    ExportDescriptor{ "_mbclen_l", 537U, ExportKind::Function, DocStatus::Undocumented, 26100U, 2, true, "", "GeneralExports", AbiSource::UcrtSdkHeader, 0, false },
-    ExportDescriptor{ "_mbctohira", 538U, ExportKind::Function, DocStatus::Undocumented, 26100U, 1, true, "", "GeneralExports", AbiSource::UcrtSdkHeader, 0, false },
-    ExportDescriptor{ "_mbctohira_l", 539U, ExportKind::Function, DocStatus::Undocumented, 26100U, 2, true, "", "GeneralExports", AbiSource::UcrtSdkHeader, 0, false },
-    ExportDescriptor{ "_mbctokata", 540U, ExportKind::Function, DocStatus::Undocumented, 26100U, 1, true, "", "GeneralExports", AbiSource::UcrtSdkHeader, 0, false },
-    ExportDescriptor{ "_mbctokata_l", 541U, ExportKind::Function, DocStatus::Undocumented, 26100U, 2, true, "", "GeneralExports", AbiSource::UcrtSdkHeader, 0, false },
-    ExportDescriptor{ "_mbctolower", 542U, ExportKind::Function, DocStatus::Undocumented, 26100U, 1, true, "", "GeneralExports", AbiSource::UcrtSdkHeader, 0, false },
-    ExportDescriptor{ "_mbctolower_l", 543U, ExportKind::Function, DocStatus::Undocumented, 26100U, 2, true, "", "GeneralExports", AbiSource::UcrtSdkHeader, 0, false },
-    ExportDescriptor{ "_mbctombb", 544U, ExportKind::Function, DocStatus::Undocumented, 26100U, 1, true, "", "GeneralExports", AbiSource::UcrtSdkHeader, 0, false },
-    ExportDescriptor{ "_mbctombb_l", 545U, ExportKind::Function, DocStatus::Undocumented, 26100U, 2, true, "", "GeneralExports", AbiSource::UcrtSdkHeader, 0, false },
-    ExportDescriptor{ "_mbctoupper", 546U, ExportKind::Function, DocStatus::Undocumented, 26100U, 1, true, "", "GeneralExports", AbiSource::UcrtSdkHeader, 0, false },
-    ExportDescriptor{ "_mbctoupper_l", 547U, ExportKind::Function, DocStatus::Undocumented, 26100U, 2, true, "", "GeneralExports", AbiSource::UcrtSdkHeader, 0, false },
-    ExportDescriptor{ "_mblen_l", 548U, ExportKind::Function, DocStatus::Undocumented, 26100U, 3, true, "", "GeneralExports", AbiSource::UcrtSdkHeader, 0, false },
+    ExportDescriptor{ "_mbclen_l", 537U, ExportKind::Function, DocStatus::Documented, 26100U, 2, true, "", "GeneralExports", AbiSource::UcrtSdkHeader, 0, false },
+    ExportDescriptor{ "_mbctohira", 538U, ExportKind::Function, DocStatus::Documented, 26100U, 1, true, "", "GeneralExports", AbiSource::UcrtSdkHeader, 0, false },
+    ExportDescriptor{ "_mbctohira_l", 539U, ExportKind::Function, DocStatus::Documented, 26100U, 2, true, "", "GeneralExports", AbiSource::UcrtSdkHeader, 0, false },
+    ExportDescriptor{ "_mbctokata", 540U, ExportKind::Function, DocStatus::Documented, 26100U, 1, true, "", "GeneralExports", AbiSource::UcrtSdkHeader, 0, false },
+    ExportDescriptor{ "_mbctokata_l", 541U, ExportKind::Function, DocStatus::Documented, 26100U, 2, true, "", "GeneralExports", AbiSource::UcrtSdkHeader, 0, false },
+    ExportDescriptor{ "_mbctolower", 542U, ExportKind::Function, DocStatus::Documented, 26100U, 1, true, "", "GeneralExports", AbiSource::UcrtSdkHeader, 0, false },
+    ExportDescriptor{ "_mbctolower_l", 543U, ExportKind::Function, DocStatus::Documented, 26100U, 2, true, "", "GeneralExports", AbiSource::UcrtSdkHeader, 0, false },
+    ExportDescriptor{ "_mbctombb", 544U, ExportKind::Function, DocStatus::Documented, 26100U, 1, true, "", "GeneralExports", AbiSource::UcrtSdkHeader, 0, false },
+    ExportDescriptor{ "_mbctombb_l", 545U, ExportKind::Function, DocStatus::Documented, 26100U, 2, true, "", "GeneralExports", AbiSource::UcrtSdkHeader, 0, false },
+    ExportDescriptor{ "_mbctoupper", 546U, ExportKind::Function, DocStatus::Documented, 26100U, 1, true, "", "GeneralExports", AbiSource::UcrtSdkHeader, 0, false },
+    ExportDescriptor{ "_mbctoupper_l", 547U, ExportKind::Function, DocStatus::Documented, 26100U, 2, true, "", "GeneralExports", AbiSource::UcrtSdkHeader, 0, false },
+    ExportDescriptor{ "_mblen_l", 548U, ExportKind::Function, DocStatus::Documented, 26100U, 3, true, "", "GeneralExports", AbiSource::UcrtSdkHeader, 0, false },
     ExportDescriptor{ "_mbsbtype", 549U, ExportKind::Function, DocStatus::Undocumented, 26100U, 2, true, "", "StringAndMemory", AbiSource::UcrtSdkHeader, 0, false },
-    ExportDescriptor{ "_mbsbtype_l", 550U, ExportKind::Function, DocStatus::Undocumented, 26100U, 3, true, "", "StringAndMemory", AbiSource::UcrtSdkHeader, 0, false },
+    ExportDescriptor{ "_mbsbtype_l", 550U, ExportKind::Function, DocStatus::Documented, 26100U, 3, true, "", "StringAndMemory", AbiSource::UcrtSdkHeader, 0, false },
     ExportDescriptor{ "_mbscat_s", 551U, ExportKind::Function, DocStatus::Undocumented, 26100U, 3, true, "", "StringAndMemory", AbiSource::UcrtSdkHeader, 0, false },
-    ExportDescriptor{ "_mbscat_s_l", 552U, ExportKind::Function, DocStatus::Undocumented, 26100U, 4, true, "", "StringAndMemory", AbiSource::UcrtSdkHeader, 0, false },
+    ExportDescriptor{ "_mbscat_s_l", 552U, ExportKind::Function, DocStatus::Documented, 26100U, 4, true, "", "StringAndMemory", AbiSource::UcrtSdkHeader, 0, false },
     ExportDescriptor{ "_mbschr", 553U, ExportKind::Function, DocStatus::Undocumented, 26100U, 2, true, "", "StringAndMemory", AbiSource::UcrtSdkHeader, 0, false },
-    ExportDescriptor{ "_mbschr_l", 554U, ExportKind::Function, DocStatus::Undocumented, 26100U, 3, true, "", "StringAndMemory", AbiSource::UcrtSdkHeader, 0, false },
+    ExportDescriptor{ "_mbschr_l", 554U, ExportKind::Function, DocStatus::Documented, 26100U, 3, true, "", "StringAndMemory", AbiSource::UcrtSdkHeader, 0, false },
     ExportDescriptor{ "_mbscmp", 555U, ExportKind::Function, DocStatus::Undocumented, 26100U, 2, true, "", "StringAndMemory", AbiSource::UcrtSdkHeader, 0, false },
-    ExportDescriptor{ "_mbscmp_l", 556U, ExportKind::Function, DocStatus::Undocumented, 26100U, 3, true, "", "StringAndMemory", AbiSource::UcrtSdkHeader, 0, false },
+    ExportDescriptor{ "_mbscmp_l", 556U, ExportKind::Function, DocStatus::Documented, 26100U, 3, true, "", "StringAndMemory", AbiSource::UcrtSdkHeader, 0, false },
     ExportDescriptor{ "_mbscoll", 557U, ExportKind::Function, DocStatus::Undocumented, 26100U, 2, true, "", "StringAndMemory", AbiSource::UcrtSdkHeader, 0, false },
-    ExportDescriptor{ "_mbscoll_l", 558U, ExportKind::Function, DocStatus::Undocumented, 26100U, 3, true, "", "StringAndMemory", AbiSource::UcrtSdkHeader, 0, false },
+    ExportDescriptor{ "_mbscoll_l", 558U, ExportKind::Function, DocStatus::Documented, 26100U, 3, true, "", "StringAndMemory", AbiSource::UcrtSdkHeader, 0, false },
     ExportDescriptor{ "_mbscpy_s", 559U, ExportKind::Function, DocStatus::Undocumented, 26100U, 3, true, "", "StringAndMemory", AbiSource::UcrtSdkHeader, 0, false },
-    ExportDescriptor{ "_mbscpy_s_l", 560U, ExportKind::Function, DocStatus::Undocumented, 26100U, 4, true, "", "StringAndMemory", AbiSource::UcrtSdkHeader, 0, false },
+    ExportDescriptor{ "_mbscpy_s_l", 560U, ExportKind::Function, DocStatus::Documented, 26100U, 4, true, "", "StringAndMemory", AbiSource::UcrtSdkHeader, 0, false },
     ExportDescriptor{ "_mbscspn", 561U, ExportKind::Function, DocStatus::Undocumented, 26100U, 2, true, "", "StringAndMemory", AbiSource::UcrtSdkHeader, 0, false },
-    ExportDescriptor{ "_mbscspn_l", 562U, ExportKind::Function, DocStatus::Undocumented, 26100U, 3, true, "", "StringAndMemory", AbiSource::UcrtSdkHeader, 0, false },
+    ExportDescriptor{ "_mbscspn_l", 562U, ExportKind::Function, DocStatus::Documented, 26100U, 3, true, "", "StringAndMemory", AbiSource::UcrtSdkHeader, 0, false },
     ExportDescriptor{ "_mbsdec", 563U, ExportKind::Function, DocStatus::Undocumented, 26100U, 2, true, "", "StringAndMemory", AbiSource::UcrtSdkHeader, 0, false },
-    ExportDescriptor{ "_mbsdec_l", 564U, ExportKind::Function, DocStatus::Undocumented, 26100U, 3, true, "", "StringAndMemory", AbiSource::UcrtSdkHeader, 0, false },
+    ExportDescriptor{ "_mbsdec_l", 564U, ExportKind::Function, DocStatus::Documented, 26100U, 3, true, "", "StringAndMemory", AbiSource::UcrtSdkHeader, 0, false },
     ExportDescriptor{ "_mbsdup", 565U, ExportKind::Function, DocStatus::Undocumented, 26100U, 1, true, "", "StringAndMemory", AbiSource::UcrtSdkHeader, 0, false },
     ExportDescriptor{ "_mbsicmp", 566U, ExportKind::Function, DocStatus::Undocumented, 26100U, 2, true, "", "StringAndMemory", AbiSource::UcrtSdkHeader, 0, false },
-    ExportDescriptor{ "_mbsicmp_l", 567U, ExportKind::Function, DocStatus::Undocumented, 26100U, 3, true, "", "StringAndMemory", AbiSource::UcrtSdkHeader, 0, false },
+    ExportDescriptor{ "_mbsicmp_l", 567U, ExportKind::Function, DocStatus::Documented, 26100U, 3, true, "", "StringAndMemory", AbiSource::UcrtSdkHeader, 0, false },
     ExportDescriptor{ "_mbsicoll", 568U, ExportKind::Function, DocStatus::Undocumented, 26100U, 2, true, "", "StringAndMemory", AbiSource::UcrtSdkHeader, 0, false },
-    ExportDescriptor{ "_mbsicoll_l", 569U, ExportKind::Function, DocStatus::Undocumented, 26100U, 3, true, "", "StringAndMemory", AbiSource::UcrtSdkHeader, 0, false },
+    ExportDescriptor{ "_mbsicoll_l", 569U, ExportKind::Function, DocStatus::Documented, 26100U, 3, true, "", "StringAndMemory", AbiSource::UcrtSdkHeader, 0, false },
     ExportDescriptor{ "_mbsinc", 570U, ExportKind::Function, DocStatus::Undocumented, 26100U, 1, true, "", "StringAndMemory", AbiSource::UcrtSdkHeader, 0, false },
-    ExportDescriptor{ "_mbsinc_l", 571U, ExportKind::Function, DocStatus::Undocumented, 26100U, 2, true, "", "StringAndMemory", AbiSource::UcrtSdkHeader, 0, false },
+    ExportDescriptor{ "_mbsinc_l", 571U, ExportKind::Function, DocStatus::Documented, 26100U, 2, true, "", "StringAndMemory", AbiSource::UcrtSdkHeader, 0, false },
     ExportDescriptor{ "_mbslen", 572U, ExportKind::Function, DocStatus::Undocumented, 26100U, 1, true, "", "StringAndMemory", AbiSource::UcrtSdkHeader, 0, false },
-    ExportDescriptor{ "_mbslen_l", 573U, ExportKind::Function, DocStatus::Undocumented, 26100U, 2, true, "", "StringAndMemory", AbiSource::UcrtSdkHeader, 0, false },
+    ExportDescriptor{ "_mbslen_l", 573U, ExportKind::Function, DocStatus::Documented, 26100U, 2, true, "", "StringAndMemory", AbiSource::UcrtSdkHeader, 0, false },
     ExportDescriptor{ "_mbslwr", 574U, ExportKind::Function, DocStatus::Undocumented, 26100U, 1, true, "", "StringAndMemory", AbiSource::PdbIpiVerified, 0, false },
     ExportDescriptor{ "_mbslwr_l", 575U, ExportKind::Function, DocStatus::Undocumented, 26100U, 2, true, "", "StringAndMemory", AbiSource::PdbIpiVerified, 0, false },
     ExportDescriptor{ "_mbslwr_s", 576U, ExportKind::Function, DocStatus::Undocumented, 26100U, 2, true, "", "StringAndMemory", AbiSource::UcrtSdkHeader, 0, false },
-    ExportDescriptor{ "_mbslwr_s_l", 577U, ExportKind::Function, DocStatus::Undocumented, 26100U, 3, true, "", "StringAndMemory", AbiSource::UcrtSdkHeader, 0, false },
+    ExportDescriptor{ "_mbslwr_s_l", 577U, ExportKind::Function, DocStatus::Documented, 26100U, 3, true, "", "StringAndMemory", AbiSource::UcrtSdkHeader, 0, false },
     ExportDescriptor{ "_mbsnbcat", 578U, ExportKind::Function, DocStatus::Undocumented, 26100U, 3, true, "", "StringAndMemory", AbiSource::PdbIpiVerified, 0, false },
     ExportDescriptor{ "_mbsnbcat_l", 579U, ExportKind::Function, DocStatus::Undocumented, 26100U, 4, true, "", "StringAndMemory", AbiSource::PdbIpiVerified, 0, false },
     ExportDescriptor{ "_mbsnbcat_s", 580U, ExportKind::Function, DocStatus::Undocumented, 26100U, 4, true, "", "StringAndMemory", AbiSource::UcrtSdkHeader, 0, false },
-    ExportDescriptor{ "_mbsnbcat_s_l", 581U, ExportKind::Function, DocStatus::Undocumented, 26100U, 5, true, "", "StringAndMemory", AbiSource::UcrtSdkHeader, 0, false },
+    ExportDescriptor{ "_mbsnbcat_s_l", 581U, ExportKind::Function, DocStatus::Documented, 26100U, 5, true, "", "StringAndMemory", AbiSource::UcrtSdkHeader, 0, false },
     ExportDescriptor{ "_mbsnbcmp", 582U, ExportKind::Function, DocStatus::Undocumented, 26100U, 3, true, "", "StringAndMemory", AbiSource::UcrtSdkHeader, 0, false },
-    ExportDescriptor{ "_mbsnbcmp_l", 583U, ExportKind::Function, DocStatus::Undocumented, 26100U, 4, true, "", "StringAndMemory", AbiSource::UcrtSdkHeader, 0, false },
+    ExportDescriptor{ "_mbsnbcmp_l", 583U, ExportKind::Function, DocStatus::Documented, 26100U, 4, true, "", "StringAndMemory", AbiSource::UcrtSdkHeader, 0, false },
     ExportDescriptor{ "_mbsnbcnt", 584U, ExportKind::Function, DocStatus::Undocumented, 26100U, 2, true, "", "StringAndMemory", AbiSource::UcrtSdkHeader, 0, false },
-    ExportDescriptor{ "_mbsnbcnt_l", 585U, ExportKind::Function, DocStatus::Undocumented, 26100U, 3, true, "", "StringAndMemory", AbiSource::UcrtSdkHeader, 0, false },
+    ExportDescriptor{ "_mbsnbcnt_l", 585U, ExportKind::Function, DocStatus::Documented, 26100U, 3, true, "", "StringAndMemory", AbiSource::UcrtSdkHeader, 0, false },
     ExportDescriptor{ "_mbsnbcoll", 586U, ExportKind::Function, DocStatus::Undocumented, 26100U, 3, true, "", "StringAndMemory", AbiSource::UcrtSdkHeader, 0, false },
-    ExportDescriptor{ "_mbsnbcoll_l", 587U, ExportKind::Function, DocStatus::Undocumented, 26100U, 4, true, "", "StringAndMemory", AbiSource::UcrtSdkHeader, 0, false },
+    ExportDescriptor{ "_mbsnbcoll_l", 587U, ExportKind::Function, DocStatus::Documented, 26100U, 4, true, "", "StringAndMemory", AbiSource::UcrtSdkHeader, 0, false },
     ExportDescriptor{ "_mbsnbcpy", 588U, ExportKind::Function, DocStatus::Undocumented, 26100U, 3, true, "", "StringAndMemory", AbiSource::PdbIpiVerified, 0, false },
     ExportDescriptor{ "_mbsnbcpy_l", 589U, ExportKind::Function, DocStatus::Undocumented, 26100U, 4, true, "", "StringAndMemory", AbiSource::PdbIpiVerified, 0, false },
     ExportDescriptor{ "_mbsnbcpy_s", 590U, ExportKind::Function, DocStatus::Undocumented, 26100U, 4, true, "", "StringAndMemory", AbiSource::UcrtSdkHeader, 0, false },
-    ExportDescriptor{ "_mbsnbcpy_s_l", 591U, ExportKind::Function, DocStatus::Undocumented, 26100U, 5, true, "", "StringAndMemory", AbiSource::UcrtSdkHeader, 0, false },
+    ExportDescriptor{ "_mbsnbcpy_s_l", 591U, ExportKind::Function, DocStatus::Documented, 26100U, 5, true, "", "StringAndMemory", AbiSource::UcrtSdkHeader, 0, false },
     ExportDescriptor{ "_mbsnbicmp", 592U, ExportKind::Function, DocStatus::Undocumented, 26100U, 3, true, "", "StringAndMemory", AbiSource::UcrtSdkHeader, 0, false },
-    ExportDescriptor{ "_mbsnbicmp_l", 593U, ExportKind::Function, DocStatus::Undocumented, 26100U, 4, true, "", "StringAndMemory", AbiSource::UcrtSdkHeader, 0, false },
+    ExportDescriptor{ "_mbsnbicmp_l", 593U, ExportKind::Function, DocStatus::Documented, 26100U, 4, true, "", "StringAndMemory", AbiSource::UcrtSdkHeader, 0, false },
     ExportDescriptor{ "_mbsnbicoll", 594U, ExportKind::Function, DocStatus::Undocumented, 26100U, 3, true, "", "StringAndMemory", AbiSource::UcrtSdkHeader, 0, false },
-    ExportDescriptor{ "_mbsnbicoll_l", 595U, ExportKind::Function, DocStatus::Undocumented, 26100U, 4, true, "", "StringAndMemory", AbiSource::UcrtSdkHeader, 0, false },
+    ExportDescriptor{ "_mbsnbicoll_l", 595U, ExportKind::Function, DocStatus::Documented, 26100U, 4, true, "", "StringAndMemory", AbiSource::UcrtSdkHeader, 0, false },
     ExportDescriptor{ "_mbsnbset", 596U, ExportKind::Function, DocStatus::Undocumented, 26100U, 3, true, "", "StringAndMemory", AbiSource::PdbIpiVerified, 0, false },
     ExportDescriptor{ "_mbsnbset_l", 597U, ExportKind::Function, DocStatus::Undocumented, 26100U, 4, true, "", "StringAndMemory", AbiSource::PdbIpiVerified, 0, false },
     ExportDescriptor{ "_mbsnbset_s", 598U, ExportKind::Function, DocStatus::Undocumented, 26100U, 4, true, "", "StringAndMemory", AbiSource::UcrtSdkHeader, 0, false },
-    ExportDescriptor{ "_mbsnbset_s_l", 599U, ExportKind::Function, DocStatus::Undocumented, 26100U, 5, true, "", "StringAndMemory", AbiSource::UcrtSdkHeader, 0, false },
+    ExportDescriptor{ "_mbsnbset_s_l", 599U, ExportKind::Function, DocStatus::Documented, 26100U, 5, true, "", "StringAndMemory", AbiSource::UcrtSdkHeader, 0, false },
     ExportDescriptor{ "_mbsncat", 600U, ExportKind::Function, DocStatus::Undocumented, 26100U, 3, true, "", "StringAndMemory", AbiSource::PdbIpiVerified, 0, false },
     ExportDescriptor{ "_mbsncat_l", 601U, ExportKind::Function, DocStatus::Undocumented, 26100U, 4, true, "", "StringAndMemory", AbiSource::PdbIpiVerified, 0, false },
     ExportDescriptor{ "_mbsncat_s", 602U, ExportKind::Function, DocStatus::Undocumented, 26100U, 4, true, "", "StringAndMemory", AbiSource::UcrtSdkHeader, 0, false },
-    ExportDescriptor{ "_mbsncat_s_l", 603U, ExportKind::Function, DocStatus::Undocumented, 26100U, 5, true, "", "StringAndMemory", AbiSource::UcrtSdkHeader, 0, false },
+    ExportDescriptor{ "_mbsncat_s_l", 603U, ExportKind::Function, DocStatus::Documented, 26100U, 5, true, "", "StringAndMemory", AbiSource::UcrtSdkHeader, 0, false },
     ExportDescriptor{ "_mbsnccnt", 604U, ExportKind::Function, DocStatus::Undocumented, 26100U, 2, true, "", "StringAndMemory", AbiSource::UcrtSdkHeader, 0, false },
-    ExportDescriptor{ "_mbsnccnt_l", 605U, ExportKind::Function, DocStatus::Undocumented, 26100U, 3, true, "", "StringAndMemory", AbiSource::UcrtSdkHeader, 0, false },
+    ExportDescriptor{ "_mbsnccnt_l", 605U, ExportKind::Function, DocStatus::Documented, 26100U, 3, true, "", "StringAndMemory", AbiSource::UcrtSdkHeader, 0, false },
     ExportDescriptor{ "_mbsncmp", 606U, ExportKind::Function, DocStatus::Undocumented, 26100U, 3, true, "", "StringAndMemory", AbiSource::UcrtSdkHeader, 0, false },
-    ExportDescriptor{ "_mbsncmp_l", 607U, ExportKind::Function, DocStatus::Undocumented, 26100U, 4, true, "", "StringAndMemory", AbiSource::UcrtSdkHeader, 0, false },
+    ExportDescriptor{ "_mbsncmp_l", 607U, ExportKind::Function, DocStatus::Documented, 26100U, 4, true, "", "StringAndMemory", AbiSource::UcrtSdkHeader, 0, false },
     ExportDescriptor{ "_mbsncoll", 608U, ExportKind::Function, DocStatus::Undocumented, 26100U, 3, true, "", "StringAndMemory", AbiSource::UcrtSdkHeader, 0, false },
-    ExportDescriptor{ "_mbsncoll_l", 609U, ExportKind::Function, DocStatus::Undocumented, 26100U, 4, true, "", "StringAndMemory", AbiSource::UcrtSdkHeader, 0, false },
+    ExportDescriptor{ "_mbsncoll_l", 609U, ExportKind::Function, DocStatus::Documented, 26100U, 4, true, "", "StringAndMemory", AbiSource::UcrtSdkHeader, 0, false },
     ExportDescriptor{ "_mbsncpy", 610U, ExportKind::Function, DocStatus::Undocumented, 26100U, 3, true, "", "StringAndMemory", AbiSource::PdbIpiVerified, 0, false },
     ExportDescriptor{ "_mbsncpy_l", 611U, ExportKind::Function, DocStatus::Undocumented, 26100U, 4, true, "", "StringAndMemory", AbiSource::PdbIpiVerified, 0, false },
     ExportDescriptor{ "_mbsncpy_s", 612U, ExportKind::Function, DocStatus::Undocumented, 26100U, 4, true, "", "StringAndMemory", AbiSource::UcrtSdkHeader, 0, false },
-    ExportDescriptor{ "_mbsncpy_s_l", 613U, ExportKind::Function, DocStatus::Undocumented, 26100U, 5, true, "", "StringAndMemory", AbiSource::UcrtSdkHeader, 0, false },
+    ExportDescriptor{ "_mbsncpy_s_l", 613U, ExportKind::Function, DocStatus::Documented, 26100U, 5, true, "", "StringAndMemory", AbiSource::UcrtSdkHeader, 0, false },
     ExportDescriptor{ "_mbsnextc", 614U, ExportKind::Function, DocStatus::Undocumented, 26100U, 1, true, "", "StringAndMemory", AbiSource::UcrtSdkHeader, 0, false },
-    ExportDescriptor{ "_mbsnextc_l", 615U, ExportKind::Function, DocStatus::Undocumented, 26100U, 2, true, "", "StringAndMemory", AbiSource::UcrtSdkHeader, 0, false },
+    ExportDescriptor{ "_mbsnextc_l", 615U, ExportKind::Function, DocStatus::Documented, 26100U, 2, true, "", "StringAndMemory", AbiSource::UcrtSdkHeader, 0, false },
     ExportDescriptor{ "_mbsnicmp", 616U, ExportKind::Function, DocStatus::Undocumented, 26100U, 3, true, "", "StringAndMemory", AbiSource::UcrtSdkHeader, 0, false },
-    ExportDescriptor{ "_mbsnicmp_l", 617U, ExportKind::Function, DocStatus::Undocumented, 26100U, 4, true, "", "StringAndMemory", AbiSource::UcrtSdkHeader, 0, false },
+    ExportDescriptor{ "_mbsnicmp_l", 617U, ExportKind::Function, DocStatus::Documented, 26100U, 4, true, "", "StringAndMemory", AbiSource::UcrtSdkHeader, 0, false },
     ExportDescriptor{ "_mbsnicoll", 618U, ExportKind::Function, DocStatus::Undocumented, 26100U, 3, true, "", "StringAndMemory", AbiSource::UcrtSdkHeader, 0, false },
-    ExportDescriptor{ "_mbsnicoll_l", 619U, ExportKind::Function, DocStatus::Undocumented, 26100U, 4, true, "", "StringAndMemory", AbiSource::UcrtSdkHeader, 0, false },
+    ExportDescriptor{ "_mbsnicoll_l", 619U, ExportKind::Function, DocStatus::Documented, 26100U, 4, true, "", "StringAndMemory", AbiSource::UcrtSdkHeader, 0, false },
     ExportDescriptor{ "_mbsninc", 620U, ExportKind::Function, DocStatus::Undocumented, 26100U, 2, true, "", "StringAndMemory", AbiSource::UcrtSdkHeader, 0, false },
-    ExportDescriptor{ "_mbsninc_l", 621U, ExportKind::Function, DocStatus::Undocumented, 26100U, 3, true, "", "StringAndMemory", AbiSource::UcrtSdkHeader, 0, false },
+    ExportDescriptor{ "_mbsninc_l", 621U, ExportKind::Function, DocStatus::Documented, 26100U, 3, true, "", "StringAndMemory", AbiSource::UcrtSdkHeader, 0, false },
     ExportDescriptor{ "_mbsnlen", 622U, ExportKind::Function, DocStatus::Undocumented, 26100U, 2, true, "", "StringAndMemory", AbiSource::UcrtSdkHeader, 0, false },
-    ExportDescriptor{ "_mbsnlen_l", 623U, ExportKind::Function, DocStatus::Undocumented, 26100U, 3, true, "", "StringAndMemory", AbiSource::UcrtSdkHeader, 0, false },
+    ExportDescriptor{ "_mbsnlen_l", 623U, ExportKind::Function, DocStatus::Documented, 26100U, 3, true, "", "StringAndMemory", AbiSource::UcrtSdkHeader, 0, false },
     ExportDescriptor{ "_mbsnset", 624U, ExportKind::Function, DocStatus::Undocumented, 26100U, 3, true, "", "StringAndMemory", AbiSource::PdbIpiVerified, 0, false },
     ExportDescriptor{ "_mbsnset_l", 625U, ExportKind::Function, DocStatus::Undocumented, 26100U, 4, true, "", "StringAndMemory", AbiSource::PdbIpiVerified, 0, false },
     ExportDescriptor{ "_mbsnset_s", 626U, ExportKind::Function, DocStatus::Undocumented, 26100U, 4, true, "", "StringAndMemory", AbiSource::UcrtSdkHeader, 0, false },
-    ExportDescriptor{ "_mbsnset_s_l", 627U, ExportKind::Function, DocStatus::Undocumented, 26100U, 5, true, "", "StringAndMemory", AbiSource::UcrtSdkHeader, 0, false },
+    ExportDescriptor{ "_mbsnset_s_l", 627U, ExportKind::Function, DocStatus::Documented, 26100U, 5, true, "", "StringAndMemory", AbiSource::UcrtSdkHeader, 0, false },
     ExportDescriptor{ "_mbspbrk", 628U, ExportKind::Function, DocStatus::Undocumented, 26100U, 2, true, "", "StringAndMemory", AbiSource::UcrtSdkHeader, 0, false },
-    ExportDescriptor{ "_mbspbrk_l", 629U, ExportKind::Function, DocStatus::Undocumented, 26100U, 3, true, "", "StringAndMemory", AbiSource::UcrtSdkHeader, 0, false },
+    ExportDescriptor{ "_mbspbrk_l", 629U, ExportKind::Function, DocStatus::Documented, 26100U, 3, true, "", "StringAndMemory", AbiSource::UcrtSdkHeader, 0, false },
     ExportDescriptor{ "_mbsrchr", 630U, ExportKind::Function, DocStatus::Undocumented, 26100U, 2, true, "", "StringAndMemory", AbiSource::UcrtSdkHeader, 0, false },
-    ExportDescriptor{ "_mbsrchr_l", 631U, ExportKind::Function, DocStatus::Undocumented, 26100U, 3, true, "", "StringAndMemory", AbiSource::UcrtSdkHeader, 0, false },
+    ExportDescriptor{ "_mbsrchr_l", 631U, ExportKind::Function, DocStatus::Documented, 26100U, 3, true, "", "StringAndMemory", AbiSource::UcrtSdkHeader, 0, false },
     ExportDescriptor{ "_mbsrev", 632U, ExportKind::Function, DocStatus::Undocumented, 26100U, 1, true, "", "StringAndMemory", AbiSource::UcrtSdkHeader, 0, false },
-    ExportDescriptor{ "_mbsrev_l", 633U, ExportKind::Function, DocStatus::Undocumented, 26100U, 2, true, "", "StringAndMemory", AbiSource::UcrtSdkHeader, 0, false },
+    ExportDescriptor{ "_mbsrev_l", 633U, ExportKind::Function, DocStatus::Documented, 26100U, 2, true, "", "StringAndMemory", AbiSource::UcrtSdkHeader, 0, false },
     ExportDescriptor{ "_mbsset", 634U, ExportKind::Function, DocStatus::Undocumented, 26100U, 2, true, "", "StringAndMemory", AbiSource::PdbIpiVerified, 0, false },
     ExportDescriptor{ "_mbsset_l", 635U, ExportKind::Function, DocStatus::Undocumented, 26100U, 3, true, "", "StringAndMemory", AbiSource::PdbIpiVerified, 0, false },
     ExportDescriptor{ "_mbsset_s", 636U, ExportKind::Function, DocStatus::Undocumented, 26100U, 3, true, "", "StringAndMemory", AbiSource::UcrtSdkHeader, 0, false },
-    ExportDescriptor{ "_mbsset_s_l", 637U, ExportKind::Function, DocStatus::Undocumented, 26100U, 4, true, "", "StringAndMemory", AbiSource::UcrtSdkHeader, 0, false },
+    ExportDescriptor{ "_mbsset_s_l", 637U, ExportKind::Function, DocStatus::Documented, 26100U, 4, true, "", "StringAndMemory", AbiSource::UcrtSdkHeader, 0, false },
     ExportDescriptor{ "_mbsspn", 638U, ExportKind::Function, DocStatus::Undocumented, 26100U, 2, true, "", "StringAndMemory", AbiSource::UcrtSdkHeader, 0, false },
-    ExportDescriptor{ "_mbsspn_l", 639U, ExportKind::Function, DocStatus::Undocumented, 26100U, 3, true, "", "StringAndMemory", AbiSource::UcrtSdkHeader, 0, false },
+    ExportDescriptor{ "_mbsspn_l", 639U, ExportKind::Function, DocStatus::Documented, 26100U, 3, true, "", "StringAndMemory", AbiSource::UcrtSdkHeader, 0, false },
     ExportDescriptor{ "_mbsspnp", 640U, ExportKind::Function, DocStatus::Undocumented, 26100U, 2, true, "", "StringAndMemory", AbiSource::UcrtSdkHeader, 0, false },
-    ExportDescriptor{ "_mbsspnp_l", 641U, ExportKind::Function, DocStatus::Undocumented, 26100U, 3, true, "", "StringAndMemory", AbiSource::UcrtSdkHeader, 0, false },
+    ExportDescriptor{ "_mbsspnp_l", 641U, ExportKind::Function, DocStatus::Documented, 26100U, 3, true, "", "StringAndMemory", AbiSource::UcrtSdkHeader, 0, false },
     ExportDescriptor{ "_mbsstr", 642U, ExportKind::Function, DocStatus::Undocumented, 26100U, 2, true, "", "StringAndMemory", AbiSource::UcrtSdkHeader, 0, false },
-    ExportDescriptor{ "_mbsstr_l", 643U, ExportKind::Function, DocStatus::Undocumented, 26100U, 3, true, "", "StringAndMemory", AbiSource::UcrtSdkHeader, 0, false },
+    ExportDescriptor{ "_mbsstr_l", 643U, ExportKind::Function, DocStatus::Documented, 26100U, 3, true, "", "StringAndMemory", AbiSource::UcrtSdkHeader, 0, false },
     ExportDescriptor{ "_mbstok", 644U, ExportKind::Function, DocStatus::Undocumented, 26100U, 2, true, "", "StringAndMemory", AbiSource::UcrtSdkHeader, 0, false },
-    ExportDescriptor{ "_mbstok_l", 645U, ExportKind::Function, DocStatus::Undocumented, 26100U, 3, true, "", "StringAndMemory", AbiSource::UcrtSdkHeader, 0, false },
+    ExportDescriptor{ "_mbstok_l", 645U, ExportKind::Function, DocStatus::Documented, 26100U, 3, true, "", "StringAndMemory", AbiSource::UcrtSdkHeader, 0, false },
     ExportDescriptor{ "_mbstok_s", 646U, ExportKind::Function, DocStatus::Undocumented, 26100U, 3, true, "", "StringAndMemory", AbiSource::UcrtSdkHeader, 0, false },
-    ExportDescriptor{ "_mbstok_s_l", 647U, ExportKind::Function, DocStatus::Undocumented, 26100U, 4, true, "", "StringAndMemory", AbiSource::UcrtSdkHeader, 0, false },
+    ExportDescriptor{ "_mbstok_s_l", 647U, ExportKind::Function, DocStatus::Documented, 26100U, 4, true, "", "StringAndMemory", AbiSource::UcrtSdkHeader, 0, false },
     ExportDescriptor{ "_mbstowcs_l", 648U, ExportKind::Function, DocStatus::Undocumented, 26100U, 4, true, "", "StringAndMemory", AbiSource::PdbIpiVerified, 0, false },
-    ExportDescriptor{ "_mbstowcs_s_l", 649U, ExportKind::Function, DocStatus::Undocumented, 26100U, 6, true, "", "StringAndMemory", AbiSource::PdbIpiVerified, 0, false },
+    ExportDescriptor{ "_mbstowcs_s_l", 649U, ExportKind::Function, DocStatus::Documented, 26100U, 6, true, "", "StringAndMemory", AbiSource::PdbIpiVerified, 0, false },
     ExportDescriptor{ "_mbstrlen", 650U, ExportKind::Function, DocStatus::Undocumented, 26100U, 1, true, "", "StringAndMemory", AbiSource::UcrtSdkHeader, 0, false },
-    ExportDescriptor{ "_mbstrlen_l", 651U, ExportKind::Function, DocStatus::Undocumented, 26100U, 2, true, "", "StringAndMemory", AbiSource::UcrtSdkHeader, 0, false },
+    ExportDescriptor{ "_mbstrlen_l", 651U, ExportKind::Function, DocStatus::Documented, 26100U, 2, true, "", "StringAndMemory", AbiSource::UcrtSdkHeader, 0, false },
     ExportDescriptor{ "_mbstrnlen", 652U, ExportKind::Function, DocStatus::Undocumented, 26100U, 2, true, "", "StringAndMemory", AbiSource::UcrtSdkHeader, 0, false },
-    ExportDescriptor{ "_mbstrnlen_l", 653U, ExportKind::Function, DocStatus::Undocumented, 26100U, 3, true, "", "StringAndMemory", AbiSource::UcrtSdkHeader, 0, false },
+    ExportDescriptor{ "_mbstrnlen_l", 653U, ExportKind::Function, DocStatus::Documented, 26100U, 3, true, "", "StringAndMemory", AbiSource::UcrtSdkHeader, 0, false },
     ExportDescriptor{ "_mbsupr", 654U, ExportKind::Function, DocStatus::Undocumented, 26100U, 1, true, "", "StringAndMemory", AbiSource::PdbIpiVerified, 0, false },
     ExportDescriptor{ "_mbsupr_l", 655U, ExportKind::Function, DocStatus::Undocumented, 26100U, 2, true, "", "StringAndMemory", AbiSource::PdbIpiVerified, 0, false },
     ExportDescriptor{ "_mbsupr_s", 656U, ExportKind::Function, DocStatus::Undocumented, 26100U, 2, true, "", "StringAndMemory", AbiSource::UcrtSdkHeader, 0, false },
-    ExportDescriptor{ "_mbsupr_s_l", 657U, ExportKind::Function, DocStatus::Undocumented, 26100U, 3, true, "", "StringAndMemory", AbiSource::UcrtSdkHeader, 0, false },
-    ExportDescriptor{ "_mbtowc_l", 658U, ExportKind::Function, DocStatus::Undocumented, 26100U, 4, true, "", "GeneralExports", AbiSource::UcrtSdkHeader, 0, false },
+    ExportDescriptor{ "_mbsupr_s_l", 657U, ExportKind::Function, DocStatus::Documented, 26100U, 3, true, "", "StringAndMemory", AbiSource::UcrtSdkHeader, 0, false },
+    ExportDescriptor{ "_mbtowc_l", 658U, ExportKind::Function, DocStatus::Documented, 26100U, 4, true, "", "GeneralExports", AbiSource::UcrtSdkHeader, 0, false },
     ExportDescriptor{ "_memccpy", 659U, ExportKind::Function, DocStatus::Undocumented, 26100U, 4, true, "", "StringAndMemory", AbiSource::UcrtSdkHeader, 0, false },
     ExportDescriptor{ "_memicmp", 660U, ExportKind::Function, DocStatus::Undocumented, 26100U, 3, true, "", "StringAndMemory", AbiSource::UcrtSdkHeader, 0, false },
-    ExportDescriptor{ "_memicmp_l", 661U, ExportKind::Function, DocStatus::Undocumented, 26100U, 4, true, "", "StringAndMemory", AbiSource::UcrtSdkHeader, 0, false },
+    ExportDescriptor{ "_memicmp_l", 661U, ExportKind::Function, DocStatus::Documented, 26100U, 4, true, "", "StringAndMemory", AbiSource::UcrtSdkHeader, 0, false },
     ExportDescriptor{ "_mkdir", 662U, ExportKind::Function, DocStatus::Undocumented, 26100U, 1, true, "", "GeneralExports", AbiSource::UcrtSdkHeader, 0, false },
     ExportDescriptor{ "_mkgmtime32", 663U, ExportKind::Function, DocStatus::Undocumented, 26100U, 1, true, "", "StdioAndLocale", AbiSource::UcrtSdkHeader, 0, false },
     ExportDescriptor{ "_mkgmtime64", 664U, ExportKind::Function, DocStatus::Undocumented, 26100U, 1, true, "", "StdioAndLocale", AbiSource::UcrtSdkHeader, 0, false },
@@ -1839,27 +1844,27 @@ inline constexpr std::array<ExportDescriptor, 2484U> kExports{{
     ExportDescriptor{ "_stat64", 1806U, ExportKind::Function, DocStatus::Undocumented, 26100U, 2, true, "", "GeneralExports", AbiSource::UcrtSdkHeader, 0, false },
     ExportDescriptor{ "_stat64i32", 1807U, ExportKind::Function, DocStatus::Undocumented, 26100U, 2, true, "", "GeneralExports", AbiSource::UcrtSdkHeader, 0, false },
     ExportDescriptor{ "_statusfp", 1808U, ExportKind::Function, DocStatus::Undocumented, 26100U, 0, true, "", "GeneralExports", AbiSource::UcrtSdkHeader, 0, false },
-    ExportDescriptor{ "_strcoll_l", 1809U, ExportKind::Function, DocStatus::Undocumented, 26100U, 3, true, "", "StringAndMemory", AbiSource::UcrtSdkHeader, 0, false },
+    ExportDescriptor{ "_strcoll_l", 1809U, ExportKind::Function, DocStatus::Documented, 26100U, 3, true, "", "StringAndMemory", AbiSource::UcrtSdkHeader, 0, false },
     ExportDescriptor{ "_strdate", 1810U, ExportKind::Function, DocStatus::Undocumented, 26100U, 1, true, "", "StringAndMemory", AbiSource::PdbIpiVerified, 0, false },
     ExportDescriptor{ "_strdate_s", 1811U, ExportKind::Function, DocStatus::Undocumented, 26100U, 2, true, "", "StringAndMemory", AbiSource::UcrtSdkHeader, 0, false },
     ExportDescriptor{ "_strdup", 1812U, ExportKind::Function, DocStatus::Undocumented, 26100U, 1, true, "", "StringAndMemory", AbiSource::UcrtSdkHeader, 0, false },
     ExportDescriptor{ "_strerror", 1813U, ExportKind::Function, DocStatus::Undocumented, 26100U, 1, true, "", "StringAndMemory", AbiSource::UcrtSdkHeader, 0, false },
     ExportDescriptor{ "_strerror_s", 1814U, ExportKind::Function, DocStatus::Undocumented, 26100U, 3, true, "", "StringAndMemory", AbiSource::UcrtSdkHeader, 0, false },
-    ExportDescriptor{ "_strftime_l", 1815U, ExportKind::Function, DocStatus::Undocumented, 26100U, 5, true, "", "StringAndMemory", AbiSource::UcrtSdkHeader, 0, false },
+    ExportDescriptor{ "_strftime_l", 1815U, ExportKind::Function, DocStatus::Documented, 26100U, 5, true, "", "StringAndMemory", AbiSource::UcrtSdkHeader, 0, false },
     ExportDescriptor{ "_stricmp", 1816U, ExportKind::Function, DocStatus::Undocumented, 26100U, 2, true, "", "StringAndMemory", AbiSource::UcrtSdkHeader, 0, false },
-    ExportDescriptor{ "_stricmp_l", 1817U, ExportKind::Function, DocStatus::Undocumented, 26100U, 3, true, "", "StringAndMemory", AbiSource::UcrtSdkHeader, 0, false },
+    ExportDescriptor{ "_stricmp_l", 1817U, ExportKind::Function, DocStatus::Documented, 26100U, 3, true, "", "StringAndMemory", AbiSource::UcrtSdkHeader, 0, false },
     ExportDescriptor{ "_stricoll", 1818U, ExportKind::Function, DocStatus::Undocumented, 26100U, 2, true, "", "StringAndMemory", AbiSource::UcrtSdkHeader, 0, false },
-    ExportDescriptor{ "_stricoll_l", 1819U, ExportKind::Function, DocStatus::Undocumented, 26100U, 3, true, "", "StringAndMemory", AbiSource::UcrtSdkHeader, 0, false },
+    ExportDescriptor{ "_stricoll_l", 1819U, ExportKind::Function, DocStatus::Documented, 26100U, 3, true, "", "StringAndMemory", AbiSource::UcrtSdkHeader, 0, false },
     ExportDescriptor{ "_strlwr", 1820U, ExportKind::Function, DocStatus::Undocumented, 26100U, 1, true, "", "StringAndMemory", AbiSource::PdbIpiVerified, 0, false },
     ExportDescriptor{ "_strlwr_l", 1821U, ExportKind::Function, DocStatus::Undocumented, 26100U, 2, true, "", "StringAndMemory", AbiSource::PdbIpiVerified, 0, false },
     ExportDescriptor{ "_strlwr_s", 1822U, ExportKind::Function, DocStatus::Undocumented, 26100U, 2, true, "", "StringAndMemory", AbiSource::UcrtSdkHeader, 0, false },
-    ExportDescriptor{ "_strlwr_s_l", 1823U, ExportKind::Function, DocStatus::Undocumented, 26100U, 3, true, "", "StringAndMemory", AbiSource::UcrtSdkHeader, 0, false },
+    ExportDescriptor{ "_strlwr_s_l", 1823U, ExportKind::Function, DocStatus::Documented, 26100U, 3, true, "", "StringAndMemory", AbiSource::UcrtSdkHeader, 0, false },
     ExportDescriptor{ "_strncoll", 1824U, ExportKind::Function, DocStatus::Undocumented, 26100U, 3, true, "", "StringAndMemory", AbiSource::UcrtSdkHeader, 0, false },
-    ExportDescriptor{ "_strncoll_l", 1825U, ExportKind::Function, DocStatus::Undocumented, 26100U, 4, true, "", "StringAndMemory", AbiSource::UcrtSdkHeader, 0, false },
+    ExportDescriptor{ "_strncoll_l", 1825U, ExportKind::Function, DocStatus::Documented, 26100U, 4, true, "", "StringAndMemory", AbiSource::UcrtSdkHeader, 0, false },
     ExportDescriptor{ "_strnicmp", 1826U, ExportKind::Function, DocStatus::Undocumented, 26100U, 3, true, "", "StringAndMemory", AbiSource::UcrtSdkHeader, 0, false },
-    ExportDescriptor{ "_strnicmp_l", 1827U, ExportKind::Function, DocStatus::Undocumented, 26100U, 4, true, "", "StringAndMemory", AbiSource::UcrtSdkHeader, 0, false },
+    ExportDescriptor{ "_strnicmp_l", 1827U, ExportKind::Function, DocStatus::Documented, 26100U, 4, true, "", "StringAndMemory", AbiSource::UcrtSdkHeader, 0, false },
     ExportDescriptor{ "_strnicoll", 1828U, ExportKind::Function, DocStatus::Undocumented, 26100U, 3, true, "", "StringAndMemory", AbiSource::UcrtSdkHeader, 0, false },
-    ExportDescriptor{ "_strnicoll_l", 1829U, ExportKind::Function, DocStatus::Undocumented, 26100U, 4, true, "", "StringAndMemory", AbiSource::UcrtSdkHeader, 0, false },
+    ExportDescriptor{ "_strnicoll_l", 1829U, ExportKind::Function, DocStatus::Documented, 26100U, 4, true, "", "StringAndMemory", AbiSource::UcrtSdkHeader, 0, false },
     ExportDescriptor{ "_strnset", 1830U, ExportKind::Function, DocStatus::Undocumented, 26100U, 3, true, "", "StringAndMemory", AbiSource::PdbIpiVerified, 0, false },
     ExportDescriptor{ "_strnset_s", 1831U, ExportKind::Function, DocStatus::Undocumented, 26100U, 4, true, "", "StringAndMemory", AbiSource::UcrtSdkHeader, 0, false },
     ExportDescriptor{ "_strrev", 1832U, ExportKind::Function, DocStatus::Undocumented, 26100U, 1, true, "", "StringAndMemory", AbiSource::UcrtSdkHeader, 0, false },
@@ -1867,24 +1872,24 @@ inline constexpr std::array<ExportDescriptor, 2484U> kExports{{
     ExportDescriptor{ "_strset_s", 1834U, ExportKind::Function, DocStatus::Undocumented, 26100U, 3, true, "", "StringAndMemory", AbiSource::UcrtSdkHeader, 0, false },
     ExportDescriptor{ "_strtime", 1835U, ExportKind::Function, DocStatus::Undocumented, 26100U, 1, true, "", "StringAndMemory", AbiSource::PdbIpiVerified, 0, false },
     ExportDescriptor{ "_strtime_s", 1836U, ExportKind::Function, DocStatus::Undocumented, 26100U, 2, true, "", "StringAndMemory", AbiSource::UcrtSdkHeader, 0, false },
-    ExportDescriptor{ "_strtod_l", 1837U, ExportKind::Function, DocStatus::Undocumented, 26100U, 3, true, "", "StringAndMemory", AbiSource::UcrtSdkHeader, 0, false },
-    ExportDescriptor{ "_strtof_l", 1838U, ExportKind::Function, DocStatus::Undocumented, 26100U, 3, true, "", "StringAndMemory", AbiSource::UcrtSdkHeader, 0, false },
+    ExportDescriptor{ "_strtod_l", 1837U, ExportKind::Function, DocStatus::Documented, 26100U, 3, true, "", "StringAndMemory", AbiSource::UcrtSdkHeader, 0, false },
+    ExportDescriptor{ "_strtof_l", 1838U, ExportKind::Function, DocStatus::Documented, 26100U, 3, true, "", "StringAndMemory", AbiSource::UcrtSdkHeader, 0, false },
     ExportDescriptor{ "_strtoi64", 1839U, ExportKind::Function, DocStatus::Undocumented, 26100U, 3, true, "", "StringAndMemory", AbiSource::UcrtSdkHeader, 0, false },
-    ExportDescriptor{ "_strtoi64_l", 1840U, ExportKind::Function, DocStatus::Undocumented, 26100U, 4, true, "", "StringAndMemory", AbiSource::UcrtSdkHeader, 0, false },
-    ExportDescriptor{ "_strtoimax_l", 1841U, ExportKind::Function, DocStatus::Undocumented, 26100U, 4, true, "", "StringAndMemory", AbiSource::UcrtSdkHeader, 0, false },
-    ExportDescriptor{ "_strtol_l", 1842U, ExportKind::Function, DocStatus::Undocumented, 26100U, 4, true, "", "StringAndMemory", AbiSource::UcrtSdkHeader, 0, false },
-    ExportDescriptor{ "_strtold_l", 1843U, ExportKind::Function, DocStatus::Undocumented, 26100U, 3, true, "", "StringAndMemory", AbiSource::UcrtSdkHeader, 0, false },
-    ExportDescriptor{ "_strtoll_l", 1844U, ExportKind::Function, DocStatus::Undocumented, 26100U, 4, true, "", "StringAndMemory", AbiSource::UcrtSdkHeader, 0, false },
+    ExportDescriptor{ "_strtoi64_l", 1840U, ExportKind::Function, DocStatus::Documented, 26100U, 4, true, "", "StringAndMemory", AbiSource::UcrtSdkHeader, 0, false },
+    ExportDescriptor{ "_strtoimax_l", 1841U, ExportKind::Function, DocStatus::Documented, 26100U, 4, true, "", "StringAndMemory", AbiSource::UcrtSdkHeader, 0, false },
+    ExportDescriptor{ "_strtol_l", 1842U, ExportKind::Function, DocStatus::Documented, 26100U, 4, true, "", "StringAndMemory", AbiSource::UcrtSdkHeader, 0, false },
+    ExportDescriptor{ "_strtold_l", 1843U, ExportKind::Function, DocStatus::Documented, 26100U, 3, true, "", "StringAndMemory", AbiSource::UcrtSdkHeader, 0, false },
+    ExportDescriptor{ "_strtoll_l", 1844U, ExportKind::Function, DocStatus::Documented, 26100U, 4, true, "", "StringAndMemory", AbiSource::UcrtSdkHeader, 0, false },
     ExportDescriptor{ "_strtoui64", 1845U, ExportKind::Function, DocStatus::Undocumented, 26100U, 3, true, "", "StringAndMemory", AbiSource::UcrtSdkHeader, 0, false },
-    ExportDescriptor{ "_strtoui64_l", 1846U, ExportKind::Function, DocStatus::Undocumented, 26100U, 4, true, "", "StringAndMemory", AbiSource::UcrtSdkHeader, 0, false },
-    ExportDescriptor{ "_strtoul_l", 1847U, ExportKind::Function, DocStatus::Undocumented, 26100U, 4, true, "", "StringAndMemory", AbiSource::UcrtSdkHeader, 0, false },
-    ExportDescriptor{ "_strtoull_l", 1848U, ExportKind::Function, DocStatus::Undocumented, 26100U, 4, true, "", "StringAndMemory", AbiSource::UcrtSdkHeader, 0, false },
-    ExportDescriptor{ "_strtoumax_l", 1849U, ExportKind::Function, DocStatus::Undocumented, 26100U, 4, true, "", "StringAndMemory", AbiSource::UcrtSdkHeader, 0, false },
+    ExportDescriptor{ "_strtoui64_l", 1846U, ExportKind::Function, DocStatus::Documented, 26100U, 4, true, "", "StringAndMemory", AbiSource::UcrtSdkHeader, 0, false },
+    ExportDescriptor{ "_strtoul_l", 1847U, ExportKind::Function, DocStatus::Documented, 26100U, 4, true, "", "StringAndMemory", AbiSource::UcrtSdkHeader, 0, false },
+    ExportDescriptor{ "_strtoull_l", 1848U, ExportKind::Function, DocStatus::Documented, 26100U, 4, true, "", "StringAndMemory", AbiSource::UcrtSdkHeader, 0, false },
+    ExportDescriptor{ "_strtoumax_l", 1849U, ExportKind::Function, DocStatus::Documented, 26100U, 4, true, "", "StringAndMemory", AbiSource::UcrtSdkHeader, 0, false },
     ExportDescriptor{ "_strupr", 1850U, ExportKind::Function, DocStatus::Undocumented, 26100U, 1, true, "", "StringAndMemory", AbiSource::PdbIpiVerified, 0, false },
     ExportDescriptor{ "_strupr_l", 1851U, ExportKind::Function, DocStatus::Undocumented, 26100U, 2, true, "", "StringAndMemory", AbiSource::PdbIpiVerified, 0, false },
     ExportDescriptor{ "_strupr_s", 1852U, ExportKind::Function, DocStatus::Undocumented, 26100U, 2, true, "", "StringAndMemory", AbiSource::UcrtSdkHeader, 0, false },
-    ExportDescriptor{ "_strupr_s_l", 1853U, ExportKind::Function, DocStatus::Undocumented, 26100U, 3, true, "", "StringAndMemory", AbiSource::UcrtSdkHeader, 0, false },
-    ExportDescriptor{ "_strxfrm_l", 1854U, ExportKind::Function, DocStatus::Undocumented, 26100U, 4, true, "", "StringAndMemory", AbiSource::UcrtSdkHeader, 0, false },
+    ExportDescriptor{ "_strupr_s_l", 1853U, ExportKind::Function, DocStatus::Documented, 26100U, 3, true, "", "StringAndMemory", AbiSource::UcrtSdkHeader, 0, false },
+    ExportDescriptor{ "_strxfrm_l", 1854U, ExportKind::Function, DocStatus::Documented, 26100U, 4, true, "", "StringAndMemory", AbiSource::UcrtSdkHeader, 0, false },
     ExportDescriptor{ "_swab", 1855U, ExportKind::Function, DocStatus::Undocumented, 26100U, 3, true, "", "GeneralExports", AbiSource::UcrtSdkHeader, 0, false },
     ExportDescriptor{ "_tell", 1856U, ExportKind::Function, DocStatus::Undocumented, 26100U, 1, true, "", "GeneralExports", AbiSource::UcrtSdkHeader, 0, false },
     ExportDescriptor{ "_telli64", 1857U, ExportKind::Function, DocStatus::Undocumented, 26100U, 1, true, "", "GeneralExports", AbiSource::UcrtSdkHeader, 0, false },
@@ -1893,12 +1898,12 @@ inline constexpr std::array<ExportDescriptor, 2484U> kExports{{
     ExportDescriptor{ "_time64", 1860U, ExportKind::Function, DocStatus::Undocumented, 26100U, 1, true, "", "StdioAndLocale", AbiSource::UcrtSdkHeader, 0, false },
     ExportDescriptor{ "_timespec32_get", 1861U, ExportKind::Function, DocStatus::Undocumented, 26100U, 2, true, "", "StdioAndLocale", AbiSource::UcrtSdkHeader, 0, false },
     ExportDescriptor{ "_timespec64_get", 1862U, ExportKind::Function, DocStatus::Undocumented, 26100U, 2, true, "", "StdioAndLocale", AbiSource::UcrtSdkHeader, 0, false },
-    ExportDescriptor{ "_tolower", 1863U, ExportKind::Function, DocStatus::Undocumented, 26100U, 1, true, "", "GeneralExports", AbiSource::UcrtSdkHeader, 0, false },
-    ExportDescriptor{ "_tolower_l", 1864U, ExportKind::Function, DocStatus::Undocumented, 26100U, 2, true, "", "GeneralExports", AbiSource::UcrtSdkHeader, 0, false },
-    ExportDescriptor{ "_toupper", 1865U, ExportKind::Function, DocStatus::Undocumented, 26100U, 1, true, "", "GeneralExports", AbiSource::UcrtSdkHeader, 0, false },
-    ExportDescriptor{ "_toupper_l", 1866U, ExportKind::Function, DocStatus::Undocumented, 26100U, 2, true, "", "GeneralExports", AbiSource::UcrtSdkHeader, 0, false },
-    ExportDescriptor{ "_towlower_l", 1867U, ExportKind::Function, DocStatus::Undocumented, 26100U, 2, true, "", "GeneralExports", AbiSource::UcrtSdkHeader, 0, false },
-    ExportDescriptor{ "_towupper_l", 1868U, ExportKind::Function, DocStatus::Undocumented, 26100U, 2, true, "", "GeneralExports", AbiSource::UcrtSdkHeader, 0, false },
+    ExportDescriptor{ "_tolower", 1863U, ExportKind::Function, DocStatus::Documented, 26100U, 1, true, "", "GeneralExports", AbiSource::UcrtSdkHeader, 0, false },
+    ExportDescriptor{ "_tolower_l", 1864U, ExportKind::Function, DocStatus::Documented, 26100U, 2, true, "", "GeneralExports", AbiSource::UcrtSdkHeader, 0, false },
+    ExportDescriptor{ "_toupper", 1865U, ExportKind::Function, DocStatus::Documented, 26100U, 1, true, "", "GeneralExports", AbiSource::UcrtSdkHeader, 0, false },
+    ExportDescriptor{ "_toupper_l", 1866U, ExportKind::Function, DocStatus::Documented, 26100U, 2, true, "", "GeneralExports", AbiSource::UcrtSdkHeader, 0, false },
+    ExportDescriptor{ "_towlower_l", 1867U, ExportKind::Function, DocStatus::Documented, 26100U, 2, true, "", "GeneralExports", AbiSource::UcrtSdkHeader, 0, false },
+    ExportDescriptor{ "_towupper_l", 1868U, ExportKind::Function, DocStatus::Documented, 26100U, 2, true, "", "GeneralExports", AbiSource::UcrtSdkHeader, 0, false },
     ExportDescriptor{ "_tzset", 1869U, ExportKind::Function, DocStatus::Undocumented, 26100U, 0, true, "", "GeneralExports", AbiSource::UcrtSdkHeader, 0, false },
     ExportDescriptor{ "_ui64toa", 1870U, ExportKind::Function, DocStatus::Documented, 26100U, 3, true, "", "GeneralExports", AbiSource::UcrtSdkHeader, 0, false },
     ExportDescriptor{ "_ui64toa_s", 1871U, ExportKind::Function, DocStatus::Documented, 26100U, 4, true, "", "GeneralExports", AbiSource::UcrtSdkHeader, 0, false },
@@ -1930,57 +1935,57 @@ inline constexpr std::array<ExportDescriptor, 2484U> kExports{{
     ExportDescriptor{ "_wchdir", 1897U, ExportKind::Function, DocStatus::Undocumented, 26100U, 1, true, "", "GeneralExports", AbiSource::UcrtSdkHeader, 0, false },
     ExportDescriptor{ "_wchmod", 1898U, ExportKind::Function, DocStatus::Undocumented, 26100U, 2, true, "", "GeneralExports", AbiSource::UcrtSdkHeader, 0, false },
     ExportDescriptor{ "_wcreat", 1899U, ExportKind::Function, DocStatus::Undocumented, 26100U, 2, true, "", "GeneralExports", AbiSource::UcrtSdkHeader, 0, false },
-    ExportDescriptor{ "_wcreate_locale", 1900U, ExportKind::Function, DocStatus::Undocumented, 26100U, 2, true, "", "StdioAndLocale", AbiSource::UcrtSdkHeader, 0, false },
-    ExportDescriptor{ "_wcscoll_l", 1901U, ExportKind::Function, DocStatus::Undocumented, 26100U, 3, true, "", "StringAndMemory", AbiSource::UcrtSdkHeader, 0, false },
+    ExportDescriptor{ "_wcreate_locale", 1900U, ExportKind::Function, DocStatus::Documented, 26100U, 2, true, "", "StdioAndLocale", AbiSource::UcrtSdkHeader, 0, false },
+    ExportDescriptor{ "_wcscoll_l", 1901U, ExportKind::Function, DocStatus::Documented, 26100U, 3, true, "", "StringAndMemory", AbiSource::UcrtSdkHeader, 0, false },
     ExportDescriptor{ "_wcsdup", 1902U, ExportKind::Function, DocStatus::Undocumented, 26100U, 1, true, "", "StringAndMemory", AbiSource::UcrtSdkHeader, 0, false },
     ExportDescriptor{ "_wcserror", 1903U, ExportKind::Function, DocStatus::Undocumented, 26100U, 1, true, "", "StringAndMemory", AbiSource::UcrtSdkHeader, 0, false },
     ExportDescriptor{ "_wcserror_s", 1904U, ExportKind::Function, DocStatus::Undocumented, 26100U, 3, true, "", "StringAndMemory", AbiSource::UcrtSdkHeader, 0, false },
-    ExportDescriptor{ "_wcsftime_l", 1905U, ExportKind::Function, DocStatus::Undocumented, 26100U, 5, true, "", "StringAndMemory", AbiSource::UcrtSdkHeader, 0, false },
+    ExportDescriptor{ "_wcsftime_l", 1905U, ExportKind::Function, DocStatus::Documented, 26100U, 5, true, "", "StringAndMemory", AbiSource::UcrtSdkHeader, 0, false },
     ExportDescriptor{ "_wcsicmp", 1906U, ExportKind::Function, DocStatus::Documented, 26100U, 2, true, "", "StringAndMemory", AbiSource::UcrtSdkHeader, 0, false },
-    ExportDescriptor{ "_wcsicmp_l", 1907U, ExportKind::Function, DocStatus::Undocumented, 26100U, 3, true, "", "StringAndMemory", AbiSource::UcrtSdkHeader, 0, false },
+    ExportDescriptor{ "_wcsicmp_l", 1907U, ExportKind::Function, DocStatus::Documented, 26100U, 3, true, "", "StringAndMemory", AbiSource::UcrtSdkHeader, 0, false },
     ExportDescriptor{ "_wcsicoll", 1908U, ExportKind::Function, DocStatus::Undocumented, 26100U, 2, true, "", "StringAndMemory", AbiSource::UcrtSdkHeader, 0, false },
-    ExportDescriptor{ "_wcsicoll_l", 1909U, ExportKind::Function, DocStatus::Undocumented, 26100U, 3, true, "", "StringAndMemory", AbiSource::UcrtSdkHeader, 0, false },
+    ExportDescriptor{ "_wcsicoll_l", 1909U, ExportKind::Function, DocStatus::Documented, 26100U, 3, true, "", "StringAndMemory", AbiSource::UcrtSdkHeader, 0, false },
     ExportDescriptor{ "_wcslwr", 1910U, ExportKind::Function, DocStatus::Undocumented, 26100U, 1, true, "", "StringAndMemory", AbiSource::PdbIpiVerified, 0, false },
     ExportDescriptor{ "_wcslwr_l", 1911U, ExportKind::Function, DocStatus::Undocumented, 26100U, 2, true, "", "StringAndMemory", AbiSource::PdbIpiVerified, 0, false },
     ExportDescriptor{ "_wcslwr_s", 1912U, ExportKind::Function, DocStatus::Undocumented, 26100U, 2, true, "", "StringAndMemory", AbiSource::UcrtSdkHeader, 0, false },
-    ExportDescriptor{ "_wcslwr_s_l", 1913U, ExportKind::Function, DocStatus::Undocumented, 26100U, 3, true, "", "StringAndMemory", AbiSource::UcrtSdkHeader, 0, false },
+    ExportDescriptor{ "_wcslwr_s_l", 1913U, ExportKind::Function, DocStatus::Documented, 26100U, 3, true, "", "StringAndMemory", AbiSource::UcrtSdkHeader, 0, false },
     ExportDescriptor{ "_wcsncoll", 1914U, ExportKind::Function, DocStatus::Undocumented, 26100U, 3, true, "", "StringAndMemory", AbiSource::UcrtSdkHeader, 0, false },
-    ExportDescriptor{ "_wcsncoll_l", 1915U, ExportKind::Function, DocStatus::Undocumented, 26100U, 4, true, "", "StringAndMemory", AbiSource::UcrtSdkHeader, 0, false },
+    ExportDescriptor{ "_wcsncoll_l", 1915U, ExportKind::Function, DocStatus::Documented, 26100U, 4, true, "", "StringAndMemory", AbiSource::UcrtSdkHeader, 0, false },
     ExportDescriptor{ "_wcsnicmp", 1916U, ExportKind::Function, DocStatus::Undocumented, 26100U, 3, true, "", "StringAndMemory", AbiSource::UcrtSdkHeader, 0, false },
-    ExportDescriptor{ "_wcsnicmp_l", 1917U, ExportKind::Function, DocStatus::Undocumented, 26100U, 4, true, "", "StringAndMemory", AbiSource::UcrtSdkHeader, 0, false },
+    ExportDescriptor{ "_wcsnicmp_l", 1917U, ExportKind::Function, DocStatus::Documented, 26100U, 4, true, "", "StringAndMemory", AbiSource::UcrtSdkHeader, 0, false },
     ExportDescriptor{ "_wcsnicoll", 1918U, ExportKind::Function, DocStatus::Undocumented, 26100U, 3, true, "", "StringAndMemory", AbiSource::UcrtSdkHeader, 0, false },
-    ExportDescriptor{ "_wcsnicoll_l", 1919U, ExportKind::Function, DocStatus::Undocumented, 26100U, 4, true, "", "StringAndMemory", AbiSource::UcrtSdkHeader, 0, false },
+    ExportDescriptor{ "_wcsnicoll_l", 1919U, ExportKind::Function, DocStatus::Documented, 26100U, 4, true, "", "StringAndMemory", AbiSource::UcrtSdkHeader, 0, false },
     ExportDescriptor{ "_wcsnset", 1920U, ExportKind::Function, DocStatus::Undocumented, 26100U, 3, true, "", "StringAndMemory", AbiSource::PdbIpiVerified, 0, false },
     ExportDescriptor{ "_wcsnset_s", 1921U, ExportKind::Function, DocStatus::Undocumented, 26100U, 4, true, "", "StringAndMemory", AbiSource::UcrtSdkHeader, 0, false },
     ExportDescriptor{ "_wcsrev", 1922U, ExportKind::Function, DocStatus::Undocumented, 26100U, 1, true, "", "StringAndMemory", AbiSource::UcrtSdkHeader, 0, false },
     ExportDescriptor{ "_wcsset", 1923U, ExportKind::Function, DocStatus::Undocumented, 26100U, 2, true, "", "StringAndMemory", AbiSource::PdbIpiVerified, 0, false },
     ExportDescriptor{ "_wcsset_s", 1924U, ExportKind::Function, DocStatus::Undocumented, 26100U, 3, true, "", "StringAndMemory", AbiSource::UcrtSdkHeader, 0, false },
-    ExportDescriptor{ "_wcstod_l", 1925U, ExportKind::Function, DocStatus::Undocumented, 26100U, 3, true, "", "StringAndMemory", AbiSource::UcrtSdkHeader, 0, false },
-    ExportDescriptor{ "_wcstof_l", 1926U, ExportKind::Function, DocStatus::Undocumented, 26100U, 3, true, "", "StringAndMemory", AbiSource::UcrtSdkHeader, 0, false },
+    ExportDescriptor{ "_wcstod_l", 1925U, ExportKind::Function, DocStatus::Documented, 26100U, 3, true, "", "StringAndMemory", AbiSource::UcrtSdkHeader, 0, false },
+    ExportDescriptor{ "_wcstof_l", 1926U, ExportKind::Function, DocStatus::Documented, 26100U, 3, true, "", "StringAndMemory", AbiSource::UcrtSdkHeader, 0, false },
     ExportDescriptor{ "_wcstoi64", 1927U, ExportKind::Function, DocStatus::Undocumented, 26100U, 3, true, "", "StringAndMemory", AbiSource::UcrtSdkHeader, 0, false },
-    ExportDescriptor{ "_wcstoi64_l", 1928U, ExportKind::Function, DocStatus::Undocumented, 26100U, 4, true, "", "StringAndMemory", AbiSource::UcrtSdkHeader, 0, false },
-    ExportDescriptor{ "_wcstoimax_l", 1929U, ExportKind::Function, DocStatus::Undocumented, 26100U, 4, true, "", "StringAndMemory", AbiSource::UcrtSdkHeader, 0, false },
-    ExportDescriptor{ "_wcstol_l", 1930U, ExportKind::Function, DocStatus::Undocumented, 26100U, 4, true, "", "StringAndMemory", AbiSource::UcrtSdkHeader, 0, false },
-    ExportDescriptor{ "_wcstold_l", 1931U, ExportKind::Function, DocStatus::Undocumented, 26100U, 3, true, "", "StringAndMemory", AbiSource::UcrtSdkHeader, 0, false },
-    ExportDescriptor{ "_wcstoll_l", 1932U, ExportKind::Function, DocStatus::Undocumented, 26100U, 4, true, "", "StringAndMemory", AbiSource::UcrtSdkHeader, 0, false },
+    ExportDescriptor{ "_wcstoi64_l", 1928U, ExportKind::Function, DocStatus::Documented, 26100U, 4, true, "", "StringAndMemory", AbiSource::UcrtSdkHeader, 0, false },
+    ExportDescriptor{ "_wcstoimax_l", 1929U, ExportKind::Function, DocStatus::Documented, 26100U, 4, true, "", "StringAndMemory", AbiSource::UcrtSdkHeader, 0, false },
+    ExportDescriptor{ "_wcstol_l", 1930U, ExportKind::Function, DocStatus::Documented, 26100U, 4, true, "", "StringAndMemory", AbiSource::UcrtSdkHeader, 0, false },
+    ExportDescriptor{ "_wcstold_l", 1931U, ExportKind::Function, DocStatus::Documented, 26100U, 3, true, "", "StringAndMemory", AbiSource::UcrtSdkHeader, 0, false },
+    ExportDescriptor{ "_wcstoll_l", 1932U, ExportKind::Function, DocStatus::Documented, 26100U, 4, true, "", "StringAndMemory", AbiSource::UcrtSdkHeader, 0, false },
     ExportDescriptor{ "_wcstombs_l", 1933U, ExportKind::Function, DocStatus::Undocumented, 26100U, 4, true, "", "StringAndMemory", AbiSource::PdbIpiVerified, 0, false },
-    ExportDescriptor{ "_wcstombs_s_l", 1934U, ExportKind::Function, DocStatus::Undocumented, 26100U, 6, true, "", "StringAndMemory", AbiSource::PdbIpiVerified, 0, false },
+    ExportDescriptor{ "_wcstombs_s_l", 1934U, ExportKind::Function, DocStatus::Documented, 26100U, 6, true, "", "StringAndMemory", AbiSource::PdbIpiVerified, 0, false },
     ExportDescriptor{ "_wcstoui64", 1935U, ExportKind::Function, DocStatus::Undocumented, 26100U, 3, true, "", "StringAndMemory", AbiSource::UcrtSdkHeader, 0, false },
-    ExportDescriptor{ "_wcstoui64_l", 1936U, ExportKind::Function, DocStatus::Undocumented, 26100U, 4, true, "", "StringAndMemory", AbiSource::UcrtSdkHeader, 0, false },
-    ExportDescriptor{ "_wcstoul_l", 1937U, ExportKind::Function, DocStatus::Undocumented, 26100U, 4, true, "", "StringAndMemory", AbiSource::UcrtSdkHeader, 0, false },
-    ExportDescriptor{ "_wcstoull_l", 1938U, ExportKind::Function, DocStatus::Undocumented, 26100U, 4, true, "", "StringAndMemory", AbiSource::UcrtSdkHeader, 0, false },
-    ExportDescriptor{ "_wcstoumax_l", 1939U, ExportKind::Function, DocStatus::Undocumented, 26100U, 4, true, "", "StringAndMemory", AbiSource::UcrtSdkHeader, 0, false },
+    ExportDescriptor{ "_wcstoui64_l", 1936U, ExportKind::Function, DocStatus::Documented, 26100U, 4, true, "", "StringAndMemory", AbiSource::UcrtSdkHeader, 0, false },
+    ExportDescriptor{ "_wcstoul_l", 1937U, ExportKind::Function, DocStatus::Documented, 26100U, 4, true, "", "StringAndMemory", AbiSource::UcrtSdkHeader, 0, false },
+    ExportDescriptor{ "_wcstoull_l", 1938U, ExportKind::Function, DocStatus::Documented, 26100U, 4, true, "", "StringAndMemory", AbiSource::UcrtSdkHeader, 0, false },
+    ExportDescriptor{ "_wcstoumax_l", 1939U, ExportKind::Function, DocStatus::Documented, 26100U, 4, true, "", "StringAndMemory", AbiSource::UcrtSdkHeader, 0, false },
     ExportDescriptor{ "_wcsupr", 1940U, ExportKind::Function, DocStatus::Undocumented, 26100U, 1, true, "", "StringAndMemory", AbiSource::PdbIpiVerified, 0, false },
     ExportDescriptor{ "_wcsupr_l", 1941U, ExportKind::Function, DocStatus::Undocumented, 26100U, 2, true, "", "StringAndMemory", AbiSource::PdbIpiVerified, 0, false },
     ExportDescriptor{ "_wcsupr_s", 1942U, ExportKind::Function, DocStatus::Undocumented, 26100U, 2, true, "", "StringAndMemory", AbiSource::UcrtSdkHeader, 0, false },
-    ExportDescriptor{ "_wcsupr_s_l", 1943U, ExportKind::Function, DocStatus::Undocumented, 26100U, 3, true, "", "StringAndMemory", AbiSource::UcrtSdkHeader, 0, false },
-    ExportDescriptor{ "_wcsxfrm_l", 1944U, ExportKind::Function, DocStatus::Undocumented, 26100U, 4, true, "", "StringAndMemory", AbiSource::UcrtSdkHeader, 0, false },
+    ExportDescriptor{ "_wcsupr_s_l", 1943U, ExportKind::Function, DocStatus::Documented, 26100U, 3, true, "", "StringAndMemory", AbiSource::UcrtSdkHeader, 0, false },
+    ExportDescriptor{ "_wcsxfrm_l", 1944U, ExportKind::Function, DocStatus::Documented, 26100U, 4, true, "", "StringAndMemory", AbiSource::UcrtSdkHeader, 0, false },
     ExportDescriptor{ "_wctime32", 1945U, ExportKind::Function, DocStatus::Undocumented, 26100U, 1, true, "", "StdioAndLocale", AbiSource::UcrtSdkHeader, 0, false },
     ExportDescriptor{ "_wctime32_s", 1946U, ExportKind::Function, DocStatus::Undocumented, 26100U, 3, true, "", "StdioAndLocale", AbiSource::UcrtSdkHeader, 0, false },
     ExportDescriptor{ "_wctime64", 1947U, ExportKind::Function, DocStatus::Undocumented, 26100U, 1, true, "", "StdioAndLocale", AbiSource::UcrtSdkHeader, 0, false },
     ExportDescriptor{ "_wctime64_s", 1948U, ExportKind::Function, DocStatus::Undocumented, 26100U, 3, true, "", "StdioAndLocale", AbiSource::UcrtSdkHeader, 0, false },
-    ExportDescriptor{ "_wctomb_l", 1949U, ExportKind::Function, DocStatus::Undocumented, 26100U, 3, true, "", "GeneralExports", AbiSource::UcrtSdkHeader, 0, false },
-    ExportDescriptor{ "_wctomb_s_l", 1950U, ExportKind::Function, DocStatus::Undocumented, 26100U, 5, true, "", "GeneralExports", AbiSource::UcrtSdkHeader, 0, false },
+    ExportDescriptor{ "_wctomb_l", 1949U, ExportKind::Function, DocStatus::Documented, 26100U, 3, true, "", "GeneralExports", AbiSource::UcrtSdkHeader, 0, false },
+    ExportDescriptor{ "_wctomb_s_l", 1950U, ExportKind::Function, DocStatus::Documented, 26100U, 5, true, "", "GeneralExports", AbiSource::UcrtSdkHeader, 0, false },
     ExportDescriptor{ "_wctype", 1951U, ExportKind::Data, DocStatus::Undocumented, 26100U, -1, false, "", "GeneralExports", AbiSource::PeDataExport, 0, false },
     ExportDescriptor{ "_wdupenv_s", 1952U, ExportKind::Function, DocStatus::Undocumented, 26100U, 3, true, "", "GeneralExports", AbiSource::UcrtSdkHeader, 0, false },
     ExportDescriptor{ "_wexecl", 1953U, ExportKind::Function, DocStatus::Undocumented, 26100U, 2, true, "", "GeneralExports", AbiSource::UcrtSdkHeader, 0, true },
@@ -2053,15 +2058,15 @@ inline constexpr std::array<ExportDescriptor, 2484U> kExports{{
     ExportDescriptor{ "_wtmpnam", 2020U, ExportKind::Function, DocStatus::Undocumented, 26100U, 1, true, "", "GeneralExports", AbiSource::PdbIpiVerified, 0, false },
     ExportDescriptor{ "_wtmpnam_s", 2021U, ExportKind::Function, DocStatus::Undocumented, 26100U, 2, true, "", "GeneralExports", AbiSource::UcrtSdkHeader, 0, false },
     ExportDescriptor{ "_wtof", 2022U, ExportKind::Function, DocStatus::Undocumented, 26100U, 1, true, "", "GeneralExports", AbiSource::UcrtSdkHeader, 0, false },
-    ExportDescriptor{ "_wtof_l", 2023U, ExportKind::Function, DocStatus::Undocumented, 26100U, 2, true, "", "GeneralExports", AbiSource::UcrtSdkHeader, 0, false },
+    ExportDescriptor{ "_wtof_l", 2023U, ExportKind::Function, DocStatus::Documented, 26100U, 2, true, "", "GeneralExports", AbiSource::UcrtSdkHeader, 0, false },
     ExportDescriptor{ "_wtoi", 2024U, ExportKind::Function, DocStatus::Undocumented, 26100U, 1, true, "", "GeneralExports", AbiSource::UcrtSdkHeader, 0, false },
     ExportDescriptor{ "_wtoi64", 2025U, ExportKind::Function, DocStatus::Undocumented, 26100U, 1, true, "", "GeneralExports", AbiSource::UcrtSdkHeader, 0, false },
-    ExportDescriptor{ "_wtoi64_l", 2026U, ExportKind::Function, DocStatus::Undocumented, 26100U, 2, true, "", "GeneralExports", AbiSource::UcrtSdkHeader, 0, false },
-    ExportDescriptor{ "_wtoi_l", 2027U, ExportKind::Function, DocStatus::Undocumented, 26100U, 2, true, "", "GeneralExports", AbiSource::UcrtSdkHeader, 0, false },
+    ExportDescriptor{ "_wtoi64_l", 2026U, ExportKind::Function, DocStatus::Documented, 26100U, 2, true, "", "GeneralExports", AbiSource::UcrtSdkHeader, 0, false },
+    ExportDescriptor{ "_wtoi_l", 2027U, ExportKind::Function, DocStatus::Documented, 26100U, 2, true, "", "GeneralExports", AbiSource::UcrtSdkHeader, 0, false },
     ExportDescriptor{ "_wtol", 2028U, ExportKind::Function, DocStatus::Undocumented, 26100U, 1, true, "", "GeneralExports", AbiSource::UcrtSdkHeader, 0, false },
-    ExportDescriptor{ "_wtol_l", 2029U, ExportKind::Function, DocStatus::Undocumented, 26100U, 2, true, "", "GeneralExports", AbiSource::UcrtSdkHeader, 0, false },
+    ExportDescriptor{ "_wtol_l", 2029U, ExportKind::Function, DocStatus::Documented, 26100U, 2, true, "", "GeneralExports", AbiSource::UcrtSdkHeader, 0, false },
     ExportDescriptor{ "_wtoll", 2030U, ExportKind::Function, DocStatus::Undocumented, 26100U, 1, true, "", "GeneralExports", AbiSource::UcrtSdkHeader, 0, false },
-    ExportDescriptor{ "_wtoll_l", 2031U, ExportKind::Function, DocStatus::Undocumented, 26100U, 2, true, "", "GeneralExports", AbiSource::UcrtSdkHeader, 0, false },
+    ExportDescriptor{ "_wtoll_l", 2031U, ExportKind::Function, DocStatus::Documented, 26100U, 2, true, "", "GeneralExports", AbiSource::UcrtSdkHeader, 0, false },
     ExportDescriptor{ "_wunlink", 2032U, ExportKind::Function, DocStatus::Undocumented, 26100U, 1, true, "", "GeneralExports", AbiSource::UcrtSdkHeader, 0, false },
     ExportDescriptor{ "_wutime32", 2033U, ExportKind::Function, DocStatus::Undocumented, 26100U, 2, true, "", "StdioAndLocale", AbiSource::UcrtSdkHeader, 0, false },
     ExportDescriptor{ "_wutime64", 2034U, ExportKind::Function, DocStatus::Undocumented, 26100U, 2, true, "", "StdioAndLocale", AbiSource::UcrtSdkHeader, 0, false },
@@ -2095,7 +2100,7 @@ inline constexpr std::array<ExportDescriptor, 2484U> kExports{{
     ExportDescriptor{ "atoll", 2062U, ExportKind::Function, DocStatus::Undocumented, 26100U, 1, true, "", "GeneralExports", AbiSource::UcrtSdkHeader, 0, false },
     ExportDescriptor{ "bsearch", 2063U, ExportKind::Function, DocStatus::Undocumented, 26100U, 5, true, "", "StringAndMemory", AbiSource::PdbIpiVerified, 0, false },
     ExportDescriptor{ "bsearch_s", 2064U, ExportKind::Function, DocStatus::Undocumented, 26100U, 6, true, "", "StringAndMemory", AbiSource::PdbIpiVerified, 0, false },
-    ExportDescriptor{ "btowc", 2065U, ExportKind::Function, DocStatus::Undocumented, 26100U, 1, true, "", "GeneralExports", AbiSource::UcrtSdkHeader, 0, false },
+    ExportDescriptor{ "btowc", 2065U, ExportKind::Function, DocStatus::Documented, 26100U, 1, true, "", "GeneralExports", AbiSource::UcrtSdkHeader, 0, false },
     ExportDescriptor{ "c16rtomb", 2066U, ExportKind::Function, DocStatus::Undocumented, 26100U, 3, true, "", "GeneralExports", AbiSource::UcrtSdkHeader, 0, false },
     ExportDescriptor{ "c32rtomb", 2067U, ExportKind::Function, DocStatus::Undocumented, 26100U, 3, true, "", "GeneralExports", AbiSource::UcrtSdkHeader, 0, false },
     ExportDescriptor{ "cabs", 2068U, ExportKind::Function, DocStatus::Undocumented, 26100U, 1, true, "", "GeneralExports", AbiSource::UcrtSdkHeader, 0, false },
@@ -2265,33 +2270,33 @@ inline constexpr std::array<ExportDescriptor, 2484U> kExports{{
     ExportDescriptor{ "imaxabs", 2232U, ExportKind::Function, DocStatus::Undocumented, 26100U, 1, true, "", "GeneralExports", AbiSource::UcrtSdkHeader, 0, false },
     ExportDescriptor{ "imaxdiv", 2233U, ExportKind::Function, DocStatus::Undocumented, 26100U, 2, true, "", "GeneralExports", AbiSource::UcrtSdkHeader, 0, false },
     ExportDescriptor{ "is_wctype", 2234U, ExportKind::Function, DocStatus::Undocumented, 26100U, 2, true, "", "GeneralExports", AbiSource::UcrtSdkHeader, 0, false },
-    ExportDescriptor{ "isalnum", 2235U, ExportKind::Function, DocStatus::Undocumented, 26100U, 1, true, "", "GeneralExports", AbiSource::UcrtSdkHeader, 0, false },
-    ExportDescriptor{ "isalpha", 2236U, ExportKind::Function, DocStatus::Undocumented, 26100U, 1, true, "", "GeneralExports", AbiSource::UcrtSdkHeader, 0, false },
-    ExportDescriptor{ "isblank", 2237U, ExportKind::Function, DocStatus::Undocumented, 26100U, 1, true, "", "GeneralExports", AbiSource::UcrtSdkHeader, 0, false },
-    ExportDescriptor{ "iscntrl", 2238U, ExportKind::Function, DocStatus::Undocumented, 26100U, 1, true, "", "GeneralExports", AbiSource::UcrtSdkHeader, 0, false },
-    ExportDescriptor{ "isdigit", 2239U, ExportKind::Function, DocStatus::Undocumented, 26100U, 1, true, "", "GeneralExports", AbiSource::UcrtSdkHeader, 0, false },
-    ExportDescriptor{ "isgraph", 2240U, ExportKind::Function, DocStatus::Undocumented, 26100U, 1, true, "", "GeneralExports", AbiSource::UcrtSdkHeader, 0, false },
-    ExportDescriptor{ "isleadbyte", 2241U, ExportKind::Function, DocStatus::Undocumented, 26100U, 1, true, "", "GeneralExports", AbiSource::UcrtSdkHeader, 0, false },
-    ExportDescriptor{ "islower", 2242U, ExportKind::Function, DocStatus::Undocumented, 26100U, 1, true, "", "GeneralExports", AbiSource::UcrtSdkHeader, 0, false },
-    ExportDescriptor{ "isprint", 2243U, ExportKind::Function, DocStatus::Undocumented, 26100U, 1, true, "", "StdioAndLocale", AbiSource::UcrtSdkHeader, 0, false },
-    ExportDescriptor{ "ispunct", 2244U, ExportKind::Function, DocStatus::Undocumented, 26100U, 1, true, "", "GeneralExports", AbiSource::UcrtSdkHeader, 0, false },
-    ExportDescriptor{ "isspace", 2245U, ExportKind::Function, DocStatus::Undocumented, 26100U, 1, true, "", "GeneralExports", AbiSource::UcrtSdkHeader, 0, false },
-    ExportDescriptor{ "isupper", 2246U, ExportKind::Function, DocStatus::Undocumented, 26100U, 1, true, "", "GeneralExports", AbiSource::UcrtSdkHeader, 0, false },
-    ExportDescriptor{ "iswalnum", 2247U, ExportKind::Function, DocStatus::Undocumented, 26100U, 1, true, "", "GeneralExports", AbiSource::UcrtSdkHeader, 0, false },
-    ExportDescriptor{ "iswalpha", 2248U, ExportKind::Function, DocStatus::Undocumented, 26100U, 1, true, "", "GeneralExports", AbiSource::UcrtSdkHeader, 0, false },
-    ExportDescriptor{ "iswascii", 2249U, ExportKind::Function, DocStatus::Undocumented, 26100U, 1, true, "", "GeneralExports", AbiSource::UcrtSdkHeader, 0, false },
-    ExportDescriptor{ "iswblank", 2250U, ExportKind::Function, DocStatus::Undocumented, 26100U, 1, true, "", "GeneralExports", AbiSource::UcrtSdkHeader, 0, false },
-    ExportDescriptor{ "iswcntrl", 2251U, ExportKind::Function, DocStatus::Undocumented, 26100U, 1, true, "", "GeneralExports", AbiSource::UcrtSdkHeader, 0, false },
-    ExportDescriptor{ "iswctype", 2252U, ExportKind::Function, DocStatus::Undocumented, 26100U, 2, true, "", "GeneralExports", AbiSource::UcrtSdkHeader, 0, false },
-    ExportDescriptor{ "iswdigit", 2253U, ExportKind::Function, DocStatus::Undocumented, 26100U, 1, true, "", "GeneralExports", AbiSource::UcrtSdkHeader, 0, false },
-    ExportDescriptor{ "iswgraph", 2254U, ExportKind::Function, DocStatus::Undocumented, 26100U, 1, true, "", "GeneralExports", AbiSource::UcrtSdkHeader, 0, false },
-    ExportDescriptor{ "iswlower", 2255U, ExportKind::Function, DocStatus::Undocumented, 26100U, 1, true, "", "GeneralExports", AbiSource::UcrtSdkHeader, 0, false },
-    ExportDescriptor{ "iswprint", 2256U, ExportKind::Function, DocStatus::Undocumented, 26100U, 1, true, "", "StdioAndLocale", AbiSource::UcrtSdkHeader, 0, false },
-    ExportDescriptor{ "iswpunct", 2257U, ExportKind::Function, DocStatus::Undocumented, 26100U, 1, true, "", "GeneralExports", AbiSource::UcrtSdkHeader, 0, false },
-    ExportDescriptor{ "iswspace", 2258U, ExportKind::Function, DocStatus::Undocumented, 26100U, 1, true, "", "GeneralExports", AbiSource::UcrtSdkHeader, 0, false },
-    ExportDescriptor{ "iswupper", 2259U, ExportKind::Function, DocStatus::Undocumented, 26100U, 1, true, "", "GeneralExports", AbiSource::UcrtSdkHeader, 0, false },
-    ExportDescriptor{ "iswxdigit", 2260U, ExportKind::Function, DocStatus::Undocumented, 26100U, 1, true, "", "GeneralExports", AbiSource::UcrtSdkHeader, 0, false },
-    ExportDescriptor{ "isxdigit", 2261U, ExportKind::Function, DocStatus::Undocumented, 26100U, 1, true, "", "GeneralExports", AbiSource::UcrtSdkHeader, 0, false },
+    ExportDescriptor{ "isalnum", 2235U, ExportKind::Function, DocStatus::Documented, 26100U, 1, true, "", "GeneralExports", AbiSource::UcrtSdkHeader, 0, false },
+    ExportDescriptor{ "isalpha", 2236U, ExportKind::Function, DocStatus::Documented, 26100U, 1, true, "", "GeneralExports", AbiSource::UcrtSdkHeader, 0, false },
+    ExportDescriptor{ "isblank", 2237U, ExportKind::Function, DocStatus::Documented, 26100U, 1, true, "", "GeneralExports", AbiSource::UcrtSdkHeader, 0, false },
+    ExportDescriptor{ "iscntrl", 2238U, ExportKind::Function, DocStatus::Documented, 26100U, 1, true, "", "GeneralExports", AbiSource::UcrtSdkHeader, 0, false },
+    ExportDescriptor{ "isdigit", 2239U, ExportKind::Function, DocStatus::Documented, 26100U, 1, true, "", "GeneralExports", AbiSource::UcrtSdkHeader, 0, false },
+    ExportDescriptor{ "isgraph", 2240U, ExportKind::Function, DocStatus::Documented, 26100U, 1, true, "", "GeneralExports", AbiSource::UcrtSdkHeader, 0, false },
+    ExportDescriptor{ "isleadbyte", 2241U, ExportKind::Function, DocStatus::Documented, 26100U, 1, true, "", "GeneralExports", AbiSource::UcrtSdkHeader, 0, false },
+    ExportDescriptor{ "islower", 2242U, ExportKind::Function, DocStatus::Documented, 26100U, 1, true, "", "GeneralExports", AbiSource::UcrtSdkHeader, 0, false },
+    ExportDescriptor{ "isprint", 2243U, ExportKind::Function, DocStatus::Documented, 26100U, 1, true, "", "StdioAndLocale", AbiSource::UcrtSdkHeader, 0, false },
+    ExportDescriptor{ "ispunct", 2244U, ExportKind::Function, DocStatus::Documented, 26100U, 1, true, "", "GeneralExports", AbiSource::UcrtSdkHeader, 0, false },
+    ExportDescriptor{ "isspace", 2245U, ExportKind::Function, DocStatus::Documented, 26100U, 1, true, "", "GeneralExports", AbiSource::UcrtSdkHeader, 0, false },
+    ExportDescriptor{ "isupper", 2246U, ExportKind::Function, DocStatus::Documented, 26100U, 1, true, "", "GeneralExports", AbiSource::UcrtSdkHeader, 0, false },
+    ExportDescriptor{ "iswalnum", 2247U, ExportKind::Function, DocStatus::Documented, 26100U, 1, true, "", "GeneralExports", AbiSource::UcrtSdkHeader, 0, false },
+    ExportDescriptor{ "iswalpha", 2248U, ExportKind::Function, DocStatus::Documented, 26100U, 1, true, "", "GeneralExports", AbiSource::UcrtSdkHeader, 0, false },
+    ExportDescriptor{ "iswascii", 2249U, ExportKind::Function, DocStatus::Documented, 26100U, 1, true, "", "GeneralExports", AbiSource::UcrtSdkHeader, 0, false },
+    ExportDescriptor{ "iswblank", 2250U, ExportKind::Function, DocStatus::Documented, 26100U, 1, true, "", "GeneralExports", AbiSource::UcrtSdkHeader, 0, false },
+    ExportDescriptor{ "iswcntrl", 2251U, ExportKind::Function, DocStatus::Documented, 26100U, 1, true, "", "GeneralExports", AbiSource::UcrtSdkHeader, 0, false },
+    ExportDescriptor{ "iswctype", 2252U, ExportKind::Function, DocStatus::Documented, 26100U, 2, true, "", "GeneralExports", AbiSource::UcrtSdkHeader, 0, false },
+    ExportDescriptor{ "iswdigit", 2253U, ExportKind::Function, DocStatus::Documented, 26100U, 1, true, "", "GeneralExports", AbiSource::UcrtSdkHeader, 0, false },
+    ExportDescriptor{ "iswgraph", 2254U, ExportKind::Function, DocStatus::Documented, 26100U, 1, true, "", "GeneralExports", AbiSource::UcrtSdkHeader, 0, false },
+    ExportDescriptor{ "iswlower", 2255U, ExportKind::Function, DocStatus::Documented, 26100U, 1, true, "", "GeneralExports", AbiSource::UcrtSdkHeader, 0, false },
+    ExportDescriptor{ "iswprint", 2256U, ExportKind::Function, DocStatus::Documented, 26100U, 1, true, "", "StdioAndLocale", AbiSource::UcrtSdkHeader, 0, false },
+    ExportDescriptor{ "iswpunct", 2257U, ExportKind::Function, DocStatus::Documented, 26100U, 1, true, "", "GeneralExports", AbiSource::UcrtSdkHeader, 0, false },
+    ExportDescriptor{ "iswspace", 2258U, ExportKind::Function, DocStatus::Documented, 26100U, 1, true, "", "GeneralExports", AbiSource::UcrtSdkHeader, 0, false },
+    ExportDescriptor{ "iswupper", 2259U, ExportKind::Function, DocStatus::Documented, 26100U, 1, true, "", "GeneralExports", AbiSource::UcrtSdkHeader, 0, false },
+    ExportDescriptor{ "iswxdigit", 2260U, ExportKind::Function, DocStatus::Documented, 26100U, 1, true, "", "GeneralExports", AbiSource::UcrtSdkHeader, 0, false },
+    ExportDescriptor{ "isxdigit", 2261U, ExportKind::Function, DocStatus::Documented, 26100U, 1, true, "", "GeneralExports", AbiSource::UcrtSdkHeader, 0, false },
     ExportDescriptor{ "labs", 2262U, ExportKind::Function, DocStatus::Undocumented, 26100U, 1, true, "", "GeneralExports", AbiSource::UcrtSdkHeader, 0, false },
     ExportDescriptor{ "ldexp", 2263U, ExportKind::Function, DocStatus::Documented, 26100U, 2, true, "", "Math", AbiSource::UcrtSdkHeader, 0, false },
     ExportDescriptor{ "ldiv", 2264U, ExportKind::Function, DocStatus::Undocumented, 26100U, 2, true, "", "GeneralExports", AbiSource::UcrtSdkHeader, 0, false },
@@ -2306,7 +2311,7 @@ inline constexpr std::array<ExportDescriptor, 2484U> kExports{{
     ExportDescriptor{ "llround", 2273U, ExportKind::Function, DocStatus::Documented, 26100U, 1, true, "", "GeneralExports", AbiSource::UcrtSdkHeader, 0, false },
     ExportDescriptor{ "llroundf", 2274U, ExportKind::Function, DocStatus::Documented, 26100U, 1, true, "", "GeneralExports", AbiSource::UcrtSdkHeader, 0, false },
     ExportDescriptor{ "llroundl", 2275U, ExportKind::Function, DocStatus::Documented, 26100U, 1, true, "", "GeneralExports", AbiSource::UcrtSdkHeader, 0, false },
-    ExportDescriptor{ "localeconv", 2276U, ExportKind::Function, DocStatus::Undocumented, 26100U, 0, true, "", "StdioAndLocale", AbiSource::UcrtSdkHeader, 0, false },
+    ExportDescriptor{ "localeconv", 2276U, ExportKind::Function, DocStatus::Documented, 26100U, 0, true, "", "StdioAndLocale", AbiSource::UcrtSdkHeader, 0, false },
     ExportDescriptor{ "log", 2277U, ExportKind::Function, DocStatus::Documented, 26100U, 1, true, "", "Math", AbiSource::UcrtSdkHeader, 0, false },
     ExportDescriptor{ "log10", 2278U, ExportKind::Function, DocStatus::Documented, 26100U, 1, true, "", "Math", AbiSource::UcrtSdkHeader, 0, false },
     ExportDescriptor{ "log10f", 2279U, ExportKind::Function, DocStatus::Documented, 26100U, 1, true, "", "Math", AbiSource::UcrtSdkHeader, -1, false },
@@ -2459,11 +2464,11 @@ inline constexpr std::array<ExportDescriptor, 2484U> kExports{{
     ExportDescriptor{ "tmpfile_s", 2426U, ExportKind::Function, DocStatus::Undocumented, 26100U, 1, true, "", "StdioAndLocale", AbiSource::UcrtSdkHeader, 0, false },
     ExportDescriptor{ "tmpnam", 2427U, ExportKind::Function, DocStatus::Undocumented, 26100U, 1, true, "", "GeneralExports", AbiSource::PdbIpiVerified, 0, false },
     ExportDescriptor{ "tmpnam_s", 2428U, ExportKind::Function, DocStatus::Undocumented, 26100U, 2, true, "", "GeneralExports", AbiSource::UcrtSdkHeader, 0, false },
-    ExportDescriptor{ "tolower", 2429U, ExportKind::Function, DocStatus::Undocumented, 26100U, 1, true, "", "GeneralExports", AbiSource::UcrtSdkHeader, 0, false },
-    ExportDescriptor{ "toupper", 2430U, ExportKind::Function, DocStatus::Undocumented, 26100U, 1, true, "", "GeneralExports", AbiSource::UcrtSdkHeader, 0, false },
-    ExportDescriptor{ "towctrans", 2431U, ExportKind::Function, DocStatus::Undocumented, 26100U, 2, true, "", "GeneralExports", AbiSource::UcrtSdkHeader, 0, false },
-    ExportDescriptor{ "towlower", 2432U, ExportKind::Function, DocStatus::Undocumented, 26100U, 1, true, "", "GeneralExports", AbiSource::UcrtSdkHeader, 0, false },
-    ExportDescriptor{ "towupper", 2433U, ExportKind::Function, DocStatus::Undocumented, 26100U, 1, true, "", "GeneralExports", AbiSource::UcrtSdkHeader, 0, false },
+    ExportDescriptor{ "tolower", 2429U, ExportKind::Function, DocStatus::Documented, 26100U, 1, true, "", "GeneralExports", AbiSource::UcrtSdkHeader, 0, false },
+    ExportDescriptor{ "toupper", 2430U, ExportKind::Function, DocStatus::Documented, 26100U, 1, true, "", "GeneralExports", AbiSource::UcrtSdkHeader, 0, false },
+    ExportDescriptor{ "towctrans", 2431U, ExportKind::Function, DocStatus::Documented, 26100U, 2, true, "", "GeneralExports", AbiSource::UcrtSdkHeader, 0, false },
+    ExportDescriptor{ "towlower", 2432U, ExportKind::Function, DocStatus::Documented, 26100U, 1, true, "", "GeneralExports", AbiSource::UcrtSdkHeader, 0, false },
+    ExportDescriptor{ "towupper", 2433U, ExportKind::Function, DocStatus::Documented, 26100U, 1, true, "", "GeneralExports", AbiSource::UcrtSdkHeader, 0, false },
     ExportDescriptor{ "trunc", 2434U, ExportKind::Function, DocStatus::Documented, 26100U, 1, true, "", "GeneralExports", AbiSource::UcrtSdkHeader, 0, false },
     ExportDescriptor{ "truncf", 2435U, ExportKind::Function, DocStatus::Documented, 26100U, 1, true, "", "GeneralExports", AbiSource::UcrtSdkHeader, 0, false },
     ExportDescriptor{ "truncl", 2436U, ExportKind::Function, DocStatus::Documented, 26100U, 1, true, "", "GeneralExports", AbiSource::UcrtSdkHeader, 0, false },
@@ -2508,11 +2513,11 @@ inline constexpr std::array<ExportDescriptor, 2484U> kExports{{
     ExportDescriptor{ "wcstoull", 2475U, ExportKind::Function, DocStatus::Undocumented, 26100U, 3, true, "", "StringAndMemory", AbiSource::UcrtSdkHeader, 0, false },
     ExportDescriptor{ "wcstoumax", 2476U, ExportKind::Function, DocStatus::Undocumented, 26100U, 3, true, "", "StringAndMemory", AbiSource::UcrtSdkHeader, 0, false },
     ExportDescriptor{ "wcsxfrm", 2477U, ExportKind::Function, DocStatus::Undocumented, 26100U, 3, true, "", "StringAndMemory", AbiSource::UcrtSdkHeader, 0, false },
-    ExportDescriptor{ "wctob", 2478U, ExportKind::Function, DocStatus::Undocumented, 26100U, 1, true, "", "GeneralExports", AbiSource::PdbIpiVerified, 0, false },
+    ExportDescriptor{ "wctob", 2478U, ExportKind::Function, DocStatus::Documented, 26100U, 1, true, "", "GeneralExports", AbiSource::PdbIpiVerified, 0, false },
     ExportDescriptor{ "wctomb", 2479U, ExportKind::Function, DocStatus::Undocumented, 26100U, 2, true, "", "GeneralExports", AbiSource::PdbIpiVerified, 0, false },
     ExportDescriptor{ "wctomb_s", 2480U, ExportKind::Function, DocStatus::Undocumented, 26100U, 4, true, "", "GeneralExports", AbiSource::UcrtSdkHeader, 0, false },
-    ExportDescriptor{ "wctrans", 2481U, ExportKind::Function, DocStatus::Undocumented, 26100U, 1, true, "", "GeneralExports", AbiSource::UcrtSdkHeader, 0, false },
-    ExportDescriptor{ "wctype", 2482U, ExportKind::Function, DocStatus::Undocumented, 26100U, 1, true, "", "GeneralExports", AbiSource::UcrtSdkHeader, 0, false },
+    ExportDescriptor{ "wctrans", 2481U, ExportKind::Function, DocStatus::Documented, 26100U, 1, true, "", "GeneralExports", AbiSource::UcrtSdkHeader, 0, false },
+    ExportDescriptor{ "wctype", 2482U, ExportKind::Function, DocStatus::Documented, 26100U, 1, true, "", "GeneralExports", AbiSource::UcrtSdkHeader, 0, false },
     ExportDescriptor{ "wmemcpy_s", 2483U, ExportKind::Function, DocStatus::Undocumented, 26100U, 4, true, "", "StringAndMemory", AbiSource::UcrtSdkHeader, 0, false },
     ExportDescriptor{ "wmemmove_s", 2484U, ExportKind::Function, DocStatus::Undocumented, 26100U, 4, true, "", "StringAndMemory", AbiSource::UcrtSdkHeader, 0, false },
 }};
@@ -3392,14 +3397,14 @@ using TFn_mb_cur_max_func = std::int32_t(__cdecl*)();
     }
     return (*fn)();
 }
-/// @brief Dynamic wrapper for `___mb_cur_max_l_func` (ord=55 | minBuild=26100 | abi=ucrt_sdk_header | syswow64Ret=0B).
-using TFn_mb_cur_max_l_func = std::int32_t(__cdecl*)(void* locale);
+/// @brief Queries the maximum encoded byte length of a multibyte character in the selected CRT locale. A null locale uses the current CRT setting. (ord=55 | minBuild=26100 | abi=ucrt_sdk_header | syswow64Ret=0B)
+using TFn_mb_cur_max_l_func = int(__cdecl*)(_locale_t locale);
 [[nodiscard]] inline std::expected<TFn_mb_cur_max_l_func, LoadError> Resolve_mb_cur_max_l_func() noexcept
 {
     static std::atomic<void*> s_cache{ nullptr };
     return ResolveLayerExportCached<TFn_mb_cur_max_l_func>(s_cache, ModuleName, "___mb_cur_max_l_func");
 }
-[[nodiscard]] inline std::expected<std::int32_t, LoadError> Invoke_mb_cur_max_l_func(void* locale) noexcept
+[[nodiscard]] inline std::expected<int, LoadError> Invoke_mb_cur_max_l_func(_locale_t locale) noexcept
 {
     const auto fn = Resolve_mb_cur_max_l_func();
     if (!fn)
@@ -3424,133 +3429,133 @@ using TFn_acrt_iob_func = FILE*(__cdecl*)(std::uint32_t ix);
     }
     return (*fn)(ix);
 }
-/// @brief Dynamic wrapper for `__conio_common_vcprintf` (ord=57 | minBuild=26100 | abi=ucrt_sdk_header | syswow64Ret=0B).
-using TFn_conio_common_vcprintf = std::int32_t(__cdecl*)(std::uint64_t options, const char* format, void* locale, char* argList);
+/// @brief Formats a list of arguments into the console using a narrow format. A null locale uses the current CRT setting. (ord=57 | minBuild=26100 | abi=ucrt_sdk_header | syswow64Ret=0B)
+using TFn_conio_common_vcprintf = int(__cdecl*)(std::uint64_t options, const char* format, _locale_t locale, va_list arguments);
 [[nodiscard]] inline std::expected<TFn_conio_common_vcprintf, LoadError> Resolve_conio_common_vcprintf() noexcept
 {
     static std::atomic<void*> s_cache{ nullptr };
     return ResolveLayerExportCached<TFn_conio_common_vcprintf>(s_cache, ModuleName, "__conio_common_vcprintf");
 }
-[[nodiscard]] inline std::expected<std::int32_t, LoadError> Invoke_conio_common_vcprintf(std::uint64_t options, const char* format, void* locale, char* argList) noexcept
+[[nodiscard]] inline std::expected<int, LoadError> Invoke_conio_common_vcprintf(std::uint64_t options, const char* format, _locale_t locale, va_list arguments) noexcept
 {
     const auto fn = Resolve_conio_common_vcprintf();
     if (!fn)
     {
         return std::unexpected{ fn.error() };
     }
-    return (*fn)(options, format, locale, argList);
+    return (*fn)(options, format, locale, arguments);
 }
-/// @brief Dynamic wrapper for `__conio_common_vcprintf_p` (ord=58 | minBuild=26100 | abi=ucrt_sdk_header | syswow64Ret=0B).
-using TFn_conio_common_vcprintf_p = std::int32_t(__cdecl*)(std::uint64_t options, const char* format, void* locale, char* argList);
+/// @brief Formats a list of arguments into the console using a narrow format. Positional conversion numbers select entries from the argument list. A null locale uses the current CRT setting. (ord=58 | minBuild=26100 | abi=ucrt_sdk_header | syswow64Ret=0B)
+using TFn_conio_common_vcprintf_p = int(__cdecl*)(std::uint64_t options, const char* format, _locale_t locale, va_list arguments);
 [[nodiscard]] inline std::expected<TFn_conio_common_vcprintf_p, LoadError> Resolve_conio_common_vcprintf_p() noexcept
 {
     static std::atomic<void*> s_cache{ nullptr };
     return ResolveLayerExportCached<TFn_conio_common_vcprintf_p>(s_cache, ModuleName, "__conio_common_vcprintf_p");
 }
-[[nodiscard]] inline std::expected<std::int32_t, LoadError> Invoke_conio_common_vcprintf_p(std::uint64_t options, const char* format, void* locale, char* argList) noexcept
+[[nodiscard]] inline std::expected<int, LoadError> Invoke_conio_common_vcprintf_p(std::uint64_t options, const char* format, _locale_t locale, va_list arguments) noexcept
 {
     const auto fn = Resolve_conio_common_vcprintf_p();
     if (!fn)
     {
         return std::unexpected{ fn.error() };
     }
-    return (*fn)(options, format, locale, argList);
+    return (*fn)(options, format, locale, arguments);
 }
-/// @brief Dynamic wrapper for `__conio_common_vcprintf_s` (ord=59 | minBuild=26100 | abi=ucrt_sdk_header | syswow64Ret=0B).
-using TFn_conio_common_vcprintf_s = std::int32_t(__cdecl*)(std::uint64_t options, const char* format, void* locale, char* argList);
+/// @brief Formats a list of arguments into the console using a narrow format. The checked entry enforces format and destination constraints. A null locale uses the current CRT setting. (ord=59 | minBuild=26100 | abi=ucrt_sdk_header | syswow64Ret=0B)
+using TFn_conio_common_vcprintf_s = int(__cdecl*)(std::uint64_t options, const char* format, _locale_t locale, va_list arguments);
 [[nodiscard]] inline std::expected<TFn_conio_common_vcprintf_s, LoadError> Resolve_conio_common_vcprintf_s() noexcept
 {
     static std::atomic<void*> s_cache{ nullptr };
     return ResolveLayerExportCached<TFn_conio_common_vcprintf_s>(s_cache, ModuleName, "__conio_common_vcprintf_s");
 }
-[[nodiscard]] inline std::expected<std::int32_t, LoadError> Invoke_conio_common_vcprintf_s(std::uint64_t options, const char* format, void* locale, char* argList) noexcept
+[[nodiscard]] inline std::expected<int, LoadError> Invoke_conio_common_vcprintf_s(std::uint64_t options, const char* format, _locale_t locale, va_list arguments) noexcept
 {
     const auto fn = Resolve_conio_common_vcprintf_s();
     if (!fn)
     {
         return std::unexpected{ fn.error() };
     }
-    return (*fn)(options, format, locale, argList);
+    return (*fn)(options, format, locale, arguments);
 }
-/// @brief Dynamic wrapper for `__conio_common_vcscanf` (ord=60 | minBuild=26100 | abi=ucrt_sdk_header | syswow64Ret=0B).
-using TFn_conio_common_vcscanf = std::int32_t(__cdecl*)(std::uint64_t options, const char* format, void* locale, char* argList);
+/// @brief Scans the console using a narrow format and writes converted values through the argument list. A null locale uses the current CRT setting. (ord=60 | minBuild=26100 | abi=ucrt_sdk_header | syswow64Ret=0B)
+using TFn_conio_common_vcscanf = int(__cdecl*)(std::uint64_t options, const char* format, _locale_t locale, va_list arguments);
 [[nodiscard]] inline std::expected<TFn_conio_common_vcscanf, LoadError> Resolve_conio_common_vcscanf() noexcept
 {
     static std::atomic<void*> s_cache{ nullptr };
     return ResolveLayerExportCached<TFn_conio_common_vcscanf>(s_cache, ModuleName, "__conio_common_vcscanf");
 }
-[[nodiscard]] inline std::expected<std::int32_t, LoadError> Invoke_conio_common_vcscanf(std::uint64_t options, const char* format, void* locale, char* argList) noexcept
+[[nodiscard]] inline std::expected<int, LoadError> Invoke_conio_common_vcscanf(std::uint64_t options, const char* format, _locale_t locale, va_list arguments) noexcept
 {
     const auto fn = Resolve_conio_common_vcscanf();
     if (!fn)
     {
         return std::unexpected{ fn.error() };
     }
-    return (*fn)(options, format, locale, argList);
+    return (*fn)(options, format, locale, arguments);
 }
-/// @brief Dynamic wrapper for `__conio_common_vcwprintf` (ord=61 | minBuild=26100 | abi=ucrt_sdk_header | syswow64Ret=0B).
-using TFn_conio_common_vcwprintf = std::int32_t(__cdecl*)(std::uint64_t options, const wchar_t* format, void* locale, char* argList);
+/// @brief Formats a list of arguments into the console using a wide format. A null locale uses the current CRT setting. (ord=61 | minBuild=26100 | abi=ucrt_sdk_header | syswow64Ret=0B)
+using TFn_conio_common_vcwprintf = int(__cdecl*)(std::uint64_t options, const wchar_t* format, _locale_t locale, va_list arguments);
 [[nodiscard]] inline std::expected<TFn_conio_common_vcwprintf, LoadError> Resolve_conio_common_vcwprintf() noexcept
 {
     static std::atomic<void*> s_cache{ nullptr };
     return ResolveLayerExportCached<TFn_conio_common_vcwprintf>(s_cache, ModuleName, "__conio_common_vcwprintf");
 }
-[[nodiscard]] inline std::expected<std::int32_t, LoadError> Invoke_conio_common_vcwprintf(std::uint64_t options, const wchar_t* format, void* locale, char* argList) noexcept
+[[nodiscard]] inline std::expected<int, LoadError> Invoke_conio_common_vcwprintf(std::uint64_t options, const wchar_t* format, _locale_t locale, va_list arguments) noexcept
 {
     const auto fn = Resolve_conio_common_vcwprintf();
     if (!fn)
     {
         return std::unexpected{ fn.error() };
     }
-    return (*fn)(options, format, locale, argList);
+    return (*fn)(options, format, locale, arguments);
 }
-/// @brief Dynamic wrapper for `__conio_common_vcwprintf_p` (ord=62 | minBuild=26100 | abi=ucrt_sdk_header | syswow64Ret=0B).
-using TFn_conio_common_vcwprintf_p = std::int32_t(__cdecl*)(std::uint64_t options, const wchar_t* format, void* locale, char* argList);
+/// @brief Formats a list of arguments into the console using a wide format. Positional conversion numbers select entries from the argument list. A null locale uses the current CRT setting. (ord=62 | minBuild=26100 | abi=ucrt_sdk_header | syswow64Ret=0B)
+using TFn_conio_common_vcwprintf_p = int(__cdecl*)(std::uint64_t options, const wchar_t* format, _locale_t locale, va_list arguments);
 [[nodiscard]] inline std::expected<TFn_conio_common_vcwprintf_p, LoadError> Resolve_conio_common_vcwprintf_p() noexcept
 {
     static std::atomic<void*> s_cache{ nullptr };
     return ResolveLayerExportCached<TFn_conio_common_vcwprintf_p>(s_cache, ModuleName, "__conio_common_vcwprintf_p");
 }
-[[nodiscard]] inline std::expected<std::int32_t, LoadError> Invoke_conio_common_vcwprintf_p(std::uint64_t options, const wchar_t* format, void* locale, char* argList) noexcept
+[[nodiscard]] inline std::expected<int, LoadError> Invoke_conio_common_vcwprintf_p(std::uint64_t options, const wchar_t* format, _locale_t locale, va_list arguments) noexcept
 {
     const auto fn = Resolve_conio_common_vcwprintf_p();
     if (!fn)
     {
         return std::unexpected{ fn.error() };
     }
-    return (*fn)(options, format, locale, argList);
+    return (*fn)(options, format, locale, arguments);
 }
-/// @brief Dynamic wrapper for `__conio_common_vcwprintf_s` (ord=63 | minBuild=26100 | abi=ucrt_sdk_header | syswow64Ret=0B).
-using TFn_conio_common_vcwprintf_s = std::int32_t(__cdecl*)(std::uint64_t options, const wchar_t* format, void* locale, char* argList);
+/// @brief Formats a list of arguments into the console using a wide format. The checked entry enforces format and destination constraints. A null locale uses the current CRT setting. (ord=63 | minBuild=26100 | abi=ucrt_sdk_header | syswow64Ret=0B)
+using TFn_conio_common_vcwprintf_s = int(__cdecl*)(std::uint64_t options, const wchar_t* format, _locale_t locale, va_list arguments);
 [[nodiscard]] inline std::expected<TFn_conio_common_vcwprintf_s, LoadError> Resolve_conio_common_vcwprintf_s() noexcept
 {
     static std::atomic<void*> s_cache{ nullptr };
     return ResolveLayerExportCached<TFn_conio_common_vcwprintf_s>(s_cache, ModuleName, "__conio_common_vcwprintf_s");
 }
-[[nodiscard]] inline std::expected<std::int32_t, LoadError> Invoke_conio_common_vcwprintf_s(std::uint64_t options, const wchar_t* format, void* locale, char* argList) noexcept
+[[nodiscard]] inline std::expected<int, LoadError> Invoke_conio_common_vcwprintf_s(std::uint64_t options, const wchar_t* format, _locale_t locale, va_list arguments) noexcept
 {
     const auto fn = Resolve_conio_common_vcwprintf_s();
     if (!fn)
     {
         return std::unexpected{ fn.error() };
     }
-    return (*fn)(options, format, locale, argList);
+    return (*fn)(options, format, locale, arguments);
 }
-/// @brief Dynamic wrapper for `__conio_common_vcwscanf` (ord=64 | minBuild=26100 | abi=ucrt_sdk_header | syswow64Ret=0B).
-using TFn_conio_common_vcwscanf = std::int32_t(__cdecl*)(std::uint64_t options, const wchar_t* format, void* locale, char* argList);
+/// @brief Scans the console using a wide format and writes converted values through the argument list. A null locale uses the current CRT setting. (ord=64 | minBuild=26100 | abi=ucrt_sdk_header | syswow64Ret=0B)
+using TFn_conio_common_vcwscanf = int(__cdecl*)(std::uint64_t options, const wchar_t* format, _locale_t locale, va_list arguments);
 [[nodiscard]] inline std::expected<TFn_conio_common_vcwscanf, LoadError> Resolve_conio_common_vcwscanf() noexcept
 {
     static std::atomic<void*> s_cache{ nullptr };
     return ResolveLayerExportCached<TFn_conio_common_vcwscanf>(s_cache, ModuleName, "__conio_common_vcwscanf");
 }
-[[nodiscard]] inline std::expected<std::int32_t, LoadError> Invoke_conio_common_vcwscanf(std::uint64_t options, const wchar_t* format, void* locale, char* argList) noexcept
+[[nodiscard]] inline std::expected<int, LoadError> Invoke_conio_common_vcwscanf(std::uint64_t options, const wchar_t* format, _locale_t locale, va_list arguments) noexcept
 {
     const auto fn = Resolve_conio_common_vcwscanf();
     if (!fn)
     {
         return std::unexpected{ fn.error() };
     }
-    return (*fn)(options, format, locale, argList);
+    return (*fn)(options, format, locale, arguments);
 }
 /// @brief Official Microsoft Build 26340 PDB LF_FUNC_ID (combase.pdb). (ord=65 | minBuild=26100 | abi=pdb_ipi_verified | syswow64Ret=0B)
 using TFn_current_exception = void**(__cdecl*)();
@@ -3739,85 +3744,85 @@ using TFn_intrinsic_setjmpex = std::int32_t(__cdecl*)(void* buf, void* frame);
     }
     return (*fn)(buf, frame);
 }
-/// @brief Dynamic wrapper for `__isascii` (ord=77 | minBuild=26100 | abi=ucrt_sdk_header | syswow64Ret=0B).
-using TFn_isascii = std::int32_t(__cdecl*)(std::int32_t ch);
+/// @brief Tests whether the narrow character is in the seven-bit ASCII range from 0 through 127. (ord=77 | minBuild=26100 | abi=ucrt_sdk_header | syswow64Ret=0B)
+using TFn_isascii = int(__cdecl*)(int code);
 [[nodiscard]] inline std::expected<TFn_isascii, LoadError> Resolve_isascii() noexcept
 {
     static std::atomic<void*> s_cache{ nullptr };
     return ResolveLayerExportCached<TFn_isascii>(s_cache, ModuleName, "__isascii");
 }
-[[nodiscard]] inline std::expected<std::int32_t, LoadError> Invoke_isascii(std::int32_t ch) noexcept
+[[nodiscard]] inline std::expected<int, LoadError> Invoke_isascii(int code) noexcept
 {
     const auto fn = Resolve_isascii();
     if (!fn)
     {
         return std::unexpected{ fn.error() };
     }
-    return (*fn)(ch);
+    return (*fn)(code);
 }
-/// @brief Dynamic wrapper for `__iscsym` (ord=78 | minBuild=26100 | abi=ucrt_sdk_header | syswow64Ret=0B).
-using TFn_iscsym = std::int32_t(__cdecl*)(std::int32_t ch);
+/// @brief Tests whether the narrow character is valid within a C identifier, including a digit or underscore. (ord=78 | minBuild=26100 | abi=ucrt_sdk_header | syswow64Ret=0B)
+using TFn_iscsym = int(__cdecl*)(int character);
 [[nodiscard]] inline std::expected<TFn_iscsym, LoadError> Resolve_iscsym() noexcept
 {
     static std::atomic<void*> s_cache{ nullptr };
     return ResolveLayerExportCached<TFn_iscsym>(s_cache, ModuleName, "__iscsym");
 }
-[[nodiscard]] inline std::expected<std::int32_t, LoadError> Invoke_iscsym(std::int32_t ch) noexcept
+[[nodiscard]] inline std::expected<int, LoadError> Invoke_iscsym(int character) noexcept
 {
     const auto fn = Resolve_iscsym();
     if (!fn)
     {
         return std::unexpected{ fn.error() };
     }
-    return (*fn)(ch);
+    return (*fn)(character);
 }
-/// @brief Dynamic wrapper for `__iscsymf` (ord=79 | minBuild=26100 | abi=ucrt_sdk_header | syswow64Ret=0B).
-using TFn_iscsymf = std::int32_t(__cdecl*)(std::int32_t ch);
+/// @brief Tests whether the narrow character is valid at the beginning of a C identifier, including an underscore. (ord=79 | minBuild=26100 | abi=ucrt_sdk_header | syswow64Ret=0B)
+using TFn_iscsymf = int(__cdecl*)(int character);
 [[nodiscard]] inline std::expected<TFn_iscsymf, LoadError> Resolve_iscsymf() noexcept
 {
     static std::atomic<void*> s_cache{ nullptr };
     return ResolveLayerExportCached<TFn_iscsymf>(s_cache, ModuleName, "__iscsymf");
 }
-[[nodiscard]] inline std::expected<std::int32_t, LoadError> Invoke_iscsymf(std::int32_t ch) noexcept
+[[nodiscard]] inline std::expected<int, LoadError> Invoke_iscsymf(int character) noexcept
 {
     const auto fn = Resolve_iscsymf();
     if (!fn)
     {
         return std::unexpected{ fn.error() };
     }
-    return (*fn)(ch);
+    return (*fn)(character);
 }
-/// @brief Dynamic wrapper for `__iswcsym` (ord=80 | minBuild=26100 | abi=ucrt_sdk_header | syswow64Ret=0B).
-using TFn_iswcsym = std::int32_t(__cdecl*)(std::uint16_t ch);
+/// @brief Tests whether the wide character is valid within a C identifier, including a digit or underscore. (ord=80 | minBuild=26100 | abi=ucrt_sdk_header | syswow64Ret=0B)
+using TFn_iswcsym = int(__cdecl*)(wint_t wideCharacter);
 [[nodiscard]] inline std::expected<TFn_iswcsym, LoadError> Resolve_iswcsym() noexcept
 {
     static std::atomic<void*> s_cache{ nullptr };
     return ResolveLayerExportCached<TFn_iswcsym>(s_cache, ModuleName, "__iswcsym");
 }
-[[nodiscard]] inline std::expected<std::int32_t, LoadError> Invoke_iswcsym(std::uint16_t ch) noexcept
+[[nodiscard]] inline std::expected<int, LoadError> Invoke_iswcsym(wint_t wideCharacter) noexcept
 {
     const auto fn = Resolve_iswcsym();
     if (!fn)
     {
         return std::unexpected{ fn.error() };
     }
-    return (*fn)(ch);
+    return (*fn)(wideCharacter);
 }
-/// @brief Dynamic wrapper for `__iswcsymf` (ord=81 | minBuild=26100 | abi=ucrt_sdk_header | syswow64Ret=0B).
-using TFn_iswcsymf = std::int32_t(__cdecl*)(std::uint16_t ch);
+/// @brief Tests whether the wide character is valid at the beginning of a C identifier, including an underscore. (ord=81 | minBuild=26100 | abi=ucrt_sdk_header | syswow64Ret=0B)
+using TFn_iswcsymf = int(__cdecl*)(wint_t wideCharacter);
 [[nodiscard]] inline std::expected<TFn_iswcsymf, LoadError> Resolve_iswcsymf() noexcept
 {
     static std::atomic<void*> s_cache{ nullptr };
     return ResolveLayerExportCached<TFn_iswcsymf>(s_cache, ModuleName, "__iswcsymf");
 }
-[[nodiscard]] inline std::expected<std::int32_t, LoadError> Invoke_iswcsymf(std::uint16_t ch) noexcept
+[[nodiscard]] inline std::expected<int, LoadError> Invoke_iswcsymf(wint_t wideCharacter) noexcept
 {
     const auto fn = Resolve_iswcsymf();
     if (!fn)
     {
         return std::unexpected{ fn.error() };
     }
-    return (*fn)(ch);
+    return (*fn)(wideCharacter);
 }
 /// @brief Dynamic wrapper for `__p___argc` (ord=82 | minBuild=26100 | abi=ucrt_sdk_header | syswow64Ret=0B).
 using TFn_p_argc = std::int32_t*(__cdecl*)();
@@ -4241,293 +4246,293 @@ using TFn_std_type_info_name = const char*(__cdecl*)(void* data, void* rootNode)
     }
     return (*fn)(data, rootNode);
 }
-/// @brief Dynamic wrapper for `__stdio_common_vfprintf` (ord=108 | minBuild=26100 | abi=ucrt_sdk_header | syswow64Ret=0B).
-using TFn_stdio_common_vfprintf = std::int32_t(__cdecl*)(std::uint64_t options, FILE* stream, const char* format, void* locale, char* argList);
+/// @brief Formats a list of arguments into a CRT stream using a narrow format. A null locale uses the current CRT setting. (ord=108 | minBuild=26100 | abi=ucrt_sdk_header | syswow64Ret=0B)
+using TFn_stdio_common_vfprintf = int(__cdecl*)(std::uint64_t options, FILE* stream, const char* format, _locale_t locale, va_list arguments);
 [[nodiscard]] inline std::expected<TFn_stdio_common_vfprintf, LoadError> Resolve_stdio_common_vfprintf() noexcept
 {
     static std::atomic<void*> s_cache{ nullptr };
     return ResolveLayerExportCached<TFn_stdio_common_vfprintf>(s_cache, ModuleName, "__stdio_common_vfprintf");
 }
-[[nodiscard]] inline std::expected<std::int32_t, LoadError> Invoke_stdio_common_vfprintf(std::uint64_t options, FILE* stream, const char* format, void* locale, char* argList) noexcept
+[[nodiscard]] inline std::expected<int, LoadError> Invoke_stdio_common_vfprintf(std::uint64_t options, FILE* stream, const char* format, _locale_t locale, va_list arguments) noexcept
 {
     const auto fn = Resolve_stdio_common_vfprintf();
     if (!fn)
     {
         return std::unexpected{ fn.error() };
     }
-    return (*fn)(options, stream, format, locale, argList);
+    return (*fn)(options, stream, format, locale, arguments);
 }
-/// @brief Dynamic wrapper for `__stdio_common_vfprintf_p` (ord=109 | minBuild=26100 | abi=ucrt_sdk_header | syswow64Ret=0B).
-using TFn_stdio_common_vfprintf_p = std::int32_t(__cdecl*)(std::uint64_t options, FILE* stream, const char* format, void* locale, char* argList);
+/// @brief Formats a list of arguments into a CRT stream using a narrow format. Positional conversion numbers select entries from the argument list. A null locale uses the current CRT setting. (ord=109 | minBuild=26100 | abi=ucrt_sdk_header | syswow64Ret=0B)
+using TFn_stdio_common_vfprintf_p = int(__cdecl*)(std::uint64_t options, FILE* stream, const char* format, _locale_t locale, va_list arguments);
 [[nodiscard]] inline std::expected<TFn_stdio_common_vfprintf_p, LoadError> Resolve_stdio_common_vfprintf_p() noexcept
 {
     static std::atomic<void*> s_cache{ nullptr };
     return ResolveLayerExportCached<TFn_stdio_common_vfprintf_p>(s_cache, ModuleName, "__stdio_common_vfprintf_p");
 }
-[[nodiscard]] inline std::expected<std::int32_t, LoadError> Invoke_stdio_common_vfprintf_p(std::uint64_t options, FILE* stream, const char* format, void* locale, char* argList) noexcept
+[[nodiscard]] inline std::expected<int, LoadError> Invoke_stdio_common_vfprintf_p(std::uint64_t options, FILE* stream, const char* format, _locale_t locale, va_list arguments) noexcept
 {
     const auto fn = Resolve_stdio_common_vfprintf_p();
     if (!fn)
     {
         return std::unexpected{ fn.error() };
     }
-    return (*fn)(options, stream, format, locale, argList);
+    return (*fn)(options, stream, format, locale, arguments);
 }
-/// @brief Dynamic wrapper for `__stdio_common_vfprintf_s` (ord=110 | minBuild=26100 | abi=ucrt_sdk_header | syswow64Ret=0B).
-using TFn_stdio_common_vfprintf_s = std::int32_t(__cdecl*)(std::uint64_t options, FILE* stream, const char* format, void* locale, char* argList);
+/// @brief Formats a list of arguments into a CRT stream using a narrow format. The checked entry enforces format and destination constraints. A null locale uses the current CRT setting. (ord=110 | minBuild=26100 | abi=ucrt_sdk_header | syswow64Ret=0B)
+using TFn_stdio_common_vfprintf_s = int(__cdecl*)(std::uint64_t options, FILE* stream, const char* format, _locale_t locale, va_list arguments);
 [[nodiscard]] inline std::expected<TFn_stdio_common_vfprintf_s, LoadError> Resolve_stdio_common_vfprintf_s() noexcept
 {
     static std::atomic<void*> s_cache{ nullptr };
     return ResolveLayerExportCached<TFn_stdio_common_vfprintf_s>(s_cache, ModuleName, "__stdio_common_vfprintf_s");
 }
-[[nodiscard]] inline std::expected<std::int32_t, LoadError> Invoke_stdio_common_vfprintf_s(std::uint64_t options, FILE* stream, const char* format, void* locale, char* argList) noexcept
+[[nodiscard]] inline std::expected<int, LoadError> Invoke_stdio_common_vfprintf_s(std::uint64_t options, FILE* stream, const char* format, _locale_t locale, va_list arguments) noexcept
 {
     const auto fn = Resolve_stdio_common_vfprintf_s();
     if (!fn)
     {
         return std::unexpected{ fn.error() };
     }
-    return (*fn)(options, stream, format, locale, argList);
+    return (*fn)(options, stream, format, locale, arguments);
 }
-/// @brief Dynamic wrapper for `__stdio_common_vfscanf` (ord=111 | minBuild=26100 | abi=ucrt_sdk_header | syswow64Ret=0B).
-using TFn_stdio_common_vfscanf = std::int32_t(__cdecl*)(std::uint64_t options, FILE* stream, const char* format, void* locale, char* arglist);
+/// @brief Scans a CRT stream using a narrow format and writes converted values through the argument list. A null locale uses the current CRT setting. (ord=111 | minBuild=26100 | abi=ucrt_sdk_header | syswow64Ret=0B)
+using TFn_stdio_common_vfscanf = int(__cdecl*)(std::uint64_t options, FILE* stream, const char* format, _locale_t locale, va_list arguments);
 [[nodiscard]] inline std::expected<TFn_stdio_common_vfscanf, LoadError> Resolve_stdio_common_vfscanf() noexcept
 {
     static std::atomic<void*> s_cache{ nullptr };
     return ResolveLayerExportCached<TFn_stdio_common_vfscanf>(s_cache, ModuleName, "__stdio_common_vfscanf");
 }
-[[nodiscard]] inline std::expected<std::int32_t, LoadError> Invoke_stdio_common_vfscanf(std::uint64_t options, FILE* stream, const char* format, void* locale, char* arglist) noexcept
+[[nodiscard]] inline std::expected<int, LoadError> Invoke_stdio_common_vfscanf(std::uint64_t options, FILE* stream, const char* format, _locale_t locale, va_list arguments) noexcept
 {
     const auto fn = Resolve_stdio_common_vfscanf();
     if (!fn)
     {
         return std::unexpected{ fn.error() };
     }
-    return (*fn)(options, stream, format, locale, arglist);
+    return (*fn)(options, stream, format, locale, arguments);
 }
-/// @brief Dynamic wrapper for `__stdio_common_vfwprintf` (ord=112 | minBuild=26100 | abi=ucrt_sdk_header | syswow64Ret=0B).
-using TFn_stdio_common_vfwprintf = std::int32_t(__cdecl*)(std::uint64_t options, FILE* stream, const wchar_t* format, void* locale, char* argList);
+/// @brief Formats a list of arguments into a CRT stream using a wide format. A null locale uses the current CRT setting. (ord=112 | minBuild=26100 | abi=ucrt_sdk_header | syswow64Ret=0B)
+using TFn_stdio_common_vfwprintf = int(__cdecl*)(std::uint64_t options, FILE* stream, const wchar_t* format, _locale_t locale, va_list arguments);
 [[nodiscard]] inline std::expected<TFn_stdio_common_vfwprintf, LoadError> Resolve_stdio_common_vfwprintf() noexcept
 {
     static std::atomic<void*> s_cache{ nullptr };
     return ResolveLayerExportCached<TFn_stdio_common_vfwprintf>(s_cache, ModuleName, "__stdio_common_vfwprintf");
 }
-[[nodiscard]] inline std::expected<std::int32_t, LoadError> Invoke_stdio_common_vfwprintf(std::uint64_t options, FILE* stream, const wchar_t* format, void* locale, char* argList) noexcept
+[[nodiscard]] inline std::expected<int, LoadError> Invoke_stdio_common_vfwprintf(std::uint64_t options, FILE* stream, const wchar_t* format, _locale_t locale, va_list arguments) noexcept
 {
     const auto fn = Resolve_stdio_common_vfwprintf();
     if (!fn)
     {
         return std::unexpected{ fn.error() };
     }
-    return (*fn)(options, stream, format, locale, argList);
+    return (*fn)(options, stream, format, locale, arguments);
 }
-/// @brief Dynamic wrapper for `__stdio_common_vfwprintf_p` (ord=113 | minBuild=26100 | abi=ucrt_sdk_header | syswow64Ret=0B).
-using TFn_stdio_common_vfwprintf_p = std::int32_t(__cdecl*)(std::uint64_t options, FILE* stream, const wchar_t* format, void* locale, char* argList);
+/// @brief Formats a list of arguments into a CRT stream using a wide format. Positional conversion numbers select entries from the argument list. A null locale uses the current CRT setting. (ord=113 | minBuild=26100 | abi=ucrt_sdk_header | syswow64Ret=0B)
+using TFn_stdio_common_vfwprintf_p = int(__cdecl*)(std::uint64_t options, FILE* stream, const wchar_t* format, _locale_t locale, va_list arguments);
 [[nodiscard]] inline std::expected<TFn_stdio_common_vfwprintf_p, LoadError> Resolve_stdio_common_vfwprintf_p() noexcept
 {
     static std::atomic<void*> s_cache{ nullptr };
     return ResolveLayerExportCached<TFn_stdio_common_vfwprintf_p>(s_cache, ModuleName, "__stdio_common_vfwprintf_p");
 }
-[[nodiscard]] inline std::expected<std::int32_t, LoadError> Invoke_stdio_common_vfwprintf_p(std::uint64_t options, FILE* stream, const wchar_t* format, void* locale, char* argList) noexcept
+[[nodiscard]] inline std::expected<int, LoadError> Invoke_stdio_common_vfwprintf_p(std::uint64_t options, FILE* stream, const wchar_t* format, _locale_t locale, va_list arguments) noexcept
 {
     const auto fn = Resolve_stdio_common_vfwprintf_p();
     if (!fn)
     {
         return std::unexpected{ fn.error() };
     }
-    return (*fn)(options, stream, format, locale, argList);
+    return (*fn)(options, stream, format, locale, arguments);
 }
-/// @brief Dynamic wrapper for `__stdio_common_vfwprintf_s` (ord=114 | minBuild=26100 | abi=ucrt_sdk_header | syswow64Ret=0B).
-using TFn_stdio_common_vfwprintf_s = std::int32_t(__cdecl*)(std::uint64_t options, FILE* stream, const wchar_t* format, void* locale, char* argList);
+/// @brief Formats a list of arguments into a CRT stream using a wide format. The checked entry enforces format and destination constraints. A null locale uses the current CRT setting. (ord=114 | minBuild=26100 | abi=ucrt_sdk_header | syswow64Ret=0B)
+using TFn_stdio_common_vfwprintf_s = int(__cdecl*)(std::uint64_t options, FILE* stream, const wchar_t* format, _locale_t locale, va_list arguments);
 [[nodiscard]] inline std::expected<TFn_stdio_common_vfwprintf_s, LoadError> Resolve_stdio_common_vfwprintf_s() noexcept
 {
     static std::atomic<void*> s_cache{ nullptr };
     return ResolveLayerExportCached<TFn_stdio_common_vfwprintf_s>(s_cache, ModuleName, "__stdio_common_vfwprintf_s");
 }
-[[nodiscard]] inline std::expected<std::int32_t, LoadError> Invoke_stdio_common_vfwprintf_s(std::uint64_t options, FILE* stream, const wchar_t* format, void* locale, char* argList) noexcept
+[[nodiscard]] inline std::expected<int, LoadError> Invoke_stdio_common_vfwprintf_s(std::uint64_t options, FILE* stream, const wchar_t* format, _locale_t locale, va_list arguments) noexcept
 {
     const auto fn = Resolve_stdio_common_vfwprintf_s();
     if (!fn)
     {
         return std::unexpected{ fn.error() };
     }
-    return (*fn)(options, stream, format, locale, argList);
+    return (*fn)(options, stream, format, locale, arguments);
 }
-/// @brief Dynamic wrapper for `__stdio_common_vfwscanf` (ord=115 | minBuild=26100 | abi=ucrt_sdk_header | syswow64Ret=0B).
-using TFn_stdio_common_vfwscanf = std::int32_t(__cdecl*)(std::uint64_t options, FILE* stream, const wchar_t* format, void* locale, char* argList);
+/// @brief Scans a CRT stream using a wide format and writes converted values through the argument list. A null locale uses the current CRT setting. (ord=115 | minBuild=26100 | abi=ucrt_sdk_header | syswow64Ret=0B)
+using TFn_stdio_common_vfwscanf = int(__cdecl*)(std::uint64_t options, FILE* stream, const wchar_t* format, _locale_t locale, va_list arguments);
 [[nodiscard]] inline std::expected<TFn_stdio_common_vfwscanf, LoadError> Resolve_stdio_common_vfwscanf() noexcept
 {
     static std::atomic<void*> s_cache{ nullptr };
     return ResolveLayerExportCached<TFn_stdio_common_vfwscanf>(s_cache, ModuleName, "__stdio_common_vfwscanf");
 }
-[[nodiscard]] inline std::expected<std::int32_t, LoadError> Invoke_stdio_common_vfwscanf(std::uint64_t options, FILE* stream, const wchar_t* format, void* locale, char* argList) noexcept
+[[nodiscard]] inline std::expected<int, LoadError> Invoke_stdio_common_vfwscanf(std::uint64_t options, FILE* stream, const wchar_t* format, _locale_t locale, va_list arguments) noexcept
 {
     const auto fn = Resolve_stdio_common_vfwscanf();
     if (!fn)
     {
         return std::unexpected{ fn.error() };
     }
-    return (*fn)(options, stream, format, locale, argList);
+    return (*fn)(options, stream, format, locale, arguments);
 }
-/// @brief Dynamic wrapper for `__stdio_common_vsnprintf_s` (ord=116 | minBuild=26100 | abi=ucrt_sdk_header | syswow64Ret=0B).
-using TFn_stdio_common_vsnprintf_s = std::int32_t(__cdecl*)(std::uint64_t options, char* buffer, std::size_t bufferCount, std::size_t maxCount, const char* format, void* locale, char* argList);
+/// @brief Formats a list of arguments into a caller-supplied string buffer using a narrow format. The checked entry enforces format and destination constraints. A null locale uses the current CRT setting. (ord=116 | minBuild=26100 | abi=ucrt_sdk_header | syswow64Ret=0B)
+using TFn_stdio_common_vsnprintf_s = int(__cdecl*)(std::uint64_t options, char* destination, std::size_t capacity, std::size_t outputLimit, const char* format, _locale_t locale, va_list arguments);
 [[nodiscard]] inline std::expected<TFn_stdio_common_vsnprintf_s, LoadError> Resolve_stdio_common_vsnprintf_s() noexcept
 {
     static std::atomic<void*> s_cache{ nullptr };
     return ResolveLayerExportCached<TFn_stdio_common_vsnprintf_s>(s_cache, ModuleName, "__stdio_common_vsnprintf_s");
 }
-[[nodiscard]] inline std::expected<std::int32_t, LoadError> Invoke_stdio_common_vsnprintf_s(std::uint64_t options, char* buffer, std::size_t bufferCount, std::size_t maxCount, const char* format, void* locale, char* argList) noexcept
+[[nodiscard]] inline std::expected<int, LoadError> Invoke_stdio_common_vsnprintf_s(std::uint64_t options, char* destination, std::size_t capacity, std::size_t outputLimit, const char* format, _locale_t locale, va_list arguments) noexcept
 {
     const auto fn = Resolve_stdio_common_vsnprintf_s();
     if (!fn)
     {
         return std::unexpected{ fn.error() };
     }
-    return (*fn)(options, buffer, bufferCount, maxCount, format, locale, argList);
+    return (*fn)(options, destination, capacity, outputLimit, format, locale, arguments);
 }
-/// @brief Dynamic wrapper for `__stdio_common_vsnwprintf_s` (ord=117 | minBuild=26100 | abi=ucrt_sdk_header | syswow64Ret=0B).
-using TFn_stdio_common_vsnwprintf_s = std::int32_t(__cdecl*)(std::uint64_t options, wchar_t* buffer, std::size_t bufferCount, std::size_t maxCount, const wchar_t* format, void* locale, char* argList);
+/// @brief Formats a list of arguments into a caller-supplied string buffer using a wide format. The checked entry enforces format and destination constraints. A null locale uses the current CRT setting. (ord=117 | minBuild=26100 | abi=ucrt_sdk_header | syswow64Ret=0B)
+using TFn_stdio_common_vsnwprintf_s = int(__cdecl*)(std::uint64_t options, wchar_t* destination, std::size_t capacity, std::size_t outputLimit, const wchar_t* format, _locale_t locale, va_list arguments);
 [[nodiscard]] inline std::expected<TFn_stdio_common_vsnwprintf_s, LoadError> Resolve_stdio_common_vsnwprintf_s() noexcept
 {
     static std::atomic<void*> s_cache{ nullptr };
     return ResolveLayerExportCached<TFn_stdio_common_vsnwprintf_s>(s_cache, ModuleName, "__stdio_common_vsnwprintf_s");
 }
-[[nodiscard]] inline std::expected<std::int32_t, LoadError> Invoke_stdio_common_vsnwprintf_s(std::uint64_t options, wchar_t* buffer, std::size_t bufferCount, std::size_t maxCount, const wchar_t* format, void* locale, char* argList) noexcept
+[[nodiscard]] inline std::expected<int, LoadError> Invoke_stdio_common_vsnwprintf_s(std::uint64_t options, wchar_t* destination, std::size_t capacity, std::size_t outputLimit, const wchar_t* format, _locale_t locale, va_list arguments) noexcept
 {
     const auto fn = Resolve_stdio_common_vsnwprintf_s();
     if (!fn)
     {
         return std::unexpected{ fn.error() };
     }
-    return (*fn)(options, buffer, bufferCount, maxCount, format, locale, argList);
+    return (*fn)(options, destination, capacity, outputLimit, format, locale, arguments);
 }
-/// @brief Dynamic wrapper for `__stdio_common_vsprintf` (ord=118 | minBuild=26100 | abi=ucrt_sdk_header | syswow64Ret=0B).
-using TFn_stdio_common_vsprintf = std::int32_t(__cdecl*)(std::uint64_t options, char* buffer, std::size_t bufferCount, const char* format, void* locale, char* argList);
+/// @brief Formats a list of arguments into a caller-supplied string buffer using a narrow format. A null locale uses the current CRT setting. (ord=118 | minBuild=26100 | abi=ucrt_sdk_header | syswow64Ret=0B)
+using TFn_stdio_common_vsprintf = int(__cdecl*)(std::uint64_t options, char* destination, std::size_t capacity, const char* format, _locale_t locale, va_list arguments);
 [[nodiscard]] inline std::expected<TFn_stdio_common_vsprintf, LoadError> Resolve_stdio_common_vsprintf() noexcept
 {
     static std::atomic<void*> s_cache{ nullptr };
     return ResolveLayerExportCached<TFn_stdio_common_vsprintf>(s_cache, ModuleName, "__stdio_common_vsprintf");
 }
-[[nodiscard]] inline std::expected<std::int32_t, LoadError> Invoke_stdio_common_vsprintf(std::uint64_t options, char* buffer, std::size_t bufferCount, const char* format, void* locale, char* argList) noexcept
+[[nodiscard]] inline std::expected<int, LoadError> Invoke_stdio_common_vsprintf(std::uint64_t options, char* destination, std::size_t capacity, const char* format, _locale_t locale, va_list arguments) noexcept
 {
     const auto fn = Resolve_stdio_common_vsprintf();
     if (!fn)
     {
         return std::unexpected{ fn.error() };
     }
-    return (*fn)(options, buffer, bufferCount, format, locale, argList);
+    return (*fn)(options, destination, capacity, format, locale, arguments);
 }
-/// @brief Dynamic wrapper for `__stdio_common_vsprintf_p` (ord=119 | minBuild=26100 | abi=ucrt_sdk_header | syswow64Ret=0B).
-using TFn_stdio_common_vsprintf_p = std::int32_t(__cdecl*)(std::uint64_t options, char* buffer, std::size_t bufferCount, const char* format, void* locale, char* argList);
+/// @brief Formats a list of arguments into a caller-supplied string buffer using a narrow format. Positional conversion numbers select entries from the argument list. A null locale uses the current CRT setting. (ord=119 | minBuild=26100 | abi=ucrt_sdk_header | syswow64Ret=0B)
+using TFn_stdio_common_vsprintf_p = int(__cdecl*)(std::uint64_t options, char* destination, std::size_t capacity, const char* format, _locale_t locale, va_list arguments);
 [[nodiscard]] inline std::expected<TFn_stdio_common_vsprintf_p, LoadError> Resolve_stdio_common_vsprintf_p() noexcept
 {
     static std::atomic<void*> s_cache{ nullptr };
     return ResolveLayerExportCached<TFn_stdio_common_vsprintf_p>(s_cache, ModuleName, "__stdio_common_vsprintf_p");
 }
-[[nodiscard]] inline std::expected<std::int32_t, LoadError> Invoke_stdio_common_vsprintf_p(std::uint64_t options, char* buffer, std::size_t bufferCount, const char* format, void* locale, char* argList) noexcept
+[[nodiscard]] inline std::expected<int, LoadError> Invoke_stdio_common_vsprintf_p(std::uint64_t options, char* destination, std::size_t capacity, const char* format, _locale_t locale, va_list arguments) noexcept
 {
     const auto fn = Resolve_stdio_common_vsprintf_p();
     if (!fn)
     {
         return std::unexpected{ fn.error() };
     }
-    return (*fn)(options, buffer, bufferCount, format, locale, argList);
+    return (*fn)(options, destination, capacity, format, locale, arguments);
 }
-/// @brief Dynamic wrapper for `__stdio_common_vsprintf_s` (ord=120 | minBuild=26100 | abi=ucrt_sdk_header | syswow64Ret=0B).
-using TFn_stdio_common_vsprintf_s = std::int32_t(__cdecl*)(std::uint64_t options, char* buffer, std::size_t bufferCount, const char* format, void* locale, char* argList);
+/// @brief Formats a list of arguments into a caller-supplied string buffer using a narrow format. The checked entry enforces format and destination constraints. A null locale uses the current CRT setting. (ord=120 | minBuild=26100 | abi=ucrt_sdk_header | syswow64Ret=0B)
+using TFn_stdio_common_vsprintf_s = int(__cdecl*)(std::uint64_t options, char* destination, std::size_t capacity, const char* format, _locale_t locale, va_list arguments);
 [[nodiscard]] inline std::expected<TFn_stdio_common_vsprintf_s, LoadError> Resolve_stdio_common_vsprintf_s() noexcept
 {
     static std::atomic<void*> s_cache{ nullptr };
     return ResolveLayerExportCached<TFn_stdio_common_vsprintf_s>(s_cache, ModuleName, "__stdio_common_vsprintf_s");
 }
-[[nodiscard]] inline std::expected<std::int32_t, LoadError> Invoke_stdio_common_vsprintf_s(std::uint64_t options, char* buffer, std::size_t bufferCount, const char* format, void* locale, char* argList) noexcept
+[[nodiscard]] inline std::expected<int, LoadError> Invoke_stdio_common_vsprintf_s(std::uint64_t options, char* destination, std::size_t capacity, const char* format, _locale_t locale, va_list arguments) noexcept
 {
     const auto fn = Resolve_stdio_common_vsprintf_s();
     if (!fn)
     {
         return std::unexpected{ fn.error() };
     }
-    return (*fn)(options, buffer, bufferCount, format, locale, argList);
+    return (*fn)(options, destination, capacity, format, locale, arguments);
 }
-/// @brief Dynamic wrapper for `__stdio_common_vsscanf` (ord=121 | minBuild=26100 | abi=ucrt_sdk_header | syswow64Ret=0B).
-using TFn_stdio_common_vsscanf = std::int32_t(__cdecl*)(std::uint64_t options, const char* buffer, std::size_t bufferCount, const char* format, void* locale, char* argList);
+/// @brief Scans a bounded input string using a narrow format and writes converted values through the argument list. A null locale uses the current CRT setting. (ord=121 | minBuild=26100 | abi=ucrt_sdk_header | syswow64Ret=0B)
+using TFn_stdio_common_vsscanf = int(__cdecl*)(std::uint64_t options, const char* input, std::size_t inputLimit, const char* format, _locale_t locale, va_list arguments);
 [[nodiscard]] inline std::expected<TFn_stdio_common_vsscanf, LoadError> Resolve_stdio_common_vsscanf() noexcept
 {
     static std::atomic<void*> s_cache{ nullptr };
     return ResolveLayerExportCached<TFn_stdio_common_vsscanf>(s_cache, ModuleName, "__stdio_common_vsscanf");
 }
-[[nodiscard]] inline std::expected<std::int32_t, LoadError> Invoke_stdio_common_vsscanf(std::uint64_t options, const char* buffer, std::size_t bufferCount, const char* format, void* locale, char* argList) noexcept
+[[nodiscard]] inline std::expected<int, LoadError> Invoke_stdio_common_vsscanf(std::uint64_t options, const char* input, std::size_t inputLimit, const char* format, _locale_t locale, va_list arguments) noexcept
 {
     const auto fn = Resolve_stdio_common_vsscanf();
     if (!fn)
     {
         return std::unexpected{ fn.error() };
     }
-    return (*fn)(options, buffer, bufferCount, format, locale, argList);
+    return (*fn)(options, input, inputLimit, format, locale, arguments);
 }
-/// @brief Dynamic wrapper for `__stdio_common_vswprintf` (ord=122 | minBuild=26100 | abi=ucrt_sdk_header | syswow64Ret=0B).
-using TFn_stdio_common_vswprintf = std::int32_t(__cdecl*)(std::uint64_t options, wchar_t* buffer, std::size_t bufferCount, const wchar_t* format, void* locale, char* argList);
+/// @brief Formats a list of arguments into a caller-supplied string buffer using a wide format. A null locale uses the current CRT setting. (ord=122 | minBuild=26100 | abi=ucrt_sdk_header | syswow64Ret=0B)
+using TFn_stdio_common_vswprintf = int(__cdecl*)(std::uint64_t options, wchar_t* destination, std::size_t capacity, const wchar_t* format, _locale_t locale, va_list arguments);
 [[nodiscard]] inline std::expected<TFn_stdio_common_vswprintf, LoadError> Resolve_stdio_common_vswprintf() noexcept
 {
     static std::atomic<void*> s_cache{ nullptr };
     return ResolveLayerExportCached<TFn_stdio_common_vswprintf>(s_cache, ModuleName, "__stdio_common_vswprintf");
 }
-[[nodiscard]] inline std::expected<std::int32_t, LoadError> Invoke_stdio_common_vswprintf(std::uint64_t options, wchar_t* buffer, std::size_t bufferCount, const wchar_t* format, void* locale, char* argList) noexcept
+[[nodiscard]] inline std::expected<int, LoadError> Invoke_stdio_common_vswprintf(std::uint64_t options, wchar_t* destination, std::size_t capacity, const wchar_t* format, _locale_t locale, va_list arguments) noexcept
 {
     const auto fn = Resolve_stdio_common_vswprintf();
     if (!fn)
     {
         return std::unexpected{ fn.error() };
     }
-    return (*fn)(options, buffer, bufferCount, format, locale, argList);
+    return (*fn)(options, destination, capacity, format, locale, arguments);
 }
-/// @brief Dynamic wrapper for `__stdio_common_vswprintf_p` (ord=123 | minBuild=26100 | abi=ucrt_sdk_header | syswow64Ret=0B).
-using TFn_stdio_common_vswprintf_p = std::int32_t(__cdecl*)(std::uint64_t options, wchar_t* buffer, std::size_t bufferCount, const wchar_t* format, void* locale, char* argList);
+/// @brief Formats a list of arguments into a caller-supplied string buffer using a wide format. Positional conversion numbers select entries from the argument list. A null locale uses the current CRT setting. (ord=123 | minBuild=26100 | abi=ucrt_sdk_header | syswow64Ret=0B)
+using TFn_stdio_common_vswprintf_p = int(__cdecl*)(std::uint64_t options, wchar_t* destination, std::size_t capacity, const wchar_t* format, _locale_t locale, va_list arguments);
 [[nodiscard]] inline std::expected<TFn_stdio_common_vswprintf_p, LoadError> Resolve_stdio_common_vswprintf_p() noexcept
 {
     static std::atomic<void*> s_cache{ nullptr };
     return ResolveLayerExportCached<TFn_stdio_common_vswprintf_p>(s_cache, ModuleName, "__stdio_common_vswprintf_p");
 }
-[[nodiscard]] inline std::expected<std::int32_t, LoadError> Invoke_stdio_common_vswprintf_p(std::uint64_t options, wchar_t* buffer, std::size_t bufferCount, const wchar_t* format, void* locale, char* argList) noexcept
+[[nodiscard]] inline std::expected<int, LoadError> Invoke_stdio_common_vswprintf_p(std::uint64_t options, wchar_t* destination, std::size_t capacity, const wchar_t* format, _locale_t locale, va_list arguments) noexcept
 {
     const auto fn = Resolve_stdio_common_vswprintf_p();
     if (!fn)
     {
         return std::unexpected{ fn.error() };
     }
-    return (*fn)(options, buffer, bufferCount, format, locale, argList);
+    return (*fn)(options, destination, capacity, format, locale, arguments);
 }
-/// @brief Dynamic wrapper for `__stdio_common_vswprintf_s` (ord=124 | minBuild=26100 | abi=ucrt_sdk_header | syswow64Ret=0B).
-using TFn_stdio_common_vswprintf_s = std::int32_t(__cdecl*)(std::uint64_t options, wchar_t* buffer, std::size_t bufferCount, const wchar_t* format, void* locale, char* argList);
+/// @brief Formats a list of arguments into a caller-supplied string buffer using a wide format. The checked entry enforces format and destination constraints. A null locale uses the current CRT setting. (ord=124 | minBuild=26100 | abi=ucrt_sdk_header | syswow64Ret=0B)
+using TFn_stdio_common_vswprintf_s = int(__cdecl*)(std::uint64_t options, wchar_t* destination, std::size_t capacity, const wchar_t* format, _locale_t locale, va_list arguments);
 [[nodiscard]] inline std::expected<TFn_stdio_common_vswprintf_s, LoadError> Resolve_stdio_common_vswprintf_s() noexcept
 {
     static std::atomic<void*> s_cache{ nullptr };
     return ResolveLayerExportCached<TFn_stdio_common_vswprintf_s>(s_cache, ModuleName, "__stdio_common_vswprintf_s");
 }
-[[nodiscard]] inline std::expected<std::int32_t, LoadError> Invoke_stdio_common_vswprintf_s(std::uint64_t options, wchar_t* buffer, std::size_t bufferCount, const wchar_t* format, void* locale, char* argList) noexcept
+[[nodiscard]] inline std::expected<int, LoadError> Invoke_stdio_common_vswprintf_s(std::uint64_t options, wchar_t* destination, std::size_t capacity, const wchar_t* format, _locale_t locale, va_list arguments) noexcept
 {
     const auto fn = Resolve_stdio_common_vswprintf_s();
     if (!fn)
     {
         return std::unexpected{ fn.error() };
     }
-    return (*fn)(options, buffer, bufferCount, format, locale, argList);
+    return (*fn)(options, destination, capacity, format, locale, arguments);
 }
-/// @brief Dynamic wrapper for `__stdio_common_vswscanf` (ord=125 | minBuild=26100 | abi=ucrt_sdk_header | syswow64Ret=0B).
-using TFn_stdio_common_vswscanf = std::int32_t(__cdecl*)(std::uint64_t options, const wchar_t* buffer, std::size_t bufferCount, const wchar_t* format, void* locale, char* argList);
+/// @brief Scans a bounded input string using a wide format and writes converted values through the argument list. A null locale uses the current CRT setting. (ord=125 | minBuild=26100 | abi=ucrt_sdk_header | syswow64Ret=0B)
+using TFn_stdio_common_vswscanf = int(__cdecl*)(std::uint64_t options, const wchar_t* input, std::size_t inputLimit, const wchar_t* format, _locale_t locale, va_list arguments);
 [[nodiscard]] inline std::expected<TFn_stdio_common_vswscanf, LoadError> Resolve_stdio_common_vswscanf() noexcept
 {
     static std::atomic<void*> s_cache{ nullptr };
     return ResolveLayerExportCached<TFn_stdio_common_vswscanf>(s_cache, ModuleName, "__stdio_common_vswscanf");
 }
-[[nodiscard]] inline std::expected<std::int32_t, LoadError> Invoke_stdio_common_vswscanf(std::uint64_t options, const wchar_t* buffer, std::size_t bufferCount, const wchar_t* format, void* locale, char* argList) noexcept
+[[nodiscard]] inline std::expected<int, LoadError> Invoke_stdio_common_vswscanf(std::uint64_t options, const wchar_t* input, std::size_t inputLimit, const wchar_t* format, _locale_t locale, va_list arguments) noexcept
 {
     const auto fn = Resolve_stdio_common_vswscanf();
     if (!fn)
     {
         return std::unexpected{ fn.error() };
     }
-    return (*fn)(options, buffer, bufferCount, format, locale, argList);
+    return (*fn)(options, input, inputLimit, format, locale, arguments);
 }
 /// @brief Dynamic wrapper for `__strncnt` (ord=126 | minBuild=26100 | abi=ucrt_sdk_header | syswow64Ret=0B).
 using TFn_strncnt = std::size_t(__cdecl*)(const char* string, std::size_t count);
@@ -4625,21 +4630,21 @@ using TFn_timezone = std::int32_t*(__cdecl*)();
     }
     return (*fn)();
 }
-/// @brief Dynamic wrapper for `__toascii` (ord=132 | minBuild=26100 | abi=ucrt_sdk_header | syswow64Ret=0B).
-using TFn_toascii = std::int32_t(__cdecl*)(std::int32_t ch);
+/// @brief Keeps the low seven bits of the input integer. (ord=132 | minBuild=26100 | abi=ucrt_sdk_header | syswow64Ret=0B)
+using TFn_toascii = int(__cdecl*)(int code);
 [[nodiscard]] inline std::expected<TFn_toascii, LoadError> Resolve_toascii() noexcept
 {
     static std::atomic<void*> s_cache{ nullptr };
     return ResolveLayerExportCached<TFn_toascii>(s_cache, ModuleName, "__toascii");
 }
-[[nodiscard]] inline std::expected<std::int32_t, LoadError> Invoke_toascii(std::int32_t ch) noexcept
+[[nodiscard]] inline std::expected<int, LoadError> Invoke_toascii(int code) noexcept
 {
     const auto fn = Resolve_toascii();
     if (!fn)
     {
         return std::unexpected{ fn.error() };
     }
-    return (*fn)(ch);
+    return (*fn)(code);
 }
 /// @brief Dynamic wrapper for `__tzname` (ord=133 | minBuild=26100 | abi=ucrt_sdk_header | syswow64Ret=0B).
 using TFn_tzname = char**(__cdecl*)();
@@ -4979,37 +4984,37 @@ using TFn_atodbl = std::int32_t(__cdecl*)(void* result, char* string);
     }
     return (*fn)(result, string);
 }
-/// @brief Dynamic wrapper for `_atodbl_l` (ord=154 | minBuild=26100 | abi=ucrt_sdk_header | syswow64Ret=0B).
-using TFn_atodbl_l = std::int32_t(__cdecl*)(void* result, char* string, void* locale);
+/// @brief Converts a narrow decimal string to a double-precision value using the locale's decimal separator. A null locale uses the current CRT setting. (ord=154 | minBuild=26100 | abi=ucrt_sdk_header | syswow64Ret=0B)
+using TFn_atodbl_l = int(__cdecl*)(_CRT_DOUBLE* result, char* text, _locale_t locale);
 [[nodiscard]] inline std::expected<TFn_atodbl_l, LoadError> Resolve_atodbl_l() noexcept
 {
     static std::atomic<void*> s_cache{ nullptr };
     return ResolveLayerExportCached<TFn_atodbl_l>(s_cache, ModuleName, "_atodbl_l");
 }
-[[nodiscard]] inline std::expected<std::int32_t, LoadError> Invoke_atodbl_l(void* result, char* string, void* locale) noexcept
+[[nodiscard]] inline std::expected<int, LoadError> Invoke_atodbl_l(_CRT_DOUBLE* result, char* text, _locale_t locale) noexcept
 {
     const auto fn = Resolve_atodbl_l();
     if (!fn)
     {
         return std::unexpected{ fn.error() };
     }
-    return (*fn)(result, string, locale);
+    return (*fn)(result, text, locale);
 }
-/// @brief Dynamic wrapper for `_atof_l` (ord=155 | minBuild=26100 | abi=ucrt_sdk_header | syswow64Ret=0B).
-using TFn_atof_l = double(__cdecl*)(const char* string, void* locale);
+/// @brief Converts the leading floating-point number in a narrow string to a double. A null locale uses the current CRT setting. (ord=155 | minBuild=26100 | abi=ucrt_sdk_header | syswow64Ret=0B)
+using TFn_atof_l = double(__cdecl*)(const char* text, _locale_t locale);
 [[nodiscard]] inline std::expected<TFn_atof_l, LoadError> Resolve_atof_l() noexcept
 {
     static std::atomic<void*> s_cache{ nullptr };
     return ResolveLayerExportCached<TFn_atof_l>(s_cache, ModuleName, "_atof_l");
 }
-[[nodiscard]] inline std::expected<double, LoadError> Invoke_atof_l(const char* string, void* locale) noexcept
+[[nodiscard]] inline std::expected<double, LoadError> Invoke_atof_l(const char* text, _locale_t locale) noexcept
 {
     const auto fn = Resolve_atof_l();
     if (!fn)
     {
         return std::unexpected{ fn.error() };
     }
-    return (*fn)(string, locale);
+    return (*fn)(text, locale);
 }
 /// @brief Dynamic wrapper for `_atoflt` (ord=156 | minBuild=26100 | abi=ucrt_sdk_header | syswow64Ret=0B).
 using TFn_atoflt = std::int32_t(__cdecl*)(void* result, const char* string);
@@ -5027,21 +5032,21 @@ using TFn_atoflt = std::int32_t(__cdecl*)(void* result, const char* string);
     }
     return (*fn)(result, string);
 }
-/// @brief Dynamic wrapper for `_atoflt_l` (ord=157 | minBuild=26100 | abi=ucrt_sdk_header | syswow64Ret=0B).
-using TFn_atoflt_l = std::int32_t(__cdecl*)(void* result, const char* string, void* locale);
+/// @brief Converts a narrow decimal string to a single-precision value using the locale's decimal separator. A null locale uses the current CRT setting. (ord=157 | minBuild=26100 | abi=ucrt_sdk_header | syswow64Ret=0B)
+using TFn_atoflt_l = int(__cdecl*)(_CRT_FLOAT* result, const char* text, _locale_t locale);
 [[nodiscard]] inline std::expected<TFn_atoflt_l, LoadError> Resolve_atoflt_l() noexcept
 {
     static std::atomic<void*> s_cache{ nullptr };
     return ResolveLayerExportCached<TFn_atoflt_l>(s_cache, ModuleName, "_atoflt_l");
 }
-[[nodiscard]] inline std::expected<std::int32_t, LoadError> Invoke_atoflt_l(void* result, const char* string, void* locale) noexcept
+[[nodiscard]] inline std::expected<int, LoadError> Invoke_atoflt_l(_CRT_FLOAT* result, const char* text, _locale_t locale) noexcept
 {
     const auto fn = Resolve_atoflt_l();
     if (!fn)
     {
         return std::unexpected{ fn.error() };
     }
-    return (*fn)(result, string, locale);
+    return (*fn)(result, text, locale);
 }
 /// @brief Dynamic wrapper for `_atoi64` (ord=158 | minBuild=26100 | abi=ucrt_sdk_header | syswow64Ret=0B).
 using TFn_atoi64 = std::int64_t(__cdecl*)(const char* string);
@@ -5059,53 +5064,53 @@ using TFn_atoi64 = std::int64_t(__cdecl*)(const char* string);
     }
     return (*fn)(string);
 }
-/// @brief Dynamic wrapper for `_atoi64_l` (ord=159 | minBuild=26100 | abi=ucrt_sdk_header | syswow64Ret=0B).
-using TFn_atoi64_l = std::int64_t(__cdecl*)(const char* string, void* locale);
+/// @brief Converts the leading decimal integer in a narrow string to a signed 64-bit integer. A null locale uses the current CRT setting. (ord=159 | minBuild=26100 | abi=ucrt_sdk_header | syswow64Ret=0B)
+using TFn_atoi64_l = std::int64_t(__cdecl*)(const char* text, _locale_t locale);
 [[nodiscard]] inline std::expected<TFn_atoi64_l, LoadError> Resolve_atoi64_l() noexcept
 {
     static std::atomic<void*> s_cache{ nullptr };
     return ResolveLayerExportCached<TFn_atoi64_l>(s_cache, ModuleName, "_atoi64_l");
 }
-[[nodiscard]] inline std::expected<std::int64_t, LoadError> Invoke_atoi64_l(const char* string, void* locale) noexcept
+[[nodiscard]] inline std::expected<std::int64_t, LoadError> Invoke_atoi64_l(const char* text, _locale_t locale) noexcept
 {
     const auto fn = Resolve_atoi64_l();
     if (!fn)
     {
         return std::unexpected{ fn.error() };
     }
-    return (*fn)(string, locale);
+    return (*fn)(text, locale);
 }
-/// @brief Dynamic wrapper for `_atoi_l` (ord=160 | minBuild=26100 | abi=ucrt_sdk_header | syswow64Ret=0B).
-using TFn_atoi_l = std::int32_t(__cdecl*)(const char* string, void* locale);
+/// @brief Converts the leading decimal integer in a narrow string to an int. A null locale uses the current CRT setting. (ord=160 | minBuild=26100 | abi=ucrt_sdk_header | syswow64Ret=0B)
+using TFn_atoi_l = int(__cdecl*)(const char* text, _locale_t locale);
 [[nodiscard]] inline std::expected<TFn_atoi_l, LoadError> Resolve_atoi_l() noexcept
 {
     static std::atomic<void*> s_cache{ nullptr };
     return ResolveLayerExportCached<TFn_atoi_l>(s_cache, ModuleName, "_atoi_l");
 }
-[[nodiscard]] inline std::expected<std::int32_t, LoadError> Invoke_atoi_l(const char* string, void* locale) noexcept
+[[nodiscard]] inline std::expected<int, LoadError> Invoke_atoi_l(const char* text, _locale_t locale) noexcept
 {
     const auto fn = Resolve_atoi_l();
     if (!fn)
     {
         return std::unexpected{ fn.error() };
     }
-    return (*fn)(string, locale);
+    return (*fn)(text, locale);
 }
-/// @brief Dynamic wrapper for `_atol_l` (ord=161 | minBuild=26100 | abi=ucrt_sdk_header | syswow64Ret=0B).
-using TFn_atol_l = std::int32_t(__cdecl*)(const char* string, void* locale);
+/// @brief Converts the leading decimal integer in a narrow string to a long. A null locale uses the current CRT setting. (ord=161 | minBuild=26100 | abi=ucrt_sdk_header | syswow64Ret=0B)
+using TFn_atol_l = long(__cdecl*)(const char* text, _locale_t locale);
 [[nodiscard]] inline std::expected<TFn_atol_l, LoadError> Resolve_atol_l() noexcept
 {
     static std::atomic<void*> s_cache{ nullptr };
     return ResolveLayerExportCached<TFn_atol_l>(s_cache, ModuleName, "_atol_l");
 }
-[[nodiscard]] inline std::expected<std::int32_t, LoadError> Invoke_atol_l(const char* string, void* locale) noexcept
+[[nodiscard]] inline std::expected<long, LoadError> Invoke_atol_l(const char* text, _locale_t locale) noexcept
 {
     const auto fn = Resolve_atol_l();
     if (!fn)
     {
         return std::unexpected{ fn.error() };
     }
-    return (*fn)(string, locale);
+    return (*fn)(text, locale);
 }
 /// @brief Dynamic wrapper for `_atoldbl` (ord=162 | minBuild=26100 | abi=ucrt_sdk_header | syswow64Ret=0B).
 using TFn_atoldbl = std::int32_t(__cdecl*)(void* result, char* string);
@@ -5123,37 +5128,37 @@ using TFn_atoldbl = std::int32_t(__cdecl*)(void* result, char* string);
     }
     return (*fn)(result, string);
 }
-/// @brief Dynamic wrapper for `_atoldbl_l` (ord=163 | minBuild=26100 | abi=ucrt_sdk_header | syswow64Ret=0B).
-using TFn_atoldbl_l = std::int32_t(__cdecl*)(void* result, char* string, void* locale);
+/// @brief Converts a narrow decimal string to a extended-precision value using the locale's decimal separator. A null locale uses the current CRT setting. (ord=163 | minBuild=26100 | abi=ucrt_sdk_header | syswow64Ret=0B)
+using TFn_atoldbl_l = int(__cdecl*)(_LDOUBLE* result, char* text, _locale_t locale);
 [[nodiscard]] inline std::expected<TFn_atoldbl_l, LoadError> Resolve_atoldbl_l() noexcept
 {
     static std::atomic<void*> s_cache{ nullptr };
     return ResolveLayerExportCached<TFn_atoldbl_l>(s_cache, ModuleName, "_atoldbl_l");
 }
-[[nodiscard]] inline std::expected<std::int32_t, LoadError> Invoke_atoldbl_l(void* result, char* string, void* locale) noexcept
+[[nodiscard]] inline std::expected<int, LoadError> Invoke_atoldbl_l(_LDOUBLE* result, char* text, _locale_t locale) noexcept
 {
     const auto fn = Resolve_atoldbl_l();
     if (!fn)
     {
         return std::unexpected{ fn.error() };
     }
-    return (*fn)(result, string, locale);
+    return (*fn)(result, text, locale);
 }
-/// @brief Dynamic wrapper for `_atoll_l` (ord=164 | minBuild=26100 | abi=ucrt_sdk_header | syswow64Ret=0B).
-using TFn_atoll_l = std::int64_t(__cdecl*)(const char* string, void* locale);
+/// @brief Converts the leading decimal integer in a narrow string to a long long. A null locale uses the current CRT setting. (ord=164 | minBuild=26100 | abi=ucrt_sdk_header | syswow64Ret=0B)
+using TFn_atoll_l = long long(__cdecl*)(const char* text, _locale_t locale);
 [[nodiscard]] inline std::expected<TFn_atoll_l, LoadError> Resolve_atoll_l() noexcept
 {
     static std::atomic<void*> s_cache{ nullptr };
     return ResolveLayerExportCached<TFn_atoll_l>(s_cache, ModuleName, "_atoll_l");
 }
-[[nodiscard]] inline std::expected<std::int64_t, LoadError> Invoke_atoll_l(const char* string, void* locale) noexcept
+[[nodiscard]] inline std::expected<long long, LoadError> Invoke_atoll_l(const char* text, _locale_t locale) noexcept
 {
     const auto fn = Resolve_atoll_l();
     if (!fn)
     {
         return std::unexpected{ fn.error() };
     }
-    return (*fn)(string, locale);
+    return (*fn)(text, locale);
 }
 /// @brief Dynamic wrapper for `_beep` (ord=165 | minBuild=26100 | abi=ucrt_sdk_header | syswow64Ret=0B).
 using TFn_beep = void(__cdecl*)(std::uint32_t frequency, std::uint32_t duration);
@@ -5734,21 +5739,21 @@ using TFn_creat = std::int32_t(__cdecl*)(const char* fileName, std::int32_t perm
     }
     return (*fn)(fileName, permissionMode);
 }
-/// @brief Dynamic wrapper for `_create_locale` (ord=201 | minBuild=26100 | abi=ucrt_sdk_header | syswow64Ret=0B).
-using TFn_create_locale = void*(__cdecl*)(std::int32_t category, const char* locale);
+/// @brief Creates an independent CRT locale for the requested category using a narrow locale name. (ord=201 | minBuild=26100 | abi=ucrt_sdk_header | syswow64Ret=0B)
+using TFn_create_locale = _locale_t(__cdecl*)(int category, const char* localeName);
 [[nodiscard]] inline std::expected<TFn_create_locale, LoadError> Resolve_create_locale() noexcept
 {
     static std::atomic<void*> s_cache{ nullptr };
     return ResolveLayerExportCached<TFn_create_locale>(s_cache, ModuleName, "_create_locale");
 }
-[[nodiscard]] inline std::expected<void*, LoadError> Invoke_create_locale(std::int32_t category, const char* locale) noexcept
+[[nodiscard]] inline std::expected<_locale_t, LoadError> Invoke_create_locale(int category, const char* localeName) noexcept
 {
     const auto fn = Resolve_create_locale();
     if (!fn)
     {
         return std::unexpected{ fn.error() };
     }
-    return (*fn)(category, locale);
+    return (*fn)(category, localeName);
 }
 /// @brief Dynamic wrapper for `_crt_at_quick_exit` (ord=202 | minBuild=26100 | abi=ucrt_sdk_header | syswow64Ret=0B).
 using TFn_crt_at_quick_exit = std::int32_t(__cdecl*)(void* function);
@@ -7199,14 +7204,14 @@ using TFn_free_base = void(__cdecl*)(void* block);
     (*fn)(block);
     return {};
 }
-/// @brief Dynamic wrapper for `_free_locale` (ord=292 | minBuild=26100 | abi=ucrt_sdk_header | syswow64Ret=0B).
-using TFn_free_locale = void(__cdecl*)(void* locale);
+/// @brief Releases the caller's reference to a CRT locale obtained from a locale creation or snapshot function. (ord=292 | minBuild=26100 | abi=ucrt_sdk_header | syswow64Ret=0B)
+using TFn_free_locale = void(__cdecl*)(_locale_t locale);
 [[nodiscard]] inline std::expected<TFn_free_locale, LoadError> Resolve_free_locale() noexcept
 {
     static std::atomic<void*> s_cache{ nullptr };
     return ResolveLayerExportCached<TFn_free_locale>(s_cache, ModuleName, "_free_locale");
 }
-[[nodiscard]] inline std::expected<void, LoadError> Invoke_free_locale(void* locale) noexcept
+[[nodiscard]] inline std::expected<void, LoadError> Invoke_free_locale(_locale_t locale) noexcept
 {
     const auto fn = Resolve_free_locale();
     if (!fn)
@@ -7570,14 +7575,14 @@ using TFn_get_FMA3_enable = std::int32_t(__cdecl*)();
     }
     return (*fn)();
 }
-/// @brief Dynamic wrapper for `_get_current_locale` (ord=315 | minBuild=26100 | abi=ucrt_sdk_header | syswow64Ret=0B).
-using TFn_get_current_locale = void*(__cdecl*)();
+/// @brief Acquires an independent reference to the current CRT locale for later explicit-locale operations. (ord=315 | minBuild=26100 | abi=ucrt_sdk_header | syswow64Ret=0B)
+using TFn_get_current_locale = _locale_t(__cdecl*)();
 [[nodiscard]] inline std::expected<TFn_get_current_locale, LoadError> Resolve_get_current_locale() noexcept
 {
     static std::atomic<void*> s_cache{ nullptr };
     return ResolveLayerExportCached<TFn_get_current_locale>(s_cache, ModuleName, "_get_current_locale");
 }
-[[nodiscard]] inline std::expected<void*, LoadError> Invoke_get_current_locale() noexcept
+[[nodiscard]] inline std::expected<_locale_t, LoadError> Invoke_get_current_locale() noexcept
 {
     const auto fn = Resolve_get_current_locale();
     if (!fn)
@@ -8662,37 +8667,37 @@ using TFn_is_exception_typeof = std::int32_t(__cdecl*)(const void* type, void* e
     }
     return (*fn)(type, exceptionPtr);
 }
-/// @brief Dynamic wrapper for `_isalnum_l` (ord=383 | minBuild=26100 | abi=ucrt_sdk_header | syswow64Ret=0B).
-using TFn_isalnum_l = std::int32_t(__cdecl*)(std::int32_t ch, void* locale);
+/// @brief Tests whether the narrow character is a letter or a decimal digit. A null locale uses the current CRT setting. (ord=383 | minBuild=26100 | abi=ucrt_sdk_header | syswow64Ret=0B)
+using TFn_isalnum_l = int(__cdecl*)(int character, _locale_t locale);
 [[nodiscard]] inline std::expected<TFn_isalnum_l, LoadError> Resolve_isalnum_l() noexcept
 {
     static std::atomic<void*> s_cache{ nullptr };
     return ResolveLayerExportCached<TFn_isalnum_l>(s_cache, ModuleName, "_isalnum_l");
 }
-[[nodiscard]] inline std::expected<std::int32_t, LoadError> Invoke_isalnum_l(std::int32_t ch, void* locale) noexcept
+[[nodiscard]] inline std::expected<int, LoadError> Invoke_isalnum_l(int character, _locale_t locale) noexcept
 {
     const auto fn = Resolve_isalnum_l();
     if (!fn)
     {
         return std::unexpected{ fn.error() };
     }
-    return (*fn)(ch, locale);
+    return (*fn)(character, locale);
 }
-/// @brief Dynamic wrapper for `_isalpha_l` (ord=384 | minBuild=26100 | abi=ucrt_sdk_header | syswow64Ret=0B).
-using TFn_isalpha_l = std::int32_t(__cdecl*)(std::int32_t ch, void* locale);
+/// @brief Tests whether the narrow character is a letter in the selected character set. A null locale uses the current CRT setting. (ord=384 | minBuild=26100 | abi=ucrt_sdk_header | syswow64Ret=0B)
+using TFn_isalpha_l = int(__cdecl*)(int character, _locale_t locale);
 [[nodiscard]] inline std::expected<TFn_isalpha_l, LoadError> Resolve_isalpha_l() noexcept
 {
     static std::atomic<void*> s_cache{ nullptr };
     return ResolveLayerExportCached<TFn_isalpha_l>(s_cache, ModuleName, "_isalpha_l");
 }
-[[nodiscard]] inline std::expected<std::int32_t, LoadError> Invoke_isalpha_l(std::int32_t ch, void* locale) noexcept
+[[nodiscard]] inline std::expected<int, LoadError> Invoke_isalpha_l(int character, _locale_t locale) noexcept
 {
     const auto fn = Resolve_isalpha_l();
     if (!fn)
     {
         return std::unexpected{ fn.error() };
     }
-    return (*fn)(ch, locale);
+    return (*fn)(character, locale);
 }
 /// @brief Dynamic wrapper for `_isatty` (ord=385 | minBuild=26100 | abi=ucrt_sdk_header | syswow64Ret=0B).
 using TFn_isatty = std::int32_t(__cdecl*)(std::int32_t fileHandle);
@@ -8710,1061 +8715,1061 @@ using TFn_isatty = std::int32_t(__cdecl*)(std::int32_t fileHandle);
     }
     return (*fn)(fileHandle);
 }
-/// @brief Dynamic wrapper for `_isblank_l` (ord=386 | minBuild=26100 | abi=ucrt_sdk_header | syswow64Ret=0B).
-using TFn_isblank_l = std::int32_t(__cdecl*)(std::int32_t ch, void* locale);
+/// @brief Tests whether the narrow character is a horizontal blank. A null locale uses the current CRT setting. (ord=386 | minBuild=26100 | abi=ucrt_sdk_header | syswow64Ret=0B)
+using TFn_isblank_l = int(__cdecl*)(int character, _locale_t locale);
 [[nodiscard]] inline std::expected<TFn_isblank_l, LoadError> Resolve_isblank_l() noexcept
 {
     static std::atomic<void*> s_cache{ nullptr };
     return ResolveLayerExportCached<TFn_isblank_l>(s_cache, ModuleName, "_isblank_l");
 }
-[[nodiscard]] inline std::expected<std::int32_t, LoadError> Invoke_isblank_l(std::int32_t ch, void* locale) noexcept
+[[nodiscard]] inline std::expected<int, LoadError> Invoke_isblank_l(int character, _locale_t locale) noexcept
 {
     const auto fn = Resolve_isblank_l();
     if (!fn)
     {
         return std::unexpected{ fn.error() };
     }
-    return (*fn)(ch, locale);
+    return (*fn)(character, locale);
 }
-/// @brief Dynamic wrapper for `_iscntrl_l` (ord=387 | minBuild=26100 | abi=ucrt_sdk_header | syswow64Ret=0B).
-using TFn_iscntrl_l = std::int32_t(__cdecl*)(std::int32_t ch, void* locale);
+/// @brief Tests whether the narrow character is a control character such as a newline. A null locale uses the current CRT setting. (ord=387 | minBuild=26100 | abi=ucrt_sdk_header | syswow64Ret=0B)
+using TFn_iscntrl_l = int(__cdecl*)(int character, _locale_t locale);
 [[nodiscard]] inline std::expected<TFn_iscntrl_l, LoadError> Resolve_iscntrl_l() noexcept
 {
     static std::atomic<void*> s_cache{ nullptr };
     return ResolveLayerExportCached<TFn_iscntrl_l>(s_cache, ModuleName, "_iscntrl_l");
 }
-[[nodiscard]] inline std::expected<std::int32_t, LoadError> Invoke_iscntrl_l(std::int32_t ch, void* locale) noexcept
+[[nodiscard]] inline std::expected<int, LoadError> Invoke_iscntrl_l(int character, _locale_t locale) noexcept
 {
     const auto fn = Resolve_iscntrl_l();
     if (!fn)
     {
         return std::unexpected{ fn.error() };
     }
-    return (*fn)(ch, locale);
+    return (*fn)(character, locale);
 }
-/// @brief Dynamic wrapper for `_isctype` (ord=388 | minBuild=26100 | abi=ucrt_sdk_header | syswow64Ret=0B).
-using TFn_isctype = std::int32_t(__cdecl*)(std::int32_t ch, std::int32_t type);
+/// @brief Checks a byte or packed character against a caller-selected classification mask. (ord=388 | minBuild=26100 | abi=ucrt_sdk_header | syswow64Ret=0B)
+using TFn_isctype = int(__cdecl*)(int character, int classMask);
 [[nodiscard]] inline std::expected<TFn_isctype, LoadError> Resolve_isctype() noexcept
 {
     static std::atomic<void*> s_cache{ nullptr };
     return ResolveLayerExportCached<TFn_isctype>(s_cache, ModuleName, "_isctype");
 }
-[[nodiscard]] inline std::expected<std::int32_t, LoadError> Invoke_isctype(std::int32_t ch, std::int32_t type) noexcept
+[[nodiscard]] inline std::expected<int, LoadError> Invoke_isctype(int character, int classMask) noexcept
 {
     const auto fn = Resolve_isctype();
     if (!fn)
     {
         return std::unexpected{ fn.error() };
     }
-    return (*fn)(ch, type);
+    return (*fn)(character, classMask);
 }
-/// @brief Dynamic wrapper for `_isctype_l` (ord=389 | minBuild=26100 | abi=ucrt_sdk_header | syswow64Ret=0B).
-using TFn_isctype_l = std::int32_t(__cdecl*)(std::int32_t ch, std::int32_t type, void* locale);
+/// @brief Checks a byte or packed character against a caller-selected classification mask. A null locale uses the current CRT setting. (ord=389 | minBuild=26100 | abi=ucrt_sdk_header | syswow64Ret=0B)
+using TFn_isctype_l = int(__cdecl*)(int character, int classMask, _locale_t locale);
 [[nodiscard]] inline std::expected<TFn_isctype_l, LoadError> Resolve_isctype_l() noexcept
 {
     static std::atomic<void*> s_cache{ nullptr };
     return ResolveLayerExportCached<TFn_isctype_l>(s_cache, ModuleName, "_isctype_l");
 }
-[[nodiscard]] inline std::expected<std::int32_t, LoadError> Invoke_isctype_l(std::int32_t ch, std::int32_t type, void* locale) noexcept
+[[nodiscard]] inline std::expected<int, LoadError> Invoke_isctype_l(int character, int classMask, _locale_t locale) noexcept
 {
     const auto fn = Resolve_isctype_l();
     if (!fn)
     {
         return std::unexpected{ fn.error() };
     }
-    return (*fn)(ch, type, locale);
+    return (*fn)(character, classMask, locale);
 }
-/// @brief Dynamic wrapper for `_isdigit_l` (ord=390 | minBuild=26100 | abi=ucrt_sdk_header | syswow64Ret=0B).
-using TFn_isdigit_l = std::int32_t(__cdecl*)(std::int32_t ch, void* locale);
+/// @brief Tests whether the narrow character is a decimal digit. A null locale uses the current CRT setting. (ord=390 | minBuild=26100 | abi=ucrt_sdk_header | syswow64Ret=0B)
+using TFn_isdigit_l = int(__cdecl*)(int character, _locale_t locale);
 [[nodiscard]] inline std::expected<TFn_isdigit_l, LoadError> Resolve_isdigit_l() noexcept
 {
     static std::atomic<void*> s_cache{ nullptr };
     return ResolveLayerExportCached<TFn_isdigit_l>(s_cache, ModuleName, "_isdigit_l");
 }
-[[nodiscard]] inline std::expected<std::int32_t, LoadError> Invoke_isdigit_l(std::int32_t ch, void* locale) noexcept
+[[nodiscard]] inline std::expected<int, LoadError> Invoke_isdigit_l(int character, _locale_t locale) noexcept
 {
     const auto fn = Resolve_isdigit_l();
     if (!fn)
     {
         return std::unexpected{ fn.error() };
     }
-    return (*fn)(ch, locale);
+    return (*fn)(character, locale);
 }
-/// @brief Dynamic wrapper for `_isgraph_l` (ord=391 | minBuild=26100 | abi=ucrt_sdk_header | syswow64Ret=0B).
-using TFn_isgraph_l = std::int32_t(__cdecl*)(std::int32_t ch, void* locale);
+/// @brief Tests whether the narrow character is a graphic character such as a visible letter, digit or punctuation mark. A null locale uses the current CRT setting. (ord=391 | minBuild=26100 | abi=ucrt_sdk_header | syswow64Ret=0B)
+using TFn_isgraph_l = int(__cdecl*)(int character, _locale_t locale);
 [[nodiscard]] inline std::expected<TFn_isgraph_l, LoadError> Resolve_isgraph_l() noexcept
 {
     static std::atomic<void*> s_cache{ nullptr };
     return ResolveLayerExportCached<TFn_isgraph_l>(s_cache, ModuleName, "_isgraph_l");
 }
-[[nodiscard]] inline std::expected<std::int32_t, LoadError> Invoke_isgraph_l(std::int32_t ch, void* locale) noexcept
+[[nodiscard]] inline std::expected<int, LoadError> Invoke_isgraph_l(int character, _locale_t locale) noexcept
 {
     const auto fn = Resolve_isgraph_l();
     if (!fn)
     {
         return std::unexpected{ fn.error() };
     }
-    return (*fn)(ch, locale);
+    return (*fn)(character, locale);
 }
-/// @brief Dynamic wrapper for `_isleadbyte_l` (ord=392 | minBuild=26100 | abi=ucrt_sdk_header | syswow64Ret=0B).
-using TFn_isleadbyte_l = std::int32_t(__cdecl*)(std::int32_t ch, void* locale);
+/// @brief Tests whether the byte is a lead byte that begins a double-byte character. A null locale uses the current CRT setting. (ord=392 | minBuild=26100 | abi=ucrt_sdk_header | syswow64Ret=0B)
+using TFn_isleadbyte_l = int(__cdecl*)(int byteValue, _locale_t locale);
 [[nodiscard]] inline std::expected<TFn_isleadbyte_l, LoadError> Resolve_isleadbyte_l() noexcept
 {
     static std::atomic<void*> s_cache{ nullptr };
     return ResolveLayerExportCached<TFn_isleadbyte_l>(s_cache, ModuleName, "_isleadbyte_l");
 }
-[[nodiscard]] inline std::expected<std::int32_t, LoadError> Invoke_isleadbyte_l(std::int32_t ch, void* locale) noexcept
+[[nodiscard]] inline std::expected<int, LoadError> Invoke_isleadbyte_l(int byteValue, _locale_t locale) noexcept
 {
     const auto fn = Resolve_isleadbyte_l();
     if (!fn)
     {
         return std::unexpected{ fn.error() };
     }
-    return (*fn)(ch, locale);
+    return (*fn)(byteValue, locale);
 }
-/// @brief Dynamic wrapper for `_islower_l` (ord=393 | minBuild=26100 | abi=ucrt_sdk_header | syswow64Ret=0B).
-using TFn_islower_l = std::int32_t(__cdecl*)(std::int32_t ch, void* locale);
+/// @brief Tests whether the narrow character is a lowercase letter. A null locale uses the current CRT setting. (ord=393 | minBuild=26100 | abi=ucrt_sdk_header | syswow64Ret=0B)
+using TFn_islower_l = int(__cdecl*)(int character, _locale_t locale);
 [[nodiscard]] inline std::expected<TFn_islower_l, LoadError> Resolve_islower_l() noexcept
 {
     static std::atomic<void*> s_cache{ nullptr };
     return ResolveLayerExportCached<TFn_islower_l>(s_cache, ModuleName, "_islower_l");
 }
-[[nodiscard]] inline std::expected<std::int32_t, LoadError> Invoke_islower_l(std::int32_t ch, void* locale) noexcept
+[[nodiscard]] inline std::expected<int, LoadError> Invoke_islower_l(int character, _locale_t locale) noexcept
 {
     const auto fn = Resolve_islower_l();
     if (!fn)
     {
         return std::unexpected{ fn.error() };
     }
-    return (*fn)(ch, locale);
+    return (*fn)(character, locale);
 }
-/// @brief Dynamic wrapper for `_ismbbalnum` (ord=394 | minBuild=26100 | abi=ucrt_sdk_header | syswow64Ret=0B).
-using TFn_ismbbalnum = std::int32_t(__cdecl*)(std::uint32_t ch);
+/// @brief Tests whether the individual code-page byte is a letter or a decimal digit. (ord=394 | minBuild=26100 | abi=ucrt_sdk_header | syswow64Ret=0B)
+using TFn_ismbbalnum = int(__cdecl*)(unsigned int byteValue);
 [[nodiscard]] inline std::expected<TFn_ismbbalnum, LoadError> Resolve_ismbbalnum() noexcept
 {
     static std::atomic<void*> s_cache{ nullptr };
     return ResolveLayerExportCached<TFn_ismbbalnum>(s_cache, ModuleName, "_ismbbalnum");
 }
-[[nodiscard]] inline std::expected<std::int32_t, LoadError> Invoke_ismbbalnum(std::uint32_t ch) noexcept
+[[nodiscard]] inline std::expected<int, LoadError> Invoke_ismbbalnum(unsigned int byteValue) noexcept
 {
     const auto fn = Resolve_ismbbalnum();
     if (!fn)
     {
         return std::unexpected{ fn.error() };
     }
-    return (*fn)(ch);
+    return (*fn)(byteValue);
 }
-/// @brief Dynamic wrapper for `_ismbbalnum_l` (ord=395 | minBuild=26100 | abi=ucrt_sdk_header | syswow64Ret=0B).
-using TFn_ismbbalnum_l = std::int32_t(__cdecl*)(std::uint32_t ch, void* locale);
+/// @brief Tests whether the individual code-page byte is a letter or a decimal digit. A null locale uses the current CRT setting. (ord=395 | minBuild=26100 | abi=ucrt_sdk_header | syswow64Ret=0B)
+using TFn_ismbbalnum_l = int(__cdecl*)(unsigned int byteValue, _locale_t locale);
 [[nodiscard]] inline std::expected<TFn_ismbbalnum_l, LoadError> Resolve_ismbbalnum_l() noexcept
 {
     static std::atomic<void*> s_cache{ nullptr };
     return ResolveLayerExportCached<TFn_ismbbalnum_l>(s_cache, ModuleName, "_ismbbalnum_l");
 }
-[[nodiscard]] inline std::expected<std::int32_t, LoadError> Invoke_ismbbalnum_l(std::uint32_t ch, void* locale) noexcept
+[[nodiscard]] inline std::expected<int, LoadError> Invoke_ismbbalnum_l(unsigned int byteValue, _locale_t locale) noexcept
 {
     const auto fn = Resolve_ismbbalnum_l();
     if (!fn)
     {
         return std::unexpected{ fn.error() };
     }
-    return (*fn)(ch, locale);
+    return (*fn)(byteValue, locale);
 }
-/// @brief Dynamic wrapper for `_ismbbalpha` (ord=396 | minBuild=26100 | abi=ucrt_sdk_header | syswow64Ret=0B).
-using TFn_ismbbalpha = std::int32_t(__cdecl*)(std::uint32_t ch);
+/// @brief Tests whether the individual code-page byte is a letter in the selected character set. (ord=396 | minBuild=26100 | abi=ucrt_sdk_header | syswow64Ret=0B)
+using TFn_ismbbalpha = int(__cdecl*)(unsigned int byteValue);
 [[nodiscard]] inline std::expected<TFn_ismbbalpha, LoadError> Resolve_ismbbalpha() noexcept
 {
     static std::atomic<void*> s_cache{ nullptr };
     return ResolveLayerExportCached<TFn_ismbbalpha>(s_cache, ModuleName, "_ismbbalpha");
 }
-[[nodiscard]] inline std::expected<std::int32_t, LoadError> Invoke_ismbbalpha(std::uint32_t ch) noexcept
+[[nodiscard]] inline std::expected<int, LoadError> Invoke_ismbbalpha(unsigned int byteValue) noexcept
 {
     const auto fn = Resolve_ismbbalpha();
     if (!fn)
     {
         return std::unexpected{ fn.error() };
     }
-    return (*fn)(ch);
+    return (*fn)(byteValue);
 }
-/// @brief Dynamic wrapper for `_ismbbalpha_l` (ord=397 | minBuild=26100 | abi=ucrt_sdk_header | syswow64Ret=0B).
-using TFn_ismbbalpha_l = std::int32_t(__cdecl*)(std::uint32_t ch, void* locale);
+/// @brief Tests whether the individual code-page byte is a letter in the selected character set. A null locale uses the current CRT setting. (ord=397 | minBuild=26100 | abi=ucrt_sdk_header | syswow64Ret=0B)
+using TFn_ismbbalpha_l = int(__cdecl*)(unsigned int byteValue, _locale_t locale);
 [[nodiscard]] inline std::expected<TFn_ismbbalpha_l, LoadError> Resolve_ismbbalpha_l() noexcept
 {
     static std::atomic<void*> s_cache{ nullptr };
     return ResolveLayerExportCached<TFn_ismbbalpha_l>(s_cache, ModuleName, "_ismbbalpha_l");
 }
-[[nodiscard]] inline std::expected<std::int32_t, LoadError> Invoke_ismbbalpha_l(std::uint32_t ch, void* locale) noexcept
+[[nodiscard]] inline std::expected<int, LoadError> Invoke_ismbbalpha_l(unsigned int byteValue, _locale_t locale) noexcept
 {
     const auto fn = Resolve_ismbbalpha_l();
     if (!fn)
     {
         return std::unexpected{ fn.error() };
     }
-    return (*fn)(ch, locale);
+    return (*fn)(byteValue, locale);
 }
-/// @brief Dynamic wrapper for `_ismbbblank` (ord=398 | minBuild=26100 | abi=ucrt_sdk_header | syswow64Ret=0B).
-using TFn_ismbbblank = std::int32_t(__cdecl*)(std::uint32_t ch);
+/// @brief Tests whether the individual code-page byte is a blank according to the code page's single-byte table. (ord=398 | minBuild=26100 | abi=ucrt_sdk_header | syswow64Ret=0B)
+using TFn_ismbbblank = int(__cdecl*)(unsigned int byteValue);
 [[nodiscard]] inline std::expected<TFn_ismbbblank, LoadError> Resolve_ismbbblank() noexcept
 {
     static std::atomic<void*> s_cache{ nullptr };
     return ResolveLayerExportCached<TFn_ismbbblank>(s_cache, ModuleName, "_ismbbblank");
 }
-[[nodiscard]] inline std::expected<std::int32_t, LoadError> Invoke_ismbbblank(std::uint32_t ch) noexcept
+[[nodiscard]] inline std::expected<int, LoadError> Invoke_ismbbblank(unsigned int byteValue) noexcept
 {
     const auto fn = Resolve_ismbbblank();
     if (!fn)
     {
         return std::unexpected{ fn.error() };
     }
-    return (*fn)(ch);
+    return (*fn)(byteValue);
 }
-/// @brief Dynamic wrapper for `_ismbbblank_l` (ord=399 | minBuild=26100 | abi=ucrt_sdk_header | syswow64Ret=0B).
-using TFn_ismbbblank_l = std::int32_t(__cdecl*)(std::uint32_t ch, void* locale);
+/// @brief Tests whether the individual code-page byte is a blank according to the code page's single-byte table. A null locale uses the current CRT setting. (ord=399 | minBuild=26100 | abi=ucrt_sdk_header | syswow64Ret=0B)
+using TFn_ismbbblank_l = int(__cdecl*)(unsigned int byteValue, _locale_t locale);
 [[nodiscard]] inline std::expected<TFn_ismbbblank_l, LoadError> Resolve_ismbbblank_l() noexcept
 {
     static std::atomic<void*> s_cache{ nullptr };
     return ResolveLayerExportCached<TFn_ismbbblank_l>(s_cache, ModuleName, "_ismbbblank_l");
 }
-[[nodiscard]] inline std::expected<std::int32_t, LoadError> Invoke_ismbbblank_l(std::uint32_t ch, void* locale) noexcept
+[[nodiscard]] inline std::expected<int, LoadError> Invoke_ismbbblank_l(unsigned int byteValue, _locale_t locale) noexcept
 {
     const auto fn = Resolve_ismbbblank_l();
     if (!fn)
     {
         return std::unexpected{ fn.error() };
     }
-    return (*fn)(ch, locale);
+    return (*fn)(byteValue, locale);
 }
-/// @brief Dynamic wrapper for `_ismbbgraph` (ord=400 | minBuild=26100 | abi=ucrt_sdk_header | syswow64Ret=0B).
-using TFn_ismbbgraph = std::int32_t(__cdecl*)(std::uint32_t ch);
+/// @brief Tests whether the individual code-page byte is a graphic character such as a visible letter, digit or punctuation mark. (ord=400 | minBuild=26100 | abi=ucrt_sdk_header | syswow64Ret=0B)
+using TFn_ismbbgraph = int(__cdecl*)(unsigned int byteValue);
 [[nodiscard]] inline std::expected<TFn_ismbbgraph, LoadError> Resolve_ismbbgraph() noexcept
 {
     static std::atomic<void*> s_cache{ nullptr };
     return ResolveLayerExportCached<TFn_ismbbgraph>(s_cache, ModuleName, "_ismbbgraph");
 }
-[[nodiscard]] inline std::expected<std::int32_t, LoadError> Invoke_ismbbgraph(std::uint32_t ch) noexcept
+[[nodiscard]] inline std::expected<int, LoadError> Invoke_ismbbgraph(unsigned int byteValue) noexcept
 {
     const auto fn = Resolve_ismbbgraph();
     if (!fn)
     {
         return std::unexpected{ fn.error() };
     }
-    return (*fn)(ch);
+    return (*fn)(byteValue);
 }
-/// @brief Dynamic wrapper for `_ismbbgraph_l` (ord=401 | minBuild=26100 | abi=ucrt_sdk_header | syswow64Ret=0B).
-using TFn_ismbbgraph_l = std::int32_t(__cdecl*)(std::uint32_t ch, void* locale);
+/// @brief Tests whether the individual code-page byte is a graphic character such as a visible letter, digit or punctuation mark. A null locale uses the current CRT setting. (ord=401 | minBuild=26100 | abi=ucrt_sdk_header | syswow64Ret=0B)
+using TFn_ismbbgraph_l = int(__cdecl*)(unsigned int byteValue, _locale_t locale);
 [[nodiscard]] inline std::expected<TFn_ismbbgraph_l, LoadError> Resolve_ismbbgraph_l() noexcept
 {
     static std::atomic<void*> s_cache{ nullptr };
     return ResolveLayerExportCached<TFn_ismbbgraph_l>(s_cache, ModuleName, "_ismbbgraph_l");
 }
-[[nodiscard]] inline std::expected<std::int32_t, LoadError> Invoke_ismbbgraph_l(std::uint32_t ch, void* locale) noexcept
+[[nodiscard]] inline std::expected<int, LoadError> Invoke_ismbbgraph_l(unsigned int byteValue, _locale_t locale) noexcept
 {
     const auto fn = Resolve_ismbbgraph_l();
     if (!fn)
     {
         return std::unexpected{ fn.error() };
     }
-    return (*fn)(ch, locale);
+    return (*fn)(byteValue, locale);
 }
-/// @brief Dynamic wrapper for `_ismbbkalnum` (ord=402 | minBuild=26100 | abi=ucrt_sdk_header | syswow64Ret=0B).
-using TFn_ismbbkalnum = std::int32_t(__cdecl*)(std::uint32_t ch);
+/// @brief Tests whether the individual code-page byte is a single-byte katakana letter, excluding katakana punctuation. (ord=402 | minBuild=26100 | abi=ucrt_sdk_header | syswow64Ret=0B)
+using TFn_ismbbkalnum = int(__cdecl*)(unsigned int byteValue);
 [[nodiscard]] inline std::expected<TFn_ismbbkalnum, LoadError> Resolve_ismbbkalnum() noexcept
 {
     static std::atomic<void*> s_cache{ nullptr };
     return ResolveLayerExportCached<TFn_ismbbkalnum>(s_cache, ModuleName, "_ismbbkalnum");
 }
-[[nodiscard]] inline std::expected<std::int32_t, LoadError> Invoke_ismbbkalnum(std::uint32_t ch) noexcept
+[[nodiscard]] inline std::expected<int, LoadError> Invoke_ismbbkalnum(unsigned int byteValue) noexcept
 {
     const auto fn = Resolve_ismbbkalnum();
     if (!fn)
     {
         return std::unexpected{ fn.error() };
     }
-    return (*fn)(ch);
+    return (*fn)(byteValue);
 }
-/// @brief Dynamic wrapper for `_ismbbkalnum_l` (ord=403 | minBuild=26100 | abi=ucrt_sdk_header | syswow64Ret=0B).
-using TFn_ismbbkalnum_l = std::int32_t(__cdecl*)(std::uint32_t ch, void* locale);
+/// @brief Tests whether the individual code-page byte is a single-byte katakana letter, excluding katakana punctuation. A null locale uses the current CRT setting. (ord=403 | minBuild=26100 | abi=ucrt_sdk_header | syswow64Ret=0B)
+using TFn_ismbbkalnum_l = int(__cdecl*)(unsigned int byteValue, _locale_t locale);
 [[nodiscard]] inline std::expected<TFn_ismbbkalnum_l, LoadError> Resolve_ismbbkalnum_l() noexcept
 {
     static std::atomic<void*> s_cache{ nullptr };
     return ResolveLayerExportCached<TFn_ismbbkalnum_l>(s_cache, ModuleName, "_ismbbkalnum_l");
 }
-[[nodiscard]] inline std::expected<std::int32_t, LoadError> Invoke_ismbbkalnum_l(std::uint32_t ch, void* locale) noexcept
+[[nodiscard]] inline std::expected<int, LoadError> Invoke_ismbbkalnum_l(unsigned int byteValue, _locale_t locale) noexcept
 {
     const auto fn = Resolve_ismbbkalnum_l();
     if (!fn)
     {
         return std::unexpected{ fn.error() };
     }
-    return (*fn)(ch, locale);
+    return (*fn)(byteValue, locale);
 }
-/// @brief Dynamic wrapper for `_ismbbkana` (ord=404 | minBuild=26100 | abi=ucrt_sdk_header | syswow64Ret=0B).
-using TFn_ismbbkana = std::int32_t(__cdecl*)(std::uint32_t ch);
+/// @brief Tests whether the individual code-page byte is a single-byte katakana character or associated punctuation. (ord=404 | minBuild=26100 | abi=ucrt_sdk_header | syswow64Ret=0B)
+using TFn_ismbbkana = int(__cdecl*)(unsigned int byteValue);
 [[nodiscard]] inline std::expected<TFn_ismbbkana, LoadError> Resolve_ismbbkana() noexcept
 {
     static std::atomic<void*> s_cache{ nullptr };
     return ResolveLayerExportCached<TFn_ismbbkana>(s_cache, ModuleName, "_ismbbkana");
 }
-[[nodiscard]] inline std::expected<std::int32_t, LoadError> Invoke_ismbbkana(std::uint32_t ch) noexcept
+[[nodiscard]] inline std::expected<int, LoadError> Invoke_ismbbkana(unsigned int byteValue) noexcept
 {
     const auto fn = Resolve_ismbbkana();
     if (!fn)
     {
         return std::unexpected{ fn.error() };
     }
-    return (*fn)(ch);
+    return (*fn)(byteValue);
 }
-/// @brief Dynamic wrapper for `_ismbbkana_l` (ord=405 | minBuild=26100 | abi=ucrt_sdk_header | syswow64Ret=0B).
-using TFn_ismbbkana_l = std::int32_t(__cdecl*)(std::uint32_t ch, void* locale);
+/// @brief Tests whether the individual code-page byte is a single-byte katakana character or associated punctuation. A null locale uses the current CRT setting. (ord=405 | minBuild=26100 | abi=ucrt_sdk_header | syswow64Ret=0B)
+using TFn_ismbbkana_l = int(__cdecl*)(unsigned int byteValue, _locale_t locale);
 [[nodiscard]] inline std::expected<TFn_ismbbkana_l, LoadError> Resolve_ismbbkana_l() noexcept
 {
     static std::atomic<void*> s_cache{ nullptr };
     return ResolveLayerExportCached<TFn_ismbbkana_l>(s_cache, ModuleName, "_ismbbkana_l");
 }
-[[nodiscard]] inline std::expected<std::int32_t, LoadError> Invoke_ismbbkana_l(std::uint32_t ch, void* locale) noexcept
+[[nodiscard]] inline std::expected<int, LoadError> Invoke_ismbbkana_l(unsigned int byteValue, _locale_t locale) noexcept
 {
     const auto fn = Resolve_ismbbkana_l();
     if (!fn)
     {
         return std::unexpected{ fn.error() };
     }
-    return (*fn)(ch, locale);
+    return (*fn)(byteValue, locale);
 }
-/// @brief Dynamic wrapper for `_ismbbkprint` (ord=406 | minBuild=26100 | abi=ucrt_sdk_header | syswow64Ret=0B).
-using TFn_ismbbkprint = std::int32_t(__cdecl*)(std::uint32_t ch);
+/// @brief Tests whether the individual code-page byte is printable single-byte katakana text or punctuation. (ord=406 | minBuild=26100 | abi=ucrt_sdk_header | syswow64Ret=0B)
+using TFn_ismbbkprint = int(__cdecl*)(unsigned int byteValue);
 [[nodiscard]] inline std::expected<TFn_ismbbkprint, LoadError> Resolve_ismbbkprint() noexcept
 {
     static std::atomic<void*> s_cache{ nullptr };
     return ResolveLayerExportCached<TFn_ismbbkprint>(s_cache, ModuleName, "_ismbbkprint");
 }
-[[nodiscard]] inline std::expected<std::int32_t, LoadError> Invoke_ismbbkprint(std::uint32_t ch) noexcept
+[[nodiscard]] inline std::expected<int, LoadError> Invoke_ismbbkprint(unsigned int byteValue) noexcept
 {
     const auto fn = Resolve_ismbbkprint();
     if (!fn)
     {
         return std::unexpected{ fn.error() };
     }
-    return (*fn)(ch);
+    return (*fn)(byteValue);
 }
-/// @brief Dynamic wrapper for `_ismbbkprint_l` (ord=407 | minBuild=26100 | abi=ucrt_sdk_header | syswow64Ret=0B).
-using TFn_ismbbkprint_l = std::int32_t(__cdecl*)(std::uint32_t ch, void* locale);
+/// @brief Tests whether the individual code-page byte is printable single-byte katakana text or punctuation. A null locale uses the current CRT setting. (ord=407 | minBuild=26100 | abi=ucrt_sdk_header | syswow64Ret=0B)
+using TFn_ismbbkprint_l = int(__cdecl*)(unsigned int byteValue, _locale_t locale);
 [[nodiscard]] inline std::expected<TFn_ismbbkprint_l, LoadError> Resolve_ismbbkprint_l() noexcept
 {
     static std::atomic<void*> s_cache{ nullptr };
     return ResolveLayerExportCached<TFn_ismbbkprint_l>(s_cache, ModuleName, "_ismbbkprint_l");
 }
-[[nodiscard]] inline std::expected<std::int32_t, LoadError> Invoke_ismbbkprint_l(std::uint32_t ch, void* locale) noexcept
+[[nodiscard]] inline std::expected<int, LoadError> Invoke_ismbbkprint_l(unsigned int byteValue, _locale_t locale) noexcept
 {
     const auto fn = Resolve_ismbbkprint_l();
     if (!fn)
     {
         return std::unexpected{ fn.error() };
     }
-    return (*fn)(ch, locale);
+    return (*fn)(byteValue, locale);
 }
-/// @brief Dynamic wrapper for `_ismbbkpunct` (ord=408 | minBuild=26100 | abi=ucrt_sdk_header | syswow64Ret=0B).
-using TFn_ismbbkpunct = std::int32_t(__cdecl*)(std::uint32_t ch);
+/// @brief Tests whether the individual code-page byte is a single-byte punctuation mark in the katakana range. (ord=408 | minBuild=26100 | abi=ucrt_sdk_header | syswow64Ret=0B)
+using TFn_ismbbkpunct = int(__cdecl*)(unsigned int byteValue);
 [[nodiscard]] inline std::expected<TFn_ismbbkpunct, LoadError> Resolve_ismbbkpunct() noexcept
 {
     static std::atomic<void*> s_cache{ nullptr };
     return ResolveLayerExportCached<TFn_ismbbkpunct>(s_cache, ModuleName, "_ismbbkpunct");
 }
-[[nodiscard]] inline std::expected<std::int32_t, LoadError> Invoke_ismbbkpunct(std::uint32_t ch) noexcept
+[[nodiscard]] inline std::expected<int, LoadError> Invoke_ismbbkpunct(unsigned int byteValue) noexcept
 {
     const auto fn = Resolve_ismbbkpunct();
     if (!fn)
     {
         return std::unexpected{ fn.error() };
     }
-    return (*fn)(ch);
+    return (*fn)(byteValue);
 }
-/// @brief Dynamic wrapper for `_ismbbkpunct_l` (ord=409 | minBuild=26100 | abi=ucrt_sdk_header | syswow64Ret=0B).
-using TFn_ismbbkpunct_l = std::int32_t(__cdecl*)(std::uint32_t ch, void* locale);
+/// @brief Tests whether the individual code-page byte is a single-byte punctuation mark in the katakana range. A null locale uses the current CRT setting. (ord=409 | minBuild=26100 | abi=ucrt_sdk_header | syswow64Ret=0B)
+using TFn_ismbbkpunct_l = int(__cdecl*)(unsigned int byteValue, _locale_t locale);
 [[nodiscard]] inline std::expected<TFn_ismbbkpunct_l, LoadError> Resolve_ismbbkpunct_l() noexcept
 {
     static std::atomic<void*> s_cache{ nullptr };
     return ResolveLayerExportCached<TFn_ismbbkpunct_l>(s_cache, ModuleName, "_ismbbkpunct_l");
 }
-[[nodiscard]] inline std::expected<std::int32_t, LoadError> Invoke_ismbbkpunct_l(std::uint32_t ch, void* locale) noexcept
+[[nodiscard]] inline std::expected<int, LoadError> Invoke_ismbbkpunct_l(unsigned int byteValue, _locale_t locale) noexcept
 {
     const auto fn = Resolve_ismbbkpunct_l();
     if (!fn)
     {
         return std::unexpected{ fn.error() };
     }
-    return (*fn)(ch, locale);
+    return (*fn)(byteValue, locale);
 }
-/// @brief Dynamic wrapper for `_ismbblead` (ord=410 | minBuild=26100 | abi=ucrt_sdk_header | syswow64Ret=0B).
-using TFn_ismbblead = std::int32_t(__cdecl*)(std::uint32_t ch);
+/// @brief Tests whether the individual code-page byte is a lead byte that begins a double-byte character. (ord=410 | minBuild=26100 | abi=ucrt_sdk_header | syswow64Ret=0B)
+using TFn_ismbblead = int(__cdecl*)(unsigned int byteValue);
 [[nodiscard]] inline std::expected<TFn_ismbblead, LoadError> Resolve_ismbblead() noexcept
 {
     static std::atomic<void*> s_cache{ nullptr };
     return ResolveLayerExportCached<TFn_ismbblead>(s_cache, ModuleName, "_ismbblead");
 }
-[[nodiscard]] inline std::expected<std::int32_t, LoadError> Invoke_ismbblead(std::uint32_t ch) noexcept
+[[nodiscard]] inline std::expected<int, LoadError> Invoke_ismbblead(unsigned int byteValue) noexcept
 {
     const auto fn = Resolve_ismbblead();
     if (!fn)
     {
         return std::unexpected{ fn.error() };
     }
-    return (*fn)(ch);
+    return (*fn)(byteValue);
 }
-/// @brief Dynamic wrapper for `_ismbblead_l` (ord=411 | minBuild=26100 | abi=ucrt_sdk_header | syswow64Ret=0B).
-using TFn_ismbblead_l = std::int32_t(__cdecl*)(std::uint32_t ch, void* locale);
+/// @brief Tests whether the individual code-page byte is a lead byte that begins a double-byte character. A null locale uses the current CRT setting. (ord=411 | minBuild=26100 | abi=ucrt_sdk_header | syswow64Ret=0B)
+using TFn_ismbblead_l = int(__cdecl*)(unsigned int byteValue, _locale_t locale);
 [[nodiscard]] inline std::expected<TFn_ismbblead_l, LoadError> Resolve_ismbblead_l() noexcept
 {
     static std::atomic<void*> s_cache{ nullptr };
     return ResolveLayerExportCached<TFn_ismbblead_l>(s_cache, ModuleName, "_ismbblead_l");
 }
-[[nodiscard]] inline std::expected<std::int32_t, LoadError> Invoke_ismbblead_l(std::uint32_t ch, void* locale) noexcept
+[[nodiscard]] inline std::expected<int, LoadError> Invoke_ismbblead_l(unsigned int byteValue, _locale_t locale) noexcept
 {
     const auto fn = Resolve_ismbblead_l();
     if (!fn)
     {
         return std::unexpected{ fn.error() };
     }
-    return (*fn)(ch, locale);
+    return (*fn)(byteValue, locale);
 }
-/// @brief Dynamic wrapper for `_ismbbprint` (ord=412 | minBuild=26100 | abi=ucrt_sdk_header | syswow64Ret=0B).
-using TFn_ismbbprint = std::int32_t(__cdecl*)(std::uint32_t ch);
+/// @brief Tests whether the individual code-page byte is a printable character, including a space. (ord=412 | minBuild=26100 | abi=ucrt_sdk_header | syswow64Ret=0B)
+using TFn_ismbbprint = int(__cdecl*)(unsigned int byteValue);
 [[nodiscard]] inline std::expected<TFn_ismbbprint, LoadError> Resolve_ismbbprint() noexcept
 {
     static std::atomic<void*> s_cache{ nullptr };
     return ResolveLayerExportCached<TFn_ismbbprint>(s_cache, ModuleName, "_ismbbprint");
 }
-[[nodiscard]] inline std::expected<std::int32_t, LoadError> Invoke_ismbbprint(std::uint32_t ch) noexcept
+[[nodiscard]] inline std::expected<int, LoadError> Invoke_ismbbprint(unsigned int byteValue) noexcept
 {
     const auto fn = Resolve_ismbbprint();
     if (!fn)
     {
         return std::unexpected{ fn.error() };
     }
-    return (*fn)(ch);
+    return (*fn)(byteValue);
 }
-/// @brief Dynamic wrapper for `_ismbbprint_l` (ord=413 | minBuild=26100 | abi=ucrt_sdk_header | syswow64Ret=0B).
-using TFn_ismbbprint_l = std::int32_t(__cdecl*)(std::uint32_t ch, void* locale);
+/// @brief Tests whether the individual code-page byte is a printable character, including a space. A null locale uses the current CRT setting. (ord=413 | minBuild=26100 | abi=ucrt_sdk_header | syswow64Ret=0B)
+using TFn_ismbbprint_l = int(__cdecl*)(unsigned int byteValue, _locale_t locale);
 [[nodiscard]] inline std::expected<TFn_ismbbprint_l, LoadError> Resolve_ismbbprint_l() noexcept
 {
     static std::atomic<void*> s_cache{ nullptr };
     return ResolveLayerExportCached<TFn_ismbbprint_l>(s_cache, ModuleName, "_ismbbprint_l");
 }
-[[nodiscard]] inline std::expected<std::int32_t, LoadError> Invoke_ismbbprint_l(std::uint32_t ch, void* locale) noexcept
+[[nodiscard]] inline std::expected<int, LoadError> Invoke_ismbbprint_l(unsigned int byteValue, _locale_t locale) noexcept
 {
     const auto fn = Resolve_ismbbprint_l();
     if (!fn)
     {
         return std::unexpected{ fn.error() };
     }
-    return (*fn)(ch, locale);
+    return (*fn)(byteValue, locale);
 }
-/// @brief Dynamic wrapper for `_ismbbpunct` (ord=414 | minBuild=26100 | abi=ucrt_sdk_header | syswow64Ret=0B).
-using TFn_ismbbpunct = std::int32_t(__cdecl*)(std::uint32_t ch);
+/// @brief Tests whether the individual code-page byte is punctuation rather than a letter, digit or space. (ord=414 | minBuild=26100 | abi=ucrt_sdk_header | syswow64Ret=0B)
+using TFn_ismbbpunct = int(__cdecl*)(unsigned int byteValue);
 [[nodiscard]] inline std::expected<TFn_ismbbpunct, LoadError> Resolve_ismbbpunct() noexcept
 {
     static std::atomic<void*> s_cache{ nullptr };
     return ResolveLayerExportCached<TFn_ismbbpunct>(s_cache, ModuleName, "_ismbbpunct");
 }
-[[nodiscard]] inline std::expected<std::int32_t, LoadError> Invoke_ismbbpunct(std::uint32_t ch) noexcept
+[[nodiscard]] inline std::expected<int, LoadError> Invoke_ismbbpunct(unsigned int byteValue) noexcept
 {
     const auto fn = Resolve_ismbbpunct();
     if (!fn)
     {
         return std::unexpected{ fn.error() };
     }
-    return (*fn)(ch);
+    return (*fn)(byteValue);
 }
-/// @brief Dynamic wrapper for `_ismbbpunct_l` (ord=415 | minBuild=26100 | abi=ucrt_sdk_header | syswow64Ret=0B).
-using TFn_ismbbpunct_l = std::int32_t(__cdecl*)(std::uint32_t ch, void* locale);
+/// @brief Tests whether the individual code-page byte is punctuation rather than a letter, digit or space. A null locale uses the current CRT setting. (ord=415 | minBuild=26100 | abi=ucrt_sdk_header | syswow64Ret=0B)
+using TFn_ismbbpunct_l = int(__cdecl*)(unsigned int byteValue, _locale_t locale);
 [[nodiscard]] inline std::expected<TFn_ismbbpunct_l, LoadError> Resolve_ismbbpunct_l() noexcept
 {
     static std::atomic<void*> s_cache{ nullptr };
     return ResolveLayerExportCached<TFn_ismbbpunct_l>(s_cache, ModuleName, "_ismbbpunct_l");
 }
-[[nodiscard]] inline std::expected<std::int32_t, LoadError> Invoke_ismbbpunct_l(std::uint32_t ch, void* locale) noexcept
+[[nodiscard]] inline std::expected<int, LoadError> Invoke_ismbbpunct_l(unsigned int byteValue, _locale_t locale) noexcept
 {
     const auto fn = Resolve_ismbbpunct_l();
     if (!fn)
     {
         return std::unexpected{ fn.error() };
     }
-    return (*fn)(ch, locale);
+    return (*fn)(byteValue, locale);
 }
-/// @brief Dynamic wrapper for `_ismbbtrail` (ord=416 | minBuild=26100 | abi=ucrt_sdk_header | syswow64Ret=0B).
-using TFn_ismbbtrail = std::int32_t(__cdecl*)(std::uint32_t ch);
+/// @brief Tests whether the individual code-page byte is a possible second byte of a double-byte character. (ord=416 | minBuild=26100 | abi=ucrt_sdk_header | syswow64Ret=0B)
+using TFn_ismbbtrail = int(__cdecl*)(unsigned int byteValue);
 [[nodiscard]] inline std::expected<TFn_ismbbtrail, LoadError> Resolve_ismbbtrail() noexcept
 {
     static std::atomic<void*> s_cache{ nullptr };
     return ResolveLayerExportCached<TFn_ismbbtrail>(s_cache, ModuleName, "_ismbbtrail");
 }
-[[nodiscard]] inline std::expected<std::int32_t, LoadError> Invoke_ismbbtrail(std::uint32_t ch) noexcept
+[[nodiscard]] inline std::expected<int, LoadError> Invoke_ismbbtrail(unsigned int byteValue) noexcept
 {
     const auto fn = Resolve_ismbbtrail();
     if (!fn)
     {
         return std::unexpected{ fn.error() };
     }
-    return (*fn)(ch);
+    return (*fn)(byteValue);
 }
-/// @brief Dynamic wrapper for `_ismbbtrail_l` (ord=417 | minBuild=26100 | abi=ucrt_sdk_header | syswow64Ret=0B).
-using TFn_ismbbtrail_l = std::int32_t(__cdecl*)(std::uint32_t ch, void* locale);
+/// @brief Tests whether the individual code-page byte is a possible second byte of a double-byte character. A null locale uses the current CRT setting. (ord=417 | minBuild=26100 | abi=ucrt_sdk_header | syswow64Ret=0B)
+using TFn_ismbbtrail_l = int(__cdecl*)(unsigned int byteValue, _locale_t locale);
 [[nodiscard]] inline std::expected<TFn_ismbbtrail_l, LoadError> Resolve_ismbbtrail_l() noexcept
 {
     static std::atomic<void*> s_cache{ nullptr };
     return ResolveLayerExportCached<TFn_ismbbtrail_l>(s_cache, ModuleName, "_ismbbtrail_l");
 }
-[[nodiscard]] inline std::expected<std::int32_t, LoadError> Invoke_ismbbtrail_l(std::uint32_t ch, void* locale) noexcept
+[[nodiscard]] inline std::expected<int, LoadError> Invoke_ismbbtrail_l(unsigned int byteValue, _locale_t locale) noexcept
 {
     const auto fn = Resolve_ismbbtrail_l();
     if (!fn)
     {
         return std::unexpected{ fn.error() };
     }
-    return (*fn)(ch, locale);
+    return (*fn)(byteValue, locale);
 }
-/// @brief Dynamic wrapper for `_ismbcalnum` (ord=418 | minBuild=26100 | abi=ucrt_sdk_header | syswow64Ret=0B).
-using TFn_ismbcalnum = std::int32_t(__cdecl*)(std::uint32_t ch);
+/// @brief Tests whether the packed multibyte character is a letter or a decimal digit. (ord=418 | minBuild=26100 | abi=ucrt_sdk_header | syswow64Ret=0B)
+using TFn_ismbcalnum = int(__cdecl*)(unsigned int encodedCharacter);
 [[nodiscard]] inline std::expected<TFn_ismbcalnum, LoadError> Resolve_ismbcalnum() noexcept
 {
     static std::atomic<void*> s_cache{ nullptr };
     return ResolveLayerExportCached<TFn_ismbcalnum>(s_cache, ModuleName, "_ismbcalnum");
 }
-[[nodiscard]] inline std::expected<std::int32_t, LoadError> Invoke_ismbcalnum(std::uint32_t ch) noexcept
+[[nodiscard]] inline std::expected<int, LoadError> Invoke_ismbcalnum(unsigned int encodedCharacter) noexcept
 {
     const auto fn = Resolve_ismbcalnum();
     if (!fn)
     {
         return std::unexpected{ fn.error() };
     }
-    return (*fn)(ch);
+    return (*fn)(encodedCharacter);
 }
-/// @brief Dynamic wrapper for `_ismbcalnum_l` (ord=419 | minBuild=26100 | abi=ucrt_sdk_header | syswow64Ret=0B).
-using TFn_ismbcalnum_l = std::int32_t(__cdecl*)(std::uint32_t ch, void* locale);
+/// @brief Tests whether the packed multibyte character is a letter or a decimal digit. A null locale uses the current CRT setting. (ord=419 | minBuild=26100 | abi=ucrt_sdk_header | syswow64Ret=0B)
+using TFn_ismbcalnum_l = int(__cdecl*)(unsigned int encodedCharacter, _locale_t locale);
 [[nodiscard]] inline std::expected<TFn_ismbcalnum_l, LoadError> Resolve_ismbcalnum_l() noexcept
 {
     static std::atomic<void*> s_cache{ nullptr };
     return ResolveLayerExportCached<TFn_ismbcalnum_l>(s_cache, ModuleName, "_ismbcalnum_l");
 }
-[[nodiscard]] inline std::expected<std::int32_t, LoadError> Invoke_ismbcalnum_l(std::uint32_t ch, void* locale) noexcept
+[[nodiscard]] inline std::expected<int, LoadError> Invoke_ismbcalnum_l(unsigned int encodedCharacter, _locale_t locale) noexcept
 {
     const auto fn = Resolve_ismbcalnum_l();
     if (!fn)
     {
         return std::unexpected{ fn.error() };
     }
-    return (*fn)(ch, locale);
+    return (*fn)(encodedCharacter, locale);
 }
-/// @brief Dynamic wrapper for `_ismbcalpha` (ord=420 | minBuild=26100 | abi=ucrt_sdk_header | syswow64Ret=0B).
-using TFn_ismbcalpha = std::int32_t(__cdecl*)(std::uint32_t ch);
+/// @brief Tests whether the packed multibyte character is a letter in the selected character set. (ord=420 | minBuild=26100 | abi=ucrt_sdk_header | syswow64Ret=0B)
+using TFn_ismbcalpha = int(__cdecl*)(unsigned int encodedCharacter);
 [[nodiscard]] inline std::expected<TFn_ismbcalpha, LoadError> Resolve_ismbcalpha() noexcept
 {
     static std::atomic<void*> s_cache{ nullptr };
     return ResolveLayerExportCached<TFn_ismbcalpha>(s_cache, ModuleName, "_ismbcalpha");
 }
-[[nodiscard]] inline std::expected<std::int32_t, LoadError> Invoke_ismbcalpha(std::uint32_t ch) noexcept
+[[nodiscard]] inline std::expected<int, LoadError> Invoke_ismbcalpha(unsigned int encodedCharacter) noexcept
 {
     const auto fn = Resolve_ismbcalpha();
     if (!fn)
     {
         return std::unexpected{ fn.error() };
     }
-    return (*fn)(ch);
+    return (*fn)(encodedCharacter);
 }
-/// @brief Dynamic wrapper for `_ismbcalpha_l` (ord=421 | minBuild=26100 | abi=ucrt_sdk_header | syswow64Ret=0B).
-using TFn_ismbcalpha_l = std::int32_t(__cdecl*)(std::uint32_t ch, void* locale);
+/// @brief Tests whether the packed multibyte character is a letter in the selected character set. A null locale uses the current CRT setting. (ord=421 | minBuild=26100 | abi=ucrt_sdk_header | syswow64Ret=0B)
+using TFn_ismbcalpha_l = int(__cdecl*)(unsigned int encodedCharacter, _locale_t locale);
 [[nodiscard]] inline std::expected<TFn_ismbcalpha_l, LoadError> Resolve_ismbcalpha_l() noexcept
 {
     static std::atomic<void*> s_cache{ nullptr };
     return ResolveLayerExportCached<TFn_ismbcalpha_l>(s_cache, ModuleName, "_ismbcalpha_l");
 }
-[[nodiscard]] inline std::expected<std::int32_t, LoadError> Invoke_ismbcalpha_l(std::uint32_t ch, void* locale) noexcept
+[[nodiscard]] inline std::expected<int, LoadError> Invoke_ismbcalpha_l(unsigned int encodedCharacter, _locale_t locale) noexcept
 {
     const auto fn = Resolve_ismbcalpha_l();
     if (!fn)
     {
         return std::unexpected{ fn.error() };
     }
-    return (*fn)(ch, locale);
+    return (*fn)(encodedCharacter, locale);
 }
-/// @brief Dynamic wrapper for `_ismbcblank` (ord=422 | minBuild=26100 | abi=ucrt_sdk_header | syswow64Ret=0B).
-using TFn_ismbcblank = std::int32_t(__cdecl*)(std::uint32_t ch);
+/// @brief Tests whether the packed multibyte character is a horizontal blank. (ord=422 | minBuild=26100 | abi=ucrt_sdk_header | syswow64Ret=0B)
+using TFn_ismbcblank = int(__cdecl*)(unsigned int encodedCharacter);
 [[nodiscard]] inline std::expected<TFn_ismbcblank, LoadError> Resolve_ismbcblank() noexcept
 {
     static std::atomic<void*> s_cache{ nullptr };
     return ResolveLayerExportCached<TFn_ismbcblank>(s_cache, ModuleName, "_ismbcblank");
 }
-[[nodiscard]] inline std::expected<std::int32_t, LoadError> Invoke_ismbcblank(std::uint32_t ch) noexcept
+[[nodiscard]] inline std::expected<int, LoadError> Invoke_ismbcblank(unsigned int encodedCharacter) noexcept
 {
     const auto fn = Resolve_ismbcblank();
     if (!fn)
     {
         return std::unexpected{ fn.error() };
     }
-    return (*fn)(ch);
+    return (*fn)(encodedCharacter);
 }
-/// @brief Dynamic wrapper for `_ismbcblank_l` (ord=423 | minBuild=26100 | abi=ucrt_sdk_header | syswow64Ret=0B).
-using TFn_ismbcblank_l = std::int32_t(__cdecl*)(std::uint32_t ch, void* locale);
+/// @brief Tests whether the packed multibyte character is a horizontal blank. A null locale uses the current CRT setting. (ord=423 | minBuild=26100 | abi=ucrt_sdk_header | syswow64Ret=0B)
+using TFn_ismbcblank_l = int(__cdecl*)(unsigned int encodedCharacter, _locale_t locale);
 [[nodiscard]] inline std::expected<TFn_ismbcblank_l, LoadError> Resolve_ismbcblank_l() noexcept
 {
     static std::atomic<void*> s_cache{ nullptr };
     return ResolveLayerExportCached<TFn_ismbcblank_l>(s_cache, ModuleName, "_ismbcblank_l");
 }
-[[nodiscard]] inline std::expected<std::int32_t, LoadError> Invoke_ismbcblank_l(std::uint32_t ch, void* locale) noexcept
+[[nodiscard]] inline std::expected<int, LoadError> Invoke_ismbcblank_l(unsigned int encodedCharacter, _locale_t locale) noexcept
 {
     const auto fn = Resolve_ismbcblank_l();
     if (!fn)
     {
         return std::unexpected{ fn.error() };
     }
-    return (*fn)(ch, locale);
+    return (*fn)(encodedCharacter, locale);
 }
-/// @brief Dynamic wrapper for `_ismbcdigit` (ord=424 | minBuild=26100 | abi=ucrt_sdk_header | syswow64Ret=0B).
-using TFn_ismbcdigit = std::int32_t(__cdecl*)(std::uint32_t ch);
+/// @brief Tests whether the packed multibyte character is a decimal digit. (ord=424 | minBuild=26100 | abi=ucrt_sdk_header | syswow64Ret=0B)
+using TFn_ismbcdigit = int(__cdecl*)(unsigned int encodedCharacter);
 [[nodiscard]] inline std::expected<TFn_ismbcdigit, LoadError> Resolve_ismbcdigit() noexcept
 {
     static std::atomic<void*> s_cache{ nullptr };
     return ResolveLayerExportCached<TFn_ismbcdigit>(s_cache, ModuleName, "_ismbcdigit");
 }
-[[nodiscard]] inline std::expected<std::int32_t, LoadError> Invoke_ismbcdigit(std::uint32_t ch) noexcept
+[[nodiscard]] inline std::expected<int, LoadError> Invoke_ismbcdigit(unsigned int encodedCharacter) noexcept
 {
     const auto fn = Resolve_ismbcdigit();
     if (!fn)
     {
         return std::unexpected{ fn.error() };
     }
-    return (*fn)(ch);
+    return (*fn)(encodedCharacter);
 }
-/// @brief Dynamic wrapper for `_ismbcdigit_l` (ord=425 | minBuild=26100 | abi=ucrt_sdk_header | syswow64Ret=0B).
-using TFn_ismbcdigit_l = std::int32_t(__cdecl*)(std::uint32_t ch, void* locale);
+/// @brief Tests whether the packed multibyte character is a decimal digit. A null locale uses the current CRT setting. (ord=425 | minBuild=26100 | abi=ucrt_sdk_header | syswow64Ret=0B)
+using TFn_ismbcdigit_l = int(__cdecl*)(unsigned int encodedCharacter, _locale_t locale);
 [[nodiscard]] inline std::expected<TFn_ismbcdigit_l, LoadError> Resolve_ismbcdigit_l() noexcept
 {
     static std::atomic<void*> s_cache{ nullptr };
     return ResolveLayerExportCached<TFn_ismbcdigit_l>(s_cache, ModuleName, "_ismbcdigit_l");
 }
-[[nodiscard]] inline std::expected<std::int32_t, LoadError> Invoke_ismbcdigit_l(std::uint32_t ch, void* locale) noexcept
+[[nodiscard]] inline std::expected<int, LoadError> Invoke_ismbcdigit_l(unsigned int encodedCharacter, _locale_t locale) noexcept
 {
     const auto fn = Resolve_ismbcdigit_l();
     if (!fn)
     {
         return std::unexpected{ fn.error() };
     }
-    return (*fn)(ch, locale);
+    return (*fn)(encodedCharacter, locale);
 }
-/// @brief Dynamic wrapper for `_ismbcgraph` (ord=426 | minBuild=26100 | abi=ucrt_sdk_header | syswow64Ret=0B).
-using TFn_ismbcgraph = std::int32_t(__cdecl*)(std::uint32_t ch);
+/// @brief Tests whether the packed multibyte character is a graphic character such as a visible letter, digit or punctuation mark. (ord=426 | minBuild=26100 | abi=ucrt_sdk_header | syswow64Ret=0B)
+using TFn_ismbcgraph = int(__cdecl*)(unsigned int encodedCharacter);
 [[nodiscard]] inline std::expected<TFn_ismbcgraph, LoadError> Resolve_ismbcgraph() noexcept
 {
     static std::atomic<void*> s_cache{ nullptr };
     return ResolveLayerExportCached<TFn_ismbcgraph>(s_cache, ModuleName, "_ismbcgraph");
 }
-[[nodiscard]] inline std::expected<std::int32_t, LoadError> Invoke_ismbcgraph(std::uint32_t ch) noexcept
+[[nodiscard]] inline std::expected<int, LoadError> Invoke_ismbcgraph(unsigned int encodedCharacter) noexcept
 {
     const auto fn = Resolve_ismbcgraph();
     if (!fn)
     {
         return std::unexpected{ fn.error() };
     }
-    return (*fn)(ch);
+    return (*fn)(encodedCharacter);
 }
-/// @brief Dynamic wrapper for `_ismbcgraph_l` (ord=427 | minBuild=26100 | abi=ucrt_sdk_header | syswow64Ret=0B).
-using TFn_ismbcgraph_l = std::int32_t(__cdecl*)(std::uint32_t ch, void* locale);
+/// @brief Tests whether the packed multibyte character is a graphic character such as a visible letter, digit or punctuation mark. A null locale uses the current CRT setting. (ord=427 | minBuild=26100 | abi=ucrt_sdk_header | syswow64Ret=0B)
+using TFn_ismbcgraph_l = int(__cdecl*)(unsigned int encodedCharacter, _locale_t locale);
 [[nodiscard]] inline std::expected<TFn_ismbcgraph_l, LoadError> Resolve_ismbcgraph_l() noexcept
 {
     static std::atomic<void*> s_cache{ nullptr };
     return ResolveLayerExportCached<TFn_ismbcgraph_l>(s_cache, ModuleName, "_ismbcgraph_l");
 }
-[[nodiscard]] inline std::expected<std::int32_t, LoadError> Invoke_ismbcgraph_l(std::uint32_t ch, void* locale) noexcept
+[[nodiscard]] inline std::expected<int, LoadError> Invoke_ismbcgraph_l(unsigned int encodedCharacter, _locale_t locale) noexcept
 {
     const auto fn = Resolve_ismbcgraph_l();
     if (!fn)
     {
         return std::unexpected{ fn.error() };
     }
-    return (*fn)(ch, locale);
+    return (*fn)(encodedCharacter, locale);
 }
-/// @brief Dynamic wrapper for `_ismbchira` (ord=428 | minBuild=26100 | abi=ucrt_sdk_header | syswow64Ret=0B).
-using TFn_ismbchira = std::int32_t(__cdecl*)(std::uint32_t ch);
+/// @brief Tests whether the packed multibyte character is in the Shift-JIS hiragana range. (ord=428 | minBuild=26100 | abi=ucrt_sdk_header | syswow64Ret=0B)
+using TFn_ismbchira = int(__cdecl*)(unsigned int encodedCharacter);
 [[nodiscard]] inline std::expected<TFn_ismbchira, LoadError> Resolve_ismbchira() noexcept
 {
     static std::atomic<void*> s_cache{ nullptr };
     return ResolveLayerExportCached<TFn_ismbchira>(s_cache, ModuleName, "_ismbchira");
 }
-[[nodiscard]] inline std::expected<std::int32_t, LoadError> Invoke_ismbchira(std::uint32_t ch) noexcept
+[[nodiscard]] inline std::expected<int, LoadError> Invoke_ismbchira(unsigned int encodedCharacter) noexcept
 {
     const auto fn = Resolve_ismbchira();
     if (!fn)
     {
         return std::unexpected{ fn.error() };
     }
-    return (*fn)(ch);
+    return (*fn)(encodedCharacter);
 }
-/// @brief Dynamic wrapper for `_ismbchira_l` (ord=429 | minBuild=26100 | abi=ucrt_sdk_header | syswow64Ret=0B).
-using TFn_ismbchira_l = std::int32_t(__cdecl*)(std::uint32_t ch, void* locale);
+/// @brief Tests whether the packed multibyte character is in the Shift-JIS hiragana range. A null locale uses the current CRT setting. (ord=429 | minBuild=26100 | abi=ucrt_sdk_header | syswow64Ret=0B)
+using TFn_ismbchira_l = int(__cdecl*)(unsigned int encodedCharacter, _locale_t locale);
 [[nodiscard]] inline std::expected<TFn_ismbchira_l, LoadError> Resolve_ismbchira_l() noexcept
 {
     static std::atomic<void*> s_cache{ nullptr };
     return ResolveLayerExportCached<TFn_ismbchira_l>(s_cache, ModuleName, "_ismbchira_l");
 }
-[[nodiscard]] inline std::expected<std::int32_t, LoadError> Invoke_ismbchira_l(std::uint32_t ch, void* locale) noexcept
+[[nodiscard]] inline std::expected<int, LoadError> Invoke_ismbchira_l(unsigned int encodedCharacter, _locale_t locale) noexcept
 {
     const auto fn = Resolve_ismbchira_l();
     if (!fn)
     {
         return std::unexpected{ fn.error() };
     }
-    return (*fn)(ch, locale);
+    return (*fn)(encodedCharacter, locale);
 }
-/// @brief Dynamic wrapper for `_ismbckata` (ord=430 | minBuild=26100 | abi=ucrt_sdk_header | syswow64Ret=0B).
-using TFn_ismbckata = std::int32_t(__cdecl*)(std::uint32_t ch);
+/// @brief Tests whether the packed multibyte character is in the Shift-JIS double-byte katakana range. (ord=430 | minBuild=26100 | abi=ucrt_sdk_header | syswow64Ret=0B)
+using TFn_ismbckata = int(__cdecl*)(unsigned int encodedCharacter);
 [[nodiscard]] inline std::expected<TFn_ismbckata, LoadError> Resolve_ismbckata() noexcept
 {
     static std::atomic<void*> s_cache{ nullptr };
     return ResolveLayerExportCached<TFn_ismbckata>(s_cache, ModuleName, "_ismbckata");
 }
-[[nodiscard]] inline std::expected<std::int32_t, LoadError> Invoke_ismbckata(std::uint32_t ch) noexcept
+[[nodiscard]] inline std::expected<int, LoadError> Invoke_ismbckata(unsigned int encodedCharacter) noexcept
 {
     const auto fn = Resolve_ismbckata();
     if (!fn)
     {
         return std::unexpected{ fn.error() };
     }
-    return (*fn)(ch);
+    return (*fn)(encodedCharacter);
 }
-/// @brief Dynamic wrapper for `_ismbckata_l` (ord=431 | minBuild=26100 | abi=ucrt_sdk_header | syswow64Ret=0B).
-using TFn_ismbckata_l = std::int32_t(__cdecl*)(std::uint32_t ch, void* locale);
+/// @brief Tests whether the packed multibyte character is in the Shift-JIS double-byte katakana range. A null locale uses the current CRT setting. (ord=431 | minBuild=26100 | abi=ucrt_sdk_header | syswow64Ret=0B)
+using TFn_ismbckata_l = int(__cdecl*)(unsigned int encodedCharacter, _locale_t locale);
 [[nodiscard]] inline std::expected<TFn_ismbckata_l, LoadError> Resolve_ismbckata_l() noexcept
 {
     static std::atomic<void*> s_cache{ nullptr };
     return ResolveLayerExportCached<TFn_ismbckata_l>(s_cache, ModuleName, "_ismbckata_l");
 }
-[[nodiscard]] inline std::expected<std::int32_t, LoadError> Invoke_ismbckata_l(std::uint32_t ch, void* locale) noexcept
+[[nodiscard]] inline std::expected<int, LoadError> Invoke_ismbckata_l(unsigned int encodedCharacter, _locale_t locale) noexcept
 {
     const auto fn = Resolve_ismbckata_l();
     if (!fn)
     {
         return std::unexpected{ fn.error() };
     }
-    return (*fn)(ch, locale);
+    return (*fn)(encodedCharacter, locale);
 }
-/// @brief Dynamic wrapper for `_ismbcl0` (ord=432 | minBuild=26100 | abi=ucrt_sdk_header | syswow64Ret=0B).
-using TFn_ismbcl0 = std::int32_t(__cdecl*)(std::uint32_t ch);
+/// @brief Tests whether the packed multibyte character is a non-kanji character in JIS level zero. (ord=432 | minBuild=26100 | abi=ucrt_sdk_header | syswow64Ret=0B)
+using TFn_ismbcl0 = int(__cdecl*)(unsigned int encodedCharacter);
 [[nodiscard]] inline std::expected<TFn_ismbcl0, LoadError> Resolve_ismbcl0() noexcept
 {
     static std::atomic<void*> s_cache{ nullptr };
     return ResolveLayerExportCached<TFn_ismbcl0>(s_cache, ModuleName, "_ismbcl0");
 }
-[[nodiscard]] inline std::expected<std::int32_t, LoadError> Invoke_ismbcl0(std::uint32_t ch) noexcept
+[[nodiscard]] inline std::expected<int, LoadError> Invoke_ismbcl0(unsigned int encodedCharacter) noexcept
 {
     const auto fn = Resolve_ismbcl0();
     if (!fn)
     {
         return std::unexpected{ fn.error() };
     }
-    return (*fn)(ch);
+    return (*fn)(encodedCharacter);
 }
-/// @brief Dynamic wrapper for `_ismbcl0_l` (ord=433 | minBuild=26100 | abi=ucrt_sdk_header | syswow64Ret=0B).
-using TFn_ismbcl0_l = std::int32_t(__cdecl*)(std::uint32_t ch, void* locale);
+/// @brief Tests whether the packed multibyte character is a non-kanji character in JIS level zero. A null locale uses the current CRT setting. (ord=433 | minBuild=26100 | abi=ucrt_sdk_header | syswow64Ret=0B)
+using TFn_ismbcl0_l = int(__cdecl*)(unsigned int encodedCharacter, _locale_t locale);
 [[nodiscard]] inline std::expected<TFn_ismbcl0_l, LoadError> Resolve_ismbcl0_l() noexcept
 {
     static std::atomic<void*> s_cache{ nullptr };
     return ResolveLayerExportCached<TFn_ismbcl0_l>(s_cache, ModuleName, "_ismbcl0_l");
 }
-[[nodiscard]] inline std::expected<std::int32_t, LoadError> Invoke_ismbcl0_l(std::uint32_t ch, void* locale) noexcept
+[[nodiscard]] inline std::expected<int, LoadError> Invoke_ismbcl0_l(unsigned int encodedCharacter, _locale_t locale) noexcept
 {
     const auto fn = Resolve_ismbcl0_l();
     if (!fn)
     {
         return std::unexpected{ fn.error() };
     }
-    return (*fn)(ch, locale);
+    return (*fn)(encodedCharacter, locale);
 }
-/// @brief Dynamic wrapper for `_ismbcl1` (ord=434 | minBuild=26100 | abi=ucrt_sdk_header | syswow64Ret=0B).
-using TFn_ismbcl1 = std::int32_t(__cdecl*)(std::uint32_t ch);
+/// @brief Tests whether the packed multibyte character is a first-level JIS kanji character. (ord=434 | minBuild=26100 | abi=ucrt_sdk_header | syswow64Ret=0B)
+using TFn_ismbcl1 = int(__cdecl*)(unsigned int encodedCharacter);
 [[nodiscard]] inline std::expected<TFn_ismbcl1, LoadError> Resolve_ismbcl1() noexcept
 {
     static std::atomic<void*> s_cache{ nullptr };
     return ResolveLayerExportCached<TFn_ismbcl1>(s_cache, ModuleName, "_ismbcl1");
 }
-[[nodiscard]] inline std::expected<std::int32_t, LoadError> Invoke_ismbcl1(std::uint32_t ch) noexcept
+[[nodiscard]] inline std::expected<int, LoadError> Invoke_ismbcl1(unsigned int encodedCharacter) noexcept
 {
     const auto fn = Resolve_ismbcl1();
     if (!fn)
     {
         return std::unexpected{ fn.error() };
     }
-    return (*fn)(ch);
+    return (*fn)(encodedCharacter);
 }
-/// @brief Dynamic wrapper for `_ismbcl1_l` (ord=435 | minBuild=26100 | abi=ucrt_sdk_header | syswow64Ret=0B).
-using TFn_ismbcl1_l = std::int32_t(__cdecl*)(std::uint32_t ch, void* locale);
+/// @brief Tests whether the packed multibyte character is a first-level JIS kanji character. A null locale uses the current CRT setting. (ord=435 | minBuild=26100 | abi=ucrt_sdk_header | syswow64Ret=0B)
+using TFn_ismbcl1_l = int(__cdecl*)(unsigned int encodedCharacter, _locale_t locale);
 [[nodiscard]] inline std::expected<TFn_ismbcl1_l, LoadError> Resolve_ismbcl1_l() noexcept
 {
     static std::atomic<void*> s_cache{ nullptr };
     return ResolveLayerExportCached<TFn_ismbcl1_l>(s_cache, ModuleName, "_ismbcl1_l");
 }
-[[nodiscard]] inline std::expected<std::int32_t, LoadError> Invoke_ismbcl1_l(std::uint32_t ch, void* locale) noexcept
+[[nodiscard]] inline std::expected<int, LoadError> Invoke_ismbcl1_l(unsigned int encodedCharacter, _locale_t locale) noexcept
 {
     const auto fn = Resolve_ismbcl1_l();
     if (!fn)
     {
         return std::unexpected{ fn.error() };
     }
-    return (*fn)(ch, locale);
+    return (*fn)(encodedCharacter, locale);
 }
-/// @brief Dynamic wrapper for `_ismbcl2` (ord=436 | minBuild=26100 | abi=ucrt_sdk_header | syswow64Ret=0B).
-using TFn_ismbcl2 = std::int32_t(__cdecl*)(std::uint32_t ch);
+/// @brief Tests whether the packed multibyte character is a second-level JIS kanji character. (ord=436 | minBuild=26100 | abi=ucrt_sdk_header | syswow64Ret=0B)
+using TFn_ismbcl2 = int(__cdecl*)(unsigned int encodedCharacter);
 [[nodiscard]] inline std::expected<TFn_ismbcl2, LoadError> Resolve_ismbcl2() noexcept
 {
     static std::atomic<void*> s_cache{ nullptr };
     return ResolveLayerExportCached<TFn_ismbcl2>(s_cache, ModuleName, "_ismbcl2");
 }
-[[nodiscard]] inline std::expected<std::int32_t, LoadError> Invoke_ismbcl2(std::uint32_t ch) noexcept
+[[nodiscard]] inline std::expected<int, LoadError> Invoke_ismbcl2(unsigned int encodedCharacter) noexcept
 {
     const auto fn = Resolve_ismbcl2();
     if (!fn)
     {
         return std::unexpected{ fn.error() };
     }
-    return (*fn)(ch);
+    return (*fn)(encodedCharacter);
 }
-/// @brief Dynamic wrapper for `_ismbcl2_l` (ord=437 | minBuild=26100 | abi=ucrt_sdk_header | syswow64Ret=0B).
-using TFn_ismbcl2_l = std::int32_t(__cdecl*)(std::uint32_t ch, void* locale);
+/// @brief Tests whether the packed multibyte character is a second-level JIS kanji character. A null locale uses the current CRT setting. (ord=437 | minBuild=26100 | abi=ucrt_sdk_header | syswow64Ret=0B)
+using TFn_ismbcl2_l = int(__cdecl*)(unsigned int encodedCharacter, _locale_t locale);
 [[nodiscard]] inline std::expected<TFn_ismbcl2_l, LoadError> Resolve_ismbcl2_l() noexcept
 {
     static std::atomic<void*> s_cache{ nullptr };
     return ResolveLayerExportCached<TFn_ismbcl2_l>(s_cache, ModuleName, "_ismbcl2_l");
 }
-[[nodiscard]] inline std::expected<std::int32_t, LoadError> Invoke_ismbcl2_l(std::uint32_t ch, void* locale) noexcept
+[[nodiscard]] inline std::expected<int, LoadError> Invoke_ismbcl2_l(unsigned int encodedCharacter, _locale_t locale) noexcept
 {
     const auto fn = Resolve_ismbcl2_l();
     if (!fn)
     {
         return std::unexpected{ fn.error() };
     }
-    return (*fn)(ch, locale);
+    return (*fn)(encodedCharacter, locale);
 }
-/// @brief Dynamic wrapper for `_ismbclegal` (ord=438 | minBuild=26100 | abi=ucrt_sdk_header | syswow64Ret=0B).
-using TFn_ismbclegal = std::int32_t(__cdecl*)(std::uint32_t ch);
+/// @brief Tests whether the packed multibyte character is a legal combination of lead and trail bytes for the code page. (ord=438 | minBuild=26100 | abi=ucrt_sdk_header | syswow64Ret=0B)
+using TFn_ismbclegal = int(__cdecl*)(unsigned int encodedCharacter);
 [[nodiscard]] inline std::expected<TFn_ismbclegal, LoadError> Resolve_ismbclegal() noexcept
 {
     static std::atomic<void*> s_cache{ nullptr };
     return ResolveLayerExportCached<TFn_ismbclegal>(s_cache, ModuleName, "_ismbclegal");
 }
-[[nodiscard]] inline std::expected<std::int32_t, LoadError> Invoke_ismbclegal(std::uint32_t ch) noexcept
+[[nodiscard]] inline std::expected<int, LoadError> Invoke_ismbclegal(unsigned int encodedCharacter) noexcept
 {
     const auto fn = Resolve_ismbclegal();
     if (!fn)
     {
         return std::unexpected{ fn.error() };
     }
-    return (*fn)(ch);
+    return (*fn)(encodedCharacter);
 }
-/// @brief Dynamic wrapper for `_ismbclegal_l` (ord=439 | minBuild=26100 | abi=ucrt_sdk_header | syswow64Ret=0B).
-using TFn_ismbclegal_l = std::int32_t(__cdecl*)(std::uint32_t ch, void* locale);
+/// @brief Tests whether the packed multibyte character is a legal combination of lead and trail bytes for the code page. A null locale uses the current CRT setting. (ord=439 | minBuild=26100 | abi=ucrt_sdk_header | syswow64Ret=0B)
+using TFn_ismbclegal_l = int(__cdecl*)(unsigned int encodedCharacter, _locale_t locale);
 [[nodiscard]] inline std::expected<TFn_ismbclegal_l, LoadError> Resolve_ismbclegal_l() noexcept
 {
     static std::atomic<void*> s_cache{ nullptr };
     return ResolveLayerExportCached<TFn_ismbclegal_l>(s_cache, ModuleName, "_ismbclegal_l");
 }
-[[nodiscard]] inline std::expected<std::int32_t, LoadError> Invoke_ismbclegal_l(std::uint32_t ch, void* locale) noexcept
+[[nodiscard]] inline std::expected<int, LoadError> Invoke_ismbclegal_l(unsigned int encodedCharacter, _locale_t locale) noexcept
 {
     const auto fn = Resolve_ismbclegal_l();
     if (!fn)
     {
         return std::unexpected{ fn.error() };
     }
-    return (*fn)(ch, locale);
+    return (*fn)(encodedCharacter, locale);
 }
-/// @brief Dynamic wrapper for `_ismbclower` (ord=440 | minBuild=26100 | abi=ucrt_sdk_header | syswow64Ret=0B).
-using TFn_ismbclower = std::int32_t(__cdecl*)(std::uint32_t ch);
+/// @brief Tests whether the packed multibyte character is a lowercase letter. (ord=440 | minBuild=26100 | abi=ucrt_sdk_header | syswow64Ret=0B)
+using TFn_ismbclower = int(__cdecl*)(unsigned int encodedCharacter);
 [[nodiscard]] inline std::expected<TFn_ismbclower, LoadError> Resolve_ismbclower() noexcept
 {
     static std::atomic<void*> s_cache{ nullptr };
     return ResolveLayerExportCached<TFn_ismbclower>(s_cache, ModuleName, "_ismbclower");
 }
-[[nodiscard]] inline std::expected<std::int32_t, LoadError> Invoke_ismbclower(std::uint32_t ch) noexcept
+[[nodiscard]] inline std::expected<int, LoadError> Invoke_ismbclower(unsigned int encodedCharacter) noexcept
 {
     const auto fn = Resolve_ismbclower();
     if (!fn)
     {
         return std::unexpected{ fn.error() };
     }
-    return (*fn)(ch);
+    return (*fn)(encodedCharacter);
 }
-/// @brief Dynamic wrapper for `_ismbclower_l` (ord=441 | minBuild=26100 | abi=ucrt_sdk_header | syswow64Ret=0B).
-using TFn_ismbclower_l = std::int32_t(__cdecl*)(std::uint32_t ch, void* locale);
+/// @brief Tests whether the packed multibyte character is a lowercase letter. A null locale uses the current CRT setting. (ord=441 | minBuild=26100 | abi=ucrt_sdk_header | syswow64Ret=0B)
+using TFn_ismbclower_l = int(__cdecl*)(unsigned int encodedCharacter, _locale_t locale);
 [[nodiscard]] inline std::expected<TFn_ismbclower_l, LoadError> Resolve_ismbclower_l() noexcept
 {
     static std::atomic<void*> s_cache{ nullptr };
     return ResolveLayerExportCached<TFn_ismbclower_l>(s_cache, ModuleName, "_ismbclower_l");
 }
-[[nodiscard]] inline std::expected<std::int32_t, LoadError> Invoke_ismbclower_l(std::uint32_t ch, void* locale) noexcept
+[[nodiscard]] inline std::expected<int, LoadError> Invoke_ismbclower_l(unsigned int encodedCharacter, _locale_t locale) noexcept
 {
     const auto fn = Resolve_ismbclower_l();
     if (!fn)
     {
         return std::unexpected{ fn.error() };
     }
-    return (*fn)(ch, locale);
+    return (*fn)(encodedCharacter, locale);
 }
-/// @brief Dynamic wrapper for `_ismbcprint` (ord=442 | minBuild=26100 | abi=ucrt_sdk_header | syswow64Ret=0B).
-using TFn_ismbcprint = std::int32_t(__cdecl*)(std::uint32_t ch);
+/// @brief Tests whether the packed multibyte character is a printable character, including a space. (ord=442 | minBuild=26100 | abi=ucrt_sdk_header | syswow64Ret=0B)
+using TFn_ismbcprint = int(__cdecl*)(unsigned int encodedCharacter);
 [[nodiscard]] inline std::expected<TFn_ismbcprint, LoadError> Resolve_ismbcprint() noexcept
 {
     static std::atomic<void*> s_cache{ nullptr };
     return ResolveLayerExportCached<TFn_ismbcprint>(s_cache, ModuleName, "_ismbcprint");
 }
-[[nodiscard]] inline std::expected<std::int32_t, LoadError> Invoke_ismbcprint(std::uint32_t ch) noexcept
+[[nodiscard]] inline std::expected<int, LoadError> Invoke_ismbcprint(unsigned int encodedCharacter) noexcept
 {
     const auto fn = Resolve_ismbcprint();
     if (!fn)
     {
         return std::unexpected{ fn.error() };
     }
-    return (*fn)(ch);
+    return (*fn)(encodedCharacter);
 }
-/// @brief Dynamic wrapper for `_ismbcprint_l` (ord=443 | minBuild=26100 | abi=ucrt_sdk_header | syswow64Ret=0B).
-using TFn_ismbcprint_l = std::int32_t(__cdecl*)(std::uint32_t ch, void* locale);
+/// @brief Tests whether the packed multibyte character is a printable character, including a space. A null locale uses the current CRT setting. (ord=443 | minBuild=26100 | abi=ucrt_sdk_header | syswow64Ret=0B)
+using TFn_ismbcprint_l = int(__cdecl*)(unsigned int encodedCharacter, _locale_t locale);
 [[nodiscard]] inline std::expected<TFn_ismbcprint_l, LoadError> Resolve_ismbcprint_l() noexcept
 {
     static std::atomic<void*> s_cache{ nullptr };
     return ResolveLayerExportCached<TFn_ismbcprint_l>(s_cache, ModuleName, "_ismbcprint_l");
 }
-[[nodiscard]] inline std::expected<std::int32_t, LoadError> Invoke_ismbcprint_l(std::uint32_t ch, void* locale) noexcept
+[[nodiscard]] inline std::expected<int, LoadError> Invoke_ismbcprint_l(unsigned int encodedCharacter, _locale_t locale) noexcept
 {
     const auto fn = Resolve_ismbcprint_l();
     if (!fn)
     {
         return std::unexpected{ fn.error() };
     }
-    return (*fn)(ch, locale);
+    return (*fn)(encodedCharacter, locale);
 }
-/// @brief Dynamic wrapper for `_ismbcpunct` (ord=444 | minBuild=26100 | abi=ucrt_sdk_header | syswow64Ret=0B).
-using TFn_ismbcpunct = std::int32_t(__cdecl*)(std::uint32_t ch);
+/// @brief Tests whether the packed multibyte character is punctuation rather than a letter, digit or space. (ord=444 | minBuild=26100 | abi=ucrt_sdk_header | syswow64Ret=0B)
+using TFn_ismbcpunct = int(__cdecl*)(unsigned int encodedCharacter);
 [[nodiscard]] inline std::expected<TFn_ismbcpunct, LoadError> Resolve_ismbcpunct() noexcept
 {
     static std::atomic<void*> s_cache{ nullptr };
     return ResolveLayerExportCached<TFn_ismbcpunct>(s_cache, ModuleName, "_ismbcpunct");
 }
-[[nodiscard]] inline std::expected<std::int32_t, LoadError> Invoke_ismbcpunct(std::uint32_t ch) noexcept
+[[nodiscard]] inline std::expected<int, LoadError> Invoke_ismbcpunct(unsigned int encodedCharacter) noexcept
 {
     const auto fn = Resolve_ismbcpunct();
     if (!fn)
     {
         return std::unexpected{ fn.error() };
     }
-    return (*fn)(ch);
+    return (*fn)(encodedCharacter);
 }
-/// @brief Dynamic wrapper for `_ismbcpunct_l` (ord=445 | minBuild=26100 | abi=ucrt_sdk_header | syswow64Ret=0B).
-using TFn_ismbcpunct_l = std::int32_t(__cdecl*)(std::uint32_t ch, void* locale);
+/// @brief Tests whether the packed multibyte character is punctuation rather than a letter, digit or space. A null locale uses the current CRT setting. (ord=445 | minBuild=26100 | abi=ucrt_sdk_header | syswow64Ret=0B)
+using TFn_ismbcpunct_l = int(__cdecl*)(unsigned int encodedCharacter, _locale_t locale);
 [[nodiscard]] inline std::expected<TFn_ismbcpunct_l, LoadError> Resolve_ismbcpunct_l() noexcept
 {
     static std::atomic<void*> s_cache{ nullptr };
     return ResolveLayerExportCached<TFn_ismbcpunct_l>(s_cache, ModuleName, "_ismbcpunct_l");
 }
-[[nodiscard]] inline std::expected<std::int32_t, LoadError> Invoke_ismbcpunct_l(std::uint32_t ch, void* locale) noexcept
+[[nodiscard]] inline std::expected<int, LoadError> Invoke_ismbcpunct_l(unsigned int encodedCharacter, _locale_t locale) noexcept
 {
     const auto fn = Resolve_ismbcpunct_l();
     if (!fn)
     {
         return std::unexpected{ fn.error() };
     }
-    return (*fn)(ch, locale);
+    return (*fn)(encodedCharacter, locale);
 }
-/// @brief Dynamic wrapper for `_ismbcspace` (ord=446 | minBuild=26100 | abi=ucrt_sdk_header | syswow64Ret=0B).
-using TFn_ismbcspace = std::int32_t(__cdecl*)(std::uint32_t ch);
+/// @brief Tests whether the packed multibyte character is white space, including a tab, carriage return or newline. (ord=446 | minBuild=26100 | abi=ucrt_sdk_header | syswow64Ret=0B)
+using TFn_ismbcspace = int(__cdecl*)(unsigned int encodedCharacter);
 [[nodiscard]] inline std::expected<TFn_ismbcspace, LoadError> Resolve_ismbcspace() noexcept
 {
     static std::atomic<void*> s_cache{ nullptr };
     return ResolveLayerExportCached<TFn_ismbcspace>(s_cache, ModuleName, "_ismbcspace");
 }
-[[nodiscard]] inline std::expected<std::int32_t, LoadError> Invoke_ismbcspace(std::uint32_t ch) noexcept
+[[nodiscard]] inline std::expected<int, LoadError> Invoke_ismbcspace(unsigned int encodedCharacter) noexcept
 {
     const auto fn = Resolve_ismbcspace();
     if (!fn)
     {
         return std::unexpected{ fn.error() };
     }
-    return (*fn)(ch);
+    return (*fn)(encodedCharacter);
 }
-/// @brief Dynamic wrapper for `_ismbcspace_l` (ord=447 | minBuild=26100 | abi=ucrt_sdk_header | syswow64Ret=0B).
-using TFn_ismbcspace_l = std::int32_t(__cdecl*)(std::uint32_t ch, void* locale);
+/// @brief Tests whether the packed multibyte character is white space, including a tab, carriage return or newline. A null locale uses the current CRT setting. (ord=447 | minBuild=26100 | abi=ucrt_sdk_header | syswow64Ret=0B)
+using TFn_ismbcspace_l = int(__cdecl*)(unsigned int encodedCharacter, _locale_t locale);
 [[nodiscard]] inline std::expected<TFn_ismbcspace_l, LoadError> Resolve_ismbcspace_l() noexcept
 {
     static std::atomic<void*> s_cache{ nullptr };
     return ResolveLayerExportCached<TFn_ismbcspace_l>(s_cache, ModuleName, "_ismbcspace_l");
 }
-[[nodiscard]] inline std::expected<std::int32_t, LoadError> Invoke_ismbcspace_l(std::uint32_t ch, void* locale) noexcept
+[[nodiscard]] inline std::expected<int, LoadError> Invoke_ismbcspace_l(unsigned int encodedCharacter, _locale_t locale) noexcept
 {
     const auto fn = Resolve_ismbcspace_l();
     if (!fn)
     {
         return std::unexpected{ fn.error() };
     }
-    return (*fn)(ch, locale);
+    return (*fn)(encodedCharacter, locale);
 }
-/// @brief Dynamic wrapper for `_ismbcsymbol` (ord=448 | minBuild=26100 | abi=ucrt_sdk_header | syswow64Ret=0B).
-using TFn_ismbcsymbol = std::int32_t(__cdecl*)(std::uint32_t ch);
+/// @brief Tests whether the packed multibyte character is a nonalphabetic symbol in the Japanese double-byte symbol range. (ord=448 | minBuild=26100 | abi=ucrt_sdk_header | syswow64Ret=0B)
+using TFn_ismbcsymbol = int(__cdecl*)(unsigned int encodedCharacter);
 [[nodiscard]] inline std::expected<TFn_ismbcsymbol, LoadError> Resolve_ismbcsymbol() noexcept
 {
     static std::atomic<void*> s_cache{ nullptr };
     return ResolveLayerExportCached<TFn_ismbcsymbol>(s_cache, ModuleName, "_ismbcsymbol");
 }
-[[nodiscard]] inline std::expected<std::int32_t, LoadError> Invoke_ismbcsymbol(std::uint32_t ch) noexcept
+[[nodiscard]] inline std::expected<int, LoadError> Invoke_ismbcsymbol(unsigned int encodedCharacter) noexcept
 {
     const auto fn = Resolve_ismbcsymbol();
     if (!fn)
     {
         return std::unexpected{ fn.error() };
     }
-    return (*fn)(ch);
+    return (*fn)(encodedCharacter);
 }
-/// @brief Dynamic wrapper for `_ismbcsymbol_l` (ord=449 | minBuild=26100 | abi=ucrt_sdk_header | syswow64Ret=0B).
-using TFn_ismbcsymbol_l = std::int32_t(__cdecl*)(std::uint32_t ch, void* locale);
+/// @brief Tests whether the packed multibyte character is a nonalphabetic symbol in the Japanese double-byte symbol range. A null locale uses the current CRT setting. (ord=449 | minBuild=26100 | abi=ucrt_sdk_header | syswow64Ret=0B)
+using TFn_ismbcsymbol_l = int(__cdecl*)(unsigned int encodedCharacter, _locale_t locale);
 [[nodiscard]] inline std::expected<TFn_ismbcsymbol_l, LoadError> Resolve_ismbcsymbol_l() noexcept
 {
     static std::atomic<void*> s_cache{ nullptr };
     return ResolveLayerExportCached<TFn_ismbcsymbol_l>(s_cache, ModuleName, "_ismbcsymbol_l");
 }
-[[nodiscard]] inline std::expected<std::int32_t, LoadError> Invoke_ismbcsymbol_l(std::uint32_t ch, void* locale) noexcept
+[[nodiscard]] inline std::expected<int, LoadError> Invoke_ismbcsymbol_l(unsigned int encodedCharacter, _locale_t locale) noexcept
 {
     const auto fn = Resolve_ismbcsymbol_l();
     if (!fn)
     {
         return std::unexpected{ fn.error() };
     }
-    return (*fn)(ch, locale);
+    return (*fn)(encodedCharacter, locale);
 }
-/// @brief Dynamic wrapper for `_ismbcupper` (ord=450 | minBuild=26100 | abi=ucrt_sdk_header | syswow64Ret=0B).
-using TFn_ismbcupper = std::int32_t(__cdecl*)(std::uint32_t ch);
+/// @brief Tests whether the packed multibyte character is an uppercase letter. (ord=450 | minBuild=26100 | abi=ucrt_sdk_header | syswow64Ret=0B)
+using TFn_ismbcupper = int(__cdecl*)(unsigned int encodedCharacter);
 [[nodiscard]] inline std::expected<TFn_ismbcupper, LoadError> Resolve_ismbcupper() noexcept
 {
     static std::atomic<void*> s_cache{ nullptr };
     return ResolveLayerExportCached<TFn_ismbcupper>(s_cache, ModuleName, "_ismbcupper");
 }
-[[nodiscard]] inline std::expected<std::int32_t, LoadError> Invoke_ismbcupper(std::uint32_t ch) noexcept
+[[nodiscard]] inline std::expected<int, LoadError> Invoke_ismbcupper(unsigned int encodedCharacter) noexcept
 {
     const auto fn = Resolve_ismbcupper();
     if (!fn)
     {
         return std::unexpected{ fn.error() };
     }
-    return (*fn)(ch);
+    return (*fn)(encodedCharacter);
 }
-/// @brief Dynamic wrapper for `_ismbcupper_l` (ord=451 | minBuild=26100 | abi=ucrt_sdk_header | syswow64Ret=0B).
-using TFn_ismbcupper_l = std::int32_t(__cdecl*)(std::uint32_t ch, void* locale);
+/// @brief Tests whether the packed multibyte character is an uppercase letter. A null locale uses the current CRT setting. (ord=451 | minBuild=26100 | abi=ucrt_sdk_header | syswow64Ret=0B)
+using TFn_ismbcupper_l = int(__cdecl*)(unsigned int encodedCharacter, _locale_t locale);
 [[nodiscard]] inline std::expected<TFn_ismbcupper_l, LoadError> Resolve_ismbcupper_l() noexcept
 {
     static std::atomic<void*> s_cache{ nullptr };
     return ResolveLayerExportCached<TFn_ismbcupper_l>(s_cache, ModuleName, "_ismbcupper_l");
 }
-[[nodiscard]] inline std::expected<std::int32_t, LoadError> Invoke_ismbcupper_l(std::uint32_t ch, void* locale) noexcept
+[[nodiscard]] inline std::expected<int, LoadError> Invoke_ismbcupper_l(unsigned int encodedCharacter, _locale_t locale) noexcept
 {
     const auto fn = Resolve_ismbcupper_l();
     if (!fn)
     {
         return std::unexpected{ fn.error() };
     }
-    return (*fn)(ch, locale);
+    return (*fn)(encodedCharacter, locale);
 }
 /// @brief Dynamic wrapper for `_ismbslead` (ord=452 | minBuild=26100 | abi=ucrt_sdk_header | syswow64Ret=0B).
 using TFn_ismbslead = std::int32_t(__cdecl*)(const std::uint8_t* string, const std::uint8_t* pos);
@@ -9782,21 +9787,21 @@ using TFn_ismbslead = std::int32_t(__cdecl*)(const std::uint8_t* string, const s
     }
     return (*fn)(string, pos);
 }
-/// @brief Dynamic wrapper for `_ismbslead_l` (ord=453 | minBuild=26100 | abi=ucrt_sdk_header | syswow64Ret=0B).
-using TFn_ismbslead_l = std::int32_t(__cdecl*)(const std::uint8_t* string, const std::uint8_t* pos, void* locale);
+/// @brief Walks a string from its start to decide whether a position holds the first byte of a multibyte character. A null locale uses the current CRT setting. (ord=453 | minBuild=26100 | abi=ucrt_sdk_header | syswow64Ret=0B)
+using TFn_ismbslead_l = int(__cdecl*)(const unsigned char* text, const unsigned char* position, _locale_t locale);
 [[nodiscard]] inline std::expected<TFn_ismbslead_l, LoadError> Resolve_ismbslead_l() noexcept
 {
     static std::atomic<void*> s_cache{ nullptr };
     return ResolveLayerExportCached<TFn_ismbslead_l>(s_cache, ModuleName, "_ismbslead_l");
 }
-[[nodiscard]] inline std::expected<std::int32_t, LoadError> Invoke_ismbslead_l(const std::uint8_t* string, const std::uint8_t* pos, void* locale) noexcept
+[[nodiscard]] inline std::expected<int, LoadError> Invoke_ismbslead_l(const unsigned char* text, const unsigned char* position, _locale_t locale) noexcept
 {
     const auto fn = Resolve_ismbslead_l();
     if (!fn)
     {
         return std::unexpected{ fn.error() };
     }
-    return (*fn)(string, pos, locale);
+    return (*fn)(text, position, locale);
 }
 /// @brief Dynamic wrapper for `_ismbstrail` (ord=454 | minBuild=26100 | abi=ucrt_sdk_header | syswow64Ret=0B).
 using TFn_ismbstrail = std::int32_t(__cdecl*)(const std::uint8_t* string, const std::uint8_t* pos);
@@ -9814,21 +9819,21 @@ using TFn_ismbstrail = std::int32_t(__cdecl*)(const std::uint8_t* string, const 
     }
     return (*fn)(string, pos);
 }
-/// @brief Dynamic wrapper for `_ismbstrail_l` (ord=455 | minBuild=26100 | abi=ucrt_sdk_header | syswow64Ret=0B).
-using TFn_ismbstrail_l = std::int32_t(__cdecl*)(const std::uint8_t* string, const std::uint8_t* pos, void* locale);
+/// @brief Walks a string from its start to decide whether a position holds the second byte of a multibyte character. A null locale uses the current CRT setting. (ord=455 | minBuild=26100 | abi=ucrt_sdk_header | syswow64Ret=0B)
+using TFn_ismbstrail_l = int(__cdecl*)(const unsigned char* text, const unsigned char* position, _locale_t locale);
 [[nodiscard]] inline std::expected<TFn_ismbstrail_l, LoadError> Resolve_ismbstrail_l() noexcept
 {
     static std::atomic<void*> s_cache{ nullptr };
     return ResolveLayerExportCached<TFn_ismbstrail_l>(s_cache, ModuleName, "_ismbstrail_l");
 }
-[[nodiscard]] inline std::expected<std::int32_t, LoadError> Invoke_ismbstrail_l(const std::uint8_t* string, const std::uint8_t* pos, void* locale) noexcept
+[[nodiscard]] inline std::expected<int, LoadError> Invoke_ismbstrail_l(const unsigned char* text, const unsigned char* position, _locale_t locale) noexcept
 {
     const auto fn = Resolve_ismbstrail_l();
     if (!fn)
     {
         return std::unexpected{ fn.error() };
     }
-    return (*fn)(string, pos, locale);
+    return (*fn)(text, position, locale);
 }
 /// @brief Checks whether a floating-point value represents NaN. (ord=456 | minBuild=26100 | abi=ucrt_sdk_header | syswow64Ret=0B)
 using TFn_isnan = std::int32_t(__cdecl*)(double number);
@@ -9862,325 +9867,325 @@ using TFn_isnanf = std::int32_t(__cdecl*)(float number);
     }
     return (*fn)(number);
 }
-/// @brief Dynamic wrapper for `_isprint_l` (ord=458 | minBuild=26100 | abi=ucrt_sdk_header | syswow64Ret=0B).
-using TFn_isprint_l = std::int32_t(__cdecl*)(std::int32_t ch, void* locale);
+/// @brief Tests whether the narrow character is a printable character, including a space. A null locale uses the current CRT setting. (ord=458 | minBuild=26100 | abi=ucrt_sdk_header | syswow64Ret=0B)
+using TFn_isprint_l = int(__cdecl*)(int character, _locale_t locale);
 [[nodiscard]] inline std::expected<TFn_isprint_l, LoadError> Resolve_isprint_l() noexcept
 {
     static std::atomic<void*> s_cache{ nullptr };
     return ResolveLayerExportCached<TFn_isprint_l>(s_cache, ModuleName, "_isprint_l");
 }
-[[nodiscard]] inline std::expected<std::int32_t, LoadError> Invoke_isprint_l(std::int32_t ch, void* locale) noexcept
+[[nodiscard]] inline std::expected<int, LoadError> Invoke_isprint_l(int character, _locale_t locale) noexcept
 {
     const auto fn = Resolve_isprint_l();
     if (!fn)
     {
         return std::unexpected{ fn.error() };
     }
-    return (*fn)(ch, locale);
+    return (*fn)(character, locale);
 }
-/// @brief Dynamic wrapper for `_ispunct_l` (ord=459 | minBuild=26100 | abi=ucrt_sdk_header | syswow64Ret=0B).
-using TFn_ispunct_l = std::int32_t(__cdecl*)(std::int32_t ch, void* locale);
+/// @brief Tests whether the narrow character is punctuation rather than a letter, digit or space. A null locale uses the current CRT setting. (ord=459 | minBuild=26100 | abi=ucrt_sdk_header | syswow64Ret=0B)
+using TFn_ispunct_l = int(__cdecl*)(int character, _locale_t locale);
 [[nodiscard]] inline std::expected<TFn_ispunct_l, LoadError> Resolve_ispunct_l() noexcept
 {
     static std::atomic<void*> s_cache{ nullptr };
     return ResolveLayerExportCached<TFn_ispunct_l>(s_cache, ModuleName, "_ispunct_l");
 }
-[[nodiscard]] inline std::expected<std::int32_t, LoadError> Invoke_ispunct_l(std::int32_t ch, void* locale) noexcept
+[[nodiscard]] inline std::expected<int, LoadError> Invoke_ispunct_l(int character, _locale_t locale) noexcept
 {
     const auto fn = Resolve_ispunct_l();
     if (!fn)
     {
         return std::unexpected{ fn.error() };
     }
-    return (*fn)(ch, locale);
+    return (*fn)(character, locale);
 }
-/// @brief Dynamic wrapper for `_isspace_l` (ord=460 | minBuild=26100 | abi=ucrt_sdk_header | syswow64Ret=0B).
-using TFn_isspace_l = std::int32_t(__cdecl*)(std::int32_t ch, void* locale);
+/// @brief Tests whether the narrow character is white space, including a tab, carriage return or newline. A null locale uses the current CRT setting. (ord=460 | minBuild=26100 | abi=ucrt_sdk_header | syswow64Ret=0B)
+using TFn_isspace_l = int(__cdecl*)(int character, _locale_t locale);
 [[nodiscard]] inline std::expected<TFn_isspace_l, LoadError> Resolve_isspace_l() noexcept
 {
     static std::atomic<void*> s_cache{ nullptr };
     return ResolveLayerExportCached<TFn_isspace_l>(s_cache, ModuleName, "_isspace_l");
 }
-[[nodiscard]] inline std::expected<std::int32_t, LoadError> Invoke_isspace_l(std::int32_t ch, void* locale) noexcept
+[[nodiscard]] inline std::expected<int, LoadError> Invoke_isspace_l(int character, _locale_t locale) noexcept
 {
     const auto fn = Resolve_isspace_l();
     if (!fn)
     {
         return std::unexpected{ fn.error() };
     }
-    return (*fn)(ch, locale);
+    return (*fn)(character, locale);
 }
-/// @brief Dynamic wrapper for `_isupper_l` (ord=461 | minBuild=26100 | abi=ucrt_sdk_header | syswow64Ret=0B).
-using TFn_isupper_l = std::int32_t(__cdecl*)(std::int32_t ch, void* locale);
+/// @brief Tests whether the narrow character is an uppercase letter. A null locale uses the current CRT setting. (ord=461 | minBuild=26100 | abi=ucrt_sdk_header | syswow64Ret=0B)
+using TFn_isupper_l = int(__cdecl*)(int character, _locale_t locale);
 [[nodiscard]] inline std::expected<TFn_isupper_l, LoadError> Resolve_isupper_l() noexcept
 {
     static std::atomic<void*> s_cache{ nullptr };
     return ResolveLayerExportCached<TFn_isupper_l>(s_cache, ModuleName, "_isupper_l");
 }
-[[nodiscard]] inline std::expected<std::int32_t, LoadError> Invoke_isupper_l(std::int32_t ch, void* locale) noexcept
+[[nodiscard]] inline std::expected<int, LoadError> Invoke_isupper_l(int character, _locale_t locale) noexcept
 {
     const auto fn = Resolve_isupper_l();
     if (!fn)
     {
         return std::unexpected{ fn.error() };
     }
-    return (*fn)(ch, locale);
+    return (*fn)(character, locale);
 }
-/// @brief Dynamic wrapper for `_iswalnum_l` (ord=462 | minBuild=26100 | abi=ucrt_sdk_header | syswow64Ret=0B).
-using TFn_iswalnum_l = std::int32_t(__cdecl*)(std::uint16_t ch, void* locale);
+/// @brief Tests whether the wide character is a letter or a decimal digit. A null locale uses the current CRT setting. (ord=462 | minBuild=26100 | abi=ucrt_sdk_header | syswow64Ret=0B)
+using TFn_iswalnum_l = int(__cdecl*)(wint_t wideCharacter, _locale_t locale);
 [[nodiscard]] inline std::expected<TFn_iswalnum_l, LoadError> Resolve_iswalnum_l() noexcept
 {
     static std::atomic<void*> s_cache{ nullptr };
     return ResolveLayerExportCached<TFn_iswalnum_l>(s_cache, ModuleName, "_iswalnum_l");
 }
-[[nodiscard]] inline std::expected<std::int32_t, LoadError> Invoke_iswalnum_l(std::uint16_t ch, void* locale) noexcept
+[[nodiscard]] inline std::expected<int, LoadError> Invoke_iswalnum_l(wint_t wideCharacter, _locale_t locale) noexcept
 {
     const auto fn = Resolve_iswalnum_l();
     if (!fn)
     {
         return std::unexpected{ fn.error() };
     }
-    return (*fn)(ch, locale);
+    return (*fn)(wideCharacter, locale);
 }
-/// @brief Dynamic wrapper for `_iswalpha_l` (ord=463 | minBuild=26100 | abi=ucrt_sdk_header | syswow64Ret=0B).
-using TFn_iswalpha_l = std::int32_t(__cdecl*)(std::uint16_t ch, void* locale);
+/// @brief Tests whether the wide character is a letter in the selected character set. A null locale uses the current CRT setting. (ord=463 | minBuild=26100 | abi=ucrt_sdk_header | syswow64Ret=0B)
+using TFn_iswalpha_l = int(__cdecl*)(wint_t wideCharacter, _locale_t locale);
 [[nodiscard]] inline std::expected<TFn_iswalpha_l, LoadError> Resolve_iswalpha_l() noexcept
 {
     static std::atomic<void*> s_cache{ nullptr };
     return ResolveLayerExportCached<TFn_iswalpha_l>(s_cache, ModuleName, "_iswalpha_l");
 }
-[[nodiscard]] inline std::expected<std::int32_t, LoadError> Invoke_iswalpha_l(std::uint16_t ch, void* locale) noexcept
+[[nodiscard]] inline std::expected<int, LoadError> Invoke_iswalpha_l(wint_t wideCharacter, _locale_t locale) noexcept
 {
     const auto fn = Resolve_iswalpha_l();
     if (!fn)
     {
         return std::unexpected{ fn.error() };
     }
-    return (*fn)(ch, locale);
+    return (*fn)(wideCharacter, locale);
 }
-/// @brief Dynamic wrapper for `_iswblank_l` (ord=464 | minBuild=26100 | abi=ucrt_sdk_header | syswow64Ret=0B).
-using TFn_iswblank_l = std::int32_t(__cdecl*)(std::uint16_t ch, void* locale);
+/// @brief Tests whether the wide character is a horizontal blank. A null locale uses the current CRT setting. (ord=464 | minBuild=26100 | abi=ucrt_sdk_header | syswow64Ret=0B)
+using TFn_iswblank_l = int(__cdecl*)(wint_t wideCharacter, _locale_t locale);
 [[nodiscard]] inline std::expected<TFn_iswblank_l, LoadError> Resolve_iswblank_l() noexcept
 {
     static std::atomic<void*> s_cache{ nullptr };
     return ResolveLayerExportCached<TFn_iswblank_l>(s_cache, ModuleName, "_iswblank_l");
 }
-[[nodiscard]] inline std::expected<std::int32_t, LoadError> Invoke_iswblank_l(std::uint16_t ch, void* locale) noexcept
+[[nodiscard]] inline std::expected<int, LoadError> Invoke_iswblank_l(wint_t wideCharacter, _locale_t locale) noexcept
 {
     const auto fn = Resolve_iswblank_l();
     if (!fn)
     {
         return std::unexpected{ fn.error() };
     }
-    return (*fn)(ch, locale);
+    return (*fn)(wideCharacter, locale);
 }
-/// @brief Dynamic wrapper for `_iswcntrl_l` (ord=465 | minBuild=26100 | abi=ucrt_sdk_header | syswow64Ret=0B).
-using TFn_iswcntrl_l = std::int32_t(__cdecl*)(std::uint16_t ch, void* locale);
+/// @brief Tests whether the wide character is a control character such as a newline. A null locale uses the current CRT setting. (ord=465 | minBuild=26100 | abi=ucrt_sdk_header | syswow64Ret=0B)
+using TFn_iswcntrl_l = int(__cdecl*)(wint_t wideCharacter, _locale_t locale);
 [[nodiscard]] inline std::expected<TFn_iswcntrl_l, LoadError> Resolve_iswcntrl_l() noexcept
 {
     static std::atomic<void*> s_cache{ nullptr };
     return ResolveLayerExportCached<TFn_iswcntrl_l>(s_cache, ModuleName, "_iswcntrl_l");
 }
-[[nodiscard]] inline std::expected<std::int32_t, LoadError> Invoke_iswcntrl_l(std::uint16_t ch, void* locale) noexcept
+[[nodiscard]] inline std::expected<int, LoadError> Invoke_iswcntrl_l(wint_t wideCharacter, _locale_t locale) noexcept
 {
     const auto fn = Resolve_iswcntrl_l();
     if (!fn)
     {
         return std::unexpected{ fn.error() };
     }
-    return (*fn)(ch, locale);
+    return (*fn)(wideCharacter, locale);
 }
-/// @brief Dynamic wrapper for `_iswcsym_l` (ord=466 | minBuild=26100 | abi=ucrt_sdk_header | syswow64Ret=0B).
-using TFn_iswcsym_l = std::int32_t(__cdecl*)(std::uint16_t ch, void* locale);
+/// @brief Tests whether the wide character is valid within a C identifier, including a digit or underscore. A null locale uses the current CRT setting. (ord=466 | minBuild=26100 | abi=ucrt_sdk_header | syswow64Ret=0B)
+using TFn_iswcsym_l = int(__cdecl*)(wint_t wideCharacter, _locale_t locale);
 [[nodiscard]] inline std::expected<TFn_iswcsym_l, LoadError> Resolve_iswcsym_l() noexcept
 {
     static std::atomic<void*> s_cache{ nullptr };
     return ResolveLayerExportCached<TFn_iswcsym_l>(s_cache, ModuleName, "_iswcsym_l");
 }
-[[nodiscard]] inline std::expected<std::int32_t, LoadError> Invoke_iswcsym_l(std::uint16_t ch, void* locale) noexcept
+[[nodiscard]] inline std::expected<int, LoadError> Invoke_iswcsym_l(wint_t wideCharacter, _locale_t locale) noexcept
 {
     const auto fn = Resolve_iswcsym_l();
     if (!fn)
     {
         return std::unexpected{ fn.error() };
     }
-    return (*fn)(ch, locale);
+    return (*fn)(wideCharacter, locale);
 }
-/// @brief Dynamic wrapper for `_iswcsymf_l` (ord=467 | minBuild=26100 | abi=ucrt_sdk_header | syswow64Ret=0B).
-using TFn_iswcsymf_l = std::int32_t(__cdecl*)(std::uint16_t ch, void* locale);
+/// @brief Tests whether the wide character is valid at the beginning of a C identifier, including an underscore. A null locale uses the current CRT setting. (ord=467 | minBuild=26100 | abi=ucrt_sdk_header | syswow64Ret=0B)
+using TFn_iswcsymf_l = int(__cdecl*)(wint_t wideCharacter, _locale_t locale);
 [[nodiscard]] inline std::expected<TFn_iswcsymf_l, LoadError> Resolve_iswcsymf_l() noexcept
 {
     static std::atomic<void*> s_cache{ nullptr };
     return ResolveLayerExportCached<TFn_iswcsymf_l>(s_cache, ModuleName, "_iswcsymf_l");
 }
-[[nodiscard]] inline std::expected<std::int32_t, LoadError> Invoke_iswcsymf_l(std::uint16_t ch, void* locale) noexcept
+[[nodiscard]] inline std::expected<int, LoadError> Invoke_iswcsymf_l(wint_t wideCharacter, _locale_t locale) noexcept
 {
     const auto fn = Resolve_iswcsymf_l();
     if (!fn)
     {
         return std::unexpected{ fn.error() };
     }
-    return (*fn)(ch, locale);
+    return (*fn)(wideCharacter, locale);
 }
-/// @brief Dynamic wrapper for `_iswctype_l` (ord=468 | minBuild=26100 | abi=ucrt_sdk_header | syswow64Ret=0B).
-using TFn_iswctype_l = std::int32_t(__cdecl*)(std::uint16_t ch, std::uint16_t type, void* locale);
+/// @brief Checks a wide character against a caller-selected classification mask. A null locale uses the current CRT setting. (ord=468 | minBuild=26100 | abi=ucrt_sdk_header | syswow64Ret=0B)
+using TFn_iswctype_l = int(__cdecl*)(wint_t wideCharacter, wctype_t classMask, _locale_t locale);
 [[nodiscard]] inline std::expected<TFn_iswctype_l, LoadError> Resolve_iswctype_l() noexcept
 {
     static std::atomic<void*> s_cache{ nullptr };
     return ResolveLayerExportCached<TFn_iswctype_l>(s_cache, ModuleName, "_iswctype_l");
 }
-[[nodiscard]] inline std::expected<std::int32_t, LoadError> Invoke_iswctype_l(std::uint16_t ch, std::uint16_t type, void* locale) noexcept
+[[nodiscard]] inline std::expected<int, LoadError> Invoke_iswctype_l(wint_t wideCharacter, wctype_t classMask, _locale_t locale) noexcept
 {
     const auto fn = Resolve_iswctype_l();
     if (!fn)
     {
         return std::unexpected{ fn.error() };
     }
-    return (*fn)(ch, type, locale);
+    return (*fn)(wideCharacter, classMask, locale);
 }
-/// @brief Dynamic wrapper for `_iswdigit_l` (ord=469 | minBuild=26100 | abi=ucrt_sdk_header | syswow64Ret=0B).
-using TFn_iswdigit_l = std::int32_t(__cdecl*)(std::uint16_t ch, void* locale);
+/// @brief Tests whether the wide character is a decimal digit. A null locale uses the current CRT setting. (ord=469 | minBuild=26100 | abi=ucrt_sdk_header | syswow64Ret=0B)
+using TFn_iswdigit_l = int(__cdecl*)(wint_t wideCharacter, _locale_t locale);
 [[nodiscard]] inline std::expected<TFn_iswdigit_l, LoadError> Resolve_iswdigit_l() noexcept
 {
     static std::atomic<void*> s_cache{ nullptr };
     return ResolveLayerExportCached<TFn_iswdigit_l>(s_cache, ModuleName, "_iswdigit_l");
 }
-[[nodiscard]] inline std::expected<std::int32_t, LoadError> Invoke_iswdigit_l(std::uint16_t ch, void* locale) noexcept
+[[nodiscard]] inline std::expected<int, LoadError> Invoke_iswdigit_l(wint_t wideCharacter, _locale_t locale) noexcept
 {
     const auto fn = Resolve_iswdigit_l();
     if (!fn)
     {
         return std::unexpected{ fn.error() };
     }
-    return (*fn)(ch, locale);
+    return (*fn)(wideCharacter, locale);
 }
-/// @brief Dynamic wrapper for `_iswgraph_l` (ord=470 | minBuild=26100 | abi=ucrt_sdk_header | syswow64Ret=0B).
-using TFn_iswgraph_l = std::int32_t(__cdecl*)(std::uint16_t ch, void* locale);
+/// @brief Tests whether the wide character is a graphic character such as a visible letter, digit or punctuation mark. A null locale uses the current CRT setting. (ord=470 | minBuild=26100 | abi=ucrt_sdk_header | syswow64Ret=0B)
+using TFn_iswgraph_l = int(__cdecl*)(wint_t wideCharacter, _locale_t locale);
 [[nodiscard]] inline std::expected<TFn_iswgraph_l, LoadError> Resolve_iswgraph_l() noexcept
 {
     static std::atomic<void*> s_cache{ nullptr };
     return ResolveLayerExportCached<TFn_iswgraph_l>(s_cache, ModuleName, "_iswgraph_l");
 }
-[[nodiscard]] inline std::expected<std::int32_t, LoadError> Invoke_iswgraph_l(std::uint16_t ch, void* locale) noexcept
+[[nodiscard]] inline std::expected<int, LoadError> Invoke_iswgraph_l(wint_t wideCharacter, _locale_t locale) noexcept
 {
     const auto fn = Resolve_iswgraph_l();
     if (!fn)
     {
         return std::unexpected{ fn.error() };
     }
-    return (*fn)(ch, locale);
+    return (*fn)(wideCharacter, locale);
 }
-/// @brief Dynamic wrapper for `_iswlower_l` (ord=471 | minBuild=26100 | abi=ucrt_sdk_header | syswow64Ret=0B).
-using TFn_iswlower_l = std::int32_t(__cdecl*)(std::uint16_t ch, void* locale);
+/// @brief Tests whether the wide character is a lowercase letter. A null locale uses the current CRT setting. (ord=471 | minBuild=26100 | abi=ucrt_sdk_header | syswow64Ret=0B)
+using TFn_iswlower_l = int(__cdecl*)(wint_t wideCharacter, _locale_t locale);
 [[nodiscard]] inline std::expected<TFn_iswlower_l, LoadError> Resolve_iswlower_l() noexcept
 {
     static std::atomic<void*> s_cache{ nullptr };
     return ResolveLayerExportCached<TFn_iswlower_l>(s_cache, ModuleName, "_iswlower_l");
 }
-[[nodiscard]] inline std::expected<std::int32_t, LoadError> Invoke_iswlower_l(std::uint16_t ch, void* locale) noexcept
+[[nodiscard]] inline std::expected<int, LoadError> Invoke_iswlower_l(wint_t wideCharacter, _locale_t locale) noexcept
 {
     const auto fn = Resolve_iswlower_l();
     if (!fn)
     {
         return std::unexpected{ fn.error() };
     }
-    return (*fn)(ch, locale);
+    return (*fn)(wideCharacter, locale);
 }
-/// @brief Dynamic wrapper for `_iswprint_l` (ord=472 | minBuild=26100 | abi=ucrt_sdk_header | syswow64Ret=0B).
-using TFn_iswprint_l = std::int32_t(__cdecl*)(std::uint16_t ch, void* locale);
+/// @brief Tests whether the wide character is a printable character, including a space. A null locale uses the current CRT setting. (ord=472 | minBuild=26100 | abi=ucrt_sdk_header | syswow64Ret=0B)
+using TFn_iswprint_l = int(__cdecl*)(wint_t wideCharacter, _locale_t locale);
 [[nodiscard]] inline std::expected<TFn_iswprint_l, LoadError> Resolve_iswprint_l() noexcept
 {
     static std::atomic<void*> s_cache{ nullptr };
     return ResolveLayerExportCached<TFn_iswprint_l>(s_cache, ModuleName, "_iswprint_l");
 }
-[[nodiscard]] inline std::expected<std::int32_t, LoadError> Invoke_iswprint_l(std::uint16_t ch, void* locale) noexcept
+[[nodiscard]] inline std::expected<int, LoadError> Invoke_iswprint_l(wint_t wideCharacter, _locale_t locale) noexcept
 {
     const auto fn = Resolve_iswprint_l();
     if (!fn)
     {
         return std::unexpected{ fn.error() };
     }
-    return (*fn)(ch, locale);
+    return (*fn)(wideCharacter, locale);
 }
-/// @brief Dynamic wrapper for `_iswpunct_l` (ord=473 | minBuild=26100 | abi=ucrt_sdk_header | syswow64Ret=0B).
-using TFn_iswpunct_l = std::int32_t(__cdecl*)(std::uint16_t ch, void* locale);
+/// @brief Tests whether the wide character is punctuation rather than a letter, digit or space. A null locale uses the current CRT setting. (ord=473 | minBuild=26100 | abi=ucrt_sdk_header | syswow64Ret=0B)
+using TFn_iswpunct_l = int(__cdecl*)(wint_t wideCharacter, _locale_t locale);
 [[nodiscard]] inline std::expected<TFn_iswpunct_l, LoadError> Resolve_iswpunct_l() noexcept
 {
     static std::atomic<void*> s_cache{ nullptr };
     return ResolveLayerExportCached<TFn_iswpunct_l>(s_cache, ModuleName, "_iswpunct_l");
 }
-[[nodiscard]] inline std::expected<std::int32_t, LoadError> Invoke_iswpunct_l(std::uint16_t ch, void* locale) noexcept
+[[nodiscard]] inline std::expected<int, LoadError> Invoke_iswpunct_l(wint_t wideCharacter, _locale_t locale) noexcept
 {
     const auto fn = Resolve_iswpunct_l();
     if (!fn)
     {
         return std::unexpected{ fn.error() };
     }
-    return (*fn)(ch, locale);
+    return (*fn)(wideCharacter, locale);
 }
-/// @brief Dynamic wrapper for `_iswspace_l` (ord=474 | minBuild=26100 | abi=ucrt_sdk_header | syswow64Ret=0B).
-using TFn_iswspace_l = std::int32_t(__cdecl*)(std::uint16_t ch, void* locale);
+/// @brief Tests whether the wide character is white space, including a tab, carriage return or newline. A null locale uses the current CRT setting. (ord=474 | minBuild=26100 | abi=ucrt_sdk_header | syswow64Ret=0B)
+using TFn_iswspace_l = int(__cdecl*)(wint_t wideCharacter, _locale_t locale);
 [[nodiscard]] inline std::expected<TFn_iswspace_l, LoadError> Resolve_iswspace_l() noexcept
 {
     static std::atomic<void*> s_cache{ nullptr };
     return ResolveLayerExportCached<TFn_iswspace_l>(s_cache, ModuleName, "_iswspace_l");
 }
-[[nodiscard]] inline std::expected<std::int32_t, LoadError> Invoke_iswspace_l(std::uint16_t ch, void* locale) noexcept
+[[nodiscard]] inline std::expected<int, LoadError> Invoke_iswspace_l(wint_t wideCharacter, _locale_t locale) noexcept
 {
     const auto fn = Resolve_iswspace_l();
     if (!fn)
     {
         return std::unexpected{ fn.error() };
     }
-    return (*fn)(ch, locale);
+    return (*fn)(wideCharacter, locale);
 }
-/// @brief Dynamic wrapper for `_iswupper_l` (ord=475 | minBuild=26100 | abi=ucrt_sdk_header | syswow64Ret=0B).
-using TFn_iswupper_l = std::int32_t(__cdecl*)(std::uint16_t ch, void* locale);
+/// @brief Tests whether the wide character is an uppercase letter. A null locale uses the current CRT setting. (ord=475 | minBuild=26100 | abi=ucrt_sdk_header | syswow64Ret=0B)
+using TFn_iswupper_l = int(__cdecl*)(wint_t wideCharacter, _locale_t locale);
 [[nodiscard]] inline std::expected<TFn_iswupper_l, LoadError> Resolve_iswupper_l() noexcept
 {
     static std::atomic<void*> s_cache{ nullptr };
     return ResolveLayerExportCached<TFn_iswupper_l>(s_cache, ModuleName, "_iswupper_l");
 }
-[[nodiscard]] inline std::expected<std::int32_t, LoadError> Invoke_iswupper_l(std::uint16_t ch, void* locale) noexcept
+[[nodiscard]] inline std::expected<int, LoadError> Invoke_iswupper_l(wint_t wideCharacter, _locale_t locale) noexcept
 {
     const auto fn = Resolve_iswupper_l();
     if (!fn)
     {
         return std::unexpected{ fn.error() };
     }
-    return (*fn)(ch, locale);
+    return (*fn)(wideCharacter, locale);
 }
-/// @brief Dynamic wrapper for `_iswxdigit_l` (ord=476 | minBuild=26100 | abi=ucrt_sdk_header | syswow64Ret=0B).
-using TFn_iswxdigit_l = std::int32_t(__cdecl*)(std::uint16_t ch, void* locale);
+/// @brief Tests whether the wide character is a hexadecimal digit from 0 through 9, A through F or a through f. A null locale uses the current CRT setting. (ord=476 | minBuild=26100 | abi=ucrt_sdk_header | syswow64Ret=0B)
+using TFn_iswxdigit_l = int(__cdecl*)(wint_t wideCharacter, _locale_t locale);
 [[nodiscard]] inline std::expected<TFn_iswxdigit_l, LoadError> Resolve_iswxdigit_l() noexcept
 {
     static std::atomic<void*> s_cache{ nullptr };
     return ResolveLayerExportCached<TFn_iswxdigit_l>(s_cache, ModuleName, "_iswxdigit_l");
 }
-[[nodiscard]] inline std::expected<std::int32_t, LoadError> Invoke_iswxdigit_l(std::uint16_t ch, void* locale) noexcept
+[[nodiscard]] inline std::expected<int, LoadError> Invoke_iswxdigit_l(wint_t wideCharacter, _locale_t locale) noexcept
 {
     const auto fn = Resolve_iswxdigit_l();
     if (!fn)
     {
         return std::unexpected{ fn.error() };
     }
-    return (*fn)(ch, locale);
+    return (*fn)(wideCharacter, locale);
 }
-/// @brief Dynamic wrapper for `_isxdigit_l` (ord=477 | minBuild=26100 | abi=ucrt_sdk_header | syswow64Ret=0B).
-using TFn_isxdigit_l = std::int32_t(__cdecl*)(std::int32_t ch, void* locale);
+/// @brief Tests whether the narrow character is a hexadecimal digit from 0 through 9, A through F or a through f. A null locale uses the current CRT setting. (ord=477 | minBuild=26100 | abi=ucrt_sdk_header | syswow64Ret=0B)
+using TFn_isxdigit_l = int(__cdecl*)(int character, _locale_t locale);
 [[nodiscard]] inline std::expected<TFn_isxdigit_l, LoadError> Resolve_isxdigit_l() noexcept
 {
     static std::atomic<void*> s_cache{ nullptr };
     return ResolveLayerExportCached<TFn_isxdigit_l>(s_cache, ModuleName, "_isxdigit_l");
 }
-[[nodiscard]] inline std::expected<std::int32_t, LoadError> Invoke_isxdigit_l(std::int32_t ch, void* locale) noexcept
+[[nodiscard]] inline std::expected<int, LoadError> Invoke_isxdigit_l(int character, _locale_t locale) noexcept
 {
     const auto fn = Resolve_isxdigit_l();
     if (!fn)
     {
         return std::unexpected{ fn.error() };
     }
-    return (*fn)(ch, locale);
+    return (*fn)(character, locale);
 }
 /// @brief Official Microsoft Build 26340 PDB LF_FUNC_ID (ucrtbased.pdb). (ord=478 | minBuild=26100 | abi=pdb_ipi_verified | syswow64Ret=0B)
 using TFn_itoa = char*(__cdecl*)(std::int32_t value, char* buffer, std::int32_t radix);
@@ -10906,69 +10911,69 @@ using TFn_malloc_base = void*(__cdecl*)(std::size_t size);
     }
     return (*fn)(size);
 }
-/// @brief Dynamic wrapper for `_mbbtombc` (ord=523 | minBuild=26100 | abi=ucrt_sdk_header | syswow64Ret=0B).
-using TFn_mbbtombc = std::uint32_t(__cdecl*)(std::uint32_t ch);
+/// @brief Expands a single byte to its double-byte counterpart, such as a fullwidth letter or kana. (ord=523 | minBuild=26100 | abi=ucrt_sdk_header | syswow64Ret=0B)
+using TFn_mbbtombc = unsigned int(__cdecl*)(unsigned int byteValue);
 [[nodiscard]] inline std::expected<TFn_mbbtombc, LoadError> Resolve_mbbtombc() noexcept
 {
     static std::atomic<void*> s_cache{ nullptr };
     return ResolveLayerExportCached<TFn_mbbtombc>(s_cache, ModuleName, "_mbbtombc");
 }
-[[nodiscard]] inline std::expected<std::uint32_t, LoadError> Invoke_mbbtombc(std::uint32_t ch) noexcept
+[[nodiscard]] inline std::expected<unsigned int, LoadError> Invoke_mbbtombc(unsigned int byteValue) noexcept
 {
     const auto fn = Resolve_mbbtombc();
     if (!fn)
     {
         return std::unexpected{ fn.error() };
     }
-    return (*fn)(ch);
+    return (*fn)(byteValue);
 }
-/// @brief Dynamic wrapper for `_mbbtombc_l` (ord=524 | minBuild=26100 | abi=ucrt_sdk_header | syswow64Ret=0B).
-using TFn_mbbtombc_l = std::uint32_t(__cdecl*)(std::uint32_t ch, void* locale);
+/// @brief Expands a single byte to its double-byte counterpart, such as a fullwidth letter or kana. A null locale uses the current CRT setting. (ord=524 | minBuild=26100 | abi=ucrt_sdk_header | syswow64Ret=0B)
+using TFn_mbbtombc_l = unsigned int(__cdecl*)(unsigned int byteValue, _locale_t locale);
 [[nodiscard]] inline std::expected<TFn_mbbtombc_l, LoadError> Resolve_mbbtombc_l() noexcept
 {
     static std::atomic<void*> s_cache{ nullptr };
     return ResolveLayerExportCached<TFn_mbbtombc_l>(s_cache, ModuleName, "_mbbtombc_l");
 }
-[[nodiscard]] inline std::expected<std::uint32_t, LoadError> Invoke_mbbtombc_l(std::uint32_t ch, void* locale) noexcept
+[[nodiscard]] inline std::expected<unsigned int, LoadError> Invoke_mbbtombc_l(unsigned int byteValue, _locale_t locale) noexcept
 {
     const auto fn = Resolve_mbbtombc_l();
     if (!fn)
     {
         return std::unexpected{ fn.error() };
     }
-    return (*fn)(ch, locale);
+    return (*fn)(byteValue, locale);
 }
-/// @brief Dynamic wrapper for `_mbbtype` (ord=525 | minBuild=26100 | abi=ucrt_sdk_header | syswow64Ret=0B).
-using TFn_mbbtype = std::int32_t(__cdecl*)(std::uint8_t ch, std::int32_t CType);
+/// @brief Classifies a byte using the type of the preceding byte to distinguish trail bytes. (ord=525 | minBuild=26100 | abi=ucrt_sdk_header | syswow64Ret=0B)
+using TFn_mbbtype = int(__cdecl*)(unsigned char byteValue, int previousType);
 [[nodiscard]] inline std::expected<TFn_mbbtype, LoadError> Resolve_mbbtype() noexcept
 {
     static std::atomic<void*> s_cache{ nullptr };
     return ResolveLayerExportCached<TFn_mbbtype>(s_cache, ModuleName, "_mbbtype");
 }
-[[nodiscard]] inline std::expected<std::int32_t, LoadError> Invoke_mbbtype(std::uint8_t ch, std::int32_t CType) noexcept
+[[nodiscard]] inline std::expected<int, LoadError> Invoke_mbbtype(unsigned char byteValue, int previousType) noexcept
 {
     const auto fn = Resolve_mbbtype();
     if (!fn)
     {
         return std::unexpected{ fn.error() };
     }
-    return (*fn)(ch, CType);
+    return (*fn)(byteValue, previousType);
 }
-/// @brief Dynamic wrapper for `_mbbtype_l` (ord=526 | minBuild=26100 | abi=ucrt_sdk_header | syswow64Ret=0B).
-using TFn_mbbtype_l = std::int32_t(__cdecl*)(std::uint8_t ch, std::int32_t CType, void* locale);
+/// @brief Classifies a byte using the type of the preceding byte to distinguish trail bytes. A null locale uses the current CRT setting. (ord=526 | minBuild=26100 | abi=ucrt_sdk_header | syswow64Ret=0B)
+using TFn_mbbtype_l = int(__cdecl*)(unsigned char byteValue, int previousType, _locale_t locale);
 [[nodiscard]] inline std::expected<TFn_mbbtype_l, LoadError> Resolve_mbbtype_l() noexcept
 {
     static std::atomic<void*> s_cache{ nullptr };
     return ResolveLayerExportCached<TFn_mbbtype_l>(s_cache, ModuleName, "_mbbtype_l");
 }
-[[nodiscard]] inline std::expected<std::int32_t, LoadError> Invoke_mbbtype_l(std::uint8_t ch, std::int32_t CType, void* locale) noexcept
+[[nodiscard]] inline std::expected<int, LoadError> Invoke_mbbtype_l(unsigned char byteValue, int previousType, _locale_t locale) noexcept
 {
     const auto fn = Resolve_mbbtype_l();
     if (!fn)
     {
         return std::unexpected{ fn.error() };
     }
-    return (*fn)(ch, CType, locale);
+    return (*fn)(byteValue, previousType, locale);
 }
 /// @brief Dynamic wrapper for `_mbcasemap` (ord=527 | minBuild=26100 | abi=pe_data_export).
 [[nodiscard]] inline std::expected<const void*, LoadError> Resolve_mbcasemapData() noexcept
@@ -10998,21 +11003,21 @@ using TFn_mbccpy = void(__cdecl*)(std::uint8_t* dst, const std::uint8_t* src);
     (*fn)(dst, src);
     return {};
 }
-/// @brief Dynamic wrapper for `_mbccpy_l` (ord=529 | minBuild=26100 | abi=ucrt_sdk_header | syswow64Ret=0B).
-using TFn_mbccpy_l = void(__cdecl*)(std::uint8_t* dst, const std::uint8_t* src, void* locale);
+/// @brief Copies one single-byte or double-byte character without a separate size check. A null locale uses the current CRT setting. (ord=529 | minBuild=26100 | abi=ucrt_sdk_header | syswow64Ret=0B)
+using TFn_mbccpy_l = void(__cdecl*)(unsigned char* destination, const unsigned char* source, _locale_t locale);
 [[nodiscard]] inline std::expected<TFn_mbccpy_l, LoadError> Resolve_mbccpy_l() noexcept
 {
     static std::atomic<void*> s_cache{ nullptr };
     return ResolveLayerExportCached<TFn_mbccpy_l>(s_cache, ModuleName, "_mbccpy_l");
 }
-[[nodiscard]] inline std::expected<void, LoadError> Invoke_mbccpy_l(std::uint8_t* dst, const std::uint8_t* src, void* locale) noexcept
+[[nodiscard]] inline std::expected<void, LoadError> Invoke_mbccpy_l(unsigned char* destination, const unsigned char* source, _locale_t locale) noexcept
 {
     const auto fn = Resolve_mbccpy_l();
     if (!fn)
     {
         return std::unexpected{ fn.error() };
     }
-    (*fn)(dst, src, locale);
+    (*fn)(destination, source, locale);
     return {};
 }
 /// @brief Dynamic wrapper for `_mbccpy_s` (ord=530 | minBuild=26100 | abi=ucrt_sdk_header | syswow64Ret=0B).
@@ -11031,85 +11036,85 @@ using TFn_mbccpy_s = std::int32_t(__cdecl*)(std::uint8_t* dst, std::size_t sizeI
     }
     return (*fn)(dst, sizeInBytes, PCopied, src);
 }
-/// @brief Dynamic wrapper for `_mbccpy_s_l` (ord=531 | minBuild=26100 | abi=ucrt_sdk_header | syswow64Ret=0B).
-using TFn_mbccpy_s_l = std::int32_t(__cdecl*)(std::uint8_t* dst, std::size_t dstSizeInBytes, std::int32_t* PCopied, const std::uint8_t* src, void* locale);
+/// @brief Copies one encoded character to a bounded destination and optionally reports its byte width. A null locale uses the current CRT setting. (ord=531 | minBuild=26100 | abi=ucrt_sdk_header | syswow64Ret=0B)
+using TFn_mbccpy_s_l = errno_t(__cdecl*)(unsigned char* destination, std::size_t capacity, int* bytesCopied, const unsigned char* source, _locale_t locale);
 [[nodiscard]] inline std::expected<TFn_mbccpy_s_l, LoadError> Resolve_mbccpy_s_l() noexcept
 {
     static std::atomic<void*> s_cache{ nullptr };
     return ResolveLayerExportCached<TFn_mbccpy_s_l>(s_cache, ModuleName, "_mbccpy_s_l");
 }
-[[nodiscard]] inline std::expected<std::int32_t, LoadError> Invoke_mbccpy_s_l(std::uint8_t* dst, std::size_t dstSizeInBytes, std::int32_t* PCopied, const std::uint8_t* src, void* locale) noexcept
+[[nodiscard]] inline std::expected<errno_t, LoadError> Invoke_mbccpy_s_l(unsigned char* destination, std::size_t capacity, int* bytesCopied, const unsigned char* source, _locale_t locale) noexcept
 {
     const auto fn = Resolve_mbccpy_s_l();
     if (!fn)
     {
         return std::unexpected{ fn.error() };
     }
-    return (*fn)(dst, dstSizeInBytes, PCopied, src, locale);
+    return (*fn)(destination, capacity, bytesCopied, source, locale);
 }
-/// @brief Dynamic wrapper for `_mbcjistojms` (ord=532 | minBuild=26100 | abi=ucrt_sdk_header | syswow64Ret=0B).
-using TFn_mbcjistojms = std::uint32_t(__cdecl*)(std::uint32_t ch);
+/// @brief Converts one packed JIS character to Shift-JIS under Japanese code page 932. (ord=532 | minBuild=26100 | abi=ucrt_sdk_header | syswow64Ret=0B)
+using TFn_mbcjistojms = unsigned int(__cdecl*)(unsigned int sourceCode);
 [[nodiscard]] inline std::expected<TFn_mbcjistojms, LoadError> Resolve_mbcjistojms() noexcept
 {
     static std::atomic<void*> s_cache{ nullptr };
     return ResolveLayerExportCached<TFn_mbcjistojms>(s_cache, ModuleName, "_mbcjistojms");
 }
-[[nodiscard]] inline std::expected<std::uint32_t, LoadError> Invoke_mbcjistojms(std::uint32_t ch) noexcept
+[[nodiscard]] inline std::expected<unsigned int, LoadError> Invoke_mbcjistojms(unsigned int sourceCode) noexcept
 {
     const auto fn = Resolve_mbcjistojms();
     if (!fn)
     {
         return std::unexpected{ fn.error() };
     }
-    return (*fn)(ch);
+    return (*fn)(sourceCode);
 }
-/// @brief Dynamic wrapper for `_mbcjistojms_l` (ord=533 | minBuild=26100 | abi=ucrt_sdk_header | syswow64Ret=0B).
-using TFn_mbcjistojms_l = std::uint32_t(__cdecl*)(std::uint32_t ch, void* locale);
+/// @brief Converts one packed JIS character to Shift-JIS under Japanese code page 932. A null locale uses the current CRT setting. (ord=533 | minBuild=26100 | abi=ucrt_sdk_header | syswow64Ret=0B)
+using TFn_mbcjistojms_l = unsigned int(__cdecl*)(unsigned int sourceCode, _locale_t locale);
 [[nodiscard]] inline std::expected<TFn_mbcjistojms_l, LoadError> Resolve_mbcjistojms_l() noexcept
 {
     static std::atomic<void*> s_cache{ nullptr };
     return ResolveLayerExportCached<TFn_mbcjistojms_l>(s_cache, ModuleName, "_mbcjistojms_l");
 }
-[[nodiscard]] inline std::expected<std::uint32_t, LoadError> Invoke_mbcjistojms_l(std::uint32_t ch, void* locale) noexcept
+[[nodiscard]] inline std::expected<unsigned int, LoadError> Invoke_mbcjistojms_l(unsigned int sourceCode, _locale_t locale) noexcept
 {
     const auto fn = Resolve_mbcjistojms_l();
     if (!fn)
     {
         return std::unexpected{ fn.error() };
     }
-    return (*fn)(ch, locale);
+    return (*fn)(sourceCode, locale);
 }
-/// @brief Dynamic wrapper for `_mbcjmstojis` (ord=534 | minBuild=26100 | abi=ucrt_sdk_header | syswow64Ret=0B).
-using TFn_mbcjmstojis = std::uint32_t(__cdecl*)(std::uint32_t ch);
+/// @brief Converts one packed Shift-JIS character to JIS under Japanese code page 932. (ord=534 | minBuild=26100 | abi=ucrt_sdk_header | syswow64Ret=0B)
+using TFn_mbcjmstojis = unsigned int(__cdecl*)(unsigned int sourceCode);
 [[nodiscard]] inline std::expected<TFn_mbcjmstojis, LoadError> Resolve_mbcjmstojis() noexcept
 {
     static std::atomic<void*> s_cache{ nullptr };
     return ResolveLayerExportCached<TFn_mbcjmstojis>(s_cache, ModuleName, "_mbcjmstojis");
 }
-[[nodiscard]] inline std::expected<std::uint32_t, LoadError> Invoke_mbcjmstojis(std::uint32_t ch) noexcept
+[[nodiscard]] inline std::expected<unsigned int, LoadError> Invoke_mbcjmstojis(unsigned int sourceCode) noexcept
 {
     const auto fn = Resolve_mbcjmstojis();
     if (!fn)
     {
         return std::unexpected{ fn.error() };
     }
-    return (*fn)(ch);
+    return (*fn)(sourceCode);
 }
-/// @brief Dynamic wrapper for `_mbcjmstojis_l` (ord=535 | minBuild=26100 | abi=ucrt_sdk_header | syswow64Ret=0B).
-using TFn_mbcjmstojis_l = std::uint32_t(__cdecl*)(std::uint32_t ch, void* locale);
+/// @brief Converts one packed Shift-JIS character to JIS under Japanese code page 932. A null locale uses the current CRT setting. (ord=535 | minBuild=26100 | abi=ucrt_sdk_header | syswow64Ret=0B)
+using TFn_mbcjmstojis_l = unsigned int(__cdecl*)(unsigned int sourceCode, _locale_t locale);
 [[nodiscard]] inline std::expected<TFn_mbcjmstojis_l, LoadError> Resolve_mbcjmstojis_l() noexcept
 {
     static std::atomic<void*> s_cache{ nullptr };
     return ResolveLayerExportCached<TFn_mbcjmstojis_l>(s_cache, ModuleName, "_mbcjmstojis_l");
 }
-[[nodiscard]] inline std::expected<std::uint32_t, LoadError> Invoke_mbcjmstojis_l(std::uint32_t ch, void* locale) noexcept
+[[nodiscard]] inline std::expected<unsigned int, LoadError> Invoke_mbcjmstojis_l(unsigned int sourceCode, _locale_t locale) noexcept
 {
     const auto fn = Resolve_mbcjmstojis_l();
     if (!fn)
     {
         return std::unexpected{ fn.error() };
     }
-    return (*fn)(ch, locale);
+    return (*fn)(sourceCode, locale);
 }
 /// @brief Dynamic wrapper for `_mbclen` (ord=536 | minBuild=26100 | abi=ucrt_sdk_header | syswow64Ret=0B).
 using TFn_mbclen = std::size_t(__cdecl*)(const std::uint8_t* string);
@@ -11127,197 +11132,197 @@ using TFn_mbclen = std::size_t(__cdecl*)(const std::uint8_t* string);
     }
     return (*fn)(string);
 }
-/// @brief Dynamic wrapper for `_mbclen_l` (ord=537 | minBuild=26100 | abi=ucrt_sdk_header | syswow64Ret=0B).
-using TFn_mbclen_l = std::size_t(__cdecl*)(const std::uint8_t* string, void* locale);
+/// @brief Inspects the first code-page character to determine its single-byte or double-byte width. A null locale uses the current CRT setting. (ord=537 | minBuild=26100 | abi=ucrt_sdk_header | syswow64Ret=0B)
+using TFn_mbclen_l = std::size_t(__cdecl*)(const unsigned char* text, _locale_t locale);
 [[nodiscard]] inline std::expected<TFn_mbclen_l, LoadError> Resolve_mbclen_l() noexcept
 {
     static std::atomic<void*> s_cache{ nullptr };
     return ResolveLayerExportCached<TFn_mbclen_l>(s_cache, ModuleName, "_mbclen_l");
 }
-[[nodiscard]] inline std::expected<std::size_t, LoadError> Invoke_mbclen_l(const std::uint8_t* string, void* locale) noexcept
+[[nodiscard]] inline std::expected<std::size_t, LoadError> Invoke_mbclen_l(const unsigned char* text, _locale_t locale) noexcept
 {
     const auto fn = Resolve_mbclen_l();
     if (!fn)
     {
         return std::unexpected{ fn.error() };
     }
-    return (*fn)(string, locale);
+    return (*fn)(text, locale);
 }
-/// @brief Dynamic wrapper for `_mbctohira` (ord=538 | minBuild=26100 | abi=ucrt_sdk_header | syswow64Ret=0B).
-using TFn_mbctohira = std::uint32_t(__cdecl*)(std::uint32_t ch);
+/// @brief Maps a Shift-JIS katakana code to the corresponding hiragana code. (ord=538 | minBuild=26100 | abi=ucrt_sdk_header | syswow64Ret=0B)
+using TFn_mbctohira = unsigned int(__cdecl*)(unsigned int encodedCharacter);
 [[nodiscard]] inline std::expected<TFn_mbctohira, LoadError> Resolve_mbctohira() noexcept
 {
     static std::atomic<void*> s_cache{ nullptr };
     return ResolveLayerExportCached<TFn_mbctohira>(s_cache, ModuleName, "_mbctohira");
 }
-[[nodiscard]] inline std::expected<std::uint32_t, LoadError> Invoke_mbctohira(std::uint32_t ch) noexcept
+[[nodiscard]] inline std::expected<unsigned int, LoadError> Invoke_mbctohira(unsigned int encodedCharacter) noexcept
 {
     const auto fn = Resolve_mbctohira();
     if (!fn)
     {
         return std::unexpected{ fn.error() };
     }
-    return (*fn)(ch);
+    return (*fn)(encodedCharacter);
 }
-/// @brief Dynamic wrapper for `_mbctohira_l` (ord=539 | minBuild=26100 | abi=ucrt_sdk_header | syswow64Ret=0B).
-using TFn_mbctohira_l = std::uint32_t(__cdecl*)(std::uint32_t ch, void* locale);
+/// @brief Maps a Shift-JIS katakana code to the corresponding hiragana code. A null locale uses the current CRT setting. (ord=539 | minBuild=26100 | abi=ucrt_sdk_header | syswow64Ret=0B)
+using TFn_mbctohira_l = unsigned int(__cdecl*)(unsigned int encodedCharacter, _locale_t locale);
 [[nodiscard]] inline std::expected<TFn_mbctohira_l, LoadError> Resolve_mbctohira_l() noexcept
 {
     static std::atomic<void*> s_cache{ nullptr };
     return ResolveLayerExportCached<TFn_mbctohira_l>(s_cache, ModuleName, "_mbctohira_l");
 }
-[[nodiscard]] inline std::expected<std::uint32_t, LoadError> Invoke_mbctohira_l(std::uint32_t ch, void* locale) noexcept
+[[nodiscard]] inline std::expected<unsigned int, LoadError> Invoke_mbctohira_l(unsigned int encodedCharacter, _locale_t locale) noexcept
 {
     const auto fn = Resolve_mbctohira_l();
     if (!fn)
     {
         return std::unexpected{ fn.error() };
     }
-    return (*fn)(ch, locale);
+    return (*fn)(encodedCharacter, locale);
 }
-/// @brief Dynamic wrapper for `_mbctokata` (ord=540 | minBuild=26100 | abi=ucrt_sdk_header | syswow64Ret=0B).
-using TFn_mbctokata = std::uint32_t(__cdecl*)(std::uint32_t ch);
+/// @brief Maps a Shift-JIS hiragana code to the corresponding katakana code. (ord=540 | minBuild=26100 | abi=ucrt_sdk_header | syswow64Ret=0B)
+using TFn_mbctokata = unsigned int(__cdecl*)(unsigned int encodedCharacter);
 [[nodiscard]] inline std::expected<TFn_mbctokata, LoadError> Resolve_mbctokata() noexcept
 {
     static std::atomic<void*> s_cache{ nullptr };
     return ResolveLayerExportCached<TFn_mbctokata>(s_cache, ModuleName, "_mbctokata");
 }
-[[nodiscard]] inline std::expected<std::uint32_t, LoadError> Invoke_mbctokata(std::uint32_t ch) noexcept
+[[nodiscard]] inline std::expected<unsigned int, LoadError> Invoke_mbctokata(unsigned int encodedCharacter) noexcept
 {
     const auto fn = Resolve_mbctokata();
     if (!fn)
     {
         return std::unexpected{ fn.error() };
     }
-    return (*fn)(ch);
+    return (*fn)(encodedCharacter);
 }
-/// @brief Dynamic wrapper for `_mbctokata_l` (ord=541 | minBuild=26100 | abi=ucrt_sdk_header | syswow64Ret=0B).
-using TFn_mbctokata_l = std::uint32_t(__cdecl*)(std::uint32_t ch, void* locale);
+/// @brief Maps a Shift-JIS hiragana code to the corresponding katakana code. A null locale uses the current CRT setting. (ord=541 | minBuild=26100 | abi=ucrt_sdk_header | syswow64Ret=0B)
+using TFn_mbctokata_l = unsigned int(__cdecl*)(unsigned int encodedCharacter, _locale_t locale);
 [[nodiscard]] inline std::expected<TFn_mbctokata_l, LoadError> Resolve_mbctokata_l() noexcept
 {
     static std::atomic<void*> s_cache{ nullptr };
     return ResolveLayerExportCached<TFn_mbctokata_l>(s_cache, ModuleName, "_mbctokata_l");
 }
-[[nodiscard]] inline std::expected<std::uint32_t, LoadError> Invoke_mbctokata_l(std::uint32_t ch, void* locale) noexcept
+[[nodiscard]] inline std::expected<unsigned int, LoadError> Invoke_mbctokata_l(unsigned int encodedCharacter, _locale_t locale) noexcept
 {
     const auto fn = Resolve_mbctokata_l();
     if (!fn)
     {
         return std::unexpected{ fn.error() };
     }
-    return (*fn)(ch, locale);
+    return (*fn)(encodedCharacter, locale);
 }
-/// @brief Dynamic wrapper for `_mbctolower` (ord=542 | minBuild=26100 | abi=ucrt_sdk_header | syswow64Ret=0B).
-using TFn_mbctolower = std::uint32_t(__cdecl*)(std::uint32_t ch);
+/// @brief Converts a packed multibyte letter to lowercase in the selected code page. (ord=542 | minBuild=26100 | abi=ucrt_sdk_header | syswow64Ret=0B)
+using TFn_mbctolower = unsigned int(__cdecl*)(unsigned int encodedCharacter);
 [[nodiscard]] inline std::expected<TFn_mbctolower, LoadError> Resolve_mbctolower() noexcept
 {
     static std::atomic<void*> s_cache{ nullptr };
     return ResolveLayerExportCached<TFn_mbctolower>(s_cache, ModuleName, "_mbctolower");
 }
-[[nodiscard]] inline std::expected<std::uint32_t, LoadError> Invoke_mbctolower(std::uint32_t ch) noexcept
+[[nodiscard]] inline std::expected<unsigned int, LoadError> Invoke_mbctolower(unsigned int encodedCharacter) noexcept
 {
     const auto fn = Resolve_mbctolower();
     if (!fn)
     {
         return std::unexpected{ fn.error() };
     }
-    return (*fn)(ch);
+    return (*fn)(encodedCharacter);
 }
-/// @brief Dynamic wrapper for `_mbctolower_l` (ord=543 | minBuild=26100 | abi=ucrt_sdk_header | syswow64Ret=0B).
-using TFn_mbctolower_l = std::uint32_t(__cdecl*)(std::uint32_t ch, void* locale);
+/// @brief Converts a packed multibyte letter to lowercase in the selected code page. A null locale uses the current CRT setting. (ord=543 | minBuild=26100 | abi=ucrt_sdk_header | syswow64Ret=0B)
+using TFn_mbctolower_l = unsigned int(__cdecl*)(unsigned int encodedCharacter, _locale_t locale);
 [[nodiscard]] inline std::expected<TFn_mbctolower_l, LoadError> Resolve_mbctolower_l() noexcept
 {
     static std::atomic<void*> s_cache{ nullptr };
     return ResolveLayerExportCached<TFn_mbctolower_l>(s_cache, ModuleName, "_mbctolower_l");
 }
-[[nodiscard]] inline std::expected<std::uint32_t, LoadError> Invoke_mbctolower_l(std::uint32_t ch, void* locale) noexcept
+[[nodiscard]] inline std::expected<unsigned int, LoadError> Invoke_mbctolower_l(unsigned int encodedCharacter, _locale_t locale) noexcept
 {
     const auto fn = Resolve_mbctolower_l();
     if (!fn)
     {
         return std::unexpected{ fn.error() };
     }
-    return (*fn)(ch, locale);
+    return (*fn)(encodedCharacter, locale);
 }
-/// @brief Dynamic wrapper for `_mbctombb` (ord=544 | minBuild=26100 | abi=ucrt_sdk_header | syswow64Ret=0B).
-using TFn_mbctombb = std::uint32_t(__cdecl*)(std::uint32_t ch);
+/// @brief Narrows a packed double-byte character to its single-byte counterpart where one exists. (ord=544 | minBuild=26100 | abi=ucrt_sdk_header | syswow64Ret=0B)
+using TFn_mbctombb = unsigned int(__cdecl*)(unsigned int encodedCharacter);
 [[nodiscard]] inline std::expected<TFn_mbctombb, LoadError> Resolve_mbctombb() noexcept
 {
     static std::atomic<void*> s_cache{ nullptr };
     return ResolveLayerExportCached<TFn_mbctombb>(s_cache, ModuleName, "_mbctombb");
 }
-[[nodiscard]] inline std::expected<std::uint32_t, LoadError> Invoke_mbctombb(std::uint32_t ch) noexcept
+[[nodiscard]] inline std::expected<unsigned int, LoadError> Invoke_mbctombb(unsigned int encodedCharacter) noexcept
 {
     const auto fn = Resolve_mbctombb();
     if (!fn)
     {
         return std::unexpected{ fn.error() };
     }
-    return (*fn)(ch);
+    return (*fn)(encodedCharacter);
 }
-/// @brief Dynamic wrapper for `_mbctombb_l` (ord=545 | minBuild=26100 | abi=ucrt_sdk_header | syswow64Ret=0B).
-using TFn_mbctombb_l = std::uint32_t(__cdecl*)(std::uint32_t ch, void* locale);
+/// @brief Narrows a packed double-byte character to its single-byte counterpart where one exists. A null locale uses the current CRT setting. (ord=545 | minBuild=26100 | abi=ucrt_sdk_header | syswow64Ret=0B)
+using TFn_mbctombb_l = unsigned int(__cdecl*)(unsigned int encodedCharacter, _locale_t locale);
 [[nodiscard]] inline std::expected<TFn_mbctombb_l, LoadError> Resolve_mbctombb_l() noexcept
 {
     static std::atomic<void*> s_cache{ nullptr };
     return ResolveLayerExportCached<TFn_mbctombb_l>(s_cache, ModuleName, "_mbctombb_l");
 }
-[[nodiscard]] inline std::expected<std::uint32_t, LoadError> Invoke_mbctombb_l(std::uint32_t ch, void* locale) noexcept
+[[nodiscard]] inline std::expected<unsigned int, LoadError> Invoke_mbctombb_l(unsigned int encodedCharacter, _locale_t locale) noexcept
 {
     const auto fn = Resolve_mbctombb_l();
     if (!fn)
     {
         return std::unexpected{ fn.error() };
     }
-    return (*fn)(ch, locale);
+    return (*fn)(encodedCharacter, locale);
 }
-/// @brief Dynamic wrapper for `_mbctoupper` (ord=546 | minBuild=26100 | abi=ucrt_sdk_header | syswow64Ret=0B).
-using TFn_mbctoupper = std::uint32_t(__cdecl*)(std::uint32_t ch);
+/// @brief Converts a packed multibyte letter to uppercase in the selected code page. (ord=546 | minBuild=26100 | abi=ucrt_sdk_header | syswow64Ret=0B)
+using TFn_mbctoupper = unsigned int(__cdecl*)(unsigned int encodedCharacter);
 [[nodiscard]] inline std::expected<TFn_mbctoupper, LoadError> Resolve_mbctoupper() noexcept
 {
     static std::atomic<void*> s_cache{ nullptr };
     return ResolveLayerExportCached<TFn_mbctoupper>(s_cache, ModuleName, "_mbctoupper");
 }
-[[nodiscard]] inline std::expected<std::uint32_t, LoadError> Invoke_mbctoupper(std::uint32_t ch) noexcept
+[[nodiscard]] inline std::expected<unsigned int, LoadError> Invoke_mbctoupper(unsigned int encodedCharacter) noexcept
 {
     const auto fn = Resolve_mbctoupper();
     if (!fn)
     {
         return std::unexpected{ fn.error() };
     }
-    return (*fn)(ch);
+    return (*fn)(encodedCharacter);
 }
-/// @brief Dynamic wrapper for `_mbctoupper_l` (ord=547 | minBuild=26100 | abi=ucrt_sdk_header | syswow64Ret=0B).
-using TFn_mbctoupper_l = std::uint32_t(__cdecl*)(std::uint32_t ch, void* locale);
+/// @brief Converts a packed multibyte letter to uppercase in the selected code page. A null locale uses the current CRT setting. (ord=547 | minBuild=26100 | abi=ucrt_sdk_header | syswow64Ret=0B)
+using TFn_mbctoupper_l = unsigned int(__cdecl*)(unsigned int encodedCharacter, _locale_t locale);
 [[nodiscard]] inline std::expected<TFn_mbctoupper_l, LoadError> Resolve_mbctoupper_l() noexcept
 {
     static std::atomic<void*> s_cache{ nullptr };
     return ResolveLayerExportCached<TFn_mbctoupper_l>(s_cache, ModuleName, "_mbctoupper_l");
 }
-[[nodiscard]] inline std::expected<std::uint32_t, LoadError> Invoke_mbctoupper_l(std::uint32_t ch, void* locale) noexcept
+[[nodiscard]] inline std::expected<unsigned int, LoadError> Invoke_mbctoupper_l(unsigned int encodedCharacter, _locale_t locale) noexcept
 {
     const auto fn = Resolve_mbctoupper_l();
     if (!fn)
     {
         return std::unexpected{ fn.error() };
     }
-    return (*fn)(ch, locale);
+    return (*fn)(encodedCharacter, locale);
 }
-/// @brief Dynamic wrapper for `_mblen_l` (ord=548 | minBuild=26100 | abi=ucrt_sdk_header | syswow64Ret=0B).
-using TFn_mblen_l = std::int32_t(__cdecl*)(const char* ch, std::size_t maxCount, void* locale);
+/// @brief Determines the length in bytes of the next multibyte character within a bound. A null locale uses the current CRT setting. (ord=548 | minBuild=26100 | abi=ucrt_sdk_header | syswow64Ret=0B)
+using TFn_mblen_l = int(__cdecl*)(const char* source, std::size_t available, _locale_t locale);
 [[nodiscard]] inline std::expected<TFn_mblen_l, LoadError> Resolve_mblen_l() noexcept
 {
     static std::atomic<void*> s_cache{ nullptr };
     return ResolveLayerExportCached<TFn_mblen_l>(s_cache, ModuleName, "_mblen_l");
 }
-[[nodiscard]] inline std::expected<std::int32_t, LoadError> Invoke_mblen_l(const char* ch, std::size_t maxCount, void* locale) noexcept
+[[nodiscard]] inline std::expected<int, LoadError> Invoke_mblen_l(const char* source, std::size_t available, _locale_t locale) noexcept
 {
     const auto fn = Resolve_mblen_l();
     if (!fn)
     {
         return std::unexpected{ fn.error() };
     }
-    return (*fn)(ch, maxCount, locale);
+    return (*fn)(source, available, locale);
 }
 /// @brief Dynamic wrapper for `_mbsbtype` (ord=549 | minBuild=26100 | abi=ucrt_sdk_header | syswow64Ret=0B).
 using TFn_mbsbtype = std::int32_t(__cdecl*)(const std::uint8_t* str, std::size_t pos);
@@ -11335,21 +11340,21 @@ using TFn_mbsbtype = std::int32_t(__cdecl*)(const std::uint8_t* str, std::size_t
     }
     return (*fn)(str, pos);
 }
-/// @brief Dynamic wrapper for `_mbsbtype_l` (ord=550 | minBuild=26100 | abi=ucrt_sdk_header | syswow64Ret=0B).
-using TFn_mbsbtype_l = std::int32_t(__cdecl*)(const std::uint8_t* str, std::size_t pos, void* locale);
+/// @brief Scans a multibyte string to classify the byte at a zero-based offset in its original context. A null locale uses the current CRT setting. (ord=550 | minBuild=26100 | abi=ucrt_sdk_header | syswow64Ret=0B)
+using TFn_mbsbtype_l = int(__cdecl*)(const unsigned char* text, std::size_t offset, _locale_t locale);
 [[nodiscard]] inline std::expected<TFn_mbsbtype_l, LoadError> Resolve_mbsbtype_l() noexcept
 {
     static std::atomic<void*> s_cache{ nullptr };
     return ResolveLayerExportCached<TFn_mbsbtype_l>(s_cache, ModuleName, "_mbsbtype_l");
 }
-[[nodiscard]] inline std::expected<std::int32_t, LoadError> Invoke_mbsbtype_l(const std::uint8_t* str, std::size_t pos, void* locale) noexcept
+[[nodiscard]] inline std::expected<int, LoadError> Invoke_mbsbtype_l(const unsigned char* text, std::size_t offset, _locale_t locale) noexcept
 {
     const auto fn = Resolve_mbsbtype_l();
     if (!fn)
     {
         return std::unexpected{ fn.error() };
     }
-    return (*fn)(str, pos, locale);
+    return (*fn)(text, offset, locale);
 }
 /// @brief Dynamic wrapper for `_mbscat_s` (ord=551 | minBuild=26100 | abi=ucrt_sdk_header | syswow64Ret=0B).
 using TFn_mbscat_s = std::int32_t(__cdecl*)(std::uint8_t* dst, std::size_t sizeInBytes, const std::uint8_t* src);
@@ -11367,21 +11372,21 @@ using TFn_mbscat_s = std::int32_t(__cdecl*)(std::uint8_t* dst, std::size_t sizeI
     }
     return (*fn)(dst, sizeInBytes, src);
 }
-/// @brief Dynamic wrapper for `_mbscat_s_l` (ord=552 | minBuild=26100 | abi=ucrt_sdk_header | syswow64Ret=0B).
-using TFn_mbscat_s_l = std::int32_t(__cdecl*)(std::uint8_t* dst, std::size_t dstSizeInBytes, const std::uint8_t* src, void* locale);
+/// @brief Appends multibyte text after the existing destination string. A null locale uses the current CRT setting. (ord=552 | minBuild=26100 | abi=ucrt_sdk_header | syswow64Ret=0B)
+using TFn_mbscat_s_l = errno_t(__cdecl*)(unsigned char* destination, std::size_t capacity, const unsigned char* source, _locale_t locale);
 [[nodiscard]] inline std::expected<TFn_mbscat_s_l, LoadError> Resolve_mbscat_s_l() noexcept
 {
     static std::atomic<void*> s_cache{ nullptr };
     return ResolveLayerExportCached<TFn_mbscat_s_l>(s_cache, ModuleName, "_mbscat_s_l");
 }
-[[nodiscard]] inline std::expected<std::int32_t, LoadError> Invoke_mbscat_s_l(std::uint8_t* dst, std::size_t dstSizeInBytes, const std::uint8_t* src, void* locale) noexcept
+[[nodiscard]] inline std::expected<errno_t, LoadError> Invoke_mbscat_s_l(unsigned char* destination, std::size_t capacity, const unsigned char* source, _locale_t locale) noexcept
 {
     const auto fn = Resolve_mbscat_s_l();
     if (!fn)
     {
         return std::unexpected{ fn.error() };
     }
-    return (*fn)(dst, dstSizeInBytes, src, locale);
+    return (*fn)(destination, capacity, source, locale);
 }
 /// @brief Dynamic wrapper for `_mbschr` (ord=553 | minBuild=26100 | abi=ucrt_sdk_header | syswow64Ret=0B).
 using TFn_mbschr = void*(__cdecl*)(const std::uint8_t* str, std::uint32_t ch);
@@ -11399,21 +11404,21 @@ using TFn_mbschr = void*(__cdecl*)(const std::uint8_t* str, std::uint32_t ch);
     }
     return (*fn)(str, ch);
 }
-/// @brief Dynamic wrapper for `_mbschr_l` (ord=554 | minBuild=26100 | abi=ucrt_sdk_header | syswow64Ret=0B).
-using TFn_mbschr_l = void*(__cdecl*)(const std::uint8_t* str, std::uint32_t ch, void* locale);
+/// @brief Searches at multibyte character boundaries for the first occurrence of a packed character. A null locale uses the current CRT setting. (ord=554 | minBuild=26100 | abi=ucrt_sdk_header | syswow64Ret=0B)
+using TFn_mbschr_l = const unsigned char*(__cdecl*)(const unsigned char* text, unsigned int encodedCharacter, _locale_t locale);
 [[nodiscard]] inline std::expected<TFn_mbschr_l, LoadError> Resolve_mbschr_l() noexcept
 {
     static std::atomic<void*> s_cache{ nullptr };
     return ResolveLayerExportCached<TFn_mbschr_l>(s_cache, ModuleName, "_mbschr_l");
 }
-[[nodiscard]] inline std::expected<void*, LoadError> Invoke_mbschr_l(const std::uint8_t* str, std::uint32_t ch, void* locale) noexcept
+[[nodiscard]] inline std::expected<const unsigned char*, LoadError> Invoke_mbschr_l(const unsigned char* text, unsigned int encodedCharacter, _locale_t locale) noexcept
 {
     const auto fn = Resolve_mbschr_l();
     if (!fn)
     {
         return std::unexpected{ fn.error() };
     }
-    return (*fn)(str, ch, locale);
+    return (*fn)(text, encodedCharacter, locale);
 }
 /// @brief Dynamic wrapper for `_mbscmp` (ord=555 | minBuild=26100 | abi=ucrt_sdk_header | syswow64Ret=0B).
 using TFn_mbscmp = std::int32_t(__cdecl*)(const std::uint8_t* str1, const std::uint8_t* str2);
@@ -11431,21 +11436,21 @@ using TFn_mbscmp = std::int32_t(__cdecl*)(const std::uint8_t* str1, const std::u
     }
     return (*fn)(str1, str2);
 }
-/// @brief Dynamic wrapper for `_mbscmp_l` (ord=556 | minBuild=26100 | abi=ucrt_sdk_header | syswow64Ret=0B).
-using TFn_mbscmp_l = std::int32_t(__cdecl*)(const std::uint8_t* str1, const std::uint8_t* str2, void* locale);
+/// @brief Compares two multibyte strings by character code order with case preserved. A null locale uses the current CRT setting. (ord=556 | minBuild=26100 | abi=ucrt_sdk_header | syswow64Ret=0B)
+using TFn_mbscmp_l = int(__cdecl*)(const unsigned char* left, const unsigned char* right, _locale_t locale);
 [[nodiscard]] inline std::expected<TFn_mbscmp_l, LoadError> Resolve_mbscmp_l() noexcept
 {
     static std::atomic<void*> s_cache{ nullptr };
     return ResolveLayerExportCached<TFn_mbscmp_l>(s_cache, ModuleName, "_mbscmp_l");
 }
-[[nodiscard]] inline std::expected<std::int32_t, LoadError> Invoke_mbscmp_l(const std::uint8_t* str1, const std::uint8_t* str2, void* locale) noexcept
+[[nodiscard]] inline std::expected<int, LoadError> Invoke_mbscmp_l(const unsigned char* left, const unsigned char* right, _locale_t locale) noexcept
 {
     const auto fn = Resolve_mbscmp_l();
     if (!fn)
     {
         return std::unexpected{ fn.error() };
     }
-    return (*fn)(str1, str2, locale);
+    return (*fn)(left, right, locale);
 }
 /// @brief Dynamic wrapper for `_mbscoll` (ord=557 | minBuild=26100 | abi=ucrt_sdk_header | syswow64Ret=0B).
 using TFn_mbscoll = std::int32_t(__cdecl*)(const std::uint8_t* str1, const std::uint8_t* str2);
@@ -11463,21 +11468,21 @@ using TFn_mbscoll = std::int32_t(__cdecl*)(const std::uint8_t* str1, const std::
     }
     return (*fn)(str1, str2);
 }
-/// @brief Dynamic wrapper for `_mbscoll_l` (ord=558 | minBuild=26100 | abi=ucrt_sdk_header | syswow64Ret=0B).
-using TFn_mbscoll_l = std::int32_t(__cdecl*)(const std::uint8_t* str1, const std::uint8_t* str2, void* locale);
+/// @brief Compares two multibyte strings by the locale's collation weights with case preserved. A null locale uses the current CRT setting. (ord=558 | minBuild=26100 | abi=ucrt_sdk_header | syswow64Ret=0B)
+using TFn_mbscoll_l = int(__cdecl*)(const unsigned char* left, const unsigned char* right, _locale_t locale);
 [[nodiscard]] inline std::expected<TFn_mbscoll_l, LoadError> Resolve_mbscoll_l() noexcept
 {
     static std::atomic<void*> s_cache{ nullptr };
     return ResolveLayerExportCached<TFn_mbscoll_l>(s_cache, ModuleName, "_mbscoll_l");
 }
-[[nodiscard]] inline std::expected<std::int32_t, LoadError> Invoke_mbscoll_l(const std::uint8_t* str1, const std::uint8_t* str2, void* locale) noexcept
+[[nodiscard]] inline std::expected<int, LoadError> Invoke_mbscoll_l(const unsigned char* left, const unsigned char* right, _locale_t locale) noexcept
 {
     const auto fn = Resolve_mbscoll_l();
     if (!fn)
     {
         return std::unexpected{ fn.error() };
     }
-    return (*fn)(str1, str2, locale);
+    return (*fn)(left, right, locale);
 }
 /// @brief Dynamic wrapper for `_mbscpy_s` (ord=559 | minBuild=26100 | abi=ucrt_sdk_header | syswow64Ret=0B).
 using TFn_mbscpy_s = std::int32_t(__cdecl*)(std::uint8_t* dst, std::size_t sizeInBytes, const std::uint8_t* src);
@@ -11495,21 +11500,21 @@ using TFn_mbscpy_s = std::int32_t(__cdecl*)(std::uint8_t* dst, std::size_t sizeI
     }
     return (*fn)(dst, sizeInBytes, src);
 }
-/// @brief Dynamic wrapper for `_mbscpy_s_l` (ord=560 | minBuild=26100 | abi=ucrt_sdk_header | syswow64Ret=0B).
-using TFn_mbscpy_s_l = std::int32_t(__cdecl*)(std::uint8_t* dst, std::size_t dstSizeInBytes, const std::uint8_t* src, void* locale);
+/// @brief Copies multibyte text into a bounded buffer. A null locale uses the current CRT setting. (ord=560 | minBuild=26100 | abi=ucrt_sdk_header | syswow64Ret=0B)
+using TFn_mbscpy_s_l = errno_t(__cdecl*)(unsigned char* destination, std::size_t capacity, const unsigned char* source, _locale_t locale);
 [[nodiscard]] inline std::expected<TFn_mbscpy_s_l, LoadError> Resolve_mbscpy_s_l() noexcept
 {
     static std::atomic<void*> s_cache{ nullptr };
     return ResolveLayerExportCached<TFn_mbscpy_s_l>(s_cache, ModuleName, "_mbscpy_s_l");
 }
-[[nodiscard]] inline std::expected<std::int32_t, LoadError> Invoke_mbscpy_s_l(std::uint8_t* dst, std::size_t dstSizeInBytes, const std::uint8_t* src, void* locale) noexcept
+[[nodiscard]] inline std::expected<errno_t, LoadError> Invoke_mbscpy_s_l(unsigned char* destination, std::size_t capacity, const unsigned char* source, _locale_t locale) noexcept
 {
     const auto fn = Resolve_mbscpy_s_l();
     if (!fn)
     {
         return std::unexpected{ fn.error() };
     }
-    return (*fn)(dst, dstSizeInBytes, src, locale);
+    return (*fn)(destination, capacity, source, locale);
 }
 /// @brief Dynamic wrapper for `_mbscspn` (ord=561 | minBuild=26100 | abi=ucrt_sdk_header | syswow64Ret=0B).
 using TFn_mbscspn = std::size_t(__cdecl*)(const std::uint8_t* string, const std::uint8_t* control);
@@ -11527,21 +11532,21 @@ using TFn_mbscspn = std::size_t(__cdecl*)(const std::uint8_t* string, const std:
     }
     return (*fn)(string, control);
 }
-/// @brief Dynamic wrapper for `_mbscspn_l` (ord=562 | minBuild=26100 | abi=ucrt_sdk_header | syswow64Ret=0B).
-using TFn_mbscspn_l = std::size_t(__cdecl*)(const std::uint8_t* string, const std::uint8_t* control, void* locale);
+/// @brief Measures the initial run of multibyte characters outside a supplied set. A null locale uses the current CRT setting. (ord=562 | minBuild=26100 | abi=ucrt_sdk_header | syswow64Ret=0B)
+using TFn_mbscspn_l = std::size_t(__cdecl*)(const unsigned char* text, const unsigned char* characterSet, _locale_t locale);
 [[nodiscard]] inline std::expected<TFn_mbscspn_l, LoadError> Resolve_mbscspn_l() noexcept
 {
     static std::atomic<void*> s_cache{ nullptr };
     return ResolveLayerExportCached<TFn_mbscspn_l>(s_cache, ModuleName, "_mbscspn_l");
 }
-[[nodiscard]] inline std::expected<std::size_t, LoadError> Invoke_mbscspn_l(const std::uint8_t* string, const std::uint8_t* control, void* locale) noexcept
+[[nodiscard]] inline std::expected<std::size_t, LoadError> Invoke_mbscspn_l(const unsigned char* text, const unsigned char* characterSet, _locale_t locale) noexcept
 {
     const auto fn = Resolve_mbscspn_l();
     if (!fn)
     {
         return std::unexpected{ fn.error() };
     }
-    return (*fn)(string, control, locale);
+    return (*fn)(text, characterSet, locale);
 }
 /// @brief Dynamic wrapper for `_mbsdec` (ord=563 | minBuild=26100 | abi=ucrt_sdk_header | syswow64Ret=0B).
 using TFn_mbsdec = std::uint8_t*(__cdecl*)(const std::uint8_t* start, const std::uint8_t* pos);
@@ -11559,21 +11564,21 @@ using TFn_mbsdec = std::uint8_t*(__cdecl*)(const std::uint8_t* start, const std:
     }
     return (*fn)(start, pos);
 }
-/// @brief Dynamic wrapper for `_mbsdec_l` (ord=564 | minBuild=26100 | abi=ucrt_sdk_header | syswow64Ret=0B).
-using TFn_mbsdec_l = std::uint8_t*(__cdecl*)(const std::uint8_t* start, const std::uint8_t* pos, void* locale);
+/// @brief Locates the preceding multibyte character by walking forward from the start of the string. A null locale uses the current CRT setting. (ord=564 | minBuild=26100 | abi=ucrt_sdk_header | syswow64Ret=0B)
+using TFn_mbsdec_l = unsigned char*(__cdecl*)(const unsigned char* text, const unsigned char* position, _locale_t locale);
 [[nodiscard]] inline std::expected<TFn_mbsdec_l, LoadError> Resolve_mbsdec_l() noexcept
 {
     static std::atomic<void*> s_cache{ nullptr };
     return ResolveLayerExportCached<TFn_mbsdec_l>(s_cache, ModuleName, "_mbsdec_l");
 }
-[[nodiscard]] inline std::expected<std::uint8_t*, LoadError> Invoke_mbsdec_l(const std::uint8_t* start, const std::uint8_t* pos, void* locale) noexcept
+[[nodiscard]] inline std::expected<unsigned char*, LoadError> Invoke_mbsdec_l(const unsigned char* text, const unsigned char* position, _locale_t locale) noexcept
 {
     const auto fn = Resolve_mbsdec_l();
     if (!fn)
     {
         return std::unexpected{ fn.error() };
     }
-    return (*fn)(start, pos, locale);
+    return (*fn)(text, position, locale);
 }
 /// @brief Dynamic wrapper for `_mbsdup` (ord=565 | minBuild=26100 | abi=ucrt_sdk_header | syswow64Ret=0B).
 using TFn_mbsdup = std::uint8_t*(__cdecl*)(const std::uint8_t* str);
@@ -11607,21 +11612,21 @@ using TFn_mbsicmp = std::int32_t(__cdecl*)(const std::uint8_t* str1, const std::
     }
     return (*fn)(str1, str2);
 }
-/// @brief Dynamic wrapper for `_mbsicmp_l` (ord=567 | minBuild=26100 | abi=ucrt_sdk_header | syswow64Ret=0B).
-using TFn_mbsicmp_l = std::int32_t(__cdecl*)(const std::uint8_t* str1, const std::uint8_t* str2, void* locale);
+/// @brief Compares two multibyte strings by character code order after folding case. A null locale uses the current CRT setting. (ord=567 | minBuild=26100 | abi=ucrt_sdk_header | syswow64Ret=0B)
+using TFn_mbsicmp_l = int(__cdecl*)(const unsigned char* left, const unsigned char* right, _locale_t locale);
 [[nodiscard]] inline std::expected<TFn_mbsicmp_l, LoadError> Resolve_mbsicmp_l() noexcept
 {
     static std::atomic<void*> s_cache{ nullptr };
     return ResolveLayerExportCached<TFn_mbsicmp_l>(s_cache, ModuleName, "_mbsicmp_l");
 }
-[[nodiscard]] inline std::expected<std::int32_t, LoadError> Invoke_mbsicmp_l(const std::uint8_t* str1, const std::uint8_t* str2, void* locale) noexcept
+[[nodiscard]] inline std::expected<int, LoadError> Invoke_mbsicmp_l(const unsigned char* left, const unsigned char* right, _locale_t locale) noexcept
 {
     const auto fn = Resolve_mbsicmp_l();
     if (!fn)
     {
         return std::unexpected{ fn.error() };
     }
-    return (*fn)(str1, str2, locale);
+    return (*fn)(left, right, locale);
 }
 /// @brief Dynamic wrapper for `_mbsicoll` (ord=568 | minBuild=26100 | abi=ucrt_sdk_header | syswow64Ret=0B).
 using TFn_mbsicoll = std::int32_t(__cdecl*)(const std::uint8_t* str1, const std::uint8_t* str2);
@@ -11639,21 +11644,21 @@ using TFn_mbsicoll = std::int32_t(__cdecl*)(const std::uint8_t* str1, const std:
     }
     return (*fn)(str1, str2);
 }
-/// @brief Dynamic wrapper for `_mbsicoll_l` (ord=569 | minBuild=26100 | abi=ucrt_sdk_header | syswow64Ret=0B).
-using TFn_mbsicoll_l = std::int32_t(__cdecl*)(const std::uint8_t* str1, const std::uint8_t* str2, void* locale);
+/// @brief Compares two multibyte strings by the locale's collation weights after folding case. A null locale uses the current CRT setting. (ord=569 | minBuild=26100 | abi=ucrt_sdk_header | syswow64Ret=0B)
+using TFn_mbsicoll_l = int(__cdecl*)(const unsigned char* left, const unsigned char* right, _locale_t locale);
 [[nodiscard]] inline std::expected<TFn_mbsicoll_l, LoadError> Resolve_mbsicoll_l() noexcept
 {
     static std::atomic<void*> s_cache{ nullptr };
     return ResolveLayerExportCached<TFn_mbsicoll_l>(s_cache, ModuleName, "_mbsicoll_l");
 }
-[[nodiscard]] inline std::expected<std::int32_t, LoadError> Invoke_mbsicoll_l(const std::uint8_t* str1, const std::uint8_t* str2, void* locale) noexcept
+[[nodiscard]] inline std::expected<int, LoadError> Invoke_mbsicoll_l(const unsigned char* left, const unsigned char* right, _locale_t locale) noexcept
 {
     const auto fn = Resolve_mbsicoll_l();
     if (!fn)
     {
         return std::unexpected{ fn.error() };
     }
-    return (*fn)(str1, str2, locale);
+    return (*fn)(left, right, locale);
 }
 /// @brief Dynamic wrapper for `_mbsinc` (ord=570 | minBuild=26100 | abi=ucrt_sdk_header | syswow64Ret=0B).
 using TFn_mbsinc = std::uint8_t*(__cdecl*)(const std::uint8_t* ptr);
@@ -11671,21 +11676,21 @@ using TFn_mbsinc = std::uint8_t*(__cdecl*)(const std::uint8_t* ptr);
     }
     return (*fn)(ptr);
 }
-/// @brief Dynamic wrapper for `_mbsinc_l` (ord=571 | minBuild=26100 | abi=ucrt_sdk_header | syswow64Ret=0B).
-using TFn_mbsinc_l = std::uint8_t*(__cdecl*)(const std::uint8_t* ptr, void* locale);
+/// @brief Advances a multibyte string pointer by one character. A null locale uses the current CRT setting. (ord=571 | minBuild=26100 | abi=ucrt_sdk_header | syswow64Ret=0B)
+using TFn_mbsinc_l = unsigned char*(__cdecl*)(const unsigned char* text, _locale_t locale);
 [[nodiscard]] inline std::expected<TFn_mbsinc_l, LoadError> Resolve_mbsinc_l() noexcept
 {
     static std::atomic<void*> s_cache{ nullptr };
     return ResolveLayerExportCached<TFn_mbsinc_l>(s_cache, ModuleName, "_mbsinc_l");
 }
-[[nodiscard]] inline std::expected<std::uint8_t*, LoadError> Invoke_mbsinc_l(const std::uint8_t* ptr, void* locale) noexcept
+[[nodiscard]] inline std::expected<unsigned char*, LoadError> Invoke_mbsinc_l(const unsigned char* text, _locale_t locale) noexcept
 {
     const auto fn = Resolve_mbsinc_l();
     if (!fn)
     {
         return std::unexpected{ fn.error() };
     }
-    return (*fn)(ptr, locale);
+    return (*fn)(text, locale);
 }
 /// @brief Dynamic wrapper for `_mbslen` (ord=572 | minBuild=26100 | abi=ucrt_sdk_header | syswow64Ret=0B).
 using TFn_mbslen = std::size_t(__cdecl*)(const std::uint8_t* string);
@@ -11703,21 +11708,21 @@ using TFn_mbslen = std::size_t(__cdecl*)(const std::uint8_t* string);
     }
     return (*fn)(string);
 }
-/// @brief Dynamic wrapper for `_mbslen_l` (ord=573 | minBuild=26100 | abi=ucrt_sdk_header | syswow64Ret=0B).
-using TFn_mbslen_l = std::size_t(__cdecl*)(const std::uint8_t* string, void* locale);
+/// @brief Counts multibyte characters up to the terminating null. A null locale uses the current CRT setting. (ord=573 | minBuild=26100 | abi=ucrt_sdk_header | syswow64Ret=0B)
+using TFn_mbslen_l = std::size_t(__cdecl*)(const unsigned char* text, _locale_t locale);
 [[nodiscard]] inline std::expected<TFn_mbslen_l, LoadError> Resolve_mbslen_l() noexcept
 {
     static std::atomic<void*> s_cache{ nullptr };
     return ResolveLayerExportCached<TFn_mbslen_l>(s_cache, ModuleName, "_mbslen_l");
 }
-[[nodiscard]] inline std::expected<std::size_t, LoadError> Invoke_mbslen_l(const std::uint8_t* string, void* locale) noexcept
+[[nodiscard]] inline std::expected<std::size_t, LoadError> Invoke_mbslen_l(const unsigned char* text, _locale_t locale) noexcept
 {
     const auto fn = Resolve_mbslen_l();
     if (!fn)
     {
         return std::unexpected{ fn.error() };
     }
-    return (*fn)(string, locale);
+    return (*fn)(text, locale);
 }
 /// @brief Official Microsoft Build 26340 PDB LF_FUNC_ID (ucrtbased.pdb). (ord=574 | minBuild=26100 | abi=pdb_ipi_verified | syswow64Ret=0B)
 using TFn_mbslwr = std::uint8_t*(__cdecl*)(std::uint8_t* outputBytes);
@@ -11767,21 +11772,21 @@ using TFn_mbslwr_s = std::int32_t(__cdecl*)(std::uint8_t* string, std::size_t si
     }
     return (*fn)(string, sizeInBytes);
 }
-/// @brief Dynamic wrapper for `_mbslwr_s_l` (ord=577 | minBuild=26100 | abi=ucrt_sdk_header | syswow64Ret=0B).
-using TFn_mbslwr_s_l = std::int32_t(__cdecl*)(std::uint8_t* string, std::size_t sizeInBytes, void* locale);
+/// @brief Converts a writable multibyte string to lowercase in place using the selected locale. A null locale uses the current CRT setting. (ord=577 | minBuild=26100 | abi=ucrt_sdk_header | syswow64Ret=0B)
+using TFn_mbslwr_s_l = errno_t(__cdecl*)(unsigned char* text, std::size_t capacity, _locale_t locale);
 [[nodiscard]] inline std::expected<TFn_mbslwr_s_l, LoadError> Resolve_mbslwr_s_l() noexcept
 {
     static std::atomic<void*> s_cache{ nullptr };
     return ResolveLayerExportCached<TFn_mbslwr_s_l>(s_cache, ModuleName, "_mbslwr_s_l");
 }
-[[nodiscard]] inline std::expected<std::int32_t, LoadError> Invoke_mbslwr_s_l(std::uint8_t* string, std::size_t sizeInBytes, void* locale) noexcept
+[[nodiscard]] inline std::expected<errno_t, LoadError> Invoke_mbslwr_s_l(unsigned char* text, std::size_t capacity, _locale_t locale) noexcept
 {
     const auto fn = Resolve_mbslwr_s_l();
     if (!fn)
     {
         return std::unexpected{ fn.error() };
     }
-    return (*fn)(string, sizeInBytes, locale);
+    return (*fn)(text, capacity, locale);
 }
 /// @brief Official Microsoft Build 26340 PDB LF_FUNC_ID (ucrtbased.pdb). (ord=578 | minBuild=26100 | abi=pdb_ipi_verified | syswow64Ret=0B)
 using TFn_mbsnbcat = std::uint8_t*(__cdecl*)(std::uint8_t* outputBytes, const std::uint8_t* inputBytes, std::size_t count);
@@ -11831,21 +11836,21 @@ using TFn_mbsnbcat_s = std::int32_t(__cdecl*)(std::uint8_t* dst, std::size_t siz
     }
     return (*fn)(dst, sizeInBytes, src, maxCount);
 }
-/// @brief Dynamic wrapper for `_mbsnbcat_s_l` (ord=581 | minBuild=26100 | abi=ucrt_sdk_header | syswow64Ret=0B).
-using TFn_mbsnbcat_s_l = std::int32_t(__cdecl*)(std::uint8_t* dst, std::size_t dstSizeInBytes, const std::uint8_t* src, std::size_t maxCount, void* locale);
+/// @brief Appends multibyte text after the existing destination string with a limit in bytes. A null locale uses the current CRT setting. (ord=581 | minBuild=26100 | abi=ucrt_sdk_header | syswow64Ret=0B)
+using TFn_mbsnbcat_s_l = errno_t(__cdecl*)(unsigned char* destination, std::size_t capacity, const unsigned char* source, std::size_t limit, _locale_t locale);
 [[nodiscard]] inline std::expected<TFn_mbsnbcat_s_l, LoadError> Resolve_mbsnbcat_s_l() noexcept
 {
     static std::atomic<void*> s_cache{ nullptr };
     return ResolveLayerExportCached<TFn_mbsnbcat_s_l>(s_cache, ModuleName, "_mbsnbcat_s_l");
 }
-[[nodiscard]] inline std::expected<std::int32_t, LoadError> Invoke_mbsnbcat_s_l(std::uint8_t* dst, std::size_t dstSizeInBytes, const std::uint8_t* src, std::size_t maxCount, void* locale) noexcept
+[[nodiscard]] inline std::expected<errno_t, LoadError> Invoke_mbsnbcat_s_l(unsigned char* destination, std::size_t capacity, const unsigned char* source, std::size_t limit, _locale_t locale) noexcept
 {
     const auto fn = Resolve_mbsnbcat_s_l();
     if (!fn)
     {
         return std::unexpected{ fn.error() };
     }
-    return (*fn)(dst, dstSizeInBytes, src, maxCount, locale);
+    return (*fn)(destination, capacity, source, limit, locale);
 }
 /// @brief Dynamic wrapper for `_mbsnbcmp` (ord=582 | minBuild=26100 | abi=ucrt_sdk_header | syswow64Ret=0B).
 using TFn_mbsnbcmp = std::int32_t(__cdecl*)(const std::uint8_t* str1, const std::uint8_t* str2, std::size_t maxCount);
@@ -11863,21 +11868,21 @@ using TFn_mbsnbcmp = std::int32_t(__cdecl*)(const std::uint8_t* str1, const std:
     }
     return (*fn)(str1, str2, maxCount);
 }
-/// @brief Dynamic wrapper for `_mbsnbcmp_l` (ord=583 | minBuild=26100 | abi=ucrt_sdk_header | syswow64Ret=0B).
-using TFn_mbsnbcmp_l = std::int32_t(__cdecl*)(const std::uint8_t* str1, const std::uint8_t* str2, std::size_t maxCount, void* locale);
+/// @brief Compares two multibyte strings by character code order with case preserved. The limit counts bytes. A null locale uses the current CRT setting. (ord=583 | minBuild=26100 | abi=ucrt_sdk_header | syswow64Ret=0B)
+using TFn_mbsnbcmp_l = int(__cdecl*)(const unsigned char* left, const unsigned char* right, std::size_t limit, _locale_t locale);
 [[nodiscard]] inline std::expected<TFn_mbsnbcmp_l, LoadError> Resolve_mbsnbcmp_l() noexcept
 {
     static std::atomic<void*> s_cache{ nullptr };
     return ResolveLayerExportCached<TFn_mbsnbcmp_l>(s_cache, ModuleName, "_mbsnbcmp_l");
 }
-[[nodiscard]] inline std::expected<std::int32_t, LoadError> Invoke_mbsnbcmp_l(const std::uint8_t* str1, const std::uint8_t* str2, std::size_t maxCount, void* locale) noexcept
+[[nodiscard]] inline std::expected<int, LoadError> Invoke_mbsnbcmp_l(const unsigned char* left, const unsigned char* right, std::size_t limit, _locale_t locale) noexcept
 {
     const auto fn = Resolve_mbsnbcmp_l();
     if (!fn)
     {
         return std::unexpected{ fn.error() };
     }
-    return (*fn)(str1, str2, maxCount, locale);
+    return (*fn)(left, right, limit, locale);
 }
 /// @brief Dynamic wrapper for `_mbsnbcnt` (ord=584 | minBuild=26100 | abi=ucrt_sdk_header | syswow64Ret=0B).
 using TFn_mbsnbcnt = std::size_t(__cdecl*)(const std::uint8_t* string, std::size_t maxCount);
@@ -11895,21 +11900,21 @@ using TFn_mbsnbcnt = std::size_t(__cdecl*)(const std::uint8_t* string, std::size
     }
     return (*fn)(string, maxCount);
 }
-/// @brief Dynamic wrapper for `_mbsnbcnt_l` (ord=585 | minBuild=26100 | abi=ucrt_sdk_header | syswow64Ret=0B).
-using TFn_mbsnbcnt_l = std::size_t(__cdecl*)(const std::uint8_t* string, std::size_t maxCount, void* locale);
+/// @brief Counts bytes in a prefix limited by a number of characters. A null locale uses the current CRT setting. (ord=585 | minBuild=26100 | abi=ucrt_sdk_header | syswow64Ret=0B)
+using TFn_mbsnbcnt_l = std::size_t(__cdecl*)(const unsigned char* text, std::size_t limit, _locale_t locale);
 [[nodiscard]] inline std::expected<TFn_mbsnbcnt_l, LoadError> Resolve_mbsnbcnt_l() noexcept
 {
     static std::atomic<void*> s_cache{ nullptr };
     return ResolveLayerExportCached<TFn_mbsnbcnt_l>(s_cache, ModuleName, "_mbsnbcnt_l");
 }
-[[nodiscard]] inline std::expected<std::size_t, LoadError> Invoke_mbsnbcnt_l(const std::uint8_t* string, std::size_t maxCount, void* locale) noexcept
+[[nodiscard]] inline std::expected<std::size_t, LoadError> Invoke_mbsnbcnt_l(const unsigned char* text, std::size_t limit, _locale_t locale) noexcept
 {
     const auto fn = Resolve_mbsnbcnt_l();
     if (!fn)
     {
         return std::unexpected{ fn.error() };
     }
-    return (*fn)(string, maxCount, locale);
+    return (*fn)(text, limit, locale);
 }
 /// @brief Dynamic wrapper for `_mbsnbcoll` (ord=586 | minBuild=26100 | abi=ucrt_sdk_header | syswow64Ret=0B).
 using TFn_mbsnbcoll = std::int32_t(__cdecl*)(const std::uint8_t* str1, const std::uint8_t* str2, std::size_t maxCount);
@@ -11927,21 +11932,21 @@ using TFn_mbsnbcoll = std::int32_t(__cdecl*)(const std::uint8_t* str1, const std
     }
     return (*fn)(str1, str2, maxCount);
 }
-/// @brief Dynamic wrapper for `_mbsnbcoll_l` (ord=587 | minBuild=26100 | abi=ucrt_sdk_header | syswow64Ret=0B).
-using TFn_mbsnbcoll_l = std::int32_t(__cdecl*)(const std::uint8_t* str1, const std::uint8_t* str2, std::size_t maxCount, void* locale);
+/// @brief Compares two multibyte strings by the locale's collation weights with case preserved. The limit counts bytes. A null locale uses the current CRT setting. (ord=587 | minBuild=26100 | abi=ucrt_sdk_header | syswow64Ret=0B)
+using TFn_mbsnbcoll_l = int(__cdecl*)(const unsigned char* left, const unsigned char* right, std::size_t limit, _locale_t locale);
 [[nodiscard]] inline std::expected<TFn_mbsnbcoll_l, LoadError> Resolve_mbsnbcoll_l() noexcept
 {
     static std::atomic<void*> s_cache{ nullptr };
     return ResolveLayerExportCached<TFn_mbsnbcoll_l>(s_cache, ModuleName, "_mbsnbcoll_l");
 }
-[[nodiscard]] inline std::expected<std::int32_t, LoadError> Invoke_mbsnbcoll_l(const std::uint8_t* str1, const std::uint8_t* str2, std::size_t maxCount, void* locale) noexcept
+[[nodiscard]] inline std::expected<int, LoadError> Invoke_mbsnbcoll_l(const unsigned char* left, const unsigned char* right, std::size_t limit, _locale_t locale) noexcept
 {
     const auto fn = Resolve_mbsnbcoll_l();
     if (!fn)
     {
         return std::unexpected{ fn.error() };
     }
-    return (*fn)(str1, str2, maxCount, locale);
+    return (*fn)(left, right, limit, locale);
 }
 /// @brief Official Microsoft Build 26340 PDB LF_FUNC_ID (ucrtbased.pdb). (ord=588 | minBuild=26100 | abi=pdb_ipi_verified | syswow64Ret=0B)
 using TFn_mbsnbcpy = std::uint8_t*(__cdecl*)(std::uint8_t* outputBytes, const std::uint8_t* inputBytes, std::size_t count);
@@ -11991,21 +11996,21 @@ using TFn_mbsnbcpy_s = std::int32_t(__cdecl*)(std::uint8_t* dst, std::size_t siz
     }
     return (*fn)(dst, sizeInBytes, src, maxCount);
 }
-/// @brief Dynamic wrapper for `_mbsnbcpy_s_l` (ord=591 | minBuild=26100 | abi=ucrt_sdk_header | syswow64Ret=0B).
-using TFn_mbsnbcpy_s_l = std::int32_t(__cdecl*)(std::uint8_t* dst, std::size_t dstSizeInBytes, const std::uint8_t* src, std::size_t maxCount, void* locale);
+/// @brief Copies multibyte text into a bounded buffer with a limit in bytes. A null locale uses the current CRT setting. (ord=591 | minBuild=26100 | abi=ucrt_sdk_header | syswow64Ret=0B)
+using TFn_mbsnbcpy_s_l = errno_t(__cdecl*)(unsigned char* destination, std::size_t capacity, const unsigned char* source, std::size_t limit, _locale_t locale);
 [[nodiscard]] inline std::expected<TFn_mbsnbcpy_s_l, LoadError> Resolve_mbsnbcpy_s_l() noexcept
 {
     static std::atomic<void*> s_cache{ nullptr };
     return ResolveLayerExportCached<TFn_mbsnbcpy_s_l>(s_cache, ModuleName, "_mbsnbcpy_s_l");
 }
-[[nodiscard]] inline std::expected<std::int32_t, LoadError> Invoke_mbsnbcpy_s_l(std::uint8_t* dst, std::size_t dstSizeInBytes, const std::uint8_t* src, std::size_t maxCount, void* locale) noexcept
+[[nodiscard]] inline std::expected<errno_t, LoadError> Invoke_mbsnbcpy_s_l(unsigned char* destination, std::size_t capacity, const unsigned char* source, std::size_t limit, _locale_t locale) noexcept
 {
     const auto fn = Resolve_mbsnbcpy_s_l();
     if (!fn)
     {
         return std::unexpected{ fn.error() };
     }
-    return (*fn)(dst, dstSizeInBytes, src, maxCount, locale);
+    return (*fn)(destination, capacity, source, limit, locale);
 }
 /// @brief Dynamic wrapper for `_mbsnbicmp` (ord=592 | minBuild=26100 | abi=ucrt_sdk_header | syswow64Ret=0B).
 using TFn_mbsnbicmp = std::int32_t(__cdecl*)(const std::uint8_t* str1, const std::uint8_t* str2, std::size_t maxCount);
@@ -12023,21 +12028,21 @@ using TFn_mbsnbicmp = std::int32_t(__cdecl*)(const std::uint8_t* str1, const std
     }
     return (*fn)(str1, str2, maxCount);
 }
-/// @brief Dynamic wrapper for `_mbsnbicmp_l` (ord=593 | minBuild=26100 | abi=ucrt_sdk_header | syswow64Ret=0B).
-using TFn_mbsnbicmp_l = std::int32_t(__cdecl*)(const std::uint8_t* str1, const std::uint8_t* str2, std::size_t maxCount, void* locale);
+/// @brief Compares two multibyte strings by character code order after folding case. The limit counts bytes. A null locale uses the current CRT setting. (ord=593 | minBuild=26100 | abi=ucrt_sdk_header | syswow64Ret=0B)
+using TFn_mbsnbicmp_l = int(__cdecl*)(const unsigned char* left, const unsigned char* right, std::size_t limit, _locale_t locale);
 [[nodiscard]] inline std::expected<TFn_mbsnbicmp_l, LoadError> Resolve_mbsnbicmp_l() noexcept
 {
     static std::atomic<void*> s_cache{ nullptr };
     return ResolveLayerExportCached<TFn_mbsnbicmp_l>(s_cache, ModuleName, "_mbsnbicmp_l");
 }
-[[nodiscard]] inline std::expected<std::int32_t, LoadError> Invoke_mbsnbicmp_l(const std::uint8_t* str1, const std::uint8_t* str2, std::size_t maxCount, void* locale) noexcept
+[[nodiscard]] inline std::expected<int, LoadError> Invoke_mbsnbicmp_l(const unsigned char* left, const unsigned char* right, std::size_t limit, _locale_t locale) noexcept
 {
     const auto fn = Resolve_mbsnbicmp_l();
     if (!fn)
     {
         return std::unexpected{ fn.error() };
     }
-    return (*fn)(str1, str2, maxCount, locale);
+    return (*fn)(left, right, limit, locale);
 }
 /// @brief Dynamic wrapper for `_mbsnbicoll` (ord=594 | minBuild=26100 | abi=ucrt_sdk_header | syswow64Ret=0B).
 using TFn_mbsnbicoll = std::int32_t(__cdecl*)(const std::uint8_t* str1, const std::uint8_t* str2, std::size_t maxCount);
@@ -12055,21 +12060,21 @@ using TFn_mbsnbicoll = std::int32_t(__cdecl*)(const std::uint8_t* str1, const st
     }
     return (*fn)(str1, str2, maxCount);
 }
-/// @brief Dynamic wrapper for `_mbsnbicoll_l` (ord=595 | minBuild=26100 | abi=ucrt_sdk_header | syswow64Ret=0B).
-using TFn_mbsnbicoll_l = std::int32_t(__cdecl*)(const std::uint8_t* str1, const std::uint8_t* str2, std::size_t maxCount, void* locale);
+/// @brief Compares two multibyte strings by the locale's collation weights after folding case. The limit counts bytes. A null locale uses the current CRT setting. (ord=595 | minBuild=26100 | abi=ucrt_sdk_header | syswow64Ret=0B)
+using TFn_mbsnbicoll_l = int(__cdecl*)(const unsigned char* left, const unsigned char* right, std::size_t limit, _locale_t locale);
 [[nodiscard]] inline std::expected<TFn_mbsnbicoll_l, LoadError> Resolve_mbsnbicoll_l() noexcept
 {
     static std::atomic<void*> s_cache{ nullptr };
     return ResolveLayerExportCached<TFn_mbsnbicoll_l>(s_cache, ModuleName, "_mbsnbicoll_l");
 }
-[[nodiscard]] inline std::expected<std::int32_t, LoadError> Invoke_mbsnbicoll_l(const std::uint8_t* str1, const std::uint8_t* str2, std::size_t maxCount, void* locale) noexcept
+[[nodiscard]] inline std::expected<int, LoadError> Invoke_mbsnbicoll_l(const unsigned char* left, const unsigned char* right, std::size_t limit, _locale_t locale) noexcept
 {
     const auto fn = Resolve_mbsnbicoll_l();
     if (!fn)
     {
         return std::unexpected{ fn.error() };
     }
-    return (*fn)(str1, str2, maxCount, locale);
+    return (*fn)(left, right, limit, locale);
 }
 /// @brief Official Microsoft Build 26340 PDB LF_FUNC_ID (ucrtbased.pdb). (ord=596 | minBuild=26100 | abi=pdb_ipi_verified | syswow64Ret=0B)
 using TFn_mbsnbset = std::uint8_t*(__cdecl*)(std::uint8_t* outputBytes, std::uint32_t flags, std::size_t count);
@@ -12119,21 +12124,21 @@ using TFn_mbsnbset_s = std::int32_t(__cdecl*)(std::uint8_t* dst, std::size_t siz
     }
     return (*fn)(dst, sizeInBytes, ch, maxCount);
 }
-/// @brief Dynamic wrapper for `_mbsnbset_s_l` (ord=599 | minBuild=26100 | abi=ucrt_sdk_header | syswow64Ret=0B).
-using TFn_mbsnbset_s_l = std::int32_t(__cdecl*)(std::uint8_t* dst, std::size_t dstSizeInBytes, std::uint32_t ch, std::size_t maxCount, void* locale);
+/// @brief Replaces characters in an existing multibyte string with a packed value with a limit in bytes. A null locale uses the current CRT setting. (ord=599 | minBuild=26100 | abi=ucrt_sdk_header | syswow64Ret=0B)
+using TFn_mbsnbset_s_l = errno_t(__cdecl*)(unsigned char* destination, std::size_t capacity, unsigned int encodedCharacter, std::size_t limit, _locale_t locale);
 [[nodiscard]] inline std::expected<TFn_mbsnbset_s_l, LoadError> Resolve_mbsnbset_s_l() noexcept
 {
     static std::atomic<void*> s_cache{ nullptr };
     return ResolveLayerExportCached<TFn_mbsnbset_s_l>(s_cache, ModuleName, "_mbsnbset_s_l");
 }
-[[nodiscard]] inline std::expected<std::int32_t, LoadError> Invoke_mbsnbset_s_l(std::uint8_t* dst, std::size_t dstSizeInBytes, std::uint32_t ch, std::size_t maxCount, void* locale) noexcept
+[[nodiscard]] inline std::expected<errno_t, LoadError> Invoke_mbsnbset_s_l(unsigned char* destination, std::size_t capacity, unsigned int encodedCharacter, std::size_t limit, _locale_t locale) noexcept
 {
     const auto fn = Resolve_mbsnbset_s_l();
     if (!fn)
     {
         return std::unexpected{ fn.error() };
     }
-    return (*fn)(dst, dstSizeInBytes, ch, maxCount, locale);
+    return (*fn)(destination, capacity, encodedCharacter, limit, locale);
 }
 /// @brief Official Microsoft Build 26340 PDB LF_FUNC_ID (ucrtbased.pdb). (ord=600 | minBuild=26100 | abi=pdb_ipi_verified | syswow64Ret=0B)
 using TFn_mbsncat = std::uint8_t*(__cdecl*)(std::uint8_t* outputBytes, const std::uint8_t* inputBytes, std::size_t count);
@@ -12183,21 +12188,21 @@ using TFn_mbsncat_s = std::int32_t(__cdecl*)(std::uint8_t* dst, std::size_t size
     }
     return (*fn)(dst, sizeInBytes, src, maxCount);
 }
-/// @brief Dynamic wrapper for `_mbsncat_s_l` (ord=603 | minBuild=26100 | abi=ucrt_sdk_header | syswow64Ret=0B).
-using TFn_mbsncat_s_l = std::int32_t(__cdecl*)(std::uint8_t* dst, std::size_t dstSizeInBytes, const std::uint8_t* src, std::size_t maxCount, void* locale);
+/// @brief Appends multibyte text after the existing destination string with a limit in multibyte characters. A null locale uses the current CRT setting. (ord=603 | minBuild=26100 | abi=ucrt_sdk_header | syswow64Ret=0B)
+using TFn_mbsncat_s_l = errno_t(__cdecl*)(unsigned char* destination, std::size_t capacity, const unsigned char* source, std::size_t limit, _locale_t locale);
 [[nodiscard]] inline std::expected<TFn_mbsncat_s_l, LoadError> Resolve_mbsncat_s_l() noexcept
 {
     static std::atomic<void*> s_cache{ nullptr };
     return ResolveLayerExportCached<TFn_mbsncat_s_l>(s_cache, ModuleName, "_mbsncat_s_l");
 }
-[[nodiscard]] inline std::expected<std::int32_t, LoadError> Invoke_mbsncat_s_l(std::uint8_t* dst, std::size_t dstSizeInBytes, const std::uint8_t* src, std::size_t maxCount, void* locale) noexcept
+[[nodiscard]] inline std::expected<errno_t, LoadError> Invoke_mbsncat_s_l(unsigned char* destination, std::size_t capacity, const unsigned char* source, std::size_t limit, _locale_t locale) noexcept
 {
     const auto fn = Resolve_mbsncat_s_l();
     if (!fn)
     {
         return std::unexpected{ fn.error() };
     }
-    return (*fn)(dst, dstSizeInBytes, src, maxCount, locale);
+    return (*fn)(destination, capacity, source, limit, locale);
 }
 /// @brief Dynamic wrapper for `_mbsnccnt` (ord=604 | minBuild=26100 | abi=ucrt_sdk_header | syswow64Ret=0B).
 using TFn_mbsnccnt = std::size_t(__cdecl*)(const std::uint8_t* str, std::size_t maxCount);
@@ -12215,21 +12220,21 @@ using TFn_mbsnccnt = std::size_t(__cdecl*)(const std::uint8_t* str, std::size_t 
     }
     return (*fn)(str, maxCount);
 }
-/// @brief Dynamic wrapper for `_mbsnccnt_l` (ord=605 | minBuild=26100 | abi=ucrt_sdk_header | syswow64Ret=0B).
-using TFn_mbsnccnt_l = std::size_t(__cdecl*)(const std::uint8_t* str, std::size_t maxCount, void* locale);
+/// @brief Counts complete characters in a prefix limited by a number of bytes. A null locale uses the current CRT setting. (ord=605 | minBuild=26100 | abi=ucrt_sdk_header | syswow64Ret=0B)
+using TFn_mbsnccnt_l = std::size_t(__cdecl*)(const unsigned char* text, std::size_t limit, _locale_t locale);
 [[nodiscard]] inline std::expected<TFn_mbsnccnt_l, LoadError> Resolve_mbsnccnt_l() noexcept
 {
     static std::atomic<void*> s_cache{ nullptr };
     return ResolveLayerExportCached<TFn_mbsnccnt_l>(s_cache, ModuleName, "_mbsnccnt_l");
 }
-[[nodiscard]] inline std::expected<std::size_t, LoadError> Invoke_mbsnccnt_l(const std::uint8_t* str, std::size_t maxCount, void* locale) noexcept
+[[nodiscard]] inline std::expected<std::size_t, LoadError> Invoke_mbsnccnt_l(const unsigned char* text, std::size_t limit, _locale_t locale) noexcept
 {
     const auto fn = Resolve_mbsnccnt_l();
     if (!fn)
     {
         return std::unexpected{ fn.error() };
     }
-    return (*fn)(str, maxCount, locale);
+    return (*fn)(text, limit, locale);
 }
 /// @brief Dynamic wrapper for `_mbsncmp` (ord=606 | minBuild=26100 | abi=ucrt_sdk_header | syswow64Ret=0B).
 using TFn_mbsncmp = std::int32_t(__cdecl*)(const std::uint8_t* str1, const std::uint8_t* str2, std::size_t maxCount);
@@ -12247,21 +12252,21 @@ using TFn_mbsncmp = std::int32_t(__cdecl*)(const std::uint8_t* str1, const std::
     }
     return (*fn)(str1, str2, maxCount);
 }
-/// @brief Dynamic wrapper for `_mbsncmp_l` (ord=607 | minBuild=26100 | abi=ucrt_sdk_header | syswow64Ret=0B).
-using TFn_mbsncmp_l = std::int32_t(__cdecl*)(const std::uint8_t* str1, const std::uint8_t* str2, std::size_t maxCount, void* locale);
+/// @brief Compares two multibyte strings by character code order with case preserved. The limit counts multibyte characters. A null locale uses the current CRT setting. (ord=607 | minBuild=26100 | abi=ucrt_sdk_header | syswow64Ret=0B)
+using TFn_mbsncmp_l = int(__cdecl*)(const unsigned char* left, const unsigned char* right, std::size_t limit, _locale_t locale);
 [[nodiscard]] inline std::expected<TFn_mbsncmp_l, LoadError> Resolve_mbsncmp_l() noexcept
 {
     static std::atomic<void*> s_cache{ nullptr };
     return ResolveLayerExportCached<TFn_mbsncmp_l>(s_cache, ModuleName, "_mbsncmp_l");
 }
-[[nodiscard]] inline std::expected<std::int32_t, LoadError> Invoke_mbsncmp_l(const std::uint8_t* str1, const std::uint8_t* str2, std::size_t maxCount, void* locale) noexcept
+[[nodiscard]] inline std::expected<int, LoadError> Invoke_mbsncmp_l(const unsigned char* left, const unsigned char* right, std::size_t limit, _locale_t locale) noexcept
 {
     const auto fn = Resolve_mbsncmp_l();
     if (!fn)
     {
         return std::unexpected{ fn.error() };
     }
-    return (*fn)(str1, str2, maxCount, locale);
+    return (*fn)(left, right, limit, locale);
 }
 /// @brief Dynamic wrapper for `_mbsncoll` (ord=608 | minBuild=26100 | abi=ucrt_sdk_header | syswow64Ret=0B).
 using TFn_mbsncoll = std::int32_t(__cdecl*)(const std::uint8_t* str1, const std::uint8_t* str2, std::size_t maxCount);
@@ -12279,21 +12284,21 @@ using TFn_mbsncoll = std::int32_t(__cdecl*)(const std::uint8_t* str1, const std:
     }
     return (*fn)(str1, str2, maxCount);
 }
-/// @brief Dynamic wrapper for `_mbsncoll_l` (ord=609 | minBuild=26100 | abi=ucrt_sdk_header | syswow64Ret=0B).
-using TFn_mbsncoll_l = std::int32_t(__cdecl*)(const std::uint8_t* str1, const std::uint8_t* str2, std::size_t maxCount, void* locale);
+/// @brief Compares two multibyte strings by the locale's collation weights with case preserved. The limit counts multibyte characters. A null locale uses the current CRT setting. (ord=609 | minBuild=26100 | abi=ucrt_sdk_header | syswow64Ret=0B)
+using TFn_mbsncoll_l = int(__cdecl*)(const unsigned char* left, const unsigned char* right, std::size_t limit, _locale_t locale);
 [[nodiscard]] inline std::expected<TFn_mbsncoll_l, LoadError> Resolve_mbsncoll_l() noexcept
 {
     static std::atomic<void*> s_cache{ nullptr };
     return ResolveLayerExportCached<TFn_mbsncoll_l>(s_cache, ModuleName, "_mbsncoll_l");
 }
-[[nodiscard]] inline std::expected<std::int32_t, LoadError> Invoke_mbsncoll_l(const std::uint8_t* str1, const std::uint8_t* str2, std::size_t maxCount, void* locale) noexcept
+[[nodiscard]] inline std::expected<int, LoadError> Invoke_mbsncoll_l(const unsigned char* left, const unsigned char* right, std::size_t limit, _locale_t locale) noexcept
 {
     const auto fn = Resolve_mbsncoll_l();
     if (!fn)
     {
         return std::unexpected{ fn.error() };
     }
-    return (*fn)(str1, str2, maxCount, locale);
+    return (*fn)(left, right, limit, locale);
 }
 /// @brief Official Microsoft Build 26340 PDB LF_FUNC_ID (ucrtbased.pdb). (ord=610 | minBuild=26100 | abi=pdb_ipi_verified | syswow64Ret=0B)
 using TFn_mbsncpy = std::uint8_t*(__cdecl*)(std::uint8_t* outputBytes, const std::uint8_t* inputBytes, std::size_t count);
@@ -12343,21 +12348,21 @@ using TFn_mbsncpy_s = std::int32_t(__cdecl*)(std::uint8_t* dst, std::size_t size
     }
     return (*fn)(dst, sizeInBytes, src, maxCount);
 }
-/// @brief Dynamic wrapper for `_mbsncpy_s_l` (ord=613 | minBuild=26100 | abi=ucrt_sdk_header | syswow64Ret=0B).
-using TFn_mbsncpy_s_l = std::int32_t(__cdecl*)(std::uint8_t* dst, std::size_t dstSizeInBytes, const std::uint8_t* src, std::size_t maxCount, void* locale);
+/// @brief Copies multibyte text into a bounded buffer with a limit in multibyte characters. A null locale uses the current CRT setting. (ord=613 | minBuild=26100 | abi=ucrt_sdk_header | syswow64Ret=0B)
+using TFn_mbsncpy_s_l = errno_t(__cdecl*)(unsigned char* destination, std::size_t capacity, const unsigned char* source, std::size_t limit, _locale_t locale);
 [[nodiscard]] inline std::expected<TFn_mbsncpy_s_l, LoadError> Resolve_mbsncpy_s_l() noexcept
 {
     static std::atomic<void*> s_cache{ nullptr };
     return ResolveLayerExportCached<TFn_mbsncpy_s_l>(s_cache, ModuleName, "_mbsncpy_s_l");
 }
-[[nodiscard]] inline std::expected<std::int32_t, LoadError> Invoke_mbsncpy_s_l(std::uint8_t* dst, std::size_t dstSizeInBytes, const std::uint8_t* src, std::size_t maxCount, void* locale) noexcept
+[[nodiscard]] inline std::expected<errno_t, LoadError> Invoke_mbsncpy_s_l(unsigned char* destination, std::size_t capacity, const unsigned char* source, std::size_t limit, _locale_t locale) noexcept
 {
     const auto fn = Resolve_mbsncpy_s_l();
     if (!fn)
     {
         return std::unexpected{ fn.error() };
     }
-    return (*fn)(dst, dstSizeInBytes, src, maxCount, locale);
+    return (*fn)(destination, capacity, source, limit, locale);
 }
 /// @brief Dynamic wrapper for `_mbsnextc` (ord=614 | minBuild=26100 | abi=ucrt_sdk_header | syswow64Ret=0B).
 using TFn_mbsnextc = std::uint32_t(__cdecl*)(const std::uint8_t* string);
@@ -12375,21 +12380,21 @@ using TFn_mbsnextc = std::uint32_t(__cdecl*)(const std::uint8_t* string);
     }
     return (*fn)(string);
 }
-/// @brief Dynamic wrapper for `_mbsnextc_l` (ord=615 | minBuild=26100 | abi=ucrt_sdk_header | syswow64Ret=0B).
-using TFn_mbsnextc_l = std::uint32_t(__cdecl*)(const std::uint8_t* string, void* locale);
+/// @brief Reads the first character without advancing the supplied address. A null locale uses the current CRT setting. (ord=615 | minBuild=26100 | abi=ucrt_sdk_header | syswow64Ret=0B)
+using TFn_mbsnextc_l = unsigned int(__cdecl*)(const unsigned char* text, _locale_t locale);
 [[nodiscard]] inline std::expected<TFn_mbsnextc_l, LoadError> Resolve_mbsnextc_l() noexcept
 {
     static std::atomic<void*> s_cache{ nullptr };
     return ResolveLayerExportCached<TFn_mbsnextc_l>(s_cache, ModuleName, "_mbsnextc_l");
 }
-[[nodiscard]] inline std::expected<std::uint32_t, LoadError> Invoke_mbsnextc_l(const std::uint8_t* string, void* locale) noexcept
+[[nodiscard]] inline std::expected<unsigned int, LoadError> Invoke_mbsnextc_l(const unsigned char* text, _locale_t locale) noexcept
 {
     const auto fn = Resolve_mbsnextc_l();
     if (!fn)
     {
         return std::unexpected{ fn.error() };
     }
-    return (*fn)(string, locale);
+    return (*fn)(text, locale);
 }
 /// @brief Dynamic wrapper for `_mbsnicmp` (ord=616 | minBuild=26100 | abi=ucrt_sdk_header | syswow64Ret=0B).
 using TFn_mbsnicmp = std::int32_t(__cdecl*)(const std::uint8_t* str1, const std::uint8_t* str2, std::size_t maxCount);
@@ -12407,21 +12412,21 @@ using TFn_mbsnicmp = std::int32_t(__cdecl*)(const std::uint8_t* str1, const std:
     }
     return (*fn)(str1, str2, maxCount);
 }
-/// @brief Dynamic wrapper for `_mbsnicmp_l` (ord=617 | minBuild=26100 | abi=ucrt_sdk_header | syswow64Ret=0B).
-using TFn_mbsnicmp_l = std::int32_t(__cdecl*)(const std::uint8_t* str1, const std::uint8_t* str2, std::size_t maxCount, void* locale);
+/// @brief Compares two multibyte strings by character code order after folding case. The limit counts multibyte characters. A null locale uses the current CRT setting. (ord=617 | minBuild=26100 | abi=ucrt_sdk_header | syswow64Ret=0B)
+using TFn_mbsnicmp_l = int(__cdecl*)(const unsigned char* left, const unsigned char* right, std::size_t limit, _locale_t locale);
 [[nodiscard]] inline std::expected<TFn_mbsnicmp_l, LoadError> Resolve_mbsnicmp_l() noexcept
 {
     static std::atomic<void*> s_cache{ nullptr };
     return ResolveLayerExportCached<TFn_mbsnicmp_l>(s_cache, ModuleName, "_mbsnicmp_l");
 }
-[[nodiscard]] inline std::expected<std::int32_t, LoadError> Invoke_mbsnicmp_l(const std::uint8_t* str1, const std::uint8_t* str2, std::size_t maxCount, void* locale) noexcept
+[[nodiscard]] inline std::expected<int, LoadError> Invoke_mbsnicmp_l(const unsigned char* left, const unsigned char* right, std::size_t limit, _locale_t locale) noexcept
 {
     const auto fn = Resolve_mbsnicmp_l();
     if (!fn)
     {
         return std::unexpected{ fn.error() };
     }
-    return (*fn)(str1, str2, maxCount, locale);
+    return (*fn)(left, right, limit, locale);
 }
 /// @brief Dynamic wrapper for `_mbsnicoll` (ord=618 | minBuild=26100 | abi=ucrt_sdk_header | syswow64Ret=0B).
 using TFn_mbsnicoll = std::int32_t(__cdecl*)(const std::uint8_t* str1, const std::uint8_t* str2, std::size_t maxCount);
@@ -12439,21 +12444,21 @@ using TFn_mbsnicoll = std::int32_t(__cdecl*)(const std::uint8_t* str1, const std
     }
     return (*fn)(str1, str2, maxCount);
 }
-/// @brief Dynamic wrapper for `_mbsnicoll_l` (ord=619 | minBuild=26100 | abi=ucrt_sdk_header | syswow64Ret=0B).
-using TFn_mbsnicoll_l = std::int32_t(__cdecl*)(const std::uint8_t* str1, const std::uint8_t* str2, std::size_t maxCount, void* locale);
+/// @brief Compares two multibyte strings by the locale's collation weights after folding case. The limit counts multibyte characters. A null locale uses the current CRT setting. (ord=619 | minBuild=26100 | abi=ucrt_sdk_header | syswow64Ret=0B)
+using TFn_mbsnicoll_l = int(__cdecl*)(const unsigned char* left, const unsigned char* right, std::size_t limit, _locale_t locale);
 [[nodiscard]] inline std::expected<TFn_mbsnicoll_l, LoadError> Resolve_mbsnicoll_l() noexcept
 {
     static std::atomic<void*> s_cache{ nullptr };
     return ResolveLayerExportCached<TFn_mbsnicoll_l>(s_cache, ModuleName, "_mbsnicoll_l");
 }
-[[nodiscard]] inline std::expected<std::int32_t, LoadError> Invoke_mbsnicoll_l(const std::uint8_t* str1, const std::uint8_t* str2, std::size_t maxCount, void* locale) noexcept
+[[nodiscard]] inline std::expected<int, LoadError> Invoke_mbsnicoll_l(const unsigned char* left, const unsigned char* right, std::size_t limit, _locale_t locale) noexcept
 {
     const auto fn = Resolve_mbsnicoll_l();
     if (!fn)
     {
         return std::unexpected{ fn.error() };
     }
-    return (*fn)(str1, str2, maxCount, locale);
+    return (*fn)(left, right, limit, locale);
 }
 /// @brief Dynamic wrapper for `_mbsninc` (ord=620 | minBuild=26100 | abi=ucrt_sdk_header | syswow64Ret=0B).
 using TFn_mbsninc = std::uint8_t*(__cdecl*)(const std::uint8_t* string, std::size_t count);
@@ -12471,21 +12476,21 @@ using TFn_mbsninc = std::uint8_t*(__cdecl*)(const std::uint8_t* string, std::siz
     }
     return (*fn)(string, count);
 }
-/// @brief Dynamic wrapper for `_mbsninc_l` (ord=621 | minBuild=26100 | abi=ucrt_sdk_header | syswow64Ret=0B).
-using TFn_mbsninc_l = std::uint8_t*(__cdecl*)(const std::uint8_t* string, std::size_t count, void* locale);
+/// @brief Advances a multibyte string pointer by a specified number of characters or up to the terminator. A null locale uses the current CRT setting. (ord=621 | minBuild=26100 | abi=ucrt_sdk_header | syswow64Ret=0B)
+using TFn_mbsninc_l = unsigned char*(__cdecl*)(const unsigned char* text, std::size_t count, _locale_t locale);
 [[nodiscard]] inline std::expected<TFn_mbsninc_l, LoadError> Resolve_mbsninc_l() noexcept
 {
     static std::atomic<void*> s_cache{ nullptr };
     return ResolveLayerExportCached<TFn_mbsninc_l>(s_cache, ModuleName, "_mbsninc_l");
 }
-[[nodiscard]] inline std::expected<std::uint8_t*, LoadError> Invoke_mbsninc_l(const std::uint8_t* string, std::size_t count, void* locale) noexcept
+[[nodiscard]] inline std::expected<unsigned char*, LoadError> Invoke_mbsninc_l(const unsigned char* text, std::size_t count, _locale_t locale) noexcept
 {
     const auto fn = Resolve_mbsninc_l();
     if (!fn)
     {
         return std::unexpected{ fn.error() };
     }
-    return (*fn)(string, count, locale);
+    return (*fn)(text, count, locale);
 }
 /// @brief Dynamic wrapper for `_mbsnlen` (ord=622 | minBuild=26100 | abi=ucrt_sdk_header | syswow64Ret=0B).
 using TFn_mbsnlen = std::size_t(__cdecl*)(const std::uint8_t* string, std::size_t maxCount);
@@ -12503,21 +12508,21 @@ using TFn_mbsnlen = std::size_t(__cdecl*)(const std::uint8_t* string, std::size_
     }
     return (*fn)(string, maxCount);
 }
-/// @brief Dynamic wrapper for `_mbsnlen_l` (ord=623 | minBuild=26100 | abi=ucrt_sdk_header | syswow64Ret=0B).
-using TFn_mbsnlen_l = std::size_t(__cdecl*)(const std::uint8_t* string, std::size_t maxCount, void* locale);
+/// @brief Counts multibyte characters within a byte limit. A null locale uses the current CRT setting. (ord=623 | minBuild=26100 | abi=ucrt_sdk_header | syswow64Ret=0B)
+using TFn_mbsnlen_l = std::size_t(__cdecl*)(const unsigned char* text, std::size_t byteLimit, _locale_t locale);
 [[nodiscard]] inline std::expected<TFn_mbsnlen_l, LoadError> Resolve_mbsnlen_l() noexcept
 {
     static std::atomic<void*> s_cache{ nullptr };
     return ResolveLayerExportCached<TFn_mbsnlen_l>(s_cache, ModuleName, "_mbsnlen_l");
 }
-[[nodiscard]] inline std::expected<std::size_t, LoadError> Invoke_mbsnlen_l(const std::uint8_t* string, std::size_t maxCount, void* locale) noexcept
+[[nodiscard]] inline std::expected<std::size_t, LoadError> Invoke_mbsnlen_l(const unsigned char* text, std::size_t byteLimit, _locale_t locale) noexcept
 {
     const auto fn = Resolve_mbsnlen_l();
     if (!fn)
     {
         return std::unexpected{ fn.error() };
     }
-    return (*fn)(string, maxCount, locale);
+    return (*fn)(text, byteLimit, locale);
 }
 /// @brief Official Microsoft Build 26340 PDB LF_FUNC_ID (ucrtbased.pdb). (ord=624 | minBuild=26100 | abi=pdb_ipi_verified | syswow64Ret=0B)
 using TFn_mbsnset = std::uint8_t*(__cdecl*)(std::uint8_t* outputBytes, std::uint32_t flags, std::size_t count);
@@ -12567,21 +12572,21 @@ using TFn_mbsnset_s = std::int32_t(__cdecl*)(std::uint8_t* dst, std::size_t size
     }
     return (*fn)(dst, sizeInBytes, val, maxCount);
 }
-/// @brief Dynamic wrapper for `_mbsnset_s_l` (ord=627 | minBuild=26100 | abi=ucrt_sdk_header | syswow64Ret=0B).
-using TFn_mbsnset_s_l = std::int32_t(__cdecl*)(std::uint8_t* dst, std::size_t dstSizeInBytes, std::uint32_t val, std::size_t maxCount, void* locale);
+/// @brief Replaces characters in an existing multibyte string with a packed value with a limit in multibyte characters. A null locale uses the current CRT setting. (ord=627 | minBuild=26100 | abi=ucrt_sdk_header | syswow64Ret=0B)
+using TFn_mbsnset_s_l = errno_t(__cdecl*)(unsigned char* destination, std::size_t capacity, unsigned int encodedCharacter, std::size_t limit, _locale_t locale);
 [[nodiscard]] inline std::expected<TFn_mbsnset_s_l, LoadError> Resolve_mbsnset_s_l() noexcept
 {
     static std::atomic<void*> s_cache{ nullptr };
     return ResolveLayerExportCached<TFn_mbsnset_s_l>(s_cache, ModuleName, "_mbsnset_s_l");
 }
-[[nodiscard]] inline std::expected<std::int32_t, LoadError> Invoke_mbsnset_s_l(std::uint8_t* dst, std::size_t dstSizeInBytes, std::uint32_t val, std::size_t maxCount, void* locale) noexcept
+[[nodiscard]] inline std::expected<errno_t, LoadError> Invoke_mbsnset_s_l(unsigned char* destination, std::size_t capacity, unsigned int encodedCharacter, std::size_t limit, _locale_t locale) noexcept
 {
     const auto fn = Resolve_mbsnset_s_l();
     if (!fn)
     {
         return std::unexpected{ fn.error() };
     }
-    return (*fn)(dst, dstSizeInBytes, val, maxCount, locale);
+    return (*fn)(destination, capacity, encodedCharacter, limit, locale);
 }
 /// @brief Dynamic wrapper for `_mbspbrk` (ord=628 | minBuild=26100 | abi=ucrt_sdk_header | syswow64Ret=0B).
 using TFn_mbspbrk = void*(__cdecl*)(const std::uint8_t* string, const std::uint8_t* control);
@@ -12599,21 +12604,21 @@ using TFn_mbspbrk = void*(__cdecl*)(const std::uint8_t* string, const std::uint8
     }
     return (*fn)(string, control);
 }
-/// @brief Dynamic wrapper for `_mbspbrk_l` (ord=629 | minBuild=26100 | abi=ucrt_sdk_header | syswow64Ret=0B).
-using TFn_mbspbrk_l = void*(__cdecl*)(const std::uint8_t* string, const std::uint8_t* control, void* locale);
+/// @brief Searches at multibyte character boundaries for the first character belonging to a search set. A null locale uses the current CRT setting. (ord=629 | minBuild=26100 | abi=ucrt_sdk_header | syswow64Ret=0B)
+using TFn_mbspbrk_l = const unsigned char*(__cdecl*)(const unsigned char* text, const unsigned char* characterSet, _locale_t locale);
 [[nodiscard]] inline std::expected<TFn_mbspbrk_l, LoadError> Resolve_mbspbrk_l() noexcept
 {
     static std::atomic<void*> s_cache{ nullptr };
     return ResolveLayerExportCached<TFn_mbspbrk_l>(s_cache, ModuleName, "_mbspbrk_l");
 }
-[[nodiscard]] inline std::expected<void*, LoadError> Invoke_mbspbrk_l(const std::uint8_t* string, const std::uint8_t* control, void* locale) noexcept
+[[nodiscard]] inline std::expected<const unsigned char*, LoadError> Invoke_mbspbrk_l(const unsigned char* text, const unsigned char* characterSet, _locale_t locale) noexcept
 {
     const auto fn = Resolve_mbspbrk_l();
     if (!fn)
     {
         return std::unexpected{ fn.error() };
     }
-    return (*fn)(string, control, locale);
+    return (*fn)(text, characterSet, locale);
 }
 /// @brief Dynamic wrapper for `_mbsrchr` (ord=630 | minBuild=26100 | abi=ucrt_sdk_header | syswow64Ret=0B).
 using TFn_mbsrchr = void*(__cdecl*)(const std::uint8_t* string, std::uint32_t ch);
@@ -12631,21 +12636,21 @@ using TFn_mbsrchr = void*(__cdecl*)(const std::uint8_t* string, std::uint32_t ch
     }
     return (*fn)(string, ch);
 }
-/// @brief Dynamic wrapper for `_mbsrchr_l` (ord=631 | minBuild=26100 | abi=ucrt_sdk_header | syswow64Ret=0B).
-using TFn_mbsrchr_l = void*(__cdecl*)(const std::uint8_t* string, std::uint32_t ch, void* locale);
+/// @brief Searches at multibyte character boundaries for the last occurrence of a packed character. A null locale uses the current CRT setting. (ord=631 | minBuild=26100 | abi=ucrt_sdk_header | syswow64Ret=0B)
+using TFn_mbsrchr_l = const unsigned char*(__cdecl*)(const unsigned char* text, unsigned int encodedCharacter, _locale_t locale);
 [[nodiscard]] inline std::expected<TFn_mbsrchr_l, LoadError> Resolve_mbsrchr_l() noexcept
 {
     static std::atomic<void*> s_cache{ nullptr };
     return ResolveLayerExportCached<TFn_mbsrchr_l>(s_cache, ModuleName, "_mbsrchr_l");
 }
-[[nodiscard]] inline std::expected<void*, LoadError> Invoke_mbsrchr_l(const std::uint8_t* string, std::uint32_t ch, void* locale) noexcept
+[[nodiscard]] inline std::expected<const unsigned char*, LoadError> Invoke_mbsrchr_l(const unsigned char* text, unsigned int encodedCharacter, _locale_t locale) noexcept
 {
     const auto fn = Resolve_mbsrchr_l();
     if (!fn)
     {
         return std::unexpected{ fn.error() };
     }
-    return (*fn)(string, ch, locale);
+    return (*fn)(text, encodedCharacter, locale);
 }
 /// @brief Dynamic wrapper for `_mbsrev` (ord=632 | minBuild=26100 | abi=ucrt_sdk_header | syswow64Ret=0B).
 using TFn_mbsrev = std::uint8_t*(__cdecl*)(std::uint8_t* string);
@@ -12663,21 +12668,21 @@ using TFn_mbsrev = std::uint8_t*(__cdecl*)(std::uint8_t* string);
     }
     return (*fn)(string);
 }
-/// @brief Dynamic wrapper for `_mbsrev_l` (ord=633 | minBuild=26100 | abi=ucrt_sdk_header | syswow64Ret=0B).
-using TFn_mbsrev_l = std::uint8_t*(__cdecl*)(std::uint8_t* string, void* locale);
+/// @brief Reverses characters in place while keeping the lead and trail bytes of each character together. A null locale uses the current CRT setting. (ord=633 | minBuild=26100 | abi=ucrt_sdk_header | syswow64Ret=0B)
+using TFn_mbsrev_l = unsigned char*(__cdecl*)(unsigned char* text, _locale_t locale);
 [[nodiscard]] inline std::expected<TFn_mbsrev_l, LoadError> Resolve_mbsrev_l() noexcept
 {
     static std::atomic<void*> s_cache{ nullptr };
     return ResolveLayerExportCached<TFn_mbsrev_l>(s_cache, ModuleName, "_mbsrev_l");
 }
-[[nodiscard]] inline std::expected<std::uint8_t*, LoadError> Invoke_mbsrev_l(std::uint8_t* string, void* locale) noexcept
+[[nodiscard]] inline std::expected<unsigned char*, LoadError> Invoke_mbsrev_l(unsigned char* text, _locale_t locale) noexcept
 {
     const auto fn = Resolve_mbsrev_l();
     if (!fn)
     {
         return std::unexpected{ fn.error() };
     }
-    return (*fn)(string, locale);
+    return (*fn)(text, locale);
 }
 /// @brief Official Microsoft Build 26340 PDB LF_FUNC_ID (ucrtbased.pdb). (ord=634 | minBuild=26100 | abi=pdb_ipi_verified | syswow64Ret=0B)
 using TFn_mbsset = std::uint8_t*(__cdecl*)(std::uint8_t* outputBytes, std::uint32_t flags);
@@ -12727,21 +12732,21 @@ using TFn_mbsset_s = std::int32_t(__cdecl*)(std::uint8_t* dst, std::size_t sizeI
     }
     return (*fn)(dst, sizeInBytes, val);
 }
-/// @brief Dynamic wrapper for `_mbsset_s_l` (ord=637 | minBuild=26100 | abi=ucrt_sdk_header | syswow64Ret=0B).
-using TFn_mbsset_s_l = std::int32_t(__cdecl*)(std::uint8_t* dst, std::size_t dstSizeInBytes, std::uint32_t val, void* locale);
+/// @brief Replaces characters in an existing multibyte string with a packed value. A null locale uses the current CRT setting. (ord=637 | minBuild=26100 | abi=ucrt_sdk_header | syswow64Ret=0B)
+using TFn_mbsset_s_l = errno_t(__cdecl*)(unsigned char* destination, std::size_t capacity, unsigned int encodedCharacter, _locale_t locale);
 [[nodiscard]] inline std::expected<TFn_mbsset_s_l, LoadError> Resolve_mbsset_s_l() noexcept
 {
     static std::atomic<void*> s_cache{ nullptr };
     return ResolveLayerExportCached<TFn_mbsset_s_l>(s_cache, ModuleName, "_mbsset_s_l");
 }
-[[nodiscard]] inline std::expected<std::int32_t, LoadError> Invoke_mbsset_s_l(std::uint8_t* dst, std::size_t dstSizeInBytes, std::uint32_t val, void* locale) noexcept
+[[nodiscard]] inline std::expected<errno_t, LoadError> Invoke_mbsset_s_l(unsigned char* destination, std::size_t capacity, unsigned int encodedCharacter, _locale_t locale) noexcept
 {
     const auto fn = Resolve_mbsset_s_l();
     if (!fn)
     {
         return std::unexpected{ fn.error() };
     }
-    return (*fn)(dst, dstSizeInBytes, val, locale);
+    return (*fn)(destination, capacity, encodedCharacter, locale);
 }
 /// @brief Dynamic wrapper for `_mbsspn` (ord=638 | minBuild=26100 | abi=ucrt_sdk_header | syswow64Ret=0B).
 using TFn_mbsspn = std::size_t(__cdecl*)(const std::uint8_t* str, const std::uint8_t* control);
@@ -12759,21 +12764,21 @@ using TFn_mbsspn = std::size_t(__cdecl*)(const std::uint8_t* str, const std::uin
     }
     return (*fn)(str, control);
 }
-/// @brief Dynamic wrapper for `_mbsspn_l` (ord=639 | minBuild=26100 | abi=ucrt_sdk_header | syswow64Ret=0B).
-using TFn_mbsspn_l = std::size_t(__cdecl*)(const std::uint8_t* str, const std::uint8_t* control, void* locale);
+/// @brief Measures the initial run of multibyte characters inside a supplied set. A null locale uses the current CRT setting. (ord=639 | minBuild=26100 | abi=ucrt_sdk_header | syswow64Ret=0B)
+using TFn_mbsspn_l = std::size_t(__cdecl*)(const unsigned char* text, const unsigned char* characterSet, _locale_t locale);
 [[nodiscard]] inline std::expected<TFn_mbsspn_l, LoadError> Resolve_mbsspn_l() noexcept
 {
     static std::atomic<void*> s_cache{ nullptr };
     return ResolveLayerExportCached<TFn_mbsspn_l>(s_cache, ModuleName, "_mbsspn_l");
 }
-[[nodiscard]] inline std::expected<std::size_t, LoadError> Invoke_mbsspn_l(const std::uint8_t* str, const std::uint8_t* control, void* locale) noexcept
+[[nodiscard]] inline std::expected<std::size_t, LoadError> Invoke_mbsspn_l(const unsigned char* text, const unsigned char* characterSet, _locale_t locale) noexcept
 {
     const auto fn = Resolve_mbsspn_l();
     if (!fn)
     {
         return std::unexpected{ fn.error() };
     }
-    return (*fn)(str, control, locale);
+    return (*fn)(text, characterSet, locale);
 }
 /// @brief Dynamic wrapper for `_mbsspnp` (ord=640 | minBuild=26100 | abi=ucrt_sdk_header | syswow64Ret=0B).
 using TFn_mbsspnp = std::uint8_t*(__cdecl*)(const std::uint8_t* str1, const std::uint8_t* str2);
@@ -12791,21 +12796,21 @@ using TFn_mbsspnp = std::uint8_t*(__cdecl*)(const std::uint8_t* str1, const std:
     }
     return (*fn)(str1, str2);
 }
-/// @brief Dynamic wrapper for `_mbsspnp_l` (ord=641 | minBuild=26100 | abi=ucrt_sdk_header | syswow64Ret=0B).
-using TFn_mbsspnp_l = std::uint8_t*(__cdecl*)(const std::uint8_t* str1, const std::uint8_t* str2, void* locale);
+/// @brief Skips an initial run of characters that belong to a supplied set. A null locale uses the current CRT setting. (ord=641 | minBuild=26100 | abi=ucrt_sdk_header | syswow64Ret=0B)
+using TFn_mbsspnp_l = unsigned char*(__cdecl*)(const unsigned char* text, const unsigned char* characterSet, _locale_t locale);
 [[nodiscard]] inline std::expected<TFn_mbsspnp_l, LoadError> Resolve_mbsspnp_l() noexcept
 {
     static std::atomic<void*> s_cache{ nullptr };
     return ResolveLayerExportCached<TFn_mbsspnp_l>(s_cache, ModuleName, "_mbsspnp_l");
 }
-[[nodiscard]] inline std::expected<std::uint8_t*, LoadError> Invoke_mbsspnp_l(const std::uint8_t* str1, const std::uint8_t* str2, void* locale) noexcept
+[[nodiscard]] inline std::expected<unsigned char*, LoadError> Invoke_mbsspnp_l(const unsigned char* text, const unsigned char* characterSet, _locale_t locale) noexcept
 {
     const auto fn = Resolve_mbsspnp_l();
     if (!fn)
     {
         return std::unexpected{ fn.error() };
     }
-    return (*fn)(str1, str2, locale);
+    return (*fn)(text, characterSet, locale);
 }
 /// @brief Dynamic wrapper for `_mbsstr` (ord=642 | minBuild=26100 | abi=ucrt_sdk_header | syswow64Ret=0B).
 using TFn_mbsstr = void*(__cdecl*)(const std::uint8_t* str, const std::uint8_t* substr);
@@ -12823,21 +12828,21 @@ using TFn_mbsstr = void*(__cdecl*)(const std::uint8_t* str, const std::uint8_t* 
     }
     return (*fn)(str, substr);
 }
-/// @brief Dynamic wrapper for `_mbsstr_l` (ord=643 | minBuild=26100 | abi=ucrt_sdk_header | syswow64Ret=0B).
-using TFn_mbsstr_l = void*(__cdecl*)(const std::uint8_t* str, const std::uint8_t* substr, void* locale);
+/// @brief Searches at multibyte character boundaries for the first occurrence of a substring. A null locale uses the current CRT setting. (ord=643 | minBuild=26100 | abi=ucrt_sdk_header | syswow64Ret=0B)
+using TFn_mbsstr_l = const unsigned char*(__cdecl*)(const unsigned char* text, const unsigned char* needle, _locale_t locale);
 [[nodiscard]] inline std::expected<TFn_mbsstr_l, LoadError> Resolve_mbsstr_l() noexcept
 {
     static std::atomic<void*> s_cache{ nullptr };
     return ResolveLayerExportCached<TFn_mbsstr_l>(s_cache, ModuleName, "_mbsstr_l");
 }
-[[nodiscard]] inline std::expected<void*, LoadError> Invoke_mbsstr_l(const std::uint8_t* str, const std::uint8_t* substr, void* locale) noexcept
+[[nodiscard]] inline std::expected<const unsigned char*, LoadError> Invoke_mbsstr_l(const unsigned char* text, const unsigned char* needle, _locale_t locale) noexcept
 {
     const auto fn = Resolve_mbsstr_l();
     if (!fn)
     {
         return std::unexpected{ fn.error() };
     }
-    return (*fn)(str, substr, locale);
+    return (*fn)(text, needle, locale);
 }
 /// @brief Dynamic wrapper for `_mbstok` (ord=644 | minBuild=26100 | abi=ucrt_sdk_header | syswow64Ret=0B).
 using TFn_mbstok = std::uint8_t*(__cdecl*)(std::uint8_t* str, const std::uint8_t* delim);
@@ -12855,21 +12860,21 @@ using TFn_mbstok = std::uint8_t*(__cdecl*)(std::uint8_t* str, const std::uint8_t
     }
     return (*fn)(str, delim);
 }
-/// @brief Dynamic wrapper for `_mbstok_l` (ord=645 | minBuild=26100 | abi=ucrt_sdk_header | syswow64Ret=0B).
-using TFn_mbstok_l = std::uint8_t*(__cdecl*)(std::uint8_t* str, const std::uint8_t* delim, void* locale);
+/// @brief Splits a multibyte string in place at a delimiter and records the next position in the CRT's saved position for this thread. A null locale uses the current CRT setting. (ord=645 | minBuild=26100 | abi=ucrt_sdk_header | syswow64Ret=0B)
+using TFn_mbstok_l = unsigned char*(__cdecl*)(unsigned char* text, const unsigned char* delimiters, _locale_t locale);
 [[nodiscard]] inline std::expected<TFn_mbstok_l, LoadError> Resolve_mbstok_l() noexcept
 {
     static std::atomic<void*> s_cache{ nullptr };
     return ResolveLayerExportCached<TFn_mbstok_l>(s_cache, ModuleName, "_mbstok_l");
 }
-[[nodiscard]] inline std::expected<std::uint8_t*, LoadError> Invoke_mbstok_l(std::uint8_t* str, const std::uint8_t* delim, void* locale) noexcept
+[[nodiscard]] inline std::expected<unsigned char*, LoadError> Invoke_mbstok_l(unsigned char* text, const unsigned char* delimiters, _locale_t locale) noexcept
 {
     const auto fn = Resolve_mbstok_l();
     if (!fn)
     {
         return std::unexpected{ fn.error() };
     }
-    return (*fn)(str, delim, locale);
+    return (*fn)(text, delimiters, locale);
 }
 /// @brief Dynamic wrapper for `_mbstok_s` (ord=646 | minBuild=26100 | abi=ucrt_sdk_header | syswow64Ret=0B).
 using TFn_mbstok_s = std::uint8_t*(__cdecl*)(std::uint8_t* str, const std::uint8_t* delim, void** context);
@@ -12887,21 +12892,21 @@ using TFn_mbstok_s = std::uint8_t*(__cdecl*)(std::uint8_t* str, const std::uint8
     }
     return (*fn)(str, delim, context);
 }
-/// @brief Dynamic wrapper for `_mbstok_s_l` (ord=647 | minBuild=26100 | abi=ucrt_sdk_header | syswow64Ret=0B).
-using TFn_mbstok_s_l = std::uint8_t*(__cdecl*)(std::uint8_t* str, const std::uint8_t* delim, void** context, void* locale);
+/// @brief Splits a multibyte string in place at a delimiter and records the next position in the caller's context pointer. A null locale uses the current CRT setting. (ord=647 | minBuild=26100 | abi=ucrt_sdk_header | syswow64Ret=0B)
+using TFn_mbstok_s_l = unsigned char*(__cdecl*)(unsigned char* text, const unsigned char* delimiters, unsigned char** context, _locale_t locale);
 [[nodiscard]] inline std::expected<TFn_mbstok_s_l, LoadError> Resolve_mbstok_s_l() noexcept
 {
     static std::atomic<void*> s_cache{ nullptr };
     return ResolveLayerExportCached<TFn_mbstok_s_l>(s_cache, ModuleName, "_mbstok_s_l");
 }
-[[nodiscard]] inline std::expected<std::uint8_t*, LoadError> Invoke_mbstok_s_l(std::uint8_t* str, const std::uint8_t* delim, void** context, void* locale) noexcept
+[[nodiscard]] inline std::expected<unsigned char*, LoadError> Invoke_mbstok_s_l(unsigned char* text, const unsigned char* delimiters, unsigned char** context, _locale_t locale) noexcept
 {
     const auto fn = Resolve_mbstok_s_l();
     if (!fn)
     {
         return std::unexpected{ fn.error() };
     }
-    return (*fn)(str, delim, context, locale);
+    return (*fn)(text, delimiters, context, locale);
 }
 /// @brief Official Microsoft Build 26340 PDB LF_FUNC_ID (ucrtbased.pdb). (ord=648 | minBuild=26100 | abi=pdb_ipi_verified | syswow64Ret=0B)
 using TFn_mbstowcs_l = std::size_t(__cdecl*)(wchar_t* buffer, const char* str, std::size_t count, void* context);
@@ -12919,21 +12924,21 @@ using TFn_mbstowcs_l = std::size_t(__cdecl*)(wchar_t* buffer, const char* str, s
     }
     return (*fn)(buffer, str, count, context);
 }
-/// @brief Official Microsoft Build 26340 PDB LF_FUNC_ID (ucrtbased.pdb). (ord=649 | minBuild=26100 | abi=pdb_ipi_verified | syswow64Ret=0B)
-using TFn_mbstowcs_s_l = std::int32_t(__cdecl*)(std::size_t* ptNumOfCharConverted, wchar_t* buffer, std::size_t sizeInWords, const char* str, std::size_t maxCount, void* locale);
+/// @brief Converts a null-terminated multibyte string into a bounded wide buffer using the locale's encoding. A null locale uses the current CRT setting. (ord=649 | minBuild=26100 | abi=pdb_ipi_verified | syswow64Ret=0B)
+using TFn_mbstowcs_s_l = errno_t(__cdecl*)(std::size_t* converted, wchar_t* destination, std::size_t capacity, const char* source, std::size_t limit, _locale_t locale);
 [[nodiscard]] inline std::expected<TFn_mbstowcs_s_l, LoadError> Resolve_mbstowcs_s_l() noexcept
 {
     static std::atomic<void*> s_cache{ nullptr };
     return ResolveLayerExportCached<TFn_mbstowcs_s_l>(s_cache, ModuleName, "_mbstowcs_s_l");
 }
-[[nodiscard]] inline std::expected<std::int32_t, LoadError> Invoke_mbstowcs_s_l(std::size_t* ptNumOfCharConverted, wchar_t* buffer, std::size_t sizeInWords, const char* str, std::size_t maxCount, void* locale) noexcept
+[[nodiscard]] inline std::expected<errno_t, LoadError> Invoke_mbstowcs_s_l(std::size_t* converted, wchar_t* destination, std::size_t capacity, const char* source, std::size_t limit, _locale_t locale) noexcept
 {
     const auto fn = Resolve_mbstowcs_s_l();
     if (!fn)
     {
         return std::unexpected{ fn.error() };
     }
-    return (*fn)(ptNumOfCharConverted, buffer, sizeInWords, str, maxCount, locale);
+    return (*fn)(converted, destination, capacity, source, limit, locale);
 }
 /// @brief Dynamic wrapper for `_mbstrlen` (ord=650 | minBuild=26100 | abi=ucrt_sdk_header | syswow64Ret=0B).
 using TFn_mbstrlen = std::size_t(__cdecl*)(const char* string);
@@ -12951,21 +12956,21 @@ using TFn_mbstrlen = std::size_t(__cdecl*)(const char* string);
     }
     return (*fn)(string);
 }
-/// @brief Dynamic wrapper for `_mbstrlen_l` (ord=651 | minBuild=26100 | abi=ucrt_sdk_header | syswow64Ret=0B).
-using TFn_mbstrlen_l = std::size_t(__cdecl*)(const char* string, void* locale);
+/// @brief Validates and counts multibyte characters up to the terminating null. A null locale uses the current CRT setting. (ord=651 | minBuild=26100 | abi=ucrt_sdk_header | syswow64Ret=0B)
+using TFn_mbstrlen_l = std::size_t(__cdecl*)(const char* text, _locale_t locale);
 [[nodiscard]] inline std::expected<TFn_mbstrlen_l, LoadError> Resolve_mbstrlen_l() noexcept
 {
     static std::atomic<void*> s_cache{ nullptr };
     return ResolveLayerExportCached<TFn_mbstrlen_l>(s_cache, ModuleName, "_mbstrlen_l");
 }
-[[nodiscard]] inline std::expected<std::size_t, LoadError> Invoke_mbstrlen_l(const char* string, void* locale) noexcept
+[[nodiscard]] inline std::expected<std::size_t, LoadError> Invoke_mbstrlen_l(const char* text, _locale_t locale) noexcept
 {
     const auto fn = Resolve_mbstrlen_l();
     if (!fn)
     {
         return std::unexpected{ fn.error() };
     }
-    return (*fn)(string, locale);
+    return (*fn)(text, locale);
 }
 /// @brief Dynamic wrapper for `_mbstrnlen` (ord=652 | minBuild=26100 | abi=ucrt_sdk_header | syswow64Ret=0B).
 using TFn_mbstrnlen = std::size_t(__cdecl*)(const char* string, std::size_t maxCount);
@@ -12983,21 +12988,21 @@ using TFn_mbstrnlen = std::size_t(__cdecl*)(const char* string, std::size_t maxC
     }
     return (*fn)(string, maxCount);
 }
-/// @brief Dynamic wrapper for `_mbstrnlen_l` (ord=653 | minBuild=26100 | abi=ucrt_sdk_header | syswow64Ret=0B).
-using TFn_mbstrnlen_l = std::size_t(__cdecl*)(const char* string, std::size_t maxCount, void* locale);
+/// @brief Validates and counts multibyte characters within a byte limit. A null locale uses the current CRT setting. (ord=653 | minBuild=26100 | abi=ucrt_sdk_header | syswow64Ret=0B)
+using TFn_mbstrnlen_l = std::size_t(__cdecl*)(const char* text, std::size_t byteLimit, _locale_t locale);
 [[nodiscard]] inline std::expected<TFn_mbstrnlen_l, LoadError> Resolve_mbstrnlen_l() noexcept
 {
     static std::atomic<void*> s_cache{ nullptr };
     return ResolveLayerExportCached<TFn_mbstrnlen_l>(s_cache, ModuleName, "_mbstrnlen_l");
 }
-[[nodiscard]] inline std::expected<std::size_t, LoadError> Invoke_mbstrnlen_l(const char* string, std::size_t maxCount, void* locale) noexcept
+[[nodiscard]] inline std::expected<std::size_t, LoadError> Invoke_mbstrnlen_l(const char* text, std::size_t byteLimit, _locale_t locale) noexcept
 {
     const auto fn = Resolve_mbstrnlen_l();
     if (!fn)
     {
         return std::unexpected{ fn.error() };
     }
-    return (*fn)(string, maxCount, locale);
+    return (*fn)(text, byteLimit, locale);
 }
 /// @brief Official Microsoft Build 26340 PDB LF_FUNC_ID (ucrtbased.pdb). (ord=654 | minBuild=26100 | abi=pdb_ipi_verified | syswow64Ret=0B)
 using TFn_mbsupr = std::uint8_t*(__cdecl*)(std::uint8_t* outputBytes);
@@ -13047,37 +13052,37 @@ using TFn_mbsupr_s = std::int32_t(__cdecl*)(std::uint8_t* str, std::size_t sizeI
     }
     return (*fn)(str, sizeInBytes);
 }
-/// @brief Dynamic wrapper for `_mbsupr_s_l` (ord=657 | minBuild=26100 | abi=ucrt_sdk_header | syswow64Ret=0B).
-using TFn_mbsupr_s_l = std::int32_t(__cdecl*)(std::uint8_t* str, std::size_t sizeInBytes, void* locale);
+/// @brief Converts a writable multibyte string to uppercase in place using the selected locale. A null locale uses the current CRT setting. (ord=657 | minBuild=26100 | abi=ucrt_sdk_header | syswow64Ret=0B)
+using TFn_mbsupr_s_l = errno_t(__cdecl*)(unsigned char* text, std::size_t capacity, _locale_t locale);
 [[nodiscard]] inline std::expected<TFn_mbsupr_s_l, LoadError> Resolve_mbsupr_s_l() noexcept
 {
     static std::atomic<void*> s_cache{ nullptr };
     return ResolveLayerExportCached<TFn_mbsupr_s_l>(s_cache, ModuleName, "_mbsupr_s_l");
 }
-[[nodiscard]] inline std::expected<std::int32_t, LoadError> Invoke_mbsupr_s_l(std::uint8_t* str, std::size_t sizeInBytes, void* locale) noexcept
+[[nodiscard]] inline std::expected<errno_t, LoadError> Invoke_mbsupr_s_l(unsigned char* text, std::size_t capacity, _locale_t locale) noexcept
 {
     const auto fn = Resolve_mbsupr_s_l();
     if (!fn)
     {
         return std::unexpected{ fn.error() };
     }
-    return (*fn)(str, sizeInBytes, locale);
+    return (*fn)(text, capacity, locale);
 }
-/// @brief Dynamic wrapper for `_mbtowc_l` (ord=658 | minBuild=26100 | abi=ucrt_sdk_header | syswow64Ret=0B).
-using TFn_mbtowc_l = std::int32_t(__cdecl*)(wchar_t* dstCh, const char* srcCh, std::size_t srcSizeInBytes, void* locale);
+/// @brief Decodes the first complete multibyte character into one wide character. A null locale uses the current CRT setting. (ord=658 | minBuild=26100 | abi=ucrt_sdk_header | syswow64Ret=0B)
+using TFn_mbtowc_l = int(__cdecl*)(wchar_t* destination, const char* source, std::size_t available, _locale_t locale);
 [[nodiscard]] inline std::expected<TFn_mbtowc_l, LoadError> Resolve_mbtowc_l() noexcept
 {
     static std::atomic<void*> s_cache{ nullptr };
     return ResolveLayerExportCached<TFn_mbtowc_l>(s_cache, ModuleName, "_mbtowc_l");
 }
-[[nodiscard]] inline std::expected<std::int32_t, LoadError> Invoke_mbtowc_l(wchar_t* dstCh, const char* srcCh, std::size_t srcSizeInBytes, void* locale) noexcept
+[[nodiscard]] inline std::expected<int, LoadError> Invoke_mbtowc_l(wchar_t* destination, const char* source, std::size_t available, _locale_t locale) noexcept
 {
     const auto fn = Resolve_mbtowc_l();
     if (!fn)
     {
         return std::unexpected{ fn.error() };
     }
-    return (*fn)(dstCh, srcCh, srcSizeInBytes, locale);
+    return (*fn)(destination, source, available, locale);
 }
 /// @brief Dynamic wrapper for `_memccpy` (ord=659 | minBuild=26100 | abi=ucrt_sdk_header | syswow64Ret=0B).
 using TFn_memccpy = void*(__cdecl*)(void* dst, const void* src, std::int32_t val, std::size_t maxCount);
@@ -13111,21 +13116,21 @@ using TFn_memicmp = std::int32_t(__cdecl*)(const void* buf1, const void* buf2, s
     }
     return (*fn)(buf1, buf2, size);
 }
-/// @brief Dynamic wrapper for `_memicmp_l` (ord=661 | minBuild=26100 | abi=ucrt_sdk_header | syswow64Ret=0B).
-using TFn_memicmp_l = std::int32_t(__cdecl*)(const void* buf1, const void* buf2, std::size_t size, void* locale);
+/// @brief Compares exactly the requested byte count using the locale's case folding, including embedded nulls. A null locale uses the current CRT setting. (ord=661 | minBuild=26100 | abi=ucrt_sdk_header | syswow64Ret=0B)
+using TFn_memicmp_l = int(__cdecl*)(const void* left, const void* right, std::size_t byteCount, _locale_t locale);
 [[nodiscard]] inline std::expected<TFn_memicmp_l, LoadError> Resolve_memicmp_l() noexcept
 {
     static std::atomic<void*> s_cache{ nullptr };
     return ResolveLayerExportCached<TFn_memicmp_l>(s_cache, ModuleName, "_memicmp_l");
 }
-[[nodiscard]] inline std::expected<std::int32_t, LoadError> Invoke_memicmp_l(const void* buf1, const void* buf2, std::size_t size, void* locale) noexcept
+[[nodiscard]] inline std::expected<int, LoadError> Invoke_memicmp_l(const void* left, const void* right, std::size_t byteCount, _locale_t locale) noexcept
 {
     const auto fn = Resolve_memicmp_l();
     if (!fn)
     {
         return std::unexpected{ fn.error() };
     }
-    return (*fn)(buf1, buf2, size, locale);
+    return (*fn)(left, right, byteCount, locale);
 }
 /// @brief Dynamic wrapper for `_mkdir` (ord=662 | minBuild=26100 | abi=ucrt_sdk_header | syswow64Ret=0B).
 using TFn_mkdir = std::int32_t(__cdecl*)(const char* path);
@@ -13495,133 +13500,133 @@ using TFn_o_acrt_iob_func = FILE*(__cdecl*)(std::uint32_t ix);
     }
     return (*fn)(ix);
 }
-/// @brief Dynamic wrapper for `_o___conio_common_vcprintf` (ord=685 | minBuild=26100 | abi=ucrt_o_alias | syswow64Ret=0B).
-using TFn_o_conio_common_vcprintf = std::int32_t(__cdecl*)(std::uint64_t options, const char* format, void* locale, char* argList);
+/// @brief Formats a list of arguments into the console using a narrow format. A null locale uses the current CRT setting. The OneCore entry selects CRT state and dispatches to __conio_common_vcprintf on build 26340. (ord=685 | minBuild=26100 | abi=ucrt_o_alias | syswow64Ret=0B)
+using TFn_o_conio_common_vcprintf = int(__cdecl*)(std::uint64_t options, const char* format, _locale_t locale, va_list arguments);
 [[nodiscard]] inline std::expected<TFn_o_conio_common_vcprintf, LoadError> Resolve_o_conio_common_vcprintf() noexcept
 {
     static std::atomic<void*> s_cache{ nullptr };
     return ResolveLayerExportCached<TFn_o_conio_common_vcprintf>(s_cache, ModuleName, "_o___conio_common_vcprintf");
 }
-[[nodiscard]] inline std::expected<std::int32_t, LoadError> Invoke_o_conio_common_vcprintf(std::uint64_t options, const char* format, void* locale, char* argList) noexcept
+[[nodiscard]] inline std::expected<int, LoadError> Invoke_o_conio_common_vcprintf(std::uint64_t options, const char* format, _locale_t locale, va_list arguments) noexcept
 {
     const auto fn = Resolve_o_conio_common_vcprintf();
     if (!fn)
     {
         return std::unexpected{ fn.error() };
     }
-    return (*fn)(options, format, locale, argList);
+    return (*fn)(options, format, locale, arguments);
 }
-/// @brief Dynamic wrapper for `_o___conio_common_vcprintf_p` (ord=686 | minBuild=26100 | abi=ucrt_o_alias | syswow64Ret=0B).
-using TFn_o_conio_common_vcprintf_p = std::int32_t(__cdecl*)(std::uint64_t options, const char* format, void* locale, char* argList);
+/// @brief Formats a list of arguments into the console using a narrow format. Positional conversion numbers select entries from the argument list. A null locale uses the current CRT setting. The OneCore entry selects CRT state and dispatches to __conio_common_vcprintf_p on build 26340. (ord=686 | minBuild=26100 | abi=ucrt_o_alias | syswow64Ret=0B)
+using TFn_o_conio_common_vcprintf_p = int(__cdecl*)(std::uint64_t options, const char* format, _locale_t locale, va_list arguments);
 [[nodiscard]] inline std::expected<TFn_o_conio_common_vcprintf_p, LoadError> Resolve_o_conio_common_vcprintf_p() noexcept
 {
     static std::atomic<void*> s_cache{ nullptr };
     return ResolveLayerExportCached<TFn_o_conio_common_vcprintf_p>(s_cache, ModuleName, "_o___conio_common_vcprintf_p");
 }
-[[nodiscard]] inline std::expected<std::int32_t, LoadError> Invoke_o_conio_common_vcprintf_p(std::uint64_t options, const char* format, void* locale, char* argList) noexcept
+[[nodiscard]] inline std::expected<int, LoadError> Invoke_o_conio_common_vcprintf_p(std::uint64_t options, const char* format, _locale_t locale, va_list arguments) noexcept
 {
     const auto fn = Resolve_o_conio_common_vcprintf_p();
     if (!fn)
     {
         return std::unexpected{ fn.error() };
     }
-    return (*fn)(options, format, locale, argList);
+    return (*fn)(options, format, locale, arguments);
 }
-/// @brief Dynamic wrapper for `_o___conio_common_vcprintf_s` (ord=687 | minBuild=26100 | abi=ucrt_o_alias | syswow64Ret=0B).
-using TFn_o_conio_common_vcprintf_s = std::int32_t(__cdecl*)(std::uint64_t options, const char* format, void* locale, char* argList);
+/// @brief Formats a list of arguments into the console using a narrow format. The checked entry enforces format and destination constraints. A null locale uses the current CRT setting. The OneCore entry selects CRT state and dispatches to __conio_common_vcprintf_s on build 26340. (ord=687 | minBuild=26100 | abi=ucrt_o_alias | syswow64Ret=0B)
+using TFn_o_conio_common_vcprintf_s = int(__cdecl*)(std::uint64_t options, const char* format, _locale_t locale, va_list arguments);
 [[nodiscard]] inline std::expected<TFn_o_conio_common_vcprintf_s, LoadError> Resolve_o_conio_common_vcprintf_s() noexcept
 {
     static std::atomic<void*> s_cache{ nullptr };
     return ResolveLayerExportCached<TFn_o_conio_common_vcprintf_s>(s_cache, ModuleName, "_o___conio_common_vcprintf_s");
 }
-[[nodiscard]] inline std::expected<std::int32_t, LoadError> Invoke_o_conio_common_vcprintf_s(std::uint64_t options, const char* format, void* locale, char* argList) noexcept
+[[nodiscard]] inline std::expected<int, LoadError> Invoke_o_conio_common_vcprintf_s(std::uint64_t options, const char* format, _locale_t locale, va_list arguments) noexcept
 {
     const auto fn = Resolve_o_conio_common_vcprintf_s();
     if (!fn)
     {
         return std::unexpected{ fn.error() };
     }
-    return (*fn)(options, format, locale, argList);
+    return (*fn)(options, format, locale, arguments);
 }
-/// @brief Dynamic wrapper for `_o___conio_common_vcscanf` (ord=688 | minBuild=26100 | abi=ucrt_o_alias | syswow64Ret=0B).
-using TFn_o_conio_common_vcscanf = std::int32_t(__cdecl*)(std::uint64_t options, const char* format, void* locale, char* argList);
+/// @brief Scans the console using a narrow format and writes converted values through the argument list. A null locale uses the current CRT setting. The OneCore entry selects CRT state and dispatches to __conio_common_vcscanf on build 26340. (ord=688 | minBuild=26100 | abi=ucrt_o_alias | syswow64Ret=0B)
+using TFn_o_conio_common_vcscanf = int(__cdecl*)(std::uint64_t options, const char* format, _locale_t locale, va_list arguments);
 [[nodiscard]] inline std::expected<TFn_o_conio_common_vcscanf, LoadError> Resolve_o_conio_common_vcscanf() noexcept
 {
     static std::atomic<void*> s_cache{ nullptr };
     return ResolveLayerExportCached<TFn_o_conio_common_vcscanf>(s_cache, ModuleName, "_o___conio_common_vcscanf");
 }
-[[nodiscard]] inline std::expected<std::int32_t, LoadError> Invoke_o_conio_common_vcscanf(std::uint64_t options, const char* format, void* locale, char* argList) noexcept
+[[nodiscard]] inline std::expected<int, LoadError> Invoke_o_conio_common_vcscanf(std::uint64_t options, const char* format, _locale_t locale, va_list arguments) noexcept
 {
     const auto fn = Resolve_o_conio_common_vcscanf();
     if (!fn)
     {
         return std::unexpected{ fn.error() };
     }
-    return (*fn)(options, format, locale, argList);
+    return (*fn)(options, format, locale, arguments);
 }
-/// @brief Dynamic wrapper for `_o___conio_common_vcwprintf` (ord=689 | minBuild=26100 | abi=ucrt_o_alias | syswow64Ret=0B).
-using TFn_o_conio_common_vcwprintf = std::int32_t(__cdecl*)(std::uint64_t options, const wchar_t* format, void* locale, char* argList);
+/// @brief Formats a list of arguments into the console using a wide format. A null locale uses the current CRT setting. The OneCore entry selects CRT state and dispatches to __conio_common_vcwprintf on build 26340. (ord=689 | minBuild=26100 | abi=ucrt_o_alias | syswow64Ret=0B)
+using TFn_o_conio_common_vcwprintf = int(__cdecl*)(std::uint64_t options, const wchar_t* format, _locale_t locale, va_list arguments);
 [[nodiscard]] inline std::expected<TFn_o_conio_common_vcwprintf, LoadError> Resolve_o_conio_common_vcwprintf() noexcept
 {
     static std::atomic<void*> s_cache{ nullptr };
     return ResolveLayerExportCached<TFn_o_conio_common_vcwprintf>(s_cache, ModuleName, "_o___conio_common_vcwprintf");
 }
-[[nodiscard]] inline std::expected<std::int32_t, LoadError> Invoke_o_conio_common_vcwprintf(std::uint64_t options, const wchar_t* format, void* locale, char* argList) noexcept
+[[nodiscard]] inline std::expected<int, LoadError> Invoke_o_conio_common_vcwprintf(std::uint64_t options, const wchar_t* format, _locale_t locale, va_list arguments) noexcept
 {
     const auto fn = Resolve_o_conio_common_vcwprintf();
     if (!fn)
     {
         return std::unexpected{ fn.error() };
     }
-    return (*fn)(options, format, locale, argList);
+    return (*fn)(options, format, locale, arguments);
 }
-/// @brief Dynamic wrapper for `_o___conio_common_vcwprintf_p` (ord=690 | minBuild=26100 | abi=ucrt_o_alias | syswow64Ret=0B).
-using TFn_o_conio_common_vcwprintf_p = std::int32_t(__cdecl*)(std::uint64_t options, const wchar_t* format, void* locale, char* argList);
+/// @brief Formats a list of arguments into the console using a wide format. Positional conversion numbers select entries from the argument list. A null locale uses the current CRT setting. The OneCore entry selects CRT state and dispatches to __conio_common_vcwprintf_p on build 26340. (ord=690 | minBuild=26100 | abi=ucrt_o_alias | syswow64Ret=0B)
+using TFn_o_conio_common_vcwprintf_p = int(__cdecl*)(std::uint64_t options, const wchar_t* format, _locale_t locale, va_list arguments);
 [[nodiscard]] inline std::expected<TFn_o_conio_common_vcwprintf_p, LoadError> Resolve_o_conio_common_vcwprintf_p() noexcept
 {
     static std::atomic<void*> s_cache{ nullptr };
     return ResolveLayerExportCached<TFn_o_conio_common_vcwprintf_p>(s_cache, ModuleName, "_o___conio_common_vcwprintf_p");
 }
-[[nodiscard]] inline std::expected<std::int32_t, LoadError> Invoke_o_conio_common_vcwprintf_p(std::uint64_t options, const wchar_t* format, void* locale, char* argList) noexcept
+[[nodiscard]] inline std::expected<int, LoadError> Invoke_o_conio_common_vcwprintf_p(std::uint64_t options, const wchar_t* format, _locale_t locale, va_list arguments) noexcept
 {
     const auto fn = Resolve_o_conio_common_vcwprintf_p();
     if (!fn)
     {
         return std::unexpected{ fn.error() };
     }
-    return (*fn)(options, format, locale, argList);
+    return (*fn)(options, format, locale, arguments);
 }
-/// @brief Dynamic wrapper for `_o___conio_common_vcwprintf_s` (ord=691 | minBuild=26100 | abi=ucrt_o_alias | syswow64Ret=0B).
-using TFn_o_conio_common_vcwprintf_s = std::int32_t(__cdecl*)(std::uint64_t options, const wchar_t* format, void* locale, char* argList);
+/// @brief Formats a list of arguments into the console using a wide format. The checked entry enforces format and destination constraints. A null locale uses the current CRT setting. The OneCore entry selects CRT state and dispatches to __conio_common_vcwprintf_s on build 26340. (ord=691 | minBuild=26100 | abi=ucrt_o_alias | syswow64Ret=0B)
+using TFn_o_conio_common_vcwprintf_s = int(__cdecl*)(std::uint64_t options, const wchar_t* format, _locale_t locale, va_list arguments);
 [[nodiscard]] inline std::expected<TFn_o_conio_common_vcwprintf_s, LoadError> Resolve_o_conio_common_vcwprintf_s() noexcept
 {
     static std::atomic<void*> s_cache{ nullptr };
     return ResolveLayerExportCached<TFn_o_conio_common_vcwprintf_s>(s_cache, ModuleName, "_o___conio_common_vcwprintf_s");
 }
-[[nodiscard]] inline std::expected<std::int32_t, LoadError> Invoke_o_conio_common_vcwprintf_s(std::uint64_t options, const wchar_t* format, void* locale, char* argList) noexcept
+[[nodiscard]] inline std::expected<int, LoadError> Invoke_o_conio_common_vcwprintf_s(std::uint64_t options, const wchar_t* format, _locale_t locale, va_list arguments) noexcept
 {
     const auto fn = Resolve_o_conio_common_vcwprintf_s();
     if (!fn)
     {
         return std::unexpected{ fn.error() };
     }
-    return (*fn)(options, format, locale, argList);
+    return (*fn)(options, format, locale, arguments);
 }
-/// @brief Dynamic wrapper for `_o___conio_common_vcwscanf` (ord=692 | minBuild=26100 | abi=ucrt_o_alias | syswow64Ret=0B).
-using TFn_o_conio_common_vcwscanf = std::int32_t(__cdecl*)(std::uint64_t options, const wchar_t* format, void* locale, char* argList);
+/// @brief Scans the console using a wide format and writes converted values through the argument list. A null locale uses the current CRT setting. The OneCore entry selects CRT state and dispatches to __conio_common_vcwscanf on build 26340. (ord=692 | minBuild=26100 | abi=ucrt_o_alias | syswow64Ret=0B)
+using TFn_o_conio_common_vcwscanf = int(__cdecl*)(std::uint64_t options, const wchar_t* format, _locale_t locale, va_list arguments);
 [[nodiscard]] inline std::expected<TFn_o_conio_common_vcwscanf, LoadError> Resolve_o_conio_common_vcwscanf() noexcept
 {
     static std::atomic<void*> s_cache{ nullptr };
     return ResolveLayerExportCached<TFn_o_conio_common_vcwscanf>(s_cache, ModuleName, "_o___conio_common_vcwscanf");
 }
-[[nodiscard]] inline std::expected<std::int32_t, LoadError> Invoke_o_conio_common_vcwscanf(std::uint64_t options, const wchar_t* format, void* locale, char* argList) noexcept
+[[nodiscard]] inline std::expected<int, LoadError> Invoke_o_conio_common_vcwscanf(std::uint64_t options, const wchar_t* format, _locale_t locale, va_list arguments) noexcept
 {
     const auto fn = Resolve_o_conio_common_vcwscanf();
     if (!fn)
     {
         return std::unexpected{ fn.error() };
     }
-    return (*fn)(options, format, locale, argList);
+    return (*fn)(options, format, locale, arguments);
 }
 /// @brief Dynamic wrapper for `_o___daylight` (ord=693 | minBuild=26100 | abi=ucrt_o_alias | syswow64Ret=0B).
 using TFn_o_daylight = std::int32_t*(__cdecl*)();
@@ -13978,293 +13983,293 @@ using TFn_o_std_type_info_name = const char*(__cdecl*)(void* data, void* rootNod
     }
     return (*fn)(data, rootNode);
 }
-/// @brief Dynamic wrapper for `_o___stdio_common_vfprintf` (ord=715 | minBuild=26100 | abi=ucrt_o_alias | syswow64Ret=0B).
-using TFn_o_stdio_common_vfprintf = std::int32_t(__cdecl*)(std::uint64_t options, FILE* stream, const char* format, void* locale, char* argList);
+/// @brief Formats a list of arguments into a CRT stream using a narrow format. A null locale uses the current CRT setting. The OneCore entry selects CRT state and dispatches to __stdio_common_vfprintf on build 26340. (ord=715 | minBuild=26100 | abi=ucrt_o_alias | syswow64Ret=0B)
+using TFn_o_stdio_common_vfprintf = int(__cdecl*)(std::uint64_t options, FILE* stream, const char* format, _locale_t locale, va_list arguments);
 [[nodiscard]] inline std::expected<TFn_o_stdio_common_vfprintf, LoadError> Resolve_o_stdio_common_vfprintf() noexcept
 {
     static std::atomic<void*> s_cache{ nullptr };
     return ResolveLayerExportCached<TFn_o_stdio_common_vfprintf>(s_cache, ModuleName, "_o___stdio_common_vfprintf");
 }
-[[nodiscard]] inline std::expected<std::int32_t, LoadError> Invoke_o_stdio_common_vfprintf(std::uint64_t options, FILE* stream, const char* format, void* locale, char* argList) noexcept
+[[nodiscard]] inline std::expected<int, LoadError> Invoke_o_stdio_common_vfprintf(std::uint64_t options, FILE* stream, const char* format, _locale_t locale, va_list arguments) noexcept
 {
     const auto fn = Resolve_o_stdio_common_vfprintf();
     if (!fn)
     {
         return std::unexpected{ fn.error() };
     }
-    return (*fn)(options, stream, format, locale, argList);
+    return (*fn)(options, stream, format, locale, arguments);
 }
-/// @brief Dynamic wrapper for `_o___stdio_common_vfprintf_p` (ord=716 | minBuild=26100 | abi=ucrt_o_alias | syswow64Ret=0B).
-using TFn_o_stdio_common_vfprintf_p = std::int32_t(__cdecl*)(std::uint64_t options, FILE* stream, const char* format, void* locale, char* argList);
+/// @brief Formats a list of arguments into a CRT stream using a narrow format. Positional conversion numbers select entries from the argument list. A null locale uses the current CRT setting. The OneCore entry selects CRT state and dispatches to __stdio_common_vfprintf_p on build 26340. (ord=716 | minBuild=26100 | abi=ucrt_o_alias | syswow64Ret=0B)
+using TFn_o_stdio_common_vfprintf_p = int(__cdecl*)(std::uint64_t options, FILE* stream, const char* format, _locale_t locale, va_list arguments);
 [[nodiscard]] inline std::expected<TFn_o_stdio_common_vfprintf_p, LoadError> Resolve_o_stdio_common_vfprintf_p() noexcept
 {
     static std::atomic<void*> s_cache{ nullptr };
     return ResolveLayerExportCached<TFn_o_stdio_common_vfprintf_p>(s_cache, ModuleName, "_o___stdio_common_vfprintf_p");
 }
-[[nodiscard]] inline std::expected<std::int32_t, LoadError> Invoke_o_stdio_common_vfprintf_p(std::uint64_t options, FILE* stream, const char* format, void* locale, char* argList) noexcept
+[[nodiscard]] inline std::expected<int, LoadError> Invoke_o_stdio_common_vfprintf_p(std::uint64_t options, FILE* stream, const char* format, _locale_t locale, va_list arguments) noexcept
 {
     const auto fn = Resolve_o_stdio_common_vfprintf_p();
     if (!fn)
     {
         return std::unexpected{ fn.error() };
     }
-    return (*fn)(options, stream, format, locale, argList);
+    return (*fn)(options, stream, format, locale, arguments);
 }
-/// @brief Dynamic wrapper for `_o___stdio_common_vfprintf_s` (ord=717 | minBuild=26100 | abi=ucrt_o_alias | syswow64Ret=0B).
-using TFn_o_stdio_common_vfprintf_s = std::int32_t(__cdecl*)(std::uint64_t options, FILE* stream, const char* format, void* locale, char* argList);
+/// @brief Formats a list of arguments into a CRT stream using a narrow format. The checked entry enforces format and destination constraints. A null locale uses the current CRT setting. The OneCore entry selects CRT state and dispatches to __stdio_common_vfprintf_s on build 26340. (ord=717 | minBuild=26100 | abi=ucrt_o_alias | syswow64Ret=0B)
+using TFn_o_stdio_common_vfprintf_s = int(__cdecl*)(std::uint64_t options, FILE* stream, const char* format, _locale_t locale, va_list arguments);
 [[nodiscard]] inline std::expected<TFn_o_stdio_common_vfprintf_s, LoadError> Resolve_o_stdio_common_vfprintf_s() noexcept
 {
     static std::atomic<void*> s_cache{ nullptr };
     return ResolveLayerExportCached<TFn_o_stdio_common_vfprintf_s>(s_cache, ModuleName, "_o___stdio_common_vfprintf_s");
 }
-[[nodiscard]] inline std::expected<std::int32_t, LoadError> Invoke_o_stdio_common_vfprintf_s(std::uint64_t options, FILE* stream, const char* format, void* locale, char* argList) noexcept
+[[nodiscard]] inline std::expected<int, LoadError> Invoke_o_stdio_common_vfprintf_s(std::uint64_t options, FILE* stream, const char* format, _locale_t locale, va_list arguments) noexcept
 {
     const auto fn = Resolve_o_stdio_common_vfprintf_s();
     if (!fn)
     {
         return std::unexpected{ fn.error() };
     }
-    return (*fn)(options, stream, format, locale, argList);
+    return (*fn)(options, stream, format, locale, arguments);
 }
-/// @brief Dynamic wrapper for `_o___stdio_common_vfscanf` (ord=718 | minBuild=26100 | abi=ucrt_o_alias | syswow64Ret=0B).
-using TFn_o_stdio_common_vfscanf = std::int32_t(__cdecl*)(std::uint64_t options, FILE* stream, const char* format, void* locale, char* arglist);
+/// @brief Scans a CRT stream using a narrow format and writes converted values through the argument list. A null locale uses the current CRT setting. The OneCore entry selects CRT state and dispatches to __stdio_common_vfscanf on build 26340. (ord=718 | minBuild=26100 | abi=ucrt_o_alias | syswow64Ret=0B)
+using TFn_o_stdio_common_vfscanf = int(__cdecl*)(std::uint64_t options, FILE* stream, const char* format, _locale_t locale, va_list arguments);
 [[nodiscard]] inline std::expected<TFn_o_stdio_common_vfscanf, LoadError> Resolve_o_stdio_common_vfscanf() noexcept
 {
     static std::atomic<void*> s_cache{ nullptr };
     return ResolveLayerExportCached<TFn_o_stdio_common_vfscanf>(s_cache, ModuleName, "_o___stdio_common_vfscanf");
 }
-[[nodiscard]] inline std::expected<std::int32_t, LoadError> Invoke_o_stdio_common_vfscanf(std::uint64_t options, FILE* stream, const char* format, void* locale, char* arglist) noexcept
+[[nodiscard]] inline std::expected<int, LoadError> Invoke_o_stdio_common_vfscanf(std::uint64_t options, FILE* stream, const char* format, _locale_t locale, va_list arguments) noexcept
 {
     const auto fn = Resolve_o_stdio_common_vfscanf();
     if (!fn)
     {
         return std::unexpected{ fn.error() };
     }
-    return (*fn)(options, stream, format, locale, arglist);
+    return (*fn)(options, stream, format, locale, arguments);
 }
-/// @brief Dynamic wrapper for `_o___stdio_common_vfwprintf` (ord=719 | minBuild=26100 | abi=ucrt_o_alias | syswow64Ret=0B).
-using TFn_o_stdio_common_vfwprintf = std::int32_t(__cdecl*)(std::uint64_t options, FILE* stream, const wchar_t* format, void* locale, char* argList);
+/// @brief Formats a list of arguments into a CRT stream using a wide format. A null locale uses the current CRT setting. The OneCore entry selects CRT state and dispatches to __stdio_common_vfwprintf on build 26340. (ord=719 | minBuild=26100 | abi=ucrt_o_alias | syswow64Ret=0B)
+using TFn_o_stdio_common_vfwprintf = int(__cdecl*)(std::uint64_t options, FILE* stream, const wchar_t* format, _locale_t locale, va_list arguments);
 [[nodiscard]] inline std::expected<TFn_o_stdio_common_vfwprintf, LoadError> Resolve_o_stdio_common_vfwprintf() noexcept
 {
     static std::atomic<void*> s_cache{ nullptr };
     return ResolveLayerExportCached<TFn_o_stdio_common_vfwprintf>(s_cache, ModuleName, "_o___stdio_common_vfwprintf");
 }
-[[nodiscard]] inline std::expected<std::int32_t, LoadError> Invoke_o_stdio_common_vfwprintf(std::uint64_t options, FILE* stream, const wchar_t* format, void* locale, char* argList) noexcept
+[[nodiscard]] inline std::expected<int, LoadError> Invoke_o_stdio_common_vfwprintf(std::uint64_t options, FILE* stream, const wchar_t* format, _locale_t locale, va_list arguments) noexcept
 {
     const auto fn = Resolve_o_stdio_common_vfwprintf();
     if (!fn)
     {
         return std::unexpected{ fn.error() };
     }
-    return (*fn)(options, stream, format, locale, argList);
+    return (*fn)(options, stream, format, locale, arguments);
 }
-/// @brief Dynamic wrapper for `_o___stdio_common_vfwprintf_p` (ord=720 | minBuild=26100 | abi=ucrt_o_alias | syswow64Ret=0B).
-using TFn_o_stdio_common_vfwprintf_p = std::int32_t(__cdecl*)(std::uint64_t options, FILE* stream, const wchar_t* format, void* locale, char* argList);
+/// @brief Formats a list of arguments into a CRT stream using a wide format. Positional conversion numbers select entries from the argument list. A null locale uses the current CRT setting. The OneCore entry selects CRT state and dispatches to __stdio_common_vfwprintf_p on build 26340. (ord=720 | minBuild=26100 | abi=ucrt_o_alias | syswow64Ret=0B)
+using TFn_o_stdio_common_vfwprintf_p = int(__cdecl*)(std::uint64_t options, FILE* stream, const wchar_t* format, _locale_t locale, va_list arguments);
 [[nodiscard]] inline std::expected<TFn_o_stdio_common_vfwprintf_p, LoadError> Resolve_o_stdio_common_vfwprintf_p() noexcept
 {
     static std::atomic<void*> s_cache{ nullptr };
     return ResolveLayerExportCached<TFn_o_stdio_common_vfwprintf_p>(s_cache, ModuleName, "_o___stdio_common_vfwprintf_p");
 }
-[[nodiscard]] inline std::expected<std::int32_t, LoadError> Invoke_o_stdio_common_vfwprintf_p(std::uint64_t options, FILE* stream, const wchar_t* format, void* locale, char* argList) noexcept
+[[nodiscard]] inline std::expected<int, LoadError> Invoke_o_stdio_common_vfwprintf_p(std::uint64_t options, FILE* stream, const wchar_t* format, _locale_t locale, va_list arguments) noexcept
 {
     const auto fn = Resolve_o_stdio_common_vfwprintf_p();
     if (!fn)
     {
         return std::unexpected{ fn.error() };
     }
-    return (*fn)(options, stream, format, locale, argList);
+    return (*fn)(options, stream, format, locale, arguments);
 }
-/// @brief Dynamic wrapper for `_o___stdio_common_vfwprintf_s` (ord=721 | minBuild=26100 | abi=ucrt_o_alias | syswow64Ret=0B).
-using TFn_o_stdio_common_vfwprintf_s = std::int32_t(__cdecl*)(std::uint64_t options, FILE* stream, const wchar_t* format, void* locale, char* argList);
+/// @brief Formats a list of arguments into a CRT stream using a wide format. The checked entry enforces format and destination constraints. A null locale uses the current CRT setting. The OneCore entry selects CRT state and dispatches to __stdio_common_vfwprintf_s on build 26340. (ord=721 | minBuild=26100 | abi=ucrt_o_alias | syswow64Ret=0B)
+using TFn_o_stdio_common_vfwprintf_s = int(__cdecl*)(std::uint64_t options, FILE* stream, const wchar_t* format, _locale_t locale, va_list arguments);
 [[nodiscard]] inline std::expected<TFn_o_stdio_common_vfwprintf_s, LoadError> Resolve_o_stdio_common_vfwprintf_s() noexcept
 {
     static std::atomic<void*> s_cache{ nullptr };
     return ResolveLayerExportCached<TFn_o_stdio_common_vfwprintf_s>(s_cache, ModuleName, "_o___stdio_common_vfwprintf_s");
 }
-[[nodiscard]] inline std::expected<std::int32_t, LoadError> Invoke_o_stdio_common_vfwprintf_s(std::uint64_t options, FILE* stream, const wchar_t* format, void* locale, char* argList) noexcept
+[[nodiscard]] inline std::expected<int, LoadError> Invoke_o_stdio_common_vfwprintf_s(std::uint64_t options, FILE* stream, const wchar_t* format, _locale_t locale, va_list arguments) noexcept
 {
     const auto fn = Resolve_o_stdio_common_vfwprintf_s();
     if (!fn)
     {
         return std::unexpected{ fn.error() };
     }
-    return (*fn)(options, stream, format, locale, argList);
+    return (*fn)(options, stream, format, locale, arguments);
 }
-/// @brief Dynamic wrapper for `_o___stdio_common_vfwscanf` (ord=722 | minBuild=26100 | abi=ucrt_o_alias | syswow64Ret=0B).
-using TFn_o_stdio_common_vfwscanf = std::int32_t(__cdecl*)(std::uint64_t options, FILE* stream, const wchar_t* format, void* locale, char* argList);
+/// @brief Scans a CRT stream using a wide format and writes converted values through the argument list. A null locale uses the current CRT setting. The OneCore entry selects CRT state and dispatches to __stdio_common_vfwscanf on build 26340. (ord=722 | minBuild=26100 | abi=ucrt_o_alias | syswow64Ret=0B)
+using TFn_o_stdio_common_vfwscanf = int(__cdecl*)(std::uint64_t options, FILE* stream, const wchar_t* format, _locale_t locale, va_list arguments);
 [[nodiscard]] inline std::expected<TFn_o_stdio_common_vfwscanf, LoadError> Resolve_o_stdio_common_vfwscanf() noexcept
 {
     static std::atomic<void*> s_cache{ nullptr };
     return ResolveLayerExportCached<TFn_o_stdio_common_vfwscanf>(s_cache, ModuleName, "_o___stdio_common_vfwscanf");
 }
-[[nodiscard]] inline std::expected<std::int32_t, LoadError> Invoke_o_stdio_common_vfwscanf(std::uint64_t options, FILE* stream, const wchar_t* format, void* locale, char* argList) noexcept
+[[nodiscard]] inline std::expected<int, LoadError> Invoke_o_stdio_common_vfwscanf(std::uint64_t options, FILE* stream, const wchar_t* format, _locale_t locale, va_list arguments) noexcept
 {
     const auto fn = Resolve_o_stdio_common_vfwscanf();
     if (!fn)
     {
         return std::unexpected{ fn.error() };
     }
-    return (*fn)(options, stream, format, locale, argList);
+    return (*fn)(options, stream, format, locale, arguments);
 }
-/// @brief Dynamic wrapper for `_o___stdio_common_vsnprintf_s` (ord=723 | minBuild=26100 | abi=ucrt_o_alias | syswow64Ret=0B).
-using TFn_o_stdio_common_vsnprintf_s = std::int32_t(__cdecl*)(std::uint64_t options, char* buffer, std::size_t bufferCount, std::size_t maxCount, const char* format, void* locale, char* argList);
+/// @brief Formats a list of arguments into a caller-supplied string buffer using a narrow format. The checked entry enforces format and destination constraints. A null locale uses the current CRT setting. The OneCore entry selects CRT state and dispatches to __stdio_common_vsnprintf_s on build 26340. (ord=723 | minBuild=26100 | abi=ucrt_o_alias | syswow64Ret=0B)
+using TFn_o_stdio_common_vsnprintf_s = int(__cdecl*)(std::uint64_t options, char* destination, std::size_t capacity, std::size_t outputLimit, const char* format, _locale_t locale, va_list arguments);
 [[nodiscard]] inline std::expected<TFn_o_stdio_common_vsnprintf_s, LoadError> Resolve_o_stdio_common_vsnprintf_s() noexcept
 {
     static std::atomic<void*> s_cache{ nullptr };
     return ResolveLayerExportCached<TFn_o_stdio_common_vsnprintf_s>(s_cache, ModuleName, "_o___stdio_common_vsnprintf_s");
 }
-[[nodiscard]] inline std::expected<std::int32_t, LoadError> Invoke_o_stdio_common_vsnprintf_s(std::uint64_t options, char* buffer, std::size_t bufferCount, std::size_t maxCount, const char* format, void* locale, char* argList) noexcept
+[[nodiscard]] inline std::expected<int, LoadError> Invoke_o_stdio_common_vsnprintf_s(std::uint64_t options, char* destination, std::size_t capacity, std::size_t outputLimit, const char* format, _locale_t locale, va_list arguments) noexcept
 {
     const auto fn = Resolve_o_stdio_common_vsnprintf_s();
     if (!fn)
     {
         return std::unexpected{ fn.error() };
     }
-    return (*fn)(options, buffer, bufferCount, maxCount, format, locale, argList);
+    return (*fn)(options, destination, capacity, outputLimit, format, locale, arguments);
 }
-/// @brief Dynamic wrapper for `_o___stdio_common_vsnwprintf_s` (ord=724 | minBuild=26100 | abi=ucrt_o_alias | syswow64Ret=0B).
-using TFn_o_stdio_common_vsnwprintf_s = std::int32_t(__cdecl*)(std::uint64_t options, wchar_t* buffer, std::size_t bufferCount, std::size_t maxCount, const wchar_t* format, void* locale, char* argList);
+/// @brief Formats a list of arguments into a caller-supplied string buffer using a wide format. The checked entry enforces format and destination constraints. A null locale uses the current CRT setting. The OneCore entry selects CRT state and dispatches to __stdio_common_vsnwprintf_s on build 26340. (ord=724 | minBuild=26100 | abi=ucrt_o_alias | syswow64Ret=0B)
+using TFn_o_stdio_common_vsnwprintf_s = int(__cdecl*)(std::uint64_t options, wchar_t* destination, std::size_t capacity, std::size_t outputLimit, const wchar_t* format, _locale_t locale, va_list arguments);
 [[nodiscard]] inline std::expected<TFn_o_stdio_common_vsnwprintf_s, LoadError> Resolve_o_stdio_common_vsnwprintf_s() noexcept
 {
     static std::atomic<void*> s_cache{ nullptr };
     return ResolveLayerExportCached<TFn_o_stdio_common_vsnwprintf_s>(s_cache, ModuleName, "_o___stdio_common_vsnwprintf_s");
 }
-[[nodiscard]] inline std::expected<std::int32_t, LoadError> Invoke_o_stdio_common_vsnwprintf_s(std::uint64_t options, wchar_t* buffer, std::size_t bufferCount, std::size_t maxCount, const wchar_t* format, void* locale, char* argList) noexcept
+[[nodiscard]] inline std::expected<int, LoadError> Invoke_o_stdio_common_vsnwprintf_s(std::uint64_t options, wchar_t* destination, std::size_t capacity, std::size_t outputLimit, const wchar_t* format, _locale_t locale, va_list arguments) noexcept
 {
     const auto fn = Resolve_o_stdio_common_vsnwprintf_s();
     if (!fn)
     {
         return std::unexpected{ fn.error() };
     }
-    return (*fn)(options, buffer, bufferCount, maxCount, format, locale, argList);
+    return (*fn)(options, destination, capacity, outputLimit, format, locale, arguments);
 }
-/// @brief Dynamic wrapper for `_o___stdio_common_vsprintf` (ord=725 | minBuild=26100 | abi=ucrt_o_alias | syswow64Ret=0B).
-using TFn_o_stdio_common_vsprintf = std::int32_t(__cdecl*)(std::uint64_t options, char* buffer, std::size_t bufferCount, const char* format, void* locale, char* argList);
+/// @brief Formats a list of arguments into a caller-supplied string buffer using a narrow format. A null locale uses the current CRT setting. The OneCore entry selects CRT state and dispatches to __stdio_common_vsprintf on build 26340. (ord=725 | minBuild=26100 | abi=ucrt_o_alias | syswow64Ret=0B)
+using TFn_o_stdio_common_vsprintf = int(__cdecl*)(std::uint64_t options, char* destination, std::size_t capacity, const char* format, _locale_t locale, va_list arguments);
 [[nodiscard]] inline std::expected<TFn_o_stdio_common_vsprintf, LoadError> Resolve_o_stdio_common_vsprintf() noexcept
 {
     static std::atomic<void*> s_cache{ nullptr };
     return ResolveLayerExportCached<TFn_o_stdio_common_vsprintf>(s_cache, ModuleName, "_o___stdio_common_vsprintf");
 }
-[[nodiscard]] inline std::expected<std::int32_t, LoadError> Invoke_o_stdio_common_vsprintf(std::uint64_t options, char* buffer, std::size_t bufferCount, const char* format, void* locale, char* argList) noexcept
+[[nodiscard]] inline std::expected<int, LoadError> Invoke_o_stdio_common_vsprintf(std::uint64_t options, char* destination, std::size_t capacity, const char* format, _locale_t locale, va_list arguments) noexcept
 {
     const auto fn = Resolve_o_stdio_common_vsprintf();
     if (!fn)
     {
         return std::unexpected{ fn.error() };
     }
-    return (*fn)(options, buffer, bufferCount, format, locale, argList);
+    return (*fn)(options, destination, capacity, format, locale, arguments);
 }
-/// @brief Dynamic wrapper for `_o___stdio_common_vsprintf_p` (ord=726 | minBuild=26100 | abi=ucrt_o_alias | syswow64Ret=0B).
-using TFn_o_stdio_common_vsprintf_p = std::int32_t(__cdecl*)(std::uint64_t options, char* buffer, std::size_t bufferCount, const char* format, void* locale, char* argList);
+/// @brief Formats a list of arguments into a caller-supplied string buffer using a narrow format. Positional conversion numbers select entries from the argument list. A null locale uses the current CRT setting. The OneCore entry selects CRT state and dispatches to __stdio_common_vsprintf_p on build 26340. (ord=726 | minBuild=26100 | abi=ucrt_o_alias | syswow64Ret=0B)
+using TFn_o_stdio_common_vsprintf_p = int(__cdecl*)(std::uint64_t options, char* destination, std::size_t capacity, const char* format, _locale_t locale, va_list arguments);
 [[nodiscard]] inline std::expected<TFn_o_stdio_common_vsprintf_p, LoadError> Resolve_o_stdio_common_vsprintf_p() noexcept
 {
     static std::atomic<void*> s_cache{ nullptr };
     return ResolveLayerExportCached<TFn_o_stdio_common_vsprintf_p>(s_cache, ModuleName, "_o___stdio_common_vsprintf_p");
 }
-[[nodiscard]] inline std::expected<std::int32_t, LoadError> Invoke_o_stdio_common_vsprintf_p(std::uint64_t options, char* buffer, std::size_t bufferCount, const char* format, void* locale, char* argList) noexcept
+[[nodiscard]] inline std::expected<int, LoadError> Invoke_o_stdio_common_vsprintf_p(std::uint64_t options, char* destination, std::size_t capacity, const char* format, _locale_t locale, va_list arguments) noexcept
 {
     const auto fn = Resolve_o_stdio_common_vsprintf_p();
     if (!fn)
     {
         return std::unexpected{ fn.error() };
     }
-    return (*fn)(options, buffer, bufferCount, format, locale, argList);
+    return (*fn)(options, destination, capacity, format, locale, arguments);
 }
-/// @brief Dynamic wrapper for `_o___stdio_common_vsprintf_s` (ord=727 | minBuild=26100 | abi=ucrt_o_alias | syswow64Ret=0B).
-using TFn_o_stdio_common_vsprintf_s = std::int32_t(__cdecl*)(std::uint64_t options, char* buffer, std::size_t bufferCount, const char* format, void* locale, char* argList);
+/// @brief Formats a list of arguments into a caller-supplied string buffer using a narrow format. The checked entry enforces format and destination constraints. A null locale uses the current CRT setting. The OneCore entry selects CRT state and dispatches to __stdio_common_vsprintf_s on build 26340. (ord=727 | minBuild=26100 | abi=ucrt_o_alias | syswow64Ret=0B)
+using TFn_o_stdio_common_vsprintf_s = int(__cdecl*)(std::uint64_t options, char* destination, std::size_t capacity, const char* format, _locale_t locale, va_list arguments);
 [[nodiscard]] inline std::expected<TFn_o_stdio_common_vsprintf_s, LoadError> Resolve_o_stdio_common_vsprintf_s() noexcept
 {
     static std::atomic<void*> s_cache{ nullptr };
     return ResolveLayerExportCached<TFn_o_stdio_common_vsprintf_s>(s_cache, ModuleName, "_o___stdio_common_vsprintf_s");
 }
-[[nodiscard]] inline std::expected<std::int32_t, LoadError> Invoke_o_stdio_common_vsprintf_s(std::uint64_t options, char* buffer, std::size_t bufferCount, const char* format, void* locale, char* argList) noexcept
+[[nodiscard]] inline std::expected<int, LoadError> Invoke_o_stdio_common_vsprintf_s(std::uint64_t options, char* destination, std::size_t capacity, const char* format, _locale_t locale, va_list arguments) noexcept
 {
     const auto fn = Resolve_o_stdio_common_vsprintf_s();
     if (!fn)
     {
         return std::unexpected{ fn.error() };
     }
-    return (*fn)(options, buffer, bufferCount, format, locale, argList);
+    return (*fn)(options, destination, capacity, format, locale, arguments);
 }
-/// @brief Dynamic wrapper for `_o___stdio_common_vsscanf` (ord=728 | minBuild=26100 | abi=ucrt_o_alias | syswow64Ret=0B).
-using TFn_o_stdio_common_vsscanf = std::int32_t(__cdecl*)(std::uint64_t options, const char* buffer, std::size_t bufferCount, const char* format, void* locale, char* argList);
+/// @brief Scans a bounded input string using a narrow format and writes converted values through the argument list. A null locale uses the current CRT setting. The OneCore entry selects CRT state and dispatches to __stdio_common_vsscanf on build 26340. (ord=728 | minBuild=26100 | abi=ucrt_o_alias | syswow64Ret=0B)
+using TFn_o_stdio_common_vsscanf = int(__cdecl*)(std::uint64_t options, const char* input, std::size_t inputLimit, const char* format, _locale_t locale, va_list arguments);
 [[nodiscard]] inline std::expected<TFn_o_stdio_common_vsscanf, LoadError> Resolve_o_stdio_common_vsscanf() noexcept
 {
     static std::atomic<void*> s_cache{ nullptr };
     return ResolveLayerExportCached<TFn_o_stdio_common_vsscanf>(s_cache, ModuleName, "_o___stdio_common_vsscanf");
 }
-[[nodiscard]] inline std::expected<std::int32_t, LoadError> Invoke_o_stdio_common_vsscanf(std::uint64_t options, const char* buffer, std::size_t bufferCount, const char* format, void* locale, char* argList) noexcept
+[[nodiscard]] inline std::expected<int, LoadError> Invoke_o_stdio_common_vsscanf(std::uint64_t options, const char* input, std::size_t inputLimit, const char* format, _locale_t locale, va_list arguments) noexcept
 {
     const auto fn = Resolve_o_stdio_common_vsscanf();
     if (!fn)
     {
         return std::unexpected{ fn.error() };
     }
-    return (*fn)(options, buffer, bufferCount, format, locale, argList);
+    return (*fn)(options, input, inputLimit, format, locale, arguments);
 }
-/// @brief Dynamic wrapper for `_o___stdio_common_vswprintf` (ord=729 | minBuild=26100 | abi=ucrt_o_alias | syswow64Ret=0B).
-using TFn_o_stdio_common_vswprintf = std::int32_t(__cdecl*)(std::uint64_t options, wchar_t* buffer, std::size_t bufferCount, const wchar_t* format, void* locale, char* argList);
+/// @brief Formats a list of arguments into a caller-supplied string buffer using a wide format. A null locale uses the current CRT setting. The OneCore entry selects CRT state and dispatches to __stdio_common_vswprintf on build 26340. (ord=729 | minBuild=26100 | abi=ucrt_o_alias | syswow64Ret=0B)
+using TFn_o_stdio_common_vswprintf = int(__cdecl*)(std::uint64_t options, wchar_t* destination, std::size_t capacity, const wchar_t* format, _locale_t locale, va_list arguments);
 [[nodiscard]] inline std::expected<TFn_o_stdio_common_vswprintf, LoadError> Resolve_o_stdio_common_vswprintf() noexcept
 {
     static std::atomic<void*> s_cache{ nullptr };
     return ResolveLayerExportCached<TFn_o_stdio_common_vswprintf>(s_cache, ModuleName, "_o___stdio_common_vswprintf");
 }
-[[nodiscard]] inline std::expected<std::int32_t, LoadError> Invoke_o_stdio_common_vswprintf(std::uint64_t options, wchar_t* buffer, std::size_t bufferCount, const wchar_t* format, void* locale, char* argList) noexcept
+[[nodiscard]] inline std::expected<int, LoadError> Invoke_o_stdio_common_vswprintf(std::uint64_t options, wchar_t* destination, std::size_t capacity, const wchar_t* format, _locale_t locale, va_list arguments) noexcept
 {
     const auto fn = Resolve_o_stdio_common_vswprintf();
     if (!fn)
     {
         return std::unexpected{ fn.error() };
     }
-    return (*fn)(options, buffer, bufferCount, format, locale, argList);
+    return (*fn)(options, destination, capacity, format, locale, arguments);
 }
-/// @brief Dynamic wrapper for `_o___stdio_common_vswprintf_p` (ord=730 | minBuild=26100 | abi=ucrt_o_alias | syswow64Ret=0B).
-using TFn_o_stdio_common_vswprintf_p = std::int32_t(__cdecl*)(std::uint64_t options, wchar_t* buffer, std::size_t bufferCount, const wchar_t* format, void* locale, char* argList);
+/// @brief Formats a list of arguments into a caller-supplied string buffer using a wide format. Positional conversion numbers select entries from the argument list. A null locale uses the current CRT setting. The OneCore entry selects CRT state and dispatches to __stdio_common_vswprintf_p on build 26340. (ord=730 | minBuild=26100 | abi=ucrt_o_alias | syswow64Ret=0B)
+using TFn_o_stdio_common_vswprintf_p = int(__cdecl*)(std::uint64_t options, wchar_t* destination, std::size_t capacity, const wchar_t* format, _locale_t locale, va_list arguments);
 [[nodiscard]] inline std::expected<TFn_o_stdio_common_vswprintf_p, LoadError> Resolve_o_stdio_common_vswprintf_p() noexcept
 {
     static std::atomic<void*> s_cache{ nullptr };
     return ResolveLayerExportCached<TFn_o_stdio_common_vswprintf_p>(s_cache, ModuleName, "_o___stdio_common_vswprintf_p");
 }
-[[nodiscard]] inline std::expected<std::int32_t, LoadError> Invoke_o_stdio_common_vswprintf_p(std::uint64_t options, wchar_t* buffer, std::size_t bufferCount, const wchar_t* format, void* locale, char* argList) noexcept
+[[nodiscard]] inline std::expected<int, LoadError> Invoke_o_stdio_common_vswprintf_p(std::uint64_t options, wchar_t* destination, std::size_t capacity, const wchar_t* format, _locale_t locale, va_list arguments) noexcept
 {
     const auto fn = Resolve_o_stdio_common_vswprintf_p();
     if (!fn)
     {
         return std::unexpected{ fn.error() };
     }
-    return (*fn)(options, buffer, bufferCount, format, locale, argList);
+    return (*fn)(options, destination, capacity, format, locale, arguments);
 }
-/// @brief Dynamic wrapper for `_o___stdio_common_vswprintf_s` (ord=731 | minBuild=26100 | abi=ucrt_o_alias | syswow64Ret=0B).
-using TFn_o_stdio_common_vswprintf_s = std::int32_t(__cdecl*)(std::uint64_t options, wchar_t* buffer, std::size_t bufferCount, const wchar_t* format, void* locale, char* argList);
+/// @brief Formats a list of arguments into a caller-supplied string buffer using a wide format. The checked entry enforces format and destination constraints. A null locale uses the current CRT setting. The OneCore entry selects CRT state and dispatches to __stdio_common_vswprintf_s on build 26340. (ord=731 | minBuild=26100 | abi=ucrt_o_alias | syswow64Ret=0B)
+using TFn_o_stdio_common_vswprintf_s = int(__cdecl*)(std::uint64_t options, wchar_t* destination, std::size_t capacity, const wchar_t* format, _locale_t locale, va_list arguments);
 [[nodiscard]] inline std::expected<TFn_o_stdio_common_vswprintf_s, LoadError> Resolve_o_stdio_common_vswprintf_s() noexcept
 {
     static std::atomic<void*> s_cache{ nullptr };
     return ResolveLayerExportCached<TFn_o_stdio_common_vswprintf_s>(s_cache, ModuleName, "_o___stdio_common_vswprintf_s");
 }
-[[nodiscard]] inline std::expected<std::int32_t, LoadError> Invoke_o_stdio_common_vswprintf_s(std::uint64_t options, wchar_t* buffer, std::size_t bufferCount, const wchar_t* format, void* locale, char* argList) noexcept
+[[nodiscard]] inline std::expected<int, LoadError> Invoke_o_stdio_common_vswprintf_s(std::uint64_t options, wchar_t* destination, std::size_t capacity, const wchar_t* format, _locale_t locale, va_list arguments) noexcept
 {
     const auto fn = Resolve_o_stdio_common_vswprintf_s();
     if (!fn)
     {
         return std::unexpected{ fn.error() };
     }
-    return (*fn)(options, buffer, bufferCount, format, locale, argList);
+    return (*fn)(options, destination, capacity, format, locale, arguments);
 }
-/// @brief Dynamic wrapper for `_o___stdio_common_vswscanf` (ord=732 | minBuild=26100 | abi=ucrt_o_alias | syswow64Ret=0B).
-using TFn_o_stdio_common_vswscanf = std::int32_t(__cdecl*)(std::uint64_t options, const wchar_t* buffer, std::size_t bufferCount, const wchar_t* format, void* locale, char* argList);
+/// @brief Scans a bounded input string using a wide format and writes converted values through the argument list. A null locale uses the current CRT setting. The OneCore entry selects CRT state and dispatches to __stdio_common_vswscanf on build 26340. (ord=732 | minBuild=26100 | abi=ucrt_o_alias | syswow64Ret=0B)
+using TFn_o_stdio_common_vswscanf = int(__cdecl*)(std::uint64_t options, const wchar_t* input, std::size_t inputLimit, const wchar_t* format, _locale_t locale, va_list arguments);
 [[nodiscard]] inline std::expected<TFn_o_stdio_common_vswscanf, LoadError> Resolve_o_stdio_common_vswscanf() noexcept
 {
     static std::atomic<void*> s_cache{ nullptr };
     return ResolveLayerExportCached<TFn_o_stdio_common_vswscanf>(s_cache, ModuleName, "_o___stdio_common_vswscanf");
 }
-[[nodiscard]] inline std::expected<std::int32_t, LoadError> Invoke_o_stdio_common_vswscanf(std::uint64_t options, const wchar_t* buffer, std::size_t bufferCount, const wchar_t* format, void* locale, char* argList) noexcept
+[[nodiscard]] inline std::expected<int, LoadError> Invoke_o_stdio_common_vswscanf(std::uint64_t options, const wchar_t* input, std::size_t inputLimit, const wchar_t* format, _locale_t locale, va_list arguments) noexcept
 {
     const auto fn = Resolve_o_stdio_common_vswscanf();
     if (!fn)
     {
         return std::unexpected{ fn.error() };
     }
-    return (*fn)(options, buffer, bufferCount, format, locale, argList);
+    return (*fn)(options, input, inputLimit, format, locale, arguments);
 }
 /// @brief Dynamic wrapper for `_o___timezone` (ord=733 | minBuild=26100 | abi=ucrt_o_alias | syswow64Ret=0B).
 using TFn_o_timezone = std::int32_t*(__cdecl*)();
@@ -14491,37 +14496,37 @@ using TFn_o_atodbl = std::int32_t(__cdecl*)(void* result, char* string);
     }
     return (*fn)(result, string);
 }
-/// @brief Dynamic wrapper for `_o__atodbl_l` (ord=747 | minBuild=26100 | abi=ucrt_o_alias | syswow64Ret=0B).
-using TFn_o_atodbl_l = std::int32_t(__cdecl*)(void* result, char* string, void* locale);
+/// @brief Converts a narrow decimal string to a double-precision value using the locale's decimal separator. A null locale uses the current CRT setting. The OneCore entry selects CRT state and dispatches to _atodbl_l on build 26340. (ord=747 | minBuild=26100 | abi=ucrt_o_alias | syswow64Ret=0B)
+using TFn_o_atodbl_l = int(__cdecl*)(_CRT_DOUBLE* result, char* text, _locale_t locale);
 [[nodiscard]] inline std::expected<TFn_o_atodbl_l, LoadError> Resolve_o_atodbl_l() noexcept
 {
     static std::atomic<void*> s_cache{ nullptr };
     return ResolveLayerExportCached<TFn_o_atodbl_l>(s_cache, ModuleName, "_o__atodbl_l");
 }
-[[nodiscard]] inline std::expected<std::int32_t, LoadError> Invoke_o_atodbl_l(void* result, char* string, void* locale) noexcept
+[[nodiscard]] inline std::expected<int, LoadError> Invoke_o_atodbl_l(_CRT_DOUBLE* result, char* text, _locale_t locale) noexcept
 {
     const auto fn = Resolve_o_atodbl_l();
     if (!fn)
     {
         return std::unexpected{ fn.error() };
     }
-    return (*fn)(result, string, locale);
+    return (*fn)(result, text, locale);
 }
-/// @brief Dynamic wrapper for `_o__atof_l` (ord=748 | minBuild=26100 | abi=ucrt_o_alias | syswow64Ret=0B).
-using TFn_o_atof_l = double(__cdecl*)(const char* string, void* locale);
+/// @brief Converts the leading floating-point number in a narrow string to a double. A null locale uses the current CRT setting. The OneCore entry selects CRT state and dispatches to _atof_l on build 26340. (ord=748 | minBuild=26100 | abi=ucrt_o_alias | syswow64Ret=0B)
+using TFn_o_atof_l = double(__cdecl*)(const char* text, _locale_t locale);
 [[nodiscard]] inline std::expected<TFn_o_atof_l, LoadError> Resolve_o_atof_l() noexcept
 {
     static std::atomic<void*> s_cache{ nullptr };
     return ResolveLayerExportCached<TFn_o_atof_l>(s_cache, ModuleName, "_o__atof_l");
 }
-[[nodiscard]] inline std::expected<double, LoadError> Invoke_o_atof_l(const char* string, void* locale) noexcept
+[[nodiscard]] inline std::expected<double, LoadError> Invoke_o_atof_l(const char* text, _locale_t locale) noexcept
 {
     const auto fn = Resolve_o_atof_l();
     if (!fn)
     {
         return std::unexpected{ fn.error() };
     }
-    return (*fn)(string, locale);
+    return (*fn)(text, locale);
 }
 /// @brief Dynamic wrapper for `_o__atoflt` (ord=749 | minBuild=26100 | abi=ucrt_o_alias | syswow64Ret=0B).
 using TFn_o_atoflt = std::int32_t(__cdecl*)(void* result, const char* string);
@@ -14539,21 +14544,21 @@ using TFn_o_atoflt = std::int32_t(__cdecl*)(void* result, const char* string);
     }
     return (*fn)(result, string);
 }
-/// @brief Dynamic wrapper for `_o__atoflt_l` (ord=750 | minBuild=26100 | abi=ucrt_o_alias | syswow64Ret=0B).
-using TFn_o_atoflt_l = std::int32_t(__cdecl*)(void* result, const char* string, void* locale);
+/// @brief Converts a narrow decimal string to a single-precision value using the locale's decimal separator. A null locale uses the current CRT setting. The OneCore entry selects CRT state and dispatches to _atoflt_l on build 26340. (ord=750 | minBuild=26100 | abi=ucrt_o_alias | syswow64Ret=0B)
+using TFn_o_atoflt_l = int(__cdecl*)(_CRT_FLOAT* result, const char* text, _locale_t locale);
 [[nodiscard]] inline std::expected<TFn_o_atoflt_l, LoadError> Resolve_o_atoflt_l() noexcept
 {
     static std::atomic<void*> s_cache{ nullptr };
     return ResolveLayerExportCached<TFn_o_atoflt_l>(s_cache, ModuleName, "_o__atoflt_l");
 }
-[[nodiscard]] inline std::expected<std::int32_t, LoadError> Invoke_o_atoflt_l(void* result, const char* string, void* locale) noexcept
+[[nodiscard]] inline std::expected<int, LoadError> Invoke_o_atoflt_l(_CRT_FLOAT* result, const char* text, _locale_t locale) noexcept
 {
     const auto fn = Resolve_o_atoflt_l();
     if (!fn)
     {
         return std::unexpected{ fn.error() };
     }
-    return (*fn)(result, string, locale);
+    return (*fn)(result, text, locale);
 }
 /// @brief Dynamic wrapper for `_o__atoi64` (ord=751 | minBuild=26100 | abi=ucrt_o_alias | syswow64Ret=0B).
 using TFn_o_atoi64 = std::int64_t(__cdecl*)(const char* string);
@@ -14571,53 +14576,53 @@ using TFn_o_atoi64 = std::int64_t(__cdecl*)(const char* string);
     }
     return (*fn)(string);
 }
-/// @brief Dynamic wrapper for `_o__atoi64_l` (ord=752 | minBuild=26100 | abi=ucrt_o_alias | syswow64Ret=0B).
-using TFn_o_atoi64_l = std::int64_t(__cdecl*)(const char* string, void* locale);
+/// @brief Converts the leading decimal integer in a narrow string to a signed 64-bit integer. A null locale uses the current CRT setting. The OneCore entry selects CRT state and dispatches to _atoi64_l on build 26340. (ord=752 | minBuild=26100 | abi=ucrt_o_alias | syswow64Ret=0B)
+using TFn_o_atoi64_l = std::int64_t(__cdecl*)(const char* text, _locale_t locale);
 [[nodiscard]] inline std::expected<TFn_o_atoi64_l, LoadError> Resolve_o_atoi64_l() noexcept
 {
     static std::atomic<void*> s_cache{ nullptr };
     return ResolveLayerExportCached<TFn_o_atoi64_l>(s_cache, ModuleName, "_o__atoi64_l");
 }
-[[nodiscard]] inline std::expected<std::int64_t, LoadError> Invoke_o_atoi64_l(const char* string, void* locale) noexcept
+[[nodiscard]] inline std::expected<std::int64_t, LoadError> Invoke_o_atoi64_l(const char* text, _locale_t locale) noexcept
 {
     const auto fn = Resolve_o_atoi64_l();
     if (!fn)
     {
         return std::unexpected{ fn.error() };
     }
-    return (*fn)(string, locale);
+    return (*fn)(text, locale);
 }
-/// @brief Dynamic wrapper for `_o__atoi_l` (ord=753 | minBuild=26100 | abi=ucrt_o_alias | syswow64Ret=0B).
-using TFn_o_atoi_l = std::int32_t(__cdecl*)(const char* string, void* locale);
+/// @brief Converts the leading decimal integer in a narrow string to an int. A null locale uses the current CRT setting. The OneCore entry selects CRT state and dispatches to _atoi_l on build 26340. (ord=753 | minBuild=26100 | abi=ucrt_o_alias | syswow64Ret=0B)
+using TFn_o_atoi_l = int(__cdecl*)(const char* text, _locale_t locale);
 [[nodiscard]] inline std::expected<TFn_o_atoi_l, LoadError> Resolve_o_atoi_l() noexcept
 {
     static std::atomic<void*> s_cache{ nullptr };
     return ResolveLayerExportCached<TFn_o_atoi_l>(s_cache, ModuleName, "_o__atoi_l");
 }
-[[nodiscard]] inline std::expected<std::int32_t, LoadError> Invoke_o_atoi_l(const char* string, void* locale) noexcept
+[[nodiscard]] inline std::expected<int, LoadError> Invoke_o_atoi_l(const char* text, _locale_t locale) noexcept
 {
     const auto fn = Resolve_o_atoi_l();
     if (!fn)
     {
         return std::unexpected{ fn.error() };
     }
-    return (*fn)(string, locale);
+    return (*fn)(text, locale);
 }
-/// @brief Dynamic wrapper for `_o__atol_l` (ord=754 | minBuild=26100 | abi=ucrt_o_alias | syswow64Ret=0B).
-using TFn_o_atol_l = std::int32_t(__cdecl*)(const char* string, void* locale);
+/// @brief Converts the leading decimal integer in a narrow string to a long. A null locale uses the current CRT setting. The OneCore entry selects CRT state and dispatches to _atol_l on build 26340. (ord=754 | minBuild=26100 | abi=ucrt_o_alias | syswow64Ret=0B)
+using TFn_o_atol_l = long(__cdecl*)(const char* text, _locale_t locale);
 [[nodiscard]] inline std::expected<TFn_o_atol_l, LoadError> Resolve_o_atol_l() noexcept
 {
     static std::atomic<void*> s_cache{ nullptr };
     return ResolveLayerExportCached<TFn_o_atol_l>(s_cache, ModuleName, "_o__atol_l");
 }
-[[nodiscard]] inline std::expected<std::int32_t, LoadError> Invoke_o_atol_l(const char* string, void* locale) noexcept
+[[nodiscard]] inline std::expected<long, LoadError> Invoke_o_atol_l(const char* text, _locale_t locale) noexcept
 {
     const auto fn = Resolve_o_atol_l();
     if (!fn)
     {
         return std::unexpected{ fn.error() };
     }
-    return (*fn)(string, locale);
+    return (*fn)(text, locale);
 }
 /// @brief Dynamic wrapper for `_o__atoldbl` (ord=755 | minBuild=26100 | abi=ucrt_o_alias | syswow64Ret=0B).
 using TFn_o_atoldbl = std::int32_t(__cdecl*)(void* result, char* string);
@@ -14635,37 +14640,37 @@ using TFn_o_atoldbl = std::int32_t(__cdecl*)(void* result, char* string);
     }
     return (*fn)(result, string);
 }
-/// @brief Dynamic wrapper for `_o__atoldbl_l` (ord=756 | minBuild=26100 | abi=ucrt_o_alias | syswow64Ret=0B).
-using TFn_o_atoldbl_l = std::int32_t(__cdecl*)(void* result, char* string, void* locale);
+/// @brief Converts a narrow decimal string to a extended-precision value using the locale's decimal separator. A null locale uses the current CRT setting. The OneCore entry selects CRT state and dispatches to _atoldbl_l on build 26340. (ord=756 | minBuild=26100 | abi=ucrt_o_alias | syswow64Ret=0B)
+using TFn_o_atoldbl_l = int(__cdecl*)(_LDOUBLE* result, char* text, _locale_t locale);
 [[nodiscard]] inline std::expected<TFn_o_atoldbl_l, LoadError> Resolve_o_atoldbl_l() noexcept
 {
     static std::atomic<void*> s_cache{ nullptr };
     return ResolveLayerExportCached<TFn_o_atoldbl_l>(s_cache, ModuleName, "_o__atoldbl_l");
 }
-[[nodiscard]] inline std::expected<std::int32_t, LoadError> Invoke_o_atoldbl_l(void* result, char* string, void* locale) noexcept
+[[nodiscard]] inline std::expected<int, LoadError> Invoke_o_atoldbl_l(_LDOUBLE* result, char* text, _locale_t locale) noexcept
 {
     const auto fn = Resolve_o_atoldbl_l();
     if (!fn)
     {
         return std::unexpected{ fn.error() };
     }
-    return (*fn)(result, string, locale);
+    return (*fn)(result, text, locale);
 }
-/// @brief Dynamic wrapper for `_o__atoll_l` (ord=757 | minBuild=26100 | abi=ucrt_o_alias | syswow64Ret=0B).
-using TFn_o_atoll_l = std::int64_t(__cdecl*)(const char* string, void* locale);
+/// @brief Converts the leading decimal integer in a narrow string to a long long. A null locale uses the current CRT setting. The OneCore entry selects CRT state and dispatches to _atoll_l on build 26340. (ord=757 | minBuild=26100 | abi=ucrt_o_alias | syswow64Ret=0B)
+using TFn_o_atoll_l = long long(__cdecl*)(const char* text, _locale_t locale);
 [[nodiscard]] inline std::expected<TFn_o_atoll_l, LoadError> Resolve_o_atoll_l() noexcept
 {
     static std::atomic<void*> s_cache{ nullptr };
     return ResolveLayerExportCached<TFn_o_atoll_l>(s_cache, ModuleName, "_o__atoll_l");
 }
-[[nodiscard]] inline std::expected<std::int64_t, LoadError> Invoke_o_atoll_l(const char* string, void* locale) noexcept
+[[nodiscard]] inline std::expected<long long, LoadError> Invoke_o_atoll_l(const char* text, _locale_t locale) noexcept
 {
     const auto fn = Resolve_o_atoll_l();
     if (!fn)
     {
         return std::unexpected{ fn.error() };
     }
-    return (*fn)(string, locale);
+    return (*fn)(text, locale);
 }
 /// @brief Dynamic wrapper for `_o__beep` (ord=758 | minBuild=26100 | abi=ucrt_o_alias | syswow64Ret=0B).
 using TFn_o_beep = void(__cdecl*)(std::uint32_t frequency, std::uint32_t duration);
@@ -15069,21 +15074,21 @@ using TFn_o_creat = std::int32_t(__cdecl*)(const char* fileName, std::int32_t pe
     }
     return (*fn)(fileName, permissionMode);
 }
-/// @brief Dynamic wrapper for `_o__create_locale` (ord=783 | minBuild=26100 | abi=ucrt_o_alias | syswow64Ret=0B).
-using TFn_o_create_locale = void*(__cdecl*)(std::int32_t category, const char* locale);
+/// @brief Creates an independent CRT locale for the requested category using a narrow locale name. The OneCore entry selects CRT state and dispatches to _create_locale on build 26340. (ord=783 | minBuild=26100 | abi=ucrt_o_alias | syswow64Ret=0B)
+using TFn_o_create_locale = _locale_t(__cdecl*)(int category, const char* localeName);
 [[nodiscard]] inline std::expected<TFn_o_create_locale, LoadError> Resolve_o_create_locale() noexcept
 {
     static std::atomic<void*> s_cache{ nullptr };
     return ResolveLayerExportCached<TFn_o_create_locale>(s_cache, ModuleName, "_o__create_locale");
 }
-[[nodiscard]] inline std::expected<void*, LoadError> Invoke_o_create_locale(std::int32_t category, const char* locale) noexcept
+[[nodiscard]] inline std::expected<_locale_t, LoadError> Invoke_o_create_locale(int category, const char* localeName) noexcept
 {
     const auto fn = Resolve_o_create_locale();
     if (!fn)
     {
         return std::unexpected{ fn.error() };
     }
-    return (*fn)(category, locale);
+    return (*fn)(category, localeName);
 }
 /// @brief Dynamic wrapper for `_o__crt_atexit` (ord=784 | minBuild=26100 | abi=ucrt_o_alias | syswow64Ret=0B).
 using TFn_o_crt_atexit = std::int32_t(__cdecl*)(void* function);
@@ -16289,14 +16294,14 @@ using TFn_o_free_base = void(__cdecl*)(void* block);
     (*fn)(block);
     return {};
 }
-/// @brief Dynamic wrapper for `_o__free_locale` (ord=859 | minBuild=26100 | abi=ucrt_o_alias | syswow64Ret=0B).
-using TFn_o_free_locale = void(__cdecl*)(void* locale);
+/// @brief Releases the caller's reference to a CRT locale obtained from a locale creation or snapshot function. The OneCore entry selects CRT state and dispatches to _free_locale on build 26340. (ord=859 | minBuild=26100 | abi=ucrt_o_alias | syswow64Ret=0B)
+using TFn_o_free_locale = void(__cdecl*)(_locale_t locale);
 [[nodiscard]] inline std::expected<TFn_o_free_locale, LoadError> Resolve_o_free_locale() noexcept
 {
     static std::atomic<void*> s_cache{ nullptr };
     return ResolveLayerExportCached<TFn_o_free_locale>(s_cache, ModuleName, "_o__free_locale");
 }
-[[nodiscard]] inline std::expected<void, LoadError> Invoke_o_free_locale(void* locale) noexcept
+[[nodiscard]] inline std::expected<void, LoadError> Invoke_o_free_locale(_locale_t locale) noexcept
 {
     const auto fn = Resolve_o_free_locale();
     if (!fn)
@@ -17574,981 +17579,981 @@ using TFn_o_isatty = std::int32_t(__cdecl*)(std::int32_t fileHandle);
     }
     return (*fn)(fileHandle);
 }
-/// @brief Dynamic wrapper for `_o__isctype` (ord=939 | minBuild=26100 | abi=ucrt_o_alias | syswow64Ret=0B).
-using TFn_o_isctype = std::int32_t(__cdecl*)(std::int32_t ch, std::int32_t type);
+/// @brief Checks a byte or packed character against a caller-selected classification mask. The OneCore entry selects CRT state and dispatches to _isctype on build 26340. (ord=939 | minBuild=26100 | abi=ucrt_o_alias | syswow64Ret=0B)
+using TFn_o_isctype = int(__cdecl*)(int character, int classMask);
 [[nodiscard]] inline std::expected<TFn_o_isctype, LoadError> Resolve_o_isctype() noexcept
 {
     static std::atomic<void*> s_cache{ nullptr };
     return ResolveLayerExportCached<TFn_o_isctype>(s_cache, ModuleName, "_o__isctype");
 }
-[[nodiscard]] inline std::expected<std::int32_t, LoadError> Invoke_o_isctype(std::int32_t ch, std::int32_t type) noexcept
+[[nodiscard]] inline std::expected<int, LoadError> Invoke_o_isctype(int character, int classMask) noexcept
 {
     const auto fn = Resolve_o_isctype();
     if (!fn)
     {
         return std::unexpected{ fn.error() };
     }
-    return (*fn)(ch, type);
+    return (*fn)(character, classMask);
 }
-/// @brief Dynamic wrapper for `_o__isctype_l` (ord=940 | minBuild=26100 | abi=ucrt_o_alias | syswow64Ret=0B).
-using TFn_o_isctype_l = std::int32_t(__cdecl*)(std::int32_t ch, std::int32_t type, void* locale);
+/// @brief Checks a byte or packed character against a caller-selected classification mask. A null locale uses the current CRT setting. The OneCore entry selects CRT state and dispatches to _isctype_l on build 26340. (ord=940 | minBuild=26100 | abi=ucrt_o_alias | syswow64Ret=0B)
+using TFn_o_isctype_l = int(__cdecl*)(int character, int classMask, _locale_t locale);
 [[nodiscard]] inline std::expected<TFn_o_isctype_l, LoadError> Resolve_o_isctype_l() noexcept
 {
     static std::atomic<void*> s_cache{ nullptr };
     return ResolveLayerExportCached<TFn_o_isctype_l>(s_cache, ModuleName, "_o__isctype_l");
 }
-[[nodiscard]] inline std::expected<std::int32_t, LoadError> Invoke_o_isctype_l(std::int32_t ch, std::int32_t type, void* locale) noexcept
+[[nodiscard]] inline std::expected<int, LoadError> Invoke_o_isctype_l(int character, int classMask, _locale_t locale) noexcept
 {
     const auto fn = Resolve_o_isctype_l();
     if (!fn)
     {
         return std::unexpected{ fn.error() };
     }
-    return (*fn)(ch, type, locale);
+    return (*fn)(character, classMask, locale);
 }
-/// @brief Dynamic wrapper for `_o__isleadbyte_l` (ord=941 | minBuild=26100 | abi=ucrt_o_alias | syswow64Ret=0B).
-using TFn_o_isleadbyte_l = std::int32_t(__cdecl*)(std::int32_t ch, void* locale);
+/// @brief Tests whether the byte is a lead byte that begins a double-byte character. A null locale uses the current CRT setting. The OneCore entry selects CRT state and dispatches to _isleadbyte_l on build 26340. (ord=941 | minBuild=26100 | abi=ucrt_o_alias | syswow64Ret=0B)
+using TFn_o_isleadbyte_l = int(__cdecl*)(int byteValue, _locale_t locale);
 [[nodiscard]] inline std::expected<TFn_o_isleadbyte_l, LoadError> Resolve_o_isleadbyte_l() noexcept
 {
     static std::atomic<void*> s_cache{ nullptr };
     return ResolveLayerExportCached<TFn_o_isleadbyte_l>(s_cache, ModuleName, "_o__isleadbyte_l");
 }
-[[nodiscard]] inline std::expected<std::int32_t, LoadError> Invoke_o_isleadbyte_l(std::int32_t ch, void* locale) noexcept
+[[nodiscard]] inline std::expected<int, LoadError> Invoke_o_isleadbyte_l(int byteValue, _locale_t locale) noexcept
 {
     const auto fn = Resolve_o_isleadbyte_l();
     if (!fn)
     {
         return std::unexpected{ fn.error() };
     }
-    return (*fn)(ch, locale);
+    return (*fn)(byteValue, locale);
 }
-/// @brief Dynamic wrapper for `_o__ismbbalnum` (ord=942 | minBuild=26100 | abi=ucrt_o_alias | syswow64Ret=0B).
-using TFn_o_ismbbalnum = std::int32_t(__cdecl*)(std::uint32_t ch);
+/// @brief Tests whether the individual code-page byte is a letter or a decimal digit. The OneCore entry selects CRT state and dispatches to _ismbbalnum on build 26340. (ord=942 | minBuild=26100 | abi=ucrt_o_alias | syswow64Ret=0B)
+using TFn_o_ismbbalnum = int(__cdecl*)(unsigned int byteValue);
 [[nodiscard]] inline std::expected<TFn_o_ismbbalnum, LoadError> Resolve_o_ismbbalnum() noexcept
 {
     static std::atomic<void*> s_cache{ nullptr };
     return ResolveLayerExportCached<TFn_o_ismbbalnum>(s_cache, ModuleName, "_o__ismbbalnum");
 }
-[[nodiscard]] inline std::expected<std::int32_t, LoadError> Invoke_o_ismbbalnum(std::uint32_t ch) noexcept
+[[nodiscard]] inline std::expected<int, LoadError> Invoke_o_ismbbalnum(unsigned int byteValue) noexcept
 {
     const auto fn = Resolve_o_ismbbalnum();
     if (!fn)
     {
         return std::unexpected{ fn.error() };
     }
-    return (*fn)(ch);
+    return (*fn)(byteValue);
 }
-/// @brief Dynamic wrapper for `_o__ismbbalnum_l` (ord=943 | minBuild=26100 | abi=ucrt_o_alias | syswow64Ret=0B).
-using TFn_o_ismbbalnum_l = std::int32_t(__cdecl*)(std::uint32_t ch, void* locale);
+/// @brief Tests whether the individual code-page byte is a letter or a decimal digit. A null locale uses the current CRT setting. The OneCore entry selects CRT state and dispatches to _ismbbalnum_l on build 26340. (ord=943 | minBuild=26100 | abi=ucrt_o_alias | syswow64Ret=0B)
+using TFn_o_ismbbalnum_l = int(__cdecl*)(unsigned int byteValue, _locale_t locale);
 [[nodiscard]] inline std::expected<TFn_o_ismbbalnum_l, LoadError> Resolve_o_ismbbalnum_l() noexcept
 {
     static std::atomic<void*> s_cache{ nullptr };
     return ResolveLayerExportCached<TFn_o_ismbbalnum_l>(s_cache, ModuleName, "_o__ismbbalnum_l");
 }
-[[nodiscard]] inline std::expected<std::int32_t, LoadError> Invoke_o_ismbbalnum_l(std::uint32_t ch, void* locale) noexcept
+[[nodiscard]] inline std::expected<int, LoadError> Invoke_o_ismbbalnum_l(unsigned int byteValue, _locale_t locale) noexcept
 {
     const auto fn = Resolve_o_ismbbalnum_l();
     if (!fn)
     {
         return std::unexpected{ fn.error() };
     }
-    return (*fn)(ch, locale);
+    return (*fn)(byteValue, locale);
 }
-/// @brief Dynamic wrapper for `_o__ismbbalpha` (ord=944 | minBuild=26100 | abi=ucrt_o_alias | syswow64Ret=0B).
-using TFn_o_ismbbalpha = std::int32_t(__cdecl*)(std::uint32_t ch);
+/// @brief Tests whether the individual code-page byte is a letter in the selected character set. The OneCore entry selects CRT state and dispatches to _ismbbalpha on build 26340. (ord=944 | minBuild=26100 | abi=ucrt_o_alias | syswow64Ret=0B)
+using TFn_o_ismbbalpha = int(__cdecl*)(unsigned int byteValue);
 [[nodiscard]] inline std::expected<TFn_o_ismbbalpha, LoadError> Resolve_o_ismbbalpha() noexcept
 {
     static std::atomic<void*> s_cache{ nullptr };
     return ResolveLayerExportCached<TFn_o_ismbbalpha>(s_cache, ModuleName, "_o__ismbbalpha");
 }
-[[nodiscard]] inline std::expected<std::int32_t, LoadError> Invoke_o_ismbbalpha(std::uint32_t ch) noexcept
+[[nodiscard]] inline std::expected<int, LoadError> Invoke_o_ismbbalpha(unsigned int byteValue) noexcept
 {
     const auto fn = Resolve_o_ismbbalpha();
     if (!fn)
     {
         return std::unexpected{ fn.error() };
     }
-    return (*fn)(ch);
+    return (*fn)(byteValue);
 }
-/// @brief Dynamic wrapper for `_o__ismbbalpha_l` (ord=945 | minBuild=26100 | abi=ucrt_o_alias | syswow64Ret=0B).
-using TFn_o_ismbbalpha_l = std::int32_t(__cdecl*)(std::uint32_t ch, void* locale);
+/// @brief Tests whether the individual code-page byte is a letter in the selected character set. A null locale uses the current CRT setting. The OneCore entry selects CRT state and dispatches to _ismbbalpha_l on build 26340. (ord=945 | minBuild=26100 | abi=ucrt_o_alias | syswow64Ret=0B)
+using TFn_o_ismbbalpha_l = int(__cdecl*)(unsigned int byteValue, _locale_t locale);
 [[nodiscard]] inline std::expected<TFn_o_ismbbalpha_l, LoadError> Resolve_o_ismbbalpha_l() noexcept
 {
     static std::atomic<void*> s_cache{ nullptr };
     return ResolveLayerExportCached<TFn_o_ismbbalpha_l>(s_cache, ModuleName, "_o__ismbbalpha_l");
 }
-[[nodiscard]] inline std::expected<std::int32_t, LoadError> Invoke_o_ismbbalpha_l(std::uint32_t ch, void* locale) noexcept
+[[nodiscard]] inline std::expected<int, LoadError> Invoke_o_ismbbalpha_l(unsigned int byteValue, _locale_t locale) noexcept
 {
     const auto fn = Resolve_o_ismbbalpha_l();
     if (!fn)
     {
         return std::unexpected{ fn.error() };
     }
-    return (*fn)(ch, locale);
+    return (*fn)(byteValue, locale);
 }
-/// @brief Dynamic wrapper for `_o__ismbbblank` (ord=946 | minBuild=26100 | abi=ucrt_o_alias | syswow64Ret=0B).
-using TFn_o_ismbbblank = std::int32_t(__cdecl*)(std::uint32_t ch);
+/// @brief Tests whether the individual code-page byte is a blank according to the code page's single-byte table. The OneCore entry selects CRT state and dispatches to _ismbbblank on build 26340. (ord=946 | minBuild=26100 | abi=ucrt_o_alias | syswow64Ret=0B)
+using TFn_o_ismbbblank = int(__cdecl*)(unsigned int byteValue);
 [[nodiscard]] inline std::expected<TFn_o_ismbbblank, LoadError> Resolve_o_ismbbblank() noexcept
 {
     static std::atomic<void*> s_cache{ nullptr };
     return ResolveLayerExportCached<TFn_o_ismbbblank>(s_cache, ModuleName, "_o__ismbbblank");
 }
-[[nodiscard]] inline std::expected<std::int32_t, LoadError> Invoke_o_ismbbblank(std::uint32_t ch) noexcept
+[[nodiscard]] inline std::expected<int, LoadError> Invoke_o_ismbbblank(unsigned int byteValue) noexcept
 {
     const auto fn = Resolve_o_ismbbblank();
     if (!fn)
     {
         return std::unexpected{ fn.error() };
     }
-    return (*fn)(ch);
+    return (*fn)(byteValue);
 }
-/// @brief Dynamic wrapper for `_o__ismbbblank_l` (ord=947 | minBuild=26100 | abi=ucrt_o_alias | syswow64Ret=0B).
-using TFn_o_ismbbblank_l = std::int32_t(__cdecl*)(std::uint32_t ch, void* locale);
+/// @brief Tests whether the individual code-page byte is a blank according to the code page's single-byte table. A null locale uses the current CRT setting. The OneCore entry selects CRT state and dispatches to _ismbbblank_l on build 26340. (ord=947 | minBuild=26100 | abi=ucrt_o_alias | syswow64Ret=0B)
+using TFn_o_ismbbblank_l = int(__cdecl*)(unsigned int byteValue, _locale_t locale);
 [[nodiscard]] inline std::expected<TFn_o_ismbbblank_l, LoadError> Resolve_o_ismbbblank_l() noexcept
 {
     static std::atomic<void*> s_cache{ nullptr };
     return ResolveLayerExportCached<TFn_o_ismbbblank_l>(s_cache, ModuleName, "_o__ismbbblank_l");
 }
-[[nodiscard]] inline std::expected<std::int32_t, LoadError> Invoke_o_ismbbblank_l(std::uint32_t ch, void* locale) noexcept
+[[nodiscard]] inline std::expected<int, LoadError> Invoke_o_ismbbblank_l(unsigned int byteValue, _locale_t locale) noexcept
 {
     const auto fn = Resolve_o_ismbbblank_l();
     if (!fn)
     {
         return std::unexpected{ fn.error() };
     }
-    return (*fn)(ch, locale);
+    return (*fn)(byteValue, locale);
 }
-/// @brief Dynamic wrapper for `_o__ismbbgraph` (ord=948 | minBuild=26100 | abi=ucrt_o_alias | syswow64Ret=0B).
-using TFn_o_ismbbgraph = std::int32_t(__cdecl*)(std::uint32_t ch);
+/// @brief Tests whether the individual code-page byte is a graphic character such as a visible letter, digit or punctuation mark. The OneCore entry selects CRT state and dispatches to _ismbbgraph on build 26340. (ord=948 | minBuild=26100 | abi=ucrt_o_alias | syswow64Ret=0B)
+using TFn_o_ismbbgraph = int(__cdecl*)(unsigned int byteValue);
 [[nodiscard]] inline std::expected<TFn_o_ismbbgraph, LoadError> Resolve_o_ismbbgraph() noexcept
 {
     static std::atomic<void*> s_cache{ nullptr };
     return ResolveLayerExportCached<TFn_o_ismbbgraph>(s_cache, ModuleName, "_o__ismbbgraph");
 }
-[[nodiscard]] inline std::expected<std::int32_t, LoadError> Invoke_o_ismbbgraph(std::uint32_t ch) noexcept
+[[nodiscard]] inline std::expected<int, LoadError> Invoke_o_ismbbgraph(unsigned int byteValue) noexcept
 {
     const auto fn = Resolve_o_ismbbgraph();
     if (!fn)
     {
         return std::unexpected{ fn.error() };
     }
-    return (*fn)(ch);
+    return (*fn)(byteValue);
 }
-/// @brief Dynamic wrapper for `_o__ismbbgraph_l` (ord=949 | minBuild=26100 | abi=ucrt_o_alias | syswow64Ret=0B).
-using TFn_o_ismbbgraph_l = std::int32_t(__cdecl*)(std::uint32_t ch, void* locale);
+/// @brief Tests whether the individual code-page byte is a graphic character such as a visible letter, digit or punctuation mark. A null locale uses the current CRT setting. The OneCore entry selects CRT state and dispatches to _ismbbgraph_l on build 26340. (ord=949 | minBuild=26100 | abi=ucrt_o_alias | syswow64Ret=0B)
+using TFn_o_ismbbgraph_l = int(__cdecl*)(unsigned int byteValue, _locale_t locale);
 [[nodiscard]] inline std::expected<TFn_o_ismbbgraph_l, LoadError> Resolve_o_ismbbgraph_l() noexcept
 {
     static std::atomic<void*> s_cache{ nullptr };
     return ResolveLayerExportCached<TFn_o_ismbbgraph_l>(s_cache, ModuleName, "_o__ismbbgraph_l");
 }
-[[nodiscard]] inline std::expected<std::int32_t, LoadError> Invoke_o_ismbbgraph_l(std::uint32_t ch, void* locale) noexcept
+[[nodiscard]] inline std::expected<int, LoadError> Invoke_o_ismbbgraph_l(unsigned int byteValue, _locale_t locale) noexcept
 {
     const auto fn = Resolve_o_ismbbgraph_l();
     if (!fn)
     {
         return std::unexpected{ fn.error() };
     }
-    return (*fn)(ch, locale);
+    return (*fn)(byteValue, locale);
 }
-/// @brief Dynamic wrapper for `_o__ismbbkalnum` (ord=950 | minBuild=26100 | abi=ucrt_o_alias | syswow64Ret=0B).
-using TFn_o_ismbbkalnum = std::int32_t(__cdecl*)(std::uint32_t ch);
+/// @brief Tests whether the individual code-page byte is a single-byte katakana letter, excluding katakana punctuation. The OneCore entry selects CRT state and dispatches to _ismbbkalnum on build 26340. (ord=950 | minBuild=26100 | abi=ucrt_o_alias | syswow64Ret=0B)
+using TFn_o_ismbbkalnum = int(__cdecl*)(unsigned int byteValue);
 [[nodiscard]] inline std::expected<TFn_o_ismbbkalnum, LoadError> Resolve_o_ismbbkalnum() noexcept
 {
     static std::atomic<void*> s_cache{ nullptr };
     return ResolveLayerExportCached<TFn_o_ismbbkalnum>(s_cache, ModuleName, "_o__ismbbkalnum");
 }
-[[nodiscard]] inline std::expected<std::int32_t, LoadError> Invoke_o_ismbbkalnum(std::uint32_t ch) noexcept
+[[nodiscard]] inline std::expected<int, LoadError> Invoke_o_ismbbkalnum(unsigned int byteValue) noexcept
 {
     const auto fn = Resolve_o_ismbbkalnum();
     if (!fn)
     {
         return std::unexpected{ fn.error() };
     }
-    return (*fn)(ch);
+    return (*fn)(byteValue);
 }
-/// @brief Dynamic wrapper for `_o__ismbbkalnum_l` (ord=951 | minBuild=26100 | abi=ucrt_o_alias | syswow64Ret=0B).
-using TFn_o_ismbbkalnum_l = std::int32_t(__cdecl*)(std::uint32_t ch, void* locale);
+/// @brief Tests whether the individual code-page byte is a single-byte katakana letter, excluding katakana punctuation. A null locale uses the current CRT setting. The OneCore entry selects CRT state and dispatches to _ismbbkalnum_l on build 26340. (ord=951 | minBuild=26100 | abi=ucrt_o_alias | syswow64Ret=0B)
+using TFn_o_ismbbkalnum_l = int(__cdecl*)(unsigned int byteValue, _locale_t locale);
 [[nodiscard]] inline std::expected<TFn_o_ismbbkalnum_l, LoadError> Resolve_o_ismbbkalnum_l() noexcept
 {
     static std::atomic<void*> s_cache{ nullptr };
     return ResolveLayerExportCached<TFn_o_ismbbkalnum_l>(s_cache, ModuleName, "_o__ismbbkalnum_l");
 }
-[[nodiscard]] inline std::expected<std::int32_t, LoadError> Invoke_o_ismbbkalnum_l(std::uint32_t ch, void* locale) noexcept
+[[nodiscard]] inline std::expected<int, LoadError> Invoke_o_ismbbkalnum_l(unsigned int byteValue, _locale_t locale) noexcept
 {
     const auto fn = Resolve_o_ismbbkalnum_l();
     if (!fn)
     {
         return std::unexpected{ fn.error() };
     }
-    return (*fn)(ch, locale);
+    return (*fn)(byteValue, locale);
 }
-/// @brief Dynamic wrapper for `_o__ismbbkana` (ord=952 | minBuild=26100 | abi=ucrt_o_alias | syswow64Ret=0B).
-using TFn_o_ismbbkana = std::int32_t(__cdecl*)(std::uint32_t ch);
+/// @brief Tests whether the individual code-page byte is a single-byte katakana character or associated punctuation. The OneCore entry selects CRT state and dispatches to _ismbbkana on build 26340. (ord=952 | minBuild=26100 | abi=ucrt_o_alias | syswow64Ret=0B)
+using TFn_o_ismbbkana = int(__cdecl*)(unsigned int byteValue);
 [[nodiscard]] inline std::expected<TFn_o_ismbbkana, LoadError> Resolve_o_ismbbkana() noexcept
 {
     static std::atomic<void*> s_cache{ nullptr };
     return ResolveLayerExportCached<TFn_o_ismbbkana>(s_cache, ModuleName, "_o__ismbbkana");
 }
-[[nodiscard]] inline std::expected<std::int32_t, LoadError> Invoke_o_ismbbkana(std::uint32_t ch) noexcept
+[[nodiscard]] inline std::expected<int, LoadError> Invoke_o_ismbbkana(unsigned int byteValue) noexcept
 {
     const auto fn = Resolve_o_ismbbkana();
     if (!fn)
     {
         return std::unexpected{ fn.error() };
     }
-    return (*fn)(ch);
+    return (*fn)(byteValue);
 }
-/// @brief Dynamic wrapper for `_o__ismbbkana_l` (ord=953 | minBuild=26100 | abi=ucrt_o_alias | syswow64Ret=0B).
-using TFn_o_ismbbkana_l = std::int32_t(__cdecl*)(std::uint32_t ch, void* locale);
+/// @brief Tests whether the individual code-page byte is a single-byte katakana character or associated punctuation. A null locale uses the current CRT setting. The OneCore entry selects CRT state and dispatches to _ismbbkana_l on build 26340. (ord=953 | minBuild=26100 | abi=ucrt_o_alias | syswow64Ret=0B)
+using TFn_o_ismbbkana_l = int(__cdecl*)(unsigned int byteValue, _locale_t locale);
 [[nodiscard]] inline std::expected<TFn_o_ismbbkana_l, LoadError> Resolve_o_ismbbkana_l() noexcept
 {
     static std::atomic<void*> s_cache{ nullptr };
     return ResolveLayerExportCached<TFn_o_ismbbkana_l>(s_cache, ModuleName, "_o__ismbbkana_l");
 }
-[[nodiscard]] inline std::expected<std::int32_t, LoadError> Invoke_o_ismbbkana_l(std::uint32_t ch, void* locale) noexcept
+[[nodiscard]] inline std::expected<int, LoadError> Invoke_o_ismbbkana_l(unsigned int byteValue, _locale_t locale) noexcept
 {
     const auto fn = Resolve_o_ismbbkana_l();
     if (!fn)
     {
         return std::unexpected{ fn.error() };
     }
-    return (*fn)(ch, locale);
+    return (*fn)(byteValue, locale);
 }
-/// @brief Dynamic wrapper for `_o__ismbbkprint` (ord=954 | minBuild=26100 | abi=ucrt_o_alias | syswow64Ret=0B).
-using TFn_o_ismbbkprint = std::int32_t(__cdecl*)(std::uint32_t ch);
+/// @brief Tests whether the individual code-page byte is printable single-byte katakana text or punctuation. The OneCore entry selects CRT state and dispatches to _ismbbkprint on build 26340. (ord=954 | minBuild=26100 | abi=ucrt_o_alias | syswow64Ret=0B)
+using TFn_o_ismbbkprint = int(__cdecl*)(unsigned int byteValue);
 [[nodiscard]] inline std::expected<TFn_o_ismbbkprint, LoadError> Resolve_o_ismbbkprint() noexcept
 {
     static std::atomic<void*> s_cache{ nullptr };
     return ResolveLayerExportCached<TFn_o_ismbbkprint>(s_cache, ModuleName, "_o__ismbbkprint");
 }
-[[nodiscard]] inline std::expected<std::int32_t, LoadError> Invoke_o_ismbbkprint(std::uint32_t ch) noexcept
+[[nodiscard]] inline std::expected<int, LoadError> Invoke_o_ismbbkprint(unsigned int byteValue) noexcept
 {
     const auto fn = Resolve_o_ismbbkprint();
     if (!fn)
     {
         return std::unexpected{ fn.error() };
     }
-    return (*fn)(ch);
+    return (*fn)(byteValue);
 }
-/// @brief Dynamic wrapper for `_o__ismbbkprint_l` (ord=955 | minBuild=26100 | abi=ucrt_o_alias | syswow64Ret=0B).
-using TFn_o_ismbbkprint_l = std::int32_t(__cdecl*)(std::uint32_t ch, void* locale);
+/// @brief Tests whether the individual code-page byte is printable single-byte katakana text or punctuation. A null locale uses the current CRT setting. The OneCore entry selects CRT state and dispatches to _ismbbkprint_l on build 26340. (ord=955 | minBuild=26100 | abi=ucrt_o_alias | syswow64Ret=0B)
+using TFn_o_ismbbkprint_l = int(__cdecl*)(unsigned int byteValue, _locale_t locale);
 [[nodiscard]] inline std::expected<TFn_o_ismbbkprint_l, LoadError> Resolve_o_ismbbkprint_l() noexcept
 {
     static std::atomic<void*> s_cache{ nullptr };
     return ResolveLayerExportCached<TFn_o_ismbbkprint_l>(s_cache, ModuleName, "_o__ismbbkprint_l");
 }
-[[nodiscard]] inline std::expected<std::int32_t, LoadError> Invoke_o_ismbbkprint_l(std::uint32_t ch, void* locale) noexcept
+[[nodiscard]] inline std::expected<int, LoadError> Invoke_o_ismbbkprint_l(unsigned int byteValue, _locale_t locale) noexcept
 {
     const auto fn = Resolve_o_ismbbkprint_l();
     if (!fn)
     {
         return std::unexpected{ fn.error() };
     }
-    return (*fn)(ch, locale);
+    return (*fn)(byteValue, locale);
 }
-/// @brief Dynamic wrapper for `_o__ismbbkpunct` (ord=956 | minBuild=26100 | abi=ucrt_o_alias | syswow64Ret=0B).
-using TFn_o_ismbbkpunct = std::int32_t(__cdecl*)(std::uint32_t ch);
+/// @brief Tests whether the individual code-page byte is a single-byte punctuation mark in the katakana range. The OneCore entry selects CRT state and dispatches to _ismbbkpunct on build 26340. (ord=956 | minBuild=26100 | abi=ucrt_o_alias | syswow64Ret=0B)
+using TFn_o_ismbbkpunct = int(__cdecl*)(unsigned int byteValue);
 [[nodiscard]] inline std::expected<TFn_o_ismbbkpunct, LoadError> Resolve_o_ismbbkpunct() noexcept
 {
     static std::atomic<void*> s_cache{ nullptr };
     return ResolveLayerExportCached<TFn_o_ismbbkpunct>(s_cache, ModuleName, "_o__ismbbkpunct");
 }
-[[nodiscard]] inline std::expected<std::int32_t, LoadError> Invoke_o_ismbbkpunct(std::uint32_t ch) noexcept
+[[nodiscard]] inline std::expected<int, LoadError> Invoke_o_ismbbkpunct(unsigned int byteValue) noexcept
 {
     const auto fn = Resolve_o_ismbbkpunct();
     if (!fn)
     {
         return std::unexpected{ fn.error() };
     }
-    return (*fn)(ch);
+    return (*fn)(byteValue);
 }
-/// @brief Dynamic wrapper for `_o__ismbbkpunct_l` (ord=957 | minBuild=26100 | abi=ucrt_o_alias | syswow64Ret=0B).
-using TFn_o_ismbbkpunct_l = std::int32_t(__cdecl*)(std::uint32_t ch, void* locale);
+/// @brief Tests whether the individual code-page byte is a single-byte punctuation mark in the katakana range. A null locale uses the current CRT setting. The OneCore entry selects CRT state and dispatches to _ismbbkpunct_l on build 26340. (ord=957 | minBuild=26100 | abi=ucrt_o_alias | syswow64Ret=0B)
+using TFn_o_ismbbkpunct_l = int(__cdecl*)(unsigned int byteValue, _locale_t locale);
 [[nodiscard]] inline std::expected<TFn_o_ismbbkpunct_l, LoadError> Resolve_o_ismbbkpunct_l() noexcept
 {
     static std::atomic<void*> s_cache{ nullptr };
     return ResolveLayerExportCached<TFn_o_ismbbkpunct_l>(s_cache, ModuleName, "_o__ismbbkpunct_l");
 }
-[[nodiscard]] inline std::expected<std::int32_t, LoadError> Invoke_o_ismbbkpunct_l(std::uint32_t ch, void* locale) noexcept
+[[nodiscard]] inline std::expected<int, LoadError> Invoke_o_ismbbkpunct_l(unsigned int byteValue, _locale_t locale) noexcept
 {
     const auto fn = Resolve_o_ismbbkpunct_l();
     if (!fn)
     {
         return std::unexpected{ fn.error() };
     }
-    return (*fn)(ch, locale);
+    return (*fn)(byteValue, locale);
 }
-/// @brief Dynamic wrapper for `_o__ismbblead` (ord=958 | minBuild=26100 | abi=ucrt_o_alias | syswow64Ret=0B).
-using TFn_o_ismbblead = std::int32_t(__cdecl*)(std::uint32_t ch);
+/// @brief Tests whether the individual code-page byte is a lead byte that begins a double-byte character. The OneCore entry selects CRT state and dispatches to _ismbblead on build 26340. (ord=958 | minBuild=26100 | abi=ucrt_o_alias | syswow64Ret=0B)
+using TFn_o_ismbblead = int(__cdecl*)(unsigned int byteValue);
 [[nodiscard]] inline std::expected<TFn_o_ismbblead, LoadError> Resolve_o_ismbblead() noexcept
 {
     static std::atomic<void*> s_cache{ nullptr };
     return ResolveLayerExportCached<TFn_o_ismbblead>(s_cache, ModuleName, "_o__ismbblead");
 }
-[[nodiscard]] inline std::expected<std::int32_t, LoadError> Invoke_o_ismbblead(std::uint32_t ch) noexcept
+[[nodiscard]] inline std::expected<int, LoadError> Invoke_o_ismbblead(unsigned int byteValue) noexcept
 {
     const auto fn = Resolve_o_ismbblead();
     if (!fn)
     {
         return std::unexpected{ fn.error() };
     }
-    return (*fn)(ch);
+    return (*fn)(byteValue);
 }
-/// @brief Dynamic wrapper for `_o__ismbblead_l` (ord=959 | minBuild=26100 | abi=ucrt_o_alias | syswow64Ret=0B).
-using TFn_o_ismbblead_l = std::int32_t(__cdecl*)(std::uint32_t ch, void* locale);
+/// @brief Tests whether the individual code-page byte is a lead byte that begins a double-byte character. A null locale uses the current CRT setting. The OneCore entry selects CRT state and dispatches to _ismbblead_l on build 26340. (ord=959 | minBuild=26100 | abi=ucrt_o_alias | syswow64Ret=0B)
+using TFn_o_ismbblead_l = int(__cdecl*)(unsigned int byteValue, _locale_t locale);
 [[nodiscard]] inline std::expected<TFn_o_ismbblead_l, LoadError> Resolve_o_ismbblead_l() noexcept
 {
     static std::atomic<void*> s_cache{ nullptr };
     return ResolveLayerExportCached<TFn_o_ismbblead_l>(s_cache, ModuleName, "_o__ismbblead_l");
 }
-[[nodiscard]] inline std::expected<std::int32_t, LoadError> Invoke_o_ismbblead_l(std::uint32_t ch, void* locale) noexcept
+[[nodiscard]] inline std::expected<int, LoadError> Invoke_o_ismbblead_l(unsigned int byteValue, _locale_t locale) noexcept
 {
     const auto fn = Resolve_o_ismbblead_l();
     if (!fn)
     {
         return std::unexpected{ fn.error() };
     }
-    return (*fn)(ch, locale);
+    return (*fn)(byteValue, locale);
 }
-/// @brief Dynamic wrapper for `_o__ismbbprint` (ord=960 | minBuild=26100 | abi=ucrt_o_alias | syswow64Ret=0B).
-using TFn_o_ismbbprint = std::int32_t(__cdecl*)(std::uint32_t ch);
+/// @brief Tests whether the individual code-page byte is a printable character, including a space. The OneCore entry selects CRT state and dispatches to _ismbbprint on build 26340. (ord=960 | minBuild=26100 | abi=ucrt_o_alias | syswow64Ret=0B)
+using TFn_o_ismbbprint = int(__cdecl*)(unsigned int byteValue);
 [[nodiscard]] inline std::expected<TFn_o_ismbbprint, LoadError> Resolve_o_ismbbprint() noexcept
 {
     static std::atomic<void*> s_cache{ nullptr };
     return ResolveLayerExportCached<TFn_o_ismbbprint>(s_cache, ModuleName, "_o__ismbbprint");
 }
-[[nodiscard]] inline std::expected<std::int32_t, LoadError> Invoke_o_ismbbprint(std::uint32_t ch) noexcept
+[[nodiscard]] inline std::expected<int, LoadError> Invoke_o_ismbbprint(unsigned int byteValue) noexcept
 {
     const auto fn = Resolve_o_ismbbprint();
     if (!fn)
     {
         return std::unexpected{ fn.error() };
     }
-    return (*fn)(ch);
+    return (*fn)(byteValue);
 }
-/// @brief Dynamic wrapper for `_o__ismbbprint_l` (ord=961 | minBuild=26100 | abi=ucrt_o_alias | syswow64Ret=0B).
-using TFn_o_ismbbprint_l = std::int32_t(__cdecl*)(std::uint32_t ch, void* locale);
+/// @brief Tests whether the individual code-page byte is a printable character, including a space. A null locale uses the current CRT setting. The OneCore entry selects CRT state and dispatches to _ismbbprint_l on build 26340. (ord=961 | minBuild=26100 | abi=ucrt_o_alias | syswow64Ret=0B)
+using TFn_o_ismbbprint_l = int(__cdecl*)(unsigned int byteValue, _locale_t locale);
 [[nodiscard]] inline std::expected<TFn_o_ismbbprint_l, LoadError> Resolve_o_ismbbprint_l() noexcept
 {
     static std::atomic<void*> s_cache{ nullptr };
     return ResolveLayerExportCached<TFn_o_ismbbprint_l>(s_cache, ModuleName, "_o__ismbbprint_l");
 }
-[[nodiscard]] inline std::expected<std::int32_t, LoadError> Invoke_o_ismbbprint_l(std::uint32_t ch, void* locale) noexcept
+[[nodiscard]] inline std::expected<int, LoadError> Invoke_o_ismbbprint_l(unsigned int byteValue, _locale_t locale) noexcept
 {
     const auto fn = Resolve_o_ismbbprint_l();
     if (!fn)
     {
         return std::unexpected{ fn.error() };
     }
-    return (*fn)(ch, locale);
+    return (*fn)(byteValue, locale);
 }
-/// @brief Dynamic wrapper for `_o__ismbbpunct` (ord=962 | minBuild=26100 | abi=ucrt_o_alias | syswow64Ret=0B).
-using TFn_o_ismbbpunct = std::int32_t(__cdecl*)(std::uint32_t ch);
+/// @brief Tests whether the individual code-page byte is punctuation rather than a letter, digit or space. The OneCore entry selects CRT state and dispatches to _ismbbpunct on build 26340. (ord=962 | minBuild=26100 | abi=ucrt_o_alias | syswow64Ret=0B)
+using TFn_o_ismbbpunct = int(__cdecl*)(unsigned int byteValue);
 [[nodiscard]] inline std::expected<TFn_o_ismbbpunct, LoadError> Resolve_o_ismbbpunct() noexcept
 {
     static std::atomic<void*> s_cache{ nullptr };
     return ResolveLayerExportCached<TFn_o_ismbbpunct>(s_cache, ModuleName, "_o__ismbbpunct");
 }
-[[nodiscard]] inline std::expected<std::int32_t, LoadError> Invoke_o_ismbbpunct(std::uint32_t ch) noexcept
+[[nodiscard]] inline std::expected<int, LoadError> Invoke_o_ismbbpunct(unsigned int byteValue) noexcept
 {
     const auto fn = Resolve_o_ismbbpunct();
     if (!fn)
     {
         return std::unexpected{ fn.error() };
     }
-    return (*fn)(ch);
+    return (*fn)(byteValue);
 }
-/// @brief Dynamic wrapper for `_o__ismbbpunct_l` (ord=963 | minBuild=26100 | abi=ucrt_o_alias | syswow64Ret=0B).
-using TFn_o_ismbbpunct_l = std::int32_t(__cdecl*)(std::uint32_t ch, void* locale);
+/// @brief Tests whether the individual code-page byte is punctuation rather than a letter, digit or space. A null locale uses the current CRT setting. The OneCore entry selects CRT state and dispatches to _ismbbpunct_l on build 26340. (ord=963 | minBuild=26100 | abi=ucrt_o_alias | syswow64Ret=0B)
+using TFn_o_ismbbpunct_l = int(__cdecl*)(unsigned int byteValue, _locale_t locale);
 [[nodiscard]] inline std::expected<TFn_o_ismbbpunct_l, LoadError> Resolve_o_ismbbpunct_l() noexcept
 {
     static std::atomic<void*> s_cache{ nullptr };
     return ResolveLayerExportCached<TFn_o_ismbbpunct_l>(s_cache, ModuleName, "_o__ismbbpunct_l");
 }
-[[nodiscard]] inline std::expected<std::int32_t, LoadError> Invoke_o_ismbbpunct_l(std::uint32_t ch, void* locale) noexcept
+[[nodiscard]] inline std::expected<int, LoadError> Invoke_o_ismbbpunct_l(unsigned int byteValue, _locale_t locale) noexcept
 {
     const auto fn = Resolve_o_ismbbpunct_l();
     if (!fn)
     {
         return std::unexpected{ fn.error() };
     }
-    return (*fn)(ch, locale);
+    return (*fn)(byteValue, locale);
 }
-/// @brief Dynamic wrapper for `_o__ismbbtrail` (ord=964 | minBuild=26100 | abi=ucrt_o_alias | syswow64Ret=0B).
-using TFn_o_ismbbtrail = std::int32_t(__cdecl*)(std::uint32_t ch);
+/// @brief Tests whether the individual code-page byte is a possible second byte of a double-byte character. The OneCore entry selects CRT state and dispatches to _ismbbtrail on build 26340. (ord=964 | minBuild=26100 | abi=ucrt_o_alias | syswow64Ret=0B)
+using TFn_o_ismbbtrail = int(__cdecl*)(unsigned int byteValue);
 [[nodiscard]] inline std::expected<TFn_o_ismbbtrail, LoadError> Resolve_o_ismbbtrail() noexcept
 {
     static std::atomic<void*> s_cache{ nullptr };
     return ResolveLayerExportCached<TFn_o_ismbbtrail>(s_cache, ModuleName, "_o__ismbbtrail");
 }
-[[nodiscard]] inline std::expected<std::int32_t, LoadError> Invoke_o_ismbbtrail(std::uint32_t ch) noexcept
+[[nodiscard]] inline std::expected<int, LoadError> Invoke_o_ismbbtrail(unsigned int byteValue) noexcept
 {
     const auto fn = Resolve_o_ismbbtrail();
     if (!fn)
     {
         return std::unexpected{ fn.error() };
     }
-    return (*fn)(ch);
+    return (*fn)(byteValue);
 }
-/// @brief Dynamic wrapper for `_o__ismbbtrail_l` (ord=965 | minBuild=26100 | abi=ucrt_o_alias | syswow64Ret=0B).
-using TFn_o_ismbbtrail_l = std::int32_t(__cdecl*)(std::uint32_t ch, void* locale);
+/// @brief Tests whether the individual code-page byte is a possible second byte of a double-byte character. A null locale uses the current CRT setting. The OneCore entry selects CRT state and dispatches to _ismbbtrail_l on build 26340. (ord=965 | minBuild=26100 | abi=ucrt_o_alias | syswow64Ret=0B)
+using TFn_o_ismbbtrail_l = int(__cdecl*)(unsigned int byteValue, _locale_t locale);
 [[nodiscard]] inline std::expected<TFn_o_ismbbtrail_l, LoadError> Resolve_o_ismbbtrail_l() noexcept
 {
     static std::atomic<void*> s_cache{ nullptr };
     return ResolveLayerExportCached<TFn_o_ismbbtrail_l>(s_cache, ModuleName, "_o__ismbbtrail_l");
 }
-[[nodiscard]] inline std::expected<std::int32_t, LoadError> Invoke_o_ismbbtrail_l(std::uint32_t ch, void* locale) noexcept
+[[nodiscard]] inline std::expected<int, LoadError> Invoke_o_ismbbtrail_l(unsigned int byteValue, _locale_t locale) noexcept
 {
     const auto fn = Resolve_o_ismbbtrail_l();
     if (!fn)
     {
         return std::unexpected{ fn.error() };
     }
-    return (*fn)(ch, locale);
+    return (*fn)(byteValue, locale);
 }
-/// @brief Dynamic wrapper for `_o__ismbcalnum` (ord=966 | minBuild=26100 | abi=ucrt_o_alias | syswow64Ret=0B).
-using TFn_o_ismbcalnum = std::int32_t(__cdecl*)(std::uint32_t ch);
+/// @brief Tests whether the packed multibyte character is a letter or a decimal digit. The OneCore entry selects CRT state and dispatches to _ismbcalnum on build 26340. (ord=966 | minBuild=26100 | abi=ucrt_o_alias | syswow64Ret=0B)
+using TFn_o_ismbcalnum = int(__cdecl*)(unsigned int encodedCharacter);
 [[nodiscard]] inline std::expected<TFn_o_ismbcalnum, LoadError> Resolve_o_ismbcalnum() noexcept
 {
     static std::atomic<void*> s_cache{ nullptr };
     return ResolveLayerExportCached<TFn_o_ismbcalnum>(s_cache, ModuleName, "_o__ismbcalnum");
 }
-[[nodiscard]] inline std::expected<std::int32_t, LoadError> Invoke_o_ismbcalnum(std::uint32_t ch) noexcept
+[[nodiscard]] inline std::expected<int, LoadError> Invoke_o_ismbcalnum(unsigned int encodedCharacter) noexcept
 {
     const auto fn = Resolve_o_ismbcalnum();
     if (!fn)
     {
         return std::unexpected{ fn.error() };
     }
-    return (*fn)(ch);
+    return (*fn)(encodedCharacter);
 }
-/// @brief Dynamic wrapper for `_o__ismbcalnum_l` (ord=967 | minBuild=26100 | abi=ucrt_o_alias | syswow64Ret=0B).
-using TFn_o_ismbcalnum_l = std::int32_t(__cdecl*)(std::uint32_t ch, void* locale);
+/// @brief Tests whether the packed multibyte character is a letter or a decimal digit. A null locale uses the current CRT setting. The OneCore entry selects CRT state and dispatches to _ismbcalnum_l on build 26340. (ord=967 | minBuild=26100 | abi=ucrt_o_alias | syswow64Ret=0B)
+using TFn_o_ismbcalnum_l = int(__cdecl*)(unsigned int encodedCharacter, _locale_t locale);
 [[nodiscard]] inline std::expected<TFn_o_ismbcalnum_l, LoadError> Resolve_o_ismbcalnum_l() noexcept
 {
     static std::atomic<void*> s_cache{ nullptr };
     return ResolveLayerExportCached<TFn_o_ismbcalnum_l>(s_cache, ModuleName, "_o__ismbcalnum_l");
 }
-[[nodiscard]] inline std::expected<std::int32_t, LoadError> Invoke_o_ismbcalnum_l(std::uint32_t ch, void* locale) noexcept
+[[nodiscard]] inline std::expected<int, LoadError> Invoke_o_ismbcalnum_l(unsigned int encodedCharacter, _locale_t locale) noexcept
 {
     const auto fn = Resolve_o_ismbcalnum_l();
     if (!fn)
     {
         return std::unexpected{ fn.error() };
     }
-    return (*fn)(ch, locale);
+    return (*fn)(encodedCharacter, locale);
 }
-/// @brief Dynamic wrapper for `_o__ismbcalpha` (ord=968 | minBuild=26100 | abi=ucrt_o_alias | syswow64Ret=0B).
-using TFn_o_ismbcalpha = std::int32_t(__cdecl*)(std::uint32_t ch);
+/// @brief Tests whether the packed multibyte character is a letter in the selected character set. The OneCore entry selects CRT state and dispatches to _ismbcalpha on build 26340. (ord=968 | minBuild=26100 | abi=ucrt_o_alias | syswow64Ret=0B)
+using TFn_o_ismbcalpha = int(__cdecl*)(unsigned int encodedCharacter);
 [[nodiscard]] inline std::expected<TFn_o_ismbcalpha, LoadError> Resolve_o_ismbcalpha() noexcept
 {
     static std::atomic<void*> s_cache{ nullptr };
     return ResolveLayerExportCached<TFn_o_ismbcalpha>(s_cache, ModuleName, "_o__ismbcalpha");
 }
-[[nodiscard]] inline std::expected<std::int32_t, LoadError> Invoke_o_ismbcalpha(std::uint32_t ch) noexcept
+[[nodiscard]] inline std::expected<int, LoadError> Invoke_o_ismbcalpha(unsigned int encodedCharacter) noexcept
 {
     const auto fn = Resolve_o_ismbcalpha();
     if (!fn)
     {
         return std::unexpected{ fn.error() };
     }
-    return (*fn)(ch);
+    return (*fn)(encodedCharacter);
 }
-/// @brief Dynamic wrapper for `_o__ismbcalpha_l` (ord=969 | minBuild=26100 | abi=ucrt_o_alias | syswow64Ret=0B).
-using TFn_o_ismbcalpha_l = std::int32_t(__cdecl*)(std::uint32_t ch, void* locale);
+/// @brief Tests whether the packed multibyte character is a letter in the selected character set. A null locale uses the current CRT setting. The OneCore entry selects CRT state and dispatches to _ismbcalpha_l on build 26340. (ord=969 | minBuild=26100 | abi=ucrt_o_alias | syswow64Ret=0B)
+using TFn_o_ismbcalpha_l = int(__cdecl*)(unsigned int encodedCharacter, _locale_t locale);
 [[nodiscard]] inline std::expected<TFn_o_ismbcalpha_l, LoadError> Resolve_o_ismbcalpha_l() noexcept
 {
     static std::atomic<void*> s_cache{ nullptr };
     return ResolveLayerExportCached<TFn_o_ismbcalpha_l>(s_cache, ModuleName, "_o__ismbcalpha_l");
 }
-[[nodiscard]] inline std::expected<std::int32_t, LoadError> Invoke_o_ismbcalpha_l(std::uint32_t ch, void* locale) noexcept
+[[nodiscard]] inline std::expected<int, LoadError> Invoke_o_ismbcalpha_l(unsigned int encodedCharacter, _locale_t locale) noexcept
 {
     const auto fn = Resolve_o_ismbcalpha_l();
     if (!fn)
     {
         return std::unexpected{ fn.error() };
     }
-    return (*fn)(ch, locale);
+    return (*fn)(encodedCharacter, locale);
 }
-/// @brief Dynamic wrapper for `_o__ismbcblank` (ord=970 | minBuild=26100 | abi=ucrt_o_alias | syswow64Ret=0B).
-using TFn_o_ismbcblank = std::int32_t(__cdecl*)(std::uint32_t ch);
+/// @brief Tests whether the packed multibyte character is a horizontal blank. The OneCore entry selects CRT state and dispatches to _ismbcblank on build 26340. (ord=970 | minBuild=26100 | abi=ucrt_o_alias | syswow64Ret=0B)
+using TFn_o_ismbcblank = int(__cdecl*)(unsigned int encodedCharacter);
 [[nodiscard]] inline std::expected<TFn_o_ismbcblank, LoadError> Resolve_o_ismbcblank() noexcept
 {
     static std::atomic<void*> s_cache{ nullptr };
     return ResolveLayerExportCached<TFn_o_ismbcblank>(s_cache, ModuleName, "_o__ismbcblank");
 }
-[[nodiscard]] inline std::expected<std::int32_t, LoadError> Invoke_o_ismbcblank(std::uint32_t ch) noexcept
+[[nodiscard]] inline std::expected<int, LoadError> Invoke_o_ismbcblank(unsigned int encodedCharacter) noexcept
 {
     const auto fn = Resolve_o_ismbcblank();
     if (!fn)
     {
         return std::unexpected{ fn.error() };
     }
-    return (*fn)(ch);
+    return (*fn)(encodedCharacter);
 }
-/// @brief Dynamic wrapper for `_o__ismbcblank_l` (ord=971 | minBuild=26100 | abi=ucrt_o_alias | syswow64Ret=0B).
-using TFn_o_ismbcblank_l = std::int32_t(__cdecl*)(std::uint32_t ch, void* locale);
+/// @brief Tests whether the packed multibyte character is a horizontal blank. A null locale uses the current CRT setting. The OneCore entry selects CRT state and dispatches to _ismbcblank_l on build 26340. (ord=971 | minBuild=26100 | abi=ucrt_o_alias | syswow64Ret=0B)
+using TFn_o_ismbcblank_l = int(__cdecl*)(unsigned int encodedCharacter, _locale_t locale);
 [[nodiscard]] inline std::expected<TFn_o_ismbcblank_l, LoadError> Resolve_o_ismbcblank_l() noexcept
 {
     static std::atomic<void*> s_cache{ nullptr };
     return ResolveLayerExportCached<TFn_o_ismbcblank_l>(s_cache, ModuleName, "_o__ismbcblank_l");
 }
-[[nodiscard]] inline std::expected<std::int32_t, LoadError> Invoke_o_ismbcblank_l(std::uint32_t ch, void* locale) noexcept
+[[nodiscard]] inline std::expected<int, LoadError> Invoke_o_ismbcblank_l(unsigned int encodedCharacter, _locale_t locale) noexcept
 {
     const auto fn = Resolve_o_ismbcblank_l();
     if (!fn)
     {
         return std::unexpected{ fn.error() };
     }
-    return (*fn)(ch, locale);
+    return (*fn)(encodedCharacter, locale);
 }
-/// @brief Dynamic wrapper for `_o__ismbcdigit` (ord=972 | minBuild=26100 | abi=ucrt_o_alias | syswow64Ret=0B).
-using TFn_o_ismbcdigit = std::int32_t(__cdecl*)(std::uint32_t ch);
+/// @brief Tests whether the packed multibyte character is a decimal digit. The OneCore entry selects CRT state and dispatches to _ismbcdigit on build 26340. (ord=972 | minBuild=26100 | abi=ucrt_o_alias | syswow64Ret=0B)
+using TFn_o_ismbcdigit = int(__cdecl*)(unsigned int encodedCharacter);
 [[nodiscard]] inline std::expected<TFn_o_ismbcdigit, LoadError> Resolve_o_ismbcdigit() noexcept
 {
     static std::atomic<void*> s_cache{ nullptr };
     return ResolveLayerExportCached<TFn_o_ismbcdigit>(s_cache, ModuleName, "_o__ismbcdigit");
 }
-[[nodiscard]] inline std::expected<std::int32_t, LoadError> Invoke_o_ismbcdigit(std::uint32_t ch) noexcept
+[[nodiscard]] inline std::expected<int, LoadError> Invoke_o_ismbcdigit(unsigned int encodedCharacter) noexcept
 {
     const auto fn = Resolve_o_ismbcdigit();
     if (!fn)
     {
         return std::unexpected{ fn.error() };
     }
-    return (*fn)(ch);
+    return (*fn)(encodedCharacter);
 }
-/// @brief Dynamic wrapper for `_o__ismbcdigit_l` (ord=973 | minBuild=26100 | abi=ucrt_o_alias | syswow64Ret=0B).
-using TFn_o_ismbcdigit_l = std::int32_t(__cdecl*)(std::uint32_t ch, void* locale);
+/// @brief Tests whether the packed multibyte character is a decimal digit. A null locale uses the current CRT setting. The OneCore entry selects CRT state and dispatches to _ismbcdigit_l on build 26340. (ord=973 | minBuild=26100 | abi=ucrt_o_alias | syswow64Ret=0B)
+using TFn_o_ismbcdigit_l = int(__cdecl*)(unsigned int encodedCharacter, _locale_t locale);
 [[nodiscard]] inline std::expected<TFn_o_ismbcdigit_l, LoadError> Resolve_o_ismbcdigit_l() noexcept
 {
     static std::atomic<void*> s_cache{ nullptr };
     return ResolveLayerExportCached<TFn_o_ismbcdigit_l>(s_cache, ModuleName, "_o__ismbcdigit_l");
 }
-[[nodiscard]] inline std::expected<std::int32_t, LoadError> Invoke_o_ismbcdigit_l(std::uint32_t ch, void* locale) noexcept
+[[nodiscard]] inline std::expected<int, LoadError> Invoke_o_ismbcdigit_l(unsigned int encodedCharacter, _locale_t locale) noexcept
 {
     const auto fn = Resolve_o_ismbcdigit_l();
     if (!fn)
     {
         return std::unexpected{ fn.error() };
     }
-    return (*fn)(ch, locale);
+    return (*fn)(encodedCharacter, locale);
 }
-/// @brief Dynamic wrapper for `_o__ismbcgraph` (ord=974 | minBuild=26100 | abi=ucrt_o_alias | syswow64Ret=0B).
-using TFn_o_ismbcgraph = std::int32_t(__cdecl*)(std::uint32_t ch);
+/// @brief Tests whether the packed multibyte character is a graphic character such as a visible letter, digit or punctuation mark. The OneCore entry selects CRT state and dispatches to _ismbcgraph on build 26340. (ord=974 | minBuild=26100 | abi=ucrt_o_alias | syswow64Ret=0B)
+using TFn_o_ismbcgraph = int(__cdecl*)(unsigned int encodedCharacter);
 [[nodiscard]] inline std::expected<TFn_o_ismbcgraph, LoadError> Resolve_o_ismbcgraph() noexcept
 {
     static std::atomic<void*> s_cache{ nullptr };
     return ResolveLayerExportCached<TFn_o_ismbcgraph>(s_cache, ModuleName, "_o__ismbcgraph");
 }
-[[nodiscard]] inline std::expected<std::int32_t, LoadError> Invoke_o_ismbcgraph(std::uint32_t ch) noexcept
+[[nodiscard]] inline std::expected<int, LoadError> Invoke_o_ismbcgraph(unsigned int encodedCharacter) noexcept
 {
     const auto fn = Resolve_o_ismbcgraph();
     if (!fn)
     {
         return std::unexpected{ fn.error() };
     }
-    return (*fn)(ch);
+    return (*fn)(encodedCharacter);
 }
-/// @brief Dynamic wrapper for `_o__ismbcgraph_l` (ord=975 | minBuild=26100 | abi=ucrt_o_alias | syswow64Ret=0B).
-using TFn_o_ismbcgraph_l = std::int32_t(__cdecl*)(std::uint32_t ch, void* locale);
+/// @brief Tests whether the packed multibyte character is a graphic character such as a visible letter, digit or punctuation mark. A null locale uses the current CRT setting. The OneCore entry selects CRT state and dispatches to _ismbcgraph_l on build 26340. (ord=975 | minBuild=26100 | abi=ucrt_o_alias | syswow64Ret=0B)
+using TFn_o_ismbcgraph_l = int(__cdecl*)(unsigned int encodedCharacter, _locale_t locale);
 [[nodiscard]] inline std::expected<TFn_o_ismbcgraph_l, LoadError> Resolve_o_ismbcgraph_l() noexcept
 {
     static std::atomic<void*> s_cache{ nullptr };
     return ResolveLayerExportCached<TFn_o_ismbcgraph_l>(s_cache, ModuleName, "_o__ismbcgraph_l");
 }
-[[nodiscard]] inline std::expected<std::int32_t, LoadError> Invoke_o_ismbcgraph_l(std::uint32_t ch, void* locale) noexcept
+[[nodiscard]] inline std::expected<int, LoadError> Invoke_o_ismbcgraph_l(unsigned int encodedCharacter, _locale_t locale) noexcept
 {
     const auto fn = Resolve_o_ismbcgraph_l();
     if (!fn)
     {
         return std::unexpected{ fn.error() };
     }
-    return (*fn)(ch, locale);
+    return (*fn)(encodedCharacter, locale);
 }
-/// @brief Dynamic wrapper for `_o__ismbchira` (ord=976 | minBuild=26100 | abi=ucrt_o_alias | syswow64Ret=0B).
-using TFn_o_ismbchira = std::int32_t(__cdecl*)(std::uint32_t ch);
+/// @brief Tests whether the packed multibyte character is in the Shift-JIS hiragana range. The OneCore entry selects CRT state and dispatches to _ismbchira on build 26340. (ord=976 | minBuild=26100 | abi=ucrt_o_alias | syswow64Ret=0B)
+using TFn_o_ismbchira = int(__cdecl*)(unsigned int encodedCharacter);
 [[nodiscard]] inline std::expected<TFn_o_ismbchira, LoadError> Resolve_o_ismbchira() noexcept
 {
     static std::atomic<void*> s_cache{ nullptr };
     return ResolveLayerExportCached<TFn_o_ismbchira>(s_cache, ModuleName, "_o__ismbchira");
 }
-[[nodiscard]] inline std::expected<std::int32_t, LoadError> Invoke_o_ismbchira(std::uint32_t ch) noexcept
+[[nodiscard]] inline std::expected<int, LoadError> Invoke_o_ismbchira(unsigned int encodedCharacter) noexcept
 {
     const auto fn = Resolve_o_ismbchira();
     if (!fn)
     {
         return std::unexpected{ fn.error() };
     }
-    return (*fn)(ch);
+    return (*fn)(encodedCharacter);
 }
-/// @brief Dynamic wrapper for `_o__ismbchira_l` (ord=977 | minBuild=26100 | abi=ucrt_o_alias | syswow64Ret=0B).
-using TFn_o_ismbchira_l = std::int32_t(__cdecl*)(std::uint32_t ch, void* locale);
+/// @brief Tests whether the packed multibyte character is in the Shift-JIS hiragana range. A null locale uses the current CRT setting. The OneCore entry selects CRT state and dispatches to _ismbchira_l on build 26340. (ord=977 | minBuild=26100 | abi=ucrt_o_alias | syswow64Ret=0B)
+using TFn_o_ismbchira_l = int(__cdecl*)(unsigned int encodedCharacter, _locale_t locale);
 [[nodiscard]] inline std::expected<TFn_o_ismbchira_l, LoadError> Resolve_o_ismbchira_l() noexcept
 {
     static std::atomic<void*> s_cache{ nullptr };
     return ResolveLayerExportCached<TFn_o_ismbchira_l>(s_cache, ModuleName, "_o__ismbchira_l");
 }
-[[nodiscard]] inline std::expected<std::int32_t, LoadError> Invoke_o_ismbchira_l(std::uint32_t ch, void* locale) noexcept
+[[nodiscard]] inline std::expected<int, LoadError> Invoke_o_ismbchira_l(unsigned int encodedCharacter, _locale_t locale) noexcept
 {
     const auto fn = Resolve_o_ismbchira_l();
     if (!fn)
     {
         return std::unexpected{ fn.error() };
     }
-    return (*fn)(ch, locale);
+    return (*fn)(encodedCharacter, locale);
 }
-/// @brief Dynamic wrapper for `_o__ismbckata` (ord=978 | minBuild=26100 | abi=ucrt_o_alias | syswow64Ret=0B).
-using TFn_o_ismbckata = std::int32_t(__cdecl*)(std::uint32_t ch);
+/// @brief Tests whether the packed multibyte character is in the Shift-JIS double-byte katakana range. The OneCore entry selects CRT state and dispatches to _ismbckata on build 26340. (ord=978 | minBuild=26100 | abi=ucrt_o_alias | syswow64Ret=0B)
+using TFn_o_ismbckata = int(__cdecl*)(unsigned int encodedCharacter);
 [[nodiscard]] inline std::expected<TFn_o_ismbckata, LoadError> Resolve_o_ismbckata() noexcept
 {
     static std::atomic<void*> s_cache{ nullptr };
     return ResolveLayerExportCached<TFn_o_ismbckata>(s_cache, ModuleName, "_o__ismbckata");
 }
-[[nodiscard]] inline std::expected<std::int32_t, LoadError> Invoke_o_ismbckata(std::uint32_t ch) noexcept
+[[nodiscard]] inline std::expected<int, LoadError> Invoke_o_ismbckata(unsigned int encodedCharacter) noexcept
 {
     const auto fn = Resolve_o_ismbckata();
     if (!fn)
     {
         return std::unexpected{ fn.error() };
     }
-    return (*fn)(ch);
+    return (*fn)(encodedCharacter);
 }
-/// @brief Dynamic wrapper for `_o__ismbckata_l` (ord=979 | minBuild=26100 | abi=ucrt_o_alias | syswow64Ret=0B).
-using TFn_o_ismbckata_l = std::int32_t(__cdecl*)(std::uint32_t ch, void* locale);
+/// @brief Tests whether the packed multibyte character is in the Shift-JIS double-byte katakana range. A null locale uses the current CRT setting. The OneCore entry selects CRT state and dispatches to _ismbckata_l on build 26340. (ord=979 | minBuild=26100 | abi=ucrt_o_alias | syswow64Ret=0B)
+using TFn_o_ismbckata_l = int(__cdecl*)(unsigned int encodedCharacter, _locale_t locale);
 [[nodiscard]] inline std::expected<TFn_o_ismbckata_l, LoadError> Resolve_o_ismbckata_l() noexcept
 {
     static std::atomic<void*> s_cache{ nullptr };
     return ResolveLayerExportCached<TFn_o_ismbckata_l>(s_cache, ModuleName, "_o__ismbckata_l");
 }
-[[nodiscard]] inline std::expected<std::int32_t, LoadError> Invoke_o_ismbckata_l(std::uint32_t ch, void* locale) noexcept
+[[nodiscard]] inline std::expected<int, LoadError> Invoke_o_ismbckata_l(unsigned int encodedCharacter, _locale_t locale) noexcept
 {
     const auto fn = Resolve_o_ismbckata_l();
     if (!fn)
     {
         return std::unexpected{ fn.error() };
     }
-    return (*fn)(ch, locale);
+    return (*fn)(encodedCharacter, locale);
 }
-/// @brief Dynamic wrapper for `_o__ismbcl0` (ord=980 | minBuild=26100 | abi=ucrt_o_alias | syswow64Ret=0B).
-using TFn_o_ismbcl0 = std::int32_t(__cdecl*)(std::uint32_t ch);
+/// @brief Tests whether the packed multibyte character is a non-kanji character in JIS level zero. The OneCore entry selects CRT state and dispatches to _ismbcl0 on build 26340. (ord=980 | minBuild=26100 | abi=ucrt_o_alias | syswow64Ret=0B)
+using TFn_o_ismbcl0 = int(__cdecl*)(unsigned int encodedCharacter);
 [[nodiscard]] inline std::expected<TFn_o_ismbcl0, LoadError> Resolve_o_ismbcl0() noexcept
 {
     static std::atomic<void*> s_cache{ nullptr };
     return ResolveLayerExportCached<TFn_o_ismbcl0>(s_cache, ModuleName, "_o__ismbcl0");
 }
-[[nodiscard]] inline std::expected<std::int32_t, LoadError> Invoke_o_ismbcl0(std::uint32_t ch) noexcept
+[[nodiscard]] inline std::expected<int, LoadError> Invoke_o_ismbcl0(unsigned int encodedCharacter) noexcept
 {
     const auto fn = Resolve_o_ismbcl0();
     if (!fn)
     {
         return std::unexpected{ fn.error() };
     }
-    return (*fn)(ch);
+    return (*fn)(encodedCharacter);
 }
-/// @brief Dynamic wrapper for `_o__ismbcl0_l` (ord=981 | minBuild=26100 | abi=ucrt_o_alias | syswow64Ret=0B).
-using TFn_o_ismbcl0_l = std::int32_t(__cdecl*)(std::uint32_t ch, void* locale);
+/// @brief Tests whether the packed multibyte character is a non-kanji character in JIS level zero. A null locale uses the current CRT setting. The OneCore entry selects CRT state and dispatches to _ismbcl0_l on build 26340. (ord=981 | minBuild=26100 | abi=ucrt_o_alias | syswow64Ret=0B)
+using TFn_o_ismbcl0_l = int(__cdecl*)(unsigned int encodedCharacter, _locale_t locale);
 [[nodiscard]] inline std::expected<TFn_o_ismbcl0_l, LoadError> Resolve_o_ismbcl0_l() noexcept
 {
     static std::atomic<void*> s_cache{ nullptr };
     return ResolveLayerExportCached<TFn_o_ismbcl0_l>(s_cache, ModuleName, "_o__ismbcl0_l");
 }
-[[nodiscard]] inline std::expected<std::int32_t, LoadError> Invoke_o_ismbcl0_l(std::uint32_t ch, void* locale) noexcept
+[[nodiscard]] inline std::expected<int, LoadError> Invoke_o_ismbcl0_l(unsigned int encodedCharacter, _locale_t locale) noexcept
 {
     const auto fn = Resolve_o_ismbcl0_l();
     if (!fn)
     {
         return std::unexpected{ fn.error() };
     }
-    return (*fn)(ch, locale);
+    return (*fn)(encodedCharacter, locale);
 }
-/// @brief Dynamic wrapper for `_o__ismbcl1` (ord=982 | minBuild=26100 | abi=ucrt_o_alias | syswow64Ret=0B).
-using TFn_o_ismbcl1 = std::int32_t(__cdecl*)(std::uint32_t ch);
+/// @brief Tests whether the packed multibyte character is a first-level JIS kanji character. The OneCore entry selects CRT state and dispatches to _ismbcl1 on build 26340. (ord=982 | minBuild=26100 | abi=ucrt_o_alias | syswow64Ret=0B)
+using TFn_o_ismbcl1 = int(__cdecl*)(unsigned int encodedCharacter);
 [[nodiscard]] inline std::expected<TFn_o_ismbcl1, LoadError> Resolve_o_ismbcl1() noexcept
 {
     static std::atomic<void*> s_cache{ nullptr };
     return ResolveLayerExportCached<TFn_o_ismbcl1>(s_cache, ModuleName, "_o__ismbcl1");
 }
-[[nodiscard]] inline std::expected<std::int32_t, LoadError> Invoke_o_ismbcl1(std::uint32_t ch) noexcept
+[[nodiscard]] inline std::expected<int, LoadError> Invoke_o_ismbcl1(unsigned int encodedCharacter) noexcept
 {
     const auto fn = Resolve_o_ismbcl1();
     if (!fn)
     {
         return std::unexpected{ fn.error() };
     }
-    return (*fn)(ch);
+    return (*fn)(encodedCharacter);
 }
-/// @brief Dynamic wrapper for `_o__ismbcl1_l` (ord=983 | minBuild=26100 | abi=ucrt_o_alias | syswow64Ret=0B).
-using TFn_o_ismbcl1_l = std::int32_t(__cdecl*)(std::uint32_t ch, void* locale);
+/// @brief Tests whether the packed multibyte character is a first-level JIS kanji character. A null locale uses the current CRT setting. The OneCore entry selects CRT state and dispatches to _ismbcl1_l on build 26340. (ord=983 | minBuild=26100 | abi=ucrt_o_alias | syswow64Ret=0B)
+using TFn_o_ismbcl1_l = int(__cdecl*)(unsigned int encodedCharacter, _locale_t locale);
 [[nodiscard]] inline std::expected<TFn_o_ismbcl1_l, LoadError> Resolve_o_ismbcl1_l() noexcept
 {
     static std::atomic<void*> s_cache{ nullptr };
     return ResolveLayerExportCached<TFn_o_ismbcl1_l>(s_cache, ModuleName, "_o__ismbcl1_l");
 }
-[[nodiscard]] inline std::expected<std::int32_t, LoadError> Invoke_o_ismbcl1_l(std::uint32_t ch, void* locale) noexcept
+[[nodiscard]] inline std::expected<int, LoadError> Invoke_o_ismbcl1_l(unsigned int encodedCharacter, _locale_t locale) noexcept
 {
     const auto fn = Resolve_o_ismbcl1_l();
     if (!fn)
     {
         return std::unexpected{ fn.error() };
     }
-    return (*fn)(ch, locale);
+    return (*fn)(encodedCharacter, locale);
 }
-/// @brief Dynamic wrapper for `_o__ismbcl2` (ord=984 | minBuild=26100 | abi=ucrt_o_alias | syswow64Ret=0B).
-using TFn_o_ismbcl2 = std::int32_t(__cdecl*)(std::uint32_t ch);
+/// @brief Tests whether the packed multibyte character is a second-level JIS kanji character. The OneCore entry selects CRT state and dispatches to _ismbcl2 on build 26340. (ord=984 | minBuild=26100 | abi=ucrt_o_alias | syswow64Ret=0B)
+using TFn_o_ismbcl2 = int(__cdecl*)(unsigned int encodedCharacter);
 [[nodiscard]] inline std::expected<TFn_o_ismbcl2, LoadError> Resolve_o_ismbcl2() noexcept
 {
     static std::atomic<void*> s_cache{ nullptr };
     return ResolveLayerExportCached<TFn_o_ismbcl2>(s_cache, ModuleName, "_o__ismbcl2");
 }
-[[nodiscard]] inline std::expected<std::int32_t, LoadError> Invoke_o_ismbcl2(std::uint32_t ch) noexcept
+[[nodiscard]] inline std::expected<int, LoadError> Invoke_o_ismbcl2(unsigned int encodedCharacter) noexcept
 {
     const auto fn = Resolve_o_ismbcl2();
     if (!fn)
     {
         return std::unexpected{ fn.error() };
     }
-    return (*fn)(ch);
+    return (*fn)(encodedCharacter);
 }
-/// @brief Dynamic wrapper for `_o__ismbcl2_l` (ord=985 | minBuild=26100 | abi=ucrt_o_alias | syswow64Ret=0B).
-using TFn_o_ismbcl2_l = std::int32_t(__cdecl*)(std::uint32_t ch, void* locale);
+/// @brief Tests whether the packed multibyte character is a second-level JIS kanji character. A null locale uses the current CRT setting. The OneCore entry selects CRT state and dispatches to _ismbcl2_l on build 26340. (ord=985 | minBuild=26100 | abi=ucrt_o_alias | syswow64Ret=0B)
+using TFn_o_ismbcl2_l = int(__cdecl*)(unsigned int encodedCharacter, _locale_t locale);
 [[nodiscard]] inline std::expected<TFn_o_ismbcl2_l, LoadError> Resolve_o_ismbcl2_l() noexcept
 {
     static std::atomic<void*> s_cache{ nullptr };
     return ResolveLayerExportCached<TFn_o_ismbcl2_l>(s_cache, ModuleName, "_o__ismbcl2_l");
 }
-[[nodiscard]] inline std::expected<std::int32_t, LoadError> Invoke_o_ismbcl2_l(std::uint32_t ch, void* locale) noexcept
+[[nodiscard]] inline std::expected<int, LoadError> Invoke_o_ismbcl2_l(unsigned int encodedCharacter, _locale_t locale) noexcept
 {
     const auto fn = Resolve_o_ismbcl2_l();
     if (!fn)
     {
         return std::unexpected{ fn.error() };
     }
-    return (*fn)(ch, locale);
+    return (*fn)(encodedCharacter, locale);
 }
-/// @brief Dynamic wrapper for `_o__ismbclegal` (ord=986 | minBuild=26100 | abi=ucrt_o_alias | syswow64Ret=0B).
-using TFn_o_ismbclegal = std::int32_t(__cdecl*)(std::uint32_t ch);
+/// @brief Tests whether the packed multibyte character is a legal combination of lead and trail bytes for the code page. The OneCore entry selects CRT state and dispatches to _ismbclegal on build 26340. (ord=986 | minBuild=26100 | abi=ucrt_o_alias | syswow64Ret=0B)
+using TFn_o_ismbclegal = int(__cdecl*)(unsigned int encodedCharacter);
 [[nodiscard]] inline std::expected<TFn_o_ismbclegal, LoadError> Resolve_o_ismbclegal() noexcept
 {
     static std::atomic<void*> s_cache{ nullptr };
     return ResolveLayerExportCached<TFn_o_ismbclegal>(s_cache, ModuleName, "_o__ismbclegal");
 }
-[[nodiscard]] inline std::expected<std::int32_t, LoadError> Invoke_o_ismbclegal(std::uint32_t ch) noexcept
+[[nodiscard]] inline std::expected<int, LoadError> Invoke_o_ismbclegal(unsigned int encodedCharacter) noexcept
 {
     const auto fn = Resolve_o_ismbclegal();
     if (!fn)
     {
         return std::unexpected{ fn.error() };
     }
-    return (*fn)(ch);
+    return (*fn)(encodedCharacter);
 }
-/// @brief Dynamic wrapper for `_o__ismbclegal_l` (ord=987 | minBuild=26100 | abi=ucrt_o_alias | syswow64Ret=0B).
-using TFn_o_ismbclegal_l = std::int32_t(__cdecl*)(std::uint32_t ch, void* locale);
+/// @brief Tests whether the packed multibyte character is a legal combination of lead and trail bytes for the code page. A null locale uses the current CRT setting. The OneCore entry selects CRT state and dispatches to _ismbclegal_l on build 26340. (ord=987 | minBuild=26100 | abi=ucrt_o_alias | syswow64Ret=0B)
+using TFn_o_ismbclegal_l = int(__cdecl*)(unsigned int encodedCharacter, _locale_t locale);
 [[nodiscard]] inline std::expected<TFn_o_ismbclegal_l, LoadError> Resolve_o_ismbclegal_l() noexcept
 {
     static std::atomic<void*> s_cache{ nullptr };
     return ResolveLayerExportCached<TFn_o_ismbclegal_l>(s_cache, ModuleName, "_o__ismbclegal_l");
 }
-[[nodiscard]] inline std::expected<std::int32_t, LoadError> Invoke_o_ismbclegal_l(std::uint32_t ch, void* locale) noexcept
+[[nodiscard]] inline std::expected<int, LoadError> Invoke_o_ismbclegal_l(unsigned int encodedCharacter, _locale_t locale) noexcept
 {
     const auto fn = Resolve_o_ismbclegal_l();
     if (!fn)
     {
         return std::unexpected{ fn.error() };
     }
-    return (*fn)(ch, locale);
+    return (*fn)(encodedCharacter, locale);
 }
-/// @brief Dynamic wrapper for `_o__ismbclower` (ord=988 | minBuild=26100 | abi=ucrt_o_alias | syswow64Ret=0B).
-using TFn_o_ismbclower = std::int32_t(__cdecl*)(std::uint32_t ch);
+/// @brief Tests whether the packed multibyte character is a lowercase letter. The OneCore entry selects CRT state and dispatches to _ismbclower on build 26340. (ord=988 | minBuild=26100 | abi=ucrt_o_alias | syswow64Ret=0B)
+using TFn_o_ismbclower = int(__cdecl*)(unsigned int encodedCharacter);
 [[nodiscard]] inline std::expected<TFn_o_ismbclower, LoadError> Resolve_o_ismbclower() noexcept
 {
     static std::atomic<void*> s_cache{ nullptr };
     return ResolveLayerExportCached<TFn_o_ismbclower>(s_cache, ModuleName, "_o__ismbclower");
 }
-[[nodiscard]] inline std::expected<std::int32_t, LoadError> Invoke_o_ismbclower(std::uint32_t ch) noexcept
+[[nodiscard]] inline std::expected<int, LoadError> Invoke_o_ismbclower(unsigned int encodedCharacter) noexcept
 {
     const auto fn = Resolve_o_ismbclower();
     if (!fn)
     {
         return std::unexpected{ fn.error() };
     }
-    return (*fn)(ch);
+    return (*fn)(encodedCharacter);
 }
-/// @brief Dynamic wrapper for `_o__ismbclower_l` (ord=989 | minBuild=26100 | abi=ucrt_o_alias | syswow64Ret=0B).
-using TFn_o_ismbclower_l = std::int32_t(__cdecl*)(std::uint32_t ch, void* locale);
+/// @brief Tests whether the packed multibyte character is a lowercase letter. A null locale uses the current CRT setting. The OneCore entry selects CRT state and dispatches to _ismbclower_l on build 26340. (ord=989 | minBuild=26100 | abi=ucrt_o_alias | syswow64Ret=0B)
+using TFn_o_ismbclower_l = int(__cdecl*)(unsigned int encodedCharacter, _locale_t locale);
 [[nodiscard]] inline std::expected<TFn_o_ismbclower_l, LoadError> Resolve_o_ismbclower_l() noexcept
 {
     static std::atomic<void*> s_cache{ nullptr };
     return ResolveLayerExportCached<TFn_o_ismbclower_l>(s_cache, ModuleName, "_o__ismbclower_l");
 }
-[[nodiscard]] inline std::expected<std::int32_t, LoadError> Invoke_o_ismbclower_l(std::uint32_t ch, void* locale) noexcept
+[[nodiscard]] inline std::expected<int, LoadError> Invoke_o_ismbclower_l(unsigned int encodedCharacter, _locale_t locale) noexcept
 {
     const auto fn = Resolve_o_ismbclower_l();
     if (!fn)
     {
         return std::unexpected{ fn.error() };
     }
-    return (*fn)(ch, locale);
+    return (*fn)(encodedCharacter, locale);
 }
-/// @brief Dynamic wrapper for `_o__ismbcprint` (ord=990 | minBuild=26100 | abi=ucrt_o_alias | syswow64Ret=0B).
-using TFn_o_ismbcprint = std::int32_t(__cdecl*)(std::uint32_t ch);
+/// @brief Tests whether the packed multibyte character is a printable character, including a space. The OneCore entry selects CRT state and dispatches to _ismbcprint on build 26340. (ord=990 | minBuild=26100 | abi=ucrt_o_alias | syswow64Ret=0B)
+using TFn_o_ismbcprint = int(__cdecl*)(unsigned int encodedCharacter);
 [[nodiscard]] inline std::expected<TFn_o_ismbcprint, LoadError> Resolve_o_ismbcprint() noexcept
 {
     static std::atomic<void*> s_cache{ nullptr };
     return ResolveLayerExportCached<TFn_o_ismbcprint>(s_cache, ModuleName, "_o__ismbcprint");
 }
-[[nodiscard]] inline std::expected<std::int32_t, LoadError> Invoke_o_ismbcprint(std::uint32_t ch) noexcept
+[[nodiscard]] inline std::expected<int, LoadError> Invoke_o_ismbcprint(unsigned int encodedCharacter) noexcept
 {
     const auto fn = Resolve_o_ismbcprint();
     if (!fn)
     {
         return std::unexpected{ fn.error() };
     }
-    return (*fn)(ch);
+    return (*fn)(encodedCharacter);
 }
-/// @brief Dynamic wrapper for `_o__ismbcprint_l` (ord=991 | minBuild=26100 | abi=ucrt_o_alias | syswow64Ret=0B).
-using TFn_o_ismbcprint_l = std::int32_t(__cdecl*)(std::uint32_t ch, void* locale);
+/// @brief Tests whether the packed multibyte character is a printable character, including a space. A null locale uses the current CRT setting. The OneCore entry selects CRT state and dispatches to _ismbcprint_l on build 26340. (ord=991 | minBuild=26100 | abi=ucrt_o_alias | syswow64Ret=0B)
+using TFn_o_ismbcprint_l = int(__cdecl*)(unsigned int encodedCharacter, _locale_t locale);
 [[nodiscard]] inline std::expected<TFn_o_ismbcprint_l, LoadError> Resolve_o_ismbcprint_l() noexcept
 {
     static std::atomic<void*> s_cache{ nullptr };
     return ResolveLayerExportCached<TFn_o_ismbcprint_l>(s_cache, ModuleName, "_o__ismbcprint_l");
 }
-[[nodiscard]] inline std::expected<std::int32_t, LoadError> Invoke_o_ismbcprint_l(std::uint32_t ch, void* locale) noexcept
+[[nodiscard]] inline std::expected<int, LoadError> Invoke_o_ismbcprint_l(unsigned int encodedCharacter, _locale_t locale) noexcept
 {
     const auto fn = Resolve_o_ismbcprint_l();
     if (!fn)
     {
         return std::unexpected{ fn.error() };
     }
-    return (*fn)(ch, locale);
+    return (*fn)(encodedCharacter, locale);
 }
-/// @brief Dynamic wrapper for `_o__ismbcpunct` (ord=992 | minBuild=26100 | abi=ucrt_o_alias | syswow64Ret=0B).
-using TFn_o_ismbcpunct = std::int32_t(__cdecl*)(std::uint32_t ch);
+/// @brief Tests whether the packed multibyte character is punctuation rather than a letter, digit or space. The OneCore entry selects CRT state and dispatches to _ismbcpunct on build 26340. (ord=992 | minBuild=26100 | abi=ucrt_o_alias | syswow64Ret=0B)
+using TFn_o_ismbcpunct = int(__cdecl*)(unsigned int encodedCharacter);
 [[nodiscard]] inline std::expected<TFn_o_ismbcpunct, LoadError> Resolve_o_ismbcpunct() noexcept
 {
     static std::atomic<void*> s_cache{ nullptr };
     return ResolveLayerExportCached<TFn_o_ismbcpunct>(s_cache, ModuleName, "_o__ismbcpunct");
 }
-[[nodiscard]] inline std::expected<std::int32_t, LoadError> Invoke_o_ismbcpunct(std::uint32_t ch) noexcept
+[[nodiscard]] inline std::expected<int, LoadError> Invoke_o_ismbcpunct(unsigned int encodedCharacter) noexcept
 {
     const auto fn = Resolve_o_ismbcpunct();
     if (!fn)
     {
         return std::unexpected{ fn.error() };
     }
-    return (*fn)(ch);
+    return (*fn)(encodedCharacter);
 }
-/// @brief Dynamic wrapper for `_o__ismbcpunct_l` (ord=993 | minBuild=26100 | abi=ucrt_o_alias | syswow64Ret=0B).
-using TFn_o_ismbcpunct_l = std::int32_t(__cdecl*)(std::uint32_t ch, void* locale);
+/// @brief Tests whether the packed multibyte character is punctuation rather than a letter, digit or space. A null locale uses the current CRT setting. The OneCore entry selects CRT state and dispatches to _ismbcpunct_l on build 26340. (ord=993 | minBuild=26100 | abi=ucrt_o_alias | syswow64Ret=0B)
+using TFn_o_ismbcpunct_l = int(__cdecl*)(unsigned int encodedCharacter, _locale_t locale);
 [[nodiscard]] inline std::expected<TFn_o_ismbcpunct_l, LoadError> Resolve_o_ismbcpunct_l() noexcept
 {
     static std::atomic<void*> s_cache{ nullptr };
     return ResolveLayerExportCached<TFn_o_ismbcpunct_l>(s_cache, ModuleName, "_o__ismbcpunct_l");
 }
-[[nodiscard]] inline std::expected<std::int32_t, LoadError> Invoke_o_ismbcpunct_l(std::uint32_t ch, void* locale) noexcept
+[[nodiscard]] inline std::expected<int, LoadError> Invoke_o_ismbcpunct_l(unsigned int encodedCharacter, _locale_t locale) noexcept
 {
     const auto fn = Resolve_o_ismbcpunct_l();
     if (!fn)
     {
         return std::unexpected{ fn.error() };
     }
-    return (*fn)(ch, locale);
+    return (*fn)(encodedCharacter, locale);
 }
-/// @brief Dynamic wrapper for `_o__ismbcspace` (ord=994 | minBuild=26100 | abi=ucrt_o_alias | syswow64Ret=0B).
-using TFn_o_ismbcspace = std::int32_t(__cdecl*)(std::uint32_t ch);
+/// @brief Tests whether the packed multibyte character is white space, including a tab, carriage return or newline. The OneCore entry selects CRT state and dispatches to _ismbcspace on build 26340. (ord=994 | minBuild=26100 | abi=ucrt_o_alias | syswow64Ret=0B)
+using TFn_o_ismbcspace = int(__cdecl*)(unsigned int encodedCharacter);
 [[nodiscard]] inline std::expected<TFn_o_ismbcspace, LoadError> Resolve_o_ismbcspace() noexcept
 {
     static std::atomic<void*> s_cache{ nullptr };
     return ResolveLayerExportCached<TFn_o_ismbcspace>(s_cache, ModuleName, "_o__ismbcspace");
 }
-[[nodiscard]] inline std::expected<std::int32_t, LoadError> Invoke_o_ismbcspace(std::uint32_t ch) noexcept
+[[nodiscard]] inline std::expected<int, LoadError> Invoke_o_ismbcspace(unsigned int encodedCharacter) noexcept
 {
     const auto fn = Resolve_o_ismbcspace();
     if (!fn)
     {
         return std::unexpected{ fn.error() };
     }
-    return (*fn)(ch);
+    return (*fn)(encodedCharacter);
 }
-/// @brief Dynamic wrapper for `_o__ismbcspace_l` (ord=995 | minBuild=26100 | abi=ucrt_o_alias | syswow64Ret=0B).
-using TFn_o_ismbcspace_l = std::int32_t(__cdecl*)(std::uint32_t ch, void* locale);
+/// @brief Tests whether the packed multibyte character is white space, including a tab, carriage return or newline. A null locale uses the current CRT setting. The OneCore entry selects CRT state and dispatches to _ismbcspace_l on build 26340. (ord=995 | minBuild=26100 | abi=ucrt_o_alias | syswow64Ret=0B)
+using TFn_o_ismbcspace_l = int(__cdecl*)(unsigned int encodedCharacter, _locale_t locale);
 [[nodiscard]] inline std::expected<TFn_o_ismbcspace_l, LoadError> Resolve_o_ismbcspace_l() noexcept
 {
     static std::atomic<void*> s_cache{ nullptr };
     return ResolveLayerExportCached<TFn_o_ismbcspace_l>(s_cache, ModuleName, "_o__ismbcspace_l");
 }
-[[nodiscard]] inline std::expected<std::int32_t, LoadError> Invoke_o_ismbcspace_l(std::uint32_t ch, void* locale) noexcept
+[[nodiscard]] inline std::expected<int, LoadError> Invoke_o_ismbcspace_l(unsigned int encodedCharacter, _locale_t locale) noexcept
 {
     const auto fn = Resolve_o_ismbcspace_l();
     if (!fn)
     {
         return std::unexpected{ fn.error() };
     }
-    return (*fn)(ch, locale);
+    return (*fn)(encodedCharacter, locale);
 }
-/// @brief Dynamic wrapper for `_o__ismbcsymbol` (ord=996 | minBuild=26100 | abi=ucrt_o_alias | syswow64Ret=0B).
-using TFn_o_ismbcsymbol = std::int32_t(__cdecl*)(std::uint32_t ch);
+/// @brief Tests whether the packed multibyte character is a nonalphabetic symbol in the Japanese double-byte symbol range. The OneCore entry selects CRT state and dispatches to _ismbcsymbol on build 26340. (ord=996 | minBuild=26100 | abi=ucrt_o_alias | syswow64Ret=0B)
+using TFn_o_ismbcsymbol = int(__cdecl*)(unsigned int encodedCharacter);
 [[nodiscard]] inline std::expected<TFn_o_ismbcsymbol, LoadError> Resolve_o_ismbcsymbol() noexcept
 {
     static std::atomic<void*> s_cache{ nullptr };
     return ResolveLayerExportCached<TFn_o_ismbcsymbol>(s_cache, ModuleName, "_o__ismbcsymbol");
 }
-[[nodiscard]] inline std::expected<std::int32_t, LoadError> Invoke_o_ismbcsymbol(std::uint32_t ch) noexcept
+[[nodiscard]] inline std::expected<int, LoadError> Invoke_o_ismbcsymbol(unsigned int encodedCharacter) noexcept
 {
     const auto fn = Resolve_o_ismbcsymbol();
     if (!fn)
     {
         return std::unexpected{ fn.error() };
     }
-    return (*fn)(ch);
+    return (*fn)(encodedCharacter);
 }
-/// @brief Dynamic wrapper for `_o__ismbcsymbol_l` (ord=997 | minBuild=26100 | abi=ucrt_o_alias | syswow64Ret=0B).
-using TFn_o_ismbcsymbol_l = std::int32_t(__cdecl*)(std::uint32_t ch, void* locale);
+/// @brief Tests whether the packed multibyte character is a nonalphabetic symbol in the Japanese double-byte symbol range. A null locale uses the current CRT setting. The OneCore entry selects CRT state and dispatches to _ismbcsymbol_l on build 26340. (ord=997 | minBuild=26100 | abi=ucrt_o_alias | syswow64Ret=0B)
+using TFn_o_ismbcsymbol_l = int(__cdecl*)(unsigned int encodedCharacter, _locale_t locale);
 [[nodiscard]] inline std::expected<TFn_o_ismbcsymbol_l, LoadError> Resolve_o_ismbcsymbol_l() noexcept
 {
     static std::atomic<void*> s_cache{ nullptr };
     return ResolveLayerExportCached<TFn_o_ismbcsymbol_l>(s_cache, ModuleName, "_o__ismbcsymbol_l");
 }
-[[nodiscard]] inline std::expected<std::int32_t, LoadError> Invoke_o_ismbcsymbol_l(std::uint32_t ch, void* locale) noexcept
+[[nodiscard]] inline std::expected<int, LoadError> Invoke_o_ismbcsymbol_l(unsigned int encodedCharacter, _locale_t locale) noexcept
 {
     const auto fn = Resolve_o_ismbcsymbol_l();
     if (!fn)
     {
         return std::unexpected{ fn.error() };
     }
-    return (*fn)(ch, locale);
+    return (*fn)(encodedCharacter, locale);
 }
-/// @brief Dynamic wrapper for `_o__ismbcupper` (ord=998 | minBuild=26100 | abi=ucrt_o_alias | syswow64Ret=0B).
-using TFn_o_ismbcupper = std::int32_t(__cdecl*)(std::uint32_t ch);
+/// @brief Tests whether the packed multibyte character is an uppercase letter. The OneCore entry selects CRT state and dispatches to _ismbcupper on build 26340. (ord=998 | minBuild=26100 | abi=ucrt_o_alias | syswow64Ret=0B)
+using TFn_o_ismbcupper = int(__cdecl*)(unsigned int encodedCharacter);
 [[nodiscard]] inline std::expected<TFn_o_ismbcupper, LoadError> Resolve_o_ismbcupper() noexcept
 {
     static std::atomic<void*> s_cache{ nullptr };
     return ResolveLayerExportCached<TFn_o_ismbcupper>(s_cache, ModuleName, "_o__ismbcupper");
 }
-[[nodiscard]] inline std::expected<std::int32_t, LoadError> Invoke_o_ismbcupper(std::uint32_t ch) noexcept
+[[nodiscard]] inline std::expected<int, LoadError> Invoke_o_ismbcupper(unsigned int encodedCharacter) noexcept
 {
     const auto fn = Resolve_o_ismbcupper();
     if (!fn)
     {
         return std::unexpected{ fn.error() };
     }
-    return (*fn)(ch);
+    return (*fn)(encodedCharacter);
 }
-/// @brief Dynamic wrapper for `_o__ismbcupper_l` (ord=999 | minBuild=26100 | abi=ucrt_o_alias | syswow64Ret=0B).
-using TFn_o_ismbcupper_l = std::int32_t(__cdecl*)(std::uint32_t ch, void* locale);
+/// @brief Tests whether the packed multibyte character is an uppercase letter. A null locale uses the current CRT setting. The OneCore entry selects CRT state and dispatches to _ismbcupper_l on build 26340. (ord=999 | minBuild=26100 | abi=ucrt_o_alias | syswow64Ret=0B)
+using TFn_o_ismbcupper_l = int(__cdecl*)(unsigned int encodedCharacter, _locale_t locale);
 [[nodiscard]] inline std::expected<TFn_o_ismbcupper_l, LoadError> Resolve_o_ismbcupper_l() noexcept
 {
     static std::atomic<void*> s_cache{ nullptr };
     return ResolveLayerExportCached<TFn_o_ismbcupper_l>(s_cache, ModuleName, "_o__ismbcupper_l");
 }
-[[nodiscard]] inline std::expected<std::int32_t, LoadError> Invoke_o_ismbcupper_l(std::uint32_t ch, void* locale) noexcept
+[[nodiscard]] inline std::expected<int, LoadError> Invoke_o_ismbcupper_l(unsigned int encodedCharacter, _locale_t locale) noexcept
 {
     const auto fn = Resolve_o_ismbcupper_l();
     if (!fn)
     {
         return std::unexpected{ fn.error() };
     }
-    return (*fn)(ch, locale);
+    return (*fn)(encodedCharacter, locale);
 }
 /// @brief Dynamic wrapper for `_o__ismbslead` (ord=1000 | minBuild=26100 | abi=ucrt_o_alias | syswow64Ret=0B).
 using TFn_o_ismbslead = std::int32_t(__cdecl*)(const std::uint8_t* string, const std::uint8_t* pos);
@@ -18566,21 +18571,21 @@ using TFn_o_ismbslead = std::int32_t(__cdecl*)(const std::uint8_t* string, const
     }
     return (*fn)(string, pos);
 }
-/// @brief Dynamic wrapper for `_o__ismbslead_l` (ord=1001 | minBuild=26100 | abi=ucrt_o_alias | syswow64Ret=0B).
-using TFn_o_ismbslead_l = std::int32_t(__cdecl*)(const std::uint8_t* string, const std::uint8_t* pos, void* locale);
+/// @brief Walks a string from its start to decide whether a position holds the first byte of a multibyte character. A null locale uses the current CRT setting. The OneCore entry selects CRT state and dispatches to _ismbslead_l on build 26340. (ord=1001 | minBuild=26100 | abi=ucrt_o_alias | syswow64Ret=0B)
+using TFn_o_ismbslead_l = int(__cdecl*)(const unsigned char* text, const unsigned char* position, _locale_t locale);
 [[nodiscard]] inline std::expected<TFn_o_ismbslead_l, LoadError> Resolve_o_ismbslead_l() noexcept
 {
     static std::atomic<void*> s_cache{ nullptr };
     return ResolveLayerExportCached<TFn_o_ismbslead_l>(s_cache, ModuleName, "_o__ismbslead_l");
 }
-[[nodiscard]] inline std::expected<std::int32_t, LoadError> Invoke_o_ismbslead_l(const std::uint8_t* string, const std::uint8_t* pos, void* locale) noexcept
+[[nodiscard]] inline std::expected<int, LoadError> Invoke_o_ismbslead_l(const unsigned char* text, const unsigned char* position, _locale_t locale) noexcept
 {
     const auto fn = Resolve_o_ismbslead_l();
     if (!fn)
     {
         return std::unexpected{ fn.error() };
     }
-    return (*fn)(string, pos, locale);
+    return (*fn)(text, position, locale);
 }
 /// @brief Dynamic wrapper for `_o__ismbstrail` (ord=1002 | minBuild=26100 | abi=ucrt_o_alias | syswow64Ret=0B).
 using TFn_o_ismbstrail = std::int32_t(__cdecl*)(const std::uint8_t* string, const std::uint8_t* pos);
@@ -18598,37 +18603,37 @@ using TFn_o_ismbstrail = std::int32_t(__cdecl*)(const std::uint8_t* string, cons
     }
     return (*fn)(string, pos);
 }
-/// @brief Dynamic wrapper for `_o__ismbstrail_l` (ord=1003 | minBuild=26100 | abi=ucrt_o_alias | syswow64Ret=0B).
-using TFn_o_ismbstrail_l = std::int32_t(__cdecl*)(const std::uint8_t* string, const std::uint8_t* pos, void* locale);
+/// @brief Walks a string from its start to decide whether a position holds the second byte of a multibyte character. A null locale uses the current CRT setting. The OneCore entry selects CRT state and dispatches to _ismbstrail_l on build 26340. (ord=1003 | minBuild=26100 | abi=ucrt_o_alias | syswow64Ret=0B)
+using TFn_o_ismbstrail_l = int(__cdecl*)(const unsigned char* text, const unsigned char* position, _locale_t locale);
 [[nodiscard]] inline std::expected<TFn_o_ismbstrail_l, LoadError> Resolve_o_ismbstrail_l() noexcept
 {
     static std::atomic<void*> s_cache{ nullptr };
     return ResolveLayerExportCached<TFn_o_ismbstrail_l>(s_cache, ModuleName, "_o__ismbstrail_l");
 }
-[[nodiscard]] inline std::expected<std::int32_t, LoadError> Invoke_o_ismbstrail_l(const std::uint8_t* string, const std::uint8_t* pos, void* locale) noexcept
+[[nodiscard]] inline std::expected<int, LoadError> Invoke_o_ismbstrail_l(const unsigned char* text, const unsigned char* position, _locale_t locale) noexcept
 {
     const auto fn = Resolve_o_ismbstrail_l();
     if (!fn)
     {
         return std::unexpected{ fn.error() };
     }
-    return (*fn)(string, pos, locale);
+    return (*fn)(text, position, locale);
 }
-/// @brief Dynamic wrapper for `_o__iswctype_l` (ord=1004 | minBuild=26100 | abi=ucrt_o_alias | syswow64Ret=0B).
-using TFn_o_iswctype_l = std::int32_t(__cdecl*)(std::uint16_t ch, std::uint16_t type, void* locale);
+/// @brief Checks a wide character against a caller-selected classification mask. A null locale uses the current CRT setting. The OneCore entry selects CRT state and dispatches to _iswctype_l on build 26340. (ord=1004 | minBuild=26100 | abi=ucrt_o_alias | syswow64Ret=0B)
+using TFn_o_iswctype_l = int(__cdecl*)(wint_t wideCharacter, wctype_t classMask, _locale_t locale);
 [[nodiscard]] inline std::expected<TFn_o_iswctype_l, LoadError> Resolve_o_iswctype_l() noexcept
 {
     static std::atomic<void*> s_cache{ nullptr };
     return ResolveLayerExportCached<TFn_o_iswctype_l>(s_cache, ModuleName, "_o__iswctype_l");
 }
-[[nodiscard]] inline std::expected<std::int32_t, LoadError> Invoke_o_iswctype_l(std::uint16_t ch, std::uint16_t type, void* locale) noexcept
+[[nodiscard]] inline std::expected<int, LoadError> Invoke_o_iswctype_l(wint_t wideCharacter, wctype_t classMask, _locale_t locale) noexcept
 {
     const auto fn = Resolve_o_iswctype_l();
     if (!fn)
     {
         return std::unexpected{ fn.error() };
     }
-    return (*fn)(ch, type, locale);
+    return (*fn)(wideCharacter, classMask, locale);
 }
 /// @brief Official Microsoft Build 26340 PDB LF_FUNC_ID (ucrtbased.pdb). (ord=1005 | minBuild=26100 | abi=pdb_ipi_verified | syswow64Ret=0B)
 using TFn_o_itoa = char*(__cdecl*)(std::int32_t value, char* buffer, std::int32_t radix);
@@ -19288,69 +19293,69 @@ using TFn_o_malloc_base = void*(__cdecl*)(std::size_t size);
     }
     return (*fn)(size);
 }
-/// @brief Dynamic wrapper for `_o__mbbtombc` (ord=1046 | minBuild=26100 | abi=ucrt_o_alias | syswow64Ret=0B).
-using TFn_o_mbbtombc = std::uint32_t(__cdecl*)(std::uint32_t ch);
+/// @brief Expands a single byte to its double-byte counterpart, such as a fullwidth letter or kana. The OneCore entry selects CRT state and dispatches to _mbbtombc on build 26340. (ord=1046 | minBuild=26100 | abi=ucrt_o_alias | syswow64Ret=0B)
+using TFn_o_mbbtombc = unsigned int(__cdecl*)(unsigned int byteValue);
 [[nodiscard]] inline std::expected<TFn_o_mbbtombc, LoadError> Resolve_o_mbbtombc() noexcept
 {
     static std::atomic<void*> s_cache{ nullptr };
     return ResolveLayerExportCached<TFn_o_mbbtombc>(s_cache, ModuleName, "_o__mbbtombc");
 }
-[[nodiscard]] inline std::expected<std::uint32_t, LoadError> Invoke_o_mbbtombc(std::uint32_t ch) noexcept
+[[nodiscard]] inline std::expected<unsigned int, LoadError> Invoke_o_mbbtombc(unsigned int byteValue) noexcept
 {
     const auto fn = Resolve_o_mbbtombc();
     if (!fn)
     {
         return std::unexpected{ fn.error() };
     }
-    return (*fn)(ch);
+    return (*fn)(byteValue);
 }
-/// @brief Dynamic wrapper for `_o__mbbtombc_l` (ord=1047 | minBuild=26100 | abi=ucrt_o_alias | syswow64Ret=0B).
-using TFn_o_mbbtombc_l = std::uint32_t(__cdecl*)(std::uint32_t ch, void* locale);
+/// @brief Expands a single byte to its double-byte counterpart, such as a fullwidth letter or kana. A null locale uses the current CRT setting. The OneCore entry selects CRT state and dispatches to _mbbtombc_l on build 26340. (ord=1047 | minBuild=26100 | abi=ucrt_o_alias | syswow64Ret=0B)
+using TFn_o_mbbtombc_l = unsigned int(__cdecl*)(unsigned int byteValue, _locale_t locale);
 [[nodiscard]] inline std::expected<TFn_o_mbbtombc_l, LoadError> Resolve_o_mbbtombc_l() noexcept
 {
     static std::atomic<void*> s_cache{ nullptr };
     return ResolveLayerExportCached<TFn_o_mbbtombc_l>(s_cache, ModuleName, "_o__mbbtombc_l");
 }
-[[nodiscard]] inline std::expected<std::uint32_t, LoadError> Invoke_o_mbbtombc_l(std::uint32_t ch, void* locale) noexcept
+[[nodiscard]] inline std::expected<unsigned int, LoadError> Invoke_o_mbbtombc_l(unsigned int byteValue, _locale_t locale) noexcept
 {
     const auto fn = Resolve_o_mbbtombc_l();
     if (!fn)
     {
         return std::unexpected{ fn.error() };
     }
-    return (*fn)(ch, locale);
+    return (*fn)(byteValue, locale);
 }
-/// @brief Dynamic wrapper for `_o__mbbtype` (ord=1048 | minBuild=26100 | abi=ucrt_o_alias | syswow64Ret=0B).
-using TFn_o_mbbtype = std::int32_t(__cdecl*)(std::uint8_t ch, std::int32_t CType);
+/// @brief Classifies a byte using the type of the preceding byte to distinguish trail bytes. The OneCore entry selects CRT state and dispatches to _mbbtype on build 26340. (ord=1048 | minBuild=26100 | abi=ucrt_o_alias | syswow64Ret=0B)
+using TFn_o_mbbtype = int(__cdecl*)(unsigned char byteValue, int previousType);
 [[nodiscard]] inline std::expected<TFn_o_mbbtype, LoadError> Resolve_o_mbbtype() noexcept
 {
     static std::atomic<void*> s_cache{ nullptr };
     return ResolveLayerExportCached<TFn_o_mbbtype>(s_cache, ModuleName, "_o__mbbtype");
 }
-[[nodiscard]] inline std::expected<std::int32_t, LoadError> Invoke_o_mbbtype(std::uint8_t ch, std::int32_t CType) noexcept
+[[nodiscard]] inline std::expected<int, LoadError> Invoke_o_mbbtype(unsigned char byteValue, int previousType) noexcept
 {
     const auto fn = Resolve_o_mbbtype();
     if (!fn)
     {
         return std::unexpected{ fn.error() };
     }
-    return (*fn)(ch, CType);
+    return (*fn)(byteValue, previousType);
 }
-/// @brief Dynamic wrapper for `_o__mbbtype_l` (ord=1049 | minBuild=26100 | abi=ucrt_o_alias | syswow64Ret=0B).
-using TFn_o_mbbtype_l = std::int32_t(__cdecl*)(std::uint8_t ch, std::int32_t CType, void* locale);
+/// @brief Classifies a byte using the type of the preceding byte to distinguish trail bytes. A null locale uses the current CRT setting. The OneCore entry selects CRT state and dispatches to _mbbtype_l on build 26340. (ord=1049 | minBuild=26100 | abi=ucrt_o_alias | syswow64Ret=0B)
+using TFn_o_mbbtype_l = int(__cdecl*)(unsigned char byteValue, int previousType, _locale_t locale);
 [[nodiscard]] inline std::expected<TFn_o_mbbtype_l, LoadError> Resolve_o_mbbtype_l() noexcept
 {
     static std::atomic<void*> s_cache{ nullptr };
     return ResolveLayerExportCached<TFn_o_mbbtype_l>(s_cache, ModuleName, "_o__mbbtype_l");
 }
-[[nodiscard]] inline std::expected<std::int32_t, LoadError> Invoke_o_mbbtype_l(std::uint8_t ch, std::int32_t CType, void* locale) noexcept
+[[nodiscard]] inline std::expected<int, LoadError> Invoke_o_mbbtype_l(unsigned char byteValue, int previousType, _locale_t locale) noexcept
 {
     const auto fn = Resolve_o_mbbtype_l();
     if (!fn)
     {
         return std::unexpected{ fn.error() };
     }
-    return (*fn)(ch, CType, locale);
+    return (*fn)(byteValue, previousType, locale);
 }
 /// @brief Dynamic wrapper for `_o__mbccpy` (ord=1050 | minBuild=26100 | abi=ucrt_o_alias | syswow64Ret=0B).
 using TFn_o_mbccpy = void(__cdecl*)(std::uint8_t* dst, const std::uint8_t* src);
@@ -19369,21 +19374,21 @@ using TFn_o_mbccpy = void(__cdecl*)(std::uint8_t* dst, const std::uint8_t* src);
     (*fn)(dst, src);
     return {};
 }
-/// @brief Dynamic wrapper for `_o__mbccpy_l` (ord=1051 | minBuild=26100 | abi=ucrt_o_alias | syswow64Ret=0B).
-using TFn_o_mbccpy_l = void(__cdecl*)(std::uint8_t* dst, const std::uint8_t* src, void* locale);
+/// @brief Copies one single-byte or double-byte character without a separate size check. A null locale uses the current CRT setting. The OneCore entry selects CRT state and dispatches to _mbccpy_l on build 26340. (ord=1051 | minBuild=26100 | abi=ucrt_o_alias | syswow64Ret=0B)
+using TFn_o_mbccpy_l = void(__cdecl*)(unsigned char* destination, const unsigned char* source, _locale_t locale);
 [[nodiscard]] inline std::expected<TFn_o_mbccpy_l, LoadError> Resolve_o_mbccpy_l() noexcept
 {
     static std::atomic<void*> s_cache{ nullptr };
     return ResolveLayerExportCached<TFn_o_mbccpy_l>(s_cache, ModuleName, "_o__mbccpy_l");
 }
-[[nodiscard]] inline std::expected<void, LoadError> Invoke_o_mbccpy_l(std::uint8_t* dst, const std::uint8_t* src, void* locale) noexcept
+[[nodiscard]] inline std::expected<void, LoadError> Invoke_o_mbccpy_l(unsigned char* destination, const unsigned char* source, _locale_t locale) noexcept
 {
     const auto fn = Resolve_o_mbccpy_l();
     if (!fn)
     {
         return std::unexpected{ fn.error() };
     }
-    (*fn)(dst, src, locale);
+    (*fn)(destination, source, locale);
     return {};
 }
 /// @brief Dynamic wrapper for `_o__mbccpy_s` (ord=1052 | minBuild=26100 | abi=ucrt_o_alias | syswow64Ret=0B).
@@ -19402,85 +19407,85 @@ using TFn_o_mbccpy_s = std::int32_t(__cdecl*)(std::uint8_t* dst, std::size_t siz
     }
     return (*fn)(dst, sizeInBytes, PCopied, src);
 }
-/// @brief Dynamic wrapper for `_o__mbccpy_s_l` (ord=1053 | minBuild=26100 | abi=ucrt_o_alias | syswow64Ret=0B).
-using TFn_o_mbccpy_s_l = std::int32_t(__cdecl*)(std::uint8_t* dst, std::size_t dstSizeInBytes, std::int32_t* PCopied, const std::uint8_t* src, void* locale);
+/// @brief Copies one encoded character to a bounded destination and optionally reports its byte width. A null locale uses the current CRT setting. The OneCore entry selects CRT state and dispatches to _mbccpy_s_l on build 26340. (ord=1053 | minBuild=26100 | abi=ucrt_o_alias | syswow64Ret=0B)
+using TFn_o_mbccpy_s_l = errno_t(__cdecl*)(unsigned char* destination, std::size_t capacity, int* bytesCopied, const unsigned char* source, _locale_t locale);
 [[nodiscard]] inline std::expected<TFn_o_mbccpy_s_l, LoadError> Resolve_o_mbccpy_s_l() noexcept
 {
     static std::atomic<void*> s_cache{ nullptr };
     return ResolveLayerExportCached<TFn_o_mbccpy_s_l>(s_cache, ModuleName, "_o__mbccpy_s_l");
 }
-[[nodiscard]] inline std::expected<std::int32_t, LoadError> Invoke_o_mbccpy_s_l(std::uint8_t* dst, std::size_t dstSizeInBytes, std::int32_t* PCopied, const std::uint8_t* src, void* locale) noexcept
+[[nodiscard]] inline std::expected<errno_t, LoadError> Invoke_o_mbccpy_s_l(unsigned char* destination, std::size_t capacity, int* bytesCopied, const unsigned char* source, _locale_t locale) noexcept
 {
     const auto fn = Resolve_o_mbccpy_s_l();
     if (!fn)
     {
         return std::unexpected{ fn.error() };
     }
-    return (*fn)(dst, dstSizeInBytes, PCopied, src, locale);
+    return (*fn)(destination, capacity, bytesCopied, source, locale);
 }
-/// @brief Dynamic wrapper for `_o__mbcjistojms` (ord=1054 | minBuild=26100 | abi=ucrt_o_alias | syswow64Ret=0B).
-using TFn_o_mbcjistojms = std::uint32_t(__cdecl*)(std::uint32_t ch);
+/// @brief Converts one packed JIS character to Shift-JIS under Japanese code page 932. The OneCore entry selects CRT state and dispatches to _mbcjistojms on build 26340. (ord=1054 | minBuild=26100 | abi=ucrt_o_alias | syswow64Ret=0B)
+using TFn_o_mbcjistojms = unsigned int(__cdecl*)(unsigned int sourceCode);
 [[nodiscard]] inline std::expected<TFn_o_mbcjistojms, LoadError> Resolve_o_mbcjistojms() noexcept
 {
     static std::atomic<void*> s_cache{ nullptr };
     return ResolveLayerExportCached<TFn_o_mbcjistojms>(s_cache, ModuleName, "_o__mbcjistojms");
 }
-[[nodiscard]] inline std::expected<std::uint32_t, LoadError> Invoke_o_mbcjistojms(std::uint32_t ch) noexcept
+[[nodiscard]] inline std::expected<unsigned int, LoadError> Invoke_o_mbcjistojms(unsigned int sourceCode) noexcept
 {
     const auto fn = Resolve_o_mbcjistojms();
     if (!fn)
     {
         return std::unexpected{ fn.error() };
     }
-    return (*fn)(ch);
+    return (*fn)(sourceCode);
 }
-/// @brief Dynamic wrapper for `_o__mbcjistojms_l` (ord=1055 | minBuild=26100 | abi=ucrt_o_alias | syswow64Ret=0B).
-using TFn_o_mbcjistojms_l = std::uint32_t(__cdecl*)(std::uint32_t ch, void* locale);
+/// @brief Converts one packed JIS character to Shift-JIS under Japanese code page 932. A null locale uses the current CRT setting. The OneCore entry selects CRT state and dispatches to _mbcjistojms_l on build 26340. (ord=1055 | minBuild=26100 | abi=ucrt_o_alias | syswow64Ret=0B)
+using TFn_o_mbcjistojms_l = unsigned int(__cdecl*)(unsigned int sourceCode, _locale_t locale);
 [[nodiscard]] inline std::expected<TFn_o_mbcjistojms_l, LoadError> Resolve_o_mbcjistojms_l() noexcept
 {
     static std::atomic<void*> s_cache{ nullptr };
     return ResolveLayerExportCached<TFn_o_mbcjistojms_l>(s_cache, ModuleName, "_o__mbcjistojms_l");
 }
-[[nodiscard]] inline std::expected<std::uint32_t, LoadError> Invoke_o_mbcjistojms_l(std::uint32_t ch, void* locale) noexcept
+[[nodiscard]] inline std::expected<unsigned int, LoadError> Invoke_o_mbcjistojms_l(unsigned int sourceCode, _locale_t locale) noexcept
 {
     const auto fn = Resolve_o_mbcjistojms_l();
     if (!fn)
     {
         return std::unexpected{ fn.error() };
     }
-    return (*fn)(ch, locale);
+    return (*fn)(sourceCode, locale);
 }
-/// @brief Dynamic wrapper for `_o__mbcjmstojis` (ord=1056 | minBuild=26100 | abi=ucrt_o_alias | syswow64Ret=0B).
-using TFn_o_mbcjmstojis = std::uint32_t(__cdecl*)(std::uint32_t ch);
+/// @brief Converts one packed Shift-JIS character to JIS under Japanese code page 932. The OneCore entry selects CRT state and dispatches to _mbcjmstojis on build 26340. (ord=1056 | minBuild=26100 | abi=ucrt_o_alias | syswow64Ret=0B)
+using TFn_o_mbcjmstojis = unsigned int(__cdecl*)(unsigned int sourceCode);
 [[nodiscard]] inline std::expected<TFn_o_mbcjmstojis, LoadError> Resolve_o_mbcjmstojis() noexcept
 {
     static std::atomic<void*> s_cache{ nullptr };
     return ResolveLayerExportCached<TFn_o_mbcjmstojis>(s_cache, ModuleName, "_o__mbcjmstojis");
 }
-[[nodiscard]] inline std::expected<std::uint32_t, LoadError> Invoke_o_mbcjmstojis(std::uint32_t ch) noexcept
+[[nodiscard]] inline std::expected<unsigned int, LoadError> Invoke_o_mbcjmstojis(unsigned int sourceCode) noexcept
 {
     const auto fn = Resolve_o_mbcjmstojis();
     if (!fn)
     {
         return std::unexpected{ fn.error() };
     }
-    return (*fn)(ch);
+    return (*fn)(sourceCode);
 }
-/// @brief Dynamic wrapper for `_o__mbcjmstojis_l` (ord=1057 | minBuild=26100 | abi=ucrt_o_alias | syswow64Ret=0B).
-using TFn_o_mbcjmstojis_l = std::uint32_t(__cdecl*)(std::uint32_t ch, void* locale);
+/// @brief Converts one packed Shift-JIS character to JIS under Japanese code page 932. A null locale uses the current CRT setting. The OneCore entry selects CRT state and dispatches to _mbcjmstojis_l on build 26340. (ord=1057 | minBuild=26100 | abi=ucrt_o_alias | syswow64Ret=0B)
+using TFn_o_mbcjmstojis_l = unsigned int(__cdecl*)(unsigned int sourceCode, _locale_t locale);
 [[nodiscard]] inline std::expected<TFn_o_mbcjmstojis_l, LoadError> Resolve_o_mbcjmstojis_l() noexcept
 {
     static std::atomic<void*> s_cache{ nullptr };
     return ResolveLayerExportCached<TFn_o_mbcjmstojis_l>(s_cache, ModuleName, "_o__mbcjmstojis_l");
 }
-[[nodiscard]] inline std::expected<std::uint32_t, LoadError> Invoke_o_mbcjmstojis_l(std::uint32_t ch, void* locale) noexcept
+[[nodiscard]] inline std::expected<unsigned int, LoadError> Invoke_o_mbcjmstojis_l(unsigned int sourceCode, _locale_t locale) noexcept
 {
     const auto fn = Resolve_o_mbcjmstojis_l();
     if (!fn)
     {
         return std::unexpected{ fn.error() };
     }
-    return (*fn)(ch, locale);
+    return (*fn)(sourceCode, locale);
 }
 /// @brief Dynamic wrapper for `_o__mbclen` (ord=1058 | minBuild=26100 | abi=ucrt_o_alias | syswow64Ret=0B).
 using TFn_o_mbclen = std::size_t(__cdecl*)(const std::uint8_t* string);
@@ -19498,197 +19503,197 @@ using TFn_o_mbclen = std::size_t(__cdecl*)(const std::uint8_t* string);
     }
     return (*fn)(string);
 }
-/// @brief Dynamic wrapper for `_o__mbclen_l` (ord=1059 | minBuild=26100 | abi=ucrt_o_alias | syswow64Ret=0B).
-using TFn_o_mbclen_l = std::size_t(__cdecl*)(const std::uint8_t* string, void* locale);
+/// @brief Inspects the first code-page character to determine its single-byte or double-byte width. A null locale uses the current CRT setting. The OneCore entry selects CRT state and dispatches to _mbclen_l on build 26340. (ord=1059 | minBuild=26100 | abi=ucrt_o_alias | syswow64Ret=0B)
+using TFn_o_mbclen_l = std::size_t(__cdecl*)(const unsigned char* text, _locale_t locale);
 [[nodiscard]] inline std::expected<TFn_o_mbclen_l, LoadError> Resolve_o_mbclen_l() noexcept
 {
     static std::atomic<void*> s_cache{ nullptr };
     return ResolveLayerExportCached<TFn_o_mbclen_l>(s_cache, ModuleName, "_o__mbclen_l");
 }
-[[nodiscard]] inline std::expected<std::size_t, LoadError> Invoke_o_mbclen_l(const std::uint8_t* string, void* locale) noexcept
+[[nodiscard]] inline std::expected<std::size_t, LoadError> Invoke_o_mbclen_l(const unsigned char* text, _locale_t locale) noexcept
 {
     const auto fn = Resolve_o_mbclen_l();
     if (!fn)
     {
         return std::unexpected{ fn.error() };
     }
-    return (*fn)(string, locale);
+    return (*fn)(text, locale);
 }
-/// @brief Dynamic wrapper for `_o__mbctohira` (ord=1060 | minBuild=26100 | abi=ucrt_o_alias | syswow64Ret=0B).
-using TFn_o_mbctohira = std::uint32_t(__cdecl*)(std::uint32_t ch);
+/// @brief Maps a Shift-JIS katakana code to the corresponding hiragana code. The OneCore entry selects CRT state and dispatches to _mbctohira on build 26340. (ord=1060 | minBuild=26100 | abi=ucrt_o_alias | syswow64Ret=0B)
+using TFn_o_mbctohira = unsigned int(__cdecl*)(unsigned int encodedCharacter);
 [[nodiscard]] inline std::expected<TFn_o_mbctohira, LoadError> Resolve_o_mbctohira() noexcept
 {
     static std::atomic<void*> s_cache{ nullptr };
     return ResolveLayerExportCached<TFn_o_mbctohira>(s_cache, ModuleName, "_o__mbctohira");
 }
-[[nodiscard]] inline std::expected<std::uint32_t, LoadError> Invoke_o_mbctohira(std::uint32_t ch) noexcept
+[[nodiscard]] inline std::expected<unsigned int, LoadError> Invoke_o_mbctohira(unsigned int encodedCharacter) noexcept
 {
     const auto fn = Resolve_o_mbctohira();
     if (!fn)
     {
         return std::unexpected{ fn.error() };
     }
-    return (*fn)(ch);
+    return (*fn)(encodedCharacter);
 }
-/// @brief Dynamic wrapper for `_o__mbctohira_l` (ord=1061 | minBuild=26100 | abi=ucrt_o_alias | syswow64Ret=0B).
-using TFn_o_mbctohira_l = std::uint32_t(__cdecl*)(std::uint32_t ch, void* locale);
+/// @brief Maps a Shift-JIS katakana code to the corresponding hiragana code. A null locale uses the current CRT setting. The OneCore entry selects CRT state and dispatches to _mbctohira_l on build 26340. (ord=1061 | minBuild=26100 | abi=ucrt_o_alias | syswow64Ret=0B)
+using TFn_o_mbctohira_l = unsigned int(__cdecl*)(unsigned int encodedCharacter, _locale_t locale);
 [[nodiscard]] inline std::expected<TFn_o_mbctohira_l, LoadError> Resolve_o_mbctohira_l() noexcept
 {
     static std::atomic<void*> s_cache{ nullptr };
     return ResolveLayerExportCached<TFn_o_mbctohira_l>(s_cache, ModuleName, "_o__mbctohira_l");
 }
-[[nodiscard]] inline std::expected<std::uint32_t, LoadError> Invoke_o_mbctohira_l(std::uint32_t ch, void* locale) noexcept
+[[nodiscard]] inline std::expected<unsigned int, LoadError> Invoke_o_mbctohira_l(unsigned int encodedCharacter, _locale_t locale) noexcept
 {
     const auto fn = Resolve_o_mbctohira_l();
     if (!fn)
     {
         return std::unexpected{ fn.error() };
     }
-    return (*fn)(ch, locale);
+    return (*fn)(encodedCharacter, locale);
 }
-/// @brief Dynamic wrapper for `_o__mbctokata` (ord=1062 | minBuild=26100 | abi=ucrt_o_alias | syswow64Ret=0B).
-using TFn_o_mbctokata = std::uint32_t(__cdecl*)(std::uint32_t ch);
+/// @brief Maps a Shift-JIS hiragana code to the corresponding katakana code. The OneCore entry selects CRT state and dispatches to _mbctokata on build 26340. (ord=1062 | minBuild=26100 | abi=ucrt_o_alias | syswow64Ret=0B)
+using TFn_o_mbctokata = unsigned int(__cdecl*)(unsigned int encodedCharacter);
 [[nodiscard]] inline std::expected<TFn_o_mbctokata, LoadError> Resolve_o_mbctokata() noexcept
 {
     static std::atomic<void*> s_cache{ nullptr };
     return ResolveLayerExportCached<TFn_o_mbctokata>(s_cache, ModuleName, "_o__mbctokata");
 }
-[[nodiscard]] inline std::expected<std::uint32_t, LoadError> Invoke_o_mbctokata(std::uint32_t ch) noexcept
+[[nodiscard]] inline std::expected<unsigned int, LoadError> Invoke_o_mbctokata(unsigned int encodedCharacter) noexcept
 {
     const auto fn = Resolve_o_mbctokata();
     if (!fn)
     {
         return std::unexpected{ fn.error() };
     }
-    return (*fn)(ch);
+    return (*fn)(encodedCharacter);
 }
-/// @brief Dynamic wrapper for `_o__mbctokata_l` (ord=1063 | minBuild=26100 | abi=ucrt_o_alias | syswow64Ret=0B).
-using TFn_o_mbctokata_l = std::uint32_t(__cdecl*)(std::uint32_t ch, void* locale);
+/// @brief Maps a Shift-JIS hiragana code to the corresponding katakana code. A null locale uses the current CRT setting. The OneCore entry selects CRT state and dispatches to _mbctokata_l on build 26340. (ord=1063 | minBuild=26100 | abi=ucrt_o_alias | syswow64Ret=0B)
+using TFn_o_mbctokata_l = unsigned int(__cdecl*)(unsigned int encodedCharacter, _locale_t locale);
 [[nodiscard]] inline std::expected<TFn_o_mbctokata_l, LoadError> Resolve_o_mbctokata_l() noexcept
 {
     static std::atomic<void*> s_cache{ nullptr };
     return ResolveLayerExportCached<TFn_o_mbctokata_l>(s_cache, ModuleName, "_o__mbctokata_l");
 }
-[[nodiscard]] inline std::expected<std::uint32_t, LoadError> Invoke_o_mbctokata_l(std::uint32_t ch, void* locale) noexcept
+[[nodiscard]] inline std::expected<unsigned int, LoadError> Invoke_o_mbctokata_l(unsigned int encodedCharacter, _locale_t locale) noexcept
 {
     const auto fn = Resolve_o_mbctokata_l();
     if (!fn)
     {
         return std::unexpected{ fn.error() };
     }
-    return (*fn)(ch, locale);
+    return (*fn)(encodedCharacter, locale);
 }
-/// @brief Dynamic wrapper for `_o__mbctolower` (ord=1064 | minBuild=26100 | abi=ucrt_o_alias | syswow64Ret=0B).
-using TFn_o_mbctolower = std::uint32_t(__cdecl*)(std::uint32_t ch);
+/// @brief Converts a packed multibyte letter to lowercase in the selected code page. The OneCore entry selects CRT state and dispatches to _mbctolower on build 26340. (ord=1064 | minBuild=26100 | abi=ucrt_o_alias | syswow64Ret=0B)
+using TFn_o_mbctolower = unsigned int(__cdecl*)(unsigned int encodedCharacter);
 [[nodiscard]] inline std::expected<TFn_o_mbctolower, LoadError> Resolve_o_mbctolower() noexcept
 {
     static std::atomic<void*> s_cache{ nullptr };
     return ResolveLayerExportCached<TFn_o_mbctolower>(s_cache, ModuleName, "_o__mbctolower");
 }
-[[nodiscard]] inline std::expected<std::uint32_t, LoadError> Invoke_o_mbctolower(std::uint32_t ch) noexcept
+[[nodiscard]] inline std::expected<unsigned int, LoadError> Invoke_o_mbctolower(unsigned int encodedCharacter) noexcept
 {
     const auto fn = Resolve_o_mbctolower();
     if (!fn)
     {
         return std::unexpected{ fn.error() };
     }
-    return (*fn)(ch);
+    return (*fn)(encodedCharacter);
 }
-/// @brief Dynamic wrapper for `_o__mbctolower_l` (ord=1065 | minBuild=26100 | abi=ucrt_o_alias | syswow64Ret=0B).
-using TFn_o_mbctolower_l = std::uint32_t(__cdecl*)(std::uint32_t ch, void* locale);
+/// @brief Converts a packed multibyte letter to lowercase in the selected code page. A null locale uses the current CRT setting. The OneCore entry selects CRT state and dispatches to _mbctolower_l on build 26340. (ord=1065 | minBuild=26100 | abi=ucrt_o_alias | syswow64Ret=0B)
+using TFn_o_mbctolower_l = unsigned int(__cdecl*)(unsigned int encodedCharacter, _locale_t locale);
 [[nodiscard]] inline std::expected<TFn_o_mbctolower_l, LoadError> Resolve_o_mbctolower_l() noexcept
 {
     static std::atomic<void*> s_cache{ nullptr };
     return ResolveLayerExportCached<TFn_o_mbctolower_l>(s_cache, ModuleName, "_o__mbctolower_l");
 }
-[[nodiscard]] inline std::expected<std::uint32_t, LoadError> Invoke_o_mbctolower_l(std::uint32_t ch, void* locale) noexcept
+[[nodiscard]] inline std::expected<unsigned int, LoadError> Invoke_o_mbctolower_l(unsigned int encodedCharacter, _locale_t locale) noexcept
 {
     const auto fn = Resolve_o_mbctolower_l();
     if (!fn)
     {
         return std::unexpected{ fn.error() };
     }
-    return (*fn)(ch, locale);
+    return (*fn)(encodedCharacter, locale);
 }
-/// @brief Dynamic wrapper for `_o__mbctombb` (ord=1066 | minBuild=26100 | abi=ucrt_o_alias | syswow64Ret=0B).
-using TFn_o_mbctombb = std::uint32_t(__cdecl*)(std::uint32_t ch);
+/// @brief Narrows a packed double-byte character to its single-byte counterpart where one exists. The OneCore entry selects CRT state and dispatches to _mbctombb on build 26340. (ord=1066 | minBuild=26100 | abi=ucrt_o_alias | syswow64Ret=0B)
+using TFn_o_mbctombb = unsigned int(__cdecl*)(unsigned int encodedCharacter);
 [[nodiscard]] inline std::expected<TFn_o_mbctombb, LoadError> Resolve_o_mbctombb() noexcept
 {
     static std::atomic<void*> s_cache{ nullptr };
     return ResolveLayerExportCached<TFn_o_mbctombb>(s_cache, ModuleName, "_o__mbctombb");
 }
-[[nodiscard]] inline std::expected<std::uint32_t, LoadError> Invoke_o_mbctombb(std::uint32_t ch) noexcept
+[[nodiscard]] inline std::expected<unsigned int, LoadError> Invoke_o_mbctombb(unsigned int encodedCharacter) noexcept
 {
     const auto fn = Resolve_o_mbctombb();
     if (!fn)
     {
         return std::unexpected{ fn.error() };
     }
-    return (*fn)(ch);
+    return (*fn)(encodedCharacter);
 }
-/// @brief Dynamic wrapper for `_o__mbctombb_l` (ord=1067 | minBuild=26100 | abi=ucrt_o_alias | syswow64Ret=0B).
-using TFn_o_mbctombb_l = std::uint32_t(__cdecl*)(std::uint32_t ch, void* locale);
+/// @brief Narrows a packed double-byte character to its single-byte counterpart where one exists. A null locale uses the current CRT setting. The OneCore entry selects CRT state and dispatches to _mbctombb_l on build 26340. (ord=1067 | minBuild=26100 | abi=ucrt_o_alias | syswow64Ret=0B)
+using TFn_o_mbctombb_l = unsigned int(__cdecl*)(unsigned int encodedCharacter, _locale_t locale);
 [[nodiscard]] inline std::expected<TFn_o_mbctombb_l, LoadError> Resolve_o_mbctombb_l() noexcept
 {
     static std::atomic<void*> s_cache{ nullptr };
     return ResolveLayerExportCached<TFn_o_mbctombb_l>(s_cache, ModuleName, "_o__mbctombb_l");
 }
-[[nodiscard]] inline std::expected<std::uint32_t, LoadError> Invoke_o_mbctombb_l(std::uint32_t ch, void* locale) noexcept
+[[nodiscard]] inline std::expected<unsigned int, LoadError> Invoke_o_mbctombb_l(unsigned int encodedCharacter, _locale_t locale) noexcept
 {
     const auto fn = Resolve_o_mbctombb_l();
     if (!fn)
     {
         return std::unexpected{ fn.error() };
     }
-    return (*fn)(ch, locale);
+    return (*fn)(encodedCharacter, locale);
 }
-/// @brief Dynamic wrapper for `_o__mbctoupper` (ord=1068 | minBuild=26100 | abi=ucrt_o_alias | syswow64Ret=0B).
-using TFn_o_mbctoupper = std::uint32_t(__cdecl*)(std::uint32_t ch);
+/// @brief Converts a packed multibyte letter to uppercase in the selected code page. The OneCore entry selects CRT state and dispatches to _mbctoupper on build 26340. (ord=1068 | minBuild=26100 | abi=ucrt_o_alias | syswow64Ret=0B)
+using TFn_o_mbctoupper = unsigned int(__cdecl*)(unsigned int encodedCharacter);
 [[nodiscard]] inline std::expected<TFn_o_mbctoupper, LoadError> Resolve_o_mbctoupper() noexcept
 {
     static std::atomic<void*> s_cache{ nullptr };
     return ResolveLayerExportCached<TFn_o_mbctoupper>(s_cache, ModuleName, "_o__mbctoupper");
 }
-[[nodiscard]] inline std::expected<std::uint32_t, LoadError> Invoke_o_mbctoupper(std::uint32_t ch) noexcept
+[[nodiscard]] inline std::expected<unsigned int, LoadError> Invoke_o_mbctoupper(unsigned int encodedCharacter) noexcept
 {
     const auto fn = Resolve_o_mbctoupper();
     if (!fn)
     {
         return std::unexpected{ fn.error() };
     }
-    return (*fn)(ch);
+    return (*fn)(encodedCharacter);
 }
-/// @brief Dynamic wrapper for `_o__mbctoupper_l` (ord=1069 | minBuild=26100 | abi=ucrt_o_alias | syswow64Ret=0B).
-using TFn_o_mbctoupper_l = std::uint32_t(__cdecl*)(std::uint32_t ch, void* locale);
+/// @brief Converts a packed multibyte letter to uppercase in the selected code page. A null locale uses the current CRT setting. The OneCore entry selects CRT state and dispatches to _mbctoupper_l on build 26340. (ord=1069 | minBuild=26100 | abi=ucrt_o_alias | syswow64Ret=0B)
+using TFn_o_mbctoupper_l = unsigned int(__cdecl*)(unsigned int encodedCharacter, _locale_t locale);
 [[nodiscard]] inline std::expected<TFn_o_mbctoupper_l, LoadError> Resolve_o_mbctoupper_l() noexcept
 {
     static std::atomic<void*> s_cache{ nullptr };
     return ResolveLayerExportCached<TFn_o_mbctoupper_l>(s_cache, ModuleName, "_o__mbctoupper_l");
 }
-[[nodiscard]] inline std::expected<std::uint32_t, LoadError> Invoke_o_mbctoupper_l(std::uint32_t ch, void* locale) noexcept
+[[nodiscard]] inline std::expected<unsigned int, LoadError> Invoke_o_mbctoupper_l(unsigned int encodedCharacter, _locale_t locale) noexcept
 {
     const auto fn = Resolve_o_mbctoupper_l();
     if (!fn)
     {
         return std::unexpected{ fn.error() };
     }
-    return (*fn)(ch, locale);
+    return (*fn)(encodedCharacter, locale);
 }
-/// @brief Dynamic wrapper for `_o__mblen_l` (ord=1070 | minBuild=26100 | abi=ucrt_o_alias | syswow64Ret=0B).
-using TFn_o_mblen_l = std::int32_t(__cdecl*)(const char* ch, std::size_t maxCount, void* locale);
+/// @brief Determines the length in bytes of the next multibyte character within a bound. A null locale uses the current CRT setting. The OneCore entry selects CRT state and dispatches to _mblen_l on build 26340. (ord=1070 | minBuild=26100 | abi=ucrt_o_alias | syswow64Ret=0B)
+using TFn_o_mblen_l = int(__cdecl*)(const char* source, std::size_t available, _locale_t locale);
 [[nodiscard]] inline std::expected<TFn_o_mblen_l, LoadError> Resolve_o_mblen_l() noexcept
 {
     static std::atomic<void*> s_cache{ nullptr };
     return ResolveLayerExportCached<TFn_o_mblen_l>(s_cache, ModuleName, "_o__mblen_l");
 }
-[[nodiscard]] inline std::expected<std::int32_t, LoadError> Invoke_o_mblen_l(const char* ch, std::size_t maxCount, void* locale) noexcept
+[[nodiscard]] inline std::expected<int, LoadError> Invoke_o_mblen_l(const char* source, std::size_t available, _locale_t locale) noexcept
 {
     const auto fn = Resolve_o_mblen_l();
     if (!fn)
     {
         return std::unexpected{ fn.error() };
     }
-    return (*fn)(ch, maxCount, locale);
+    return (*fn)(source, available, locale);
 }
 /// @brief Dynamic wrapper for `_o__mbsbtype` (ord=1071 | minBuild=26100 | abi=ucrt_o_alias | syswow64Ret=0B).
 using TFn_o_mbsbtype = std::int32_t(__cdecl*)(const std::uint8_t* str, std::size_t pos);
@@ -19706,21 +19711,21 @@ using TFn_o_mbsbtype = std::int32_t(__cdecl*)(const std::uint8_t* str, std::size
     }
     return (*fn)(str, pos);
 }
-/// @brief Dynamic wrapper for `_o__mbsbtype_l` (ord=1072 | minBuild=26100 | abi=ucrt_o_alias | syswow64Ret=0B).
-using TFn_o_mbsbtype_l = std::int32_t(__cdecl*)(const std::uint8_t* str, std::size_t pos, void* locale);
+/// @brief Scans a multibyte string to classify the byte at a zero-based offset in its original context. A null locale uses the current CRT setting. The OneCore entry selects CRT state and dispatches to _mbsbtype_l on build 26340. (ord=1072 | minBuild=26100 | abi=ucrt_o_alias | syswow64Ret=0B)
+using TFn_o_mbsbtype_l = int(__cdecl*)(const unsigned char* text, std::size_t offset, _locale_t locale);
 [[nodiscard]] inline std::expected<TFn_o_mbsbtype_l, LoadError> Resolve_o_mbsbtype_l() noexcept
 {
     static std::atomic<void*> s_cache{ nullptr };
     return ResolveLayerExportCached<TFn_o_mbsbtype_l>(s_cache, ModuleName, "_o__mbsbtype_l");
 }
-[[nodiscard]] inline std::expected<std::int32_t, LoadError> Invoke_o_mbsbtype_l(const std::uint8_t* str, std::size_t pos, void* locale) noexcept
+[[nodiscard]] inline std::expected<int, LoadError> Invoke_o_mbsbtype_l(const unsigned char* text, std::size_t offset, _locale_t locale) noexcept
 {
     const auto fn = Resolve_o_mbsbtype_l();
     if (!fn)
     {
         return std::unexpected{ fn.error() };
     }
-    return (*fn)(str, pos, locale);
+    return (*fn)(text, offset, locale);
 }
 /// @brief Dynamic wrapper for `_o__mbscat_s` (ord=1073 | minBuild=26100 | abi=ucrt_o_alias | syswow64Ret=0B).
 using TFn_o_mbscat_s = std::int32_t(__cdecl*)(std::uint8_t* dst, std::size_t sizeInBytes, const std::uint8_t* src);
@@ -19738,21 +19743,21 @@ using TFn_o_mbscat_s = std::int32_t(__cdecl*)(std::uint8_t* dst, std::size_t siz
     }
     return (*fn)(dst, sizeInBytes, src);
 }
-/// @brief Dynamic wrapper for `_o__mbscat_s_l` (ord=1074 | minBuild=26100 | abi=ucrt_o_alias | syswow64Ret=0B).
-using TFn_o_mbscat_s_l = std::int32_t(__cdecl*)(std::uint8_t* dst, std::size_t dstSizeInBytes, const std::uint8_t* src, void* locale);
+/// @brief Appends multibyte text after the existing destination string. A null locale uses the current CRT setting. The OneCore entry selects CRT state and dispatches to _mbscat_s_l on build 26340. (ord=1074 | minBuild=26100 | abi=ucrt_o_alias | syswow64Ret=0B)
+using TFn_o_mbscat_s_l = errno_t(__cdecl*)(unsigned char* destination, std::size_t capacity, const unsigned char* source, _locale_t locale);
 [[nodiscard]] inline std::expected<TFn_o_mbscat_s_l, LoadError> Resolve_o_mbscat_s_l() noexcept
 {
     static std::atomic<void*> s_cache{ nullptr };
     return ResolveLayerExportCached<TFn_o_mbscat_s_l>(s_cache, ModuleName, "_o__mbscat_s_l");
 }
-[[nodiscard]] inline std::expected<std::int32_t, LoadError> Invoke_o_mbscat_s_l(std::uint8_t* dst, std::size_t dstSizeInBytes, const std::uint8_t* src, void* locale) noexcept
+[[nodiscard]] inline std::expected<errno_t, LoadError> Invoke_o_mbscat_s_l(unsigned char* destination, std::size_t capacity, const unsigned char* source, _locale_t locale) noexcept
 {
     const auto fn = Resolve_o_mbscat_s_l();
     if (!fn)
     {
         return std::unexpected{ fn.error() };
     }
-    return (*fn)(dst, dstSizeInBytes, src, locale);
+    return (*fn)(destination, capacity, source, locale);
 }
 /// @brief Dynamic wrapper for `_o__mbschr` (ord=1075 | minBuild=26100 | abi=ucrt_o_alias | syswow64Ret=0B).
 using TFn_o_mbschr = void*(__cdecl*)(const std::uint8_t* str, std::uint32_t ch);
@@ -19770,21 +19775,21 @@ using TFn_o_mbschr = void*(__cdecl*)(const std::uint8_t* str, std::uint32_t ch);
     }
     return (*fn)(str, ch);
 }
-/// @brief Dynamic wrapper for `_o__mbschr_l` (ord=1076 | minBuild=26100 | abi=ucrt_o_alias | syswow64Ret=0B).
-using TFn_o_mbschr_l = void*(__cdecl*)(const std::uint8_t* str, std::uint32_t ch, void* locale);
+/// @brief Searches at multibyte character boundaries for the first occurrence of a packed character. A null locale uses the current CRT setting. The OneCore entry selects CRT state and dispatches to _mbschr_l on build 26340. (ord=1076 | minBuild=26100 | abi=ucrt_o_alias | syswow64Ret=0B)
+using TFn_o_mbschr_l = const unsigned char*(__cdecl*)(const unsigned char* text, unsigned int encodedCharacter, _locale_t locale);
 [[nodiscard]] inline std::expected<TFn_o_mbschr_l, LoadError> Resolve_o_mbschr_l() noexcept
 {
     static std::atomic<void*> s_cache{ nullptr };
     return ResolveLayerExportCached<TFn_o_mbschr_l>(s_cache, ModuleName, "_o__mbschr_l");
 }
-[[nodiscard]] inline std::expected<void*, LoadError> Invoke_o_mbschr_l(const std::uint8_t* str, std::uint32_t ch, void* locale) noexcept
+[[nodiscard]] inline std::expected<const unsigned char*, LoadError> Invoke_o_mbschr_l(const unsigned char* text, unsigned int encodedCharacter, _locale_t locale) noexcept
 {
     const auto fn = Resolve_o_mbschr_l();
     if (!fn)
     {
         return std::unexpected{ fn.error() };
     }
-    return (*fn)(str, ch, locale);
+    return (*fn)(text, encodedCharacter, locale);
 }
 /// @brief Dynamic wrapper for `_o__mbscmp` (ord=1077 | minBuild=26100 | abi=ucrt_o_alias | syswow64Ret=0B).
 using TFn_o_mbscmp = std::int32_t(__cdecl*)(const std::uint8_t* str1, const std::uint8_t* str2);
@@ -19802,21 +19807,21 @@ using TFn_o_mbscmp = std::int32_t(__cdecl*)(const std::uint8_t* str1, const std:
     }
     return (*fn)(str1, str2);
 }
-/// @brief Dynamic wrapper for `_o__mbscmp_l` (ord=1078 | minBuild=26100 | abi=ucrt_o_alias | syswow64Ret=0B).
-using TFn_o_mbscmp_l = std::int32_t(__cdecl*)(const std::uint8_t* str1, const std::uint8_t* str2, void* locale);
+/// @brief Compares two multibyte strings by character code order with case preserved. A null locale uses the current CRT setting. The OneCore entry selects CRT state and dispatches to _mbscmp_l on build 26340. (ord=1078 | minBuild=26100 | abi=ucrt_o_alias | syswow64Ret=0B)
+using TFn_o_mbscmp_l = int(__cdecl*)(const unsigned char* left, const unsigned char* right, _locale_t locale);
 [[nodiscard]] inline std::expected<TFn_o_mbscmp_l, LoadError> Resolve_o_mbscmp_l() noexcept
 {
     static std::atomic<void*> s_cache{ nullptr };
     return ResolveLayerExportCached<TFn_o_mbscmp_l>(s_cache, ModuleName, "_o__mbscmp_l");
 }
-[[nodiscard]] inline std::expected<std::int32_t, LoadError> Invoke_o_mbscmp_l(const std::uint8_t* str1, const std::uint8_t* str2, void* locale) noexcept
+[[nodiscard]] inline std::expected<int, LoadError> Invoke_o_mbscmp_l(const unsigned char* left, const unsigned char* right, _locale_t locale) noexcept
 {
     const auto fn = Resolve_o_mbscmp_l();
     if (!fn)
     {
         return std::unexpected{ fn.error() };
     }
-    return (*fn)(str1, str2, locale);
+    return (*fn)(left, right, locale);
 }
 /// @brief Dynamic wrapper for `_o__mbscoll` (ord=1079 | minBuild=26100 | abi=ucrt_o_alias | syswow64Ret=0B).
 using TFn_o_mbscoll = std::int32_t(__cdecl*)(const std::uint8_t* str1, const std::uint8_t* str2);
@@ -19834,21 +19839,21 @@ using TFn_o_mbscoll = std::int32_t(__cdecl*)(const std::uint8_t* str1, const std
     }
     return (*fn)(str1, str2);
 }
-/// @brief Dynamic wrapper for `_o__mbscoll_l` (ord=1080 | minBuild=26100 | abi=ucrt_o_alias | syswow64Ret=0B).
-using TFn_o_mbscoll_l = std::int32_t(__cdecl*)(const std::uint8_t* str1, const std::uint8_t* str2, void* locale);
+/// @brief Compares two multibyte strings by the locale's collation weights with case preserved. A null locale uses the current CRT setting. The OneCore entry selects CRT state and dispatches to _mbscoll_l on build 26340. (ord=1080 | minBuild=26100 | abi=ucrt_o_alias | syswow64Ret=0B)
+using TFn_o_mbscoll_l = int(__cdecl*)(const unsigned char* left, const unsigned char* right, _locale_t locale);
 [[nodiscard]] inline std::expected<TFn_o_mbscoll_l, LoadError> Resolve_o_mbscoll_l() noexcept
 {
     static std::atomic<void*> s_cache{ nullptr };
     return ResolveLayerExportCached<TFn_o_mbscoll_l>(s_cache, ModuleName, "_o__mbscoll_l");
 }
-[[nodiscard]] inline std::expected<std::int32_t, LoadError> Invoke_o_mbscoll_l(const std::uint8_t* str1, const std::uint8_t* str2, void* locale) noexcept
+[[nodiscard]] inline std::expected<int, LoadError> Invoke_o_mbscoll_l(const unsigned char* left, const unsigned char* right, _locale_t locale) noexcept
 {
     const auto fn = Resolve_o_mbscoll_l();
     if (!fn)
     {
         return std::unexpected{ fn.error() };
     }
-    return (*fn)(str1, str2, locale);
+    return (*fn)(left, right, locale);
 }
 /// @brief Dynamic wrapper for `_o__mbscpy_s` (ord=1081 | minBuild=26100 | abi=ucrt_o_alias | syswow64Ret=0B).
 using TFn_o_mbscpy_s = std::int32_t(__cdecl*)(std::uint8_t* dst, std::size_t sizeInBytes, const std::uint8_t* src);
@@ -19866,21 +19871,21 @@ using TFn_o_mbscpy_s = std::int32_t(__cdecl*)(std::uint8_t* dst, std::size_t siz
     }
     return (*fn)(dst, sizeInBytes, src);
 }
-/// @brief Dynamic wrapper for `_o__mbscpy_s_l` (ord=1082 | minBuild=26100 | abi=ucrt_o_alias | syswow64Ret=0B).
-using TFn_o_mbscpy_s_l = std::int32_t(__cdecl*)(std::uint8_t* dst, std::size_t dstSizeInBytes, const std::uint8_t* src, void* locale);
+/// @brief Copies multibyte text into a bounded buffer. A null locale uses the current CRT setting. The OneCore entry selects CRT state and dispatches to _mbscpy_s_l on build 26340. (ord=1082 | minBuild=26100 | abi=ucrt_o_alias | syswow64Ret=0B)
+using TFn_o_mbscpy_s_l = errno_t(__cdecl*)(unsigned char* destination, std::size_t capacity, const unsigned char* source, _locale_t locale);
 [[nodiscard]] inline std::expected<TFn_o_mbscpy_s_l, LoadError> Resolve_o_mbscpy_s_l() noexcept
 {
     static std::atomic<void*> s_cache{ nullptr };
     return ResolveLayerExportCached<TFn_o_mbscpy_s_l>(s_cache, ModuleName, "_o__mbscpy_s_l");
 }
-[[nodiscard]] inline std::expected<std::int32_t, LoadError> Invoke_o_mbscpy_s_l(std::uint8_t* dst, std::size_t dstSizeInBytes, const std::uint8_t* src, void* locale) noexcept
+[[nodiscard]] inline std::expected<errno_t, LoadError> Invoke_o_mbscpy_s_l(unsigned char* destination, std::size_t capacity, const unsigned char* source, _locale_t locale) noexcept
 {
     const auto fn = Resolve_o_mbscpy_s_l();
     if (!fn)
     {
         return std::unexpected{ fn.error() };
     }
-    return (*fn)(dst, dstSizeInBytes, src, locale);
+    return (*fn)(destination, capacity, source, locale);
 }
 /// @brief Dynamic wrapper for `_o__mbscspn` (ord=1083 | minBuild=26100 | abi=ucrt_o_alias | syswow64Ret=0B).
 using TFn_o_mbscspn = std::size_t(__cdecl*)(const std::uint8_t* string, const std::uint8_t* control);
@@ -19898,21 +19903,21 @@ using TFn_o_mbscspn = std::size_t(__cdecl*)(const std::uint8_t* string, const st
     }
     return (*fn)(string, control);
 }
-/// @brief Dynamic wrapper for `_o__mbscspn_l` (ord=1084 | minBuild=26100 | abi=ucrt_o_alias | syswow64Ret=0B).
-using TFn_o_mbscspn_l = std::size_t(__cdecl*)(const std::uint8_t* string, const std::uint8_t* control, void* locale);
+/// @brief Measures the initial run of multibyte characters outside a supplied set. A null locale uses the current CRT setting. The OneCore entry selects CRT state and dispatches to _mbscspn_l on build 26340. (ord=1084 | minBuild=26100 | abi=ucrt_o_alias | syswow64Ret=0B)
+using TFn_o_mbscspn_l = std::size_t(__cdecl*)(const unsigned char* text, const unsigned char* characterSet, _locale_t locale);
 [[nodiscard]] inline std::expected<TFn_o_mbscspn_l, LoadError> Resolve_o_mbscspn_l() noexcept
 {
     static std::atomic<void*> s_cache{ nullptr };
     return ResolveLayerExportCached<TFn_o_mbscspn_l>(s_cache, ModuleName, "_o__mbscspn_l");
 }
-[[nodiscard]] inline std::expected<std::size_t, LoadError> Invoke_o_mbscspn_l(const std::uint8_t* string, const std::uint8_t* control, void* locale) noexcept
+[[nodiscard]] inline std::expected<std::size_t, LoadError> Invoke_o_mbscspn_l(const unsigned char* text, const unsigned char* characterSet, _locale_t locale) noexcept
 {
     const auto fn = Resolve_o_mbscspn_l();
     if (!fn)
     {
         return std::unexpected{ fn.error() };
     }
-    return (*fn)(string, control, locale);
+    return (*fn)(text, characterSet, locale);
 }
 /// @brief Dynamic wrapper for `_o__mbsdec` (ord=1085 | minBuild=26100 | abi=ucrt_o_alias | syswow64Ret=0B).
 using TFn_o_mbsdec = std::uint8_t*(__cdecl*)(const std::uint8_t* start, const std::uint8_t* pos);
@@ -19930,21 +19935,21 @@ using TFn_o_mbsdec = std::uint8_t*(__cdecl*)(const std::uint8_t* start, const st
     }
     return (*fn)(start, pos);
 }
-/// @brief Dynamic wrapper for `_o__mbsdec_l` (ord=1086 | minBuild=26100 | abi=ucrt_o_alias | syswow64Ret=0B).
-using TFn_o_mbsdec_l = std::uint8_t*(__cdecl*)(const std::uint8_t* start, const std::uint8_t* pos, void* locale);
+/// @brief Locates the preceding multibyte character by walking forward from the start of the string. A null locale uses the current CRT setting. The OneCore entry selects CRT state and dispatches to _mbsdec_l on build 26340. (ord=1086 | minBuild=26100 | abi=ucrt_o_alias | syswow64Ret=0B)
+using TFn_o_mbsdec_l = unsigned char*(__cdecl*)(const unsigned char* text, const unsigned char* position, _locale_t locale);
 [[nodiscard]] inline std::expected<TFn_o_mbsdec_l, LoadError> Resolve_o_mbsdec_l() noexcept
 {
     static std::atomic<void*> s_cache{ nullptr };
     return ResolveLayerExportCached<TFn_o_mbsdec_l>(s_cache, ModuleName, "_o__mbsdec_l");
 }
-[[nodiscard]] inline std::expected<std::uint8_t*, LoadError> Invoke_o_mbsdec_l(const std::uint8_t* start, const std::uint8_t* pos, void* locale) noexcept
+[[nodiscard]] inline std::expected<unsigned char*, LoadError> Invoke_o_mbsdec_l(const unsigned char* text, const unsigned char* position, _locale_t locale) noexcept
 {
     const auto fn = Resolve_o_mbsdec_l();
     if (!fn)
     {
         return std::unexpected{ fn.error() };
     }
-    return (*fn)(start, pos, locale);
+    return (*fn)(text, position, locale);
 }
 /// @brief Dynamic wrapper for `_o__mbsicmp` (ord=1087 | minBuild=26100 | abi=ucrt_o_alias | syswow64Ret=0B).
 using TFn_o_mbsicmp = std::int32_t(__cdecl*)(const std::uint8_t* str1, const std::uint8_t* str2);
@@ -19962,21 +19967,21 @@ using TFn_o_mbsicmp = std::int32_t(__cdecl*)(const std::uint8_t* str1, const std
     }
     return (*fn)(str1, str2);
 }
-/// @brief Dynamic wrapper for `_o__mbsicmp_l` (ord=1088 | minBuild=26100 | abi=ucrt_o_alias | syswow64Ret=0B).
-using TFn_o_mbsicmp_l = std::int32_t(__cdecl*)(const std::uint8_t* str1, const std::uint8_t* str2, void* locale);
+/// @brief Compares two multibyte strings by character code order after folding case. A null locale uses the current CRT setting. The OneCore entry selects CRT state and dispatches to _mbsicmp_l on build 26340. (ord=1088 | minBuild=26100 | abi=ucrt_o_alias | syswow64Ret=0B)
+using TFn_o_mbsicmp_l = int(__cdecl*)(const unsigned char* left, const unsigned char* right, _locale_t locale);
 [[nodiscard]] inline std::expected<TFn_o_mbsicmp_l, LoadError> Resolve_o_mbsicmp_l() noexcept
 {
     static std::atomic<void*> s_cache{ nullptr };
     return ResolveLayerExportCached<TFn_o_mbsicmp_l>(s_cache, ModuleName, "_o__mbsicmp_l");
 }
-[[nodiscard]] inline std::expected<std::int32_t, LoadError> Invoke_o_mbsicmp_l(const std::uint8_t* str1, const std::uint8_t* str2, void* locale) noexcept
+[[nodiscard]] inline std::expected<int, LoadError> Invoke_o_mbsicmp_l(const unsigned char* left, const unsigned char* right, _locale_t locale) noexcept
 {
     const auto fn = Resolve_o_mbsicmp_l();
     if (!fn)
     {
         return std::unexpected{ fn.error() };
     }
-    return (*fn)(str1, str2, locale);
+    return (*fn)(left, right, locale);
 }
 /// @brief Dynamic wrapper for `_o__mbsicoll` (ord=1089 | minBuild=26100 | abi=ucrt_o_alias | syswow64Ret=0B).
 using TFn_o_mbsicoll = std::int32_t(__cdecl*)(const std::uint8_t* str1, const std::uint8_t* str2);
@@ -19994,21 +19999,21 @@ using TFn_o_mbsicoll = std::int32_t(__cdecl*)(const std::uint8_t* str1, const st
     }
     return (*fn)(str1, str2);
 }
-/// @brief Dynamic wrapper for `_o__mbsicoll_l` (ord=1090 | minBuild=26100 | abi=ucrt_o_alias | syswow64Ret=0B).
-using TFn_o_mbsicoll_l = std::int32_t(__cdecl*)(const std::uint8_t* str1, const std::uint8_t* str2, void* locale);
+/// @brief Compares two multibyte strings by the locale's collation weights after folding case. A null locale uses the current CRT setting. The OneCore entry selects CRT state and dispatches to _mbsicoll_l on build 26340. (ord=1090 | minBuild=26100 | abi=ucrt_o_alias | syswow64Ret=0B)
+using TFn_o_mbsicoll_l = int(__cdecl*)(const unsigned char* left, const unsigned char* right, _locale_t locale);
 [[nodiscard]] inline std::expected<TFn_o_mbsicoll_l, LoadError> Resolve_o_mbsicoll_l() noexcept
 {
     static std::atomic<void*> s_cache{ nullptr };
     return ResolveLayerExportCached<TFn_o_mbsicoll_l>(s_cache, ModuleName, "_o__mbsicoll_l");
 }
-[[nodiscard]] inline std::expected<std::int32_t, LoadError> Invoke_o_mbsicoll_l(const std::uint8_t* str1, const std::uint8_t* str2, void* locale) noexcept
+[[nodiscard]] inline std::expected<int, LoadError> Invoke_o_mbsicoll_l(const unsigned char* left, const unsigned char* right, _locale_t locale) noexcept
 {
     const auto fn = Resolve_o_mbsicoll_l();
     if (!fn)
     {
         return std::unexpected{ fn.error() };
     }
-    return (*fn)(str1, str2, locale);
+    return (*fn)(left, right, locale);
 }
 /// @brief Dynamic wrapper for `_o__mbsinc` (ord=1091 | minBuild=26100 | abi=ucrt_o_alias | syswow64Ret=0B).
 using TFn_o_mbsinc = std::uint8_t*(__cdecl*)(const std::uint8_t* ptr);
@@ -20026,21 +20031,21 @@ using TFn_o_mbsinc = std::uint8_t*(__cdecl*)(const std::uint8_t* ptr);
     }
     return (*fn)(ptr);
 }
-/// @brief Dynamic wrapper for `_o__mbsinc_l` (ord=1092 | minBuild=26100 | abi=ucrt_o_alias | syswow64Ret=0B).
-using TFn_o_mbsinc_l = std::uint8_t*(__cdecl*)(const std::uint8_t* ptr, void* locale);
+/// @brief Advances a multibyte string pointer by one character. A null locale uses the current CRT setting. The OneCore entry selects CRT state and dispatches to _mbsinc_l on build 26340. (ord=1092 | minBuild=26100 | abi=ucrt_o_alias | syswow64Ret=0B)
+using TFn_o_mbsinc_l = unsigned char*(__cdecl*)(const unsigned char* text, _locale_t locale);
 [[nodiscard]] inline std::expected<TFn_o_mbsinc_l, LoadError> Resolve_o_mbsinc_l() noexcept
 {
     static std::atomic<void*> s_cache{ nullptr };
     return ResolveLayerExportCached<TFn_o_mbsinc_l>(s_cache, ModuleName, "_o__mbsinc_l");
 }
-[[nodiscard]] inline std::expected<std::uint8_t*, LoadError> Invoke_o_mbsinc_l(const std::uint8_t* ptr, void* locale) noexcept
+[[nodiscard]] inline std::expected<unsigned char*, LoadError> Invoke_o_mbsinc_l(const unsigned char* text, _locale_t locale) noexcept
 {
     const auto fn = Resolve_o_mbsinc_l();
     if (!fn)
     {
         return std::unexpected{ fn.error() };
     }
-    return (*fn)(ptr, locale);
+    return (*fn)(text, locale);
 }
 /// @brief Dynamic wrapper for `_o__mbslen` (ord=1093 | minBuild=26100 | abi=ucrt_o_alias | syswow64Ret=0B).
 using TFn_o_mbslen = std::size_t(__cdecl*)(const std::uint8_t* string);
@@ -20058,21 +20063,21 @@ using TFn_o_mbslen = std::size_t(__cdecl*)(const std::uint8_t* string);
     }
     return (*fn)(string);
 }
-/// @brief Dynamic wrapper for `_o__mbslen_l` (ord=1094 | minBuild=26100 | abi=ucrt_o_alias | syswow64Ret=0B).
-using TFn_o_mbslen_l = std::size_t(__cdecl*)(const std::uint8_t* string, void* locale);
+/// @brief Counts multibyte characters up to the terminating null. A null locale uses the current CRT setting. The OneCore entry selects CRT state and dispatches to _mbslen_l on build 26340. (ord=1094 | minBuild=26100 | abi=ucrt_o_alias | syswow64Ret=0B)
+using TFn_o_mbslen_l = std::size_t(__cdecl*)(const unsigned char* text, _locale_t locale);
 [[nodiscard]] inline std::expected<TFn_o_mbslen_l, LoadError> Resolve_o_mbslen_l() noexcept
 {
     static std::atomic<void*> s_cache{ nullptr };
     return ResolveLayerExportCached<TFn_o_mbslen_l>(s_cache, ModuleName, "_o__mbslen_l");
 }
-[[nodiscard]] inline std::expected<std::size_t, LoadError> Invoke_o_mbslen_l(const std::uint8_t* string, void* locale) noexcept
+[[nodiscard]] inline std::expected<std::size_t, LoadError> Invoke_o_mbslen_l(const unsigned char* text, _locale_t locale) noexcept
 {
     const auto fn = Resolve_o_mbslen_l();
     if (!fn)
     {
         return std::unexpected{ fn.error() };
     }
-    return (*fn)(string, locale);
+    return (*fn)(text, locale);
 }
 /// @brief Official Microsoft Build 26340 PDB LF_FUNC_ID (ucrtbased.pdb). (ord=1095 | minBuild=26100 | abi=pdb_ipi_verified | syswow64Ret=0B)
 using TFn_o_mbslwr = std::uint8_t*(__cdecl*)(std::uint8_t* outputBytes);
@@ -20122,21 +20127,21 @@ using TFn_o_mbslwr_s = std::int32_t(__cdecl*)(std::uint8_t* string, std::size_t 
     }
     return (*fn)(string, sizeInBytes);
 }
-/// @brief Dynamic wrapper for `_o__mbslwr_s_l` (ord=1098 | minBuild=26100 | abi=ucrt_o_alias | syswow64Ret=0B).
-using TFn_o_mbslwr_s_l = std::int32_t(__cdecl*)(std::uint8_t* string, std::size_t sizeInBytes, void* locale);
+/// @brief Converts a writable multibyte string to lowercase in place using the selected locale. A null locale uses the current CRT setting. The OneCore entry selects CRT state and dispatches to _mbslwr_s_l on build 26340. (ord=1098 | minBuild=26100 | abi=ucrt_o_alias | syswow64Ret=0B)
+using TFn_o_mbslwr_s_l = errno_t(__cdecl*)(unsigned char* text, std::size_t capacity, _locale_t locale);
 [[nodiscard]] inline std::expected<TFn_o_mbslwr_s_l, LoadError> Resolve_o_mbslwr_s_l() noexcept
 {
     static std::atomic<void*> s_cache{ nullptr };
     return ResolveLayerExportCached<TFn_o_mbslwr_s_l>(s_cache, ModuleName, "_o__mbslwr_s_l");
 }
-[[nodiscard]] inline std::expected<std::int32_t, LoadError> Invoke_o_mbslwr_s_l(std::uint8_t* string, std::size_t sizeInBytes, void* locale) noexcept
+[[nodiscard]] inline std::expected<errno_t, LoadError> Invoke_o_mbslwr_s_l(unsigned char* text, std::size_t capacity, _locale_t locale) noexcept
 {
     const auto fn = Resolve_o_mbslwr_s_l();
     if (!fn)
     {
         return std::unexpected{ fn.error() };
     }
-    return (*fn)(string, sizeInBytes, locale);
+    return (*fn)(text, capacity, locale);
 }
 /// @brief Official Microsoft Build 26340 PDB LF_FUNC_ID (ucrtbased.pdb). (ord=1099 | minBuild=26100 | abi=pdb_ipi_verified | syswow64Ret=0B)
 using TFn_o_mbsnbcat = std::uint8_t*(__cdecl*)(std::uint8_t* outputBytes, const std::uint8_t* inputBytes, std::size_t count);
@@ -20186,21 +20191,21 @@ using TFn_o_mbsnbcat_s = std::int32_t(__cdecl*)(std::uint8_t* dst, std::size_t s
     }
     return (*fn)(dst, sizeInBytes, src, maxCount);
 }
-/// @brief Dynamic wrapper for `_o__mbsnbcat_s_l` (ord=1102 | minBuild=26100 | abi=ucrt_o_alias | syswow64Ret=0B).
-using TFn_o_mbsnbcat_s_l = std::int32_t(__cdecl*)(std::uint8_t* dst, std::size_t dstSizeInBytes, const std::uint8_t* src, std::size_t maxCount, void* locale);
+/// @brief Appends multibyte text after the existing destination string with a limit in bytes. A null locale uses the current CRT setting. The OneCore entry selects CRT state and dispatches to _mbsnbcat_s_l on build 26340. (ord=1102 | minBuild=26100 | abi=ucrt_o_alias | syswow64Ret=0B)
+using TFn_o_mbsnbcat_s_l = errno_t(__cdecl*)(unsigned char* destination, std::size_t capacity, const unsigned char* source, std::size_t limit, _locale_t locale);
 [[nodiscard]] inline std::expected<TFn_o_mbsnbcat_s_l, LoadError> Resolve_o_mbsnbcat_s_l() noexcept
 {
     static std::atomic<void*> s_cache{ nullptr };
     return ResolveLayerExportCached<TFn_o_mbsnbcat_s_l>(s_cache, ModuleName, "_o__mbsnbcat_s_l");
 }
-[[nodiscard]] inline std::expected<std::int32_t, LoadError> Invoke_o_mbsnbcat_s_l(std::uint8_t* dst, std::size_t dstSizeInBytes, const std::uint8_t* src, std::size_t maxCount, void* locale) noexcept
+[[nodiscard]] inline std::expected<errno_t, LoadError> Invoke_o_mbsnbcat_s_l(unsigned char* destination, std::size_t capacity, const unsigned char* source, std::size_t limit, _locale_t locale) noexcept
 {
     const auto fn = Resolve_o_mbsnbcat_s_l();
     if (!fn)
     {
         return std::unexpected{ fn.error() };
     }
-    return (*fn)(dst, dstSizeInBytes, src, maxCount, locale);
+    return (*fn)(destination, capacity, source, limit, locale);
 }
 /// @brief Dynamic wrapper for `_o__mbsnbcmp` (ord=1103 | minBuild=26100 | abi=ucrt_o_alias | syswow64Ret=0B).
 using TFn_o_mbsnbcmp = std::int32_t(__cdecl*)(const std::uint8_t* str1, const std::uint8_t* str2, std::size_t maxCount);
@@ -20218,21 +20223,21 @@ using TFn_o_mbsnbcmp = std::int32_t(__cdecl*)(const std::uint8_t* str1, const st
     }
     return (*fn)(str1, str2, maxCount);
 }
-/// @brief Dynamic wrapper for `_o__mbsnbcmp_l` (ord=1104 | minBuild=26100 | abi=ucrt_o_alias | syswow64Ret=0B).
-using TFn_o_mbsnbcmp_l = std::int32_t(__cdecl*)(const std::uint8_t* str1, const std::uint8_t* str2, std::size_t maxCount, void* locale);
+/// @brief Compares two multibyte strings by character code order with case preserved. The limit counts bytes. A null locale uses the current CRT setting. The OneCore entry selects CRT state and dispatches to _mbsnbcmp_l on build 26340. (ord=1104 | minBuild=26100 | abi=ucrt_o_alias | syswow64Ret=0B)
+using TFn_o_mbsnbcmp_l = int(__cdecl*)(const unsigned char* left, const unsigned char* right, std::size_t limit, _locale_t locale);
 [[nodiscard]] inline std::expected<TFn_o_mbsnbcmp_l, LoadError> Resolve_o_mbsnbcmp_l() noexcept
 {
     static std::atomic<void*> s_cache{ nullptr };
     return ResolveLayerExportCached<TFn_o_mbsnbcmp_l>(s_cache, ModuleName, "_o__mbsnbcmp_l");
 }
-[[nodiscard]] inline std::expected<std::int32_t, LoadError> Invoke_o_mbsnbcmp_l(const std::uint8_t* str1, const std::uint8_t* str2, std::size_t maxCount, void* locale) noexcept
+[[nodiscard]] inline std::expected<int, LoadError> Invoke_o_mbsnbcmp_l(const unsigned char* left, const unsigned char* right, std::size_t limit, _locale_t locale) noexcept
 {
     const auto fn = Resolve_o_mbsnbcmp_l();
     if (!fn)
     {
         return std::unexpected{ fn.error() };
     }
-    return (*fn)(str1, str2, maxCount, locale);
+    return (*fn)(left, right, limit, locale);
 }
 /// @brief Dynamic wrapper for `_o__mbsnbcnt` (ord=1105 | minBuild=26100 | abi=ucrt_o_alias | syswow64Ret=0B).
 using TFn_o_mbsnbcnt = std::size_t(__cdecl*)(const std::uint8_t* string, std::size_t maxCount);
@@ -20250,21 +20255,21 @@ using TFn_o_mbsnbcnt = std::size_t(__cdecl*)(const std::uint8_t* string, std::si
     }
     return (*fn)(string, maxCount);
 }
-/// @brief Dynamic wrapper for `_o__mbsnbcnt_l` (ord=1106 | minBuild=26100 | abi=ucrt_o_alias | syswow64Ret=0B).
-using TFn_o_mbsnbcnt_l = std::size_t(__cdecl*)(const std::uint8_t* string, std::size_t maxCount, void* locale);
+/// @brief Counts bytes in a prefix limited by a number of characters. A null locale uses the current CRT setting. The OneCore entry selects CRT state and dispatches to _mbsnbcnt_l on build 26340. (ord=1106 | minBuild=26100 | abi=ucrt_o_alias | syswow64Ret=0B)
+using TFn_o_mbsnbcnt_l = std::size_t(__cdecl*)(const unsigned char* text, std::size_t limit, _locale_t locale);
 [[nodiscard]] inline std::expected<TFn_o_mbsnbcnt_l, LoadError> Resolve_o_mbsnbcnt_l() noexcept
 {
     static std::atomic<void*> s_cache{ nullptr };
     return ResolveLayerExportCached<TFn_o_mbsnbcnt_l>(s_cache, ModuleName, "_o__mbsnbcnt_l");
 }
-[[nodiscard]] inline std::expected<std::size_t, LoadError> Invoke_o_mbsnbcnt_l(const std::uint8_t* string, std::size_t maxCount, void* locale) noexcept
+[[nodiscard]] inline std::expected<std::size_t, LoadError> Invoke_o_mbsnbcnt_l(const unsigned char* text, std::size_t limit, _locale_t locale) noexcept
 {
     const auto fn = Resolve_o_mbsnbcnt_l();
     if (!fn)
     {
         return std::unexpected{ fn.error() };
     }
-    return (*fn)(string, maxCount, locale);
+    return (*fn)(text, limit, locale);
 }
 /// @brief Dynamic wrapper for `_o__mbsnbcoll` (ord=1107 | minBuild=26100 | abi=ucrt_o_alias | syswow64Ret=0B).
 using TFn_o_mbsnbcoll = std::int32_t(__cdecl*)(const std::uint8_t* str1, const std::uint8_t* str2, std::size_t maxCount);
@@ -20282,21 +20287,21 @@ using TFn_o_mbsnbcoll = std::int32_t(__cdecl*)(const std::uint8_t* str1, const s
     }
     return (*fn)(str1, str2, maxCount);
 }
-/// @brief Dynamic wrapper for `_o__mbsnbcoll_l` (ord=1108 | minBuild=26100 | abi=ucrt_o_alias | syswow64Ret=0B).
-using TFn_o_mbsnbcoll_l = std::int32_t(__cdecl*)(const std::uint8_t* str1, const std::uint8_t* str2, std::size_t maxCount, void* locale);
+/// @brief Compares two multibyte strings by the locale's collation weights with case preserved. The limit counts bytes. A null locale uses the current CRT setting. The OneCore entry selects CRT state and dispatches to _mbsnbcoll_l on build 26340. (ord=1108 | minBuild=26100 | abi=ucrt_o_alias | syswow64Ret=0B)
+using TFn_o_mbsnbcoll_l = int(__cdecl*)(const unsigned char* left, const unsigned char* right, std::size_t limit, _locale_t locale);
 [[nodiscard]] inline std::expected<TFn_o_mbsnbcoll_l, LoadError> Resolve_o_mbsnbcoll_l() noexcept
 {
     static std::atomic<void*> s_cache{ nullptr };
     return ResolveLayerExportCached<TFn_o_mbsnbcoll_l>(s_cache, ModuleName, "_o__mbsnbcoll_l");
 }
-[[nodiscard]] inline std::expected<std::int32_t, LoadError> Invoke_o_mbsnbcoll_l(const std::uint8_t* str1, const std::uint8_t* str2, std::size_t maxCount, void* locale) noexcept
+[[nodiscard]] inline std::expected<int, LoadError> Invoke_o_mbsnbcoll_l(const unsigned char* left, const unsigned char* right, std::size_t limit, _locale_t locale) noexcept
 {
     const auto fn = Resolve_o_mbsnbcoll_l();
     if (!fn)
     {
         return std::unexpected{ fn.error() };
     }
-    return (*fn)(str1, str2, maxCount, locale);
+    return (*fn)(left, right, limit, locale);
 }
 /// @brief Official Microsoft Build 26340 PDB LF_FUNC_ID (ucrtbased.pdb). (ord=1109 | minBuild=26100 | abi=pdb_ipi_verified | syswow64Ret=0B)
 using TFn_o_mbsnbcpy = std::uint8_t*(__cdecl*)(std::uint8_t* outputBytes, const std::uint8_t* inputBytes, std::size_t count);
@@ -20346,21 +20351,21 @@ using TFn_o_mbsnbcpy_s = std::int32_t(__cdecl*)(std::uint8_t* dst, std::size_t s
     }
     return (*fn)(dst, sizeInBytes, src, maxCount);
 }
-/// @brief Dynamic wrapper for `_o__mbsnbcpy_s_l` (ord=1112 | minBuild=26100 | abi=ucrt_o_alias | syswow64Ret=0B).
-using TFn_o_mbsnbcpy_s_l = std::int32_t(__cdecl*)(std::uint8_t* dst, std::size_t dstSizeInBytes, const std::uint8_t* src, std::size_t maxCount, void* locale);
+/// @brief Copies multibyte text into a bounded buffer with a limit in bytes. A null locale uses the current CRT setting. The OneCore entry selects CRT state and dispatches to _mbsnbcpy_s_l on build 26340. (ord=1112 | minBuild=26100 | abi=ucrt_o_alias | syswow64Ret=0B)
+using TFn_o_mbsnbcpy_s_l = errno_t(__cdecl*)(unsigned char* destination, std::size_t capacity, const unsigned char* source, std::size_t limit, _locale_t locale);
 [[nodiscard]] inline std::expected<TFn_o_mbsnbcpy_s_l, LoadError> Resolve_o_mbsnbcpy_s_l() noexcept
 {
     static std::atomic<void*> s_cache{ nullptr };
     return ResolveLayerExportCached<TFn_o_mbsnbcpy_s_l>(s_cache, ModuleName, "_o__mbsnbcpy_s_l");
 }
-[[nodiscard]] inline std::expected<std::int32_t, LoadError> Invoke_o_mbsnbcpy_s_l(std::uint8_t* dst, std::size_t dstSizeInBytes, const std::uint8_t* src, std::size_t maxCount, void* locale) noexcept
+[[nodiscard]] inline std::expected<errno_t, LoadError> Invoke_o_mbsnbcpy_s_l(unsigned char* destination, std::size_t capacity, const unsigned char* source, std::size_t limit, _locale_t locale) noexcept
 {
     const auto fn = Resolve_o_mbsnbcpy_s_l();
     if (!fn)
     {
         return std::unexpected{ fn.error() };
     }
-    return (*fn)(dst, dstSizeInBytes, src, maxCount, locale);
+    return (*fn)(destination, capacity, source, limit, locale);
 }
 /// @brief Dynamic wrapper for `_o__mbsnbicmp` (ord=1113 | minBuild=26100 | abi=ucrt_o_alias | syswow64Ret=0B).
 using TFn_o_mbsnbicmp = std::int32_t(__cdecl*)(const std::uint8_t* str1, const std::uint8_t* str2, std::size_t maxCount);
@@ -20378,21 +20383,21 @@ using TFn_o_mbsnbicmp = std::int32_t(__cdecl*)(const std::uint8_t* str1, const s
     }
     return (*fn)(str1, str2, maxCount);
 }
-/// @brief Dynamic wrapper for `_o__mbsnbicmp_l` (ord=1114 | minBuild=26100 | abi=ucrt_o_alias | syswow64Ret=0B).
-using TFn_o_mbsnbicmp_l = std::int32_t(__cdecl*)(const std::uint8_t* str1, const std::uint8_t* str2, std::size_t maxCount, void* locale);
+/// @brief Compares two multibyte strings by character code order after folding case. The limit counts bytes. A null locale uses the current CRT setting. The OneCore entry selects CRT state and dispatches to _mbsnbicmp_l on build 26340. (ord=1114 | minBuild=26100 | abi=ucrt_o_alias | syswow64Ret=0B)
+using TFn_o_mbsnbicmp_l = int(__cdecl*)(const unsigned char* left, const unsigned char* right, std::size_t limit, _locale_t locale);
 [[nodiscard]] inline std::expected<TFn_o_mbsnbicmp_l, LoadError> Resolve_o_mbsnbicmp_l() noexcept
 {
     static std::atomic<void*> s_cache{ nullptr };
     return ResolveLayerExportCached<TFn_o_mbsnbicmp_l>(s_cache, ModuleName, "_o__mbsnbicmp_l");
 }
-[[nodiscard]] inline std::expected<std::int32_t, LoadError> Invoke_o_mbsnbicmp_l(const std::uint8_t* str1, const std::uint8_t* str2, std::size_t maxCount, void* locale) noexcept
+[[nodiscard]] inline std::expected<int, LoadError> Invoke_o_mbsnbicmp_l(const unsigned char* left, const unsigned char* right, std::size_t limit, _locale_t locale) noexcept
 {
     const auto fn = Resolve_o_mbsnbicmp_l();
     if (!fn)
     {
         return std::unexpected{ fn.error() };
     }
-    return (*fn)(str1, str2, maxCount, locale);
+    return (*fn)(left, right, limit, locale);
 }
 /// @brief Dynamic wrapper for `_o__mbsnbicoll` (ord=1115 | minBuild=26100 | abi=ucrt_o_alias | syswow64Ret=0B).
 using TFn_o_mbsnbicoll = std::int32_t(__cdecl*)(const std::uint8_t* str1, const std::uint8_t* str2, std::size_t maxCount);
@@ -20410,21 +20415,21 @@ using TFn_o_mbsnbicoll = std::int32_t(__cdecl*)(const std::uint8_t* str1, const 
     }
     return (*fn)(str1, str2, maxCount);
 }
-/// @brief Dynamic wrapper for `_o__mbsnbicoll_l` (ord=1116 | minBuild=26100 | abi=ucrt_o_alias | syswow64Ret=0B).
-using TFn_o_mbsnbicoll_l = std::int32_t(__cdecl*)(const std::uint8_t* str1, const std::uint8_t* str2, std::size_t maxCount, void* locale);
+/// @brief Compares two multibyte strings by the locale's collation weights after folding case. The limit counts bytes. A null locale uses the current CRT setting. The OneCore entry selects CRT state and dispatches to _mbsnbicoll_l on build 26340. (ord=1116 | minBuild=26100 | abi=ucrt_o_alias | syswow64Ret=0B)
+using TFn_o_mbsnbicoll_l = int(__cdecl*)(const unsigned char* left, const unsigned char* right, std::size_t limit, _locale_t locale);
 [[nodiscard]] inline std::expected<TFn_o_mbsnbicoll_l, LoadError> Resolve_o_mbsnbicoll_l() noexcept
 {
     static std::atomic<void*> s_cache{ nullptr };
     return ResolveLayerExportCached<TFn_o_mbsnbicoll_l>(s_cache, ModuleName, "_o__mbsnbicoll_l");
 }
-[[nodiscard]] inline std::expected<std::int32_t, LoadError> Invoke_o_mbsnbicoll_l(const std::uint8_t* str1, const std::uint8_t* str2, std::size_t maxCount, void* locale) noexcept
+[[nodiscard]] inline std::expected<int, LoadError> Invoke_o_mbsnbicoll_l(const unsigned char* left, const unsigned char* right, std::size_t limit, _locale_t locale) noexcept
 {
     const auto fn = Resolve_o_mbsnbicoll_l();
     if (!fn)
     {
         return std::unexpected{ fn.error() };
     }
-    return (*fn)(str1, str2, maxCount, locale);
+    return (*fn)(left, right, limit, locale);
 }
 /// @brief Official Microsoft Build 26340 PDB LF_FUNC_ID (ucrtbased.pdb). (ord=1117 | minBuild=26100 | abi=pdb_ipi_verified | syswow64Ret=0B)
 using TFn_o_mbsnbset = std::uint8_t*(__cdecl*)(std::uint8_t* outputBytes, std::uint32_t flags, std::size_t count);
@@ -20474,21 +20479,21 @@ using TFn_o_mbsnbset_s = std::int32_t(__cdecl*)(std::uint8_t* dst, std::size_t s
     }
     return (*fn)(dst, sizeInBytes, ch, maxCount);
 }
-/// @brief Dynamic wrapper for `_o__mbsnbset_s_l` (ord=1120 | minBuild=26100 | abi=ucrt_o_alias | syswow64Ret=0B).
-using TFn_o_mbsnbset_s_l = std::int32_t(__cdecl*)(std::uint8_t* dst, std::size_t dstSizeInBytes, std::uint32_t ch, std::size_t maxCount, void* locale);
+/// @brief Replaces characters in an existing multibyte string with a packed value with a limit in bytes. A null locale uses the current CRT setting. The OneCore entry selects CRT state and dispatches to _mbsnbset_s_l on build 26340. (ord=1120 | minBuild=26100 | abi=ucrt_o_alias | syswow64Ret=0B)
+using TFn_o_mbsnbset_s_l = errno_t(__cdecl*)(unsigned char* destination, std::size_t capacity, unsigned int encodedCharacter, std::size_t limit, _locale_t locale);
 [[nodiscard]] inline std::expected<TFn_o_mbsnbset_s_l, LoadError> Resolve_o_mbsnbset_s_l() noexcept
 {
     static std::atomic<void*> s_cache{ nullptr };
     return ResolveLayerExportCached<TFn_o_mbsnbset_s_l>(s_cache, ModuleName, "_o__mbsnbset_s_l");
 }
-[[nodiscard]] inline std::expected<std::int32_t, LoadError> Invoke_o_mbsnbset_s_l(std::uint8_t* dst, std::size_t dstSizeInBytes, std::uint32_t ch, std::size_t maxCount, void* locale) noexcept
+[[nodiscard]] inline std::expected<errno_t, LoadError> Invoke_o_mbsnbset_s_l(unsigned char* destination, std::size_t capacity, unsigned int encodedCharacter, std::size_t limit, _locale_t locale) noexcept
 {
     const auto fn = Resolve_o_mbsnbset_s_l();
     if (!fn)
     {
         return std::unexpected{ fn.error() };
     }
-    return (*fn)(dst, dstSizeInBytes, ch, maxCount, locale);
+    return (*fn)(destination, capacity, encodedCharacter, limit, locale);
 }
 /// @brief Official Microsoft Build 26340 PDB LF_FUNC_ID (ucrtbased.pdb). (ord=1121 | minBuild=26100 | abi=pdb_ipi_verified | syswow64Ret=0B)
 using TFn_o_mbsncat = std::uint8_t*(__cdecl*)(std::uint8_t* outputBytes, const std::uint8_t* inputBytes, std::size_t count);
@@ -20538,21 +20543,21 @@ using TFn_o_mbsncat_s = std::int32_t(__cdecl*)(std::uint8_t* dst, std::size_t si
     }
     return (*fn)(dst, sizeInBytes, src, maxCount);
 }
-/// @brief Dynamic wrapper for `_o__mbsncat_s_l` (ord=1124 | minBuild=26100 | abi=ucrt_o_alias | syswow64Ret=0B).
-using TFn_o_mbsncat_s_l = std::int32_t(__cdecl*)(std::uint8_t* dst, std::size_t dstSizeInBytes, const std::uint8_t* src, std::size_t maxCount, void* locale);
+/// @brief Appends multibyte text after the existing destination string with a limit in multibyte characters. A null locale uses the current CRT setting. The OneCore entry selects CRT state and dispatches to _mbsncat_s_l on build 26340. (ord=1124 | minBuild=26100 | abi=ucrt_o_alias | syswow64Ret=0B)
+using TFn_o_mbsncat_s_l = errno_t(__cdecl*)(unsigned char* destination, std::size_t capacity, const unsigned char* source, std::size_t limit, _locale_t locale);
 [[nodiscard]] inline std::expected<TFn_o_mbsncat_s_l, LoadError> Resolve_o_mbsncat_s_l() noexcept
 {
     static std::atomic<void*> s_cache{ nullptr };
     return ResolveLayerExportCached<TFn_o_mbsncat_s_l>(s_cache, ModuleName, "_o__mbsncat_s_l");
 }
-[[nodiscard]] inline std::expected<std::int32_t, LoadError> Invoke_o_mbsncat_s_l(std::uint8_t* dst, std::size_t dstSizeInBytes, const std::uint8_t* src, std::size_t maxCount, void* locale) noexcept
+[[nodiscard]] inline std::expected<errno_t, LoadError> Invoke_o_mbsncat_s_l(unsigned char* destination, std::size_t capacity, const unsigned char* source, std::size_t limit, _locale_t locale) noexcept
 {
     const auto fn = Resolve_o_mbsncat_s_l();
     if (!fn)
     {
         return std::unexpected{ fn.error() };
     }
-    return (*fn)(dst, dstSizeInBytes, src, maxCount, locale);
+    return (*fn)(destination, capacity, source, limit, locale);
 }
 /// @brief Dynamic wrapper for `_o__mbsnccnt` (ord=1125 | minBuild=26100 | abi=ucrt_o_alias | syswow64Ret=0B).
 using TFn_o_mbsnccnt = std::size_t(__cdecl*)(const std::uint8_t* str, std::size_t maxCount);
@@ -20570,21 +20575,21 @@ using TFn_o_mbsnccnt = std::size_t(__cdecl*)(const std::uint8_t* str, std::size_
     }
     return (*fn)(str, maxCount);
 }
-/// @brief Dynamic wrapper for `_o__mbsnccnt_l` (ord=1126 | minBuild=26100 | abi=ucrt_o_alias | syswow64Ret=0B).
-using TFn_o_mbsnccnt_l = std::size_t(__cdecl*)(const std::uint8_t* str, std::size_t maxCount, void* locale);
+/// @brief Counts complete characters in a prefix limited by a number of bytes. A null locale uses the current CRT setting. The OneCore entry selects CRT state and dispatches to _mbsnccnt_l on build 26340. (ord=1126 | minBuild=26100 | abi=ucrt_o_alias | syswow64Ret=0B)
+using TFn_o_mbsnccnt_l = std::size_t(__cdecl*)(const unsigned char* text, std::size_t limit, _locale_t locale);
 [[nodiscard]] inline std::expected<TFn_o_mbsnccnt_l, LoadError> Resolve_o_mbsnccnt_l() noexcept
 {
     static std::atomic<void*> s_cache{ nullptr };
     return ResolveLayerExportCached<TFn_o_mbsnccnt_l>(s_cache, ModuleName, "_o__mbsnccnt_l");
 }
-[[nodiscard]] inline std::expected<std::size_t, LoadError> Invoke_o_mbsnccnt_l(const std::uint8_t* str, std::size_t maxCount, void* locale) noexcept
+[[nodiscard]] inline std::expected<std::size_t, LoadError> Invoke_o_mbsnccnt_l(const unsigned char* text, std::size_t limit, _locale_t locale) noexcept
 {
     const auto fn = Resolve_o_mbsnccnt_l();
     if (!fn)
     {
         return std::unexpected{ fn.error() };
     }
-    return (*fn)(str, maxCount, locale);
+    return (*fn)(text, limit, locale);
 }
 /// @brief Dynamic wrapper for `_o__mbsncmp` (ord=1127 | minBuild=26100 | abi=ucrt_o_alias | syswow64Ret=0B).
 using TFn_o_mbsncmp = std::int32_t(__cdecl*)(const std::uint8_t* str1, const std::uint8_t* str2, std::size_t maxCount);
@@ -20602,21 +20607,21 @@ using TFn_o_mbsncmp = std::int32_t(__cdecl*)(const std::uint8_t* str1, const std
     }
     return (*fn)(str1, str2, maxCount);
 }
-/// @brief Dynamic wrapper for `_o__mbsncmp_l` (ord=1128 | minBuild=26100 | abi=ucrt_o_alias | syswow64Ret=0B).
-using TFn_o_mbsncmp_l = std::int32_t(__cdecl*)(const std::uint8_t* str1, const std::uint8_t* str2, std::size_t maxCount, void* locale);
+/// @brief Compares two multibyte strings by character code order with case preserved. The limit counts multibyte characters. A null locale uses the current CRT setting. The OneCore entry selects CRT state and dispatches to _mbsncmp_l on build 26340. (ord=1128 | minBuild=26100 | abi=ucrt_o_alias | syswow64Ret=0B)
+using TFn_o_mbsncmp_l = int(__cdecl*)(const unsigned char* left, const unsigned char* right, std::size_t limit, _locale_t locale);
 [[nodiscard]] inline std::expected<TFn_o_mbsncmp_l, LoadError> Resolve_o_mbsncmp_l() noexcept
 {
     static std::atomic<void*> s_cache{ nullptr };
     return ResolveLayerExportCached<TFn_o_mbsncmp_l>(s_cache, ModuleName, "_o__mbsncmp_l");
 }
-[[nodiscard]] inline std::expected<std::int32_t, LoadError> Invoke_o_mbsncmp_l(const std::uint8_t* str1, const std::uint8_t* str2, std::size_t maxCount, void* locale) noexcept
+[[nodiscard]] inline std::expected<int, LoadError> Invoke_o_mbsncmp_l(const unsigned char* left, const unsigned char* right, std::size_t limit, _locale_t locale) noexcept
 {
     const auto fn = Resolve_o_mbsncmp_l();
     if (!fn)
     {
         return std::unexpected{ fn.error() };
     }
-    return (*fn)(str1, str2, maxCount, locale);
+    return (*fn)(left, right, limit, locale);
 }
 /// @brief Dynamic wrapper for `_o__mbsncoll` (ord=1129 | minBuild=26100 | abi=ucrt_o_alias | syswow64Ret=0B).
 using TFn_o_mbsncoll = std::int32_t(__cdecl*)(const std::uint8_t* str1, const std::uint8_t* str2, std::size_t maxCount);
@@ -20634,21 +20639,21 @@ using TFn_o_mbsncoll = std::int32_t(__cdecl*)(const std::uint8_t* str1, const st
     }
     return (*fn)(str1, str2, maxCount);
 }
-/// @brief Dynamic wrapper for `_o__mbsncoll_l` (ord=1130 | minBuild=26100 | abi=ucrt_o_alias | syswow64Ret=0B).
-using TFn_o_mbsncoll_l = std::int32_t(__cdecl*)(const std::uint8_t* str1, const std::uint8_t* str2, std::size_t maxCount, void* locale);
+/// @brief Compares two multibyte strings by the locale's collation weights with case preserved. The limit counts multibyte characters. A null locale uses the current CRT setting. The OneCore entry selects CRT state and dispatches to _mbsncoll_l on build 26340. (ord=1130 | minBuild=26100 | abi=ucrt_o_alias | syswow64Ret=0B)
+using TFn_o_mbsncoll_l = int(__cdecl*)(const unsigned char* left, const unsigned char* right, std::size_t limit, _locale_t locale);
 [[nodiscard]] inline std::expected<TFn_o_mbsncoll_l, LoadError> Resolve_o_mbsncoll_l() noexcept
 {
     static std::atomic<void*> s_cache{ nullptr };
     return ResolveLayerExportCached<TFn_o_mbsncoll_l>(s_cache, ModuleName, "_o__mbsncoll_l");
 }
-[[nodiscard]] inline std::expected<std::int32_t, LoadError> Invoke_o_mbsncoll_l(const std::uint8_t* str1, const std::uint8_t* str2, std::size_t maxCount, void* locale) noexcept
+[[nodiscard]] inline std::expected<int, LoadError> Invoke_o_mbsncoll_l(const unsigned char* left, const unsigned char* right, std::size_t limit, _locale_t locale) noexcept
 {
     const auto fn = Resolve_o_mbsncoll_l();
     if (!fn)
     {
         return std::unexpected{ fn.error() };
     }
-    return (*fn)(str1, str2, maxCount, locale);
+    return (*fn)(left, right, limit, locale);
 }
 /// @brief Official Microsoft Build 26340 PDB LF_FUNC_ID (ucrtbased.pdb). (ord=1131 | minBuild=26100 | abi=pdb_ipi_verified | syswow64Ret=0B)
 using TFn_o_mbsncpy = std::uint8_t*(__cdecl*)(std::uint8_t* outputBytes, const std::uint8_t* inputBytes, std::size_t count);
@@ -20698,21 +20703,21 @@ using TFn_o_mbsncpy_s = std::int32_t(__cdecl*)(std::uint8_t* dst, std::size_t si
     }
     return (*fn)(dst, sizeInBytes, src, maxCount);
 }
-/// @brief Dynamic wrapper for `_o__mbsncpy_s_l` (ord=1134 | minBuild=26100 | abi=ucrt_o_alias | syswow64Ret=0B).
-using TFn_o_mbsncpy_s_l = std::int32_t(__cdecl*)(std::uint8_t* dst, std::size_t dstSizeInBytes, const std::uint8_t* src, std::size_t maxCount, void* locale);
+/// @brief Copies multibyte text into a bounded buffer with a limit in multibyte characters. A null locale uses the current CRT setting. The OneCore entry selects CRT state and dispatches to _mbsncpy_s_l on build 26340. (ord=1134 | minBuild=26100 | abi=ucrt_o_alias | syswow64Ret=0B)
+using TFn_o_mbsncpy_s_l = errno_t(__cdecl*)(unsigned char* destination, std::size_t capacity, const unsigned char* source, std::size_t limit, _locale_t locale);
 [[nodiscard]] inline std::expected<TFn_o_mbsncpy_s_l, LoadError> Resolve_o_mbsncpy_s_l() noexcept
 {
     static std::atomic<void*> s_cache{ nullptr };
     return ResolveLayerExportCached<TFn_o_mbsncpy_s_l>(s_cache, ModuleName, "_o__mbsncpy_s_l");
 }
-[[nodiscard]] inline std::expected<std::int32_t, LoadError> Invoke_o_mbsncpy_s_l(std::uint8_t* dst, std::size_t dstSizeInBytes, const std::uint8_t* src, std::size_t maxCount, void* locale) noexcept
+[[nodiscard]] inline std::expected<errno_t, LoadError> Invoke_o_mbsncpy_s_l(unsigned char* destination, std::size_t capacity, const unsigned char* source, std::size_t limit, _locale_t locale) noexcept
 {
     const auto fn = Resolve_o_mbsncpy_s_l();
     if (!fn)
     {
         return std::unexpected{ fn.error() };
     }
-    return (*fn)(dst, dstSizeInBytes, src, maxCount, locale);
+    return (*fn)(destination, capacity, source, limit, locale);
 }
 /// @brief Dynamic wrapper for `_o__mbsnextc` (ord=1135 | minBuild=26100 | abi=ucrt_o_alias | syswow64Ret=0B).
 using TFn_o_mbsnextc = std::uint32_t(__cdecl*)(const std::uint8_t* string);
@@ -20730,21 +20735,21 @@ using TFn_o_mbsnextc = std::uint32_t(__cdecl*)(const std::uint8_t* string);
     }
     return (*fn)(string);
 }
-/// @brief Dynamic wrapper for `_o__mbsnextc_l` (ord=1136 | minBuild=26100 | abi=ucrt_o_alias | syswow64Ret=0B).
-using TFn_o_mbsnextc_l = std::uint32_t(__cdecl*)(const std::uint8_t* string, void* locale);
+/// @brief Reads the first character without advancing the supplied address. A null locale uses the current CRT setting. The OneCore entry selects CRT state and dispatches to _mbsnextc_l on build 26340. (ord=1136 | minBuild=26100 | abi=ucrt_o_alias | syswow64Ret=0B)
+using TFn_o_mbsnextc_l = unsigned int(__cdecl*)(const unsigned char* text, _locale_t locale);
 [[nodiscard]] inline std::expected<TFn_o_mbsnextc_l, LoadError> Resolve_o_mbsnextc_l() noexcept
 {
     static std::atomic<void*> s_cache{ nullptr };
     return ResolveLayerExportCached<TFn_o_mbsnextc_l>(s_cache, ModuleName, "_o__mbsnextc_l");
 }
-[[nodiscard]] inline std::expected<std::uint32_t, LoadError> Invoke_o_mbsnextc_l(const std::uint8_t* string, void* locale) noexcept
+[[nodiscard]] inline std::expected<unsigned int, LoadError> Invoke_o_mbsnextc_l(const unsigned char* text, _locale_t locale) noexcept
 {
     const auto fn = Resolve_o_mbsnextc_l();
     if (!fn)
     {
         return std::unexpected{ fn.error() };
     }
-    return (*fn)(string, locale);
+    return (*fn)(text, locale);
 }
 /// @brief Dynamic wrapper for `_o__mbsnicmp` (ord=1137 | minBuild=26100 | abi=ucrt_o_alias | syswow64Ret=0B).
 using TFn_o_mbsnicmp = std::int32_t(__cdecl*)(const std::uint8_t* str1, const std::uint8_t* str2, std::size_t maxCount);
@@ -20762,21 +20767,21 @@ using TFn_o_mbsnicmp = std::int32_t(__cdecl*)(const std::uint8_t* str1, const st
     }
     return (*fn)(str1, str2, maxCount);
 }
-/// @brief Dynamic wrapper for `_o__mbsnicmp_l` (ord=1138 | minBuild=26100 | abi=ucrt_o_alias | syswow64Ret=0B).
-using TFn_o_mbsnicmp_l = std::int32_t(__cdecl*)(const std::uint8_t* str1, const std::uint8_t* str2, std::size_t maxCount, void* locale);
+/// @brief Compares two multibyte strings by character code order after folding case. The limit counts multibyte characters. A null locale uses the current CRT setting. The OneCore entry selects CRT state and dispatches to _mbsnicmp_l on build 26340. (ord=1138 | minBuild=26100 | abi=ucrt_o_alias | syswow64Ret=0B)
+using TFn_o_mbsnicmp_l = int(__cdecl*)(const unsigned char* left, const unsigned char* right, std::size_t limit, _locale_t locale);
 [[nodiscard]] inline std::expected<TFn_o_mbsnicmp_l, LoadError> Resolve_o_mbsnicmp_l() noexcept
 {
     static std::atomic<void*> s_cache{ nullptr };
     return ResolveLayerExportCached<TFn_o_mbsnicmp_l>(s_cache, ModuleName, "_o__mbsnicmp_l");
 }
-[[nodiscard]] inline std::expected<std::int32_t, LoadError> Invoke_o_mbsnicmp_l(const std::uint8_t* str1, const std::uint8_t* str2, std::size_t maxCount, void* locale) noexcept
+[[nodiscard]] inline std::expected<int, LoadError> Invoke_o_mbsnicmp_l(const unsigned char* left, const unsigned char* right, std::size_t limit, _locale_t locale) noexcept
 {
     const auto fn = Resolve_o_mbsnicmp_l();
     if (!fn)
     {
         return std::unexpected{ fn.error() };
     }
-    return (*fn)(str1, str2, maxCount, locale);
+    return (*fn)(left, right, limit, locale);
 }
 /// @brief Dynamic wrapper for `_o__mbsnicoll` (ord=1139 | minBuild=26100 | abi=ucrt_o_alias | syswow64Ret=0B).
 using TFn_o_mbsnicoll = std::int32_t(__cdecl*)(const std::uint8_t* str1, const std::uint8_t* str2, std::size_t maxCount);
@@ -20794,21 +20799,21 @@ using TFn_o_mbsnicoll = std::int32_t(__cdecl*)(const std::uint8_t* str1, const s
     }
     return (*fn)(str1, str2, maxCount);
 }
-/// @brief Dynamic wrapper for `_o__mbsnicoll_l` (ord=1140 | minBuild=26100 | abi=ucrt_o_alias | syswow64Ret=0B).
-using TFn_o_mbsnicoll_l = std::int32_t(__cdecl*)(const std::uint8_t* str1, const std::uint8_t* str2, std::size_t maxCount, void* locale);
+/// @brief Compares two multibyte strings by the locale's collation weights after folding case. The limit counts multibyte characters. A null locale uses the current CRT setting. The OneCore entry selects CRT state and dispatches to _mbsnicoll_l on build 26340. (ord=1140 | minBuild=26100 | abi=ucrt_o_alias | syswow64Ret=0B)
+using TFn_o_mbsnicoll_l = int(__cdecl*)(const unsigned char* left, const unsigned char* right, std::size_t limit, _locale_t locale);
 [[nodiscard]] inline std::expected<TFn_o_mbsnicoll_l, LoadError> Resolve_o_mbsnicoll_l() noexcept
 {
     static std::atomic<void*> s_cache{ nullptr };
     return ResolveLayerExportCached<TFn_o_mbsnicoll_l>(s_cache, ModuleName, "_o__mbsnicoll_l");
 }
-[[nodiscard]] inline std::expected<std::int32_t, LoadError> Invoke_o_mbsnicoll_l(const std::uint8_t* str1, const std::uint8_t* str2, std::size_t maxCount, void* locale) noexcept
+[[nodiscard]] inline std::expected<int, LoadError> Invoke_o_mbsnicoll_l(const unsigned char* left, const unsigned char* right, std::size_t limit, _locale_t locale) noexcept
 {
     const auto fn = Resolve_o_mbsnicoll_l();
     if (!fn)
     {
         return std::unexpected{ fn.error() };
     }
-    return (*fn)(str1, str2, maxCount, locale);
+    return (*fn)(left, right, limit, locale);
 }
 /// @brief Dynamic wrapper for `_o__mbsninc` (ord=1141 | minBuild=26100 | abi=ucrt_o_alias | syswow64Ret=0B).
 using TFn_o_mbsninc = std::uint8_t*(__cdecl*)(const std::uint8_t* string, std::size_t count);
@@ -20826,21 +20831,21 @@ using TFn_o_mbsninc = std::uint8_t*(__cdecl*)(const std::uint8_t* string, std::s
     }
     return (*fn)(string, count);
 }
-/// @brief Dynamic wrapper for `_o__mbsninc_l` (ord=1142 | minBuild=26100 | abi=ucrt_o_alias | syswow64Ret=0B).
-using TFn_o_mbsninc_l = std::uint8_t*(__cdecl*)(const std::uint8_t* string, std::size_t count, void* locale);
+/// @brief Advances a multibyte string pointer by a specified number of characters or up to the terminator. A null locale uses the current CRT setting. The OneCore entry selects CRT state and dispatches to _mbsninc_l on build 26340. (ord=1142 | minBuild=26100 | abi=ucrt_o_alias | syswow64Ret=0B)
+using TFn_o_mbsninc_l = unsigned char*(__cdecl*)(const unsigned char* text, std::size_t count, _locale_t locale);
 [[nodiscard]] inline std::expected<TFn_o_mbsninc_l, LoadError> Resolve_o_mbsninc_l() noexcept
 {
     static std::atomic<void*> s_cache{ nullptr };
     return ResolveLayerExportCached<TFn_o_mbsninc_l>(s_cache, ModuleName, "_o__mbsninc_l");
 }
-[[nodiscard]] inline std::expected<std::uint8_t*, LoadError> Invoke_o_mbsninc_l(const std::uint8_t* string, std::size_t count, void* locale) noexcept
+[[nodiscard]] inline std::expected<unsigned char*, LoadError> Invoke_o_mbsninc_l(const unsigned char* text, std::size_t count, _locale_t locale) noexcept
 {
     const auto fn = Resolve_o_mbsninc_l();
     if (!fn)
     {
         return std::unexpected{ fn.error() };
     }
-    return (*fn)(string, count, locale);
+    return (*fn)(text, count, locale);
 }
 /// @brief Dynamic wrapper for `_o__mbsnlen` (ord=1143 | minBuild=26100 | abi=ucrt_o_alias | syswow64Ret=0B).
 using TFn_o_mbsnlen = std::size_t(__cdecl*)(const std::uint8_t* string, std::size_t maxCount);
@@ -20858,21 +20863,21 @@ using TFn_o_mbsnlen = std::size_t(__cdecl*)(const std::uint8_t* string, std::siz
     }
     return (*fn)(string, maxCount);
 }
-/// @brief Dynamic wrapper for `_o__mbsnlen_l` (ord=1144 | minBuild=26100 | abi=ucrt_o_alias | syswow64Ret=0B).
-using TFn_o_mbsnlen_l = std::size_t(__cdecl*)(const std::uint8_t* string, std::size_t maxCount, void* locale);
+/// @brief Counts multibyte characters within a byte limit. A null locale uses the current CRT setting. The OneCore entry selects CRT state and dispatches to _mbsnlen_l on build 26340. (ord=1144 | minBuild=26100 | abi=ucrt_o_alias | syswow64Ret=0B)
+using TFn_o_mbsnlen_l = std::size_t(__cdecl*)(const unsigned char* text, std::size_t byteLimit, _locale_t locale);
 [[nodiscard]] inline std::expected<TFn_o_mbsnlen_l, LoadError> Resolve_o_mbsnlen_l() noexcept
 {
     static std::atomic<void*> s_cache{ nullptr };
     return ResolveLayerExportCached<TFn_o_mbsnlen_l>(s_cache, ModuleName, "_o__mbsnlen_l");
 }
-[[nodiscard]] inline std::expected<std::size_t, LoadError> Invoke_o_mbsnlen_l(const std::uint8_t* string, std::size_t maxCount, void* locale) noexcept
+[[nodiscard]] inline std::expected<std::size_t, LoadError> Invoke_o_mbsnlen_l(const unsigned char* text, std::size_t byteLimit, _locale_t locale) noexcept
 {
     const auto fn = Resolve_o_mbsnlen_l();
     if (!fn)
     {
         return std::unexpected{ fn.error() };
     }
-    return (*fn)(string, maxCount, locale);
+    return (*fn)(text, byteLimit, locale);
 }
 /// @brief Official Microsoft Build 26340 PDB LF_FUNC_ID (ucrtbased.pdb). (ord=1145 | minBuild=26100 | abi=pdb_ipi_verified | syswow64Ret=0B)
 using TFn_o_mbsnset = std::uint8_t*(__cdecl*)(std::uint8_t* outputBytes, std::uint32_t flags, std::size_t count);
@@ -20922,21 +20927,21 @@ using TFn_o_mbsnset_s = std::int32_t(__cdecl*)(std::uint8_t* dst, std::size_t si
     }
     return (*fn)(dst, sizeInBytes, val, maxCount);
 }
-/// @brief Dynamic wrapper for `_o__mbsnset_s_l` (ord=1148 | minBuild=26100 | abi=ucrt_o_alias | syswow64Ret=0B).
-using TFn_o_mbsnset_s_l = std::int32_t(__cdecl*)(std::uint8_t* dst, std::size_t dstSizeInBytes, std::uint32_t val, std::size_t maxCount, void* locale);
+/// @brief Replaces characters in an existing multibyte string with a packed value with a limit in multibyte characters. A null locale uses the current CRT setting. The OneCore entry selects CRT state and dispatches to _mbsnset_s_l on build 26340. (ord=1148 | minBuild=26100 | abi=ucrt_o_alias | syswow64Ret=0B)
+using TFn_o_mbsnset_s_l = errno_t(__cdecl*)(unsigned char* destination, std::size_t capacity, unsigned int encodedCharacter, std::size_t limit, _locale_t locale);
 [[nodiscard]] inline std::expected<TFn_o_mbsnset_s_l, LoadError> Resolve_o_mbsnset_s_l() noexcept
 {
     static std::atomic<void*> s_cache{ nullptr };
     return ResolveLayerExportCached<TFn_o_mbsnset_s_l>(s_cache, ModuleName, "_o__mbsnset_s_l");
 }
-[[nodiscard]] inline std::expected<std::int32_t, LoadError> Invoke_o_mbsnset_s_l(std::uint8_t* dst, std::size_t dstSizeInBytes, std::uint32_t val, std::size_t maxCount, void* locale) noexcept
+[[nodiscard]] inline std::expected<errno_t, LoadError> Invoke_o_mbsnset_s_l(unsigned char* destination, std::size_t capacity, unsigned int encodedCharacter, std::size_t limit, _locale_t locale) noexcept
 {
     const auto fn = Resolve_o_mbsnset_s_l();
     if (!fn)
     {
         return std::unexpected{ fn.error() };
     }
-    return (*fn)(dst, dstSizeInBytes, val, maxCount, locale);
+    return (*fn)(destination, capacity, encodedCharacter, limit, locale);
 }
 /// @brief Dynamic wrapper for `_o__mbspbrk` (ord=1149 | minBuild=26100 | abi=ucrt_o_alias | syswow64Ret=0B).
 using TFn_o_mbspbrk = void*(__cdecl*)(const std::uint8_t* string, const std::uint8_t* control);
@@ -20954,21 +20959,21 @@ using TFn_o_mbspbrk = void*(__cdecl*)(const std::uint8_t* string, const std::uin
     }
     return (*fn)(string, control);
 }
-/// @brief Dynamic wrapper for `_o__mbspbrk_l` (ord=1150 | minBuild=26100 | abi=ucrt_o_alias | syswow64Ret=0B).
-using TFn_o_mbspbrk_l = void*(__cdecl*)(const std::uint8_t* string, const std::uint8_t* control, void* locale);
+/// @brief Searches at multibyte character boundaries for the first character belonging to a search set. A null locale uses the current CRT setting. The OneCore entry selects CRT state and dispatches to _mbspbrk_l on build 26340. (ord=1150 | minBuild=26100 | abi=ucrt_o_alias | syswow64Ret=0B)
+using TFn_o_mbspbrk_l = const unsigned char*(__cdecl*)(const unsigned char* text, const unsigned char* characterSet, _locale_t locale);
 [[nodiscard]] inline std::expected<TFn_o_mbspbrk_l, LoadError> Resolve_o_mbspbrk_l() noexcept
 {
     static std::atomic<void*> s_cache{ nullptr };
     return ResolveLayerExportCached<TFn_o_mbspbrk_l>(s_cache, ModuleName, "_o__mbspbrk_l");
 }
-[[nodiscard]] inline std::expected<void*, LoadError> Invoke_o_mbspbrk_l(const std::uint8_t* string, const std::uint8_t* control, void* locale) noexcept
+[[nodiscard]] inline std::expected<const unsigned char*, LoadError> Invoke_o_mbspbrk_l(const unsigned char* text, const unsigned char* characterSet, _locale_t locale) noexcept
 {
     const auto fn = Resolve_o_mbspbrk_l();
     if (!fn)
     {
         return std::unexpected{ fn.error() };
     }
-    return (*fn)(string, control, locale);
+    return (*fn)(text, characterSet, locale);
 }
 /// @brief Dynamic wrapper for `_o__mbsrchr` (ord=1151 | minBuild=26100 | abi=ucrt_o_alias | syswow64Ret=0B).
 using TFn_o_mbsrchr = void*(__cdecl*)(const std::uint8_t* string, std::uint32_t ch);
@@ -20986,21 +20991,21 @@ using TFn_o_mbsrchr = void*(__cdecl*)(const std::uint8_t* string, std::uint32_t 
     }
     return (*fn)(string, ch);
 }
-/// @brief Dynamic wrapper for `_o__mbsrchr_l` (ord=1152 | minBuild=26100 | abi=ucrt_o_alias | syswow64Ret=0B).
-using TFn_o_mbsrchr_l = void*(__cdecl*)(const std::uint8_t* string, std::uint32_t ch, void* locale);
+/// @brief Searches at multibyte character boundaries for the last occurrence of a packed character. A null locale uses the current CRT setting. The OneCore entry selects CRT state and dispatches to _mbsrchr_l on build 26340. (ord=1152 | minBuild=26100 | abi=ucrt_o_alias | syswow64Ret=0B)
+using TFn_o_mbsrchr_l = const unsigned char*(__cdecl*)(const unsigned char* text, unsigned int encodedCharacter, _locale_t locale);
 [[nodiscard]] inline std::expected<TFn_o_mbsrchr_l, LoadError> Resolve_o_mbsrchr_l() noexcept
 {
     static std::atomic<void*> s_cache{ nullptr };
     return ResolveLayerExportCached<TFn_o_mbsrchr_l>(s_cache, ModuleName, "_o__mbsrchr_l");
 }
-[[nodiscard]] inline std::expected<void*, LoadError> Invoke_o_mbsrchr_l(const std::uint8_t* string, std::uint32_t ch, void* locale) noexcept
+[[nodiscard]] inline std::expected<const unsigned char*, LoadError> Invoke_o_mbsrchr_l(const unsigned char* text, unsigned int encodedCharacter, _locale_t locale) noexcept
 {
     const auto fn = Resolve_o_mbsrchr_l();
     if (!fn)
     {
         return std::unexpected{ fn.error() };
     }
-    return (*fn)(string, ch, locale);
+    return (*fn)(text, encodedCharacter, locale);
 }
 /// @brief Dynamic wrapper for `_o__mbsrev` (ord=1153 | minBuild=26100 | abi=ucrt_o_alias | syswow64Ret=0B).
 using TFn_o_mbsrev = std::uint8_t*(__cdecl*)(std::uint8_t* string);
@@ -21018,21 +21023,21 @@ using TFn_o_mbsrev = std::uint8_t*(__cdecl*)(std::uint8_t* string);
     }
     return (*fn)(string);
 }
-/// @brief Dynamic wrapper for `_o__mbsrev_l` (ord=1154 | minBuild=26100 | abi=ucrt_o_alias | syswow64Ret=0B).
-using TFn_o_mbsrev_l = std::uint8_t*(__cdecl*)(std::uint8_t* string, void* locale);
+/// @brief Reverses characters in place while keeping the lead and trail bytes of each character together. A null locale uses the current CRT setting. The OneCore entry selects CRT state and dispatches to _mbsrev_l on build 26340. (ord=1154 | minBuild=26100 | abi=ucrt_o_alias | syswow64Ret=0B)
+using TFn_o_mbsrev_l = unsigned char*(__cdecl*)(unsigned char* text, _locale_t locale);
 [[nodiscard]] inline std::expected<TFn_o_mbsrev_l, LoadError> Resolve_o_mbsrev_l() noexcept
 {
     static std::atomic<void*> s_cache{ nullptr };
     return ResolveLayerExportCached<TFn_o_mbsrev_l>(s_cache, ModuleName, "_o__mbsrev_l");
 }
-[[nodiscard]] inline std::expected<std::uint8_t*, LoadError> Invoke_o_mbsrev_l(std::uint8_t* string, void* locale) noexcept
+[[nodiscard]] inline std::expected<unsigned char*, LoadError> Invoke_o_mbsrev_l(unsigned char* text, _locale_t locale) noexcept
 {
     const auto fn = Resolve_o_mbsrev_l();
     if (!fn)
     {
         return std::unexpected{ fn.error() };
     }
-    return (*fn)(string, locale);
+    return (*fn)(text, locale);
 }
 /// @brief Official Microsoft Build 26340 PDB LF_FUNC_ID (ucrtbased.pdb). (ord=1155 | minBuild=26100 | abi=pdb_ipi_verified | syswow64Ret=0B)
 using TFn_o_mbsset = std::uint8_t*(__cdecl*)(std::uint8_t* outputBytes, std::uint32_t flags);
@@ -21082,21 +21087,21 @@ using TFn_o_mbsset_s = std::int32_t(__cdecl*)(std::uint8_t* dst, std::size_t siz
     }
     return (*fn)(dst, sizeInBytes, val);
 }
-/// @brief Dynamic wrapper for `_o__mbsset_s_l` (ord=1158 | minBuild=26100 | abi=ucrt_o_alias | syswow64Ret=0B).
-using TFn_o_mbsset_s_l = std::int32_t(__cdecl*)(std::uint8_t* dst, std::size_t dstSizeInBytes, std::uint32_t val, void* locale);
+/// @brief Replaces characters in an existing multibyte string with a packed value. A null locale uses the current CRT setting. The OneCore entry selects CRT state and dispatches to _mbsset_s_l on build 26340. (ord=1158 | minBuild=26100 | abi=ucrt_o_alias | syswow64Ret=0B)
+using TFn_o_mbsset_s_l = errno_t(__cdecl*)(unsigned char* destination, std::size_t capacity, unsigned int encodedCharacter, _locale_t locale);
 [[nodiscard]] inline std::expected<TFn_o_mbsset_s_l, LoadError> Resolve_o_mbsset_s_l() noexcept
 {
     static std::atomic<void*> s_cache{ nullptr };
     return ResolveLayerExportCached<TFn_o_mbsset_s_l>(s_cache, ModuleName, "_o__mbsset_s_l");
 }
-[[nodiscard]] inline std::expected<std::int32_t, LoadError> Invoke_o_mbsset_s_l(std::uint8_t* dst, std::size_t dstSizeInBytes, std::uint32_t val, void* locale) noexcept
+[[nodiscard]] inline std::expected<errno_t, LoadError> Invoke_o_mbsset_s_l(unsigned char* destination, std::size_t capacity, unsigned int encodedCharacter, _locale_t locale) noexcept
 {
     const auto fn = Resolve_o_mbsset_s_l();
     if (!fn)
     {
         return std::unexpected{ fn.error() };
     }
-    return (*fn)(dst, dstSizeInBytes, val, locale);
+    return (*fn)(destination, capacity, encodedCharacter, locale);
 }
 /// @brief Dynamic wrapper for `_o__mbsspn` (ord=1159 | minBuild=26100 | abi=ucrt_o_alias | syswow64Ret=0B).
 using TFn_o_mbsspn = std::size_t(__cdecl*)(const std::uint8_t* str, const std::uint8_t* control);
@@ -21114,21 +21119,21 @@ using TFn_o_mbsspn = std::size_t(__cdecl*)(const std::uint8_t* str, const std::u
     }
     return (*fn)(str, control);
 }
-/// @brief Dynamic wrapper for `_o__mbsspn_l` (ord=1160 | minBuild=26100 | abi=ucrt_o_alias | syswow64Ret=0B).
-using TFn_o_mbsspn_l = std::size_t(__cdecl*)(const std::uint8_t* str, const std::uint8_t* control, void* locale);
+/// @brief Measures the initial run of multibyte characters inside a supplied set. A null locale uses the current CRT setting. The OneCore entry selects CRT state and dispatches to _mbsspn_l on build 26340. (ord=1160 | minBuild=26100 | abi=ucrt_o_alias | syswow64Ret=0B)
+using TFn_o_mbsspn_l = std::size_t(__cdecl*)(const unsigned char* text, const unsigned char* characterSet, _locale_t locale);
 [[nodiscard]] inline std::expected<TFn_o_mbsspn_l, LoadError> Resolve_o_mbsspn_l() noexcept
 {
     static std::atomic<void*> s_cache{ nullptr };
     return ResolveLayerExportCached<TFn_o_mbsspn_l>(s_cache, ModuleName, "_o__mbsspn_l");
 }
-[[nodiscard]] inline std::expected<std::size_t, LoadError> Invoke_o_mbsspn_l(const std::uint8_t* str, const std::uint8_t* control, void* locale) noexcept
+[[nodiscard]] inline std::expected<std::size_t, LoadError> Invoke_o_mbsspn_l(const unsigned char* text, const unsigned char* characterSet, _locale_t locale) noexcept
 {
     const auto fn = Resolve_o_mbsspn_l();
     if (!fn)
     {
         return std::unexpected{ fn.error() };
     }
-    return (*fn)(str, control, locale);
+    return (*fn)(text, characterSet, locale);
 }
 /// @brief Dynamic wrapper for `_o__mbsspnp` (ord=1161 | minBuild=26100 | abi=ucrt_o_alias | syswow64Ret=0B).
 using TFn_o_mbsspnp = std::uint8_t*(__cdecl*)(const std::uint8_t* str1, const std::uint8_t* str2);
@@ -21146,21 +21151,21 @@ using TFn_o_mbsspnp = std::uint8_t*(__cdecl*)(const std::uint8_t* str1, const st
     }
     return (*fn)(str1, str2);
 }
-/// @brief Dynamic wrapper for `_o__mbsspnp_l` (ord=1162 | minBuild=26100 | abi=ucrt_o_alias | syswow64Ret=0B).
-using TFn_o_mbsspnp_l = std::uint8_t*(__cdecl*)(const std::uint8_t* str1, const std::uint8_t* str2, void* locale);
+/// @brief Skips an initial run of characters that belong to a supplied set. A null locale uses the current CRT setting. The OneCore entry selects CRT state and dispatches to _mbsspnp_l on build 26340. (ord=1162 | minBuild=26100 | abi=ucrt_o_alias | syswow64Ret=0B)
+using TFn_o_mbsspnp_l = unsigned char*(__cdecl*)(const unsigned char* text, const unsigned char* characterSet, _locale_t locale);
 [[nodiscard]] inline std::expected<TFn_o_mbsspnp_l, LoadError> Resolve_o_mbsspnp_l() noexcept
 {
     static std::atomic<void*> s_cache{ nullptr };
     return ResolveLayerExportCached<TFn_o_mbsspnp_l>(s_cache, ModuleName, "_o__mbsspnp_l");
 }
-[[nodiscard]] inline std::expected<std::uint8_t*, LoadError> Invoke_o_mbsspnp_l(const std::uint8_t* str1, const std::uint8_t* str2, void* locale) noexcept
+[[nodiscard]] inline std::expected<unsigned char*, LoadError> Invoke_o_mbsspnp_l(const unsigned char* text, const unsigned char* characterSet, _locale_t locale) noexcept
 {
     const auto fn = Resolve_o_mbsspnp_l();
     if (!fn)
     {
         return std::unexpected{ fn.error() };
     }
-    return (*fn)(str1, str2, locale);
+    return (*fn)(text, characterSet, locale);
 }
 /// @brief Dynamic wrapper for `_o__mbsstr` (ord=1163 | minBuild=26100 | abi=ucrt_o_alias | syswow64Ret=0B).
 using TFn_o_mbsstr = void*(__cdecl*)(const std::uint8_t* str, const std::uint8_t* substr);
@@ -21178,21 +21183,21 @@ using TFn_o_mbsstr = void*(__cdecl*)(const std::uint8_t* str, const std::uint8_t
     }
     return (*fn)(str, substr);
 }
-/// @brief Dynamic wrapper for `_o__mbsstr_l` (ord=1164 | minBuild=26100 | abi=ucrt_o_alias | syswow64Ret=0B).
-using TFn_o_mbsstr_l = void*(__cdecl*)(const std::uint8_t* str, const std::uint8_t* substr, void* locale);
+/// @brief Searches at multibyte character boundaries for the first occurrence of a substring. A null locale uses the current CRT setting. The OneCore entry selects CRT state and dispatches to _mbsstr_l on build 26340. (ord=1164 | minBuild=26100 | abi=ucrt_o_alias | syswow64Ret=0B)
+using TFn_o_mbsstr_l = const unsigned char*(__cdecl*)(const unsigned char* text, const unsigned char* needle, _locale_t locale);
 [[nodiscard]] inline std::expected<TFn_o_mbsstr_l, LoadError> Resolve_o_mbsstr_l() noexcept
 {
     static std::atomic<void*> s_cache{ nullptr };
     return ResolveLayerExportCached<TFn_o_mbsstr_l>(s_cache, ModuleName, "_o__mbsstr_l");
 }
-[[nodiscard]] inline std::expected<void*, LoadError> Invoke_o_mbsstr_l(const std::uint8_t* str, const std::uint8_t* substr, void* locale) noexcept
+[[nodiscard]] inline std::expected<const unsigned char*, LoadError> Invoke_o_mbsstr_l(const unsigned char* text, const unsigned char* needle, _locale_t locale) noexcept
 {
     const auto fn = Resolve_o_mbsstr_l();
     if (!fn)
     {
         return std::unexpected{ fn.error() };
     }
-    return (*fn)(str, substr, locale);
+    return (*fn)(text, needle, locale);
 }
 /// @brief Dynamic wrapper for `_o__mbstok` (ord=1165 | minBuild=26100 | abi=ucrt_o_alias | syswow64Ret=0B).
 using TFn_o_mbstok = std::uint8_t*(__cdecl*)(std::uint8_t* str, const std::uint8_t* delim);
@@ -21210,21 +21215,21 @@ using TFn_o_mbstok = std::uint8_t*(__cdecl*)(std::uint8_t* str, const std::uint8
     }
     return (*fn)(str, delim);
 }
-/// @brief Dynamic wrapper for `_o__mbstok_l` (ord=1166 | minBuild=26100 | abi=ucrt_o_alias | syswow64Ret=0B).
-using TFn_o_mbstok_l = std::uint8_t*(__cdecl*)(std::uint8_t* str, const std::uint8_t* delim, void* locale);
+/// @brief Splits a multibyte string in place at a delimiter and records the next position in the CRT's saved position for this thread. A null locale uses the current CRT setting. The OneCore entry selects CRT state and dispatches to _mbstok_l on build 26340. (ord=1166 | minBuild=26100 | abi=ucrt_o_alias | syswow64Ret=0B)
+using TFn_o_mbstok_l = unsigned char*(__cdecl*)(unsigned char* text, const unsigned char* delimiters, _locale_t locale);
 [[nodiscard]] inline std::expected<TFn_o_mbstok_l, LoadError> Resolve_o_mbstok_l() noexcept
 {
     static std::atomic<void*> s_cache{ nullptr };
     return ResolveLayerExportCached<TFn_o_mbstok_l>(s_cache, ModuleName, "_o__mbstok_l");
 }
-[[nodiscard]] inline std::expected<std::uint8_t*, LoadError> Invoke_o_mbstok_l(std::uint8_t* str, const std::uint8_t* delim, void* locale) noexcept
+[[nodiscard]] inline std::expected<unsigned char*, LoadError> Invoke_o_mbstok_l(unsigned char* text, const unsigned char* delimiters, _locale_t locale) noexcept
 {
     const auto fn = Resolve_o_mbstok_l();
     if (!fn)
     {
         return std::unexpected{ fn.error() };
     }
-    return (*fn)(str, delim, locale);
+    return (*fn)(text, delimiters, locale);
 }
 /// @brief Dynamic wrapper for `_o__mbstok_s` (ord=1167 | minBuild=26100 | abi=ucrt_o_alias | syswow64Ret=0B).
 using TFn_o_mbstok_s = std::uint8_t*(__cdecl*)(std::uint8_t* str, const std::uint8_t* delim, void** context);
@@ -21242,21 +21247,21 @@ using TFn_o_mbstok_s = std::uint8_t*(__cdecl*)(std::uint8_t* str, const std::uin
     }
     return (*fn)(str, delim, context);
 }
-/// @brief Dynamic wrapper for `_o__mbstok_s_l` (ord=1168 | minBuild=26100 | abi=ucrt_o_alias | syswow64Ret=0B).
-using TFn_o_mbstok_s_l = std::uint8_t*(__cdecl*)(std::uint8_t* str, const std::uint8_t* delim, void** context, void* locale);
+/// @brief Splits a multibyte string in place at a delimiter and records the next position in the caller's context pointer. A null locale uses the current CRT setting. The OneCore entry selects CRT state and dispatches to _mbstok_s_l on build 26340. (ord=1168 | minBuild=26100 | abi=ucrt_o_alias | syswow64Ret=0B)
+using TFn_o_mbstok_s_l = unsigned char*(__cdecl*)(unsigned char* text, const unsigned char* delimiters, unsigned char** context, _locale_t locale);
 [[nodiscard]] inline std::expected<TFn_o_mbstok_s_l, LoadError> Resolve_o_mbstok_s_l() noexcept
 {
     static std::atomic<void*> s_cache{ nullptr };
     return ResolveLayerExportCached<TFn_o_mbstok_s_l>(s_cache, ModuleName, "_o__mbstok_s_l");
 }
-[[nodiscard]] inline std::expected<std::uint8_t*, LoadError> Invoke_o_mbstok_s_l(std::uint8_t* str, const std::uint8_t* delim, void** context, void* locale) noexcept
+[[nodiscard]] inline std::expected<unsigned char*, LoadError> Invoke_o_mbstok_s_l(unsigned char* text, const unsigned char* delimiters, unsigned char** context, _locale_t locale) noexcept
 {
     const auto fn = Resolve_o_mbstok_s_l();
     if (!fn)
     {
         return std::unexpected{ fn.error() };
     }
-    return (*fn)(str, delim, context, locale);
+    return (*fn)(text, delimiters, context, locale);
 }
 /// @brief Official Microsoft Build 26340 PDB LF_FUNC_ID (ucrtbased.pdb). (ord=1169 | minBuild=26100 | abi=pdb_ipi_verified | syswow64Ret=0B)
 using TFn_o_mbstowcs_l = std::size_t(__cdecl*)(wchar_t* buffer, const char* str, std::size_t count, void* context);
@@ -21274,21 +21279,21 @@ using TFn_o_mbstowcs_l = std::size_t(__cdecl*)(wchar_t* buffer, const char* str,
     }
     return (*fn)(buffer, str, count, context);
 }
-/// @brief Official Microsoft Build 26340 PDB LF_FUNC_ID (ucrtbased.pdb). (ord=1170 | minBuild=26100 | abi=pdb_ipi_verified | syswow64Ret=0B)
-using TFn_o_mbstowcs_s_l = std::int32_t(__cdecl*)(std::size_t* ptNumOfCharConverted, wchar_t* buffer, std::size_t sizeInWords, const char* str, std::size_t maxCount, void* locale);
+/// @brief Converts a null-terminated multibyte string into a bounded wide buffer using the locale's encoding. A null locale uses the current CRT setting. The OneCore entry selects CRT state and dispatches to _mbstowcs_s_l on build 26340. (ord=1170 | minBuild=26100 | abi=pdb_ipi_verified | syswow64Ret=0B)
+using TFn_o_mbstowcs_s_l = errno_t(__cdecl*)(std::size_t* converted, wchar_t* destination, std::size_t capacity, const char* source, std::size_t limit, _locale_t locale);
 [[nodiscard]] inline std::expected<TFn_o_mbstowcs_s_l, LoadError> Resolve_o_mbstowcs_s_l() noexcept
 {
     static std::atomic<void*> s_cache{ nullptr };
     return ResolveLayerExportCached<TFn_o_mbstowcs_s_l>(s_cache, ModuleName, "_o__mbstowcs_s_l");
 }
-[[nodiscard]] inline std::expected<std::int32_t, LoadError> Invoke_o_mbstowcs_s_l(std::size_t* ptNumOfCharConverted, wchar_t* buffer, std::size_t sizeInWords, const char* str, std::size_t maxCount, void* locale) noexcept
+[[nodiscard]] inline std::expected<errno_t, LoadError> Invoke_o_mbstowcs_s_l(std::size_t* converted, wchar_t* destination, std::size_t capacity, const char* source, std::size_t limit, _locale_t locale) noexcept
 {
     const auto fn = Resolve_o_mbstowcs_s_l();
     if (!fn)
     {
         return std::unexpected{ fn.error() };
     }
-    return (*fn)(ptNumOfCharConverted, buffer, sizeInWords, str, maxCount, locale);
+    return (*fn)(converted, destination, capacity, source, limit, locale);
 }
 /// @brief Dynamic wrapper for `_o__mbstrlen` (ord=1171 | minBuild=26100 | abi=ucrt_o_alias | syswow64Ret=0B).
 using TFn_o_mbstrlen = std::size_t(__cdecl*)(const char* string);
@@ -21306,21 +21311,21 @@ using TFn_o_mbstrlen = std::size_t(__cdecl*)(const char* string);
     }
     return (*fn)(string);
 }
-/// @brief Dynamic wrapper for `_o__mbstrlen_l` (ord=1172 | minBuild=26100 | abi=ucrt_o_alias | syswow64Ret=0B).
-using TFn_o_mbstrlen_l = std::size_t(__cdecl*)(const char* string, void* locale);
+/// @brief Validates and counts multibyte characters up to the terminating null. A null locale uses the current CRT setting. The OneCore entry selects CRT state and dispatches to _mbstrlen_l on build 26340. (ord=1172 | minBuild=26100 | abi=ucrt_o_alias | syswow64Ret=0B)
+using TFn_o_mbstrlen_l = std::size_t(__cdecl*)(const char* text, _locale_t locale);
 [[nodiscard]] inline std::expected<TFn_o_mbstrlen_l, LoadError> Resolve_o_mbstrlen_l() noexcept
 {
     static std::atomic<void*> s_cache{ nullptr };
     return ResolveLayerExportCached<TFn_o_mbstrlen_l>(s_cache, ModuleName, "_o__mbstrlen_l");
 }
-[[nodiscard]] inline std::expected<std::size_t, LoadError> Invoke_o_mbstrlen_l(const char* string, void* locale) noexcept
+[[nodiscard]] inline std::expected<std::size_t, LoadError> Invoke_o_mbstrlen_l(const char* text, _locale_t locale) noexcept
 {
     const auto fn = Resolve_o_mbstrlen_l();
     if (!fn)
     {
         return std::unexpected{ fn.error() };
     }
-    return (*fn)(string, locale);
+    return (*fn)(text, locale);
 }
 /// @brief Dynamic wrapper for `_o__mbstrnlen` (ord=1173 | minBuild=26100 | abi=ucrt_o_alias | syswow64Ret=0B).
 using TFn_o_mbstrnlen = std::size_t(__cdecl*)(const char* string, std::size_t maxCount);
@@ -21338,21 +21343,21 @@ using TFn_o_mbstrnlen = std::size_t(__cdecl*)(const char* string, std::size_t ma
     }
     return (*fn)(string, maxCount);
 }
-/// @brief Dynamic wrapper for `_o__mbstrnlen_l` (ord=1174 | minBuild=26100 | abi=ucrt_o_alias | syswow64Ret=0B).
-using TFn_o_mbstrnlen_l = std::size_t(__cdecl*)(const char* string, std::size_t maxCount, void* locale);
+/// @brief Validates and counts multibyte characters within a byte limit. A null locale uses the current CRT setting. The OneCore entry selects CRT state and dispatches to _mbstrnlen_l on build 26340. (ord=1174 | minBuild=26100 | abi=ucrt_o_alias | syswow64Ret=0B)
+using TFn_o_mbstrnlen_l = std::size_t(__cdecl*)(const char* text, std::size_t byteLimit, _locale_t locale);
 [[nodiscard]] inline std::expected<TFn_o_mbstrnlen_l, LoadError> Resolve_o_mbstrnlen_l() noexcept
 {
     static std::atomic<void*> s_cache{ nullptr };
     return ResolveLayerExportCached<TFn_o_mbstrnlen_l>(s_cache, ModuleName, "_o__mbstrnlen_l");
 }
-[[nodiscard]] inline std::expected<std::size_t, LoadError> Invoke_o_mbstrnlen_l(const char* string, std::size_t maxCount, void* locale) noexcept
+[[nodiscard]] inline std::expected<std::size_t, LoadError> Invoke_o_mbstrnlen_l(const char* text, std::size_t byteLimit, _locale_t locale) noexcept
 {
     const auto fn = Resolve_o_mbstrnlen_l();
     if (!fn)
     {
         return std::unexpected{ fn.error() };
     }
-    return (*fn)(string, maxCount, locale);
+    return (*fn)(text, byteLimit, locale);
 }
 /// @brief Official Microsoft Build 26340 PDB LF_FUNC_ID (ucrtbased.pdb). (ord=1175 | minBuild=26100 | abi=pdb_ipi_verified | syswow64Ret=0B)
 using TFn_o_mbsupr = std::uint8_t*(__cdecl*)(std::uint8_t* outputBytes);
@@ -21402,37 +21407,37 @@ using TFn_o_mbsupr_s = std::int32_t(__cdecl*)(std::uint8_t* str, std::size_t siz
     }
     return (*fn)(str, sizeInBytes);
 }
-/// @brief Dynamic wrapper for `_o__mbsupr_s_l` (ord=1178 | minBuild=26100 | abi=ucrt_o_alias | syswow64Ret=0B).
-using TFn_o_mbsupr_s_l = std::int32_t(__cdecl*)(std::uint8_t* str, std::size_t sizeInBytes, void* locale);
+/// @brief Converts a writable multibyte string to uppercase in place using the selected locale. A null locale uses the current CRT setting. The OneCore entry selects CRT state and dispatches to _mbsupr_s_l on build 26340. (ord=1178 | minBuild=26100 | abi=ucrt_o_alias | syswow64Ret=0B)
+using TFn_o_mbsupr_s_l = errno_t(__cdecl*)(unsigned char* text, std::size_t capacity, _locale_t locale);
 [[nodiscard]] inline std::expected<TFn_o_mbsupr_s_l, LoadError> Resolve_o_mbsupr_s_l() noexcept
 {
     static std::atomic<void*> s_cache{ nullptr };
     return ResolveLayerExportCached<TFn_o_mbsupr_s_l>(s_cache, ModuleName, "_o__mbsupr_s_l");
 }
-[[nodiscard]] inline std::expected<std::int32_t, LoadError> Invoke_o_mbsupr_s_l(std::uint8_t* str, std::size_t sizeInBytes, void* locale) noexcept
+[[nodiscard]] inline std::expected<errno_t, LoadError> Invoke_o_mbsupr_s_l(unsigned char* text, std::size_t capacity, _locale_t locale) noexcept
 {
     const auto fn = Resolve_o_mbsupr_s_l();
     if (!fn)
     {
         return std::unexpected{ fn.error() };
     }
-    return (*fn)(str, sizeInBytes, locale);
+    return (*fn)(text, capacity, locale);
 }
-/// @brief Dynamic wrapper for `_o__mbtowc_l` (ord=1179 | minBuild=26100 | abi=ucrt_o_alias | syswow64Ret=0B).
-using TFn_o_mbtowc_l = std::int32_t(__cdecl*)(wchar_t* dstCh, const char* srcCh, std::size_t srcSizeInBytes, void* locale);
+/// @brief Decodes the first complete multibyte character into one wide character. A null locale uses the current CRT setting. The OneCore entry selects CRT state and dispatches to _mbtowc_l on build 26340. (ord=1179 | minBuild=26100 | abi=ucrt_o_alias | syswow64Ret=0B)
+using TFn_o_mbtowc_l = int(__cdecl*)(wchar_t* destination, const char* source, std::size_t available, _locale_t locale);
 [[nodiscard]] inline std::expected<TFn_o_mbtowc_l, LoadError> Resolve_o_mbtowc_l() noexcept
 {
     static std::atomic<void*> s_cache{ nullptr };
     return ResolveLayerExportCached<TFn_o_mbtowc_l>(s_cache, ModuleName, "_o__mbtowc_l");
 }
-[[nodiscard]] inline std::expected<std::int32_t, LoadError> Invoke_o_mbtowc_l(wchar_t* dstCh, const char* srcCh, std::size_t srcSizeInBytes, void* locale) noexcept
+[[nodiscard]] inline std::expected<int, LoadError> Invoke_o_mbtowc_l(wchar_t* destination, const char* source, std::size_t available, _locale_t locale) noexcept
 {
     const auto fn = Resolve_o_mbtowc_l();
     if (!fn)
     {
         return std::unexpected{ fn.error() };
     }
-    return (*fn)(dstCh, srcCh, srcSizeInBytes, locale);
+    return (*fn)(destination, source, available, locale);
 }
 /// @brief Dynamic wrapper for `_o__memicmp` (ord=1180 | minBuild=26100 | abi=ucrt_o_alias | syswow64Ret=0B).
 using TFn_o_memicmp = std::int32_t(__cdecl*)(const void* buf1, const void* buf2, std::size_t size);
@@ -21450,21 +21455,21 @@ using TFn_o_memicmp = std::int32_t(__cdecl*)(const void* buf1, const void* buf2,
     }
     return (*fn)(buf1, buf2, size);
 }
-/// @brief Dynamic wrapper for `_o__memicmp_l` (ord=1181 | minBuild=26100 | abi=ucrt_o_alias | syswow64Ret=0B).
-using TFn_o_memicmp_l = std::int32_t(__cdecl*)(const void* buf1, const void* buf2, std::size_t size, void* locale);
+/// @brief Compares exactly the requested byte count using the locale's case folding, including embedded nulls. A null locale uses the current CRT setting. The OneCore entry selects CRT state and dispatches to _memicmp_l on build 26340. (ord=1181 | minBuild=26100 | abi=ucrt_o_alias | syswow64Ret=0B)
+using TFn_o_memicmp_l = int(__cdecl*)(const void* left, const void* right, std::size_t byteCount, _locale_t locale);
 [[nodiscard]] inline std::expected<TFn_o_memicmp_l, LoadError> Resolve_o_memicmp_l() noexcept
 {
     static std::atomic<void*> s_cache{ nullptr };
     return ResolveLayerExportCached<TFn_o_memicmp_l>(s_cache, ModuleName, "_o__memicmp_l");
 }
-[[nodiscard]] inline std::expected<std::int32_t, LoadError> Invoke_o_memicmp_l(const void* buf1, const void* buf2, std::size_t size, void* locale) noexcept
+[[nodiscard]] inline std::expected<int, LoadError> Invoke_o_memicmp_l(const void* left, const void* right, std::size_t byteCount, _locale_t locale) noexcept
 {
     const auto fn = Resolve_o_memicmp_l();
     if (!fn)
     {
         return std::unexpected{ fn.error() };
     }
-    return (*fn)(buf1, buf2, size, locale);
+    return (*fn)(left, right, byteCount, locale);
 }
 /// @brief Dynamic wrapper for `_o__mkdir` (ord=1182 | minBuild=26100 | abi=ucrt_o_alias | syswow64Ret=0B).
 using TFn_o_mkdir = std::int32_t(__cdecl*)(const char* path);
@@ -22512,21 +22517,21 @@ using TFn_o_stat64i32 = std::int32_t(__cdecl*)(const char* fileName, void* stat)
     }
     return (*fn)(fileName, stat);
 }
-/// @brief Dynamic wrapper for `_o__strcoll_l` (ord=1247 | minBuild=26100 | abi=ucrt_o_alias | syswow64Ret=0B).
-using TFn_o_strcoll_l = std::int32_t(__cdecl*)(const char* string1, const char* string2, void* locale);
+/// @brief Compares two narrow strings by the locale's collation weights with case preserved. A null locale uses the current CRT setting. The OneCore entry selects CRT state and dispatches to _strcoll_l on build 26340. (ord=1247 | minBuild=26100 | abi=ucrt_o_alias | syswow64Ret=0B)
+using TFn_o_strcoll_l = int(__cdecl*)(const char* left, const char* right, _locale_t locale);
 [[nodiscard]] inline std::expected<TFn_o_strcoll_l, LoadError> Resolve_o_strcoll_l() noexcept
 {
     static std::atomic<void*> s_cache{ nullptr };
     return ResolveLayerExportCached<TFn_o_strcoll_l>(s_cache, ModuleName, "_o__strcoll_l");
 }
-[[nodiscard]] inline std::expected<std::int32_t, LoadError> Invoke_o_strcoll_l(const char* string1, const char* string2, void* locale) noexcept
+[[nodiscard]] inline std::expected<int, LoadError> Invoke_o_strcoll_l(const char* left, const char* right, _locale_t locale) noexcept
 {
     const auto fn = Resolve_o_strcoll_l();
     if (!fn)
     {
         return std::unexpected{ fn.error() };
     }
-    return (*fn)(string1, string2, locale);
+    return (*fn)(left, right, locale);
 }
 /// @brief Official Microsoft Build 26340 PDB LF_FUNC_ID (ucrtbased.pdb). (ord=1248 | minBuild=26100 | abi=pdb_ipi_verified | syswow64Ret=0B)
 using TFn_o_strdate = char*(__cdecl*)(char* buffer);
@@ -22608,21 +22613,21 @@ using TFn_o_strerror_s = std::int32_t(__cdecl*)(char* buffer, std::size_t sizeIn
     }
     return (*fn)(buffer, sizeInBytes, errorMessage);
 }
-/// @brief Dynamic wrapper for `_o__strftime_l` (ord=1253 | minBuild=26100 | abi=ucrt_o_alias | syswow64Ret=0B).
-using TFn_o_strftime_l = std::size_t(__cdecl*)(char* buffer, std::size_t maxSize, const char* format, const std::tm* tm, void* locale);
+/// @brief Formats a broken-down time as narrow text with the locale's date, time and language conventions. A null locale uses the current CRT setting. The OneCore entry selects CRT state and dispatches to _strftime_l on build 26340. (ord=1253 | minBuild=26100 | abi=ucrt_o_alias | syswow64Ret=0B)
+using TFn_o_strftime_l = std::size_t(__cdecl*)(char* destination, std::size_t capacity, const char* format, const std::tm* timeValue, _locale_t locale);
 [[nodiscard]] inline std::expected<TFn_o_strftime_l, LoadError> Resolve_o_strftime_l() noexcept
 {
     static std::atomic<void*> s_cache{ nullptr };
     return ResolveLayerExportCached<TFn_o_strftime_l>(s_cache, ModuleName, "_o__strftime_l");
 }
-[[nodiscard]] inline std::expected<std::size_t, LoadError> Invoke_o_strftime_l(char* buffer, std::size_t maxSize, const char* format, const std::tm* tm, void* locale) noexcept
+[[nodiscard]] inline std::expected<std::size_t, LoadError> Invoke_o_strftime_l(char* destination, std::size_t capacity, const char* format, const std::tm* timeValue, _locale_t locale) noexcept
 {
     const auto fn = Resolve_o_strftime_l();
     if (!fn)
     {
         return std::unexpected{ fn.error() };
     }
-    return (*fn)(buffer, maxSize, format, tm, locale);
+    return (*fn)(destination, capacity, format, timeValue, locale);
 }
 /// @brief Dynamic wrapper for `_o__stricmp` (ord=1254 | minBuild=26100 | abi=ucrt_o_alias | syswow64Ret=0B).
 using TFn_o_stricmp = std::int32_t(__cdecl*)(const char* string1, const char* string2);
@@ -22640,21 +22645,21 @@ using TFn_o_stricmp = std::int32_t(__cdecl*)(const char* string1, const char* st
     }
     return (*fn)(string1, string2);
 }
-/// @brief Dynamic wrapper for `_o__stricmp_l` (ord=1255 | minBuild=26100 | abi=ucrt_o_alias | syswow64Ret=0B).
-using TFn_o_stricmp_l = std::int32_t(__cdecl*)(const char* string1, const char* string2, void* locale);
+/// @brief Compares two narrow strings by character code order after folding case. A null locale uses the current CRT setting. The OneCore entry selects CRT state and dispatches to _stricmp_l on build 26340. (ord=1255 | minBuild=26100 | abi=ucrt_o_alias | syswow64Ret=0B)
+using TFn_o_stricmp_l = int(__cdecl*)(const char* left, const char* right, _locale_t locale);
 [[nodiscard]] inline std::expected<TFn_o_stricmp_l, LoadError> Resolve_o_stricmp_l() noexcept
 {
     static std::atomic<void*> s_cache{ nullptr };
     return ResolveLayerExportCached<TFn_o_stricmp_l>(s_cache, ModuleName, "_o__stricmp_l");
 }
-[[nodiscard]] inline std::expected<std::int32_t, LoadError> Invoke_o_stricmp_l(const char* string1, const char* string2, void* locale) noexcept
+[[nodiscard]] inline std::expected<int, LoadError> Invoke_o_stricmp_l(const char* left, const char* right, _locale_t locale) noexcept
 {
     const auto fn = Resolve_o_stricmp_l();
     if (!fn)
     {
         return std::unexpected{ fn.error() };
     }
-    return (*fn)(string1, string2, locale);
+    return (*fn)(left, right, locale);
 }
 /// @brief Dynamic wrapper for `_o__stricoll` (ord=1256 | minBuild=26100 | abi=ucrt_o_alias | syswow64Ret=0B).
 using TFn_o_stricoll = std::int32_t(__cdecl*)(const char* string1, const char* string2);
@@ -22672,21 +22677,21 @@ using TFn_o_stricoll = std::int32_t(__cdecl*)(const char* string1, const char* s
     }
     return (*fn)(string1, string2);
 }
-/// @brief Dynamic wrapper for `_o__stricoll_l` (ord=1257 | minBuild=26100 | abi=ucrt_o_alias | syswow64Ret=0B).
-using TFn_o_stricoll_l = std::int32_t(__cdecl*)(const char* string1, const char* string2, void* locale);
+/// @brief Compares two narrow strings by the locale's collation weights after folding case. A null locale uses the current CRT setting. The OneCore entry selects CRT state and dispatches to _stricoll_l on build 26340. (ord=1257 | minBuild=26100 | abi=ucrt_o_alias | syswow64Ret=0B)
+using TFn_o_stricoll_l = int(__cdecl*)(const char* left, const char* right, _locale_t locale);
 [[nodiscard]] inline std::expected<TFn_o_stricoll_l, LoadError> Resolve_o_stricoll_l() noexcept
 {
     static std::atomic<void*> s_cache{ nullptr };
     return ResolveLayerExportCached<TFn_o_stricoll_l>(s_cache, ModuleName, "_o__stricoll_l");
 }
-[[nodiscard]] inline std::expected<std::int32_t, LoadError> Invoke_o_stricoll_l(const char* string1, const char* string2, void* locale) noexcept
+[[nodiscard]] inline std::expected<int, LoadError> Invoke_o_stricoll_l(const char* left, const char* right, _locale_t locale) noexcept
 {
     const auto fn = Resolve_o_stricoll_l();
     if (!fn)
     {
         return std::unexpected{ fn.error() };
     }
-    return (*fn)(string1, string2, locale);
+    return (*fn)(left, right, locale);
 }
 /// @brief Official Microsoft Build 26340 PDB LF_FUNC_ID (ucrtbased.pdb). (ord=1258 | minBuild=26100 | abi=pdb_ipi_verified | syswow64Ret=0B)
 using TFn_o_strlwr = char*(__cdecl*)(char* buffer);
@@ -22736,21 +22741,21 @@ using TFn_o_strlwr_s = std::int32_t(__cdecl*)(char* string, std::size_t size);
     }
     return (*fn)(string, size);
 }
-/// @brief Dynamic wrapper for `_o__strlwr_s_l` (ord=1261 | minBuild=26100 | abi=ucrt_o_alias | syswow64Ret=0B).
-using TFn_o_strlwr_s_l = std::int32_t(__cdecl*)(char* string, std::size_t size, void* locale);
+/// @brief Converts a writable narrow string to lowercase in place using the selected locale. A null locale uses the current CRT setting. The OneCore entry selects CRT state and dispatches to _strlwr_s_l on build 26340. (ord=1261 | minBuild=26100 | abi=ucrt_o_alias | syswow64Ret=0B)
+using TFn_o_strlwr_s_l = errno_t(__cdecl*)(char* text, std::size_t capacity, _locale_t locale);
 [[nodiscard]] inline std::expected<TFn_o_strlwr_s_l, LoadError> Resolve_o_strlwr_s_l() noexcept
 {
     static std::atomic<void*> s_cache{ nullptr };
     return ResolveLayerExportCached<TFn_o_strlwr_s_l>(s_cache, ModuleName, "_o__strlwr_s_l");
 }
-[[nodiscard]] inline std::expected<std::int32_t, LoadError> Invoke_o_strlwr_s_l(char* string, std::size_t size, void* locale) noexcept
+[[nodiscard]] inline std::expected<errno_t, LoadError> Invoke_o_strlwr_s_l(char* text, std::size_t capacity, _locale_t locale) noexcept
 {
     const auto fn = Resolve_o_strlwr_s_l();
     if (!fn)
     {
         return std::unexpected{ fn.error() };
     }
-    return (*fn)(string, size, locale);
+    return (*fn)(text, capacity, locale);
 }
 /// @brief Dynamic wrapper for `_o__strncoll` (ord=1262 | minBuild=26100 | abi=ucrt_o_alias | syswow64Ret=0B).
 using TFn_o_strncoll = std::int32_t(__cdecl*)(const char* string1, const char* string2, std::size_t maxCount);
@@ -22768,21 +22773,21 @@ using TFn_o_strncoll = std::int32_t(__cdecl*)(const char* string1, const char* s
     }
     return (*fn)(string1, string2, maxCount);
 }
-/// @brief Dynamic wrapper for `_o__strncoll_l` (ord=1263 | minBuild=26100 | abi=ucrt_o_alias | syswow64Ret=0B).
-using TFn_o_strncoll_l = std::int32_t(__cdecl*)(const char* string1, const char* string2, std::size_t maxCount, void* locale);
+/// @brief Compares two narrow strings by the locale's collation weights with case preserved. The limit counts bytes. A null locale uses the current CRT setting. The OneCore entry selects CRT state and dispatches to _strncoll_l on build 26340. (ord=1263 | minBuild=26100 | abi=ucrt_o_alias | syswow64Ret=0B)
+using TFn_o_strncoll_l = int(__cdecl*)(const char* left, const char* right, std::size_t limit, _locale_t locale);
 [[nodiscard]] inline std::expected<TFn_o_strncoll_l, LoadError> Resolve_o_strncoll_l() noexcept
 {
     static std::atomic<void*> s_cache{ nullptr };
     return ResolveLayerExportCached<TFn_o_strncoll_l>(s_cache, ModuleName, "_o__strncoll_l");
 }
-[[nodiscard]] inline std::expected<std::int32_t, LoadError> Invoke_o_strncoll_l(const char* string1, const char* string2, std::size_t maxCount, void* locale) noexcept
+[[nodiscard]] inline std::expected<int, LoadError> Invoke_o_strncoll_l(const char* left, const char* right, std::size_t limit, _locale_t locale) noexcept
 {
     const auto fn = Resolve_o_strncoll_l();
     if (!fn)
     {
         return std::unexpected{ fn.error() };
     }
-    return (*fn)(string1, string2, maxCount, locale);
+    return (*fn)(left, right, limit, locale);
 }
 /// @brief Dynamic wrapper for `_o__strnicmp` (ord=1264 | minBuild=26100 | abi=ucrt_o_alias | syswow64Ret=0B).
 using TFn_o_strnicmp = std::int32_t(__cdecl*)(const char* string1, const char* string2, std::size_t maxCount);
@@ -22800,21 +22805,21 @@ using TFn_o_strnicmp = std::int32_t(__cdecl*)(const char* string1, const char* s
     }
     return (*fn)(string1, string2, maxCount);
 }
-/// @brief Dynamic wrapper for `_o__strnicmp_l` (ord=1265 | minBuild=26100 | abi=ucrt_o_alias | syswow64Ret=0B).
-using TFn_o_strnicmp_l = std::int32_t(__cdecl*)(const char* string1, const char* string2, std::size_t maxCount, void* locale);
+/// @brief Compares two narrow strings by character code order after folding case. The limit counts bytes. A null locale uses the current CRT setting. The OneCore entry selects CRT state and dispatches to _strnicmp_l on build 26340. (ord=1265 | minBuild=26100 | abi=ucrt_o_alias | syswow64Ret=0B)
+using TFn_o_strnicmp_l = int(__cdecl*)(const char* left, const char* right, std::size_t limit, _locale_t locale);
 [[nodiscard]] inline std::expected<TFn_o_strnicmp_l, LoadError> Resolve_o_strnicmp_l() noexcept
 {
     static std::atomic<void*> s_cache{ nullptr };
     return ResolveLayerExportCached<TFn_o_strnicmp_l>(s_cache, ModuleName, "_o__strnicmp_l");
 }
-[[nodiscard]] inline std::expected<std::int32_t, LoadError> Invoke_o_strnicmp_l(const char* string1, const char* string2, std::size_t maxCount, void* locale) noexcept
+[[nodiscard]] inline std::expected<int, LoadError> Invoke_o_strnicmp_l(const char* left, const char* right, std::size_t limit, _locale_t locale) noexcept
 {
     const auto fn = Resolve_o_strnicmp_l();
     if (!fn)
     {
         return std::unexpected{ fn.error() };
     }
-    return (*fn)(string1, string2, maxCount, locale);
+    return (*fn)(left, right, limit, locale);
 }
 /// @brief Dynamic wrapper for `_o__strnicoll` (ord=1266 | minBuild=26100 | abi=ucrt_o_alias | syswow64Ret=0B).
 using TFn_o_strnicoll = std::int32_t(__cdecl*)(const char* string1, const char* string2, std::size_t maxCount);
@@ -22832,21 +22837,21 @@ using TFn_o_strnicoll = std::int32_t(__cdecl*)(const char* string1, const char* 
     }
     return (*fn)(string1, string2, maxCount);
 }
-/// @brief Dynamic wrapper for `_o__strnicoll_l` (ord=1267 | minBuild=26100 | abi=ucrt_o_alias | syswow64Ret=0B).
-using TFn_o_strnicoll_l = std::int32_t(__cdecl*)(const char* string1, const char* string2, std::size_t maxCount, void* locale);
+/// @brief Compares two narrow strings by the locale's collation weights after folding case. The limit counts bytes. A null locale uses the current CRT setting. The OneCore entry selects CRT state and dispatches to _strnicoll_l on build 26340. (ord=1267 | minBuild=26100 | abi=ucrt_o_alias | syswow64Ret=0B)
+using TFn_o_strnicoll_l = int(__cdecl*)(const char* left, const char* right, std::size_t limit, _locale_t locale);
 [[nodiscard]] inline std::expected<TFn_o_strnicoll_l, LoadError> Resolve_o_strnicoll_l() noexcept
 {
     static std::atomic<void*> s_cache{ nullptr };
     return ResolveLayerExportCached<TFn_o_strnicoll_l>(s_cache, ModuleName, "_o__strnicoll_l");
 }
-[[nodiscard]] inline std::expected<std::int32_t, LoadError> Invoke_o_strnicoll_l(const char* string1, const char* string2, std::size_t maxCount, void* locale) noexcept
+[[nodiscard]] inline std::expected<int, LoadError> Invoke_o_strnicoll_l(const char* left, const char* right, std::size_t limit, _locale_t locale) noexcept
 {
     const auto fn = Resolve_o_strnicoll_l();
     if (!fn)
     {
         return std::unexpected{ fn.error() };
     }
-    return (*fn)(string1, string2, maxCount, locale);
+    return (*fn)(left, right, limit, locale);
 }
 /// @brief Dynamic wrapper for `_o__strnset_s` (ord=1268 | minBuild=26100 | abi=ucrt_o_alias | syswow64Ret=0B).
 using TFn_o_strnset_s = std::int32_t(__cdecl*)(char* string, std::size_t sizeInBytes, std::int32_t value, std::size_t maxCount);
@@ -22912,37 +22917,37 @@ using TFn_o_strtime_s = std::int32_t(__cdecl*)(char* buffer, std::size_t sizeInB
     }
     return (*fn)(buffer, sizeInBytes);
 }
-/// @brief Dynamic wrapper for `_o__strtod_l` (ord=1272 | minBuild=26100 | abi=ucrt_o_alias | syswow64Ret=0B).
-using TFn_o_strtod_l = double(__cdecl*)(const char* string, char** endPtr, void* locale);
+/// @brief Parses the leading number in a narrow string as a double. The locale supplies the decimal separator. A null locale uses the current CRT setting. The OneCore entry selects CRT state and dispatches to _strtod_l on build 26340. (ord=1272 | minBuild=26100 | abi=ucrt_o_alias | syswow64Ret=0B)
+using TFn_o_strtod_l = double(__cdecl*)(const char* text, char** end, _locale_t locale);
 [[nodiscard]] inline std::expected<TFn_o_strtod_l, LoadError> Resolve_o_strtod_l() noexcept
 {
     static std::atomic<void*> s_cache{ nullptr };
     return ResolveLayerExportCached<TFn_o_strtod_l>(s_cache, ModuleName, "_o__strtod_l");
 }
-[[nodiscard]] inline std::expected<double, LoadError> Invoke_o_strtod_l(const char* string, char** endPtr, void* locale) noexcept
+[[nodiscard]] inline std::expected<double, LoadError> Invoke_o_strtod_l(const char* text, char** end, _locale_t locale) noexcept
 {
     const auto fn = Resolve_o_strtod_l();
     if (!fn)
     {
         return std::unexpected{ fn.error() };
     }
-    return (*fn)(string, endPtr, locale);
+    return (*fn)(text, end, locale);
 }
-/// @brief Dynamic wrapper for `_o__strtof_l` (ord=1273 | minBuild=26100 | abi=ucrt_o_alias | syswow64Ret=0B).
-using TFn_o_strtof_l = float(__cdecl*)(const char* string, char** endPtr, void* locale);
+/// @brief Parses the leading number in a narrow string as a float. The locale supplies the decimal separator. A null locale uses the current CRT setting. The OneCore entry selects CRT state and dispatches to _strtof_l on build 26340. (ord=1273 | minBuild=26100 | abi=ucrt_o_alias | syswow64Ret=0B)
+using TFn_o_strtof_l = float(__cdecl*)(const char* text, char** end, _locale_t locale);
 [[nodiscard]] inline std::expected<TFn_o_strtof_l, LoadError> Resolve_o_strtof_l() noexcept
 {
     static std::atomic<void*> s_cache{ nullptr };
     return ResolveLayerExportCached<TFn_o_strtof_l>(s_cache, ModuleName, "_o__strtof_l");
 }
-[[nodiscard]] inline std::expected<float, LoadError> Invoke_o_strtof_l(const char* string, char** endPtr, void* locale) noexcept
+[[nodiscard]] inline std::expected<float, LoadError> Invoke_o_strtof_l(const char* text, char** end, _locale_t locale) noexcept
 {
     const auto fn = Resolve_o_strtof_l();
     if (!fn)
     {
         return std::unexpected{ fn.error() };
     }
-    return (*fn)(string, endPtr, locale);
+    return (*fn)(text, end, locale);
 }
 /// @brief Dynamic wrapper for `_o__strtoi64` (ord=1274 | minBuild=26100 | abi=ucrt_o_alias | syswow64Ret=0B).
 using TFn_o_strtoi64 = std::int64_t(__cdecl*)(const char* string, char** endPtr, std::int32_t radix);
@@ -22960,69 +22965,69 @@ using TFn_o_strtoi64 = std::int64_t(__cdecl*)(const char* string, char** endPtr,
     }
     return (*fn)(string, endPtr, radix);
 }
-/// @brief Dynamic wrapper for `_o__strtoi64_l` (ord=1275 | minBuild=26100 | abi=ucrt_o_alias | syswow64Ret=0B).
-using TFn_o_strtoi64_l = std::int64_t(__cdecl*)(const char* string, char** endPtr, std::int32_t radix, void* locale);
+/// @brief Parses the leading number in a narrow string as a signed 64-bit integer. The radix selects the digit alphabet and optional base prefix. A null locale uses the current CRT setting. The OneCore entry selects CRT state and dispatches to _strtoi64_l on build 26340. (ord=1275 | minBuild=26100 | abi=ucrt_o_alias | syswow64Ret=0B)
+using TFn_o_strtoi64_l = std::int64_t(__cdecl*)(const char* text, char** end, int radix, _locale_t locale);
 [[nodiscard]] inline std::expected<TFn_o_strtoi64_l, LoadError> Resolve_o_strtoi64_l() noexcept
 {
     static std::atomic<void*> s_cache{ nullptr };
     return ResolveLayerExportCached<TFn_o_strtoi64_l>(s_cache, ModuleName, "_o__strtoi64_l");
 }
-[[nodiscard]] inline std::expected<std::int64_t, LoadError> Invoke_o_strtoi64_l(const char* string, char** endPtr, std::int32_t radix, void* locale) noexcept
+[[nodiscard]] inline std::expected<std::int64_t, LoadError> Invoke_o_strtoi64_l(const char* text, char** end, int radix, _locale_t locale) noexcept
 {
     const auto fn = Resolve_o_strtoi64_l();
     if (!fn)
     {
         return std::unexpected{ fn.error() };
     }
-    return (*fn)(string, endPtr, radix, locale);
+    return (*fn)(text, end, radix, locale);
 }
-/// @brief Dynamic wrapper for `_o__strtol_l` (ord=1276 | minBuild=26100 | abi=ucrt_o_alias | syswow64Ret=0B).
-using TFn_o_strtol_l = std::int32_t(__cdecl*)(const char* string, char** endPtr, std::int32_t radix, void* locale);
+/// @brief Parses the leading number in a narrow string as a signed long. The radix selects the digit alphabet and optional base prefix. A null locale uses the current CRT setting. The OneCore entry selects CRT state and dispatches to _strtol_l on build 26340. (ord=1276 | minBuild=26100 | abi=ucrt_o_alias | syswow64Ret=0B)
+using TFn_o_strtol_l = long(__cdecl*)(const char* text, char** end, int radix, _locale_t locale);
 [[nodiscard]] inline std::expected<TFn_o_strtol_l, LoadError> Resolve_o_strtol_l() noexcept
 {
     static std::atomic<void*> s_cache{ nullptr };
     return ResolveLayerExportCached<TFn_o_strtol_l>(s_cache, ModuleName, "_o__strtol_l");
 }
-[[nodiscard]] inline std::expected<std::int32_t, LoadError> Invoke_o_strtol_l(const char* string, char** endPtr, std::int32_t radix, void* locale) noexcept
+[[nodiscard]] inline std::expected<long, LoadError> Invoke_o_strtol_l(const char* text, char** end, int radix, _locale_t locale) noexcept
 {
     const auto fn = Resolve_o_strtol_l();
     if (!fn)
     {
         return std::unexpected{ fn.error() };
     }
-    return (*fn)(string, endPtr, radix, locale);
+    return (*fn)(text, end, radix, locale);
 }
-/// @brief Dynamic wrapper for `_o__strtold_l` (ord=1277 | minBuild=26100 | abi=ucrt_o_alias | syswow64Ret=0B).
-using TFn_o_strtold_l = double(__cdecl*)(const char* string, char** endPtr, void* locale);
+/// @brief Parses the leading number in a narrow string as a long double. The locale supplies the decimal separator. A null locale uses the current CRT setting. The OneCore entry selects CRT state and dispatches to _strtold_l on build 26340. (ord=1277 | minBuild=26100 | abi=ucrt_o_alias | syswow64Ret=0B)
+using TFn_o_strtold_l = long double(__cdecl*)(const char* text, char** end, _locale_t locale);
 [[nodiscard]] inline std::expected<TFn_o_strtold_l, LoadError> Resolve_o_strtold_l() noexcept
 {
     static std::atomic<void*> s_cache{ nullptr };
     return ResolveLayerExportCached<TFn_o_strtold_l>(s_cache, ModuleName, "_o__strtold_l");
 }
-[[nodiscard]] inline std::expected<double, LoadError> Invoke_o_strtold_l(const char* string, char** endPtr, void* locale) noexcept
+[[nodiscard]] inline std::expected<long double, LoadError> Invoke_o_strtold_l(const char* text, char** end, _locale_t locale) noexcept
 {
     const auto fn = Resolve_o_strtold_l();
     if (!fn)
     {
         return std::unexpected{ fn.error() };
     }
-    return (*fn)(string, endPtr, locale);
+    return (*fn)(text, end, locale);
 }
-/// @brief Dynamic wrapper for `_o__strtoll_l` (ord=1278 | minBuild=26100 | abi=ucrt_o_alias | syswow64Ret=0B).
-using TFn_o_strtoll_l = std::int64_t(__cdecl*)(const char* string, char** endPtr, std::int32_t radix, void* locale);
+/// @brief Parses the leading number in a narrow string as a signed long long. The radix selects the digit alphabet and optional base prefix. A null locale uses the current CRT setting. The OneCore entry selects CRT state and dispatches to _strtoll_l on build 26340. (ord=1278 | minBuild=26100 | abi=ucrt_o_alias | syswow64Ret=0B)
+using TFn_o_strtoll_l = long long(__cdecl*)(const char* text, char** end, int radix, _locale_t locale);
 [[nodiscard]] inline std::expected<TFn_o_strtoll_l, LoadError> Resolve_o_strtoll_l() noexcept
 {
     static std::atomic<void*> s_cache{ nullptr };
     return ResolveLayerExportCached<TFn_o_strtoll_l>(s_cache, ModuleName, "_o__strtoll_l");
 }
-[[nodiscard]] inline std::expected<std::int64_t, LoadError> Invoke_o_strtoll_l(const char* string, char** endPtr, std::int32_t radix, void* locale) noexcept
+[[nodiscard]] inline std::expected<long long, LoadError> Invoke_o_strtoll_l(const char* text, char** end, int radix, _locale_t locale) noexcept
 {
     const auto fn = Resolve_o_strtoll_l();
     if (!fn)
     {
         return std::unexpected{ fn.error() };
     }
-    return (*fn)(string, endPtr, radix, locale);
+    return (*fn)(text, end, radix, locale);
 }
 /// @brief Dynamic wrapper for `_o__strtoui64` (ord=1279 | minBuild=26100 | abi=ucrt_o_alias | syswow64Ret=0B).
 using TFn_o_strtoui64 = std::uint64_t(__cdecl*)(const char* string, char** endPtr, std::int32_t radix);
@@ -23040,53 +23045,53 @@ using TFn_o_strtoui64 = std::uint64_t(__cdecl*)(const char* string, char** endPt
     }
     return (*fn)(string, endPtr, radix);
 }
-/// @brief Dynamic wrapper for `_o__strtoui64_l` (ord=1280 | minBuild=26100 | abi=ucrt_o_alias | syswow64Ret=0B).
-using TFn_o_strtoui64_l = std::uint64_t(__cdecl*)(const char* string, char** endPtr, std::int32_t radix, void* locale);
+/// @brief Parses the leading number in a narrow string as a unsigned 64-bit integer. The radix selects the digit alphabet and optional base prefix. A null locale uses the current CRT setting. The OneCore entry selects CRT state and dispatches to _strtoui64_l on build 26340. (ord=1280 | minBuild=26100 | abi=ucrt_o_alias | syswow64Ret=0B)
+using TFn_o_strtoui64_l = std::uint64_t(__cdecl*)(const char* text, char** end, int radix, _locale_t locale);
 [[nodiscard]] inline std::expected<TFn_o_strtoui64_l, LoadError> Resolve_o_strtoui64_l() noexcept
 {
     static std::atomic<void*> s_cache{ nullptr };
     return ResolveLayerExportCached<TFn_o_strtoui64_l>(s_cache, ModuleName, "_o__strtoui64_l");
 }
-[[nodiscard]] inline std::expected<std::uint64_t, LoadError> Invoke_o_strtoui64_l(const char* string, char** endPtr, std::int32_t radix, void* locale) noexcept
+[[nodiscard]] inline std::expected<std::uint64_t, LoadError> Invoke_o_strtoui64_l(const char* text, char** end, int radix, _locale_t locale) noexcept
 {
     const auto fn = Resolve_o_strtoui64_l();
     if (!fn)
     {
         return std::unexpected{ fn.error() };
     }
-    return (*fn)(string, endPtr, radix, locale);
+    return (*fn)(text, end, radix, locale);
 }
-/// @brief Dynamic wrapper for `_o__strtoul_l` (ord=1281 | minBuild=26100 | abi=ucrt_o_alias | syswow64Ret=0B).
-using TFn_o_strtoul_l = std::uint32_t(__cdecl*)(const char* string, char** endPtr, std::int32_t radix, void* locale);
+/// @brief Parses the leading number in a narrow string as a unsigned long. The radix selects the digit alphabet and optional base prefix. A null locale uses the current CRT setting. The OneCore entry selects CRT state and dispatches to _strtoul_l on build 26340. (ord=1281 | minBuild=26100 | abi=ucrt_o_alias | syswow64Ret=0B)
+using TFn_o_strtoul_l = unsigned long(__cdecl*)(const char* text, char** end, int radix, _locale_t locale);
 [[nodiscard]] inline std::expected<TFn_o_strtoul_l, LoadError> Resolve_o_strtoul_l() noexcept
 {
     static std::atomic<void*> s_cache{ nullptr };
     return ResolveLayerExportCached<TFn_o_strtoul_l>(s_cache, ModuleName, "_o__strtoul_l");
 }
-[[nodiscard]] inline std::expected<std::uint32_t, LoadError> Invoke_o_strtoul_l(const char* string, char** endPtr, std::int32_t radix, void* locale) noexcept
+[[nodiscard]] inline std::expected<unsigned long, LoadError> Invoke_o_strtoul_l(const char* text, char** end, int radix, _locale_t locale) noexcept
 {
     const auto fn = Resolve_o_strtoul_l();
     if (!fn)
     {
         return std::unexpected{ fn.error() };
     }
-    return (*fn)(string, endPtr, radix, locale);
+    return (*fn)(text, end, radix, locale);
 }
-/// @brief Dynamic wrapper for `_o__strtoull_l` (ord=1282 | minBuild=26100 | abi=ucrt_o_alias | syswow64Ret=0B).
-using TFn_o_strtoull_l = std::uint64_t(__cdecl*)(const char* string, char** endPtr, std::int32_t radix, void* locale);
+/// @brief Parses the leading number in a narrow string as a unsigned long long. The radix selects the digit alphabet and optional base prefix. A null locale uses the current CRT setting. The OneCore entry selects CRT state and dispatches to _strtoull_l on build 26340. (ord=1282 | minBuild=26100 | abi=ucrt_o_alias | syswow64Ret=0B)
+using TFn_o_strtoull_l = unsigned long long(__cdecl*)(const char* text, char** end, int radix, _locale_t locale);
 [[nodiscard]] inline std::expected<TFn_o_strtoull_l, LoadError> Resolve_o_strtoull_l() noexcept
 {
     static std::atomic<void*> s_cache{ nullptr };
     return ResolveLayerExportCached<TFn_o_strtoull_l>(s_cache, ModuleName, "_o__strtoull_l");
 }
-[[nodiscard]] inline std::expected<std::uint64_t, LoadError> Invoke_o_strtoull_l(const char* string, char** endPtr, std::int32_t radix, void* locale) noexcept
+[[nodiscard]] inline std::expected<unsigned long long, LoadError> Invoke_o_strtoull_l(const char* text, char** end, int radix, _locale_t locale) noexcept
 {
     const auto fn = Resolve_o_strtoull_l();
     if (!fn)
     {
         return std::unexpected{ fn.error() };
     }
-    return (*fn)(string, endPtr, radix, locale);
+    return (*fn)(text, end, radix, locale);
 }
 /// @brief Official Microsoft Build 26340 PDB LF_FUNC_ID (ucrtbased.pdb). (ord=1283 | minBuild=26100 | abi=pdb_ipi_verified | syswow64Ret=0B)
 using TFn_o_strupr = char*(__cdecl*)(char* buffer);
@@ -23136,37 +23141,37 @@ using TFn_o_strupr_s = std::int32_t(__cdecl*)(char* string, std::size_t size);
     }
     return (*fn)(string, size);
 }
-/// @brief Dynamic wrapper for `_o__strupr_s_l` (ord=1286 | minBuild=26100 | abi=ucrt_o_alias | syswow64Ret=0B).
-using TFn_o_strupr_s_l = std::int32_t(__cdecl*)(char* string, std::size_t size, void* locale);
+/// @brief Converts a writable narrow string to uppercase in place using the selected locale. A null locale uses the current CRT setting. The OneCore entry selects CRT state and dispatches to _strupr_s_l on build 26340. (ord=1286 | minBuild=26100 | abi=ucrt_o_alias | syswow64Ret=0B)
+using TFn_o_strupr_s_l = errno_t(__cdecl*)(char* text, std::size_t capacity, _locale_t locale);
 [[nodiscard]] inline std::expected<TFn_o_strupr_s_l, LoadError> Resolve_o_strupr_s_l() noexcept
 {
     static std::atomic<void*> s_cache{ nullptr };
     return ResolveLayerExportCached<TFn_o_strupr_s_l>(s_cache, ModuleName, "_o__strupr_s_l");
 }
-[[nodiscard]] inline std::expected<std::int32_t, LoadError> Invoke_o_strupr_s_l(char* string, std::size_t size, void* locale) noexcept
+[[nodiscard]] inline std::expected<errno_t, LoadError> Invoke_o_strupr_s_l(char* text, std::size_t capacity, _locale_t locale) noexcept
 {
     const auto fn = Resolve_o_strupr_s_l();
     if (!fn)
     {
         return std::unexpected{ fn.error() };
     }
-    return (*fn)(string, size, locale);
+    return (*fn)(text, capacity, locale);
 }
-/// @brief Dynamic wrapper for `_o__strxfrm_l` (ord=1287 | minBuild=26100 | abi=ucrt_o_alias | syswow64Ret=0B).
-using TFn_o_strxfrm_l = std::size_t(__cdecl*)(char* destination, const char* source, std::size_t maxCount, void* locale);
+/// @brief Builds a narrow collation key for ordinal comparison with keys from the same locale. A null locale uses the current CRT setting. The OneCore entry selects CRT state and dispatches to _strxfrm_l on build 26340. (ord=1287 | minBuild=26100 | abi=ucrt_o_alias | syswow64Ret=0B)
+using TFn_o_strxfrm_l = std::size_t(__cdecl*)(char* destination, const char* source, std::size_t capacity, _locale_t locale);
 [[nodiscard]] inline std::expected<TFn_o_strxfrm_l, LoadError> Resolve_o_strxfrm_l() noexcept
 {
     static std::atomic<void*> s_cache{ nullptr };
     return ResolveLayerExportCached<TFn_o_strxfrm_l>(s_cache, ModuleName, "_o__strxfrm_l");
 }
-[[nodiscard]] inline std::expected<std::size_t, LoadError> Invoke_o_strxfrm_l(char* destination, const char* source, std::size_t maxCount, void* locale) noexcept
+[[nodiscard]] inline std::expected<std::size_t, LoadError> Invoke_o_strxfrm_l(char* destination, const char* source, std::size_t capacity, _locale_t locale) noexcept
 {
     const auto fn = Resolve_o_strxfrm_l();
     if (!fn)
     {
         return std::unexpected{ fn.error() };
     }
-    return (*fn)(destination, source, maxCount, locale);
+    return (*fn)(destination, source, capacity, locale);
 }
 /// @brief Dynamic wrapper for `_o__swab` (ord=1288 | minBuild=26100 | abi=ucrt_o_alias | syswow64Ret=0B).
 using TFn_o_swab = void(__cdecl*)(char* buf1, char* buf2, std::int32_t sizeInBytes);
@@ -23249,101 +23254,101 @@ using TFn_o_timespec64_get = std::int32_t(__cdecl*)(void* ts, std::int32_t base)
     }
     return (*fn)(ts, base);
 }
-/// @brief Dynamic wrapper for `_o__tolower` (ord=1293 | minBuild=26100 | abi=ucrt_o_alias | syswow64Ret=0B).
-using TFn_o_tolower = std::int32_t(__cdecl*)(std::int32_t ch);
+/// @brief Maps an ASCII uppercase letter to lowercase using the fixed case offset. The OneCore entry selects CRT state and dispatches to _tolower on build 26340. (ord=1293 | minBuild=26100 | abi=ucrt_o_alias | syswow64Ret=0B)
+using TFn_o_tolower = int(__cdecl*)(int letter);
 [[nodiscard]] inline std::expected<TFn_o_tolower, LoadError> Resolve_o_tolower() noexcept
 {
     static std::atomic<void*> s_cache{ nullptr };
     return ResolveLayerExportCached<TFn_o_tolower>(s_cache, ModuleName, "_o__tolower");
 }
-[[nodiscard]] inline std::expected<std::int32_t, LoadError> Invoke_o_tolower(std::int32_t ch) noexcept
+[[nodiscard]] inline std::expected<int, LoadError> Invoke_o_tolower(int letter) noexcept
 {
     const auto fn = Resolve_o_tolower();
     if (!fn)
     {
         return std::unexpected{ fn.error() };
     }
-    return (*fn)(ch);
+    return (*fn)(letter);
 }
-/// @brief Dynamic wrapper for `_o__tolower_l` (ord=1294 | minBuild=26100 | abi=ucrt_o_alias | syswow64Ret=0B).
-using TFn_o_tolower_l = std::int32_t(__cdecl*)(std::int32_t ch, void* locale);
+/// @brief Converts an uppercase byte to its lowercase counterpart in the character table. A null locale uses the current CRT setting. The OneCore entry selects CRT state and dispatches to _tolower_l on build 26340. (ord=1294 | minBuild=26100 | abi=ucrt_o_alias | syswow64Ret=0B)
+using TFn_o_tolower_l = int(__cdecl*)(int character, _locale_t locale);
 [[nodiscard]] inline std::expected<TFn_o_tolower_l, LoadError> Resolve_o_tolower_l() noexcept
 {
     static std::atomic<void*> s_cache{ nullptr };
     return ResolveLayerExportCached<TFn_o_tolower_l>(s_cache, ModuleName, "_o__tolower_l");
 }
-[[nodiscard]] inline std::expected<std::int32_t, LoadError> Invoke_o_tolower_l(std::int32_t ch, void* locale) noexcept
+[[nodiscard]] inline std::expected<int, LoadError> Invoke_o_tolower_l(int character, _locale_t locale) noexcept
 {
     const auto fn = Resolve_o_tolower_l();
     if (!fn)
     {
         return std::unexpected{ fn.error() };
     }
-    return (*fn)(ch, locale);
+    return (*fn)(character, locale);
 }
-/// @brief Dynamic wrapper for `_o__toupper` (ord=1295 | minBuild=26100 | abi=ucrt_o_alias | syswow64Ret=0B).
-using TFn_o_toupper = std::int32_t(__cdecl*)(std::int32_t ch);
+/// @brief Maps an ASCII lowercase letter to uppercase using the fixed case offset. The OneCore entry selects CRT state and dispatches to _toupper on build 26340. (ord=1295 | minBuild=26100 | abi=ucrt_o_alias | syswow64Ret=0B)
+using TFn_o_toupper = int(__cdecl*)(int letter);
 [[nodiscard]] inline std::expected<TFn_o_toupper, LoadError> Resolve_o_toupper() noexcept
 {
     static std::atomic<void*> s_cache{ nullptr };
     return ResolveLayerExportCached<TFn_o_toupper>(s_cache, ModuleName, "_o__toupper");
 }
-[[nodiscard]] inline std::expected<std::int32_t, LoadError> Invoke_o_toupper(std::int32_t ch) noexcept
+[[nodiscard]] inline std::expected<int, LoadError> Invoke_o_toupper(int letter) noexcept
 {
     const auto fn = Resolve_o_toupper();
     if (!fn)
     {
         return std::unexpected{ fn.error() };
     }
-    return (*fn)(ch);
+    return (*fn)(letter);
 }
-/// @brief Dynamic wrapper for `_o__toupper_l` (ord=1296 | minBuild=26100 | abi=ucrt_o_alias | syswow64Ret=0B).
-using TFn_o_toupper_l = std::int32_t(__cdecl*)(std::int32_t ch, void* locale);
+/// @brief Converts a lowercase byte to its uppercase counterpart in the character table. A null locale uses the current CRT setting. The OneCore entry selects CRT state and dispatches to _toupper_l on build 26340. (ord=1296 | minBuild=26100 | abi=ucrt_o_alias | syswow64Ret=0B)
+using TFn_o_toupper_l = int(__cdecl*)(int character, _locale_t locale);
 [[nodiscard]] inline std::expected<TFn_o_toupper_l, LoadError> Resolve_o_toupper_l() noexcept
 {
     static std::atomic<void*> s_cache{ nullptr };
     return ResolveLayerExportCached<TFn_o_toupper_l>(s_cache, ModuleName, "_o__toupper_l");
 }
-[[nodiscard]] inline std::expected<std::int32_t, LoadError> Invoke_o_toupper_l(std::int32_t ch, void* locale) noexcept
+[[nodiscard]] inline std::expected<int, LoadError> Invoke_o_toupper_l(int character, _locale_t locale) noexcept
 {
     const auto fn = Resolve_o_toupper_l();
     if (!fn)
     {
         return std::unexpected{ fn.error() };
     }
-    return (*fn)(ch, locale);
+    return (*fn)(character, locale);
 }
-/// @brief Dynamic wrapper for `_o__towlower_l` (ord=1297 | minBuild=26100 | abi=ucrt_o_alias | syswow64Ret=0B).
-using TFn_o_towlower_l = std::uint16_t(__cdecl*)(std::uint16_t ch, void* locale);
+/// @brief Converts a wide uppercase letter to the lowercase form selected by the locale. A null locale uses the current CRT setting. The OneCore entry selects CRT state and dispatches to _towlower_l on build 26340. (ord=1297 | minBuild=26100 | abi=ucrt_o_alias | syswow64Ret=0B)
+using TFn_o_towlower_l = wint_t(__cdecl*)(wint_t wideCharacter, _locale_t locale);
 [[nodiscard]] inline std::expected<TFn_o_towlower_l, LoadError> Resolve_o_towlower_l() noexcept
 {
     static std::atomic<void*> s_cache{ nullptr };
     return ResolveLayerExportCached<TFn_o_towlower_l>(s_cache, ModuleName, "_o__towlower_l");
 }
-[[nodiscard]] inline std::expected<std::uint16_t, LoadError> Invoke_o_towlower_l(std::uint16_t ch, void* locale) noexcept
+[[nodiscard]] inline std::expected<wint_t, LoadError> Invoke_o_towlower_l(wint_t wideCharacter, _locale_t locale) noexcept
 {
     const auto fn = Resolve_o_towlower_l();
     if (!fn)
     {
         return std::unexpected{ fn.error() };
     }
-    return (*fn)(ch, locale);
+    return (*fn)(wideCharacter, locale);
 }
-/// @brief Dynamic wrapper for `_o__towupper_l` (ord=1298 | minBuild=26100 | abi=ucrt_o_alias | syswow64Ret=0B).
-using TFn_o_towupper_l = std::uint16_t(__cdecl*)(std::uint16_t ch, void* locale);
+/// @brief Converts a wide lowercase letter to the uppercase form selected by the locale. A null locale uses the current CRT setting. The OneCore entry selects CRT state and dispatches to _towupper_l on build 26340. (ord=1298 | minBuild=26100 | abi=ucrt_o_alias | syswow64Ret=0B)
+using TFn_o_towupper_l = wint_t(__cdecl*)(wint_t wideCharacter, _locale_t locale);
 [[nodiscard]] inline std::expected<TFn_o_towupper_l, LoadError> Resolve_o_towupper_l() noexcept
 {
     static std::atomic<void*> s_cache{ nullptr };
     return ResolveLayerExportCached<TFn_o_towupper_l>(s_cache, ModuleName, "_o__towupper_l");
 }
-[[nodiscard]] inline std::expected<std::uint16_t, LoadError> Invoke_o_towupper_l(std::uint16_t ch, void* locale) noexcept
+[[nodiscard]] inline std::expected<wint_t, LoadError> Invoke_o_towupper_l(wint_t wideCharacter, _locale_t locale) noexcept
 {
     const auto fn = Resolve_o_towupper_l();
     if (!fn)
     {
         return std::unexpected{ fn.error() };
     }
-    return (*fn)(ch, locale);
+    return (*fn)(wideCharacter, locale);
 }
 /// @brief Dynamic wrapper for `_o__tzset` (ord=1299 | minBuild=26100 | abi=ucrt_o_alias | syswow64Ret=0B).
 using TFn_o_tzset = void(__cdecl*)();
@@ -23811,37 +23816,37 @@ using TFn_o_wcreat = std::int32_t(__cdecl*)(const wchar_t* fileName, std::int32_
     }
     return (*fn)(fileName, permissionMode);
 }
-/// @brief Dynamic wrapper for `_o__wcreate_locale` (ord=1328 | minBuild=26100 | abi=ucrt_o_alias | syswow64Ret=0B).
-using TFn_o_wcreate_locale = void*(__cdecl*)(std::int32_t category, const wchar_t* locale);
+/// @brief Creates an independent CRT locale for the requested category using a wide locale name. The OneCore entry selects CRT state and dispatches to _wcreate_locale on build 26340. (ord=1328 | minBuild=26100 | abi=ucrt_o_alias | syswow64Ret=0B)
+using TFn_o_wcreate_locale = _locale_t(__cdecl*)(int category, const wchar_t* localeName);
 [[nodiscard]] inline std::expected<TFn_o_wcreate_locale, LoadError> Resolve_o_wcreate_locale() noexcept
 {
     static std::atomic<void*> s_cache{ nullptr };
     return ResolveLayerExportCached<TFn_o_wcreate_locale>(s_cache, ModuleName, "_o__wcreate_locale");
 }
-[[nodiscard]] inline std::expected<void*, LoadError> Invoke_o_wcreate_locale(std::int32_t category, const wchar_t* locale) noexcept
+[[nodiscard]] inline std::expected<_locale_t, LoadError> Invoke_o_wcreate_locale(int category, const wchar_t* localeName) noexcept
 {
     const auto fn = Resolve_o_wcreate_locale();
     if (!fn)
     {
         return std::unexpected{ fn.error() };
     }
-    return (*fn)(category, locale);
+    return (*fn)(category, localeName);
 }
-/// @brief Dynamic wrapper for `_o__wcscoll_l` (ord=1329 | minBuild=26100 | abi=ucrt_o_alias | syswow64Ret=0B).
-using TFn_o_wcscoll_l = std::int32_t(__cdecl*)(const wchar_t* string1, const wchar_t* string2, void* locale);
+/// @brief Compares two wide strings by the locale's collation weights with case preserved. A null locale uses the current CRT setting. The OneCore entry selects CRT state and dispatches to _wcscoll_l on build 26340. (ord=1329 | minBuild=26100 | abi=ucrt_o_alias | syswow64Ret=0B)
+using TFn_o_wcscoll_l = int(__cdecl*)(const wchar_t* left, const wchar_t* right, _locale_t locale);
 [[nodiscard]] inline std::expected<TFn_o_wcscoll_l, LoadError> Resolve_o_wcscoll_l() noexcept
 {
     static std::atomic<void*> s_cache{ nullptr };
     return ResolveLayerExportCached<TFn_o_wcscoll_l>(s_cache, ModuleName, "_o__wcscoll_l");
 }
-[[nodiscard]] inline std::expected<std::int32_t, LoadError> Invoke_o_wcscoll_l(const wchar_t* string1, const wchar_t* string2, void* locale) noexcept
+[[nodiscard]] inline std::expected<int, LoadError> Invoke_o_wcscoll_l(const wchar_t* left, const wchar_t* right, _locale_t locale) noexcept
 {
     const auto fn = Resolve_o_wcscoll_l();
     if (!fn)
     {
         return std::unexpected{ fn.error() };
     }
-    return (*fn)(string1, string2, locale);
+    return (*fn)(left, right, locale);
 }
 /// @brief Dynamic wrapper for `_o__wcsdup` (ord=1330 | minBuild=26100 | abi=ucrt_o_alias | syswow64Ret=0B).
 using TFn_o_wcsdup = wchar_t*(__cdecl*)(const wchar_t* string);
@@ -23891,21 +23896,21 @@ using TFn_o_wcserror_s = std::int32_t(__cdecl*)(wchar_t* buffer, std::size_t siz
     }
     return (*fn)(buffer, sizeInWords, errorNumber);
 }
-/// @brief Dynamic wrapper for `_o__wcsftime_l` (ord=1333 | minBuild=26100 | abi=ucrt_o_alias | syswow64Ret=0B).
-using TFn_o_wcsftime_l = std::size_t(__cdecl*)(wchar_t* buffer, std::size_t sizeInWords, const wchar_t* format, const std::tm* tm, void* locale);
+/// @brief Formats a broken-down time as wide text with the locale's date, time and language conventions. A null locale uses the current CRT setting. The OneCore entry selects CRT state and dispatches to _wcsftime_l on build 26340. (ord=1333 | minBuild=26100 | abi=ucrt_o_alias | syswow64Ret=0B)
+using TFn_o_wcsftime_l = std::size_t(__cdecl*)(wchar_t* destination, std::size_t capacity, const wchar_t* format, const std::tm* timeValue, _locale_t locale);
 [[nodiscard]] inline std::expected<TFn_o_wcsftime_l, LoadError> Resolve_o_wcsftime_l() noexcept
 {
     static std::atomic<void*> s_cache{ nullptr };
     return ResolveLayerExportCached<TFn_o_wcsftime_l>(s_cache, ModuleName, "_o__wcsftime_l");
 }
-[[nodiscard]] inline std::expected<std::size_t, LoadError> Invoke_o_wcsftime_l(wchar_t* buffer, std::size_t sizeInWords, const wchar_t* format, const std::tm* tm, void* locale) noexcept
+[[nodiscard]] inline std::expected<std::size_t, LoadError> Invoke_o_wcsftime_l(wchar_t* destination, std::size_t capacity, const wchar_t* format, const std::tm* timeValue, _locale_t locale) noexcept
 {
     const auto fn = Resolve_o_wcsftime_l();
     if (!fn)
     {
         return std::unexpected{ fn.error() };
     }
-    return (*fn)(buffer, sizeInWords, format, tm, locale);
+    return (*fn)(destination, capacity, format, timeValue, locale);
 }
 /// @brief Dynamic wrapper for `_o__wcsicmp` (ord=1334 | minBuild=26100 | abi=ucrt_o_alias | syswow64Ret=0B).
 using TFn_o_wcsicmp = std::int32_t(__cdecl*)(const wchar_t* string1, const wchar_t* string2);
@@ -23923,21 +23928,21 @@ using TFn_o_wcsicmp = std::int32_t(__cdecl*)(const wchar_t* string1, const wchar
     }
     return (*fn)(string1, string2);
 }
-/// @brief Dynamic wrapper for `_o__wcsicmp_l` (ord=1335 | minBuild=26100 | abi=ucrt_o_alias | syswow64Ret=0B).
-using TFn_o_wcsicmp_l = std::int32_t(__cdecl*)(const wchar_t* string1, const wchar_t* string2, void* locale);
+/// @brief Compares two wide strings by character code order after folding case. A null locale uses the current CRT setting. The OneCore entry selects CRT state and dispatches to _wcsicmp_l on build 26340. (ord=1335 | minBuild=26100 | abi=ucrt_o_alias | syswow64Ret=0B)
+using TFn_o_wcsicmp_l = int(__cdecl*)(const wchar_t* left, const wchar_t* right, _locale_t locale);
 [[nodiscard]] inline std::expected<TFn_o_wcsicmp_l, LoadError> Resolve_o_wcsicmp_l() noexcept
 {
     static std::atomic<void*> s_cache{ nullptr };
     return ResolveLayerExportCached<TFn_o_wcsicmp_l>(s_cache, ModuleName, "_o__wcsicmp_l");
 }
-[[nodiscard]] inline std::expected<std::int32_t, LoadError> Invoke_o_wcsicmp_l(const wchar_t* string1, const wchar_t* string2, void* locale) noexcept
+[[nodiscard]] inline std::expected<int, LoadError> Invoke_o_wcsicmp_l(const wchar_t* left, const wchar_t* right, _locale_t locale) noexcept
 {
     const auto fn = Resolve_o_wcsicmp_l();
     if (!fn)
     {
         return std::unexpected{ fn.error() };
     }
-    return (*fn)(string1, string2, locale);
+    return (*fn)(left, right, locale);
 }
 /// @brief Dynamic wrapper for `_o__wcsicoll` (ord=1336 | minBuild=26100 | abi=ucrt_o_alias | syswow64Ret=0B).
 using TFn_o_wcsicoll = std::int32_t(__cdecl*)(const wchar_t* string1, const wchar_t* string2);
@@ -23955,21 +23960,21 @@ using TFn_o_wcsicoll = std::int32_t(__cdecl*)(const wchar_t* string1, const wcha
     }
     return (*fn)(string1, string2);
 }
-/// @brief Dynamic wrapper for `_o__wcsicoll_l` (ord=1337 | minBuild=26100 | abi=ucrt_o_alias | syswow64Ret=0B).
-using TFn_o_wcsicoll_l = std::int32_t(__cdecl*)(const wchar_t* string1, const wchar_t* string2, void* locale);
+/// @brief Compares two wide strings by the locale's collation weights after folding case. A null locale uses the current CRT setting. The OneCore entry selects CRT state and dispatches to _wcsicoll_l on build 26340. (ord=1337 | minBuild=26100 | abi=ucrt_o_alias | syswow64Ret=0B)
+using TFn_o_wcsicoll_l = int(__cdecl*)(const wchar_t* left, const wchar_t* right, _locale_t locale);
 [[nodiscard]] inline std::expected<TFn_o_wcsicoll_l, LoadError> Resolve_o_wcsicoll_l() noexcept
 {
     static std::atomic<void*> s_cache{ nullptr };
     return ResolveLayerExportCached<TFn_o_wcsicoll_l>(s_cache, ModuleName, "_o__wcsicoll_l");
 }
-[[nodiscard]] inline std::expected<std::int32_t, LoadError> Invoke_o_wcsicoll_l(const wchar_t* string1, const wchar_t* string2, void* locale) noexcept
+[[nodiscard]] inline std::expected<int, LoadError> Invoke_o_wcsicoll_l(const wchar_t* left, const wchar_t* right, _locale_t locale) noexcept
 {
     const auto fn = Resolve_o_wcsicoll_l();
     if (!fn)
     {
         return std::unexpected{ fn.error() };
     }
-    return (*fn)(string1, string2, locale);
+    return (*fn)(left, right, locale);
 }
 /// @brief Official Microsoft Build 26340 PDB LF_FUNC_ID (ucrtbased.pdb). (ord=1338 | minBuild=26100 | abi=pdb_ipi_verified | syswow64Ret=0B)
 using TFn_o_wcslwr = wchar_t*(__cdecl*)(wchar_t* buffer);
@@ -24019,21 +24024,21 @@ using TFn_o_wcslwr_s = std::int32_t(__cdecl*)(wchar_t* string, std::size_t sizeI
     }
     return (*fn)(string, sizeInWords);
 }
-/// @brief Dynamic wrapper for `_o__wcslwr_s_l` (ord=1341 | minBuild=26100 | abi=ucrt_o_alias | syswow64Ret=0B).
-using TFn_o_wcslwr_s_l = std::int32_t(__cdecl*)(wchar_t* string, std::size_t sizeInWords, void* locale);
+/// @brief Converts a writable wide string to lowercase in place using the selected locale. A null locale uses the current CRT setting. The OneCore entry selects CRT state and dispatches to _wcslwr_s_l on build 26340. (ord=1341 | minBuild=26100 | abi=ucrt_o_alias | syswow64Ret=0B)
+using TFn_o_wcslwr_s_l = errno_t(__cdecl*)(wchar_t* text, std::size_t capacity, _locale_t locale);
 [[nodiscard]] inline std::expected<TFn_o_wcslwr_s_l, LoadError> Resolve_o_wcslwr_s_l() noexcept
 {
     static std::atomic<void*> s_cache{ nullptr };
     return ResolveLayerExportCached<TFn_o_wcslwr_s_l>(s_cache, ModuleName, "_o__wcslwr_s_l");
 }
-[[nodiscard]] inline std::expected<std::int32_t, LoadError> Invoke_o_wcslwr_s_l(wchar_t* string, std::size_t sizeInWords, void* locale) noexcept
+[[nodiscard]] inline std::expected<errno_t, LoadError> Invoke_o_wcslwr_s_l(wchar_t* text, std::size_t capacity, _locale_t locale) noexcept
 {
     const auto fn = Resolve_o_wcslwr_s_l();
     if (!fn)
     {
         return std::unexpected{ fn.error() };
     }
-    return (*fn)(string, sizeInWords, locale);
+    return (*fn)(text, capacity, locale);
 }
 /// @brief Dynamic wrapper for `_o__wcsncoll` (ord=1342 | minBuild=26100 | abi=ucrt_o_alias | syswow64Ret=0B).
 using TFn_o_wcsncoll = std::int32_t(__cdecl*)(const wchar_t* string1, const wchar_t* string2, std::size_t maxCount);
@@ -24051,21 +24056,21 @@ using TFn_o_wcsncoll = std::int32_t(__cdecl*)(const wchar_t* string1, const wcha
     }
     return (*fn)(string1, string2, maxCount);
 }
-/// @brief Dynamic wrapper for `_o__wcsncoll_l` (ord=1343 | minBuild=26100 | abi=ucrt_o_alias | syswow64Ret=0B).
-using TFn_o_wcsncoll_l = std::int32_t(__cdecl*)(const wchar_t* string1, const wchar_t* string2, std::size_t maxCount, void* locale);
+/// @brief Compares two wide strings by the locale's collation weights with case preserved. The limit counts wide characters. A null locale uses the current CRT setting. The OneCore entry selects CRT state and dispatches to _wcsncoll_l on build 26340. (ord=1343 | minBuild=26100 | abi=ucrt_o_alias | syswow64Ret=0B)
+using TFn_o_wcsncoll_l = int(__cdecl*)(const wchar_t* left, const wchar_t* right, std::size_t limit, _locale_t locale);
 [[nodiscard]] inline std::expected<TFn_o_wcsncoll_l, LoadError> Resolve_o_wcsncoll_l() noexcept
 {
     static std::atomic<void*> s_cache{ nullptr };
     return ResolveLayerExportCached<TFn_o_wcsncoll_l>(s_cache, ModuleName, "_o__wcsncoll_l");
 }
-[[nodiscard]] inline std::expected<std::int32_t, LoadError> Invoke_o_wcsncoll_l(const wchar_t* string1, const wchar_t* string2, std::size_t maxCount, void* locale) noexcept
+[[nodiscard]] inline std::expected<int, LoadError> Invoke_o_wcsncoll_l(const wchar_t* left, const wchar_t* right, std::size_t limit, _locale_t locale) noexcept
 {
     const auto fn = Resolve_o_wcsncoll_l();
     if (!fn)
     {
         return std::unexpected{ fn.error() };
     }
-    return (*fn)(string1, string2, maxCount, locale);
+    return (*fn)(left, right, limit, locale);
 }
 /// @brief Dynamic wrapper for `_o__wcsnicmp` (ord=1344 | minBuild=26100 | abi=ucrt_o_alias | syswow64Ret=0B).
 using TFn_o_wcsnicmp = std::int32_t(__cdecl*)(const wchar_t* string1, const wchar_t* string2, std::size_t maxCount);
@@ -24083,21 +24088,21 @@ using TFn_o_wcsnicmp = std::int32_t(__cdecl*)(const wchar_t* string1, const wcha
     }
     return (*fn)(string1, string2, maxCount);
 }
-/// @brief Dynamic wrapper for `_o__wcsnicmp_l` (ord=1345 | minBuild=26100 | abi=ucrt_o_alias | syswow64Ret=0B).
-using TFn_o_wcsnicmp_l = std::int32_t(__cdecl*)(const wchar_t* string1, const wchar_t* string2, std::size_t maxCount, void* locale);
+/// @brief Compares two wide strings by character code order after folding case. The limit counts wide characters. A null locale uses the current CRT setting. The OneCore entry selects CRT state and dispatches to _wcsnicmp_l on build 26340. (ord=1345 | minBuild=26100 | abi=ucrt_o_alias | syswow64Ret=0B)
+using TFn_o_wcsnicmp_l = int(__cdecl*)(const wchar_t* left, const wchar_t* right, std::size_t limit, _locale_t locale);
 [[nodiscard]] inline std::expected<TFn_o_wcsnicmp_l, LoadError> Resolve_o_wcsnicmp_l() noexcept
 {
     static std::atomic<void*> s_cache{ nullptr };
     return ResolveLayerExportCached<TFn_o_wcsnicmp_l>(s_cache, ModuleName, "_o__wcsnicmp_l");
 }
-[[nodiscard]] inline std::expected<std::int32_t, LoadError> Invoke_o_wcsnicmp_l(const wchar_t* string1, const wchar_t* string2, std::size_t maxCount, void* locale) noexcept
+[[nodiscard]] inline std::expected<int, LoadError> Invoke_o_wcsnicmp_l(const wchar_t* left, const wchar_t* right, std::size_t limit, _locale_t locale) noexcept
 {
     const auto fn = Resolve_o_wcsnicmp_l();
     if (!fn)
     {
         return std::unexpected{ fn.error() };
     }
-    return (*fn)(string1, string2, maxCount, locale);
+    return (*fn)(left, right, limit, locale);
 }
 /// @brief Dynamic wrapper for `_o__wcsnicoll` (ord=1346 | minBuild=26100 | abi=ucrt_o_alias | syswow64Ret=0B).
 using TFn_o_wcsnicoll = std::int32_t(__cdecl*)(const wchar_t* string1, const wchar_t* string2, std::size_t maxCount);
@@ -24115,21 +24120,21 @@ using TFn_o_wcsnicoll = std::int32_t(__cdecl*)(const wchar_t* string1, const wch
     }
     return (*fn)(string1, string2, maxCount);
 }
-/// @brief Dynamic wrapper for `_o__wcsnicoll_l` (ord=1347 | minBuild=26100 | abi=ucrt_o_alias | syswow64Ret=0B).
-using TFn_o_wcsnicoll_l = std::int32_t(__cdecl*)(const wchar_t* string1, const wchar_t* string2, std::size_t maxCount, void* locale);
+/// @brief Compares two wide strings by the locale's collation weights after folding case. The limit counts wide characters. A null locale uses the current CRT setting. The OneCore entry selects CRT state and dispatches to _wcsnicoll_l on build 26340. (ord=1347 | minBuild=26100 | abi=ucrt_o_alias | syswow64Ret=0B)
+using TFn_o_wcsnicoll_l = int(__cdecl*)(const wchar_t* left, const wchar_t* right, std::size_t limit, _locale_t locale);
 [[nodiscard]] inline std::expected<TFn_o_wcsnicoll_l, LoadError> Resolve_o_wcsnicoll_l() noexcept
 {
     static std::atomic<void*> s_cache{ nullptr };
     return ResolveLayerExportCached<TFn_o_wcsnicoll_l>(s_cache, ModuleName, "_o__wcsnicoll_l");
 }
-[[nodiscard]] inline std::expected<std::int32_t, LoadError> Invoke_o_wcsnicoll_l(const wchar_t* string1, const wchar_t* string2, std::size_t maxCount, void* locale) noexcept
+[[nodiscard]] inline std::expected<int, LoadError> Invoke_o_wcsnicoll_l(const wchar_t* left, const wchar_t* right, std::size_t limit, _locale_t locale) noexcept
 {
     const auto fn = Resolve_o_wcsnicoll_l();
     if (!fn)
     {
         return std::unexpected{ fn.error() };
     }
-    return (*fn)(string1, string2, maxCount, locale);
+    return (*fn)(left, right, limit, locale);
 }
 /// @brief Official Microsoft Build 26340 PDB LF_FUNC_ID (ucrtbased.pdb). (ord=1348 | minBuild=26100 | abi=pdb_ipi_verified | syswow64Ret=0B)
 using TFn_o_wcsnset = wchar_t*(__cdecl*)(wchar_t* buffer, wchar_t wideChar, std::size_t count);
@@ -24195,37 +24200,37 @@ using TFn_o_wcsset_s = std::int32_t(__cdecl*)(wchar_t* destination, std::size_t 
     }
     return (*fn)(destination, sizeInWords, value);
 }
-/// @brief Dynamic wrapper for `_o__wcstod_l` (ord=1352 | minBuild=26100 | abi=ucrt_o_alias | syswow64Ret=0B).
-using TFn_o_wcstod_l = double(__cdecl*)(const wchar_t* string, wchar_t** endPtr, void* locale);
+/// @brief Parses the leading number in a wide string as a double. The locale supplies the decimal separator. A null locale uses the current CRT setting. The OneCore entry selects CRT state and dispatches to _wcstod_l on build 26340. (ord=1352 | minBuild=26100 | abi=ucrt_o_alias | syswow64Ret=0B)
+using TFn_o_wcstod_l = double(__cdecl*)(const wchar_t* text, wchar_t** end, _locale_t locale);
 [[nodiscard]] inline std::expected<TFn_o_wcstod_l, LoadError> Resolve_o_wcstod_l() noexcept
 {
     static std::atomic<void*> s_cache{ nullptr };
     return ResolveLayerExportCached<TFn_o_wcstod_l>(s_cache, ModuleName, "_o__wcstod_l");
 }
-[[nodiscard]] inline std::expected<double, LoadError> Invoke_o_wcstod_l(const wchar_t* string, wchar_t** endPtr, void* locale) noexcept
+[[nodiscard]] inline std::expected<double, LoadError> Invoke_o_wcstod_l(const wchar_t* text, wchar_t** end, _locale_t locale) noexcept
 {
     const auto fn = Resolve_o_wcstod_l();
     if (!fn)
     {
         return std::unexpected{ fn.error() };
     }
-    return (*fn)(string, endPtr, locale);
+    return (*fn)(text, end, locale);
 }
-/// @brief Dynamic wrapper for `_o__wcstof_l` (ord=1353 | minBuild=26100 | abi=ucrt_o_alias | syswow64Ret=0B).
-using TFn_o_wcstof_l = float(__cdecl*)(const wchar_t* string, wchar_t** endPtr, void* locale);
+/// @brief Parses the leading number in a wide string as a float. The locale supplies the decimal separator. A null locale uses the current CRT setting. The OneCore entry selects CRT state and dispatches to _wcstof_l on build 26340. (ord=1353 | minBuild=26100 | abi=ucrt_o_alias | syswow64Ret=0B)
+using TFn_o_wcstof_l = float(__cdecl*)(const wchar_t* text, wchar_t** end, _locale_t locale);
 [[nodiscard]] inline std::expected<TFn_o_wcstof_l, LoadError> Resolve_o_wcstof_l() noexcept
 {
     static std::atomic<void*> s_cache{ nullptr };
     return ResolveLayerExportCached<TFn_o_wcstof_l>(s_cache, ModuleName, "_o__wcstof_l");
 }
-[[nodiscard]] inline std::expected<float, LoadError> Invoke_o_wcstof_l(const wchar_t* string, wchar_t** endPtr, void* locale) noexcept
+[[nodiscard]] inline std::expected<float, LoadError> Invoke_o_wcstof_l(const wchar_t* text, wchar_t** end, _locale_t locale) noexcept
 {
     const auto fn = Resolve_o_wcstof_l();
     if (!fn)
     {
         return std::unexpected{ fn.error() };
     }
-    return (*fn)(string, endPtr, locale);
+    return (*fn)(text, end, locale);
 }
 /// @brief Dynamic wrapper for `_o__wcstoi64` (ord=1354 | minBuild=26100 | abi=ucrt_o_alias | syswow64Ret=0B).
 using TFn_o_wcstoi64 = std::int64_t(__cdecl*)(const wchar_t* string, wchar_t** endPtr, std::int32_t radix);
@@ -24243,69 +24248,69 @@ using TFn_o_wcstoi64 = std::int64_t(__cdecl*)(const wchar_t* string, wchar_t** e
     }
     return (*fn)(string, endPtr, radix);
 }
-/// @brief Dynamic wrapper for `_o__wcstoi64_l` (ord=1355 | minBuild=26100 | abi=ucrt_o_alias | syswow64Ret=0B).
-using TFn_o_wcstoi64_l = std::int64_t(__cdecl*)(const wchar_t* string, wchar_t** endPtr, std::int32_t radix, void* locale);
+/// @brief Parses the leading number in a wide string as a signed 64-bit integer. The radix selects the digit alphabet and optional base prefix. A null locale uses the current CRT setting. The OneCore entry selects CRT state and dispatches to _wcstoi64_l on build 26340. (ord=1355 | minBuild=26100 | abi=ucrt_o_alias | syswow64Ret=0B)
+using TFn_o_wcstoi64_l = std::int64_t(__cdecl*)(const wchar_t* text, wchar_t** end, int radix, _locale_t locale);
 [[nodiscard]] inline std::expected<TFn_o_wcstoi64_l, LoadError> Resolve_o_wcstoi64_l() noexcept
 {
     static std::atomic<void*> s_cache{ nullptr };
     return ResolveLayerExportCached<TFn_o_wcstoi64_l>(s_cache, ModuleName, "_o__wcstoi64_l");
 }
-[[nodiscard]] inline std::expected<std::int64_t, LoadError> Invoke_o_wcstoi64_l(const wchar_t* string, wchar_t** endPtr, std::int32_t radix, void* locale) noexcept
+[[nodiscard]] inline std::expected<std::int64_t, LoadError> Invoke_o_wcstoi64_l(const wchar_t* text, wchar_t** end, int radix, _locale_t locale) noexcept
 {
     const auto fn = Resolve_o_wcstoi64_l();
     if (!fn)
     {
         return std::unexpected{ fn.error() };
     }
-    return (*fn)(string, endPtr, radix, locale);
+    return (*fn)(text, end, radix, locale);
 }
-/// @brief Dynamic wrapper for `_o__wcstol_l` (ord=1356 | minBuild=26100 | abi=ucrt_o_alias | syswow64Ret=0B).
-using TFn_o_wcstol_l = std::int32_t(__cdecl*)(const wchar_t* string, wchar_t** endPtr, std::int32_t radix, void* locale);
+/// @brief Parses the leading number in a wide string as a signed long. The radix selects the digit alphabet and optional base prefix. A null locale uses the current CRT setting. The OneCore entry selects CRT state and dispatches to _wcstol_l on build 26340. (ord=1356 | minBuild=26100 | abi=ucrt_o_alias | syswow64Ret=0B)
+using TFn_o_wcstol_l = long(__cdecl*)(const wchar_t* text, wchar_t** end, int radix, _locale_t locale);
 [[nodiscard]] inline std::expected<TFn_o_wcstol_l, LoadError> Resolve_o_wcstol_l() noexcept
 {
     static std::atomic<void*> s_cache{ nullptr };
     return ResolveLayerExportCached<TFn_o_wcstol_l>(s_cache, ModuleName, "_o__wcstol_l");
 }
-[[nodiscard]] inline std::expected<std::int32_t, LoadError> Invoke_o_wcstol_l(const wchar_t* string, wchar_t** endPtr, std::int32_t radix, void* locale) noexcept
+[[nodiscard]] inline std::expected<long, LoadError> Invoke_o_wcstol_l(const wchar_t* text, wchar_t** end, int radix, _locale_t locale) noexcept
 {
     const auto fn = Resolve_o_wcstol_l();
     if (!fn)
     {
         return std::unexpected{ fn.error() };
     }
-    return (*fn)(string, endPtr, radix, locale);
+    return (*fn)(text, end, radix, locale);
 }
-/// @brief Dynamic wrapper for `_o__wcstold_l` (ord=1357 | minBuild=26100 | abi=ucrt_o_alias | syswow64Ret=0B).
-using TFn_o_wcstold_l = double(__cdecl*)(const wchar_t* string, wchar_t** endPtr, void* locale);
+/// @brief Parses the leading number in a wide string as a long double. The locale supplies the decimal separator. A null locale uses the current CRT setting. The OneCore entry selects CRT state and dispatches to _wcstold_l on build 26340. (ord=1357 | minBuild=26100 | abi=ucrt_o_alias | syswow64Ret=0B)
+using TFn_o_wcstold_l = long double(__cdecl*)(const wchar_t* text, wchar_t** end, _locale_t locale);
 [[nodiscard]] inline std::expected<TFn_o_wcstold_l, LoadError> Resolve_o_wcstold_l() noexcept
 {
     static std::atomic<void*> s_cache{ nullptr };
     return ResolveLayerExportCached<TFn_o_wcstold_l>(s_cache, ModuleName, "_o__wcstold_l");
 }
-[[nodiscard]] inline std::expected<double, LoadError> Invoke_o_wcstold_l(const wchar_t* string, wchar_t** endPtr, void* locale) noexcept
+[[nodiscard]] inline std::expected<long double, LoadError> Invoke_o_wcstold_l(const wchar_t* text, wchar_t** end, _locale_t locale) noexcept
 {
     const auto fn = Resolve_o_wcstold_l();
     if (!fn)
     {
         return std::unexpected{ fn.error() };
     }
-    return (*fn)(string, endPtr, locale);
+    return (*fn)(text, end, locale);
 }
-/// @brief Dynamic wrapper for `_o__wcstoll_l` (ord=1358 | minBuild=26100 | abi=ucrt_o_alias | syswow64Ret=0B).
-using TFn_o_wcstoll_l = std::int64_t(__cdecl*)(const wchar_t* string, wchar_t** endPtr, std::int32_t radix, void* locale);
+/// @brief Parses the leading number in a wide string as a signed long long. The radix selects the digit alphabet and optional base prefix. A null locale uses the current CRT setting. The OneCore entry selects CRT state and dispatches to _wcstoll_l on build 26340. (ord=1358 | minBuild=26100 | abi=ucrt_o_alias | syswow64Ret=0B)
+using TFn_o_wcstoll_l = long long(__cdecl*)(const wchar_t* text, wchar_t** end, int radix, _locale_t locale);
 [[nodiscard]] inline std::expected<TFn_o_wcstoll_l, LoadError> Resolve_o_wcstoll_l() noexcept
 {
     static std::atomic<void*> s_cache{ nullptr };
     return ResolveLayerExportCached<TFn_o_wcstoll_l>(s_cache, ModuleName, "_o__wcstoll_l");
 }
-[[nodiscard]] inline std::expected<std::int64_t, LoadError> Invoke_o_wcstoll_l(const wchar_t* string, wchar_t** endPtr, std::int32_t radix, void* locale) noexcept
+[[nodiscard]] inline std::expected<long long, LoadError> Invoke_o_wcstoll_l(const wchar_t* text, wchar_t** end, int radix, _locale_t locale) noexcept
 {
     const auto fn = Resolve_o_wcstoll_l();
     if (!fn)
     {
         return std::unexpected{ fn.error() };
     }
-    return (*fn)(string, endPtr, radix, locale);
+    return (*fn)(text, end, radix, locale);
 }
 /// @brief Official Microsoft Build 26340 PDB LF_FUNC_ID (ucrtbased.pdb). (ord=1359 | minBuild=26100 | abi=pdb_ipi_verified | syswow64Ret=0B)
 using TFn_o_wcstombs_l = std::size_t(__cdecl*)(char* buffer, const wchar_t* str, std::size_t count, void* context);
@@ -24323,21 +24328,21 @@ using TFn_o_wcstombs_l = std::size_t(__cdecl*)(char* buffer, const wchar_t* str,
     }
     return (*fn)(buffer, str, count, context);
 }
-/// @brief Official Microsoft Build 26340 PDB LF_FUNC_ID (ucrtbased.pdb). (ord=1360 | minBuild=26100 | abi=pdb_ipi_verified | syswow64Ret=0B)
-using TFn_o_wcstombs_s_l = std::int32_t(__cdecl*)(std::size_t* ptNumOfCharConverted, char* buffer, std::size_t dstSizeInBytes, const wchar_t* str, std::size_t maxCountInBytes, void* locale);
+/// @brief Converts a null-terminated wide string into a bounded multibyte buffer using the locale's encoding. A null locale uses the current CRT setting. The OneCore entry selects CRT state and dispatches to _wcstombs_s_l on build 26340. (ord=1360 | minBuild=26100 | abi=pdb_ipi_verified | syswow64Ret=0B)
+using TFn_o_wcstombs_s_l = errno_t(__cdecl*)(std::size_t* converted, char* destination, std::size_t capacity, const wchar_t* source, std::size_t limit, _locale_t locale);
 [[nodiscard]] inline std::expected<TFn_o_wcstombs_s_l, LoadError> Resolve_o_wcstombs_s_l() noexcept
 {
     static std::atomic<void*> s_cache{ nullptr };
     return ResolveLayerExportCached<TFn_o_wcstombs_s_l>(s_cache, ModuleName, "_o__wcstombs_s_l");
 }
-[[nodiscard]] inline std::expected<std::int32_t, LoadError> Invoke_o_wcstombs_s_l(std::size_t* ptNumOfCharConverted, char* buffer, std::size_t dstSizeInBytes, const wchar_t* str, std::size_t maxCountInBytes, void* locale) noexcept
+[[nodiscard]] inline std::expected<errno_t, LoadError> Invoke_o_wcstombs_s_l(std::size_t* converted, char* destination, std::size_t capacity, const wchar_t* source, std::size_t limit, _locale_t locale) noexcept
 {
     const auto fn = Resolve_o_wcstombs_s_l();
     if (!fn)
     {
         return std::unexpected{ fn.error() };
     }
-    return (*fn)(ptNumOfCharConverted, buffer, dstSizeInBytes, str, maxCountInBytes, locale);
+    return (*fn)(converted, destination, capacity, source, limit, locale);
 }
 /// @brief Dynamic wrapper for `_o__wcstoui64` (ord=1361 | minBuild=26100 | abi=ucrt_o_alias | syswow64Ret=0B).
 using TFn_o_wcstoui64 = std::uint64_t(__cdecl*)(const wchar_t* string, wchar_t** endPtr, std::int32_t radix);
@@ -24355,53 +24360,53 @@ using TFn_o_wcstoui64 = std::uint64_t(__cdecl*)(const wchar_t* string, wchar_t**
     }
     return (*fn)(string, endPtr, radix);
 }
-/// @brief Dynamic wrapper for `_o__wcstoui64_l` (ord=1362 | minBuild=26100 | abi=ucrt_o_alias | syswow64Ret=0B).
-using TFn_o_wcstoui64_l = std::uint64_t(__cdecl*)(const wchar_t* string, wchar_t** endPtr, std::int32_t radix, void* locale);
+/// @brief Parses the leading number in a wide string as a unsigned 64-bit integer. The radix selects the digit alphabet and optional base prefix. A null locale uses the current CRT setting. The OneCore entry selects CRT state and dispatches to _wcstoui64_l on build 26340. (ord=1362 | minBuild=26100 | abi=ucrt_o_alias | syswow64Ret=0B)
+using TFn_o_wcstoui64_l = std::uint64_t(__cdecl*)(const wchar_t* text, wchar_t** end, int radix, _locale_t locale);
 [[nodiscard]] inline std::expected<TFn_o_wcstoui64_l, LoadError> Resolve_o_wcstoui64_l() noexcept
 {
     static std::atomic<void*> s_cache{ nullptr };
     return ResolveLayerExportCached<TFn_o_wcstoui64_l>(s_cache, ModuleName, "_o__wcstoui64_l");
 }
-[[nodiscard]] inline std::expected<std::uint64_t, LoadError> Invoke_o_wcstoui64_l(const wchar_t* string, wchar_t** endPtr, std::int32_t radix, void* locale) noexcept
+[[nodiscard]] inline std::expected<std::uint64_t, LoadError> Invoke_o_wcstoui64_l(const wchar_t* text, wchar_t** end, int radix, _locale_t locale) noexcept
 {
     const auto fn = Resolve_o_wcstoui64_l();
     if (!fn)
     {
         return std::unexpected{ fn.error() };
     }
-    return (*fn)(string, endPtr, radix, locale);
+    return (*fn)(text, end, radix, locale);
 }
-/// @brief Dynamic wrapper for `_o__wcstoul_l` (ord=1363 | minBuild=26100 | abi=ucrt_o_alias | syswow64Ret=0B).
-using TFn_o_wcstoul_l = std::uint32_t(__cdecl*)(const wchar_t* string, wchar_t** endPtr, std::int32_t radix, void* locale);
+/// @brief Parses the leading number in a wide string as a unsigned long. The radix selects the digit alphabet and optional base prefix. A null locale uses the current CRT setting. The OneCore entry selects CRT state and dispatches to _wcstoul_l on build 26340. (ord=1363 | minBuild=26100 | abi=ucrt_o_alias | syswow64Ret=0B)
+using TFn_o_wcstoul_l = unsigned long(__cdecl*)(const wchar_t* text, wchar_t** end, int radix, _locale_t locale);
 [[nodiscard]] inline std::expected<TFn_o_wcstoul_l, LoadError> Resolve_o_wcstoul_l() noexcept
 {
     static std::atomic<void*> s_cache{ nullptr };
     return ResolveLayerExportCached<TFn_o_wcstoul_l>(s_cache, ModuleName, "_o__wcstoul_l");
 }
-[[nodiscard]] inline std::expected<std::uint32_t, LoadError> Invoke_o_wcstoul_l(const wchar_t* string, wchar_t** endPtr, std::int32_t radix, void* locale) noexcept
+[[nodiscard]] inline std::expected<unsigned long, LoadError> Invoke_o_wcstoul_l(const wchar_t* text, wchar_t** end, int radix, _locale_t locale) noexcept
 {
     const auto fn = Resolve_o_wcstoul_l();
     if (!fn)
     {
         return std::unexpected{ fn.error() };
     }
-    return (*fn)(string, endPtr, radix, locale);
+    return (*fn)(text, end, radix, locale);
 }
-/// @brief Dynamic wrapper for `_o__wcstoull_l` (ord=1364 | minBuild=26100 | abi=ucrt_o_alias | syswow64Ret=0B).
-using TFn_o_wcstoull_l = std::uint64_t(__cdecl*)(const wchar_t* string, wchar_t** endPtr, std::int32_t radix, void* locale);
+/// @brief Parses the leading number in a wide string as a unsigned long long. The radix selects the digit alphabet and optional base prefix. A null locale uses the current CRT setting. The OneCore entry selects CRT state and dispatches to _wcstoull_l on build 26340. (ord=1364 | minBuild=26100 | abi=ucrt_o_alias | syswow64Ret=0B)
+using TFn_o_wcstoull_l = unsigned long long(__cdecl*)(const wchar_t* text, wchar_t** end, int radix, _locale_t locale);
 [[nodiscard]] inline std::expected<TFn_o_wcstoull_l, LoadError> Resolve_o_wcstoull_l() noexcept
 {
     static std::atomic<void*> s_cache{ nullptr };
     return ResolveLayerExportCached<TFn_o_wcstoull_l>(s_cache, ModuleName, "_o__wcstoull_l");
 }
-[[nodiscard]] inline std::expected<std::uint64_t, LoadError> Invoke_o_wcstoull_l(const wchar_t* string, wchar_t** endPtr, std::int32_t radix, void* locale) noexcept
+[[nodiscard]] inline std::expected<unsigned long long, LoadError> Invoke_o_wcstoull_l(const wchar_t* text, wchar_t** end, int radix, _locale_t locale) noexcept
 {
     const auto fn = Resolve_o_wcstoull_l();
     if (!fn)
     {
         return std::unexpected{ fn.error() };
     }
-    return (*fn)(string, endPtr, radix, locale);
+    return (*fn)(text, end, radix, locale);
 }
 /// @brief Official Microsoft Build 26340 PDB LF_FUNC_ID (ucrtbased.pdb). (ord=1365 | minBuild=26100 | abi=pdb_ipi_verified | syswow64Ret=0B)
 using TFn_o_wcsupr = wchar_t*(__cdecl*)(wchar_t* buffer);
@@ -24451,37 +24456,37 @@ using TFn_o_wcsupr_s = std::int32_t(__cdecl*)(wchar_t* string, std::size_t size)
     }
     return (*fn)(string, size);
 }
-/// @brief Dynamic wrapper for `_o__wcsupr_s_l` (ord=1368 | minBuild=26100 | abi=ucrt_o_alias | syswow64Ret=0B).
-using TFn_o_wcsupr_s_l = std::int32_t(__cdecl*)(wchar_t* string, std::size_t size, void* locale);
+/// @brief Converts a writable wide string to uppercase in place using the selected locale. A null locale uses the current CRT setting. The OneCore entry selects CRT state and dispatches to _wcsupr_s_l on build 26340. (ord=1368 | minBuild=26100 | abi=ucrt_o_alias | syswow64Ret=0B)
+using TFn_o_wcsupr_s_l = errno_t(__cdecl*)(wchar_t* text, std::size_t capacity, _locale_t locale);
 [[nodiscard]] inline std::expected<TFn_o_wcsupr_s_l, LoadError> Resolve_o_wcsupr_s_l() noexcept
 {
     static std::atomic<void*> s_cache{ nullptr };
     return ResolveLayerExportCached<TFn_o_wcsupr_s_l>(s_cache, ModuleName, "_o__wcsupr_s_l");
 }
-[[nodiscard]] inline std::expected<std::int32_t, LoadError> Invoke_o_wcsupr_s_l(wchar_t* string, std::size_t size, void* locale) noexcept
+[[nodiscard]] inline std::expected<errno_t, LoadError> Invoke_o_wcsupr_s_l(wchar_t* text, std::size_t capacity, _locale_t locale) noexcept
 {
     const auto fn = Resolve_o_wcsupr_s_l();
     if (!fn)
     {
         return std::unexpected{ fn.error() };
     }
-    return (*fn)(string, size, locale);
+    return (*fn)(text, capacity, locale);
 }
-/// @brief Dynamic wrapper for `_o__wcsxfrm_l` (ord=1369 | minBuild=26100 | abi=ucrt_o_alias | syswow64Ret=0B).
-using TFn_o_wcsxfrm_l = std::size_t(__cdecl*)(wchar_t* destination, const wchar_t* source, std::size_t maxCount, void* locale);
+/// @brief Builds a wide collation key for ordinal comparison with keys from the same locale. A null locale uses the current CRT setting. The OneCore entry selects CRT state and dispatches to _wcsxfrm_l on build 26340. (ord=1369 | minBuild=26100 | abi=ucrt_o_alias | syswow64Ret=0B)
+using TFn_o_wcsxfrm_l = std::size_t(__cdecl*)(wchar_t* destination, const wchar_t* source, std::size_t capacity, _locale_t locale);
 [[nodiscard]] inline std::expected<TFn_o_wcsxfrm_l, LoadError> Resolve_o_wcsxfrm_l() noexcept
 {
     static std::atomic<void*> s_cache{ nullptr };
     return ResolveLayerExportCached<TFn_o_wcsxfrm_l>(s_cache, ModuleName, "_o__wcsxfrm_l");
 }
-[[nodiscard]] inline std::expected<std::size_t, LoadError> Invoke_o_wcsxfrm_l(wchar_t* destination, const wchar_t* source, std::size_t maxCount, void* locale) noexcept
+[[nodiscard]] inline std::expected<std::size_t, LoadError> Invoke_o_wcsxfrm_l(wchar_t* destination, const wchar_t* source, std::size_t capacity, _locale_t locale) noexcept
 {
     const auto fn = Resolve_o_wcsxfrm_l();
     if (!fn)
     {
         return std::unexpected{ fn.error() };
     }
-    return (*fn)(destination, source, maxCount, locale);
+    return (*fn)(destination, source, capacity, locale);
 }
 /// @brief Dynamic wrapper for `_o__wctime32` (ord=1370 | minBuild=26100 | abi=ucrt_o_alias | syswow64Ret=0B).
 using TFn_o_wctime32 = wchar_t*(__cdecl*)(const std::int32_t* time);
@@ -24547,37 +24552,37 @@ using TFn_o_wctime64_s = std::int32_t(__cdecl*)(wchar_t* buffer, std::size_t siz
     }
     return (*fn)(buffer, sizeInWords, time);
 }
-/// @brief Dynamic wrapper for `_o__wctomb_l` (ord=1374 | minBuild=26100 | abi=ucrt_o_alias | syswow64Ret=0B).
-using TFn_o_wctomb_l = std::int32_t(__cdecl*)(char* mbCh, wchar_t WCh, void* locale);
+/// @brief Encodes one wide character into a buffer with room for the locale's maximum character width. A null locale uses the current CRT setting. The OneCore entry selects CRT state and dispatches to _wctomb_l on build 26340. (ord=1374 | minBuild=26100 | abi=ucrt_o_alias | syswow64Ret=0B)
+using TFn_o_wctomb_l = int(__cdecl*)(char* destination, wchar_t wideCharacter, _locale_t locale);
 [[nodiscard]] inline std::expected<TFn_o_wctomb_l, LoadError> Resolve_o_wctomb_l() noexcept
 {
     static std::atomic<void*> s_cache{ nullptr };
     return ResolveLayerExportCached<TFn_o_wctomb_l>(s_cache, ModuleName, "_o__wctomb_l");
 }
-[[nodiscard]] inline std::expected<std::int32_t, LoadError> Invoke_o_wctomb_l(char* mbCh, wchar_t WCh, void* locale) noexcept
+[[nodiscard]] inline std::expected<int, LoadError> Invoke_o_wctomb_l(char* destination, wchar_t wideCharacter, _locale_t locale) noexcept
 {
     const auto fn = Resolve_o_wctomb_l();
     if (!fn)
     {
         return std::unexpected{ fn.error() };
     }
-    return (*fn)(mbCh, WCh, locale);
+    return (*fn)(destination, wideCharacter, locale);
 }
-/// @brief Dynamic wrapper for `_o__wctomb_s_l` (ord=1375 | minBuild=26100 | abi=ucrt_o_alias | syswow64Ret=0B).
-using TFn_o_wctomb_s_l = std::int32_t(__cdecl*)(std::int32_t* sizeConverted, char* mbCh, std::size_t sizeInBytes, wchar_t WCh, void* locale);
+/// @brief Encodes one wide character within a byte limit and reports its encoded width separately. A null locale uses the current CRT setting. The OneCore entry selects CRT state and dispatches to _wctomb_s_l on build 26340. (ord=1375 | minBuild=26100 | abi=ucrt_o_alias | syswow64Ret=0B)
+using TFn_o_wctomb_s_l = errno_t(__cdecl*)(int* bytesWritten, char* destination, std::size_t capacity, wchar_t wideCharacter, _locale_t locale);
 [[nodiscard]] inline std::expected<TFn_o_wctomb_s_l, LoadError> Resolve_o_wctomb_s_l() noexcept
 {
     static std::atomic<void*> s_cache{ nullptr };
     return ResolveLayerExportCached<TFn_o_wctomb_s_l>(s_cache, ModuleName, "_o__wctomb_s_l");
 }
-[[nodiscard]] inline std::expected<std::int32_t, LoadError> Invoke_o_wctomb_s_l(std::int32_t* sizeConverted, char* mbCh, std::size_t sizeInBytes, wchar_t WCh, void* locale) noexcept
+[[nodiscard]] inline std::expected<errno_t, LoadError> Invoke_o_wctomb_s_l(int* bytesWritten, char* destination, std::size_t capacity, wchar_t wideCharacter, _locale_t locale) noexcept
 {
     const auto fn = Resolve_o_wctomb_s_l();
     if (!fn)
     {
         return std::unexpected{ fn.error() };
     }
-    return (*fn)(sizeConverted, mbCh, sizeInBytes, WCh, locale);
+    return (*fn)(bytesWritten, destination, capacity, wideCharacter, locale);
 }
 /// @brief Dynamic wrapper for `_o__wdupenv_s` (ord=1376 | minBuild=26100 | abi=ucrt_o_alias | syswow64Ret=0B).
 using TFn_o_wdupenv_s = std::int32_t(__cdecl*)(wchar_t** buffer, std::size_t* bufferCount, const wchar_t* varName);
@@ -25527,21 +25532,21 @@ using TFn_o_wtof = double(__cdecl*)(const wchar_t* string);
     }
     return (*fn)(string);
 }
-/// @brief Dynamic wrapper for `_o__wtof_l` (ord=1435 | minBuild=26100 | abi=ucrt_o_alias | syswow64Ret=0B).
-using TFn_o_wtof_l = double(__cdecl*)(const wchar_t* string, void* locale);
+/// @brief Converts the leading floating-point number in a wide string to a double. A null locale uses the current CRT setting. The OneCore entry selects CRT state and dispatches to _wtof_l on build 26340. (ord=1435 | minBuild=26100 | abi=ucrt_o_alias | syswow64Ret=0B)
+using TFn_o_wtof_l = double(__cdecl*)(const wchar_t* text, _locale_t locale);
 [[nodiscard]] inline std::expected<TFn_o_wtof_l, LoadError> Resolve_o_wtof_l() noexcept
 {
     static std::atomic<void*> s_cache{ nullptr };
     return ResolveLayerExportCached<TFn_o_wtof_l>(s_cache, ModuleName, "_o__wtof_l");
 }
-[[nodiscard]] inline std::expected<double, LoadError> Invoke_o_wtof_l(const wchar_t* string, void* locale) noexcept
+[[nodiscard]] inline std::expected<double, LoadError> Invoke_o_wtof_l(const wchar_t* text, _locale_t locale) noexcept
 {
     const auto fn = Resolve_o_wtof_l();
     if (!fn)
     {
         return std::unexpected{ fn.error() };
     }
-    return (*fn)(string, locale);
+    return (*fn)(text, locale);
 }
 /// @brief Dynamic wrapper for `_o__wtoi` (ord=1436 | minBuild=26100 | abi=ucrt_o_alias | syswow64Ret=0B).
 using TFn_o_wtoi = std::int32_t(__cdecl*)(const wchar_t* string);
@@ -25575,37 +25580,37 @@ using TFn_o_wtoi64 = std::int64_t(__cdecl*)(const wchar_t* string);
     }
     return (*fn)(string);
 }
-/// @brief Dynamic wrapper for `_o__wtoi64_l` (ord=1438 | minBuild=26100 | abi=ucrt_o_alias | syswow64Ret=0B).
-using TFn_o_wtoi64_l = std::int64_t(__cdecl*)(const wchar_t* string, void* locale);
+/// @brief Converts the leading decimal integer in a wide string to a signed 64-bit integer. A null locale uses the current CRT setting. The OneCore entry selects CRT state and dispatches to _wtoi64_l on build 26340. (ord=1438 | minBuild=26100 | abi=ucrt_o_alias | syswow64Ret=0B)
+using TFn_o_wtoi64_l = std::int64_t(__cdecl*)(const wchar_t* text, _locale_t locale);
 [[nodiscard]] inline std::expected<TFn_o_wtoi64_l, LoadError> Resolve_o_wtoi64_l() noexcept
 {
     static std::atomic<void*> s_cache{ nullptr };
     return ResolveLayerExportCached<TFn_o_wtoi64_l>(s_cache, ModuleName, "_o__wtoi64_l");
 }
-[[nodiscard]] inline std::expected<std::int64_t, LoadError> Invoke_o_wtoi64_l(const wchar_t* string, void* locale) noexcept
+[[nodiscard]] inline std::expected<std::int64_t, LoadError> Invoke_o_wtoi64_l(const wchar_t* text, _locale_t locale) noexcept
 {
     const auto fn = Resolve_o_wtoi64_l();
     if (!fn)
     {
         return std::unexpected{ fn.error() };
     }
-    return (*fn)(string, locale);
+    return (*fn)(text, locale);
 }
-/// @brief Dynamic wrapper for `_o__wtoi_l` (ord=1439 | minBuild=26100 | abi=ucrt_o_alias | syswow64Ret=0B).
-using TFn_o_wtoi_l = std::int32_t(__cdecl*)(const wchar_t* string, void* locale);
+/// @brief Converts the leading decimal integer in a wide string to an int. A null locale uses the current CRT setting. The OneCore entry selects CRT state and dispatches to _wtoi_l on build 26340. (ord=1439 | minBuild=26100 | abi=ucrt_o_alias | syswow64Ret=0B)
+using TFn_o_wtoi_l = int(__cdecl*)(const wchar_t* text, _locale_t locale);
 [[nodiscard]] inline std::expected<TFn_o_wtoi_l, LoadError> Resolve_o_wtoi_l() noexcept
 {
     static std::atomic<void*> s_cache{ nullptr };
     return ResolveLayerExportCached<TFn_o_wtoi_l>(s_cache, ModuleName, "_o__wtoi_l");
 }
-[[nodiscard]] inline std::expected<std::int32_t, LoadError> Invoke_o_wtoi_l(const wchar_t* string, void* locale) noexcept
+[[nodiscard]] inline std::expected<int, LoadError> Invoke_o_wtoi_l(const wchar_t* text, _locale_t locale) noexcept
 {
     const auto fn = Resolve_o_wtoi_l();
     if (!fn)
     {
         return std::unexpected{ fn.error() };
     }
-    return (*fn)(string, locale);
+    return (*fn)(text, locale);
 }
 /// @brief Dynamic wrapper for `_o__wtol` (ord=1440 | minBuild=26100 | abi=ucrt_o_alias | syswow64Ret=0B).
 using TFn_o_wtol = std::int32_t(__cdecl*)(const wchar_t* string);
@@ -25623,21 +25628,21 @@ using TFn_o_wtol = std::int32_t(__cdecl*)(const wchar_t* string);
     }
     return (*fn)(string);
 }
-/// @brief Dynamic wrapper for `_o__wtol_l` (ord=1441 | minBuild=26100 | abi=ucrt_o_alias | syswow64Ret=0B).
-using TFn_o_wtol_l = std::int32_t(__cdecl*)(const wchar_t* string, void* locale);
+/// @brief Converts the leading decimal integer in a wide string to a long. A null locale uses the current CRT setting. The OneCore entry selects CRT state and dispatches to _wtol_l on build 26340. (ord=1441 | minBuild=26100 | abi=ucrt_o_alias | syswow64Ret=0B)
+using TFn_o_wtol_l = long(__cdecl*)(const wchar_t* text, _locale_t locale);
 [[nodiscard]] inline std::expected<TFn_o_wtol_l, LoadError> Resolve_o_wtol_l() noexcept
 {
     static std::atomic<void*> s_cache{ nullptr };
     return ResolveLayerExportCached<TFn_o_wtol_l>(s_cache, ModuleName, "_o__wtol_l");
 }
-[[nodiscard]] inline std::expected<std::int32_t, LoadError> Invoke_o_wtol_l(const wchar_t* string, void* locale) noexcept
+[[nodiscard]] inline std::expected<long, LoadError> Invoke_o_wtol_l(const wchar_t* text, _locale_t locale) noexcept
 {
     const auto fn = Resolve_o_wtol_l();
     if (!fn)
     {
         return std::unexpected{ fn.error() };
     }
-    return (*fn)(string, locale);
+    return (*fn)(text, locale);
 }
 /// @brief Dynamic wrapper for `_o__wtoll` (ord=1442 | minBuild=26100 | abi=ucrt_o_alias | syswow64Ret=0B).
 using TFn_o_wtoll = std::int64_t(__cdecl*)(const wchar_t* string);
@@ -25655,21 +25660,21 @@ using TFn_o_wtoll = std::int64_t(__cdecl*)(const wchar_t* string);
     }
     return (*fn)(string);
 }
-/// @brief Dynamic wrapper for `_o__wtoll_l` (ord=1443 | minBuild=26100 | abi=ucrt_o_alias | syswow64Ret=0B).
-using TFn_o_wtoll_l = std::int64_t(__cdecl*)(const wchar_t* string, void* locale);
+/// @brief Converts the leading decimal integer in a wide string to a long long. A null locale uses the current CRT setting. The OneCore entry selects CRT state and dispatches to _wtoll_l on build 26340. (ord=1443 | minBuild=26100 | abi=ucrt_o_alias | syswow64Ret=0B)
+using TFn_o_wtoll_l = long long(__cdecl*)(const wchar_t* text, _locale_t locale);
 [[nodiscard]] inline std::expected<TFn_o_wtoll_l, LoadError> Resolve_o_wtoll_l() noexcept
 {
     static std::atomic<void*> s_cache{ nullptr };
     return ResolveLayerExportCached<TFn_o_wtoll_l>(s_cache, ModuleName, "_o__wtoll_l");
 }
-[[nodiscard]] inline std::expected<std::int64_t, LoadError> Invoke_o_wtoll_l(const wchar_t* string, void* locale) noexcept
+[[nodiscard]] inline std::expected<long long, LoadError> Invoke_o_wtoll_l(const wchar_t* text, _locale_t locale) noexcept
 {
     const auto fn = Resolve_o_wtoll_l();
     if (!fn)
     {
         return std::unexpected{ fn.error() };
     }
-    return (*fn)(string, locale);
+    return (*fn)(text, locale);
 }
 /// @brief Dynamic wrapper for `_o__wunlink` (ord=1444 | minBuild=26100 | abi=ucrt_o_alias | syswow64Ret=0B).
 using TFn_o_wunlink = std::int32_t(__cdecl*)(const wchar_t* fileName);
@@ -26184,21 +26189,21 @@ using TFn_o_bsearch_s = void*(__cdecl*)(const void* key, const void* base, std::
     }
     return (*fn)(key, base, numOfElements, sizeOfElements, compareFunction, context);
 }
-/// @brief Dynamic wrapper for `_o_btowc` (ord=1476 | minBuild=26100 | abi=ucrt_o_alias | syswow64Ret=0B).
-using TFn_o_btowc = std::uint16_t(__cdecl*)(std::int32_t ch);
+/// @brief Decodes a byte that represents a complete character in the initial conversion state. The OneCore entry selects CRT state and dispatches to btowc on build 26340. (ord=1476 | minBuild=26100 | abi=ucrt_o_alias | syswow64Ret=0B)
+using TFn_o_btowc = wint_t(__cdecl*)(int character);
 [[nodiscard]] inline std::expected<TFn_o_btowc, LoadError> Resolve_o_btowc() noexcept
 {
     static std::atomic<void*> s_cache{ nullptr };
     return ResolveLayerExportCached<TFn_o_btowc>(s_cache, ModuleName, "_o_btowc");
 }
-[[nodiscard]] inline std::expected<std::uint16_t, LoadError> Invoke_o_btowc(std::int32_t ch) noexcept
+[[nodiscard]] inline std::expected<wint_t, LoadError> Invoke_o_btowc(int character) noexcept
 {
     const auto fn = Resolve_o_btowc();
     if (!fn)
     {
         return std::unexpected{ fn.error() };
     }
-    return (*fn)(ch);
+    return (*fn)(character);
 }
 /// @brief Official Microsoft Build 26340 PDB LF_FUNC_ID (ucrtbased.pdb). (ord=1477 | minBuild=26100 | abi=pdb_ipi_verified | syswow64Ret=0B)
 using TFn_o_calloc = void*(__cdecl*)(std::size_t count, std::size_t size);
@@ -27243,453 +27248,453 @@ using TFn_o_hypot_Ord1541 = double(__cdecl*)(double firstLeg, double secondLeg);
     }
     return (*fn)(firstLeg, secondLeg);
 }
-/// @brief Dynamic wrapper for `_o_is_wctype` (ord=1542 | minBuild=26100 | abi=ucrt_o_alias | syswow64Ret=0B).
-using TFn_o_is_wctype = std::int32_t(__cdecl*)(std::uint16_t ch, std::uint16_t type);
+/// @brief Checks a wide character against a caller-selected classification mask. The OneCore entry selects CRT state and dispatches to is_wctype on build 26340. (ord=1542 | minBuild=26100 | abi=ucrt_o_alias | syswow64Ret=0B)
+using TFn_o_is_wctype = int(__cdecl*)(wint_t wideCharacter, wctype_t classMask);
 [[nodiscard]] inline std::expected<TFn_o_is_wctype, LoadError> Resolve_o_is_wctype() noexcept
 {
     static std::atomic<void*> s_cache{ nullptr };
     return ResolveLayerExportCached<TFn_o_is_wctype>(s_cache, ModuleName, "_o_is_wctype");
 }
-[[nodiscard]] inline std::expected<std::int32_t, LoadError> Invoke_o_is_wctype(std::uint16_t ch, std::uint16_t type) noexcept
+[[nodiscard]] inline std::expected<int, LoadError> Invoke_o_is_wctype(wint_t wideCharacter, wctype_t classMask) noexcept
 {
     const auto fn = Resolve_o_is_wctype();
     if (!fn)
     {
         return std::unexpected{ fn.error() };
     }
-    return (*fn)(ch, type);
+    return (*fn)(wideCharacter, classMask);
 }
-/// @brief Dynamic wrapper for `_o_isalnum` (ord=1543 | minBuild=26100 | abi=ucrt_o_alias | syswow64Ret=0B).
-using TFn_o_isalnum = std::int32_t(__cdecl*)(std::int32_t ch);
+/// @brief Tests whether the narrow character is a letter or a decimal digit. The OneCore entry selects CRT state and dispatches to isalnum on build 26340. (ord=1543 | minBuild=26100 | abi=ucrt_o_alias | syswow64Ret=0B)
+using TFn_o_isalnum = int(__cdecl*)(int character);
 [[nodiscard]] inline std::expected<TFn_o_isalnum, LoadError> Resolve_o_isalnum() noexcept
 {
     static std::atomic<void*> s_cache{ nullptr };
     return ResolveLayerExportCached<TFn_o_isalnum>(s_cache, ModuleName, "_o_isalnum");
 }
-[[nodiscard]] inline std::expected<std::int32_t, LoadError> Invoke_o_isalnum(std::int32_t ch) noexcept
+[[nodiscard]] inline std::expected<int, LoadError> Invoke_o_isalnum(int character) noexcept
 {
     const auto fn = Resolve_o_isalnum();
     if (!fn)
     {
         return std::unexpected{ fn.error() };
     }
-    return (*fn)(ch);
+    return (*fn)(character);
 }
-/// @brief Dynamic wrapper for `_o_isalpha` (ord=1544 | minBuild=26100 | abi=ucrt_o_alias | syswow64Ret=0B).
-using TFn_o_isalpha = std::int32_t(__cdecl*)(std::int32_t ch);
+/// @brief Tests whether the narrow character is a letter in the selected character set. The OneCore entry selects CRT state and dispatches to isalpha on build 26340. (ord=1544 | minBuild=26100 | abi=ucrt_o_alias | syswow64Ret=0B)
+using TFn_o_isalpha = int(__cdecl*)(int character);
 [[nodiscard]] inline std::expected<TFn_o_isalpha, LoadError> Resolve_o_isalpha() noexcept
 {
     static std::atomic<void*> s_cache{ nullptr };
     return ResolveLayerExportCached<TFn_o_isalpha>(s_cache, ModuleName, "_o_isalpha");
 }
-[[nodiscard]] inline std::expected<std::int32_t, LoadError> Invoke_o_isalpha(std::int32_t ch) noexcept
+[[nodiscard]] inline std::expected<int, LoadError> Invoke_o_isalpha(int character) noexcept
 {
     const auto fn = Resolve_o_isalpha();
     if (!fn)
     {
         return std::unexpected{ fn.error() };
     }
-    return (*fn)(ch);
+    return (*fn)(character);
 }
-/// @brief Dynamic wrapper for `_o_isblank` (ord=1545 | minBuild=26100 | abi=ucrt_o_alias | syswow64Ret=0B).
-using TFn_o_isblank = std::int32_t(__cdecl*)(std::int32_t ch);
+/// @brief Tests whether the narrow character is a horizontal blank. The OneCore entry selects CRT state and dispatches to isblank on build 26340. (ord=1545 | minBuild=26100 | abi=ucrt_o_alias | syswow64Ret=0B)
+using TFn_o_isblank = int(__cdecl*)(int character);
 [[nodiscard]] inline std::expected<TFn_o_isblank, LoadError> Resolve_o_isblank() noexcept
 {
     static std::atomic<void*> s_cache{ nullptr };
     return ResolveLayerExportCached<TFn_o_isblank>(s_cache, ModuleName, "_o_isblank");
 }
-[[nodiscard]] inline std::expected<std::int32_t, LoadError> Invoke_o_isblank(std::int32_t ch) noexcept
+[[nodiscard]] inline std::expected<int, LoadError> Invoke_o_isblank(int character) noexcept
 {
     const auto fn = Resolve_o_isblank();
     if (!fn)
     {
         return std::unexpected{ fn.error() };
     }
-    return (*fn)(ch);
+    return (*fn)(character);
 }
-/// @brief Dynamic wrapper for `_o_iscntrl` (ord=1546 | minBuild=26100 | abi=ucrt_o_alias | syswow64Ret=0B).
-using TFn_o_iscntrl = std::int32_t(__cdecl*)(std::int32_t ch);
+/// @brief Tests whether the narrow character is a control character such as a newline. The OneCore entry selects CRT state and dispatches to iscntrl on build 26340. (ord=1546 | minBuild=26100 | abi=ucrt_o_alias | syswow64Ret=0B)
+using TFn_o_iscntrl = int(__cdecl*)(int character);
 [[nodiscard]] inline std::expected<TFn_o_iscntrl, LoadError> Resolve_o_iscntrl() noexcept
 {
     static std::atomic<void*> s_cache{ nullptr };
     return ResolveLayerExportCached<TFn_o_iscntrl>(s_cache, ModuleName, "_o_iscntrl");
 }
-[[nodiscard]] inline std::expected<std::int32_t, LoadError> Invoke_o_iscntrl(std::int32_t ch) noexcept
+[[nodiscard]] inline std::expected<int, LoadError> Invoke_o_iscntrl(int character) noexcept
 {
     const auto fn = Resolve_o_iscntrl();
     if (!fn)
     {
         return std::unexpected{ fn.error() };
     }
-    return (*fn)(ch);
+    return (*fn)(character);
 }
-/// @brief Dynamic wrapper for `_o_isdigit` (ord=1547 | minBuild=26100 | abi=ucrt_o_alias | syswow64Ret=0B).
-using TFn_o_isdigit = std::int32_t(__cdecl*)(std::int32_t ch);
+/// @brief Tests whether the narrow character is a decimal digit. The OneCore entry selects CRT state and dispatches to isdigit on build 26340. (ord=1547 | minBuild=26100 | abi=ucrt_o_alias | syswow64Ret=0B)
+using TFn_o_isdigit = int(__cdecl*)(int character);
 [[nodiscard]] inline std::expected<TFn_o_isdigit, LoadError> Resolve_o_isdigit() noexcept
 {
     static std::atomic<void*> s_cache{ nullptr };
     return ResolveLayerExportCached<TFn_o_isdigit>(s_cache, ModuleName, "_o_isdigit");
 }
-[[nodiscard]] inline std::expected<std::int32_t, LoadError> Invoke_o_isdigit(std::int32_t ch) noexcept
+[[nodiscard]] inline std::expected<int, LoadError> Invoke_o_isdigit(int character) noexcept
 {
     const auto fn = Resolve_o_isdigit();
     if (!fn)
     {
         return std::unexpected{ fn.error() };
     }
-    return (*fn)(ch);
+    return (*fn)(character);
 }
-/// @brief Dynamic wrapper for `_o_isgraph` (ord=1548 | minBuild=26100 | abi=ucrt_o_alias | syswow64Ret=0B).
-using TFn_o_isgraph = std::int32_t(__cdecl*)(std::int32_t ch);
+/// @brief Tests whether the narrow character is a graphic character such as a visible letter, digit or punctuation mark. The OneCore entry selects CRT state and dispatches to isgraph on build 26340. (ord=1548 | minBuild=26100 | abi=ucrt_o_alias | syswow64Ret=0B)
+using TFn_o_isgraph = int(__cdecl*)(int character);
 [[nodiscard]] inline std::expected<TFn_o_isgraph, LoadError> Resolve_o_isgraph() noexcept
 {
     static std::atomic<void*> s_cache{ nullptr };
     return ResolveLayerExportCached<TFn_o_isgraph>(s_cache, ModuleName, "_o_isgraph");
 }
-[[nodiscard]] inline std::expected<std::int32_t, LoadError> Invoke_o_isgraph(std::int32_t ch) noexcept
+[[nodiscard]] inline std::expected<int, LoadError> Invoke_o_isgraph(int character) noexcept
 {
     const auto fn = Resolve_o_isgraph();
     if (!fn)
     {
         return std::unexpected{ fn.error() };
     }
-    return (*fn)(ch);
+    return (*fn)(character);
 }
-/// @brief Dynamic wrapper for `_o_isleadbyte` (ord=1549 | minBuild=26100 | abi=ucrt_o_alias | syswow64Ret=0B).
-using TFn_o_isleadbyte = std::int32_t(__cdecl*)(std::int32_t ch);
+/// @brief Tests whether the byte is a lead byte that begins a double-byte character. The OneCore entry selects CRT state and dispatches to isleadbyte on build 26340. (ord=1549 | minBuild=26100 | abi=ucrt_o_alias | syswow64Ret=0B)
+using TFn_o_isleadbyte = int(__cdecl*)(int byteValue);
 [[nodiscard]] inline std::expected<TFn_o_isleadbyte, LoadError> Resolve_o_isleadbyte() noexcept
 {
     static std::atomic<void*> s_cache{ nullptr };
     return ResolveLayerExportCached<TFn_o_isleadbyte>(s_cache, ModuleName, "_o_isleadbyte");
 }
-[[nodiscard]] inline std::expected<std::int32_t, LoadError> Invoke_o_isleadbyte(std::int32_t ch) noexcept
+[[nodiscard]] inline std::expected<int, LoadError> Invoke_o_isleadbyte(int byteValue) noexcept
 {
     const auto fn = Resolve_o_isleadbyte();
     if (!fn)
     {
         return std::unexpected{ fn.error() };
     }
-    return (*fn)(ch);
+    return (*fn)(byteValue);
 }
-/// @brief Dynamic wrapper for `_o_islower` (ord=1550 | minBuild=26100 | abi=ucrt_o_alias | syswow64Ret=0B).
-using TFn_o_islower = std::int32_t(__cdecl*)(std::int32_t ch);
+/// @brief Tests whether the narrow character is a lowercase letter. The OneCore entry selects CRT state and dispatches to islower on build 26340. (ord=1550 | minBuild=26100 | abi=ucrt_o_alias | syswow64Ret=0B)
+using TFn_o_islower = int(__cdecl*)(int character);
 [[nodiscard]] inline std::expected<TFn_o_islower, LoadError> Resolve_o_islower() noexcept
 {
     static std::atomic<void*> s_cache{ nullptr };
     return ResolveLayerExportCached<TFn_o_islower>(s_cache, ModuleName, "_o_islower");
 }
-[[nodiscard]] inline std::expected<std::int32_t, LoadError> Invoke_o_islower(std::int32_t ch) noexcept
+[[nodiscard]] inline std::expected<int, LoadError> Invoke_o_islower(int character) noexcept
 {
     const auto fn = Resolve_o_islower();
     if (!fn)
     {
         return std::unexpected{ fn.error() };
     }
-    return (*fn)(ch);
+    return (*fn)(character);
 }
-/// @brief Dynamic wrapper for `_o_isprint` (ord=1551 | minBuild=26100 | abi=ucrt_o_alias | syswow64Ret=0B).
-using TFn_o_isprint = std::int32_t(__cdecl*)(std::int32_t ch);
+/// @brief Tests whether the narrow character is a printable character, including a space. The OneCore entry selects CRT state and dispatches to isprint on build 26340. (ord=1551 | minBuild=26100 | abi=ucrt_o_alias | syswow64Ret=0B)
+using TFn_o_isprint = int(__cdecl*)(int character);
 [[nodiscard]] inline std::expected<TFn_o_isprint, LoadError> Resolve_o_isprint() noexcept
 {
     static std::atomic<void*> s_cache{ nullptr };
     return ResolveLayerExportCached<TFn_o_isprint>(s_cache, ModuleName, "_o_isprint");
 }
-[[nodiscard]] inline std::expected<std::int32_t, LoadError> Invoke_o_isprint(std::int32_t ch) noexcept
+[[nodiscard]] inline std::expected<int, LoadError> Invoke_o_isprint(int character) noexcept
 {
     const auto fn = Resolve_o_isprint();
     if (!fn)
     {
         return std::unexpected{ fn.error() };
     }
-    return (*fn)(ch);
+    return (*fn)(character);
 }
-/// @brief Dynamic wrapper for `_o_ispunct` (ord=1552 | minBuild=26100 | abi=ucrt_o_alias | syswow64Ret=0B).
-using TFn_o_ispunct = std::int32_t(__cdecl*)(std::int32_t ch);
+/// @brief Tests whether the narrow character is punctuation rather than a letter, digit or space. The OneCore entry selects CRT state and dispatches to ispunct on build 26340. (ord=1552 | minBuild=26100 | abi=ucrt_o_alias | syswow64Ret=0B)
+using TFn_o_ispunct = int(__cdecl*)(int character);
 [[nodiscard]] inline std::expected<TFn_o_ispunct, LoadError> Resolve_o_ispunct() noexcept
 {
     static std::atomic<void*> s_cache{ nullptr };
     return ResolveLayerExportCached<TFn_o_ispunct>(s_cache, ModuleName, "_o_ispunct");
 }
-[[nodiscard]] inline std::expected<std::int32_t, LoadError> Invoke_o_ispunct(std::int32_t ch) noexcept
+[[nodiscard]] inline std::expected<int, LoadError> Invoke_o_ispunct(int character) noexcept
 {
     const auto fn = Resolve_o_ispunct();
     if (!fn)
     {
         return std::unexpected{ fn.error() };
     }
-    return (*fn)(ch);
+    return (*fn)(character);
 }
-/// @brief Dynamic wrapper for `_o_isspace` (ord=1553 | minBuild=26100 | abi=ucrt_o_alias | syswow64Ret=0B).
-using TFn_o_isspace = std::int32_t(__cdecl*)(std::int32_t ch);
+/// @brief Tests whether the narrow character is white space, including a tab, carriage return or newline. The OneCore entry selects CRT state and dispatches to isspace on build 26340. (ord=1553 | minBuild=26100 | abi=ucrt_o_alias | syswow64Ret=0B)
+using TFn_o_isspace = int(__cdecl*)(int character);
 [[nodiscard]] inline std::expected<TFn_o_isspace, LoadError> Resolve_o_isspace() noexcept
 {
     static std::atomic<void*> s_cache{ nullptr };
     return ResolveLayerExportCached<TFn_o_isspace>(s_cache, ModuleName, "_o_isspace");
 }
-[[nodiscard]] inline std::expected<std::int32_t, LoadError> Invoke_o_isspace(std::int32_t ch) noexcept
+[[nodiscard]] inline std::expected<int, LoadError> Invoke_o_isspace(int character) noexcept
 {
     const auto fn = Resolve_o_isspace();
     if (!fn)
     {
         return std::unexpected{ fn.error() };
     }
-    return (*fn)(ch);
+    return (*fn)(character);
 }
-/// @brief Dynamic wrapper for `_o_isupper` (ord=1554 | minBuild=26100 | abi=ucrt_o_alias | syswow64Ret=0B).
-using TFn_o_isupper = std::int32_t(__cdecl*)(std::int32_t ch);
+/// @brief Tests whether the narrow character is an uppercase letter. The OneCore entry selects CRT state and dispatches to isupper on build 26340. (ord=1554 | minBuild=26100 | abi=ucrt_o_alias | syswow64Ret=0B)
+using TFn_o_isupper = int(__cdecl*)(int character);
 [[nodiscard]] inline std::expected<TFn_o_isupper, LoadError> Resolve_o_isupper() noexcept
 {
     static std::atomic<void*> s_cache{ nullptr };
     return ResolveLayerExportCached<TFn_o_isupper>(s_cache, ModuleName, "_o_isupper");
 }
-[[nodiscard]] inline std::expected<std::int32_t, LoadError> Invoke_o_isupper(std::int32_t ch) noexcept
+[[nodiscard]] inline std::expected<int, LoadError> Invoke_o_isupper(int character) noexcept
 {
     const auto fn = Resolve_o_isupper();
     if (!fn)
     {
         return std::unexpected{ fn.error() };
     }
-    return (*fn)(ch);
+    return (*fn)(character);
 }
-/// @brief Dynamic wrapper for `_o_iswalnum` (ord=1555 | minBuild=26100 | abi=ucrt_o_alias | syswow64Ret=0B).
-using TFn_o_iswalnum = std::int32_t(__cdecl*)(std::uint16_t ch);
+/// @brief Tests whether the wide character is a letter or a decimal digit. The OneCore entry selects CRT state and dispatches to iswalnum on build 26340. (ord=1555 | minBuild=26100 | abi=ucrt_o_alias | syswow64Ret=0B)
+using TFn_o_iswalnum = int(__cdecl*)(wint_t wideCharacter);
 [[nodiscard]] inline std::expected<TFn_o_iswalnum, LoadError> Resolve_o_iswalnum() noexcept
 {
     static std::atomic<void*> s_cache{ nullptr };
     return ResolveLayerExportCached<TFn_o_iswalnum>(s_cache, ModuleName, "_o_iswalnum");
 }
-[[nodiscard]] inline std::expected<std::int32_t, LoadError> Invoke_o_iswalnum(std::uint16_t ch) noexcept
+[[nodiscard]] inline std::expected<int, LoadError> Invoke_o_iswalnum(wint_t wideCharacter) noexcept
 {
     const auto fn = Resolve_o_iswalnum();
     if (!fn)
     {
         return std::unexpected{ fn.error() };
     }
-    return (*fn)(ch);
+    return (*fn)(wideCharacter);
 }
-/// @brief Dynamic wrapper for `_o_iswalpha` (ord=1556 | minBuild=26100 | abi=ucrt_o_alias | syswow64Ret=0B).
-using TFn_o_iswalpha = std::int32_t(__cdecl*)(std::uint16_t ch);
+/// @brief Tests whether the wide character is a letter in the selected character set. The OneCore entry selects CRT state and dispatches to iswalpha on build 26340. (ord=1556 | minBuild=26100 | abi=ucrt_o_alias | syswow64Ret=0B)
+using TFn_o_iswalpha = int(__cdecl*)(wint_t wideCharacter);
 [[nodiscard]] inline std::expected<TFn_o_iswalpha, LoadError> Resolve_o_iswalpha() noexcept
 {
     static std::atomic<void*> s_cache{ nullptr };
     return ResolveLayerExportCached<TFn_o_iswalpha>(s_cache, ModuleName, "_o_iswalpha");
 }
-[[nodiscard]] inline std::expected<std::int32_t, LoadError> Invoke_o_iswalpha(std::uint16_t ch) noexcept
+[[nodiscard]] inline std::expected<int, LoadError> Invoke_o_iswalpha(wint_t wideCharacter) noexcept
 {
     const auto fn = Resolve_o_iswalpha();
     if (!fn)
     {
         return std::unexpected{ fn.error() };
     }
-    return (*fn)(ch);
+    return (*fn)(wideCharacter);
 }
-/// @brief Dynamic wrapper for `_o_iswascii` (ord=1557 | minBuild=26100 | abi=ucrt_o_alias | syswow64Ret=0B).
-using TFn_o_iswascii = std::int32_t(__cdecl*)(std::uint16_t ch);
+/// @brief Tests whether the wide character is in the seven-bit ASCII range from 0 through 127. The OneCore entry selects CRT state and dispatches to iswascii on build 26340. (ord=1557 | minBuild=26100 | abi=ucrt_o_alias | syswow64Ret=0B)
+using TFn_o_iswascii = int(__cdecl*)(wint_t code);
 [[nodiscard]] inline std::expected<TFn_o_iswascii, LoadError> Resolve_o_iswascii() noexcept
 {
     static std::atomic<void*> s_cache{ nullptr };
     return ResolveLayerExportCached<TFn_o_iswascii>(s_cache, ModuleName, "_o_iswascii");
 }
-[[nodiscard]] inline std::expected<std::int32_t, LoadError> Invoke_o_iswascii(std::uint16_t ch) noexcept
+[[nodiscard]] inline std::expected<int, LoadError> Invoke_o_iswascii(wint_t code) noexcept
 {
     const auto fn = Resolve_o_iswascii();
     if (!fn)
     {
         return std::unexpected{ fn.error() };
     }
-    return (*fn)(ch);
+    return (*fn)(code);
 }
-/// @brief Dynamic wrapper for `_o_iswblank` (ord=1558 | minBuild=26100 | abi=ucrt_o_alias | syswow64Ret=0B).
-using TFn_o_iswblank = std::int32_t(__cdecl*)(std::uint16_t ch);
+/// @brief Tests whether the wide character is a horizontal blank. The OneCore entry selects CRT state and dispatches to iswblank on build 26340. (ord=1558 | minBuild=26100 | abi=ucrt_o_alias | syswow64Ret=0B)
+using TFn_o_iswblank = int(__cdecl*)(wint_t wideCharacter);
 [[nodiscard]] inline std::expected<TFn_o_iswblank, LoadError> Resolve_o_iswblank() noexcept
 {
     static std::atomic<void*> s_cache{ nullptr };
     return ResolveLayerExportCached<TFn_o_iswblank>(s_cache, ModuleName, "_o_iswblank");
 }
-[[nodiscard]] inline std::expected<std::int32_t, LoadError> Invoke_o_iswblank(std::uint16_t ch) noexcept
+[[nodiscard]] inline std::expected<int, LoadError> Invoke_o_iswblank(wint_t wideCharacter) noexcept
 {
     const auto fn = Resolve_o_iswblank();
     if (!fn)
     {
         return std::unexpected{ fn.error() };
     }
-    return (*fn)(ch);
+    return (*fn)(wideCharacter);
 }
-/// @brief Dynamic wrapper for `_o_iswcntrl` (ord=1559 | minBuild=26100 | abi=ucrt_o_alias | syswow64Ret=0B).
-using TFn_o_iswcntrl = std::int32_t(__cdecl*)(std::uint16_t ch);
+/// @brief Tests whether the wide character is a control character such as a newline. The OneCore entry selects CRT state and dispatches to iswcntrl on build 26340. (ord=1559 | minBuild=26100 | abi=ucrt_o_alias | syswow64Ret=0B)
+using TFn_o_iswcntrl = int(__cdecl*)(wint_t wideCharacter);
 [[nodiscard]] inline std::expected<TFn_o_iswcntrl, LoadError> Resolve_o_iswcntrl() noexcept
 {
     static std::atomic<void*> s_cache{ nullptr };
     return ResolveLayerExportCached<TFn_o_iswcntrl>(s_cache, ModuleName, "_o_iswcntrl");
 }
-[[nodiscard]] inline std::expected<std::int32_t, LoadError> Invoke_o_iswcntrl(std::uint16_t ch) noexcept
+[[nodiscard]] inline std::expected<int, LoadError> Invoke_o_iswcntrl(wint_t wideCharacter) noexcept
 {
     const auto fn = Resolve_o_iswcntrl();
     if (!fn)
     {
         return std::unexpected{ fn.error() };
     }
-    return (*fn)(ch);
+    return (*fn)(wideCharacter);
 }
-/// @brief Dynamic wrapper for `_o_iswctype` (ord=1560 | minBuild=26100 | abi=ucrt_o_alias | syswow64Ret=0B).
-using TFn_o_iswctype = std::int32_t(__cdecl*)(std::uint16_t ch, std::uint16_t type);
+/// @brief Checks a wide character against a caller-selected classification mask. The OneCore entry selects CRT state and dispatches to iswctype on build 26340. (ord=1560 | minBuild=26100 | abi=ucrt_o_alias | syswow64Ret=0B)
+using TFn_o_iswctype = int(__cdecl*)(wint_t wideCharacter, wctype_t classMask);
 [[nodiscard]] inline std::expected<TFn_o_iswctype, LoadError> Resolve_o_iswctype() noexcept
 {
     static std::atomic<void*> s_cache{ nullptr };
     return ResolveLayerExportCached<TFn_o_iswctype>(s_cache, ModuleName, "_o_iswctype");
 }
-[[nodiscard]] inline std::expected<std::int32_t, LoadError> Invoke_o_iswctype(std::uint16_t ch, std::uint16_t type) noexcept
+[[nodiscard]] inline std::expected<int, LoadError> Invoke_o_iswctype(wint_t wideCharacter, wctype_t classMask) noexcept
 {
     const auto fn = Resolve_o_iswctype();
     if (!fn)
     {
         return std::unexpected{ fn.error() };
     }
-    return (*fn)(ch, type);
+    return (*fn)(wideCharacter, classMask);
 }
-/// @brief Dynamic wrapper for `_o_iswdigit` (ord=1561 | minBuild=26100 | abi=ucrt_o_alias | syswow64Ret=0B).
-using TFn_o_iswdigit = std::int32_t(__cdecl*)(std::uint16_t ch);
+/// @brief Tests whether the wide character is a decimal digit. The OneCore entry selects CRT state and dispatches to iswdigit on build 26340. (ord=1561 | minBuild=26100 | abi=ucrt_o_alias | syswow64Ret=0B)
+using TFn_o_iswdigit = int(__cdecl*)(wint_t wideCharacter);
 [[nodiscard]] inline std::expected<TFn_o_iswdigit, LoadError> Resolve_o_iswdigit() noexcept
 {
     static std::atomic<void*> s_cache{ nullptr };
     return ResolveLayerExportCached<TFn_o_iswdigit>(s_cache, ModuleName, "_o_iswdigit");
 }
-[[nodiscard]] inline std::expected<std::int32_t, LoadError> Invoke_o_iswdigit(std::uint16_t ch) noexcept
+[[nodiscard]] inline std::expected<int, LoadError> Invoke_o_iswdigit(wint_t wideCharacter) noexcept
 {
     const auto fn = Resolve_o_iswdigit();
     if (!fn)
     {
         return std::unexpected{ fn.error() };
     }
-    return (*fn)(ch);
+    return (*fn)(wideCharacter);
 }
-/// @brief Dynamic wrapper for `_o_iswgraph` (ord=1562 | minBuild=26100 | abi=ucrt_o_alias | syswow64Ret=0B).
-using TFn_o_iswgraph = std::int32_t(__cdecl*)(std::uint16_t ch);
+/// @brief Tests whether the wide character is a graphic character such as a visible letter, digit or punctuation mark. The OneCore entry selects CRT state and dispatches to iswgraph on build 26340. (ord=1562 | minBuild=26100 | abi=ucrt_o_alias | syswow64Ret=0B)
+using TFn_o_iswgraph = int(__cdecl*)(wint_t wideCharacter);
 [[nodiscard]] inline std::expected<TFn_o_iswgraph, LoadError> Resolve_o_iswgraph() noexcept
 {
     static std::atomic<void*> s_cache{ nullptr };
     return ResolveLayerExportCached<TFn_o_iswgraph>(s_cache, ModuleName, "_o_iswgraph");
 }
-[[nodiscard]] inline std::expected<std::int32_t, LoadError> Invoke_o_iswgraph(std::uint16_t ch) noexcept
+[[nodiscard]] inline std::expected<int, LoadError> Invoke_o_iswgraph(wint_t wideCharacter) noexcept
 {
     const auto fn = Resolve_o_iswgraph();
     if (!fn)
     {
         return std::unexpected{ fn.error() };
     }
-    return (*fn)(ch);
+    return (*fn)(wideCharacter);
 }
-/// @brief Dynamic wrapper for `_o_iswlower` (ord=1563 | minBuild=26100 | abi=ucrt_o_alias | syswow64Ret=0B).
-using TFn_o_iswlower = std::int32_t(__cdecl*)(std::uint16_t ch);
+/// @brief Tests whether the wide character is a lowercase letter. The OneCore entry selects CRT state and dispatches to iswlower on build 26340. (ord=1563 | minBuild=26100 | abi=ucrt_o_alias | syswow64Ret=0B)
+using TFn_o_iswlower = int(__cdecl*)(wint_t wideCharacter);
 [[nodiscard]] inline std::expected<TFn_o_iswlower, LoadError> Resolve_o_iswlower() noexcept
 {
     static std::atomic<void*> s_cache{ nullptr };
     return ResolveLayerExportCached<TFn_o_iswlower>(s_cache, ModuleName, "_o_iswlower");
 }
-[[nodiscard]] inline std::expected<std::int32_t, LoadError> Invoke_o_iswlower(std::uint16_t ch) noexcept
+[[nodiscard]] inline std::expected<int, LoadError> Invoke_o_iswlower(wint_t wideCharacter) noexcept
 {
     const auto fn = Resolve_o_iswlower();
     if (!fn)
     {
         return std::unexpected{ fn.error() };
     }
-    return (*fn)(ch);
+    return (*fn)(wideCharacter);
 }
-/// @brief Dynamic wrapper for `_o_iswprint` (ord=1564 | minBuild=26100 | abi=ucrt_o_alias | syswow64Ret=0B).
-using TFn_o_iswprint = std::int32_t(__cdecl*)(std::uint16_t ch);
+/// @brief Tests whether the wide character is a printable character, including a space. The OneCore entry selects CRT state and dispatches to iswprint on build 26340. (ord=1564 | minBuild=26100 | abi=ucrt_o_alias | syswow64Ret=0B)
+using TFn_o_iswprint = int(__cdecl*)(wint_t wideCharacter);
 [[nodiscard]] inline std::expected<TFn_o_iswprint, LoadError> Resolve_o_iswprint() noexcept
 {
     static std::atomic<void*> s_cache{ nullptr };
     return ResolveLayerExportCached<TFn_o_iswprint>(s_cache, ModuleName, "_o_iswprint");
 }
-[[nodiscard]] inline std::expected<std::int32_t, LoadError> Invoke_o_iswprint(std::uint16_t ch) noexcept
+[[nodiscard]] inline std::expected<int, LoadError> Invoke_o_iswprint(wint_t wideCharacter) noexcept
 {
     const auto fn = Resolve_o_iswprint();
     if (!fn)
     {
         return std::unexpected{ fn.error() };
     }
-    return (*fn)(ch);
+    return (*fn)(wideCharacter);
 }
-/// @brief Dynamic wrapper for `_o_iswpunct` (ord=1565 | minBuild=26100 | abi=ucrt_o_alias | syswow64Ret=0B).
-using TFn_o_iswpunct = std::int32_t(__cdecl*)(std::uint16_t ch);
+/// @brief Tests whether the wide character is punctuation rather than a letter, digit or space. The OneCore entry selects CRT state and dispatches to iswpunct on build 26340. (ord=1565 | minBuild=26100 | abi=ucrt_o_alias | syswow64Ret=0B)
+using TFn_o_iswpunct = int(__cdecl*)(wint_t wideCharacter);
 [[nodiscard]] inline std::expected<TFn_o_iswpunct, LoadError> Resolve_o_iswpunct() noexcept
 {
     static std::atomic<void*> s_cache{ nullptr };
     return ResolveLayerExportCached<TFn_o_iswpunct>(s_cache, ModuleName, "_o_iswpunct");
 }
-[[nodiscard]] inline std::expected<std::int32_t, LoadError> Invoke_o_iswpunct(std::uint16_t ch) noexcept
+[[nodiscard]] inline std::expected<int, LoadError> Invoke_o_iswpunct(wint_t wideCharacter) noexcept
 {
     const auto fn = Resolve_o_iswpunct();
     if (!fn)
     {
         return std::unexpected{ fn.error() };
     }
-    return (*fn)(ch);
+    return (*fn)(wideCharacter);
 }
-/// @brief Dynamic wrapper for `_o_iswspace` (ord=1566 | minBuild=26100 | abi=ucrt_o_alias | syswow64Ret=0B).
-using TFn_o_iswspace = std::int32_t(__cdecl*)(std::uint16_t ch);
+/// @brief Tests whether the wide character is white space, including a tab, carriage return or newline. The OneCore entry selects CRT state and dispatches to iswspace on build 26340. (ord=1566 | minBuild=26100 | abi=ucrt_o_alias | syswow64Ret=0B)
+using TFn_o_iswspace = int(__cdecl*)(wint_t wideCharacter);
 [[nodiscard]] inline std::expected<TFn_o_iswspace, LoadError> Resolve_o_iswspace() noexcept
 {
     static std::atomic<void*> s_cache{ nullptr };
     return ResolveLayerExportCached<TFn_o_iswspace>(s_cache, ModuleName, "_o_iswspace");
 }
-[[nodiscard]] inline std::expected<std::int32_t, LoadError> Invoke_o_iswspace(std::uint16_t ch) noexcept
+[[nodiscard]] inline std::expected<int, LoadError> Invoke_o_iswspace(wint_t wideCharacter) noexcept
 {
     const auto fn = Resolve_o_iswspace();
     if (!fn)
     {
         return std::unexpected{ fn.error() };
     }
-    return (*fn)(ch);
+    return (*fn)(wideCharacter);
 }
-/// @brief Dynamic wrapper for `_o_iswupper` (ord=1567 | minBuild=26100 | abi=ucrt_o_alias | syswow64Ret=0B).
-using TFn_o_iswupper = std::int32_t(__cdecl*)(std::uint16_t ch);
+/// @brief Tests whether the wide character is an uppercase letter. The OneCore entry selects CRT state and dispatches to iswupper on build 26340. (ord=1567 | minBuild=26100 | abi=ucrt_o_alias | syswow64Ret=0B)
+using TFn_o_iswupper = int(__cdecl*)(wint_t wideCharacter);
 [[nodiscard]] inline std::expected<TFn_o_iswupper, LoadError> Resolve_o_iswupper() noexcept
 {
     static std::atomic<void*> s_cache{ nullptr };
     return ResolveLayerExportCached<TFn_o_iswupper>(s_cache, ModuleName, "_o_iswupper");
 }
-[[nodiscard]] inline std::expected<std::int32_t, LoadError> Invoke_o_iswupper(std::uint16_t ch) noexcept
+[[nodiscard]] inline std::expected<int, LoadError> Invoke_o_iswupper(wint_t wideCharacter) noexcept
 {
     const auto fn = Resolve_o_iswupper();
     if (!fn)
     {
         return std::unexpected{ fn.error() };
     }
-    return (*fn)(ch);
+    return (*fn)(wideCharacter);
 }
-/// @brief Dynamic wrapper for `_o_iswxdigit` (ord=1568 | minBuild=26100 | abi=ucrt_o_alias | syswow64Ret=0B).
-using TFn_o_iswxdigit = std::int32_t(__cdecl*)(std::uint16_t ch);
+/// @brief Tests whether the wide character is a hexadecimal digit from 0 through 9, A through F or a through f. The OneCore entry selects CRT state and dispatches to iswxdigit on build 26340. (ord=1568 | minBuild=26100 | abi=ucrt_o_alias | syswow64Ret=0B)
+using TFn_o_iswxdigit = int(__cdecl*)(wint_t wideCharacter);
 [[nodiscard]] inline std::expected<TFn_o_iswxdigit, LoadError> Resolve_o_iswxdigit() noexcept
 {
     static std::atomic<void*> s_cache{ nullptr };
     return ResolveLayerExportCached<TFn_o_iswxdigit>(s_cache, ModuleName, "_o_iswxdigit");
 }
-[[nodiscard]] inline std::expected<std::int32_t, LoadError> Invoke_o_iswxdigit(std::uint16_t ch) noexcept
+[[nodiscard]] inline std::expected<int, LoadError> Invoke_o_iswxdigit(wint_t wideCharacter) noexcept
 {
     const auto fn = Resolve_o_iswxdigit();
     if (!fn)
     {
         return std::unexpected{ fn.error() };
     }
-    return (*fn)(ch);
+    return (*fn)(wideCharacter);
 }
-/// @brief Dynamic wrapper for `_o_isxdigit` (ord=1569 | minBuild=26100 | abi=ucrt_o_alias | syswow64Ret=0B).
-using TFn_o_isxdigit = std::int32_t(__cdecl*)(std::int32_t ch);
+/// @brief Tests whether the narrow character is a hexadecimal digit from 0 through 9, A through F or a through f. The OneCore entry selects CRT state and dispatches to isxdigit on build 26340. (ord=1569 | minBuild=26100 | abi=ucrt_o_alias | syswow64Ret=0B)
+using TFn_o_isxdigit = int(__cdecl*)(int character);
 [[nodiscard]] inline std::expected<TFn_o_isxdigit, LoadError> Resolve_o_isxdigit() noexcept
 {
     static std::atomic<void*> s_cache{ nullptr };
     return ResolveLayerExportCached<TFn_o_isxdigit>(s_cache, ModuleName, "_o_isxdigit");
 }
-[[nodiscard]] inline std::expected<std::int32_t, LoadError> Invoke_o_isxdigit(std::int32_t ch) noexcept
+[[nodiscard]] inline std::expected<int, LoadError> Invoke_o_isxdigit(int character) noexcept
 {
     const auto fn = Resolve_o_isxdigit();
     if (!fn)
     {
         return std::unexpected{ fn.error() };
     }
-    return (*fn)(ch);
+    return (*fn)(character);
 }
 /// @brief Scales a significand by an integer power of two. This OneCore entry dispatches to ldexp in the selected CRT state on build 26340. (ord=1570 | minBuild=26100 | abi=ucrt_o_alias | syswow64Ret=0B)
 using TFn_o_ldexp_Ord1570 = double(__cdecl*)(double significand, std::int32_t exponent);
@@ -27851,14 +27856,14 @@ using TFn_o_llroundl = std::int64_t(__cdecl*)(double number);
     }
     return (*fn)(number);
 }
-/// @brief Dynamic wrapper for `_o_localeconv` (ord=1580 | minBuild=26100 | abi=ucrt_o_alias | syswow64Ret=0B).
-using TFn_o_localeconv = void*(__cdecl*)();
+/// @brief Reads numeric punctuation, grouping, currency symbols and monetary formatting for the current CRT locale. The OneCore entry selects CRT state and dispatches to localeconv on build 26340. (ord=1580 | minBuild=26100 | abi=ucrt_o_alias | syswow64Ret=0B)
+using TFn_o_localeconv = lconv*(__cdecl*)();
 [[nodiscard]] inline std::expected<TFn_o_localeconv, LoadError> Resolve_o_localeconv() noexcept
 {
     static std::atomic<void*> s_cache{ nullptr };
     return ResolveLayerExportCached<TFn_o_localeconv>(s_cache, ModuleName, "_o_localeconv");
 }
-[[nodiscard]] inline std::expected<void*, LoadError> Invoke_o_localeconv() noexcept
+[[nodiscard]] inline std::expected<lconv*, LoadError> Invoke_o_localeconv() noexcept
 {
     const auto fn = Resolve_o_localeconv();
     if (!fn)
@@ -29777,69 +29782,69 @@ using TFn_o_tmpnam_s = std::int32_t(__cdecl*)(char* buffer, std::size_t size);
     }
     return (*fn)(buffer, size);
 }
-/// @brief Dynamic wrapper for `_o_tolower` (ord=1700 | minBuild=26100 | abi=ucrt_o_alias | syswow64Ret=0B).
-using TFn_o_tolower_Ord1700 = std::int32_t(__cdecl*)(std::int32_t ch);
+/// @brief Converts an uppercase byte to its lowercase counterpart in the character table. The OneCore entry selects CRT state and dispatches to tolower on build 26340. (ord=1700 | minBuild=26100 | abi=ucrt_o_alias | syswow64Ret=0B)
+using TFn_o_tolower_Ord1700 = int(__cdecl*)(int character);
 [[nodiscard]] inline std::expected<TFn_o_tolower_Ord1700, LoadError> Resolve_o_tolower_Ord1700() noexcept
 {
     static std::atomic<void*> s_cache{ nullptr };
     return ResolveLayerExportCached<TFn_o_tolower_Ord1700>(s_cache, ModuleName, "_o_tolower");
 }
-[[nodiscard]] inline std::expected<std::int32_t, LoadError> Invoke_o_tolower_Ord1700(std::int32_t ch) noexcept
+[[nodiscard]] inline std::expected<int, LoadError> Invoke_o_tolower_Ord1700(int character) noexcept
 {
     const auto fn = Resolve_o_tolower_Ord1700();
     if (!fn)
     {
         return std::unexpected{ fn.error() };
     }
-    return (*fn)(ch);
+    return (*fn)(character);
 }
-/// @brief Dynamic wrapper for `_o_toupper` (ord=1701 | minBuild=26100 | abi=ucrt_o_alias | syswow64Ret=0B).
-using TFn_o_toupper_Ord1701 = std::int32_t(__cdecl*)(std::int32_t ch);
+/// @brief Converts a lowercase byte to its uppercase counterpart in the character table. The OneCore entry selects CRT state and dispatches to toupper on build 26340. (ord=1701 | minBuild=26100 | abi=ucrt_o_alias | syswow64Ret=0B)
+using TFn_o_toupper_Ord1701 = int(__cdecl*)(int character);
 [[nodiscard]] inline std::expected<TFn_o_toupper_Ord1701, LoadError> Resolve_o_toupper_Ord1701() noexcept
 {
     static std::atomic<void*> s_cache{ nullptr };
     return ResolveLayerExportCached<TFn_o_toupper_Ord1701>(s_cache, ModuleName, "_o_toupper");
 }
-[[nodiscard]] inline std::expected<std::int32_t, LoadError> Invoke_o_toupper_Ord1701(std::int32_t ch) noexcept
+[[nodiscard]] inline std::expected<int, LoadError> Invoke_o_toupper_Ord1701(int character) noexcept
 {
     const auto fn = Resolve_o_toupper_Ord1701();
     if (!fn)
     {
         return std::unexpected{ fn.error() };
     }
-    return (*fn)(ch);
+    return (*fn)(character);
 }
-/// @brief Dynamic wrapper for `_o_towlower` (ord=1702 | minBuild=26100 | abi=ucrt_o_alias | syswow64Ret=0B).
-using TFn_o_towlower = std::uint16_t(__cdecl*)(std::uint16_t ch);
+/// @brief Converts a wide uppercase letter to the lowercase form selected by the locale. The OneCore entry selects CRT state and dispatches to towlower on build 26340. (ord=1702 | minBuild=26100 | abi=ucrt_o_alias | syswow64Ret=0B)
+using TFn_o_towlower = wint_t(__cdecl*)(wint_t wideCharacter);
 [[nodiscard]] inline std::expected<TFn_o_towlower, LoadError> Resolve_o_towlower() noexcept
 {
     static std::atomic<void*> s_cache{ nullptr };
     return ResolveLayerExportCached<TFn_o_towlower>(s_cache, ModuleName, "_o_towlower");
 }
-[[nodiscard]] inline std::expected<std::uint16_t, LoadError> Invoke_o_towlower(std::uint16_t ch) noexcept
+[[nodiscard]] inline std::expected<wint_t, LoadError> Invoke_o_towlower(wint_t wideCharacter) noexcept
 {
     const auto fn = Resolve_o_towlower();
     if (!fn)
     {
         return std::unexpected{ fn.error() };
     }
-    return (*fn)(ch);
+    return (*fn)(wideCharacter);
 }
-/// @brief Dynamic wrapper for `_o_towupper` (ord=1703 | minBuild=26100 | abi=ucrt_o_alias | syswow64Ret=0B).
-using TFn_o_towupper = std::uint16_t(__cdecl*)(std::uint16_t ch);
+/// @brief Converts a wide lowercase letter to the uppercase form selected by the locale. The OneCore entry selects CRT state and dispatches to towupper on build 26340. (ord=1703 | minBuild=26100 | abi=ucrt_o_alias | syswow64Ret=0B)
+using TFn_o_towupper = wint_t(__cdecl*)(wint_t wideCharacter);
 [[nodiscard]] inline std::expected<TFn_o_towupper, LoadError> Resolve_o_towupper() noexcept
 {
     static std::atomic<void*> s_cache{ nullptr };
     return ResolveLayerExportCached<TFn_o_towupper>(s_cache, ModuleName, "_o_towupper");
 }
-[[nodiscard]] inline std::expected<std::uint16_t, LoadError> Invoke_o_towupper(std::uint16_t ch) noexcept
+[[nodiscard]] inline std::expected<wint_t, LoadError> Invoke_o_towupper(wint_t wideCharacter) noexcept
 {
     const auto fn = Resolve_o_towupper();
     if (!fn)
     {
         return std::unexpected{ fn.error() };
     }
-    return (*fn)(ch);
+    return (*fn)(wideCharacter);
 }
 /// @brief Dynamic wrapper for `_o_ungetc` (ord=1704 | minBuild=26100 | abi=ucrt_o_alias | syswow64Ret=0B).
 using TFn_o_ungetc = std::int32_t(__cdecl*)(std::int32_t character, FILE* stream);
@@ -30225,21 +30230,21 @@ using TFn_o_wcstoull = std::uint64_t(__cdecl*)(const wchar_t* string, wchar_t** 
     }
     return (*fn)(string, endPtr, radix);
 }
-/// @brief Official Microsoft Build 26340 PDB LF_FUNC_ID (ucrtbased.pdb). (ord=1728 | minBuild=26100 | abi=pdb_ipi_verified | syswow64Ret=0B)
-using TFn_o_wctob = std::int32_t(__cdecl*)(std::uint16_t WCh);
+/// @brief Encodes a wide character when it fits in one byte in the initial conversion state. The OneCore entry selects CRT state and dispatches to wctob on build 26340. (ord=1728 | minBuild=26100 | abi=pdb_ipi_verified | syswow64Ret=0B)
+using TFn_o_wctob = int(__cdecl*)(wint_t wideCharacter);
 [[nodiscard]] inline std::expected<TFn_o_wctob, LoadError> Resolve_o_wctob() noexcept
 {
     static std::atomic<void*> s_cache{ nullptr };
     return ResolveLayerExportCached<TFn_o_wctob>(s_cache, ModuleName, "_o_wctob");
 }
-[[nodiscard]] inline std::expected<std::int32_t, LoadError> Invoke_o_wctob(std::uint16_t WCh) noexcept
+[[nodiscard]] inline std::expected<int, LoadError> Invoke_o_wctob(wint_t wideCharacter) noexcept
 {
     const auto fn = Resolve_o_wctob();
     if (!fn)
     {
         return std::unexpected{ fn.error() };
     }
-    return (*fn)(WCh);
+    return (*fn)(wideCharacter);
 }
 /// @brief Official Microsoft Build 26340 PDB LF_FUNC_ID (ucrtbased.pdb). (ord=1729 | minBuild=26100 | abi=pdb_ipi_verified | syswow64Ret=0B)
 using TFn_o_wctomb = std::int32_t(__cdecl*)(char* buffer, wchar_t WCh);
@@ -31534,21 +31539,21 @@ using TFn_statusfp = std::uint32_t(__cdecl*)();
     }
     return (*fn)();
 }
-/// @brief Dynamic wrapper for `_strcoll_l` (ord=1809 | minBuild=26100 | abi=ucrt_sdk_header | syswow64Ret=0B).
-using TFn_strcoll_l = std::int32_t(__cdecl*)(const char* string1, const char* string2, void* locale);
+/// @brief Compares two narrow strings by the locale's collation weights with case preserved. A null locale uses the current CRT setting. (ord=1809 | minBuild=26100 | abi=ucrt_sdk_header | syswow64Ret=0B)
+using TFn_strcoll_l = int(__cdecl*)(const char* left, const char* right, _locale_t locale);
 [[nodiscard]] inline std::expected<TFn_strcoll_l, LoadError> Resolve_strcoll_l() noexcept
 {
     static std::atomic<void*> s_cache{ nullptr };
     return ResolveLayerExportCached<TFn_strcoll_l>(s_cache, ModuleName, "_strcoll_l");
 }
-[[nodiscard]] inline std::expected<std::int32_t, LoadError> Invoke_strcoll_l(const char* string1, const char* string2, void* locale) noexcept
+[[nodiscard]] inline std::expected<int, LoadError> Invoke_strcoll_l(const char* left, const char* right, _locale_t locale) noexcept
 {
     const auto fn = Resolve_strcoll_l();
     if (!fn)
     {
         return std::unexpected{ fn.error() };
     }
-    return (*fn)(string1, string2, locale);
+    return (*fn)(left, right, locale);
 }
 /// @brief Official Microsoft Build 26340 PDB LF_FUNC_ID (ucrtbased.pdb). (ord=1810 | minBuild=26100 | abi=pdb_ipi_verified | syswow64Ret=0B)
 using TFn_strdate = char*(__cdecl*)(char* buffer);
@@ -31630,21 +31635,21 @@ using TFn_strerror_s = std::int32_t(__cdecl*)(char* buffer, std::size_t sizeInBy
     }
     return (*fn)(buffer, sizeInBytes, errorMessage);
 }
-/// @brief Dynamic wrapper for `_strftime_l` (ord=1815 | minBuild=26100 | abi=ucrt_sdk_header | syswow64Ret=0B).
-using TFn_strftime_l = std::size_t(__cdecl*)(char* buffer, std::size_t maxSize, const char* format, const std::tm* tm, void* locale);
+/// @brief Formats a broken-down time as narrow text with the locale's date, time and language conventions. A null locale uses the current CRT setting. (ord=1815 | minBuild=26100 | abi=ucrt_sdk_header | syswow64Ret=0B)
+using TFn_strftime_l = std::size_t(__cdecl*)(char* destination, std::size_t capacity, const char* format, const std::tm* timeValue, _locale_t locale);
 [[nodiscard]] inline std::expected<TFn_strftime_l, LoadError> Resolve_strftime_l() noexcept
 {
     static std::atomic<void*> s_cache{ nullptr };
     return ResolveLayerExportCached<TFn_strftime_l>(s_cache, ModuleName, "_strftime_l");
 }
-[[nodiscard]] inline std::expected<std::size_t, LoadError> Invoke_strftime_l(char* buffer, std::size_t maxSize, const char* format, const std::tm* tm, void* locale) noexcept
+[[nodiscard]] inline std::expected<std::size_t, LoadError> Invoke_strftime_l(char* destination, std::size_t capacity, const char* format, const std::tm* timeValue, _locale_t locale) noexcept
 {
     const auto fn = Resolve_strftime_l();
     if (!fn)
     {
         return std::unexpected{ fn.error() };
     }
-    return (*fn)(buffer, maxSize, format, tm, locale);
+    return (*fn)(destination, capacity, format, timeValue, locale);
 }
 /// @brief Dynamic wrapper for `_stricmp` (ord=1816 | minBuild=26100 | abi=ucrt_sdk_header | syswow64Ret=0B).
 using TFn_stricmp = std::int32_t(__cdecl*)(const char* string1, const char* string2);
@@ -31662,21 +31667,21 @@ using TFn_stricmp = std::int32_t(__cdecl*)(const char* string1, const char* stri
     }
     return (*fn)(string1, string2);
 }
-/// @brief Dynamic wrapper for `_stricmp_l` (ord=1817 | minBuild=26100 | abi=ucrt_sdk_header | syswow64Ret=0B).
-using TFn_stricmp_l = std::int32_t(__cdecl*)(const char* string1, const char* string2, void* locale);
+/// @brief Compares two narrow strings by character code order after folding case. A null locale uses the current CRT setting. (ord=1817 | minBuild=26100 | abi=ucrt_sdk_header | syswow64Ret=0B)
+using TFn_stricmp_l = int(__cdecl*)(const char* left, const char* right, _locale_t locale);
 [[nodiscard]] inline std::expected<TFn_stricmp_l, LoadError> Resolve_stricmp_l() noexcept
 {
     static std::atomic<void*> s_cache{ nullptr };
     return ResolveLayerExportCached<TFn_stricmp_l>(s_cache, ModuleName, "_stricmp_l");
 }
-[[nodiscard]] inline std::expected<std::int32_t, LoadError> Invoke_stricmp_l(const char* string1, const char* string2, void* locale) noexcept
+[[nodiscard]] inline std::expected<int, LoadError> Invoke_stricmp_l(const char* left, const char* right, _locale_t locale) noexcept
 {
     const auto fn = Resolve_stricmp_l();
     if (!fn)
     {
         return std::unexpected{ fn.error() };
     }
-    return (*fn)(string1, string2, locale);
+    return (*fn)(left, right, locale);
 }
 /// @brief Dynamic wrapper for `_stricoll` (ord=1818 | minBuild=26100 | abi=ucrt_sdk_header | syswow64Ret=0B).
 using TFn_stricoll = std::int32_t(__cdecl*)(const char* string1, const char* string2);
@@ -31694,21 +31699,21 @@ using TFn_stricoll = std::int32_t(__cdecl*)(const char* string1, const char* str
     }
     return (*fn)(string1, string2);
 }
-/// @brief Dynamic wrapper for `_stricoll_l` (ord=1819 | minBuild=26100 | abi=ucrt_sdk_header | syswow64Ret=0B).
-using TFn_stricoll_l = std::int32_t(__cdecl*)(const char* string1, const char* string2, void* locale);
+/// @brief Compares two narrow strings by the locale's collation weights after folding case. A null locale uses the current CRT setting. (ord=1819 | minBuild=26100 | abi=ucrt_sdk_header | syswow64Ret=0B)
+using TFn_stricoll_l = int(__cdecl*)(const char* left, const char* right, _locale_t locale);
 [[nodiscard]] inline std::expected<TFn_stricoll_l, LoadError> Resolve_stricoll_l() noexcept
 {
     static std::atomic<void*> s_cache{ nullptr };
     return ResolveLayerExportCached<TFn_stricoll_l>(s_cache, ModuleName, "_stricoll_l");
 }
-[[nodiscard]] inline std::expected<std::int32_t, LoadError> Invoke_stricoll_l(const char* string1, const char* string2, void* locale) noexcept
+[[nodiscard]] inline std::expected<int, LoadError> Invoke_stricoll_l(const char* left, const char* right, _locale_t locale) noexcept
 {
     const auto fn = Resolve_stricoll_l();
     if (!fn)
     {
         return std::unexpected{ fn.error() };
     }
-    return (*fn)(string1, string2, locale);
+    return (*fn)(left, right, locale);
 }
 /// @brief Official Microsoft Build 26340 PDB LF_FUNC_ID (ucrtbased.pdb). (ord=1820 | minBuild=26100 | abi=pdb_ipi_verified | syswow64Ret=0B)
 using TFn_strlwr = char*(__cdecl*)(char* buffer);
@@ -31758,21 +31763,21 @@ using TFn_strlwr_s = std::int32_t(__cdecl*)(char* string, std::size_t size);
     }
     return (*fn)(string, size);
 }
-/// @brief Dynamic wrapper for `_strlwr_s_l` (ord=1823 | minBuild=26100 | abi=ucrt_sdk_header | syswow64Ret=0B).
-using TFn_strlwr_s_l = std::int32_t(__cdecl*)(char* string, std::size_t size, void* locale);
+/// @brief Converts a writable narrow string to lowercase in place using the selected locale. A null locale uses the current CRT setting. (ord=1823 | minBuild=26100 | abi=ucrt_sdk_header | syswow64Ret=0B)
+using TFn_strlwr_s_l = errno_t(__cdecl*)(char* text, std::size_t capacity, _locale_t locale);
 [[nodiscard]] inline std::expected<TFn_strlwr_s_l, LoadError> Resolve_strlwr_s_l() noexcept
 {
     static std::atomic<void*> s_cache{ nullptr };
     return ResolveLayerExportCached<TFn_strlwr_s_l>(s_cache, ModuleName, "_strlwr_s_l");
 }
-[[nodiscard]] inline std::expected<std::int32_t, LoadError> Invoke_strlwr_s_l(char* string, std::size_t size, void* locale) noexcept
+[[nodiscard]] inline std::expected<errno_t, LoadError> Invoke_strlwr_s_l(char* text, std::size_t capacity, _locale_t locale) noexcept
 {
     const auto fn = Resolve_strlwr_s_l();
     if (!fn)
     {
         return std::unexpected{ fn.error() };
     }
-    return (*fn)(string, size, locale);
+    return (*fn)(text, capacity, locale);
 }
 /// @brief Dynamic wrapper for `_strncoll` (ord=1824 | minBuild=26100 | abi=ucrt_sdk_header | syswow64Ret=0B).
 using TFn_strncoll = std::int32_t(__cdecl*)(const char* string1, const char* string2, std::size_t maxCount);
@@ -31790,21 +31795,21 @@ using TFn_strncoll = std::int32_t(__cdecl*)(const char* string1, const char* str
     }
     return (*fn)(string1, string2, maxCount);
 }
-/// @brief Dynamic wrapper for `_strncoll_l` (ord=1825 | minBuild=26100 | abi=ucrt_sdk_header | syswow64Ret=0B).
-using TFn_strncoll_l = std::int32_t(__cdecl*)(const char* string1, const char* string2, std::size_t maxCount, void* locale);
+/// @brief Compares two narrow strings by the locale's collation weights with case preserved. The limit counts bytes. A null locale uses the current CRT setting. (ord=1825 | minBuild=26100 | abi=ucrt_sdk_header | syswow64Ret=0B)
+using TFn_strncoll_l = int(__cdecl*)(const char* left, const char* right, std::size_t limit, _locale_t locale);
 [[nodiscard]] inline std::expected<TFn_strncoll_l, LoadError> Resolve_strncoll_l() noexcept
 {
     static std::atomic<void*> s_cache{ nullptr };
     return ResolveLayerExportCached<TFn_strncoll_l>(s_cache, ModuleName, "_strncoll_l");
 }
-[[nodiscard]] inline std::expected<std::int32_t, LoadError> Invoke_strncoll_l(const char* string1, const char* string2, std::size_t maxCount, void* locale) noexcept
+[[nodiscard]] inline std::expected<int, LoadError> Invoke_strncoll_l(const char* left, const char* right, std::size_t limit, _locale_t locale) noexcept
 {
     const auto fn = Resolve_strncoll_l();
     if (!fn)
     {
         return std::unexpected{ fn.error() };
     }
-    return (*fn)(string1, string2, maxCount, locale);
+    return (*fn)(left, right, limit, locale);
 }
 /// @brief Dynamic wrapper for `_strnicmp` (ord=1826 | minBuild=26100 | abi=ucrt_sdk_header | syswow64Ret=0B).
 using TFn_strnicmp = std::int32_t(__cdecl*)(const char* string1, const char* string2, std::size_t maxCount);
@@ -31822,21 +31827,21 @@ using TFn_strnicmp = std::int32_t(__cdecl*)(const char* string1, const char* str
     }
     return (*fn)(string1, string2, maxCount);
 }
-/// @brief Dynamic wrapper for `_strnicmp_l` (ord=1827 | minBuild=26100 | abi=ucrt_sdk_header | syswow64Ret=0B).
-using TFn_strnicmp_l = std::int32_t(__cdecl*)(const char* string1, const char* string2, std::size_t maxCount, void* locale);
+/// @brief Compares two narrow strings by character code order after folding case. The limit counts bytes. A null locale uses the current CRT setting. (ord=1827 | minBuild=26100 | abi=ucrt_sdk_header | syswow64Ret=0B)
+using TFn_strnicmp_l = int(__cdecl*)(const char* left, const char* right, std::size_t limit, _locale_t locale);
 [[nodiscard]] inline std::expected<TFn_strnicmp_l, LoadError> Resolve_strnicmp_l() noexcept
 {
     static std::atomic<void*> s_cache{ nullptr };
     return ResolveLayerExportCached<TFn_strnicmp_l>(s_cache, ModuleName, "_strnicmp_l");
 }
-[[nodiscard]] inline std::expected<std::int32_t, LoadError> Invoke_strnicmp_l(const char* string1, const char* string2, std::size_t maxCount, void* locale) noexcept
+[[nodiscard]] inline std::expected<int, LoadError> Invoke_strnicmp_l(const char* left, const char* right, std::size_t limit, _locale_t locale) noexcept
 {
     const auto fn = Resolve_strnicmp_l();
     if (!fn)
     {
         return std::unexpected{ fn.error() };
     }
-    return (*fn)(string1, string2, maxCount, locale);
+    return (*fn)(left, right, limit, locale);
 }
 /// @brief Dynamic wrapper for `_strnicoll` (ord=1828 | minBuild=26100 | abi=ucrt_sdk_header | syswow64Ret=0B).
 using TFn_strnicoll = std::int32_t(__cdecl*)(const char* string1, const char* string2, std::size_t maxCount);
@@ -31854,21 +31859,21 @@ using TFn_strnicoll = std::int32_t(__cdecl*)(const char* string1, const char* st
     }
     return (*fn)(string1, string2, maxCount);
 }
-/// @brief Dynamic wrapper for `_strnicoll_l` (ord=1829 | minBuild=26100 | abi=ucrt_sdk_header | syswow64Ret=0B).
-using TFn_strnicoll_l = std::int32_t(__cdecl*)(const char* string1, const char* string2, std::size_t maxCount, void* locale);
+/// @brief Compares two narrow strings by the locale's collation weights after folding case. The limit counts bytes. A null locale uses the current CRT setting. (ord=1829 | minBuild=26100 | abi=ucrt_sdk_header | syswow64Ret=0B)
+using TFn_strnicoll_l = int(__cdecl*)(const char* left, const char* right, std::size_t limit, _locale_t locale);
 [[nodiscard]] inline std::expected<TFn_strnicoll_l, LoadError> Resolve_strnicoll_l() noexcept
 {
     static std::atomic<void*> s_cache{ nullptr };
     return ResolveLayerExportCached<TFn_strnicoll_l>(s_cache, ModuleName, "_strnicoll_l");
 }
-[[nodiscard]] inline std::expected<std::int32_t, LoadError> Invoke_strnicoll_l(const char* string1, const char* string2, std::size_t maxCount, void* locale) noexcept
+[[nodiscard]] inline std::expected<int, LoadError> Invoke_strnicoll_l(const char* left, const char* right, std::size_t limit, _locale_t locale) noexcept
 {
     const auto fn = Resolve_strnicoll_l();
     if (!fn)
     {
         return std::unexpected{ fn.error() };
     }
-    return (*fn)(string1, string2, maxCount, locale);
+    return (*fn)(left, right, limit, locale);
 }
 /// @brief Official Microsoft Build 26340 PDB LF_FUNC_ID (ucrtbased.pdb). (ord=1830 | minBuild=26100 | abi=pdb_ipi_verified | syswow64Ret=0B)
 using TFn_strnset = char*(__cdecl*)(char* buffer, std::int32_t value, std::size_t count);
@@ -31982,37 +31987,37 @@ using TFn_strtime_s = std::int32_t(__cdecl*)(char* buffer, std::size_t sizeInByt
     }
     return (*fn)(buffer, sizeInBytes);
 }
-/// @brief Dynamic wrapper for `_strtod_l` (ord=1837 | minBuild=26100 | abi=ucrt_sdk_header | syswow64Ret=0B).
-using TFn_strtod_l = double(__cdecl*)(const char* string, char** endPtr, void* locale);
+/// @brief Parses the leading number in a narrow string as a double. The locale supplies the decimal separator. A null locale uses the current CRT setting. (ord=1837 | minBuild=26100 | abi=ucrt_sdk_header | syswow64Ret=0B)
+using TFn_strtod_l = double(__cdecl*)(const char* text, char** end, _locale_t locale);
 [[nodiscard]] inline std::expected<TFn_strtod_l, LoadError> Resolve_strtod_l() noexcept
 {
     static std::atomic<void*> s_cache{ nullptr };
     return ResolveLayerExportCached<TFn_strtod_l>(s_cache, ModuleName, "_strtod_l");
 }
-[[nodiscard]] inline std::expected<double, LoadError> Invoke_strtod_l(const char* string, char** endPtr, void* locale) noexcept
+[[nodiscard]] inline std::expected<double, LoadError> Invoke_strtod_l(const char* text, char** end, _locale_t locale) noexcept
 {
     const auto fn = Resolve_strtod_l();
     if (!fn)
     {
         return std::unexpected{ fn.error() };
     }
-    return (*fn)(string, endPtr, locale);
+    return (*fn)(text, end, locale);
 }
-/// @brief Dynamic wrapper for `_strtof_l` (ord=1838 | minBuild=26100 | abi=ucrt_sdk_header | syswow64Ret=0B).
-using TFn_strtof_l = float(__cdecl*)(const char* string, char** endPtr, void* locale);
+/// @brief Parses the leading number in a narrow string as a float. The locale supplies the decimal separator. A null locale uses the current CRT setting. (ord=1838 | minBuild=26100 | abi=ucrt_sdk_header | syswow64Ret=0B)
+using TFn_strtof_l = float(__cdecl*)(const char* text, char** end, _locale_t locale);
 [[nodiscard]] inline std::expected<TFn_strtof_l, LoadError> Resolve_strtof_l() noexcept
 {
     static std::atomic<void*> s_cache{ nullptr };
     return ResolveLayerExportCached<TFn_strtof_l>(s_cache, ModuleName, "_strtof_l");
 }
-[[nodiscard]] inline std::expected<float, LoadError> Invoke_strtof_l(const char* string, char** endPtr, void* locale) noexcept
+[[nodiscard]] inline std::expected<float, LoadError> Invoke_strtof_l(const char* text, char** end, _locale_t locale) noexcept
 {
     const auto fn = Resolve_strtof_l();
     if (!fn)
     {
         return std::unexpected{ fn.error() };
     }
-    return (*fn)(string, endPtr, locale);
+    return (*fn)(text, end, locale);
 }
 /// @brief Dynamic wrapper for `_strtoi64` (ord=1839 | minBuild=26100 | abi=ucrt_sdk_header | syswow64Ret=0B).
 using TFn_strtoi64 = std::int64_t(__cdecl*)(const char* string, char** endPtr, std::int32_t radix);
@@ -32030,85 +32035,85 @@ using TFn_strtoi64 = std::int64_t(__cdecl*)(const char* string, char** endPtr, s
     }
     return (*fn)(string, endPtr, radix);
 }
-/// @brief Dynamic wrapper for `_strtoi64_l` (ord=1840 | minBuild=26100 | abi=ucrt_sdk_header | syswow64Ret=0B).
-using TFn_strtoi64_l = std::int64_t(__cdecl*)(const char* string, char** endPtr, std::int32_t radix, void* locale);
+/// @brief Parses the leading number in a narrow string as a signed 64-bit integer. The radix selects the digit alphabet and optional base prefix. A null locale uses the current CRT setting. (ord=1840 | minBuild=26100 | abi=ucrt_sdk_header | syswow64Ret=0B)
+using TFn_strtoi64_l = std::int64_t(__cdecl*)(const char* text, char** end, int radix, _locale_t locale);
 [[nodiscard]] inline std::expected<TFn_strtoi64_l, LoadError> Resolve_strtoi64_l() noexcept
 {
     static std::atomic<void*> s_cache{ nullptr };
     return ResolveLayerExportCached<TFn_strtoi64_l>(s_cache, ModuleName, "_strtoi64_l");
 }
-[[nodiscard]] inline std::expected<std::int64_t, LoadError> Invoke_strtoi64_l(const char* string, char** endPtr, std::int32_t radix, void* locale) noexcept
+[[nodiscard]] inline std::expected<std::int64_t, LoadError> Invoke_strtoi64_l(const char* text, char** end, int radix, _locale_t locale) noexcept
 {
     const auto fn = Resolve_strtoi64_l();
     if (!fn)
     {
         return std::unexpected{ fn.error() };
     }
-    return (*fn)(string, endPtr, radix, locale);
+    return (*fn)(text, end, radix, locale);
 }
-/// @brief Dynamic wrapper for `_strtoimax_l` (ord=1841 | minBuild=26100 | abi=ucrt_sdk_header | syswow64Ret=0B).
-using TFn_strtoimax_l = std::int64_t(__cdecl*)(const char* string, char** endPtr, std::int32_t radix, void* locale);
+/// @brief Parses the leading number in a narrow string as a intmax_t. The radix selects the digit alphabet and optional base prefix. A null locale uses the current CRT setting. (ord=1841 | minBuild=26100 | abi=ucrt_sdk_header | syswow64Ret=0B)
+using TFn_strtoimax_l = std::intmax_t(__cdecl*)(const char* text, char** end, int radix, _locale_t locale);
 [[nodiscard]] inline std::expected<TFn_strtoimax_l, LoadError> Resolve_strtoimax_l() noexcept
 {
     static std::atomic<void*> s_cache{ nullptr };
     return ResolveLayerExportCached<TFn_strtoimax_l>(s_cache, ModuleName, "_strtoimax_l");
 }
-[[nodiscard]] inline std::expected<std::int64_t, LoadError> Invoke_strtoimax_l(const char* string, char** endPtr, std::int32_t radix, void* locale) noexcept
+[[nodiscard]] inline std::expected<std::intmax_t, LoadError> Invoke_strtoimax_l(const char* text, char** end, int radix, _locale_t locale) noexcept
 {
     const auto fn = Resolve_strtoimax_l();
     if (!fn)
     {
         return std::unexpected{ fn.error() };
     }
-    return (*fn)(string, endPtr, radix, locale);
+    return (*fn)(text, end, radix, locale);
 }
-/// @brief Dynamic wrapper for `_strtol_l` (ord=1842 | minBuild=26100 | abi=ucrt_sdk_header | syswow64Ret=0B).
-using TFn_strtol_l = std::int32_t(__cdecl*)(const char* string, char** endPtr, std::int32_t radix, void* locale);
+/// @brief Parses the leading number in a narrow string as a signed long. The radix selects the digit alphabet and optional base prefix. A null locale uses the current CRT setting. (ord=1842 | minBuild=26100 | abi=ucrt_sdk_header | syswow64Ret=0B)
+using TFn_strtol_l = long(__cdecl*)(const char* text, char** end, int radix, _locale_t locale);
 [[nodiscard]] inline std::expected<TFn_strtol_l, LoadError> Resolve_strtol_l() noexcept
 {
     static std::atomic<void*> s_cache{ nullptr };
     return ResolveLayerExportCached<TFn_strtol_l>(s_cache, ModuleName, "_strtol_l");
 }
-[[nodiscard]] inline std::expected<std::int32_t, LoadError> Invoke_strtol_l(const char* string, char** endPtr, std::int32_t radix, void* locale) noexcept
+[[nodiscard]] inline std::expected<long, LoadError> Invoke_strtol_l(const char* text, char** end, int radix, _locale_t locale) noexcept
 {
     const auto fn = Resolve_strtol_l();
     if (!fn)
     {
         return std::unexpected{ fn.error() };
     }
-    return (*fn)(string, endPtr, radix, locale);
+    return (*fn)(text, end, radix, locale);
 }
-/// @brief Dynamic wrapper for `_strtold_l` (ord=1843 | minBuild=26100 | abi=ucrt_sdk_header | syswow64Ret=0B).
-using TFn_strtold_l = double(__cdecl*)(const char* string, char** endPtr, void* locale);
+/// @brief Parses the leading number in a narrow string as a long double. The locale supplies the decimal separator. A null locale uses the current CRT setting. (ord=1843 | minBuild=26100 | abi=ucrt_sdk_header | syswow64Ret=0B)
+using TFn_strtold_l = long double(__cdecl*)(const char* text, char** end, _locale_t locale);
 [[nodiscard]] inline std::expected<TFn_strtold_l, LoadError> Resolve_strtold_l() noexcept
 {
     static std::atomic<void*> s_cache{ nullptr };
     return ResolveLayerExportCached<TFn_strtold_l>(s_cache, ModuleName, "_strtold_l");
 }
-[[nodiscard]] inline std::expected<double, LoadError> Invoke_strtold_l(const char* string, char** endPtr, void* locale) noexcept
+[[nodiscard]] inline std::expected<long double, LoadError> Invoke_strtold_l(const char* text, char** end, _locale_t locale) noexcept
 {
     const auto fn = Resolve_strtold_l();
     if (!fn)
     {
         return std::unexpected{ fn.error() };
     }
-    return (*fn)(string, endPtr, locale);
+    return (*fn)(text, end, locale);
 }
-/// @brief Dynamic wrapper for `_strtoll_l` (ord=1844 | minBuild=26100 | abi=ucrt_sdk_header | syswow64Ret=0B).
-using TFn_strtoll_l = std::int64_t(__cdecl*)(const char* string, char** endPtr, std::int32_t radix, void* locale);
+/// @brief Parses the leading number in a narrow string as a signed long long. The radix selects the digit alphabet and optional base prefix. A null locale uses the current CRT setting. (ord=1844 | minBuild=26100 | abi=ucrt_sdk_header | syswow64Ret=0B)
+using TFn_strtoll_l = long long(__cdecl*)(const char* text, char** end, int radix, _locale_t locale);
 [[nodiscard]] inline std::expected<TFn_strtoll_l, LoadError> Resolve_strtoll_l() noexcept
 {
     static std::atomic<void*> s_cache{ nullptr };
     return ResolveLayerExportCached<TFn_strtoll_l>(s_cache, ModuleName, "_strtoll_l");
 }
-[[nodiscard]] inline std::expected<std::int64_t, LoadError> Invoke_strtoll_l(const char* string, char** endPtr, std::int32_t radix, void* locale) noexcept
+[[nodiscard]] inline std::expected<long long, LoadError> Invoke_strtoll_l(const char* text, char** end, int radix, _locale_t locale) noexcept
 {
     const auto fn = Resolve_strtoll_l();
     if (!fn)
     {
         return std::unexpected{ fn.error() };
     }
-    return (*fn)(string, endPtr, radix, locale);
+    return (*fn)(text, end, radix, locale);
 }
 /// @brief Dynamic wrapper for `_strtoui64` (ord=1845 | minBuild=26100 | abi=ucrt_sdk_header | syswow64Ret=0B).
 using TFn_strtoui64 = std::uint64_t(__cdecl*)(const char* string, char** endPtr, std::int32_t radix);
@@ -32126,69 +32131,69 @@ using TFn_strtoui64 = std::uint64_t(__cdecl*)(const char* string, char** endPtr,
     }
     return (*fn)(string, endPtr, radix);
 }
-/// @brief Dynamic wrapper for `_strtoui64_l` (ord=1846 | minBuild=26100 | abi=ucrt_sdk_header | syswow64Ret=0B).
-using TFn_strtoui64_l = std::uint64_t(__cdecl*)(const char* string, char** endPtr, std::int32_t radix, void* locale);
+/// @brief Parses the leading number in a narrow string as a unsigned 64-bit integer. The radix selects the digit alphabet and optional base prefix. A null locale uses the current CRT setting. (ord=1846 | minBuild=26100 | abi=ucrt_sdk_header | syswow64Ret=0B)
+using TFn_strtoui64_l = std::uint64_t(__cdecl*)(const char* text, char** end, int radix, _locale_t locale);
 [[nodiscard]] inline std::expected<TFn_strtoui64_l, LoadError> Resolve_strtoui64_l() noexcept
 {
     static std::atomic<void*> s_cache{ nullptr };
     return ResolveLayerExportCached<TFn_strtoui64_l>(s_cache, ModuleName, "_strtoui64_l");
 }
-[[nodiscard]] inline std::expected<std::uint64_t, LoadError> Invoke_strtoui64_l(const char* string, char** endPtr, std::int32_t radix, void* locale) noexcept
+[[nodiscard]] inline std::expected<std::uint64_t, LoadError> Invoke_strtoui64_l(const char* text, char** end, int radix, _locale_t locale) noexcept
 {
     const auto fn = Resolve_strtoui64_l();
     if (!fn)
     {
         return std::unexpected{ fn.error() };
     }
-    return (*fn)(string, endPtr, radix, locale);
+    return (*fn)(text, end, radix, locale);
 }
-/// @brief Dynamic wrapper for `_strtoul_l` (ord=1847 | minBuild=26100 | abi=ucrt_sdk_header | syswow64Ret=0B).
-using TFn_strtoul_l = std::uint32_t(__cdecl*)(const char* string, char** endPtr, std::int32_t radix, void* locale);
+/// @brief Parses the leading number in a narrow string as a unsigned long. The radix selects the digit alphabet and optional base prefix. A null locale uses the current CRT setting. (ord=1847 | minBuild=26100 | abi=ucrt_sdk_header | syswow64Ret=0B)
+using TFn_strtoul_l = unsigned long(__cdecl*)(const char* text, char** end, int radix, _locale_t locale);
 [[nodiscard]] inline std::expected<TFn_strtoul_l, LoadError> Resolve_strtoul_l() noexcept
 {
     static std::atomic<void*> s_cache{ nullptr };
     return ResolveLayerExportCached<TFn_strtoul_l>(s_cache, ModuleName, "_strtoul_l");
 }
-[[nodiscard]] inline std::expected<std::uint32_t, LoadError> Invoke_strtoul_l(const char* string, char** endPtr, std::int32_t radix, void* locale) noexcept
+[[nodiscard]] inline std::expected<unsigned long, LoadError> Invoke_strtoul_l(const char* text, char** end, int radix, _locale_t locale) noexcept
 {
     const auto fn = Resolve_strtoul_l();
     if (!fn)
     {
         return std::unexpected{ fn.error() };
     }
-    return (*fn)(string, endPtr, radix, locale);
+    return (*fn)(text, end, radix, locale);
 }
-/// @brief Dynamic wrapper for `_strtoull_l` (ord=1848 | minBuild=26100 | abi=ucrt_sdk_header | syswow64Ret=0B).
-using TFn_strtoull_l = std::uint64_t(__cdecl*)(const char* string, char** endPtr, std::int32_t radix, void* locale);
+/// @brief Parses the leading number in a narrow string as a unsigned long long. The radix selects the digit alphabet and optional base prefix. A null locale uses the current CRT setting. (ord=1848 | minBuild=26100 | abi=ucrt_sdk_header | syswow64Ret=0B)
+using TFn_strtoull_l = unsigned long long(__cdecl*)(const char* text, char** end, int radix, _locale_t locale);
 [[nodiscard]] inline std::expected<TFn_strtoull_l, LoadError> Resolve_strtoull_l() noexcept
 {
     static std::atomic<void*> s_cache{ nullptr };
     return ResolveLayerExportCached<TFn_strtoull_l>(s_cache, ModuleName, "_strtoull_l");
 }
-[[nodiscard]] inline std::expected<std::uint64_t, LoadError> Invoke_strtoull_l(const char* string, char** endPtr, std::int32_t radix, void* locale) noexcept
+[[nodiscard]] inline std::expected<unsigned long long, LoadError> Invoke_strtoull_l(const char* text, char** end, int radix, _locale_t locale) noexcept
 {
     const auto fn = Resolve_strtoull_l();
     if (!fn)
     {
         return std::unexpected{ fn.error() };
     }
-    return (*fn)(string, endPtr, radix, locale);
+    return (*fn)(text, end, radix, locale);
 }
-/// @brief Dynamic wrapper for `_strtoumax_l` (ord=1849 | minBuild=26100 | abi=ucrt_sdk_header | syswow64Ret=0B).
-using TFn_strtoumax_l = std::uint64_t(__cdecl*)(const char* string, char** endPtr, std::int32_t radix, void* locale);
+/// @brief Parses the leading number in a narrow string as a uintmax_t. The radix selects the digit alphabet and optional base prefix. A null locale uses the current CRT setting. (ord=1849 | minBuild=26100 | abi=ucrt_sdk_header | syswow64Ret=0B)
+using TFn_strtoumax_l = std::uintmax_t(__cdecl*)(const char* text, char** end, int radix, _locale_t locale);
 [[nodiscard]] inline std::expected<TFn_strtoumax_l, LoadError> Resolve_strtoumax_l() noexcept
 {
     static std::atomic<void*> s_cache{ nullptr };
     return ResolveLayerExportCached<TFn_strtoumax_l>(s_cache, ModuleName, "_strtoumax_l");
 }
-[[nodiscard]] inline std::expected<std::uint64_t, LoadError> Invoke_strtoumax_l(const char* string, char** endPtr, std::int32_t radix, void* locale) noexcept
+[[nodiscard]] inline std::expected<std::uintmax_t, LoadError> Invoke_strtoumax_l(const char* text, char** end, int radix, _locale_t locale) noexcept
 {
     const auto fn = Resolve_strtoumax_l();
     if (!fn)
     {
         return std::unexpected{ fn.error() };
     }
-    return (*fn)(string, endPtr, radix, locale);
+    return (*fn)(text, end, radix, locale);
 }
 /// @brief Official Microsoft Build 26340 PDB LF_FUNC_ID (ucrtbased.pdb). (ord=1850 | minBuild=26100 | abi=pdb_ipi_verified | syswow64Ret=0B)
 using TFn_strupr = char*(__cdecl*)(char* buffer);
@@ -32238,37 +32243,37 @@ using TFn_strupr_s = std::int32_t(__cdecl*)(char* string, std::size_t size);
     }
     return (*fn)(string, size);
 }
-/// @brief Dynamic wrapper for `_strupr_s_l` (ord=1853 | minBuild=26100 | abi=ucrt_sdk_header | syswow64Ret=0B).
-using TFn_strupr_s_l = std::int32_t(__cdecl*)(char* string, std::size_t size, void* locale);
+/// @brief Converts a writable narrow string to uppercase in place using the selected locale. A null locale uses the current CRT setting. (ord=1853 | minBuild=26100 | abi=ucrt_sdk_header | syswow64Ret=0B)
+using TFn_strupr_s_l = errno_t(__cdecl*)(char* text, std::size_t capacity, _locale_t locale);
 [[nodiscard]] inline std::expected<TFn_strupr_s_l, LoadError> Resolve_strupr_s_l() noexcept
 {
     static std::atomic<void*> s_cache{ nullptr };
     return ResolveLayerExportCached<TFn_strupr_s_l>(s_cache, ModuleName, "_strupr_s_l");
 }
-[[nodiscard]] inline std::expected<std::int32_t, LoadError> Invoke_strupr_s_l(char* string, std::size_t size, void* locale) noexcept
+[[nodiscard]] inline std::expected<errno_t, LoadError> Invoke_strupr_s_l(char* text, std::size_t capacity, _locale_t locale) noexcept
 {
     const auto fn = Resolve_strupr_s_l();
     if (!fn)
     {
         return std::unexpected{ fn.error() };
     }
-    return (*fn)(string, size, locale);
+    return (*fn)(text, capacity, locale);
 }
-/// @brief Dynamic wrapper for `_strxfrm_l` (ord=1854 | minBuild=26100 | abi=ucrt_sdk_header | syswow64Ret=0B).
-using TFn_strxfrm_l = std::size_t(__cdecl*)(char* destination, const char* source, std::size_t maxCount, void* locale);
+/// @brief Builds a narrow collation key for ordinal comparison with keys from the same locale. A null locale uses the current CRT setting. (ord=1854 | minBuild=26100 | abi=ucrt_sdk_header | syswow64Ret=0B)
+using TFn_strxfrm_l = std::size_t(__cdecl*)(char* destination, const char* source, std::size_t capacity, _locale_t locale);
 [[nodiscard]] inline std::expected<TFn_strxfrm_l, LoadError> Resolve_strxfrm_l() noexcept
 {
     static std::atomic<void*> s_cache{ nullptr };
     return ResolveLayerExportCached<TFn_strxfrm_l>(s_cache, ModuleName, "_strxfrm_l");
 }
-[[nodiscard]] inline std::expected<std::size_t, LoadError> Invoke_strxfrm_l(char* destination, const char* source, std::size_t maxCount, void* locale) noexcept
+[[nodiscard]] inline std::expected<std::size_t, LoadError> Invoke_strxfrm_l(char* destination, const char* source, std::size_t capacity, _locale_t locale) noexcept
 {
     const auto fn = Resolve_strxfrm_l();
     if (!fn)
     {
         return std::unexpected{ fn.error() };
     }
-    return (*fn)(destination, source, maxCount, locale);
+    return (*fn)(destination, source, capacity, locale);
 }
 /// @brief Dynamic wrapper for `_swab` (ord=1855 | minBuild=26100 | abi=ucrt_sdk_header | syswow64Ret=0B).
 using TFn_swab = void(__cdecl*)(char* buf1, char* buf2, std::int32_t sizeInBytes);
@@ -32399,101 +32404,101 @@ using TFn_timespec64_get = std::int32_t(__cdecl*)(void* ts, std::int32_t base);
     }
     return (*fn)(ts, base);
 }
-/// @brief Dynamic wrapper for `_tolower` (ord=1863 | minBuild=26100 | abi=ucrt_sdk_header | syswow64Ret=0B).
-using TFn_tolower = std::int32_t(__cdecl*)(std::int32_t ch);
+/// @brief Maps an ASCII uppercase letter to lowercase using the fixed case offset. (ord=1863 | minBuild=26100 | abi=ucrt_sdk_header | syswow64Ret=0B)
+using TFn_tolower = int(__cdecl*)(int letter);
 [[nodiscard]] inline std::expected<TFn_tolower, LoadError> Resolve_tolower() noexcept
 {
     static std::atomic<void*> s_cache{ nullptr };
     return ResolveLayerExportCached<TFn_tolower>(s_cache, ModuleName, "_tolower");
 }
-[[nodiscard]] inline std::expected<std::int32_t, LoadError> Invoke_tolower(std::int32_t ch) noexcept
+[[nodiscard]] inline std::expected<int, LoadError> Invoke_tolower(int letter) noexcept
 {
     const auto fn = Resolve_tolower();
     if (!fn)
     {
         return std::unexpected{ fn.error() };
     }
-    return (*fn)(ch);
+    return (*fn)(letter);
 }
-/// @brief Dynamic wrapper for `_tolower_l` (ord=1864 | minBuild=26100 | abi=ucrt_sdk_header | syswow64Ret=0B).
-using TFn_tolower_l = std::int32_t(__cdecl*)(std::int32_t ch, void* locale);
+/// @brief Converts an uppercase byte to its lowercase counterpart in the character table. A null locale uses the current CRT setting. (ord=1864 | minBuild=26100 | abi=ucrt_sdk_header | syswow64Ret=0B)
+using TFn_tolower_l = int(__cdecl*)(int character, _locale_t locale);
 [[nodiscard]] inline std::expected<TFn_tolower_l, LoadError> Resolve_tolower_l() noexcept
 {
     static std::atomic<void*> s_cache{ nullptr };
     return ResolveLayerExportCached<TFn_tolower_l>(s_cache, ModuleName, "_tolower_l");
 }
-[[nodiscard]] inline std::expected<std::int32_t, LoadError> Invoke_tolower_l(std::int32_t ch, void* locale) noexcept
+[[nodiscard]] inline std::expected<int, LoadError> Invoke_tolower_l(int character, _locale_t locale) noexcept
 {
     const auto fn = Resolve_tolower_l();
     if (!fn)
     {
         return std::unexpected{ fn.error() };
     }
-    return (*fn)(ch, locale);
+    return (*fn)(character, locale);
 }
-/// @brief Dynamic wrapper for `_toupper` (ord=1865 | minBuild=26100 | abi=ucrt_sdk_header | syswow64Ret=0B).
-using TFn_toupper = std::int32_t(__cdecl*)(std::int32_t ch);
+/// @brief Maps an ASCII lowercase letter to uppercase using the fixed case offset. (ord=1865 | minBuild=26100 | abi=ucrt_sdk_header | syswow64Ret=0B)
+using TFn_toupper = int(__cdecl*)(int letter);
 [[nodiscard]] inline std::expected<TFn_toupper, LoadError> Resolve_toupper() noexcept
 {
     static std::atomic<void*> s_cache{ nullptr };
     return ResolveLayerExportCached<TFn_toupper>(s_cache, ModuleName, "_toupper");
 }
-[[nodiscard]] inline std::expected<std::int32_t, LoadError> Invoke_toupper(std::int32_t ch) noexcept
+[[nodiscard]] inline std::expected<int, LoadError> Invoke_toupper(int letter) noexcept
 {
     const auto fn = Resolve_toupper();
     if (!fn)
     {
         return std::unexpected{ fn.error() };
     }
-    return (*fn)(ch);
+    return (*fn)(letter);
 }
-/// @brief Dynamic wrapper for `_toupper_l` (ord=1866 | minBuild=26100 | abi=ucrt_sdk_header | syswow64Ret=0B).
-using TFn_toupper_l = std::int32_t(__cdecl*)(std::int32_t ch, void* locale);
+/// @brief Converts a lowercase byte to its uppercase counterpart in the character table. A null locale uses the current CRT setting. (ord=1866 | minBuild=26100 | abi=ucrt_sdk_header | syswow64Ret=0B)
+using TFn_toupper_l = int(__cdecl*)(int character, _locale_t locale);
 [[nodiscard]] inline std::expected<TFn_toupper_l, LoadError> Resolve_toupper_l() noexcept
 {
     static std::atomic<void*> s_cache{ nullptr };
     return ResolveLayerExportCached<TFn_toupper_l>(s_cache, ModuleName, "_toupper_l");
 }
-[[nodiscard]] inline std::expected<std::int32_t, LoadError> Invoke_toupper_l(std::int32_t ch, void* locale) noexcept
+[[nodiscard]] inline std::expected<int, LoadError> Invoke_toupper_l(int character, _locale_t locale) noexcept
 {
     const auto fn = Resolve_toupper_l();
     if (!fn)
     {
         return std::unexpected{ fn.error() };
     }
-    return (*fn)(ch, locale);
+    return (*fn)(character, locale);
 }
-/// @brief Dynamic wrapper for `_towlower_l` (ord=1867 | minBuild=26100 | abi=ucrt_sdk_header | syswow64Ret=0B).
-using TFn_towlower_l = std::uint16_t(__cdecl*)(std::uint16_t ch, void* locale);
+/// @brief Converts a wide uppercase letter to the lowercase form selected by the locale. A null locale uses the current CRT setting. (ord=1867 | minBuild=26100 | abi=ucrt_sdk_header | syswow64Ret=0B)
+using TFn_towlower_l = wint_t(__cdecl*)(wint_t wideCharacter, _locale_t locale);
 [[nodiscard]] inline std::expected<TFn_towlower_l, LoadError> Resolve_towlower_l() noexcept
 {
     static std::atomic<void*> s_cache{ nullptr };
     return ResolveLayerExportCached<TFn_towlower_l>(s_cache, ModuleName, "_towlower_l");
 }
-[[nodiscard]] inline std::expected<std::uint16_t, LoadError> Invoke_towlower_l(std::uint16_t ch, void* locale) noexcept
+[[nodiscard]] inline std::expected<wint_t, LoadError> Invoke_towlower_l(wint_t wideCharacter, _locale_t locale) noexcept
 {
     const auto fn = Resolve_towlower_l();
     if (!fn)
     {
         return std::unexpected{ fn.error() };
     }
-    return (*fn)(ch, locale);
+    return (*fn)(wideCharacter, locale);
 }
-/// @brief Dynamic wrapper for `_towupper_l` (ord=1868 | minBuild=26100 | abi=ucrt_sdk_header | syswow64Ret=0B).
-using TFn_towupper_l = std::uint16_t(__cdecl*)(std::uint16_t ch, void* locale);
+/// @brief Converts a wide lowercase letter to the uppercase form selected by the locale. A null locale uses the current CRT setting. (ord=1868 | minBuild=26100 | abi=ucrt_sdk_header | syswow64Ret=0B)
+using TFn_towupper_l = wint_t(__cdecl*)(wint_t wideCharacter, _locale_t locale);
 [[nodiscard]] inline std::expected<TFn_towupper_l, LoadError> Resolve_towupper_l() noexcept
 {
     static std::atomic<void*> s_cache{ nullptr };
     return ResolveLayerExportCached<TFn_towupper_l>(s_cache, ModuleName, "_towupper_l");
 }
-[[nodiscard]] inline std::expected<std::uint16_t, LoadError> Invoke_towupper_l(std::uint16_t ch, void* locale) noexcept
+[[nodiscard]] inline std::expected<wint_t, LoadError> Invoke_towupper_l(wint_t wideCharacter, _locale_t locale) noexcept
 {
     const auto fn = Resolve_towupper_l();
     if (!fn)
     {
         return std::unexpected{ fn.error() };
     }
-    return (*fn)(ch, locale);
+    return (*fn)(wideCharacter, locale);
 }
 /// @brief Dynamic wrapper for `_tzset` (ord=1869 | minBuild=26100 | abi=ucrt_sdk_header | syswow64Ret=0B).
 using TFn_tzset = void(__cdecl*)();
@@ -32995,37 +33000,37 @@ using TFn_wcreat = std::int32_t(__cdecl*)(const wchar_t* fileName, std::int32_t 
     }
     return (*fn)(fileName, permissionMode);
 }
-/// @brief Dynamic wrapper for `_wcreate_locale` (ord=1900 | minBuild=26100 | abi=ucrt_sdk_header | syswow64Ret=0B).
-using TFn_wcreate_locale = void*(__cdecl*)(std::int32_t category, const wchar_t* locale);
+/// @brief Creates an independent CRT locale for the requested category using a wide locale name. (ord=1900 | minBuild=26100 | abi=ucrt_sdk_header | syswow64Ret=0B)
+using TFn_wcreate_locale = _locale_t(__cdecl*)(int category, const wchar_t* localeName);
 [[nodiscard]] inline std::expected<TFn_wcreate_locale, LoadError> Resolve_wcreate_locale() noexcept
 {
     static std::atomic<void*> s_cache{ nullptr };
     return ResolveLayerExportCached<TFn_wcreate_locale>(s_cache, ModuleName, "_wcreate_locale");
 }
-[[nodiscard]] inline std::expected<void*, LoadError> Invoke_wcreate_locale(std::int32_t category, const wchar_t* locale) noexcept
+[[nodiscard]] inline std::expected<_locale_t, LoadError> Invoke_wcreate_locale(int category, const wchar_t* localeName) noexcept
 {
     const auto fn = Resolve_wcreate_locale();
     if (!fn)
     {
         return std::unexpected{ fn.error() };
     }
-    return (*fn)(category, locale);
+    return (*fn)(category, localeName);
 }
-/// @brief Dynamic wrapper for `_wcscoll_l` (ord=1901 | minBuild=26100 | abi=ucrt_sdk_header | syswow64Ret=0B).
-using TFn_wcscoll_l = std::int32_t(__cdecl*)(const wchar_t* string1, const wchar_t* string2, void* locale);
+/// @brief Compares two wide strings by the locale's collation weights with case preserved. A null locale uses the current CRT setting. (ord=1901 | minBuild=26100 | abi=ucrt_sdk_header | syswow64Ret=0B)
+using TFn_wcscoll_l = int(__cdecl*)(const wchar_t* left, const wchar_t* right, _locale_t locale);
 [[nodiscard]] inline std::expected<TFn_wcscoll_l, LoadError> Resolve_wcscoll_l() noexcept
 {
     static std::atomic<void*> s_cache{ nullptr };
     return ResolveLayerExportCached<TFn_wcscoll_l>(s_cache, ModuleName, "_wcscoll_l");
 }
-[[nodiscard]] inline std::expected<std::int32_t, LoadError> Invoke_wcscoll_l(const wchar_t* string1, const wchar_t* string2, void* locale) noexcept
+[[nodiscard]] inline std::expected<int, LoadError> Invoke_wcscoll_l(const wchar_t* left, const wchar_t* right, _locale_t locale) noexcept
 {
     const auto fn = Resolve_wcscoll_l();
     if (!fn)
     {
         return std::unexpected{ fn.error() };
     }
-    return (*fn)(string1, string2, locale);
+    return (*fn)(left, right, locale);
 }
 /// @brief Dynamic wrapper for `_wcsdup` (ord=1902 | minBuild=26100 | abi=ucrt_sdk_header | syswow64Ret=0B).
 using TFn_wcsdup = wchar_t*(__cdecl*)(const wchar_t* string);
@@ -33075,21 +33080,21 @@ using TFn_wcserror_s_Ord1904 = std::int32_t(__cdecl*)(wchar_t* buffer, std::size
     }
     return (*fn)(buffer, sizeInWords, errorNumber);
 }
-/// @brief Dynamic wrapper for `_wcsftime_l` (ord=1905 | minBuild=26100 | abi=ucrt_sdk_header | syswow64Ret=0B).
-using TFn_wcsftime_l = std::size_t(__cdecl*)(wchar_t* buffer, std::size_t sizeInWords, const wchar_t* format, const std::tm* tm, void* locale);
+/// @brief Formats a broken-down time as wide text with the locale's date, time and language conventions. A null locale uses the current CRT setting. (ord=1905 | minBuild=26100 | abi=ucrt_sdk_header | syswow64Ret=0B)
+using TFn_wcsftime_l = std::size_t(__cdecl*)(wchar_t* destination, std::size_t capacity, const wchar_t* format, const std::tm* timeValue, _locale_t locale);
 [[nodiscard]] inline std::expected<TFn_wcsftime_l, LoadError> Resolve_wcsftime_l() noexcept
 {
     static std::atomic<void*> s_cache{ nullptr };
     return ResolveLayerExportCached<TFn_wcsftime_l>(s_cache, ModuleName, "_wcsftime_l");
 }
-[[nodiscard]] inline std::expected<std::size_t, LoadError> Invoke_wcsftime_l(wchar_t* buffer, std::size_t sizeInWords, const wchar_t* format, const std::tm* tm, void* locale) noexcept
+[[nodiscard]] inline std::expected<std::size_t, LoadError> Invoke_wcsftime_l(wchar_t* destination, std::size_t capacity, const wchar_t* format, const std::tm* timeValue, _locale_t locale) noexcept
 {
     const auto fn = Resolve_wcsftime_l();
     if (!fn)
     {
         return std::unexpected{ fn.error() };
     }
-    return (*fn)(buffer, sizeInWords, format, tm, locale);
+    return (*fn)(destination, capacity, format, timeValue, locale);
 }
 /// @brief Dynamic wrapper for `_wcsicmp` (ord=1906 | minBuild=26100 | abi=ucrt_sdk_header | syswow64Ret=0B).
 using TFn_wcsicmp = std::int32_t(__cdecl*)(const wchar_t* string1, const wchar_t* string2);
@@ -33107,21 +33112,21 @@ using TFn_wcsicmp = std::int32_t(__cdecl*)(const wchar_t* string1, const wchar_t
     }
     return (*fn)(string1, string2);
 }
-/// @brief Dynamic wrapper for `_wcsicmp_l` (ord=1907 | minBuild=26100 | abi=ucrt_sdk_header | syswow64Ret=0B).
-using TFn_wcsicmp_l = std::int32_t(__cdecl*)(const wchar_t* string1, const wchar_t* string2, void* locale);
+/// @brief Compares two wide strings by character code order after folding case. A null locale uses the current CRT setting. (ord=1907 | minBuild=26100 | abi=ucrt_sdk_header | syswow64Ret=0B)
+using TFn_wcsicmp_l = int(__cdecl*)(const wchar_t* left, const wchar_t* right, _locale_t locale);
 [[nodiscard]] inline std::expected<TFn_wcsicmp_l, LoadError> Resolve_wcsicmp_l() noexcept
 {
     static std::atomic<void*> s_cache{ nullptr };
     return ResolveLayerExportCached<TFn_wcsicmp_l>(s_cache, ModuleName, "_wcsicmp_l");
 }
-[[nodiscard]] inline std::expected<std::int32_t, LoadError> Invoke_wcsicmp_l(const wchar_t* string1, const wchar_t* string2, void* locale) noexcept
+[[nodiscard]] inline std::expected<int, LoadError> Invoke_wcsicmp_l(const wchar_t* left, const wchar_t* right, _locale_t locale) noexcept
 {
     const auto fn = Resolve_wcsicmp_l();
     if (!fn)
     {
         return std::unexpected{ fn.error() };
     }
-    return (*fn)(string1, string2, locale);
+    return (*fn)(left, right, locale);
 }
 /// @brief Dynamic wrapper for `_wcsicoll` (ord=1908 | minBuild=26100 | abi=ucrt_sdk_header | syswow64Ret=0B).
 using TFn_wcsicoll = std::int32_t(__cdecl*)(const wchar_t* string1, const wchar_t* string2);
@@ -33139,21 +33144,21 @@ using TFn_wcsicoll = std::int32_t(__cdecl*)(const wchar_t* string1, const wchar_
     }
     return (*fn)(string1, string2);
 }
-/// @brief Dynamic wrapper for `_wcsicoll_l` (ord=1909 | minBuild=26100 | abi=ucrt_sdk_header | syswow64Ret=0B).
-using TFn_wcsicoll_l = std::int32_t(__cdecl*)(const wchar_t* string1, const wchar_t* string2, void* locale);
+/// @brief Compares two wide strings by the locale's collation weights after folding case. A null locale uses the current CRT setting. (ord=1909 | minBuild=26100 | abi=ucrt_sdk_header | syswow64Ret=0B)
+using TFn_wcsicoll_l = int(__cdecl*)(const wchar_t* left, const wchar_t* right, _locale_t locale);
 [[nodiscard]] inline std::expected<TFn_wcsicoll_l, LoadError> Resolve_wcsicoll_l() noexcept
 {
     static std::atomic<void*> s_cache{ nullptr };
     return ResolveLayerExportCached<TFn_wcsicoll_l>(s_cache, ModuleName, "_wcsicoll_l");
 }
-[[nodiscard]] inline std::expected<std::int32_t, LoadError> Invoke_wcsicoll_l(const wchar_t* string1, const wchar_t* string2, void* locale) noexcept
+[[nodiscard]] inline std::expected<int, LoadError> Invoke_wcsicoll_l(const wchar_t* left, const wchar_t* right, _locale_t locale) noexcept
 {
     const auto fn = Resolve_wcsicoll_l();
     if (!fn)
     {
         return std::unexpected{ fn.error() };
     }
-    return (*fn)(string1, string2, locale);
+    return (*fn)(left, right, locale);
 }
 /// @brief Official Microsoft Build 26340 PDB LF_FUNC_ID (ucrtbased.pdb). (ord=1910 | minBuild=26100 | abi=pdb_ipi_verified | syswow64Ret=0B)
 using TFn_wcslwr = wchar_t*(__cdecl*)(wchar_t* buffer);
@@ -33203,21 +33208,21 @@ using TFn_wcslwr_s = std::int32_t(__cdecl*)(wchar_t* string, std::size_t sizeInW
     }
     return (*fn)(string, sizeInWords);
 }
-/// @brief Dynamic wrapper for `_wcslwr_s_l` (ord=1913 | minBuild=26100 | abi=ucrt_sdk_header | syswow64Ret=0B).
-using TFn_wcslwr_s_l = std::int32_t(__cdecl*)(wchar_t* string, std::size_t sizeInWords, void* locale);
+/// @brief Converts a writable wide string to lowercase in place using the selected locale. A null locale uses the current CRT setting. (ord=1913 | minBuild=26100 | abi=ucrt_sdk_header | syswow64Ret=0B)
+using TFn_wcslwr_s_l = errno_t(__cdecl*)(wchar_t* text, std::size_t capacity, _locale_t locale);
 [[nodiscard]] inline std::expected<TFn_wcslwr_s_l, LoadError> Resolve_wcslwr_s_l() noexcept
 {
     static std::atomic<void*> s_cache{ nullptr };
     return ResolveLayerExportCached<TFn_wcslwr_s_l>(s_cache, ModuleName, "_wcslwr_s_l");
 }
-[[nodiscard]] inline std::expected<std::int32_t, LoadError> Invoke_wcslwr_s_l(wchar_t* string, std::size_t sizeInWords, void* locale) noexcept
+[[nodiscard]] inline std::expected<errno_t, LoadError> Invoke_wcslwr_s_l(wchar_t* text, std::size_t capacity, _locale_t locale) noexcept
 {
     const auto fn = Resolve_wcslwr_s_l();
     if (!fn)
     {
         return std::unexpected{ fn.error() };
     }
-    return (*fn)(string, sizeInWords, locale);
+    return (*fn)(text, capacity, locale);
 }
 /// @brief Dynamic wrapper for `_wcsncoll` (ord=1914 | minBuild=26100 | abi=ucrt_sdk_header | syswow64Ret=0B).
 using TFn_wcsncoll = std::int32_t(__cdecl*)(const wchar_t* string1, const wchar_t* string2, std::size_t maxCount);
@@ -33235,21 +33240,21 @@ using TFn_wcsncoll = std::int32_t(__cdecl*)(const wchar_t* string1, const wchar_
     }
     return (*fn)(string1, string2, maxCount);
 }
-/// @brief Dynamic wrapper for `_wcsncoll_l` (ord=1915 | minBuild=26100 | abi=ucrt_sdk_header | syswow64Ret=0B).
-using TFn_wcsncoll_l = std::int32_t(__cdecl*)(const wchar_t* string1, const wchar_t* string2, std::size_t maxCount, void* locale);
+/// @brief Compares two wide strings by the locale's collation weights with case preserved. The limit counts wide characters. A null locale uses the current CRT setting. (ord=1915 | minBuild=26100 | abi=ucrt_sdk_header | syswow64Ret=0B)
+using TFn_wcsncoll_l = int(__cdecl*)(const wchar_t* left, const wchar_t* right, std::size_t limit, _locale_t locale);
 [[nodiscard]] inline std::expected<TFn_wcsncoll_l, LoadError> Resolve_wcsncoll_l() noexcept
 {
     static std::atomic<void*> s_cache{ nullptr };
     return ResolveLayerExportCached<TFn_wcsncoll_l>(s_cache, ModuleName, "_wcsncoll_l");
 }
-[[nodiscard]] inline std::expected<std::int32_t, LoadError> Invoke_wcsncoll_l(const wchar_t* string1, const wchar_t* string2, std::size_t maxCount, void* locale) noexcept
+[[nodiscard]] inline std::expected<int, LoadError> Invoke_wcsncoll_l(const wchar_t* left, const wchar_t* right, std::size_t limit, _locale_t locale) noexcept
 {
     const auto fn = Resolve_wcsncoll_l();
     if (!fn)
     {
         return std::unexpected{ fn.error() };
     }
-    return (*fn)(string1, string2, maxCount, locale);
+    return (*fn)(left, right, limit, locale);
 }
 /// @brief Dynamic wrapper for `_wcsnicmp` (ord=1916 | minBuild=26100 | abi=ucrt_sdk_header | syswow64Ret=0B).
 using TFn_wcsnicmp = std::int32_t(__cdecl*)(const wchar_t* string1, const wchar_t* string2, std::size_t maxCount);
@@ -33267,21 +33272,21 @@ using TFn_wcsnicmp = std::int32_t(__cdecl*)(const wchar_t* string1, const wchar_
     }
     return (*fn)(string1, string2, maxCount);
 }
-/// @brief Dynamic wrapper for `_wcsnicmp_l` (ord=1917 | minBuild=26100 | abi=ucrt_sdk_header | syswow64Ret=0B).
-using TFn_wcsnicmp_l = std::int32_t(__cdecl*)(const wchar_t* string1, const wchar_t* string2, std::size_t maxCount, void* locale);
+/// @brief Compares two wide strings by character code order after folding case. The limit counts wide characters. A null locale uses the current CRT setting. (ord=1917 | minBuild=26100 | abi=ucrt_sdk_header | syswow64Ret=0B)
+using TFn_wcsnicmp_l = int(__cdecl*)(const wchar_t* left, const wchar_t* right, std::size_t limit, _locale_t locale);
 [[nodiscard]] inline std::expected<TFn_wcsnicmp_l, LoadError> Resolve_wcsnicmp_l() noexcept
 {
     static std::atomic<void*> s_cache{ nullptr };
     return ResolveLayerExportCached<TFn_wcsnicmp_l>(s_cache, ModuleName, "_wcsnicmp_l");
 }
-[[nodiscard]] inline std::expected<std::int32_t, LoadError> Invoke_wcsnicmp_l(const wchar_t* string1, const wchar_t* string2, std::size_t maxCount, void* locale) noexcept
+[[nodiscard]] inline std::expected<int, LoadError> Invoke_wcsnicmp_l(const wchar_t* left, const wchar_t* right, std::size_t limit, _locale_t locale) noexcept
 {
     const auto fn = Resolve_wcsnicmp_l();
     if (!fn)
     {
         return std::unexpected{ fn.error() };
     }
-    return (*fn)(string1, string2, maxCount, locale);
+    return (*fn)(left, right, limit, locale);
 }
 /// @brief Dynamic wrapper for `_wcsnicoll` (ord=1918 | minBuild=26100 | abi=ucrt_sdk_header | syswow64Ret=0B).
 using TFn_wcsnicoll = std::int32_t(__cdecl*)(const wchar_t* string1, const wchar_t* string2, std::size_t maxCount);
@@ -33299,21 +33304,21 @@ using TFn_wcsnicoll = std::int32_t(__cdecl*)(const wchar_t* string1, const wchar
     }
     return (*fn)(string1, string2, maxCount);
 }
-/// @brief Dynamic wrapper for `_wcsnicoll_l` (ord=1919 | minBuild=26100 | abi=ucrt_sdk_header | syswow64Ret=0B).
-using TFn_wcsnicoll_l = std::int32_t(__cdecl*)(const wchar_t* string1, const wchar_t* string2, std::size_t maxCount, void* locale);
+/// @brief Compares two wide strings by the locale's collation weights after folding case. The limit counts wide characters. A null locale uses the current CRT setting. (ord=1919 | minBuild=26100 | abi=ucrt_sdk_header | syswow64Ret=0B)
+using TFn_wcsnicoll_l = int(__cdecl*)(const wchar_t* left, const wchar_t* right, std::size_t limit, _locale_t locale);
 [[nodiscard]] inline std::expected<TFn_wcsnicoll_l, LoadError> Resolve_wcsnicoll_l() noexcept
 {
     static std::atomic<void*> s_cache{ nullptr };
     return ResolveLayerExportCached<TFn_wcsnicoll_l>(s_cache, ModuleName, "_wcsnicoll_l");
 }
-[[nodiscard]] inline std::expected<std::int32_t, LoadError> Invoke_wcsnicoll_l(const wchar_t* string1, const wchar_t* string2, std::size_t maxCount, void* locale) noexcept
+[[nodiscard]] inline std::expected<int, LoadError> Invoke_wcsnicoll_l(const wchar_t* left, const wchar_t* right, std::size_t limit, _locale_t locale) noexcept
 {
     const auto fn = Resolve_wcsnicoll_l();
     if (!fn)
     {
         return std::unexpected{ fn.error() };
     }
-    return (*fn)(string1, string2, maxCount, locale);
+    return (*fn)(left, right, limit, locale);
 }
 /// @brief Official Microsoft Build 26340 PDB LF_FUNC_ID (MFPLAT.pdb). (ord=1920 | minBuild=26100 | abi=pdb_ipi_verified | syswow64Ret=0B)
 using TFn_wcsnset = wchar_t*(__cdecl*)(wchar_t* buffer, wchar_t wideChar, std::size_t count);
@@ -33395,37 +33400,37 @@ using TFn_wcsset_s = std::int32_t(__cdecl*)(wchar_t* destination, std::size_t si
     }
     return (*fn)(destination, sizeInWords, value);
 }
-/// @brief Dynamic wrapper for `_wcstod_l` (ord=1925 | minBuild=26100 | abi=ucrt_sdk_header | syswow64Ret=0B).
-using TFn_wcstod_l = double(__cdecl*)(const wchar_t* string, wchar_t** endPtr, void* locale);
+/// @brief Parses the leading number in a wide string as a double. The locale supplies the decimal separator. A null locale uses the current CRT setting. (ord=1925 | minBuild=26100 | abi=ucrt_sdk_header | syswow64Ret=0B)
+using TFn_wcstod_l = double(__cdecl*)(const wchar_t* text, wchar_t** end, _locale_t locale);
 [[nodiscard]] inline std::expected<TFn_wcstod_l, LoadError> Resolve_wcstod_l() noexcept
 {
     static std::atomic<void*> s_cache{ nullptr };
     return ResolveLayerExportCached<TFn_wcstod_l>(s_cache, ModuleName, "_wcstod_l");
 }
-[[nodiscard]] inline std::expected<double, LoadError> Invoke_wcstod_l(const wchar_t* string, wchar_t** endPtr, void* locale) noexcept
+[[nodiscard]] inline std::expected<double, LoadError> Invoke_wcstod_l(const wchar_t* text, wchar_t** end, _locale_t locale) noexcept
 {
     const auto fn = Resolve_wcstod_l();
     if (!fn)
     {
         return std::unexpected{ fn.error() };
     }
-    return (*fn)(string, endPtr, locale);
+    return (*fn)(text, end, locale);
 }
-/// @brief Dynamic wrapper for `_wcstof_l` (ord=1926 | minBuild=26100 | abi=ucrt_sdk_header | syswow64Ret=0B).
-using TFn_wcstof_l = float(__cdecl*)(const wchar_t* string, wchar_t** endPtr, void* locale);
+/// @brief Parses the leading number in a wide string as a float. The locale supplies the decimal separator. A null locale uses the current CRT setting. (ord=1926 | minBuild=26100 | abi=ucrt_sdk_header | syswow64Ret=0B)
+using TFn_wcstof_l = float(__cdecl*)(const wchar_t* text, wchar_t** end, _locale_t locale);
 [[nodiscard]] inline std::expected<TFn_wcstof_l, LoadError> Resolve_wcstof_l() noexcept
 {
     static std::atomic<void*> s_cache{ nullptr };
     return ResolveLayerExportCached<TFn_wcstof_l>(s_cache, ModuleName, "_wcstof_l");
 }
-[[nodiscard]] inline std::expected<float, LoadError> Invoke_wcstof_l(const wchar_t* string, wchar_t** endPtr, void* locale) noexcept
+[[nodiscard]] inline std::expected<float, LoadError> Invoke_wcstof_l(const wchar_t* text, wchar_t** end, _locale_t locale) noexcept
 {
     const auto fn = Resolve_wcstof_l();
     if (!fn)
     {
         return std::unexpected{ fn.error() };
     }
-    return (*fn)(string, endPtr, locale);
+    return (*fn)(text, end, locale);
 }
 /// @brief Dynamic wrapper for `_wcstoi64` (ord=1927 | minBuild=26100 | abi=ucrt_sdk_header | syswow64Ret=0B).
 using TFn_wcstoi64 = std::int64_t(__cdecl*)(const wchar_t* string, wchar_t** endPtr, std::int32_t radix);
@@ -33443,85 +33448,85 @@ using TFn_wcstoi64 = std::int64_t(__cdecl*)(const wchar_t* string, wchar_t** end
     }
     return (*fn)(string, endPtr, radix);
 }
-/// @brief Dynamic wrapper for `_wcstoi64_l` (ord=1928 | minBuild=26100 | abi=ucrt_sdk_header | syswow64Ret=0B).
-using TFn_wcstoi64_l = std::int64_t(__cdecl*)(const wchar_t* string, wchar_t** endPtr, std::int32_t radix, void* locale);
+/// @brief Parses the leading number in a wide string as a signed 64-bit integer. The radix selects the digit alphabet and optional base prefix. A null locale uses the current CRT setting. (ord=1928 | minBuild=26100 | abi=ucrt_sdk_header | syswow64Ret=0B)
+using TFn_wcstoi64_l = std::int64_t(__cdecl*)(const wchar_t* text, wchar_t** end, int radix, _locale_t locale);
 [[nodiscard]] inline std::expected<TFn_wcstoi64_l, LoadError> Resolve_wcstoi64_l() noexcept
 {
     static std::atomic<void*> s_cache{ nullptr };
     return ResolveLayerExportCached<TFn_wcstoi64_l>(s_cache, ModuleName, "_wcstoi64_l");
 }
-[[nodiscard]] inline std::expected<std::int64_t, LoadError> Invoke_wcstoi64_l(const wchar_t* string, wchar_t** endPtr, std::int32_t radix, void* locale) noexcept
+[[nodiscard]] inline std::expected<std::int64_t, LoadError> Invoke_wcstoi64_l(const wchar_t* text, wchar_t** end, int radix, _locale_t locale) noexcept
 {
     const auto fn = Resolve_wcstoi64_l();
     if (!fn)
     {
         return std::unexpected{ fn.error() };
     }
-    return (*fn)(string, endPtr, radix, locale);
+    return (*fn)(text, end, radix, locale);
 }
-/// @brief Dynamic wrapper for `_wcstoimax_l` (ord=1929 | minBuild=26100 | abi=ucrt_sdk_header | syswow64Ret=0B).
-using TFn_wcstoimax_l = std::int64_t(__cdecl*)(const wchar_t* string, wchar_t** endPtr, std::int32_t radix, void* locale);
+/// @brief Parses the leading number in a wide string as a intmax_t. The radix selects the digit alphabet and optional base prefix. A null locale uses the current CRT setting. (ord=1929 | minBuild=26100 | abi=ucrt_sdk_header | syswow64Ret=0B)
+using TFn_wcstoimax_l = std::intmax_t(__cdecl*)(const wchar_t* text, wchar_t** end, int radix, _locale_t locale);
 [[nodiscard]] inline std::expected<TFn_wcstoimax_l, LoadError> Resolve_wcstoimax_l() noexcept
 {
     static std::atomic<void*> s_cache{ nullptr };
     return ResolveLayerExportCached<TFn_wcstoimax_l>(s_cache, ModuleName, "_wcstoimax_l");
 }
-[[nodiscard]] inline std::expected<std::int64_t, LoadError> Invoke_wcstoimax_l(const wchar_t* string, wchar_t** endPtr, std::int32_t radix, void* locale) noexcept
+[[nodiscard]] inline std::expected<std::intmax_t, LoadError> Invoke_wcstoimax_l(const wchar_t* text, wchar_t** end, int radix, _locale_t locale) noexcept
 {
     const auto fn = Resolve_wcstoimax_l();
     if (!fn)
     {
         return std::unexpected{ fn.error() };
     }
-    return (*fn)(string, endPtr, radix, locale);
+    return (*fn)(text, end, radix, locale);
 }
-/// @brief Dynamic wrapper for `_wcstol_l` (ord=1930 | minBuild=26100 | abi=ucrt_sdk_header | syswow64Ret=0B).
-using TFn_wcstol_l = std::int32_t(__cdecl*)(const wchar_t* string, wchar_t** endPtr, std::int32_t radix, void* locale);
+/// @brief Parses the leading number in a wide string as a signed long. The radix selects the digit alphabet and optional base prefix. A null locale uses the current CRT setting. (ord=1930 | minBuild=26100 | abi=ucrt_sdk_header | syswow64Ret=0B)
+using TFn_wcstol_l = long(__cdecl*)(const wchar_t* text, wchar_t** end, int radix, _locale_t locale);
 [[nodiscard]] inline std::expected<TFn_wcstol_l, LoadError> Resolve_wcstol_l() noexcept
 {
     static std::atomic<void*> s_cache{ nullptr };
     return ResolveLayerExportCached<TFn_wcstol_l>(s_cache, ModuleName, "_wcstol_l");
 }
-[[nodiscard]] inline std::expected<std::int32_t, LoadError> Invoke_wcstol_l(const wchar_t* string, wchar_t** endPtr, std::int32_t radix, void* locale) noexcept
+[[nodiscard]] inline std::expected<long, LoadError> Invoke_wcstol_l(const wchar_t* text, wchar_t** end, int radix, _locale_t locale) noexcept
 {
     const auto fn = Resolve_wcstol_l();
     if (!fn)
     {
         return std::unexpected{ fn.error() };
     }
-    return (*fn)(string, endPtr, radix, locale);
+    return (*fn)(text, end, radix, locale);
 }
-/// @brief Dynamic wrapper for `_wcstold_l` (ord=1931 | minBuild=26100 | abi=ucrt_sdk_header | syswow64Ret=0B).
-using TFn_wcstold_l = double(__cdecl*)(const wchar_t* string, wchar_t** endPtr, void* locale);
+/// @brief Parses the leading number in a wide string as a long double. The locale supplies the decimal separator. A null locale uses the current CRT setting. (ord=1931 | minBuild=26100 | abi=ucrt_sdk_header | syswow64Ret=0B)
+using TFn_wcstold_l = long double(__cdecl*)(const wchar_t* text, wchar_t** end, _locale_t locale);
 [[nodiscard]] inline std::expected<TFn_wcstold_l, LoadError> Resolve_wcstold_l() noexcept
 {
     static std::atomic<void*> s_cache{ nullptr };
     return ResolveLayerExportCached<TFn_wcstold_l>(s_cache, ModuleName, "_wcstold_l");
 }
-[[nodiscard]] inline std::expected<double, LoadError> Invoke_wcstold_l(const wchar_t* string, wchar_t** endPtr, void* locale) noexcept
+[[nodiscard]] inline std::expected<long double, LoadError> Invoke_wcstold_l(const wchar_t* text, wchar_t** end, _locale_t locale) noexcept
 {
     const auto fn = Resolve_wcstold_l();
     if (!fn)
     {
         return std::unexpected{ fn.error() };
     }
-    return (*fn)(string, endPtr, locale);
+    return (*fn)(text, end, locale);
 }
-/// @brief Dynamic wrapper for `_wcstoll_l` (ord=1932 | minBuild=26100 | abi=ucrt_sdk_header | syswow64Ret=0B).
-using TFn_wcstoll_l = std::int64_t(__cdecl*)(const wchar_t* string, wchar_t** endPtr, std::int32_t radix, void* locale);
+/// @brief Parses the leading number in a wide string as a signed long long. The radix selects the digit alphabet and optional base prefix. A null locale uses the current CRT setting. (ord=1932 | minBuild=26100 | abi=ucrt_sdk_header | syswow64Ret=0B)
+using TFn_wcstoll_l = long long(__cdecl*)(const wchar_t* text, wchar_t** end, int radix, _locale_t locale);
 [[nodiscard]] inline std::expected<TFn_wcstoll_l, LoadError> Resolve_wcstoll_l() noexcept
 {
     static std::atomic<void*> s_cache{ nullptr };
     return ResolveLayerExportCached<TFn_wcstoll_l>(s_cache, ModuleName, "_wcstoll_l");
 }
-[[nodiscard]] inline std::expected<std::int64_t, LoadError> Invoke_wcstoll_l(const wchar_t* string, wchar_t** endPtr, std::int32_t radix, void* locale) noexcept
+[[nodiscard]] inline std::expected<long long, LoadError> Invoke_wcstoll_l(const wchar_t* text, wchar_t** end, int radix, _locale_t locale) noexcept
 {
     const auto fn = Resolve_wcstoll_l();
     if (!fn)
     {
         return std::unexpected{ fn.error() };
     }
-    return (*fn)(string, endPtr, radix, locale);
+    return (*fn)(text, end, radix, locale);
 }
 /// @brief Official Microsoft Build 26340 PDB LF_FUNC_ID (ucrtbased.pdb). (ord=1933 | minBuild=26100 | abi=pdb_ipi_verified | syswow64Ret=0B)
 using TFn_wcstombs_l = std::size_t(__cdecl*)(char* buffer, const wchar_t* str, std::size_t count, void* context);
@@ -33539,21 +33544,21 @@ using TFn_wcstombs_l = std::size_t(__cdecl*)(char* buffer, const wchar_t* str, s
     }
     return (*fn)(buffer, str, count, context);
 }
-/// @brief Official Microsoft Build 26340 PDB LF_FUNC_ID (ucrtbased.pdb). (ord=1934 | minBuild=26100 | abi=pdb_ipi_verified | syswow64Ret=0B)
-using TFn_wcstombs_s_l = std::int32_t(__cdecl*)(std::size_t* ptNumOfCharConverted, char* buffer, std::size_t dstSizeInBytes, const wchar_t* str, std::size_t maxCountInBytes, void* locale);
+/// @brief Converts a null-terminated wide string into a bounded multibyte buffer using the locale's encoding. A null locale uses the current CRT setting. (ord=1934 | minBuild=26100 | abi=pdb_ipi_verified | syswow64Ret=0B)
+using TFn_wcstombs_s_l = errno_t(__cdecl*)(std::size_t* converted, char* destination, std::size_t capacity, const wchar_t* source, std::size_t limit, _locale_t locale);
 [[nodiscard]] inline std::expected<TFn_wcstombs_s_l, LoadError> Resolve_wcstombs_s_l() noexcept
 {
     static std::atomic<void*> s_cache{ nullptr };
     return ResolveLayerExportCached<TFn_wcstombs_s_l>(s_cache, ModuleName, "_wcstombs_s_l");
 }
-[[nodiscard]] inline std::expected<std::int32_t, LoadError> Invoke_wcstombs_s_l(std::size_t* ptNumOfCharConverted, char* buffer, std::size_t dstSizeInBytes, const wchar_t* str, std::size_t maxCountInBytes, void* locale) noexcept
+[[nodiscard]] inline std::expected<errno_t, LoadError> Invoke_wcstombs_s_l(std::size_t* converted, char* destination, std::size_t capacity, const wchar_t* source, std::size_t limit, _locale_t locale) noexcept
 {
     const auto fn = Resolve_wcstombs_s_l();
     if (!fn)
     {
         return std::unexpected{ fn.error() };
     }
-    return (*fn)(ptNumOfCharConverted, buffer, dstSizeInBytes, str, maxCountInBytes, locale);
+    return (*fn)(converted, destination, capacity, source, limit, locale);
 }
 /// @brief Dynamic wrapper for `_wcstoui64` (ord=1935 | minBuild=26100 | abi=ucrt_sdk_header | syswow64Ret=0B).
 using TFn_wcstoui64 = std::uint64_t(__cdecl*)(const wchar_t* string, wchar_t** endPtr, std::int32_t radix);
@@ -33571,69 +33576,69 @@ using TFn_wcstoui64 = std::uint64_t(__cdecl*)(const wchar_t* string, wchar_t** e
     }
     return (*fn)(string, endPtr, radix);
 }
-/// @brief Dynamic wrapper for `_wcstoui64_l` (ord=1936 | minBuild=26100 | abi=ucrt_sdk_header | syswow64Ret=0B).
-using TFn_wcstoui64_l = std::uint64_t(__cdecl*)(const wchar_t* string, wchar_t** endPtr, std::int32_t radix, void* locale);
+/// @brief Parses the leading number in a wide string as a unsigned 64-bit integer. The radix selects the digit alphabet and optional base prefix. A null locale uses the current CRT setting. (ord=1936 | minBuild=26100 | abi=ucrt_sdk_header | syswow64Ret=0B)
+using TFn_wcstoui64_l = std::uint64_t(__cdecl*)(const wchar_t* text, wchar_t** end, int radix, _locale_t locale);
 [[nodiscard]] inline std::expected<TFn_wcstoui64_l, LoadError> Resolve_wcstoui64_l() noexcept
 {
     static std::atomic<void*> s_cache{ nullptr };
     return ResolveLayerExportCached<TFn_wcstoui64_l>(s_cache, ModuleName, "_wcstoui64_l");
 }
-[[nodiscard]] inline std::expected<std::uint64_t, LoadError> Invoke_wcstoui64_l(const wchar_t* string, wchar_t** endPtr, std::int32_t radix, void* locale) noexcept
+[[nodiscard]] inline std::expected<std::uint64_t, LoadError> Invoke_wcstoui64_l(const wchar_t* text, wchar_t** end, int radix, _locale_t locale) noexcept
 {
     const auto fn = Resolve_wcstoui64_l();
     if (!fn)
     {
         return std::unexpected{ fn.error() };
     }
-    return (*fn)(string, endPtr, radix, locale);
+    return (*fn)(text, end, radix, locale);
 }
-/// @brief Dynamic wrapper for `_wcstoul_l` (ord=1937 | minBuild=26100 | abi=ucrt_sdk_header | syswow64Ret=0B).
-using TFn_wcstoul_l = std::uint32_t(__cdecl*)(const wchar_t* string, wchar_t** endPtr, std::int32_t radix, void* locale);
+/// @brief Parses the leading number in a wide string as a unsigned long. The radix selects the digit alphabet and optional base prefix. A null locale uses the current CRT setting. (ord=1937 | minBuild=26100 | abi=ucrt_sdk_header | syswow64Ret=0B)
+using TFn_wcstoul_l = unsigned long(__cdecl*)(const wchar_t* text, wchar_t** end, int radix, _locale_t locale);
 [[nodiscard]] inline std::expected<TFn_wcstoul_l, LoadError> Resolve_wcstoul_l() noexcept
 {
     static std::atomic<void*> s_cache{ nullptr };
     return ResolveLayerExportCached<TFn_wcstoul_l>(s_cache, ModuleName, "_wcstoul_l");
 }
-[[nodiscard]] inline std::expected<std::uint32_t, LoadError> Invoke_wcstoul_l(const wchar_t* string, wchar_t** endPtr, std::int32_t radix, void* locale) noexcept
+[[nodiscard]] inline std::expected<unsigned long, LoadError> Invoke_wcstoul_l(const wchar_t* text, wchar_t** end, int radix, _locale_t locale) noexcept
 {
     const auto fn = Resolve_wcstoul_l();
     if (!fn)
     {
         return std::unexpected{ fn.error() };
     }
-    return (*fn)(string, endPtr, radix, locale);
+    return (*fn)(text, end, radix, locale);
 }
-/// @brief Dynamic wrapper for `_wcstoull_l` (ord=1938 | minBuild=26100 | abi=ucrt_sdk_header | syswow64Ret=0B).
-using TFn_wcstoull_l = std::uint64_t(__cdecl*)(const wchar_t* string, wchar_t** endPtr, std::int32_t radix, void* locale);
+/// @brief Parses the leading number in a wide string as a unsigned long long. The radix selects the digit alphabet and optional base prefix. A null locale uses the current CRT setting. (ord=1938 | minBuild=26100 | abi=ucrt_sdk_header | syswow64Ret=0B)
+using TFn_wcstoull_l = unsigned long long(__cdecl*)(const wchar_t* text, wchar_t** end, int radix, _locale_t locale);
 [[nodiscard]] inline std::expected<TFn_wcstoull_l, LoadError> Resolve_wcstoull_l() noexcept
 {
     static std::atomic<void*> s_cache{ nullptr };
     return ResolveLayerExportCached<TFn_wcstoull_l>(s_cache, ModuleName, "_wcstoull_l");
 }
-[[nodiscard]] inline std::expected<std::uint64_t, LoadError> Invoke_wcstoull_l(const wchar_t* string, wchar_t** endPtr, std::int32_t radix, void* locale) noexcept
+[[nodiscard]] inline std::expected<unsigned long long, LoadError> Invoke_wcstoull_l(const wchar_t* text, wchar_t** end, int radix, _locale_t locale) noexcept
 {
     const auto fn = Resolve_wcstoull_l();
     if (!fn)
     {
         return std::unexpected{ fn.error() };
     }
-    return (*fn)(string, endPtr, radix, locale);
+    return (*fn)(text, end, radix, locale);
 }
-/// @brief Dynamic wrapper for `_wcstoumax_l` (ord=1939 | minBuild=26100 | abi=ucrt_sdk_header | syswow64Ret=0B).
-using TFn_wcstoumax_l = std::uint64_t(__cdecl*)(const wchar_t* string, wchar_t** endPtr, std::int32_t radix, void* locale);
+/// @brief Parses the leading number in a wide string as a uintmax_t. The radix selects the digit alphabet and optional base prefix. A null locale uses the current CRT setting. (ord=1939 | minBuild=26100 | abi=ucrt_sdk_header | syswow64Ret=0B)
+using TFn_wcstoumax_l = std::uintmax_t(__cdecl*)(const wchar_t* text, wchar_t** end, int radix, _locale_t locale);
 [[nodiscard]] inline std::expected<TFn_wcstoumax_l, LoadError> Resolve_wcstoumax_l() noexcept
 {
     static std::atomic<void*> s_cache{ nullptr };
     return ResolveLayerExportCached<TFn_wcstoumax_l>(s_cache, ModuleName, "_wcstoumax_l");
 }
-[[nodiscard]] inline std::expected<std::uint64_t, LoadError> Invoke_wcstoumax_l(const wchar_t* string, wchar_t** endPtr, std::int32_t radix, void* locale) noexcept
+[[nodiscard]] inline std::expected<std::uintmax_t, LoadError> Invoke_wcstoumax_l(const wchar_t* text, wchar_t** end, int radix, _locale_t locale) noexcept
 {
     const auto fn = Resolve_wcstoumax_l();
     if (!fn)
     {
         return std::unexpected{ fn.error() };
     }
-    return (*fn)(string, endPtr, radix, locale);
+    return (*fn)(text, end, radix, locale);
 }
 /// @brief Official Microsoft Build 26340 PDB LF_FUNC_ID (ucrtbased.pdb). (ord=1940 | minBuild=26100 | abi=pdb_ipi_verified | syswow64Ret=0B)
 using TFn_wcsupr = wchar_t*(__cdecl*)(wchar_t* buffer);
@@ -33683,37 +33688,37 @@ using TFn_wcsupr_s = std::int32_t(__cdecl*)(wchar_t* string, std::size_t size);
     }
     return (*fn)(string, size);
 }
-/// @brief Dynamic wrapper for `_wcsupr_s_l` (ord=1943 | minBuild=26100 | abi=ucrt_sdk_header | syswow64Ret=0B).
-using TFn_wcsupr_s_l = std::int32_t(__cdecl*)(wchar_t* string, std::size_t size, void* locale);
+/// @brief Converts a writable wide string to uppercase in place using the selected locale. A null locale uses the current CRT setting. (ord=1943 | minBuild=26100 | abi=ucrt_sdk_header | syswow64Ret=0B)
+using TFn_wcsupr_s_l = errno_t(__cdecl*)(wchar_t* text, std::size_t capacity, _locale_t locale);
 [[nodiscard]] inline std::expected<TFn_wcsupr_s_l, LoadError> Resolve_wcsupr_s_l() noexcept
 {
     static std::atomic<void*> s_cache{ nullptr };
     return ResolveLayerExportCached<TFn_wcsupr_s_l>(s_cache, ModuleName, "_wcsupr_s_l");
 }
-[[nodiscard]] inline std::expected<std::int32_t, LoadError> Invoke_wcsupr_s_l(wchar_t* string, std::size_t size, void* locale) noexcept
+[[nodiscard]] inline std::expected<errno_t, LoadError> Invoke_wcsupr_s_l(wchar_t* text, std::size_t capacity, _locale_t locale) noexcept
 {
     const auto fn = Resolve_wcsupr_s_l();
     if (!fn)
     {
         return std::unexpected{ fn.error() };
     }
-    return (*fn)(string, size, locale);
+    return (*fn)(text, capacity, locale);
 }
-/// @brief Dynamic wrapper for `_wcsxfrm_l` (ord=1944 | minBuild=26100 | abi=ucrt_sdk_header | syswow64Ret=0B).
-using TFn_wcsxfrm_l = std::size_t(__cdecl*)(wchar_t* destination, const wchar_t* source, std::size_t maxCount, void* locale);
+/// @brief Builds a wide collation key for ordinal comparison with keys from the same locale. A null locale uses the current CRT setting. (ord=1944 | minBuild=26100 | abi=ucrt_sdk_header | syswow64Ret=0B)
+using TFn_wcsxfrm_l = std::size_t(__cdecl*)(wchar_t* destination, const wchar_t* source, std::size_t capacity, _locale_t locale);
 [[nodiscard]] inline std::expected<TFn_wcsxfrm_l, LoadError> Resolve_wcsxfrm_l() noexcept
 {
     static std::atomic<void*> s_cache{ nullptr };
     return ResolveLayerExportCached<TFn_wcsxfrm_l>(s_cache, ModuleName, "_wcsxfrm_l");
 }
-[[nodiscard]] inline std::expected<std::size_t, LoadError> Invoke_wcsxfrm_l(wchar_t* destination, const wchar_t* source, std::size_t maxCount, void* locale) noexcept
+[[nodiscard]] inline std::expected<std::size_t, LoadError> Invoke_wcsxfrm_l(wchar_t* destination, const wchar_t* source, std::size_t capacity, _locale_t locale) noexcept
 {
     const auto fn = Resolve_wcsxfrm_l();
     if (!fn)
     {
         return std::unexpected{ fn.error() };
     }
-    return (*fn)(destination, source, maxCount, locale);
+    return (*fn)(destination, source, capacity, locale);
 }
 /// @brief Dynamic wrapper for `_wctime32` (ord=1945 | minBuild=26100 | abi=ucrt_sdk_header | syswow64Ret=0B).
 using TFn_wctime32 = wchar_t*(__cdecl*)(const std::int32_t* time);
@@ -33779,37 +33784,37 @@ using TFn_wctime64_s = std::int32_t(__cdecl*)(wchar_t* buffer, std::size_t sizeI
     }
     return (*fn)(buffer, sizeInWords, time);
 }
-/// @brief Dynamic wrapper for `_wctomb_l` (ord=1949 | minBuild=26100 | abi=ucrt_sdk_header | syswow64Ret=0B).
-using TFn_wctomb_l = std::int32_t(__cdecl*)(char* mbCh, wchar_t WCh, void* locale);
+/// @brief Encodes one wide character into a buffer with room for the locale's maximum character width. A null locale uses the current CRT setting. (ord=1949 | minBuild=26100 | abi=ucrt_sdk_header | syswow64Ret=0B)
+using TFn_wctomb_l = int(__cdecl*)(char* destination, wchar_t wideCharacter, _locale_t locale);
 [[nodiscard]] inline std::expected<TFn_wctomb_l, LoadError> Resolve_wctomb_l() noexcept
 {
     static std::atomic<void*> s_cache{ nullptr };
     return ResolveLayerExportCached<TFn_wctomb_l>(s_cache, ModuleName, "_wctomb_l");
 }
-[[nodiscard]] inline std::expected<std::int32_t, LoadError> Invoke_wctomb_l(char* mbCh, wchar_t WCh, void* locale) noexcept
+[[nodiscard]] inline std::expected<int, LoadError> Invoke_wctomb_l(char* destination, wchar_t wideCharacter, _locale_t locale) noexcept
 {
     const auto fn = Resolve_wctomb_l();
     if (!fn)
     {
         return std::unexpected{ fn.error() };
     }
-    return (*fn)(mbCh, WCh, locale);
+    return (*fn)(destination, wideCharacter, locale);
 }
-/// @brief Dynamic wrapper for `_wctomb_s_l` (ord=1950 | minBuild=26100 | abi=ucrt_sdk_header | syswow64Ret=0B).
-using TFn_wctomb_s_l = std::int32_t(__cdecl*)(std::int32_t* sizeConverted, char* mbCh, std::size_t sizeInBytes, wchar_t WCh, void* locale);
+/// @brief Encodes one wide character within a byte limit and reports its encoded width separately. A null locale uses the current CRT setting. (ord=1950 | minBuild=26100 | abi=ucrt_sdk_header | syswow64Ret=0B)
+using TFn_wctomb_s_l = errno_t(__cdecl*)(int* bytesWritten, char* destination, std::size_t capacity, wchar_t wideCharacter, _locale_t locale);
 [[nodiscard]] inline std::expected<TFn_wctomb_s_l, LoadError> Resolve_wctomb_s_l() noexcept
 {
     static std::atomic<void*> s_cache{ nullptr };
     return ResolveLayerExportCached<TFn_wctomb_s_l>(s_cache, ModuleName, "_wctomb_s_l");
 }
-[[nodiscard]] inline std::expected<std::int32_t, LoadError> Invoke_wctomb_s_l(std::int32_t* sizeConverted, char* mbCh, std::size_t sizeInBytes, wchar_t WCh, void* locale) noexcept
+[[nodiscard]] inline std::expected<errno_t, LoadError> Invoke_wctomb_s_l(int* bytesWritten, char* destination, std::size_t capacity, wchar_t wideCharacter, _locale_t locale) noexcept
 {
     const auto fn = Resolve_wctomb_s_l();
     if (!fn)
     {
         return std::unexpected{ fn.error() };
     }
-    return (*fn)(sizeConverted, mbCh, sizeInBytes, WCh, locale);
+    return (*fn)(bytesWritten, destination, capacity, wideCharacter, locale);
 }
 /// @brief Dynamic wrapper for `_wctype` (ord=1951 | minBuild=26100 | abi=pe_data_export | syswow64Ret=0B).
 [[nodiscard]] inline std::expected<const void*, LoadError> Resolve_wctypeData() noexcept
@@ -34972,21 +34977,21 @@ using TFn_wtof = double(__cdecl*)(const wchar_t* string);
     }
     return (*fn)(string);
 }
-/// @brief Dynamic wrapper for `_wtof_l` (ord=2023 | minBuild=26100 | abi=ucrt_sdk_header | syswow64Ret=0B).
-using TFn_wtof_l = double(__cdecl*)(const wchar_t* string, void* locale);
+/// @brief Converts the leading floating-point number in a wide string to a double. A null locale uses the current CRT setting. (ord=2023 | minBuild=26100 | abi=ucrt_sdk_header | syswow64Ret=0B)
+using TFn_wtof_l = double(__cdecl*)(const wchar_t* text, _locale_t locale);
 [[nodiscard]] inline std::expected<TFn_wtof_l, LoadError> Resolve_wtof_l() noexcept
 {
     static std::atomic<void*> s_cache{ nullptr };
     return ResolveLayerExportCached<TFn_wtof_l>(s_cache, ModuleName, "_wtof_l");
 }
-[[nodiscard]] inline std::expected<double, LoadError> Invoke_wtof_l(const wchar_t* string, void* locale) noexcept
+[[nodiscard]] inline std::expected<double, LoadError> Invoke_wtof_l(const wchar_t* text, _locale_t locale) noexcept
 {
     const auto fn = Resolve_wtof_l();
     if (!fn)
     {
         return std::unexpected{ fn.error() };
     }
-    return (*fn)(string, locale);
+    return (*fn)(text, locale);
 }
 /// @brief Dynamic wrapper for `_wtoi` (ord=2024 | minBuild=26100 | abi=ucrt_sdk_header | syswow64Ret=0B).
 using TFn_wtoi = std::int32_t(__cdecl*)(const wchar_t* string);
@@ -35020,37 +35025,37 @@ using TFn_wtoi64 = std::int64_t(__cdecl*)(const wchar_t* string);
     }
     return (*fn)(string);
 }
-/// @brief Dynamic wrapper for `_wtoi64_l` (ord=2026 | minBuild=26100 | abi=ucrt_sdk_header | syswow64Ret=0B).
-using TFn_wtoi64_l = std::int64_t(__cdecl*)(const wchar_t* string, void* locale);
+/// @brief Converts the leading decimal integer in a wide string to a signed 64-bit integer. A null locale uses the current CRT setting. (ord=2026 | minBuild=26100 | abi=ucrt_sdk_header | syswow64Ret=0B)
+using TFn_wtoi64_l = std::int64_t(__cdecl*)(const wchar_t* text, _locale_t locale);
 [[nodiscard]] inline std::expected<TFn_wtoi64_l, LoadError> Resolve_wtoi64_l() noexcept
 {
     static std::atomic<void*> s_cache{ nullptr };
     return ResolveLayerExportCached<TFn_wtoi64_l>(s_cache, ModuleName, "_wtoi64_l");
 }
-[[nodiscard]] inline std::expected<std::int64_t, LoadError> Invoke_wtoi64_l(const wchar_t* string, void* locale) noexcept
+[[nodiscard]] inline std::expected<std::int64_t, LoadError> Invoke_wtoi64_l(const wchar_t* text, _locale_t locale) noexcept
 {
     const auto fn = Resolve_wtoi64_l();
     if (!fn)
     {
         return std::unexpected{ fn.error() };
     }
-    return (*fn)(string, locale);
+    return (*fn)(text, locale);
 }
-/// @brief Dynamic wrapper for `_wtoi_l` (ord=2027 | minBuild=26100 | abi=ucrt_sdk_header | syswow64Ret=0B).
-using TFn_wtoi_l = std::int32_t(__cdecl*)(const wchar_t* string, void* locale);
+/// @brief Converts the leading decimal integer in a wide string to an int. A null locale uses the current CRT setting. (ord=2027 | minBuild=26100 | abi=ucrt_sdk_header | syswow64Ret=0B)
+using TFn_wtoi_l = int(__cdecl*)(const wchar_t* text, _locale_t locale);
 [[nodiscard]] inline std::expected<TFn_wtoi_l, LoadError> Resolve_wtoi_l() noexcept
 {
     static std::atomic<void*> s_cache{ nullptr };
     return ResolveLayerExportCached<TFn_wtoi_l>(s_cache, ModuleName, "_wtoi_l");
 }
-[[nodiscard]] inline std::expected<std::int32_t, LoadError> Invoke_wtoi_l(const wchar_t* string, void* locale) noexcept
+[[nodiscard]] inline std::expected<int, LoadError> Invoke_wtoi_l(const wchar_t* text, _locale_t locale) noexcept
 {
     const auto fn = Resolve_wtoi_l();
     if (!fn)
     {
         return std::unexpected{ fn.error() };
     }
-    return (*fn)(string, locale);
+    return (*fn)(text, locale);
 }
 /// @brief Dynamic wrapper for `_wtol` (ord=2028 | minBuild=26100 | abi=ucrt_sdk_header | syswow64Ret=0B).
 using TFn_wtol = std::int32_t(__cdecl*)(const wchar_t* string);
@@ -35068,21 +35073,21 @@ using TFn_wtol = std::int32_t(__cdecl*)(const wchar_t* string);
     }
     return (*fn)(string);
 }
-/// @brief Dynamic wrapper for `_wtol_l` (ord=2029 | minBuild=26100 | abi=ucrt_sdk_header | syswow64Ret=0B).
-using TFn_wtol_l = std::int32_t(__cdecl*)(const wchar_t* string, void* locale);
+/// @brief Converts the leading decimal integer in a wide string to a long. A null locale uses the current CRT setting. (ord=2029 | minBuild=26100 | abi=ucrt_sdk_header | syswow64Ret=0B)
+using TFn_wtol_l = long(__cdecl*)(const wchar_t* text, _locale_t locale);
 [[nodiscard]] inline std::expected<TFn_wtol_l, LoadError> Resolve_wtol_l() noexcept
 {
     static std::atomic<void*> s_cache{ nullptr };
     return ResolveLayerExportCached<TFn_wtol_l>(s_cache, ModuleName, "_wtol_l");
 }
-[[nodiscard]] inline std::expected<std::int32_t, LoadError> Invoke_wtol_l(const wchar_t* string, void* locale) noexcept
+[[nodiscard]] inline std::expected<long, LoadError> Invoke_wtol_l(const wchar_t* text, _locale_t locale) noexcept
 {
     const auto fn = Resolve_wtol_l();
     if (!fn)
     {
         return std::unexpected{ fn.error() };
     }
-    return (*fn)(string, locale);
+    return (*fn)(text, locale);
 }
 /// @brief Dynamic wrapper for `_wtoll` (ord=2030 | minBuild=26100 | abi=ucrt_sdk_header | syswow64Ret=0B).
 using TFn_wtoll = std::int64_t(__cdecl*)(const wchar_t* string);
@@ -35100,21 +35105,21 @@ using TFn_wtoll = std::int64_t(__cdecl*)(const wchar_t* string);
     }
     return (*fn)(string);
 }
-/// @brief Dynamic wrapper for `_wtoll_l` (ord=2031 | minBuild=26100 | abi=ucrt_sdk_header | syswow64Ret=0B).
-using TFn_wtoll_l = std::int64_t(__cdecl*)(const wchar_t* string, void* locale);
+/// @brief Converts the leading decimal integer in a wide string to a long long. A null locale uses the current CRT setting. (ord=2031 | minBuild=26100 | abi=ucrt_sdk_header | syswow64Ret=0B)
+using TFn_wtoll_l = long long(__cdecl*)(const wchar_t* text, _locale_t locale);
 [[nodiscard]] inline std::expected<TFn_wtoll_l, LoadError> Resolve_wtoll_l() noexcept
 {
     static std::atomic<void*> s_cache{ nullptr };
     return ResolveLayerExportCached<TFn_wtoll_l>(s_cache, ModuleName, "_wtoll_l");
 }
-[[nodiscard]] inline std::expected<std::int64_t, LoadError> Invoke_wtoll_l(const wchar_t* string, void* locale) noexcept
+[[nodiscard]] inline std::expected<long long, LoadError> Invoke_wtoll_l(const wchar_t* text, _locale_t locale) noexcept
 {
     const auto fn = Resolve_wtoll_l();
     if (!fn)
     {
         return std::unexpected{ fn.error() };
     }
-    return (*fn)(string, locale);
+    return (*fn)(text, locale);
 }
 /// @brief Dynamic wrapper for `_wunlink` (ord=2032 | minBuild=26100 | abi=ucrt_sdk_header | syswow64Ret=0B).
 using TFn_wunlink = std::int32_t(__cdecl*)(const wchar_t* fileName);
@@ -35645,21 +35650,21 @@ using TFnbsearch_s = void*(__cdecl*)(const void* key, const void* base, std::siz
     }
     return (*fn)(key, base, numOfElements, sizeOfElements, compareFunction, context);
 }
-/// @brief Dynamic wrapper for `btowc` (ord=2065 | minBuild=26100 | abi=ucrt_sdk_header | syswow64Ret=0B).
-using TFnbtowc = std::uint16_t(__cdecl*)(std::int32_t ch);
+/// @brief Decodes a byte that represents a complete character in the initial conversion state. (ord=2065 | minBuild=26100 | abi=ucrt_sdk_header | syswow64Ret=0B)
+using TFnbtowc = wint_t(__cdecl*)(int character);
 [[nodiscard]] inline std::expected<TFnbtowc, LoadError> Resolvebtowc() noexcept
 {
     static std::atomic<void*> s_cache{ nullptr };
     return ResolveLayerExportCached<TFnbtowc>(s_cache, ModuleName, "btowc");
 }
-[[nodiscard]] inline std::expected<std::uint16_t, LoadError> Invokebtowc(std::int32_t ch) noexcept
+[[nodiscard]] inline std::expected<wint_t, LoadError> Invokebtowc(int character) noexcept
 {
     const auto fn = Resolvebtowc();
     if (!fn)
     {
         return std::unexpected{ fn.error() };
     }
-    return (*fn)(ch);
+    return (*fn)(character);
 }
 /// @brief Dynamic wrapper for `c16rtomb` (ord=2066 | minBuild=26100 | abi=ucrt_sdk_header | syswow64Ret=0B).
 using TFnc16rtomb = std::size_t(__cdecl*)(char* str, char16_t c16, std::uint64_t* ps);
@@ -38352,453 +38357,453 @@ using TFnimaxdiv = std::imaxdiv_t(__cdecl*)(std::int64_t numerator, std::int64_t
     }
     return (*fn)(numerator, denominator);
 }
-/// @brief Dynamic wrapper for `is_wctype` (ord=2234 | minBuild=26100 | abi=ucrt_sdk_header | syswow64Ret=0B).
-using TFnis_wctype = std::int32_t(__cdecl*)(std::uint16_t ch, std::uint16_t type);
+/// @brief Checks a wide character against a caller-selected classification mask. (ord=2234 | minBuild=26100 | abi=ucrt_sdk_header | syswow64Ret=0B)
+using TFnis_wctype = int(__cdecl*)(wint_t wideCharacter, wctype_t classMask);
 [[nodiscard]] inline std::expected<TFnis_wctype, LoadError> Resolveis_wctype() noexcept
 {
     static std::atomic<void*> s_cache{ nullptr };
     return ResolveLayerExportCached<TFnis_wctype>(s_cache, ModuleName, "is_wctype");
 }
-[[nodiscard]] inline std::expected<std::int32_t, LoadError> Invokeis_wctype(std::uint16_t ch, std::uint16_t type) noexcept
+[[nodiscard]] inline std::expected<int, LoadError> Invokeis_wctype(wint_t wideCharacter, wctype_t classMask) noexcept
 {
     const auto fn = Resolveis_wctype();
     if (!fn)
     {
         return std::unexpected{ fn.error() };
     }
-    return (*fn)(ch, type);
+    return (*fn)(wideCharacter, classMask);
 }
-/// @brief Dynamic wrapper for `isalnum` (ord=2235 | minBuild=26100 | abi=ucrt_sdk_header | syswow64Ret=0B).
-using TFnisalnum = std::int32_t(__cdecl*)(std::int32_t ch);
+/// @brief Tests whether the narrow character is a letter or a decimal digit. (ord=2235 | minBuild=26100 | abi=ucrt_sdk_header | syswow64Ret=0B)
+using TFnisalnum = int(__cdecl*)(int character);
 [[nodiscard]] inline std::expected<TFnisalnum, LoadError> Resolveisalnum() noexcept
 {
     static std::atomic<void*> s_cache{ nullptr };
     return ResolveLayerExportCached<TFnisalnum>(s_cache, ModuleName, "isalnum");
 }
-[[nodiscard]] inline std::expected<std::int32_t, LoadError> Invokeisalnum(std::int32_t ch) noexcept
+[[nodiscard]] inline std::expected<int, LoadError> Invokeisalnum(int character) noexcept
 {
     const auto fn = Resolveisalnum();
     if (!fn)
     {
         return std::unexpected{ fn.error() };
     }
-    return (*fn)(ch);
+    return (*fn)(character);
 }
-/// @brief Dynamic wrapper for `isalpha` (ord=2236 | minBuild=26100 | abi=ucrt_sdk_header | syswow64Ret=0B).
-using TFnisalpha = std::int32_t(__cdecl*)(std::int32_t ch);
+/// @brief Tests whether the narrow character is a letter in the selected character set. (ord=2236 | minBuild=26100 | abi=ucrt_sdk_header | syswow64Ret=0B)
+using TFnisalpha = int(__cdecl*)(int character);
 [[nodiscard]] inline std::expected<TFnisalpha, LoadError> Resolveisalpha() noexcept
 {
     static std::atomic<void*> s_cache{ nullptr };
     return ResolveLayerExportCached<TFnisalpha>(s_cache, ModuleName, "isalpha");
 }
-[[nodiscard]] inline std::expected<std::int32_t, LoadError> Invokeisalpha(std::int32_t ch) noexcept
+[[nodiscard]] inline std::expected<int, LoadError> Invokeisalpha(int character) noexcept
 {
     const auto fn = Resolveisalpha();
     if (!fn)
     {
         return std::unexpected{ fn.error() };
     }
-    return (*fn)(ch);
+    return (*fn)(character);
 }
-/// @brief Dynamic wrapper for `isblank` (ord=2237 | minBuild=26100 | abi=ucrt_sdk_header | syswow64Ret=0B).
-using TFnisblank = std::int32_t(__cdecl*)(std::int32_t ch);
+/// @brief Tests whether the narrow character is a horizontal blank. (ord=2237 | minBuild=26100 | abi=ucrt_sdk_header | syswow64Ret=0B)
+using TFnisblank = int(__cdecl*)(int character);
 [[nodiscard]] inline std::expected<TFnisblank, LoadError> Resolveisblank() noexcept
 {
     static std::atomic<void*> s_cache{ nullptr };
     return ResolveLayerExportCached<TFnisblank>(s_cache, ModuleName, "isblank");
 }
-[[nodiscard]] inline std::expected<std::int32_t, LoadError> Invokeisblank(std::int32_t ch) noexcept
+[[nodiscard]] inline std::expected<int, LoadError> Invokeisblank(int character) noexcept
 {
     const auto fn = Resolveisblank();
     if (!fn)
     {
         return std::unexpected{ fn.error() };
     }
-    return (*fn)(ch);
+    return (*fn)(character);
 }
-/// @brief Dynamic wrapper for `iscntrl` (ord=2238 | minBuild=26100 | abi=ucrt_sdk_header | syswow64Ret=0B).
-using TFniscntrl = std::int32_t(__cdecl*)(std::int32_t ch);
+/// @brief Tests whether the narrow character is a control character such as a newline. (ord=2238 | minBuild=26100 | abi=ucrt_sdk_header | syswow64Ret=0B)
+using TFniscntrl = int(__cdecl*)(int character);
 [[nodiscard]] inline std::expected<TFniscntrl, LoadError> Resolveiscntrl() noexcept
 {
     static std::atomic<void*> s_cache{ nullptr };
     return ResolveLayerExportCached<TFniscntrl>(s_cache, ModuleName, "iscntrl");
 }
-[[nodiscard]] inline std::expected<std::int32_t, LoadError> Invokeiscntrl(std::int32_t ch) noexcept
+[[nodiscard]] inline std::expected<int, LoadError> Invokeiscntrl(int character) noexcept
 {
     const auto fn = Resolveiscntrl();
     if (!fn)
     {
         return std::unexpected{ fn.error() };
     }
-    return (*fn)(ch);
+    return (*fn)(character);
 }
-/// @brief Dynamic wrapper for `isdigit` (ord=2239 | minBuild=26100 | abi=ucrt_sdk_header | syswow64Ret=0B).
-using TFnisdigit = std::int32_t(__cdecl*)(std::int32_t ch);
+/// @brief Tests whether the narrow character is a decimal digit. (ord=2239 | minBuild=26100 | abi=ucrt_sdk_header | syswow64Ret=0B)
+using TFnisdigit = int(__cdecl*)(int character);
 [[nodiscard]] inline std::expected<TFnisdigit, LoadError> Resolveisdigit() noexcept
 {
     static std::atomic<void*> s_cache{ nullptr };
     return ResolveLayerExportCached<TFnisdigit>(s_cache, ModuleName, "isdigit");
 }
-[[nodiscard]] inline std::expected<std::int32_t, LoadError> Invokeisdigit(std::int32_t ch) noexcept
+[[nodiscard]] inline std::expected<int, LoadError> Invokeisdigit(int character) noexcept
 {
     const auto fn = Resolveisdigit();
     if (!fn)
     {
         return std::unexpected{ fn.error() };
     }
-    return (*fn)(ch);
+    return (*fn)(character);
 }
-/// @brief Dynamic wrapper for `isgraph` (ord=2240 | minBuild=26100 | abi=ucrt_sdk_header | syswow64Ret=0B).
-using TFnisgraph = std::int32_t(__cdecl*)(std::int32_t ch);
+/// @brief Tests whether the narrow character is a graphic character such as a visible letter, digit or punctuation mark. (ord=2240 | minBuild=26100 | abi=ucrt_sdk_header | syswow64Ret=0B)
+using TFnisgraph = int(__cdecl*)(int character);
 [[nodiscard]] inline std::expected<TFnisgraph, LoadError> Resolveisgraph() noexcept
 {
     static std::atomic<void*> s_cache{ nullptr };
     return ResolveLayerExportCached<TFnisgraph>(s_cache, ModuleName, "isgraph");
 }
-[[nodiscard]] inline std::expected<std::int32_t, LoadError> Invokeisgraph(std::int32_t ch) noexcept
+[[nodiscard]] inline std::expected<int, LoadError> Invokeisgraph(int character) noexcept
 {
     const auto fn = Resolveisgraph();
     if (!fn)
     {
         return std::unexpected{ fn.error() };
     }
-    return (*fn)(ch);
+    return (*fn)(character);
 }
-/// @brief Dynamic wrapper for `isleadbyte` (ord=2241 | minBuild=26100 | abi=ucrt_sdk_header | syswow64Ret=0B).
-using TFnisleadbyte = std::int32_t(__cdecl*)(std::int32_t ch);
+/// @brief Tests whether the byte is a lead byte that begins a double-byte character. (ord=2241 | minBuild=26100 | abi=ucrt_sdk_header | syswow64Ret=0B)
+using TFnisleadbyte = int(__cdecl*)(int byteValue);
 [[nodiscard]] inline std::expected<TFnisleadbyte, LoadError> Resolveisleadbyte() noexcept
 {
     static std::atomic<void*> s_cache{ nullptr };
     return ResolveLayerExportCached<TFnisleadbyte>(s_cache, ModuleName, "isleadbyte");
 }
-[[nodiscard]] inline std::expected<std::int32_t, LoadError> Invokeisleadbyte(std::int32_t ch) noexcept
+[[nodiscard]] inline std::expected<int, LoadError> Invokeisleadbyte(int byteValue) noexcept
 {
     const auto fn = Resolveisleadbyte();
     if (!fn)
     {
         return std::unexpected{ fn.error() };
     }
-    return (*fn)(ch);
+    return (*fn)(byteValue);
 }
-/// @brief Dynamic wrapper for `islower` (ord=2242 | minBuild=26100 | abi=ucrt_sdk_header | syswow64Ret=0B).
-using TFnislower = std::int32_t(__cdecl*)(std::int32_t ch);
+/// @brief Tests whether the narrow character is a lowercase letter. (ord=2242 | minBuild=26100 | abi=ucrt_sdk_header | syswow64Ret=0B)
+using TFnislower = int(__cdecl*)(int character);
 [[nodiscard]] inline std::expected<TFnislower, LoadError> Resolveislower() noexcept
 {
     static std::atomic<void*> s_cache{ nullptr };
     return ResolveLayerExportCached<TFnislower>(s_cache, ModuleName, "islower");
 }
-[[nodiscard]] inline std::expected<std::int32_t, LoadError> Invokeislower(std::int32_t ch) noexcept
+[[nodiscard]] inline std::expected<int, LoadError> Invokeislower(int character) noexcept
 {
     const auto fn = Resolveislower();
     if (!fn)
     {
         return std::unexpected{ fn.error() };
     }
-    return (*fn)(ch);
+    return (*fn)(character);
 }
-/// @brief Dynamic wrapper for `isprint` (ord=2243 | minBuild=26100 | abi=ucrt_sdk_header | syswow64Ret=0B).
-using TFnisprint = std::int32_t(__cdecl*)(std::int32_t ch);
+/// @brief Tests whether the narrow character is a printable character, including a space. (ord=2243 | minBuild=26100 | abi=ucrt_sdk_header | syswow64Ret=0B)
+using TFnisprint = int(__cdecl*)(int character);
 [[nodiscard]] inline std::expected<TFnisprint, LoadError> Resolveisprint() noexcept
 {
     static std::atomic<void*> s_cache{ nullptr };
     return ResolveLayerExportCached<TFnisprint>(s_cache, ModuleName, "isprint");
 }
-[[nodiscard]] inline std::expected<std::int32_t, LoadError> Invokeisprint(std::int32_t ch) noexcept
+[[nodiscard]] inline std::expected<int, LoadError> Invokeisprint(int character) noexcept
 {
     const auto fn = Resolveisprint();
     if (!fn)
     {
         return std::unexpected{ fn.error() };
     }
-    return (*fn)(ch);
+    return (*fn)(character);
 }
-/// @brief Dynamic wrapper for `ispunct` (ord=2244 | minBuild=26100 | abi=ucrt_sdk_header | syswow64Ret=0B).
-using TFnispunct = std::int32_t(__cdecl*)(std::int32_t ch);
+/// @brief Tests whether the narrow character is punctuation rather than a letter, digit or space. (ord=2244 | minBuild=26100 | abi=ucrt_sdk_header | syswow64Ret=0B)
+using TFnispunct = int(__cdecl*)(int character);
 [[nodiscard]] inline std::expected<TFnispunct, LoadError> Resolveispunct() noexcept
 {
     static std::atomic<void*> s_cache{ nullptr };
     return ResolveLayerExportCached<TFnispunct>(s_cache, ModuleName, "ispunct");
 }
-[[nodiscard]] inline std::expected<std::int32_t, LoadError> Invokeispunct(std::int32_t ch) noexcept
+[[nodiscard]] inline std::expected<int, LoadError> Invokeispunct(int character) noexcept
 {
     const auto fn = Resolveispunct();
     if (!fn)
     {
         return std::unexpected{ fn.error() };
     }
-    return (*fn)(ch);
+    return (*fn)(character);
 }
-/// @brief Dynamic wrapper for `isspace` (ord=2245 | minBuild=26100 | abi=ucrt_sdk_header | syswow64Ret=0B).
-using TFnisspace = std::int32_t(__cdecl*)(std::int32_t ch);
+/// @brief Tests whether the narrow character is white space, including a tab, carriage return or newline. (ord=2245 | minBuild=26100 | abi=ucrt_sdk_header | syswow64Ret=0B)
+using TFnisspace = int(__cdecl*)(int character);
 [[nodiscard]] inline std::expected<TFnisspace, LoadError> Resolveisspace() noexcept
 {
     static std::atomic<void*> s_cache{ nullptr };
     return ResolveLayerExportCached<TFnisspace>(s_cache, ModuleName, "isspace");
 }
-[[nodiscard]] inline std::expected<std::int32_t, LoadError> Invokeisspace(std::int32_t ch) noexcept
+[[nodiscard]] inline std::expected<int, LoadError> Invokeisspace(int character) noexcept
 {
     const auto fn = Resolveisspace();
     if (!fn)
     {
         return std::unexpected{ fn.error() };
     }
-    return (*fn)(ch);
+    return (*fn)(character);
 }
-/// @brief Dynamic wrapper for `isupper` (ord=2246 | minBuild=26100 | abi=ucrt_sdk_header | syswow64Ret=0B).
-using TFnisupper = std::int32_t(__cdecl*)(std::int32_t ch);
+/// @brief Tests whether the narrow character is an uppercase letter. (ord=2246 | minBuild=26100 | abi=ucrt_sdk_header | syswow64Ret=0B)
+using TFnisupper = int(__cdecl*)(int character);
 [[nodiscard]] inline std::expected<TFnisupper, LoadError> Resolveisupper() noexcept
 {
     static std::atomic<void*> s_cache{ nullptr };
     return ResolveLayerExportCached<TFnisupper>(s_cache, ModuleName, "isupper");
 }
-[[nodiscard]] inline std::expected<std::int32_t, LoadError> Invokeisupper(std::int32_t ch) noexcept
+[[nodiscard]] inline std::expected<int, LoadError> Invokeisupper(int character) noexcept
 {
     const auto fn = Resolveisupper();
     if (!fn)
     {
         return std::unexpected{ fn.error() };
     }
-    return (*fn)(ch);
+    return (*fn)(character);
 }
-/// @brief Dynamic wrapper for `iswalnum` (ord=2247 | minBuild=26100 | abi=ucrt_sdk_header | syswow64Ret=0B).
-using TFniswalnum = std::int32_t(__cdecl*)(std::uint16_t ch);
+/// @brief Tests whether the wide character is a letter or a decimal digit. (ord=2247 | minBuild=26100 | abi=ucrt_sdk_header | syswow64Ret=0B)
+using TFniswalnum = int(__cdecl*)(wint_t wideCharacter);
 [[nodiscard]] inline std::expected<TFniswalnum, LoadError> Resolveiswalnum() noexcept
 {
     static std::atomic<void*> s_cache{ nullptr };
     return ResolveLayerExportCached<TFniswalnum>(s_cache, ModuleName, "iswalnum");
 }
-[[nodiscard]] inline std::expected<std::int32_t, LoadError> Invokeiswalnum(std::uint16_t ch) noexcept
+[[nodiscard]] inline std::expected<int, LoadError> Invokeiswalnum(wint_t wideCharacter) noexcept
 {
     const auto fn = Resolveiswalnum();
     if (!fn)
     {
         return std::unexpected{ fn.error() };
     }
-    return (*fn)(ch);
+    return (*fn)(wideCharacter);
 }
-/// @brief Dynamic wrapper for `iswalpha` (ord=2248 | minBuild=26100 | abi=ucrt_sdk_header | syswow64Ret=0B).
-using TFniswalpha = std::int32_t(__cdecl*)(std::uint16_t ch);
+/// @brief Tests whether the wide character is a letter in the selected character set. (ord=2248 | minBuild=26100 | abi=ucrt_sdk_header | syswow64Ret=0B)
+using TFniswalpha = int(__cdecl*)(wint_t wideCharacter);
 [[nodiscard]] inline std::expected<TFniswalpha, LoadError> Resolveiswalpha() noexcept
 {
     static std::atomic<void*> s_cache{ nullptr };
     return ResolveLayerExportCached<TFniswalpha>(s_cache, ModuleName, "iswalpha");
 }
-[[nodiscard]] inline std::expected<std::int32_t, LoadError> Invokeiswalpha(std::uint16_t ch) noexcept
+[[nodiscard]] inline std::expected<int, LoadError> Invokeiswalpha(wint_t wideCharacter) noexcept
 {
     const auto fn = Resolveiswalpha();
     if (!fn)
     {
         return std::unexpected{ fn.error() };
     }
-    return (*fn)(ch);
+    return (*fn)(wideCharacter);
 }
-/// @brief Dynamic wrapper for `iswascii` (ord=2249 | minBuild=26100 | abi=ucrt_sdk_header | syswow64Ret=0B).
-using TFniswascii = std::int32_t(__cdecl*)(std::uint16_t ch);
+/// @brief Tests whether the wide character is in the seven-bit ASCII range from 0 through 127. (ord=2249 | minBuild=26100 | abi=ucrt_sdk_header | syswow64Ret=0B)
+using TFniswascii = int(__cdecl*)(wint_t code);
 [[nodiscard]] inline std::expected<TFniswascii, LoadError> Resolveiswascii() noexcept
 {
     static std::atomic<void*> s_cache{ nullptr };
     return ResolveLayerExportCached<TFniswascii>(s_cache, ModuleName, "iswascii");
 }
-[[nodiscard]] inline std::expected<std::int32_t, LoadError> Invokeiswascii(std::uint16_t ch) noexcept
+[[nodiscard]] inline std::expected<int, LoadError> Invokeiswascii(wint_t code) noexcept
 {
     const auto fn = Resolveiswascii();
     if (!fn)
     {
         return std::unexpected{ fn.error() };
     }
-    return (*fn)(ch);
+    return (*fn)(code);
 }
-/// @brief Dynamic wrapper for `iswblank` (ord=2250 | minBuild=26100 | abi=ucrt_sdk_header | syswow64Ret=0B).
-using TFniswblank = std::int32_t(__cdecl*)(std::uint16_t ch);
+/// @brief Tests whether the wide character is a horizontal blank. (ord=2250 | minBuild=26100 | abi=ucrt_sdk_header | syswow64Ret=0B)
+using TFniswblank = int(__cdecl*)(wint_t wideCharacter);
 [[nodiscard]] inline std::expected<TFniswblank, LoadError> Resolveiswblank() noexcept
 {
     static std::atomic<void*> s_cache{ nullptr };
     return ResolveLayerExportCached<TFniswblank>(s_cache, ModuleName, "iswblank");
 }
-[[nodiscard]] inline std::expected<std::int32_t, LoadError> Invokeiswblank(std::uint16_t ch) noexcept
+[[nodiscard]] inline std::expected<int, LoadError> Invokeiswblank(wint_t wideCharacter) noexcept
 {
     const auto fn = Resolveiswblank();
     if (!fn)
     {
         return std::unexpected{ fn.error() };
     }
-    return (*fn)(ch);
+    return (*fn)(wideCharacter);
 }
-/// @brief Dynamic wrapper for `iswcntrl` (ord=2251 | minBuild=26100 | abi=ucrt_sdk_header | syswow64Ret=0B).
-using TFniswcntrl = std::int32_t(__cdecl*)(std::uint16_t ch);
+/// @brief Tests whether the wide character is a control character such as a newline. (ord=2251 | minBuild=26100 | abi=ucrt_sdk_header | syswow64Ret=0B)
+using TFniswcntrl = int(__cdecl*)(wint_t wideCharacter);
 [[nodiscard]] inline std::expected<TFniswcntrl, LoadError> Resolveiswcntrl() noexcept
 {
     static std::atomic<void*> s_cache{ nullptr };
     return ResolveLayerExportCached<TFniswcntrl>(s_cache, ModuleName, "iswcntrl");
 }
-[[nodiscard]] inline std::expected<std::int32_t, LoadError> Invokeiswcntrl(std::uint16_t ch) noexcept
+[[nodiscard]] inline std::expected<int, LoadError> Invokeiswcntrl(wint_t wideCharacter) noexcept
 {
     const auto fn = Resolveiswcntrl();
     if (!fn)
     {
         return std::unexpected{ fn.error() };
     }
-    return (*fn)(ch);
+    return (*fn)(wideCharacter);
 }
-/// @brief Dynamic wrapper for `iswctype` (ord=2252 | minBuild=26100 | abi=ucrt_sdk_header | syswow64Ret=0B).
-using TFniswctype = std::int32_t(__cdecl*)(std::uint16_t ch, std::uint16_t type);
+/// @brief Checks a wide character against a caller-selected classification mask. (ord=2252 | minBuild=26100 | abi=ucrt_sdk_header | syswow64Ret=0B)
+using TFniswctype = int(__cdecl*)(wint_t wideCharacter, wctype_t classMask);
 [[nodiscard]] inline std::expected<TFniswctype, LoadError> Resolveiswctype() noexcept
 {
     static std::atomic<void*> s_cache{ nullptr };
     return ResolveLayerExportCached<TFniswctype>(s_cache, ModuleName, "iswctype");
 }
-[[nodiscard]] inline std::expected<std::int32_t, LoadError> Invokeiswctype(std::uint16_t ch, std::uint16_t type) noexcept
+[[nodiscard]] inline std::expected<int, LoadError> Invokeiswctype(wint_t wideCharacter, wctype_t classMask) noexcept
 {
     const auto fn = Resolveiswctype();
     if (!fn)
     {
         return std::unexpected{ fn.error() };
     }
-    return (*fn)(ch, type);
+    return (*fn)(wideCharacter, classMask);
 }
-/// @brief Dynamic wrapper for `iswdigit` (ord=2253 | minBuild=26100 | abi=ucrt_sdk_header | syswow64Ret=0B).
-using TFniswdigit = std::int32_t(__cdecl*)(std::uint16_t ch);
+/// @brief Tests whether the wide character is a decimal digit. (ord=2253 | minBuild=26100 | abi=ucrt_sdk_header | syswow64Ret=0B)
+using TFniswdigit = int(__cdecl*)(wint_t wideCharacter);
 [[nodiscard]] inline std::expected<TFniswdigit, LoadError> Resolveiswdigit() noexcept
 {
     static std::atomic<void*> s_cache{ nullptr };
     return ResolveLayerExportCached<TFniswdigit>(s_cache, ModuleName, "iswdigit");
 }
-[[nodiscard]] inline std::expected<std::int32_t, LoadError> Invokeiswdigit(std::uint16_t ch) noexcept
+[[nodiscard]] inline std::expected<int, LoadError> Invokeiswdigit(wint_t wideCharacter) noexcept
 {
     const auto fn = Resolveiswdigit();
     if (!fn)
     {
         return std::unexpected{ fn.error() };
     }
-    return (*fn)(ch);
+    return (*fn)(wideCharacter);
 }
-/// @brief Dynamic wrapper for `iswgraph` (ord=2254 | minBuild=26100 | abi=ucrt_sdk_header | syswow64Ret=0B).
-using TFniswgraph = std::int32_t(__cdecl*)(std::uint16_t ch);
+/// @brief Tests whether the wide character is a graphic character such as a visible letter, digit or punctuation mark. (ord=2254 | minBuild=26100 | abi=ucrt_sdk_header | syswow64Ret=0B)
+using TFniswgraph = int(__cdecl*)(wint_t wideCharacter);
 [[nodiscard]] inline std::expected<TFniswgraph, LoadError> Resolveiswgraph() noexcept
 {
     static std::atomic<void*> s_cache{ nullptr };
     return ResolveLayerExportCached<TFniswgraph>(s_cache, ModuleName, "iswgraph");
 }
-[[nodiscard]] inline std::expected<std::int32_t, LoadError> Invokeiswgraph(std::uint16_t ch) noexcept
+[[nodiscard]] inline std::expected<int, LoadError> Invokeiswgraph(wint_t wideCharacter) noexcept
 {
     const auto fn = Resolveiswgraph();
     if (!fn)
     {
         return std::unexpected{ fn.error() };
     }
-    return (*fn)(ch);
+    return (*fn)(wideCharacter);
 }
-/// @brief Dynamic wrapper for `iswlower` (ord=2255 | minBuild=26100 | abi=ucrt_sdk_header | syswow64Ret=0B).
-using TFniswlower = std::int32_t(__cdecl*)(std::uint16_t ch);
+/// @brief Tests whether the wide character is a lowercase letter. (ord=2255 | minBuild=26100 | abi=ucrt_sdk_header | syswow64Ret=0B)
+using TFniswlower = int(__cdecl*)(wint_t wideCharacter);
 [[nodiscard]] inline std::expected<TFniswlower, LoadError> Resolveiswlower() noexcept
 {
     static std::atomic<void*> s_cache{ nullptr };
     return ResolveLayerExportCached<TFniswlower>(s_cache, ModuleName, "iswlower");
 }
-[[nodiscard]] inline std::expected<std::int32_t, LoadError> Invokeiswlower(std::uint16_t ch) noexcept
+[[nodiscard]] inline std::expected<int, LoadError> Invokeiswlower(wint_t wideCharacter) noexcept
 {
     const auto fn = Resolveiswlower();
     if (!fn)
     {
         return std::unexpected{ fn.error() };
     }
-    return (*fn)(ch);
+    return (*fn)(wideCharacter);
 }
-/// @brief Dynamic wrapper for `iswprint` (ord=2256 | minBuild=26100 | abi=ucrt_sdk_header | syswow64Ret=0B).
-using TFniswprint = std::int32_t(__cdecl*)(std::uint16_t ch);
+/// @brief Tests whether the wide character is a printable character, including a space. (ord=2256 | minBuild=26100 | abi=ucrt_sdk_header | syswow64Ret=0B)
+using TFniswprint = int(__cdecl*)(wint_t wideCharacter);
 [[nodiscard]] inline std::expected<TFniswprint, LoadError> Resolveiswprint() noexcept
 {
     static std::atomic<void*> s_cache{ nullptr };
     return ResolveLayerExportCached<TFniswprint>(s_cache, ModuleName, "iswprint");
 }
-[[nodiscard]] inline std::expected<std::int32_t, LoadError> Invokeiswprint(std::uint16_t ch) noexcept
+[[nodiscard]] inline std::expected<int, LoadError> Invokeiswprint(wint_t wideCharacter) noexcept
 {
     const auto fn = Resolveiswprint();
     if (!fn)
     {
         return std::unexpected{ fn.error() };
     }
-    return (*fn)(ch);
+    return (*fn)(wideCharacter);
 }
-/// @brief Dynamic wrapper for `iswpunct` (ord=2257 | minBuild=26100 | abi=ucrt_sdk_header | syswow64Ret=0B).
-using TFniswpunct = std::int32_t(__cdecl*)(std::uint16_t ch);
+/// @brief Tests whether the wide character is punctuation rather than a letter, digit or space. (ord=2257 | minBuild=26100 | abi=ucrt_sdk_header | syswow64Ret=0B)
+using TFniswpunct = int(__cdecl*)(wint_t wideCharacter);
 [[nodiscard]] inline std::expected<TFniswpunct, LoadError> Resolveiswpunct() noexcept
 {
     static std::atomic<void*> s_cache{ nullptr };
     return ResolveLayerExportCached<TFniswpunct>(s_cache, ModuleName, "iswpunct");
 }
-[[nodiscard]] inline std::expected<std::int32_t, LoadError> Invokeiswpunct(std::uint16_t ch) noexcept
+[[nodiscard]] inline std::expected<int, LoadError> Invokeiswpunct(wint_t wideCharacter) noexcept
 {
     const auto fn = Resolveiswpunct();
     if (!fn)
     {
         return std::unexpected{ fn.error() };
     }
-    return (*fn)(ch);
+    return (*fn)(wideCharacter);
 }
-/// @brief Dynamic wrapper for `iswspace` (ord=2258 | minBuild=26100 | abi=ucrt_sdk_header | syswow64Ret=0B).
-using TFniswspace = std::int32_t(__cdecl*)(std::uint16_t ch);
+/// @brief Tests whether the wide character is white space, including a tab, carriage return or newline. (ord=2258 | minBuild=26100 | abi=ucrt_sdk_header | syswow64Ret=0B)
+using TFniswspace = int(__cdecl*)(wint_t wideCharacter);
 [[nodiscard]] inline std::expected<TFniswspace, LoadError> Resolveiswspace() noexcept
 {
     static std::atomic<void*> s_cache{ nullptr };
     return ResolveLayerExportCached<TFniswspace>(s_cache, ModuleName, "iswspace");
 }
-[[nodiscard]] inline std::expected<std::int32_t, LoadError> Invokeiswspace(std::uint16_t ch) noexcept
+[[nodiscard]] inline std::expected<int, LoadError> Invokeiswspace(wint_t wideCharacter) noexcept
 {
     const auto fn = Resolveiswspace();
     if (!fn)
     {
         return std::unexpected{ fn.error() };
     }
-    return (*fn)(ch);
+    return (*fn)(wideCharacter);
 }
-/// @brief Dynamic wrapper for `iswupper` (ord=2259 | minBuild=26100 | abi=ucrt_sdk_header | syswow64Ret=0B).
-using TFniswupper = std::int32_t(__cdecl*)(std::uint16_t ch);
+/// @brief Tests whether the wide character is an uppercase letter. (ord=2259 | minBuild=26100 | abi=ucrt_sdk_header | syswow64Ret=0B)
+using TFniswupper = int(__cdecl*)(wint_t wideCharacter);
 [[nodiscard]] inline std::expected<TFniswupper, LoadError> Resolveiswupper() noexcept
 {
     static std::atomic<void*> s_cache{ nullptr };
     return ResolveLayerExportCached<TFniswupper>(s_cache, ModuleName, "iswupper");
 }
-[[nodiscard]] inline std::expected<std::int32_t, LoadError> Invokeiswupper(std::uint16_t ch) noexcept
+[[nodiscard]] inline std::expected<int, LoadError> Invokeiswupper(wint_t wideCharacter) noexcept
 {
     const auto fn = Resolveiswupper();
     if (!fn)
     {
         return std::unexpected{ fn.error() };
     }
-    return (*fn)(ch);
+    return (*fn)(wideCharacter);
 }
-/// @brief Dynamic wrapper for `iswxdigit` (ord=2260 | minBuild=26100 | abi=ucrt_sdk_header | syswow64Ret=0B).
-using TFniswxdigit = std::int32_t(__cdecl*)(std::uint16_t ch);
+/// @brief Tests whether the wide character is a hexadecimal digit from 0 through 9, A through F or a through f. (ord=2260 | minBuild=26100 | abi=ucrt_sdk_header | syswow64Ret=0B)
+using TFniswxdigit = int(__cdecl*)(wint_t wideCharacter);
 [[nodiscard]] inline std::expected<TFniswxdigit, LoadError> Resolveiswxdigit() noexcept
 {
     static std::atomic<void*> s_cache{ nullptr };
     return ResolveLayerExportCached<TFniswxdigit>(s_cache, ModuleName, "iswxdigit");
 }
-[[nodiscard]] inline std::expected<std::int32_t, LoadError> Invokeiswxdigit(std::uint16_t ch) noexcept
+[[nodiscard]] inline std::expected<int, LoadError> Invokeiswxdigit(wint_t wideCharacter) noexcept
 {
     const auto fn = Resolveiswxdigit();
     if (!fn)
     {
         return std::unexpected{ fn.error() };
     }
-    return (*fn)(ch);
+    return (*fn)(wideCharacter);
 }
-/// @brief Dynamic wrapper for `isxdigit` (ord=2261 | minBuild=26100 | abi=ucrt_sdk_header | syswow64Ret=0B).
-using TFnisxdigit = std::int32_t(__cdecl*)(std::int32_t ch);
+/// @brief Tests whether the narrow character is a hexadecimal digit from 0 through 9, A through F or a through f. (ord=2261 | minBuild=26100 | abi=ucrt_sdk_header | syswow64Ret=0B)
+using TFnisxdigit = int(__cdecl*)(int character);
 [[nodiscard]] inline std::expected<TFnisxdigit, LoadError> Resolveisxdigit() noexcept
 {
     static std::atomic<void*> s_cache{ nullptr };
     return ResolveLayerExportCached<TFnisxdigit>(s_cache, ModuleName, "isxdigit");
 }
-[[nodiscard]] inline std::expected<std::int32_t, LoadError> Invokeisxdigit(std::int32_t ch) noexcept
+[[nodiscard]] inline std::expected<int, LoadError> Invokeisxdigit(int character) noexcept
 {
     const auto fn = Resolveisxdigit();
     if (!fn)
     {
         return std::unexpected{ fn.error() };
     }
-    return (*fn)(ch);
+    return (*fn)(character);
 }
 /// @brief Dynamic wrapper for `labs` (ord=2262 | minBuild=26100 | abi=ucrt_sdk_header | syswow64Ret=0B).
 using TFnlabs = std::int32_t(__cdecl*)(std::int32_t xValue);
@@ -39024,14 +39029,14 @@ using TFnllroundl = std::int64_t(__cdecl*)(double number);
     }
     return (*fn)(number);
 }
-/// @brief Dynamic wrapper for `localeconv` (ord=2276 | minBuild=26100 | abi=ucrt_sdk_header | syswow64Ret=0B).
-using TFnlocaleconv = void*(__cdecl*)();
+/// @brief Reads numeric punctuation, grouping, currency symbols and monetary formatting for the current CRT locale. (ord=2276 | minBuild=26100 | abi=ucrt_sdk_header | syswow64Ret=0B)
+using TFnlocaleconv = lconv*(__cdecl*)();
 [[nodiscard]] inline std::expected<TFnlocaleconv, LoadError> Resolvelocaleconv() noexcept
 {
     static std::atomic<void*> s_cache{ nullptr };
     return ResolveLayerExportCached<TFnlocaleconv>(s_cache, ModuleName, "localeconv");
 }
-[[nodiscard]] inline std::expected<void*, LoadError> Invokelocaleconv() noexcept
+[[nodiscard]] inline std::expected<lconv*, LoadError> Invokelocaleconv() noexcept
 {
     const auto fn = Resolvelocaleconv();
     if (!fn)
@@ -41481,85 +41486,85 @@ using TFntmpnam_s = std::int32_t(__cdecl*)(char* buffer, std::size_t size);
     }
     return (*fn)(buffer, size);
 }
-/// @brief Dynamic wrapper for `tolower` (ord=2429 | minBuild=26100 | abi=ucrt_sdk_header | syswow64Ret=0B).
-using TFntolower = std::int32_t(__cdecl*)(std::int32_t ch);
+/// @brief Converts an uppercase byte to its lowercase counterpart in the character table. (ord=2429 | minBuild=26100 | abi=ucrt_sdk_header | syswow64Ret=0B)
+using TFntolower = int(__cdecl*)(int character);
 [[nodiscard]] inline std::expected<TFntolower, LoadError> Resolvetolower() noexcept
 {
     static std::atomic<void*> s_cache{ nullptr };
     return ResolveLayerExportCached<TFntolower>(s_cache, ModuleName, "tolower");
 }
-[[nodiscard]] inline std::expected<std::int32_t, LoadError> Invoketolower(std::int32_t ch) noexcept
+[[nodiscard]] inline std::expected<int, LoadError> Invoketolower(int character) noexcept
 {
     const auto fn = Resolvetolower();
     if (!fn)
     {
         return std::unexpected{ fn.error() };
     }
-    return (*fn)(ch);
+    return (*fn)(character);
 }
-/// @brief Dynamic wrapper for `toupper` (ord=2430 | minBuild=26100 | abi=ucrt_sdk_header | syswow64Ret=0B).
-using TFntoupper = std::int32_t(__cdecl*)(std::int32_t ch);
+/// @brief Converts a lowercase byte to its uppercase counterpart in the character table. (ord=2430 | minBuild=26100 | abi=ucrt_sdk_header | syswow64Ret=0B)
+using TFntoupper = int(__cdecl*)(int character);
 [[nodiscard]] inline std::expected<TFntoupper, LoadError> Resolvetoupper() noexcept
 {
     static std::atomic<void*> s_cache{ nullptr };
     return ResolveLayerExportCached<TFntoupper>(s_cache, ModuleName, "toupper");
 }
-[[nodiscard]] inline std::expected<std::int32_t, LoadError> Invoketoupper(std::int32_t ch) noexcept
+[[nodiscard]] inline std::expected<int, LoadError> Invoketoupper(int character) noexcept
 {
     const auto fn = Resolvetoupper();
     if (!fn)
     {
         return std::unexpected{ fn.error() };
     }
-    return (*fn)(ch);
+    return (*fn)(character);
 }
-/// @brief Dynamic wrapper for `towctrans` (ord=2431 | minBuild=26100 | abi=ucrt_sdk_header | syswow64Ret=0B).
-using TFntowctrans = std::uint16_t(__cdecl*)(std::uint16_t c, std::uint16_t value);
+/// @brief Applies a named case mapping to a wide character using a descriptor obtained from wctrans. (ord=2431 | minBuild=26100 | abi=ucrt_sdk_header | syswow64Ret=0B)
+using TFntowctrans = wint_t(__cdecl*)(wint_t wideCharacter, wctrans_t transformation);
 [[nodiscard]] inline std::expected<TFntowctrans, LoadError> Resolvetowctrans() noexcept
 {
     static std::atomic<void*> s_cache{ nullptr };
     return ResolveLayerExportCached<TFntowctrans>(s_cache, ModuleName, "towctrans");
 }
-[[nodiscard]] inline std::expected<std::uint16_t, LoadError> Invoketowctrans(std::uint16_t c, std::uint16_t value) noexcept
+[[nodiscard]] inline std::expected<wint_t, LoadError> Invoketowctrans(wint_t wideCharacter, wctrans_t transformation) noexcept
 {
     const auto fn = Resolvetowctrans();
     if (!fn)
     {
         return std::unexpected{ fn.error() };
     }
-    return (*fn)(c, value);
+    return (*fn)(wideCharacter, transformation);
 }
-/// @brief Dynamic wrapper for `towlower` (ord=2432 | minBuild=26100 | abi=ucrt_sdk_header | syswow64Ret=0B).
-using TFntowlower = std::uint16_t(__cdecl*)(std::uint16_t ch);
+/// @brief Converts a wide uppercase letter to the lowercase form selected by the locale. (ord=2432 | minBuild=26100 | abi=ucrt_sdk_header | syswow64Ret=0B)
+using TFntowlower = wint_t(__cdecl*)(wint_t wideCharacter);
 [[nodiscard]] inline std::expected<TFntowlower, LoadError> Resolvetowlower() noexcept
 {
     static std::atomic<void*> s_cache{ nullptr };
     return ResolveLayerExportCached<TFntowlower>(s_cache, ModuleName, "towlower");
 }
-[[nodiscard]] inline std::expected<std::uint16_t, LoadError> Invoketowlower(std::uint16_t ch) noexcept
+[[nodiscard]] inline std::expected<wint_t, LoadError> Invoketowlower(wint_t wideCharacter) noexcept
 {
     const auto fn = Resolvetowlower();
     if (!fn)
     {
         return std::unexpected{ fn.error() };
     }
-    return (*fn)(ch);
+    return (*fn)(wideCharacter);
 }
-/// @brief Dynamic wrapper for `towupper` (ord=2433 | minBuild=26100 | abi=ucrt_sdk_header | syswow64Ret=0B).
-using TFntowupper = std::uint16_t(__cdecl*)(std::uint16_t ch);
+/// @brief Converts a wide lowercase letter to the uppercase form selected by the locale. (ord=2433 | minBuild=26100 | abi=ucrt_sdk_header | syswow64Ret=0B)
+using TFntowupper = wint_t(__cdecl*)(wint_t wideCharacter);
 [[nodiscard]] inline std::expected<TFntowupper, LoadError> Resolvetowupper() noexcept
 {
     static std::atomic<void*> s_cache{ nullptr };
     return ResolveLayerExportCached<TFntowupper>(s_cache, ModuleName, "towupper");
 }
-[[nodiscard]] inline std::expected<std::uint16_t, LoadError> Invoketowupper(std::uint16_t ch) noexcept
+[[nodiscard]] inline std::expected<wint_t, LoadError> Invoketowupper(wint_t wideCharacter) noexcept
 {
     const auto fn = Resolvetowupper();
     if (!fn)
     {
         return std::unexpected{ fn.error() };
     }
-    return (*fn)(ch);
+    return (*fn)(wideCharacter);
 }
 /// @brief Rounds the argument toward zero. (ord=2434 | minBuild=26100 | abi=ucrt_sdk_header | syswow64Ret=0B)
 using TFntrunc = double(__cdecl*)(double number);
@@ -42266,21 +42271,21 @@ using TFnwcsxfrm = std::size_t(__cdecl*)(wchar_t* destination, const wchar_t* so
     }
     return (*fn)(destination, source, maxCount);
 }
-/// @brief Official Microsoft Build 26340 PDB LF_FUNC_ID (ucrtbased.pdb). (ord=2478 | minBuild=26100 | abi=pdb_ipi_verified | syswow64Ret=0B)
-using TFnwctob = std::int32_t(__cdecl*)(std::uint16_t WCh);
+/// @brief Encodes a wide character when it fits in one byte in the initial conversion state. (ord=2478 | minBuild=26100 | abi=pdb_ipi_verified | syswow64Ret=0B)
+using TFnwctob = int(__cdecl*)(wint_t wideCharacter);
 [[nodiscard]] inline std::expected<TFnwctob, LoadError> Resolvewctob() noexcept
 {
     static std::atomic<void*> s_cache{ nullptr };
     return ResolveLayerExportCached<TFnwctob>(s_cache, ModuleName, "wctob");
 }
-[[nodiscard]] inline std::expected<std::int32_t, LoadError> Invokewctob(std::uint16_t WCh) noexcept
+[[nodiscard]] inline std::expected<int, LoadError> Invokewctob(wint_t wideCharacter) noexcept
 {
     const auto fn = Resolvewctob();
     if (!fn)
     {
         return std::unexpected{ fn.error() };
     }
-    return (*fn)(WCh);
+    return (*fn)(wideCharacter);
 }
 /// @brief Official Microsoft Build 26340 PDB LF_FUNC_ID (ucrtbased.pdb). (ord=2479 | minBuild=26100 | abi=pdb_ipi_verified | syswow64Ret=0B)
 using TFnwctomb = std::int32_t(__cdecl*)(char* buffer, wchar_t WCh);
@@ -42314,37 +42319,37 @@ using TFnwctomb_s = std::int32_t(__cdecl*)(std::int32_t* sizeConverted, char* mb
     }
     return (*fn)(sizeConverted, mbCh, sizeInBytes, WCh);
 }
-/// @brief Dynamic wrapper for `wctrans` (ord=2481 | minBuild=26100 | abi=ucrt_sdk_header | syswow64Ret=0B).
-using TFnwctrans = std::uint16_t(__cdecl*)(const char* name);
+/// @brief Looks up a named wide-character case transformation for use by towctrans. (ord=2481 | minBuild=26100 | abi=ucrt_sdk_header | syswow64Ret=0B)
+using TFnwctrans = wctrans_t(__cdecl*)(const char* propertyName);
 [[nodiscard]] inline std::expected<TFnwctrans, LoadError> Resolvewctrans() noexcept
 {
     static std::atomic<void*> s_cache{ nullptr };
     return ResolveLayerExportCached<TFnwctrans>(s_cache, ModuleName, "wctrans");
 }
-[[nodiscard]] inline std::expected<std::uint16_t, LoadError> Invokewctrans(const char* name) noexcept
+[[nodiscard]] inline std::expected<wctrans_t, LoadError> Invokewctrans(const char* propertyName) noexcept
 {
     const auto fn = Resolvewctrans();
     if (!fn)
     {
         return std::unexpected{ fn.error() };
     }
-    return (*fn)(name);
+    return (*fn)(propertyName);
 }
-/// @brief Dynamic wrapper for `wctype` (ord=2482 | minBuild=26100 | abi=ucrt_sdk_header | syswow64Ret=0B).
-using TFnwctype = std::uint16_t(__cdecl*)(const char* name);
+/// @brief Looks up a named wide-character classification for use by iswctype. (ord=2482 | minBuild=26100 | abi=ucrt_sdk_header | syswow64Ret=0B)
+using TFnwctype = wctype_t(__cdecl*)(const char* propertyName);
 [[nodiscard]] inline std::expected<TFnwctype, LoadError> Resolvewctype() noexcept
 {
     static std::atomic<void*> s_cache{ nullptr };
     return ResolveLayerExportCached<TFnwctype>(s_cache, ModuleName, "wctype");
 }
-[[nodiscard]] inline std::expected<std::uint16_t, LoadError> Invokewctype(const char* name) noexcept
+[[nodiscard]] inline std::expected<wctype_t, LoadError> Invokewctype(const char* propertyName) noexcept
 {
     const auto fn = Resolvewctype();
     if (!fn)
     {
         return std::unexpected{ fn.error() };
     }
-    return (*fn)(name);
+    return (*fn)(propertyName);
 }
 /// @brief Dynamic wrapper for `wmemcpy_s` (ord=2483 | minBuild=26100 | abi=ucrt_sdk_header | syswow64Ret=0B).
 using TFnwmemcpy_s = std::int32_t(__cdecl*)(wchar_t* firstStr, std::size_t n1, const wchar_t* secondStr, std::size_t count);

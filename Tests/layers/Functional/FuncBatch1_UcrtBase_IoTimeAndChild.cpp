@@ -70,12 +70,12 @@ std::string WideToAnsi(const std::wstring& wide)
 
 std::int32_t CallVsprintfA(
     std::expected<std::int32_t, CbNt::LoadError> (*fn)(
-        std::uint64_t, char*, std::size_t, const char*, void*, char*) noexcept,
+        std::uint64_t, char*, std::size_t, const char*, _locale_t, std::va_list) noexcept,
     std::uint64_t opts,
     char* buf,
     std::size_t cnt,
     const char* fmt,
-    void* loc,
+    _locale_t loc,
     ...)
 {
     std::va_list ap{};
@@ -87,13 +87,13 @@ std::int32_t CallVsprintfA(
 
 std::int32_t CallVsnprintfSA(
     std::expected<std::int32_t, CbNt::LoadError> (*fn)(
-        std::uint64_t, char*, std::size_t, std::size_t, const char*, void*, char*) noexcept,
+        std::uint64_t, char*, std::size_t, std::size_t, const char*, _locale_t, std::va_list) noexcept,
     std::uint64_t opts,
     char* buf,
     std::size_t cnt,
     std::size_t maxCnt,
     const char* fmt,
-    void* loc,
+    _locale_t loc,
     ...)
 {
     std::va_list ap{};
@@ -105,12 +105,12 @@ std::int32_t CallVsnprintfSA(
 
 std::int32_t CallVsscanfA(
     std::expected<std::int32_t, CbNt::LoadError> (*fn)(
-        std::uint64_t, const char*, std::size_t, const char*, void*, char*) noexcept,
+        std::uint64_t, const char*, std::size_t, const char*, _locale_t, std::va_list) noexcept,
     std::uint64_t opts,
     const char* src,
     std::size_t cnt,
     const char* fmt,
-    void* loc,
+    _locale_t loc,
     ...)
 {
     std::va_list ap{};
@@ -122,11 +122,11 @@ std::int32_t CallVsscanfA(
 
 std::int32_t CallVfprintfA(
     std::expected<std::int32_t, CbNt::LoadError> (*fn)(
-        std::uint64_t, FILE*, const char*, void*, char*) noexcept,
+        std::uint64_t, FILE*, const char*, _locale_t, std::va_list) noexcept,
     std::uint64_t opts,
     FILE* fp,
     const char* fmt,
-    void* loc,
+    _locale_t loc,
     ...)
 {
     std::va_list ap{};
@@ -138,12 +138,12 @@ std::int32_t CallVfprintfA(
 
 std::int32_t CallVswprintfW(
     std::expected<std::int32_t, CbNt::LoadError> (*fn)(
-        std::uint64_t, wchar_t*, std::size_t, const wchar_t*, void*, char*) noexcept,
+        std::uint64_t, wchar_t*, std::size_t, const wchar_t*, _locale_t, std::va_list) noexcept,
     std::uint64_t opts,
     wchar_t* buf,
     std::size_t cnt,
     const wchar_t* fmt,
-    void* loc,
+    _locale_t loc,
     ...)
 {
     std::va_list ap{};
@@ -155,13 +155,13 @@ std::int32_t CallVswprintfW(
 
 std::int32_t CallVsnwprintfSW(
     std::expected<std::int32_t, CbNt::LoadError> (*fn)(
-        std::uint64_t, wchar_t*, std::size_t, std::size_t, const wchar_t*, void*, char*) noexcept,
+        std::uint64_t, wchar_t*, std::size_t, std::size_t, const wchar_t*, _locale_t, std::va_list) noexcept,
     std::uint64_t opts,
     wchar_t* buf,
     std::size_t cnt,
     std::size_t maxCnt,
     const wchar_t* fmt,
-    void* loc,
+    _locale_t loc,
     ...)
 {
     std::va_list ap{};
@@ -173,12 +173,12 @@ std::int32_t CallVsnwprintfSW(
 
 std::int32_t CallVswscanfW(
     std::expected<std::int32_t, CbNt::LoadError> (*fn)(
-        std::uint64_t, const wchar_t*, std::size_t, const wchar_t*, void*, char*) noexcept,
+        std::uint64_t, const wchar_t*, std::size_t, const wchar_t*, _locale_t, std::va_list) noexcept,
     std::uint64_t opts,
     const wchar_t* src,
     std::size_t cnt,
     const wchar_t* fmt,
-    void* loc,
+    _locale_t loc,
     ...)
 {
     std::va_list ap{};
@@ -190,11 +190,11 @@ std::int32_t CallVswscanfW(
 
 std::int32_t CallVfwprintfW(
     std::expected<std::int32_t, CbNt::LoadError> (*fn)(
-        std::uint64_t, FILE*, const wchar_t*, void*, char*) noexcept,
+        std::uint64_t, FILE*, const wchar_t*, _locale_t, std::va_list) noexcept,
     std::uint64_t opts,
     FILE* fp,
     const wchar_t* fmt,
-    void* loc,
+    _locale_t loc,
     ...)
 {
     std::va_list ap{};
@@ -872,7 +872,7 @@ TEST(Func_UcrtBase_IoTimeAndChild, PureLeftoversDivFlagsLocaleAndRuntimeQueries)
     }
     {
         // _atodbl / _atoflt / _atoldbl (+ _l + _o_)
-        void* loc = Invoke_create_locale(0, "C").value();
+        _locale_t loc = Invoke_create_locale(0, "C").value();
         ASSERT_NE(loc, nullptr);
         char s1[] = "3.25";
         double dv = 0.0;
@@ -881,12 +881,12 @@ TEST(Func_UcrtBase_IoTimeAndChild, PureLeftoversDivFlagsLocaleAndRuntimeQueries)
         dv = 0.0;
         EXPECT_EQ(Invoke_o_atodbl(&dv, s1).value(), 0);
         EXPECT_DOUBLE_EQ(dv, 3.25);
-        dv = 0.0;
-        EXPECT_EQ(Invoke_atodbl_l(&dv, s1, loc).value(), 0);
-        EXPECT_DOUBLE_EQ(dv, 3.25);
-        dv = 0.0;
-        EXPECT_EQ(Invoke_o_atodbl_l(&dv, s1, loc).value(), 0);
-        EXPECT_DOUBLE_EQ(dv, 3.25);
+        _CRT_DOUBLE dvLocale{};
+        EXPECT_EQ(Invoke_atodbl_l(&dvLocale, s1, loc).value(), 0);
+        EXPECT_DOUBLE_EQ(dvLocale.x, 3.25);
+        dvLocale.x = 0.0;
+        EXPECT_EQ(Invoke_o_atodbl_l(&dvLocale, s1, loc).value(), 0);
+        EXPECT_DOUBLE_EQ(dvLocale.x, 3.25);
 
         float fv = 0.0f;
         EXPECT_EQ(Invoke_atoflt(&fv, "2.5").value(), 0);
@@ -894,18 +894,29 @@ TEST(Func_UcrtBase_IoTimeAndChild, PureLeftoversDivFlagsLocaleAndRuntimeQueries)
         fv = 0.0f;
         EXPECT_EQ(Invoke_o_atoflt(&fv, "2.5").value(), 0);
         EXPECT_FLOAT_EQ(fv, 2.5f);
-        fv = 0.0f;
-        EXPECT_EQ(Invoke_atoflt_l(&fv, "2.5", loc).value(), 0);
-        EXPECT_FLOAT_EQ(fv, 2.5f);
-        fv = 0.0f;
-        EXPECT_EQ(Invoke_o_atoflt_l(&fv, "2.5", loc).value(), 0);
-        EXPECT_FLOAT_EQ(fv, 2.5f);
+        _CRT_FLOAT fvLocale{};
+        EXPECT_EQ(Invoke_atoflt_l(&fvLocale, "2.5", loc).value(), 0);
+        EXPECT_FLOAT_EQ(fvLocale.f, 2.5f);
+        fvLocale.f = 0.0f;
+        EXPECT_EQ(Invoke_o_atoflt_l(&fvLocale, "2.5", loc).value(), 0);
+        EXPECT_FLOAT_EQ(fvLocale.f, 2.5f);
 
-        std::array<std::uint8_t, 16U> ldBuf{};
-        EXPECT_EQ(Invoke_atoldbl(ldBuf.data(), s1).value(), 0);
-        EXPECT_EQ(Invoke_o_atoldbl(ldBuf.data(), s1).value(), 0);
-        EXPECT_EQ(Invoke_atoldbl_l(ldBuf.data(), s1, loc).value(), 0);
-        EXPECT_EQ(Invoke_o_atoldbl_l(ldBuf.data(), s1, loc).value(), 0);
+        _LDOUBLE ldBuf{};
+        EXPECT_EQ(Invoke_atoldbl(&ldBuf, s1).value(), 0);
+        EXPECT_EQ(std::to_array(ldBuf.ld),
+            (std::array<unsigned char, 10>{ 0U, 0U, 0U, 0U, 0U, 0U, 0U, 0xD0U, 0U, 0x40U }));
+        ldBuf = {};
+        EXPECT_EQ(Invoke_o_atoldbl(&ldBuf, s1).value(), 0);
+        EXPECT_EQ(std::to_array(ldBuf.ld),
+            (std::array<unsigned char, 10>{ 0U, 0U, 0U, 0U, 0U, 0U, 0U, 0xD0U, 0U, 0x40U }));
+        ldBuf = {};
+        EXPECT_EQ(Invoke_atoldbl_l(&ldBuf, s1, loc).value(), 0);
+        EXPECT_EQ(std::to_array(ldBuf.ld),
+            (std::array<unsigned char, 10>{ 0U, 0U, 0U, 0U, 0U, 0U, 0U, 0xD0U, 0U, 0x40U }));
+        ldBuf = {};
+        EXPECT_EQ(Invoke_o_atoldbl_l(&ldBuf, s1, loc).value(), 0);
+        EXPECT_EQ(std::to_array(ldBuf.ld),
+            (std::array<unsigned char, 10>{ 0U, 0U, 0U, 0U, 0U, 0U, 0U, 0xD0U, 0U, 0x40U }));
 
         // _mbstrlen / _mbstrnlen (+ _l + _o_)
         EXPECT_EQ(Invoke_mbstrlen("Hello").value(), 5U);
@@ -917,7 +928,7 @@ TEST(Func_UcrtBase_IoTimeAndChild, PureLeftoversDivFlagsLocaleAndRuntimeQueries)
         EXPECT_EQ(Invoke_mbstrnlen_l("Hello", 3U, loc).value(), 3U);
         EXPECT_EQ(Invoke_o_mbstrnlen_l("Hello", 3U, loc).value(), 3U);
 
-        static_cast<void>(Invoke_free_locale(loc));
+        Invoke_free_locale(loc).value();
     }
     {
         std::uint16_t dw[4] = { 0x0000U, 0x0000U, 0x0000U, 0x3FF0U };
@@ -1953,7 +1964,7 @@ TEST(Func_UcrtBase_IoTimeAndChild, TimeDateCalendarAndFormattingRoundTrips)
         EXPECT_EQ(Invoke_wstrtime_s(wbuf, 64U).value(), 0);
         EXPECT_EQ(Invoke_o_wstrtime_s(wbuf, 64U).value(), 0);
 
-        void* loc = Invoke_create_locale(0, "C").value();
+        _locale_t loc = Invoke_create_locale(0, "C").value();
         ASSERT_NE(loc, nullptr);
         EXPECT_EQ(Invokestrftime(abuf, sizeof(abuf), "%Y-%m-%d", &gtm).value(), 10U);
         EXPECT_STREQ(abuf, "2026-01-01");
@@ -1970,7 +1981,7 @@ TEST(Func_UcrtBase_IoTimeAndChild, TimeDateCalendarAndFormattingRoundTrips)
         EXPECT_EQ(Invoke_o_wcsftime_l(wbuf, 64U, L"%Y-%m-%d", &gtm, loc).value(), 10U);
         EXPECT_EQ(Invoke_Wcsftime(wbuf, 64U, L"%Y-%m-%d", &gtm, nullptr).value(), 10U);
         EXPECT_EQ(Invoke_o_Wcsftime(wbuf, 64U, L"%Y-%m-%d", &gtm, nullptr).value(), 10U);
-        static_cast<void>(Invoke_free_locale(loc));
+        Invoke_free_locale(loc).value();
 
         std::int32_t v = 0;
         EXPECT_EQ(Invoke_get_daylight(&v).value(), 0);

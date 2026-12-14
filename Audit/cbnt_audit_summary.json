@@ -208,7 +208,7 @@
       "L3_sdk_ast": 6745,
       "L4_pdb_tpi": 574,
       "L5_probe_invariants": 3805,
-      "L6_live_gtest": 1715
+      "L6_live_gtest": 1990
     },
     "compile_time_sdk_ast_static_asserts": 6750,
     "compile_time_ucrt_ast_static_asserts": 451,
@@ -223,7 +223,7 @@
   "function_docs": {
     "total_documented_entries": 25566,
     "total_parameters_documented": 65256,
-    "total_msdn_backed": 9287,
+    "total_msdn_backed": 9557,
     "domains": 28,
     "markdown_files": 29,
     "cli_tool": "Tools/cbnt_doc.py"
@@ -232,8 +232,8 @@
     "total_user_mode_exports": 18842,
     "accounted_pct": 100.0,
     "tier_counts": {
-      "child_isolated_verified": 290,
-      "functional_review_pending": 13898,
+      "child_isolated_verified": 565,
+      "functional_review_pending": 13623,
       "hard_barrier_verified": 425,
       "live_calibrated_verified": 595,
       "live_multimode_verified": 2209,
@@ -241,26 +241,26 @@
     },
     "unique_live_invoked_exports": 18417,
     "functional_suite_observations": 15613,
-    "reviewed_exports": 1715,
-    "review_pending": 16702,
+    "reviewed_exports": 1990,
+    "review_pending": 16427,
     "hard_barrier_total": 425,
     "tier2_only_total": 2804,
-    "single_mode_parameterized_total": 15856,
+    "single_mode_parameterized_total": 15581,
     "dimension_totals": {
       "buffer_sizing_verified": 206,
-      "flags_enum_matrix_verified": 219,
-      "negative_boundary_verified": 980,
-      "optional_param_verified": 212,
-      "positive_verified": 1527
+      "flags_enum_matrix_verified": 234,
+      "negative_boundary_verified": 998,
+      "optional_param_verified": 328,
+      "positive_verified": 1802
     },
     "flow_coverage_totals": {
       "data_content": 27,
       "hard_barrier": 425,
-      "positive": 520,
-      "positive_and_negative": 980,
+      "positive": 777,
+      "positive_and_negative": 998,
       "retired_status": 143,
       "terminal_status": 45,
-      "unproved": 16702
+      "unproved": 16427
     }
   },
   "retail_pe_sha256": {

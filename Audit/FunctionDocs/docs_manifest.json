@@ -4,7 +4,7 @@
   "third_party_sources": 0,
   "total_documented_entries": 25566,
   "total_parameters_documented": 65256,
-  "total_msdn_backed": 9287,
+  "total_msdn_backed": 9557,
   "domains": {
     "hypercalls": {
       "count": 228,
@@ -81,11 +81,11 @@
     "ucrtbase": {
       "count": 2484,
       "params": 5052,
-      "msdn_backed": 216,
+      "msdn_backed": 486,
       "json_gz": "layers/ucrtbase_docs.json.gz",
-      "json_gz_bytes": 319228,
+      "json_gz_bytes": 373027,
       "md": "layers/ucrtbase.md",
-      "md_bytes": 3630573
+      "md_bytes": 4009934
     },
     "kernelbase": {
       "count": 2037,
