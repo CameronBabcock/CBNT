@@ -3368,6 +3368,23 @@ static void CheckVolatileRegistryState()
         ASSERT_NE(software, nullptr);
         ASSERT_EQ(::RegCloseKey(software), ERROR_SUCCESS);
     }
+    // Query the localized string independently before counting registry handles.
+    // On WOW64 the first resource lookup increased the process handle count
+    // once, even after releasing the module. Subsequent reads were stable.
+    std::array<wchar_t, MAX_PATH> systemDirectory{};
+    const UINT n = ::GetSystemDirectoryW(systemDirectory.data(), MAX_PATH);
+    ASSERT_GT(n, 0U);
+    ASSERT_LT(n, systemDirectory.size());
+    const auto resourcePath = std::wstring(systemDirectory.data(), n) + L"\\tzres.dll";
+    const auto resource = ::LoadLibraryExW(resourcePath.c_str(), nullptr,
+        LOAD_LIBRARY_AS_DATAFILE | LOAD_LIBRARY_AS_IMAGE_RESOURCE);
+    ASSERT_NE(resource, nullptr) << ::GetLastError();
+    std::array<wchar_t, 128> reference{};
+    const int characters = ::LoadStringW(resource, 112U, reference.data(), static_cast<int>(reference.size()));
+    const DWORD loadError = ::GetLastError();
+    ASSERT_NE(::FreeLibrary(resource), FALSE);
+    ASSERT_GT(characters, 0) << loadError;
+    ASSERT_LT(static_cast<std::size_t>(characters), reference.size() - 1U);
     std::wstring ownedPath;
     Fix::ScopedHandleLeakGuard handleGuard;
     {
@@ -3491,11 +3508,11 @@ static void CheckVolatileRegistryState()
                 &cbOutW,
                 0U,
                 nullptr);
-            ExpectValIn(rMuiInd, { 0ULL, static_cast<std::uint64_t>(ERROR_FILE_NOT_FOUND) }, "RegLoadMUIStringW[indirect_tzres]");
-            if (rMuiInd.has_value() && *rMuiInd == 0)
-            {
-                EXPECT_NE(outW[0], L'\0');
-            }
+            ASSERT_EQ(rMuiInd.value(), ERROR_SUCCESS);
+            EXPECT_EQ(std::wstring_view(outW.data(), static_cast<std::size_t>(characters)),
+                      std::wstring_view(reference.data(), static_cast<std::size_t>(characters)));
+            EXPECT_EQ(outW[static_cast<std::size_t>(characters)], L'\0');
+            EXPECT_EQ(cbOutW, (static_cast<std::size_t>(characters) + 1U) * sizeof(wchar_t));
 
             ExpectValEq(
                 KB::InvokeRegLoadMUIStringW(regKey.Get(), L"MuiValW", outW.data(), static_cast<std::uint32_t>(outW.size() * sizeof(wchar_t)), &cbOutW, 0U, nullptr),
