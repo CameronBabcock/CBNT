@@ -1170,11 +1170,14 @@ TEST(FuncMulti_Wave2_Raii, ShlwApiMultiModeClosure)
 
     // Ordinal_229 (ZoneCheckUrlW) + Ordinal_448 (FixSlashesAndColonW)
     ExpectValNe(SLW::InvokeOrdinal_229(0U, 0U, 0, 0U), 0ULL, "ShlwApi::Ordinal_229[null_url]");
-    std::array<wchar_t, 32> slashBuf{};
-    std::memcpy(slashBuf.data(), L"http:\\\\a\\b", 11U * sizeof(wchar_t));
-    const auto r448 = SLW::InvokeOrdinal_448(std::bit_cast<std::uint16_t*>(slashBuf.data()));
-    ASSERT_TRUE(r448.has_value());
-    EXPECT_NE(slashBuf[0], L'\0');
+    std::array<std::uint16_t, 9> slashBuf{ 'C', ':', '/', 'a', '/', 'b', 0, '/', 0 };
+    const std::array<std::uint16_t, 9> normalized{ 'C', ':', '\\', 'a', '\\', 'b', 0, '/', 0 };
+    EXPECT_EQ(SLW::InvokeOrdinal_448(slashBuf.data()).value(), 0U);
+    EXPECT_EQ(slashBuf, normalized);
+    EXPECT_EQ(SLW::InvokeOrdinal_448(slashBuf.data() + 2).value(), 0U);
+    EXPECT_EQ(slashBuf, normalized);
+    EXPECT_EQ(SLW::InvokeOrdinal_448(slashBuf.data() + 6).value(), 0U);
+    EXPECT_EQ(slashBuf, normalized);
 
     // IStream_* negative/2nd modes + live SHCreateMemStream round-trip!
     const std::array<std::uint8_t, 4> initBytes{ 'C', 'B', 'N', 'T' };

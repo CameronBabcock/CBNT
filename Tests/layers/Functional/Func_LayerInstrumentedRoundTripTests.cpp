@@ -172,11 +172,12 @@ TEST(Func_InstrumentedRoundTrip_FileIo, ReadFileWriteFileAllModesAndExactBytes)
         ASSERT_NE(KernelBase::InvokeReadFileEx(
             hAsync.Get(), apcBuf.data(), 4U, &ovApc, std::bit_cast<void*>(&ReadFileExApcCallback)).value(), 0);
         const auto sw = KernelBase::InvokeSleepEx(2000U, 1);
-        ASSERT_TRUE(sw.has_value());
+        ASSERT_EQ(sw.value(), WAIT_IO_COMPLETION);
         EXPECT_TRUE(apc.fired);
         EXPECT_EQ(apc.errorCode, 0U);
         EXPECT_EQ(apc.bytesTransferred, 4U);
         EXPECT_EQ(std::string_view(apcBuf.data(), apcBuf.size()), "9876");
+    EXPECT_EQ(KernelBase::InvokeSleepEx(0U, 0).value(), 0U);
     }
 
     // Negative mode: INVALID_HANDLE_VALUE -> FALSE + ERROR_INVALID_HANDLE

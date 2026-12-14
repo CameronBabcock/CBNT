@@ -3788,7 +3788,11 @@ TEST(FuncMulti_CrossHost_PortableRaii, ChildIsolatedPrivilegedAndStatefulApis)
 
 TEST(FuncMulti_CrossHost_PortableRaii, CiServer2025PortableAndCallbackSafeRaii)
 {
-    // Warm up subsystem handles/caches prior to handle-leak snapshot (critical under --gtest_shuffle).
+    // Compare cold-start results with the subsequent calls inside the leak checks.
+    std::int32_t firstEsc{};
+    std::int32_t firstFontStatus{};
+    std::uintptr_t firstConnect{};
+    std::uintptr_t firstDisconnect{};
     {
         Fix::ScopedMessageWindow warmWnd(L"CbNtWarmCiPort");
         static_cast<void>(warmWnd.Valid());
@@ -3807,18 +3811,19 @@ TEST(FuncMulti_CrossHost_PortableRaii, CiServer2025PortableAndCallbackSafeRaii)
         };
         ::CbNt::Testing::ExpectValEq(AdvApi32::InvokeSetTraceCallback(&kWarmGuid, std::bit_cast<void*>(&DummyEtwEventCallback)), 0U, "SetTraceCallback");
         ::CbNt::Testing::ExpectValEq(AdvApi32::InvokeRemoveTraceCallback(&kWarmGuid), 0U, "RemoveTraceCallback");
-        static_cast<void>(AdvApi32::InvokeCredProfileLoaded());
-        static_cast<void>(User32::InvokeOrdinal_2518());
+        const auto profile = AdvApi32::InvokeCredProfileLoaded().value();
+        EXPECT_TRUE(profile == FALSE || profile == TRUE);
+        EXPECT_EQ(User32::InvokeOrdinal_2518().value(), 1U);
         if (const auto rWarmDesk = User32::InvokeOpenInputDesktop(0U, 0, DESKTOP_READOBJECTS);
             rWarmDesk.has_value() && *rWarmDesk != nullptr)
         {
-            static_cast<void>(::CloseDesktop(*rWarmDesk));
+            EXPECT_NE(::CloseDesktop(*rWarmDesk), FALSE);
         }
-        static_cast<void>(ShlwApi::InvokeIsInternetESCEnabled());
-        static_cast<void>(User32::InvokeDoSoundConnect());
-        static_cast<void>(User32::InvokeDoSoundDisconnect());
-        static_cast<void>(SecHost::InvokeCredProfileLoaded());
-        static_cast<void>(Gdi32Full::InvokeGdiLoadType1Fonts());
+        firstEsc = ShlwApi::InvokeIsInternetESCEnabled().value();
+        firstConnect = User32::InvokeDoSoundConnect().value();
+        firstDisconnect = User32::InvokeDoSoundDisconnect().value();
+        EXPECT_EQ(SecHost::InvokeCredProfileLoaded().value(), profile);
+        firstFontStatus = Gdi32Full::InvokeGdiLoadType1Fonts().value();
         {
             Fix::ScopedMemoryDc warmDc;
             if (warmDc.Valid())
@@ -4131,11 +4136,13 @@ TEST(FuncMulti_CrossHost_PortableRaii, CiServer2025PortableAndCallbackSafeRaii)
                 const auto rSc2 = User32::InvokeDoSoundConnect();
                 ASSERT_TRUE(rSc1.has_value() && rSc2.has_value());
                 EXPECT_EQ(*rSc1, *rSc2);
+                EXPECT_EQ(*rSc1, firstConnect);
 
                 const auto rSd1 = User32::InvokeDoSoundDisconnect();
                 const auto rSd2 = User32::InvokeDoSoundDisconnect();
                 ASSERT_TRUE(rSd1.has_value() && rSd2.has_value());
                 EXPECT_EQ(*rSd1, *rSd2);
+                EXPECT_EQ(*rSd1, firstDisconnect);
 
                 // FindWindowExA/W & GetTopWindow (live RAII message window + nonexistent negative)
                 const auto rFwA1 = User32::InvokeFindWindowExA(HWND_MESSAGE, nullptr, nullptr, "__cbnt_nonexistent_win_a__");
@@ -4173,6 +4180,7 @@ TEST(FuncMulti_CrossHost_PortableRaii, CiServer2025PortableAndCallbackSafeRaii)
             ASSERT_TRUE(rEsc1.has_value() && rEsc2.has_value());
             EXPECT_TRUE(*rEsc1 == 0 || *rEsc1 == 1);
             EXPECT_EQ(*rEsc1, *rEsc2);
+            EXPECT_EQ(*rEsc1, firstEsc);
 
             const auto r562a = ShlwApi::InvokeOrdinal_562();
             const auto r562b = ShlwApi::InvokeOrdinal_562();
@@ -4311,6 +4319,7 @@ TEST(FuncMulti_CrossHost_PortableRaii, CiServer2025PortableAndCallbackSafeRaii)
             const auto rT1b = Gdi32Full::InvokeGdiLoadType1Fonts();
             ASSERT_TRUE(rT1a.has_value() && rT1b.has_value());
             EXPECT_EQ(*rT1a, *rT1b);
+            EXPECT_EQ(*rT1a, firstFontStatus);
 
             const auto rAif1 = Gdi32Full::InvokeGdiAddInitialFonts();
             const auto rAif2 = Gdi32Full::InvokeGdiAddInitialFonts();

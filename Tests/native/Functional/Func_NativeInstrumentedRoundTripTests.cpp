@@ -967,8 +967,10 @@ TEST(Func_InstrumentedNativeRoundTrip, ObjectNamespaceAtomJobAndAlpcRoundTrip)
     ASSERT_TRUE(IsNtSuccess(InvokeNtCreateWaitCompletionPacket(&rawWcp, 0x001F0003U, nullptr).value()));
     const ScopedWinHandle hWcp{ rawWcp };
     ASSERT_TRUE(hWcp.Valid());
-    const auto cSt = InvokeNtCancelWaitCompletionPacket(hWcp.Get(), 0U);
-    ASSERT_TRUE(cSt.has_value());
+    // A fresh packet has no outstanding association in either removal mode.
+    constexpr std::uint32_t cancelled = 0xC0000120U;
+    EXPECT_EQ(static_cast<std::uint32_t>(InvokeNtCancelWaitCompletionPacket(hWcp.Get(), 0U).value()), cancelled);
+    EXPECT_EQ(static_cast<std::uint32_t>(InvokeNtCancelWaitCompletionPacket(hWcp.Get(), 1U).value()), cancelled);
 }
 
 // ---------------------------------------------------------------------------

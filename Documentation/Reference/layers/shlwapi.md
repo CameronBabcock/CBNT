@@ -13493,44 +13493,44 @@ if (res.has_value() && (*res >= 0)) { /* consume *res */ }
 
 **Kind:** `Function` | **Ordinal:** `623` | **RVA:** `0x15BD0` | **CC:** `stdcall` | **x86 stack:** `4B` | [Microsoft Learn](https://learn.microsoft.com/en-us/windows/win32/api/shlwapi/nf-shlwapi-ischarspacea)
 
-Determines whether a character represents a space. In `shlwapi.dll`, it accepts 1 parameter(s) (`wch`); transitions via `NtAlertThreadByThreadIdEx`, `NtQueryVirtualMemory`; returns `std::int32_t`.
+Tests whether a single character is whitespace. The observed result was one for a match and zero otherwise.
 
-- **Internal Behavior / Modes:** Thin forwarding/tail-call wrapper delegating directly to inner implementation.
+- **Observed behavior:** On build 26340, x64 and Win32 gave the same result for the values below.
+- **Internal Behavior / Modes:** space and horizontal tab matched; letters, a digit, punctuation and NUL did not match.
 - **Direct Callees:** `kernelbase!IsCharSpaceA`
 - **Syscall Reach:** `NtAlertThreadByThreadIdEx`, `NtQueryVirtualMemory`, `NtSetInformationThread`, `NtTerminateProcess`, `NtWaitForAlertByThreadId`, `NtRaiseException`, `NtContinue`, `NtContinueEx`
 - **Signature:** `std::int32_t CBNT_WINAPI IsCharSpaceA(char wch)`
 
 | # | Parameter | Type | Dir | Size (x64/x86) | Description |
 | ---: | :--- | :--- | :---: | :---: | :--- |
-| 0 | `wch` | `char` | `in` | `1/1B` | Type: TCHAR A single character. |
+| 0 | `wch` | `char` | `in` | `1/1B` | The character value to classify. An embedded zero is tested as a value, with no string traversal. |
 
-- **Returns:** Type: BOOL Returns TRUE if the character is a space; otherwise, FALSE .
-- **Possible Error / Status Codes:** `ERROR_INSUFFICIENT_BUFFER`, `ERROR_INVALID_FLAGS`, `ERROR_INVALID_PARAMETER`, `ERROR_NO_UNICODE_TRANSLATION`, `ERROR_BAD_LENGTH`, `ERROR_ACCESS_DENIED`, `ERROR_NOT_SUPPORTED`, `ERROR_OBJECT_NAME_EXISTS`, `STATUS_INVALID_PARAMETER_4`, `STATUS_INVALID_PARAMETER`, `STATUS_SOME_NOT_MAPPED`, `STATUS_BUFFER_TOO_SMALL`, `STATUS_SUCCESS`, `STATUS_STACK_BUFFER_OVERRUN`, `STATUS_NOT_IMPLEMENTED`, `STATUS_RESOURCE_NOT_OWNED`
+- **Returns:** The ANSI and wide tests agreed on all seven inputs. For example, space and horizontal tab matched. The remaining inputs (letters, a digit, punctuation and NUL) returned zero.
+- **Status and boundary behavior** Zero indicates that the input did not match. The negative examples included NUL.
 ```cpp
-const auto res = CbNt::Layers::ShlwApi::InvokeIsCharSpaceA(char{});
-if (res.has_value() && (*res >= 0)) { /* consume *res */ }
+const auto result = CbNt::Layers::ShlwApi::InvokeIsCharSpaceA('A').value();
 ```
 
 ### `shlwapi!IsCharSpaceW`
 
 **Kind:** `Function` | **Ordinal:** `29` | **RVA:** `0x15BF0` | **CC:** `stdcall` | **x86 stack:** `4B` | [Microsoft Learn](https://learn.microsoft.com/en-us/windows/win32/api/shlwapi/nf-shlwapi-ischarspacew)
 
-Determines whether a character represents a space. In `shlwapi.dll`, it accepts 1 parameter(s) (`wch`); delegates to `kernelbase!IsCharSpaceW`; returns `std::int32_t`.
+Tests whether a single character is whitespace. The observed result was one for a match and zero otherwise.
 
-- **Internal Behavior / Modes:** Thin forwarding/tail-call wrapper delegating directly to inner implementation.
+- **Observed behavior:** On build 26340, x64 and Win32 gave the same result for the values below.
+- **Internal Behavior / Modes:** space and horizontal tab matched; letters, a digit, punctuation and NUL did not match.
 - **Direct Callees:** `kernelbase!IsCharSpaceW`
 - **Callers (2 across corpus):** `mshtmled!GetLongParam`, `searchfolder!COpenSearchRowset::_TrimSpaces`
 - **Signature:** `std::int32_t CBNT_WINAPI IsCharSpaceW(wchar_t wch)`
 
 | # | Parameter | Type | Dir | Size (x64/x86) | Description |
 | ---: | :--- | :--- | :---: | :---: | :--- |
-| 0 | `wch` | `wchar_t` | `in` | `2/2B` | Type: TCHAR A single character. |
+| 0 | `wch` | `wchar_t` | `in` | `2/2B` | The character value to classify. An embedded zero is tested as a value, with no string traversal. |
 
-- **Returns:** Type: BOOL Returns TRUE if the character is a space; otherwise, FALSE .
-- **Status and boundary behavior** Propagates return/error status from invoked callee(s).
+- **Returns:** The ANSI and wide tests agreed on all seven inputs. For example, space and horizontal tab matched. The remaining inputs (letters, a digit, punctuation and NUL) returned zero.
+- **Status and boundary behavior** Zero indicates that the input did not match. The negative examples included NUL.
 ```cpp
-const auto res = CbNt::Layers::ShlwApi::InvokeIsCharSpaceW(wchar_t{});
-if (res.has_value() && (*res >= 0)) { /* consume *res */ }
+const auto result = CbNt::Layers::ShlwApi::InvokeIsCharSpaceW('A').value();
 ```
 
 ### `shlwapi!IsInternetESCEnabled`
@@ -18854,92 +18854,98 @@ if (res.has_value() && (*res >= 0)) { /* consume *res */ }
 
 **Kind:** `Function` | **Ordinal:** `832` | **RVA:** `0x19A90` | **CC:** `stdcall` | **x86 stack:** `8B` | [Microsoft Learn](https://learn.microsoft.com/en-us/windows/win32/api/shlwapi/nf-shlwapi-shstrdupa)
 
-Makes a copy of a string in newly allocated memory. In `shlwapi.dll`, it accepts 2 parameter(s) (`psz`, `ppwsz`); delegates to `shcore!SHStrDupA`; returns `std::int32_t`.
+Creates an independently allocated Unicode copy of the input string. On success the HRESULT is S_OK and the caller releases the returned string with CoTaskMemFree.
 
-- **Internal Behavior / Modes:** Thin forwarding/tail-call wrapper delegating directly to inner implementation.
+- **Observed behavior:** On build 26340, x64 and Win32 gave the same result for the values below.
+- **Internal Behavior / Modes:** Ab9 yielded independent wide storage that could be modified without changing the other copy; empty input yielded a separate allocation containing a terminator.
 - **Direct Callees:** `shcore!SHStrDupA`
 - **Callers (3 across corpus):** `appresolver!sub_180030C20`, `deviceelementsource!CExecuteItem::Execute`, `settingshandlers_nt!CExecuteItem::Execute`
 - **Signature:** `std::int32_t CBNT_WINAPI SHStrDupA(const char* psz, wchar_t** ppwsz)`
 
 | # | Parameter | Type | Dir | Size (x64/x86) | Description |
 | ---: | :--- | :--- | :---: | :---: | :--- |
-| 0 | `psz` | `const char*` | `in` | `8/4B` | Type: LPCTSTR A pointer to the null-terminated string to be copied. |
-| 1 | `ppwsz` | `wchar_t**` | `out` | `8/4B` | Type: LPTSTR* A pointer to an allocated Unicode string that contains the result. SHStrDup allocates memory for this string with CoTaskMemAlloc . |
+| 0 | `psz` | `const char*` | `in` | `8/4B` | Terminated input text to duplicate. The ANSI entry converts it to Unicode. |
+| 1 | `ppwsz` | `wchar_t**` | `out` | `8/4B` | Receives the allocated UTF-16 string. Release it with CoTaskMemFree when no longer needed. |
 
-- **Returns:** Type: HRESULT Returns S_OK if successful, or a COM error value otherwise.
-- **Possible Error / Status Codes:** `S_OK`
+- **Returns:** The ANSI and wide forms each returned S_OK for nonempty and empty input and supplied distinct buffers.
+- **Status and boundary behavior** Microsoft Learn specifies a failed HRESULT and a null output on failure. The two live cases succeeded and did not simulate allocation failure.
 ```cpp
-const auto res = CbNt::Layers::ShlwApi::InvokeSHStrDupA("", nullptr);
-if (res.has_value() && (*res >= 0)) { /* consume *res */ }
+wchar_t* duplicate = nullptr;
+const auto result = CbNt::Layers::ShlwApi::InvokeSHStrDupA("Ab9", &duplicate).value();
+if (SUCCEEDED(result)) { ::CoTaskMemFree(duplicate); }
 ```
 
 ### `shlwapi!SHStrDupW`
 
 **Kind:** `Function` | **Ordinal:** `833` | **RVA:** `0xB9B0` | **CC:** `stdcall` | **x86 stack:** `8B` | [Microsoft Learn](https://learn.microsoft.com/en-us/windows/win32/api/shlwapi/nf-shlwapi-shstrdupw)
 
-Makes a copy of a string in newly allocated memory. In `shlwapi.dll`, it accepts 2 parameter(s) (`psz`, `ppwsz`); delegates to `shcore!SHStrDupW`; returns `std::int32_t`.
+Creates an independently allocated Unicode copy of the input string. On success the HRESULT is S_OK and the caller releases the returned string with CoTaskMemFree.
 
-- **Internal Behavior / Modes:** Thin forwarding/tail-call wrapper delegating directly to inner implementation.
+- **Observed behavior:** On build 26340, x64 and Win32 gave the same result for the values below.
+- **Internal Behavior / Modes:** Ab9 yielded independent wide storage that could be modified without changing the other copy; empty input yielded a separate allocation containing a terminator.
 - **Direct Callees:** `shcore!SHStrDupW`
 - **Callers (314 across corpus):** `accessibilitycpl!CControlPanelNavLink::SetName`, `acgenral!NS_InstallFonts::CEnumFontNames::Next`, `actioncentercpl!CControlPanelNavLinkCommand::SetAppletOrCommand`, `actioncentercpl!CControlPanelNavLink::SetName`, `autoplay!sub_180006880`, `autoplay!sub_18000773C`
 - **Signature:** `std::int32_t CBNT_WINAPI SHStrDupW(const wchar_t* psz, wchar_t** ppwsz)`
 
 | # | Parameter | Type | Dir | Size (x64/x86) | Description |
 | ---: | :--- | :--- | :---: | :---: | :--- |
-| 0 | `psz` | `const wchar_t*` | `in` | `8/4B` | Type: LPCTSTR A pointer to the null-terminated string to be copied. |
-| 1 | `ppwsz` | `wchar_t**` | `out` | `8/4B` | Type: LPTSTR* A pointer to an allocated Unicode string that contains the result. SHStrDup allocates memory for this string with CoTaskMemAlloc . |
+| 0 | `psz` | `const wchar_t*` | `in` | `8/4B` | Terminated input text to duplicate. The ANSI entry converts it to Unicode. |
+| 1 | `ppwsz` | `wchar_t**` | `out` | `8/4B` | Receives the allocated UTF-16 string. Release it with CoTaskMemFree when no longer needed. |
 
-- **Returns:** Type: HRESULT Returns S_OK if successful, or a COM error value otherwise.
-- **Possible Error / Status Codes:** `S_OK`
+- **Returns:** The ANSI and wide forms each returned S_OK for nonempty and empty input and supplied distinct buffers.
+- **Status and boundary behavior** Microsoft Learn specifies a failed HRESULT and a null output on failure. The two live cases succeeded and did not simulate allocation failure.
 ```cpp
-const auto res = CbNt::Layers::ShlwApi::InvokeSHStrDupW(L"", nullptr);
-if (res.has_value() && (*res >= 0)) { /* consume *res */ }
+wchar_t* duplicate = nullptr;
+const auto result = CbNt::Layers::ShlwApi::InvokeSHStrDupW(L"Ab9", &duplicate).value();
+if (SUCCEEDED(result)) { ::CoTaskMemFree(duplicate); }
 ```
 
 ### `shlwapi!SHStripMneumonicA`
 
 **Kind:** `Function` | **Ordinal:** `203` | **RVA:** `0x27C70` | **CC:** `stdcall` | **x86 stack:** `4B` | [Microsoft Learn](https://learn.microsoft.com/en-us/windows/win32/api/shlwapi/nf-shlwapi-shstripmneumonica)
 
-[This function is available through Windows XP and Windows Server 2003. It might be altered or unavailable in subsequent versions of Windows.] Removes the mnemonic marker from a string.
+Removes a mnemonic marker from a writable menu label and returns the access character. On this build a label with no marker returned its first character, including zero for the empty label.
 
-- **Internal Behavior / Modes:** Validates nullable/required pointer parameter(s) before body execution.
+- **Observed behavior:** On build 26340, x64 and Win32 gave the same result for the values below.
+- **Documentation difference** Microsoft Learn describes zero when no mnemonic is present. On build 26340, x64 and Win32 returned the first character T for the unmarked label T1 and preserved its contents. An empty label returned zero.
+- **Internal Behavior / Modes:** a&Bc became aBc and returned B; T1 was unchanged and returned T; an empty label returned zero without overwriting the guard.
 - **Direct Callees:** `kernelbase!StrChrA`
 - **Syscall Reach:** `NtAlertThreadByThreadIdEx`, `NtQueryVirtualMemory`, `NtSetInformationThread`, `NtTerminateProcess`, `NtWaitForAlertByThreadId`, `NtRaiseException`, `NtContinue`, `NtContinueEx`
 - **Signature:** `char CBNT_WINAPI SHStripMneumonicA(char* pszMenu)`
 
 | # | Parameter | Type | Dir | Size (x64/x86) | Description |
 | ---: | :--- | :--- | :---: | :---: | :--- |
-| 0 | `pszMenu` | `char*` | `inout` | `8/4B` | Type: LPTSTR* A pointer to the null-terminated string that contains the mnemonic marker. |
+| 0 | `pszMenu` | `char*` | `inout` | `8/4B` | Terminated menu text to edit in place. It must remain writable through the terminator. |
 
-- **Returns:** Type: TCHAR Returns the mnemonic character, if one was found. Otherwise, returns 0.
-- **Possible Error / Status Codes:** `STATUS_STACK_BUFFER_OVERRUN`, `STATUS_INVALID_PARAMETER`, `STATUS_NOT_IMPLEMENTED`, `STATUS_RESOURCE_NOT_OWNED`, `STATUS_THREAD_IS_TERMINATING`, `STATUS_SUCCESS`, `STATUS_ACCESS_DENIED`, `STATUS_NOT_SUPPORTED`
+- **Returns:** The tested explicit mnemonic yielded B. With no ampersand, the nonempty test label yielded T.
+- **Status and boundary behavior** The empty label returned zero. An unmarked nonempty label returned its first character on this build.
 ```cpp
-char pszMenuBuf[64]{};
-const auto res = CbNt::Layers::ShlwApi::InvokeSHStripMneumonicA(pszMenuBuf);
-if (res.has_value()) { /* consume *res */ }
+char label[] = "a&Bc";
+const auto result = CbNt::Layers::ShlwApi::InvokeSHStripMneumonicA(label).value();
 ```
 
 ### `shlwapi!SHStripMneumonicW`
 
 **Kind:** `Function` | **Ordinal:** `225` | **RVA:** `0xB060` | **CC:** `stdcall` | **x86 stack:** `4B` | [Microsoft Learn](https://learn.microsoft.com/en-us/windows/win32/api/shlwapi/nf-shlwapi-shstripmneumonicw)
 
-[This function is available through Windows XP and Windows Server 2003. It might be altered or unavailable in subsequent versions of Windows.] Removes the mnemonic marker from a string.
+Removes a mnemonic marker from a writable menu label and returns the access character. On this build a label with no marker returned its first character, including zero for the empty label.
 
-- **Internal Behavior / Modes:** Validates nullable/required pointer parameter(s) before body execution.
+- **Observed behavior:** On build 26340, x64 and Win32 gave the same result for the values below.
+- **Documentation difference** Microsoft Learn describes zero when no mnemonic is present. On build 26340, x64 and Win32 returned the first character T for the unmarked label T1 and preserved its contents. An empty label returned zero.
+- **Internal Behavior / Modes:** a&Bc became aBc and returned B; T1 was unchanged and returned T; an empty label returned zero without overwriting the guard.
 - **Direct Callees:** `kernelbase!StrChrW`
 - **Callers (45 across corpus):** `comdlg32!CCheckButton::SyncToolTipPresence`, `comdlg32!CRadioButtonList::UpdateRadioButtonTooltipText`, `comdlg32!_SetAccNameHelper`, `explorerframe!AddressEditAccessible::AddressEditAccessible`, `explorerframe!CAddressEditAccessible::CAddressEditAccessible`, `explorerframe!CBandSiteMenu::EnumNextCatBand`
 - **Signature:** `wchar_t CBNT_WINAPI SHStripMneumonicW(wchar_t* pszMenu)`
 
 | # | Parameter | Type | Dir | Size (x64/x86) | Description |
 | ---: | :--- | :--- | :---: | :---: | :--- |
-| 0 | `pszMenu` | `wchar_t*` | `inout` | `8/4B` | Type: LPTSTR* A pointer to the null-terminated string that contains the mnemonic marker. |
+| 0 | `pszMenu` | `wchar_t*` | `inout` | `8/4B` | Terminated menu text to edit in place. It must remain writable through the terminator. |
 
-- **Returns:** Type: TCHAR Returns the mnemonic character, if one was found. Otherwise, returns 0.
-- **Status and boundary behavior** Propagates return/error status from invoked callee(s).
+- **Returns:** The tested explicit mnemonic yielded B. With no ampersand, the nonempty test label yielded T.
+- **Status and boundary behavior** The empty label returned zero. An unmarked nonempty label returned its first character on this build.
 ```cpp
-wchar_t pszMenuBuf[64]{};
-const auto res = CbNt::Layers::ShlwApi::InvokeSHStripMneumonicW(pszMenuBuf);
-if (res.has_value()) { /* consume *res */ }
+wchar_t label[] = L"a&Bc";
+const auto result = CbNt::Layers::ShlwApi::InvokeSHStripMneumonicW(label).value();
 ```
 
 ### `shlwapi!SHUnicodeToAnsi`
@@ -19294,22 +19300,22 @@ if (res.has_value()) { /* consume *res */ }
 
 **Kind:** `Function` | **Ordinal:** `843` | **RVA:** `0xF320` | **CC:** `stdcall` | **x86 stack:** `8B` | [Microsoft Learn](https://learn.microsoft.com/en-us/windows/win32/api/shlwapi/nf-shlwapi-strcatw)
 
-Appends one string to another. Note Do not use. See Remarks for alternative functions.
+Extends a terminated destination with the source text and its terminator. Returns the original destination pointer. The caller must reserve sufficient space because the function accepts no capacity.
 
-- **Internal Behavior / Modes:** Validates nullable/required pointer parameter(s) before body execution.
+- **Observed behavior:** On build 26340, x64 and Win32 gave the same result for the values below.
+- **Internal Behavior / Modes:** empty input preserved the prefix; appended 75 after Br; appended 75 to an empty destination.
 - **Signature:** `wchar_t* CBNT_WINAPI StrCatW(wchar_t* psz1, const wchar_t* psz2)`
 
 | # | Parameter | Type | Dir | Size (x64/x86) | Description |
 | ---: | :--- | :--- | :---: | :---: | :--- |
-| 0 | `psz1` | `wchar_t*` | `inout` | `8/4B` | Type: PTSTR A pointer to a null-terminated string. When this function returns successfully, this string contains its original content with the string psz2 appended. This buffer must be large enough to hold both strings and the terminating null character. |
-| 1 | `psz2` | `const wchar_t*` | `in` | `8/4B` | Type: PCTSTR A pointer to a null-terminated string to be appended to psz1 . |
+| 0 | `psz1` | `wchar_t*` | `inout` | `8/4B` | Writable buffer large enough to hold the existing prefix and appended suffix and NUL. |
+| 1 | `psz2` | `const wchar_t*` | `in` | `8/4B` | Terminated source string in separate storage. The first NUL ends the transfer. |
 
-- **Returns:** Type: PTSTR Returns a pointer to psz1 , which holds the combined strings.
-- **Status and boundary behavior** None observed in Build 26340 binary control flow (direct scalar/pointer return).
+- **Returns:** The returned address was the start of the destination. Sentinel elements before and after the writable range were unchanged.
+- **Status and boundary behavior** The call takes no capacity argument. The tests supplied sufficient space and observed no failure. The destination must accommodate the existing prefix and appended suffix and the terminator.
 ```cpp
-wchar_t psz1Buf[64]{};
-const auto res = CbNt::Layers::ShlwApi::InvokeStrCatW(psz1Buf, L"");
-if (res.has_value() && (*res != nullptr)) { /* consume *res */ }
+wchar_t output[8] = L"Br";
+const auto result = CbNt::Layers::ShlwApi::InvokeStrCatW(output, L"75").value();
 ```
 
 ### `shlwapi!StrChrA`
@@ -19840,22 +19846,22 @@ if (res.has_value() && (*res != nullptr)) { /* consume *res */ }
 
 **Kind:** `Function` | **Ordinal:** `858` | **RVA:** `0xD8A0` | **CC:** `stdcall` | **x86 stack:** `8B` | [Microsoft Learn](https://learn.microsoft.com/en-us/windows/win32/api/shlwapi/nf-shlwapi-strcpyw)
 
-Copies one string to another. Note Do not use. See Remarks for alternative functions.
+Replaces the destination with the source text and its terminator. Returns the original destination pointer. The caller must reserve sufficient space because the function accepts no capacity.
 
-- **Internal Behavior / Modes:** Validates nullable/required pointer parameter(s) before body execution.
+- **Observed behavior:** On build 26340, x64 and Win32 gave the same result for the values below.
+- **Internal Behavior / Modes:** copied Br up to the first NUL; empty input wrote only the new terminator.
 - **Signature:** `wchar_t* CBNT_WINAPI StrCpyW(wchar_t* psz1, const wchar_t* psz2)`
 
 | # | Parameter | Type | Dir | Size (x64/x86) | Description |
 | ---: | :--- | :--- | :---: | :---: | :--- |
-| 0 | `psz1` | `wchar_t*` | `out` | `8/4B` | Type: PTSTR A pointer to a buffer that, when this function returns successfully, receives the copied string. This string is not guaranteed to be null-terminated. |
-| 1 | `psz2` | `const wchar_t*` | `in` | `8/4B` | Type: PCTSTR A pointer to the null-terminated source string. |
+| 0 | `psz1` | `wchar_t*` | `out` | `8/4B` | Writable buffer large enough to hold the copied string and NUL. |
+| 1 | `psz2` | `const wchar_t*` | `in` | `8/4B` | Terminated source string in separate storage. The first NUL ends the transfer. |
 
-- **Returns:** Type: PTSTR Returns a pointer to psz1 .
-- **Status and boundary behavior** None observed in Build 26340 binary control flow (direct scalar/pointer return).
+- **Returns:** The returned address was the start of the destination. Sentinel elements before and after the writable range were unchanged.
+- **Status and boundary behavior** The call takes no capacity argument. The tests supplied sufficient space and observed no failure. The destination must accommodate the copied string and the terminator.
 ```cpp
-wchar_t psz1Buf[64]{};
-const auto res = CbNt::Layers::ShlwApi::InvokeStrCpyW(psz1Buf, L"");
-if (res.has_value() && (*res != nullptr)) { /* consume *res */ }
+wchar_t output[8] = L"Br";
+const auto result = CbNt::Layers::ShlwApi::InvokeStrCpyW(output, L"75").value();
 ```
 
 ### `shlwapi!StrDupA`

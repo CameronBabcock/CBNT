@@ -4870,9 +4870,10 @@ if (res.has_value() && (*res != 0)) { /* consume *res */ }
 
 **Kind:** `Function` | **Ordinal:** `1556` | **RVA:** `0x581A0` | **CC:** `stdcall` | **x86 stack:** `4B` | [Microsoft Learn](https://learn.microsoft.com/en-us/windows/win32/api/winuser/nf-winuser-charlowera)
 
-Converts a character string or a single character to lowercase. If the operand is a character string, the function converts the characters in place.
+Converts a string to lowercase in place or maps a single character encoded in the low word. The string form returns its original address and stops at the first NUL.
 
-- **Internal Behavior / Modes:** Thin forwarding/tail-call wrapper delegating directly to inner implementation.
+- **Observed behavior:** On build 26340, x64 and Win32 gave the same result for the values below.
+- **Internal Behavior / Modes:** changed R to r before the terminator; empty suffix kept its address; converted the low-word character R to r; left digit 7 unchanged; the zero code unit produced a null result.
 - **Direct Callees:** `kernelbase!CharLowerA`
 - **Syscall Reach:** `NtAlertThreadByThreadIdEx`, `NtQueryVirtualMemory`, `NtSetInformationThread`, `NtTerminateProcess`, `NtWaitForAlertByThreadId`, `NtRaiseException`, `NtContinue`, `NtContinueEx`
 - **Callers (6 across corpus):** `inetcomm!MimeOleConvertEnrichedToHTML`, `sdengin2!ProcessItemListMember`, `sdengin2!ProcessMemToFileItem`, `sdengin2!newname`, `zipfldr!ProcessItemListMember`, `zipfldr!ProcessMemToFileItem`
@@ -4880,47 +4881,47 @@ Converts a character string or a single character to lowercase. If the operand i
 
 | # | Parameter | Type | Dir | Size (x64/x86) | Description |
 | ---: | :--- | :--- | :---: | :---: | :--- |
-| 0 | `str` | `char*` | `inout` | `8/4B` | Type: LPTSTR A null-terminated string, or specifies a single character. If the high-order word of this parameter is zero, the low-order word must contain a single character to be converted. |
+| 0 | `str` | `char*` | `inout` | `8/4B` | Writable terminated string, or a character value encoded with all high bits clear. The encoded form has no backing memory to modify. |
 
-- **Returns:** Type: LPTSTR If the operand is a character string, the function returns a pointer to the converted string.
-- **Possible Error / Status Codes:** `ERROR_INSUFFICIENT_BUFFER`, `ERROR_INVALID_FLAGS`, `ERROR_INVALID_PARAMETER`, `STATUS_INVALID_PARAMETER_4`, `STATUS_INVALID_PARAMETER`, `STATUS_SOME_NOT_MAPPED`, `STATUS_BUFFER_TOO_SMALL`, `STATUS_SUCCESS`, `STATUS_STACK_BUFFER_OVERRUN`, `STATUS_NOT_IMPLEMENTED`, `STATUS_RESOURCE_NOT_OWNED`
+- **Returns:** The pointer form returned the same buffer. The single-character form returned r for R, preserved a digit and returned zero for a zero code unit.
+- **Status and boundary behavior** A zero low word produced a null result. An empty string buffer retained its non-null address.
 ```cpp
-char strBuf[64]{};
-const auto res = CbNt::Layers::User32::InvokeCharLowerA(strBuf);
-if (res.has_value() && (*res != nullptr)) { /* consume *res */ }
+char text[] = "R7";
+const auto result = CbNt::Layers::User32::InvokeCharLowerA(text).value();
 ```
 
 ### `user32!CharLowerBuffA`
 
 **Kind:** `Function` | **Ordinal:** `1557` | **RVA:** `0x5DE80` | **CC:** `stdcall` | **x86 stack:** `8B` | [Microsoft Learn](https://learn.microsoft.com/en-us/windows/win32/api/winuser/nf-winuser-charlowerbuffa)
 
-Converts uppercase characters in a buffer to lowercase characters. The function converts the characters in place.
+Converts exactly the requested number of characters to lowercase in a writable buffer. A NUL within the range does not end the conversion. A zero count returned zero and changed nothing.
 
-- **Internal Behavior / Modes:** Thin forwarding/tail-call wrapper delegating directly to inner implementation.
+- **Observed behavior:** On build 26340, x64 and Win32 gave the same result for the values below.
+- **Internal Behavior / Modes:** zero length left all six elements intact; two elements changed only the prefix; five elements included a letter beyond an embedded NUL and preserved the guard.
 - **Direct Callees:** `kernelbase!CharLowerBuffA`
 - **Syscall Reach:** `NtAlertThreadByThreadIdEx`, `NtQueryVirtualMemory`, `NtSetInformationThread`, `NtTerminateProcess`, `NtWaitForAlertByThreadId`, `NtRaiseException`, `NtContinue`, `NtContinueEx`
 - **Signature:** `std::uint32_t CBNT_WINAPI CharLowerBuffA(char* str, std::uint32_t cchLength)`
 
 | # | Parameter | Type | Dir | Size (x64/x86) | Description |
 | ---: | :--- | :--- | :---: | :---: | :--- |
-| 0 | `str` | `char*` | `inout` | `8/4B` | Type: LPTSTR A buffer containing one or more characters to be processed. |
-| 1 | `cchLength` | `std::uint32_t` | `in` | `4/4B` | Type: DWORD The size, in characters, of the buffer pointed to by lpsz . The function examines each character, and converts uppercase characters to lowercase characters. |
+| 0 | `str` | `char*` | `inout` | `8/4B` | Writable range to convert in place. The function does not append a terminator. |
+| 1 | `cchLength` | `std::uint32_t` | `in` | `4/4B` | Number of character units to examine, including any embedded zero within the range. |
 
-- **Returns:** Type: DWORD The return value is the number of characters processed. For example, if CharLowerBuff ("Acme of Operating Systems", 10) succeeds, the return value is 10.
-- **Possible Error / Status Codes:** `ERROR_INSUFFICIENT_BUFFER`, `ERROR_INVALID_FLAGS`, `ERROR_INVALID_PARAMETER`, `STATUS_STACK_BUFFER_OVERRUN`, `STATUS_INVALID_PARAMETER`, `STATUS_NOT_IMPLEMENTED`, `STATUS_RESOURCE_NOT_OWNED`, `STATUS_THREAD_IS_TERMINATING`, `STATUS_SUCCESS`, `STATUS_ACCESS_DENIED`, `STATUS_NOT_SUPPORTED`
+- **Returns:** Returns the number processed. The observed results were zero, two and five for the corresponding lengths.
+- **Status and boundary behavior** A zero count produced a zero return and left the entire writable buffer unchanged.
 ```cpp
-char strBuf[64]{};
-const auto res = CbNt::Layers::User32::InvokeCharLowerBuffA(strBuf, 0U);
-if (res.has_value()) { /* consume *res */ }
+char text[] = { 'R', 0, 'R', 0 };
+const auto result = CbNt::Layers::User32::InvokeCharLowerBuffA(text, 3).value();
 ```
 
 ### `user32!CharLowerBuffW`
 
 **Kind:** `Function` | **Ordinal:** `1558` | **RVA:** `0x54C60` | **CC:** `stdcall` | **x86 stack:** `8B` | [Microsoft Learn](https://learn.microsoft.com/en-us/windows/win32/api/winuser/nf-winuser-charlowerbuffw)
 
-Converts uppercase characters in a buffer to lowercase characters. The function converts the characters in place.
+Converts exactly the requested number of characters to lowercase in a writable buffer. A NUL within the range does not end the conversion. A zero count returned zero and changed nothing.
 
-- **Internal Behavior / Modes:** Thin forwarding/tail-call wrapper delegating directly to inner implementation.
+- **Observed behavior:** On build 26340, x64 and Win32 gave the same result for the values below.
+- **Internal Behavior / Modes:** zero length left all six elements intact; two elements changed only the prefix; five elements included a letter beyond an embedded NUL and preserved the guard.
 - **Direct Callees:** `kernelbase!CharLowerBuffW`
 - **Syscall Reach:** `NtAlertThreadByThreadIdEx`, `NtQueryVirtualMemory`, `NtSetInformationThread`, `NtTerminateProcess`, `NtWaitForAlertByThreadId`, `NtRaiseException`, `NtContinue`, `NtContinueEx`
 - **Callers (12 across corpus):** `appraiser!Windows::Compat::Appraiser::NetworkConnectivityDataS`, `dismapi!ATL::CComBSTR::ToLower`, `els!sub_180012290`, `els!sub_180012640`, `els!sub_180013870`, `els!sub_18001398C`
@@ -4928,24 +4929,24 @@ Converts uppercase characters in a buffer to lowercase characters. The function 
 
 | # | Parameter | Type | Dir | Size (x64/x86) | Description |
 | ---: | :--- | :--- | :---: | :---: | :--- |
-| 0 | `str` | `wchar_t*` | `inout` | `8/4B` | Type: LPTSTR A buffer containing one or more characters to be processed. |
-| 1 | `cchLength` | `std::uint32_t` | `in` | `4/4B` | Type: DWORD The size, in characters, of the buffer pointed to by lpsz . The function examines each character, and converts uppercase characters to lowercase characters. |
+| 0 | `str` | `wchar_t*` | `inout` | `8/4B` | Writable range to convert in place. The function does not append a terminator. |
+| 1 | `cchLength` | `std::uint32_t` | `in` | `4/4B` | Number of character units to examine, including any embedded zero within the range. |
 
-- **Returns:** Type: DWORD The return value is the number of characters processed. For example, if CharLowerBuff ("Acme of Operating Systems", 10) succeeds, the return value is 10.
-- **Possible Error / Status Codes:** `ERROR_INSUFFICIENT_BUFFER`, `ERROR_INVALID_FLAGS`, `ERROR_INVALID_PARAMETER`, `STATUS_STACK_BUFFER_OVERRUN`, `STATUS_INVALID_PARAMETER`, `STATUS_NOT_IMPLEMENTED`, `STATUS_RESOURCE_NOT_OWNED`, `STATUS_THREAD_IS_TERMINATING`, `STATUS_SUCCESS`, `STATUS_ACCESS_DENIED`, `STATUS_NOT_SUPPORTED`
+- **Returns:** Returns the number processed. The observed results were zero, two and five for the corresponding lengths.
+- **Status and boundary behavior** A zero count produced a zero return and left the entire writable buffer unchanged.
 ```cpp
-wchar_t strBuf[64]{};
-const auto res = CbNt::Layers::User32::InvokeCharLowerBuffW(strBuf, 0U);
-if (res.has_value()) { /* consume *res */ }
+wchar_t text[] = { L'R', 0, L'R', 0 };
+const auto result = CbNt::Layers::User32::InvokeCharLowerBuffW(text, 3).value();
 ```
 
 ### `user32!CharLowerW`
 
 **Kind:** `Function` | **Ordinal:** `1559` | **RVA:** `0x53320` | **CC:** `stdcall` | **x86 stack:** `4B` | [Microsoft Learn](https://learn.microsoft.com/en-us/windows/win32/api/winuser/nf-winuser-charlowerw)
 
-Converts a character string or a single character to lowercase. If the operand is a character string, the function converts the characters in place.
+Converts a string to lowercase in place or maps a single character encoded in the low word. The string form returns its original address and stops at the first NUL.
 
-- **Internal Behavior / Modes:** Thin forwarding/tail-call wrapper delegating directly to inner implementation.
+- **Observed behavior:** On build 26340, x64 and Win32 gave the same result for the values below.
+- **Internal Behavior / Modes:** changed R to r before the terminator; empty suffix kept its address; converted the low-word character R to r; left digit 7 unchanged; the zero code unit produced a null result.
 - **Direct Callees:** `kernelbase!CharLowerW`
 - **Syscall Reach:** `NtAlertThreadByThreadIdEx`, `NtQueryVirtualMemory`, `NtSetInformationThread`, `NtTerminateProcess`, `NtWaitForAlertByThreadId`, `NtRaiseException`, `NtContinue`, `NtContinueEx`
 - **Callers (31 across corpus):** `cmdial32!sub_18001B910`, `cmdial32!sub_18002FB4C`, `comctl32!COMCTL32_404`, `cscsvc!ConflictStore_SelectConflictXmlElement`, `cscsvc!ConflictStore_SetConflictPath`, `difxapi!VerifyFile`
@@ -4953,23 +4954,23 @@ Converts a character string or a single character to lowercase. If the operand i
 
 | # | Parameter | Type | Dir | Size (x64/x86) | Description |
 | ---: | :--- | :--- | :---: | :---: | :--- |
-| 0 | `str` | `wchar_t*` | `inout` | `8/4B` | Type: LPTSTR A null-terminated string, or specifies a single character. If the high-order word of this parameter is zero, the low-order word must contain a single character to be converted. |
+| 0 | `str` | `wchar_t*` | `inout` | `8/4B` | Writable terminated string, or a character value encoded with all high bits clear. The encoded form has no backing memory to modify. |
 
-- **Returns:** Type: LPTSTR If the operand is a character string, the function returns a pointer to the converted string.
-- **Possible Error / Status Codes:** `ERROR_INSUFFICIENT_BUFFER`, `ERROR_INVALID_FLAGS`, `ERROR_INVALID_PARAMETER`, `STATUS_STACK_BUFFER_OVERRUN`, `STATUS_INVALID_PARAMETER`, `STATUS_NOT_IMPLEMENTED`, `STATUS_RESOURCE_NOT_OWNED`, `STATUS_THREAD_IS_TERMINATING`, `STATUS_SUCCESS`, `STATUS_ACCESS_DENIED`, `STATUS_NOT_SUPPORTED`
+- **Returns:** The pointer form returned the same buffer. The single-character form returned r for R, preserved a digit and returned zero for a zero code unit.
+- **Status and boundary behavior** A zero low word produced a null result. An empty string buffer retained its non-null address.
 ```cpp
-wchar_t strBuf[64]{};
-const auto res = CbNt::Layers::User32::InvokeCharLowerW(strBuf);
-if (res.has_value() && (*res != nullptr)) { /* consume *res */ }
+wchar_t text[] = L"R7";
+const auto result = CbNt::Layers::User32::InvokeCharLowerW(text).value();
 ```
 
 ### `user32!CharNextA`
 
 **Kind:** `Function` | **Ordinal:** `1560` | **RVA:** `0x51080` | **CC:** `stdcall` | **x86 stack:** `4B` | [Microsoft Learn](https://learn.microsoft.com/en-us/windows/win32/api/winuser/nf-winuser-charnexta)
 
-Retrieves a pointer to the next character in a string. This function can handle strings consisting of either single- or multi-byte characters.
+Locates the next character within a terminated string. The returned address belongs to the input and stays fixed at the terminator.
 
-- **Internal Behavior / Modes:** Thin forwarding/tail-call wrapper delegating directly to inner implementation.
+- **Observed behavior:** On build 26340, x64 and Win32 gave the same result for the values below.
+- **Internal Behavior / Modes:** returned the next character address; stayed at the terminator; honored an interior starting position.
 - **Direct Callees:** `kernelbase!CharNextA`
 - **Syscall Reach:** `NtAlertThreadByThreadIdEx`, `NtQueryVirtualMemory`, `NtSetInformationThread`, `NtTerminateProcess`, `NtWaitForAlertByThreadId`, `NtRaiseException`, `NtContinue`, `NtContinueEx`
 - **Callers (139 across corpus):** `advpack!ConvertHexStringToIntA`, `cdosys!sub_1800118F4`, `cdosys!sub_18001690C`, `cdosys!sub_180016A84`, `cdosys!sub_1800197F8`, `cdosys!sub_18001983C`
@@ -4977,22 +4978,23 @@ Retrieves a pointer to the next character in a string. This function can handle 
 
 | # | Parameter | Type | Dir | Size (x64/x86) | Description |
 | ---: | :--- | :--- | :---: | :---: | :--- |
-| 0 | `str` | `const char*` | `in` | `8/4B` | Type: LPCTSTR A character in a null-terminated string. |
+| 0 | `str` | `const char*` | `in` | `8/4B` | Address of the current position, which can be the trailing NUL. |
 
-- **Returns:** Type: LPTSTR The return value is a pointer to the next character in the string, or to the terminating null character if at the end of the string. If lpsz points to the terminating null character, the return value is equal to lpsz .
-- **Possible Error / Status Codes:** `STATUS_STACK_BUFFER_OVERRUN`, `STATUS_INVALID_PARAMETER`, `STATUS_NOT_IMPLEMENTED`, `STATUS_RESOURCE_NOT_OWNED`, `STATUS_THREAD_IS_TERMINATING`, `STATUS_SUCCESS`, `STATUS_ACCESS_DENIED`, `STATUS_NOT_SUPPORTED`
+- **Returns:** A borrowed position in the original buffer. The tests compare addresses at every position of a three-character string.
+- **Status and boundary behavior** A step at the terminator returned the same pointer. The boundary is part of the valid range.
 ```cpp
-const auto res = CbNt::Layers::User32::InvokeCharNextA("");
-if (res.has_value() && (*res != nullptr)) { /* consume *res */ }
+char text[] = "a5Z";
+const auto result = CbNt::Layers::User32::InvokeCharNextA(text).value();
 ```
 
 ### `user32!CharNextExA`
 
 **Kind:** `Function` | **Ordinal:** `1561` | **RVA:** `0x5F170` | **CC:** `stdcall` | **x86 stack:** `12B` | [Microsoft Learn](https://learn.microsoft.com/en-us/windows/win32/api/winuser/nf-winuser-charnextexa)
 
-Retrieves the pointer to the next character in a string. This function can handle strings consisting of either single- or multi-byte characters.
+Finds the next character using the supplied ANSI code page. In code page 932 the pair 82 A0 occupied one character. In 1252 it occupied two. At the terminator the address did not advance.
 
-- **Internal Behavior / Modes:** Thin forwarding/tail-call wrapper delegating directly to inner implementation.
+- **Observed behavior:** On build 26340, x64 and Win32 gave the same result for the values below.
+- **Internal Behavior / Modes:** stepped over a Shift-JIS byte pair as one character; stepped over one byte of the same pair in code page 1252; stayed at the terminator; stepped over a single ASCII byte; handled a lone lead byte followed by a terminator.
 - **Direct Callees:** `kernelbase!CharNextExA`
 - **Syscall Reach:** `NtAlertThreadByThreadIdEx`, `NtQueryVirtualMemory`, `NtSetInformationThread`, `NtTerminateProcess`, `NtWaitForAlertByThreadId`, `NtRaiseException`, `NtContinue`, `NtContinueEx`
 - **Callers (1 across corpus):** `inetcomm!_EscapeString`
@@ -5000,24 +5002,25 @@ Retrieves the pointer to the next character in a string. This function can handl
 
 | # | Parameter | Type | Dir | Size (x64/x86) | Description |
 | ---: | :--- | :--- | :---: | :---: | :--- |
-| 0 | `codePage` | `std::uint16_t` | `in` | `2/2B` | Type: WORD The identifier of the code page to use to check lead-byte ranges. Can be one of the code-page values provided in Code Page Identifiers , or one of the following predefined values. |
-| 1 | `currentChar` | `const char*` | `in` | `8/4B` | Type: LPCSTR A character in a null-terminated string. |
-| 2 | `dwFlags` | `std::uint32_t` | `in` | `4/4B` | Type: DWORD This parameter is reserved and must be 0. |
+| 0 | `codePage` | `std::uint16_t` | `in` | `2/2B` | Code page that determines whether adjacent bytes form one character. |
+| 1 | `currentChar` | `const char*` | `in` | `8/4B` | Address of the current position, which can be the trailing NUL. |
+| 2 | `dwFlags` | `std::uint32_t` | `in` | `4/4B` | Reserved by the SDK. The tests pass zero. |
 
-- **Returns:** Type: LPSTR The return value is a pointer to the next character in the string, or to the terminating null character if at the end of the string. If lpCurrentChar points to the terminating null character, the return value is equal to lpCurrentChar .
-- **Possible Error / Status Codes:** `ERROR_BAD_LENGTH`, `ERROR_ACCESS_DENIED`, `ERROR_NOT_SUPPORTED`, `ERROR_INVALID_PARAMETER`, `ERROR_OBJECT_NAME_EXISTS`, `ERROR_PRIVILEGE_NOT_HELD`, `ERROR_NOT_ENOUGH_MEMORY`, `ERROR_NO_SYSTEM_RESOURCES`, `STATUS_DLL_NOT_FOUND`, `STATUS_ENTRYPOINT_NOT_FOUND`, `STATUS_STACK_BUFFER_OVERRUN`, `STATUS_INVALID_PARAMETER`, `STATUS_NOT_IMPLEMENTED`, `STATUS_RESOURCE_NOT_OWNED`, `STATUS_THREAD_IS_TERMINATING`, `STATUS_SUCCESS`
+- **Returns:** Returns a position within the original text. The caller retains the backing storage.
+- **Status and boundary behavior** A step at the terminator returned the boundary address. The reserved argument was always zero.
 ```cpp
-const auto res = CbNt::Layers::User32::InvokeCharNextExA(0U, "", 0U);
-if (res.has_value() && (*res != nullptr)) { /* consume *res */ }
+char text[] = "\x82\xa0X";
+const auto result = CbNt::Layers::User32::InvokeCharNextExA(932, text, 0).value();
 ```
 
 ### `user32!CharNextW`
 
 **Kind:** `Function` | **Ordinal:** `1562` | **RVA:** `0x52F50` | **CC:** `stdcall` | **x86 stack:** `4B` | [Microsoft Learn](https://learn.microsoft.com/en-us/windows/win32/api/winuser/nf-winuser-charnextw)
 
-Retrieves a pointer to the next character in a string. This function can handle strings consisting of either single- or multi-byte characters.
+Locates the next character within a terminated string. The returned address belongs to the input and stays fixed at the terminator.
 
-- **Internal Behavior / Modes:** Thin forwarding/tail-call wrapper delegating directly to inner implementation.
+- **Observed behavior:** On build 26340, x64 and Win32 gave the same result for the values below.
+- **Internal Behavior / Modes:** returned the next character address; stayed at the terminator; honored an interior starting position.
 - **Direct Callees:** `kernelbase!CharNextW`
 - **Syscall Reach:** `NtAlertThreadByThreadIdEx`, `NtQueryVirtualMemory`, `NtSetInformationThread`, `NtTerminateProcess`, `NtWaitForAlertByThreadId`, `NtRaiseException`, `NtContinue`, `NtContinueEx`
 - **Callers (745 across corpus):** `advpack!CreateFullPath`, `advpack!GetStringField`, `advpack!GetStringFieldNoQuote`, `advpack!GetThisModulePath`, `advpack!GetUniBackupName`, `advpack!GetUniHiveKeyName`
@@ -5025,22 +5028,23 @@ Retrieves a pointer to the next character in a string. This function can handle 
 
 | # | Parameter | Type | Dir | Size (x64/x86) | Description |
 | ---: | :--- | :--- | :---: | :---: | :--- |
-| 0 | `str` | `const wchar_t*` | `in` | `8/4B` | Type: LPCTSTR A character in a null-terminated string. |
+| 0 | `str` | `const wchar_t*` | `in` | `8/4B` | Address of the current position, which can be the trailing NUL. |
 
-- **Returns:** Type: LPTSTR The return value is a pointer to the next character in the string, or to the terminating null character if at the end of the string. If lpsz points to the terminating null character, the return value is equal to lpsz .
-- **Possible Error / Status Codes:** `STATUS_STACK_BUFFER_OVERRUN`, `STATUS_INVALID_PARAMETER`, `STATUS_NOT_IMPLEMENTED`, `STATUS_RESOURCE_NOT_OWNED`, `STATUS_THREAD_IS_TERMINATING`, `STATUS_SUCCESS`, `STATUS_ACCESS_DENIED`, `STATUS_NOT_SUPPORTED`
+- **Returns:** A borrowed position in the original buffer. The tests compare addresses at every position of a three-character string.
+- **Status and boundary behavior** A step at the terminator returned the same pointer. The boundary is part of the valid range.
 ```cpp
-const auto res = CbNt::Layers::User32::InvokeCharNextW(L"");
-if (res.has_value() && (*res != nullptr)) { /* consume *res */ }
+wchar_t text[] = L"a5Z";
+const auto result = CbNt::Layers::User32::InvokeCharNextW(text).value();
 ```
 
 ### `user32!CharPrevA`
 
 **Kind:** `Function` | **Ordinal:** `1563` | **RVA:** `0x61070` | **CC:** `stdcall` | **x86 stack:** `8B` | [Microsoft Learn](https://learn.microsoft.com/en-us/windows/win32/api/winuser/nf-winuser-charpreva)
 
-Retrieves a pointer to the preceding character in a string. This function can handle strings consisting of either single- or multi-byte characters.
+Locates the previous character within a terminated string. The returned address belongs to the input and stays fixed at the start of the range.
 
-- **Internal Behavior / Modes:** Thin forwarding/tail-call wrapper delegating directly to inner implementation.
+- **Observed behavior:** On build 26340, x64 and Win32 gave the same result for the values below.
+- **Internal Behavior / Modes:** returned the previous character address; stayed at the start of the range; honored an interior starting position.
 - **Direct Callees:** `kernelbase!CharPrevA`
 - **Syscall Reach:** `NtAlertThreadByThreadIdEx`, `NtQueryVirtualMemory`, `NtSetInformationThread`, `NtTerminateProcess`, `NtWaitForAlertByThreadId`, `NtRaiseException`, `NtContinue`, `NtContinueEx`
 - **Callers (20 across corpus):** `cdosys!sub_180010D80`, `cmcfg32!sub_18000339C`, `cmcfg32!sub_180003DAC`, `cmcfg32!sub_1800054F8`, `hhsetup!CatPath`, `hlink!ParseAFileName`
@@ -5048,23 +5052,24 @@ Retrieves a pointer to the preceding character in a string. This function can ha
 
 | # | Parameter | Type | Dir | Size (x64/x86) | Description |
 | ---: | :--- | :--- | :---: | :---: | :--- |
-| 0 | `start` | `const char*` | `in` | `8/4B` | Type: LPCTSTR The beginning of the string. |
-| 1 | `current` | `const char*` | `in` | `8/4B` | Type: LPCTSTR A character in a null-terminated string. |
+| 0 | `start` | `const char*` | `in` | `8/4B` | Inclusive lower bound for the backward step. |
+| 1 | `current` | `const char*` | `in` | `8/4B` | Address of the current position, which can be the trailing NUL. |
 
-- **Returns:** Type: LPTSTR The return value is a pointer to the preceding character in the string, or to the first character in the string if the lpszCurrent parameter equals the lpszStart parameter.
-- **Possible Error / Status Codes:** `STATUS_STACK_BUFFER_OVERRUN`, `STATUS_INVALID_PARAMETER`, `STATUS_NOT_IMPLEMENTED`, `STATUS_RESOURCE_NOT_OWNED`, `STATUS_THREAD_IS_TERMINATING`, `STATUS_SUCCESS`, `STATUS_ACCESS_DENIED`, `STATUS_NOT_SUPPORTED`
+- **Returns:** A borrowed position in the original buffer. The tests compare addresses at every position of a three-character string.
+- **Status and boundary behavior** A step at the start of the range returned the same pointer. The boundary is part of the valid range.
 ```cpp
-const auto res = CbNt::Layers::User32::InvokeCharPrevA("", "");
-if (res.has_value() && (*res != nullptr)) { /* consume *res */ }
+char text[] = "a5Z";
+const auto result = CbNt::Layers::User32::InvokeCharPrevA(text, text + 2).value();
 ```
 
 ### `user32!CharPrevExA`
 
 **Kind:** `Function` | **Ordinal:** `1564` | **RVA:** `0x65160` | **CC:** `stdcall` | **x86 stack:** `16B` | [Microsoft Learn](https://learn.microsoft.com/en-us/windows/win32/api/winuser/nf-winuser-charprevexa)
 
-Retrieves the pointer to the preceding character in a string. This function can handle strings consisting of either single- or multi-byte characters.
+Finds the previous character using the supplied ANSI code page. In code page 932 the pair 82 A0 occupied one character. In 1252 it occupied two. At the start of the range the address did not advance.
 
-- **Internal Behavior / Modes:** Thin forwarding/tail-call wrapper delegating directly to inner implementation.
+- **Observed behavior:** On build 26340, x64 and Win32 gave the same result for the values below.
+- **Internal Behavior / Modes:** stepped over a Shift-JIS byte pair as one character; stepped over one byte of the same pair in code page 1252; stayed at the start of the range; stepped over a single ASCII byte; handled a lone lead byte followed by a terminator.
 - **Direct Callees:** `kernelbase!CharPrevExA`
 - **Syscall Reach:** `NtAlertThreadByThreadIdEx`, `NtQueryVirtualMemory`, `NtSetInformationThread`, `NtTerminateProcess`, `NtWaitForAlertByThreadId`, `NtRaiseException`, `NtContinue`, `NtContinueEx`
 - **Callers (1 across corpus):** `inetcomm!HrRfc1522Encode`
@@ -5072,25 +5077,26 @@ Retrieves the pointer to the preceding character in a string. This function can 
 
 | # | Parameter | Type | Dir | Size (x64/x86) | Description |
 | ---: | :--- | :--- | :---: | :---: | :--- |
-| 0 | `codePage` | `std::uint16_t` | `in` | `2/2B` | Type: WORD The identifier of the code page to use to check lead-byte ranges. Can be one of the code-page values provided in Code Page Identifiers , or one of the following predefined values. |
-| 1 | `start` | `const char*` | `in` | `8/4B` | Type: LPCSTR The beginning of the string. |
-| 2 | `currentChar` | `const char*` | `in` | `8/4B` | Type: LPCSTR A character in a null-terminated string. |
-| 3 | `dwFlags` | `std::uint32_t` | `in` | `4/4B` | Type: DWORD This parameter is reserved and must be zero. |
+| 0 | `codePage` | `std::uint16_t` | `in` | `2/2B` | Code page that determines whether adjacent bytes form one character. |
+| 1 | `start` | `const char*` | `in` | `8/4B` | Inclusive lower bound for the backward step. |
+| 2 | `currentChar` | `const char*` | `in` | `8/4B` | Address of the current position, which can be the trailing NUL. |
+| 3 | `dwFlags` | `std::uint32_t` | `in` | `4/4B` | Reserved by the SDK. The tests pass zero. |
 
-- **Returns:** Type: LPSTR The return value is a pointer to the preceding character in the string, or to the first character in the string if the lpCurrentChar parameter equals the lpStart parameter.
-- **Possible Error / Status Codes:** `ERROR_BAD_LENGTH`, `ERROR_ACCESS_DENIED`, `ERROR_NOT_SUPPORTED`, `ERROR_INVALID_PARAMETER`, `ERROR_OBJECT_NAME_EXISTS`, `ERROR_PRIVILEGE_NOT_HELD`, `ERROR_NOT_ENOUGH_MEMORY`, `ERROR_NO_SYSTEM_RESOURCES`, `STATUS_DLL_NOT_FOUND`, `STATUS_ENTRYPOINT_NOT_FOUND`, `STATUS_STACK_BUFFER_OVERRUN`, `STATUS_INVALID_PARAMETER`, `STATUS_NOT_IMPLEMENTED`, `STATUS_RESOURCE_NOT_OWNED`, `STATUS_THREAD_IS_TERMINATING`, `STATUS_SUCCESS`
+- **Returns:** Returns a position within the original text. The caller retains the backing storage.
+- **Status and boundary behavior** A step at the start of the range returned the boundary address. The reserved argument was always zero.
 ```cpp
-const auto res = CbNt::Layers::User32::InvokeCharPrevExA(0U, "", "", 0U);
-if (res.has_value() && (*res != nullptr)) { /* consume *res */ }
+char text[] = "\x82\xa0X";
+const auto result = CbNt::Layers::User32::InvokeCharPrevExA(932, text, text + 2, 0).value();
 ```
 
 ### `user32!CharPrevW`
 
 **Kind:** `Function` | **Ordinal:** `1565` | **RVA:** `0x609E0` | **CC:** `stdcall` | **x86 stack:** `8B` | [Microsoft Learn](https://learn.microsoft.com/en-us/windows/win32/api/winuser/nf-winuser-charprevw)
 
-Retrieves a pointer to the preceding character in a string. This function can handle strings consisting of either single- or multi-byte characters.
+Locates the previous character within a terminated string. The returned address belongs to the input and stays fixed at the start of the range.
 
-- **Internal Behavior / Modes:** Thin forwarding/tail-call wrapper delegating directly to inner implementation.
+- **Observed behavior:** On build 26340, x64 and Win32 gave the same result for the values below.
+- **Internal Behavior / Modes:** returned the previous character address; stayed at the start of the range; honored an interior starting position.
 - **Direct Callees:** `kernelbase!CharPrevW`
 - **Syscall Reach:** `NtAlertThreadByThreadIdEx`, `NtQueryVirtualMemory`, `NtSetInformationThread`, `NtTerminateProcess`, `NtWaitForAlertByThreadId`, `NtRaiseException`, `NtContinue`, `NtContinueEx`
 - **Callers (59 across corpus):** `advpack!CreateFullPath`, `advpack!GetBackupName`, `advpack!GetThisModulePath`, `advpack!MakeBakName`, `advpack!RunCommandsSections`, `atl!ATL::CRegParser::AddValue`
@@ -5098,14 +5104,14 @@ Retrieves a pointer to the preceding character in a string. This function can ha
 
 | # | Parameter | Type | Dir | Size (x64/x86) | Description |
 | ---: | :--- | :--- | :---: | :---: | :--- |
-| 0 | `start` | `const wchar_t*` | `in` | `8/4B` | Type: LPCTSTR The beginning of the string. |
-| 1 | `current` | `const wchar_t*` | `in` | `8/4B` | Type: LPCTSTR A character in a null-terminated string. |
+| 0 | `start` | `const wchar_t*` | `in` | `8/4B` | Inclusive lower bound for the backward step. |
+| 1 | `current` | `const wchar_t*` | `in` | `8/4B` | Address of the current position, which can be the trailing NUL. |
 
-- **Returns:** Type: LPTSTR The return value is a pointer to the preceding character in the string, or to the first character in the string if the lpszCurrent parameter equals the lpszStart parameter.
-- **Possible Error / Status Codes:** `STATUS_STACK_BUFFER_OVERRUN`, `STATUS_INVALID_PARAMETER`, `STATUS_NOT_IMPLEMENTED`, `STATUS_RESOURCE_NOT_OWNED`, `STATUS_THREAD_IS_TERMINATING`, `STATUS_SUCCESS`, `STATUS_ACCESS_DENIED`, `STATUS_NOT_SUPPORTED`
+- **Returns:** A borrowed position in the original buffer. The tests compare addresses at every position of a three-character string.
+- **Status and boundary behavior** A step at the start of the range returned the same pointer. The boundary is part of the valid range.
 ```cpp
-const auto res = CbNt::Layers::User32::InvokeCharPrevW(L"", L"");
-if (res.has_value() && (*res != nullptr)) { /* consume *res */ }
+wchar_t text[] = L"a5Z";
+const auto result = CbNt::Layers::User32::InvokeCharPrevW(text, text + 2).value();
 ```
 
 ### `user32!CharToOemA`
@@ -5212,9 +5218,10 @@ if (res.has_value() && (*res != 0)) { /* consume *res */ }
 
 **Kind:** `Function` | **Ordinal:** `1570` | **RVA:** `0x5E030` | **CC:** `stdcall` | **x86 stack:** `4B` | [Microsoft Learn](https://learn.microsoft.com/en-us/windows/win32/api/winuser/nf-winuser-charuppera)
 
-Converts a character string or a single character to uppercase. If the operand is a character string, the function converts the characters in place.
+Converts a string to uppercase in place or maps a single character encoded in the low word. The string form returns its original address and stops at the first NUL.
 
-- **Internal Behavior / Modes:** Thin forwarding/tail-call wrapper delegating directly to inner implementation.
+- **Observed behavior:** On build 26340, x64 and Win32 gave the same result for the values below.
+- **Internal Behavior / Modes:** changed r to R before the terminator; empty suffix kept its address; converted the low-word character r to R; left digit 7 unchanged; the zero code unit produced a null result.
 - **Direct Callees:** `kernelbase!CharUpperA`
 - **Syscall Reach:** `NtAlertThreadByThreadIdEx`, `NtQueryVirtualMemory`, `NtSetInformationThread`, `NtTerminateProcess`, `NtWaitForAlertByThreadId`, `NtRaiseException`, `NtContinue`, `NtContinueEx`
 - **Callers (27 across corpus):** `hlink!WchUpper`, `inseng!sub_18000FD60`, `itircl!sub_180013390`, `mfc140!AfxFullPath`, `mfc140!CMFCPopupMenuBar::ImportFromMenu`, `mfc140!CMFCRibbonPanel::OnKey`
@@ -5222,23 +5229,23 @@ Converts a character string or a single character to uppercase. If the operand i
 
 | # | Parameter | Type | Dir | Size (x64/x86) | Description |
 | ---: | :--- | :--- | :---: | :---: | :--- |
-| 0 | `str` | `char*` | `inout` | `8/4B` | Type: LPTSTR A null-terminated string, or a single character. If the high-order word of this parameter is zero, the low-order word must contain a single character to be converted. |
+| 0 | `str` | `char*` | `inout` | `8/4B` | Writable terminated string, or a character value encoded with all high bits clear. The encoded form has no backing memory to modify. |
 
-- **Returns:** Type: LPTSTR If the operand is a character string, the function returns a pointer to the converted string.
-- **Possible Error / Status Codes:** `ERROR_INSUFFICIENT_BUFFER`, `ERROR_INVALID_FLAGS`, `ERROR_INVALID_PARAMETER`, `STATUS_INVALID_PARAMETER_4`, `STATUS_INVALID_PARAMETER`, `STATUS_SOME_NOT_MAPPED`, `STATUS_BUFFER_TOO_SMALL`, `STATUS_SUCCESS`, `STATUS_STACK_BUFFER_OVERRUN`, `STATUS_NOT_IMPLEMENTED`, `STATUS_RESOURCE_NOT_OWNED`
+- **Returns:** The pointer form returned the same buffer. The single-character form returned R for r, preserved a digit and returned zero for a zero code unit.
+- **Status and boundary behavior** A zero low word produced a null result. An empty string buffer retained its non-null address.
 ```cpp
-char strBuf[64]{};
-const auto res = CbNt::Layers::User32::InvokeCharUpperA(strBuf);
-if (res.has_value() && (*res != nullptr)) { /* consume *res */ }
+char text[] = "r7";
+const auto result = CbNt::Layers::User32::InvokeCharUpperA(text).value();
 ```
 
 ### `user32!CharUpperBuffA`
 
 **Kind:** `Function` | **Ordinal:** `1571` | **RVA:** `0x61610` | **CC:** `stdcall` | **x86 stack:** `8B` | [Microsoft Learn](https://learn.microsoft.com/en-us/windows/win32/api/winuser/nf-winuser-charupperbuffa)
 
-Converts lowercase characters in a buffer to uppercase characters. The function converts the characters in place.
+Converts exactly the requested number of characters to uppercase in a writable buffer. A NUL within the range does not end the conversion. A zero count returned zero and changed nothing.
 
-- **Internal Behavior / Modes:** Thin forwarding/tail-call wrapper delegating directly to inner implementation.
+- **Observed behavior:** On build 26340, x64 and Win32 gave the same result for the values below.
+- **Internal Behavior / Modes:** zero length left all six elements intact; two elements changed only the prefix; five elements included a letter beyond an embedded NUL and preserved the guard.
 - **Direct Callees:** `kernelbase!CharUpperBuffA`
 - **Syscall Reach:** `NtAlertThreadByThreadIdEx`, `NtQueryVirtualMemory`, `NtSetInformationThread`, `NtTerminateProcess`, `NtWaitForAlertByThreadId`, `NtRaiseException`, `NtContinue`, `NtContinueEx`
 - **Callers (6 across corpus):** `mfc140!CMFCToolBarsCustomizeDialog::AddMenuCommands`, `mfc140d!CMFCToolBarsCustomizeDialog::AddMenuCommands`, `sdengin2!DriveFromPath`, `sdengin2!duzCompareDrivePaths`, `sdengin2!dzDriveFromPath`, `zipfldr!dzDriveFromPath`
@@ -5246,24 +5253,24 @@ Converts lowercase characters in a buffer to uppercase characters. The function 
 
 | # | Parameter | Type | Dir | Size (x64/x86) | Description |
 | ---: | :--- | :--- | :---: | :---: | :--- |
-| 0 | `str` | `char*` | `inout` | `8/4B` | Type: LPTSTR A buffer containing one or more characters to be processed. |
-| 1 | `cchLength` | `std::uint32_t` | `in` | `4/4B` | Type: DWORD The size, in characters, of the buffer pointed to by lpsz . The function examines each character, and converts lowercase characters to uppercase characters. |
+| 0 | `str` | `char*` | `inout` | `8/4B` | Writable range to convert in place. The function does not append a terminator. |
+| 1 | `cchLength` | `std::uint32_t` | `in` | `4/4B` | Number of character units to examine, including any embedded zero within the range. |
 
-- **Returns:** Type: DWORD The return value is the number of characters processed. For example, if CharUpperBuff ("Zenith of API Sets", 10) succeeds, the return value is 10.
-- **Possible Error / Status Codes:** `ERROR_INSUFFICIENT_BUFFER`, `ERROR_INVALID_FLAGS`, `ERROR_INVALID_PARAMETER`, `STATUS_STACK_BUFFER_OVERRUN`, `STATUS_INVALID_PARAMETER`, `STATUS_NOT_IMPLEMENTED`, `STATUS_RESOURCE_NOT_OWNED`, `STATUS_THREAD_IS_TERMINATING`, `STATUS_SUCCESS`, `STATUS_ACCESS_DENIED`, `STATUS_NOT_SUPPORTED`
+- **Returns:** Returns the number processed. The observed results were zero, two and five for the corresponding lengths.
+- **Status and boundary behavior** A zero count produced a zero return and left the entire writable buffer unchanged.
 ```cpp
-char strBuf[64]{};
-const auto res = CbNt::Layers::User32::InvokeCharUpperBuffA(strBuf, 0U);
-if (res.has_value()) { /* consume *res */ }
+char text[] = { 'r', 0, 'r', 0 };
+const auto result = CbNt::Layers::User32::InvokeCharUpperBuffA(text, 3).value();
 ```
 
 ### `user32!CharUpperBuffW`
 
 **Kind:** `Function` | **Ordinal:** `1572` | **RVA:** `0x52CB0` | **CC:** `stdcall` | **x86 stack:** `8B` | [Microsoft Learn](https://learn.microsoft.com/en-us/windows/win32/api/winuser/nf-winuser-charupperbuffw)
 
-Converts lowercase characters in a buffer to uppercase characters. The function converts the characters in place.
+Converts exactly the requested number of characters to uppercase in a writable buffer. A NUL within the range does not end the conversion. A zero count returned zero and changed nothing.
 
-- **Internal Behavior / Modes:** Thin forwarding/tail-call wrapper delegating directly to inner implementation.
+- **Observed behavior:** On build 26340, x64 and Win32 gave the same result for the values below.
+- **Internal Behavior / Modes:** zero length left all six elements intact; two elements changed only the prefix; five elements included a letter beyond an embedded NUL and preserved the guard.
 - **Direct Callees:** `kernelbase!CharUpperBuffW`
 - **Syscall Reach:** `NtAlertThreadByThreadIdEx`, `NtQueryVirtualMemory`, `NtSetInformationThread`, `NtTerminateProcess`, `NtWaitForAlertByThreadId`, `NtRaiseException`, `NtContinue`, `NtContinueEx`
 - **Callers (17 across corpus):** `appraiser!Windows::Compat::Appraiser::SetupXmlOutputter::Write`, `appresolver!sub_180031174`, `appresolver!sub_180058900`, `gpprefcl!apmString::MakeProper`, `input!CLayoutFile::GetFace`, `localui!sub_1800030D0`
@@ -5271,24 +5278,24 @@ Converts lowercase characters in a buffer to uppercase characters. The function 
 
 | # | Parameter | Type | Dir | Size (x64/x86) | Description |
 | ---: | :--- | :--- | :---: | :---: | :--- |
-| 0 | `str` | `wchar_t*` | `inout` | `8/4B` | Type: LPTSTR A buffer containing one or more characters to be processed. |
-| 1 | `cchLength` | `std::uint32_t` | `in` | `4/4B` | Type: DWORD The size, in characters, of the buffer pointed to by lpsz . The function examines each character, and converts lowercase characters to uppercase characters. |
+| 0 | `str` | `wchar_t*` | `inout` | `8/4B` | Writable range to convert in place. The function does not append a terminator. |
+| 1 | `cchLength` | `std::uint32_t` | `in` | `4/4B` | Number of character units to examine, including any embedded zero within the range. |
 
-- **Returns:** Type: DWORD The return value is the number of characters processed. For example, if CharUpperBuff ("Zenith of API Sets", 10) succeeds, the return value is 10.
-- **Possible Error / Status Codes:** `ERROR_INSUFFICIENT_BUFFER`, `ERROR_INVALID_FLAGS`, `ERROR_INVALID_PARAMETER`, `STATUS_STACK_BUFFER_OVERRUN`, `STATUS_INVALID_PARAMETER`, `STATUS_NOT_IMPLEMENTED`, `STATUS_RESOURCE_NOT_OWNED`, `STATUS_THREAD_IS_TERMINATING`, `STATUS_SUCCESS`, `STATUS_ACCESS_DENIED`, `STATUS_NOT_SUPPORTED`
+- **Returns:** Returns the number processed. The observed results were zero, two and five for the corresponding lengths.
+- **Status and boundary behavior** A zero count produced a zero return and left the entire writable buffer unchanged.
 ```cpp
-wchar_t strBuf[64]{};
-const auto res = CbNt::Layers::User32::InvokeCharUpperBuffW(strBuf, 0U);
-if (res.has_value()) { /* consume *res */ }
+wchar_t text[] = { L'r', 0, L'r', 0 };
+const auto result = CbNt::Layers::User32::InvokeCharUpperBuffW(text, 3).value();
 ```
 
 ### `user32!CharUpperW`
 
 **Kind:** `Function` | **Ordinal:** `1573` | **RVA:** `0x50E50` | **CC:** `stdcall` | **x86 stack:** `4B` | [Microsoft Learn](https://learn.microsoft.com/en-us/windows/win32/api/winuser/nf-winuser-charupperw)
 
-Converts a character string or a single character to uppercase. If the operand is a character string, the function converts the characters in place.
+Converts a string to uppercase in place or maps a single character encoded in the low word. The string form returns its original address and stops at the first NUL.
 
-- **Internal Behavior / Modes:** Thin forwarding/tail-call wrapper delegating directly to inner implementation.
+- **Observed behavior:** On build 26340, x64 and Win32 gave the same result for the values below.
+- **Internal Behavior / Modes:** changed r to R before the terminator; empty suffix kept its address; converted the low-word character r to R; left digit 7 unchanged; the zero code unit produced a null result.
 - **Direct Callees:** `kernelbase!CharUpperW`
 - **Syscall Reach:** `NtAlertThreadByThreadIdEx`, `NtQueryVirtualMemory`, `NtSetInformationThread`, `NtTerminateProcess`, `NtWaitForAlertByThreadId`, `NtRaiseException`, `NtContinue`, `NtContinueEx`
 - **Callers (64 across corpus):** `aclayers!NS_VirtualRegistry::GetDirectSoundAppId`, `advpack!DirDlgProc`, `advpack!InstallOCX`, `advpack!Mystrtoxl`, `advpack!MakeLFNPath`, `azroles!sub_1800530D0`
@@ -5296,14 +5303,13 @@ Converts a character string or a single character to uppercase. If the operand i
 
 | # | Parameter | Type | Dir | Size (x64/x86) | Description |
 | ---: | :--- | :--- | :---: | :---: | :--- |
-| 0 | `str` | `wchar_t*` | `inout` | `8/4B` | Type: LPTSTR A null-terminated string, or a single character. If the high-order word of this parameter is zero, the low-order word must contain a single character to be converted. |
+| 0 | `str` | `wchar_t*` | `inout` | `8/4B` | Writable terminated string, or a character value encoded with all high bits clear. The encoded form has no backing memory to modify. |
 
-- **Returns:** Type: LPTSTR If the operand is a character string, the function returns a pointer to the converted string.
-- **Possible Error / Status Codes:** `ERROR_INSUFFICIENT_BUFFER`, `ERROR_INVALID_FLAGS`, `ERROR_INVALID_PARAMETER`, `STATUS_STACK_BUFFER_OVERRUN`, `STATUS_INVALID_PARAMETER`, `STATUS_NOT_IMPLEMENTED`, `STATUS_RESOURCE_NOT_OWNED`, `STATUS_THREAD_IS_TERMINATING`, `STATUS_SUCCESS`, `STATUS_ACCESS_DENIED`, `STATUS_NOT_SUPPORTED`
+- **Returns:** The pointer form returned the same buffer. The single-character form returned R for r, preserved a digit and returned zero for a zero code unit.
+- **Status and boundary behavior** A zero low word produced a null result. An empty string buffer retained its non-null address.
 ```cpp
-wchar_t strBuf[64]{};
-const auto res = CbNt::Layers::User32::InvokeCharUpperW(strBuf);
-if (res.has_value() && (*res != nullptr)) { /* consume *res */ }
+wchar_t text[] = L"r7";
+const auto result = CbNt::Layers::User32::InvokeCharUpperW(text).value();
 ```
 
 ### `user32!CheckBannedOneCoreTransformApi`
@@ -17913,96 +17919,97 @@ if (res.has_value() && (*res != 0)) { /* consume *res */ }
 
 **Kind:** `Function` | **Ordinal:** `2061` | **RVA:** `0x64CC0` | **CC:** `stdcall` | **x86 stack:** `4B` | [Microsoft Learn](https://learn.microsoft.com/en-us/windows/win32/api/winuser/nf-winuser-ischaralphaa)
 
-Determines whether a character is an alphabetical character. This determination is based on the semantics of the language selected by the user during setup or through Control Panel.
+Tests whether a single character is alphabetic. The observed result was one for a match and zero otherwise.
 
-- **Internal Behavior / Modes:** Thin forwarding/tail-call wrapper delegating directly to inner implementation.
+- **Observed behavior:** On build 26340, x64 and Win32 gave the same result for the values below.
+- **Internal Behavior / Modes:** A and r matched; 7, punctuation, whitespace and NUL did not match.
 - **Direct Callees:** `kernelbase!IsCharAlphaA`
 - **Callers (1 across corpus):** `odbccr32!sub_180008930`
 - **Signature:** `std::int32_t CBNT_WINAPI IsCharAlphaA(char ch)`
 
 | # | Parameter | Type | Dir | Size (x64/x86) | Description |
 | ---: | :--- | :--- | :---: | :---: | :--- |
-| 0 | `ch` | `char` | `in` | `1/1B` | Type: TCHAR The character to be tested. |
+| 0 | `ch` | `char` | `in` | `1/1B` | The character value to classify. An embedded zero is tested as a value, with no string traversal. |
 
-- **Returns:** Type: BOOL If the character is alphabetical, the return value is nonzero. If the character is not alphabetical, the return value is zero. To get extended error information, call GetLastError .
-- **Possible Error / Status Codes:** `STATUS_INVALID_PARAMETER_4`, `STATUS_INVALID_PARAMETER`, `STATUS_SOME_NOT_MAPPED`, `STATUS_BUFFER_TOO_SMALL`, `STATUS_SUCCESS`
+- **Returns:** The ANSI and wide tests agreed on all seven inputs. For example, A and r matched. The remaining inputs (7, punctuation, whitespace and NUL) returned zero.
+- **Status and boundary behavior** Zero indicates that the input did not match. The negative examples included NUL.
 ```cpp
-const auto res = CbNt::Layers::User32::InvokeIsCharAlphaA(char{});
-if (res.has_value() && (*res != 0)) { /* consume *res */ }
+const auto result = CbNt::Layers::User32::InvokeIsCharAlphaA('A').value();
 ```
 
 ### `user32!IsCharAlphaNumericA`
 
 **Kind:** `Function` | **Ordinal:** `2062` | **RVA:** `0x63970` | **CC:** `stdcall` | **x86 stack:** `4B` | [Microsoft Learn](https://learn.microsoft.com/en-us/windows/win32/api/winuser/nf-winuser-ischaralphanumerica)
 
-Determines whether a character is either an alphabetical or a numeric character. This determination is based on the semantics of the language selected by the user during setup or through Control Panel.
+Tests whether a single character is alphabetic or numeric. The observed result was one for a match and zero otherwise.
 
-- **Internal Behavior / Modes:** Thin forwarding/tail-call wrapper delegating directly to inner implementation.
+- **Observed behavior:** On build 26340, x64 and Win32 gave the same result for the values below.
+- **Internal Behavior / Modes:** A, r and 7 matched; punctuation, whitespace and NUL did not match.
 - **Direct Callees:** `kernelbase!IsCharAlphaNumericA`
 - **Signature:** `std::int32_t CBNT_WINAPI IsCharAlphaNumericA(char ch)`
 
 | # | Parameter | Type | Dir | Size (x64/x86) | Description |
 | ---: | :--- | :--- | :---: | :---: | :--- |
-| 0 | `ch` | `char` | `in` | `1/1B` | Type: TCHAR The character to be tested. |
+| 0 | `ch` | `char` | `in` | `1/1B` | The character value to classify. An embedded zero is tested as a value, with no string traversal. |
 
-- **Returns:** Type: BOOL If the character is alphanumeric, the return value is nonzero. If the character is not alphanumeric, the return value is zero. To get extended error information, call GetLastError .
-- **Possible Error / Status Codes:** `STATUS_INVALID_PARAMETER_4`, `STATUS_INVALID_PARAMETER`, `STATUS_SOME_NOT_MAPPED`, `STATUS_BUFFER_TOO_SMALL`, `STATUS_SUCCESS`
+- **Returns:** The ANSI and wide tests agreed on all seven inputs. For example, A, r and 7 matched. The remaining inputs (punctuation, whitespace and NUL) returned zero.
+- **Status and boundary behavior** Zero indicates that the input did not match. The negative examples included NUL.
 ```cpp
-const auto res = CbNt::Layers::User32::InvokeIsCharAlphaNumericA(char{});
-if (res.has_value() && (*res != 0)) { /* consume *res */ }
+const auto result = CbNt::Layers::User32::InvokeIsCharAlphaNumericA('A').value();
 ```
 
 ### `user32!IsCharAlphaNumericW`
 
 **Kind:** `Function` | **Ordinal:** `2063` | **RVA:** `0x5ED30` | **CC:** `stdcall` | **x86 stack:** `4B` | [Microsoft Learn](https://learn.microsoft.com/en-us/windows/win32/api/winuser/nf-winuser-ischaralphanumericw)
 
-Determines whether a character is either an alphabetical or a numeric character. This determination is based on the semantics of the language selected by the user during setup or through Control Panel.
+Tests whether a single character is alphabetic or numeric. The observed result was one for a match and zero otherwise.
 
-- **Internal Behavior / Modes:** Thin forwarding/tail-call wrapper delegating directly to inner implementation.
+- **Observed behavior:** On build 26340, x64 and Win32 gave the same result for the values below.
+- **Internal Behavior / Modes:** A, r and 7 matched; punctuation, whitespace and NUL did not match.
 - **Direct Callees:** `kernelbase!IsCharAlphaNumericW`
 - **Callers (2 across corpus):** `mdminst!sub_180004A10`, `modemui!sub_1800083E0`
 - **Signature:** `std::int32_t CBNT_WINAPI IsCharAlphaNumericW(wchar_t ch)`
 
 | # | Parameter | Type | Dir | Size (x64/x86) | Description |
 | ---: | :--- | :--- | :---: | :---: | :--- |
-| 0 | `ch` | `wchar_t` | `in` | `2/2B` | Type: TCHAR The character to be tested. |
+| 0 | `ch` | `wchar_t` | `in` | `2/2B` | The character value to classify. An embedded zero is tested as a value, with no string traversal. |
 
-- **Returns:** Type: BOOL If the character is alphanumeric, the return value is nonzero. If the character is not alphanumeric, the return value is zero. To get extended error information, call GetLastError .
-- **Status and boundary behavior** Propagates return/error status from invoked callee(s).
+- **Returns:** The ANSI and wide tests agreed on all seven inputs. For example, A, r and 7 matched. The remaining inputs (punctuation, whitespace and NUL) returned zero.
+- **Status and boundary behavior** Zero indicates that the input did not match. The negative examples included NUL.
 ```cpp
-const auto res = CbNt::Layers::User32::InvokeIsCharAlphaNumericW(wchar_t{});
-if (res.has_value() && (*res != 0)) { /* consume *res */ }
+const auto result = CbNt::Layers::User32::InvokeIsCharAlphaNumericW('A').value();
 ```
 
 ### `user32!IsCharAlphaW`
 
 **Kind:** `Function` | **Ordinal:** `2064` | **RVA:** `0x62A10` | **CC:** `stdcall` | **x86 stack:** `4B` | [Microsoft Learn](https://learn.microsoft.com/en-us/windows/win32/api/winuser/nf-winuser-ischaralphaw)
 
-Determines whether a character is an alphabetical character. This determination is based on the semantics of the language selected by the user during setup or through Control Panel.
+Tests whether a single character is alphabetic. The observed result was one for a match and zero otherwise.
 
-- **Internal Behavior / Modes:** Thin forwarding/tail-call wrapper delegating directly to inner implementation.
+- **Observed behavior:** On build 26340, x64 and Win32 gave the same result for the values below.
+- **Internal Behavior / Modes:** A and r matched; 7, punctuation, whitespace and NUL did not match.
 - **Direct Callees:** `kernelbase!IsCharAlphaW`
 - **Callers (4 across corpus):** `dxtrans!sub_18000D7FC`, `mdminst!sub_180004A10`, `modemui!sub_1800083E0`, `odbccu32!sub_180008D70`
 - **Signature:** `std::int32_t CBNT_WINAPI IsCharAlphaW(wchar_t ch)`
 
 | # | Parameter | Type | Dir | Size (x64/x86) | Description |
 | ---: | :--- | :--- | :---: | :---: | :--- |
-| 0 | `ch` | `wchar_t` | `in` | `2/2B` | Type: TCHAR The character to be tested. |
+| 0 | `ch` | `wchar_t` | `in` | `2/2B` | The character value to classify. An embedded zero is tested as a value, with no string traversal. |
 
-- **Returns:** Type: BOOL If the character is alphabetical, the return value is nonzero. If the character is not alphabetical, the return value is zero. To get extended error information, call GetLastError .
-- **Status and boundary behavior** Propagates return/error status from invoked callee(s).
+- **Returns:** The ANSI and wide tests agreed on all seven inputs. For example, A and r matched. The remaining inputs (7, punctuation, whitespace and NUL) returned zero.
+- **Status and boundary behavior** Zero indicates that the input did not match. The negative examples included NUL.
 ```cpp
-const auto res = CbNt::Layers::User32::InvokeIsCharAlphaW(wchar_t{});
-if (res.has_value() && (*res != 0)) { /* consume *res */ }
+const auto result = CbNt::Layers::User32::InvokeIsCharAlphaW('A').value();
 ```
 
 ### `user32!IsCharLowerA`
 
 **Kind:** `Function` | **Ordinal:** `2065` | **RVA:** `0x718F0` | **CC:** `stdcall` | **x86 stack:** `4B` | [Microsoft Learn](https://learn.microsoft.com/en-us/windows/win32/api/winuser/nf-winuser-ischarlowera)
 
-Determines whether a character is lowercase. This determination is based on the semantics of the language selected by the user during setup or through Control Panel.
+Tests whether a single character is a lowercase letter. The observed result was one for a match and zero otherwise.
 
-- **Internal Behavior / Modes:** Thin forwarding/tail-call wrapper delegating directly to inner implementation.
+- **Observed behavior:** On build 26340, x64 and Win32 gave the same result for the values below.
+- **Internal Behavior / Modes:** r matched; A, 7, punctuation, whitespace and NUL did not match.
 - **Direct Callees:** `kernelbase!IsCharLowerA`
 - **Syscall Reach:** `NtAlertThreadByThreadIdEx`, `NtQueryVirtualMemory`, `NtSetInformationThread`, `NtTerminateProcess`, `NtWaitForAlertByThreadId`, `NtRaiseException`, `NtContinue`, `NtContinueEx`
 - **Callers (2 across corpus):** `mfc140!CMFCAcceleratorKey::AddVirtKeyStr`, `mfc140d!CMFCAcceleratorKey::AddVirtKeyStr`
@@ -18010,78 +18017,77 @@ Determines whether a character is lowercase. This determination is based on the 
 
 | # | Parameter | Type | Dir | Size (x64/x86) | Description |
 | ---: | :--- | :--- | :---: | :---: | :--- |
-| 0 | `ch` | `char` | `in` | `1/1B` | Type: TCHAR The character to be tested. |
+| 0 | `ch` | `char` | `in` | `1/1B` | The character value to classify. An embedded zero is tested as a value, with no string traversal. |
 
-- **Returns:** Type: BOOL If the character is lowercase, the return value is nonzero. If the character is not lowercase, the return value is zero. To get extended error information, call GetLastError .
-- **Possible Error / Status Codes:** `ERROR_INVALID_FLAGS`, `ERROR_INVALID_PARAMETER`, `STATUS_STACK_BUFFER_OVERRUN`, `STATUS_INVALID_PARAMETER`, `STATUS_NOT_IMPLEMENTED`, `STATUS_RESOURCE_NOT_OWNED`, `STATUS_THREAD_IS_TERMINATING`, `STATUS_SUCCESS`, `STATUS_ACCESS_DENIED`, `STATUS_NOT_SUPPORTED`
+- **Returns:** The ANSI and wide tests agreed on all seven inputs. For example, r matched. The remaining inputs (A, 7, punctuation, whitespace and NUL) returned zero.
+- **Status and boundary behavior** Zero indicates that the input did not match. The negative examples included NUL.
 ```cpp
-const auto res = CbNt::Layers::User32::InvokeIsCharLowerA(char{});
-if (res.has_value() && (*res != 0)) { /* consume *res */ }
+const auto result = CbNt::Layers::User32::InvokeIsCharLowerA('A').value();
 ```
 
 ### `user32!IsCharLowerW`
 
-**Kind:** `Function` | **Ordinal:** `2066` | **RVA:** `0x61B70` | **CC:** `stdcall` | **x86 stack:** `4B`
+**Kind:** `Function` | **Ordinal:** `2066` | **RVA:** `0x61B70` | **CC:** `stdcall` | **x86 stack:** `4B` | [Microsoft Learn](https://learn.microsoft.com/en-us/windows/win32/api/winuser/nf-winuser-ischarlowerw)
 
-Tests whether char lower w within the Win32 USER subsystem (UTF-16 wide-character variant); delegates to `kernelbase!IsCharLowerW`.
+Tests whether a single character is a lowercase letter. The observed result was one for a match and zero otherwise.
 
-- **Internal Behavior / Modes:** Thin forwarding/tail-call wrapper delegating directly to inner implementation.
+- **Observed behavior:** On build 26340, x64 and Win32 gave the same result for the values below.
+- **Internal Behavior / Modes:** r matched; A, 7, punctuation, whitespace and NUL did not match.
 - **Direct Callees:** `kernelbase!IsCharLowerW`
 - **Callers (3 across corpus):** `mfc140u!CMFCAcceleratorKey::AddVirtKeyStr`, `mfc140ud!CMFCAcceleratorKey::AddVirtKeyStr`, `msi!CMsiEngine::GetCurrentSelectState`
 - **Signature:** `std::int32_t CBNT_WINAPI IsCharLowerW(wchar_t ch)`
 
 | # | Parameter | Type | Dir | Size (x64/x86) | Description |
 | ---: | :--- | :--- | :---: | :---: | :--- |
-| 0 | `ch` | `wchar_t` | `in` | `2/2B` | Value parameter (`wchar_t`) specifying ch. |
+| 0 | `ch` | `wchar_t` | `in` | `2/2B` | The character value to classify. An embedded zero is tested as a value, with no string traversal. |
 
-- **Returns:** Returns `std::int32_t`.
-- **Status and boundary behavior** Propagates return/error status from invoked callee(s).
+- **Returns:** The ANSI and wide tests agreed on all seven inputs. For example, r matched. The remaining inputs (A, 7, punctuation, whitespace and NUL) returned zero.
+- **Status and boundary behavior** Zero indicates that the input did not match. The negative examples included NUL.
 ```cpp
-const auto res = CbNt::Layers::User32::InvokeIsCharLowerW(wchar_t{});
-if (res.has_value() && (*res != 0)) { /* consume *res */ }
+const auto result = CbNt::Layers::User32::InvokeIsCharLowerW('A').value();
 ```
 
 ### `user32!IsCharUpperA`
 
 **Kind:** `Function` | **Ordinal:** `2067` | **RVA:** `0x717B0` | **CC:** `stdcall` | **x86 stack:** `4B` | [Microsoft Learn](https://learn.microsoft.com/en-us/windows/win32/api/winuser/nf-winuser-ischaruppera)
 
-Determines whether a character is uppercase. This determination is based on the semantics of the language selected by the user during setup or through Control Panel.
+Tests whether a single character is an uppercase letter. The observed result was one for a match and zero otherwise.
 
-- **Internal Behavior / Modes:** Thin forwarding/tail-call wrapper delegating directly to inner implementation.
+- **Observed behavior:** On build 26340, x64 and Win32 gave the same result for the values below.
+- **Internal Behavior / Modes:** A matched; r, 7, punctuation, whitespace and NUL did not match.
 - **Direct Callees:** `kernelbase!IsCharUpperA`
 - **Syscall Reach:** `NtAlertThreadByThreadIdEx`, `NtQueryVirtualMemory`, `NtSetInformationThread`, `NtTerminateProcess`, `NtWaitForAlertByThreadId`, `NtRaiseException`, `NtContinue`, `NtContinueEx`
 - **Signature:** `std::int32_t CBNT_WINAPI IsCharUpperA(char ch)`
 
 | # | Parameter | Type | Dir | Size (x64/x86) | Description |
 | ---: | :--- | :--- | :---: | :---: | :--- |
-| 0 | `ch` | `char` | `in` | `1/1B` | Type: CHAR The character to be tested. |
+| 0 | `ch` | `char` | `in` | `1/1B` | The character value to classify. An embedded zero is tested as a value, with no string traversal. |
 
-- **Returns:** Type: BOOL If the character is uppercase, the return value is nonzero. If the character is not uppercase, the return value is zero. To get extended error information, call GetLastError .
-- **Possible Error / Status Codes:** `ERROR_INVALID_FLAGS`, `ERROR_INVALID_PARAMETER`, `STATUS_STACK_BUFFER_OVERRUN`, `STATUS_INVALID_PARAMETER`, `STATUS_NOT_IMPLEMENTED`, `STATUS_RESOURCE_NOT_OWNED`, `STATUS_THREAD_IS_TERMINATING`, `STATUS_SUCCESS`, `STATUS_ACCESS_DENIED`, `STATUS_NOT_SUPPORTED`
+- **Returns:** The ANSI and wide tests agreed on all seven inputs. For example, A matched. The remaining inputs (r, 7, punctuation, whitespace and NUL) returned zero.
+- **Status and boundary behavior** Zero indicates that the input did not match. The negative examples included NUL.
 ```cpp
-const auto res = CbNt::Layers::User32::InvokeIsCharUpperA(char{});
-if (res.has_value() && (*res != 0)) { /* consume *res */ }
+const auto result = CbNt::Layers::User32::InvokeIsCharUpperA('A').value();
 ```
 
 ### `user32!IsCharUpperW`
 
 **Kind:** `Function` | **Ordinal:** `2068` | **RVA:** `0x666F0` | **CC:** `stdcall` | **x86 stack:** `4B` | [Microsoft Learn](https://learn.microsoft.com/en-us/windows/win32/api/winuser/nf-winuser-ischarupperw)
 
-Determines whether a character is uppercase. This determination is based on the semantics of the language selected by the user during setup or through Control Panel.
+Tests whether a single character is an uppercase letter. The observed result was one for a match and zero otherwise.
 
-- **Internal Behavior / Modes:** Thin forwarding/tail-call wrapper delegating directly to inner implementation.
+- **Observed behavior:** On build 26340, x64 and Win32 gave the same result for the values below.
+- **Internal Behavior / Modes:** A matched; r, 7, punctuation, whitespace and NUL did not match.
 - **Direct Callees:** `kernelbase!IsCharUpperW`
 - **Signature:** `std::int32_t CBNT_WINAPI IsCharUpperW(wchar_t ch)`
 
 | # | Parameter | Type | Dir | Size (x64/x86) | Description |
 | ---: | :--- | :--- | :---: | :---: | :--- |
-| 0 | `ch` | `wchar_t` | `in` | `2/2B` | Type: TCHAR The character to be tested. |
+| 0 | `ch` | `wchar_t` | `in` | `2/2B` | The character value to classify. An embedded zero is tested as a value, with no string traversal. |
 
-- **Returns:** Type: BOOL If the character is uppercase, the return value is nonzero. If the character is not uppercase, the return value is zero. To get extended error information, call GetLastError .
-- **Status and boundary behavior** Propagates return/error status from invoked callee(s).
+- **Returns:** The ANSI and wide tests agreed on all seven inputs. For example, A matched. The remaining inputs (r, 7, punctuation, whitespace and NUL) returned zero.
+- **Status and boundary behavior** Zero indicates that the input did not match. The negative examples included NUL.
 ```cpp
-const auto res = CbNt::Layers::User32::InvokeIsCharUpperW(wchar_t{});
-if (res.has_value() && (*res != 0)) { /* consume *res */ }
+const auto result = CbNt::Layers::User32::InvokeIsCharUpperW('A').value();
 ```
 
 ### `user32!IsChild`

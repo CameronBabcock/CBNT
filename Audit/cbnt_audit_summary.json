@@ -208,7 +208,7 @@
       "L3_sdk_ast": 6745,
       "L4_pdb_tpi": 574,
       "L5_probe_invariants": 3805,
-      "L6_live_gtest": 2124
+      "L6_live_gtest": 2222
     },
     "compile_time_sdk_ast_static_asserts": 6750,
     "compile_time_ucrt_ast_static_asserts": 451,
@@ -223,7 +223,7 @@
   "function_docs": {
     "total_documented_entries": 25566,
     "total_parameters_documented": 65256,
-    "total_msdn_backed": 9592,
+    "total_msdn_backed": 9594,
     "domains": 28,
     "markdown_files": 29,
     "cli_tool": "Tools/cbnt_doc.py"
@@ -233,35 +233,35 @@
     "accounted_pct": 100.0,
     "tier_counts": {
       "child_isolated_verified": 698,
-      "functional_review_pending": 13490,
+      "functional_review_pending": 13425,
       "hard_barrier_verified": 425,
-      "live_calibrated_verified": 595,
-      "live_multimode_verified": 2208,
-      "roundtrip_raii_verified": 1426
+      "live_calibrated_verified": 594,
+      "live_multimode_verified": 2176,
+      "roundtrip_raii_verified": 1524
     },
     "unique_live_invoked_exports": 18417,
-    "functional_suite_observations": 15614,
-    "reviewed_exports": 2124,
-    "review_pending": 16293,
+    "functional_suite_observations": 15647,
+    "reviewed_exports": 2222,
+    "review_pending": 16195,
     "hard_barrier_total": 425,
-    "tier2_only_total": 2803,
-    "single_mode_parameterized_total": 15447,
+    "tier2_only_total": 2770,
+    "single_mode_parameterized_total": 15349,
     "dimension_totals": {
-      "buffer_sizing_verified": 206,
-      "flags_enum_matrix_verified": 290,
-      "negative_boundary_verified": 1132,
-      "optional_param_verified": 434,
-      "positive_verified": 1935
+      "buffer_sizing_verified": 222,
+      "flags_enum_matrix_verified": 294,
+      "negative_boundary_verified": 1196,
+      "optional_param_verified": 442,
+      "positive_verified": 2033
     },
     "flow_coverage_totals": {
       "data_content": 27,
       "hard_barrier": 425,
       "negative_only": 1,
-      "positive": 777,
-      "positive_and_negative": 1131,
+      "positive": 811,
+      "positive_and_negative": 1195,
       "retired_status": 143,
       "terminal_status": 45,
-      "unproved": 16293
+      "unproved": 16195
     }
   },
   "retail_pe_sha256": {

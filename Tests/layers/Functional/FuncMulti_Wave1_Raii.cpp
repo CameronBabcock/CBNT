@@ -647,14 +647,24 @@ TEST(FuncMulti_Wave1_Raii, Ws2DnsSecHostCfgMgrMultiMode)
     }
 
     {
-        std::uint16_t chOut = 0U;
-        const auto rDig0 = SH::InvokeGetCharFromDigit(0U, &chOut);
-        ASSERT_TRUE(rDig0.has_value());
-        EXPECT_EQ(chOut, static_cast<std::uint16_t>(L'0'));
-        chOut = 0U;
-        const auto rDigA = SH::InvokeGetCharFromDigit(10U, &chOut);
-        ASSERT_TRUE(rDigA.has_value());
-        EXPECT_TRUE(chOut == static_cast<std::uint16_t>(L'a') || chOut == static_cast<std::uint16_t>(L'A'));
+        constexpr wchar_t digits[] = L"0123456789abcdef";
+        for (std::uint8_t digit = 0; digit < 16U; ++digit)
+        {
+            SCOPED_TRACE(static_cast<unsigned>(digit));
+            std::uint16_t output = 0xffffU;
+            const auto observed = SH::InvokeGetCharFromDigit(digit, &output);
+            EXPECT_EQ(output, static_cast<std::uint16_t>(digits[digit]));
+            // Only the output unit is common to both builds of the function.
+            // Check the register value separately without treating it as a portable result.
+            if constexpr (sizeof(void*) == 4)
+            {
+                EXPECT_EQ(observed.value(), std::bit_cast<std::uintptr_t>(&output));
+            }
+            else
+            {
+                EXPECT_EQ(observed.value(), static_cast<std::uintptr_t>(digits[digit]));
+            }
+        }
 
         std::array<std::uint64_t, 8> emptyCont{};
         ExpectValEq(SH::InvokeFreeContainer(emptyCont.data()), 0ULL, "FreeContainer[zeroed_struct]");

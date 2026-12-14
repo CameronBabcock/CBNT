@@ -2350,7 +2350,9 @@ TEST(FuncMulti_Wave5_Win32u_GdiUserA, UserSafeWindowQueriesAccelAndPaintingRaii)
         {
             ::DeleteObject(warmRgn);
         }
-        static_cast<void>(NT::InvokeNtUserGetIMEShowStatus());
+        const auto initialStatus = NT::InvokeNtUserGetIMEShowStatus();
+        CheckBoolFlag(initialStatus, "NtUserGetIMEShowStatus[initial]");
+        EXPECT_EQ(initialStatus.value(), NT::InvokeNtUserGetIMEShowStatus().value());
     }
     ::GdiFlush();
 

@@ -1039,17 +1039,17 @@ inline constexpr std::array<ExportDescriptor, 2037U> kExports{{
     ExportDescriptor{ "IsCharAlphaNumericA", 983U, ExportKind::Function, DocStatus::Undocumented, 26100U, 1, true, "", "StringAndPath", AbiSource::SdkOracleVerified, 4, false },
     ExportDescriptor{ "IsCharAlphaNumericW", 984U, ExportKind::Function, DocStatus::Undocumented, 26100U, 1, true, "", "StringAndPath", AbiSource::SdkOracleVerified, 4, false },
     ExportDescriptor{ "IsCharAlphaW", 985U, ExportKind::Function, DocStatus::Undocumented, 26100U, 1, true, "", "StringAndPath", AbiSource::SdkOracleVerified, 4, false },
-    ExportDescriptor{ "IsCharBlankW", 986U, ExportKind::Function, DocStatus::Undocumented, 26100U, 1, true, "", "StringAndPath", AbiSource::CrossDllOracleVerified, 4, false },
-    ExportDescriptor{ "IsCharCntrlW", 987U, ExportKind::Function, DocStatus::Undocumented, 26100U, 1, true, "", "StringAndPath", AbiSource::CrossDllOracleVerified, 4, false },
-    ExportDescriptor{ "IsCharDigitW", 988U, ExportKind::Function, DocStatus::Undocumented, 26100U, 1, true, "", "StringAndPath", AbiSource::DecompOracleVerified, 4, false },
+    ExportDescriptor{ "IsCharBlankW", 986U, ExportKind::Function, DocStatus::Undocumented, 26100U, 1, true, "", "StringAndPath", AbiSource::ManualOracleVerified, 4, false },
+    ExportDescriptor{ "IsCharCntrlW", 987U, ExportKind::Function, DocStatus::Undocumented, 26100U, 1, true, "", "StringAndPath", AbiSource::ManualOracleVerified, 4, false },
+    ExportDescriptor{ "IsCharDigitW", 988U, ExportKind::Function, DocStatus::Undocumented, 26100U, 1, true, "", "StringAndPath", AbiSource::ManualOracleVerified, 4, false },
     ExportDescriptor{ "IsCharLowerA", 989U, ExportKind::Function, DocStatus::Undocumented, 26100U, 1, true, "", "StringAndPath", AbiSource::SdkOracleVerified, 4, false },
     ExportDescriptor{ "IsCharLowerW", 990U, ExportKind::Function, DocStatus::Undocumented, 26100U, 1, true, "", "StringAndPath", AbiSource::SdkOracleVerified, 4, false },
-    ExportDescriptor{ "IsCharPunctW", 991U, ExportKind::Function, DocStatus::Undocumented, 26100U, 1, true, "", "StringAndPath", AbiSource::DecompOracleVerified, 4, false },
+    ExportDescriptor{ "IsCharPunctW", 991U, ExportKind::Function, DocStatus::Undocumented, 26100U, 1, true, "", "StringAndPath", AbiSource::ManualOracleVerified, 4, false },
     ExportDescriptor{ "IsCharSpaceA", 992U, ExportKind::Function, DocStatus::Undocumented, 26100U, 1, true, "", "StringAndPath", AbiSource::SdkOracleVerified, 4, false },
     ExportDescriptor{ "IsCharSpaceW", 993U, ExportKind::Function, DocStatus::Undocumented, 26100U, 1, true, "", "StringAndPath", AbiSource::SdkOracleVerified, 4, false },
     ExportDescriptor{ "IsCharUpperA", 994U, ExportKind::Function, DocStatus::Undocumented, 26100U, 1, true, "", "StringAndPath", AbiSource::SdkOracleVerified, 4, false },
     ExportDescriptor{ "IsCharUpperW", 995U, ExportKind::Function, DocStatus::Undocumented, 26100U, 1, true, "", "StringAndPath", AbiSource::SdkOracleVerified, 4, false },
-    ExportDescriptor{ "IsCharXDigitW", 996U, ExportKind::Function, DocStatus::Undocumented, 26100U, 1, true, "", "StringAndPath", AbiSource::DecompOracleVerified, 4, false },
+    ExportDescriptor{ "IsCharXDigitW", 996U, ExportKind::Function, DocStatus::Undocumented, 26100U, 1, true, "", "StringAndPath", AbiSource::ManualOracleVerified, 4, false },
     ExportDescriptor{ "IsDBCSLeadByte", 997U, ExportKind::Function, DocStatus::Undocumented, 26100U, 1, true, "", "GeneralExports", AbiSource::SdkOracleVerified, 4, false },
     ExportDescriptor{ "IsDBCSLeadByteEx", 998U, ExportKind::Function, DocStatus::Undocumented, 26100U, 2, true, "", "GeneralExports", AbiSource::SdkOracleVerified, 8, false },
     ExportDescriptor{ "IsDebuggerPresent", 999U, ExportKind::Function, DocStatus::Undocumented, 26100U, 0, true, "", "GeneralExports", AbiSource::SdkOracleVerified, 0, false },
@@ -1801,7 +1801,7 @@ inline constexpr std::array<ExportDescriptor, 2037U> kExports{{
     ExportDescriptor{ "StrCatBuffW", 1742U, ExportKind::Function, DocStatus::Undocumented, 26100U, 3, true, "", "GeneralExports", AbiSource::SdkOracleVerified, 12, false },
     ExportDescriptor{ "StrCatChainW", 1743U, ExportKind::Function, DocStatus::Undocumented, 26100U, 4, true, "", "GeneralExports", AbiSource::SdkOracleVerified, 16, false },
     ExportDescriptor{ "StrChrA", 1744U, ExportKind::Function, DocStatus::Undocumented, 26100U, 2, true, "", "GeneralExports", AbiSource::SdkOracleVerified, 8, false },
-    ExportDescriptor{ "StrChrA_MB", 1745U, ExportKind::Function, DocStatus::Undocumented, 26100U, 3, true, "", "GeneralExports", AbiSource::CrossDllOracleVerified, 12, false },
+    ExportDescriptor{ "StrChrA_MB", 1745U, ExportKind::Function, DocStatus::Undocumented, 26100U, 3, true, "", "GeneralExports", AbiSource::ManualOracleVerified, 12, false },
     ExportDescriptor{ "StrChrIA", 1746U, ExportKind::Function, DocStatus::Undocumented, 26100U, 2, true, "", "GeneralExports", AbiSource::SdkOracleVerified, 8, false },
     ExportDescriptor{ "StrChrIW", 1747U, ExportKind::Function, DocStatus::Undocumented, 26100U, 2, true, "", "GeneralExports", AbiSource::SdkOracleVerified, 8, false },
     ExportDescriptor{ "StrChrNIW", 1748U, ExportKind::Function, DocStatus::Undocumented, 26100U, 3, true, "", "GeneralExports", AbiSource::SdkOracleVerified, 12, false },
@@ -1823,8 +1823,8 @@ inline constexpr std::array<ExportDescriptor, 2037U> kExports{{
     ExportDescriptor{ "StrCmpNW", 1764U, ExportKind::Function, DocStatus::Undocumented, 26100U, 3, true, "", "GeneralExports", AbiSource::SdkOracleVerified, 12, false },
     ExportDescriptor{ "StrCmpW", 1765U, ExportKind::Function, DocStatus::Undocumented, 26100U, 2, true, "", "GeneralExports", AbiSource::SdkOracleVerified, 8, false },
     ExportDescriptor{ "StrCpyNW", 1766U, ExportKind::Function, DocStatus::Undocumented, 26100U, 3, true, "", "GeneralExports", AbiSource::SdkOracleVerified, 12, false },
-    ExportDescriptor{ "StrCpyNXA", 1767U, ExportKind::Function, DocStatus::Undocumented, 26100U, 3, true, "", "GeneralExports", AbiSource::DecompOracleVerified, 12, false },
-    ExportDescriptor{ "StrCpyNXW", 1768U, ExportKind::Function, DocStatus::Undocumented, 26100U, 3, true, "", "GeneralExports", AbiSource::CrossDllOracleVerified, 12, false },
+    ExportDescriptor{ "StrCpyNXA", 1767U, ExportKind::Function, DocStatus::Undocumented, 26100U, 3, true, "", "GeneralExports", AbiSource::ManualOracleVerified, 12, false },
+    ExportDescriptor{ "StrCpyNXW", 1768U, ExportKind::Function, DocStatus::Undocumented, 26100U, 3, true, "", "GeneralExports", AbiSource::ManualOracleVerified, 12, false },
     ExportDescriptor{ "StrDupA", 1769U, ExportKind::Function, DocStatus::Undocumented, 26100U, 1, true, "", "GeneralExports", AbiSource::SdkOracleVerified, 4, false },
     ExportDescriptor{ "StrDupW", 1770U, ExportKind::Function, DocStatus::Undocumented, 26100U, 1, true, "", "GeneralExports", AbiSource::SdkOracleVerified, 4, false },
     ExportDescriptor{ "StrIsIntlEqualA", 1771U, ExportKind::Function, DocStatus::Undocumented, 26100U, 4, true, "", "GeneralExports", AbiSource::SdkOracleVerified, 16, false },
@@ -17863,53 +17863,53 @@ using TFnIsCharAlphaW = std::int32_t(CBNT_WINAPI*)(wchar_t ch);
     }
     return (*fn)(ch);
 }
-/// @brief Dynamic wrapper for `IsCharBlankW` (ord=986 | minBuild=26100 | abi=cross_dll_oracle_verified | syswow64Ret=4B).
-using TFnIsCharBlankW = std::int32_t(CBNT_WINAPI*)(std::int16_t shortValue);
+/// @brief Classify one UTF-16 code unit and return a 32-bit zero or one. (ord=986 | minBuild=26100 | abi=manual_oracle_verified | syswow64Ret=4B)
+using TFnIsCharBlankW = std::int32_t(CBNT_WINAPI*)(wchar_t character);
 [[nodiscard]] inline std::expected<TFnIsCharBlankW, LoadError> ResolveIsCharBlankW() noexcept
 {
     static std::atomic<void*> s_cache{ nullptr };
     return ResolveLayerExportCached<TFnIsCharBlankW>(s_cache, ModuleName, "IsCharBlankW");
 }
-[[nodiscard]] inline std::expected<std::int32_t, LoadError> InvokeIsCharBlankW(std::int16_t shortValue) noexcept
+[[nodiscard]] inline std::expected<std::int32_t, LoadError> InvokeIsCharBlankW(wchar_t character) noexcept
 {
     const auto fn = ResolveIsCharBlankW();
     if (!fn)
     {
         return std::unexpected{ fn.error() };
     }
-    return (*fn)(shortValue);
+    return (*fn)(character);
 }
-/// @brief Dynamic wrapper for `IsCharCntrlW` (ord=987 | minBuild=26100 | abi=cross_dll_oracle_verified | syswow64Ret=4B).
-using TFnIsCharCntrlW = std::int32_t(CBNT_WINAPI*)(std::uint16_t codeUnit);
+/// @brief Classify one UTF-16 code unit and return a 32-bit zero or one. (ord=987 | minBuild=26100 | abi=manual_oracle_verified | syswow64Ret=4B)
+using TFnIsCharCntrlW = std::int32_t(CBNT_WINAPI*)(wchar_t character);
 [[nodiscard]] inline std::expected<TFnIsCharCntrlW, LoadError> ResolveIsCharCntrlW() noexcept
 {
     static std::atomic<void*> s_cache{ nullptr };
     return ResolveLayerExportCached<TFnIsCharCntrlW>(s_cache, ModuleName, "IsCharCntrlW");
 }
-[[nodiscard]] inline std::expected<std::int32_t, LoadError> InvokeIsCharCntrlW(std::uint16_t codeUnit) noexcept
+[[nodiscard]] inline std::expected<std::int32_t, LoadError> InvokeIsCharCntrlW(wchar_t character) noexcept
 {
     const auto fn = ResolveIsCharCntrlW();
     if (!fn)
     {
         return std::unexpected{ fn.error() };
     }
-    return (*fn)(codeUnit);
+    return (*fn)(character);
 }
-/// @brief Dynamic wrapper for `IsCharDigitW` (ord=988 | minBuild=26100 | abi=decomp_oracle_verified | syswow64Ret=4B).
-using TFnIsCharDigitW = std::uintptr_t(CBNT_WINAPI*)(std::uint16_t codeUnit);
+/// @brief Classify one UTF-16 code unit and return a 32-bit zero or one. (ord=988 | minBuild=26100 | abi=manual_oracle_verified | syswow64Ret=4B)
+using TFnIsCharDigitW = std::int32_t(CBNT_WINAPI*)(wchar_t character);
 [[nodiscard]] inline std::expected<TFnIsCharDigitW, LoadError> ResolveIsCharDigitW() noexcept
 {
     static std::atomic<void*> s_cache{ nullptr };
     return ResolveLayerExportCached<TFnIsCharDigitW>(s_cache, ModuleName, "IsCharDigitW");
 }
-[[nodiscard]] inline std::expected<std::uintptr_t, LoadError> InvokeIsCharDigitW(std::uint16_t codeUnit) noexcept
+[[nodiscard]] inline std::expected<std::int32_t, LoadError> InvokeIsCharDigitW(wchar_t character) noexcept
 {
     const auto fn = ResolveIsCharDigitW();
     if (!fn)
     {
         return std::unexpected{ fn.error() };
     }
-    return (*fn)(codeUnit);
+    return (*fn)(character);
 }
 /// @brief Dynamic wrapper for `IsCharLowerA` (ord=989 | minBuild=26100 | abi=sdk_oracle_verified | syswow64Ret=4B).
 using TFnIsCharLowerA = std::int32_t(CBNT_WINAPI*)(char ch);
@@ -17943,21 +17943,21 @@ using TFnIsCharLowerW = std::int32_t(CBNT_WINAPI*)(wchar_t ch);
     }
     return (*fn)(ch);
 }
-/// @brief Dynamic wrapper for `IsCharPunctW` (ord=991 | minBuild=26100 | abi=decomp_oracle_verified | syswow64Ret=4B).
-using TFnIsCharPunctW = std::uintptr_t(CBNT_WINAPI*)(std::uint16_t codeUnit);
+/// @brief Classify one UTF-16 code unit and return a 32-bit zero or one. (ord=991 | minBuild=26100 | abi=manual_oracle_verified | syswow64Ret=4B)
+using TFnIsCharPunctW = std::int32_t(CBNT_WINAPI*)(wchar_t character);
 [[nodiscard]] inline std::expected<TFnIsCharPunctW, LoadError> ResolveIsCharPunctW() noexcept
 {
     static std::atomic<void*> s_cache{ nullptr };
     return ResolveLayerExportCached<TFnIsCharPunctW>(s_cache, ModuleName, "IsCharPunctW");
 }
-[[nodiscard]] inline std::expected<std::uintptr_t, LoadError> InvokeIsCharPunctW(std::uint16_t codeUnit) noexcept
+[[nodiscard]] inline std::expected<std::int32_t, LoadError> InvokeIsCharPunctW(wchar_t character) noexcept
 {
     const auto fn = ResolveIsCharPunctW();
     if (!fn)
     {
         return std::unexpected{ fn.error() };
     }
-    return (*fn)(codeUnit);
+    return (*fn)(character);
 }
 /// @brief Dynamic wrapper for `IsCharSpaceA` (ord=992 | minBuild=26100 | abi=sdk_oracle_verified | syswow64Ret=4B).
 using TFnIsCharSpaceA = std::int32_t(CBNT_WINAPI*)(char wch);
@@ -18023,21 +18023,21 @@ using TFnIsCharUpperW = std::int32_t(CBNT_WINAPI*)(wchar_t ch);
     }
     return (*fn)(ch);
 }
-/// @brief Dynamic wrapper for `IsCharXDigitW` (ord=996 | minBuild=26100 | abi=decomp_oracle_verified | syswow64Ret=4B).
-using TFnIsCharXDigitW = std::uintptr_t(CBNT_WINAPI*)(std::uint16_t codeUnit);
+/// @brief Classify one UTF-16 code unit and return a 32-bit zero or one. (ord=996 | minBuild=26100 | abi=manual_oracle_verified | syswow64Ret=4B)
+using TFnIsCharXDigitW = std::int32_t(CBNT_WINAPI*)(wchar_t character);
 [[nodiscard]] inline std::expected<TFnIsCharXDigitW, LoadError> ResolveIsCharXDigitW() noexcept
 {
     static std::atomic<void*> s_cache{ nullptr };
     return ResolveLayerExportCached<TFnIsCharXDigitW>(s_cache, ModuleName, "IsCharXDigitW");
 }
-[[nodiscard]] inline std::expected<std::uintptr_t, LoadError> InvokeIsCharXDigitW(std::uint16_t codeUnit) noexcept
+[[nodiscard]] inline std::expected<std::int32_t, LoadError> InvokeIsCharXDigitW(wchar_t character) noexcept
 {
     const auto fn = ResolveIsCharXDigitW();
     if (!fn)
     {
         return std::unexpected{ fn.error() };
     }
-    return (*fn)(codeUnit);
+    return (*fn)(character);
 }
 /// @brief Dynamic wrapper for `IsDBCSLeadByte` (ord=997 | minBuild=26100 | abi=sdk_oracle_verified | syswow64Ret=4B).
 using TFnIsDBCSLeadByte = std::int32_t(CBNT_WINAPI*)(std::uint8_t testChar);
@@ -30099,21 +30099,21 @@ using TFnStrChrA = const char*(CBNT_WINAPI*)(const char* pszStart, std::uint16_t
     }
     return (*fn)(pszStart, wMatch);
 }
-/// @brief Dynamic wrapper for `StrChrA_MB` (ord=1745 | minBuild=26100 | abi=cross_dll_oracle_verified | syswow64Ret=12B).
-using TFnStrChrA_MB = char*(CBNT_WINAPI*)(char* str, std::int16_t shortValue, std::int32_t value);
+/// @brief Find a byte or packed DBCS character, returning its address in the input string. (ord=1745 | minBuild=26100 | abi=manual_oracle_verified | syswow64Ret=12B)
+using TFnStrChrA_MB = char*(CBNT_WINAPI*)(const char* text, std::uint16_t packedCharacter, std::int32_t useMultibyte);
 [[nodiscard]] inline std::expected<TFnStrChrA_MB, LoadError> ResolveStrChrA_MB() noexcept
 {
     static std::atomic<void*> s_cache{ nullptr };
     return ResolveLayerExportCached<TFnStrChrA_MB>(s_cache, ModuleName, "StrChrA_MB");
 }
-[[nodiscard]] inline std::expected<char*, LoadError> InvokeStrChrA_MB(char* str, std::int16_t shortValue, std::int32_t value) noexcept
+[[nodiscard]] inline std::expected<char*, LoadError> InvokeStrChrA_MB(const char* text, std::uint16_t packedCharacter, std::int32_t useMultibyte) noexcept
 {
     const auto fn = ResolveStrChrA_MB();
     if (!fn)
     {
         return std::unexpected{ fn.error() };
     }
-    return (*fn)(str, shortValue, value);
+    return (*fn)(text, packedCharacter, useMultibyte);
 }
 /// @brief Dynamic wrapper for `StrChrIA` (ord=1746 | minBuild=26100 | abi=sdk_oracle_verified | syswow64Ret=8B).
 using TFnStrChrIA = const char*(CBNT_WINAPI*)(const char* pszStart, std::uint16_t wMatch);
@@ -30451,37 +30451,37 @@ using TFnStrCpyNW = wchar_t*(CBNT_WINAPI*)(wchar_t* pszDst, const wchar_t* pszSr
     }
     return (*fn)(pszDst, pszSrc, cchMax);
 }
-/// @brief Dynamic wrapper for `StrCpyNXA` (ord=1767 | minBuild=26100 | abi=decomp_oracle_verified | syswow64Ret=12B).
-using TFnStrCpyNXA = std::uint8_t*(CBNT_WINAPI*)(std::uint8_t* outputBytes, std::uintptr_t contextValue, std::int32_t value);
+/// @brief Copy a bounded string and return the address of its terminator or the original destination. (ord=1767 | minBuild=26100 | abi=manual_oracle_verified | syswow64Ret=12B)
+using TFnStrCpyNXA = char*(CBNT_WINAPI*)(char* destination, const char* source, std::int32_t capacity);
 [[nodiscard]] inline std::expected<TFnStrCpyNXA, LoadError> ResolveStrCpyNXA() noexcept
 {
     static std::atomic<void*> s_cache{ nullptr };
     return ResolveLayerExportCached<TFnStrCpyNXA>(s_cache, ModuleName, "StrCpyNXA");
 }
-[[nodiscard]] inline std::expected<std::uint8_t*, LoadError> InvokeStrCpyNXA(std::uint8_t* outputBytes, std::uintptr_t contextValue, std::int32_t value) noexcept
+[[nodiscard]] inline std::expected<char*, LoadError> InvokeStrCpyNXA(char* destination, const char* source, std::int32_t capacity) noexcept
 {
     const auto fn = ResolveStrCpyNXA();
     if (!fn)
     {
         return std::unexpected{ fn.error() };
     }
-    return (*fn)(outputBytes, contextValue, value);
+    return (*fn)(destination, source, capacity);
 }
-/// @brief Dynamic wrapper for `StrCpyNXW` (ord=1768 | minBuild=26100 | abi=cross_dll_oracle_verified | syswow64Ret=12B).
-using TFnStrCpyNXW = std::uint16_t*(CBNT_WINAPI*)(wchar_t* pszDst, const wchar_t* pszSrc, std::int32_t cchMax);
+/// @brief Copy a bounded string and return the address of its terminator or the original destination. (ord=1768 | minBuild=26100 | abi=manual_oracle_verified | syswow64Ret=12B)
+using TFnStrCpyNXW = wchar_t*(CBNT_WINAPI*)(wchar_t* destination, const wchar_t* source, std::int32_t capacity);
 [[nodiscard]] inline std::expected<TFnStrCpyNXW, LoadError> ResolveStrCpyNXW() noexcept
 {
     static std::atomic<void*> s_cache{ nullptr };
     return ResolveLayerExportCached<TFnStrCpyNXW>(s_cache, ModuleName, "StrCpyNXW");
 }
-[[nodiscard]] inline std::expected<std::uint16_t*, LoadError> InvokeStrCpyNXW(wchar_t* pszDst, const wchar_t* pszSrc, std::int32_t cchMax) noexcept
+[[nodiscard]] inline std::expected<wchar_t*, LoadError> InvokeStrCpyNXW(wchar_t* destination, const wchar_t* source, std::int32_t capacity) noexcept
 {
     const auto fn = ResolveStrCpyNXW();
     if (!fn)
     {
         return std::unexpected{ fn.error() };
     }
-    return (*fn)(pszDst, pszSrc, cchMax);
+    return (*fn)(destination, source, capacity);
 }
 /// @brief Dynamic wrapper for `StrDupA` (ord=1769 | minBuild=26100 | abi=sdk_oracle_verified | syswow64Ret=4B).
 using TFnStrDupA = char*(CBNT_WINAPI*)(const char* pszSrch);

@@ -343,9 +343,9 @@ TEST(FuncMulti_KernelBase_Part3, Group_02)
     arena.PrepareCall();
     ExpectCalibratedOutcome(API::InvokeStrChrA(arena.LayerArg<const char*>(0U, 0U), arena.LayerArg<std::uint16_t>(1U, 0U)), 0x0ULL, false, 0x0U, "StrChrA[calib_null_zero]");
     arena.PrepareCall();
-    ExpectCalibratedOutcome(API::InvokeStrChrA_MB(arena.LayerArg<char*>(0U, 2U), arena.LayerArg<std::int16_t>(1U, 26U), arena.LayerArg<std::int32_t>(2U, 26U)), 0x0ULL, false, 0x0U, "StrChrA_MB[alt_flags_1]");
+    ExpectCalibratedOutcome(API::InvokeStrChrA_MB(arena.LayerArg<const char*>(0U, 2U), arena.LayerArg<std::uint16_t>(1U, 26U), arena.LayerArg<std::int32_t>(2U, 26U)), 0x0ULL, false, 0x0U, "StrChrA_MB[alt_flags_1]");
     arena.PrepareCall();
-    ExpectCalibratedOutcome(API::InvokeStrChrA_MB(arena.LayerArg<char*>(0U, 2U), arena.LayerArg<std::int16_t>(1U, 25U), arena.LayerArg<std::int32_t>(2U, 25U)), 0x0ULL, false, 0x0U, "StrChrA_MB[alt_flags_invalid]");
+    ExpectCalibratedOutcome(API::InvokeStrChrA_MB(arena.LayerArg<const char*>(0U, 2U), arena.LayerArg<std::uint16_t>(1U, 25U), arena.LayerArg<std::int32_t>(2U, 25U)), 0x0ULL, false, 0x0U, "StrChrA_MB[alt_flags_invalid]");
     arena.PrepareCall();
     ExpectCalibratedOutcome(API::InvokeStrChrIA(arena.LayerArg<const char*>(0U, 4U), arena.LayerArg<std::uint16_t>(1U, 0U)), 0x0ULL, false, 0x0U, "StrChrIA[calib_empty_str]");
     arena.PrepareCall();

@@ -22,6 +22,9 @@
   <ItemGroup>
     <ClCompile Include="LayerCoexistenceAndAbiTests.cpp"><Filter>Source Files</Filter></ClCompile>
     <ClCompile Include="SdkAbiProofTests.cpp"><Filter>Source Files</Filter></ClCompile>
+    <ClCompile Include="Functional\Func_Arguments_Characters.cpp">
+      <Filter>Source Files</Filter>
+    </ClCompile>
     <ClCompile Include="Functional\Func_Arguments_GdiRecords.cpp">
       <Filter>Source Files</Filter>
     </ClCompile>

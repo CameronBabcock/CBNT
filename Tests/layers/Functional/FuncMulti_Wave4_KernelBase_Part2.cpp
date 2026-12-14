@@ -3678,20 +3678,17 @@ TEST(FuncMulti_Wave4_KernelBase_Part2, StringsVersionPsmQuirkCommTimeAndMiscRaii
     // 2. StrCpyNXA (need 2), StrDupA (need 2), StrDupW (need 2) — RAII LocalFree on every dup!
     {
         const char* const srcStr = "KernelBaseTest";
-        const std::uintptr_t srcPtr = std::bit_cast<std::uintptr_t>(srcStr);
 
-        std::array<std::uint8_t, 32> dst1{};
-        const auto rCpy1 = KB::InvokeStrCpyNXA(dst1.data(), srcPtr, static_cast<std::int32_t>(dst1.size()));
-        ASSERT_TRUE(rCpy1.has_value());
-        EXPECT_EQ(*rCpy1, dst1.data() + 14U);
-        EXPECT_EQ(dst1[14], 0U);
+        std::array<char, 32> dst1{};
+        const auto rCpy1 = KB::InvokeStrCpyNXA(dst1.data(), srcStr, static_cast<std::int32_t>(dst1.size()));
+        EXPECT_EQ(rCpy1.value(), dst1.data() + 14U);
+        EXPECT_EQ(dst1[14], '\0');
         EXPECT_EQ(std::memcmp(dst1.data(), srcStr, 15U), 0);
 
-        std::array<std::uint8_t, 8> dst2{};
-        const auto rCpy2 = KB::InvokeStrCpyNXA(dst2.data(), srcPtr, 6);
-        ASSERT_TRUE(rCpy2.has_value());
-        EXPECT_EQ(*rCpy2, dst2.data() + 5U);
-        EXPECT_EQ(dst2[5], 0U);
+        std::array<char, 8> dst2{};
+        const auto rCpy2 = KB::InvokeStrCpyNXA(dst2.data(), srcStr, 6);
+        EXPECT_EQ(rCpy2.value(), dst2.data() + 5U);
+        EXPECT_EQ(dst2[5], '\0');
         EXPECT_EQ(std::memcmp(dst2.data(), "Kerne", 6U), 0);
 
         const auto rDupA1 = KB::InvokeStrDupA("CbNtDupAlpha");
