@@ -89,7 +89,7 @@ Every wrapper returns `std::expected<TRet, CbNt::LoadError>` (`CbNt::Layers`) or
 ## Verification, Boundaries & Tradeoffs
 
 - **Compile-time ABI proofs:** `Tests/layers/SdkAbiProofTests.cpp` checks 8,833 `static_assert(AbiCompatibleFn<...>)` declarations against the Windows 11 SDK and UCRT headers on both x64 and Win32, alongside 14,483 `FnTraits` arity checks in `LayerCoexistenceAndAbiTests.cpp` and 9,818 PDB struct layout assertions across `Include/Native/`.
-- Across 18,842 exports in 22 DLLs, 18,417 eligible exports were observed and 425 had explicit barriers. 1,990 have reviewed functional contracts. Of the 16,427 still under review, 2,804 ran only in calibration. The [checklist](../Audit/TEST_COVERAGE_CHECKLIST.md) separates positive, boundary, sizing, flag and optional-argument evidence.
+- Across 18,842 exports in 22 DLLs, 18,417 eligible exports were observed and 425 had explicit barriers. 2,124 have reviewed functional contracts. Of the 16,293 still under review, 2,803 ran only in calibration. The [checklist](../Audit/TEST_COVERAGE_CHECKLIST.md) separates positive, boundary, sizing, flag and optional-argument evidence.
 - The Win32 configuration builds the layer tests and header validation project. The two architectures have separate invocation counts. The native test executable targets x64.
 - **ARM64 scope:** `NtBuildDrift.h` records verified Windows 11 SDK ARM64 COFF `.lib` import parity (`18,262 / 18,273`, with 11 x64-only hardware/CET/SEH diffs) without guessing ARM64 runtime syscall numbers.
 

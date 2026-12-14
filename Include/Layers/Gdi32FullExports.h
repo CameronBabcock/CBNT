@@ -4886,21 +4886,21 @@ using TFnGdiPlayScript = std::int32_t(CBNT_WINAPI*)(std::uintptr_t unused1, std:
     }
     return (*fn)(unused1, unused2, unused3, unused4, unused5, unused6, unused7);
 }
-/// @brief User-mode printer driver thunk + SysWOW64 ret 0x10 (16B stdcall). (ord=1262 | minBuild=26100 | abi=manual_oracle_verified | syswow64Ret=16B)
-using TFnGdiPrinterThunk = std::uint32_t(CBNT_WINAPI*)(void* inputBuffer, void* outputBuffer, std::uint32_t outputBytes, std::uint32_t reserved);
+/// @brief Printer driver packet and reply with separate byte counts. Verified in x64 and Win32 code. (ord=1262 | minBuild=26100 | abi=manual_oracle_verified | syswow64Ret=16B)
+using TFnGdiPrinterThunk = std::uint32_t(CBNT_WINAPI*)(std::byte* inputBuffer, std::uint32_t inputBytes, std::byte* outputBuffer, std::uint32_t outputBytes);
 [[nodiscard]] inline std::expected<TFnGdiPrinterThunk, LoadError> ResolveGdiPrinterThunk() noexcept
 {
     static std::atomic<void*> s_cache{ nullptr };
     return ResolveLayerExportCached<TFnGdiPrinterThunk>(s_cache, ModuleName, "GdiPrinterThunk");
 }
-[[nodiscard]] inline std::expected<std::uint32_t, LoadError> InvokeGdiPrinterThunk(void* inputBuffer, void* outputBuffer, std::uint32_t outputBytes, std::uint32_t reserved) noexcept
+[[nodiscard]] inline std::expected<std::uint32_t, LoadError> InvokeGdiPrinterThunk(std::byte* inputBuffer, std::uint32_t inputBytes, std::byte* outputBuffer, std::uint32_t outputBytes) noexcept
 {
     const auto fn = ResolveGdiPrinterThunk();
     if (!fn)
     {
         return std::unexpected{ fn.error() };
     }
-    return (*fn)(inputBuffer, outputBuffer, outputBytes, reserved);
+    return (*fn)(inputBuffer, inputBytes, outputBuffer, outputBytes);
 }
 /// @brief Dynamic wrapper for `GdiProcessSetup` (ord=1263 | minBuild=26100 | abi=cross_dll_oracle_verified | syswow64Ret=0B).
 using TFnGdiProcessSetup = std::int32_t(CBNT_WINAPI*)();
@@ -14522,21 +14522,21 @@ using TFnPlayMetaFile = std::int32_t(CBNT_WINAPI*)(HDC hdc, HMETAFILE hmf);
     }
     return (*fn)(hdc, hmf);
 }
-/// @brief Dynamic wrapper for `PlayMetaFileRecord` (ord=1854 | minBuild=26100 | abi=sdk_oracle_verified | syswow64Ret=16B).
-using TFnPlayMetaFileRecord = std::int32_t(CBNT_WINAPI*)(HDC hdc, void* handleTable, void* mr, std::uint32_t noObjs);
+/// @brief Play one Windows metafile record using the enumeration object's handle table. (ord=1854 | minBuild=26100 | abi=sdk_oracle_verified | syswow64Ret=16B)
+using TFnPlayMetaFileRecord = std::int32_t(CBNT_WINAPI*)(HDC hdc, LPHANDLETABLE handleTable, LPMETARECORD record, UINT objectCount);
 [[nodiscard]] inline std::expected<TFnPlayMetaFileRecord, LoadError> ResolvePlayMetaFileRecord() noexcept
 {
     static std::atomic<void*> s_cache{ nullptr };
     return ResolveLayerExportCached<TFnPlayMetaFileRecord>(s_cache, ModuleName, "PlayMetaFileRecord");
 }
-[[nodiscard]] inline std::expected<std::int32_t, LoadError> InvokePlayMetaFileRecord(HDC hdc, void* handleTable, void* mr, std::uint32_t noObjs) noexcept
+[[nodiscard]] inline std::expected<std::int32_t, LoadError> InvokePlayMetaFileRecord(HDC hdc, LPHANDLETABLE handleTable, LPMETARECORD record, UINT objectCount) noexcept
 {
     const auto fn = ResolvePlayMetaFileRecord();
     if (!fn)
     {
         return std::unexpected{ fn.error() };
     }
-    return (*fn)(hdc, handleTable, mr, noObjs);
+    return (*fn)(hdc, handleTable, record, objectCount);
 }
 /// @brief Dynamic wrapper for `PlgBlt` (ord=1855 | minBuild=26100 | abi=sdk_oracle_verified | syswow64Ret=40B).
 using TFnPlgBlt = std::int32_t(CBNT_WINAPI*)(HDC hdcDest, const POINT* point, HDC hdcSrc, std::int32_t xSrc, std::int32_t ySrc, std::int32_t width, std::int32_t height, HBITMAP hbmMask, std::int32_t xMask, std::int32_t yMask);

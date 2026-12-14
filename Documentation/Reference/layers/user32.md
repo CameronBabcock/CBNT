@@ -15248,6 +15248,7 @@ bool ExampleGetScrollBarInfo(HWND view)
 Read selected range, page and position fields into a SCROLLINFO record. Initialize its size and request mask before querying. Returns nonzero if the requested information was read and zero on failure.
 
 - **Observed behavior:** Build 26340.10032 on x64 and Win32. SIF_ALL exposed the constrained vertical position. SIF_POS preserved unrequested range fields on the control. A one-byte cbSize and selector 0x58 failed. An unassigned high mask bit also caused the position query to fail.
+- **Observed behavior:** Windows Server 2025 build 26100 accepted both a one-byte cbSize in a full backing record and SIF_POS combined with 0x40000000 on x64 and Win32. The short query replaced the supplied position 13 with the current thumb position 56. Initialize the full structure and use only documented mask bits for portable code.
 - **Internal Behavior / Modes:** all fields; position only; bad size; unsupported selector; unsupported mask bit.
 - **Direct Callees:** `user32!IsInsideUserApiHook`, `user32!_BeginIfHookedUserApiHook`, `user32!_EndUserApiHook`, `ntdll!RtlIsThreadWithinLoaderCallout`, `win32u!NtUserLoadUserApiHook`
 - **Syscall Reach:** `NtUserLoadUserApiHook`
@@ -25909,6 +25910,7 @@ if (res.has_value() && (*res != 0)) { /* consume *res */ }
 Apply the range, page size or position selected by SCROLLINFO.fMask. Windows constrains the thumb so the last page fits within the range. Returns the resulting thumb position. A zero result needs independent verification because it can also indicate failure.
 
 - **Observed behavior:** Build 26340.10032 on x64 and Win32. With a maximum of 65 and a page of 10 the position stopped at 56. A fully allocated record with cbSize set to one still applied SIF_POS and moved the thumb to 13. An invalid selector returned zero. SIF_POS combined with 0x40000000 still set the position to 42. The corresponding getter rejected the mask.
+- **Observed behavior:** An earlier query can overwrite nPos, including on some builds with a short declared size. Use a separate input record when applying a new position.
 - **Internal Behavior / Modes:** range page and position; control position only; short declared size; invalid selector; expired handle; unknown bit with a valid position.
 - **Direct Callees:** `user32!IsInsideUserApiHook`, `user32!_BeginIfHookedUserApiHook`, `user32!_EndUserApiHook`, `ntdll!RtlIsThreadWithinLoaderCallout`, `win32u!NtUserLoadUserApiHook`
 - **Syscall Reach:** `NtUserLoadUserApiHook`

@@ -1080,14 +1080,14 @@ TEST(FuncMulti_Wave4_UcrtBase_MathComplex, FloatStringConversionsAndLocaleParsin
         ExpectFloatNear(UCRT::Invokestrtof(kNumA, &endA), 12.75f, kTolF, "strtof");
         EXPECT_EQ(*endA, 'x');
 
-        ExpectDoubleNear(UCRT::Invokestrtold(kNumA, &endA), 12.75, kTolD, "strtold");
+        EXPECT_EQ(UCRT::Invokestrtold(kNumA, &endA).value(), 12.75L);
         EXPECT_EQ(*endA, 'x');
 
         ExpectDoubleNear(UCRT::Invoke_o_strtod(kNumA, &endA), 12.75, kTolD, "_o_strtod");
         EXPECT_EQ(*endA, 'x');
         ExpectFloatNear(UCRT::Invoke_o_strtof(kNumA, &endA), 12.75f, kTolF, "_o_strtof");
         EXPECT_EQ(*endA, 'x');
-        ExpectDoubleNear(UCRT::Invoke_o_strtold(kNumA, &endA), 12.75, kTolD, "_o_strtold");
+        EXPECT_EQ(UCRT::Invoke_o_strtold(kNumA, &endA).value(), 12.75L);
         EXPECT_EQ(*endA, 'x');
 
         ExpectDoubleNear(UCRT::Invoke_strtod_l(kNumA, &endA, cLoc.Get()), 12.75, kTolD, "_strtod_l");
@@ -1119,14 +1119,14 @@ TEST(FuncMulti_Wave4_UcrtBase_MathComplex, FloatStringConversionsAndLocaleParsin
 
         ExpectFloatNear(UCRT::Invokewcstof(kNumW, &endW), -4.25f, kTolF, "wcstof");
         EXPECT_EQ(*endW, L'a');
-        ExpectDoubleNear(UCRT::Invokewcstold(kNumW, &endW), -4.25, kTolD, "wcstold");
+        EXPECT_EQ(UCRT::Invokewcstold(kNumW, &endW).value(), -4.25L);
         EXPECT_EQ(*endW, L'a');
 
         ExpectDoubleNear(UCRT::Invoke_o_wcstod(kNumW, &endW), -4.25, kTolD, "_o_wcstod");
         EXPECT_EQ(*endW, L'a');
         ExpectFloatNear(UCRT::Invoke_o_wcstof(kNumW, &endW), -4.25f, kTolF, "_o_wcstof");
         EXPECT_EQ(*endW, L'a');
-        ExpectDoubleNear(UCRT::Invoke_o_wcstold(kNumW, &endW), -4.25, kTolD, "_o_wcstold");
+        EXPECT_EQ(UCRT::Invoke_o_wcstold(kNumW, &endW).value(), -4.25L);
         EXPECT_EQ(*endW, L'a');
 
         ExpectDoubleNear(UCRT::Invoke_wcstod_l(kNumW, &endW, cLoc.Get()), -4.25, kTolD, "_wcstod_l");

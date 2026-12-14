@@ -1,7 +1,6 @@
 /// @file FuncMulti_Gdi32Full_Part2.cpp
 /// @brief Dual-arch (x64 + Win32) multi-mode direct-invoke functional verification for `gdi32full.dll`.
-///        Every parameterized export executes >= 2 distinct verified calling vectors directly through
-///        `CbNt::Layers::Gdi32Full::Invoke*` with zero `reinterpret_cast`/`const_cast` and exact outcome checks.
+///        Metafile playback and printer packets are checked in Func_Arguments_GdiRecords.
 
 #include "Layers/Gdi32FullExports.h"
 #include "../../Common/OutcomeAssertions.h"
@@ -948,10 +947,6 @@ TEST(FuncMulti_Gdi32Full_Part2, Group_05)
     ExpectCalibratedOutcome(API::InvokePlayMetaFile(arena.LayerArg<HDC>(0U, 0U), arena.LayerArg<HMETAFILE>(1U, 0U)), 0x0ULL, false, 0x0U, "PlayMetaFile[null_zero]");
     arena.PrepareCall();
     ExpectCalibratedOutcome(API::InvokePlayMetaFile(arena.LayerArg<HDC>(0U, 24U), arena.LayerArg<HMETAFILE>(1U, 1U)), 0x0ULL, false, 0x0U, "PlayMetaFile[calib_invalid_handle_scratch]");
-    arena.PrepareCall();
-    ExpectCalibratedOutcome(API::InvokePlayMetaFileRecord(arena.LayerArg<HDC>(0U, 24U), arena.LayerArg<void*>(1U, 37U), arena.LayerArg<void*>(2U, 37U), arena.LayerArg<std::uint32_t>(3U, 0U)), 0x1ULL, false, 0x0U, "PlayMetaFileRecord[calib_inv_h_scratch]");
-    arena.PrepareCall();
-    ExpectCalibratedOutcome(API::InvokePlayMetaFileRecord(arena.LayerArg<HDC>(0U, 24U), arena.LayerArg<void*>(1U, 35U), arena.LayerArg<void*>(2U, 35U), arena.LayerArg<std::uint32_t>(3U, 0U)), 0x1ULL, false, 0x0U, "PlayMetaFileRecord[calib_inv_h_sized32]");
     arena.PrepareCall();
     ExpectCalibratedOutcome(API::InvokePlgBlt(arena.LayerArg<HDC>(0U, 24U), arena.LayerArg<const POINT*>(1U, 37U), arena.LayerArg<HDC>(2U, 24U), arena.LayerArg<std::int32_t>(3U, 8U), arena.LayerArg<std::int32_t>(4U, 8U), arena.LayerArg<std::int32_t>(5U, 0U), arena.LayerArg<std::int32_t>(6U, 0U), arena.LayerArg<HBITMAP>(7U, 24U), arena.LayerArg<std::int32_t>(8U, 0U), arena.LayerArg<std::int32_t>(9U, 0U)), 0x0ULL, false, 0x6U, "PlgBlt[calib_inv_h_scratch]");
     arena.PrepareCall();

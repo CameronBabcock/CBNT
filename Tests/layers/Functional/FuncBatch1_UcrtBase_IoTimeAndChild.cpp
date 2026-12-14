@@ -875,12 +875,12 @@ TEST(Func_UcrtBase_IoTimeAndChild, PureLeftoversDivFlagsLocaleAndRuntimeQueries)
         _locale_t loc = Invoke_create_locale(0, "C").value();
         ASSERT_NE(loc, nullptr);
         char s1[] = "3.25";
-        double dv = 0.0;
+        _CRT_DOUBLE dv{};
         EXPECT_EQ(Invoke_atodbl(&dv, s1).value(), 0);
-        EXPECT_DOUBLE_EQ(dv, 3.25);
-        dv = 0.0;
+        EXPECT_DOUBLE_EQ(dv.x, 3.25);
+        dv.x = 0.0;
         EXPECT_EQ(Invoke_o_atodbl(&dv, s1).value(), 0);
-        EXPECT_DOUBLE_EQ(dv, 3.25);
+        EXPECT_DOUBLE_EQ(dv.x, 3.25);
         _CRT_DOUBLE dvLocale{};
         EXPECT_EQ(Invoke_atodbl_l(&dvLocale, s1, loc).value(), 0);
         EXPECT_DOUBLE_EQ(dvLocale.x, 3.25);
@@ -888,12 +888,12 @@ TEST(Func_UcrtBase_IoTimeAndChild, PureLeftoversDivFlagsLocaleAndRuntimeQueries)
         EXPECT_EQ(Invoke_o_atodbl_l(&dvLocale, s1, loc).value(), 0);
         EXPECT_DOUBLE_EQ(dvLocale.x, 3.25);
 
-        float fv = 0.0f;
+        _CRT_FLOAT fv{};
         EXPECT_EQ(Invoke_atoflt(&fv, "2.5").value(), 0);
-        EXPECT_FLOAT_EQ(fv, 2.5f);
-        fv = 0.0f;
+        EXPECT_FLOAT_EQ(fv.f, 2.5f);
+        fv.f = 0.0f;
         EXPECT_EQ(Invoke_o_atoflt(&fv, "2.5").value(), 0);
-        EXPECT_FLOAT_EQ(fv, 2.5f);
+        EXPECT_FLOAT_EQ(fv.f, 2.5f);
         _CRT_FLOAT fvLocale{};
         EXPECT_EQ(Invoke_atoflt_l(&fvLocale, "2.5", loc).value(), 0);
         EXPECT_FLOAT_EQ(fvLocale.f, 2.5f);

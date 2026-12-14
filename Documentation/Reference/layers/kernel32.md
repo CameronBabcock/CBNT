@@ -13923,6 +13923,7 @@ return result;
 Reads the screen buffer dimensions, cursor cell, current text attributes and viewport bounds. Buffer dimensions include cells outside the visible window.
 
 - **Observed behavior:** Build 26340, x64 and Win32. The query reported the restored dimensions and each of two cursor and color changes. Opening CONOUT$ after activation exposed the second position and red attributes. A bad handle gave error 6.
+- **Observed behavior:** On Windows Server 2025 build 26100, both x64 and Win32 observed a private buffer height of 30 after a sequence of relative and absolute viewport requests starting from 32 rows. Query both the screen buffer size and the visible bounds after changing the viewport.
 - **Internal Behavior / Modes:** invalid handle; original geometry; first cursor and color; second cursor and color; active buffer; Delegates to kernelbase!GetConsoleScreenBufferInfo on this build.
 - **Direct Callees:** `kernelbase!GetConsoleScreenBufferInfo`
 - **Syscall Reach:** `NtAlertThreadByThreadIdEx`, `NtAllocateVirtualMemory`, `NtContinue`, `NtContinueEx`, `NtProtectVirtualMemory`, `NtQueryDebugFilterState`, `NtQueryPerformanceCounter`, `NtQueryVirtualMemory`
@@ -33835,6 +33836,7 @@ return result && *result != FALSE;
 Moves or resizes the visible window within its screen buffer. Absolute mode takes inclusive bounds. Relative mode adds a signed adjustment to each existing edge.
 
 - **Observed behavior:** Build 26340, x64 and Win32. On build 26340 a relative move advanced both vertical edges by one row. The active console on a 26100 server accepted the same request without moving the viewport. Query the actual bounds after a successful call. An inverted rectangle failed with error 87.
+- **Observed behavior:** On Windows Server 2025 build 26100, both x64 and Win32 observed a private buffer height of 30 after a sequence of relative and absolute viewport requests starting from 32 rows. Query both the screen buffer size and the visible bounds after changing the viewport.
 - **Internal Behavior / Modes:** inverted rectangle; relative move down; absolute restore; Delegates to kernelbase!SetConsoleWindowInfo on this build.
 - **Direct Callees:** `kernelbase!SetConsoleWindowInfo`
 - **Syscall Reach:** `NtAlertThreadByThreadIdEx`, `NtAllocateVirtualMemory`, `NtContinue`, `NtContinueEx`, `NtProtectVirtualMemory`, `NtQueryDebugFilterState`, `NtQueryPerformanceCounter`, `NtQueryVirtualMemory`

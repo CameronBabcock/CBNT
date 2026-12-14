@@ -2,6 +2,7 @@
 /// @brief Hidden, test-owned windows for control IDs, text, buttons and traversal.
 
 #include <gtest/gtest.h>
+#include <TestHelpers.h>
 #include "Layers/User32Exports.h"
 
 #include <array>
@@ -925,6 +926,44 @@ TEST(Func_Arguments_WindowControls, MenuMetadataAndBufferSizing)
     EXPECT_EQ(UI::InvokeInsertMenuItemW(menu, 0U, TRUE, &w).value(), FALSE);
 }
 
+// cbSize and mask validation changed between the two Windows builds.
+// Back the query with a complete record and compare the SDK call, the wrapper,
+// and the independently known thumb position. Do not reuse this output as input.
+void CheckScrollQuery(HWND view, const SCROLLINFO& input, int position)
+{
+    const auto build = CbNt::Testing::GetVerifiedWindowsBuildNumber();
+    ASSERT_NE(build, 0U);
+    auto reference = input;
+    auto actual = input;
+    ::SetLastError(ERROR_SUCCESS);
+    const BOOL accepted = ::GetScrollInfo(view, SB_VERT, &reference);
+    const DWORD expectedError = ::GetLastError();
+    ::SetLastError(ERROR_SUCCESS);
+    const auto result = UI::InvokeGetScrollInfo(view, SB_VERT, &actual).value();
+    const DWORD error = ::GetLastError();
+    EXPECT_EQ(result, accepted);
+    EXPECT_EQ(actual.cbSize, reference.cbSize);
+    EXPECT_EQ(actual.fMask, reference.fMask);
+    EXPECT_EQ(actual.nMin, reference.nMin);
+    EXPECT_EQ(actual.nMax, reference.nMax);
+    EXPECT_EQ(actual.nPage, reference.nPage);
+    EXPECT_EQ(actual.nPos, reference.nPos);
+    EXPECT_EQ(actual.nTrackPos, reference.nTrackPos);
+    if (build == 26100U)
+        EXPECT_NE(result, FALSE);
+    if (build == 26340U)
+        EXPECT_EQ(result, FALSE);
+    if (accepted)
+    {
+        EXPECT_EQ(actual.nPos, position);
+        EXPECT_NE(input.nPos, position);
+    }
+    else
+    {
+        EXPECT_EQ(error, expectedError);
+    }
+}
+
 TEST(Func_Arguments_WindowControls, ScrollBarsRangePositionPageAndArrows)
 {
     Controls controls;
@@ -974,9 +1013,9 @@ TEST(Func_Arguments_WindowControls, ScrollBarsRangePositionPageAndArrows)
     EXPECT_EQ(info.nMin, 7);
     EXPECT_EQ(info.nMax, 65);
     info.cbSize = 1U;
-    EXPECT_EQ(UI::InvokeGetScrollInfo(view, SB_VERT, &info).value(), FALSE);
-    // With a complete backing object the setter consumes SIF_POS even for
-    // cbSize == 1 on this build. The getter above rejects the same size.
+    CheckScrollQuery(view, info, 56);
+    // The full backing record remains initialized with 13 for this separate write.
+    ASSERT_EQ(info.nPos, 13);
     EXPECT_EQ(UI::InvokeSetScrollInfo(view, SB_VERT, &info, FALSE).value(), 13);
     EXPECT_EQ(UI::InvokeGetScrollPos(view, SB_VERT).value(), 13);
 
@@ -1291,7 +1330,11 @@ TEST(Func_Arguments_WindowControls, ValidateRedrawAndPaintRegions)
     EXPECT_EQ(UI::InvokeGetUpdateRgn(window, readback.handle, FALSE).value(), NULLREGION);
     ASSERT_NE(UI::InvokeInvalidateRect(window, nullptr, TRUE).value(), FALSE);
     EXPECT_EQ(UI::InvokeGetUpdateRect(window, &rect, FALSE).value() != FALSE, interactive);
-    ExpectBounds(rect, interactive ? all : RECT{});
+    RECT wholeClient{};
+    ASSERT_EQ(::GetUpdateRect(window, &wholeClient, FALSE) != FALSE, interactive);
+    ExpectBounds(rect, wholeClient);
+    if (interactive) ExpectBounds(rect, all);
+    else ExpectBounds(rect, RECT{});
     ASSERT_NE(UI::InvokeValidateRect(window, nullptr).value(), FALSE);
     EXPECT_EQ(UI::InvokeGetUpdateRect(window, nullptr, FALSE).value(), FALSE);
 
@@ -1301,13 +1344,28 @@ TEST(Func_Arguments_WindowControls, ValidateRedrawAndPaintRegions)
     EXPECT_NE(UI::InvokeRedrawWindow(window, nullptr, patch.handle, RDW_VALIDATE).value(), FALSE);
     EXPECT_EQ(UI::InvokeGetUpdateRect(window, nullptr, FALSE).value(), FALSE);
 
+    // BeginPaint can clip an off-screen popup to an empty visible region even
+    // when GetUpdateRect reports a full client invalidation. Replay the same
+    // invalidation after a direct SDK paint cycle and compare all four edges.
+    ASSERT_NE(::InvalidateRgn(window, nullptr, TRUE), FALSE);
+    PAINTSTRUCT referencePaint{};
+    const auto referenceDc = ::BeginPaint(window, &referencePaint);
+    ASSERT_NE(referenceDc, nullptr);
+    EXPECT_EQ(referencePaint.hdc, referenceDc);
+    EXPECT_EQ(::WindowFromDC(referenceDc), window);
+    EXPECT_NE(::EndPaint(window, &referencePaint), FALSE);
+    EXPECT_EQ(::GetUpdateRect(window, nullptr, FALSE), FALSE);
+    if (::IsRectEmpty(&referencePaint.rcPaint))
+        ExpectBounds(referencePaint.rcPaint, RECT{});
+    else
+        ExpectBounds(referencePaint.rcPaint, all);
     ASSERT_NE(UI::InvokeInvalidateRgn(window, nullptr, TRUE).value(), FALSE);
     PAINTSTRUCT paint{};
     const auto first = UI::InvokeBeginPaint(window, &paint).value();
     ASSERT_NE(first, nullptr);
     EXPECT_EQ(first, paint.hdc);
     EXPECT_EQ(::WindowFromDC(first), window);
-    ExpectBounds(paint.rcPaint, interactive ? all : RECT{});
+    ExpectBounds(paint.rcPaint, referencePaint.rcPaint);
     EXPECT_NE(UI::InvokeEndPaint(window, &paint).value(), FALSE);
     EXPECT_EQ(UI::InvokeGetUpdateRect(window, nullptr, FALSE).value(), FALSE);
     PAINTSTRUCT empty{};
@@ -1706,7 +1764,8 @@ TEST(Func_Arguments_WindowControls, StructureAndSelectorBoundaries)
     ASSERT_NE(view, nullptr);
     ASSERT_NE(::SetScrollRange(view, SB_VERT, 0, 200, FALSE), FALSE);
     EXPECT_EQ(UI::InvokeSetScrollInfo(view, SB_VERT, &scroll, FALSE).value(), 42);
-    EXPECT_EQ(UI::InvokeGetScrollInfo(view, SB_VERT, &scroll).value(), FALSE);
+    scroll.nPos = -1;
+    CheckScrollQuery(view, scroll, 42);
     EXPECT_EQ(UI::InvokeGetScrollPos(view, SB_VERT).value(), 42);
     EXPECT_EQ(UI::InvokeEnableScrollBar(view, SB_VERT, 0x40000000U).value(), FALSE);
     const auto style = ::GetWindowLongW(view, GWL_STYLE);

@@ -3269,26 +3269,27 @@ if (auto res = CbNt::Layers::UcrtBase::Invoke_assert("", "", 0U); !res.has_value
 
 ### `ucrtbase!_atodbl`
 
-**Kind:** `Function` | **Ordinal:** `153` | **RVA:** `0xA71F0` | **CC:** `cdecl` | **x86 stack:** `0B`
+**Kind:** `Function` | **Ordinal:** `153` | **RVA:** `0xA71F0` | **CC:** `cdecl` | **x86 stack:** `0B` | [Microsoft Learn](https://learn.microsoft.com/en-us/cpp/c-runtime-library/reference/atodbl-atodbl-l-atoldbl-atoldbl-l-atoflt-atoflt-l)
 
-Converts between numeric values (integers or IEEE-754 floats) and text strings.
+Converts a narrow decimal string to a double-precision value using the locale's decimal separator. Conversion uses the current CRT locale. Returns zero on success, _UNDERFLOW when the magnitude is too small, or _OVERFLOW when it is too large.
 
-- **Internal Behavior / Modes:** Straight-line execution (~10 decompiled lines, zero internal branches).
+- **Observed behavior:** The x64 and Win32 tests use the C locale by default, clear errno before each conversion and record the status, end position and output before the next call.
+- **Internal Behavior / Modes:** On build 26340, _atodbl(" -3.25x") returned 0 with output -3.25, errno 0.; On build 26340, _atodbl("+25e-1!") returned 0 with output 2.5, errno 0.; On build 26340, _atodbl("-0.5") returned 0 with output -0.5, errno 0.; On build 26340, _atodbl("no digits") returned 0 with output 0, errno 0.; On build 26340, _atodbl("12.5!") returned 0 with output 12.5, errno 0.; On build 26340, _atodbl("1e9000!") returned _OVERFLOW with output infinity, errno 0.; On build 26340, _atodbl("-1e-9000!") returned _UNDERFLOW with output -0, errno 0..
 - **Direct Callees:** `ucrtbase!common_atodbl_l<double,char>`
 - **Callers (1 across corpus):** `ucrtbase!__crt_state_management::wrapped_invoke<...>`
-- **Signature:** `std::int32_t __cdecl _atodbl(void* result, char* string)`
+- **Signature:** `int __cdecl _atodbl(_CRT_DOUBLE* result, char* text)`
 
 | # | Parameter | Type | Dir | Size (x64/x86) | Description |
 | ---: | :--- | :--- | :---: | :---: | :--- |
-| 0 | `result` | `void*` | `out` | `8/4B` | Pointer (`void*`) to caller-supplied storage receiving result on output. |
-| 1 | `string` | `char*` | `in` | `8/4B` | Pointer to a writable narrow character buffer for string. |
+| 0 | `result` | `_CRT_DOUBLE*` | `out` | `8/4B` | Receives the double-precision representation in the SDK's conversion result structure. |
+| 1 | `text` | `char*` | `in` | `8/4B` | Null-terminated narrow input. Leading white space and an optional sign precede the numeric prefix. |
 
-- **Returns:** Converted numeric value, buffer pointer, or `errno_t` for `*_s` variants.
-- **Possible Error / Status Codes:** `EINVAL`, `ERANGE`
+- **Returns:** Returns zero on success, _UNDERFLOW when the magnitude is too small, or _OVERFLOW when it is too large.
+- **Status and boundary behavior** _UNDERFLOW and _OVERFLOW describe range errors independently of the stored value.
 ```cpp
-char stringBuf[64]{};
-const auto res = CbNt::Layers::UcrtBase::Invoke_atodbl(nullptr, stringBuf);
-if (res.has_value() && (*res != 0)) { /* consume *res */ }
+_CRT_DOUBLE converted{};
+char text[] = "12.5";
+const auto result = CbNt::Layers::UcrtBase::Invoke_atodbl(&converted, text).value();
 ```
 
 ### `ucrtbase!_atodbl_l`
@@ -3297,7 +3298,9 @@ if (res.has_value() && (*res != 0)) { /* consume *res */ }
 
 Converts a narrow decimal string to a double-precision value using the locale's decimal separator. A null locale uses the current CRT setting. Returns zero on success, _UNDERFLOW when the magnitude is too small, or _OVERFLOW when it is too large.
 
-- **Internal Behavior / Modes:** Returns zero on success, _UNDERFLOW when the magnitude is too small, or _OVERFLOW when it is too large.; _UNDERFLOW and _OVERFLOW describe range errors independently of the stored value..
+- **Observed behavior:** The x64 and Win32 tests use the C locale by default, clear errno before each conversion and record the status, end position and output before the next call.
+- **Observed behavior:** With an explicit de-DE locale, "12.5!" produced 12 instead of 12.5. A comma served as the decimal separator.
+- **Internal Behavior / Modes:** On build 26340, _atodbl_l(" -3.25x", null locale (C)) returned 0 with output -3.25, errno 0.; On build 26340, _atodbl_l("+25e-1!", null locale (C)) returned 0 with output 2.5, errno 0.; On build 26340, _atodbl_l("-0.5", null locale (C)) returned 0 with output -0.5, errno 0.; On build 26340, _atodbl_l("no digits", null locale (C)) returned 0 with output 0, errno 0.; On build 26340, _atodbl_l("12.5!", null locale (C)) returned 0 with output 12.5, errno 0.; On build 26340, _atodbl_l("1e9000!", null locale (C)) returned _OVERFLOW with output infinity, errno 0.; On build 26340, _atodbl_l("-1e-9000!", null locale (C)) returned _UNDERFLOW with output -0, errno 0.; On build 26340, _atodbl_l(" -3,25x", explicit de-DE) returned 0 with output -3.25, errno 0.; On build 26340, _atodbl_l("+25e-1!", explicit de-DE) returned 0 with output 2.5, errno 0.; On build 26340, _atodbl_l("-0,5", explicit de-DE) returned 0 with output -0.5, errno 0.; On build 26340, _atodbl_l("no digits", explicit de-DE) returned 0 with output 0, errno 0.; On build 26340, _atodbl_l("12.5!", explicit de-DE) returned 0 with output 12, errno 0.; On build 26340, _atodbl_l("1e9000!", explicit de-DE) returned _OVERFLOW with output infinity, errno 0.; On build 26340, _atodbl_l("-1e-9000!", explicit de-DE) returned _UNDERFLOW with output -0, errno 0..
 - **Direct Callees:** `ucrtbase!_errno`, `ucrtbase!_invalid_parameter_noinfo`, `ucrtbase!_LocaleUpdate::_LocaleUpdate`, `ucrtbase!__crt_strtox::parse_floating_point<__crt_strtox::c_strin`
 - **Signature:** `int __cdecl _atodbl_l(_CRT_DOUBLE* result, char* text, _locale_t locale)`
 
@@ -3321,7 +3324,10 @@ const auto result = CbNt::Layers::UcrtBase::Invoke_atodbl_l(&converted, text, nu
 
 Converts the leading floating-point number in a narrow string to a double. A null locale uses the current CRT setting. Returns the parsed value and ignores trailing text. Zero can mean either zero or no conversion.
 
-- **Internal Behavior / Modes:** Returns the parsed value and ignores trailing text. Zero can mean either zero or no conversion.; An out-of-range magnitude can set errno to ERANGE. This entry has no end-pointer output..
+- **Observed behavior:** The x64 and Win32 tests use the C locale by default, clear errno before each conversion and record the status, end position and output before the next call.
+- **Observed behavior:** With an explicit de-DE locale, "12.5!" produced 12 instead of 12.5. A comma served as the decimal separator.
+- **Documentation difference** Microsoft Learn describes ERANGE for out-of-range input. With errno cleared, this exported entry left it at zero after both 1e9000 and -1e-9000 on x64 and Win32 on build 26340. The return values were positive infinity and negative zero. This observation is build-specific.
+- **Internal Behavior / Modes:** On build 26340, _atof_l(null input, null locale (C)) returned 0, errno EINVAL, one invalid-parameter callback.; On build 26340, _atof_l(" -3.25x", null locale (C)) returned -3.25, errno 0.; On build 26340, _atof_l("+25e-1!", null locale (C)) returned 2.5, errno 0.; On build 26340, _atof_l("-0.5", null locale (C)) returned -0.5, errno 0.; On build 26340, _atof_l("no digits", null locale (C)) returned 0, errno 0.; On build 26340, _atof_l("12.5!", null locale (C)) returned 12.5, errno 0.; On build 26340, _atof_l("1e9000!", null locale (C)) returned infinity, errno 0.; On build 26340, _atof_l("-1e-9000!", null locale (C)) returned -0, errno 0.; On build 26340, _atof_l(null input, explicit de-DE) returned 0, errno EINVAL, one invalid-parameter callback.; On build 26340, _atof_l(" -3,25x", explicit de-DE) returned -3.25, errno 0.; On build 26340, _atof_l("+25e-1!", explicit de-DE) returned 2.5, errno 0.; On build 26340, _atof_l("-0,5", explicit de-DE) returned -0.5, errno 0.; On build 26340, _atof_l("no digits", explicit de-DE) returned 0, errno 0.; On build 26340, _atof_l("12.5!", explicit de-DE) returned 12, errno 0.; On build 26340, _atof_l("1e9000!", explicit de-DE) returned infinity, errno 0.; On build 26340, _atof_l("-1e-9000!", explicit de-DE) returned -0, errno 0..
 - **Direct Callees:** `ucrtbase!_LocaleUpdate::_LocaleUpdate`, `ucrtbase!__crt_strtox::parse_floating_point_from_source<__crt_str`, `ucrtbase!__crt_strtox::parse_floating_point_write_result<double>`, `ucrtbase!_errno`, `ucrtbase!_invalid_parameter_noinfo`
 - **Signature:** `double __cdecl _atof_l(const char* text, _locale_t locale)`
 
@@ -3331,32 +3337,33 @@ Converts the leading floating-point number in a narrow string to a double. A nul
 | 1 | `locale` | `_locale_t` | `in, opt` | `8/4B` | Borrowed CRT locale. Pass null to select the current CRT locale for this call. |
 
 - **Returns:** Returns the parsed value and ignores trailing text. Zero can mean either zero or no conversion.
-- **Status and boundary behavior** An out-of-range magnitude can set errno to ERANGE. This entry has no end-pointer output.
+- **Status and boundary behavior** On build 26340 overflow produced positive infinity and negative underflow produced signed zero. Both calls left errno at zero. With a returning invalid-parameter handler, a null string produced one callback, zero and EINVAL.
 ```cpp
 const auto result = CbNt::Layers::UcrtBase::Invoke_atof_l("12.5", nullptr).value();
 ```
 
 ### `ucrtbase!_atoflt`
 
-**Kind:** `Function` | **Ordinal:** `156` | **RVA:** `0xBFC10` | **CC:** `cdecl` | **x86 stack:** `0B`
+**Kind:** `Function` | **Ordinal:** `156` | **RVA:** `0xBFC10` | **CC:** `cdecl` | **x86 stack:** `0B` | [Microsoft Learn](https://learn.microsoft.com/en-us/cpp/c-runtime-library/reference/atodbl-atodbl-l-atoldbl-atoldbl-l-atoflt-atoflt-l)
 
-Converts between numeric values (integers or IEEE-754 floats) and text strings.
+Converts a narrow decimal string to a single-precision value using the locale's decimal separator. Conversion uses the current CRT locale. Returns zero on success, _UNDERFLOW when the magnitude is too small, or _OVERFLOW when it is too large.
 
-- **Internal Behavior / Modes:** Straight-line execution (~10 decompiled lines, zero internal branches).
+- **Observed behavior:** The x64 and Win32 tests use the C locale by default, clear errno before each conversion and record the status, end position and output before the next call.
+- **Internal Behavior / Modes:** On build 26340, _atoflt(" -3.25x") returned 0 with output -3.25, errno 0.; On build 26340, _atoflt("+25e-1!") returned 0 with output 2.5, errno 0.; On build 26340, _atoflt("-0.5") returned 0 with output -0.5, errno 0.; On build 26340, _atoflt("no digits") returned 0 with output 0, errno 0.; On build 26340, _atoflt("12.5!") returned 0 with output 12.5, errno 0.; On build 26340, _atoflt("1e9000!") returned _OVERFLOW with output infinity, errno 0.; On build 26340, _atoflt("-1e-9000!") returned _UNDERFLOW with output -0, errno 0..
 - **Direct Callees:** `ucrtbase!common_atodbl_l<float,char>`
 - **Callers (1 across corpus):** `ucrtbase!__crt_state_management::wrapped_invoke<...>`
-- **Signature:** `std::int32_t __cdecl _atoflt(void* result, const char* string)`
+- **Signature:** `int __cdecl _atoflt(_CRT_FLOAT* result, const char* text)`
 
 | # | Parameter | Type | Dir | Size (x64/x86) | Description |
 | ---: | :--- | :--- | :---: | :---: | :--- |
-| 0 | `result` | `void*` | `out` | `8/4B` | Pointer (`void*`) to caller-supplied storage receiving result on output. |
-| 1 | `string` | `const char*` | `in` | `8/4B` | Pointer to a null-terminated narrow/ANSI/UTF-8 string specifying string. |
+| 0 | `result` | `_CRT_FLOAT*` | `out` | `8/4B` | Receives the single-precision representation in the SDK's conversion result structure. |
+| 1 | `text` | `const char*` | `in` | `8/4B` | Null-terminated narrow input. Leading white space and an optional sign precede the numeric prefix. |
 
-- **Returns:** Converted numeric value, buffer pointer, or `errno_t` for `*_s` variants.
-- **Possible Error / Status Codes:** `EINVAL`, `ERANGE`
+- **Returns:** Returns zero on success, _UNDERFLOW when the magnitude is too small, or _OVERFLOW when it is too large.
+- **Status and boundary behavior** _UNDERFLOW and _OVERFLOW describe range errors independently of the stored value.
 ```cpp
-const auto res = CbNt::Layers::UcrtBase::Invoke_atoflt(nullptr, "");
-if (res.has_value() && (*res != 0)) { /* consume *res */ }
+_CRT_FLOAT converted{};
+const auto result = CbNt::Layers::UcrtBase::Invoke_atoflt(&converted, "12.5").value();
 ```
 
 ### `ucrtbase!_atoflt_l`
@@ -3365,7 +3372,9 @@ if (res.has_value() && (*res != 0)) { /* consume *res */ }
 
 Converts a narrow decimal string to a single-precision value using the locale's decimal separator. A null locale uses the current CRT setting. Returns zero on success, _UNDERFLOW when the magnitude is too small, or _OVERFLOW when it is too large.
 
-- **Internal Behavior / Modes:** Returns zero on success, _UNDERFLOW when the magnitude is too small, or _OVERFLOW when it is too large.; _UNDERFLOW and _OVERFLOW describe range errors independently of the stored value..
+- **Observed behavior:** The x64 and Win32 tests use the C locale by default, clear errno before each conversion and record the status, end position and output before the next call.
+- **Observed behavior:** With an explicit de-DE locale, "12.5!" produced 12 instead of 12.5. A comma served as the decimal separator.
+- **Internal Behavior / Modes:** On build 26340, _atoflt_l(" -3.25x", null locale (C)) returned 0 with output -3.25, errno 0.; On build 26340, _atoflt_l("+25e-1!", null locale (C)) returned 0 with output 2.5, errno 0.; On build 26340, _atoflt_l("-0.5", null locale (C)) returned 0 with output -0.5, errno 0.; On build 26340, _atoflt_l("no digits", null locale (C)) returned 0 with output 0, errno 0.; On build 26340, _atoflt_l("12.5!", null locale (C)) returned 0 with output 12.5, errno 0.; On build 26340, _atoflt_l("1e9000!", null locale (C)) returned _OVERFLOW with output infinity, errno 0.; On build 26340, _atoflt_l("-1e-9000!", null locale (C)) returned _UNDERFLOW with output -0, errno 0.; On build 26340, _atoflt_l(" -3,25x", explicit de-DE) returned 0 with output -3.25, errno 0.; On build 26340, _atoflt_l("+25e-1!", explicit de-DE) returned 0 with output 2.5, errno 0.; On build 26340, _atoflt_l("-0,5", explicit de-DE) returned 0 with output -0.5, errno 0.; On build 26340, _atoflt_l("no digits", explicit de-DE) returned 0 with output 0, errno 0.; On build 26340, _atoflt_l("12.5!", explicit de-DE) returned 0 with output 12, errno 0.; On build 26340, _atoflt_l("1e9000!", explicit de-DE) returned _OVERFLOW with output infinity, errno 0.; On build 26340, _atoflt_l("-1e-9000!", explicit de-DE) returned _UNDERFLOW with output -0, errno 0..
 - **Direct Callees:** `ucrtbase!_errno`, `ucrtbase!_invalid_parameter_noinfo`, `ucrtbase!_LocaleUpdate::_LocaleUpdate`, `ucrtbase!__crt_strtox::parse_floating_point<__crt_strtox::c_strin`
 - **Signature:** `int __cdecl _atoflt_l(_CRT_FLOAT* result, const char* text, _locale_t locale)`
 
@@ -3384,23 +3393,24 @@ const auto result = CbNt::Layers::UcrtBase::Invoke_atoflt_l(&converted, "12.5", 
 
 ### `ucrtbase!_atoi64`
 
-**Kind:** `Function` | **Ordinal:** `158` | **RVA:** `0x81A40` | **CC:** `cdecl` | **x86 stack:** `0B`
+**Kind:** `Function` | **Ordinal:** `158` | **RVA:** `0x81A40` | **CC:** `cdecl` | **x86 stack:** `0B` | [Microsoft Learn](https://learn.microsoft.com/en-us/cpp/c-runtime-library/reference/atoi64-atoi64-l-wtoi64-wtoi64-l)
 
-Converts between numeric values (integers or IEEE-754 floats) and text strings.
+Converts the leading decimal integer in a narrow string to a signed 64-bit integer. Conversion uses the current CRT locale. Returns the parsed value and ignores trailing text. Zero can mean either zero or no conversion.
 
-- **Internal Behavior / Modes:** Validates nullable/required pointer parameter(s) before body execution.
+- **Observed behavior:** The x64 and Win32 tests use the C locale by default, clear errno before each conversion and record the status, end position and output before the next call.
+- **Observed behavior:** On x64 build 26340 this entry shares RVA 0x81A40 with atoll.
+- **Internal Behavior / Modes:** On build 26340, _atoi64(null input) returned 0, errno EINVAL, one invalid-parameter callback.; On build 26340, _atoi64("  -42!") returned -42, errno 0.; On build 26340, _atoi64("+17") returned 17, errno 0.; On build 26340, _atoi64("  +?") returned 0, errno 0.; On build 26340, _atoi64("0x2a") returned 0, errno 0.; On build 26340, _atoi64("9223372036854775807") returned 9223372036854775807, errno 0.; On build 26340, _atoi64("9223372036854775808!") returned 9223372036854775807, errno ERANGE.; On build 26340, _atoi64("-9223372036854775808") returned -9223372036854775808, errno 0.; On build 26340, _atoi64("-9223372036854775809!") returned -9223372036854775808, errno ERANGE..
 - **Direct Callees:** `ucrtbase!__crt_strtox::parse_integer<unsigned __int64,__crt_strto`, `ucrtbase!__crt_cached_ptd_host::~__crt_cached_ptd_host`
-- **Signature:** `std::int64_t __cdecl _atoi64(const char* string)`
+- **Signature:** `std::int64_t __cdecl _atoi64(const char* text)`
 
 | # | Parameter | Type | Dir | Size (x64/x86) | Description |
 | ---: | :--- | :--- | :---: | :---: | :--- |
-| 0 | `string` | `const char*` | `in` | `8/4B` | Pointer to a null-terminated narrow/ANSI/UTF-8 string specifying string. |
+| 0 | `text` | `const char*` | `in` | `8/4B` | Null-terminated narrow input. Leading white space and an optional sign precede the numeric prefix. |
 
-- **Returns:** Converted numeric value, buffer pointer, or `errno_t` for `*_s` variants.
-- **Possible Error / Status Codes:** `EINVAL`, `ERANGE`
+- **Returns:** Returns the parsed value and ignores trailing text. Zero can mean either zero or no conversion.
+- **Status and boundary behavior** Out-of-range decimal integers saturated at the type limit with ERANGE. No digits produced zero without a range error. With a returning invalid-parameter handler, a null string produced one callback, zero and EINVAL.
 ```cpp
-const auto res = CbNt::Layers::UcrtBase::Invoke_atoi64("");
-if (res.has_value()) { /* consume *res */ }
+const auto result = CbNt::Layers::UcrtBase::Invoke_atoi64("12.5").value();
 ```
 
 ### `ucrtbase!_atoi64_l`
@@ -3409,8 +3419,9 @@ if (res.has_value()) { /* consume *res */ }
 
 Converts the leading decimal integer in a narrow string to a signed 64-bit integer. A null locale uses the current CRT setting. Returns the parsed value and ignores trailing text. Zero can mean either zero or no conversion.
 
+- **Observed behavior:** The x64 and Win32 tests use the C locale by default, clear errno before each conversion and record the status, end position and output before the next call.
 - **Observed behavior:** On x64 build 26340 this entry shares RVA 0xBFC40 with _atoll_l.
-- **Internal Behavior / Modes:** Returns the parsed value and ignores trailing text. Zero can mean either zero or no conversion.; An out-of-range magnitude can set errno to ERANGE. This entry has no end-pointer output..
+- **Internal Behavior / Modes:** On build 26340, _atoi64_l(null input, null locale (C)) returned 0, errno EINVAL, one invalid-parameter callback.; On build 26340, _atoi64_l("  -42!", null locale (C)) returned -42, errno 0.; On build 26340, _atoi64_l("+17", null locale (C)) returned 17, errno 0.; On build 26340, _atoi64_l("  +?", null locale (C)) returned 0, errno 0.; On build 26340, _atoi64_l("0x2a", null locale (C)) returned 0, errno 0.; On build 26340, _atoi64_l("9223372036854775807", null locale (C)) returned 9223372036854775807, errno 0.; On build 26340, _atoi64_l("9223372036854775808!", null locale (C)) returned 9223372036854775807, errno ERANGE.; On build 26340, _atoi64_l("-9223372036854775808", null locale (C)) returned -9223372036854775808, errno 0.; On build 26340, _atoi64_l("-9223372036854775809!", null locale (C)) returned -9223372036854775808, errno ERANGE.; On build 26340, _atoi64_l(null input, explicit de-DE) returned 0, errno EINVAL, one invalid-parameter callback.; On build 26340, _atoi64_l("  -42!", explicit de-DE) returned -42, errno 0.; On build 26340, _atoi64_l("+17", explicit de-DE) returned 17, errno 0.; On build 26340, _atoi64_l("  +?", explicit de-DE) returned 0, errno 0.; On build 26340, _atoi64_l("0x2a", explicit de-DE) returned 0, errno 0.; On build 26340, _atoi64_l("9223372036854775807", explicit de-DE) returned 9223372036854775807, errno 0.; On build 26340, _atoi64_l("9223372036854775808!", explicit de-DE) returned 9223372036854775807, errno ERANGE.; On build 26340, _atoi64_l("-9223372036854775808", explicit de-DE) returned -9223372036854775808, errno 0.; On build 26340, _atoi64_l("-9223372036854775809!", explicit de-DE) returned -9223372036854775808, errno ERANGE..
 - **Direct Callees:** `ucrtbase!__crt_cached_ptd_host::__crt_cached_ptd_host`, `ucrtbase!__crt_strtox::parse_integer<unsigned __int64,__crt_strto`, `ucrtbase!__crt_cached_ptd_host::~__crt_cached_ptd_host`
 - **Signature:** `std::int64_t __cdecl _atoi64_l(const char* text, _locale_t locale)`
 
@@ -3420,7 +3431,7 @@ Converts the leading decimal integer in a narrow string to a signed 64-bit integ
 | 1 | `locale` | `_locale_t` | `in, opt` | `8/4B` | Borrowed CRT locale. Pass null to select the current CRT locale for this call. |
 
 - **Returns:** Returns the parsed value and ignores trailing text. Zero can mean either zero or no conversion.
-- **Status and boundary behavior** An out-of-range magnitude can set errno to ERANGE. This entry has no end-pointer output.
+- **Status and boundary behavior** Out-of-range decimal integers saturated at the type limit with ERANGE. No digits produced zero without a range error. With a returning invalid-parameter handler, a null string produced one callback, zero and EINVAL.
 ```cpp
 const auto result = CbNt::Layers::UcrtBase::Invoke_atoi64_l("12.5", nullptr).value();
 ```
@@ -3431,8 +3442,9 @@ const auto result = CbNt::Layers::UcrtBase::Invoke_atoi64_l("12.5", nullptr).val
 
 Converts the leading decimal integer in a narrow string to an int. A null locale uses the current CRT setting. Returns the parsed value and ignores trailing text. Zero can mean either zero or no conversion.
 
+- **Observed behavior:** The x64 and Win32 tests use the C locale by default, clear errno before each conversion and record the status, end position and output before the next call.
 - **Observed behavior:** On x64 build 26340 this entry shares RVA 0xBFCA0 with _atol_l.
-- **Internal Behavior / Modes:** Returns the parsed value and ignores trailing text. Zero can mean either zero or no conversion.; An out-of-range magnitude can set errno to ERANGE. This entry has no end-pointer output..
+- **Internal Behavior / Modes:** On build 26340, _atoi_l(null input, null locale (C)) returned 0, errno EINVAL, one invalid-parameter callback.; On build 26340, _atoi_l("  -42!", null locale (C)) returned -42, errno 0.; On build 26340, _atoi_l("+17", null locale (C)) returned 17, errno 0.; On build 26340, _atoi_l("  +?", null locale (C)) returned 0, errno 0.; On build 26340, _atoi_l("0x2a", null locale (C)) returned 0, errno 0.; On build 26340, _atoi_l("2147483647", null locale (C)) returned 2147483647, errno 0.; On build 26340, _atoi_l("2147483648!", null locale (C)) returned 2147483647, errno ERANGE.; On build 26340, _atoi_l("-2147483648", null locale (C)) returned -2147483648, errno 0.; On build 26340, _atoi_l("-2147483649!", null locale (C)) returned -2147483648, errno ERANGE.; On build 26340, _atoi_l(null input, explicit de-DE) returned 0, errno EINVAL, one invalid-parameter callback.; On build 26340, _atoi_l("  -42!", explicit de-DE) returned -42, errno 0.; On build 26340, _atoi_l("+17", explicit de-DE) returned 17, errno 0.; On build 26340, _atoi_l("  +?", explicit de-DE) returned 0, errno 0.; On build 26340, _atoi_l("0x2a", explicit de-DE) returned 0, errno 0.; On build 26340, _atoi_l("2147483647", explicit de-DE) returned 2147483647, errno 0.; On build 26340, _atoi_l("2147483648!", explicit de-DE) returned 2147483647, errno ERANGE.; On build 26340, _atoi_l("-2147483648", explicit de-DE) returned -2147483648, errno 0.; On build 26340, _atoi_l("-2147483649!", explicit de-DE) returned -2147483648, errno ERANGE..
 - **Direct Callees:** `ucrtbase!__crt_cached_ptd_host::__crt_cached_ptd_host`, `ucrtbase!__crt_strtox::parse_integer<unsigned long,__crt_strtox::`, `ucrtbase!__crt_cached_ptd_host::~__crt_cached_ptd_host`
 - **Callers (1 across corpus):** `ucrtbase!__crt_state_management::wrapped_invoke<...>`
 - **Signature:** `int __cdecl _atoi_l(const char* text, _locale_t locale)`
@@ -3443,7 +3455,7 @@ Converts the leading decimal integer in a narrow string to an int. A null locale
 | 1 | `locale` | `_locale_t` | `in, opt` | `8/4B` | Borrowed CRT locale. Pass null to select the current CRT locale for this call. |
 
 - **Returns:** Returns the parsed value and ignores trailing text. Zero can mean either zero or no conversion.
-- **Status and boundary behavior** An out-of-range magnitude can set errno to ERANGE. This entry has no end-pointer output.
+- **Status and boundary behavior** Out-of-range decimal integers saturated at the type limit with ERANGE. No digits produced zero without a range error. With a returning invalid-parameter handler, a null string produced one callback, zero and EINVAL.
 ```cpp
 const auto result = CbNt::Layers::UcrtBase::Invoke_atoi_l("12.5", nullptr).value();
 ```
@@ -3454,8 +3466,9 @@ const auto result = CbNt::Layers::UcrtBase::Invoke_atoi_l("12.5", nullptr).value
 
 Converts the leading decimal integer in a narrow string to a long. A null locale uses the current CRT setting. Returns the parsed value and ignores trailing text. Zero can mean either zero or no conversion.
 
+- **Observed behavior:** The x64 and Win32 tests use the C locale by default, clear errno before each conversion and record the status, end position and output before the next call.
 - **Observed behavior:** On x64 build 26340 this entry shares RVA 0xBFCA0 with _atoi_l.
-- **Internal Behavior / Modes:** Returns the parsed value and ignores trailing text. Zero can mean either zero or no conversion.; An out-of-range magnitude can set errno to ERANGE. This entry has no end-pointer output..
+- **Internal Behavior / Modes:** On build 26340, _atol_l(null input, null locale (C)) returned 0, errno EINVAL, one invalid-parameter callback.; On build 26340, _atol_l("  -42!", null locale (C)) returned -42, errno 0.; On build 26340, _atol_l("+17", null locale (C)) returned 17, errno 0.; On build 26340, _atol_l("  +?", null locale (C)) returned 0, errno 0.; On build 26340, _atol_l("0x2a", null locale (C)) returned 0, errno 0.; On build 26340, _atol_l("2147483647", null locale (C)) returned 2147483647, errno 0.; On build 26340, _atol_l("2147483648!", null locale (C)) returned 2147483647, errno ERANGE.; On build 26340, _atol_l("-2147483648", null locale (C)) returned -2147483648, errno 0.; On build 26340, _atol_l("-2147483649!", null locale (C)) returned -2147483648, errno ERANGE.; On build 26340, _atol_l(null input, explicit de-DE) returned 0, errno EINVAL, one invalid-parameter callback.; On build 26340, _atol_l("  -42!", explicit de-DE) returned -42, errno 0.; On build 26340, _atol_l("+17", explicit de-DE) returned 17, errno 0.; On build 26340, _atol_l("  +?", explicit de-DE) returned 0, errno 0.; On build 26340, _atol_l("0x2a", explicit de-DE) returned 0, errno 0.; On build 26340, _atol_l("2147483647", explicit de-DE) returned 2147483647, errno 0.; On build 26340, _atol_l("2147483648!", explicit de-DE) returned 2147483647, errno ERANGE.; On build 26340, _atol_l("-2147483648", explicit de-DE) returned -2147483648, errno 0.; On build 26340, _atol_l("-2147483649!", explicit de-DE) returned -2147483648, errno ERANGE..
 - **Direct Callees:** `ucrtbase!__crt_cached_ptd_host::__crt_cached_ptd_host`, `ucrtbase!__crt_strtox::parse_integer<unsigned long,__crt_strtox::`, `ucrtbase!__crt_cached_ptd_host::~__crt_cached_ptd_host`
 - **Callers (1 across corpus):** `ucrtbase!__crt_state_management::wrapped_invoke<...>`
 - **Signature:** `long __cdecl _atol_l(const char* text, _locale_t locale)`
@@ -3466,33 +3479,34 @@ Converts the leading decimal integer in a narrow string to a long. A null locale
 | 1 | `locale` | `_locale_t` | `in, opt` | `8/4B` | Borrowed CRT locale. Pass null to select the current CRT locale for this call. |
 
 - **Returns:** Returns the parsed value and ignores trailing text. Zero can mean either zero or no conversion.
-- **Status and boundary behavior** An out-of-range magnitude can set errno to ERANGE. This entry has no end-pointer output.
+- **Status and boundary behavior** Out-of-range decimal integers saturated at the type limit with ERANGE. No digits produced zero without a range error. With a returning invalid-parameter handler, a null string produced one callback, zero and EINVAL.
 ```cpp
 const auto result = CbNt::Layers::UcrtBase::Invoke_atol_l("12.5", nullptr).value();
 ```
 
 ### `ucrtbase!_atoldbl`
 
-**Kind:** `Function` | **Ordinal:** `162` | **RVA:** `0xBFC30` | **CC:** `cdecl` | **x86 stack:** `0B`
+**Kind:** `Function` | **Ordinal:** `162` | **RVA:** `0xBFC30` | **CC:** `cdecl` | **x86 stack:** `0B` | [Microsoft Learn](https://learn.microsoft.com/en-us/cpp/c-runtime-library/reference/atodbl-atodbl-l-atoldbl-atoldbl-l-atoflt-atoflt-l)
 
-Converts between numeric values (integers or IEEE-754 floats) and text strings.
+Converts a narrow decimal string to a extended-precision value using the locale's decimal separator. Conversion uses the current CRT locale. Returns zero on success, _UNDERFLOW when the magnitude is too small, or _OVERFLOW when it is too large.
 
-- **Internal Behavior / Modes:** Thin forwarding/tail-call wrapper delegating directly to inner implementation.
+- **Observed behavior:** The x64 and Win32 tests use the C locale by default, clear errno before each conversion and record the status, end position and output before the next call.
+- **Internal Behavior / Modes:** On build 26340, _atoldbl(" -3.25x") returned 0 with output -3.25 [00 00 00 00 00 00 00 D0 00 C0], errno 0.; On build 26340, _atoldbl("+25e-1!") returned 0 with output 2.5 [00 00 00 00 00 00 00 A0 00 40], errno 0.; On build 26340, _atoldbl("-0.5") returned 0 with output -0.5 [00 00 00 00 00 00 00 80 FE BF], errno 0.; On build 26340, _atoldbl("no digits") returned 0 with output 0 [00 00 00 00 00 00 00 00 00 00], errno 0.; On build 26340, _atoldbl("12.5!") returned 0 with output 12.5 [00 00 00 00 00 00 00 C8 02 40], errno 0.; On build 26340, _atoldbl("1e9000!") returned _OVERFLOW with output infinity [00 00 00 00 00 00 00 00 FF 7F], errno 0.; On build 26340, _atoldbl("-1e-9000!") returned _UNDERFLOW with output -0 [00 00 00 00 00 00 00 00 00 80], errno 0..
 - **Direct Callees:** `ucrtbase!_atoldbl_l`
 - **Callers (1 across corpus):** `ucrtbase!__crt_state_management::wrapped_invoke<...>`
-- **Signature:** `std::int32_t __cdecl _atoldbl(void* result, char* string)`
+- **Signature:** `int __cdecl _atoldbl(_LDOUBLE* result, char* text)`
 
 | # | Parameter | Type | Dir | Size (x64/x86) | Description |
 | ---: | :--- | :--- | :---: | :---: | :--- |
-| 0 | `result` | `void*` | `out` | `8/4B` | Pointer (`void*`) to caller-supplied storage receiving result on output. |
-| 1 | `string` | `char*` | `in` | `8/4B` | Pointer to a writable narrow character buffer for string. |
+| 0 | `result` | `_LDOUBLE*` | `out` | `8/4B` | Receives the extended-precision representation in the SDK's conversion result structure. |
+| 1 | `text` | `char*` | `in` | `8/4B` | Null-terminated narrow input. Leading white space and an optional sign precede the numeric prefix. |
 
-- **Returns:** Converted numeric value, buffer pointer, or `errno_t` for `*_s` variants.
-- **Possible Error / Status Codes:** `EINVAL`, `ERANGE`
+- **Returns:** Returns zero on success, _UNDERFLOW when the magnitude is too small, or _OVERFLOW when it is too large.
+- **Status and boundary behavior** _UNDERFLOW and _OVERFLOW describe range errors independently of the stored value.
 ```cpp
-char stringBuf[64]{};
-const auto res = CbNt::Layers::UcrtBase::Invoke_atoldbl(nullptr, stringBuf);
-if (res.has_value() && (*res != 0)) { /* consume *res */ }
+_LDOUBLE converted{};
+char text[] = "12.5";
+const auto result = CbNt::Layers::UcrtBase::Invoke_atoldbl(&converted, text).value();
 ```
 
 ### `ucrtbase!_atoldbl_l`
@@ -3501,7 +3515,9 @@ if (res.has_value() && (*res != 0)) { /* consume *res */ }
 
 Converts a narrow decimal string to a extended-precision value using the locale's decimal separator. A null locale uses the current CRT setting. Returns zero on success, _UNDERFLOW when the magnitude is too small, or _OVERFLOW when it is too large.
 
-- **Internal Behavior / Modes:** Returns zero on success, _UNDERFLOW when the magnitude is too small, or _OVERFLOW when it is too large.; _UNDERFLOW and _OVERFLOW describe range errors independently of the stored value..
+- **Observed behavior:** The x64 and Win32 tests use the C locale by default, clear errno before each conversion and record the status, end position and output before the next call.
+- **Observed behavior:** With an explicit de-DE locale, "12.5!" produced 12 instead of 12.5. A comma served as the decimal separator.
+- **Internal Behavior / Modes:** On build 26340, _atoldbl_l(" -3.25x", null locale (C)) returned 0 with output -3.25 [00 00 00 00 00 00 00 D0 00 C0], errno 0.; On build 26340, _atoldbl_l("+25e-1!", null locale (C)) returned 0 with output 2.5 [00 00 00 00 00 00 00 A0 00 40], errno 0.; On build 26340, _atoldbl_l("-0.5", null locale (C)) returned 0 with output -0.5 [00 00 00 00 00 00 00 80 FE BF], errno 0.; On build 26340, _atoldbl_l("no digits", null locale (C)) returned 0 with output 0 [00 00 00 00 00 00 00 00 00 00], errno 0.; On build 26340, _atoldbl_l("12.5!", null locale (C)) returned 0 with output 12.5 [00 00 00 00 00 00 00 C8 02 40], errno 0.; On build 26340, _atoldbl_l("1e9000!", null locale (C)) returned _OVERFLOW with output infinity [00 00 00 00 00 00 00 00 FF 7F], errno 0.; On build 26340, _atoldbl_l("-1e-9000!", null locale (C)) returned _UNDERFLOW with output -0 [00 00 00 00 00 00 00 00 00 80], errno 0.; On build 26340, _atoldbl_l(" -3,25x", explicit de-DE) returned 0 with output -3.25 [00 00 00 00 00 00 00 D0 00 C0], errno 0.; On build 26340, _atoldbl_l("+25e-1!", explicit de-DE) returned 0 with output 2.5 [00 00 00 00 00 00 00 A0 00 40], errno 0.; On build 26340, _atoldbl_l("-0,5", explicit de-DE) returned 0 with output -0.5 [00 00 00 00 00 00 00 80 FE BF], errno 0.; On build 26340, _atoldbl_l("no digits", explicit de-DE) returned 0 with output 0 [00 00 00 00 00 00 00 00 00 00], errno 0.; On build 26340, _atoldbl_l("12.5!", explicit de-DE) returned 0 with output 12 [00 00 00 00 00 00 00 C0 02 40], errno 0.; On build 26340, _atoldbl_l("1e9000!", explicit de-DE) returned _OVERFLOW with output infinity [00 00 00 00 00 00 00 00 FF 7F], errno 0.; On build 26340, _atoldbl_l("-1e-9000!", explicit de-DE) returned _UNDERFLOW with output -0 [00 00 00 00 00 00 00 00 00 80], errno 0..
 - **Direct Callees:** `ucrtbase!_LocaleUpdate::_LocaleUpdate`, `ucrtbase!__crt_strtox::parse_floating_point_from_source<__crt_str`, `ucrtbase!__crt_strtox::parse_floating_point_write_result<_LDBL12>`, `ucrtbase!convert_ld12_to_ldouble`
 - **Callers (2 across corpus):** `ucrtbase!__crt_state_management::wrapped_invoke<...>`, `ucrtbase!_atoldbl`
 - **Signature:** `int __cdecl _atoldbl_l(_LDOUBLE* result, char* text, _locale_t locale)`
@@ -3526,8 +3542,9 @@ const auto result = CbNt::Layers::UcrtBase::Invoke_atoldbl_l(&converted, text, n
 
 Converts the leading decimal integer in a narrow string to a long long. A null locale uses the current CRT setting. Returns the parsed value and ignores trailing text. Zero can mean either zero or no conversion.
 
+- **Observed behavior:** The x64 and Win32 tests use the C locale by default, clear errno before each conversion and record the status, end position and output before the next call.
 - **Observed behavior:** On x64 build 26340 this entry shares RVA 0xBFC40 with _atoi64_l.
-- **Internal Behavior / Modes:** Returns the parsed value and ignores trailing text. Zero can mean either zero or no conversion.; An out-of-range magnitude can set errno to ERANGE. This entry has no end-pointer output..
+- **Internal Behavior / Modes:** On build 26340, _atoll_l(null input, null locale (C)) returned 0, errno EINVAL, one invalid-parameter callback.; On build 26340, _atoll_l("  -42!", null locale (C)) returned -42, errno 0.; On build 26340, _atoll_l("+17", null locale (C)) returned 17, errno 0.; On build 26340, _atoll_l("  +?", null locale (C)) returned 0, errno 0.; On build 26340, _atoll_l("0x2a", null locale (C)) returned 0, errno 0.; On build 26340, _atoll_l("9223372036854775807", null locale (C)) returned 9223372036854775807, errno 0.; On build 26340, _atoll_l("9223372036854775808!", null locale (C)) returned 9223372036854775807, errno ERANGE.; On build 26340, _atoll_l("-9223372036854775808", null locale (C)) returned -9223372036854775808, errno 0.; On build 26340, _atoll_l("-9223372036854775809!", null locale (C)) returned -9223372036854775808, errno ERANGE.; On build 26340, _atoll_l(null input, explicit de-DE) returned 0, errno EINVAL, one invalid-parameter callback.; On build 26340, _atoll_l("  -42!", explicit de-DE) returned -42, errno 0.; On build 26340, _atoll_l("+17", explicit de-DE) returned 17, errno 0.; On build 26340, _atoll_l("  +?", explicit de-DE) returned 0, errno 0.; On build 26340, _atoll_l("0x2a", explicit de-DE) returned 0, errno 0.; On build 26340, _atoll_l("9223372036854775807", explicit de-DE) returned 9223372036854775807, errno 0.; On build 26340, _atoll_l("9223372036854775808!", explicit de-DE) returned 9223372036854775807, errno ERANGE.; On build 26340, _atoll_l("-9223372036854775808", explicit de-DE) returned -9223372036854775808, errno 0.; On build 26340, _atoll_l("-9223372036854775809!", explicit de-DE) returned -9223372036854775808, errno ERANGE..
 - **Direct Callees:** `ucrtbase!__crt_cached_ptd_host::__crt_cached_ptd_host`, `ucrtbase!__crt_strtox::parse_integer<unsigned __int64,__crt_strto`, `ucrtbase!__crt_cached_ptd_host::~__crt_cached_ptd_host`
 - **Signature:** `long long __cdecl _atoll_l(const char* text, _locale_t locale)`
 
@@ -3537,7 +3554,7 @@ Converts the leading decimal integer in a narrow string to a long long. A null l
 | 1 | `locale` | `_locale_t` | `in, opt` | `8/4B` | Borrowed CRT locale. Pass null to select the current CRT locale for this call. |
 
 - **Returns:** Returns the parsed value and ignores trailing text. Zero can mean either zero or no conversion.
-- **Status and boundary behavior** An out-of-range magnitude can set errno to ERANGE. This entry has no end-pointer output.
+- **Status and boundary behavior** Out-of-range decimal integers saturated at the type limit with ERANGE. No digits produced zero without a range error. With a returning invalid-parameter handler, a null string produced one callback, zero and EINVAL.
 ```cpp
 const auto result = CbNt::Layers::UcrtBase::Invoke_atoll_l("12.5", nullptr).value();
 ```
@@ -16838,23 +16855,24 @@ if (res.has_value() && (*res != nullptr)) { /* consume *res */ }
 
 **Kind:** `Function` | **Ordinal:** `746` | **RVA:** `0xBA130` | **CC:** `cdecl` | **x86 stack:** `0B`
 
-Converts between numeric values (integers or IEEE-754 floats) and text strings. (OneCore isolated UCRT alias delegating directly to `ucrtbase!_atodbl`.)
+Converts a narrow decimal string to a double-precision value using the locale's decimal separator. Conversion uses the current CRT locale. The OneCore entry selects CRT state and dispatches to _atodbl on build 26340. Returns zero on success, _UNDERFLOW when the magnitude is too small, or _OVERFLOW when it is too large.
 
-- **Internal Behavior / Modes:** Straight-line execution (~11 decompiled lines, zero internal branches).
+- **Observed behavior:** The x64 and Win32 tests use the C locale by default, clear errno before each conversion and record the status, end position and output before the next call.
+- **Internal Behavior / Modes:** On build 26340, _o__atodbl(" -3.25x") returned 0 with output -3.25, errno 0.; On build 26340, _o__atodbl("+25e-1!") returned 0 with output 2.5, errno 0.; On build 26340, _o__atodbl("-0.5") returned 0 with output -0.5, errno 0.; On build 26340, _o__atodbl("no digits") returned 0 with output 0, errno 0.; On build 26340, _o__atodbl("12.5!") returned 0 with output 12.5, errno 0.; On build 26340, _o__atodbl("1e9000!") returned _OVERFLOW with output infinity, errno 0.; On build 26340, _o__atodbl("-1e-9000!") returned _UNDERFLOW with output -0, errno 0..
 - **Direct Callees:** `ucrtbase!__crt_state_management::wrapped_invoke<...>`
-- **Signature:** `std::int32_t __cdecl _o__atodbl(void* result, char* string)`
+- **Signature:** `int __cdecl _o__atodbl(_CRT_DOUBLE* result, char* text)`
 
 | # | Parameter | Type | Dir | Size (x64/x86) | Description |
 | ---: | :--- | :--- | :---: | :---: | :--- |
-| 0 | `result` | `void*` | `out` | `8/4B` | Pointer (`void*`) to caller-supplied storage receiving result on output. |
-| 1 | `string` | `char*` | `in` | `8/4B` | Pointer to a writable narrow character buffer for string. |
+| 0 | `result` | `_CRT_DOUBLE*` | `out` | `8/4B` | Receives the double-precision representation in the SDK's conversion result structure. |
+| 1 | `text` | `char*` | `in` | `8/4B` | Null-terminated narrow input. Leading white space and an optional sign precede the numeric prefix. |
 
-- **Returns:** Converted numeric value, buffer pointer, or `errno_t` for `*_s` variants.
-- **Possible Error / Status Codes:** `EINVAL`, `ERANGE`
+- **Returns:** Returns zero on success, _UNDERFLOW when the magnitude is too small, or _OVERFLOW when it is too large.
+- **Status and boundary behavior** _UNDERFLOW and _OVERFLOW describe range errors independently of the stored value.
 ```cpp
-char stringBuf[64]{};
-const auto res = CbNt::Layers::UcrtBase::Invoke_o_atodbl(nullptr, stringBuf);
-if (res.has_value() && (*res != 0)) { /* consume *res */ }
+_CRT_DOUBLE converted{};
+char text[] = "12.5";
+const auto result = CbNt::Layers::UcrtBase::Invoke_o_atodbl(&converted, text).value();
 ```
 
 ### `ucrtbase!_o__atodbl_l`
@@ -16863,7 +16881,9 @@ if (res.has_value() && (*res != 0)) { /* consume *res */ }
 
 Converts a narrow decimal string to a double-precision value using the locale's decimal separator. A null locale uses the current CRT setting. The OneCore entry selects CRT state and dispatches to _atodbl_l on build 26340. Returns zero on success, _UNDERFLOW when the magnitude is too small, or _OVERFLOW when it is too large.
 
-- **Internal Behavior / Modes:** Returns zero on success, _UNDERFLOW when the magnitude is too small, or _OVERFLOW when it is too large.; _UNDERFLOW and _OVERFLOW describe range errors independently of the stored value..
+- **Observed behavior:** The x64 and Win32 tests use the C locale by default, clear errno before each conversion and record the status, end position and output before the next call.
+- **Observed behavior:** With an explicit de-DE locale, "12.5!" produced 12 instead of 12.5. A comma served as the decimal separator.
+- **Internal Behavior / Modes:** On build 26340, _o__atodbl_l(" -3.25x", null locale (C)) returned 0 with output -3.25, errno 0.; On build 26340, _o__atodbl_l("+25e-1!", null locale (C)) returned 0 with output 2.5, errno 0.; On build 26340, _o__atodbl_l("-0.5", null locale (C)) returned 0 with output -0.5, errno 0.; On build 26340, _o__atodbl_l("no digits", null locale (C)) returned 0 with output 0, errno 0.; On build 26340, _o__atodbl_l("12.5!", null locale (C)) returned 0 with output 12.5, errno 0.; On build 26340, _o__atodbl_l("1e9000!", null locale (C)) returned _OVERFLOW with output infinity, errno 0.; On build 26340, _o__atodbl_l("-1e-9000!", null locale (C)) returned _UNDERFLOW with output -0, errno 0.; On build 26340, _o__atodbl_l(" -3,25x", explicit de-DE) returned 0 with output -3.25, errno 0.; On build 26340, _o__atodbl_l("+25e-1!", explicit de-DE) returned 0 with output 2.5, errno 0.; On build 26340, _o__atodbl_l("-0,5", explicit de-DE) returned 0 with output -0.5, errno 0.; On build 26340, _o__atodbl_l("no digits", explicit de-DE) returned 0 with output 0, errno 0.; On build 26340, _o__atodbl_l("12.5!", explicit de-DE) returned 0 with output 12, errno 0.; On build 26340, _o__atodbl_l("1e9000!", explicit de-DE) returned _OVERFLOW with output infinity, errno 0.; On build 26340, _o__atodbl_l("-1e-9000!", explicit de-DE) returned _UNDERFLOW with output -0, errno 0..
 - **Direct Callees:** `ucrtbase!__crt_state_management::wrapped_invoke<...>`
 - **Signature:** `int __cdecl _o__atodbl_l(_CRT_DOUBLE* result, char* text, _locale_t locale)`
 
@@ -16887,7 +16907,10 @@ const auto result = CbNt::Layers::UcrtBase::Invoke_o_atodbl_l(&converted, text, 
 
 Converts the leading floating-point number in a narrow string to a double. A null locale uses the current CRT setting. The OneCore entry selects CRT state and dispatches to _atof_l on build 26340. Returns the parsed value and ignores trailing text. Zero can mean either zero or no conversion.
 
-- **Internal Behavior / Modes:** Returns the parsed value and ignores trailing text. Zero can mean either zero or no conversion.; An out-of-range magnitude can set errno to ERANGE. This entry has no end-pointer output..
+- **Observed behavior:** The x64 and Win32 tests use the C locale by default, clear errno before each conversion and record the status, end position and output before the next call.
+- **Observed behavior:** With an explicit de-DE locale, "12.5!" produced 12 instead of 12.5. A comma served as the decimal separator.
+- **Observed behavior:** The Learn page applies to the corresponding public CRT function. Microsoft Learn describes ERANGE for out-of-range input. With errno cleared, this exported entry left it at zero after both 1e9000 and -1e-9000 on x64 and Win32 on build 26340. The return values were positive infinity and negative zero. This observation is build-specific.
+- **Internal Behavior / Modes:** On build 26340, _o__atof_l(null input, null locale (C)) returned 0, errno EINVAL, one invalid-parameter callback.; On build 26340, _o__atof_l(" -3.25x", null locale (C)) returned -3.25, errno 0.; On build 26340, _o__atof_l("+25e-1!", null locale (C)) returned 2.5, errno 0.; On build 26340, _o__atof_l("-0.5", null locale (C)) returned -0.5, errno 0.; On build 26340, _o__atof_l("no digits", null locale (C)) returned 0, errno 0.; On build 26340, _o__atof_l("12.5!", null locale (C)) returned 12.5, errno 0.; On build 26340, _o__atof_l("1e9000!", null locale (C)) returned infinity, errno 0.; On build 26340, _o__atof_l("-1e-9000!", null locale (C)) returned -0, errno 0.; On build 26340, _o__atof_l(null input, explicit de-DE) returned 0, errno EINVAL, one invalid-parameter callback.; On build 26340, _o__atof_l(" -3,25x", explicit de-DE) returned -3.25, errno 0.; On build 26340, _o__atof_l("+25e-1!", explicit de-DE) returned 2.5, errno 0.; On build 26340, _o__atof_l("-0,5", explicit de-DE) returned -0.5, errno 0.; On build 26340, _o__atof_l("no digits", explicit de-DE) returned 0, errno 0.; On build 26340, _o__atof_l("12.5!", explicit de-DE) returned 12, errno 0.; On build 26340, _o__atof_l("1e9000!", explicit de-DE) returned infinity, errno 0.; On build 26340, _o__atof_l("-1e-9000!", explicit de-DE) returned -0, errno 0..
 - **Direct Callees:** `ucrtbase!__crt_state_management::wrapped_invoke<...>`
 - **Signature:** `double __cdecl _o__atof_l(const char* text, _locale_t locale)`
 
@@ -16897,7 +16920,7 @@ Converts the leading floating-point number in a narrow string to a double. A nul
 | 1 | `locale` | `_locale_t` | `in, opt` | `8/4B` | Borrowed CRT locale. Pass null to select the current CRT locale for this call. |
 
 - **Returns:** Returns the parsed value and ignores trailing text. Zero can mean either zero or no conversion.
-- **Status and boundary behavior** An out-of-range magnitude can set errno to ERANGE. This entry has no end-pointer output.
+- **Status and boundary behavior** On build 26340 overflow produced positive infinity and negative underflow produced signed zero. Both calls left errno at zero. With a returning invalid-parameter handler, a null string produced one callback, zero and EINVAL.
 ```cpp
 const auto result = CbNt::Layers::UcrtBase::Invoke_o_atof_l("12.5", nullptr).value();
 ```
@@ -16906,22 +16929,23 @@ const auto result = CbNt::Layers::UcrtBase::Invoke_o_atof_l("12.5", nullptr).val
 
 **Kind:** `Function` | **Ordinal:** `749` | **RVA:** `0xBA190` | **CC:** `cdecl` | **x86 stack:** `0B`
 
-Converts between numeric values (integers or IEEE-754 floats) and text strings. (OneCore isolated UCRT alias delegating directly to `ucrtbase!_atoflt`.)
+Converts a narrow decimal string to a single-precision value using the locale's decimal separator. Conversion uses the current CRT locale. The OneCore entry selects CRT state and dispatches to _atoflt on build 26340. Returns zero on success, _UNDERFLOW when the magnitude is too small, or _OVERFLOW when it is too large.
 
-- **Internal Behavior / Modes:** Straight-line execution (~11 decompiled lines, zero internal branches).
+- **Observed behavior:** The x64 and Win32 tests use the C locale by default, clear errno before each conversion and record the status, end position and output before the next call.
+- **Internal Behavior / Modes:** On build 26340, _o__atoflt(" -3.25x") returned 0 with output -3.25, errno 0.; On build 26340, _o__atoflt("+25e-1!") returned 0 with output 2.5, errno 0.; On build 26340, _o__atoflt("-0.5") returned 0 with output -0.5, errno 0.; On build 26340, _o__atoflt("no digits") returned 0 with output 0, errno 0.; On build 26340, _o__atoflt("12.5!") returned 0 with output 12.5, errno 0.; On build 26340, _o__atoflt("1e9000!") returned _OVERFLOW with output infinity, errno 0.; On build 26340, _o__atoflt("-1e-9000!") returned _UNDERFLOW with output -0, errno 0..
 - **Direct Callees:** `ucrtbase!__crt_state_management::wrapped_invoke<...>`
-- **Signature:** `std::int32_t __cdecl _o__atoflt(void* result, const char* string)`
+- **Signature:** `int __cdecl _o__atoflt(_CRT_FLOAT* result, const char* text)`
 
 | # | Parameter | Type | Dir | Size (x64/x86) | Description |
 | ---: | :--- | :--- | :---: | :---: | :--- |
-| 0 | `result` | `void*` | `out` | `8/4B` | Pointer (`void*`) to caller-supplied storage receiving result on output. |
-| 1 | `string` | `const char*` | `in` | `8/4B` | Pointer to a null-terminated narrow/ANSI/UTF-8 string specifying string. |
+| 0 | `result` | `_CRT_FLOAT*` | `out` | `8/4B` | Receives the single-precision representation in the SDK's conversion result structure. |
+| 1 | `text` | `const char*` | `in` | `8/4B` | Null-terminated narrow input. Leading white space and an optional sign precede the numeric prefix. |
 
-- **Returns:** Converted numeric value, buffer pointer, or `errno_t` for `*_s` variants.
-- **Possible Error / Status Codes:** `EINVAL`, `ERANGE`
+- **Returns:** Returns zero on success, _UNDERFLOW when the magnitude is too small, or _OVERFLOW when it is too large.
+- **Status and boundary behavior** _UNDERFLOW and _OVERFLOW describe range errors independently of the stored value.
 ```cpp
-const auto res = CbNt::Layers::UcrtBase::Invoke_o_atoflt(nullptr, "");
-if (res.has_value() && (*res != 0)) { /* consume *res */ }
+_CRT_FLOAT converted{};
+const auto result = CbNt::Layers::UcrtBase::Invoke_o_atoflt(&converted, "12.5").value();
 ```
 
 ### `ucrtbase!_o__atoflt_l`
@@ -16930,7 +16954,9 @@ if (res.has_value() && (*res != 0)) { /* consume *res */ }
 
 Converts a narrow decimal string to a single-precision value using the locale's decimal separator. A null locale uses the current CRT setting. The OneCore entry selects CRT state and dispatches to _atoflt_l on build 26340. Returns zero on success, _UNDERFLOW when the magnitude is too small, or _OVERFLOW when it is too large.
 
-- **Internal Behavior / Modes:** Returns zero on success, _UNDERFLOW when the magnitude is too small, or _OVERFLOW when it is too large.; _UNDERFLOW and _OVERFLOW describe range errors independently of the stored value..
+- **Observed behavior:** The x64 and Win32 tests use the C locale by default, clear errno before each conversion and record the status, end position and output before the next call.
+- **Observed behavior:** With an explicit de-DE locale, "12.5!" produced 12 instead of 12.5. A comma served as the decimal separator.
+- **Internal Behavior / Modes:** On build 26340, _o__atoflt_l(" -3.25x", null locale (C)) returned 0 with output -3.25, errno 0.; On build 26340, _o__atoflt_l("+25e-1!", null locale (C)) returned 0 with output 2.5, errno 0.; On build 26340, _o__atoflt_l("-0.5", null locale (C)) returned 0 with output -0.5, errno 0.; On build 26340, _o__atoflt_l("no digits", null locale (C)) returned 0 with output 0, errno 0.; On build 26340, _o__atoflt_l("12.5!", null locale (C)) returned 0 with output 12.5, errno 0.; On build 26340, _o__atoflt_l("1e9000!", null locale (C)) returned _OVERFLOW with output infinity, errno 0.; On build 26340, _o__atoflt_l("-1e-9000!", null locale (C)) returned _UNDERFLOW with output -0, errno 0.; On build 26340, _o__atoflt_l(" -3,25x", explicit de-DE) returned 0 with output -3.25, errno 0.; On build 26340, _o__atoflt_l("+25e-1!", explicit de-DE) returned 0 with output 2.5, errno 0.; On build 26340, _o__atoflt_l("-0,5", explicit de-DE) returned 0 with output -0.5, errno 0.; On build 26340, _o__atoflt_l("no digits", explicit de-DE) returned 0 with output 0, errno 0.; On build 26340, _o__atoflt_l("12.5!", explicit de-DE) returned 0 with output 12, errno 0.; On build 26340, _o__atoflt_l("1e9000!", explicit de-DE) returned _OVERFLOW with output infinity, errno 0.; On build 26340, _o__atoflt_l("-1e-9000!", explicit de-DE) returned _UNDERFLOW with output -0, errno 0..
 - **Direct Callees:** `ucrtbase!__crt_state_management::wrapped_invoke<...>`
 - **Signature:** `int __cdecl _o__atoflt_l(_CRT_FLOAT* result, const char* text, _locale_t locale)`
 
@@ -16951,22 +16977,23 @@ const auto result = CbNt::Layers::UcrtBase::Invoke_o_atoflt_l(&converted, "12.5"
 
 **Kind:** `Function` | **Ordinal:** `751` | **RVA:** `0xBA1D0` | **CC:** `cdecl` | **x86 stack:** `0B`
 
-Converts between numeric values (integers or IEEE-754 floats) and text strings. (OneCore isolated UCRT alias delegating directly to `ucrtbase!_atoi64`.)
+Converts the leading decimal integer in a narrow string to a signed 64-bit integer. Conversion uses the current CRT locale. The OneCore entry selects CRT state and dispatches to _atoi64 on build 26340. Returns the parsed value and ignores trailing text. Zero can mean either zero or no conversion.
 
-- **Internal Behavior / Modes:** Straight-line execution (~11 decompiled lines, zero internal branches).
+- **Observed behavior:** The x64 and Win32 tests use the C locale by default, clear errno before each conversion and record the status, end position and output before the next call.
+- **Observed behavior:** On x64 build 26340 this entry shares RVA 0xBA1D0 with _o_atoll.
+- **Internal Behavior / Modes:** On build 26340, _o__atoi64(null input) returned 0, errno EINVAL, one invalid-parameter callback.; On build 26340, _o__atoi64("  -42!") returned -42, errno 0.; On build 26340, _o__atoi64("+17") returned 17, errno 0.; On build 26340, _o__atoi64("  +?") returned 0, errno 0.; On build 26340, _o__atoi64("0x2a") returned 0, errno 0.; On build 26340, _o__atoi64("9223372036854775807") returned 9223372036854775807, errno 0.; On build 26340, _o__atoi64("9223372036854775808!") returned 9223372036854775807, errno ERANGE.; On build 26340, _o__atoi64("-9223372036854775808") returned -9223372036854775808, errno 0.; On build 26340, _o__atoi64("-9223372036854775809!") returned -9223372036854775808, errno ERANGE..
 - **Direct Callees:** `ucrtbase!__crt_state_management::wrapped_invoke<...>`
 - **Callers (10 across corpus):** `d3dcompiler_47!RootSignatureTokenizer::ToI32`, `d3dcompiler_47!RootSignatureTokenizer::ToU32`, `ssdpapi!GetMaxAgeFromCacheControl`, `ssdpsrv!GetMaxAgeFromCacheControl`, `wifidisplay!ReadULONG64FromCSV`, `windows.media!Windows::Media::Streaming::Adaptive::CMFHlsPlaylistP`
-- **Signature:** `std::int64_t __cdecl _o__atoi64(const char* string)`
+- **Signature:** `std::int64_t __cdecl _o__atoi64(const char* text)`
 
 | # | Parameter | Type | Dir | Size (x64/x86) | Description |
 | ---: | :--- | :--- | :---: | :---: | :--- |
-| 0 | `string` | `const char*` | `in` | `8/4B` | Pointer to a null-terminated narrow/ANSI/UTF-8 string specifying string. |
+| 0 | `text` | `const char*` | `in` | `8/4B` | Null-terminated narrow input. Leading white space and an optional sign precede the numeric prefix. |
 
-- **Returns:** Converted numeric value, buffer pointer, or `errno_t` for `*_s` variants.
-- **Possible Error / Status Codes:** `EINVAL`, `ERANGE`
+- **Returns:** Returns the parsed value and ignores trailing text. Zero can mean either zero or no conversion.
+- **Status and boundary behavior** Out-of-range decimal integers saturated at the type limit with ERANGE. No digits produced zero without a range error. With a returning invalid-parameter handler, a null string produced one callback, zero and EINVAL.
 ```cpp
-const auto res = CbNt::Layers::UcrtBase::Invoke_o_atoi64("");
-if (res.has_value()) { /* consume *res */ }
+const auto result = CbNt::Layers::UcrtBase::Invoke_o_atoi64("12.5").value();
 ```
 
 ### `ucrtbase!_o__atoi64_l`
@@ -16975,8 +17002,9 @@ if (res.has_value()) { /* consume *res */ }
 
 Converts the leading decimal integer in a narrow string to a signed 64-bit integer. A null locale uses the current CRT setting. The OneCore entry selects CRT state and dispatches to _atoi64_l on build 26340. Returns the parsed value and ignores trailing text. Zero can mean either zero or no conversion.
 
+- **Observed behavior:** The x64 and Win32 tests use the C locale by default, clear errno before each conversion and record the status, end position and output before the next call.
 - **Observed behavior:** On x64 build 26340 this entry shares RVA 0xBA1F0 with _o__atoll_l.
-- **Internal Behavior / Modes:** Returns the parsed value and ignores trailing text. Zero can mean either zero or no conversion.; An out-of-range magnitude can set errno to ERANGE. This entry has no end-pointer output..
+- **Internal Behavior / Modes:** On build 26340, _o__atoi64_l(null input, null locale (C)) returned 0, errno EINVAL, one invalid-parameter callback.; On build 26340, _o__atoi64_l("  -42!", null locale (C)) returned -42, errno 0.; On build 26340, _o__atoi64_l("+17", null locale (C)) returned 17, errno 0.; On build 26340, _o__atoi64_l("  +?", null locale (C)) returned 0, errno 0.; On build 26340, _o__atoi64_l("0x2a", null locale (C)) returned 0, errno 0.; On build 26340, _o__atoi64_l("9223372036854775807", null locale (C)) returned 9223372036854775807, errno 0.; On build 26340, _o__atoi64_l("9223372036854775808!", null locale (C)) returned 9223372036854775807, errno ERANGE.; On build 26340, _o__atoi64_l("-9223372036854775808", null locale (C)) returned -9223372036854775808, errno 0.; On build 26340, _o__atoi64_l("-9223372036854775809!", null locale (C)) returned -9223372036854775808, errno ERANGE.; On build 26340, _o__atoi64_l(null input, explicit de-DE) returned 0, errno EINVAL, one invalid-parameter callback.; On build 26340, _o__atoi64_l("  -42!", explicit de-DE) returned -42, errno 0.; On build 26340, _o__atoi64_l("+17", explicit de-DE) returned 17, errno 0.; On build 26340, _o__atoi64_l("  +?", explicit de-DE) returned 0, errno 0.; On build 26340, _o__atoi64_l("0x2a", explicit de-DE) returned 0, errno 0.; On build 26340, _o__atoi64_l("9223372036854775807", explicit de-DE) returned 9223372036854775807, errno 0.; On build 26340, _o__atoi64_l("9223372036854775808!", explicit de-DE) returned 9223372036854775807, errno ERANGE.; On build 26340, _o__atoi64_l("-9223372036854775808", explicit de-DE) returned -9223372036854775808, errno 0.; On build 26340, _o__atoi64_l("-9223372036854775809!", explicit de-DE) returned -9223372036854775808, errno ERANGE..
 - **Direct Callees:** `ucrtbase!__crt_state_management::wrapped_invoke<...>`
 - **Signature:** `std::int64_t __cdecl _o__atoi64_l(const char* text, _locale_t locale)`
 
@@ -16986,7 +17014,7 @@ Converts the leading decimal integer in a narrow string to a signed 64-bit integ
 | 1 | `locale` | `_locale_t` | `in, opt` | `8/4B` | Borrowed CRT locale. Pass null to select the current CRT locale for this call. |
 
 - **Returns:** Returns the parsed value and ignores trailing text. Zero can mean either zero or no conversion.
-- **Status and boundary behavior** An out-of-range magnitude can set errno to ERANGE. This entry has no end-pointer output.
+- **Status and boundary behavior** Out-of-range decimal integers saturated at the type limit with ERANGE. No digits produced zero without a range error. With a returning invalid-parameter handler, a null string produced one callback, zero and EINVAL.
 ```cpp
 const auto result = CbNt::Layers::UcrtBase::Invoke_o_atoi64_l("12.5", nullptr).value();
 ```
@@ -16997,8 +17025,9 @@ const auto result = CbNt::Layers::UcrtBase::Invoke_o_atoi64_l("12.5", nullptr).v
 
 Converts the leading decimal integer in a narrow string to an int. A null locale uses the current CRT setting. The OneCore entry selects CRT state and dispatches to _atoi_l on build 26340. Returns the parsed value and ignores trailing text. Zero can mean either zero or no conversion.
 
+- **Observed behavior:** The x64 and Win32 tests use the C locale by default, clear errno before each conversion and record the status, end position and output before the next call.
 - **Observed behavior:** On x64 build 26340 this entry shares RVA 0xBA210 with _o__atol_l.
-- **Internal Behavior / Modes:** Returns the parsed value and ignores trailing text. Zero can mean either zero or no conversion.; An out-of-range magnitude can set errno to ERANGE. This entry has no end-pointer output..
+- **Internal Behavior / Modes:** On build 26340, _o__atoi_l(null input, null locale (C)) returned 0, errno EINVAL, one invalid-parameter callback.; On build 26340, _o__atoi_l("  -42!", null locale (C)) returned -42, errno 0.; On build 26340, _o__atoi_l("+17", null locale (C)) returned 17, errno 0.; On build 26340, _o__atoi_l("  +?", null locale (C)) returned 0, errno 0.; On build 26340, _o__atoi_l("0x2a", null locale (C)) returned 0, errno 0.; On build 26340, _o__atoi_l("2147483647", null locale (C)) returned 2147483647, errno 0.; On build 26340, _o__atoi_l("2147483648!", null locale (C)) returned 2147483647, errno ERANGE.; On build 26340, _o__atoi_l("-2147483648", null locale (C)) returned -2147483648, errno 0.; On build 26340, _o__atoi_l("-2147483649!", null locale (C)) returned -2147483648, errno ERANGE.; On build 26340, _o__atoi_l(null input, explicit de-DE) returned 0, errno EINVAL, one invalid-parameter callback.; On build 26340, _o__atoi_l("  -42!", explicit de-DE) returned -42, errno 0.; On build 26340, _o__atoi_l("+17", explicit de-DE) returned 17, errno 0.; On build 26340, _o__atoi_l("  +?", explicit de-DE) returned 0, errno 0.; On build 26340, _o__atoi_l("0x2a", explicit de-DE) returned 0, errno 0.; On build 26340, _o__atoi_l("2147483647", explicit de-DE) returned 2147483647, errno 0.; On build 26340, _o__atoi_l("2147483648!", explicit de-DE) returned 2147483647, errno ERANGE.; On build 26340, _o__atoi_l("-2147483648", explicit de-DE) returned -2147483648, errno 0.; On build 26340, _o__atoi_l("-2147483649!", explicit de-DE) returned -2147483648, errno ERANGE..
 - **Direct Callees:** `ucrtbase!__crt_state_management::wrapped_invoke<...>`
 - **Signature:** `int __cdecl _o__atoi_l(const char* text, _locale_t locale)`
 
@@ -17008,7 +17037,7 @@ Converts the leading decimal integer in a narrow string to an int. A null locale
 | 1 | `locale` | `_locale_t` | `in, opt` | `8/4B` | Borrowed CRT locale. Pass null to select the current CRT locale for this call. |
 
 - **Returns:** Returns the parsed value and ignores trailing text. Zero can mean either zero or no conversion.
-- **Status and boundary behavior** An out-of-range magnitude can set errno to ERANGE. This entry has no end-pointer output.
+- **Status and boundary behavior** Out-of-range decimal integers saturated at the type limit with ERANGE. No digits produced zero without a range error. With a returning invalid-parameter handler, a null string produced one callback, zero and EINVAL.
 ```cpp
 const auto result = CbNt::Layers::UcrtBase::Invoke_o_atoi_l("12.5", nullptr).value();
 ```
@@ -17019,8 +17048,9 @@ const auto result = CbNt::Layers::UcrtBase::Invoke_o_atoi_l("12.5", nullptr).val
 
 Converts the leading decimal integer in a narrow string to a long. A null locale uses the current CRT setting. The OneCore entry selects CRT state and dispatches to _atol_l on build 26340. Returns the parsed value and ignores trailing text. Zero can mean either zero or no conversion.
 
+- **Observed behavior:** The x64 and Win32 tests use the C locale by default, clear errno before each conversion and record the status, end position and output before the next call.
 - **Observed behavior:** On x64 build 26340 this entry shares RVA 0xBA210 with _o__atoi_l.
-- **Internal Behavior / Modes:** Returns the parsed value and ignores trailing text. Zero can mean either zero or no conversion.; An out-of-range magnitude can set errno to ERANGE. This entry has no end-pointer output..
+- **Internal Behavior / Modes:** On build 26340, _o__atol_l(null input, null locale (C)) returned 0, errno EINVAL, one invalid-parameter callback.; On build 26340, _o__atol_l("  -42!", null locale (C)) returned -42, errno 0.; On build 26340, _o__atol_l("+17", null locale (C)) returned 17, errno 0.; On build 26340, _o__atol_l("  +?", null locale (C)) returned 0, errno 0.; On build 26340, _o__atol_l("0x2a", null locale (C)) returned 0, errno 0.; On build 26340, _o__atol_l("2147483647", null locale (C)) returned 2147483647, errno 0.; On build 26340, _o__atol_l("2147483648!", null locale (C)) returned 2147483647, errno ERANGE.; On build 26340, _o__atol_l("-2147483648", null locale (C)) returned -2147483648, errno 0.; On build 26340, _o__atol_l("-2147483649!", null locale (C)) returned -2147483648, errno ERANGE.; On build 26340, _o__atol_l(null input, explicit de-DE) returned 0, errno EINVAL, one invalid-parameter callback.; On build 26340, _o__atol_l("  -42!", explicit de-DE) returned -42, errno 0.; On build 26340, _o__atol_l("+17", explicit de-DE) returned 17, errno 0.; On build 26340, _o__atol_l("  +?", explicit de-DE) returned 0, errno 0.; On build 26340, _o__atol_l("0x2a", explicit de-DE) returned 0, errno 0.; On build 26340, _o__atol_l("2147483647", explicit de-DE) returned 2147483647, errno 0.; On build 26340, _o__atol_l("2147483648!", explicit de-DE) returned 2147483647, errno ERANGE.; On build 26340, _o__atol_l("-2147483648", explicit de-DE) returned -2147483648, errno 0.; On build 26340, _o__atol_l("-2147483649!", explicit de-DE) returned -2147483648, errno ERANGE..
 - **Direct Callees:** `ucrtbase!__crt_state_management::wrapped_invoke<...>`
 - **Signature:** `long __cdecl _o__atol_l(const char* text, _locale_t locale)`
 
@@ -17030,7 +17060,7 @@ Converts the leading decimal integer in a narrow string to a long. A null locale
 | 1 | `locale` | `_locale_t` | `in, opt` | `8/4B` | Borrowed CRT locale. Pass null to select the current CRT locale for this call. |
 
 - **Returns:** Returns the parsed value and ignores trailing text. Zero can mean either zero or no conversion.
-- **Status and boundary behavior** An out-of-range magnitude can set errno to ERANGE. This entry has no end-pointer output.
+- **Status and boundary behavior** Out-of-range decimal integers saturated at the type limit with ERANGE. No digits produced zero without a range error. With a returning invalid-parameter handler, a null string produced one callback, zero and EINVAL.
 ```cpp
 const auto result = CbNt::Layers::UcrtBase::Invoke_o_atol_l("12.5", nullptr).value();
 ```
@@ -17039,23 +17069,24 @@ const auto result = CbNt::Layers::UcrtBase::Invoke_o_atol_l("12.5", nullptr).val
 
 **Kind:** `Function` | **Ordinal:** `755` | **RVA:** `0xBA230` | **CC:** `cdecl` | **x86 stack:** `0B`
 
-Converts between numeric values (integers or IEEE-754 floats) and text strings. (OneCore isolated UCRT alias delegating directly to `ucrtbase!_atoldbl`.)
+Converts a narrow decimal string to a extended-precision value using the locale's decimal separator. Conversion uses the current CRT locale. The OneCore entry selects CRT state and dispatches to _atoldbl on build 26340. Returns zero on success, _UNDERFLOW when the magnitude is too small, or _OVERFLOW when it is too large.
 
-- **Internal Behavior / Modes:** Straight-line execution (~11 decompiled lines, zero internal branches).
+- **Observed behavior:** The x64 and Win32 tests use the C locale by default, clear errno before each conversion and record the status, end position and output before the next call.
+- **Internal Behavior / Modes:** On build 26340, _o__atoldbl(" -3.25x") returned 0 with output -3.25 [00 00 00 00 00 00 00 D0 00 C0], errno 0.; On build 26340, _o__atoldbl("+25e-1!") returned 0 with output 2.5 [00 00 00 00 00 00 00 A0 00 40], errno 0.; On build 26340, _o__atoldbl("-0.5") returned 0 with output -0.5 [00 00 00 00 00 00 00 80 FE BF], errno 0.; On build 26340, _o__atoldbl("no digits") returned 0 with output 0 [00 00 00 00 00 00 00 00 00 00], errno 0.; On build 26340, _o__atoldbl("12.5!") returned 0 with output 12.5 [00 00 00 00 00 00 00 C8 02 40], errno 0.; On build 26340, _o__atoldbl("1e9000!") returned _OVERFLOW with output infinity [00 00 00 00 00 00 00 00 FF 7F], errno 0.; On build 26340, _o__atoldbl("-1e-9000!") returned _UNDERFLOW with output -0 [00 00 00 00 00 00 00 00 00 80], errno 0..
 - **Direct Callees:** `ucrtbase!__crt_state_management::wrapped_invoke<...>`
-- **Signature:** `std::int32_t __cdecl _o__atoldbl(void* result, char* string)`
+- **Signature:** `int __cdecl _o__atoldbl(_LDOUBLE* result, char* text)`
 
 | # | Parameter | Type | Dir | Size (x64/x86) | Description |
 | ---: | :--- | :--- | :---: | :---: | :--- |
-| 0 | `result` | `void*` | `out` | `8/4B` | Pointer (`void*`) to caller-supplied storage receiving result on output. |
-| 1 | `string` | `char*` | `in` | `8/4B` | Pointer to a writable narrow character buffer for string. |
+| 0 | `result` | `_LDOUBLE*` | `out` | `8/4B` | Receives the extended-precision representation in the SDK's conversion result structure. |
+| 1 | `text` | `char*` | `in` | `8/4B` | Null-terminated narrow input. Leading white space and an optional sign precede the numeric prefix. |
 
-- **Returns:** Converted numeric value, buffer pointer, or `errno_t` for `*_s` variants.
-- **Possible Error / Status Codes:** `EINVAL`, `ERANGE`
+- **Returns:** Returns zero on success, _UNDERFLOW when the magnitude is too small, or _OVERFLOW when it is too large.
+- **Status and boundary behavior** _UNDERFLOW and _OVERFLOW describe range errors independently of the stored value.
 ```cpp
-char stringBuf[64]{};
-const auto res = CbNt::Layers::UcrtBase::Invoke_o_atoldbl(nullptr, stringBuf);
-if (res.has_value() && (*res != 0)) { /* consume *res */ }
+_LDOUBLE converted{};
+char text[] = "12.5";
+const auto result = CbNt::Layers::UcrtBase::Invoke_o_atoldbl(&converted, text).value();
 ```
 
 ### `ucrtbase!_o__atoldbl_l`
@@ -17064,7 +17095,9 @@ if (res.has_value() && (*res != 0)) { /* consume *res */ }
 
 Converts a narrow decimal string to a extended-precision value using the locale's decimal separator. A null locale uses the current CRT setting. The OneCore entry selects CRT state and dispatches to _atoldbl_l on build 26340. Returns zero on success, _UNDERFLOW when the magnitude is too small, or _OVERFLOW when it is too large.
 
-- **Internal Behavior / Modes:** Returns zero on success, _UNDERFLOW when the magnitude is too small, or _OVERFLOW when it is too large.; _UNDERFLOW and _OVERFLOW describe range errors independently of the stored value..
+- **Observed behavior:** The x64 and Win32 tests use the C locale by default, clear errno before each conversion and record the status, end position and output before the next call.
+- **Observed behavior:** With an explicit de-DE locale, "12.5!" produced 12 instead of 12.5. A comma served as the decimal separator.
+- **Internal Behavior / Modes:** On build 26340, _o__atoldbl_l(" -3.25x", null locale (C)) returned 0 with output -3.25 [00 00 00 00 00 00 00 D0 00 C0], errno 0.; On build 26340, _o__atoldbl_l("+25e-1!", null locale (C)) returned 0 with output 2.5 [00 00 00 00 00 00 00 A0 00 40], errno 0.; On build 26340, _o__atoldbl_l("-0.5", null locale (C)) returned 0 with output -0.5 [00 00 00 00 00 00 00 80 FE BF], errno 0.; On build 26340, _o__atoldbl_l("no digits", null locale (C)) returned 0 with output 0 [00 00 00 00 00 00 00 00 00 00], errno 0.; On build 26340, _o__atoldbl_l("12.5!", null locale (C)) returned 0 with output 12.5 [00 00 00 00 00 00 00 C8 02 40], errno 0.; On build 26340, _o__atoldbl_l("1e9000!", null locale (C)) returned _OVERFLOW with output infinity [00 00 00 00 00 00 00 00 FF 7F], errno 0.; On build 26340, _o__atoldbl_l("-1e-9000!", null locale (C)) returned _UNDERFLOW with output -0 [00 00 00 00 00 00 00 00 00 80], errno 0.; On build 26340, _o__atoldbl_l(" -3,25x", explicit de-DE) returned 0 with output -3.25 [00 00 00 00 00 00 00 D0 00 C0], errno 0.; On build 26340, _o__atoldbl_l("+25e-1!", explicit de-DE) returned 0 with output 2.5 [00 00 00 00 00 00 00 A0 00 40], errno 0.; On build 26340, _o__atoldbl_l("-0,5", explicit de-DE) returned 0 with output -0.5 [00 00 00 00 00 00 00 80 FE BF], errno 0.; On build 26340, _o__atoldbl_l("no digits", explicit de-DE) returned 0 with output 0 [00 00 00 00 00 00 00 00 00 00], errno 0.; On build 26340, _o__atoldbl_l("12.5!", explicit de-DE) returned 0 with output 12 [00 00 00 00 00 00 00 C0 02 40], errno 0.; On build 26340, _o__atoldbl_l("1e9000!", explicit de-DE) returned _OVERFLOW with output infinity [00 00 00 00 00 00 00 00 FF 7F], errno 0.; On build 26340, _o__atoldbl_l("-1e-9000!", explicit de-DE) returned _UNDERFLOW with output -0 [00 00 00 00 00 00 00 00 00 80], errno 0..
 - **Direct Callees:** `ucrtbase!__crt_state_management::wrapped_invoke<...>`
 - **Signature:** `int __cdecl _o__atoldbl_l(_LDOUBLE* result, char* text, _locale_t locale)`
 
@@ -17088,8 +17121,9 @@ const auto result = CbNt::Layers::UcrtBase::Invoke_o_atoldbl_l(&converted, text,
 
 Converts the leading decimal integer in a narrow string to a long long. A null locale uses the current CRT setting. The OneCore entry selects CRT state and dispatches to _atoll_l on build 26340. Returns the parsed value and ignores trailing text. Zero can mean either zero or no conversion.
 
+- **Observed behavior:** The x64 and Win32 tests use the C locale by default, clear errno before each conversion and record the status, end position and output before the next call.
 - **Observed behavior:** On x64 build 26340 this entry shares RVA 0xBA1F0 with _o__atoi64_l.
-- **Internal Behavior / Modes:** Returns the parsed value and ignores trailing text. Zero can mean either zero or no conversion.; An out-of-range magnitude can set errno to ERANGE. This entry has no end-pointer output..
+- **Internal Behavior / Modes:** On build 26340, _o__atoll_l(null input, null locale (C)) returned 0, errno EINVAL, one invalid-parameter callback.; On build 26340, _o__atoll_l("  -42!", null locale (C)) returned -42, errno 0.; On build 26340, _o__atoll_l("+17", null locale (C)) returned 17, errno 0.; On build 26340, _o__atoll_l("  +?", null locale (C)) returned 0, errno 0.; On build 26340, _o__atoll_l("0x2a", null locale (C)) returned 0, errno 0.; On build 26340, _o__atoll_l("9223372036854775807", null locale (C)) returned 9223372036854775807, errno 0.; On build 26340, _o__atoll_l("9223372036854775808!", null locale (C)) returned 9223372036854775807, errno ERANGE.; On build 26340, _o__atoll_l("-9223372036854775808", null locale (C)) returned -9223372036854775808, errno 0.; On build 26340, _o__atoll_l("-9223372036854775809!", null locale (C)) returned -9223372036854775808, errno ERANGE.; On build 26340, _o__atoll_l(null input, explicit de-DE) returned 0, errno EINVAL, one invalid-parameter callback.; On build 26340, _o__atoll_l("  -42!", explicit de-DE) returned -42, errno 0.; On build 26340, _o__atoll_l("+17", explicit de-DE) returned 17, errno 0.; On build 26340, _o__atoll_l("  +?", explicit de-DE) returned 0, errno 0.; On build 26340, _o__atoll_l("0x2a", explicit de-DE) returned 0, errno 0.; On build 26340, _o__atoll_l("9223372036854775807", explicit de-DE) returned 9223372036854775807, errno 0.; On build 26340, _o__atoll_l("9223372036854775808!", explicit de-DE) returned 9223372036854775807, errno ERANGE.; On build 26340, _o__atoll_l("-9223372036854775808", explicit de-DE) returned -9223372036854775808, errno 0.; On build 26340, _o__atoll_l("-9223372036854775809!", explicit de-DE) returned -9223372036854775808, errno ERANGE..
 - **Direct Callees:** `ucrtbase!__crt_state_management::wrapped_invoke<...>`
 - **Signature:** `long long __cdecl _o__atoll_l(const char* text, _locale_t locale)`
 
@@ -17099,7 +17133,7 @@ Converts the leading decimal integer in a narrow string to a long long. A null l
 | 1 | `locale` | `_locale_t` | `in, opt` | `8/4B` | Borrowed CRT locale. Pass null to select the current CRT locale for this call. |
 
 - **Returns:** Returns the parsed value and ignores trailing text. Zero can mean either zero or no conversion.
-- **Status and boundary behavior** An out-of-range magnitude can set errno to ERANGE. This entry has no end-pointer output.
+- **Status and boundary behavior** Out-of-range decimal integers saturated at the type limit with ERANGE. No digits produced zero without a range error. With a returning invalid-parameter handler, a null string produced one callback, zero and EINVAL.
 ```cpp
 const auto result = CbNt::Layers::UcrtBase::Invoke_o_atoll_l("12.5", nullptr).value();
 ```
@@ -28938,8 +28972,10 @@ if (res.has_value() && (*res != 0)) { /* consume *res */ }
 
 Parses the leading number in a narrow string as a double. The locale supplies the decimal separator. A null locale uses the current CRT setting. The OneCore entry selects CRT state and dispatches to _strtod_l on build 26340. Returns the converted value or zero if no digits were converted. An end pointer can distinguish these cases.
 
+- **Observed behavior:** The x64 and Win32 tests use the C locale by default, clear errno before each conversion and record the status, end position and output before the next call.
+- **Observed behavior:** With an explicit de-DE locale, "12.5!" produced 12 instead of 12.5. A comma served as the decimal separator.
 - **Observed behavior:** On x64 build 26340 this entry shares RVA 0xBD970 with _o__strtold_l.
-- **Internal Behavior / Modes:** Returns the converted value or zero if no digits were converted. An end pointer can distinguish these cases.; Range errors can set errno to ERANGE. Check the end pointer to distinguish a matched zero from a failed conversion..
+- **Internal Behavior / Modes:** On build 26340, _o__strtod_l(null input, end omitted, null locale (C)) returned 0, errno EINVAL, one invalid-parameter callback.; On build 26340, _o__strtod_l(" -3.25x", end at 6, null locale (C)) returned -3.25, errno 0.; On build 26340, _o__strtod_l("+25e-1!", end at 6, null locale (C)) returned 2.5, errno 0.; On build 26340, _o__strtod_l("-0.5", end omitted, null locale (C)) returned -0.5, errno 0.; On build 26340, _o__strtod_l("no digits", end at 0, null locale (C)) returned 0, errno 0.; On build 26340, _o__strtod_l("12.5!", end at 4, null locale (C)) returned 12.5, errno 0.; On build 26340, _o__strtod_l("1e9000!", end at 6, null locale (C)) returned infinity, errno ERANGE.; On build 26340, _o__strtod_l("-1e-9000!", end at 8, null locale (C)) returned -0, errno ERANGE.; On build 26340, _o__strtod_l(null input, end omitted, explicit de-DE) returned 0, errno EINVAL, one invalid-parameter callback.; On build 26340, _o__strtod_l(" -3,25x", end at 6, explicit de-DE) returned -3.25, errno 0.; On build 26340, _o__strtod_l("+25e-1!", end at 6, explicit de-DE) returned 2.5, errno 0.; On build 26340, _o__strtod_l("-0,5", end omitted, explicit de-DE) returned -0.5, errno 0.; On build 26340, _o__strtod_l("no digits", end at 0, explicit de-DE) returned 0, errno 0.; On build 26340, _o__strtod_l("12.5!", end at 2, explicit de-DE) returned 12, errno 0.; On build 26340, _o__strtod_l("1e9000!", end at 6, explicit de-DE) returned infinity, errno ERANGE.; On build 26340, _o__strtod_l("-1e-9000!", end at 8, explicit de-DE) returned -0, errno ERANGE..
 - **Direct Callees:** `ucrtbase!__crt_state_management::wrapped_invoke<...>`
 - **Callers (8 across corpus):** `agentgovernancecsp!flatbuffers::JsonPrinter::GenField<double>`, `agentgovernancecsp!flexbuffers::Reference::AsDouble`, `agentgovernancecsp!flatbuffers::Parser::ParseFlexBufferNumericConstant`, `agentgovernancecsp!flatbuffers::Parser::ParseFlexBufferValue`, `agentgovernancecsp!flatbuffers::FieldDef::Serialize`, `agentgovernancecsp!flatbuffers::`anonymous namespace'::CompareSerialize`
 - **Signature:** `double __cdecl _o__strtod_l(const char* text, char** end, _locale_t locale)`
@@ -28951,7 +28987,7 @@ Parses the leading number in a narrow string as a double. The locale supplies th
 | 2 | `locale` | `_locale_t` | `in, opt` | `8/4B` | Borrowed CRT locale. Pass null to select the current CRT locale for this call. |
 
 - **Returns:** Returns the converted value or zero if no digits were converted. An end pointer can distinguish these cases.
-- **Status and boundary behavior** Range errors can set errno to ERANGE. Check the end pointer to distinguish a matched zero from a failed conversion.
+- **Status and boundary behavior** On build 26340 overflow produced positive infinity and negative underflow produced signed zero. Both calls set errno to ERANGE. With a returning invalid-parameter handler, a null string produced one callback, zero and EINVAL.
 ```cpp
 char* end{};
 const auto result = CbNt::Layers::UcrtBase::Invoke_o_strtod_l("12.5", &end, nullptr).value();
@@ -28963,7 +28999,9 @@ const auto result = CbNt::Layers::UcrtBase::Invoke_o_strtod_l("12.5", &end, null
 
 Parses the leading number in a narrow string as a float. The locale supplies the decimal separator. A null locale uses the current CRT setting. The OneCore entry selects CRT state and dispatches to _strtof_l on build 26340. Returns the converted value or zero if no digits were converted. An end pointer can distinguish these cases.
 
-- **Internal Behavior / Modes:** Returns the converted value or zero if no digits were converted. An end pointer can distinguish these cases.; Range errors can set errno to ERANGE. Check the end pointer to distinguish a matched zero from a failed conversion..
+- **Observed behavior:** The x64 and Win32 tests use the C locale by default, clear errno before each conversion and record the status, end position and output before the next call.
+- **Observed behavior:** With an explicit de-DE locale, "12.5!" produced 12 instead of 12.5. A comma served as the decimal separator.
+- **Internal Behavior / Modes:** On build 26340, _o__strtof_l(null input, end omitted, null locale (C)) returned 0, errno EINVAL, one invalid-parameter callback.; On build 26340, _o__strtof_l(" -3.25x", end at 6, null locale (C)) returned -3.25, errno 0.; On build 26340, _o__strtof_l("+25e-1!", end at 6, null locale (C)) returned 2.5, errno 0.; On build 26340, _o__strtof_l("-0.5", end omitted, null locale (C)) returned -0.5, errno 0.; On build 26340, _o__strtof_l("no digits", end at 0, null locale (C)) returned 0, errno 0.; On build 26340, _o__strtof_l("12.5!", end at 4, null locale (C)) returned 12.5, errno 0.; On build 26340, _o__strtof_l("1e9000!", end at 6, null locale (C)) returned infinity, errno ERANGE.; On build 26340, _o__strtof_l("-1e-9000!", end at 8, null locale (C)) returned -0, errno ERANGE.; On build 26340, _o__strtof_l(null input, end omitted, explicit de-DE) returned 0, errno EINVAL, one invalid-parameter callback.; On build 26340, _o__strtof_l(" -3,25x", end at 6, explicit de-DE) returned -3.25, errno 0.; On build 26340, _o__strtof_l("+25e-1!", end at 6, explicit de-DE) returned 2.5, errno 0.; On build 26340, _o__strtof_l("-0,5", end omitted, explicit de-DE) returned -0.5, errno 0.; On build 26340, _o__strtof_l("no digits", end at 0, explicit de-DE) returned 0, errno 0.; On build 26340, _o__strtof_l("12.5!", end at 2, explicit de-DE) returned 12, errno 0.; On build 26340, _o__strtof_l("1e9000!", end at 6, explicit de-DE) returned infinity, errno ERANGE.; On build 26340, _o__strtof_l("-1e-9000!", end at 8, explicit de-DE) returned -0, errno ERANGE..
 - **Direct Callees:** `ucrtbase!__crt_state_management::wrapped_invoke<...>`
 - **Callers (3 across corpus):** `agentgovernancecsp!flatbuffers::JsonPrinter::GenField<float>`, `agentgovernancecsp!flatbuffers::`anonymous namespace'::CompareSerialize`, `agentgovernancecsp!flatbuffers::`anonymous namespace'::atot<float>`
 - **Signature:** `float __cdecl _o__strtof_l(const char* text, char** end, _locale_t locale)`
@@ -28975,7 +29013,7 @@ Parses the leading number in a narrow string as a float. The locale supplies the
 | 2 | `locale` | `_locale_t` | `in, opt` | `8/4B` | Borrowed CRT locale. Pass null to select the current CRT locale for this call. |
 
 - **Returns:** Returns the converted value or zero if no digits were converted. An end pointer can distinguish these cases.
-- **Status and boundary behavior** Range errors can set errno to ERANGE. Check the end pointer to distinguish a matched zero from a failed conversion.
+- **Status and boundary behavior** On build 26340 overflow produced positive infinity and negative underflow produced signed zero. Both calls set errno to ERANGE. With a returning invalid-parameter handler, a null string produced one callback, zero and EINVAL.
 ```cpp
 char* end{};
 const auto result = CbNt::Layers::UcrtBase::Invoke_o_strtof_l("12.5", &end, nullptr).value();
@@ -28985,25 +29023,26 @@ const auto result = CbNt::Layers::UcrtBase::Invoke_o_strtof_l("12.5", &end, null
 
 **Kind:** `Function` | **Ordinal:** `1274` | **RVA:** `0x8D3E0` | **CC:** `cdecl` | **x86 stack:** `0B`
 
-Converts between numeric values (integers or IEEE-754 floats) and text strings. (OneCore isolated UCRT alias delegating directly to `ucrtbase!_strtoi64`.)
+Parses the leading number in a narrow string as a signed 64-bit integer. The radix selects the digit alphabet and optional base prefix. Conversion uses the current CRT locale. The OneCore entry selects CRT state and dispatches to _strtoi64 on build 26340. Returns the converted value or zero if no digits were converted. An end pointer can distinguish these cases.
 
-- **Internal Behavior / Modes:** Straight-line execution (~12 decompiled lines, zero internal branches).
+- **Observed behavior:** The x64 and Win32 tests use the C locale by default, clear errno before each conversion and record the status, end position and output before the next call.
+- **Observed behavior:** On x64 build 26340 this entry shares RVA 0x8D3E0 with _o_strtoll.
+- **Internal Behavior / Modes:** On build 26340, _o__strtoi64(null input, end omitted, base 10) returned 0, errno EINVAL, one invalid-parameter callback.; On build 26340, _o__strtoi64("  -42!", end at 5, base 10) returned -42, errno 0.; On build 26340, _o__strtoi64("+17", end omitted, base 10) returned 17, errno 0.; On build 26340, _o__strtoi64("  +?", end at 0, base 10) returned 0, errno 0.; On build 26340, _o__strtoi64("0x2a", end at 1, base 10) returned 0, errno 0.; On build 26340, _o__strtoi64("9223372036854775807", end at 19, base 10) returned 9223372036854775807, errno 0.; On build 26340, _o__strtoi64("9223372036854775808!", end at 19, base 10) returned 9223372036854775807, errno ERANGE.; On build 26340, _o__strtoi64("-9223372036854775808", end at 20, base 10) returned -9223372036854775808, errno 0.; On build 26340, _o__strtoi64("-9223372036854775809!", end at 20, base 10) returned -9223372036854775808, errno ERANGE.; On build 26340, _o__strtoi64("0x2a!", end at 4, base 0) returned 42, errno 0.; On build 26340, _o__strtoi64("0778", end at 3, base 0) returned 63, errno 0.; On build 26340, _o__strtoi64("10Z", end at 2, base 0) returned 10, errno 0.; On build 26340, _o__strtoi64("+101?", end at 4, base 2) returned 5, errno 0.; On build 26340, _o__strtoi64("fF?", end omitted, base 16) returned 255, errno 0.; On build 26340, _o__strtoi64("Z!", end at 1, base 36) returned 35, errno 0.; On build 26340, _o__strtoi64("14", end at 0, base 1) returned 0, errno EINVAL, one invalid-parameter callback.; On build 26340, _o__strtoi64("14", end at 0, base 37) returned 0, errno EINVAL, one invalid-parameter callback..
 - **Direct Callees:** `ucrtbase!__crt_state_management::wrapped_invoke<...>`
 - **Callers (42 across corpus):** `cflapi!nlohmann::detail::lexer<nlohmann::basic_json<std::ma`, `cloudexperiencehostcommon!nlohmann::detail::lexer<nlohmann::basic_json<std::ma`, `cloudidwxhextension!nlohmann::detail::lexer<nlohmann::basic_json<std::ma`, `diagtrack!`Microsoft::Diagnostics::SqlConnection::GetCurrentUs`, `diagtrack!`Microsoft::Diagnostics::SqlConnection::UpdatePercen`, `diagtrack!Microsoft::Diagnostics::Utils::Json::ConvertJsonType`
-- **Signature:** `std::int64_t __cdecl _o__strtoi64(const char* string, char** endPtr, std::int32_t radix)`
+- **Signature:** `std::int64_t __cdecl _o__strtoi64(const char* text, char** end, int radix)`
 
 | # | Parameter | Type | Dir | Size (x64/x86) | Description |
 | ---: | :--- | :--- | :---: | :---: | :--- |
-| 0 | `string` | `const char*` | `in` | `8/4B` | Pointer to a null-terminated narrow/ANSI/UTF-8 string specifying string. |
-| 1 | `endPtr` | `char**` | `out` | `8/4B` | Address of a pointer variable (`char**`) that receives the returned end ptr. |
-| 2 | `radix` | `std::int32_t` | `in` | `4/4B` | Value parameter (`std::int32_t`) specifying radix. |
+| 0 | `text` | `const char*` | `in` | `8/4B` | Null-terminated narrow input. Leading white space and an optional sign precede the numeric prefix. |
+| 1 | `end` | `char**` | `out, opt` | `8/4B` | Optional output for the first unconsumed character, or the original input address if no number was found. |
+| 2 | `radix` | `int` | `in` | `4/4B` | Base from 2 through 36. Zero enables octal, decimal or hexadecimal prefix detection. |
 
-- **Returns:** Converted numeric value, buffer pointer, or `errno_t` for `*_s` variants.
-- **Possible Error / Status Codes:** `EINVAL`, `ERANGE`
+- **Returns:** Returns the converted value or zero if no digits were converted. An end pointer can distinguish these cases.
+- **Status and boundary behavior** Out-of-range input saturated at the type limit with ERANGE. Bases 1 and 37 returned zero, set EINVAL and wrote the original address to the supplied end pointer. With a returning invalid-parameter handler, a null string produced one callback, zero and EINVAL.
 ```cpp
-char* endPtrOut = nullptr;
-const auto res = CbNt::Layers::UcrtBase::Invoke_o_strtoi64("", &endPtrOut, 0);
-if (res.has_value()) { /* consume *res */ }
+char* end{};
+const auto result = CbNt::Layers::UcrtBase::Invoke_o_strtoi64("12.5", &end, 10).value();
 ```
 
 ### `ucrtbase!_o__strtoi64_l`
@@ -29012,8 +29051,9 @@ if (res.has_value()) { /* consume *res */ }
 
 Parses the leading number in a narrow string as a signed 64-bit integer. The radix selects the digit alphabet and optional base prefix. A null locale uses the current CRT setting. The OneCore entry selects CRT state and dispatches to _strtoi64_l on build 26340. Returns the converted value or zero if no digits were converted. An end pointer can distinguish these cases.
 
+- **Observed behavior:** The x64 and Win32 tests use the C locale by default, clear errno before each conversion and record the status, end position and output before the next call.
 - **Observed behavior:** On x64 build 26340 this entry shares RVA 0xBD9B0 with _o__strtoll_l.
-- **Internal Behavior / Modes:** Returns the converted value or zero if no digits were converted. An end pointer can distinguish these cases.; Overflow sets errno to ERANGE and saturates at a type limit. An unsupported base is an invalid parameter..
+- **Internal Behavior / Modes:** On build 26340, _o__strtoi64_l(null input, end omitted, base 10, null locale (C)) returned 0, errno EINVAL, one invalid-parameter callback.; On build 26340, _o__strtoi64_l("  -42!", end at 5, base 10, null locale (C)) returned -42, errno 0.; On build 26340, _o__strtoi64_l("+17", end omitted, base 10, null locale (C)) returned 17, errno 0.; On build 26340, _o__strtoi64_l("  +?", end at 0, base 10, null locale (C)) returned 0, errno 0.; On build 26340, _o__strtoi64_l("0x2a", end at 1, base 10, null locale (C)) returned 0, errno 0.; On build 26340, _o__strtoi64_l("9223372036854775807", end at 19, base 10, null locale (C)) returned 9223372036854775807, errno 0.; On build 26340, _o__strtoi64_l("9223372036854775808!", end at 19, base 10, null locale (C)) returned 9223372036854775807, errno ERANGE.; On build 26340, _o__strtoi64_l("-9223372036854775808", end at 20, base 10, null locale (C)) returned -9223372036854775808, errno 0.; On build 26340, _o__strtoi64_l("-9223372036854775809!", end at 20, base 10, null locale (C)) returned -9223372036854775808, errno ERANGE.; On build 26340, _o__strtoi64_l("0x2a!", end at 4, base 0, null locale (C)) returned 42, errno 0.; On build 26340, _o__strtoi64_l("0778", end at 3, base 0, null locale (C)) returned 63, errno 0.; On build 26340, _o__strtoi64_l("10Z", end at 2, base 0, null locale (C)) returned 10, errno 0.; On build 26340, _o__strtoi64_l("+101?", end at 4, base 2, null locale (C)) returned 5, errno 0.; On build 26340, _o__strtoi64_l("fF?", end omitted, base 16, null locale (C)) returned 255, errno 0.; On build 26340, _o__strtoi64_l("Z!", end at 1, base 36, null locale (C)) returned 35, errno 0.; On build 26340, _o__strtoi64_l("14", end at 0, base 1, null locale (C)) returned 0, errno EINVAL, one invalid-parameter callback.; On build 26340, _o__strtoi64_l("14", end at 0, base 37, null locale (C)) returned 0, errno EINVAL, one invalid-parameter callback.; On build 26340, _o__strtoi64_l(null input, end omitted, base 10, explicit de-DE) returned 0, errno EINVAL, one invalid-parameter callback.; On build 26340, _o__strtoi64_l("  -42!", end at 5, base 10, explicit de-DE) returned -42, errno 0.; On build 26340, _o__strtoi64_l("+17", end omitted, base 10, explicit de-DE) returned 17, errno 0.; On build 26340, _o__strtoi64_l("  +?", end at 0, base 10, explicit de-DE) returned 0, errno 0.; On build 26340, _o__strtoi64_l("0x2a", end at 1, base 10, explicit de-DE) returned 0, errno 0.; On build 26340, _o__strtoi64_l("9223372036854775807", end at 19, base 10, explicit de-DE) returned 9223372036854775807, errno 0.; On build 26340, _o__strtoi64_l("9223372036854775808!", end at 19, base 10, explicit de-DE) returned 9223372036854775807, errno ERANGE.; On build 26340, _o__strtoi64_l("-9223372036854775808", end at 20, base 10, explicit de-DE) returned -9223372036854775808, errno 0.; On build 26340, _o__strtoi64_l("-9223372036854775809!", end at 20, base 10, explicit de-DE) returned -9223372036854775808, errno ERANGE.; On build 26340, _o__strtoi64_l("0x2a!", end at 4, base 0, explicit de-DE) returned 42, errno 0.; On build 26340, _o__strtoi64_l("0778", end at 3, base 0, explicit de-DE) returned 63, errno 0.; On build 26340, _o__strtoi64_l("10Z", end at 2, base 0, explicit de-DE) returned 10, errno 0.; On build 26340, _o__strtoi64_l("+101?", end at 4, base 2, explicit de-DE) returned 5, errno 0.; On build 26340, _o__strtoi64_l("fF?", end omitted, base 16, explicit de-DE) returned 255, errno 0.; On build 26340, _o__strtoi64_l("Z!", end at 1, base 36, explicit de-DE) returned 35, errno 0.; On build 26340, _o__strtoi64_l("14", end at 0, base 1, explicit de-DE) returned 0, errno EINVAL, one invalid-parameter callback.; On build 26340, _o__strtoi64_l("14", end at 0, base 37, explicit de-DE) returned 0, errno EINVAL, one invalid-parameter callback..
 - **Direct Callees:** `ucrtbase!__crt_state_management::wrapped_invoke<...>`
 - **Callers (4 across corpus):** `agentgovernancecsp!flatbuffers::StringToIntegerImpl<__int64>`, `agentgovernancecsp!flexbuffers::Reference::AsInt64`, `agentgovernancecsp!flatbuffers::Parser::ParseFlexBufferValue`, `agentgovernancecsp!flatbuffers::FieldDef::Serialize`
 - **Signature:** `std::int64_t __cdecl _o__strtoi64_l(const char* text, char** end, int radix, _locale_t locale)`
@@ -29026,7 +29066,7 @@ Parses the leading number in a narrow string as a signed 64-bit integer. The rad
 | 3 | `locale` | `_locale_t` | `in, opt` | `8/4B` | Borrowed CRT locale. Pass null to select the current CRT locale for this call. |
 
 - **Returns:** Returns the converted value or zero if no digits were converted. An end pointer can distinguish these cases.
-- **Status and boundary behavior** Overflow sets errno to ERANGE and saturates at a type limit. An unsupported base is an invalid parameter.
+- **Status and boundary behavior** Out-of-range input saturated at the type limit with ERANGE. Bases 1 and 37 returned zero, set EINVAL and wrote the original address to the supplied end pointer. With a returning invalid-parameter handler, a null string produced one callback, zero and EINVAL.
 ```cpp
 char* end{};
 const auto result = CbNt::Layers::UcrtBase::Invoke_o_strtoi64_l("12.5", &end, 10, nullptr).value();
@@ -29038,7 +29078,8 @@ const auto result = CbNt::Layers::UcrtBase::Invoke_o_strtoi64_l("12.5", &end, 10
 
 Parses the leading number in a narrow string as a signed long. The radix selects the digit alphabet and optional base prefix. A null locale uses the current CRT setting. The OneCore entry selects CRT state and dispatches to _strtol_l on build 26340. Returns the converted value or zero if no digits were converted. An end pointer can distinguish these cases.
 
-- **Internal Behavior / Modes:** Returns the converted value or zero if no digits were converted. An end pointer can distinguish these cases.; Overflow sets errno to ERANGE and saturates at a type limit. An unsupported base is an invalid parameter..
+- **Observed behavior:** The x64 and Win32 tests use the C locale by default, clear errno before each conversion and record the status, end position and output before the next call.
+- **Internal Behavior / Modes:** On build 26340, _o__strtol_l(null input, end omitted, base 10, null locale (C)) returned 0, errno EINVAL, one invalid-parameter callback.; On build 26340, _o__strtol_l("  -42!", end at 5, base 10, null locale (C)) returned -42, errno 0.; On build 26340, _o__strtol_l("+17", end omitted, base 10, null locale (C)) returned 17, errno 0.; On build 26340, _o__strtol_l("  +?", end at 0, base 10, null locale (C)) returned 0, errno 0.; On build 26340, _o__strtol_l("0x2a", end at 1, base 10, null locale (C)) returned 0, errno 0.; On build 26340, _o__strtol_l("2147483647", end at 10, base 10, null locale (C)) returned 2147483647, errno 0.; On build 26340, _o__strtol_l("2147483648!", end at 10, base 10, null locale (C)) returned 2147483647, errno ERANGE.; On build 26340, _o__strtol_l("-2147483648", end at 11, base 10, null locale (C)) returned -2147483648, errno 0.; On build 26340, _o__strtol_l("-2147483649!", end at 11, base 10, null locale (C)) returned -2147483648, errno ERANGE.; On build 26340, _o__strtol_l("0x2a!", end at 4, base 0, null locale (C)) returned 42, errno 0.; On build 26340, _o__strtol_l("0778", end at 3, base 0, null locale (C)) returned 63, errno 0.; On build 26340, _o__strtol_l("10Z", end at 2, base 0, null locale (C)) returned 10, errno 0.; On build 26340, _o__strtol_l("+101?", end at 4, base 2, null locale (C)) returned 5, errno 0.; On build 26340, _o__strtol_l("fF?", end omitted, base 16, null locale (C)) returned 255, errno 0.; On build 26340, _o__strtol_l("Z!", end at 1, base 36, null locale (C)) returned 35, errno 0.; On build 26340, _o__strtol_l("14", end at 0, base 1, null locale (C)) returned 0, errno EINVAL, one invalid-parameter callback.; On build 26340, _o__strtol_l("14", end at 0, base 37, null locale (C)) returned 0, errno EINVAL, one invalid-parameter callback.; On build 26340, _o__strtol_l(null input, end omitted, base 10, explicit de-DE) returned 0, errno EINVAL, one invalid-parameter callback.; On build 26340, _o__strtol_l("  -42!", end at 5, base 10, explicit de-DE) returned -42, errno 0.; On build 26340, _o__strtol_l("+17", end omitted, base 10, explicit de-DE) returned 17, errno 0.; On build 26340, _o__strtol_l("  +?", end at 0, base 10, explicit de-DE) returned 0, errno 0.; On build 26340, _o__strtol_l("0x2a", end at 1, base 10, explicit de-DE) returned 0, errno 0.; On build 26340, _o__strtol_l("2147483647", end at 10, base 10, explicit de-DE) returned 2147483647, errno 0.; On build 26340, _o__strtol_l("2147483648!", end at 10, base 10, explicit de-DE) returned 2147483647, errno ERANGE.; On build 26340, _o__strtol_l("-2147483648", end at 11, base 10, explicit de-DE) returned -2147483648, errno 0.; On build 26340, _o__strtol_l("-2147483649!", end at 11, base 10, explicit de-DE) returned -2147483648, errno ERANGE.; On build 26340, _o__strtol_l("0x2a!", end at 4, base 0, explicit de-DE) returned 42, errno 0.; On build 26340, _o__strtol_l("0778", end at 3, base 0, explicit de-DE) returned 63, errno 0.; On build 26340, _o__strtol_l("10Z", end at 2, base 0, explicit de-DE) returned 10, errno 0.; On build 26340, _o__strtol_l("+101?", end at 4, base 2, explicit de-DE) returned 5, errno 0.; On build 26340, _o__strtol_l("fF?", end omitted, base 16, explicit de-DE) returned 255, errno 0.; On build 26340, _o__strtol_l("Z!", end at 1, base 36, explicit de-DE) returned 35, errno 0.; On build 26340, _o__strtol_l("14", end at 0, base 1, explicit de-DE) returned 0, errno EINVAL, one invalid-parameter callback.; On build 26340, _o__strtol_l("14", end at 0, base 37, explicit de-DE) returned 0, errno EINVAL, one invalid-parameter callback..
 - **Direct Callees:** `ucrtbase!__crt_state_management::wrapped_invoke<...>`
 - **Signature:** `long __cdecl _o__strtol_l(const char* text, char** end, int radix, _locale_t locale)`
 
@@ -29050,7 +29091,7 @@ Parses the leading number in a narrow string as a signed long. The radix selects
 | 3 | `locale` | `_locale_t` | `in, opt` | `8/4B` | Borrowed CRT locale. Pass null to select the current CRT locale for this call. |
 
 - **Returns:** Returns the converted value or zero if no digits were converted. An end pointer can distinguish these cases.
-- **Status and boundary behavior** Overflow sets errno to ERANGE and saturates at a type limit. An unsupported base is an invalid parameter.
+- **Status and boundary behavior** Out-of-range input saturated at the type limit with ERANGE. Bases 1 and 37 returned zero, set EINVAL and wrote the original address to the supplied end pointer. With a returning invalid-parameter handler, a null string produced one callback, zero and EINVAL.
 ```cpp
 char* end{};
 const auto result = CbNt::Layers::UcrtBase::Invoke_o_strtol_l("12.5", &end, 10, nullptr).value();
@@ -29062,8 +29103,10 @@ const auto result = CbNt::Layers::UcrtBase::Invoke_o_strtol_l("12.5", &end, 10, 
 
 Parses the leading number in a narrow string as a long double. The locale supplies the decimal separator. A null locale uses the current CRT setting. The OneCore entry selects CRT state and dispatches to _strtold_l on build 26340. Returns the converted value or zero if no digits were converted. An end pointer can distinguish these cases.
 
+- **Observed behavior:** The x64 and Win32 tests use the C locale by default, clear errno before each conversion and record the status, end position and output before the next call.
+- **Observed behavior:** With an explicit de-DE locale, "12.5!" produced 12 instead of 12.5. A comma served as the decimal separator.
 - **Observed behavior:** On x64 build 26340 this entry shares RVA 0xBD970 with _o__strtod_l.
-- **Internal Behavior / Modes:** Returns the converted value or zero if no digits were converted. An end pointer can distinguish these cases.; Range errors can set errno to ERANGE. Check the end pointer to distinguish a matched zero from a failed conversion..
+- **Internal Behavior / Modes:** On build 26340, _o__strtold_l(null input, end omitted, null locale (C)) returned 0, errno EINVAL, one invalid-parameter callback.; On build 26340, _o__strtold_l(" -3.25x", end at 6, null locale (C)) returned -3.25, errno 0.; On build 26340, _o__strtold_l("+25e-1!", end at 6, null locale (C)) returned 2.5, errno 0.; On build 26340, _o__strtold_l("-0.5", end omitted, null locale (C)) returned -0.5, errno 0.; On build 26340, _o__strtold_l("no digits", end at 0, null locale (C)) returned 0, errno 0.; On build 26340, _o__strtold_l("12.5!", end at 4, null locale (C)) returned 12.5, errno 0.; On build 26340, _o__strtold_l("1e9000!", end at 6, null locale (C)) returned infinity, errno ERANGE.; On build 26340, _o__strtold_l("-1e-9000!", end at 8, null locale (C)) returned -0, errno ERANGE.; On build 26340, _o__strtold_l(null input, end omitted, explicit de-DE) returned 0, errno EINVAL, one invalid-parameter callback.; On build 26340, _o__strtold_l(" -3,25x", end at 6, explicit de-DE) returned -3.25, errno 0.; On build 26340, _o__strtold_l("+25e-1!", end at 6, explicit de-DE) returned 2.5, errno 0.; On build 26340, _o__strtold_l("-0,5", end omitted, explicit de-DE) returned -0.5, errno 0.; On build 26340, _o__strtold_l("no digits", end at 0, explicit de-DE) returned 0, errno 0.; On build 26340, _o__strtold_l("12.5!", end at 2, explicit de-DE) returned 12, errno 0.; On build 26340, _o__strtold_l("1e9000!", end at 6, explicit de-DE) returned infinity, errno ERANGE.; On build 26340, _o__strtold_l("-1e-9000!", end at 8, explicit de-DE) returned -0, errno ERANGE..
 - **Direct Callees:** `ucrtbase!__crt_state_management::wrapped_invoke<...>`
 - **Callers (8 across corpus):** `agentgovernancecsp!flatbuffers::JsonPrinter::GenField<double>`, `agentgovernancecsp!flexbuffers::Reference::AsDouble`, `agentgovernancecsp!flatbuffers::Parser::ParseFlexBufferNumericConstant`, `agentgovernancecsp!flatbuffers::Parser::ParseFlexBufferValue`, `agentgovernancecsp!flatbuffers::FieldDef::Serialize`, `agentgovernancecsp!flatbuffers::`anonymous namespace'::CompareSerialize`
 - **Signature:** `long double __cdecl _o__strtold_l(const char* text, char** end, _locale_t locale)`
@@ -29075,7 +29118,7 @@ Parses the leading number in a narrow string as a long double. The locale suppli
 | 2 | `locale` | `_locale_t` | `in, opt` | `8/4B` | Borrowed CRT locale. Pass null to select the current CRT locale for this call. |
 
 - **Returns:** Returns the converted value or zero if no digits were converted. An end pointer can distinguish these cases.
-- **Status and boundary behavior** Range errors can set errno to ERANGE. Check the end pointer to distinguish a matched zero from a failed conversion.
+- **Status and boundary behavior** On build 26340 overflow produced positive infinity and negative underflow produced signed zero. Both calls set errno to ERANGE. With a returning invalid-parameter handler, a null string produced one callback, zero and EINVAL.
 ```cpp
 char* end{};
 const auto result = CbNt::Layers::UcrtBase::Invoke_o_strtold_l("12.5", &end, nullptr).value();
@@ -29087,8 +29130,9 @@ const auto result = CbNt::Layers::UcrtBase::Invoke_o_strtold_l("12.5", &end, nul
 
 Parses the leading number in a narrow string as a signed long long. The radix selects the digit alphabet and optional base prefix. A null locale uses the current CRT setting. The OneCore entry selects CRT state and dispatches to _strtoll_l on build 26340. Returns the converted value or zero if no digits were converted. An end pointer can distinguish these cases.
 
+- **Observed behavior:** The x64 and Win32 tests use the C locale by default, clear errno before each conversion and record the status, end position and output before the next call.
 - **Observed behavior:** On x64 build 26340 this entry shares RVA 0xBD9B0 with _o__strtoi64_l.
-- **Internal Behavior / Modes:** Returns the converted value or zero if no digits were converted. An end pointer can distinguish these cases.; Overflow sets errno to ERANGE and saturates at a type limit. An unsupported base is an invalid parameter..
+- **Internal Behavior / Modes:** On build 26340, _o__strtoll_l(null input, end omitted, base 10, null locale (C)) returned 0, errno EINVAL, one invalid-parameter callback.; On build 26340, _o__strtoll_l("  -42!", end at 5, base 10, null locale (C)) returned -42, errno 0.; On build 26340, _o__strtoll_l("+17", end omitted, base 10, null locale (C)) returned 17, errno 0.; On build 26340, _o__strtoll_l("  +?", end at 0, base 10, null locale (C)) returned 0, errno 0.; On build 26340, _o__strtoll_l("0x2a", end at 1, base 10, null locale (C)) returned 0, errno 0.; On build 26340, _o__strtoll_l("9223372036854775807", end at 19, base 10, null locale (C)) returned 9223372036854775807, errno 0.; On build 26340, _o__strtoll_l("9223372036854775808!", end at 19, base 10, null locale (C)) returned 9223372036854775807, errno ERANGE.; On build 26340, _o__strtoll_l("-9223372036854775808", end at 20, base 10, null locale (C)) returned -9223372036854775808, errno 0.; On build 26340, _o__strtoll_l("-9223372036854775809!", end at 20, base 10, null locale (C)) returned -9223372036854775808, errno ERANGE.; On build 26340, _o__strtoll_l("0x2a!", end at 4, base 0, null locale (C)) returned 42, errno 0.; On build 26340, _o__strtoll_l("0778", end at 3, base 0, null locale (C)) returned 63, errno 0.; On build 26340, _o__strtoll_l("10Z", end at 2, base 0, null locale (C)) returned 10, errno 0.; On build 26340, _o__strtoll_l("+101?", end at 4, base 2, null locale (C)) returned 5, errno 0.; On build 26340, _o__strtoll_l("fF?", end omitted, base 16, null locale (C)) returned 255, errno 0.; On build 26340, _o__strtoll_l("Z!", end at 1, base 36, null locale (C)) returned 35, errno 0.; On build 26340, _o__strtoll_l("14", end at 0, base 1, null locale (C)) returned 0, errno EINVAL, one invalid-parameter callback.; On build 26340, _o__strtoll_l("14", end at 0, base 37, null locale (C)) returned 0, errno EINVAL, one invalid-parameter callback.; On build 26340, _o__strtoll_l(null input, end omitted, base 10, explicit de-DE) returned 0, errno EINVAL, one invalid-parameter callback.; On build 26340, _o__strtoll_l("  -42!", end at 5, base 10, explicit de-DE) returned -42, errno 0.; On build 26340, _o__strtoll_l("+17", end omitted, base 10, explicit de-DE) returned 17, errno 0.; On build 26340, _o__strtoll_l("  +?", end at 0, base 10, explicit de-DE) returned 0, errno 0.; On build 26340, _o__strtoll_l("0x2a", end at 1, base 10, explicit de-DE) returned 0, errno 0.; On build 26340, _o__strtoll_l("9223372036854775807", end at 19, base 10, explicit de-DE) returned 9223372036854775807, errno 0.; On build 26340, _o__strtoll_l("9223372036854775808!", end at 19, base 10, explicit de-DE) returned 9223372036854775807, errno ERANGE.; On build 26340, _o__strtoll_l("-9223372036854775808", end at 20, base 10, explicit de-DE) returned -9223372036854775808, errno 0.; On build 26340, _o__strtoll_l("-9223372036854775809!", end at 20, base 10, explicit de-DE) returned -9223372036854775808, errno ERANGE.; On build 26340, _o__strtoll_l("0x2a!", end at 4, base 0, explicit de-DE) returned 42, errno 0.; On build 26340, _o__strtoll_l("0778", end at 3, base 0, explicit de-DE) returned 63, errno 0.; On build 26340, _o__strtoll_l("10Z", end at 2, base 0, explicit de-DE) returned 10, errno 0.; On build 26340, _o__strtoll_l("+101?", end at 4, base 2, explicit de-DE) returned 5, errno 0.; On build 26340, _o__strtoll_l("fF?", end omitted, base 16, explicit de-DE) returned 255, errno 0.; On build 26340, _o__strtoll_l("Z!", end at 1, base 36, explicit de-DE) returned 35, errno 0.; On build 26340, _o__strtoll_l("14", end at 0, base 1, explicit de-DE) returned 0, errno EINVAL, one invalid-parameter callback.; On build 26340, _o__strtoll_l("14", end at 0, base 37, explicit de-DE) returned 0, errno EINVAL, one invalid-parameter callback..
 - **Direct Callees:** `ucrtbase!__crt_state_management::wrapped_invoke<...>`
 - **Callers (4 across corpus):** `agentgovernancecsp!flatbuffers::StringToIntegerImpl<__int64>`, `agentgovernancecsp!flexbuffers::Reference::AsInt64`, `agentgovernancecsp!flatbuffers::Parser::ParseFlexBufferValue`, `agentgovernancecsp!flatbuffers::FieldDef::Serialize`
 - **Signature:** `long long __cdecl _o__strtoll_l(const char* text, char** end, int radix, _locale_t locale)`
@@ -29101,7 +29145,7 @@ Parses the leading number in a narrow string as a signed long long. The radix se
 | 3 | `locale` | `_locale_t` | `in, opt` | `8/4B` | Borrowed CRT locale. Pass null to select the current CRT locale for this call. |
 
 - **Returns:** Returns the converted value or zero if no digits were converted. An end pointer can distinguish these cases.
-- **Status and boundary behavior** Overflow sets errno to ERANGE and saturates at a type limit. An unsupported base is an invalid parameter.
+- **Status and boundary behavior** Out-of-range input saturated at the type limit with ERANGE. Bases 1 and 37 returned zero, set EINVAL and wrote the original address to the supplied end pointer. With a returning invalid-parameter handler, a null string produced one callback, zero and EINVAL.
 ```cpp
 char* end{};
 const auto result = CbNt::Layers::UcrtBase::Invoke_o_strtoll_l("12.5", &end, 10, nullptr).value();
@@ -29111,25 +29155,26 @@ const auto result = CbNt::Layers::UcrtBase::Invoke_o_strtoll_l("12.5", &end, 10,
 
 **Kind:** `Function` | **Ordinal:** `1279` | **RVA:** `0x7BB00` | **CC:** `cdecl` | **x86 stack:** `0B`
 
-Converts between numeric values (integers or IEEE-754 floats) and text strings. (OneCore isolated UCRT alias delegating directly to `ucrtbase!_strtoui64`.)
+Parses the leading number in a narrow string as a unsigned 64-bit integer. The radix selects the digit alphabet and optional base prefix. Conversion uses the current CRT locale. The OneCore entry selects CRT state and dispatches to _strtoui64 on build 26340. Returns the converted value or zero if no digits were converted. An end pointer can distinguish these cases.
 
-- **Internal Behavior / Modes:** Straight-line execution (~12 decompiled lines, zero internal branches).
+- **Observed behavior:** The x64 and Win32 tests use the C locale by default, clear errno before each conversion and record the status, end position and output before the next call.
+- **Observed behavior:** On x64 build 26340 this entry shares RVA 0x7BB00 with _o_strtoull.
+- **Internal Behavior / Modes:** On build 26340, _o__strtoui64(null input, end omitted, base 10) returned 0, errno EINVAL, one invalid-parameter callback.; On build 26340, _o__strtoui64("  -42!", end at 5, base 10) returned 18446744073709551574, errno 0.; On build 26340, _o__strtoui64("+17", end omitted, base 10) returned 17, errno 0.; On build 26340, _o__strtoui64("  +?", end at 0, base 10) returned 0, errno 0.; On build 26340, _o__strtoui64("0x2a", end at 1, base 10) returned 0, errno 0.; On build 26340, _o__strtoui64("18446744073709551615", end at 20, base 10) returned 18446744073709551615, errno 0.; On build 26340, _o__strtoui64("18446744073709551616!", end at 20, base 10) returned 18446744073709551615, errno ERANGE.; On build 26340, _o__strtoui64("0x2a!", end at 4, base 0) returned 42, errno 0.; On build 26340, _o__strtoui64("0778", end at 3, base 0) returned 63, errno 0.; On build 26340, _o__strtoui64("10Z", end at 2, base 0) returned 10, errno 0.; On build 26340, _o__strtoui64("+101?", end at 4, base 2) returned 5, errno 0.; On build 26340, _o__strtoui64("fF?", end omitted, base 16) returned 255, errno 0.; On build 26340, _o__strtoui64("Z!", end at 1, base 36) returned 35, errno 0.; On build 26340, _o__strtoui64("14", end at 0, base 1) returned 0, errno EINVAL, one invalid-parameter callback.; On build 26340, _o__strtoui64("14", end at 0, base 37) returned 0, errno EINVAL, one invalid-parameter callback..
 - **Direct Callees:** `ucrtbase!__crt_state_management::wrapped_invoke<...>`
 - **Callers (66 across corpus):** `apds!pfnopen`, `btagservice!ParseBase10Value<unsigned int>`, `cdp!cdp::ActivityManager::GetAllDataEncryptionKeys`, `cdp!cdp::ActivityManager::HandleActivities`, `cflapi!nlohmann::detail::lexer<nlohmann::basic_json<std::ma`, `cloudexperiencehostcommon!nlohmann::detail::lexer<nlohmann::basic_json<std::ma`
-- **Signature:** `std::uint64_t __cdecl _o__strtoui64(const char* string, char** endPtr, std::int32_t radix)`
+- **Signature:** `std::uint64_t __cdecl _o__strtoui64(const char* text, char** end, int radix)`
 
 | # | Parameter | Type | Dir | Size (x64/x86) | Description |
 | ---: | :--- | :--- | :---: | :---: | :--- |
-| 0 | `string` | `const char*` | `in` | `8/4B` | Pointer to a null-terminated narrow/ANSI/UTF-8 string specifying string. |
-| 1 | `endPtr` | `char**` | `out` | `8/4B` | Address of a pointer variable (`char**`) that receives the returned end ptr. |
-| 2 | `radix` | `std::int32_t` | `in` | `4/4B` | Value parameter (`std::int32_t`) specifying radix. |
+| 0 | `text` | `const char*` | `in` | `8/4B` | Null-terminated narrow input. Leading white space and an optional sign precede the numeric prefix. |
+| 1 | `end` | `char**` | `out, opt` | `8/4B` | Optional output for the first unconsumed character, or the original input address if no number was found. |
+| 2 | `radix` | `int` | `in` | `4/4B` | Base from 2 through 36. Zero enables octal, decimal or hexadecimal prefix detection. |
 
-- **Returns:** Converted numeric value, buffer pointer, or `errno_t` for `*_s` variants.
-- **Possible Error / Status Codes:** `EINVAL`, `ERANGE`
+- **Returns:** Returns the converted value or zero if no digits were converted. An end pointer can distinguish these cases.
+- **Status and boundary behavior** Out-of-range input saturated at the type limit with ERANGE. Bases 1 and 37 returned zero, set EINVAL and wrote the original address to the supplied end pointer. With a returning invalid-parameter handler, a null string produced one callback, zero and EINVAL.
 ```cpp
-char* endPtrOut = nullptr;
-const auto res = CbNt::Layers::UcrtBase::Invoke_o_strtoui64("", &endPtrOut, 0);
-if (res.has_value()) { /* consume *res */ }
+char* end{};
+const auto result = CbNt::Layers::UcrtBase::Invoke_o_strtoui64("12.5", &end, 10).value();
 ```
 
 ### `ucrtbase!_o__strtoui64_l`
@@ -29138,8 +29183,9 @@ if (res.has_value()) { /* consume *res */ }
 
 Parses the leading number in a narrow string as a unsigned 64-bit integer. The radix selects the digit alphabet and optional base prefix. A null locale uses the current CRT setting. The OneCore entry selects CRT state and dispatches to _strtoui64_l on build 26340. Returns the converted value or zero if no digits were converted. An end pointer can distinguish these cases.
 
+- **Observed behavior:** The x64 and Win32 tests use the C locale by default, clear errno before each conversion and record the status, end position and output before the next call.
 - **Observed behavior:** On x64 build 26340 this entry shares RVA 0xBDA10 with _o__strtoull_l.
-- **Internal Behavior / Modes:** Returns the converted value or zero if no digits were converted. An end pointer can distinguish these cases.; Overflow sets errno to ERANGE and saturates at a type limit. An unsupported base is an invalid parameter..
+- **Internal Behavior / Modes:** On build 26340, _o__strtoui64_l(null input, end omitted, base 10, null locale (C)) returned 0, errno EINVAL, one invalid-parameter callback.; On build 26340, _o__strtoui64_l("  -42!", end at 5, base 10, null locale (C)) returned 18446744073709551574, errno 0.; On build 26340, _o__strtoui64_l("+17", end omitted, base 10, null locale (C)) returned 17, errno 0.; On build 26340, _o__strtoui64_l("  +?", end at 0, base 10, null locale (C)) returned 0, errno 0.; On build 26340, _o__strtoui64_l("0x2a", end at 1, base 10, null locale (C)) returned 0, errno 0.; On build 26340, _o__strtoui64_l("18446744073709551615", end at 20, base 10, null locale (C)) returned 18446744073709551615, errno 0.; On build 26340, _o__strtoui64_l("18446744073709551616!", end at 20, base 10, null locale (C)) returned 18446744073709551615, errno ERANGE.; On build 26340, _o__strtoui64_l("0x2a!", end at 4, base 0, null locale (C)) returned 42, errno 0.; On build 26340, _o__strtoui64_l("0778", end at 3, base 0, null locale (C)) returned 63, errno 0.; On build 26340, _o__strtoui64_l("10Z", end at 2, base 0, null locale (C)) returned 10, errno 0.; On build 26340, _o__strtoui64_l("+101?", end at 4, base 2, null locale (C)) returned 5, errno 0.; On build 26340, _o__strtoui64_l("fF?", end omitted, base 16, null locale (C)) returned 255, errno 0.; On build 26340, _o__strtoui64_l("Z!", end at 1, base 36, null locale (C)) returned 35, errno 0.; On build 26340, _o__strtoui64_l("14", end at 0, base 1, null locale (C)) returned 0, errno EINVAL, one invalid-parameter callback.; On build 26340, _o__strtoui64_l("14", end at 0, base 37, null locale (C)) returned 0, errno EINVAL, one invalid-parameter callback.; On build 26340, _o__strtoui64_l(null input, end omitted, base 10, explicit de-DE) returned 0, errno EINVAL, one invalid-parameter callback.; On build 26340, _o__strtoui64_l("  -42!", end at 5, base 10, explicit de-DE) returned 18446744073709551574, errno 0.; On build 26340, _o__strtoui64_l("+17", end omitted, base 10, explicit de-DE) returned 17, errno 0.; On build 26340, _o__strtoui64_l("  +?", end at 0, base 10, explicit de-DE) returned 0, errno 0.; On build 26340, _o__strtoui64_l("0x2a", end at 1, base 10, explicit de-DE) returned 0, errno 0.; On build 26340, _o__strtoui64_l("18446744073709551615", end at 20, base 10, explicit de-DE) returned 18446744073709551615, errno 0.; On build 26340, _o__strtoui64_l("18446744073709551616!", end at 20, base 10, explicit de-DE) returned 18446744073709551615, errno ERANGE.; On build 26340, _o__strtoui64_l("0x2a!", end at 4, base 0, explicit de-DE) returned 42, errno 0.; On build 26340, _o__strtoui64_l("0778", end at 3, base 0, explicit de-DE) returned 63, errno 0.; On build 26340, _o__strtoui64_l("10Z", end at 2, base 0, explicit de-DE) returned 10, errno 0.; On build 26340, _o__strtoui64_l("+101?", end at 4, base 2, explicit de-DE) returned 5, errno 0.; On build 26340, _o__strtoui64_l("fF?", end omitted, base 16, explicit de-DE) returned 255, errno 0.; On build 26340, _o__strtoui64_l("Z!", end at 1, base 36, explicit de-DE) returned 35, errno 0.; On build 26340, _o__strtoui64_l("14", end at 0, base 1, explicit de-DE) returned 0, errno EINVAL, one invalid-parameter callback.; On build 26340, _o__strtoui64_l("14", end at 0, base 37, explicit de-DE) returned 0, errno EINVAL, one invalid-parameter callback..
 - **Direct Callees:** `ucrtbase!__crt_state_management::wrapped_invoke<...>`
 - **Callers (3 across corpus):** `agentgovernancecsp!flatbuffers::StringToIntegerImpl<unsigned __int64>`, `agentgovernancecsp!flexbuffers::Reference::AsUInt64`, `agentgovernancecsp!flatbuffers::Parser::ParseHexNum`
 - **Signature:** `std::uint64_t __cdecl _o__strtoui64_l(const char* text, char** end, int radix, _locale_t locale)`
@@ -29152,7 +29198,7 @@ Parses the leading number in a narrow string as a unsigned 64-bit integer. The r
 | 3 | `locale` | `_locale_t` | `in, opt` | `8/4B` | Borrowed CRT locale. Pass null to select the current CRT locale for this call. |
 
 - **Returns:** Returns the converted value or zero if no digits were converted. An end pointer can distinguish these cases.
-- **Status and boundary behavior** Overflow sets errno to ERANGE and saturates at a type limit. An unsupported base is an invalid parameter.
+- **Status and boundary behavior** Out-of-range input saturated at the type limit with ERANGE. Bases 1 and 37 returned zero, set EINVAL and wrote the original address to the supplied end pointer. With a returning invalid-parameter handler, a null string produced one callback, zero and EINVAL.
 ```cpp
 char* end{};
 const auto result = CbNt::Layers::UcrtBase::Invoke_o_strtoui64_l("12.5", &end, 10, nullptr).value();
@@ -29164,7 +29210,8 @@ const auto result = CbNt::Layers::UcrtBase::Invoke_o_strtoui64_l("12.5", &end, 1
 
 Parses the leading number in a narrow string as a unsigned long. The radix selects the digit alphabet and optional base prefix. A null locale uses the current CRT setting. The OneCore entry selects CRT state and dispatches to _strtoul_l on build 26340. Returns the converted value or zero if no digits were converted. An end pointer can distinguish these cases.
 
-- **Internal Behavior / Modes:** Returns the converted value or zero if no digits were converted. An end pointer can distinguish these cases.; Overflow sets errno to ERANGE and saturates at a type limit. An unsupported base is an invalid parameter..
+- **Observed behavior:** The x64 and Win32 tests use the C locale by default, clear errno before each conversion and record the status, end position and output before the next call.
+- **Internal Behavior / Modes:** On build 26340, _o__strtoul_l(null input, end omitted, base 10, null locale (C)) returned 0, errno EINVAL, one invalid-parameter callback.; On build 26340, _o__strtoul_l("  -42!", end at 5, base 10, null locale (C)) returned 4294967254, errno 0.; On build 26340, _o__strtoul_l("+17", end omitted, base 10, null locale (C)) returned 17, errno 0.; On build 26340, _o__strtoul_l("  +?", end at 0, base 10, null locale (C)) returned 0, errno 0.; On build 26340, _o__strtoul_l("0x2a", end at 1, base 10, null locale (C)) returned 0, errno 0.; On build 26340, _o__strtoul_l("4294967295", end at 10, base 10, null locale (C)) returned 4294967295, errno 0.; On build 26340, _o__strtoul_l("4294967296!", end at 10, base 10, null locale (C)) returned 4294967295, errno ERANGE.; On build 26340, _o__strtoul_l("0x2a!", end at 4, base 0, null locale (C)) returned 42, errno 0.; On build 26340, _o__strtoul_l("0778", end at 3, base 0, null locale (C)) returned 63, errno 0.; On build 26340, _o__strtoul_l("10Z", end at 2, base 0, null locale (C)) returned 10, errno 0.; On build 26340, _o__strtoul_l("+101?", end at 4, base 2, null locale (C)) returned 5, errno 0.; On build 26340, _o__strtoul_l("fF?", end omitted, base 16, null locale (C)) returned 255, errno 0.; On build 26340, _o__strtoul_l("Z!", end at 1, base 36, null locale (C)) returned 35, errno 0.; On build 26340, _o__strtoul_l("14", end at 0, base 1, null locale (C)) returned 0, errno EINVAL, one invalid-parameter callback.; On build 26340, _o__strtoul_l("14", end at 0, base 37, null locale (C)) returned 0, errno EINVAL, one invalid-parameter callback.; On build 26340, _o__strtoul_l(null input, end omitted, base 10, explicit de-DE) returned 0, errno EINVAL, one invalid-parameter callback.; On build 26340, _o__strtoul_l("  -42!", end at 5, base 10, explicit de-DE) returned 4294967254, errno 0.; On build 26340, _o__strtoul_l("+17", end omitted, base 10, explicit de-DE) returned 17, errno 0.; On build 26340, _o__strtoul_l("  +?", end at 0, base 10, explicit de-DE) returned 0, errno 0.; On build 26340, _o__strtoul_l("0x2a", end at 1, base 10, explicit de-DE) returned 0, errno 0.; On build 26340, _o__strtoul_l("4294967295", end at 10, base 10, explicit de-DE) returned 4294967295, errno 0.; On build 26340, _o__strtoul_l("4294967296!", end at 10, base 10, explicit de-DE) returned 4294967295, errno ERANGE.; On build 26340, _o__strtoul_l("0x2a!", end at 4, base 0, explicit de-DE) returned 42, errno 0.; On build 26340, _o__strtoul_l("0778", end at 3, base 0, explicit de-DE) returned 63, errno 0.; On build 26340, _o__strtoul_l("10Z", end at 2, base 0, explicit de-DE) returned 10, errno 0.; On build 26340, _o__strtoul_l("+101?", end at 4, base 2, explicit de-DE) returned 5, errno 0.; On build 26340, _o__strtoul_l("fF?", end omitted, base 16, explicit de-DE) returned 255, errno 0.; On build 26340, _o__strtoul_l("Z!", end at 1, base 36, explicit de-DE) returned 35, errno 0.; On build 26340, _o__strtoul_l("14", end at 0, base 1, explicit de-DE) returned 0, errno EINVAL, one invalid-parameter callback.; On build 26340, _o__strtoul_l("14", end at 0, base 37, explicit de-DE) returned 0, errno EINVAL, one invalid-parameter callback..
 - **Direct Callees:** `ucrtbase!__crt_state_management::wrapped_invoke<...>`
 - **Signature:** `unsigned long __cdecl _o__strtoul_l(const char* text, char** end, int radix, _locale_t locale)`
 
@@ -29176,7 +29223,7 @@ Parses the leading number in a narrow string as a unsigned long. The radix selec
 | 3 | `locale` | `_locale_t` | `in, opt` | `8/4B` | Borrowed CRT locale. Pass null to select the current CRT locale for this call. |
 
 - **Returns:** Returns the converted value or zero if no digits were converted. An end pointer can distinguish these cases.
-- **Status and boundary behavior** Overflow sets errno to ERANGE and saturates at a type limit. An unsupported base is an invalid parameter.
+- **Status and boundary behavior** Out-of-range input saturated at the type limit with ERANGE. Bases 1 and 37 returned zero, set EINVAL and wrote the original address to the supplied end pointer. With a returning invalid-parameter handler, a null string produced one callback, zero and EINVAL.
 ```cpp
 char* end{};
 const auto result = CbNt::Layers::UcrtBase::Invoke_o_strtoul_l("12.5", &end, 10, nullptr).value();
@@ -29188,8 +29235,9 @@ const auto result = CbNt::Layers::UcrtBase::Invoke_o_strtoul_l("12.5", &end, 10,
 
 Parses the leading number in a narrow string as a unsigned long long. The radix selects the digit alphabet and optional base prefix. A null locale uses the current CRT setting. The OneCore entry selects CRT state and dispatches to _strtoull_l on build 26340. Returns the converted value or zero if no digits were converted. An end pointer can distinguish these cases.
 
+- **Observed behavior:** The x64 and Win32 tests use the C locale by default, clear errno before each conversion and record the status, end position and output before the next call.
 - **Observed behavior:** On x64 build 26340 this entry shares RVA 0xBDA10 with _o__strtoui64_l.
-- **Internal Behavior / Modes:** Returns the converted value or zero if no digits were converted. An end pointer can distinguish these cases.; Overflow sets errno to ERANGE and saturates at a type limit. An unsupported base is an invalid parameter..
+- **Internal Behavior / Modes:** On build 26340, _o__strtoull_l(null input, end omitted, base 10, null locale (C)) returned 0, errno EINVAL, one invalid-parameter callback.; On build 26340, _o__strtoull_l("  -42!", end at 5, base 10, null locale (C)) returned 18446744073709551574, errno 0.; On build 26340, _o__strtoull_l("+17", end omitted, base 10, null locale (C)) returned 17, errno 0.; On build 26340, _o__strtoull_l("  +?", end at 0, base 10, null locale (C)) returned 0, errno 0.; On build 26340, _o__strtoull_l("0x2a", end at 1, base 10, null locale (C)) returned 0, errno 0.; On build 26340, _o__strtoull_l("18446744073709551615", end at 20, base 10, null locale (C)) returned 18446744073709551615, errno 0.; On build 26340, _o__strtoull_l("18446744073709551616!", end at 20, base 10, null locale (C)) returned 18446744073709551615, errno ERANGE.; On build 26340, _o__strtoull_l("0x2a!", end at 4, base 0, null locale (C)) returned 42, errno 0.; On build 26340, _o__strtoull_l("0778", end at 3, base 0, null locale (C)) returned 63, errno 0.; On build 26340, _o__strtoull_l("10Z", end at 2, base 0, null locale (C)) returned 10, errno 0.; On build 26340, _o__strtoull_l("+101?", end at 4, base 2, null locale (C)) returned 5, errno 0.; On build 26340, _o__strtoull_l("fF?", end omitted, base 16, null locale (C)) returned 255, errno 0.; On build 26340, _o__strtoull_l("Z!", end at 1, base 36, null locale (C)) returned 35, errno 0.; On build 26340, _o__strtoull_l("14", end at 0, base 1, null locale (C)) returned 0, errno EINVAL, one invalid-parameter callback.; On build 26340, _o__strtoull_l("14", end at 0, base 37, null locale (C)) returned 0, errno EINVAL, one invalid-parameter callback.; On build 26340, _o__strtoull_l(null input, end omitted, base 10, explicit de-DE) returned 0, errno EINVAL, one invalid-parameter callback.; On build 26340, _o__strtoull_l("  -42!", end at 5, base 10, explicit de-DE) returned 18446744073709551574, errno 0.; On build 26340, _o__strtoull_l("+17", end omitted, base 10, explicit de-DE) returned 17, errno 0.; On build 26340, _o__strtoull_l("  +?", end at 0, base 10, explicit de-DE) returned 0, errno 0.; On build 26340, _o__strtoull_l("0x2a", end at 1, base 10, explicit de-DE) returned 0, errno 0.; On build 26340, _o__strtoull_l("18446744073709551615", end at 20, base 10, explicit de-DE) returned 18446744073709551615, errno 0.; On build 26340, _o__strtoull_l("18446744073709551616!", end at 20, base 10, explicit de-DE) returned 18446744073709551615, errno ERANGE.; On build 26340, _o__strtoull_l("0x2a!", end at 4, base 0, explicit de-DE) returned 42, errno 0.; On build 26340, _o__strtoull_l("0778", end at 3, base 0, explicit de-DE) returned 63, errno 0.; On build 26340, _o__strtoull_l("10Z", end at 2, base 0, explicit de-DE) returned 10, errno 0.; On build 26340, _o__strtoull_l("+101?", end at 4, base 2, explicit de-DE) returned 5, errno 0.; On build 26340, _o__strtoull_l("fF?", end omitted, base 16, explicit de-DE) returned 255, errno 0.; On build 26340, _o__strtoull_l("Z!", end at 1, base 36, explicit de-DE) returned 35, errno 0.; On build 26340, _o__strtoull_l("14", end at 0, base 1, explicit de-DE) returned 0, errno EINVAL, one invalid-parameter callback.; On build 26340, _o__strtoull_l("14", end at 0, base 37, explicit de-DE) returned 0, errno EINVAL, one invalid-parameter callback..
 - **Direct Callees:** `ucrtbase!__crt_state_management::wrapped_invoke<...>`
 - **Callers (3 across corpus):** `agentgovernancecsp!flatbuffers::StringToIntegerImpl<unsigned __int64>`, `agentgovernancecsp!flexbuffers::Reference::AsUInt64`, `agentgovernancecsp!flatbuffers::Parser::ParseHexNum`
 - **Signature:** `unsigned long long __cdecl _o__strtoull_l(const char* text, char** end, int radix, _locale_t locale)`
@@ -29202,7 +29250,7 @@ Parses the leading number in a narrow string as a unsigned long long. The radix 
 | 3 | `locale` | `_locale_t` | `in, opt` | `8/4B` | Borrowed CRT locale. Pass null to select the current CRT locale for this call. |
 
 - **Returns:** Returns the converted value or zero if no digits were converted. An end pointer can distinguish these cases.
-- **Status and boundary behavior** Overflow sets errno to ERANGE and saturates at a type limit. An unsupported base is an invalid parameter.
+- **Status and boundary behavior** Out-of-range input saturated at the type limit with ERANGE. Bases 1 and 37 returned zero, set EINVAL and wrote the original address to the supplied end pointer. With a returning invalid-parameter handler, a null string produced one callback, zero and EINVAL.
 ```cpp
 char* end{};
 const auto result = CbNt::Layers::UcrtBase::Invoke_o_strtoull_l("12.5", &end, 10, nullptr).value();
@@ -30858,8 +30906,10 @@ if (res.has_value() && (*res != 0)) { /* consume *res */ }
 
 Parses the leading number in a wide string as a double. The locale supplies the decimal separator. A null locale uses the current CRT setting. The OneCore entry selects CRT state and dispatches to _wcstod_l on build 26340. Returns the converted value or zero if no digits were converted. An end pointer can distinguish these cases.
 
+- **Observed behavior:** The x64 and Win32 tests use the C locale by default, clear errno before each conversion and record the status, end position and output before the next call.
+- **Observed behavior:** With an explicit de-DE locale, "12.5!" produced 12 instead of 12.5. A comma served as the decimal separator.
 - **Observed behavior:** On x64 build 26340 this entry shares RVA 0x8F0F0 with _o__wcstold_l.
-- **Internal Behavior / Modes:** Returns the converted value or zero if no digits were converted. An end pointer can distinguish these cases.; Range errors can set errno to ERANGE. Check the end pointer to distinguish a matched zero from a failed conversion..
+- **Internal Behavior / Modes:** On build 26340, _o__wcstod_l(null input, end omitted, null locale (C)) returned 0, errno EINVAL, one invalid-parameter callback.; On build 26340, _o__wcstod_l(" -3.25x", end at 6, null locale (C)) returned -3.25, errno 0.; On build 26340, _o__wcstod_l("+25e-1!", end at 6, null locale (C)) returned 2.5, errno 0.; On build 26340, _o__wcstod_l("-0.5", end omitted, null locale (C)) returned -0.5, errno 0.; On build 26340, _o__wcstod_l("no digits", end at 0, null locale (C)) returned 0, errno 0.; On build 26340, _o__wcstod_l("12.5!", end at 4, null locale (C)) returned 12.5, errno 0.; On build 26340, _o__wcstod_l("1e9000!", end at 6, null locale (C)) returned infinity, errno ERANGE.; On build 26340, _o__wcstod_l("-1e-9000!", end at 8, null locale (C)) returned -0, errno ERANGE.; On build 26340, _o__wcstod_l(null input, end omitted, explicit de-DE) returned 0, errno EINVAL, one invalid-parameter callback.; On build 26340, _o__wcstod_l(" -3,25x", end at 6, explicit de-DE) returned -3.25, errno 0.; On build 26340, _o__wcstod_l("+25e-1!", end at 6, explicit de-DE) returned 2.5, errno 0.; On build 26340, _o__wcstod_l("-0,5", end omitted, explicit de-DE) returned -0.5, errno 0.; On build 26340, _o__wcstod_l("no digits", end at 0, explicit de-DE) returned 0, errno 0.; On build 26340, _o__wcstod_l("12.5!", end at 2, explicit de-DE) returned 12, errno 0.; On build 26340, _o__wcstod_l("1e9000!", end at 6, explicit de-DE) returned infinity, errno ERANGE.; On build 26340, _o__wcstod_l("-1e-9000!", end at 8, explicit de-DE) returned -0, errno ERANGE..
 - **Direct Callees:** `ucrtbase!__crt_state_management::wrapped_invoke<...>`
 - **Callers (19 across corpus):** `bingonlineservices!sub_180052BFC`, `clusapi!web::json::details::JSON_Parser<...>::CompleteNumber`, `dmcmnutils!sub_18000FA70`, `fluencyds!FluencyDS::GetParamFloat`, `licensemanager!web::json::details::JSON_Parser<...>::CompleteNumber`, `locationframework!sub_180070610`
 - **Signature:** `double __cdecl _o__wcstod_l(const wchar_t* text, wchar_t** end, _locale_t locale)`
@@ -30871,7 +30921,7 @@ Parses the leading number in a wide string as a double. The locale supplies the 
 | 2 | `locale` | `_locale_t` | `in, opt` | `8/4B` | Borrowed CRT locale. Pass null to select the current CRT locale for this call. |
 
 - **Returns:** Returns the converted value or zero if no digits were converted. An end pointer can distinguish these cases.
-- **Status and boundary behavior** Range errors can set errno to ERANGE. Check the end pointer to distinguish a matched zero from a failed conversion.
+- **Status and boundary behavior** On build 26340 overflow produced positive infinity and negative underflow produced signed zero. Both calls set errno to ERANGE. With a returning invalid-parameter handler, a null string produced one callback, zero and EINVAL.
 ```cpp
 wchar_t* end{};
 const auto result = CbNt::Layers::UcrtBase::Invoke_o_wcstod_l(L"12.5", &end, nullptr).value();
@@ -30883,7 +30933,9 @@ const auto result = CbNt::Layers::UcrtBase::Invoke_o_wcstod_l(L"12.5", &end, nul
 
 Parses the leading number in a wide string as a float. The locale supplies the decimal separator. A null locale uses the current CRT setting. The OneCore entry selects CRT state and dispatches to _wcstof_l on build 26340. Returns the converted value or zero if no digits were converted. An end pointer can distinguish these cases.
 
-- **Internal Behavior / Modes:** Returns the converted value or zero if no digits were converted. An end pointer can distinguish these cases.; Range errors can set errno to ERANGE. Check the end pointer to distinguish a matched zero from a failed conversion..
+- **Observed behavior:** The x64 and Win32 tests use the C locale by default, clear errno before each conversion and record the status, end position and output before the next call.
+- **Observed behavior:** With an explicit de-DE locale, "12.5!" produced 12 instead of 12.5. A comma served as the decimal separator.
+- **Internal Behavior / Modes:** On build 26340, _o__wcstof_l(null input, end omitted, null locale (C)) returned 0, errno EINVAL, one invalid-parameter callback.; On build 26340, _o__wcstof_l(" -3.25x", end at 6, null locale (C)) returned -3.25, errno 0.; On build 26340, _o__wcstof_l("+25e-1!", end at 6, null locale (C)) returned 2.5, errno 0.; On build 26340, _o__wcstof_l("-0.5", end omitted, null locale (C)) returned -0.5, errno 0.; On build 26340, _o__wcstof_l("no digits", end at 0, null locale (C)) returned 0, errno 0.; On build 26340, _o__wcstof_l("12.5!", end at 4, null locale (C)) returned 12.5, errno 0.; On build 26340, _o__wcstof_l("1e9000!", end at 6, null locale (C)) returned infinity, errno ERANGE.; On build 26340, _o__wcstof_l("-1e-9000!", end at 8, null locale (C)) returned -0, errno ERANGE.; On build 26340, _o__wcstof_l(null input, end omitted, explicit de-DE) returned 0, errno EINVAL, one invalid-parameter callback.; On build 26340, _o__wcstof_l(" -3,25x", end at 6, explicit de-DE) returned -3.25, errno 0.; On build 26340, _o__wcstof_l("+25e-1!", end at 6, explicit de-DE) returned 2.5, errno 0.; On build 26340, _o__wcstof_l("-0,5", end omitted, explicit de-DE) returned -0.5, errno 0.; On build 26340, _o__wcstof_l("no digits", end at 0, explicit de-DE) returned 0, errno 0.; On build 26340, _o__wcstof_l("12.5!", end at 2, explicit de-DE) returned 12, errno 0.; On build 26340, _o__wcstof_l("1e9000!", end at 6, explicit de-DE) returned infinity, errno ERANGE.; On build 26340, _o__wcstof_l("-1e-9000!", end at 8, explicit de-DE) returned -0, errno ERANGE..
 - **Direct Callees:** `ucrtbase!__crt_state_management::wrapped_invoke<...>`
 - **Signature:** `float __cdecl _o__wcstof_l(const wchar_t* text, wchar_t** end, _locale_t locale)`
 
@@ -30894,7 +30946,7 @@ Parses the leading number in a wide string as a float. The locale supplies the d
 | 2 | `locale` | `_locale_t` | `in, opt` | `8/4B` | Borrowed CRT locale. Pass null to select the current CRT locale for this call. |
 
 - **Returns:** Returns the converted value or zero if no digits were converted. An end pointer can distinguish these cases.
-- **Status and boundary behavior** Range errors can set errno to ERANGE. Check the end pointer to distinguish a matched zero from a failed conversion.
+- **Status and boundary behavior** On build 26340 overflow produced positive infinity and negative underflow produced signed zero. Both calls set errno to ERANGE. With a returning invalid-parameter handler, a null string produced one callback, zero and EINVAL.
 ```cpp
 wchar_t* end{};
 const auto result = CbNt::Layers::UcrtBase::Invoke_o_wcstof_l(L"12.5", &end, nullptr).value();
@@ -30904,25 +30956,26 @@ const auto result = CbNt::Layers::UcrtBase::Invoke_o_wcstof_l(L"12.5", &end, nul
 
 **Kind:** `Function` | **Ordinal:** `1354` | **RVA:** `0x79E40` | **CC:** `cdecl` | **x86 stack:** `0B`
 
-Converts between numeric values (integers or IEEE-754 floats) and text strings. (OneCore isolated UCRT alias delegating directly to `ucrtbase!_wcstoi64`.)
+Parses the leading number in a wide string as a signed 64-bit integer. The radix selects the digit alphabet and optional base prefix. Conversion uses the current CRT locale. The OneCore entry selects CRT state and dispatches to _wcstoi64 on build 26340. Returns the converted value or zero if no digits were converted. An end pointer can distinguish these cases.
 
-- **Internal Behavior / Modes:** Straight-line execution (~12 decompiled lines, zero internal branches).
+- **Observed behavior:** The x64 and Win32 tests use the C locale by default, clear errno before each conversion and record the status, end position and output before the next call.
+- **Observed behavior:** On x64 build 26340 this entry shares RVA 0x79E40 with _o_wcstoll.
+- **Internal Behavior / Modes:** On build 26340, _o__wcstoi64(null input, end omitted, base 10) returned 0, errno EINVAL, one invalid-parameter callback.; On build 26340, _o__wcstoi64("  -42!", end at 5, base 10) returned -42, errno 0.; On build 26340, _o__wcstoi64("+17", end omitted, base 10) returned 17, errno 0.; On build 26340, _o__wcstoi64("  +?", end at 0, base 10) returned 0, errno 0.; On build 26340, _o__wcstoi64("0x2a", end at 1, base 10) returned 0, errno 0.; On build 26340, _o__wcstoi64("9223372036854775807", end at 19, base 10) returned 9223372036854775807, errno 0.; On build 26340, _o__wcstoi64("9223372036854775808!", end at 19, base 10) returned 9223372036854775807, errno ERANGE.; On build 26340, _o__wcstoi64("-9223372036854775808", end at 20, base 10) returned -9223372036854775808, errno 0.; On build 26340, _o__wcstoi64("-9223372036854775809!", end at 20, base 10) returned -9223372036854775808, errno ERANGE.; On build 26340, _o__wcstoi64("0x2a!", end at 4, base 0) returned 42, errno 0.; On build 26340, _o__wcstoi64("0778", end at 3, base 0) returned 63, errno 0.; On build 26340, _o__wcstoi64("10Z", end at 2, base 0) returned 10, errno 0.; On build 26340, _o__wcstoi64("+101?", end at 4, base 2) returned 5, errno 0.; On build 26340, _o__wcstoi64("fF?", end omitted, base 16) returned 255, errno 0.; On build 26340, _o__wcstoi64("Z!", end at 1, base 36) returned 35, errno 0.; On build 26340, _o__wcstoi64("14", end at 0, base 1) returned 0, errno EINVAL, one invalid-parameter callback.; On build 26340, _o__wcstoi64("14", end at 0, base 37) returned 0, errno EINVAL, one invalid-parameter callback..
 - **Direct Callees:** `ucrtbase!__crt_state_management::wrapped_invoke<...>`
 - **Callers (81 across corpus):** `appxdeploymentextensions.desktop!sub_1800CF84C`, `assignedaccessmanagersvc!sub_1800448F4`, `audiohandlers!sub_180077FF8`, `bingmaps!XMLHTTPRequest2Callback::OnHeadersAvailable`, `bingmaps!MapControl::MapLabelDataElement::extractEntityId`, `bingmaps!Pal::NetworkResponse::getDateFromCacheControlHttpHea`
-- **Signature:** `std::int64_t __cdecl _o__wcstoi64(const wchar_t* string, wchar_t** endPtr, std::int32_t radix)`
+- **Signature:** `std::int64_t __cdecl _o__wcstoi64(const wchar_t* text, wchar_t** end, int radix)`
 
 | # | Parameter | Type | Dir | Size (x64/x86) | Description |
 | ---: | :--- | :--- | :---: | :---: | :--- |
-| 0 | `string` | `const wchar_t*` | `in` | `8/4B` | Pointer to a null-terminated UTF-16LE wide string specifying string. |
-| 1 | `endPtr` | `wchar_t**` | `out` | `8/4B` | Address of a pointer variable (`wchar_t**`) that receives the returned end ptr. |
-| 2 | `radix` | `std::int32_t` | `in` | `4/4B` | Value parameter (`std::int32_t`) specifying radix. |
+| 0 | `text` | `const wchar_t*` | `in` | `8/4B` | Null-terminated wide input. Leading white space and an optional sign precede the numeric prefix. |
+| 1 | `end` | `wchar_t**` | `out, opt` | `8/4B` | Optional output for the first unconsumed character, or the original input address if no number was found. |
+| 2 | `radix` | `int` | `in` | `4/4B` | Base from 2 through 36. Zero enables octal, decimal or hexadecimal prefix detection. |
 
-- **Returns:** Converted numeric value, buffer pointer, or `errno_t` for `*_s` variants.
-- **Possible Error / Status Codes:** `EINVAL`, `ERANGE`
+- **Returns:** Returns the converted value or zero if no digits were converted. An end pointer can distinguish these cases.
+- **Status and boundary behavior** Out-of-range input saturated at the type limit with ERANGE. Bases 1 and 37 returned zero, set EINVAL and wrote the original address to the supplied end pointer. With a returning invalid-parameter handler, a null string produced one callback, zero and EINVAL.
 ```cpp
-wchar_t* endPtrOut = nullptr;
-const auto res = CbNt::Layers::UcrtBase::Invoke_o_wcstoi64(L"", &endPtrOut, 0);
-if (res.has_value()) { /* consume *res */ }
+wchar_t* end{};
+const auto result = CbNt::Layers::UcrtBase::Invoke_o_wcstoi64(L"12.5", &end, 10).value();
 ```
 
 ### `ucrtbase!_o__wcstoi64_l`
@@ -30931,8 +30984,9 @@ if (res.has_value()) { /* consume *res */ }
 
 Parses the leading number in a wide string as a signed 64-bit integer. The radix selects the digit alphabet and optional base prefix. A null locale uses the current CRT setting. The OneCore entry selects CRT state and dispatches to _wcstoi64_l on build 26340. Returns the converted value or zero if no digits were converted. An end pointer can distinguish these cases.
 
+- **Observed behavior:** The x64 and Win32 tests use the C locale by default, clear errno before each conversion and record the status, end position and output before the next call.
 - **Observed behavior:** On x64 build 26340 this entry shares RVA 0xBE0B0 with _o__wcstoll_l.
-- **Internal Behavior / Modes:** Returns the converted value or zero if no digits were converted. An end pointer can distinguish these cases.; Overflow sets errno to ERANGE and saturates at a type limit. An unsupported base is an invalid parameter..
+- **Internal Behavior / Modes:** On build 26340, _o__wcstoi64_l(null input, end omitted, base 10, null locale (C)) returned 0, errno EINVAL, one invalid-parameter callback.; On build 26340, _o__wcstoi64_l("  -42!", end at 5, base 10, null locale (C)) returned -42, errno 0.; On build 26340, _o__wcstoi64_l("+17", end omitted, base 10, null locale (C)) returned 17, errno 0.; On build 26340, _o__wcstoi64_l("  +?", end at 0, base 10, null locale (C)) returned 0, errno 0.; On build 26340, _o__wcstoi64_l("0x2a", end at 1, base 10, null locale (C)) returned 0, errno 0.; On build 26340, _o__wcstoi64_l("9223372036854775807", end at 19, base 10, null locale (C)) returned 9223372036854775807, errno 0.; On build 26340, _o__wcstoi64_l("9223372036854775808!", end at 19, base 10, null locale (C)) returned 9223372036854775807, errno ERANGE.; On build 26340, _o__wcstoi64_l("-9223372036854775808", end at 20, base 10, null locale (C)) returned -9223372036854775808, errno 0.; On build 26340, _o__wcstoi64_l("-9223372036854775809!", end at 20, base 10, null locale (C)) returned -9223372036854775808, errno ERANGE.; On build 26340, _o__wcstoi64_l("0x2a!", end at 4, base 0, null locale (C)) returned 42, errno 0.; On build 26340, _o__wcstoi64_l("0778", end at 3, base 0, null locale (C)) returned 63, errno 0.; On build 26340, _o__wcstoi64_l("10Z", end at 2, base 0, null locale (C)) returned 10, errno 0.; On build 26340, _o__wcstoi64_l("+101?", end at 4, base 2, null locale (C)) returned 5, errno 0.; On build 26340, _o__wcstoi64_l("fF?", end omitted, base 16, null locale (C)) returned 255, errno 0.; On build 26340, _o__wcstoi64_l("Z!", end at 1, base 36, null locale (C)) returned 35, errno 0.; On build 26340, _o__wcstoi64_l("14", end at 0, base 1, null locale (C)) returned 0, errno EINVAL, one invalid-parameter callback.; On build 26340, _o__wcstoi64_l("14", end at 0, base 37, null locale (C)) returned 0, errno EINVAL, one invalid-parameter callback.; On build 26340, _o__wcstoi64_l(null input, end omitted, base 10, explicit de-DE) returned 0, errno EINVAL, one invalid-parameter callback.; On build 26340, _o__wcstoi64_l("  -42!", end at 5, base 10, explicit de-DE) returned -42, errno 0.; On build 26340, _o__wcstoi64_l("+17", end omitted, base 10, explicit de-DE) returned 17, errno 0.; On build 26340, _o__wcstoi64_l("  +?", end at 0, base 10, explicit de-DE) returned 0, errno 0.; On build 26340, _o__wcstoi64_l("0x2a", end at 1, base 10, explicit de-DE) returned 0, errno 0.; On build 26340, _o__wcstoi64_l("9223372036854775807", end at 19, base 10, explicit de-DE) returned 9223372036854775807, errno 0.; On build 26340, _o__wcstoi64_l("9223372036854775808!", end at 19, base 10, explicit de-DE) returned 9223372036854775807, errno ERANGE.; On build 26340, _o__wcstoi64_l("-9223372036854775808", end at 20, base 10, explicit de-DE) returned -9223372036854775808, errno 0.; On build 26340, _o__wcstoi64_l("-9223372036854775809!", end at 20, base 10, explicit de-DE) returned -9223372036854775808, errno ERANGE.; On build 26340, _o__wcstoi64_l("0x2a!", end at 4, base 0, explicit de-DE) returned 42, errno 0.; On build 26340, _o__wcstoi64_l("0778", end at 3, base 0, explicit de-DE) returned 63, errno 0.; On build 26340, _o__wcstoi64_l("10Z", end at 2, base 0, explicit de-DE) returned 10, errno 0.; On build 26340, _o__wcstoi64_l("+101?", end at 4, base 2, explicit de-DE) returned 5, errno 0.; On build 26340, _o__wcstoi64_l("fF?", end omitted, base 16, explicit de-DE) returned 255, errno 0.; On build 26340, _o__wcstoi64_l("Z!", end at 1, base 36, explicit de-DE) returned 35, errno 0.; On build 26340, _o__wcstoi64_l("14", end at 0, base 1, explicit de-DE) returned 0, errno EINVAL, one invalid-parameter callback.; On build 26340, _o__wcstoi64_l("14", end at 0, base 37, explicit de-DE) returned 0, errno EINVAL, one invalid-parameter callback..
 - **Direct Callees:** `ucrtbase!__crt_state_management::wrapped_invoke<...>`
 - **Signature:** `std::int64_t __cdecl _o__wcstoi64_l(const wchar_t* text, wchar_t** end, int radix, _locale_t locale)`
 
@@ -30944,7 +30998,7 @@ Parses the leading number in a wide string as a signed 64-bit integer. The radix
 | 3 | `locale` | `_locale_t` | `in, opt` | `8/4B` | Borrowed CRT locale. Pass null to select the current CRT locale for this call. |
 
 - **Returns:** Returns the converted value or zero if no digits were converted. An end pointer can distinguish these cases.
-- **Status and boundary behavior** Overflow sets errno to ERANGE and saturates at a type limit. An unsupported base is an invalid parameter.
+- **Status and boundary behavior** Out-of-range input saturated at the type limit with ERANGE. Bases 1 and 37 returned zero, set EINVAL and wrote the original address to the supplied end pointer. With a returning invalid-parameter handler, a null string produced one callback, zero and EINVAL.
 ```cpp
 wchar_t* end{};
 const auto result = CbNt::Layers::UcrtBase::Invoke_o_wcstoi64_l(L"12.5", &end, 10, nullptr).value();
@@ -30956,7 +31010,8 @@ const auto result = CbNt::Layers::UcrtBase::Invoke_o_wcstoi64_l(L"12.5", &end, 1
 
 Parses the leading number in a wide string as a signed long. The radix selects the digit alphabet and optional base prefix. A null locale uses the current CRT setting. The OneCore entry selects CRT state and dispatches to _wcstol_l on build 26340. Returns the converted value or zero if no digits were converted. An end pointer can distinguish these cases.
 
-- **Internal Behavior / Modes:** Returns the converted value or zero if no digits were converted. An end pointer can distinguish these cases.; Overflow sets errno to ERANGE and saturates at a type limit. An unsupported base is an invalid parameter..
+- **Observed behavior:** The x64 and Win32 tests use the C locale by default, clear errno before each conversion and record the status, end position and output before the next call.
+- **Internal Behavior / Modes:** On build 26340, _o__wcstol_l(null input, end omitted, base 10, null locale (C)) returned 0, errno EINVAL, one invalid-parameter callback.; On build 26340, _o__wcstol_l("  -42!", end at 5, base 10, null locale (C)) returned -42, errno 0.; On build 26340, _o__wcstol_l("+17", end omitted, base 10, null locale (C)) returned 17, errno 0.; On build 26340, _o__wcstol_l("  +?", end at 0, base 10, null locale (C)) returned 0, errno 0.; On build 26340, _o__wcstol_l("0x2a", end at 1, base 10, null locale (C)) returned 0, errno 0.; On build 26340, _o__wcstol_l("2147483647", end at 10, base 10, null locale (C)) returned 2147483647, errno 0.; On build 26340, _o__wcstol_l("2147483648!", end at 10, base 10, null locale (C)) returned 2147483647, errno ERANGE.; On build 26340, _o__wcstol_l("-2147483648", end at 11, base 10, null locale (C)) returned -2147483648, errno 0.; On build 26340, _o__wcstol_l("-2147483649!", end at 11, base 10, null locale (C)) returned -2147483648, errno ERANGE.; On build 26340, _o__wcstol_l("0x2a!", end at 4, base 0, null locale (C)) returned 42, errno 0.; On build 26340, _o__wcstol_l("0778", end at 3, base 0, null locale (C)) returned 63, errno 0.; On build 26340, _o__wcstol_l("10Z", end at 2, base 0, null locale (C)) returned 10, errno 0.; On build 26340, _o__wcstol_l("+101?", end at 4, base 2, null locale (C)) returned 5, errno 0.; On build 26340, _o__wcstol_l("fF?", end omitted, base 16, null locale (C)) returned 255, errno 0.; On build 26340, _o__wcstol_l("Z!", end at 1, base 36, null locale (C)) returned 35, errno 0.; On build 26340, _o__wcstol_l("14", end at 0, base 1, null locale (C)) returned 0, errno EINVAL, one invalid-parameter callback.; On build 26340, _o__wcstol_l("14", end at 0, base 37, null locale (C)) returned 0, errno EINVAL, one invalid-parameter callback.; On build 26340, _o__wcstol_l(null input, end omitted, base 10, explicit de-DE) returned 0, errno EINVAL, one invalid-parameter callback.; On build 26340, _o__wcstol_l("  -42!", end at 5, base 10, explicit de-DE) returned -42, errno 0.; On build 26340, _o__wcstol_l("+17", end omitted, base 10, explicit de-DE) returned 17, errno 0.; On build 26340, _o__wcstol_l("  +?", end at 0, base 10, explicit de-DE) returned 0, errno 0.; On build 26340, _o__wcstol_l("0x2a", end at 1, base 10, explicit de-DE) returned 0, errno 0.; On build 26340, _o__wcstol_l("2147483647", end at 10, base 10, explicit de-DE) returned 2147483647, errno 0.; On build 26340, _o__wcstol_l("2147483648!", end at 10, base 10, explicit de-DE) returned 2147483647, errno ERANGE.; On build 26340, _o__wcstol_l("-2147483648", end at 11, base 10, explicit de-DE) returned -2147483648, errno 0.; On build 26340, _o__wcstol_l("-2147483649!", end at 11, base 10, explicit de-DE) returned -2147483648, errno ERANGE.; On build 26340, _o__wcstol_l("0x2a!", end at 4, base 0, explicit de-DE) returned 42, errno 0.; On build 26340, _o__wcstol_l("0778", end at 3, base 0, explicit de-DE) returned 63, errno 0.; On build 26340, _o__wcstol_l("10Z", end at 2, base 0, explicit de-DE) returned 10, errno 0.; On build 26340, _o__wcstol_l("+101?", end at 4, base 2, explicit de-DE) returned 5, errno 0.; On build 26340, _o__wcstol_l("fF?", end omitted, base 16, explicit de-DE) returned 255, errno 0.; On build 26340, _o__wcstol_l("Z!", end at 1, base 36, explicit de-DE) returned 35, errno 0.; On build 26340, _o__wcstol_l("14", end at 0, base 1, explicit de-DE) returned 0, errno EINVAL, one invalid-parameter callback.; On build 26340, _o__wcstol_l("14", end at 0, base 37, explicit de-DE) returned 0, errno EINVAL, one invalid-parameter callback..
 - **Direct Callees:** `ucrtbase!__crt_state_management::wrapped_invoke<...>`
 - **Signature:** `long __cdecl _o__wcstol_l(const wchar_t* text, wchar_t** end, int radix, _locale_t locale)`
 
@@ -30968,7 +31023,7 @@ Parses the leading number in a wide string as a signed long. The radix selects t
 | 3 | `locale` | `_locale_t` | `in, opt` | `8/4B` | Borrowed CRT locale. Pass null to select the current CRT locale for this call. |
 
 - **Returns:** Returns the converted value or zero if no digits were converted. An end pointer can distinguish these cases.
-- **Status and boundary behavior** Overflow sets errno to ERANGE and saturates at a type limit. An unsupported base is an invalid parameter.
+- **Status and boundary behavior** Out-of-range input saturated at the type limit with ERANGE. Bases 1 and 37 returned zero, set EINVAL and wrote the original address to the supplied end pointer. With a returning invalid-parameter handler, a null string produced one callback, zero and EINVAL.
 ```cpp
 wchar_t* end{};
 const auto result = CbNt::Layers::UcrtBase::Invoke_o_wcstol_l(L"12.5", &end, 10, nullptr).value();
@@ -30980,8 +31035,10 @@ const auto result = CbNt::Layers::UcrtBase::Invoke_o_wcstol_l(L"12.5", &end, 10,
 
 Parses the leading number in a wide string as a long double. The locale supplies the decimal separator. A null locale uses the current CRT setting. The OneCore entry selects CRT state and dispatches to _wcstold_l on build 26340. Returns the converted value or zero if no digits were converted. An end pointer can distinguish these cases.
 
+- **Observed behavior:** The x64 and Win32 tests use the C locale by default, clear errno before each conversion and record the status, end position and output before the next call.
+- **Observed behavior:** With an explicit de-DE locale, "12.5!" produced 12 instead of 12.5. A comma served as the decimal separator.
 - **Observed behavior:** On x64 build 26340 this entry shares RVA 0x8F0F0 with _o__wcstod_l.
-- **Internal Behavior / Modes:** Returns the converted value or zero if no digits were converted. An end pointer can distinguish these cases.; Range errors can set errno to ERANGE. Check the end pointer to distinguish a matched zero from a failed conversion..
+- **Internal Behavior / Modes:** On build 26340, _o__wcstold_l(null input, end omitted, null locale (C)) returned 0, errno EINVAL, one invalid-parameter callback.; On build 26340, _o__wcstold_l(" -3.25x", end at 6, null locale (C)) returned -3.25, errno 0.; On build 26340, _o__wcstold_l("+25e-1!", end at 6, null locale (C)) returned 2.5, errno 0.; On build 26340, _o__wcstold_l("-0.5", end omitted, null locale (C)) returned -0.5, errno 0.; On build 26340, _o__wcstold_l("no digits", end at 0, null locale (C)) returned 0, errno 0.; On build 26340, _o__wcstold_l("12.5!", end at 4, null locale (C)) returned 12.5, errno 0.; On build 26340, _o__wcstold_l("1e9000!", end at 6, null locale (C)) returned infinity, errno ERANGE.; On build 26340, _o__wcstold_l("-1e-9000!", end at 8, null locale (C)) returned -0, errno ERANGE.; On build 26340, _o__wcstold_l(null input, end omitted, explicit de-DE) returned 0, errno EINVAL, one invalid-parameter callback.; On build 26340, _o__wcstold_l(" -3,25x", end at 6, explicit de-DE) returned -3.25, errno 0.; On build 26340, _o__wcstold_l("+25e-1!", end at 6, explicit de-DE) returned 2.5, errno 0.; On build 26340, _o__wcstold_l("-0,5", end omitted, explicit de-DE) returned -0.5, errno 0.; On build 26340, _o__wcstold_l("no digits", end at 0, explicit de-DE) returned 0, errno 0.; On build 26340, _o__wcstold_l("12.5!", end at 2, explicit de-DE) returned 12, errno 0.; On build 26340, _o__wcstold_l("1e9000!", end at 6, explicit de-DE) returned infinity, errno ERANGE.; On build 26340, _o__wcstold_l("-1e-9000!", end at 8, explicit de-DE) returned -0, errno ERANGE..
 - **Direct Callees:** `ucrtbase!__crt_state_management::wrapped_invoke<...>`
 - **Callers (19 across corpus):** `bingonlineservices!sub_180052BFC`, `clusapi!web::json::details::JSON_Parser<...>::CompleteNumber`, `dmcmnutils!sub_18000FA70`, `fluencyds!FluencyDS::GetParamFloat`, `licensemanager!web::json::details::JSON_Parser<...>::CompleteNumber`, `locationframework!sub_180070610`
 - **Signature:** `long double __cdecl _o__wcstold_l(const wchar_t* text, wchar_t** end, _locale_t locale)`
@@ -30993,7 +31050,7 @@ Parses the leading number in a wide string as a long double. The locale supplies
 | 2 | `locale` | `_locale_t` | `in, opt` | `8/4B` | Borrowed CRT locale. Pass null to select the current CRT locale for this call. |
 
 - **Returns:** Returns the converted value or zero if no digits were converted. An end pointer can distinguish these cases.
-- **Status and boundary behavior** Range errors can set errno to ERANGE. Check the end pointer to distinguish a matched zero from a failed conversion.
+- **Status and boundary behavior** On build 26340 overflow produced positive infinity and negative underflow produced signed zero. Both calls set errno to ERANGE. With a returning invalid-parameter handler, a null string produced one callback, zero and EINVAL.
 ```cpp
 wchar_t* end{};
 const auto result = CbNt::Layers::UcrtBase::Invoke_o_wcstold_l(L"12.5", &end, nullptr).value();
@@ -31005,8 +31062,9 @@ const auto result = CbNt::Layers::UcrtBase::Invoke_o_wcstold_l(L"12.5", &end, nu
 
 Parses the leading number in a wide string as a signed long long. The radix selects the digit alphabet and optional base prefix. A null locale uses the current CRT setting. The OneCore entry selects CRT state and dispatches to _wcstoll_l on build 26340. Returns the converted value or zero if no digits were converted. An end pointer can distinguish these cases.
 
+- **Observed behavior:** The x64 and Win32 tests use the C locale by default, clear errno before each conversion and record the status, end position and output before the next call.
 - **Observed behavior:** On x64 build 26340 this entry shares RVA 0xBE0B0 with _o__wcstoi64_l.
-- **Internal Behavior / Modes:** Returns the converted value or zero if no digits were converted. An end pointer can distinguish these cases.; Overflow sets errno to ERANGE and saturates at a type limit. An unsupported base is an invalid parameter..
+- **Internal Behavior / Modes:** On build 26340, _o__wcstoll_l(null input, end omitted, base 10, null locale (C)) returned 0, errno EINVAL, one invalid-parameter callback.; On build 26340, _o__wcstoll_l("  -42!", end at 5, base 10, null locale (C)) returned -42, errno 0.; On build 26340, _o__wcstoll_l("+17", end omitted, base 10, null locale (C)) returned 17, errno 0.; On build 26340, _o__wcstoll_l("  +?", end at 0, base 10, null locale (C)) returned 0, errno 0.; On build 26340, _o__wcstoll_l("0x2a", end at 1, base 10, null locale (C)) returned 0, errno 0.; On build 26340, _o__wcstoll_l("9223372036854775807", end at 19, base 10, null locale (C)) returned 9223372036854775807, errno 0.; On build 26340, _o__wcstoll_l("9223372036854775808!", end at 19, base 10, null locale (C)) returned 9223372036854775807, errno ERANGE.; On build 26340, _o__wcstoll_l("-9223372036854775808", end at 20, base 10, null locale (C)) returned -9223372036854775808, errno 0.; On build 26340, _o__wcstoll_l("-9223372036854775809!", end at 20, base 10, null locale (C)) returned -9223372036854775808, errno ERANGE.; On build 26340, _o__wcstoll_l("0x2a!", end at 4, base 0, null locale (C)) returned 42, errno 0.; On build 26340, _o__wcstoll_l("0778", end at 3, base 0, null locale (C)) returned 63, errno 0.; On build 26340, _o__wcstoll_l("10Z", end at 2, base 0, null locale (C)) returned 10, errno 0.; On build 26340, _o__wcstoll_l("+101?", end at 4, base 2, null locale (C)) returned 5, errno 0.; On build 26340, _o__wcstoll_l("fF?", end omitted, base 16, null locale (C)) returned 255, errno 0.; On build 26340, _o__wcstoll_l("Z!", end at 1, base 36, null locale (C)) returned 35, errno 0.; On build 26340, _o__wcstoll_l("14", end at 0, base 1, null locale (C)) returned 0, errno EINVAL, one invalid-parameter callback.; On build 26340, _o__wcstoll_l("14", end at 0, base 37, null locale (C)) returned 0, errno EINVAL, one invalid-parameter callback.; On build 26340, _o__wcstoll_l(null input, end omitted, base 10, explicit de-DE) returned 0, errno EINVAL, one invalid-parameter callback.; On build 26340, _o__wcstoll_l("  -42!", end at 5, base 10, explicit de-DE) returned -42, errno 0.; On build 26340, _o__wcstoll_l("+17", end omitted, base 10, explicit de-DE) returned 17, errno 0.; On build 26340, _o__wcstoll_l("  +?", end at 0, base 10, explicit de-DE) returned 0, errno 0.; On build 26340, _o__wcstoll_l("0x2a", end at 1, base 10, explicit de-DE) returned 0, errno 0.; On build 26340, _o__wcstoll_l("9223372036854775807", end at 19, base 10, explicit de-DE) returned 9223372036854775807, errno 0.; On build 26340, _o__wcstoll_l("9223372036854775808!", end at 19, base 10, explicit de-DE) returned 9223372036854775807, errno ERANGE.; On build 26340, _o__wcstoll_l("-9223372036854775808", end at 20, base 10, explicit de-DE) returned -9223372036854775808, errno 0.; On build 26340, _o__wcstoll_l("-9223372036854775809!", end at 20, base 10, explicit de-DE) returned -9223372036854775808, errno ERANGE.; On build 26340, _o__wcstoll_l("0x2a!", end at 4, base 0, explicit de-DE) returned 42, errno 0.; On build 26340, _o__wcstoll_l("0778", end at 3, base 0, explicit de-DE) returned 63, errno 0.; On build 26340, _o__wcstoll_l("10Z", end at 2, base 0, explicit de-DE) returned 10, errno 0.; On build 26340, _o__wcstoll_l("+101?", end at 4, base 2, explicit de-DE) returned 5, errno 0.; On build 26340, _o__wcstoll_l("fF?", end omitted, base 16, explicit de-DE) returned 255, errno 0.; On build 26340, _o__wcstoll_l("Z!", end at 1, base 36, explicit de-DE) returned 35, errno 0.; On build 26340, _o__wcstoll_l("14", end at 0, base 1, explicit de-DE) returned 0, errno EINVAL, one invalid-parameter callback.; On build 26340, _o__wcstoll_l("14", end at 0, base 37, explicit de-DE) returned 0, errno EINVAL, one invalid-parameter callback..
 - **Direct Callees:** `ucrtbase!__crt_state_management::wrapped_invoke<...>`
 - **Signature:** `long long __cdecl _o__wcstoll_l(const wchar_t* text, wchar_t** end, int radix, _locale_t locale)`
 
@@ -31018,7 +31076,7 @@ Parses the leading number in a wide string as a signed long long. The radix sele
 | 3 | `locale` | `_locale_t` | `in, opt` | `8/4B` | Borrowed CRT locale. Pass null to select the current CRT locale for this call. |
 
 - **Returns:** Returns the converted value or zero if no digits were converted. An end pointer can distinguish these cases.
-- **Status and boundary behavior** Overflow sets errno to ERANGE and saturates at a type limit. An unsupported base is an invalid parameter.
+- **Status and boundary behavior** Out-of-range input saturated at the type limit with ERANGE. Bases 1 and 37 returned zero, set EINVAL and wrote the original address to the supplied end pointer. With a returning invalid-parameter handler, a null string produced one callback, zero and EINVAL.
 ```cpp
 wchar_t* end{};
 const auto result = CbNt::Layers::UcrtBase::Invoke_o_wcstoll_l(L"12.5", &end, 10, nullptr).value();
@@ -31080,25 +31138,26 @@ const auto result = CbNt::Layers::UcrtBase::Invoke_o_wcstombs_s_l(&converted, de
 
 **Kind:** `Function` | **Ordinal:** `1361` | **RVA:** `0x79C10` | **CC:** `cdecl` | **x86 stack:** `0B`
 
-Converts between numeric values (integers or IEEE-754 floats) and text strings. (OneCore isolated UCRT alias delegating directly to `ucrtbase!_wcstoui64`.)
+Parses the leading number in a wide string as a unsigned 64-bit integer. The radix selects the digit alphabet and optional base prefix. Conversion uses the current CRT locale. The OneCore entry selects CRT state and dispatches to _wcstoui64 on build 26340. Returns the converted value or zero if no digits were converted. An end pointer can distinguish these cases.
 
-- **Internal Behavior / Modes:** Straight-line execution (~12 decompiled lines, zero internal branches).
+- **Observed behavior:** The x64 and Win32 tests use the C locale by default, clear errno before each conversion and record the status, end position and output before the next call.
+- **Observed behavior:** On x64 build 26340 this entry shares RVA 0x79C10 with _o_wcstoull.
+- **Internal Behavior / Modes:** On build 26340, _o__wcstoui64(null input, end omitted, base 10) returned 0, errno EINVAL, one invalid-parameter callback.; On build 26340, _o__wcstoui64("  -42!", end at 5, base 10) returned 18446744073709551574, errno 0.; On build 26340, _o__wcstoui64("+17", end omitted, base 10) returned 17, errno 0.; On build 26340, _o__wcstoui64("  +?", end at 0, base 10) returned 0, errno 0.; On build 26340, _o__wcstoui64("0x2a", end at 1, base 10) returned 0, errno 0.; On build 26340, _o__wcstoui64("18446744073709551615", end at 20, base 10) returned 18446744073709551615, errno 0.; On build 26340, _o__wcstoui64("18446744073709551616!", end at 20, base 10) returned 18446744073709551615, errno ERANGE.; On build 26340, _o__wcstoui64("0x2a!", end at 4, base 0) returned 42, errno 0.; On build 26340, _o__wcstoui64("0778", end at 3, base 0) returned 63, errno 0.; On build 26340, _o__wcstoui64("10Z", end at 2, base 0) returned 10, errno 0.; On build 26340, _o__wcstoui64("+101?", end at 4, base 2) returned 5, errno 0.; On build 26340, _o__wcstoui64("fF?", end omitted, base 16) returned 255, errno 0.; On build 26340, _o__wcstoui64("Z!", end at 1, base 36) returned 35, errno 0.; On build 26340, _o__wcstoui64("14", end at 0, base 1) returned 0, errno EINVAL, one invalid-parameter callback.; On build 26340, _o__wcstoui64("14", end at 0, base 37) returned 0, errno EINVAL, one invalid-parameter callback..
 - **Direct Callees:** `ucrtbase!__crt_state_management::wrapped_invoke<...>`
 - **Callers (240 across corpus):** `aboutsettingshandlers!sub_18008A860`, `admtmpl!ConvertToUInt64`, `aeinv!std::stoull`, `aemarebackup!std::stoull`, `aepic!std::stoull`, `apisampling!CovSampler::CSettings::GetUInt64`
-- **Signature:** `std::uint64_t __cdecl _o__wcstoui64(const wchar_t* string, wchar_t** endPtr, std::int32_t radix)`
+- **Signature:** `std::uint64_t __cdecl _o__wcstoui64(const wchar_t* text, wchar_t** end, int radix)`
 
 | # | Parameter | Type | Dir | Size (x64/x86) | Description |
 | ---: | :--- | :--- | :---: | :---: | :--- |
-| 0 | `string` | `const wchar_t*` | `in` | `8/4B` | Pointer to a null-terminated UTF-16LE wide string specifying string. |
-| 1 | `endPtr` | `wchar_t**` | `out` | `8/4B` | Address of a pointer variable (`wchar_t**`) that receives the returned end ptr. |
-| 2 | `radix` | `std::int32_t` | `in` | `4/4B` | Value parameter (`std::int32_t`) specifying radix. |
+| 0 | `text` | `const wchar_t*` | `in` | `8/4B` | Null-terminated wide input. Leading white space and an optional sign precede the numeric prefix. |
+| 1 | `end` | `wchar_t**` | `out, opt` | `8/4B` | Optional output for the first unconsumed character, or the original input address if no number was found. |
+| 2 | `radix` | `int` | `in` | `4/4B` | Base from 2 through 36. Zero enables octal, decimal or hexadecimal prefix detection. |
 
-- **Returns:** Converted numeric value, buffer pointer, or `errno_t` for `*_s` variants.
-- **Possible Error / Status Codes:** `EINVAL`, `ERANGE`
+- **Returns:** Returns the converted value or zero if no digits were converted. An end pointer can distinguish these cases.
+- **Status and boundary behavior** Out-of-range input saturated at the type limit with ERANGE. Bases 1 and 37 returned zero, set EINVAL and wrote the original address to the supplied end pointer. With a returning invalid-parameter handler, a null string produced one callback, zero and EINVAL.
 ```cpp
-wchar_t* endPtrOut = nullptr;
-const auto res = CbNt::Layers::UcrtBase::Invoke_o_wcstoui64(L"", &endPtrOut, 0);
-if (res.has_value()) { /* consume *res */ }
+wchar_t* end{};
+const auto result = CbNt::Layers::UcrtBase::Invoke_o_wcstoui64(L"12.5", &end, 10).value();
 ```
 
 ### `ucrtbase!_o__wcstoui64_l`
@@ -31107,8 +31166,9 @@ if (res.has_value()) { /* consume *res */ }
 
 Parses the leading number in a wide string as a unsigned 64-bit integer. The radix selects the digit alphabet and optional base prefix. A null locale uses the current CRT setting. The OneCore entry selects CRT state and dispatches to _wcstoui64_l on build 26340. Returns the converted value or zero if no digits were converted. An end pointer can distinguish these cases.
 
+- **Observed behavior:** The x64 and Win32 tests use the C locale by default, clear errno before each conversion and record the status, end position and output before the next call.
 - **Observed behavior:** On x64 build 26340 this entry shares RVA 0xBE140 with _o__wcstoull_l.
-- **Internal Behavior / Modes:** Returns the converted value or zero if no digits were converted. An end pointer can distinguish these cases.; Overflow sets errno to ERANGE and saturates at a type limit. An unsupported base is an invalid parameter..
+- **Internal Behavior / Modes:** On build 26340, _o__wcstoui64_l(null input, end omitted, base 10, null locale (C)) returned 0, errno EINVAL, one invalid-parameter callback.; On build 26340, _o__wcstoui64_l("  -42!", end at 5, base 10, null locale (C)) returned 18446744073709551574, errno 0.; On build 26340, _o__wcstoui64_l("+17", end omitted, base 10, null locale (C)) returned 17, errno 0.; On build 26340, _o__wcstoui64_l("  +?", end at 0, base 10, null locale (C)) returned 0, errno 0.; On build 26340, _o__wcstoui64_l("0x2a", end at 1, base 10, null locale (C)) returned 0, errno 0.; On build 26340, _o__wcstoui64_l("18446744073709551615", end at 20, base 10, null locale (C)) returned 18446744073709551615, errno 0.; On build 26340, _o__wcstoui64_l("18446744073709551616!", end at 20, base 10, null locale (C)) returned 18446744073709551615, errno ERANGE.; On build 26340, _o__wcstoui64_l("0x2a!", end at 4, base 0, null locale (C)) returned 42, errno 0.; On build 26340, _o__wcstoui64_l("0778", end at 3, base 0, null locale (C)) returned 63, errno 0.; On build 26340, _o__wcstoui64_l("10Z", end at 2, base 0, null locale (C)) returned 10, errno 0.; On build 26340, _o__wcstoui64_l("+101?", end at 4, base 2, null locale (C)) returned 5, errno 0.; On build 26340, _o__wcstoui64_l("fF?", end omitted, base 16, null locale (C)) returned 255, errno 0.; On build 26340, _o__wcstoui64_l("Z!", end at 1, base 36, null locale (C)) returned 35, errno 0.; On build 26340, _o__wcstoui64_l("14", end at 0, base 1, null locale (C)) returned 0, errno EINVAL, one invalid-parameter callback.; On build 26340, _o__wcstoui64_l("14", end at 0, base 37, null locale (C)) returned 0, errno EINVAL, one invalid-parameter callback.; On build 26340, _o__wcstoui64_l(null input, end omitted, base 10, explicit de-DE) returned 0, errno EINVAL, one invalid-parameter callback.; On build 26340, _o__wcstoui64_l("  -42!", end at 5, base 10, explicit de-DE) returned 18446744073709551574, errno 0.; On build 26340, _o__wcstoui64_l("+17", end omitted, base 10, explicit de-DE) returned 17, errno 0.; On build 26340, _o__wcstoui64_l("  +?", end at 0, base 10, explicit de-DE) returned 0, errno 0.; On build 26340, _o__wcstoui64_l("0x2a", end at 1, base 10, explicit de-DE) returned 0, errno 0.; On build 26340, _o__wcstoui64_l("18446744073709551615", end at 20, base 10, explicit de-DE) returned 18446744073709551615, errno 0.; On build 26340, _o__wcstoui64_l("18446744073709551616!", end at 20, base 10, explicit de-DE) returned 18446744073709551615, errno ERANGE.; On build 26340, _o__wcstoui64_l("0x2a!", end at 4, base 0, explicit de-DE) returned 42, errno 0.; On build 26340, _o__wcstoui64_l("0778", end at 3, base 0, explicit de-DE) returned 63, errno 0.; On build 26340, _o__wcstoui64_l("10Z", end at 2, base 0, explicit de-DE) returned 10, errno 0.; On build 26340, _o__wcstoui64_l("+101?", end at 4, base 2, explicit de-DE) returned 5, errno 0.; On build 26340, _o__wcstoui64_l("fF?", end omitted, base 16, explicit de-DE) returned 255, errno 0.; On build 26340, _o__wcstoui64_l("Z!", end at 1, base 36, explicit de-DE) returned 35, errno 0.; On build 26340, _o__wcstoui64_l("14", end at 0, base 1, explicit de-DE) returned 0, errno EINVAL, one invalid-parameter callback.; On build 26340, _o__wcstoui64_l("14", end at 0, base 37, explicit de-DE) returned 0, errno EINVAL, one invalid-parameter callback..
 - **Direct Callees:** `ucrtbase!__crt_state_management::wrapped_invoke<...>`
 - **Callers (2 across corpus):** `locationframework!sub_18010DAF8`, `locationframework!sub_18010DEA0`
 - **Signature:** `std::uint64_t __cdecl _o__wcstoui64_l(const wchar_t* text, wchar_t** end, int radix, _locale_t locale)`
@@ -31121,7 +31181,7 @@ Parses the leading number in a wide string as a unsigned 64-bit integer. The rad
 | 3 | `locale` | `_locale_t` | `in, opt` | `8/4B` | Borrowed CRT locale. Pass null to select the current CRT locale for this call. |
 
 - **Returns:** Returns the converted value or zero if no digits were converted. An end pointer can distinguish these cases.
-- **Status and boundary behavior** Overflow sets errno to ERANGE and saturates at a type limit. An unsupported base is an invalid parameter.
+- **Status and boundary behavior** Out-of-range input saturated at the type limit with ERANGE. Bases 1 and 37 returned zero, set EINVAL and wrote the original address to the supplied end pointer. With a returning invalid-parameter handler, a null string produced one callback, zero and EINVAL.
 ```cpp
 wchar_t* end{};
 const auto result = CbNt::Layers::UcrtBase::Invoke_o_wcstoui64_l(L"12.5", &end, 10, nullptr).value();
@@ -31133,7 +31193,8 @@ const auto result = CbNt::Layers::UcrtBase::Invoke_o_wcstoui64_l(L"12.5", &end, 
 
 Parses the leading number in a wide string as a unsigned long. The radix selects the digit alphabet and optional base prefix. A null locale uses the current CRT setting. The OneCore entry selects CRT state and dispatches to _wcstoul_l on build 26340. Returns the converted value or zero if no digits were converted. An end pointer can distinguish these cases.
 
-- **Internal Behavior / Modes:** Returns the converted value or zero if no digits were converted. An end pointer can distinguish these cases.; Overflow sets errno to ERANGE and saturates at a type limit. An unsupported base is an invalid parameter..
+- **Observed behavior:** The x64 and Win32 tests use the C locale by default, clear errno before each conversion and record the status, end position and output before the next call.
+- **Internal Behavior / Modes:** On build 26340, _o__wcstoul_l(null input, end omitted, base 10, null locale (C)) returned 0, errno EINVAL, one invalid-parameter callback.; On build 26340, _o__wcstoul_l("  -42!", end at 5, base 10, null locale (C)) returned 4294967254, errno 0.; On build 26340, _o__wcstoul_l("+17", end omitted, base 10, null locale (C)) returned 17, errno 0.; On build 26340, _o__wcstoul_l("  +?", end at 0, base 10, null locale (C)) returned 0, errno 0.; On build 26340, _o__wcstoul_l("0x2a", end at 1, base 10, null locale (C)) returned 0, errno 0.; On build 26340, _o__wcstoul_l("4294967295", end at 10, base 10, null locale (C)) returned 4294967295, errno 0.; On build 26340, _o__wcstoul_l("4294967296!", end at 10, base 10, null locale (C)) returned 4294967295, errno ERANGE.; On build 26340, _o__wcstoul_l("0x2a!", end at 4, base 0, null locale (C)) returned 42, errno 0.; On build 26340, _o__wcstoul_l("0778", end at 3, base 0, null locale (C)) returned 63, errno 0.; On build 26340, _o__wcstoul_l("10Z", end at 2, base 0, null locale (C)) returned 10, errno 0.; On build 26340, _o__wcstoul_l("+101?", end at 4, base 2, null locale (C)) returned 5, errno 0.; On build 26340, _o__wcstoul_l("fF?", end omitted, base 16, null locale (C)) returned 255, errno 0.; On build 26340, _o__wcstoul_l("Z!", end at 1, base 36, null locale (C)) returned 35, errno 0.; On build 26340, _o__wcstoul_l("14", end at 0, base 1, null locale (C)) returned 0, errno EINVAL, one invalid-parameter callback.; On build 26340, _o__wcstoul_l("14", end at 0, base 37, null locale (C)) returned 0, errno EINVAL, one invalid-parameter callback.; On build 26340, _o__wcstoul_l(null input, end omitted, base 10, explicit de-DE) returned 0, errno EINVAL, one invalid-parameter callback.; On build 26340, _o__wcstoul_l("  -42!", end at 5, base 10, explicit de-DE) returned 4294967254, errno 0.; On build 26340, _o__wcstoul_l("+17", end omitted, base 10, explicit de-DE) returned 17, errno 0.; On build 26340, _o__wcstoul_l("  +?", end at 0, base 10, explicit de-DE) returned 0, errno 0.; On build 26340, _o__wcstoul_l("0x2a", end at 1, base 10, explicit de-DE) returned 0, errno 0.; On build 26340, _o__wcstoul_l("4294967295", end at 10, base 10, explicit de-DE) returned 4294967295, errno 0.; On build 26340, _o__wcstoul_l("4294967296!", end at 10, base 10, explicit de-DE) returned 4294967295, errno ERANGE.; On build 26340, _o__wcstoul_l("0x2a!", end at 4, base 0, explicit de-DE) returned 42, errno 0.; On build 26340, _o__wcstoul_l("0778", end at 3, base 0, explicit de-DE) returned 63, errno 0.; On build 26340, _o__wcstoul_l("10Z", end at 2, base 0, explicit de-DE) returned 10, errno 0.; On build 26340, _o__wcstoul_l("+101?", end at 4, base 2, explicit de-DE) returned 5, errno 0.; On build 26340, _o__wcstoul_l("fF?", end omitted, base 16, explicit de-DE) returned 255, errno 0.; On build 26340, _o__wcstoul_l("Z!", end at 1, base 36, explicit de-DE) returned 35, errno 0.; On build 26340, _o__wcstoul_l("14", end at 0, base 1, explicit de-DE) returned 0, errno EINVAL, one invalid-parameter callback.; On build 26340, _o__wcstoul_l("14", end at 0, base 37, explicit de-DE) returned 0, errno EINVAL, one invalid-parameter callback..
 - **Direct Callees:** `ucrtbase!__crt_state_management::wrapped_invoke<...>`
 - **Signature:** `unsigned long __cdecl _o__wcstoul_l(const wchar_t* text, wchar_t** end, int radix, _locale_t locale)`
 
@@ -31145,7 +31206,7 @@ Parses the leading number in a wide string as a unsigned long. The radix selects
 | 3 | `locale` | `_locale_t` | `in, opt` | `8/4B` | Borrowed CRT locale. Pass null to select the current CRT locale for this call. |
 
 - **Returns:** Returns the converted value or zero if no digits were converted. An end pointer can distinguish these cases.
-- **Status and boundary behavior** Overflow sets errno to ERANGE and saturates at a type limit. An unsupported base is an invalid parameter.
+- **Status and boundary behavior** Out-of-range input saturated at the type limit with ERANGE. Bases 1 and 37 returned zero, set EINVAL and wrote the original address to the supplied end pointer. With a returning invalid-parameter handler, a null string produced one callback, zero and EINVAL.
 ```cpp
 wchar_t* end{};
 const auto result = CbNt::Layers::UcrtBase::Invoke_o_wcstoul_l(L"12.5", &end, 10, nullptr).value();
@@ -31157,8 +31218,9 @@ const auto result = CbNt::Layers::UcrtBase::Invoke_o_wcstoul_l(L"12.5", &end, 10
 
 Parses the leading number in a wide string as a unsigned long long. The radix selects the digit alphabet and optional base prefix. A null locale uses the current CRT setting. The OneCore entry selects CRT state and dispatches to _wcstoull_l on build 26340. Returns the converted value or zero if no digits were converted. An end pointer can distinguish these cases.
 
+- **Observed behavior:** The x64 and Win32 tests use the C locale by default, clear errno before each conversion and record the status, end position and output before the next call.
 - **Observed behavior:** On x64 build 26340 this entry shares RVA 0xBE140 with _o__wcstoui64_l.
-- **Internal Behavior / Modes:** Returns the converted value or zero if no digits were converted. An end pointer can distinguish these cases.; Overflow sets errno to ERANGE and saturates at a type limit. An unsupported base is an invalid parameter..
+- **Internal Behavior / Modes:** On build 26340, _o__wcstoull_l(null input, end omitted, base 10, null locale (C)) returned 0, errno EINVAL, one invalid-parameter callback.; On build 26340, _o__wcstoull_l("  -42!", end at 5, base 10, null locale (C)) returned 18446744073709551574, errno 0.; On build 26340, _o__wcstoull_l("+17", end omitted, base 10, null locale (C)) returned 17, errno 0.; On build 26340, _o__wcstoull_l("  +?", end at 0, base 10, null locale (C)) returned 0, errno 0.; On build 26340, _o__wcstoull_l("0x2a", end at 1, base 10, null locale (C)) returned 0, errno 0.; On build 26340, _o__wcstoull_l("18446744073709551615", end at 20, base 10, null locale (C)) returned 18446744073709551615, errno 0.; On build 26340, _o__wcstoull_l("18446744073709551616!", end at 20, base 10, null locale (C)) returned 18446744073709551615, errno ERANGE.; On build 26340, _o__wcstoull_l("0x2a!", end at 4, base 0, null locale (C)) returned 42, errno 0.; On build 26340, _o__wcstoull_l("0778", end at 3, base 0, null locale (C)) returned 63, errno 0.; On build 26340, _o__wcstoull_l("10Z", end at 2, base 0, null locale (C)) returned 10, errno 0.; On build 26340, _o__wcstoull_l("+101?", end at 4, base 2, null locale (C)) returned 5, errno 0.; On build 26340, _o__wcstoull_l("fF?", end omitted, base 16, null locale (C)) returned 255, errno 0.; On build 26340, _o__wcstoull_l("Z!", end at 1, base 36, null locale (C)) returned 35, errno 0.; On build 26340, _o__wcstoull_l("14", end at 0, base 1, null locale (C)) returned 0, errno EINVAL, one invalid-parameter callback.; On build 26340, _o__wcstoull_l("14", end at 0, base 37, null locale (C)) returned 0, errno EINVAL, one invalid-parameter callback.; On build 26340, _o__wcstoull_l(null input, end omitted, base 10, explicit de-DE) returned 0, errno EINVAL, one invalid-parameter callback.; On build 26340, _o__wcstoull_l("  -42!", end at 5, base 10, explicit de-DE) returned 18446744073709551574, errno 0.; On build 26340, _o__wcstoull_l("+17", end omitted, base 10, explicit de-DE) returned 17, errno 0.; On build 26340, _o__wcstoull_l("  +?", end at 0, base 10, explicit de-DE) returned 0, errno 0.; On build 26340, _o__wcstoull_l("0x2a", end at 1, base 10, explicit de-DE) returned 0, errno 0.; On build 26340, _o__wcstoull_l("18446744073709551615", end at 20, base 10, explicit de-DE) returned 18446744073709551615, errno 0.; On build 26340, _o__wcstoull_l("18446744073709551616!", end at 20, base 10, explicit de-DE) returned 18446744073709551615, errno ERANGE.; On build 26340, _o__wcstoull_l("0x2a!", end at 4, base 0, explicit de-DE) returned 42, errno 0.; On build 26340, _o__wcstoull_l("0778", end at 3, base 0, explicit de-DE) returned 63, errno 0.; On build 26340, _o__wcstoull_l("10Z", end at 2, base 0, explicit de-DE) returned 10, errno 0.; On build 26340, _o__wcstoull_l("+101?", end at 4, base 2, explicit de-DE) returned 5, errno 0.; On build 26340, _o__wcstoull_l("fF?", end omitted, base 16, explicit de-DE) returned 255, errno 0.; On build 26340, _o__wcstoull_l("Z!", end at 1, base 36, explicit de-DE) returned 35, errno 0.; On build 26340, _o__wcstoull_l("14", end at 0, base 1, explicit de-DE) returned 0, errno EINVAL, one invalid-parameter callback.; On build 26340, _o__wcstoull_l("14", end at 0, base 37, explicit de-DE) returned 0, errno EINVAL, one invalid-parameter callback..
 - **Direct Callees:** `ucrtbase!__crt_state_management::wrapped_invoke<...>`
 - **Callers (2 across corpus):** `locationframework!sub_18010DAF8`, `locationframework!sub_18010DEA0`
 - **Signature:** `unsigned long long __cdecl _o__wcstoull_l(const wchar_t* text, wchar_t** end, int radix, _locale_t locale)`
@@ -31171,7 +31233,7 @@ Parses the leading number in a wide string as a unsigned long long. The radix se
 | 3 | `locale` | `_locale_t` | `in, opt` | `8/4B` | Borrowed CRT locale. Pass null to select the current CRT locale for this call. |
 
 - **Returns:** Returns the converted value or zero if no digits were converted. An end pointer can distinguish these cases.
-- **Status and boundary behavior** Overflow sets errno to ERANGE and saturates at a type limit. An unsupported base is an invalid parameter.
+- **Status and boundary behavior** Out-of-range input saturated at the type limit with ERANGE. Bases 1 and 37 returned zero, set EINVAL and wrote the original address to the supplied end pointer. With a returning invalid-parameter handler, a null string produced one callback, zero and EINVAL.
 ```cpp
 wchar_t* end{};
 const auto result = CbNt::Layers::UcrtBase::Invoke_o_wcstoull_l(L"12.5", &end, 10, nullptr).value();
@@ -32823,22 +32885,23 @@ if (res.has_value() && (*res != 0)) { /* consume *res */ }
 
 **Kind:** `Function` | **Ordinal:** `1434` | **RVA:** `0x86930` | **CC:** `cdecl` | **x86 stack:** `0B`
 
-Converts between numeric values (integers or IEEE-754 floats) and text strings. (OneCore isolated UCRT alias delegating directly to `ucrtbase!_wtof`.)
+Converts the leading floating-point number in a wide string to a double. Conversion uses the current CRT locale. The OneCore entry selects CRT state and dispatches to _wtof on build 26340. Returns the parsed value and ignores trailing text. Zero can mean either zero or no conversion.
 
-- **Internal Behavior / Modes:** Straight-line execution (~10 decompiled lines, zero internal branches).
+- **Observed behavior:** The x64 and Win32 tests use the C locale by default, clear errno before each conversion and record the status, end position and output before the next call.
+- **Observed behavior:** The Learn page applies to the corresponding public CRT function. Microsoft Learn describes ERANGE for out-of-range input. With errno cleared, this exported entry left it at zero after both 1e9000 and -1e-9000 on x64 and Win32 on build 26340. The return values were positive infinity and negative zero. This observation is build-specific.
+- **Internal Behavior / Modes:** On build 26340, _o__wtof(null input) returned 0, errno EINVAL, one invalid-parameter callback.; On build 26340, _o__wtof(" -3.25x") returned -3.25, errno 0.; On build 26340, _o__wtof("+25e-1!") returned 2.5, errno 0.; On build 26340, _o__wtof("-0.5") returned -0.5, errno 0.; On build 26340, _o__wtof("no digits") returned 0, errno 0.; On build 26340, _o__wtof("12.5!") returned 12.5, errno 0.; On build 26340, _o__wtof("1e9000!") returned infinity, errno 0.; On build 26340, _o__wtof("-1e-9000!") returned -0, errno 0..
 - **Direct Callees:** `ucrtbase!__crt_state_management::wrapped_invoke<...>`
 - **Callers (96 across corpus):** `aadauthhelper!CJsonParser::_ParseValue`, `aadauthhelper!dsreg::CJsonParser::_ParseValue`, `aadauthhelper!_wtof`, `aadcloudap!CJsonParser::_ParseValue`, `aadcloudap!dsreg::CJsonParser::_ParseValue`, `aadcloudap!_wtof`
-- **Signature:** `double __cdecl _o__wtof(const wchar_t* string)`
+- **Signature:** `double __cdecl _o__wtof(const wchar_t* text)`
 
 | # | Parameter | Type | Dir | Size (x64/x86) | Description |
 | ---: | :--- | :--- | :---: | :---: | :--- |
-| 0 | `string` | `const wchar_t*` | `in` | `8/4B` | Pointer to a null-terminated UTF-16LE wide string specifying string. |
+| 0 | `text` | `const wchar_t*` | `in` | `8/4B` | Null-terminated wide input. Leading white space and an optional sign precede the numeric prefix. |
 
-- **Returns:** Converted numeric value, buffer pointer, or `errno_t` for `*_s` variants.
-- **Possible Error / Status Codes:** `EINVAL`, `ERANGE`
+- **Returns:** Returns the parsed value and ignores trailing text. Zero can mean either zero or no conversion.
+- **Status and boundary behavior** On build 26340 overflow produced positive infinity and negative underflow produced signed zero. Both calls left errno at zero. With a returning invalid-parameter handler, a null string produced one callback, zero and EINVAL.
 ```cpp
-const auto res = CbNt::Layers::UcrtBase::Invoke_o_wtof(L"");
-if (res.has_value()) { /* consume *res */ }
+const auto result = CbNt::Layers::UcrtBase::Invoke_o_wtof(L"12.5").value();
 ```
 
 ### `ucrtbase!_o__wtof_l`
@@ -32847,7 +32910,10 @@ if (res.has_value()) { /* consume *res */ }
 
 Converts the leading floating-point number in a wide string to a double. A null locale uses the current CRT setting. The OneCore entry selects CRT state and dispatches to _wtof_l on build 26340. Returns the parsed value and ignores trailing text. Zero can mean either zero or no conversion.
 
-- **Internal Behavior / Modes:** Returns the parsed value and ignores trailing text. Zero can mean either zero or no conversion.; An out-of-range magnitude can set errno to ERANGE. This entry has no end-pointer output..
+- **Observed behavior:** The x64 and Win32 tests use the C locale by default, clear errno before each conversion and record the status, end position and output before the next call.
+- **Observed behavior:** With an explicit de-DE locale, "12.5!" produced 12 instead of 12.5. A comma served as the decimal separator.
+- **Observed behavior:** The Learn page applies to the corresponding public CRT function. Microsoft Learn describes ERANGE for out-of-range input. With errno cleared, this exported entry left it at zero after both 1e9000 and -1e-9000 on x64 and Win32 on build 26340. The return values were positive infinity and negative zero. This observation is build-specific.
+- **Internal Behavior / Modes:** On build 26340, _o__wtof_l(null input, null locale (C)) returned 0, errno EINVAL, one invalid-parameter callback.; On build 26340, _o__wtof_l(" -3.25x", null locale (C)) returned -3.25, errno 0.; On build 26340, _o__wtof_l("+25e-1!", null locale (C)) returned 2.5, errno 0.; On build 26340, _o__wtof_l("-0.5", null locale (C)) returned -0.5, errno 0.; On build 26340, _o__wtof_l("no digits", null locale (C)) returned 0, errno 0.; On build 26340, _o__wtof_l("12.5!", null locale (C)) returned 12.5, errno 0.; On build 26340, _o__wtof_l("1e9000!", null locale (C)) returned infinity, errno 0.; On build 26340, _o__wtof_l("-1e-9000!", null locale (C)) returned -0, errno 0.; On build 26340, _o__wtof_l(null input, explicit de-DE) returned 0, errno EINVAL, one invalid-parameter callback.; On build 26340, _o__wtof_l(" -3,25x", explicit de-DE) returned -3.25, errno 0.; On build 26340, _o__wtof_l("+25e-1!", explicit de-DE) returned 2.5, errno 0.; On build 26340, _o__wtof_l("-0,5", explicit de-DE) returned -0.5, errno 0.; On build 26340, _o__wtof_l("no digits", explicit de-DE) returned 0, errno 0.; On build 26340, _o__wtof_l("12.5!", explicit de-DE) returned 12, errno 0.; On build 26340, _o__wtof_l("1e9000!", explicit de-DE) returned infinity, errno 0.; On build 26340, _o__wtof_l("-1e-9000!", explicit de-DE) returned -0, errno 0..
 - **Direct Callees:** `ucrtbase!__crt_state_management::wrapped_invoke<...>`
 - **Callers (3 across corpus):** `locationframework!sub_18010DAF8`, `maprouter!Microsoft::smart5::ParsePolygon`, `mosstorage!MosStorageValidateLocation`
 - **Signature:** `double __cdecl _o__wtof_l(const wchar_t* text, _locale_t locale)`
@@ -32858,7 +32924,7 @@ Converts the leading floating-point number in a wide string to a double. A null 
 | 1 | `locale` | `_locale_t` | `in, opt` | `8/4B` | Borrowed CRT locale. Pass null to select the current CRT locale for this call. |
 
 - **Returns:** Returns the parsed value and ignores trailing text. Zero can mean either zero or no conversion.
-- **Status and boundary behavior** An out-of-range magnitude can set errno to ERANGE. This entry has no end-pointer output.
+- **Status and boundary behavior** On build 26340 overflow produced positive infinity and negative underflow produced signed zero. Both calls left errno at zero. With a returning invalid-parameter handler, a null string produced one callback, zero and EINVAL.
 ```cpp
 const auto result = CbNt::Layers::UcrtBase::Invoke_o_wtof_l(L"12.5", nullptr).value();
 ```
@@ -32867,44 +32933,45 @@ const auto result = CbNt::Layers::UcrtBase::Invoke_o_wtof_l(L"12.5", nullptr).va
 
 **Kind:** `Function` | **Ordinal:** `1436` | **RVA:** `0x7ABA0` | **CC:** `cdecl` | **x86 stack:** `0B`
 
-Converts between numeric values (integers or IEEE-754 floats) and text strings. (OneCore isolated UCRT alias delegating directly to `ucrtbase!_wtoi`.)
+Converts the leading decimal integer in a wide string to an int. Conversion uses the current CRT locale. The OneCore entry selects CRT state and dispatches to _wtoi on build 26340. Returns the parsed value and ignores trailing text. Zero can mean either zero or no conversion.
 
-- **Internal Behavior / Modes:** Straight-line execution (~10 decompiled lines, zero internal branches).
+- **Observed behavior:** The x64 and Win32 tests use the C locale by default, clear errno before each conversion and record the status, end position and output before the next call.
+- **Internal Behavior / Modes:** On build 26340, _o__wtoi(null input) returned 0, errno EINVAL, one invalid-parameter callback.; On build 26340, _o__wtoi("  -42!") returned -42, errno 0.; On build 26340, _o__wtoi("+17") returned 17, errno 0.; On build 26340, _o__wtoi("  +?") returned 0, errno 0.; On build 26340, _o__wtoi("0x2a") returned 0, errno 0.; On build 26340, _o__wtoi("2147483647") returned 2147483647, errno 0.; On build 26340, _o__wtoi("2147483648!") returned 2147483647, errno ERANGE.; On build 26340, _o__wtoi("-2147483648") returned -2147483648, errno 0.; On build 26340, _o__wtoi("-2147483649!") returned -2147483648, errno ERANGE..
 - **Direct Callees:** `ucrtbase!__crt_state_management::wrapped_invoke<...>`
 - **Callers (550 across corpus):** `aadauthhelper!WinHttpTransport::ParseResponse`, `aadauthhelper!WinHttpTransport::ProcessResponseHeaders`, `aadcloudap!DiagnosticContext::LogDiagnosticEvent`, `aadcloudap!WinHttpTransport::ParseResponse`, `aadcloudap!WinHttpTransport::ProcessResponseHeaders`, `acmigration!MobileDeviceCenterMatchingPlugin`
-- **Signature:** `std::int32_t __cdecl _o__wtoi(const wchar_t* string)`
+- **Signature:** `int __cdecl _o__wtoi(const wchar_t* text)`
 
 | # | Parameter | Type | Dir | Size (x64/x86) | Description |
 | ---: | :--- | :--- | :---: | :---: | :--- |
-| 0 | `string` | `const wchar_t*` | `in` | `8/4B` | Pointer to a null-terminated UTF-16LE wide string specifying string. |
+| 0 | `text` | `const wchar_t*` | `in` | `8/4B` | Null-terminated wide input. Leading white space and an optional sign precede the numeric prefix. |
 
-- **Returns:** Converted numeric value, buffer pointer, or `errno_t` for `*_s` variants.
-- **Possible Error / Status Codes:** `EINVAL`, `ERANGE`
+- **Returns:** Returns the parsed value and ignores trailing text. Zero can mean either zero or no conversion.
+- **Status and boundary behavior** Out-of-range decimal integers saturated at the type limit with ERANGE. No digits produced zero without a range error. With a returning invalid-parameter handler, a null string produced one callback, zero and EINVAL.
 ```cpp
-const auto res = CbNt::Layers::UcrtBase::Invoke_o_wtoi(L"");
-if (res.has_value() && (*res != 0)) { /* consume *res */ }
+const auto result = CbNt::Layers::UcrtBase::Invoke_o_wtoi(L"12.5").value();
 ```
 
 ### `ucrtbase!_o__wtoi64`
 
 **Kind:** `Function` | **Ordinal:** `1437` | **RVA:** `0x82D80` | **CC:** `cdecl` | **x86 stack:** `0B`
 
-Converts between numeric values (integers or IEEE-754 floats) and text strings. (OneCore isolated UCRT alias delegating directly to `ucrtbase!_wtoi64`.)
+Converts the leading decimal integer in a wide string to a signed 64-bit integer. Conversion uses the current CRT locale. The OneCore entry selects CRT state and dispatches to _wtoi64 on build 26340. Returns the parsed value and ignores trailing text. Zero can mean either zero or no conversion.
 
-- **Internal Behavior / Modes:** Straight-line execution (~11 decompiled lines, zero internal branches).
+- **Observed behavior:** The x64 and Win32 tests use the C locale by default, clear errno before each conversion and record the status, end position and output before the next call.
+- **Observed behavior:** On x64 build 26340 this entry shares RVA 0x82D80 with _o__wtoll.
+- **Internal Behavior / Modes:** On build 26340, _o__wtoi64(null input) returned 0, errno EINVAL, one invalid-parameter callback.; On build 26340, _o__wtoi64("  -42!") returned -42, errno 0.; On build 26340, _o__wtoi64("+17") returned 17, errno 0.; On build 26340, _o__wtoi64("  +?") returned 0, errno 0.; On build 26340, _o__wtoi64("0x2a") returned 0, errno 0.; On build 26340, _o__wtoi64("9223372036854775807") returned 9223372036854775807, errno 0.; On build 26340, _o__wtoi64("9223372036854775808!") returned 9223372036854775807, errno ERANGE.; On build 26340, _o__wtoi64("-9223372036854775808") returned -9223372036854775808, errno 0.; On build 26340, _o__wtoi64("-9223372036854775809!") returned -9223372036854775808, errno ERANGE..
 - **Direct Callees:** `ucrtbase!__crt_state_management::wrapped_invoke<...>`
 - **Callers (52 across corpus):** `admtmpl!ConvertToUInt64`, `appraiser!Windows::Compat::Appraiser::RegistryMarkerOutputter:`, `appraiser!Windows::Compat::Appraiser::StringUtilities::ParseIn`, `appxapplicabilityblob!sub_1800079D0`
-- **Signature:** `std::int64_t __cdecl _o__wtoi64(const wchar_t* string)`
+- **Signature:** `std::int64_t __cdecl _o__wtoi64(const wchar_t* text)`
 
 | # | Parameter | Type | Dir | Size (x64/x86) | Description |
 | ---: | :--- | :--- | :---: | :---: | :--- |
-| 0 | `string` | `const wchar_t*` | `in` | `8/4B` | Pointer to a null-terminated UTF-16LE wide string specifying string. |
+| 0 | `text` | `const wchar_t*` | `in` | `8/4B` | Null-terminated wide input. Leading white space and an optional sign precede the numeric prefix. |
 
-- **Returns:** Converted numeric value, buffer pointer, or `errno_t` for `*_s` variants.
-- **Possible Error / Status Codes:** `EINVAL`, `ERANGE`
+- **Returns:** Returns the parsed value and ignores trailing text. Zero can mean either zero or no conversion.
+- **Status and boundary behavior** Out-of-range decimal integers saturated at the type limit with ERANGE. No digits produced zero without a range error. With a returning invalid-parameter handler, a null string produced one callback, zero and EINVAL.
 ```cpp
-const auto res = CbNt::Layers::UcrtBase::Invoke_o_wtoi64(L"");
-if (res.has_value()) { /* consume *res */ }
+const auto result = CbNt::Layers::UcrtBase::Invoke_o_wtoi64(L"12.5").value();
 ```
 
 ### `ucrtbase!_o__wtoi64_l`
@@ -32913,8 +32980,9 @@ if (res.has_value()) { /* consume *res */ }
 
 Converts the leading decimal integer in a wide string to a signed 64-bit integer. A null locale uses the current CRT setting. The OneCore entry selects CRT state and dispatches to _wtoi64_l on build 26340. Returns the parsed value and ignores trailing text. Zero can mean either zero or no conversion.
 
+- **Observed behavior:** The x64 and Win32 tests use the C locale by default, clear errno before each conversion and record the status, end position and output before the next call.
 - **Observed behavior:** On x64 build 26340 this entry shares RVA 0xBE930 with _o__wtoll_l.
-- **Internal Behavior / Modes:** Returns the parsed value and ignores trailing text. Zero can mean either zero or no conversion.; An out-of-range magnitude can set errno to ERANGE. This entry has no end-pointer output..
+- **Internal Behavior / Modes:** On build 26340, _o__wtoi64_l(null input, null locale (C)) returned 0, errno EINVAL, one invalid-parameter callback.; On build 26340, _o__wtoi64_l("  -42!", null locale (C)) returned -42, errno 0.; On build 26340, _o__wtoi64_l("+17", null locale (C)) returned 17, errno 0.; On build 26340, _o__wtoi64_l("  +?", null locale (C)) returned 0, errno 0.; On build 26340, _o__wtoi64_l("0x2a", null locale (C)) returned 0, errno 0.; On build 26340, _o__wtoi64_l("9223372036854775807", null locale (C)) returned 9223372036854775807, errno 0.; On build 26340, _o__wtoi64_l("9223372036854775808!", null locale (C)) returned 9223372036854775807, errno ERANGE.; On build 26340, _o__wtoi64_l("-9223372036854775808", null locale (C)) returned -9223372036854775808, errno 0.; On build 26340, _o__wtoi64_l("-9223372036854775809!", null locale (C)) returned -9223372036854775808, errno ERANGE.; On build 26340, _o__wtoi64_l(null input, explicit de-DE) returned 0, errno EINVAL, one invalid-parameter callback.; On build 26340, _o__wtoi64_l("  -42!", explicit de-DE) returned -42, errno 0.; On build 26340, _o__wtoi64_l("+17", explicit de-DE) returned 17, errno 0.; On build 26340, _o__wtoi64_l("  +?", explicit de-DE) returned 0, errno 0.; On build 26340, _o__wtoi64_l("0x2a", explicit de-DE) returned 0, errno 0.; On build 26340, _o__wtoi64_l("9223372036854775807", explicit de-DE) returned 9223372036854775807, errno 0.; On build 26340, _o__wtoi64_l("9223372036854775808!", explicit de-DE) returned 9223372036854775807, errno ERANGE.; On build 26340, _o__wtoi64_l("-9223372036854775808", explicit de-DE) returned -9223372036854775808, errno 0.; On build 26340, _o__wtoi64_l("-9223372036854775809!", explicit de-DE) returned -9223372036854775808, errno ERANGE..
 - **Direct Callees:** `ucrtbase!__crt_state_management::wrapped_invoke<...>`
 - **Signature:** `std::int64_t __cdecl _o__wtoi64_l(const wchar_t* text, _locale_t locale)`
 
@@ -32924,7 +32992,7 @@ Converts the leading decimal integer in a wide string to a signed 64-bit integer
 | 1 | `locale` | `_locale_t` | `in, opt` | `8/4B` | Borrowed CRT locale. Pass null to select the current CRT locale for this call. |
 
 - **Returns:** Returns the parsed value and ignores trailing text. Zero can mean either zero or no conversion.
-- **Status and boundary behavior** An out-of-range magnitude can set errno to ERANGE. This entry has no end-pointer output.
+- **Status and boundary behavior** Out-of-range decimal integers saturated at the type limit with ERANGE. No digits produced zero without a range error. With a returning invalid-parameter handler, a null string produced one callback, zero and EINVAL.
 ```cpp
 const auto result = CbNt::Layers::UcrtBase::Invoke_o_wtoi64_l(L"12.5", nullptr).value();
 ```
@@ -32935,8 +33003,9 @@ const auto result = CbNt::Layers::UcrtBase::Invoke_o_wtoi64_l(L"12.5", nullptr).
 
 Converts the leading decimal integer in a wide string to an int. A null locale uses the current CRT setting. The OneCore entry selects CRT state and dispatches to _wtoi_l on build 26340. Returns the parsed value and ignores trailing text. Zero can mean either zero or no conversion.
 
+- **Observed behavior:** The x64 and Win32 tests use the C locale by default, clear errno before each conversion and record the status, end position and output before the next call.
 - **Observed behavior:** On x64 build 26340 this entry shares RVA 0xBE950 with _o__wtol_l.
-- **Internal Behavior / Modes:** Returns the parsed value and ignores trailing text. Zero can mean either zero or no conversion.; An out-of-range magnitude can set errno to ERANGE. This entry has no end-pointer output..
+- **Internal Behavior / Modes:** On build 26340, _o__wtoi_l(null input, null locale (C)) returned 0, errno EINVAL, one invalid-parameter callback.; On build 26340, _o__wtoi_l("  -42!", null locale (C)) returned -42, errno 0.; On build 26340, _o__wtoi_l("+17", null locale (C)) returned 17, errno 0.; On build 26340, _o__wtoi_l("  +?", null locale (C)) returned 0, errno 0.; On build 26340, _o__wtoi_l("0x2a", null locale (C)) returned 0, errno 0.; On build 26340, _o__wtoi_l("2147483647", null locale (C)) returned 2147483647, errno 0.; On build 26340, _o__wtoi_l("2147483648!", null locale (C)) returned 2147483647, errno ERANGE.; On build 26340, _o__wtoi_l("-2147483648", null locale (C)) returned -2147483648, errno 0.; On build 26340, _o__wtoi_l("-2147483649!", null locale (C)) returned -2147483648, errno ERANGE.; On build 26340, _o__wtoi_l(null input, explicit de-DE) returned 0, errno EINVAL, one invalid-parameter callback.; On build 26340, _o__wtoi_l("  -42!", explicit de-DE) returned -42, errno 0.; On build 26340, _o__wtoi_l("+17", explicit de-DE) returned 17, errno 0.; On build 26340, _o__wtoi_l("  +?", explicit de-DE) returned 0, errno 0.; On build 26340, _o__wtoi_l("0x2a", explicit de-DE) returned 0, errno 0.; On build 26340, _o__wtoi_l("2147483647", explicit de-DE) returned 2147483647, errno 0.; On build 26340, _o__wtoi_l("2147483648!", explicit de-DE) returned 2147483647, errno ERANGE.; On build 26340, _o__wtoi_l("-2147483648", explicit de-DE) returned -2147483648, errno 0.; On build 26340, _o__wtoi_l("-2147483649!", explicit de-DE) returned -2147483648, errno ERANGE..
 - **Direct Callees:** `ucrtbase!__crt_state_management::wrapped_invoke<...>`
 - **Callers (1 across corpus):** `bingmaps!Bing::Maps::StreetsideMode::createCaptureDate`
 - **Signature:** `int __cdecl _o__wtoi_l(const wchar_t* text, _locale_t locale)`
@@ -32947,7 +33016,7 @@ Converts the leading decimal integer in a wide string to an int. A null locale u
 | 1 | `locale` | `_locale_t` | `in, opt` | `8/4B` | Borrowed CRT locale. Pass null to select the current CRT locale for this call. |
 
 - **Returns:** Returns the parsed value and ignores trailing text. Zero can mean either zero or no conversion.
-- **Status and boundary behavior** An out-of-range magnitude can set errno to ERANGE. This entry has no end-pointer output.
+- **Status and boundary behavior** Out-of-range decimal integers saturated at the type limit with ERANGE. No digits produced zero without a range error. With a returning invalid-parameter handler, a null string produced one callback, zero and EINVAL.
 ```cpp
 const auto result = CbNt::Layers::UcrtBase::Invoke_o_wtoi_l(L"12.5", nullptr).value();
 ```
@@ -32956,22 +33025,22 @@ const auto result = CbNt::Layers::UcrtBase::Invoke_o_wtoi_l(L"12.5", nullptr).va
 
 **Kind:** `Function` | **Ordinal:** `1440` | **RVA:** `0x85F40` | **CC:** `cdecl` | **x86 stack:** `0B`
 
-Converts between numeric values (integers or IEEE-754 floats) and text strings. (OneCore isolated UCRT alias delegating directly to `ucrtbase!_wtol`.)
+Converts the leading decimal integer in a wide string to a long. Conversion uses the current CRT locale. The OneCore entry selects CRT state and dispatches to _wtol on build 26340. Returns the parsed value and ignores trailing text. Zero can mean either zero or no conversion.
 
-- **Internal Behavior / Modes:** Straight-line execution (~10 decompiled lines, zero internal branches).
+- **Observed behavior:** The x64 and Win32 tests use the C locale by default, clear errno before each conversion and record the status, end position and output before the next call.
+- **Internal Behavior / Modes:** On build 26340, _o__wtol(null input) returned 0, errno EINVAL, one invalid-parameter callback.; On build 26340, _o__wtol("  -42!") returned -42, errno 0.; On build 26340, _o__wtol("+17") returned 17, errno 0.; On build 26340, _o__wtol("  +?") returned 0, errno 0.; On build 26340, _o__wtol("0x2a") returned 0, errno 0.; On build 26340, _o__wtol("2147483647") returned 2147483647, errno 0.; On build 26340, _o__wtol("2147483648!") returned 2147483647, errno ERANGE.; On build 26340, _o__wtol("-2147483648") returned -2147483648, errno 0.; On build 26340, _o__wtol("-2147483649!") returned -2147483648, errno ERANGE..
 - **Direct Callees:** `ucrtbase!__crt_state_management::wrapped_invoke<...>`
 - **Callers (203 across corpus):** `aadcloudap!DoGetToken`, `aadcloudap!AutoPasswordExpiryInfo::LoadClaimsFromSAML`, `aadcloudap!OAuthResponse::ParseIdTokenResponse`, `aadcloudap!OAuthResponse::ParseJson`, `apmon!PrintDeviceCapabilitiesOM::ImageableAreaValue::Image`, `apmon!PrintDeviceCapabilitiesOM::Parser::GenericParser::Cr`
-- **Signature:** `std::int32_t __cdecl _o__wtol(const wchar_t* string)`
+- **Signature:** `long __cdecl _o__wtol(const wchar_t* text)`
 
 | # | Parameter | Type | Dir | Size (x64/x86) | Description |
 | ---: | :--- | :--- | :---: | :---: | :--- |
-| 0 | `string` | `const wchar_t*` | `in` | `8/4B` | Pointer to a null-terminated UTF-16LE wide string specifying string. |
+| 0 | `text` | `const wchar_t*` | `in` | `8/4B` | Null-terminated wide input. Leading white space and an optional sign precede the numeric prefix. |
 
-- **Returns:** Converted numeric value, buffer pointer, or `errno_t` for `*_s` variants.
-- **Possible Error / Status Codes:** `EINVAL`, `ERANGE`
+- **Returns:** Returns the parsed value and ignores trailing text. Zero can mean either zero or no conversion.
+- **Status and boundary behavior** Out-of-range decimal integers saturated at the type limit with ERANGE. No digits produced zero without a range error. With a returning invalid-parameter handler, a null string produced one callback, zero and EINVAL.
 ```cpp
-const auto res = CbNt::Layers::UcrtBase::Invoke_o_wtol(L"");
-if (res.has_value() && (*res != 0)) { /* consume *res */ }
+const auto result = CbNt::Layers::UcrtBase::Invoke_o_wtol(L"12.5").value();
 ```
 
 ### `ucrtbase!_o__wtol_l`
@@ -32980,8 +33049,9 @@ if (res.has_value() && (*res != 0)) { /* consume *res */ }
 
 Converts the leading decimal integer in a wide string to a long. A null locale uses the current CRT setting. The OneCore entry selects CRT state and dispatches to _wtol_l on build 26340. Returns the parsed value and ignores trailing text. Zero can mean either zero or no conversion.
 
+- **Observed behavior:** The x64 and Win32 tests use the C locale by default, clear errno before each conversion and record the status, end position and output before the next call.
 - **Observed behavior:** On x64 build 26340 this entry shares RVA 0xBE950 with _o__wtoi_l.
-- **Internal Behavior / Modes:** Returns the parsed value and ignores trailing text. Zero can mean either zero or no conversion.; An out-of-range magnitude can set errno to ERANGE. This entry has no end-pointer output..
+- **Internal Behavior / Modes:** On build 26340, _o__wtol_l(null input, null locale (C)) returned 0, errno EINVAL, one invalid-parameter callback.; On build 26340, _o__wtol_l("  -42!", null locale (C)) returned -42, errno 0.; On build 26340, _o__wtol_l("+17", null locale (C)) returned 17, errno 0.; On build 26340, _o__wtol_l("  +?", null locale (C)) returned 0, errno 0.; On build 26340, _o__wtol_l("0x2a", null locale (C)) returned 0, errno 0.; On build 26340, _o__wtol_l("2147483647", null locale (C)) returned 2147483647, errno 0.; On build 26340, _o__wtol_l("2147483648!", null locale (C)) returned 2147483647, errno ERANGE.; On build 26340, _o__wtol_l("-2147483648", null locale (C)) returned -2147483648, errno 0.; On build 26340, _o__wtol_l("-2147483649!", null locale (C)) returned -2147483648, errno ERANGE.; On build 26340, _o__wtol_l(null input, explicit de-DE) returned 0, errno EINVAL, one invalid-parameter callback.; On build 26340, _o__wtol_l("  -42!", explicit de-DE) returned -42, errno 0.; On build 26340, _o__wtol_l("+17", explicit de-DE) returned 17, errno 0.; On build 26340, _o__wtol_l("  +?", explicit de-DE) returned 0, errno 0.; On build 26340, _o__wtol_l("0x2a", explicit de-DE) returned 0, errno 0.; On build 26340, _o__wtol_l("2147483647", explicit de-DE) returned 2147483647, errno 0.; On build 26340, _o__wtol_l("2147483648!", explicit de-DE) returned 2147483647, errno ERANGE.; On build 26340, _o__wtol_l("-2147483648", explicit de-DE) returned -2147483648, errno 0.; On build 26340, _o__wtol_l("-2147483649!", explicit de-DE) returned -2147483648, errno ERANGE..
 - **Direct Callees:** `ucrtbase!__crt_state_management::wrapped_invoke<...>`
 - **Callers (1 across corpus):** `bingmaps!Bing::Maps::StreetsideMode::createCaptureDate`
 - **Signature:** `long __cdecl _o__wtol_l(const wchar_t* text, _locale_t locale)`
@@ -32992,7 +33062,7 @@ Converts the leading decimal integer in a wide string to a long. A null locale u
 | 1 | `locale` | `_locale_t` | `in, opt` | `8/4B` | Borrowed CRT locale. Pass null to select the current CRT locale for this call. |
 
 - **Returns:** Returns the parsed value and ignores trailing text. Zero can mean either zero or no conversion.
-- **Status and boundary behavior** An out-of-range magnitude can set errno to ERANGE. This entry has no end-pointer output.
+- **Status and boundary behavior** Out-of-range decimal integers saturated at the type limit with ERANGE. No digits produced zero without a range error. With a returning invalid-parameter handler, a null string produced one callback, zero and EINVAL.
 ```cpp
 const auto result = CbNt::Layers::UcrtBase::Invoke_o_wtol_l(L"12.5", nullptr).value();
 ```
@@ -33001,22 +33071,23 @@ const auto result = CbNt::Layers::UcrtBase::Invoke_o_wtol_l(L"12.5", nullptr).va
 
 **Kind:** `Function` | **Ordinal:** `1442` | **RVA:** `0x82D80` | **CC:** `cdecl` | **x86 stack:** `0B`
 
-Converts between numeric values (integers or IEEE-754 floats) and text strings. (OneCore isolated UCRT alias delegating directly to `ucrtbase!_wtoll`.)
+Converts the leading decimal integer in a wide string to a long long. Conversion uses the current CRT locale. The OneCore entry selects CRT state and dispatches to _wtoll on build 26340. Returns the parsed value and ignores trailing text. Zero can mean either zero or no conversion.
 
-- **Internal Behavior / Modes:** Straight-line execution (~11 decompiled lines, zero internal branches).
+- **Observed behavior:** The x64 and Win32 tests use the C locale by default, clear errno before each conversion and record the status, end position and output before the next call.
+- **Observed behavior:** On x64 build 26340 this entry shares RVA 0x82D80 with _o__wtoi64.
+- **Internal Behavior / Modes:** On build 26340, _o__wtoll(null input) returned 0, errno EINVAL, one invalid-parameter callback.; On build 26340, _o__wtoll("  -42!") returned -42, errno 0.; On build 26340, _o__wtoll("+17") returned 17, errno 0.; On build 26340, _o__wtoll("  +?") returned 0, errno 0.; On build 26340, _o__wtoll("0x2a") returned 0, errno 0.; On build 26340, _o__wtoll("9223372036854775807") returned 9223372036854775807, errno 0.; On build 26340, _o__wtoll("9223372036854775808!") returned 9223372036854775807, errno ERANGE.; On build 26340, _o__wtoll("-9223372036854775808") returned -9223372036854775808, errno 0.; On build 26340, _o__wtoll("-9223372036854775809!") returned -9223372036854775808, errno ERANGE..
 - **Direct Callees:** `ucrtbase!__crt_state_management::wrapped_invoke<...>`
 - **Callers (52 across corpus):** `admtmpl!ConvertToUInt64`, `appraiser!Windows::Compat::Appraiser::RegistryMarkerOutputter:`, `appraiser!Windows::Compat::Appraiser::StringUtilities::ParseIn`, `appxapplicabilityblob!sub_1800079D0`
-- **Signature:** `std::int64_t __cdecl _o__wtoll(const wchar_t* string)`
+- **Signature:** `long long __cdecl _o__wtoll(const wchar_t* text)`
 
 | # | Parameter | Type | Dir | Size (x64/x86) | Description |
 | ---: | :--- | :--- | :---: | :---: | :--- |
-| 0 | `string` | `const wchar_t*` | `in` | `8/4B` | Pointer to a null-terminated UTF-16LE wide string specifying string. |
+| 0 | `text` | `const wchar_t*` | `in` | `8/4B` | Null-terminated wide input. Leading white space and an optional sign precede the numeric prefix. |
 
-- **Returns:** Converted numeric value, buffer pointer, or `errno_t` for `*_s` variants.
-- **Possible Error / Status Codes:** `EINVAL`, `ERANGE`
+- **Returns:** Returns the parsed value and ignores trailing text. Zero can mean either zero or no conversion.
+- **Status and boundary behavior** Out-of-range decimal integers saturated at the type limit with ERANGE. No digits produced zero without a range error. With a returning invalid-parameter handler, a null string produced one callback, zero and EINVAL.
 ```cpp
-const auto res = CbNt::Layers::UcrtBase::Invoke_o_wtoll(L"");
-if (res.has_value()) { /* consume *res */ }
+const auto result = CbNt::Layers::UcrtBase::Invoke_o_wtoll(L"12.5").value();
 ```
 
 ### `ucrtbase!_o__wtoll_l`
@@ -33025,8 +33096,9 @@ if (res.has_value()) { /* consume *res */ }
 
 Converts the leading decimal integer in a wide string to a long long. A null locale uses the current CRT setting. The OneCore entry selects CRT state and dispatches to _wtoll_l on build 26340. Returns the parsed value and ignores trailing text. Zero can mean either zero or no conversion.
 
+- **Observed behavior:** The x64 and Win32 tests use the C locale by default, clear errno before each conversion and record the status, end position and output before the next call.
 - **Observed behavior:** On x64 build 26340 this entry shares RVA 0xBE930 with _o__wtoi64_l.
-- **Internal Behavior / Modes:** Returns the parsed value and ignores trailing text. Zero can mean either zero or no conversion.; An out-of-range magnitude can set errno to ERANGE. This entry has no end-pointer output..
+- **Internal Behavior / Modes:** On build 26340, _o__wtoll_l(null input, null locale (C)) returned 0, errno EINVAL, one invalid-parameter callback.; On build 26340, _o__wtoll_l("  -42!", null locale (C)) returned -42, errno 0.; On build 26340, _o__wtoll_l("+17", null locale (C)) returned 17, errno 0.; On build 26340, _o__wtoll_l("  +?", null locale (C)) returned 0, errno 0.; On build 26340, _o__wtoll_l("0x2a", null locale (C)) returned 0, errno 0.; On build 26340, _o__wtoll_l("9223372036854775807", null locale (C)) returned 9223372036854775807, errno 0.; On build 26340, _o__wtoll_l("9223372036854775808!", null locale (C)) returned 9223372036854775807, errno ERANGE.; On build 26340, _o__wtoll_l("-9223372036854775808", null locale (C)) returned -9223372036854775808, errno 0.; On build 26340, _o__wtoll_l("-9223372036854775809!", null locale (C)) returned -9223372036854775808, errno ERANGE.; On build 26340, _o__wtoll_l(null input, explicit de-DE) returned 0, errno EINVAL, one invalid-parameter callback.; On build 26340, _o__wtoll_l("  -42!", explicit de-DE) returned -42, errno 0.; On build 26340, _o__wtoll_l("+17", explicit de-DE) returned 17, errno 0.; On build 26340, _o__wtoll_l("  +?", explicit de-DE) returned 0, errno 0.; On build 26340, _o__wtoll_l("0x2a", explicit de-DE) returned 0, errno 0.; On build 26340, _o__wtoll_l("9223372036854775807", explicit de-DE) returned 9223372036854775807, errno 0.; On build 26340, _o__wtoll_l("9223372036854775808!", explicit de-DE) returned 9223372036854775807, errno ERANGE.; On build 26340, _o__wtoll_l("-9223372036854775808", explicit de-DE) returned -9223372036854775808, errno 0.; On build 26340, _o__wtoll_l("-9223372036854775809!", explicit de-DE) returned -9223372036854775808, errno ERANGE..
 - **Direct Callees:** `ucrtbase!__crt_state_management::wrapped_invoke<...>`
 - **Signature:** `long long __cdecl _o__wtoll_l(const wchar_t* text, _locale_t locale)`
 
@@ -33036,7 +33108,7 @@ Converts the leading decimal integer in a wide string to a long long. A null loc
 | 1 | `locale` | `_locale_t` | `in, opt` | `8/4B` | Borrowed CRT locale. Pass null to select the current CRT locale for this call. |
 
 - **Returns:** Returns the parsed value and ignores trailing text. Zero can mean either zero or no conversion.
-- **Status and boundary behavior** An out-of-range magnitude can set errno to ERANGE. This entry has no end-pointer output.
+- **Status and boundary behavior** Out-of-range decimal integers saturated at the type limit with ERANGE. No digits produced zero without a range error. With a returning invalid-parameter handler, a null string produced one callback, zero and EINVAL.
 ```cpp
 const auto result = CbNt::Layers::UcrtBase::Invoke_o_wtoll_l(L"12.5", nullptr).value();
 ```
@@ -33595,88 +33667,90 @@ const auto result = CbNt::Layers::UcrtBase::Invoke_o_atanhl(0.0).value();
 
 **Kind:** `Function` | **Ordinal:** `1470` | **RVA:** `0x88EB0` | **CC:** `cdecl` | **x86 stack:** `0B`
 
-Converts between numeric values (integers or IEEE-754 floats) and text strings. (OneCore isolated UCRT alias delegating directly to `ucrtbase!atof`.)
+Converts the leading floating-point number in a narrow string to a double. Conversion uses the current CRT locale. The OneCore entry selects CRT state and dispatches to atof on build 26340. Returns the parsed value and ignores trailing text. Zero can mean either zero or no conversion.
 
-- **Internal Behavior / Modes:** Straight-line execution (~10 decompiled lines, zero internal branches).
+- **Observed behavior:** The x64 and Win32 tests use the C locale by default, clear errno before each conversion and record the status, end position and output before the next call.
+- **Observed behavior:** The Learn page applies to the corresponding public CRT function. Microsoft Learn describes ERANGE for out-of-range input. With errno cleared, this exported entry left it at zero after both 1e9000 and -1e-9000 on x64 and Win32 on build 26340. The return values were positive infinity and negative zero. This observation is build-specific.
+- **Internal Behavior / Modes:** On build 26340, _o_atof(null input) returned 0, errno EINVAL, one invalid-parameter callback.; On build 26340, _o_atof(" -3.25x") returned -3.25, errno 0.; On build 26340, _o_atof("+25e-1!") returned 2.5, errno 0.; On build 26340, _o_atof("-0.5") returned -0.5, errno 0.; On build 26340, _o_atof("no digits") returned 0, errno 0.; On build 26340, _o_atof("12.5!") returned 12.5, errno 0.; On build 26340, _o_atof("1e9000!") returned infinity, errno 0.; On build 26340, _o_atof("-1e-9000!") returned -0, errno 0..
 - **Direct Callees:** `ucrtbase!__crt_state_management::wrapped_invoke<...>`
 - **Callers (27 across corpus):** `bingmaps!agg::svg::path_tokenizer::parse_number`, `bingmaps!MapControl::VectorCache::updateGridMapping`, `constraintindex.search!Microsoft::ISRC::OrderedAttribute<...>::AddConstrain`, `constraintindex.search!Microsoft::ISRC::OrderedAttributeBuilder<...>::AddOb`, `constraintindex.search!Microsoft::ISRC::OrderedAttribute<...>::GetValueRank`
-- **Signature:** `double __cdecl _o_atof(const char* string)`
+- **Signature:** `double __cdecl _o_atof(const char* text)`
 
 | # | Parameter | Type | Dir | Size (x64/x86) | Description |
 | ---: | :--- | :--- | :---: | :---: | :--- |
-| 0 | `string` | `const char*` | `in` | `8/4B` | Pointer to a null-terminated narrow/ANSI/UTF-8 string specifying string. |
+| 0 | `text` | `const char*` | `in` | `8/4B` | Null-terminated narrow input. Leading white space and an optional sign precede the numeric prefix. |
 
-- **Returns:** Converted numeric value, buffer pointer, or `errno_t` for `*_s` variants.
-- **Possible Error / Status Codes:** `EINVAL`, `ERANGE`
+- **Returns:** Returns the parsed value and ignores trailing text. Zero can mean either zero or no conversion.
+- **Status and boundary behavior** On build 26340 overflow produced positive infinity and negative underflow produced signed zero. Both calls left errno at zero. With a returning invalid-parameter handler, a null string produced one callback, zero and EINVAL.
 ```cpp
-const auto res = CbNt::Layers::UcrtBase::Invoke_o_atof("");
-if (res.has_value()) { /* consume *res */ }
+const auto result = CbNt::Layers::UcrtBase::Invoke_o_atof("12.5").value();
 ```
 
 ### `ucrtbase!_o_atoi`
 
 **Kind:** `Function` | **Ordinal:** `1471` | **RVA:** `0x87C00` | **CC:** `cdecl` | **x86 stack:** `0B`
 
-Converts between numeric values (integers or IEEE-754 floats) and text strings. (OneCore isolated UCRT alias delegating directly to `ucrtbase!atoi`.)
+Converts the leading decimal integer in a narrow string to an int. Conversion uses the current CRT locale. The OneCore entry selects CRT state and dispatches to atoi on build 26340. Returns the parsed value and ignores trailing text. Zero can mean either zero or no conversion.
 
-- **Internal Behavior / Modes:** Straight-line execution (~10 decompiled lines, zero internal branches).
+- **Observed behavior:** The x64 and Win32 tests use the C locale by default, clear errno before each conversion and record the status, end position and output before the next call.
+- **Internal Behavior / Modes:** On build 26340, _o_atoi(null input) returned 0, errno EINVAL, one invalid-parameter callback.; On build 26340, _o_atoi("  -42!") returned -42, errno 0.; On build 26340, _o_atoi("+17") returned 17, errno 0.; On build 26340, _o_atoi("  +?") returned 0, errno 0.; On build 26340, _o_atoi("0x2a") returned 0, errno 0.; On build 26340, _o_atoi("2147483647") returned 2147483647, errno 0.; On build 26340, _o_atoi("2147483648!") returned 2147483647, errno ERANGE.; On build 26340, _o_atoi("-2147483648") returned -2147483648, errno 0.; On build 26340, _o_atoi("-2147483649!") returned -2147483648, errno ERANGE..
 - **Direct Callees:** `ucrtbase!__crt_state_management::wrapped_invoke<...>`
 - **Callers (93 across corpus):** `adpsvc!sub_18002B7E0`, `agentgovernancecsp!flatbuffers::Parser::ParseArray`, `agentgovernancecsp!flatbuffers::Parser::ParseTable`, `agentgovernancecsp!flatbuffers::Parser::ParseVector`, `agentgovernancecsp!flatbuffers::`anonymous namespace'::compareFieldDefs`, `atmlib!DecodeInstanceName`
-- **Signature:** `std::int32_t __cdecl _o_atoi(const char* string)`
+- **Signature:** `int __cdecl _o_atoi(const char* text)`
 
 | # | Parameter | Type | Dir | Size (x64/x86) | Description |
 | ---: | :--- | :--- | :---: | :---: | :--- |
-| 0 | `string` | `const char*` | `in` | `8/4B` | Pointer to a null-terminated narrow/ANSI/UTF-8 string specifying string. |
+| 0 | `text` | `const char*` | `in` | `8/4B` | Null-terminated narrow input. Leading white space and an optional sign precede the numeric prefix. |
 
-- **Returns:** Converted numeric value, buffer pointer, or `errno_t` for `*_s` variants.
-- **Possible Error / Status Codes:** `EINVAL`, `ERANGE`
+- **Returns:** Returns the parsed value and ignores trailing text. Zero can mean either zero or no conversion.
+- **Status and boundary behavior** Out-of-range decimal integers saturated at the type limit with ERANGE. No digits produced zero without a range error. With a returning invalid-parameter handler, a null string produced one callback, zero and EINVAL.
 ```cpp
-const auto res = CbNt::Layers::UcrtBase::Invoke_o_atoi("");
-if (res.has_value() && (*res != 0)) { /* consume *res */ }
+const auto result = CbNt::Layers::UcrtBase::Invoke_o_atoi("12.5").value();
 ```
 
 ### `ucrtbase!_o_atol`
 
 **Kind:** `Function` | **Ordinal:** `1472` | **RVA:** `0x81E30` | **CC:** `cdecl` | **x86 stack:** `0B`
 
-Converts between numeric values (integers or IEEE-754 floats) and text strings. (OneCore isolated UCRT alias delegating directly to `ucrtbase!atol`.)
+Converts the leading decimal integer in a narrow string to a long. Conversion uses the current CRT locale. The OneCore entry selects CRT state and dispatches to atol on build 26340. Returns the parsed value and ignores trailing text. Zero can mean either zero or no conversion.
 
-- **Internal Behavior / Modes:** Straight-line execution (~10 decompiled lines, zero internal branches).
+- **Observed behavior:** The x64 and Win32 tests use the C locale by default, clear errno before each conversion and record the status, end position and output before the next call.
+- **Internal Behavior / Modes:** On build 26340, _o_atol(null input) returned 0, errno EINVAL, one invalid-parameter callback.; On build 26340, _o_atol("  -42!") returned -42, errno 0.; On build 26340, _o_atol("+17") returned 17, errno 0.; On build 26340, _o_atol("  +?") returned 0, errno 0.; On build 26340, _o_atol("0x2a") returned 0, errno 0.; On build 26340, _o_atol("2147483647") returned 2147483647, errno 0.; On build 26340, _o_atol("2147483648!") returned 2147483647, errno ERANGE.; On build 26340, _o_atol("-2147483648") returned -2147483648, errno 0.; On build 26340, _o_atol("-2147483649!") returned -2147483648, errno ERANGE..
 - **Direct Callees:** `ucrtbase!__crt_state_management::wrapped_invoke<...>`
 - **Callers (51 across corpus):** `bingmaps!cid_parser_new`, `bingmaps!t42_get_name_index`, `callbuttons!sub_1800075B0`, `constraintindex.search!Microsoft::ISRC::ConstraintIndexBuilder::Build`, `constraintindex.search!Microsoft::ISRC::StringAttributeBuilder::ExpandCanon`
-- **Signature:** `std::int32_t __cdecl _o_atol(const char* string)`
+- **Signature:** `long __cdecl _o_atol(const char* text)`
 
 | # | Parameter | Type | Dir | Size (x64/x86) | Description |
 | ---: | :--- | :--- | :---: | :---: | :--- |
-| 0 | `string` | `const char*` | `in` | `8/4B` | Pointer to a null-terminated narrow/ANSI/UTF-8 string specifying string. |
+| 0 | `text` | `const char*` | `in` | `8/4B` | Null-terminated narrow input. Leading white space and an optional sign precede the numeric prefix. |
 
-- **Returns:** Converted numeric value, buffer pointer, or `errno_t` for `*_s` variants.
-- **Possible Error / Status Codes:** `EINVAL`, `ERANGE`
+- **Returns:** Returns the parsed value and ignores trailing text. Zero can mean either zero or no conversion.
+- **Status and boundary behavior** Out-of-range decimal integers saturated at the type limit with ERANGE. No digits produced zero without a range error. With a returning invalid-parameter handler, a null string produced one callback, zero and EINVAL.
 ```cpp
-const auto res = CbNt::Layers::UcrtBase::Invoke_o_atol("");
-if (res.has_value() && (*res != 0)) { /* consume *res */ }
+const auto result = CbNt::Layers::UcrtBase::Invoke_o_atol("12.5").value();
 ```
 
 ### `ucrtbase!_o_atoll`
 
 **Kind:** `Function` | **Ordinal:** `1473` | **RVA:** `0xBA1D0` | **CC:** `cdecl` | **x86 stack:** `0B`
 
-Converts between numeric values (integers or IEEE-754 floats) and text strings. (OneCore isolated UCRT alias delegating directly to `ucrtbase!atoll`.)
+Converts the leading decimal integer in a narrow string to a long long. Conversion uses the current CRT locale. The OneCore entry selects CRT state and dispatches to atoll on build 26340. Returns the parsed value and ignores trailing text. Zero can mean either zero or no conversion.
 
-- **Internal Behavior / Modes:** Straight-line execution (~11 decompiled lines, zero internal branches).
+- **Observed behavior:** The x64 and Win32 tests use the C locale by default, clear errno before each conversion and record the status, end position and output before the next call.
+- **Observed behavior:** On x64 build 26340 this entry shares RVA 0xBA1D0 with _o__atoi64.
+- **Internal Behavior / Modes:** On build 26340, _o_atoll(null input) returned 0, errno EINVAL, one invalid-parameter callback.; On build 26340, _o_atoll("  -42!") returned -42, errno 0.; On build 26340, _o_atoll("+17") returned 17, errno 0.; On build 26340, _o_atoll("  +?") returned 0, errno 0.; On build 26340, _o_atoll("0x2a") returned 0, errno 0.; On build 26340, _o_atoll("9223372036854775807") returned 9223372036854775807, errno 0.; On build 26340, _o_atoll("9223372036854775808!") returned 9223372036854775807, errno ERANGE.; On build 26340, _o_atoll("-9223372036854775808") returned -9223372036854775808, errno 0.; On build 26340, _o_atoll("-9223372036854775809!") returned -9223372036854775808, errno ERANGE..
 - **Direct Callees:** `ucrtbase!__crt_state_management::wrapped_invoke<...>`
 - **Callers (10 across corpus):** `d3dcompiler_47!RootSignatureTokenizer::ToI32`, `d3dcompiler_47!RootSignatureTokenizer::ToU32`, `ssdpapi!GetMaxAgeFromCacheControl`, `ssdpsrv!GetMaxAgeFromCacheControl`, `wifidisplay!ReadULONG64FromCSV`, `windows.media!Windows::Media::Streaming::Adaptive::CMFHlsPlaylistP`
-- **Signature:** `std::int64_t __cdecl _o_atoll(const char* string)`
+- **Signature:** `long long __cdecl _o_atoll(const char* text)`
 
 | # | Parameter | Type | Dir | Size (x64/x86) | Description |
 | ---: | :--- | :--- | :---: | :---: | :--- |
-| 0 | `string` | `const char*` | `in` | `8/4B` | Pointer to a null-terminated narrow/ANSI/UTF-8 string specifying string. |
+| 0 | `text` | `const char*` | `in` | `8/4B` | Null-terminated narrow input. Leading white space and an optional sign precede the numeric prefix. |
 
-- **Returns:** Converted numeric value, buffer pointer, or `errno_t` for `*_s` variants.
-- **Possible Error / Status Codes:** `EINVAL`, `ERANGE`
+- **Returns:** Returns the parsed value and ignores trailing text. Zero can mean either zero or no conversion.
+- **Status and boundary behavior** Out-of-range decimal integers saturated at the type limit with ERANGE. No digits produced zero without a range error. With a returning invalid-parameter handler, a null string produced one callback, zero and EINVAL.
 ```cpp
-const auto res = CbNt::Layers::UcrtBase::Invoke_o_atoll("");
-if (res.has_value()) { /* consume *res */ }
+const auto result = CbNt::Layers::UcrtBase::Invoke_o_atoll("12.5").value();
 ```
 
 ### `ucrtbase!_o_bsearch`
@@ -38254,48 +38328,49 @@ if (res.has_value() && (*res != 0)) { /* consume *res */ }
 
 **Kind:** `Function` | **Ordinal:** `1680` | **RVA:** `0x81440` | **CC:** `cdecl` | **x86 stack:** `0B`
 
-Converts between numeric values (integers or IEEE-754 floats) and text strings. (OneCore isolated UCRT alias delegating directly to `ucrtbase!strtod`.)
+Parses the leading number in a narrow string as a double. The locale supplies the decimal separator. Conversion uses the current CRT locale. The OneCore entry selects CRT state and dispatches to strtod on build 26340. Returns the converted value or zero if no digits were converted. An end pointer can distinguish these cases.
 
-- **Internal Behavior / Modes:** Straight-line execution (~12 decompiled lines, zero internal branches).
+- **Observed behavior:** The x64 and Win32 tests use the C locale by default, clear errno before each conversion and record the status, end position and output before the next call.
+- **Observed behavior:** On x64 build 26340 this entry shares RVA 0x81440 with _o_strtold.
+- **Internal Behavior / Modes:** On build 26340, _o_strtod(null input, end omitted) returned 0, errno EINVAL, one invalid-parameter callback.; On build 26340, _o_strtod(" -3.25x", end at 6) returned -3.25, errno 0.; On build 26340, _o_strtod("+25e-1!", end at 6) returned 2.5, errno 0.; On build 26340, _o_strtod("-0.5", end omitted) returned -0.5, errno 0.; On build 26340, _o_strtod("no digits", end at 0) returned 0, errno 0.; On build 26340, _o_strtod("12.5!", end at 4) returned 12.5, errno 0.; On build 26340, _o_strtod("1e9000!", end at 6) returned infinity, errno ERANGE.; On build 26340, _o_strtod("-1e-9000!", end at 8) returned -0, errno ERANGE..
 - **Direct Callees:** `ucrtbase!__crt_state_management::wrapped_invoke<...>`
 - **Callers (66 across corpus):** `apmon!PrintCore::IppConfigCommon::GetMopriaCertifiedVersio`, `apmon!std::stod`, `audioeng!ModalFunctions::ParseCxNumbersIm`, `audioeng!ModalFunctions::ParseCxNumbersRe`, `cflapi!nlohmann::detail::lexer<nlohmann::basic_json<std::ma`, `cloudexperiencehostcommon!nlohmann::detail::lexer<nlohmann::basic_json<std::ma`
-- **Signature:** `double __cdecl _o_strtod(const char* string, char** endPtr)`
+- **Signature:** `double __cdecl _o_strtod(const char* text, char** end)`
 
 | # | Parameter | Type | Dir | Size (x64/x86) | Description |
 | ---: | :--- | :--- | :---: | :---: | :--- |
-| 0 | `string` | `const char*` | `in` | `8/4B` | Pointer to a null-terminated narrow/ANSI/UTF-8 string specifying string. |
-| 1 | `endPtr` | `char**` | `out` | `8/4B` | Address of a pointer variable (`char**`) that receives the returned end ptr. |
+| 0 | `text` | `const char*` | `in` | `8/4B` | Null-terminated narrow input. Leading white space and an optional sign precede the numeric prefix. |
+| 1 | `end` | `char**` | `out, opt` | `8/4B` | Optional output for the first unconsumed character, or the original input address if no number was found. |
 
-- **Returns:** Converted numeric value, buffer pointer, or `errno_t` for `*_s` variants.
-- **Possible Error / Status Codes:** `EINVAL`, `ERANGE`
+- **Returns:** Returns the converted value or zero if no digits were converted. An end pointer can distinguish these cases.
+- **Status and boundary behavior** On build 26340 overflow produced positive infinity and negative underflow produced signed zero. Both calls set errno to ERANGE. With a returning invalid-parameter handler, a null string produced one callback, zero and EINVAL.
 ```cpp
-char* endPtrOut = nullptr;
-const auto res = CbNt::Layers::UcrtBase::Invoke_o_strtod("", &endPtrOut);
-if (res.has_value()) { /* consume *res */ }
+char* end{};
+const auto result = CbNt::Layers::UcrtBase::Invoke_o_strtod("12.5", &end).value();
 ```
 
 ### `ucrtbase!_o_strtof`
 
 **Kind:** `Function` | **Ordinal:** `1681` | **RVA:** `0x963D0` | **CC:** `cdecl` | **x86 stack:** `0B`
 
-Converts between numeric values (integers or IEEE-754 floats) and text strings. (OneCore isolated UCRT alias delegating directly to `ucrtbase!strtof`.)
+Parses the leading number in a narrow string as a float. The locale supplies the decimal separator. Conversion uses the current CRT locale. The OneCore entry selects CRT state and dispatches to strtof on build 26340. Returns the converted value or zero if no digits were converted. An end pointer can distinguish these cases.
 
-- **Internal Behavior / Modes:** Straight-line execution (~11 decompiled lines, zero internal branches).
+- **Observed behavior:** The x64 and Win32 tests use the C locale by default, clear errno before each conversion and record the status, end position and output before the next call.
+- **Internal Behavior / Modes:** On build 26340, _o_strtof(null input, end omitted) returned 0, errno EINVAL, one invalid-parameter callback.; On build 26340, _o_strtof(" -3.25x", end at 6) returned -3.25, errno 0.; On build 26340, _o_strtof("+25e-1!", end at 6) returned 2.5, errno 0.; On build 26340, _o_strtof("-0.5", end omitted) returned -0.5, errno 0.; On build 26340, _o_strtof("no digits", end at 0) returned 0, errno 0.; On build 26340, _o_strtof("12.5!", end at 4) returned 12.5, errno 0.; On build 26340, _o_strtof("1e9000!", end at 6) returned infinity, errno ERANGE.; On build 26340, _o_strtof("-1e-9000!", end at 8) returned -0, errno ERANGE..
 - **Direct Callees:** `ucrtbase!__crt_state_management::wrapped_invoke<...>`
 - **Callers (15 across corpus):** `constraintindex.search!std::_Stofx_v3`, `directml!std::num_get<char,std::istreambuf_iterator<char,std:`, `directml!std::num_get<unsigned short,std::istreambuf_iterator`, `directml!std::num_get<wchar_t,std::istreambuf_iterator<wchar_`, `directml!strtof`, `msvcp_win!std::_Stofx_v3`
-- **Signature:** `float __cdecl _o_strtof(const char* string, char** endPtr)`
+- **Signature:** `float __cdecl _o_strtof(const char* text, char** end)`
 
 | # | Parameter | Type | Dir | Size (x64/x86) | Description |
 | ---: | :--- | :--- | :---: | :---: | :--- |
-| 0 | `string` | `const char*` | `in` | `8/4B` | Pointer to a null-terminated narrow/ANSI/UTF-8 string specifying string. |
-| 1 | `endPtr` | `char**` | `out` | `8/4B` | Address of a pointer variable (`char**`) that receives the returned end ptr. |
+| 0 | `text` | `const char*` | `in` | `8/4B` | Null-terminated narrow input. Leading white space and an optional sign precede the numeric prefix. |
+| 1 | `end` | `char**` | `out, opt` | `8/4B` | Optional output for the first unconsumed character, or the original input address if no number was found. |
 
-- **Returns:** Converted numeric value, buffer pointer, or `errno_t` for `*_s` variants.
-- **Possible Error / Status Codes:** `EINVAL`, `ERANGE`
+- **Returns:** Returns the converted value or zero if no digits were converted. An end pointer can distinguish these cases.
+- **Status and boundary behavior** On build 26340 overflow produced positive infinity and negative underflow produced signed zero. Both calls set errno to ERANGE. With a returning invalid-parameter handler, a null string produced one callback, zero and EINVAL.
 ```cpp
-char* endPtrOut = nullptr;
-const auto res = CbNt::Layers::UcrtBase::Invoke_o_strtof("", &endPtrOut);
-if (res.has_value()) { /* consume *res */ }
+char* end{};
+const auto result = CbNt::Layers::UcrtBase::Invoke_o_strtof("12.5", &end).value();
 ```
 
 ### `ucrtbase!_o_strtok`
@@ -38353,124 +38428,127 @@ if (res.has_value() && (*res != nullptr)) { /* consume *res */ }
 
 **Kind:** `Function` | **Ordinal:** `1684` | **RVA:** `0x7C470` | **CC:** `cdecl` | **x86 stack:** `0B`
 
-Converts between numeric values (integers or IEEE-754 floats) and text strings. (OneCore isolated UCRT alias delegating directly to `ucrtbase!strtol`.)
+Parses the leading number in a narrow string as a signed long. The radix selects the digit alphabet and optional base prefix. Conversion uses the current CRT locale. The OneCore entry selects CRT state and dispatches to strtol on build 26340. Returns the converted value or zero if no digits were converted. An end pointer can distinguish these cases.
 
-- **Internal Behavior / Modes:** Straight-line execution (~11 decompiled lines, zero internal branches).
+- **Observed behavior:** The x64 and Win32 tests use the C locale by default, clear errno before each conversion and record the status, end position and output before the next call.
+- **Internal Behavior / Modes:** On build 26340, _o_strtol(null input, end omitted, base 10) returned 0, errno EINVAL, one invalid-parameter callback.; On build 26340, _o_strtol("  -42!", end at 5, base 10) returned -42, errno 0.; On build 26340, _o_strtol("+17", end omitted, base 10) returned 17, errno 0.; On build 26340, _o_strtol("  +?", end at 0, base 10) returned 0, errno 0.; On build 26340, _o_strtol("0x2a", end at 1, base 10) returned 0, errno 0.; On build 26340, _o_strtol("2147483647", end at 10, base 10) returned 2147483647, errno 0.; On build 26340, _o_strtol("2147483648!", end at 10, base 10) returned 2147483647, errno ERANGE.; On build 26340, _o_strtol("-2147483648", end at 11, base 10) returned -2147483648, errno 0.; On build 26340, _o_strtol("-2147483649!", end at 11, base 10) returned -2147483648, errno ERANGE.; On build 26340, _o_strtol("0x2a!", end at 4, base 0) returned 42, errno 0.; On build 26340, _o_strtol("0778", end at 3, base 0) returned 63, errno 0.; On build 26340, _o_strtol("10Z", end at 2, base 0) returned 10, errno 0.; On build 26340, _o_strtol("+101?", end at 4, base 2) returned 5, errno 0.; On build 26340, _o_strtol("fF?", end omitted, base 16) returned 255, errno 0.; On build 26340, _o_strtol("Z!", end at 1, base 36) returned 35, errno 0.; On build 26340, _o_strtol("14", end at 0, base 1) returned 0, errno EINVAL, one invalid-parameter callback.; On build 26340, _o_strtol("14", end at 0, base 37) returned 0, errno EINVAL, one invalid-parameter callback..
 - **Direct Callees:** `ucrtbase!__crt_state_management::wrapped_invoke<...>`
 - **Callers (148 across corpus):** `aadauthhelper!CJSONLexer::ReadString`, `aadauthhelper!dsreg::CJSONLexer::ReadString`, `aadauthhelper!_o_strtol_0`, `aadcloudap!JsonUtil::GetJsonDecodedString`, `aadcloudap!CJSONLexer::ReadString`, `aadcloudap!dsreg::CJSONLexer::ReadString`
-- **Signature:** `std::int32_t __cdecl _o_strtol(const char* string, char** endPtr, std::int32_t radix)`
+- **Signature:** `long __cdecl _o_strtol(const char* text, char** end, int radix)`
 
 | # | Parameter | Type | Dir | Size (x64/x86) | Description |
 | ---: | :--- | :--- | :---: | :---: | :--- |
-| 0 | `string` | `const char*` | `in` | `8/4B` | Pointer to a null-terminated narrow/ANSI/UTF-8 string specifying string. |
-| 1 | `endPtr` | `char**` | `out` | `8/4B` | Address of a pointer variable (`char**`) that receives the returned end ptr. |
-| 2 | `radix` | `std::int32_t` | `in` | `4/4B` | Value parameter (`std::int32_t`) specifying radix. |
+| 0 | `text` | `const char*` | `in` | `8/4B` | Null-terminated narrow input. Leading white space and an optional sign precede the numeric prefix. |
+| 1 | `end` | `char**` | `out, opt` | `8/4B` | Optional output for the first unconsumed character, or the original input address if no number was found. |
+| 2 | `radix` | `int` | `in` | `4/4B` | Base from 2 through 36. Zero enables octal, decimal or hexadecimal prefix detection. |
 
-- **Returns:** Converted numeric value, buffer pointer, or `errno_t` for `*_s` variants.
-- **Possible Error / Status Codes:** `EINVAL`, `ERANGE`
+- **Returns:** Returns the converted value or zero if no digits were converted. An end pointer can distinguish these cases.
+- **Status and boundary behavior** Out-of-range input saturated at the type limit with ERANGE. Bases 1 and 37 returned zero, set EINVAL and wrote the original address to the supplied end pointer. With a returning invalid-parameter handler, a null string produced one callback, zero and EINVAL.
 ```cpp
-char* endPtrOut = nullptr;
-const auto res = CbNt::Layers::UcrtBase::Invoke_o_strtol("", &endPtrOut, 0);
-if (res.has_value() && (*res != 0)) { /* consume *res */ }
+char* end{};
+const auto result = CbNt::Layers::UcrtBase::Invoke_o_strtol("12.5", &end, 10).value();
 ```
 
 ### `ucrtbase!_o_strtold`
 
 **Kind:** `Function` | **Ordinal:** `1685` | **RVA:** `0x81440` | **CC:** `cdecl` | **x86 stack:** `0B`
 
-Converts between numeric values (integers or IEEE-754 floats) and text strings. (OneCore isolated UCRT alias delegating directly to `ucrtbase!strtold`.)
+Parses the leading number in a narrow string as a long double. The locale supplies the decimal separator. Conversion uses the current CRT locale. The OneCore entry selects CRT state and dispatches to strtold on build 26340. Returns the converted value or zero if no digits were converted. An end pointer can distinguish these cases.
 
-- **Internal Behavior / Modes:** Straight-line execution (~12 decompiled lines, zero internal branches).
+- **Observed behavior:** The x64 and Win32 tests use the C locale by default, clear errno before each conversion and record the status, end position and output before the next call.
+- **Observed behavior:** On x64 build 26340 this entry shares RVA 0x81440 with _o_strtod.
+- **Internal Behavior / Modes:** On build 26340, _o_strtold(null input, end omitted) returned 0, errno EINVAL, one invalid-parameter callback.; On build 26340, _o_strtold(" -3.25x", end at 6) returned -3.25, errno 0.; On build 26340, _o_strtold("+25e-1!", end at 6) returned 2.5, errno 0.; On build 26340, _o_strtold("-0.5", end omitted) returned -0.5, errno 0.; On build 26340, _o_strtold("no digits", end at 0) returned 0, errno 0.; On build 26340, _o_strtold("12.5!", end at 4) returned 12.5, errno 0.; On build 26340, _o_strtold("1e9000!", end at 6) returned infinity, errno ERANGE.; On build 26340, _o_strtold("-1e-9000!", end at 8) returned -0, errno ERANGE..
 - **Direct Callees:** `ucrtbase!__crt_state_management::wrapped_invoke<...>`
 - **Callers (66 across corpus):** `apmon!PrintCore::IppConfigCommon::GetMopriaCertifiedVersio`, `apmon!std::stod`, `audioeng!ModalFunctions::ParseCxNumbersIm`, `audioeng!ModalFunctions::ParseCxNumbersRe`, `cflapi!nlohmann::detail::lexer<nlohmann::basic_json<std::ma`, `cloudexperiencehostcommon!nlohmann::detail::lexer<nlohmann::basic_json<std::ma`
-- **Signature:** `double __cdecl _o_strtold(const char* string, char** endPtr)`
+- **Signature:** `long double __cdecl _o_strtold(const char* text, char** end)`
 
 | # | Parameter | Type | Dir | Size (x64/x86) | Description |
 | ---: | :--- | :--- | :---: | :---: | :--- |
-| 0 | `string` | `const char*` | `in` | `8/4B` | Pointer to a null-terminated narrow/ANSI/UTF-8 string specifying string. |
-| 1 | `endPtr` | `char**` | `out` | `8/4B` | Address of a pointer variable (`char**`) that receives the returned end ptr. |
+| 0 | `text` | `const char*` | `in` | `8/4B` | Null-terminated narrow input. Leading white space and an optional sign precede the numeric prefix. |
+| 1 | `end` | `char**` | `out, opt` | `8/4B` | Optional output for the first unconsumed character, or the original input address if no number was found. |
 
-- **Returns:** Converted numeric value, buffer pointer, or `errno_t` for `*_s` variants.
-- **Possible Error / Status Codes:** `EINVAL`, `ERANGE`
+- **Returns:** Returns the converted value or zero if no digits were converted. An end pointer can distinguish these cases.
+- **Status and boundary behavior** On build 26340 overflow produced positive infinity and negative underflow produced signed zero. Both calls set errno to ERANGE. With a returning invalid-parameter handler, a null string produced one callback, zero and EINVAL.
 ```cpp
-char* endPtrOut = nullptr;
-const auto res = CbNt::Layers::UcrtBase::Invoke_o_strtold("", &endPtrOut);
-if (res.has_value()) { /* consume *res */ }
+char* end{};
+const auto result = CbNt::Layers::UcrtBase::Invoke_o_strtold("12.5", &end).value();
 ```
 
 ### `ucrtbase!_o_strtoll`
 
 **Kind:** `Function` | **Ordinal:** `1686` | **RVA:** `0x8D3E0` | **CC:** `cdecl` | **x86 stack:** `0B`
 
-Converts between numeric values (integers or IEEE-754 floats) and text strings. (OneCore isolated UCRT alias delegating directly to `ucrtbase!strtoll`.)
+Parses the leading number in a narrow string as a signed long long. The radix selects the digit alphabet and optional base prefix. Conversion uses the current CRT locale. The OneCore entry selects CRT state and dispatches to strtoll on build 26340. Returns the converted value or zero if no digits were converted. An end pointer can distinguish these cases.
 
-- **Internal Behavior / Modes:** Straight-line execution (~12 decompiled lines, zero internal branches).
+- **Observed behavior:** The x64 and Win32 tests use the C locale by default, clear errno before each conversion and record the status, end position and output before the next call.
+- **Observed behavior:** On x64 build 26340 this entry shares RVA 0x8D3E0 with _o__strtoi64.
+- **Internal Behavior / Modes:** On build 26340, _o_strtoll(null input, end omitted, base 10) returned 0, errno EINVAL, one invalid-parameter callback.; On build 26340, _o_strtoll("  -42!", end at 5, base 10) returned -42, errno 0.; On build 26340, _o_strtoll("+17", end omitted, base 10) returned 17, errno 0.; On build 26340, _o_strtoll("  +?", end at 0, base 10) returned 0, errno 0.; On build 26340, _o_strtoll("0x2a", end at 1, base 10) returned 0, errno 0.; On build 26340, _o_strtoll("9223372036854775807", end at 19, base 10) returned 9223372036854775807, errno 0.; On build 26340, _o_strtoll("9223372036854775808!", end at 19, base 10) returned 9223372036854775807, errno ERANGE.; On build 26340, _o_strtoll("-9223372036854775808", end at 20, base 10) returned -9223372036854775808, errno 0.; On build 26340, _o_strtoll("-9223372036854775809!", end at 20, base 10) returned -9223372036854775808, errno ERANGE.; On build 26340, _o_strtoll("0x2a!", end at 4, base 0) returned 42, errno 0.; On build 26340, _o_strtoll("0778", end at 3, base 0) returned 63, errno 0.; On build 26340, _o_strtoll("10Z", end at 2, base 0) returned 10, errno 0.; On build 26340, _o_strtoll("+101?", end at 4, base 2) returned 5, errno 0.; On build 26340, _o_strtoll("fF?", end omitted, base 16) returned 255, errno 0.; On build 26340, _o_strtoll("Z!", end at 1, base 36) returned 35, errno 0.; On build 26340, _o_strtoll("14", end at 0, base 1) returned 0, errno EINVAL, one invalid-parameter callback.; On build 26340, _o_strtoll("14", end at 0, base 37) returned 0, errno EINVAL, one invalid-parameter callback..
 - **Direct Callees:** `ucrtbase!__crt_state_management::wrapped_invoke<...>`
 - **Callers (42 across corpus):** `cflapi!nlohmann::detail::lexer<nlohmann::basic_json<std::ma`, `cloudexperiencehostcommon!nlohmann::detail::lexer<nlohmann::basic_json<std::ma`, `cloudidwxhextension!nlohmann::detail::lexer<nlohmann::basic_json<std::ma`, `diagtrack!`Microsoft::Diagnostics::SqlConnection::GetCurrentUs`, `diagtrack!`Microsoft::Diagnostics::SqlConnection::UpdatePercen`, `diagtrack!Microsoft::Diagnostics::Utils::Json::ConvertJsonType`
-- **Signature:** `std::int64_t __cdecl _o_strtoll(const char* string, char** endPtr, std::int32_t radix)`
+- **Signature:** `long long __cdecl _o_strtoll(const char* text, char** end, int radix)`
 
 | # | Parameter | Type | Dir | Size (x64/x86) | Description |
 | ---: | :--- | :--- | :---: | :---: | :--- |
-| 0 | `string` | `const char*` | `in` | `8/4B` | Pointer to a null-terminated narrow/ANSI/UTF-8 string specifying string. |
-| 1 | `endPtr` | `char**` | `out` | `8/4B` | Address of a pointer variable (`char**`) that receives the returned end ptr. |
-| 2 | `radix` | `std::int32_t` | `in` | `4/4B` | Value parameter (`std::int32_t`) specifying radix. |
+| 0 | `text` | `const char*` | `in` | `8/4B` | Null-terminated narrow input. Leading white space and an optional sign precede the numeric prefix. |
+| 1 | `end` | `char**` | `out, opt` | `8/4B` | Optional output for the first unconsumed character, or the original input address if no number was found. |
+| 2 | `radix` | `int` | `in` | `4/4B` | Base from 2 through 36. Zero enables octal, decimal or hexadecimal prefix detection. |
 
-- **Returns:** Converted numeric value, buffer pointer, or `errno_t` for `*_s` variants.
-- **Possible Error / Status Codes:** `EINVAL`, `ERANGE`
+- **Returns:** Returns the converted value or zero if no digits were converted. An end pointer can distinguish these cases.
+- **Status and boundary behavior** Out-of-range input saturated at the type limit with ERANGE. Bases 1 and 37 returned zero, set EINVAL and wrote the original address to the supplied end pointer. With a returning invalid-parameter handler, a null string produced one callback, zero and EINVAL.
 ```cpp
-char* endPtrOut = nullptr;
-const auto res = CbNt::Layers::UcrtBase::Invoke_o_strtoll("", &endPtrOut, 0);
-if (res.has_value()) { /* consume *res */ }
+char* end{};
+const auto result = CbNt::Layers::UcrtBase::Invoke_o_strtoll("12.5", &end, 10).value();
 ```
 
 ### `ucrtbase!_o_strtoul`
 
 **Kind:** `Function` | **Ordinal:** `1687` | **RVA:** `0x86700` | **CC:** `cdecl` | **x86 stack:** `0B`
 
-Converts between numeric values (integers or IEEE-754 floats) and text strings. (OneCore isolated UCRT alias delegating directly to `ucrtbase!strtoul`.)
+Parses the leading number in a narrow string as a unsigned long. The radix selects the digit alphabet and optional base prefix. Conversion uses the current CRT locale. The OneCore entry selects CRT state and dispatches to strtoul on build 26340. Returns the converted value or zero if no digits were converted. An end pointer can distinguish these cases.
 
-- **Internal Behavior / Modes:** Straight-line execution (~11 decompiled lines, zero internal branches).
+- **Observed behavior:** The x64 and Win32 tests use the C locale by default, clear errno before each conversion and record the status, end position and output before the next call.
+- **Internal Behavior / Modes:** On build 26340, _o_strtoul(null input, end omitted, base 10) returned 0, errno EINVAL, one invalid-parameter callback.; On build 26340, _o_strtoul("  -42!", end at 5, base 10) returned 4294967254, errno 0.; On build 26340, _o_strtoul("+17", end omitted, base 10) returned 17, errno 0.; On build 26340, _o_strtoul("  +?", end at 0, base 10) returned 0, errno 0.; On build 26340, _o_strtoul("0x2a", end at 1, base 10) returned 0, errno 0.; On build 26340, _o_strtoul("4294967295", end at 10, base 10) returned 4294967295, errno 0.; On build 26340, _o_strtoul("4294967296!", end at 10, base 10) returned 4294967295, errno ERANGE.; On build 26340, _o_strtoul("0x2a!", end at 4, base 0) returned 42, errno 0.; On build 26340, _o_strtoul("0778", end at 3, base 0) returned 63, errno 0.; On build 26340, _o_strtoul("10Z", end at 2, base 0) returned 10, errno 0.; On build 26340, _o_strtoul("+101?", end at 4, base 2) returned 5, errno 0.; On build 26340, _o_strtoul("fF?", end omitted, base 16) returned 255, errno 0.; On build 26340, _o_strtoul("Z!", end at 1, base 36) returned 35, errno 0.; On build 26340, _o_strtoul("14", end at 0, base 1) returned 0, errno EINVAL, one invalid-parameter callback.; On build 26340, _o_strtoul("14", end at 0, base 37) returned 0, errno EINVAL, one invalid-parameter callback..
 - **Direct Callees:** `ucrtbase!__crt_state_management::wrapped_invoke<...>`
 - **Callers (102 across corpus):** `aboutsettingshandlers!sub_180045498`, `adpsvc!sub_180026ADC`, `archiveint!archive_compressor_xz_options`, `archiveint!archive_write_pax_options`, `archiveint!archive_write_zip_options`, `archiveint!xar_options`
-- **Signature:** `std::uint32_t __cdecl _o_strtoul(const char* string, char** endPtr, std::int32_t radix)`
+- **Signature:** `unsigned long __cdecl _o_strtoul(const char* text, char** end, int radix)`
 
 | # | Parameter | Type | Dir | Size (x64/x86) | Description |
 | ---: | :--- | :--- | :---: | :---: | :--- |
-| 0 | `string` | `const char*` | `in` | `8/4B` | Pointer to a null-terminated narrow/ANSI/UTF-8 string specifying string. |
-| 1 | `endPtr` | `char**` | `out` | `8/4B` | Address of a pointer variable (`char**`) that receives the returned end ptr. |
-| 2 | `radix` | `std::int32_t` | `in` | `4/4B` | Value parameter (`std::int32_t`) specifying radix. |
+| 0 | `text` | `const char*` | `in` | `8/4B` | Null-terminated narrow input. Leading white space and an optional sign precede the numeric prefix. |
+| 1 | `end` | `char**` | `out, opt` | `8/4B` | Optional output for the first unconsumed character, or the original input address if no number was found. |
+| 2 | `radix` | `int` | `in` | `4/4B` | Base from 2 through 36. Zero enables octal, decimal or hexadecimal prefix detection. |
 
-- **Returns:** Converted numeric value, buffer pointer, or `errno_t` for `*_s` variants.
-- **Possible Error / Status Codes:** `EINVAL`, `ERANGE`
+- **Returns:** Returns the converted value or zero if no digits were converted. An end pointer can distinguish these cases.
+- **Status and boundary behavior** Out-of-range input saturated at the type limit with ERANGE. Bases 1 and 37 returned zero, set EINVAL and wrote the original address to the supplied end pointer. With a returning invalid-parameter handler, a null string produced one callback, zero and EINVAL.
 ```cpp
-char* endPtrOut = nullptr;
-const auto res = CbNt::Layers::UcrtBase::Invoke_o_strtoul("", &endPtrOut, 0);
-if (res.has_value()) { /* consume *res */ }
+char* end{};
+const auto result = CbNt::Layers::UcrtBase::Invoke_o_strtoul("12.5", &end, 10).value();
 ```
 
 ### `ucrtbase!_o_strtoull`
 
 **Kind:** `Function` | **Ordinal:** `1688` | **RVA:** `0x7BB00` | **CC:** `cdecl` | **x86 stack:** `0B`
 
-Converts between numeric values (integers or IEEE-754 floats) and text strings. (OneCore isolated UCRT alias delegating directly to `ucrtbase!strtoull`.)
+Parses the leading number in a narrow string as a unsigned long long. The radix selects the digit alphabet and optional base prefix. Conversion uses the current CRT locale. The OneCore entry selects CRT state and dispatches to strtoull on build 26340. Returns the converted value or zero if no digits were converted. An end pointer can distinguish these cases.
 
-- **Internal Behavior / Modes:** Straight-line execution (~12 decompiled lines, zero internal branches).
+- **Observed behavior:** The x64 and Win32 tests use the C locale by default, clear errno before each conversion and record the status, end position and output before the next call.
+- **Observed behavior:** On x64 build 26340 this entry shares RVA 0x7BB00 with _o__strtoui64.
+- **Internal Behavior / Modes:** On build 26340, _o_strtoull(null input, end omitted, base 10) returned 0, errno EINVAL, one invalid-parameter callback.; On build 26340, _o_strtoull("  -42!", end at 5, base 10) returned 18446744073709551574, errno 0.; On build 26340, _o_strtoull("+17", end omitted, base 10) returned 17, errno 0.; On build 26340, _o_strtoull("  +?", end at 0, base 10) returned 0, errno 0.; On build 26340, _o_strtoull("0x2a", end at 1, base 10) returned 0, errno 0.; On build 26340, _o_strtoull("18446744073709551615", end at 20, base 10) returned 18446744073709551615, errno 0.; On build 26340, _o_strtoull("18446744073709551616!", end at 20, base 10) returned 18446744073709551615, errno ERANGE.; On build 26340, _o_strtoull("0x2a!", end at 4, base 0) returned 42, errno 0.; On build 26340, _o_strtoull("0778", end at 3, base 0) returned 63, errno 0.; On build 26340, _o_strtoull("10Z", end at 2, base 0) returned 10, errno 0.; On build 26340, _o_strtoull("+101?", end at 4, base 2) returned 5, errno 0.; On build 26340, _o_strtoull("fF?", end omitted, base 16) returned 255, errno 0.; On build 26340, _o_strtoull("Z!", end at 1, base 36) returned 35, errno 0.; On build 26340, _o_strtoull("14", end at 0, base 1) returned 0, errno EINVAL, one invalid-parameter callback.; On build 26340, _o_strtoull("14", end at 0, base 37) returned 0, errno EINVAL, one invalid-parameter callback..
 - **Direct Callees:** `ucrtbase!__crt_state_management::wrapped_invoke<...>`
 - **Callers (66 across corpus):** `apds!pfnopen`, `btagservice!ParseBase10Value<unsigned int>`, `cdp!cdp::ActivityManager::GetAllDataEncryptionKeys`, `cdp!cdp::ActivityManager::HandleActivities`, `cflapi!nlohmann::detail::lexer<nlohmann::basic_json<std::ma`, `cloudexperiencehostcommon!nlohmann::detail::lexer<nlohmann::basic_json<std::ma`
-- **Signature:** `std::uint64_t __cdecl _o_strtoull(const char* string, char** endPtr, std::int32_t radix)`
+- **Signature:** `unsigned long long __cdecl _o_strtoull(const char* text, char** end, int radix)`
 
 | # | Parameter | Type | Dir | Size (x64/x86) | Description |
 | ---: | :--- | :--- | :---: | :---: | :--- |
-| 0 | `string` | `const char*` | `in` | `8/4B` | Pointer to a null-terminated narrow/ANSI/UTF-8 string specifying string. |
-| 1 | `endPtr` | `char**` | `out` | `8/4B` | Address of a pointer variable (`char**`) that receives the returned end ptr. |
-| 2 | `radix` | `std::int32_t` | `in` | `4/4B` | Value parameter (`std::int32_t`) specifying radix. |
+| 0 | `text` | `const char*` | `in` | `8/4B` | Null-terminated narrow input. Leading white space and an optional sign precede the numeric prefix. |
+| 1 | `end` | `char**` | `out, opt` | `8/4B` | Optional output for the first unconsumed character, or the original input address if no number was found. |
+| 2 | `radix` | `int` | `in` | `4/4B` | Base from 2 through 36. Zero enables octal, decimal or hexadecimal prefix detection. |
 
-- **Returns:** Converted numeric value, buffer pointer, or `errno_t` for `*_s` variants.
-- **Possible Error / Status Codes:** `EINVAL`, `ERANGE`
+- **Returns:** Returns the converted value or zero if no digits were converted. An end pointer can distinguish these cases.
+- **Status and boundary behavior** Out-of-range input saturated at the type limit with ERANGE. Bases 1 and 37 returned zero, set EINVAL and wrote the original address to the supplied end pointer. With a returning invalid-parameter handler, a null string produced one callback, zero and EINVAL.
 ```cpp
-char* endPtrOut = nullptr;
-const auto res = CbNt::Layers::UcrtBase::Invoke_o_strtoull("", &endPtrOut, 0);
-if (res.has_value()) { /* consume *res */ }
+char* end{};
+const auto result = CbNt::Layers::UcrtBase::Invoke_o_strtoull("12.5", &end, 10).value();
 ```
 
 ### `ucrtbase!_o_system`
@@ -39133,48 +39211,49 @@ if (res.has_value() && (*res != 0)) { /* consume *res */ }
 
 **Kind:** `Function` | **Ordinal:** `1717` | **RVA:** `0x91720` | **CC:** `cdecl` | **x86 stack:** `0B`
 
-Converts between numeric values (integers or IEEE-754 floats) and text strings. (OneCore isolated UCRT alias delegating directly to `ucrtbase!wcstod`.)
+Parses the leading number in a wide string as a double. The locale supplies the decimal separator. Conversion uses the current CRT locale. The OneCore entry selects CRT state and dispatches to wcstod on build 26340. Returns the converted value or zero if no digits were converted. An end pointer can distinguish these cases.
 
-- **Internal Behavior / Modes:** Straight-line execution (~12 decompiled lines, zero internal branches).
+- **Observed behavior:** The x64 and Win32 tests use the C locale by default, clear errno before each conversion and record the status, end position and output before the next call.
+- **Observed behavior:** On x64 build 26340 this entry shares RVA 0x91720 with _o_wcstold.
+- **Internal Behavior / Modes:** On build 26340, _o_wcstod(null input, end omitted) returned 0, errno EINVAL, one invalid-parameter callback.; On build 26340, _o_wcstod(" -3.25x", end at 6) returned -3.25, errno 0.; On build 26340, _o_wcstod("+25e-1!", end at 6) returned 2.5, errno 0.; On build 26340, _o_wcstod("-0.5", end omitted) returned -0.5, errno 0.; On build 26340, _o_wcstod("no digits", end at 0) returned 0, errno 0.; On build 26340, _o_wcstod("12.5!", end at 4) returned 12.5, errno 0.; On build 26340, _o_wcstod("1e9000!", end at 6) returned infinity, errno ERANGE.; On build 26340, _o_wcstod("-1e-9000!", end at 8) returned -0, errno ERANGE..
 - **Direct Callees:** `ucrtbase!__crt_state_management::wrapped_invoke<...>`
 - **Callers (96 across corpus):** `acmigration!AppCompatUtility::CompareStrEx`, `acmigration!ThrottlingMatchingPlugin`, `apmon!Ncd::NBidi::TSchemaValue::SetResponseData`, `bingmaps!MapControl::LocaleMapConfiguration::convert`, `bingmaps!Json::OurReader::decodeDouble`
-- **Signature:** `double __cdecl _o_wcstod(const wchar_t* string, wchar_t** endPtr)`
+- **Signature:** `double __cdecl _o_wcstod(const wchar_t* text, wchar_t** end)`
 
 | # | Parameter | Type | Dir | Size (x64/x86) | Description |
 | ---: | :--- | :--- | :---: | :---: | :--- |
-| 0 | `string` | `const wchar_t*` | `in` | `8/4B` | Pointer to a null-terminated UTF-16LE wide string specifying string. |
-| 1 | `endPtr` | `wchar_t**` | `out` | `8/4B` | Address of a pointer variable (`wchar_t**`) that receives the returned end ptr. |
+| 0 | `text` | `const wchar_t*` | `in` | `8/4B` | Null-terminated wide input. Leading white space and an optional sign precede the numeric prefix. |
+| 1 | `end` | `wchar_t**` | `out, opt` | `8/4B` | Optional output for the first unconsumed character, or the original input address if no number was found. |
 
-- **Returns:** Converted numeric value, buffer pointer, or `errno_t` for `*_s` variants.
-- **Possible Error / Status Codes:** `EINVAL`, `ERANGE`
+- **Returns:** Returns the converted value or zero if no digits were converted. An end pointer can distinguish these cases.
+- **Status and boundary behavior** On build 26340 overflow produced positive infinity and negative underflow produced signed zero. Both calls set errno to ERANGE. With a returning invalid-parameter handler, a null string produced one callback, zero and EINVAL.
 ```cpp
-wchar_t* endPtrOut = nullptr;
-const auto res = CbNt::Layers::UcrtBase::Invoke_o_wcstod(L"", &endPtrOut);
-if (res.has_value()) { /* consume *res */ }
+wchar_t* end{};
+const auto result = CbNt::Layers::UcrtBase::Invoke_o_wcstod(L"12.5", &end).value();
 ```
 
 ### `ucrtbase!_o_wcstof`
 
 **Kind:** `Function` | **Ordinal:** `1718` | **RVA:** `0x8CE20` | **CC:** `cdecl` | **x86 stack:** `0B`
 
-Converts between numeric values (integers or IEEE-754 floats) and text strings. (OneCore isolated UCRT alias delegating directly to `ucrtbase!wcstof`.)
+Parses the leading number in a wide string as a float. The locale supplies the decimal separator. Conversion uses the current CRT locale. The OneCore entry selects CRT state and dispatches to wcstof on build 26340. Returns the converted value or zero if no digits were converted. An end pointer can distinguish these cases.
 
-- **Internal Behavior / Modes:** Straight-line execution (~11 decompiled lines, zero internal branches).
+- **Observed behavior:** The x64 and Win32 tests use the C locale by default, clear errno before each conversion and record the status, end position and output before the next call.
+- **Internal Behavior / Modes:** On build 26340, _o_wcstof(null input, end omitted) returned 0, errno EINVAL, one invalid-parameter callback.; On build 26340, _o_wcstof(" -3.25x", end at 6) returned -3.25, errno 0.; On build 26340, _o_wcstof("+25e-1!", end at 6) returned 2.5, errno 0.; On build 26340, _o_wcstof("-0.5", end omitted) returned -0.5, errno 0.; On build 26340, _o_wcstof("no digits", end at 0) returned 0, errno 0.; On build 26340, _o_wcstof("12.5!", end at 4) returned 12.5, errno 0.; On build 26340, _o_wcstof("1e9000!", end at 6) returned infinity, errno ERANGE.; On build 26340, _o_wcstof("-1e-9000!", end at 8) returned -0, errno ERANGE..
 - **Direct Callees:** `ucrtbase!__crt_state_management::wrapped_invoke<...>`
 - **Callers (6 across corpus):** `coremas!std::stof`, `dmosconfig!sub_1800DFF18`, `microsoft.graphics.display.displayenhancementservice!std::stof`, `windows.graphics.display.displayenhancementoverride!std::stof`, `windows.internal.devices.lights.backlightserver!sub_18002A390`, `windows.internal.shellcommon!sub_18005CB90`
-- **Signature:** `float __cdecl _o_wcstof(const wchar_t* string, wchar_t** endPtr)`
+- **Signature:** `float __cdecl _o_wcstof(const wchar_t* text, wchar_t** end)`
 
 | # | Parameter | Type | Dir | Size (x64/x86) | Description |
 | ---: | :--- | :--- | :---: | :---: | :--- |
-| 0 | `string` | `const wchar_t*` | `in` | `8/4B` | Pointer to a null-terminated UTF-16LE wide string specifying string. |
-| 1 | `endPtr` | `wchar_t**` | `out` | `8/4B` | Address of a pointer variable (`wchar_t**`) that receives the returned end ptr. |
+| 0 | `text` | `const wchar_t*` | `in` | `8/4B` | Null-terminated wide input. Leading white space and an optional sign precede the numeric prefix. |
+| 1 | `end` | `wchar_t**` | `out, opt` | `8/4B` | Optional output for the first unconsumed character, or the original input address if no number was found. |
 
-- **Returns:** Converted numeric value, buffer pointer, or `errno_t` for `*_s` variants.
-- **Possible Error / Status Codes:** `EINVAL`, `ERANGE`
+- **Returns:** Returns the converted value or zero if no digits were converted. An end pointer can distinguish these cases.
+- **Status and boundary behavior** On build 26340 overflow produced positive infinity and negative underflow produced signed zero. Both calls set errno to ERANGE. With a returning invalid-parameter handler, a null string produced one callback, zero and EINVAL.
 ```cpp
-wchar_t* endPtrOut = nullptr;
-const auto res = CbNt::Layers::UcrtBase::Invoke_o_wcstof(L"", &endPtrOut);
-if (res.has_value()) { /* consume *res */ }
+wchar_t* end{};
+const auto result = CbNt::Layers::UcrtBase::Invoke_o_wcstof(L"12.5", &end).value();
 ```
 
 ### `ucrtbase!_o_wcstok`
@@ -39234,74 +39313,76 @@ if (res.has_value() && (*res != nullptr)) { /* consume *res */ }
 
 **Kind:** `Function` | **Ordinal:** `1721` | **RVA:** `0x7FB10` | **CC:** `cdecl` | **x86 stack:** `0B`
 
-Converts between numeric values (integers or IEEE-754 floats) and text strings. (OneCore isolated UCRT alias delegating directly to `ucrtbase!wcstol`.)
+Parses the leading number in a wide string as a signed long. The radix selects the digit alphabet and optional base prefix. Conversion uses the current CRT locale. The OneCore entry selects CRT state and dispatches to wcstol on build 26340. Returns the converted value or zero if no digits were converted. An end pointer can distinguish these cases.
 
-- **Internal Behavior / Modes:** Straight-line execution (~11 decompiled lines, zero internal branches).
+- **Observed behavior:** The x64 and Win32 tests use the C locale by default, clear errno before each conversion and record the status, end position and output before the next call.
+- **Internal Behavior / Modes:** On build 26340, _o_wcstol(null input, end omitted, base 10) returned 0, errno EINVAL, one invalid-parameter callback.; On build 26340, _o_wcstol("  -42!", end at 5, base 10) returned -42, errno 0.; On build 26340, _o_wcstol("+17", end omitted, base 10) returned 17, errno 0.; On build 26340, _o_wcstol("  +?", end at 0, base 10) returned 0, errno 0.; On build 26340, _o_wcstol("0x2a", end at 1, base 10) returned 0, errno 0.; On build 26340, _o_wcstol("2147483647", end at 10, base 10) returned 2147483647, errno 0.; On build 26340, _o_wcstol("2147483648!", end at 10, base 10) returned 2147483647, errno ERANGE.; On build 26340, _o_wcstol("-2147483648", end at 11, base 10) returned -2147483648, errno 0.; On build 26340, _o_wcstol("-2147483649!", end at 11, base 10) returned -2147483648, errno ERANGE.; On build 26340, _o_wcstol("0x2a!", end at 4, base 0) returned 42, errno 0.; On build 26340, _o_wcstol("0778", end at 3, base 0) returned 63, errno 0.; On build 26340, _o_wcstol("10Z", end at 2, base 0) returned 10, errno 0.; On build 26340, _o_wcstol("+101?", end at 4, base 2) returned 5, errno 0.; On build 26340, _o_wcstol("fF?", end omitted, base 16) returned 255, errno 0.; On build 26340, _o_wcstol("Z!", end at 1, base 36) returned 35, errno 0.; On build 26340, _o_wcstol("14", end at 0, base 1) returned 0, errno EINVAL, one invalid-parameter callback.; On build 26340, _o_wcstol("14", end at 0, base 37) returned 0, errno EINVAL, one invalid-parameter callback..
 - **Direct Callees:** `ucrtbase!__crt_state_management::wrapped_invoke<...>`
 - **Callers (310 across corpus):** `aboutsettingshandlers!sub_180072448`, `aemarebackup!Windows::Compat::Inventory::MareApplication::Retriev`, `agentactivationruntime!Microsoft::VoiceAgentServices::SignalDetectionConfig`, `agentactivationruntime!std::stoi`, `agentactivationruntimewindows!std::stoi`, `apisampling!sul::file_time::from_string<unsigned short>`
-- **Signature:** `std::int32_t __cdecl _o_wcstol(const wchar_t* string, wchar_t** endPtr, std::int32_t radix)`
+- **Signature:** `long __cdecl _o_wcstol(const wchar_t* text, wchar_t** end, int radix)`
 
 | # | Parameter | Type | Dir | Size (x64/x86) | Description |
 | ---: | :--- | :--- | :---: | :---: | :--- |
-| 0 | `string` | `const wchar_t*` | `in` | `8/4B` | Pointer to a null-terminated UTF-16LE wide string specifying string. |
-| 1 | `endPtr` | `wchar_t**` | `out` | `8/4B` | Address of a pointer variable (`wchar_t**`) that receives the returned end ptr. |
-| 2 | `radix` | `std::int32_t` | `in` | `4/4B` | Value parameter (`std::int32_t`) specifying radix. |
+| 0 | `text` | `const wchar_t*` | `in` | `8/4B` | Null-terminated wide input. Leading white space and an optional sign precede the numeric prefix. |
+| 1 | `end` | `wchar_t**` | `out, opt` | `8/4B` | Optional output for the first unconsumed character, or the original input address if no number was found. |
+| 2 | `radix` | `int` | `in` | `4/4B` | Base from 2 through 36. Zero enables octal, decimal or hexadecimal prefix detection. |
 
-- **Returns:** Converted numeric value, buffer pointer, or `errno_t` for `*_s` variants.
-- **Possible Error / Status Codes:** `EINVAL`, `ERANGE`
+- **Returns:** Returns the converted value or zero if no digits were converted. An end pointer can distinguish these cases.
+- **Status and boundary behavior** Out-of-range input saturated at the type limit with ERANGE. Bases 1 and 37 returned zero, set EINVAL and wrote the original address to the supplied end pointer. With a returning invalid-parameter handler, a null string produced one callback, zero and EINVAL.
 ```cpp
-wchar_t* endPtrOut = nullptr;
-const auto res = CbNt::Layers::UcrtBase::Invoke_o_wcstol(L"", &endPtrOut, 0);
-if (res.has_value() && (*res != 0)) { /* consume *res */ }
+wchar_t* end{};
+const auto result = CbNt::Layers::UcrtBase::Invoke_o_wcstol(L"12.5", &end, 10).value();
 ```
 
 ### `ucrtbase!_o_wcstold`
 
 **Kind:** `Function` | **Ordinal:** `1722` | **RVA:** `0x91720` | **CC:** `cdecl` | **x86 stack:** `0B`
 
-Converts between numeric values (integers or IEEE-754 floats) and text strings. (OneCore isolated UCRT alias delegating directly to `ucrtbase!wcstold`.)
+Parses the leading number in a wide string as a long double. The locale supplies the decimal separator. Conversion uses the current CRT locale. The OneCore entry selects CRT state and dispatches to wcstold on build 26340. Returns the converted value or zero if no digits were converted. An end pointer can distinguish these cases.
 
-- **Internal Behavior / Modes:** Straight-line execution (~12 decompiled lines, zero internal branches).
+- **Observed behavior:** The x64 and Win32 tests use the C locale by default, clear errno before each conversion and record the status, end position and output before the next call.
+- **Observed behavior:** On x64 build 26340 this entry shares RVA 0x91720 with _o_wcstod.
+- **Internal Behavior / Modes:** On build 26340, _o_wcstold(null input, end omitted) returned 0, errno EINVAL, one invalid-parameter callback.; On build 26340, _o_wcstold(" -3.25x", end at 6) returned -3.25, errno 0.; On build 26340, _o_wcstold("+25e-1!", end at 6) returned 2.5, errno 0.; On build 26340, _o_wcstold("-0.5", end omitted) returned -0.5, errno 0.; On build 26340, _o_wcstold("no digits", end at 0) returned 0, errno 0.; On build 26340, _o_wcstold("12.5!", end at 4) returned 12.5, errno 0.; On build 26340, _o_wcstold("1e9000!", end at 6) returned infinity, errno ERANGE.; On build 26340, _o_wcstold("-1e-9000!", end at 8) returned -0, errno ERANGE..
 - **Direct Callees:** `ucrtbase!__crt_state_management::wrapped_invoke<...>`
 - **Callers (96 across corpus):** `acmigration!AppCompatUtility::CompareStrEx`, `acmigration!ThrottlingMatchingPlugin`, `apmon!Ncd::NBidi::TSchemaValue::SetResponseData`, `bingmaps!MapControl::LocaleMapConfiguration::convert`, `bingmaps!Json::OurReader::decodeDouble`
-- **Signature:** `double __cdecl _o_wcstold(const wchar_t* string, wchar_t** endPtr)`
+- **Signature:** `long double __cdecl _o_wcstold(const wchar_t* text, wchar_t** end)`
 
 | # | Parameter | Type | Dir | Size (x64/x86) | Description |
 | ---: | :--- | :--- | :---: | :---: | :--- |
-| 0 | `string` | `const wchar_t*` | `in` | `8/4B` | Pointer to a null-terminated UTF-16LE wide string specifying string. |
-| 1 | `endPtr` | `wchar_t**` | `out` | `8/4B` | Address of a pointer variable (`wchar_t**`) that receives the returned end ptr. |
+| 0 | `text` | `const wchar_t*` | `in` | `8/4B` | Null-terminated wide input. Leading white space and an optional sign precede the numeric prefix. |
+| 1 | `end` | `wchar_t**` | `out, opt` | `8/4B` | Optional output for the first unconsumed character, or the original input address if no number was found. |
 
-- **Returns:** Converted numeric value, buffer pointer, or `errno_t` for `*_s` variants.
-- **Possible Error / Status Codes:** `EINVAL`, `ERANGE`
+- **Returns:** Returns the converted value or zero if no digits were converted. An end pointer can distinguish these cases.
+- **Status and boundary behavior** On build 26340 overflow produced positive infinity and negative underflow produced signed zero. Both calls set errno to ERANGE. With a returning invalid-parameter handler, a null string produced one callback, zero and EINVAL.
 ```cpp
-wchar_t* endPtrOut = nullptr;
-const auto res = CbNt::Layers::UcrtBase::Invoke_o_wcstold(L"", &endPtrOut);
-if (res.has_value()) { /* consume *res */ }
+wchar_t* end{};
+const auto result = CbNt::Layers::UcrtBase::Invoke_o_wcstold(L"12.5", &end).value();
 ```
 
 ### `ucrtbase!_o_wcstoll`
 
 **Kind:** `Function` | **Ordinal:** `1723` | **RVA:** `0x79E40` | **CC:** `cdecl` | **x86 stack:** `0B`
 
-Converts between numeric values (integers or IEEE-754 floats) and text strings. (OneCore isolated UCRT alias delegating directly to `ucrtbase!wcstoll`.)
+Parses the leading number in a wide string as a signed long long. The radix selects the digit alphabet and optional base prefix. Conversion uses the current CRT locale. The OneCore entry selects CRT state and dispatches to wcstoll on build 26340. Returns the converted value or zero if no digits were converted. An end pointer can distinguish these cases.
 
-- **Internal Behavior / Modes:** Straight-line execution (~12 decompiled lines, zero internal branches).
+- **Observed behavior:** The x64 and Win32 tests use the C locale by default, clear errno before each conversion and record the status, end position and output before the next call.
+- **Observed behavior:** On x64 build 26340 this entry shares RVA 0x79E40 with _o__wcstoi64.
+- **Internal Behavior / Modes:** On build 26340, _o_wcstoll(null input, end omitted, base 10) returned 0, errno EINVAL, one invalid-parameter callback.; On build 26340, _o_wcstoll("  -42!", end at 5, base 10) returned -42, errno 0.; On build 26340, _o_wcstoll("+17", end omitted, base 10) returned 17, errno 0.; On build 26340, _o_wcstoll("  +?", end at 0, base 10) returned 0, errno 0.; On build 26340, _o_wcstoll("0x2a", end at 1, base 10) returned 0, errno 0.; On build 26340, _o_wcstoll("9223372036854775807", end at 19, base 10) returned 9223372036854775807, errno 0.; On build 26340, _o_wcstoll("9223372036854775808!", end at 19, base 10) returned 9223372036854775807, errno ERANGE.; On build 26340, _o_wcstoll("-9223372036854775808", end at 20, base 10) returned -9223372036854775808, errno 0.; On build 26340, _o_wcstoll("-9223372036854775809!", end at 20, base 10) returned -9223372036854775808, errno ERANGE.; On build 26340, _o_wcstoll("0x2a!", end at 4, base 0) returned 42, errno 0.; On build 26340, _o_wcstoll("0778", end at 3, base 0) returned 63, errno 0.; On build 26340, _o_wcstoll("10Z", end at 2, base 0) returned 10, errno 0.; On build 26340, _o_wcstoll("+101?", end at 4, base 2) returned 5, errno 0.; On build 26340, _o_wcstoll("fF?", end omitted, base 16) returned 255, errno 0.; On build 26340, _o_wcstoll("Z!", end at 1, base 36) returned 35, errno 0.; On build 26340, _o_wcstoll("14", end at 0, base 1) returned 0, errno EINVAL, one invalid-parameter callback.; On build 26340, _o_wcstoll("14", end at 0, base 37) returned 0, errno EINVAL, one invalid-parameter callback..
 - **Direct Callees:** `ucrtbase!__crt_state_management::wrapped_invoke<...>`
 - **Callers (81 across corpus):** `appxdeploymentextensions.desktop!sub_1800CF84C`, `assignedaccessmanagersvc!sub_1800448F4`, `audiohandlers!sub_180077FF8`, `bingmaps!XMLHTTPRequest2Callback::OnHeadersAvailable`, `bingmaps!MapControl::MapLabelDataElement::extractEntityId`, `bingmaps!Pal::NetworkResponse::getDateFromCacheControlHttpHea`
-- **Signature:** `std::int64_t __cdecl _o_wcstoll(const wchar_t* string, wchar_t** endPtr, std::int32_t radix)`
+- **Signature:** `long long __cdecl _o_wcstoll(const wchar_t* text, wchar_t** end, int radix)`
 
 | # | Parameter | Type | Dir | Size (x64/x86) | Description |
 | ---: | :--- | :--- | :---: | :---: | :--- |
-| 0 | `string` | `const wchar_t*` | `in` | `8/4B` | Pointer to a null-terminated UTF-16LE wide string specifying string. |
-| 1 | `endPtr` | `wchar_t**` | `out` | `8/4B` | Address of a pointer variable (`wchar_t**`) that receives the returned end ptr. |
-| 2 | `radix` | `std::int32_t` | `in` | `4/4B` | Value parameter (`std::int32_t`) specifying radix. |
+| 0 | `text` | `const wchar_t*` | `in` | `8/4B` | Null-terminated wide input. Leading white space and an optional sign precede the numeric prefix. |
+| 1 | `end` | `wchar_t**` | `out, opt` | `8/4B` | Optional output for the first unconsumed character, or the original input address if no number was found. |
+| 2 | `radix` | `int` | `in` | `4/4B` | Base from 2 through 36. Zero enables octal, decimal or hexadecimal prefix detection. |
 
-- **Returns:** Converted numeric value, buffer pointer, or `errno_t` for `*_s` variants.
-- **Possible Error / Status Codes:** `EINVAL`, `ERANGE`
+- **Returns:** Returns the converted value or zero if no digits were converted. An end pointer can distinguish these cases.
+- **Status and boundary behavior** Out-of-range input saturated at the type limit with ERANGE. Bases 1 and 37 returned zero, set EINVAL and wrote the original address to the supplied end pointer. With a returning invalid-parameter handler, a null string produced one callback, zero and EINVAL.
 ```cpp
-wchar_t* endPtrOut = nullptr;
-const auto res = CbNt::Layers::UcrtBase::Invoke_o_wcstoll(L"", &endPtrOut, 0);
-if (res.has_value()) { /* consume *res */ }
+wchar_t* end{};
+const auto result = CbNt::Layers::UcrtBase::Invoke_o_wcstoll(L"12.5", &end, 10).value();
 ```
 
 ### `ucrtbase!_o_wcstombs`
@@ -39361,50 +39442,51 @@ if (res.has_value() && (*res != 0)) { /* consume *res */ }
 
 **Kind:** `Function` | **Ordinal:** `1726` | **RVA:** `0x75B60` | **CC:** `cdecl` | **x86 stack:** `0B`
 
-Converts between numeric values (integers or IEEE-754 floats) and text strings. (OneCore isolated UCRT alias delegating directly to `ucrtbase!wcstoul`.)
+Parses the leading number in a wide string as a unsigned long. The radix selects the digit alphabet and optional base prefix. Conversion uses the current CRT locale. The OneCore entry selects CRT state and dispatches to wcstoul on build 26340. Returns the converted value or zero if no digits were converted. An end pointer can distinguish these cases.
 
-- **Internal Behavior / Modes:** Straight-line execution (~11 decompiled lines, zero internal branches).
+- **Observed behavior:** The x64 and Win32 tests use the C locale by default, clear errno before each conversion and record the status, end position and output before the next call.
+- **Internal Behavior / Modes:** On build 26340, _o_wcstoul(null input, end omitted, base 10) returned 0, errno EINVAL, one invalid-parameter callback.; On build 26340, _o_wcstoul("  -42!", end at 5, base 10) returned 4294967254, errno 0.; On build 26340, _o_wcstoul("+17", end omitted, base 10) returned 17, errno 0.; On build 26340, _o_wcstoul("  +?", end at 0, base 10) returned 0, errno 0.; On build 26340, _o_wcstoul("0x2a", end at 1, base 10) returned 0, errno 0.; On build 26340, _o_wcstoul("4294967295", end at 10, base 10) returned 4294967295, errno 0.; On build 26340, _o_wcstoul("4294967296!", end at 10, base 10) returned 4294967295, errno ERANGE.; On build 26340, _o_wcstoul("0x2a!", end at 4, base 0) returned 42, errno 0.; On build 26340, _o_wcstoul("0778", end at 3, base 0) returned 63, errno 0.; On build 26340, _o_wcstoul("10Z", end at 2, base 0) returned 10, errno 0.; On build 26340, _o_wcstoul("+101?", end at 4, base 2) returned 5, errno 0.; On build 26340, _o_wcstoul("fF?", end omitted, base 16) returned 255, errno 0.; On build 26340, _o_wcstoul("Z!", end at 1, base 36) returned 35, errno 0.; On build 26340, _o_wcstoul("14", end at 0, base 1) returned 0, errno EINVAL, one invalid-parameter callback.; On build 26340, _o_wcstoul("14", end at 0, base 37) returned 0, errno EINVAL, one invalid-parameter callback..
 - **Direct Callees:** `ucrtbase!__crt_state_management::wrapped_invoke<...>`
 - **Callers (520 across corpus):** `admtmpl!CPolicySnapIn::ActivateClientExt`, `admtmpl!ConvertToUInt`, `aeinv!std::stoul`, `aeinv!AeComputeProgramIdentityHash`, `aemarebackup!std::stoul`, `aemarebackup!AeComputeProgramIdentityHash`
-- **Signature:** `std::uint32_t __cdecl _o_wcstoul(const wchar_t* string, wchar_t** endPtr, std::int32_t radix)`
+- **Signature:** `unsigned long __cdecl _o_wcstoul(const wchar_t* text, wchar_t** end, int radix)`
 
 | # | Parameter | Type | Dir | Size (x64/x86) | Description |
 | ---: | :--- | :--- | :---: | :---: | :--- |
-| 0 | `string` | `const wchar_t*` | `in` | `8/4B` | Pointer to a null-terminated UTF-16LE wide string specifying string. |
-| 1 | `endPtr` | `wchar_t**` | `out` | `8/4B` | Address of a pointer variable (`wchar_t**`) that receives the returned end ptr. |
-| 2 | `radix` | `std::int32_t` | `in` | `4/4B` | Value parameter (`std::int32_t`) specifying radix. |
+| 0 | `text` | `const wchar_t*` | `in` | `8/4B` | Null-terminated wide input. Leading white space and an optional sign precede the numeric prefix. |
+| 1 | `end` | `wchar_t**` | `out, opt` | `8/4B` | Optional output for the first unconsumed character, or the original input address if no number was found. |
+| 2 | `radix` | `int` | `in` | `4/4B` | Base from 2 through 36. Zero enables octal, decimal or hexadecimal prefix detection. |
 
-- **Returns:** Converted numeric value, buffer pointer, or `errno_t` for `*_s` variants.
-- **Possible Error / Status Codes:** `EINVAL`, `ERANGE`
+- **Returns:** Returns the converted value or zero if no digits were converted. An end pointer can distinguish these cases.
+- **Status and boundary behavior** Out-of-range input saturated at the type limit with ERANGE. Bases 1 and 37 returned zero, set EINVAL and wrote the original address to the supplied end pointer. With a returning invalid-parameter handler, a null string produced one callback, zero and EINVAL.
 ```cpp
-wchar_t* endPtrOut = nullptr;
-const auto res = CbNt::Layers::UcrtBase::Invoke_o_wcstoul(L"", &endPtrOut, 0);
-if (res.has_value()) { /* consume *res */ }
+wchar_t* end{};
+const auto result = CbNt::Layers::UcrtBase::Invoke_o_wcstoul(L"12.5", &end, 10).value();
 ```
 
 ### `ucrtbase!_o_wcstoull`
 
 **Kind:** `Function` | **Ordinal:** `1727` | **RVA:** `0x79C10` | **CC:** `cdecl` | **x86 stack:** `0B`
 
-Converts between numeric values (integers or IEEE-754 floats) and text strings. (OneCore isolated UCRT alias delegating directly to `ucrtbase!wcstoull`.)
+Parses the leading number in a wide string as a unsigned long long. The radix selects the digit alphabet and optional base prefix. Conversion uses the current CRT locale. The OneCore entry selects CRT state and dispatches to wcstoull on build 26340. Returns the converted value or zero if no digits were converted. An end pointer can distinguish these cases.
 
-- **Internal Behavior / Modes:** Straight-line execution (~12 decompiled lines, zero internal branches).
+- **Observed behavior:** The x64 and Win32 tests use the C locale by default, clear errno before each conversion and record the status, end position and output before the next call.
+- **Observed behavior:** On x64 build 26340 this entry shares RVA 0x79C10 with _o__wcstoui64.
+- **Internal Behavior / Modes:** On build 26340, _o_wcstoull(null input, end omitted, base 10) returned 0, errno EINVAL, one invalid-parameter callback.; On build 26340, _o_wcstoull("  -42!", end at 5, base 10) returned 18446744073709551574, errno 0.; On build 26340, _o_wcstoull("+17", end omitted, base 10) returned 17, errno 0.; On build 26340, _o_wcstoull("  +?", end at 0, base 10) returned 0, errno 0.; On build 26340, _o_wcstoull("0x2a", end at 1, base 10) returned 0, errno 0.; On build 26340, _o_wcstoull("18446744073709551615", end at 20, base 10) returned 18446744073709551615, errno 0.; On build 26340, _o_wcstoull("18446744073709551616!", end at 20, base 10) returned 18446744073709551615, errno ERANGE.; On build 26340, _o_wcstoull("0x2a!", end at 4, base 0) returned 42, errno 0.; On build 26340, _o_wcstoull("0778", end at 3, base 0) returned 63, errno 0.; On build 26340, _o_wcstoull("10Z", end at 2, base 0) returned 10, errno 0.; On build 26340, _o_wcstoull("+101?", end at 4, base 2) returned 5, errno 0.; On build 26340, _o_wcstoull("fF?", end omitted, base 16) returned 255, errno 0.; On build 26340, _o_wcstoull("Z!", end at 1, base 36) returned 35, errno 0.; On build 26340, _o_wcstoull("14", end at 0, base 1) returned 0, errno EINVAL, one invalid-parameter callback.; On build 26340, _o_wcstoull("14", end at 0, base 37) returned 0, errno EINVAL, one invalid-parameter callback..
 - **Direct Callees:** `ucrtbase!__crt_state_management::wrapped_invoke<...>`
 - **Callers (240 across corpus):** `aboutsettingshandlers!sub_18008A860`, `admtmpl!ConvertToUInt64`, `aeinv!std::stoull`, `aemarebackup!std::stoull`, `aepic!std::stoull`, `apisampling!CovSampler::CSettings::GetUInt64`
-- **Signature:** `std::uint64_t __cdecl _o_wcstoull(const wchar_t* string, wchar_t** endPtr, std::int32_t radix)`
+- **Signature:** `unsigned long long __cdecl _o_wcstoull(const wchar_t* text, wchar_t** end, int radix)`
 
 | # | Parameter | Type | Dir | Size (x64/x86) | Description |
 | ---: | :--- | :--- | :---: | :---: | :--- |
-| 0 | `string` | `const wchar_t*` | `in` | `8/4B` | Pointer to a null-terminated UTF-16LE wide string specifying string. |
-| 1 | `endPtr` | `wchar_t**` | `out` | `8/4B` | Address of a pointer variable (`wchar_t**`) that receives the returned end ptr. |
-| 2 | `radix` | `std::int32_t` | `in` | `4/4B` | Value parameter (`std::int32_t`) specifying radix. |
+| 0 | `text` | `const wchar_t*` | `in` | `8/4B` | Null-terminated wide input. Leading white space and an optional sign precede the numeric prefix. |
+| 1 | `end` | `wchar_t**` | `out, opt` | `8/4B` | Optional output for the first unconsumed character, or the original input address if no number was found. |
+| 2 | `radix` | `int` | `in` | `4/4B` | Base from 2 through 36. Zero enables octal, decimal or hexadecimal prefix detection. |
 
-- **Returns:** Converted numeric value, buffer pointer, or `errno_t` for `*_s` variants.
-- **Possible Error / Status Codes:** `EINVAL`, `ERANGE`
+- **Returns:** Returns the converted value or zero if no digits were converted. An end pointer can distinguish these cases.
+- **Status and boundary behavior** Out-of-range input saturated at the type limit with ERANGE. Bases 1 and 37 returned zero, set EINVAL and wrote the original address to the supplied end pointer. With a returning invalid-parameter handler, a null string produced one callback, zero and EINVAL.
 ```cpp
-wchar_t* endPtrOut = nullptr;
-const auto res = CbNt::Layers::UcrtBase::Invoke_o_wcstoull(L"", &endPtrOut, 0);
-if (res.has_value()) { /* consume *res */ }
+wchar_t* end{};
+const auto result = CbNt::Layers::UcrtBase::Invoke_o_wcstoull(L"12.5", &end, 10).value();
 ```
 
 ### `ucrtbase!_o_wctob`
@@ -41946,8 +42028,10 @@ if (res.has_value() && (*res != 0)) { /* consume *res */ }
 
 Parses the leading number in a narrow string as a double. The locale supplies the decimal separator. A null locale uses the current CRT setting. Returns the converted value or zero if no digits were converted. An end pointer can distinguish these cases.
 
+- **Observed behavior:** The x64 and Win32 tests use the C locale by default, clear errno before each conversion and record the status, end position and output before the next call.
+- **Observed behavior:** With an explicit de-DE locale, "12.5!" produced 12 instead of 12.5. A comma served as the decimal separator.
 - **Observed behavior:** On x64 build 26340 this entry shares RVA 0x983B0 with _strtold_l.
-- **Internal Behavior / Modes:** Returns the converted value or zero if no digits were converted. An end pointer can distinguish these cases.; Range errors can set errno to ERANGE. Check the end pointer to distinguish a matched zero from a failed conversion..
+- **Internal Behavior / Modes:** On build 26340, _strtod_l(null input, end omitted, null locale (C)) returned 0, errno EINVAL, one invalid-parameter callback.; On build 26340, _strtod_l(" -3.25x", end at 6, null locale (C)) returned -3.25, errno 0.; On build 26340, _strtod_l("+25e-1!", end at 6, null locale (C)) returned 2.5, errno 0.; On build 26340, _strtod_l("-0.5", end omitted, null locale (C)) returned -0.5, errno 0.; On build 26340, _strtod_l("no digits", end at 0, null locale (C)) returned 0, errno 0.; On build 26340, _strtod_l("12.5!", end at 4, null locale (C)) returned 12.5, errno 0.; On build 26340, _strtod_l("1e9000!", end at 6, null locale (C)) returned infinity, errno ERANGE.; On build 26340, _strtod_l("-1e-9000!", end at 8, null locale (C)) returned -0, errno ERANGE.; On build 26340, _strtod_l(null input, end omitted, explicit de-DE) returned 0, errno EINVAL, one invalid-parameter callback.; On build 26340, _strtod_l(" -3,25x", end at 6, explicit de-DE) returned -3.25, errno 0.; On build 26340, _strtod_l("+25e-1!", end at 6, explicit de-DE) returned 2.5, errno 0.; On build 26340, _strtod_l("-0,5", end omitted, explicit de-DE) returned -0.5, errno 0.; On build 26340, _strtod_l("no digits", end at 0, explicit de-DE) returned 0, errno 0.; On build 26340, _strtod_l("12.5!", end at 2, explicit de-DE) returned 12, errno 0.; On build 26340, _strtod_l("1e9000!", end at 6, explicit de-DE) returned infinity, errno ERANGE.; On build 26340, _strtod_l("-1e-9000!", end at 8, explicit de-DE) returned -0, errno ERANGE..
 - **Direct Callees:** `ucrtbase!_LocaleUpdate::_LocaleUpdate`, `ucrtbase!__crt_strtox::parse_floating_point_from_source<__crt_str`, `ucrtbase!__crt_strtox::parse_floating_point_write_result<double>`, `ucrtbase!_errno`, `ucrtbase!_invalid_parameter_noinfo`
 - **Signature:** `double __cdecl _strtod_l(const char* text, char** end, _locale_t locale)`
 
@@ -41958,7 +42042,7 @@ Parses the leading number in a narrow string as a double. The locale supplies th
 | 2 | `locale` | `_locale_t` | `in, opt` | `8/4B` | Borrowed CRT locale. Pass null to select the current CRT locale for this call. |
 
 - **Returns:** Returns the converted value or zero if no digits were converted. An end pointer can distinguish these cases.
-- **Status and boundary behavior** Range errors can set errno to ERANGE. Check the end pointer to distinguish a matched zero from a failed conversion.
+- **Status and boundary behavior** On build 26340 overflow produced positive infinity and negative underflow produced signed zero. Both calls set errno to ERANGE. With a returning invalid-parameter handler, a null string produced one callback, zero and EINVAL.
 ```cpp
 char* end{};
 const auto result = CbNt::Layers::UcrtBase::Invoke_strtod_l("12.5", &end, nullptr).value();
@@ -41970,7 +42054,9 @@ const auto result = CbNt::Layers::UcrtBase::Invoke_strtod_l("12.5", &end, nullpt
 
 Parses the leading number in a narrow string as a float. The locale supplies the decimal separator. A null locale uses the current CRT setting. Returns the converted value or zero if no digits were converted. An end pointer can distinguish these cases.
 
-- **Internal Behavior / Modes:** Returns the converted value or zero if no digits were converted. An end pointer can distinguish these cases.; Range errors can set errno to ERANGE. Check the end pointer to distinguish a matched zero from a failed conversion..
+- **Observed behavior:** The x64 and Win32 tests use the C locale by default, clear errno before each conversion and record the status, end position and output before the next call.
+- **Observed behavior:** With an explicit de-DE locale, "12.5!" produced 12 instead of 12.5. A comma served as the decimal separator.
+- **Internal Behavior / Modes:** On build 26340, _strtof_l(null input, end omitted, null locale (C)) returned 0, errno EINVAL, one invalid-parameter callback.; On build 26340, _strtof_l(" -3.25x", end at 6, null locale (C)) returned -3.25, errno 0.; On build 26340, _strtof_l("+25e-1!", end at 6, null locale (C)) returned 2.5, errno 0.; On build 26340, _strtof_l("-0.5", end omitted, null locale (C)) returned -0.5, errno 0.; On build 26340, _strtof_l("no digits", end at 0, null locale (C)) returned 0, errno 0.; On build 26340, _strtof_l("12.5!", end at 4, null locale (C)) returned 12.5, errno 0.; On build 26340, _strtof_l("1e9000!", end at 6, null locale (C)) returned infinity, errno ERANGE.; On build 26340, _strtof_l("-1e-9000!", end at 8, null locale (C)) returned -0, errno ERANGE.; On build 26340, _strtof_l(null input, end omitted, explicit de-DE) returned 0, errno EINVAL, one invalid-parameter callback.; On build 26340, _strtof_l(" -3,25x", end at 6, explicit de-DE) returned -3.25, errno 0.; On build 26340, _strtof_l("+25e-1!", end at 6, explicit de-DE) returned 2.5, errno 0.; On build 26340, _strtof_l("-0,5", end omitted, explicit de-DE) returned -0.5, errno 0.; On build 26340, _strtof_l("no digits", end at 0, explicit de-DE) returned 0, errno 0.; On build 26340, _strtof_l("12.5!", end at 2, explicit de-DE) returned 12, errno 0.; On build 26340, _strtof_l("1e9000!", end at 6, explicit de-DE) returned infinity, errno ERANGE.; On build 26340, _strtof_l("-1e-9000!", end at 8, explicit de-DE) returned -0, errno ERANGE..
 - **Direct Callees:** `ucrtbase!_LocaleUpdate::_LocaleUpdate`, `ucrtbase!__crt_strtox::parse_floating_point_from_source<__crt_str`, `ucrtbase!__crt_strtox::parse_floating_point_write_result<float>`, `ucrtbase!_errno`, `ucrtbase!_invalid_parameter_noinfo`
 - **Signature:** `float __cdecl _strtof_l(const char* text, char** end, _locale_t locale)`
 
@@ -41981,7 +42067,7 @@ Parses the leading number in a narrow string as a float. The locale supplies the
 | 2 | `locale` | `_locale_t` | `in, opt` | `8/4B` | Borrowed CRT locale. Pass null to select the current CRT locale for this call. |
 
 - **Returns:** Returns the converted value or zero if no digits were converted. An end pointer can distinguish these cases.
-- **Status and boundary behavior** Range errors can set errno to ERANGE. Check the end pointer to distinguish a matched zero from a failed conversion.
+- **Status and boundary behavior** On build 26340 overflow produced positive infinity and negative underflow produced signed zero. Both calls set errno to ERANGE. With a returning invalid-parameter handler, a null string produced one callback, zero and EINVAL.
 ```cpp
 char* end{};
 const auto result = CbNt::Layers::UcrtBase::Invoke_strtof_l("12.5", &end, nullptr).value();
@@ -41989,27 +42075,28 @@ const auto result = CbNt::Layers::UcrtBase::Invoke_strtof_l("12.5", &end, nullpt
 
 ### `ucrtbase!_strtoi64`
 
-**Kind:** `Function` | **Ordinal:** `1839` | **RVA:** `0x79790` | **CC:** `cdecl` | **x86 stack:** `0B`
+**Kind:** `Function` | **Ordinal:** `1839` | **RVA:** `0x79790` | **CC:** `cdecl` | **x86 stack:** `0B` | [Microsoft Learn](https://learn.microsoft.com/en-us/cpp/c-runtime-library/reference/strtoi64-wcstoi64-strtoi64-l-wcstoi64-l)
 
-Converts between numeric values (integers or IEEE-754 floats) and text strings.
+Parses the leading number in a narrow string as a signed 64-bit integer. The radix selects the digit alphabet and optional base prefix. Conversion uses the current CRT locale. Returns the converted value or zero if no digits were converted. An end pointer can distinguish these cases.
 
-- **Internal Behavior / Modes:** Validates nullable/required pointer parameter(s) before body execution.
+- **Observed behavior:** The x64 and Win32 tests use the C locale by default, clear errno before each conversion and record the status, end position and output before the next call.
+- **Observed behavior:** On x64 build 26340 this entry shares RVA 0x79790 with strtoimax, strtoll.
+- **Internal Behavior / Modes:** On build 26340, _strtoi64(null input, end omitted, base 10) returned 0, errno EINVAL, one invalid-parameter callback.; On build 26340, _strtoi64("  -42!", end at 5, base 10) returned -42, errno 0.; On build 26340, _strtoi64("+17", end omitted, base 10) returned 17, errno 0.; On build 26340, _strtoi64("  +?", end at 0, base 10) returned 0, errno 0.; On build 26340, _strtoi64("0x2a", end at 1, base 10) returned 0, errno 0.; On build 26340, _strtoi64("9223372036854775807", end at 19, base 10) returned 9223372036854775807, errno 0.; On build 26340, _strtoi64("9223372036854775808!", end at 19, base 10) returned 9223372036854775807, errno ERANGE.; On build 26340, _strtoi64("-9223372036854775808", end at 20, base 10) returned -9223372036854775808, errno 0.; On build 26340, _strtoi64("-9223372036854775809!", end at 20, base 10) returned -9223372036854775808, errno ERANGE.; On build 26340, _strtoi64("0x2a!", end at 4, base 0) returned 42, errno 0.; On build 26340, _strtoi64("0778", end at 3, base 0) returned 63, errno 0.; On build 26340, _strtoi64("10Z", end at 2, base 0) returned 10, errno 0.; On build 26340, _strtoi64("+101?", end at 4, base 2) returned 5, errno 0.; On build 26340, _strtoi64("fF?", end omitted, base 16) returned 255, errno 0.; On build 26340, _strtoi64("Z!", end at 1, base 36) returned 35, errno 0.; On build 26340, _strtoi64("14", end at 0, base 1) returned 0, errno EINVAL, one invalid-parameter callback.; On build 26340, _strtoi64("14", end at 0, base 37) returned 0, errno EINVAL, one invalid-parameter callback..
 - **Direct Callees:** `ucrtbase!__crt_strtox::parse_integer<unsigned __int64,__crt_strto`, `ucrtbase!__crt_cached_ptd_host::~__crt_cached_ptd_host`
 - **Callers (2 across corpus):** `archiveint!string_to_number`, `archiveint!string_to_number_0`
-- **Signature:** `std::int64_t __cdecl _strtoi64(const char* string, char** endPtr, std::int32_t radix)`
+- **Signature:** `std::int64_t __cdecl _strtoi64(const char* text, char** end, int radix)`
 
 | # | Parameter | Type | Dir | Size (x64/x86) | Description |
 | ---: | :--- | :--- | :---: | :---: | :--- |
-| 0 | `string` | `const char*` | `in` | `8/4B` | Pointer to a null-terminated narrow/ANSI/UTF-8 string specifying string. |
-| 1 | `endPtr` | `char**` | `out, opt` | `8/4B` | Address of a pointer variable (`char**`) that receives the returned end ptr. |
-| 2 | `radix` | `std::int32_t` | `in` | `4/4B` | Value parameter (`std::int32_t`) specifying radix. |
+| 0 | `text` | `const char*` | `in` | `8/4B` | Null-terminated narrow input. Leading white space and an optional sign precede the numeric prefix. |
+| 1 | `end` | `char**` | `out, opt` | `8/4B` | Optional output for the first unconsumed character, or the original input address if no number was found. |
+| 2 | `radix` | `int` | `in` | `4/4B` | Base from 2 through 36. Zero enables octal, decimal or hexadecimal prefix detection. |
 
-- **Returns:** Converted numeric value, buffer pointer, or `errno_t` for `*_s` variants.
-- **Possible Error / Status Codes:** `EINVAL`, `ERANGE`
+- **Returns:** Returns the converted value or zero if no digits were converted. An end pointer can distinguish these cases.
+- **Status and boundary behavior** Out-of-range input saturated at the type limit with ERANGE. Bases 1 and 37 returned zero, set EINVAL and wrote the original address to the supplied end pointer. With a returning invalid-parameter handler, a null string produced one callback, zero and EINVAL.
 ```cpp
-char* endPtrOut = nullptr;
-const auto res = CbNt::Layers::UcrtBase::Invoke_strtoi64("", &endPtrOut, 0);
-if (res.has_value()) { /* consume *res */ }
+char* end{};
+const auto result = CbNt::Layers::UcrtBase::Invoke_strtoi64("12.5", &end, 10).value();
 ```
 
 ### `ucrtbase!_strtoi64_l`
@@ -42018,8 +42105,9 @@ if (res.has_value()) { /* consume *res */ }
 
 Parses the leading number in a narrow string as a signed 64-bit integer. The radix selects the digit alphabet and optional base prefix. A null locale uses the current CRT setting. Returns the converted value or zero if no digits were converted. An end pointer can distinguish these cases.
 
+- **Observed behavior:** The x64 and Win32 tests use the C locale by default, clear errno before each conversion and record the status, end position and output before the next call.
 - **Observed behavior:** On x64 build 26340 this entry shares RVA 0x98D60 with _strtoimax_l, _strtoll_l.
-- **Internal Behavior / Modes:** Returns the converted value or zero if no digits were converted. An end pointer can distinguish these cases.; Overflow sets errno to ERANGE and saturates at a type limit. An unsupported base is an invalid parameter..
+- **Internal Behavior / Modes:** On build 26340, _strtoi64_l(null input, end omitted, base 10, null locale (C)) returned 0, errno EINVAL, one invalid-parameter callback.; On build 26340, _strtoi64_l("  -42!", end at 5, base 10, null locale (C)) returned -42, errno 0.; On build 26340, _strtoi64_l("+17", end omitted, base 10, null locale (C)) returned 17, errno 0.; On build 26340, _strtoi64_l("  +?", end at 0, base 10, null locale (C)) returned 0, errno 0.; On build 26340, _strtoi64_l("0x2a", end at 1, base 10, null locale (C)) returned 0, errno 0.; On build 26340, _strtoi64_l("9223372036854775807", end at 19, base 10, null locale (C)) returned 9223372036854775807, errno 0.; On build 26340, _strtoi64_l("9223372036854775808!", end at 19, base 10, null locale (C)) returned 9223372036854775807, errno ERANGE.; On build 26340, _strtoi64_l("-9223372036854775808", end at 20, base 10, null locale (C)) returned -9223372036854775808, errno 0.; On build 26340, _strtoi64_l("-9223372036854775809!", end at 20, base 10, null locale (C)) returned -9223372036854775808, errno ERANGE.; On build 26340, _strtoi64_l("0x2a!", end at 4, base 0, null locale (C)) returned 42, errno 0.; On build 26340, _strtoi64_l("0778", end at 3, base 0, null locale (C)) returned 63, errno 0.; On build 26340, _strtoi64_l("10Z", end at 2, base 0, null locale (C)) returned 10, errno 0.; On build 26340, _strtoi64_l("+101?", end at 4, base 2, null locale (C)) returned 5, errno 0.; On build 26340, _strtoi64_l("fF?", end omitted, base 16, null locale (C)) returned 255, errno 0.; On build 26340, _strtoi64_l("Z!", end at 1, base 36, null locale (C)) returned 35, errno 0.; On build 26340, _strtoi64_l("14", end at 0, base 1, null locale (C)) returned 0, errno EINVAL, one invalid-parameter callback.; On build 26340, _strtoi64_l("14", end at 0, base 37, null locale (C)) returned 0, errno EINVAL, one invalid-parameter callback.; On build 26340, _strtoi64_l(null input, end omitted, base 10, explicit de-DE) returned 0, errno EINVAL, one invalid-parameter callback.; On build 26340, _strtoi64_l("  -42!", end at 5, base 10, explicit de-DE) returned -42, errno 0.; On build 26340, _strtoi64_l("+17", end omitted, base 10, explicit de-DE) returned 17, errno 0.; On build 26340, _strtoi64_l("  +?", end at 0, base 10, explicit de-DE) returned 0, errno 0.; On build 26340, _strtoi64_l("0x2a", end at 1, base 10, explicit de-DE) returned 0, errno 0.; On build 26340, _strtoi64_l("9223372036854775807", end at 19, base 10, explicit de-DE) returned 9223372036854775807, errno 0.; On build 26340, _strtoi64_l("9223372036854775808!", end at 19, base 10, explicit de-DE) returned 9223372036854775807, errno ERANGE.; On build 26340, _strtoi64_l("-9223372036854775808", end at 20, base 10, explicit de-DE) returned -9223372036854775808, errno 0.; On build 26340, _strtoi64_l("-9223372036854775809!", end at 20, base 10, explicit de-DE) returned -9223372036854775808, errno ERANGE.; On build 26340, _strtoi64_l("0x2a!", end at 4, base 0, explicit de-DE) returned 42, errno 0.; On build 26340, _strtoi64_l("0778", end at 3, base 0, explicit de-DE) returned 63, errno 0.; On build 26340, _strtoi64_l("10Z", end at 2, base 0, explicit de-DE) returned 10, errno 0.; On build 26340, _strtoi64_l("+101?", end at 4, base 2, explicit de-DE) returned 5, errno 0.; On build 26340, _strtoi64_l("fF?", end omitted, base 16, explicit de-DE) returned 255, errno 0.; On build 26340, _strtoi64_l("Z!", end at 1, base 36, explicit de-DE) returned 35, errno 0.; On build 26340, _strtoi64_l("14", end at 0, base 1, explicit de-DE) returned 0, errno EINVAL, one invalid-parameter callback.; On build 26340, _strtoi64_l("14", end at 0, base 37, explicit de-DE) returned 0, errno EINVAL, one invalid-parameter callback..
 - **Direct Callees:** `ucrtbase!__crt_strtox::parse_integer<unsigned __int64,__crt_strto`, `ucrtbase!__crt_cached_ptd_host::~__crt_cached_ptd_host`
 - **Signature:** `std::int64_t __cdecl _strtoi64_l(const char* text, char** end, int radix, _locale_t locale)`
 
@@ -42031,7 +42119,7 @@ Parses the leading number in a narrow string as a signed 64-bit integer. The rad
 | 3 | `locale` | `_locale_t` | `in, opt` | `8/4B` | Borrowed CRT locale. Pass null to select the current CRT locale for this call. |
 
 - **Returns:** Returns the converted value or zero if no digits were converted. An end pointer can distinguish these cases.
-- **Status and boundary behavior** Overflow sets errno to ERANGE and saturates at a type limit. An unsupported base is an invalid parameter.
+- **Status and boundary behavior** Out-of-range input saturated at the type limit with ERANGE. Bases 1 and 37 returned zero, set EINVAL and wrote the original address to the supplied end pointer. With a returning invalid-parameter handler, a null string produced one callback, zero and EINVAL.
 ```cpp
 char* end{};
 const auto result = CbNt::Layers::UcrtBase::Invoke_strtoi64_l("12.5", &end, 10, nullptr).value();
@@ -42043,8 +42131,9 @@ const auto result = CbNt::Layers::UcrtBase::Invoke_strtoi64_l("12.5", &end, 10, 
 
 Parses the leading number in a narrow string as a intmax_t. The radix selects the digit alphabet and optional base prefix. A null locale uses the current CRT setting. Returns the converted value or zero if no digits were converted. An end pointer can distinguish these cases.
 
+- **Observed behavior:** The x64 and Win32 tests use the C locale by default, clear errno before each conversion and record the status, end position and output before the next call.
 - **Observed behavior:** On x64 build 26340 this entry shares RVA 0x98D60 with _strtoi64_l, _strtoll_l.
-- **Internal Behavior / Modes:** Returns the converted value or zero if no digits were converted. An end pointer can distinguish these cases.; Overflow sets errno to ERANGE and saturates at a type limit. An unsupported base is an invalid parameter..
+- **Internal Behavior / Modes:** On build 26340, _strtoimax_l(null input, end omitted, base 10, null locale (C)) returned 0, errno EINVAL, one invalid-parameter callback.; On build 26340, _strtoimax_l("  -42!", end at 5, base 10, null locale (C)) returned -42, errno 0.; On build 26340, _strtoimax_l("+17", end omitted, base 10, null locale (C)) returned 17, errno 0.; On build 26340, _strtoimax_l("  +?", end at 0, base 10, null locale (C)) returned 0, errno 0.; On build 26340, _strtoimax_l("0x2a", end at 1, base 10, null locale (C)) returned 0, errno 0.; On build 26340, _strtoimax_l("9223372036854775807", end at 19, base 10, null locale (C)) returned 9223372036854775807, errno 0.; On build 26340, _strtoimax_l("9223372036854775808!", end at 19, base 10, null locale (C)) returned 9223372036854775807, errno ERANGE.; On build 26340, _strtoimax_l("-9223372036854775808", end at 20, base 10, null locale (C)) returned -9223372036854775808, errno 0.; On build 26340, _strtoimax_l("-9223372036854775809!", end at 20, base 10, null locale (C)) returned -9223372036854775808, errno ERANGE.; On build 26340, _strtoimax_l("0x2a!", end at 4, base 0, null locale (C)) returned 42, errno 0.; On build 26340, _strtoimax_l("0778", end at 3, base 0, null locale (C)) returned 63, errno 0.; On build 26340, _strtoimax_l("10Z", end at 2, base 0, null locale (C)) returned 10, errno 0.; On build 26340, _strtoimax_l("+101?", end at 4, base 2, null locale (C)) returned 5, errno 0.; On build 26340, _strtoimax_l("fF?", end omitted, base 16, null locale (C)) returned 255, errno 0.; On build 26340, _strtoimax_l("Z!", end at 1, base 36, null locale (C)) returned 35, errno 0.; On build 26340, _strtoimax_l("14", end at 0, base 1, null locale (C)) returned 0, errno EINVAL, one invalid-parameter callback.; On build 26340, _strtoimax_l("14", end at 0, base 37, null locale (C)) returned 0, errno EINVAL, one invalid-parameter callback.; On build 26340, _strtoimax_l(null input, end omitted, base 10, explicit de-DE) returned 0, errno EINVAL, one invalid-parameter callback.; On build 26340, _strtoimax_l("  -42!", end at 5, base 10, explicit de-DE) returned -42, errno 0.; On build 26340, _strtoimax_l("+17", end omitted, base 10, explicit de-DE) returned 17, errno 0.; On build 26340, _strtoimax_l("  +?", end at 0, base 10, explicit de-DE) returned 0, errno 0.; On build 26340, _strtoimax_l("0x2a", end at 1, base 10, explicit de-DE) returned 0, errno 0.; On build 26340, _strtoimax_l("9223372036854775807", end at 19, base 10, explicit de-DE) returned 9223372036854775807, errno 0.; On build 26340, _strtoimax_l("9223372036854775808!", end at 19, base 10, explicit de-DE) returned 9223372036854775807, errno ERANGE.; On build 26340, _strtoimax_l("-9223372036854775808", end at 20, base 10, explicit de-DE) returned -9223372036854775808, errno 0.; On build 26340, _strtoimax_l("-9223372036854775809!", end at 20, base 10, explicit de-DE) returned -9223372036854775808, errno ERANGE.; On build 26340, _strtoimax_l("0x2a!", end at 4, base 0, explicit de-DE) returned 42, errno 0.; On build 26340, _strtoimax_l("0778", end at 3, base 0, explicit de-DE) returned 63, errno 0.; On build 26340, _strtoimax_l("10Z", end at 2, base 0, explicit de-DE) returned 10, errno 0.; On build 26340, _strtoimax_l("+101?", end at 4, base 2, explicit de-DE) returned 5, errno 0.; On build 26340, _strtoimax_l("fF?", end omitted, base 16, explicit de-DE) returned 255, errno 0.; On build 26340, _strtoimax_l("Z!", end at 1, base 36, explicit de-DE) returned 35, errno 0.; On build 26340, _strtoimax_l("14", end at 0, base 1, explicit de-DE) returned 0, errno EINVAL, one invalid-parameter callback.; On build 26340, _strtoimax_l("14", end at 0, base 37, explicit de-DE) returned 0, errno EINVAL, one invalid-parameter callback..
 - **Direct Callees:** `ucrtbase!__crt_strtox::parse_integer<unsigned __int64,__crt_strto`, `ucrtbase!__crt_cached_ptd_host::~__crt_cached_ptd_host`
 - **Signature:** `std::intmax_t __cdecl _strtoimax_l(const char* text, char** end, int radix, _locale_t locale)`
 
@@ -42056,7 +42145,7 @@ Parses the leading number in a narrow string as a intmax_t. The radix selects th
 | 3 | `locale` | `_locale_t` | `in, opt` | `8/4B` | Borrowed CRT locale. Pass null to select the current CRT locale for this call. |
 
 - **Returns:** Returns the converted value or zero if no digits were converted. An end pointer can distinguish these cases.
-- **Status and boundary behavior** Overflow sets errno to ERANGE and saturates at a type limit. An unsupported base is an invalid parameter.
+- **Status and boundary behavior** Out-of-range input saturated at the type limit with ERANGE. Bases 1 and 37 returned zero, set EINVAL and wrote the original address to the supplied end pointer. With a returning invalid-parameter handler, a null string produced one callback, zero and EINVAL.
 ```cpp
 char* end{};
 const auto result = CbNt::Layers::UcrtBase::Invoke_strtoimax_l("12.5", &end, 10, nullptr).value();
@@ -42068,7 +42157,8 @@ const auto result = CbNt::Layers::UcrtBase::Invoke_strtoimax_l("12.5", &end, 10,
 
 Parses the leading number in a narrow string as a signed long. The radix selects the digit alphabet and optional base prefix. A null locale uses the current CRT setting. Returns the converted value or zero if no digits were converted. An end pointer can distinguish these cases.
 
-- **Internal Behavior / Modes:** Returns the converted value or zero if no digits were converted. An end pointer can distinguish these cases.; Overflow sets errno to ERANGE and saturates at a type limit. An unsupported base is an invalid parameter..
+- **Observed behavior:** The x64 and Win32 tests use the C locale by default, clear errno before each conversion and record the status, end position and output before the next call.
+- **Internal Behavior / Modes:** On build 26340, _strtol_l(null input, end omitted, base 10, null locale (C)) returned 0, errno EINVAL, one invalid-parameter callback.; On build 26340, _strtol_l("  -42!", end at 5, base 10, null locale (C)) returned -42, errno 0.; On build 26340, _strtol_l("+17", end omitted, base 10, null locale (C)) returned 17, errno 0.; On build 26340, _strtol_l("  +?", end at 0, base 10, null locale (C)) returned 0, errno 0.; On build 26340, _strtol_l("0x2a", end at 1, base 10, null locale (C)) returned 0, errno 0.; On build 26340, _strtol_l("2147483647", end at 10, base 10, null locale (C)) returned 2147483647, errno 0.; On build 26340, _strtol_l("2147483648!", end at 10, base 10, null locale (C)) returned 2147483647, errno ERANGE.; On build 26340, _strtol_l("-2147483648", end at 11, base 10, null locale (C)) returned -2147483648, errno 0.; On build 26340, _strtol_l("-2147483649!", end at 11, base 10, null locale (C)) returned -2147483648, errno ERANGE.; On build 26340, _strtol_l("0x2a!", end at 4, base 0, null locale (C)) returned 42, errno 0.; On build 26340, _strtol_l("0778", end at 3, base 0, null locale (C)) returned 63, errno 0.; On build 26340, _strtol_l("10Z", end at 2, base 0, null locale (C)) returned 10, errno 0.; On build 26340, _strtol_l("+101?", end at 4, base 2, null locale (C)) returned 5, errno 0.; On build 26340, _strtol_l("fF?", end omitted, base 16, null locale (C)) returned 255, errno 0.; On build 26340, _strtol_l("Z!", end at 1, base 36, null locale (C)) returned 35, errno 0.; On build 26340, _strtol_l("14", end at 0, base 1, null locale (C)) returned 0, errno EINVAL, one invalid-parameter callback.; On build 26340, _strtol_l("14", end at 0, base 37, null locale (C)) returned 0, errno EINVAL, one invalid-parameter callback.; On build 26340, _strtol_l(null input, end omitted, base 10, explicit de-DE) returned 0, errno EINVAL, one invalid-parameter callback.; On build 26340, _strtol_l("  -42!", end at 5, base 10, explicit de-DE) returned -42, errno 0.; On build 26340, _strtol_l("+17", end omitted, base 10, explicit de-DE) returned 17, errno 0.; On build 26340, _strtol_l("  +?", end at 0, base 10, explicit de-DE) returned 0, errno 0.; On build 26340, _strtol_l("0x2a", end at 1, base 10, explicit de-DE) returned 0, errno 0.; On build 26340, _strtol_l("2147483647", end at 10, base 10, explicit de-DE) returned 2147483647, errno 0.; On build 26340, _strtol_l("2147483648!", end at 10, base 10, explicit de-DE) returned 2147483647, errno ERANGE.; On build 26340, _strtol_l("-2147483648", end at 11, base 10, explicit de-DE) returned -2147483648, errno 0.; On build 26340, _strtol_l("-2147483649!", end at 11, base 10, explicit de-DE) returned -2147483648, errno ERANGE.; On build 26340, _strtol_l("0x2a!", end at 4, base 0, explicit de-DE) returned 42, errno 0.; On build 26340, _strtol_l("0778", end at 3, base 0, explicit de-DE) returned 63, errno 0.; On build 26340, _strtol_l("10Z", end at 2, base 0, explicit de-DE) returned 10, errno 0.; On build 26340, _strtol_l("+101?", end at 4, base 2, explicit de-DE) returned 5, errno 0.; On build 26340, _strtol_l("fF?", end omitted, base 16, explicit de-DE) returned 255, errno 0.; On build 26340, _strtol_l("Z!", end at 1, base 36, explicit de-DE) returned 35, errno 0.; On build 26340, _strtol_l("14", end at 0, base 1, explicit de-DE) returned 0, errno EINVAL, one invalid-parameter callback.; On build 26340, _strtol_l("14", end at 0, base 37, explicit de-DE) returned 0, errno EINVAL, one invalid-parameter callback..
 - **Direct Callees:** `ucrtbase!__crt_cached_ptd_host::__crt_cached_ptd_host`, `ucrtbase!__crt_strtox::parse_integer<unsigned long,__crt_strtox::`, `ucrtbase!__crt_cached_ptd_host::~__crt_cached_ptd_host`
 - **Callers (1 across corpus):** `ucrtbase!__crt_state_management::wrapped_invoke<...>`
 - **Signature:** `long __cdecl _strtol_l(const char* text, char** end, int radix, _locale_t locale)`
@@ -42081,7 +42171,7 @@ Parses the leading number in a narrow string as a signed long. The radix selects
 | 3 | `locale` | `_locale_t` | `in, opt` | `8/4B` | Borrowed CRT locale. Pass null to select the current CRT locale for this call. |
 
 - **Returns:** Returns the converted value or zero if no digits were converted. An end pointer can distinguish these cases.
-- **Status and boundary behavior** Overflow sets errno to ERANGE and saturates at a type limit. An unsupported base is an invalid parameter.
+- **Status and boundary behavior** Out-of-range input saturated at the type limit with ERANGE. Bases 1 and 37 returned zero, set EINVAL and wrote the original address to the supplied end pointer. With a returning invalid-parameter handler, a null string produced one callback, zero and EINVAL.
 ```cpp
 char* end{};
 const auto result = CbNt::Layers::UcrtBase::Invoke_strtol_l("12.5", &end, 10, nullptr).value();
@@ -42093,8 +42183,10 @@ const auto result = CbNt::Layers::UcrtBase::Invoke_strtol_l("12.5", &end, 10, nu
 
 Parses the leading number in a narrow string as a long double. The locale supplies the decimal separator. A null locale uses the current CRT setting. Returns the converted value or zero if no digits were converted. An end pointer can distinguish these cases.
 
+- **Observed behavior:** The x64 and Win32 tests use the C locale by default, clear errno before each conversion and record the status, end position and output before the next call.
+- **Observed behavior:** With an explicit de-DE locale, "12.5!" produced 12 instead of 12.5. A comma served as the decimal separator.
 - **Observed behavior:** On x64 build 26340 this entry shares RVA 0x983B0 with _strtod_l.
-- **Internal Behavior / Modes:** Returns the converted value or zero if no digits were converted. An end pointer can distinguish these cases.; Range errors can set errno to ERANGE. Check the end pointer to distinguish a matched zero from a failed conversion..
+- **Internal Behavior / Modes:** On build 26340, _strtold_l(null input, end omitted, null locale (C)) returned 0, errno EINVAL, one invalid-parameter callback.; On build 26340, _strtold_l(" -3.25x", end at 6, null locale (C)) returned -3.25, errno 0.; On build 26340, _strtold_l("+25e-1!", end at 6, null locale (C)) returned 2.5, errno 0.; On build 26340, _strtold_l("-0.5", end omitted, null locale (C)) returned -0.5, errno 0.; On build 26340, _strtold_l("no digits", end at 0, null locale (C)) returned 0, errno 0.; On build 26340, _strtold_l("12.5!", end at 4, null locale (C)) returned 12.5, errno 0.; On build 26340, _strtold_l("1e9000!", end at 6, null locale (C)) returned infinity, errno ERANGE.; On build 26340, _strtold_l("-1e-9000!", end at 8, null locale (C)) returned -0, errno ERANGE.; On build 26340, _strtold_l(null input, end omitted, explicit de-DE) returned 0, errno EINVAL, one invalid-parameter callback.; On build 26340, _strtold_l(" -3,25x", end at 6, explicit de-DE) returned -3.25, errno 0.; On build 26340, _strtold_l("+25e-1!", end at 6, explicit de-DE) returned 2.5, errno 0.; On build 26340, _strtold_l("-0,5", end omitted, explicit de-DE) returned -0.5, errno 0.; On build 26340, _strtold_l("no digits", end at 0, explicit de-DE) returned 0, errno 0.; On build 26340, _strtold_l("12.5!", end at 2, explicit de-DE) returned 12, errno 0.; On build 26340, _strtold_l("1e9000!", end at 6, explicit de-DE) returned infinity, errno ERANGE.; On build 26340, _strtold_l("-1e-9000!", end at 8, explicit de-DE) returned -0, errno ERANGE..
 - **Direct Callees:** `ucrtbase!_LocaleUpdate::_LocaleUpdate`, `ucrtbase!__crt_strtox::parse_floating_point_from_source<__crt_str`, `ucrtbase!__crt_strtox::parse_floating_point_write_result<double>`, `ucrtbase!_errno`, `ucrtbase!_invalid_parameter_noinfo`
 - **Signature:** `long double __cdecl _strtold_l(const char* text, char** end, _locale_t locale)`
 
@@ -42105,7 +42197,7 @@ Parses the leading number in a narrow string as a long double. The locale suppli
 | 2 | `locale` | `_locale_t` | `in, opt` | `8/4B` | Borrowed CRT locale. Pass null to select the current CRT locale for this call. |
 
 - **Returns:** Returns the converted value or zero if no digits were converted. An end pointer can distinguish these cases.
-- **Status and boundary behavior** Range errors can set errno to ERANGE. Check the end pointer to distinguish a matched zero from a failed conversion.
+- **Status and boundary behavior** On build 26340 overflow produced positive infinity and negative underflow produced signed zero. Both calls set errno to ERANGE. With a returning invalid-parameter handler, a null string produced one callback, zero and EINVAL.
 ```cpp
 char* end{};
 const auto result = CbNt::Layers::UcrtBase::Invoke_strtold_l("12.5", &end, nullptr).value();
@@ -42117,8 +42209,9 @@ const auto result = CbNt::Layers::UcrtBase::Invoke_strtold_l("12.5", &end, nullp
 
 Parses the leading number in a narrow string as a signed long long. The radix selects the digit alphabet and optional base prefix. A null locale uses the current CRT setting. Returns the converted value or zero if no digits were converted. An end pointer can distinguish these cases.
 
+- **Observed behavior:** The x64 and Win32 tests use the C locale by default, clear errno before each conversion and record the status, end position and output before the next call.
 - **Observed behavior:** On x64 build 26340 this entry shares RVA 0x98D60 with _strtoi64_l, _strtoimax_l.
-- **Internal Behavior / Modes:** Returns the converted value or zero if no digits were converted. An end pointer can distinguish these cases.; Overflow sets errno to ERANGE and saturates at a type limit. An unsupported base is an invalid parameter..
+- **Internal Behavior / Modes:** On build 26340, _strtoll_l(null input, end omitted, base 10, null locale (C)) returned 0, errno EINVAL, one invalid-parameter callback.; On build 26340, _strtoll_l("  -42!", end at 5, base 10, null locale (C)) returned -42, errno 0.; On build 26340, _strtoll_l("+17", end omitted, base 10, null locale (C)) returned 17, errno 0.; On build 26340, _strtoll_l("  +?", end at 0, base 10, null locale (C)) returned 0, errno 0.; On build 26340, _strtoll_l("0x2a", end at 1, base 10, null locale (C)) returned 0, errno 0.; On build 26340, _strtoll_l("9223372036854775807", end at 19, base 10, null locale (C)) returned 9223372036854775807, errno 0.; On build 26340, _strtoll_l("9223372036854775808!", end at 19, base 10, null locale (C)) returned 9223372036854775807, errno ERANGE.; On build 26340, _strtoll_l("-9223372036854775808", end at 20, base 10, null locale (C)) returned -9223372036854775808, errno 0.; On build 26340, _strtoll_l("-9223372036854775809!", end at 20, base 10, null locale (C)) returned -9223372036854775808, errno ERANGE.; On build 26340, _strtoll_l("0x2a!", end at 4, base 0, null locale (C)) returned 42, errno 0.; On build 26340, _strtoll_l("0778", end at 3, base 0, null locale (C)) returned 63, errno 0.; On build 26340, _strtoll_l("10Z", end at 2, base 0, null locale (C)) returned 10, errno 0.; On build 26340, _strtoll_l("+101?", end at 4, base 2, null locale (C)) returned 5, errno 0.; On build 26340, _strtoll_l("fF?", end omitted, base 16, null locale (C)) returned 255, errno 0.; On build 26340, _strtoll_l("Z!", end at 1, base 36, null locale (C)) returned 35, errno 0.; On build 26340, _strtoll_l("14", end at 0, base 1, null locale (C)) returned 0, errno EINVAL, one invalid-parameter callback.; On build 26340, _strtoll_l("14", end at 0, base 37, null locale (C)) returned 0, errno EINVAL, one invalid-parameter callback.; On build 26340, _strtoll_l(null input, end omitted, base 10, explicit de-DE) returned 0, errno EINVAL, one invalid-parameter callback.; On build 26340, _strtoll_l("  -42!", end at 5, base 10, explicit de-DE) returned -42, errno 0.; On build 26340, _strtoll_l("+17", end omitted, base 10, explicit de-DE) returned 17, errno 0.; On build 26340, _strtoll_l("  +?", end at 0, base 10, explicit de-DE) returned 0, errno 0.; On build 26340, _strtoll_l("0x2a", end at 1, base 10, explicit de-DE) returned 0, errno 0.; On build 26340, _strtoll_l("9223372036854775807", end at 19, base 10, explicit de-DE) returned 9223372036854775807, errno 0.; On build 26340, _strtoll_l("9223372036854775808!", end at 19, base 10, explicit de-DE) returned 9223372036854775807, errno ERANGE.; On build 26340, _strtoll_l("-9223372036854775808", end at 20, base 10, explicit de-DE) returned -9223372036854775808, errno 0.; On build 26340, _strtoll_l("-9223372036854775809!", end at 20, base 10, explicit de-DE) returned -9223372036854775808, errno ERANGE.; On build 26340, _strtoll_l("0x2a!", end at 4, base 0, explicit de-DE) returned 42, errno 0.; On build 26340, _strtoll_l("0778", end at 3, base 0, explicit de-DE) returned 63, errno 0.; On build 26340, _strtoll_l("10Z", end at 2, base 0, explicit de-DE) returned 10, errno 0.; On build 26340, _strtoll_l("+101?", end at 4, base 2, explicit de-DE) returned 5, errno 0.; On build 26340, _strtoll_l("fF?", end omitted, base 16, explicit de-DE) returned 255, errno 0.; On build 26340, _strtoll_l("Z!", end at 1, base 36, explicit de-DE) returned 35, errno 0.; On build 26340, _strtoll_l("14", end at 0, base 1, explicit de-DE) returned 0, errno EINVAL, one invalid-parameter callback.; On build 26340, _strtoll_l("14", end at 0, base 37, explicit de-DE) returned 0, errno EINVAL, one invalid-parameter callback..
 - **Direct Callees:** `ucrtbase!__crt_strtox::parse_integer<unsigned __int64,__crt_strto`, `ucrtbase!__crt_cached_ptd_host::~__crt_cached_ptd_host`
 - **Signature:** `long long __cdecl _strtoll_l(const char* text, char** end, int radix, _locale_t locale)`
 
@@ -42130,7 +42223,7 @@ Parses the leading number in a narrow string as a signed long long. The radix se
 | 3 | `locale` | `_locale_t` | `in, opt` | `8/4B` | Borrowed CRT locale. Pass null to select the current CRT locale for this call. |
 
 - **Returns:** Returns the converted value or zero if no digits were converted. An end pointer can distinguish these cases.
-- **Status and boundary behavior** Overflow sets errno to ERANGE and saturates at a type limit. An unsupported base is an invalid parameter.
+- **Status and boundary behavior** Out-of-range input saturated at the type limit with ERANGE. Bases 1 and 37 returned zero, set EINVAL and wrote the original address to the supplied end pointer. With a returning invalid-parameter handler, a null string produced one callback, zero and EINVAL.
 ```cpp
 char* end{};
 const auto result = CbNt::Layers::UcrtBase::Invoke_strtoll_l("12.5", &end, 10, nullptr).value();
@@ -42138,27 +42231,28 @@ const auto result = CbNt::Layers::UcrtBase::Invoke_strtoll_l("12.5", &end, 10, n
 
 ### `ucrtbase!_strtoui64`
 
-**Kind:** `Function` | **Ordinal:** `1845` | **RVA:** `0x39990` | **CC:** `cdecl` | **x86 stack:** `0B`
+**Kind:** `Function` | **Ordinal:** `1845` | **RVA:** `0x39990` | **CC:** `cdecl` | **x86 stack:** `0B` | [Microsoft Learn](https://learn.microsoft.com/en-us/cpp/c-runtime-library/reference/strtoui64-wcstoui64-strtoui64-l-wcstoui64-l)
 
-Converts between numeric values (integers or IEEE-754 floats) and text strings.
+Parses the leading number in a narrow string as a unsigned 64-bit integer. The radix selects the digit alphabet and optional base prefix. Conversion uses the current CRT locale. Returns the converted value or zero if no digits were converted. An end pointer can distinguish these cases.
 
-- **Internal Behavior / Modes:** Validates nullable/required pointer parameter(s) before body execution.
+- **Observed behavior:** The x64 and Win32 tests use the C locale by default, clear errno before each conversion and record the status, end position and output before the next call.
+- **Observed behavior:** On x64 build 26340 this entry shares RVA 0x39990 with strtoull, strtoumax.
+- **Internal Behavior / Modes:** On build 26340, _strtoui64(null input, end omitted, base 10) returned 0, errno EINVAL, one invalid-parameter callback.; On build 26340, _strtoui64("  -42!", end at 5, base 10) returned 18446744073709551574, errno 0.; On build 26340, _strtoui64("+17", end omitted, base 10) returned 17, errno 0.; On build 26340, _strtoui64("  +?", end at 0, base 10) returned 0, errno 0.; On build 26340, _strtoui64("0x2a", end at 1, base 10) returned 0, errno 0.; On build 26340, _strtoui64("18446744073709551615", end at 20, base 10) returned 18446744073709551615, errno 0.; On build 26340, _strtoui64("18446744073709551616!", end at 20, base 10) returned 18446744073709551615, errno ERANGE.; On build 26340, _strtoui64("0x2a!", end at 4, base 0) returned 42, errno 0.; On build 26340, _strtoui64("0778", end at 3, base 0) returned 63, errno 0.; On build 26340, _strtoui64("10Z", end at 2, base 0) returned 10, errno 0.; On build 26340, _strtoui64("+101?", end at 4, base 2) returned 5, errno 0.; On build 26340, _strtoui64("fF?", end omitted, base 16) returned 255, errno 0.; On build 26340, _strtoui64("Z!", end at 1, base 36) returned 35, errno 0.; On build 26340, _strtoui64("14", end at 0, base 1) returned 0, errno EINVAL, one invalid-parameter callback.; On build 26340, _strtoui64("14", end at 0, base 37) returned 0, errno EINVAL, one invalid-parameter callback..
 - **Direct Callees:** `ucrtbase!__crt_strtox::parse_integer<unsigned __int64,__crt_strto`, `ucrtbase!__crt_cached_ptd_host::~__crt_cached_ptd_host`
 - **Callers (4 across corpus):** `archiveint!string_to_size`, `dbgeng!KdNetConnection::InitializeSocket`, `dbgeng!KdNetConnection::InitializeSocketIpv6`, `dbgeng!Debugger::TargetComposition::Services::ImageParsers:`
-- **Signature:** `std::uint64_t __cdecl _strtoui64(const char* string, char** endPtr, std::int32_t radix)`
+- **Signature:** `std::uint64_t __cdecl _strtoui64(const char* text, char** end, int radix)`
 
 | # | Parameter | Type | Dir | Size (x64/x86) | Description |
 | ---: | :--- | :--- | :---: | :---: | :--- |
-| 0 | `string` | `const char*` | `in` | `8/4B` | Pointer to a null-terminated narrow/ANSI/UTF-8 string specifying string. |
-| 1 | `endPtr` | `char**` | `out, opt` | `8/4B` | Address of a pointer variable (`char**`) that receives the returned end ptr. |
-| 2 | `radix` | `std::int32_t` | `in` | `4/4B` | Value parameter (`std::int32_t`) specifying radix. |
+| 0 | `text` | `const char*` | `in` | `8/4B` | Null-terminated narrow input. Leading white space and an optional sign precede the numeric prefix. |
+| 1 | `end` | `char**` | `out, opt` | `8/4B` | Optional output for the first unconsumed character, or the original input address if no number was found. |
+| 2 | `radix` | `int` | `in` | `4/4B` | Base from 2 through 36. Zero enables octal, decimal or hexadecimal prefix detection. |
 
-- **Returns:** Converted numeric value, buffer pointer, or `errno_t` for `*_s` variants.
-- **Possible Error / Status Codes:** `EINVAL`, `ERANGE`
+- **Returns:** Returns the converted value or zero if no digits were converted. An end pointer can distinguish these cases.
+- **Status and boundary behavior** Out-of-range input saturated at the type limit with ERANGE. Bases 1 and 37 returned zero, set EINVAL and wrote the original address to the supplied end pointer. With a returning invalid-parameter handler, a null string produced one callback, zero and EINVAL.
 ```cpp
-char* endPtrOut = nullptr;
-const auto res = CbNt::Layers::UcrtBase::Invoke_strtoui64("", &endPtrOut, 0);
-if (res.has_value()) { /* consume *res */ }
+char* end{};
+const auto result = CbNt::Layers::UcrtBase::Invoke_strtoui64("12.5", &end, 10).value();
 ```
 
 ### `ucrtbase!_strtoui64_l`
@@ -42167,8 +42261,9 @@ if (res.has_value()) { /* consume *res */ }
 
 Parses the leading number in a narrow string as a unsigned 64-bit integer. The radix selects the digit alphabet and optional base prefix. A null locale uses the current CRT setting. Returns the converted value or zero if no digits were converted. An end pointer can distinguish these cases.
 
+- **Observed behavior:** The x64 and Win32 tests use the C locale by default, clear errno before each conversion and record the status, end position and output before the next call.
 - **Observed behavior:** On x64 build 26340 this entry shares RVA 0x8D4B0 with _strtoull_l, _strtoumax_l.
-- **Internal Behavior / Modes:** Returns the converted value or zero if no digits were converted. An end pointer can distinguish these cases.; Overflow sets errno to ERANGE and saturates at a type limit. An unsupported base is an invalid parameter..
+- **Internal Behavior / Modes:** On build 26340, _strtoui64_l(null input, end omitted, base 10, null locale (C)) returned 0, errno EINVAL, one invalid-parameter callback.; On build 26340, _strtoui64_l("  -42!", end at 5, base 10, null locale (C)) returned 18446744073709551574, errno 0.; On build 26340, _strtoui64_l("+17", end omitted, base 10, null locale (C)) returned 17, errno 0.; On build 26340, _strtoui64_l("  +?", end at 0, base 10, null locale (C)) returned 0, errno 0.; On build 26340, _strtoui64_l("0x2a", end at 1, base 10, null locale (C)) returned 0, errno 0.; On build 26340, _strtoui64_l("18446744073709551615", end at 20, base 10, null locale (C)) returned 18446744073709551615, errno 0.; On build 26340, _strtoui64_l("18446744073709551616!", end at 20, base 10, null locale (C)) returned 18446744073709551615, errno ERANGE.; On build 26340, _strtoui64_l("0x2a!", end at 4, base 0, null locale (C)) returned 42, errno 0.; On build 26340, _strtoui64_l("0778", end at 3, base 0, null locale (C)) returned 63, errno 0.; On build 26340, _strtoui64_l("10Z", end at 2, base 0, null locale (C)) returned 10, errno 0.; On build 26340, _strtoui64_l("+101?", end at 4, base 2, null locale (C)) returned 5, errno 0.; On build 26340, _strtoui64_l("fF?", end omitted, base 16, null locale (C)) returned 255, errno 0.; On build 26340, _strtoui64_l("Z!", end at 1, base 36, null locale (C)) returned 35, errno 0.; On build 26340, _strtoui64_l("14", end at 0, base 1, null locale (C)) returned 0, errno EINVAL, one invalid-parameter callback.; On build 26340, _strtoui64_l("14", end at 0, base 37, null locale (C)) returned 0, errno EINVAL, one invalid-parameter callback.; On build 26340, _strtoui64_l(null input, end omitted, base 10, explicit de-DE) returned 0, errno EINVAL, one invalid-parameter callback.; On build 26340, _strtoui64_l("  -42!", end at 5, base 10, explicit de-DE) returned 18446744073709551574, errno 0.; On build 26340, _strtoui64_l("+17", end omitted, base 10, explicit de-DE) returned 17, errno 0.; On build 26340, _strtoui64_l("  +?", end at 0, base 10, explicit de-DE) returned 0, errno 0.; On build 26340, _strtoui64_l("0x2a", end at 1, base 10, explicit de-DE) returned 0, errno 0.; On build 26340, _strtoui64_l("18446744073709551615", end at 20, base 10, explicit de-DE) returned 18446744073709551615, errno 0.; On build 26340, _strtoui64_l("18446744073709551616!", end at 20, base 10, explicit de-DE) returned 18446744073709551615, errno ERANGE.; On build 26340, _strtoui64_l("0x2a!", end at 4, base 0, explicit de-DE) returned 42, errno 0.; On build 26340, _strtoui64_l("0778", end at 3, base 0, explicit de-DE) returned 63, errno 0.; On build 26340, _strtoui64_l("10Z", end at 2, base 0, explicit de-DE) returned 10, errno 0.; On build 26340, _strtoui64_l("+101?", end at 4, base 2, explicit de-DE) returned 5, errno 0.; On build 26340, _strtoui64_l("fF?", end omitted, base 16, explicit de-DE) returned 255, errno 0.; On build 26340, _strtoui64_l("Z!", end at 1, base 36, explicit de-DE) returned 35, errno 0.; On build 26340, _strtoui64_l("14", end at 0, base 1, explicit de-DE) returned 0, errno EINVAL, one invalid-parameter callback.; On build 26340, _strtoui64_l("14", end at 0, base 37, explicit de-DE) returned 0, errno EINVAL, one invalid-parameter callback..
 - **Direct Callees:** `ucrtbase!__crt_strtox::parse_integer<unsigned __int64,__crt_strto`, `ucrtbase!__crt_cached_ptd_host::~__crt_cached_ptd_host`
 - **Signature:** `std::uint64_t __cdecl _strtoui64_l(const char* text, char** end, int radix, _locale_t locale)`
 
@@ -42180,7 +42275,7 @@ Parses the leading number in a narrow string as a unsigned 64-bit integer. The r
 | 3 | `locale` | `_locale_t` | `in, opt` | `8/4B` | Borrowed CRT locale. Pass null to select the current CRT locale for this call. |
 
 - **Returns:** Returns the converted value or zero if no digits were converted. An end pointer can distinguish these cases.
-- **Status and boundary behavior** Overflow sets errno to ERANGE and saturates at a type limit. An unsupported base is an invalid parameter.
+- **Status and boundary behavior** Out-of-range input saturated at the type limit with ERANGE. Bases 1 and 37 returned zero, set EINVAL and wrote the original address to the supplied end pointer. With a returning invalid-parameter handler, a null string produced one callback, zero and EINVAL.
 ```cpp
 char* end{};
 const auto result = CbNt::Layers::UcrtBase::Invoke_strtoui64_l("12.5", &end, 10, nullptr).value();
@@ -42192,7 +42287,8 @@ const auto result = CbNt::Layers::UcrtBase::Invoke_strtoui64_l("12.5", &end, 10,
 
 Parses the leading number in a narrow string as a unsigned long. The radix selects the digit alphabet and optional base prefix. A null locale uses the current CRT setting. Returns the converted value or zero if no digits were converted. An end pointer can distinguish these cases.
 
-- **Internal Behavior / Modes:** Returns the converted value or zero if no digits were converted. An end pointer can distinguish these cases.; Overflow sets errno to ERANGE and saturates at a type limit. An unsupported base is an invalid parameter..
+- **Observed behavior:** The x64 and Win32 tests use the C locale by default, clear errno before each conversion and record the status, end position and output before the next call.
+- **Internal Behavior / Modes:** On build 26340, _strtoul_l(null input, end omitted, base 10, null locale (C)) returned 0, errno EINVAL, one invalid-parameter callback.; On build 26340, _strtoul_l("  -42!", end at 5, base 10, null locale (C)) returned 4294967254, errno 0.; On build 26340, _strtoul_l("+17", end omitted, base 10, null locale (C)) returned 17, errno 0.; On build 26340, _strtoul_l("  +?", end at 0, base 10, null locale (C)) returned 0, errno 0.; On build 26340, _strtoul_l("0x2a", end at 1, base 10, null locale (C)) returned 0, errno 0.; On build 26340, _strtoul_l("4294967295", end at 10, base 10, null locale (C)) returned 4294967295, errno 0.; On build 26340, _strtoul_l("4294967296!", end at 10, base 10, null locale (C)) returned 4294967295, errno ERANGE.; On build 26340, _strtoul_l("0x2a!", end at 4, base 0, null locale (C)) returned 42, errno 0.; On build 26340, _strtoul_l("0778", end at 3, base 0, null locale (C)) returned 63, errno 0.; On build 26340, _strtoul_l("10Z", end at 2, base 0, null locale (C)) returned 10, errno 0.; On build 26340, _strtoul_l("+101?", end at 4, base 2, null locale (C)) returned 5, errno 0.; On build 26340, _strtoul_l("fF?", end omitted, base 16, null locale (C)) returned 255, errno 0.; On build 26340, _strtoul_l("Z!", end at 1, base 36, null locale (C)) returned 35, errno 0.; On build 26340, _strtoul_l("14", end at 0, base 1, null locale (C)) returned 0, errno EINVAL, one invalid-parameter callback.; On build 26340, _strtoul_l("14", end at 0, base 37, null locale (C)) returned 0, errno EINVAL, one invalid-parameter callback.; On build 26340, _strtoul_l(null input, end omitted, base 10, explicit de-DE) returned 0, errno EINVAL, one invalid-parameter callback.; On build 26340, _strtoul_l("  -42!", end at 5, base 10, explicit de-DE) returned 4294967254, errno 0.; On build 26340, _strtoul_l("+17", end omitted, base 10, explicit de-DE) returned 17, errno 0.; On build 26340, _strtoul_l("  +?", end at 0, base 10, explicit de-DE) returned 0, errno 0.; On build 26340, _strtoul_l("0x2a", end at 1, base 10, explicit de-DE) returned 0, errno 0.; On build 26340, _strtoul_l("4294967295", end at 10, base 10, explicit de-DE) returned 4294967295, errno 0.; On build 26340, _strtoul_l("4294967296!", end at 10, base 10, explicit de-DE) returned 4294967295, errno ERANGE.; On build 26340, _strtoul_l("0x2a!", end at 4, base 0, explicit de-DE) returned 42, errno 0.; On build 26340, _strtoul_l("0778", end at 3, base 0, explicit de-DE) returned 63, errno 0.; On build 26340, _strtoul_l("10Z", end at 2, base 0, explicit de-DE) returned 10, errno 0.; On build 26340, _strtoul_l("+101?", end at 4, base 2, explicit de-DE) returned 5, errno 0.; On build 26340, _strtoul_l("fF?", end omitted, base 16, explicit de-DE) returned 255, errno 0.; On build 26340, _strtoul_l("Z!", end at 1, base 36, explicit de-DE) returned 35, errno 0.; On build 26340, _strtoul_l("14", end at 0, base 1, explicit de-DE) returned 0, errno EINVAL, one invalid-parameter callback.; On build 26340, _strtoul_l("14", end at 0, base 37, explicit de-DE) returned 0, errno EINVAL, one invalid-parameter callback..
 - **Direct Callees:** `ucrtbase!__crt_cached_ptd_host::__crt_cached_ptd_host`, `ucrtbase!__crt_strtox::parse_integer<unsigned long,__crt_strtox::`, `ucrtbase!__crt_cached_ptd_host::~__crt_cached_ptd_host`
 - **Callers (1 across corpus):** `ucrtbase!__crt_state_management::wrapped_invoke<...>`
 - **Signature:** `unsigned long __cdecl _strtoul_l(const char* text, char** end, int radix, _locale_t locale)`
@@ -42205,7 +42301,7 @@ Parses the leading number in a narrow string as a unsigned long. The radix selec
 | 3 | `locale` | `_locale_t` | `in, opt` | `8/4B` | Borrowed CRT locale. Pass null to select the current CRT locale for this call. |
 
 - **Returns:** Returns the converted value or zero if no digits were converted. An end pointer can distinguish these cases.
-- **Status and boundary behavior** Overflow sets errno to ERANGE and saturates at a type limit. An unsupported base is an invalid parameter.
+- **Status and boundary behavior** Out-of-range input saturated at the type limit with ERANGE. Bases 1 and 37 returned zero, set EINVAL and wrote the original address to the supplied end pointer. With a returning invalid-parameter handler, a null string produced one callback, zero and EINVAL.
 ```cpp
 char* end{};
 const auto result = CbNt::Layers::UcrtBase::Invoke_strtoul_l("12.5", &end, 10, nullptr).value();
@@ -42217,8 +42313,9 @@ const auto result = CbNt::Layers::UcrtBase::Invoke_strtoul_l("12.5", &end, 10, n
 
 Parses the leading number in a narrow string as a unsigned long long. The radix selects the digit alphabet and optional base prefix. A null locale uses the current CRT setting. Returns the converted value or zero if no digits were converted. An end pointer can distinguish these cases.
 
+- **Observed behavior:** The x64 and Win32 tests use the C locale by default, clear errno before each conversion and record the status, end position and output before the next call.
 - **Observed behavior:** On x64 build 26340 this entry shares RVA 0x8D4B0 with _strtoui64_l, _strtoumax_l.
-- **Internal Behavior / Modes:** Returns the converted value or zero if no digits were converted. An end pointer can distinguish these cases.; Overflow sets errno to ERANGE and saturates at a type limit. An unsupported base is an invalid parameter..
+- **Internal Behavior / Modes:** On build 26340, _strtoull_l(null input, end omitted, base 10, null locale (C)) returned 0, errno EINVAL, one invalid-parameter callback.; On build 26340, _strtoull_l("  -42!", end at 5, base 10, null locale (C)) returned 18446744073709551574, errno 0.; On build 26340, _strtoull_l("+17", end omitted, base 10, null locale (C)) returned 17, errno 0.; On build 26340, _strtoull_l("  +?", end at 0, base 10, null locale (C)) returned 0, errno 0.; On build 26340, _strtoull_l("0x2a", end at 1, base 10, null locale (C)) returned 0, errno 0.; On build 26340, _strtoull_l("18446744073709551615", end at 20, base 10, null locale (C)) returned 18446744073709551615, errno 0.; On build 26340, _strtoull_l("18446744073709551616!", end at 20, base 10, null locale (C)) returned 18446744073709551615, errno ERANGE.; On build 26340, _strtoull_l("0x2a!", end at 4, base 0, null locale (C)) returned 42, errno 0.; On build 26340, _strtoull_l("0778", end at 3, base 0, null locale (C)) returned 63, errno 0.; On build 26340, _strtoull_l("10Z", end at 2, base 0, null locale (C)) returned 10, errno 0.; On build 26340, _strtoull_l("+101?", end at 4, base 2, null locale (C)) returned 5, errno 0.; On build 26340, _strtoull_l("fF?", end omitted, base 16, null locale (C)) returned 255, errno 0.; On build 26340, _strtoull_l("Z!", end at 1, base 36, null locale (C)) returned 35, errno 0.; On build 26340, _strtoull_l("14", end at 0, base 1, null locale (C)) returned 0, errno EINVAL, one invalid-parameter callback.; On build 26340, _strtoull_l("14", end at 0, base 37, null locale (C)) returned 0, errno EINVAL, one invalid-parameter callback.; On build 26340, _strtoull_l(null input, end omitted, base 10, explicit de-DE) returned 0, errno EINVAL, one invalid-parameter callback.; On build 26340, _strtoull_l("  -42!", end at 5, base 10, explicit de-DE) returned 18446744073709551574, errno 0.; On build 26340, _strtoull_l("+17", end omitted, base 10, explicit de-DE) returned 17, errno 0.; On build 26340, _strtoull_l("  +?", end at 0, base 10, explicit de-DE) returned 0, errno 0.; On build 26340, _strtoull_l("0x2a", end at 1, base 10, explicit de-DE) returned 0, errno 0.; On build 26340, _strtoull_l("18446744073709551615", end at 20, base 10, explicit de-DE) returned 18446744073709551615, errno 0.; On build 26340, _strtoull_l("18446744073709551616!", end at 20, base 10, explicit de-DE) returned 18446744073709551615, errno ERANGE.; On build 26340, _strtoull_l("0x2a!", end at 4, base 0, explicit de-DE) returned 42, errno 0.; On build 26340, _strtoull_l("0778", end at 3, base 0, explicit de-DE) returned 63, errno 0.; On build 26340, _strtoull_l("10Z", end at 2, base 0, explicit de-DE) returned 10, errno 0.; On build 26340, _strtoull_l("+101?", end at 4, base 2, explicit de-DE) returned 5, errno 0.; On build 26340, _strtoull_l("fF?", end omitted, base 16, explicit de-DE) returned 255, errno 0.; On build 26340, _strtoull_l("Z!", end at 1, base 36, explicit de-DE) returned 35, errno 0.; On build 26340, _strtoull_l("14", end at 0, base 1, explicit de-DE) returned 0, errno EINVAL, one invalid-parameter callback.; On build 26340, _strtoull_l("14", end at 0, base 37, explicit de-DE) returned 0, errno EINVAL, one invalid-parameter callback..
 - **Direct Callees:** `ucrtbase!__crt_strtox::parse_integer<unsigned __int64,__crt_strto`, `ucrtbase!__crt_cached_ptd_host::~__crt_cached_ptd_host`
 - **Signature:** `unsigned long long __cdecl _strtoull_l(const char* text, char** end, int radix, _locale_t locale)`
 
@@ -42230,7 +42327,7 @@ Parses the leading number in a narrow string as a unsigned long long. The radix 
 | 3 | `locale` | `_locale_t` | `in, opt` | `8/4B` | Borrowed CRT locale. Pass null to select the current CRT locale for this call. |
 
 - **Returns:** Returns the converted value or zero if no digits were converted. An end pointer can distinguish these cases.
-- **Status and boundary behavior** Overflow sets errno to ERANGE and saturates at a type limit. An unsupported base is an invalid parameter.
+- **Status and boundary behavior** Out-of-range input saturated at the type limit with ERANGE. Bases 1 and 37 returned zero, set EINVAL and wrote the original address to the supplied end pointer. With a returning invalid-parameter handler, a null string produced one callback, zero and EINVAL.
 ```cpp
 char* end{};
 const auto result = CbNt::Layers::UcrtBase::Invoke_strtoull_l("12.5", &end, 10, nullptr).value();
@@ -42242,8 +42339,9 @@ const auto result = CbNt::Layers::UcrtBase::Invoke_strtoull_l("12.5", &end, 10, 
 
 Parses the leading number in a narrow string as a uintmax_t. The radix selects the digit alphabet and optional base prefix. A null locale uses the current CRT setting. Returns the converted value or zero if no digits were converted. An end pointer can distinguish these cases.
 
+- **Observed behavior:** The x64 and Win32 tests use the C locale by default, clear errno before each conversion and record the status, end position and output before the next call.
 - **Observed behavior:** On x64 build 26340 this entry shares RVA 0x8D4B0 with _strtoui64_l, _strtoull_l.
-- **Internal Behavior / Modes:** Returns the converted value or zero if no digits were converted. An end pointer can distinguish these cases.; Overflow sets errno to ERANGE and saturates at a type limit. An unsupported base is an invalid parameter..
+- **Internal Behavior / Modes:** On build 26340, _strtoumax_l(null input, end omitted, base 10, null locale (C)) returned 0, errno EINVAL, one invalid-parameter callback.; On build 26340, _strtoumax_l("  -42!", end at 5, base 10, null locale (C)) returned 18446744073709551574, errno 0.; On build 26340, _strtoumax_l("+17", end omitted, base 10, null locale (C)) returned 17, errno 0.; On build 26340, _strtoumax_l("  +?", end at 0, base 10, null locale (C)) returned 0, errno 0.; On build 26340, _strtoumax_l("0x2a", end at 1, base 10, null locale (C)) returned 0, errno 0.; On build 26340, _strtoumax_l("18446744073709551615", end at 20, base 10, null locale (C)) returned 18446744073709551615, errno 0.; On build 26340, _strtoumax_l("18446744073709551616!", end at 20, base 10, null locale (C)) returned 18446744073709551615, errno ERANGE.; On build 26340, _strtoumax_l("0x2a!", end at 4, base 0, null locale (C)) returned 42, errno 0.; On build 26340, _strtoumax_l("0778", end at 3, base 0, null locale (C)) returned 63, errno 0.; On build 26340, _strtoumax_l("10Z", end at 2, base 0, null locale (C)) returned 10, errno 0.; On build 26340, _strtoumax_l("+101?", end at 4, base 2, null locale (C)) returned 5, errno 0.; On build 26340, _strtoumax_l("fF?", end omitted, base 16, null locale (C)) returned 255, errno 0.; On build 26340, _strtoumax_l("Z!", end at 1, base 36, null locale (C)) returned 35, errno 0.; On build 26340, _strtoumax_l("14", end at 0, base 1, null locale (C)) returned 0, errno EINVAL, one invalid-parameter callback.; On build 26340, _strtoumax_l("14", end at 0, base 37, null locale (C)) returned 0, errno EINVAL, one invalid-parameter callback.; On build 26340, _strtoumax_l(null input, end omitted, base 10, explicit de-DE) returned 0, errno EINVAL, one invalid-parameter callback.; On build 26340, _strtoumax_l("  -42!", end at 5, base 10, explicit de-DE) returned 18446744073709551574, errno 0.; On build 26340, _strtoumax_l("+17", end omitted, base 10, explicit de-DE) returned 17, errno 0.; On build 26340, _strtoumax_l("  +?", end at 0, base 10, explicit de-DE) returned 0, errno 0.; On build 26340, _strtoumax_l("0x2a", end at 1, base 10, explicit de-DE) returned 0, errno 0.; On build 26340, _strtoumax_l("18446744073709551615", end at 20, base 10, explicit de-DE) returned 18446744073709551615, errno 0.; On build 26340, _strtoumax_l("18446744073709551616!", end at 20, base 10, explicit de-DE) returned 18446744073709551615, errno ERANGE.; On build 26340, _strtoumax_l("0x2a!", end at 4, base 0, explicit de-DE) returned 42, errno 0.; On build 26340, _strtoumax_l("0778", end at 3, base 0, explicit de-DE) returned 63, errno 0.; On build 26340, _strtoumax_l("10Z", end at 2, base 0, explicit de-DE) returned 10, errno 0.; On build 26340, _strtoumax_l("+101?", end at 4, base 2, explicit de-DE) returned 5, errno 0.; On build 26340, _strtoumax_l("fF?", end omitted, base 16, explicit de-DE) returned 255, errno 0.; On build 26340, _strtoumax_l("Z!", end at 1, base 36, explicit de-DE) returned 35, errno 0.; On build 26340, _strtoumax_l("14", end at 0, base 1, explicit de-DE) returned 0, errno EINVAL, one invalid-parameter callback.; On build 26340, _strtoumax_l("14", end at 0, base 37, explicit de-DE) returned 0, errno EINVAL, one invalid-parameter callback..
 - **Direct Callees:** `ucrtbase!__crt_strtox::parse_integer<unsigned __int64,__crt_strto`, `ucrtbase!__crt_cached_ptd_host::~__crt_cached_ptd_host`
 - **Signature:** `std::uintmax_t __cdecl _strtoumax_l(const char* text, char** end, int radix, _locale_t locale)`
 
@@ -42255,7 +42353,7 @@ Parses the leading number in a narrow string as a uintmax_t. The radix selects t
 | 3 | `locale` | `_locale_t` | `in, opt` | `8/4B` | Borrowed CRT locale. Pass null to select the current CRT locale for this call. |
 
 - **Returns:** Returns the converted value or zero if no digits were converted. An end pointer can distinguish these cases.
-- **Status and boundary behavior** Overflow sets errno to ERANGE and saturates at a type limit. An unsupported base is an invalid parameter.
+- **Status and boundary behavior** Out-of-range input saturated at the type limit with ERANGE. Bases 1 and 37 returned zero, set EINVAL and wrote the original address to the supplied end pointer. With a returning invalid-parameter handler, a null string produced one callback, zero and EINVAL.
 ```cpp
 char* end{};
 const auto result = CbNt::Layers::UcrtBase::Invoke_strtoumax_l("12.5", &end, 10, nullptr).value();
@@ -44048,8 +44146,10 @@ if (res.has_value() && (*res != 0)) { /* consume *res */ }
 
 Parses the leading number in a wide string as a double. The locale supplies the decimal separator. A null locale uses the current CRT setting. Returns the converted value or zero if no digits were converted. An end pointer can distinguish these cases.
 
+- **Observed behavior:** The x64 and Win32 tests use the C locale by default, clear errno before each conversion and record the status, end position and output before the next call.
+- **Observed behavior:** With an explicit de-DE locale, "12.5!" produced 12 instead of 12.5. A comma served as the decimal separator.
 - **Observed behavior:** On x64 build 26340 this entry shares RVA 0x869B0 with _wcstold_l.
-- **Internal Behavior / Modes:** Returns the converted value or zero if no digits were converted. An end pointer can distinguish these cases.; Range errors can set errno to ERANGE. Check the end pointer to distinguish a matched zero from a failed conversion..
+- **Internal Behavior / Modes:** On build 26340, _wcstod_l(null input, end omitted, null locale (C)) returned 0, errno EINVAL, one invalid-parameter callback.; On build 26340, _wcstod_l(" -3.25x", end at 6, null locale (C)) returned -3.25, errno 0.; On build 26340, _wcstod_l("+25e-1!", end at 6, null locale (C)) returned 2.5, errno 0.; On build 26340, _wcstod_l("-0.5", end omitted, null locale (C)) returned -0.5, errno 0.; On build 26340, _wcstod_l("no digits", end at 0, null locale (C)) returned 0, errno 0.; On build 26340, _wcstod_l("12.5!", end at 4, null locale (C)) returned 12.5, errno 0.; On build 26340, _wcstod_l("1e9000!", end at 6, null locale (C)) returned infinity, errno ERANGE.; On build 26340, _wcstod_l("-1e-9000!", end at 8, null locale (C)) returned -0, errno ERANGE.; On build 26340, _wcstod_l(null input, end omitted, explicit de-DE) returned 0, errno EINVAL, one invalid-parameter callback.; On build 26340, _wcstod_l(" -3,25x", end at 6, explicit de-DE) returned -3.25, errno 0.; On build 26340, _wcstod_l("+25e-1!", end at 6, explicit de-DE) returned 2.5, errno 0.; On build 26340, _wcstod_l("-0,5", end omitted, explicit de-DE) returned -0.5, errno 0.; On build 26340, _wcstod_l("no digits", end at 0, explicit de-DE) returned 0, errno 0.; On build 26340, _wcstod_l("12.5!", end at 2, explicit de-DE) returned 12, errno 0.; On build 26340, _wcstod_l("1e9000!", end at 6, explicit de-DE) returned infinity, errno ERANGE.; On build 26340, _wcstod_l("-1e-9000!", end at 8, explicit de-DE) returned -0, errno ERANGE..
 - **Direct Callees:** `ucrtbase!_LocaleUpdate::_LocaleUpdate`, `ucrtbase!__crt_strtox::parse_floating_point<__crt_strtox::c_strin`, `ucrtbase!_errno`, `ucrtbase!_invalid_parameter_noinfo`
 - **Signature:** `double __cdecl _wcstod_l(const wchar_t* text, wchar_t** end, _locale_t locale)`
 
@@ -44060,7 +44160,7 @@ Parses the leading number in a wide string as a double. The locale supplies the 
 | 2 | `locale` | `_locale_t` | `in, opt` | `8/4B` | Borrowed CRT locale. Pass null to select the current CRT locale for this call. |
 
 - **Returns:** Returns the converted value or zero if no digits were converted. An end pointer can distinguish these cases.
-- **Status and boundary behavior** Range errors can set errno to ERANGE. Check the end pointer to distinguish a matched zero from a failed conversion.
+- **Status and boundary behavior** On build 26340 overflow produced positive infinity and negative underflow produced signed zero. Both calls set errno to ERANGE. With a returning invalid-parameter handler, a null string produced one callback, zero and EINVAL.
 ```cpp
 wchar_t* end{};
 const auto result = CbNt::Layers::UcrtBase::Invoke_wcstod_l(L"12.5", &end, nullptr).value();
@@ -44072,7 +44172,9 @@ const auto result = CbNt::Layers::UcrtBase::Invoke_wcstod_l(L"12.5", &end, nullp
 
 Parses the leading number in a wide string as a float. The locale supplies the decimal separator. A null locale uses the current CRT setting. Returns the converted value or zero if no digits were converted. An end pointer can distinguish these cases.
 
-- **Internal Behavior / Modes:** Returns the converted value or zero if no digits were converted. An end pointer can distinguish these cases.; Range errors can set errno to ERANGE. Check the end pointer to distinguish a matched zero from a failed conversion..
+- **Observed behavior:** The x64 and Win32 tests use the C locale by default, clear errno before each conversion and record the status, end position and output before the next call.
+- **Observed behavior:** With an explicit de-DE locale, "12.5!" produced 12 instead of 12.5. A comma served as the decimal separator.
+- **Internal Behavior / Modes:** On build 26340, _wcstof_l(null input, end omitted, null locale (C)) returned 0, errno EINVAL, one invalid-parameter callback.; On build 26340, _wcstof_l(" -3.25x", end at 6, null locale (C)) returned -3.25, errno 0.; On build 26340, _wcstof_l("+25e-1!", end at 6, null locale (C)) returned 2.5, errno 0.; On build 26340, _wcstof_l("-0.5", end omitted, null locale (C)) returned -0.5, errno 0.; On build 26340, _wcstof_l("no digits", end at 0, null locale (C)) returned 0, errno 0.; On build 26340, _wcstof_l("12.5!", end at 4, null locale (C)) returned 12.5, errno 0.; On build 26340, _wcstof_l("1e9000!", end at 6, null locale (C)) returned infinity, errno ERANGE.; On build 26340, _wcstof_l("-1e-9000!", end at 8, null locale (C)) returned -0, errno ERANGE.; On build 26340, _wcstof_l(null input, end omitted, explicit de-DE) returned 0, errno EINVAL, one invalid-parameter callback.; On build 26340, _wcstof_l(" -3,25x", end at 6, explicit de-DE) returned -3.25, errno 0.; On build 26340, _wcstof_l("+25e-1!", end at 6, explicit de-DE) returned 2.5, errno 0.; On build 26340, _wcstof_l("-0,5", end omitted, explicit de-DE) returned -0.5, errno 0.; On build 26340, _wcstof_l("no digits", end at 0, explicit de-DE) returned 0, errno 0.; On build 26340, _wcstof_l("12.5!", end at 2, explicit de-DE) returned 12, errno 0.; On build 26340, _wcstof_l("1e9000!", end at 6, explicit de-DE) returned infinity, errno ERANGE.; On build 26340, _wcstof_l("-1e-9000!", end at 8, explicit de-DE) returned -0, errno ERANGE..
 - **Direct Callees:** `ucrtbase!_LocaleUpdate::_LocaleUpdate`, `ucrtbase!__crt_strtox::parse_floating_point<__crt_strtox::c_strin`, `ucrtbase!_errno`, `ucrtbase!_invalid_parameter_noinfo`
 - **Signature:** `float __cdecl _wcstof_l(const wchar_t* text, wchar_t** end, _locale_t locale)`
 
@@ -44083,7 +44185,7 @@ Parses the leading number in a wide string as a float. The locale supplies the d
 | 2 | `locale` | `_locale_t` | `in, opt` | `8/4B` | Borrowed CRT locale. Pass null to select the current CRT locale for this call. |
 
 - **Returns:** Returns the converted value or zero if no digits were converted. An end pointer can distinguish these cases.
-- **Status and boundary behavior** Range errors can set errno to ERANGE. Check the end pointer to distinguish a matched zero from a failed conversion.
+- **Status and boundary behavior** On build 26340 overflow produced positive infinity and negative underflow produced signed zero. Both calls set errno to ERANGE. With a returning invalid-parameter handler, a null string produced one callback, zero and EINVAL.
 ```cpp
 wchar_t* end{};
 const auto result = CbNt::Layers::UcrtBase::Invoke_wcstof_l(L"12.5", &end, nullptr).value();
@@ -44091,26 +44193,27 @@ const auto result = CbNt::Layers::UcrtBase::Invoke_wcstof_l(L"12.5", &end, nullp
 
 ### `ucrtbase!_wcstoi64`
 
-**Kind:** `Function` | **Ordinal:** `1927` | **RVA:** `0x5B580` | **CC:** `cdecl` | **x86 stack:** `0B`
+**Kind:** `Function` | **Ordinal:** `1927` | **RVA:** `0x5B580` | **CC:** `cdecl` | **x86 stack:** `0B` | [Microsoft Learn](https://learn.microsoft.com/en-us/cpp/c-runtime-library/reference/strtoi64-wcstoi64-strtoi64-l-wcstoi64-l)
 
-Converts between numeric values (integers or IEEE-754 floats) and text strings.
+Parses the leading number in a wide string as a signed 64-bit integer. The radix selects the digit alphabet and optional base prefix. Conversion uses the current CRT locale. Returns the converted value or zero if no digits were converted. An end pointer can distinguish these cases.
 
-- **Internal Behavior / Modes:** Validates nullable/required pointer parameter(s) before body execution.
+- **Observed behavior:** The x64 and Win32 tests use the C locale by default, clear errno before each conversion and record the status, end position and output before the next call.
+- **Observed behavior:** On x64 build 26340 this entry shares RVA 0x5B580 with wcstoimax, wcstoll.
+- **Internal Behavior / Modes:** On build 26340, _wcstoi64(null input, end omitted, base 10) returned 0, errno EINVAL, one invalid-parameter callback.; On build 26340, _wcstoi64("  -42!", end at 5, base 10) returned -42, errno 0.; On build 26340, _wcstoi64("+17", end omitted, base 10) returned 17, errno 0.; On build 26340, _wcstoi64("  +?", end at 0, base 10) returned 0, errno 0.; On build 26340, _wcstoi64("0x2a", end at 1, base 10) returned 0, errno 0.; On build 26340, _wcstoi64("9223372036854775807", end at 19, base 10) returned 9223372036854775807, errno 0.; On build 26340, _wcstoi64("9223372036854775808!", end at 19, base 10) returned 9223372036854775807, errno ERANGE.; On build 26340, _wcstoi64("-9223372036854775808", end at 20, base 10) returned -9223372036854775808, errno 0.; On build 26340, _wcstoi64("-9223372036854775809!", end at 20, base 10) returned -9223372036854775808, errno ERANGE.; On build 26340, _wcstoi64("0x2a!", end at 4, base 0) returned 42, errno 0.; On build 26340, _wcstoi64("0778", end at 3, base 0) returned 63, errno 0.; On build 26340, _wcstoi64("10Z", end at 2, base 0) returned 10, errno 0.; On build 26340, _wcstoi64("+101?", end at 4, base 2) returned 5, errno 0.; On build 26340, _wcstoi64("fF?", end omitted, base 16) returned 255, errno 0.; On build 26340, _wcstoi64("Z!", end at 1, base 36) returned 35, errno 0.; On build 26340, _wcstoi64("14", end at 0, base 1) returned 0, errno EINVAL, one invalid-parameter callback.; On build 26340, _wcstoi64("14", end at 0, base 37) returned 0, errno EINVAL, one invalid-parameter callback..
 - **Direct Callees:** `ucrtbase!__crt_strtox::parse_integer<unsigned __int64,__crt_strto`, `ucrtbase!__crt_cached_ptd_host::~__crt_cached_ptd_host`
-- **Signature:** `std::int64_t __cdecl _wcstoi64(const wchar_t* string, wchar_t** endPtr, std::int32_t radix)`
+- **Signature:** `std::int64_t __cdecl _wcstoi64(const wchar_t* text, wchar_t** end, int radix)`
 
 | # | Parameter | Type | Dir | Size (x64/x86) | Description |
 | ---: | :--- | :--- | :---: | :---: | :--- |
-| 0 | `string` | `const wchar_t*` | `in` | `8/4B` | Pointer to a null-terminated UTF-16LE wide string specifying string. |
-| 1 | `endPtr` | `wchar_t**` | `out, opt` | `8/4B` | Address of a pointer variable (`wchar_t**`) that receives the returned end ptr. |
-| 2 | `radix` | `std::int32_t` | `in` | `4/4B` | Value parameter (`std::int32_t`) specifying radix. |
+| 0 | `text` | `const wchar_t*` | `in` | `8/4B` | Null-terminated wide input. Leading white space and an optional sign precede the numeric prefix. |
+| 1 | `end` | `wchar_t**` | `out, opt` | `8/4B` | Optional output for the first unconsumed character, or the original input address if no number was found. |
+| 2 | `radix` | `int` | `in` | `4/4B` | Base from 2 through 36. Zero enables octal, decimal or hexadecimal prefix detection. |
 
-- **Returns:** Converted numeric value, buffer pointer, or `errno_t` for `*_s` variants.
-- **Possible Error / Status Codes:** `EINVAL`, `ERANGE`
+- **Returns:** Returns the converted value or zero if no digits were converted. An end pointer can distinguish these cases.
+- **Status and boundary behavior** Out-of-range input saturated at the type limit with ERANGE. Bases 1 and 37 returned zero, set EINVAL and wrote the original address to the supplied end pointer. With a returning invalid-parameter handler, a null string produced one callback, zero and EINVAL.
 ```cpp
-wchar_t* endPtrOut = nullptr;
-const auto res = CbNt::Layers::UcrtBase::Invoke_wcstoi64(L"", &endPtrOut, 0);
-if (res.has_value()) { /* consume *res */ }
+wchar_t* end{};
+const auto result = CbNt::Layers::UcrtBase::Invoke_wcstoi64(L"12.5", &end, 10).value();
 ```
 
 ### `ucrtbase!_wcstoi64_l`
@@ -44119,8 +44222,9 @@ if (res.has_value()) { /* consume *res */ }
 
 Parses the leading number in a wide string as a signed 64-bit integer. The radix selects the digit alphabet and optional base prefix. A null locale uses the current CRT setting. Returns the converted value or zero if no digits were converted. An end pointer can distinguish these cases.
 
+- **Observed behavior:** The x64 and Win32 tests use the C locale by default, clear errno before each conversion and record the status, end position and output before the next call.
 - **Observed behavior:** On x64 build 26340 this entry shares RVA 0xC0280 with _wcstoimax_l, _wcstoll_l.
-- **Internal Behavior / Modes:** Returns the converted value or zero if no digits were converted. An end pointer can distinguish these cases.; Overflow sets errno to ERANGE and saturates at a type limit. An unsupported base is an invalid parameter..
+- **Internal Behavior / Modes:** On build 26340, _wcstoi64_l(null input, end omitted, base 10, null locale (C)) returned 0, errno EINVAL, one invalid-parameter callback.; On build 26340, _wcstoi64_l("  -42!", end at 5, base 10, null locale (C)) returned -42, errno 0.; On build 26340, _wcstoi64_l("+17", end omitted, base 10, null locale (C)) returned 17, errno 0.; On build 26340, _wcstoi64_l("  +?", end at 0, base 10, null locale (C)) returned 0, errno 0.; On build 26340, _wcstoi64_l("0x2a", end at 1, base 10, null locale (C)) returned 0, errno 0.; On build 26340, _wcstoi64_l("9223372036854775807", end at 19, base 10, null locale (C)) returned 9223372036854775807, errno 0.; On build 26340, _wcstoi64_l("9223372036854775808!", end at 19, base 10, null locale (C)) returned 9223372036854775807, errno ERANGE.; On build 26340, _wcstoi64_l("-9223372036854775808", end at 20, base 10, null locale (C)) returned -9223372036854775808, errno 0.; On build 26340, _wcstoi64_l("-9223372036854775809!", end at 20, base 10, null locale (C)) returned -9223372036854775808, errno ERANGE.; On build 26340, _wcstoi64_l("0x2a!", end at 4, base 0, null locale (C)) returned 42, errno 0.; On build 26340, _wcstoi64_l("0778", end at 3, base 0, null locale (C)) returned 63, errno 0.; On build 26340, _wcstoi64_l("10Z", end at 2, base 0, null locale (C)) returned 10, errno 0.; On build 26340, _wcstoi64_l("+101?", end at 4, base 2, null locale (C)) returned 5, errno 0.; On build 26340, _wcstoi64_l("fF?", end omitted, base 16, null locale (C)) returned 255, errno 0.; On build 26340, _wcstoi64_l("Z!", end at 1, base 36, null locale (C)) returned 35, errno 0.; On build 26340, _wcstoi64_l("14", end at 0, base 1, null locale (C)) returned 0, errno EINVAL, one invalid-parameter callback.; On build 26340, _wcstoi64_l("14", end at 0, base 37, null locale (C)) returned 0, errno EINVAL, one invalid-parameter callback.; On build 26340, _wcstoi64_l(null input, end omitted, base 10, explicit de-DE) returned 0, errno EINVAL, one invalid-parameter callback.; On build 26340, _wcstoi64_l("  -42!", end at 5, base 10, explicit de-DE) returned -42, errno 0.; On build 26340, _wcstoi64_l("+17", end omitted, base 10, explicit de-DE) returned 17, errno 0.; On build 26340, _wcstoi64_l("  +?", end at 0, base 10, explicit de-DE) returned 0, errno 0.; On build 26340, _wcstoi64_l("0x2a", end at 1, base 10, explicit de-DE) returned 0, errno 0.; On build 26340, _wcstoi64_l("9223372036854775807", end at 19, base 10, explicit de-DE) returned 9223372036854775807, errno 0.; On build 26340, _wcstoi64_l("9223372036854775808!", end at 19, base 10, explicit de-DE) returned 9223372036854775807, errno ERANGE.; On build 26340, _wcstoi64_l("-9223372036854775808", end at 20, base 10, explicit de-DE) returned -9223372036854775808, errno 0.; On build 26340, _wcstoi64_l("-9223372036854775809!", end at 20, base 10, explicit de-DE) returned -9223372036854775808, errno ERANGE.; On build 26340, _wcstoi64_l("0x2a!", end at 4, base 0, explicit de-DE) returned 42, errno 0.; On build 26340, _wcstoi64_l("0778", end at 3, base 0, explicit de-DE) returned 63, errno 0.; On build 26340, _wcstoi64_l("10Z", end at 2, base 0, explicit de-DE) returned 10, errno 0.; On build 26340, _wcstoi64_l("+101?", end at 4, base 2, explicit de-DE) returned 5, errno 0.; On build 26340, _wcstoi64_l("fF?", end omitted, base 16, explicit de-DE) returned 255, errno 0.; On build 26340, _wcstoi64_l("Z!", end at 1, base 36, explicit de-DE) returned 35, errno 0.; On build 26340, _wcstoi64_l("14", end at 0, base 1, explicit de-DE) returned 0, errno EINVAL, one invalid-parameter callback.; On build 26340, _wcstoi64_l("14", end at 0, base 37, explicit de-DE) returned 0, errno EINVAL, one invalid-parameter callback..
 - **Direct Callees:** `ucrtbase!__crt_cached_ptd_host::__crt_cached_ptd_host`, `ucrtbase!__crt_strtox::parse_integer<unsigned __int64,__crt_strto`, `ucrtbase!__crt_cached_ptd_host::~__crt_cached_ptd_host`
 - **Signature:** `std::int64_t __cdecl _wcstoi64_l(const wchar_t* text, wchar_t** end, int radix, _locale_t locale)`
 
@@ -44132,7 +44236,7 @@ Parses the leading number in a wide string as a signed 64-bit integer. The radix
 | 3 | `locale` | `_locale_t` | `in, opt` | `8/4B` | Borrowed CRT locale. Pass null to select the current CRT locale for this call. |
 
 - **Returns:** Returns the converted value or zero if no digits were converted. An end pointer can distinguish these cases.
-- **Status and boundary behavior** Overflow sets errno to ERANGE and saturates at a type limit. An unsupported base is an invalid parameter.
+- **Status and boundary behavior** Out-of-range input saturated at the type limit with ERANGE. Bases 1 and 37 returned zero, set EINVAL and wrote the original address to the supplied end pointer. With a returning invalid-parameter handler, a null string produced one callback, zero and EINVAL.
 ```cpp
 wchar_t* end{};
 const auto result = CbNt::Layers::UcrtBase::Invoke_wcstoi64_l(L"12.5", &end, 10, nullptr).value();
@@ -44144,8 +44248,9 @@ const auto result = CbNt::Layers::UcrtBase::Invoke_wcstoi64_l(L"12.5", &end, 10,
 
 Parses the leading number in a wide string as a intmax_t. The radix selects the digit alphabet and optional base prefix. A null locale uses the current CRT setting. Returns the converted value or zero if no digits were converted. An end pointer can distinguish these cases.
 
+- **Observed behavior:** The x64 and Win32 tests use the C locale by default, clear errno before each conversion and record the status, end position and output before the next call.
 - **Observed behavior:** On x64 build 26340 this entry shares RVA 0xC0280 with _wcstoi64_l, _wcstoll_l.
-- **Internal Behavior / Modes:** Returns the converted value or zero if no digits were converted. An end pointer can distinguish these cases.; Overflow sets errno to ERANGE and saturates at a type limit. An unsupported base is an invalid parameter..
+- **Internal Behavior / Modes:** On build 26340, _wcstoimax_l(null input, end omitted, base 10, null locale (C)) returned 0, errno EINVAL, one invalid-parameter callback.; On build 26340, _wcstoimax_l("  -42!", end at 5, base 10, null locale (C)) returned -42, errno 0.; On build 26340, _wcstoimax_l("+17", end omitted, base 10, null locale (C)) returned 17, errno 0.; On build 26340, _wcstoimax_l("  +?", end at 0, base 10, null locale (C)) returned 0, errno 0.; On build 26340, _wcstoimax_l("0x2a", end at 1, base 10, null locale (C)) returned 0, errno 0.; On build 26340, _wcstoimax_l("9223372036854775807", end at 19, base 10, null locale (C)) returned 9223372036854775807, errno 0.; On build 26340, _wcstoimax_l("9223372036854775808!", end at 19, base 10, null locale (C)) returned 9223372036854775807, errno ERANGE.; On build 26340, _wcstoimax_l("-9223372036854775808", end at 20, base 10, null locale (C)) returned -9223372036854775808, errno 0.; On build 26340, _wcstoimax_l("-9223372036854775809!", end at 20, base 10, null locale (C)) returned -9223372036854775808, errno ERANGE.; On build 26340, _wcstoimax_l("0x2a!", end at 4, base 0, null locale (C)) returned 42, errno 0.; On build 26340, _wcstoimax_l("0778", end at 3, base 0, null locale (C)) returned 63, errno 0.; On build 26340, _wcstoimax_l("10Z", end at 2, base 0, null locale (C)) returned 10, errno 0.; On build 26340, _wcstoimax_l("+101?", end at 4, base 2, null locale (C)) returned 5, errno 0.; On build 26340, _wcstoimax_l("fF?", end omitted, base 16, null locale (C)) returned 255, errno 0.; On build 26340, _wcstoimax_l("Z!", end at 1, base 36, null locale (C)) returned 35, errno 0.; On build 26340, _wcstoimax_l("14", end at 0, base 1, null locale (C)) returned 0, errno EINVAL, one invalid-parameter callback.; On build 26340, _wcstoimax_l("14", end at 0, base 37, null locale (C)) returned 0, errno EINVAL, one invalid-parameter callback.; On build 26340, _wcstoimax_l(null input, end omitted, base 10, explicit de-DE) returned 0, errno EINVAL, one invalid-parameter callback.; On build 26340, _wcstoimax_l("  -42!", end at 5, base 10, explicit de-DE) returned -42, errno 0.; On build 26340, _wcstoimax_l("+17", end omitted, base 10, explicit de-DE) returned 17, errno 0.; On build 26340, _wcstoimax_l("  +?", end at 0, base 10, explicit de-DE) returned 0, errno 0.; On build 26340, _wcstoimax_l("0x2a", end at 1, base 10, explicit de-DE) returned 0, errno 0.; On build 26340, _wcstoimax_l("9223372036854775807", end at 19, base 10, explicit de-DE) returned 9223372036854775807, errno 0.; On build 26340, _wcstoimax_l("9223372036854775808!", end at 19, base 10, explicit de-DE) returned 9223372036854775807, errno ERANGE.; On build 26340, _wcstoimax_l("-9223372036854775808", end at 20, base 10, explicit de-DE) returned -9223372036854775808, errno 0.; On build 26340, _wcstoimax_l("-9223372036854775809!", end at 20, base 10, explicit de-DE) returned -9223372036854775808, errno ERANGE.; On build 26340, _wcstoimax_l("0x2a!", end at 4, base 0, explicit de-DE) returned 42, errno 0.; On build 26340, _wcstoimax_l("0778", end at 3, base 0, explicit de-DE) returned 63, errno 0.; On build 26340, _wcstoimax_l("10Z", end at 2, base 0, explicit de-DE) returned 10, errno 0.; On build 26340, _wcstoimax_l("+101?", end at 4, base 2, explicit de-DE) returned 5, errno 0.; On build 26340, _wcstoimax_l("fF?", end omitted, base 16, explicit de-DE) returned 255, errno 0.; On build 26340, _wcstoimax_l("Z!", end at 1, base 36, explicit de-DE) returned 35, errno 0.; On build 26340, _wcstoimax_l("14", end at 0, base 1, explicit de-DE) returned 0, errno EINVAL, one invalid-parameter callback.; On build 26340, _wcstoimax_l("14", end at 0, base 37, explicit de-DE) returned 0, errno EINVAL, one invalid-parameter callback..
 - **Direct Callees:** `ucrtbase!__crt_cached_ptd_host::__crt_cached_ptd_host`, `ucrtbase!__crt_strtox::parse_integer<unsigned __int64,__crt_strto`, `ucrtbase!__crt_cached_ptd_host::~__crt_cached_ptd_host`
 - **Signature:** `std::intmax_t __cdecl _wcstoimax_l(const wchar_t* text, wchar_t** end, int radix, _locale_t locale)`
 
@@ -44157,7 +44262,7 @@ Parses the leading number in a wide string as a intmax_t. The radix selects the 
 | 3 | `locale` | `_locale_t` | `in, opt` | `8/4B` | Borrowed CRT locale. Pass null to select the current CRT locale for this call. |
 
 - **Returns:** Returns the converted value or zero if no digits were converted. An end pointer can distinguish these cases.
-- **Status and boundary behavior** Overflow sets errno to ERANGE and saturates at a type limit. An unsupported base is an invalid parameter.
+- **Status and boundary behavior** Out-of-range input saturated at the type limit with ERANGE. Bases 1 and 37 returned zero, set EINVAL and wrote the original address to the supplied end pointer. With a returning invalid-parameter handler, a null string produced one callback, zero and EINVAL.
 ```cpp
 wchar_t* end{};
 const auto result = CbNt::Layers::UcrtBase::Invoke_wcstoimax_l(L"12.5", &end, 10, nullptr).value();
@@ -44169,7 +44274,8 @@ const auto result = CbNt::Layers::UcrtBase::Invoke_wcstoimax_l(L"12.5", &end, 10
 
 Parses the leading number in a wide string as a signed long. The radix selects the digit alphabet and optional base prefix. A null locale uses the current CRT setting. Returns the converted value or zero if no digits were converted. An end pointer can distinguish these cases.
 
-- **Internal Behavior / Modes:** Returns the converted value or zero if no digits were converted. An end pointer can distinguish these cases.; Overflow sets errno to ERANGE and saturates at a type limit. An unsupported base is an invalid parameter..
+- **Observed behavior:** The x64 and Win32 tests use the C locale by default, clear errno before each conversion and record the status, end position and output before the next call.
+- **Internal Behavior / Modes:** On build 26340, _wcstol_l(null input, end omitted, base 10, null locale (C)) returned 0, errno EINVAL, one invalid-parameter callback.; On build 26340, _wcstol_l("  -42!", end at 5, base 10, null locale (C)) returned -42, errno 0.; On build 26340, _wcstol_l("+17", end omitted, base 10, null locale (C)) returned 17, errno 0.; On build 26340, _wcstol_l("  +?", end at 0, base 10, null locale (C)) returned 0, errno 0.; On build 26340, _wcstol_l("0x2a", end at 1, base 10, null locale (C)) returned 0, errno 0.; On build 26340, _wcstol_l("2147483647", end at 10, base 10, null locale (C)) returned 2147483647, errno 0.; On build 26340, _wcstol_l("2147483648!", end at 10, base 10, null locale (C)) returned 2147483647, errno ERANGE.; On build 26340, _wcstol_l("-2147483648", end at 11, base 10, null locale (C)) returned -2147483648, errno 0.; On build 26340, _wcstol_l("-2147483649!", end at 11, base 10, null locale (C)) returned -2147483648, errno ERANGE.; On build 26340, _wcstol_l("0x2a!", end at 4, base 0, null locale (C)) returned 42, errno 0.; On build 26340, _wcstol_l("0778", end at 3, base 0, null locale (C)) returned 63, errno 0.; On build 26340, _wcstol_l("10Z", end at 2, base 0, null locale (C)) returned 10, errno 0.; On build 26340, _wcstol_l("+101?", end at 4, base 2, null locale (C)) returned 5, errno 0.; On build 26340, _wcstol_l("fF?", end omitted, base 16, null locale (C)) returned 255, errno 0.; On build 26340, _wcstol_l("Z!", end at 1, base 36, null locale (C)) returned 35, errno 0.; On build 26340, _wcstol_l("14", end at 0, base 1, null locale (C)) returned 0, errno EINVAL, one invalid-parameter callback.; On build 26340, _wcstol_l("14", end at 0, base 37, null locale (C)) returned 0, errno EINVAL, one invalid-parameter callback.; On build 26340, _wcstol_l(null input, end omitted, base 10, explicit de-DE) returned 0, errno EINVAL, one invalid-parameter callback.; On build 26340, _wcstol_l("  -42!", end at 5, base 10, explicit de-DE) returned -42, errno 0.; On build 26340, _wcstol_l("+17", end omitted, base 10, explicit de-DE) returned 17, errno 0.; On build 26340, _wcstol_l("  +?", end at 0, base 10, explicit de-DE) returned 0, errno 0.; On build 26340, _wcstol_l("0x2a", end at 1, base 10, explicit de-DE) returned 0, errno 0.; On build 26340, _wcstol_l("2147483647", end at 10, base 10, explicit de-DE) returned 2147483647, errno 0.; On build 26340, _wcstol_l("2147483648!", end at 10, base 10, explicit de-DE) returned 2147483647, errno ERANGE.; On build 26340, _wcstol_l("-2147483648", end at 11, base 10, explicit de-DE) returned -2147483648, errno 0.; On build 26340, _wcstol_l("-2147483649!", end at 11, base 10, explicit de-DE) returned -2147483648, errno ERANGE.; On build 26340, _wcstol_l("0x2a!", end at 4, base 0, explicit de-DE) returned 42, errno 0.; On build 26340, _wcstol_l("0778", end at 3, base 0, explicit de-DE) returned 63, errno 0.; On build 26340, _wcstol_l("10Z", end at 2, base 0, explicit de-DE) returned 10, errno 0.; On build 26340, _wcstol_l("+101?", end at 4, base 2, explicit de-DE) returned 5, errno 0.; On build 26340, _wcstol_l("fF?", end omitted, base 16, explicit de-DE) returned 255, errno 0.; On build 26340, _wcstol_l("Z!", end at 1, base 36, explicit de-DE) returned 35, errno 0.; On build 26340, _wcstol_l("14", end at 0, base 1, explicit de-DE) returned 0, errno EINVAL, one invalid-parameter callback.; On build 26340, _wcstol_l("14", end at 0, base 37, explicit de-DE) returned 0, errno EINVAL, one invalid-parameter callback..
 - **Direct Callees:** `ucrtbase!__crt_strtox::parse_integer<unsigned long,__crt_strtox::`, `ucrtbase!__crt_cached_ptd_host::~__crt_cached_ptd_host`
 - **Callers (1 across corpus):** `ucrtbase!__crt_state_management::wrapped_invoke<...>`
 - **Signature:** `long __cdecl _wcstol_l(const wchar_t* text, wchar_t** end, int radix, _locale_t locale)`
@@ -44182,7 +44288,7 @@ Parses the leading number in a wide string as a signed long. The radix selects t
 | 3 | `locale` | `_locale_t` | `in, opt` | `8/4B` | Borrowed CRT locale. Pass null to select the current CRT locale for this call. |
 
 - **Returns:** Returns the converted value or zero if no digits were converted. An end pointer can distinguish these cases.
-- **Status and boundary behavior** Overflow sets errno to ERANGE and saturates at a type limit. An unsupported base is an invalid parameter.
+- **Status and boundary behavior** Out-of-range input saturated at the type limit with ERANGE. Bases 1 and 37 returned zero, set EINVAL and wrote the original address to the supplied end pointer. With a returning invalid-parameter handler, a null string produced one callback, zero and EINVAL.
 ```cpp
 wchar_t* end{};
 const auto result = CbNt::Layers::UcrtBase::Invoke_wcstol_l(L"12.5", &end, 10, nullptr).value();
@@ -44194,8 +44300,10 @@ const auto result = CbNt::Layers::UcrtBase::Invoke_wcstol_l(L"12.5", &end, 10, n
 
 Parses the leading number in a wide string as a long double. The locale supplies the decimal separator. A null locale uses the current CRT setting. Returns the converted value or zero if no digits were converted. An end pointer can distinguish these cases.
 
+- **Observed behavior:** The x64 and Win32 tests use the C locale by default, clear errno before each conversion and record the status, end position and output before the next call.
+- **Observed behavior:** With an explicit de-DE locale, "12.5!" produced 12 instead of 12.5. A comma served as the decimal separator.
 - **Observed behavior:** On x64 build 26340 this entry shares RVA 0x869B0 with _wcstod_l.
-- **Internal Behavior / Modes:** Returns the converted value or zero if no digits were converted. An end pointer can distinguish these cases.; Range errors can set errno to ERANGE. Check the end pointer to distinguish a matched zero from a failed conversion..
+- **Internal Behavior / Modes:** On build 26340, _wcstold_l(null input, end omitted, null locale (C)) returned 0, errno EINVAL, one invalid-parameter callback.; On build 26340, _wcstold_l(" -3.25x", end at 6, null locale (C)) returned -3.25, errno 0.; On build 26340, _wcstold_l("+25e-1!", end at 6, null locale (C)) returned 2.5, errno 0.; On build 26340, _wcstold_l("-0.5", end omitted, null locale (C)) returned -0.5, errno 0.; On build 26340, _wcstold_l("no digits", end at 0, null locale (C)) returned 0, errno 0.; On build 26340, _wcstold_l("12.5!", end at 4, null locale (C)) returned 12.5, errno 0.; On build 26340, _wcstold_l("1e9000!", end at 6, null locale (C)) returned infinity, errno ERANGE.; On build 26340, _wcstold_l("-1e-9000!", end at 8, null locale (C)) returned -0, errno ERANGE.; On build 26340, _wcstold_l(null input, end omitted, explicit de-DE) returned 0, errno EINVAL, one invalid-parameter callback.; On build 26340, _wcstold_l(" -3,25x", end at 6, explicit de-DE) returned -3.25, errno 0.; On build 26340, _wcstold_l("+25e-1!", end at 6, explicit de-DE) returned 2.5, errno 0.; On build 26340, _wcstold_l("-0,5", end omitted, explicit de-DE) returned -0.5, errno 0.; On build 26340, _wcstold_l("no digits", end at 0, explicit de-DE) returned 0, errno 0.; On build 26340, _wcstold_l("12.5!", end at 2, explicit de-DE) returned 12, errno 0.; On build 26340, _wcstold_l("1e9000!", end at 6, explicit de-DE) returned infinity, errno ERANGE.; On build 26340, _wcstold_l("-1e-9000!", end at 8, explicit de-DE) returned -0, errno ERANGE..
 - **Direct Callees:** `ucrtbase!_LocaleUpdate::_LocaleUpdate`, `ucrtbase!__crt_strtox::parse_floating_point<__crt_strtox::c_strin`, `ucrtbase!_errno`, `ucrtbase!_invalid_parameter_noinfo`
 - **Signature:** `long double __cdecl _wcstold_l(const wchar_t* text, wchar_t** end, _locale_t locale)`
 
@@ -44206,7 +44314,7 @@ Parses the leading number in a wide string as a long double. The locale supplies
 | 2 | `locale` | `_locale_t` | `in, opt` | `8/4B` | Borrowed CRT locale. Pass null to select the current CRT locale for this call. |
 
 - **Returns:** Returns the converted value or zero if no digits were converted. An end pointer can distinguish these cases.
-- **Status and boundary behavior** Range errors can set errno to ERANGE. Check the end pointer to distinguish a matched zero from a failed conversion.
+- **Status and boundary behavior** On build 26340 overflow produced positive infinity and negative underflow produced signed zero. Both calls set errno to ERANGE. With a returning invalid-parameter handler, a null string produced one callback, zero and EINVAL.
 ```cpp
 wchar_t* end{};
 const auto result = CbNt::Layers::UcrtBase::Invoke_wcstold_l(L"12.5", &end, nullptr).value();
@@ -44218,8 +44326,9 @@ const auto result = CbNt::Layers::UcrtBase::Invoke_wcstold_l(L"12.5", &end, null
 
 Parses the leading number in a wide string as a signed long long. The radix selects the digit alphabet and optional base prefix. A null locale uses the current CRT setting. Returns the converted value or zero if no digits were converted. An end pointer can distinguish these cases.
 
+- **Observed behavior:** The x64 and Win32 tests use the C locale by default, clear errno before each conversion and record the status, end position and output before the next call.
 - **Observed behavior:** On x64 build 26340 this entry shares RVA 0xC0280 with _wcstoi64_l, _wcstoimax_l.
-- **Internal Behavior / Modes:** Returns the converted value or zero if no digits were converted. An end pointer can distinguish these cases.; Overflow sets errno to ERANGE and saturates at a type limit. An unsupported base is an invalid parameter..
+- **Internal Behavior / Modes:** On build 26340, _wcstoll_l(null input, end omitted, base 10, null locale (C)) returned 0, errno EINVAL, one invalid-parameter callback.; On build 26340, _wcstoll_l("  -42!", end at 5, base 10, null locale (C)) returned -42, errno 0.; On build 26340, _wcstoll_l("+17", end omitted, base 10, null locale (C)) returned 17, errno 0.; On build 26340, _wcstoll_l("  +?", end at 0, base 10, null locale (C)) returned 0, errno 0.; On build 26340, _wcstoll_l("0x2a", end at 1, base 10, null locale (C)) returned 0, errno 0.; On build 26340, _wcstoll_l("9223372036854775807", end at 19, base 10, null locale (C)) returned 9223372036854775807, errno 0.; On build 26340, _wcstoll_l("9223372036854775808!", end at 19, base 10, null locale (C)) returned 9223372036854775807, errno ERANGE.; On build 26340, _wcstoll_l("-9223372036854775808", end at 20, base 10, null locale (C)) returned -9223372036854775808, errno 0.; On build 26340, _wcstoll_l("-9223372036854775809!", end at 20, base 10, null locale (C)) returned -9223372036854775808, errno ERANGE.; On build 26340, _wcstoll_l("0x2a!", end at 4, base 0, null locale (C)) returned 42, errno 0.; On build 26340, _wcstoll_l("0778", end at 3, base 0, null locale (C)) returned 63, errno 0.; On build 26340, _wcstoll_l("10Z", end at 2, base 0, null locale (C)) returned 10, errno 0.; On build 26340, _wcstoll_l("+101?", end at 4, base 2, null locale (C)) returned 5, errno 0.; On build 26340, _wcstoll_l("fF?", end omitted, base 16, null locale (C)) returned 255, errno 0.; On build 26340, _wcstoll_l("Z!", end at 1, base 36, null locale (C)) returned 35, errno 0.; On build 26340, _wcstoll_l("14", end at 0, base 1, null locale (C)) returned 0, errno EINVAL, one invalid-parameter callback.; On build 26340, _wcstoll_l("14", end at 0, base 37, null locale (C)) returned 0, errno EINVAL, one invalid-parameter callback.; On build 26340, _wcstoll_l(null input, end omitted, base 10, explicit de-DE) returned 0, errno EINVAL, one invalid-parameter callback.; On build 26340, _wcstoll_l("  -42!", end at 5, base 10, explicit de-DE) returned -42, errno 0.; On build 26340, _wcstoll_l("+17", end omitted, base 10, explicit de-DE) returned 17, errno 0.; On build 26340, _wcstoll_l("  +?", end at 0, base 10, explicit de-DE) returned 0, errno 0.; On build 26340, _wcstoll_l("0x2a", end at 1, base 10, explicit de-DE) returned 0, errno 0.; On build 26340, _wcstoll_l("9223372036854775807", end at 19, base 10, explicit de-DE) returned 9223372036854775807, errno 0.; On build 26340, _wcstoll_l("9223372036854775808!", end at 19, base 10, explicit de-DE) returned 9223372036854775807, errno ERANGE.; On build 26340, _wcstoll_l("-9223372036854775808", end at 20, base 10, explicit de-DE) returned -9223372036854775808, errno 0.; On build 26340, _wcstoll_l("-9223372036854775809!", end at 20, base 10, explicit de-DE) returned -9223372036854775808, errno ERANGE.; On build 26340, _wcstoll_l("0x2a!", end at 4, base 0, explicit de-DE) returned 42, errno 0.; On build 26340, _wcstoll_l("0778", end at 3, base 0, explicit de-DE) returned 63, errno 0.; On build 26340, _wcstoll_l("10Z", end at 2, base 0, explicit de-DE) returned 10, errno 0.; On build 26340, _wcstoll_l("+101?", end at 4, base 2, explicit de-DE) returned 5, errno 0.; On build 26340, _wcstoll_l("fF?", end omitted, base 16, explicit de-DE) returned 255, errno 0.; On build 26340, _wcstoll_l("Z!", end at 1, base 36, explicit de-DE) returned 35, errno 0.; On build 26340, _wcstoll_l("14", end at 0, base 1, explicit de-DE) returned 0, errno EINVAL, one invalid-parameter callback.; On build 26340, _wcstoll_l("14", end at 0, base 37, explicit de-DE) returned 0, errno EINVAL, one invalid-parameter callback..
 - **Direct Callees:** `ucrtbase!__crt_cached_ptd_host::__crt_cached_ptd_host`, `ucrtbase!__crt_strtox::parse_integer<unsigned __int64,__crt_strto`, `ucrtbase!__crt_cached_ptd_host::~__crt_cached_ptd_host`
 - **Signature:** `long long __cdecl _wcstoll_l(const wchar_t* text, wchar_t** end, int radix, _locale_t locale)`
 
@@ -44231,7 +44340,7 @@ Parses the leading number in a wide string as a signed long long. The radix sele
 | 3 | `locale` | `_locale_t` | `in, opt` | `8/4B` | Borrowed CRT locale. Pass null to select the current CRT locale for this call. |
 
 - **Returns:** Returns the converted value or zero if no digits were converted. An end pointer can distinguish these cases.
-- **Status and boundary behavior** Overflow sets errno to ERANGE and saturates at a type limit. An unsupported base is an invalid parameter.
+- **Status and boundary behavior** Out-of-range input saturated at the type limit with ERANGE. Bases 1 and 37 returned zero, set EINVAL and wrote the original address to the supplied end pointer. With a returning invalid-parameter handler, a null string produced one callback, zero and EINVAL.
 ```cpp
 wchar_t* end{};
 const auto result = CbNt::Layers::UcrtBase::Invoke_wcstoll_l(L"12.5", &end, 10, nullptr).value();
@@ -44293,27 +44402,28 @@ const auto result = CbNt::Layers::UcrtBase::Invoke_wcstombs_s_l(&converted, dest
 
 ### `ucrtbase!_wcstoui64`
 
-**Kind:** `Function` | **Ordinal:** `1935` | **RVA:** `0x5B600` | **CC:** `cdecl` | **x86 stack:** `0B`
+**Kind:** `Function` | **Ordinal:** `1935` | **RVA:** `0x5B600` | **CC:** `cdecl` | **x86 stack:** `0B` | [Microsoft Learn](https://learn.microsoft.com/en-us/cpp/c-runtime-library/reference/strtoui64-wcstoui64-strtoui64-l-wcstoui64-l)
 
-Converts between numeric values (integers or IEEE-754 floats) and text strings.
+Parses the leading number in a wide string as a unsigned 64-bit integer. The radix selects the digit alphabet and optional base prefix. Conversion uses the current CRT locale. Returns the converted value or zero if no digits were converted. An end pointer can distinguish these cases.
 
-- **Internal Behavior / Modes:** Validates nullable/required pointer parameter(s) before body execution.
+- **Observed behavior:** The x64 and Win32 tests use the C locale by default, clear errno before each conversion and record the status, end position and output before the next call.
+- **Observed behavior:** On x64 build 26340 this entry shares RVA 0x5B600 with wcstoull, wcstoumax.
+- **Internal Behavior / Modes:** On build 26340, _wcstoui64(null input, end omitted, base 10) returned 0, errno EINVAL, one invalid-parameter callback.; On build 26340, _wcstoui64("  -42!", end at 5, base 10) returned 18446744073709551574, errno 0.; On build 26340, _wcstoui64("+17", end omitted, base 10) returned 17, errno 0.; On build 26340, _wcstoui64("  +?", end at 0, base 10) returned 0, errno 0.; On build 26340, _wcstoui64("0x2a", end at 1, base 10) returned 0, errno 0.; On build 26340, _wcstoui64("18446744073709551615", end at 20, base 10) returned 18446744073709551615, errno 0.; On build 26340, _wcstoui64("18446744073709551616!", end at 20, base 10) returned 18446744073709551615, errno ERANGE.; On build 26340, _wcstoui64("0x2a!", end at 4, base 0) returned 42, errno 0.; On build 26340, _wcstoui64("0778", end at 3, base 0) returned 63, errno 0.; On build 26340, _wcstoui64("10Z", end at 2, base 0) returned 10, errno 0.; On build 26340, _wcstoui64("+101?", end at 4, base 2) returned 5, errno 0.; On build 26340, _wcstoui64("fF?", end omitted, base 16) returned 255, errno 0.; On build 26340, _wcstoui64("Z!", end at 1, base 36) returned 35, errno 0.; On build 26340, _wcstoui64("14", end at 0, base 1) returned 0, errno EINVAL, one invalid-parameter callback.; On build 26340, _wcstoui64("14", end at 0, base 37) returned 0, errno EINVAL, one invalid-parameter callback..
 - **Direct Callees:** `ucrtbase!__crt_strtox::parse_integer<unsigned __int64,__crt_strto`, `ucrtbase!__crt_cached_ptd_host::~__crt_cached_ptd_host`
 - **Callers (7 across corpus):** `dbgeng!EvalDxFlags`, `dbgeng!KdNetConnection::SetParameter`, `ttdrecord!TTD::TryParseUnsignedInteger<unsigned char>`, `ttdrecord!TTD::TryParseUnsignedInteger<unsigned short>`, `ttdrecord!TTD::TryParseUnsignedInteger<unsigned int>`, `ttdrecord!TTD::TryParseUnsignedInteger<unsigned __int64>`
-- **Signature:** `std::uint64_t __cdecl _wcstoui64(const wchar_t* string, wchar_t** endPtr, std::int32_t radix)`
+- **Signature:** `std::uint64_t __cdecl _wcstoui64(const wchar_t* text, wchar_t** end, int radix)`
 
 | # | Parameter | Type | Dir | Size (x64/x86) | Description |
 | ---: | :--- | :--- | :---: | :---: | :--- |
-| 0 | `string` | `const wchar_t*` | `in` | `8/4B` | Pointer to a null-terminated UTF-16LE wide string specifying string. |
-| 1 | `endPtr` | `wchar_t**` | `out, opt` | `8/4B` | Address of a pointer variable (`wchar_t**`) that receives the returned end ptr. |
-| 2 | `radix` | `std::int32_t` | `in` | `4/4B` | Value parameter (`std::int32_t`) specifying radix. |
+| 0 | `text` | `const wchar_t*` | `in` | `8/4B` | Null-terminated wide input. Leading white space and an optional sign precede the numeric prefix. |
+| 1 | `end` | `wchar_t**` | `out, opt` | `8/4B` | Optional output for the first unconsumed character, or the original input address if no number was found. |
+| 2 | `radix` | `int` | `in` | `4/4B` | Base from 2 through 36. Zero enables octal, decimal or hexadecimal prefix detection. |
 
-- **Returns:** Converted numeric value, buffer pointer, or `errno_t` for `*_s` variants.
-- **Possible Error / Status Codes:** `EINVAL`, `ERANGE`
+- **Returns:** Returns the converted value or zero if no digits were converted. An end pointer can distinguish these cases.
+- **Status and boundary behavior** Out-of-range input saturated at the type limit with ERANGE. Bases 1 and 37 returned zero, set EINVAL and wrote the original address to the supplied end pointer. With a returning invalid-parameter handler, a null string produced one callback, zero and EINVAL.
 ```cpp
-wchar_t* endPtrOut = nullptr;
-const auto res = CbNt::Layers::UcrtBase::Invoke_wcstoui64(L"", &endPtrOut, 0);
-if (res.has_value()) { /* consume *res */ }
+wchar_t* end{};
+const auto result = CbNt::Layers::UcrtBase::Invoke_wcstoui64(L"12.5", &end, 10).value();
 ```
 
 ### `ucrtbase!_wcstoui64_l`
@@ -44322,8 +44432,9 @@ if (res.has_value()) { /* consume *res */ }
 
 Parses the leading number in a wide string as a unsigned 64-bit integer. The radix selects the digit alphabet and optional base prefix. A null locale uses the current CRT setting. Returns the converted value or zero if no digits were converted. An end pointer can distinguish these cases.
 
+- **Observed behavior:** The x64 and Win32 tests use the C locale by default, clear errno before each conversion and record the status, end position and output before the next call.
 - **Observed behavior:** On x64 build 26340 this entry shares RVA 0xC02E0 with _wcstoull_l, _wcstoumax_l.
-- **Internal Behavior / Modes:** Returns the converted value or zero if no digits were converted. An end pointer can distinguish these cases.; Overflow sets errno to ERANGE and saturates at a type limit. An unsupported base is an invalid parameter..
+- **Internal Behavior / Modes:** On build 26340, _wcstoui64_l(null input, end omitted, base 10, null locale (C)) returned 0, errno EINVAL, one invalid-parameter callback.; On build 26340, _wcstoui64_l("  -42!", end at 5, base 10, null locale (C)) returned 18446744073709551574, errno 0.; On build 26340, _wcstoui64_l("+17", end omitted, base 10, null locale (C)) returned 17, errno 0.; On build 26340, _wcstoui64_l("  +?", end at 0, base 10, null locale (C)) returned 0, errno 0.; On build 26340, _wcstoui64_l("0x2a", end at 1, base 10, null locale (C)) returned 0, errno 0.; On build 26340, _wcstoui64_l("18446744073709551615", end at 20, base 10, null locale (C)) returned 18446744073709551615, errno 0.; On build 26340, _wcstoui64_l("18446744073709551616!", end at 20, base 10, null locale (C)) returned 18446744073709551615, errno ERANGE.; On build 26340, _wcstoui64_l("0x2a!", end at 4, base 0, null locale (C)) returned 42, errno 0.; On build 26340, _wcstoui64_l("0778", end at 3, base 0, null locale (C)) returned 63, errno 0.; On build 26340, _wcstoui64_l("10Z", end at 2, base 0, null locale (C)) returned 10, errno 0.; On build 26340, _wcstoui64_l("+101?", end at 4, base 2, null locale (C)) returned 5, errno 0.; On build 26340, _wcstoui64_l("fF?", end omitted, base 16, null locale (C)) returned 255, errno 0.; On build 26340, _wcstoui64_l("Z!", end at 1, base 36, null locale (C)) returned 35, errno 0.; On build 26340, _wcstoui64_l("14", end at 0, base 1, null locale (C)) returned 0, errno EINVAL, one invalid-parameter callback.; On build 26340, _wcstoui64_l("14", end at 0, base 37, null locale (C)) returned 0, errno EINVAL, one invalid-parameter callback.; On build 26340, _wcstoui64_l(null input, end omitted, base 10, explicit de-DE) returned 0, errno EINVAL, one invalid-parameter callback.; On build 26340, _wcstoui64_l("  -42!", end at 5, base 10, explicit de-DE) returned 18446744073709551574, errno 0.; On build 26340, _wcstoui64_l("+17", end omitted, base 10, explicit de-DE) returned 17, errno 0.; On build 26340, _wcstoui64_l("  +?", end at 0, base 10, explicit de-DE) returned 0, errno 0.; On build 26340, _wcstoui64_l("0x2a", end at 1, base 10, explicit de-DE) returned 0, errno 0.; On build 26340, _wcstoui64_l("18446744073709551615", end at 20, base 10, explicit de-DE) returned 18446744073709551615, errno 0.; On build 26340, _wcstoui64_l("18446744073709551616!", end at 20, base 10, explicit de-DE) returned 18446744073709551615, errno ERANGE.; On build 26340, _wcstoui64_l("0x2a!", end at 4, base 0, explicit de-DE) returned 42, errno 0.; On build 26340, _wcstoui64_l("0778", end at 3, base 0, explicit de-DE) returned 63, errno 0.; On build 26340, _wcstoui64_l("10Z", end at 2, base 0, explicit de-DE) returned 10, errno 0.; On build 26340, _wcstoui64_l("+101?", end at 4, base 2, explicit de-DE) returned 5, errno 0.; On build 26340, _wcstoui64_l("fF?", end omitted, base 16, explicit de-DE) returned 255, errno 0.; On build 26340, _wcstoui64_l("Z!", end at 1, base 36, explicit de-DE) returned 35, errno 0.; On build 26340, _wcstoui64_l("14", end at 0, base 1, explicit de-DE) returned 0, errno EINVAL, one invalid-parameter callback.; On build 26340, _wcstoui64_l("14", end at 0, base 37, explicit de-DE) returned 0, errno EINVAL, one invalid-parameter callback..
 - **Direct Callees:** `ucrtbase!__crt_cached_ptd_host::__crt_cached_ptd_host`, `ucrtbase!__crt_strtox::parse_integer<unsigned __int64,__crt_strto`, `ucrtbase!__crt_cached_ptd_host::~__crt_cached_ptd_host`
 - **Signature:** `std::uint64_t __cdecl _wcstoui64_l(const wchar_t* text, wchar_t** end, int radix, _locale_t locale)`
 
@@ -44335,7 +44446,7 @@ Parses the leading number in a wide string as a unsigned 64-bit integer. The rad
 | 3 | `locale` | `_locale_t` | `in, opt` | `8/4B` | Borrowed CRT locale. Pass null to select the current CRT locale for this call. |
 
 - **Returns:** Returns the converted value or zero if no digits were converted. An end pointer can distinguish these cases.
-- **Status and boundary behavior** Overflow sets errno to ERANGE and saturates at a type limit. An unsupported base is an invalid parameter.
+- **Status and boundary behavior** Out-of-range input saturated at the type limit with ERANGE. Bases 1 and 37 returned zero, set EINVAL and wrote the original address to the supplied end pointer. With a returning invalid-parameter handler, a null string produced one callback, zero and EINVAL.
 ```cpp
 wchar_t* end{};
 const auto result = CbNt::Layers::UcrtBase::Invoke_wcstoui64_l(L"12.5", &end, 10, nullptr).value();
@@ -44347,7 +44458,8 @@ const auto result = CbNt::Layers::UcrtBase::Invoke_wcstoui64_l(L"12.5", &end, 10
 
 Parses the leading number in a wide string as a unsigned long. The radix selects the digit alphabet and optional base prefix. A null locale uses the current CRT setting. Returns the converted value or zero if no digits were converted. An end pointer can distinguish these cases.
 
-- **Internal Behavior / Modes:** Returns the converted value or zero if no digits were converted. An end pointer can distinguish these cases.; Overflow sets errno to ERANGE and saturates at a type limit. An unsupported base is an invalid parameter..
+- **Observed behavior:** The x64 and Win32 tests use the C locale by default, clear errno before each conversion and record the status, end position and output before the next call.
+- **Internal Behavior / Modes:** On build 26340, _wcstoul_l(null input, end omitted, base 10, null locale (C)) returned 0, errno EINVAL, one invalid-parameter callback.; On build 26340, _wcstoul_l("  -42!", end at 5, base 10, null locale (C)) returned 4294967254, errno 0.; On build 26340, _wcstoul_l("+17", end omitted, base 10, null locale (C)) returned 17, errno 0.; On build 26340, _wcstoul_l("  +?", end at 0, base 10, null locale (C)) returned 0, errno 0.; On build 26340, _wcstoul_l("0x2a", end at 1, base 10, null locale (C)) returned 0, errno 0.; On build 26340, _wcstoul_l("4294967295", end at 10, base 10, null locale (C)) returned 4294967295, errno 0.; On build 26340, _wcstoul_l("4294967296!", end at 10, base 10, null locale (C)) returned 4294967295, errno ERANGE.; On build 26340, _wcstoul_l("0x2a!", end at 4, base 0, null locale (C)) returned 42, errno 0.; On build 26340, _wcstoul_l("0778", end at 3, base 0, null locale (C)) returned 63, errno 0.; On build 26340, _wcstoul_l("10Z", end at 2, base 0, null locale (C)) returned 10, errno 0.; On build 26340, _wcstoul_l("+101?", end at 4, base 2, null locale (C)) returned 5, errno 0.; On build 26340, _wcstoul_l("fF?", end omitted, base 16, null locale (C)) returned 255, errno 0.; On build 26340, _wcstoul_l("Z!", end at 1, base 36, null locale (C)) returned 35, errno 0.; On build 26340, _wcstoul_l("14", end at 0, base 1, null locale (C)) returned 0, errno EINVAL, one invalid-parameter callback.; On build 26340, _wcstoul_l("14", end at 0, base 37, null locale (C)) returned 0, errno EINVAL, one invalid-parameter callback.; On build 26340, _wcstoul_l(null input, end omitted, base 10, explicit de-DE) returned 0, errno EINVAL, one invalid-parameter callback.; On build 26340, _wcstoul_l("  -42!", end at 5, base 10, explicit de-DE) returned 4294967254, errno 0.; On build 26340, _wcstoul_l("+17", end omitted, base 10, explicit de-DE) returned 17, errno 0.; On build 26340, _wcstoul_l("  +?", end at 0, base 10, explicit de-DE) returned 0, errno 0.; On build 26340, _wcstoul_l("0x2a", end at 1, base 10, explicit de-DE) returned 0, errno 0.; On build 26340, _wcstoul_l("4294967295", end at 10, base 10, explicit de-DE) returned 4294967295, errno 0.; On build 26340, _wcstoul_l("4294967296!", end at 10, base 10, explicit de-DE) returned 4294967295, errno ERANGE.; On build 26340, _wcstoul_l("0x2a!", end at 4, base 0, explicit de-DE) returned 42, errno 0.; On build 26340, _wcstoul_l("0778", end at 3, base 0, explicit de-DE) returned 63, errno 0.; On build 26340, _wcstoul_l("10Z", end at 2, base 0, explicit de-DE) returned 10, errno 0.; On build 26340, _wcstoul_l("+101?", end at 4, base 2, explicit de-DE) returned 5, errno 0.; On build 26340, _wcstoul_l("fF?", end omitted, base 16, explicit de-DE) returned 255, errno 0.; On build 26340, _wcstoul_l("Z!", end at 1, base 36, explicit de-DE) returned 35, errno 0.; On build 26340, _wcstoul_l("14", end at 0, base 1, explicit de-DE) returned 0, errno EINVAL, one invalid-parameter callback.; On build 26340, _wcstoul_l("14", end at 0, base 37, explicit de-DE) returned 0, errno EINVAL, one invalid-parameter callback..
 - **Direct Callees:** `ucrtbase!__crt_cached_ptd_host::__crt_cached_ptd_host`, `ucrtbase!__crt_strtox::parse_integer<unsigned long,__crt_strtox::`, `ucrtbase!__crt_cached_ptd_host::~__crt_cached_ptd_host`
 - **Callers (1 across corpus):** `ucrtbase!__crt_state_management::wrapped_invoke<...>`
 - **Signature:** `unsigned long __cdecl _wcstoul_l(const wchar_t* text, wchar_t** end, int radix, _locale_t locale)`
@@ -44360,7 +44472,7 @@ Parses the leading number in a wide string as a unsigned long. The radix selects
 | 3 | `locale` | `_locale_t` | `in, opt` | `8/4B` | Borrowed CRT locale. Pass null to select the current CRT locale for this call. |
 
 - **Returns:** Returns the converted value or zero if no digits were converted. An end pointer can distinguish these cases.
-- **Status and boundary behavior** Overflow sets errno to ERANGE and saturates at a type limit. An unsupported base is an invalid parameter.
+- **Status and boundary behavior** Out-of-range input saturated at the type limit with ERANGE. Bases 1 and 37 returned zero, set EINVAL and wrote the original address to the supplied end pointer. With a returning invalid-parameter handler, a null string produced one callback, zero and EINVAL.
 ```cpp
 wchar_t* end{};
 const auto result = CbNt::Layers::UcrtBase::Invoke_wcstoul_l(L"12.5", &end, 10, nullptr).value();
@@ -44372,8 +44484,9 @@ const auto result = CbNt::Layers::UcrtBase::Invoke_wcstoul_l(L"12.5", &end, 10, 
 
 Parses the leading number in a wide string as a unsigned long long. The radix selects the digit alphabet and optional base prefix. A null locale uses the current CRT setting. Returns the converted value or zero if no digits were converted. An end pointer can distinguish these cases.
 
+- **Observed behavior:** The x64 and Win32 tests use the C locale by default, clear errno before each conversion and record the status, end position and output before the next call.
 - **Observed behavior:** On x64 build 26340 this entry shares RVA 0xC02E0 with _wcstoui64_l, _wcstoumax_l.
-- **Internal Behavior / Modes:** Returns the converted value or zero if no digits were converted. An end pointer can distinguish these cases.; Overflow sets errno to ERANGE and saturates at a type limit. An unsupported base is an invalid parameter..
+- **Internal Behavior / Modes:** On build 26340, _wcstoull_l(null input, end omitted, base 10, null locale (C)) returned 0, errno EINVAL, one invalid-parameter callback.; On build 26340, _wcstoull_l("  -42!", end at 5, base 10, null locale (C)) returned 18446744073709551574, errno 0.; On build 26340, _wcstoull_l("+17", end omitted, base 10, null locale (C)) returned 17, errno 0.; On build 26340, _wcstoull_l("  +?", end at 0, base 10, null locale (C)) returned 0, errno 0.; On build 26340, _wcstoull_l("0x2a", end at 1, base 10, null locale (C)) returned 0, errno 0.; On build 26340, _wcstoull_l("18446744073709551615", end at 20, base 10, null locale (C)) returned 18446744073709551615, errno 0.; On build 26340, _wcstoull_l("18446744073709551616!", end at 20, base 10, null locale (C)) returned 18446744073709551615, errno ERANGE.; On build 26340, _wcstoull_l("0x2a!", end at 4, base 0, null locale (C)) returned 42, errno 0.; On build 26340, _wcstoull_l("0778", end at 3, base 0, null locale (C)) returned 63, errno 0.; On build 26340, _wcstoull_l("10Z", end at 2, base 0, null locale (C)) returned 10, errno 0.; On build 26340, _wcstoull_l("+101?", end at 4, base 2, null locale (C)) returned 5, errno 0.; On build 26340, _wcstoull_l("fF?", end omitted, base 16, null locale (C)) returned 255, errno 0.; On build 26340, _wcstoull_l("Z!", end at 1, base 36, null locale (C)) returned 35, errno 0.; On build 26340, _wcstoull_l("14", end at 0, base 1, null locale (C)) returned 0, errno EINVAL, one invalid-parameter callback.; On build 26340, _wcstoull_l("14", end at 0, base 37, null locale (C)) returned 0, errno EINVAL, one invalid-parameter callback.; On build 26340, _wcstoull_l(null input, end omitted, base 10, explicit de-DE) returned 0, errno EINVAL, one invalid-parameter callback.; On build 26340, _wcstoull_l("  -42!", end at 5, base 10, explicit de-DE) returned 18446744073709551574, errno 0.; On build 26340, _wcstoull_l("+17", end omitted, base 10, explicit de-DE) returned 17, errno 0.; On build 26340, _wcstoull_l("  +?", end at 0, base 10, explicit de-DE) returned 0, errno 0.; On build 26340, _wcstoull_l("0x2a", end at 1, base 10, explicit de-DE) returned 0, errno 0.; On build 26340, _wcstoull_l("18446744073709551615", end at 20, base 10, explicit de-DE) returned 18446744073709551615, errno 0.; On build 26340, _wcstoull_l("18446744073709551616!", end at 20, base 10, explicit de-DE) returned 18446744073709551615, errno ERANGE.; On build 26340, _wcstoull_l("0x2a!", end at 4, base 0, explicit de-DE) returned 42, errno 0.; On build 26340, _wcstoull_l("0778", end at 3, base 0, explicit de-DE) returned 63, errno 0.; On build 26340, _wcstoull_l("10Z", end at 2, base 0, explicit de-DE) returned 10, errno 0.; On build 26340, _wcstoull_l("+101?", end at 4, base 2, explicit de-DE) returned 5, errno 0.; On build 26340, _wcstoull_l("fF?", end omitted, base 16, explicit de-DE) returned 255, errno 0.; On build 26340, _wcstoull_l("Z!", end at 1, base 36, explicit de-DE) returned 35, errno 0.; On build 26340, _wcstoull_l("14", end at 0, base 1, explicit de-DE) returned 0, errno EINVAL, one invalid-parameter callback.; On build 26340, _wcstoull_l("14", end at 0, base 37, explicit de-DE) returned 0, errno EINVAL, one invalid-parameter callback..
 - **Direct Callees:** `ucrtbase!__crt_cached_ptd_host::__crt_cached_ptd_host`, `ucrtbase!__crt_strtox::parse_integer<unsigned __int64,__crt_strto`, `ucrtbase!__crt_cached_ptd_host::~__crt_cached_ptd_host`
 - **Signature:** `unsigned long long __cdecl _wcstoull_l(const wchar_t* text, wchar_t** end, int radix, _locale_t locale)`
 
@@ -44385,7 +44498,7 @@ Parses the leading number in a wide string as a unsigned long long. The radix se
 | 3 | `locale` | `_locale_t` | `in, opt` | `8/4B` | Borrowed CRT locale. Pass null to select the current CRT locale for this call. |
 
 - **Returns:** Returns the converted value or zero if no digits were converted. An end pointer can distinguish these cases.
-- **Status and boundary behavior** Overflow sets errno to ERANGE and saturates at a type limit. An unsupported base is an invalid parameter.
+- **Status and boundary behavior** Out-of-range input saturated at the type limit with ERANGE. Bases 1 and 37 returned zero, set EINVAL and wrote the original address to the supplied end pointer. With a returning invalid-parameter handler, a null string produced one callback, zero and EINVAL.
 ```cpp
 wchar_t* end{};
 const auto result = CbNt::Layers::UcrtBase::Invoke_wcstoull_l(L"12.5", &end, 10, nullptr).value();
@@ -44397,8 +44510,9 @@ const auto result = CbNt::Layers::UcrtBase::Invoke_wcstoull_l(L"12.5", &end, 10,
 
 Parses the leading number in a wide string as a uintmax_t. The radix selects the digit alphabet and optional base prefix. A null locale uses the current CRT setting. Returns the converted value or zero if no digits were converted. An end pointer can distinguish these cases.
 
+- **Observed behavior:** The x64 and Win32 tests use the C locale by default, clear errno before each conversion and record the status, end position and output before the next call.
 - **Observed behavior:** On x64 build 26340 this entry shares RVA 0xC02E0 with _wcstoui64_l, _wcstoull_l.
-- **Internal Behavior / Modes:** Returns the converted value or zero if no digits were converted. An end pointer can distinguish these cases.; Overflow sets errno to ERANGE and saturates at a type limit. An unsupported base is an invalid parameter..
+- **Internal Behavior / Modes:** On build 26340, _wcstoumax_l(null input, end omitted, base 10, null locale (C)) returned 0, errno EINVAL, one invalid-parameter callback.; On build 26340, _wcstoumax_l("  -42!", end at 5, base 10, null locale (C)) returned 18446744073709551574, errno 0.; On build 26340, _wcstoumax_l("+17", end omitted, base 10, null locale (C)) returned 17, errno 0.; On build 26340, _wcstoumax_l("  +?", end at 0, base 10, null locale (C)) returned 0, errno 0.; On build 26340, _wcstoumax_l("0x2a", end at 1, base 10, null locale (C)) returned 0, errno 0.; On build 26340, _wcstoumax_l("18446744073709551615", end at 20, base 10, null locale (C)) returned 18446744073709551615, errno 0.; On build 26340, _wcstoumax_l("18446744073709551616!", end at 20, base 10, null locale (C)) returned 18446744073709551615, errno ERANGE.; On build 26340, _wcstoumax_l("0x2a!", end at 4, base 0, null locale (C)) returned 42, errno 0.; On build 26340, _wcstoumax_l("0778", end at 3, base 0, null locale (C)) returned 63, errno 0.; On build 26340, _wcstoumax_l("10Z", end at 2, base 0, null locale (C)) returned 10, errno 0.; On build 26340, _wcstoumax_l("+101?", end at 4, base 2, null locale (C)) returned 5, errno 0.; On build 26340, _wcstoumax_l("fF?", end omitted, base 16, null locale (C)) returned 255, errno 0.; On build 26340, _wcstoumax_l("Z!", end at 1, base 36, null locale (C)) returned 35, errno 0.; On build 26340, _wcstoumax_l("14", end at 0, base 1, null locale (C)) returned 0, errno EINVAL, one invalid-parameter callback.; On build 26340, _wcstoumax_l("14", end at 0, base 37, null locale (C)) returned 0, errno EINVAL, one invalid-parameter callback.; On build 26340, _wcstoumax_l(null input, end omitted, base 10, explicit de-DE) returned 0, errno EINVAL, one invalid-parameter callback.; On build 26340, _wcstoumax_l("  -42!", end at 5, base 10, explicit de-DE) returned 18446744073709551574, errno 0.; On build 26340, _wcstoumax_l("+17", end omitted, base 10, explicit de-DE) returned 17, errno 0.; On build 26340, _wcstoumax_l("  +?", end at 0, base 10, explicit de-DE) returned 0, errno 0.; On build 26340, _wcstoumax_l("0x2a", end at 1, base 10, explicit de-DE) returned 0, errno 0.; On build 26340, _wcstoumax_l("18446744073709551615", end at 20, base 10, explicit de-DE) returned 18446744073709551615, errno 0.; On build 26340, _wcstoumax_l("18446744073709551616!", end at 20, base 10, explicit de-DE) returned 18446744073709551615, errno ERANGE.; On build 26340, _wcstoumax_l("0x2a!", end at 4, base 0, explicit de-DE) returned 42, errno 0.; On build 26340, _wcstoumax_l("0778", end at 3, base 0, explicit de-DE) returned 63, errno 0.; On build 26340, _wcstoumax_l("10Z", end at 2, base 0, explicit de-DE) returned 10, errno 0.; On build 26340, _wcstoumax_l("+101?", end at 4, base 2, explicit de-DE) returned 5, errno 0.; On build 26340, _wcstoumax_l("fF?", end omitted, base 16, explicit de-DE) returned 255, errno 0.; On build 26340, _wcstoumax_l("Z!", end at 1, base 36, explicit de-DE) returned 35, errno 0.; On build 26340, _wcstoumax_l("14", end at 0, base 1, explicit de-DE) returned 0, errno EINVAL, one invalid-parameter callback.; On build 26340, _wcstoumax_l("14", end at 0, base 37, explicit de-DE) returned 0, errno EINVAL, one invalid-parameter callback..
 - **Direct Callees:** `ucrtbase!__crt_cached_ptd_host::__crt_cached_ptd_host`, `ucrtbase!__crt_strtox::parse_integer<unsigned __int64,__crt_strto`, `ucrtbase!__crt_cached_ptd_host::~__crt_cached_ptd_host`
 - **Signature:** `std::uintmax_t __cdecl _wcstoumax_l(const wchar_t* text, wchar_t** end, int radix, _locale_t locale)`
 
@@ -44410,7 +44524,7 @@ Parses the leading number in a wide string as a uintmax_t. The radix selects the
 | 3 | `locale` | `_locale_t` | `in, opt` | `8/4B` | Borrowed CRT locale. Pass null to select the current CRT locale for this call. |
 
 - **Returns:** Returns the converted value or zero if no digits were converted. An end pointer can distinguish these cases.
-- **Status and boundary behavior** Overflow sets errno to ERANGE and saturates at a type limit. An unsupported base is an invalid parameter.
+- **Status and boundary behavior** Out-of-range input saturated at the type limit with ERANGE. Bases 1 and 37 returned zero, set EINVAL and wrote the original address to the supplied end pointer. With a returning invalid-parameter handler, a null string produced one callback, zero and EINVAL.
 ```cpp
 wchar_t* end{};
 const auto result = CbNt::Layers::UcrtBase::Invoke_wcstoumax_l(L"12.5", &end, 10, nullptr).value();
@@ -46371,24 +46485,25 @@ if (res.has_value() && (*res != 0)) { /* consume *res */ }
 
 ### `ucrtbase!_wtof`
 
-**Kind:** `Function` | **Ordinal:** `2022` | **RVA:** `0x7BE00` | **CC:** `cdecl` | **x86 stack:** `0B`
+**Kind:** `Function` | **Ordinal:** `2022` | **RVA:** `0x7BE00` | **CC:** `cdecl` | **x86 stack:** `0B` | [Microsoft Learn](https://learn.microsoft.com/en-us/cpp/c-runtime-library/reference/atof-atof-l-wtof-wtof-l)
 
-Converts between numeric values (integers or IEEE-754 floats) and text strings.
+Converts the leading floating-point number in a wide string to a double. Conversion uses the current CRT locale. Returns the parsed value and ignores trailing text. Zero can mean either zero or no conversion.
 
-- **Internal Behavior / Modes:** Straight-line execution (~7 decompiled lines, zero internal branches).
+- **Observed behavior:** The x64 and Win32 tests use the C locale by default, clear errno before each conversion and record the status, end position and output before the next call.
+- **Documentation difference** Microsoft Learn describes ERANGE for out-of-range input. With errno cleared, this exported entry left it at zero after both 1e9000 and -1e-9000 on x64 and Win32 on build 26340. The return values were positive infinity and negative zero. This observation is build-specific.
+- **Internal Behavior / Modes:** On build 26340, _wtof(null input) returned 0, errno EINVAL, one invalid-parameter callback.; On build 26340, _wtof(" -3.25x") returned -3.25, errno 0.; On build 26340, _wtof("+25e-1!") returned 2.5, errno 0.; On build 26340, _wtof("-0.5") returned -0.5, errno 0.; On build 26340, _wtof("no digits") returned 0, errno 0.; On build 26340, _wtof("12.5!") returned 12.5, errno 0.; On build 26340, _wtof("1e9000!") returned infinity, errno 0.; On build 26340, _wtof("-1e-9000!") returned -0, errno 0..
 - **Direct Callees:** `ucrtbase!common_atof_l<wchar_t>`
 - **Callers (1 across corpus):** `ucrtbase!__crt_state_management::wrapped_invoke<...>`
-- **Signature:** `double __cdecl _wtof(const wchar_t* string)`
+- **Signature:** `double __cdecl _wtof(const wchar_t* text)`
 
 | # | Parameter | Type | Dir | Size (x64/x86) | Description |
 | ---: | :--- | :--- | :---: | :---: | :--- |
-| 0 | `string` | `const wchar_t*` | `in` | `8/4B` | Pointer to a null-terminated UTF-16LE wide string specifying string. |
+| 0 | `text` | `const wchar_t*` | `in` | `8/4B` | Null-terminated wide input. Leading white space and an optional sign precede the numeric prefix. |
 
-- **Returns:** Converted numeric value, buffer pointer, or `errno_t` for `*_s` variants.
-- **Possible Error / Status Codes:** `EINVAL`, `ERANGE`
+- **Returns:** Returns the parsed value and ignores trailing text. Zero can mean either zero or no conversion.
+- **Status and boundary behavior** On build 26340 overflow produced positive infinity and negative underflow produced signed zero. Both calls left errno at zero. With a returning invalid-parameter handler, a null string produced one callback, zero and EINVAL.
 ```cpp
-const auto res = CbNt::Layers::UcrtBase::Invoke_wtof(L"");
-if (res.has_value()) { /* consume *res */ }
+const auto result = CbNt::Layers::UcrtBase::Invoke_wtof(L"12.5").value();
 ```
 
 ### `ucrtbase!_wtof_l`
@@ -46397,7 +46512,10 @@ if (res.has_value()) { /* consume *res */ }
 
 Converts the leading floating-point number in a wide string to a double. A null locale uses the current CRT setting. Returns the parsed value and ignores trailing text. Zero can mean either zero or no conversion.
 
-- **Internal Behavior / Modes:** Returns the parsed value and ignores trailing text. Zero can mean either zero or no conversion.; An out-of-range magnitude can set errno to ERANGE. This entry has no end-pointer output..
+- **Observed behavior:** The x64 and Win32 tests use the C locale by default, clear errno before each conversion and record the status, end position and output before the next call.
+- **Observed behavior:** With an explicit de-DE locale, "12.5!" produced 12 instead of 12.5. A comma served as the decimal separator.
+- **Documentation difference** Microsoft Learn describes ERANGE for out-of-range input. With errno cleared, this exported entry left it at zero after both 1e9000 and -1e-9000 on x64 and Win32 on build 26340. The return values were positive infinity and negative zero. This observation is build-specific.
+- **Internal Behavior / Modes:** On build 26340, _wtof_l(null input, null locale (C)) returned 0, errno EINVAL, one invalid-parameter callback.; On build 26340, _wtof_l(" -3.25x", null locale (C)) returned -3.25, errno 0.; On build 26340, _wtof_l("+25e-1!", null locale (C)) returned 2.5, errno 0.; On build 26340, _wtof_l("-0.5", null locale (C)) returned -0.5, errno 0.; On build 26340, _wtof_l("no digits", null locale (C)) returned 0, errno 0.; On build 26340, _wtof_l("12.5!", null locale (C)) returned 12.5, errno 0.; On build 26340, _wtof_l("1e9000!", null locale (C)) returned infinity, errno 0.; On build 26340, _wtof_l("-1e-9000!", null locale (C)) returned -0, errno 0.; On build 26340, _wtof_l(null input, explicit de-DE) returned 0, errno EINVAL, one invalid-parameter callback.; On build 26340, _wtof_l(" -3,25x", explicit de-DE) returned -3.25, errno 0.; On build 26340, _wtof_l("+25e-1!", explicit de-DE) returned 2.5, errno 0.; On build 26340, _wtof_l("-0,5", explicit de-DE) returned -0.5, errno 0.; On build 26340, _wtof_l("no digits", explicit de-DE) returned 0, errno 0.; On build 26340, _wtof_l("12.5!", explicit de-DE) returned 12, errno 0.; On build 26340, _wtof_l("1e9000!", explicit de-DE) returned infinity, errno 0.; On build 26340, _wtof_l("-1e-9000!", explicit de-DE) returned -0, errno 0..
 - **Direct Callees:** `ucrtbase!_LocaleUpdate::_LocaleUpdate`, `ucrtbase!__crt_strtox::parse_floating_point_from_source<__crt_str`, `ucrtbase!__crt_strtox::parse_floating_point_write_result<double>`, `ucrtbase!_errno`, `ucrtbase!_invalid_parameter_noinfo`
 - **Signature:** `double __cdecl _wtof_l(const wchar_t* text, _locale_t locale)`
 
@@ -46407,53 +46525,55 @@ Converts the leading floating-point number in a wide string to a double. A null 
 | 1 | `locale` | `_locale_t` | `in, opt` | `8/4B` | Borrowed CRT locale. Pass null to select the current CRT locale for this call. |
 
 - **Returns:** Returns the parsed value and ignores trailing text. Zero can mean either zero or no conversion.
-- **Status and boundary behavior** An out-of-range magnitude can set errno to ERANGE. This entry has no end-pointer output.
+- **Status and boundary behavior** On build 26340 overflow produced positive infinity and negative underflow produced signed zero. Both calls left errno at zero. With a returning invalid-parameter handler, a null string produced one callback, zero and EINVAL.
 ```cpp
 const auto result = CbNt::Layers::UcrtBase::Invoke_wtof_l(L"12.5", nullptr).value();
 ```
 
 ### `ucrtbase!_wtoi`
 
-**Kind:** `Function` | **Ordinal:** `2024` | **RVA:** `0x73F40` | **CC:** `cdecl` | **x86 stack:** `0B`
+**Kind:** `Function` | **Ordinal:** `2024` | **RVA:** `0x73F40` | **CC:** `cdecl` | **x86 stack:** `0B` | [Microsoft Learn](https://learn.microsoft.com/en-us/cpp/c-runtime-library/reference/atoi-atoi-l-wtoi-wtoi-l)
 
-Converts between numeric values (integers or IEEE-754 floats) and text strings.
+Converts the leading decimal integer in a wide string to an int. Conversion uses the current CRT locale. Returns the parsed value and ignores trailing text. Zero can mean either zero or no conversion.
 
-- **Internal Behavior / Modes:** Validates nullable/required pointer parameter(s) before body execution.
+- **Observed behavior:** The x64 and Win32 tests use the C locale by default, clear errno before each conversion and record the status, end position and output before the next call.
+- **Observed behavior:** On x64 build 26340 this entry shares RVA 0x73F40 with _wtol.
+- **Internal Behavior / Modes:** On build 26340, _wtoi(null input) returned 0, errno EINVAL, one invalid-parameter callback.; On build 26340, _wtoi("  -42!") returned -42, errno 0.; On build 26340, _wtoi("+17") returned 17, errno 0.; On build 26340, _wtoi("  +?") returned 0, errno 0.; On build 26340, _wtoi("0x2a") returned 0, errno 0.; On build 26340, _wtoi("2147483647") returned 2147483647, errno 0.; On build 26340, _wtoi("2147483648!") returned 2147483647, errno ERANGE.; On build 26340, _wtoi("-2147483648") returned -2147483648, errno 0.; On build 26340, _wtoi("-2147483649!") returned -2147483648, errno ERANGE..
 - **Direct Callees:** `ucrtbase!__crt_strtox::parse_integer<unsigned long,__crt_strtox::`, `ucrtbase!__crt_cached_ptd_host::~__crt_cached_ptd_host`
 - **Callers (35 across corpus):** `dbgeng!Debugger::DataModel::Host::ScriptDebugger::FetchNume`, `dbgeng!Debugger::DataModel::Host::ScriptDebugger::ClearBrea`, `dbgeng!Debugger::DataModel::Host::ScriptDebugger::DisableBr`, `dbgeng!Debugger::DataModel::Host::ScriptDebugger::EnableBre`, `dbgeng!ExdiComponentCmd`, `dbgeng!TypedData::MatchShadowedVariableName`
-- **Signature:** `std::int32_t __cdecl _wtoi(const wchar_t* string)`
+- **Signature:** `int __cdecl _wtoi(const wchar_t* text)`
 
 | # | Parameter | Type | Dir | Size (x64/x86) | Description |
 | ---: | :--- | :--- | :---: | :---: | :--- |
-| 0 | `string` | `const wchar_t*` | `in` | `8/4B` | Pointer to a null-terminated UTF-16LE wide string specifying string. |
+| 0 | `text` | `const wchar_t*` | `in` | `8/4B` | Null-terminated wide input. Leading white space and an optional sign precede the numeric prefix. |
 
-- **Returns:** Converted numeric value, buffer pointer, or `errno_t` for `*_s` variants.
-- **Possible Error / Status Codes:** `EINVAL`, `ERANGE`
+- **Returns:** Returns the parsed value and ignores trailing text. Zero can mean either zero or no conversion.
+- **Status and boundary behavior** Out-of-range decimal integers saturated at the type limit with ERANGE. No digits produced zero without a range error. With a returning invalid-parameter handler, a null string produced one callback, zero and EINVAL.
 ```cpp
-const auto res = CbNt::Layers::UcrtBase::Invoke_wtoi(L"");
-if (res.has_value() && (*res != 0)) { /* consume *res */ }
+const auto result = CbNt::Layers::UcrtBase::Invoke_wtoi(L"12.5").value();
 ```
 
 ### `ucrtbase!_wtoi64`
 
-**Kind:** `Function` | **Ordinal:** `2025` | **RVA:** `0x5C0C0` | **CC:** `cdecl` | **x86 stack:** `0B`
+**Kind:** `Function` | **Ordinal:** `2025` | **RVA:** `0x5C0C0` | **CC:** `cdecl` | **x86 stack:** `0B` | [Microsoft Learn](https://learn.microsoft.com/en-us/cpp/c-runtime-library/reference/atoi64-atoi64-l-wtoi64-wtoi64-l)
 
-Converts between numeric values (integers or IEEE-754 floats) and text strings.
+Converts the leading decimal integer in a wide string to a signed 64-bit integer. Conversion uses the current CRT locale. Returns the parsed value and ignores trailing text. Zero can mean either zero or no conversion.
 
-- **Internal Behavior / Modes:** Validates nullable/required pointer parameter(s) before body execution.
+- **Observed behavior:** The x64 and Win32 tests use the C locale by default, clear errno before each conversion and record the status, end position and output before the next call.
+- **Observed behavior:** On x64 build 26340 this entry shares RVA 0x5C0C0 with _wtoll.
+- **Internal Behavior / Modes:** On build 26340, _wtoi64(null input) returned 0, errno EINVAL, one invalid-parameter callback.; On build 26340, _wtoi64("  -42!") returned -42, errno 0.; On build 26340, _wtoi64("+17") returned 17, errno 0.; On build 26340, _wtoi64("  +?") returned 0, errno 0.; On build 26340, _wtoi64("0x2a") returned 0, errno 0.; On build 26340, _wtoi64("9223372036854775807") returned 9223372036854775807, errno 0.; On build 26340, _wtoi64("9223372036854775808!") returned 9223372036854775807, errno ERANGE.; On build 26340, _wtoi64("-9223372036854775808") returned -9223372036854775808, errno 0.; On build 26340, _wtoi64("-9223372036854775809!") returned -9223372036854775808, errno ERANGE..
 - **Direct Callees:** `ucrtbase!__crt_strtox::parse_integer<unsigned __int64,__crt_strto`, `ucrtbase!__crt_cached_ptd_host::~__crt_cached_ptd_host`
 - **Callers (1 across corpus):** `vcamp140!Concurrency::details::_DPC_runtime_factory::_DPC_run`
-- **Signature:** `std::int64_t __cdecl _wtoi64(const wchar_t* string)`
+- **Signature:** `std::int64_t __cdecl _wtoi64(const wchar_t* text)`
 
 | # | Parameter | Type | Dir | Size (x64/x86) | Description |
 | ---: | :--- | :--- | :---: | :---: | :--- |
-| 0 | `string` | `const wchar_t*` | `in` | `8/4B` | Pointer to a null-terminated UTF-16LE wide string specifying string. |
+| 0 | `text` | `const wchar_t*` | `in` | `8/4B` | Null-terminated wide input. Leading white space and an optional sign precede the numeric prefix. |
 
-- **Returns:** Converted numeric value, buffer pointer, or `errno_t` for `*_s` variants.
-- **Possible Error / Status Codes:** `EINVAL`, `ERANGE`
+- **Returns:** Returns the parsed value and ignores trailing text. Zero can mean either zero or no conversion.
+- **Status and boundary behavior** Out-of-range decimal integers saturated at the type limit with ERANGE. No digits produced zero without a range error. With a returning invalid-parameter handler, a null string produced one callback, zero and EINVAL.
 ```cpp
-const auto res = CbNt::Layers::UcrtBase::Invoke_wtoi64(L"");
-if (res.has_value()) { /* consume *res */ }
+const auto result = CbNt::Layers::UcrtBase::Invoke_wtoi64(L"12.5").value();
 ```
 
 ### `ucrtbase!_wtoi64_l`
@@ -46462,8 +46582,9 @@ if (res.has_value()) { /* consume *res */ }
 
 Converts the leading decimal integer in a wide string to a signed 64-bit integer. A null locale uses the current CRT setting. Returns the parsed value and ignores trailing text. Zero can mean either zero or no conversion.
 
+- **Observed behavior:** The x64 and Win32 tests use the C locale by default, clear errno before each conversion and record the status, end position and output before the next call.
 - **Observed behavior:** On x64 build 26340 this entry shares RVA 0xBFCF0 with _wtoll_l.
-- **Internal Behavior / Modes:** Returns the parsed value and ignores trailing text. Zero can mean either zero or no conversion.; An out-of-range magnitude can set errno to ERANGE. This entry has no end-pointer output..
+- **Internal Behavior / Modes:** On build 26340, _wtoi64_l(null input, null locale (C)) returned 0, errno EINVAL, one invalid-parameter callback.; On build 26340, _wtoi64_l("  -42!", null locale (C)) returned -42, errno 0.; On build 26340, _wtoi64_l("+17", null locale (C)) returned 17, errno 0.; On build 26340, _wtoi64_l("  +?", null locale (C)) returned 0, errno 0.; On build 26340, _wtoi64_l("0x2a", null locale (C)) returned 0, errno 0.; On build 26340, _wtoi64_l("9223372036854775807", null locale (C)) returned 9223372036854775807, errno 0.; On build 26340, _wtoi64_l("9223372036854775808!", null locale (C)) returned 9223372036854775807, errno ERANGE.; On build 26340, _wtoi64_l("-9223372036854775808", null locale (C)) returned -9223372036854775808, errno 0.; On build 26340, _wtoi64_l("-9223372036854775809!", null locale (C)) returned -9223372036854775808, errno ERANGE.; On build 26340, _wtoi64_l(null input, explicit de-DE) returned 0, errno EINVAL, one invalid-parameter callback.; On build 26340, _wtoi64_l("  -42!", explicit de-DE) returned -42, errno 0.; On build 26340, _wtoi64_l("+17", explicit de-DE) returned 17, errno 0.; On build 26340, _wtoi64_l("  +?", explicit de-DE) returned 0, errno 0.; On build 26340, _wtoi64_l("0x2a", explicit de-DE) returned 0, errno 0.; On build 26340, _wtoi64_l("9223372036854775807", explicit de-DE) returned 9223372036854775807, errno 0.; On build 26340, _wtoi64_l("9223372036854775808!", explicit de-DE) returned 9223372036854775807, errno ERANGE.; On build 26340, _wtoi64_l("-9223372036854775808", explicit de-DE) returned -9223372036854775808, errno 0.; On build 26340, _wtoi64_l("-9223372036854775809!", explicit de-DE) returned -9223372036854775808, errno ERANGE..
 - **Direct Callees:** `ucrtbase!__crt_cached_ptd_host::__crt_cached_ptd_host`, `ucrtbase!__crt_strtox::parse_integer<unsigned __int64,__crt_strto`, `ucrtbase!__crt_cached_ptd_host::~__crt_cached_ptd_host`
 - **Signature:** `std::int64_t __cdecl _wtoi64_l(const wchar_t* text, _locale_t locale)`
 
@@ -46473,7 +46594,7 @@ Converts the leading decimal integer in a wide string to a signed 64-bit integer
 | 1 | `locale` | `_locale_t` | `in, opt` | `8/4B` | Borrowed CRT locale. Pass null to select the current CRT locale for this call. |
 
 - **Returns:** Returns the parsed value and ignores trailing text. Zero can mean either zero or no conversion.
-- **Status and boundary behavior** An out-of-range magnitude can set errno to ERANGE. This entry has no end-pointer output.
+- **Status and boundary behavior** Out-of-range decimal integers saturated at the type limit with ERANGE. No digits produced zero without a range error. With a returning invalid-parameter handler, a null string produced one callback, zero and EINVAL.
 ```cpp
 const auto result = CbNt::Layers::UcrtBase::Invoke_wtoi64_l(L"12.5", nullptr).value();
 ```
@@ -46484,8 +46605,9 @@ const auto result = CbNt::Layers::UcrtBase::Invoke_wtoi64_l(L"12.5", nullptr).va
 
 Converts the leading decimal integer in a wide string to an int. A null locale uses the current CRT setting. Returns the parsed value and ignores trailing text. Zero can mean either zero or no conversion.
 
+- **Observed behavior:** The x64 and Win32 tests use the C locale by default, clear errno before each conversion and record the status, end position and output before the next call.
 - **Observed behavior:** On x64 build 26340 this entry shares RVA 0x843D0 with _wtol_l.
-- **Internal Behavior / Modes:** Returns the parsed value and ignores trailing text. Zero can mean either zero or no conversion.; An out-of-range magnitude can set errno to ERANGE. This entry has no end-pointer output..
+- **Internal Behavior / Modes:** On build 26340, _wtoi_l(null input, null locale (C)) returned 0, errno EINVAL, one invalid-parameter callback.; On build 26340, _wtoi_l("  -42!", null locale (C)) returned -42, errno 0.; On build 26340, _wtoi_l("+17", null locale (C)) returned 17, errno 0.; On build 26340, _wtoi_l("  +?", null locale (C)) returned 0, errno 0.; On build 26340, _wtoi_l("0x2a", null locale (C)) returned 0, errno 0.; On build 26340, _wtoi_l("2147483647", null locale (C)) returned 2147483647, errno 0.; On build 26340, _wtoi_l("2147483648!", null locale (C)) returned 2147483647, errno ERANGE.; On build 26340, _wtoi_l("-2147483648", null locale (C)) returned -2147483648, errno 0.; On build 26340, _wtoi_l("-2147483649!", null locale (C)) returned -2147483648, errno ERANGE.; On build 26340, _wtoi_l(null input, explicit de-DE) returned 0, errno EINVAL, one invalid-parameter callback.; On build 26340, _wtoi_l("  -42!", explicit de-DE) returned -42, errno 0.; On build 26340, _wtoi_l("+17", explicit de-DE) returned 17, errno 0.; On build 26340, _wtoi_l("  +?", explicit de-DE) returned 0, errno 0.; On build 26340, _wtoi_l("0x2a", explicit de-DE) returned 0, errno 0.; On build 26340, _wtoi_l("2147483647", explicit de-DE) returned 2147483647, errno 0.; On build 26340, _wtoi_l("2147483648!", explicit de-DE) returned 2147483647, errno ERANGE.; On build 26340, _wtoi_l("-2147483648", explicit de-DE) returned -2147483648, errno 0.; On build 26340, _wtoi_l("-2147483649!", explicit de-DE) returned -2147483648, errno ERANGE..
 - **Direct Callees:** `ucrtbase!__crt_strtox::parse_integer<unsigned long,__crt_strtox::`, `ucrtbase!__crt_cached_ptd_host::~__crt_cached_ptd_host`
 - **Callers (1 across corpus):** `ucrtbase!__crt_state_management::wrapped_invoke<...>`
 - **Signature:** `int __cdecl _wtoi_l(const wchar_t* text, _locale_t locale)`
@@ -46496,31 +46618,32 @@ Converts the leading decimal integer in a wide string to an int. A null locale u
 | 1 | `locale` | `_locale_t` | `in, opt` | `8/4B` | Borrowed CRT locale. Pass null to select the current CRT locale for this call. |
 
 - **Returns:** Returns the parsed value and ignores trailing text. Zero can mean either zero or no conversion.
-- **Status and boundary behavior** An out-of-range magnitude can set errno to ERANGE. This entry has no end-pointer output.
+- **Status and boundary behavior** Out-of-range decimal integers saturated at the type limit with ERANGE. No digits produced zero without a range error. With a returning invalid-parameter handler, a null string produced one callback, zero and EINVAL.
 ```cpp
 const auto result = CbNt::Layers::UcrtBase::Invoke_wtoi_l(L"12.5", nullptr).value();
 ```
 
 ### `ucrtbase!_wtol`
 
-**Kind:** `Function` | **Ordinal:** `2028` | **RVA:** `0x73F40` | **CC:** `cdecl` | **x86 stack:** `0B`
+**Kind:** `Function` | **Ordinal:** `2028` | **RVA:** `0x73F40` | **CC:** `cdecl` | **x86 stack:** `0B` | [Microsoft Learn](https://learn.microsoft.com/en-us/cpp/c-runtime-library/reference/atol-atol-l-wtol-wtol-l)
 
-Converts between numeric values (integers or IEEE-754 floats) and text strings.
+Converts the leading decimal integer in a wide string to a long. Conversion uses the current CRT locale. Returns the parsed value and ignores trailing text. Zero can mean either zero or no conversion.
 
-- **Internal Behavior / Modes:** Validates nullable/required pointer parameter(s) before body execution.
+- **Observed behavior:** The x64 and Win32 tests use the C locale by default, clear errno before each conversion and record the status, end position and output before the next call.
+- **Observed behavior:** On x64 build 26340 this entry shares RVA 0x73F40 with _wtoi.
+- **Internal Behavior / Modes:** On build 26340, _wtol(null input) returned 0, errno EINVAL, one invalid-parameter callback.; On build 26340, _wtol("  -42!") returned -42, errno 0.; On build 26340, _wtol("+17") returned 17, errno 0.; On build 26340, _wtol("  +?") returned 0, errno 0.; On build 26340, _wtol("0x2a") returned 0, errno 0.; On build 26340, _wtol("2147483647") returned 2147483647, errno 0.; On build 26340, _wtol("2147483648!") returned 2147483647, errno ERANGE.; On build 26340, _wtol("-2147483648") returned -2147483648, errno 0.; On build 26340, _wtol("-2147483649!") returned -2147483648, errno ERANGE..
 - **Direct Callees:** `ucrtbase!__crt_strtox::parse_integer<unsigned long,__crt_strtox::`, `ucrtbase!__crt_cached_ptd_host::~__crt_cached_ptd_host`
 - **Callers (35 across corpus):** `dbgeng!Debugger::DataModel::Host::ScriptDebugger::FetchNume`, `dbgeng!Debugger::DataModel::Host::ScriptDebugger::ClearBrea`, `dbgeng!Debugger::DataModel::Host::ScriptDebugger::DisableBr`, `dbgeng!Debugger::DataModel::Host::ScriptDebugger::EnableBre`, `dbgeng!ExdiComponentCmd`, `dbgeng!TypedData::MatchShadowedVariableName`
-- **Signature:** `std::int32_t __cdecl _wtol(const wchar_t* string)`
+- **Signature:** `long __cdecl _wtol(const wchar_t* text)`
 
 | # | Parameter | Type | Dir | Size (x64/x86) | Description |
 | ---: | :--- | :--- | :---: | :---: | :--- |
-| 0 | `string` | `const wchar_t*` | `in` | `8/4B` | Pointer to a null-terminated UTF-16LE wide string specifying string. |
+| 0 | `text` | `const wchar_t*` | `in` | `8/4B` | Null-terminated wide input. Leading white space and an optional sign precede the numeric prefix. |
 
-- **Returns:** Converted numeric value, buffer pointer, or `errno_t` for `*_s` variants.
-- **Possible Error / Status Codes:** `EINVAL`, `ERANGE`
+- **Returns:** Returns the parsed value and ignores trailing text. Zero can mean either zero or no conversion.
+- **Status and boundary behavior** Out-of-range decimal integers saturated at the type limit with ERANGE. No digits produced zero without a range error. With a returning invalid-parameter handler, a null string produced one callback, zero and EINVAL.
 ```cpp
-const auto res = CbNt::Layers::UcrtBase::Invoke_wtol(L"");
-if (res.has_value() && (*res != 0)) { /* consume *res */ }
+const auto result = CbNt::Layers::UcrtBase::Invoke_wtol(L"12.5").value();
 ```
 
 ### `ucrtbase!_wtol_l`
@@ -46529,8 +46652,9 @@ if (res.has_value() && (*res != 0)) { /* consume *res */ }
 
 Converts the leading decimal integer in a wide string to a long. A null locale uses the current CRT setting. Returns the parsed value and ignores trailing text. Zero can mean either zero or no conversion.
 
+- **Observed behavior:** The x64 and Win32 tests use the C locale by default, clear errno before each conversion and record the status, end position and output before the next call.
 - **Observed behavior:** On x64 build 26340 this entry shares RVA 0x843D0 with _wtoi_l.
-- **Internal Behavior / Modes:** Returns the parsed value and ignores trailing text. Zero can mean either zero or no conversion.; An out-of-range magnitude can set errno to ERANGE. This entry has no end-pointer output..
+- **Internal Behavior / Modes:** On build 26340, _wtol_l(null input, null locale (C)) returned 0, errno EINVAL, one invalid-parameter callback.; On build 26340, _wtol_l("  -42!", null locale (C)) returned -42, errno 0.; On build 26340, _wtol_l("+17", null locale (C)) returned 17, errno 0.; On build 26340, _wtol_l("  +?", null locale (C)) returned 0, errno 0.; On build 26340, _wtol_l("0x2a", null locale (C)) returned 0, errno 0.; On build 26340, _wtol_l("2147483647", null locale (C)) returned 2147483647, errno 0.; On build 26340, _wtol_l("2147483648!", null locale (C)) returned 2147483647, errno ERANGE.; On build 26340, _wtol_l("-2147483648", null locale (C)) returned -2147483648, errno 0.; On build 26340, _wtol_l("-2147483649!", null locale (C)) returned -2147483648, errno ERANGE.; On build 26340, _wtol_l(null input, explicit de-DE) returned 0, errno EINVAL, one invalid-parameter callback.; On build 26340, _wtol_l("  -42!", explicit de-DE) returned -42, errno 0.; On build 26340, _wtol_l("+17", explicit de-DE) returned 17, errno 0.; On build 26340, _wtol_l("  +?", explicit de-DE) returned 0, errno 0.; On build 26340, _wtol_l("0x2a", explicit de-DE) returned 0, errno 0.; On build 26340, _wtol_l("2147483647", explicit de-DE) returned 2147483647, errno 0.; On build 26340, _wtol_l("2147483648!", explicit de-DE) returned 2147483647, errno ERANGE.; On build 26340, _wtol_l("-2147483648", explicit de-DE) returned -2147483648, errno 0.; On build 26340, _wtol_l("-2147483649!", explicit de-DE) returned -2147483648, errno ERANGE..
 - **Direct Callees:** `ucrtbase!__crt_strtox::parse_integer<unsigned long,__crt_strtox::`, `ucrtbase!__crt_cached_ptd_host::~__crt_cached_ptd_host`
 - **Callers (1 across corpus):** `ucrtbase!__crt_state_management::wrapped_invoke<...>`
 - **Signature:** `long __cdecl _wtol_l(const wchar_t* text, _locale_t locale)`
@@ -46541,31 +46665,32 @@ Converts the leading decimal integer in a wide string to a long. A null locale u
 | 1 | `locale` | `_locale_t` | `in, opt` | `8/4B` | Borrowed CRT locale. Pass null to select the current CRT locale for this call. |
 
 - **Returns:** Returns the parsed value and ignores trailing text. Zero can mean either zero or no conversion.
-- **Status and boundary behavior** An out-of-range magnitude can set errno to ERANGE. This entry has no end-pointer output.
+- **Status and boundary behavior** Out-of-range decimal integers saturated at the type limit with ERANGE. No digits produced zero without a range error. With a returning invalid-parameter handler, a null string produced one callback, zero and EINVAL.
 ```cpp
 const auto result = CbNt::Layers::UcrtBase::Invoke_wtol_l(L"12.5", nullptr).value();
 ```
 
 ### `ucrtbase!_wtoll`
 
-**Kind:** `Function` | **Ordinal:** `2030` | **RVA:** `0x5C0C0` | **CC:** `cdecl` | **x86 stack:** `0B`
+**Kind:** `Function` | **Ordinal:** `2030` | **RVA:** `0x5C0C0` | **CC:** `cdecl` | **x86 stack:** `0B` | [Microsoft Learn](https://learn.microsoft.com/en-us/cpp/c-runtime-library/reference/atoll-atoll-l-wtoll-wtoll-l)
 
-Converts between numeric values (integers or IEEE-754 floats) and text strings.
+Converts the leading decimal integer in a wide string to a long long. Conversion uses the current CRT locale. Returns the parsed value and ignores trailing text. Zero can mean either zero or no conversion.
 
-- **Internal Behavior / Modes:** Validates nullable/required pointer parameter(s) before body execution.
+- **Observed behavior:** The x64 and Win32 tests use the C locale by default, clear errno before each conversion and record the status, end position and output before the next call.
+- **Observed behavior:** On x64 build 26340 this entry shares RVA 0x5C0C0 with _wtoi64.
+- **Internal Behavior / Modes:** On build 26340, _wtoll(null input) returned 0, errno EINVAL, one invalid-parameter callback.; On build 26340, _wtoll("  -42!") returned -42, errno 0.; On build 26340, _wtoll("+17") returned 17, errno 0.; On build 26340, _wtoll("  +?") returned 0, errno 0.; On build 26340, _wtoll("0x2a") returned 0, errno 0.; On build 26340, _wtoll("9223372036854775807") returned 9223372036854775807, errno 0.; On build 26340, _wtoll("9223372036854775808!") returned 9223372036854775807, errno ERANGE.; On build 26340, _wtoll("-9223372036854775808") returned -9223372036854775808, errno 0.; On build 26340, _wtoll("-9223372036854775809!") returned -9223372036854775808, errno ERANGE..
 - **Direct Callees:** `ucrtbase!__crt_strtox::parse_integer<unsigned __int64,__crt_strto`, `ucrtbase!__crt_cached_ptd_host::~__crt_cached_ptd_host`
 - **Callers (1 across corpus):** `vcamp140!Concurrency::details::_DPC_runtime_factory::_DPC_run`
-- **Signature:** `std::int64_t __cdecl _wtoll(const wchar_t* string)`
+- **Signature:** `long long __cdecl _wtoll(const wchar_t* text)`
 
 | # | Parameter | Type | Dir | Size (x64/x86) | Description |
 | ---: | :--- | :--- | :---: | :---: | :--- |
-| 0 | `string` | `const wchar_t*` | `in` | `8/4B` | Pointer to a null-terminated UTF-16LE wide string specifying string. |
+| 0 | `text` | `const wchar_t*` | `in` | `8/4B` | Null-terminated wide input. Leading white space and an optional sign precede the numeric prefix. |
 
-- **Returns:** Converted numeric value, buffer pointer, or `errno_t` for `*_s` variants.
-- **Possible Error / Status Codes:** `EINVAL`, `ERANGE`
+- **Returns:** Returns the parsed value and ignores trailing text. Zero can mean either zero or no conversion.
+- **Status and boundary behavior** Out-of-range decimal integers saturated at the type limit with ERANGE. No digits produced zero without a range error. With a returning invalid-parameter handler, a null string produced one callback, zero and EINVAL.
 ```cpp
-const auto res = CbNt::Layers::UcrtBase::Invoke_wtoll(L"");
-if (res.has_value()) { /* consume *res */ }
+const auto result = CbNt::Layers::UcrtBase::Invoke_wtoll(L"12.5").value();
 ```
 
 ### `ucrtbase!_wtoll_l`
@@ -46574,8 +46699,9 @@ if (res.has_value()) { /* consume *res */ }
 
 Converts the leading decimal integer in a wide string to a long long. A null locale uses the current CRT setting. Returns the parsed value and ignores trailing text. Zero can mean either zero or no conversion.
 
+- **Observed behavior:** The x64 and Win32 tests use the C locale by default, clear errno before each conversion and record the status, end position and output before the next call.
 - **Observed behavior:** On x64 build 26340 this entry shares RVA 0xBFCF0 with _wtoi64_l.
-- **Internal Behavior / Modes:** Returns the parsed value and ignores trailing text. Zero can mean either zero or no conversion.; An out-of-range magnitude can set errno to ERANGE. This entry has no end-pointer output..
+- **Internal Behavior / Modes:** On build 26340, _wtoll_l(null input, null locale (C)) returned 0, errno EINVAL, one invalid-parameter callback.; On build 26340, _wtoll_l("  -42!", null locale (C)) returned -42, errno 0.; On build 26340, _wtoll_l("+17", null locale (C)) returned 17, errno 0.; On build 26340, _wtoll_l("  +?", null locale (C)) returned 0, errno 0.; On build 26340, _wtoll_l("0x2a", null locale (C)) returned 0, errno 0.; On build 26340, _wtoll_l("9223372036854775807", null locale (C)) returned 9223372036854775807, errno 0.; On build 26340, _wtoll_l("9223372036854775808!", null locale (C)) returned 9223372036854775807, errno ERANGE.; On build 26340, _wtoll_l("-9223372036854775808", null locale (C)) returned -9223372036854775808, errno 0.; On build 26340, _wtoll_l("-9223372036854775809!", null locale (C)) returned -9223372036854775808, errno ERANGE.; On build 26340, _wtoll_l(null input, explicit de-DE) returned 0, errno EINVAL, one invalid-parameter callback.; On build 26340, _wtoll_l("  -42!", explicit de-DE) returned -42, errno 0.; On build 26340, _wtoll_l("+17", explicit de-DE) returned 17, errno 0.; On build 26340, _wtoll_l("  +?", explicit de-DE) returned 0, errno 0.; On build 26340, _wtoll_l("0x2a", explicit de-DE) returned 0, errno 0.; On build 26340, _wtoll_l("9223372036854775807", explicit de-DE) returned 9223372036854775807, errno 0.; On build 26340, _wtoll_l("9223372036854775808!", explicit de-DE) returned 9223372036854775807, errno ERANGE.; On build 26340, _wtoll_l("-9223372036854775808", explicit de-DE) returned -9223372036854775808, errno 0.; On build 26340, _wtoll_l("-9223372036854775809!", explicit de-DE) returned -9223372036854775808, errno ERANGE..
 - **Direct Callees:** `ucrtbase!__crt_cached_ptd_host::__crt_cached_ptd_host`, `ucrtbase!__crt_strtox::parse_integer<unsigned __int64,__crt_strto`, `ucrtbase!__crt_cached_ptd_host::~__crt_cached_ptd_host`
 - **Signature:** `long long __cdecl _wtoll_l(const wchar_t* text, _locale_t locale)`
 
@@ -46585,7 +46711,7 @@ Converts the leading decimal integer in a wide string to a long long. A null loc
 | 1 | `locale` | `_locale_t` | `in, opt` | `8/4B` | Borrowed CRT locale. Pass null to select the current CRT locale for this call. |
 
 - **Returns:** Returns the parsed value and ignores trailing text. Zero can mean either zero or no conversion.
-- **Status and boundary behavior** An out-of-range magnitude can set errno to ERANGE. This entry has no end-pointer output.
+- **Status and boundary behavior** Out-of-range decimal integers saturated at the type limit with ERANGE. No digits produced zero without a range error. With a returning invalid-parameter handler, a null string produced one callback, zero and EINVAL.
 ```cpp
 const auto result = CbNt::Layers::UcrtBase::Invoke_wtoll_l(L"12.5", nullptr).value();
 ```
@@ -47162,88 +47288,92 @@ const auto result = CbNt::Layers::UcrtBase::Invokeatanhl(0.0).value();
 
 ### `ucrtbase!atof`
 
-**Kind:** `Function` | **Ordinal:** `2059` | **RVA:** `0x84EE0` | **CC:** `cdecl` | **x86 stack:** `0B`
+**Kind:** `Function` | **Ordinal:** `2059` | **RVA:** `0x84EE0` | **CC:** `cdecl` | **x86 stack:** `0B` | [Microsoft Learn](https://learn.microsoft.com/en-us/cpp/c-runtime-library/reference/atof-atof-l-wtof-wtof-l)
 
-Converts between numeric values (integers or IEEE-754 floats) and text strings.
+Converts the leading floating-point number in a narrow string to a double. Conversion uses the current CRT locale. Returns the parsed value and ignores trailing text. Zero can mean either zero or no conversion.
 
-- **Internal Behavior / Modes:** Straight-line execution (~7 decompiled lines, zero internal branches).
+- **Observed behavior:** The x64 and Win32 tests use the C locale by default, clear errno before each conversion and record the status, end position and output before the next call.
+- **Documentation difference** Microsoft Learn describes ERANGE for out-of-range input. With errno cleared, this exported entry left it at zero after both 1e9000 and -1e-9000 on x64 and Win32 on build 26340. The return values were positive infinity and negative zero. This observation is build-specific.
+- **Internal Behavior / Modes:** On build 26340, atof(null input) returned 0, errno EINVAL, one invalid-parameter callback.; On build 26340, atof(" -3.25x") returned -3.25, errno 0.; On build 26340, atof("+25e-1!") returned 2.5, errno 0.; On build 26340, atof("-0.5") returned -0.5, errno 0.; On build 26340, atof("no digits") returned 0, errno 0.; On build 26340, atof("12.5!") returned 12.5, errno 0.; On build 26340, atof("1e9000!") returned infinity, errno 0.; On build 26340, atof("-1e-9000!") returned -0, errno 0..
 - **Direct Callees:** `ucrtbase!common_atof_l<char>`
-- **Signature:** `double __cdecl atof(const char* string)`
+- **Signature:** `double __cdecl atof(const char* text)`
 
 | # | Parameter | Type | Dir | Size (x64/x86) | Description |
 | ---: | :--- | :--- | :---: | :---: | :--- |
-| 0 | `string` | `const char*` | `in` | `8/4B` | Pointer to a null-terminated narrow/ANSI/UTF-8 string specifying string. |
+| 0 | `text` | `const char*` | `in` | `8/4B` | Null-terminated narrow input. Leading white space and an optional sign precede the numeric prefix. |
 
-- **Returns:** Converted numeric value, buffer pointer, or `errno_t` for `*_s` variants.
-- **Possible Error / Status Codes:** `EINVAL`, `ERANGE`
+- **Returns:** Returns the parsed value and ignores trailing text. Zero can mean either zero or no conversion.
+- **Status and boundary behavior** On build 26340 overflow produced positive infinity and negative underflow produced signed zero. Both calls left errno at zero. With a returning invalid-parameter handler, a null string produced one callback, zero and EINVAL.
 ```cpp
-const auto res = CbNt::Layers::UcrtBase::Invokeatof("");
-if (res.has_value()) { /* consume *res */ }
+const auto result = CbNt::Layers::UcrtBase::Invokeatof("12.5").value();
 ```
 
 ### `ucrtbase!atoi`
 
-**Kind:** `Function` | **Ordinal:** `2060` | **RVA:** `0x37BD0` | **CC:** `cdecl` | **x86 stack:** `0B`
+**Kind:** `Function` | **Ordinal:** `2060` | **RVA:** `0x37BD0` | **CC:** `cdecl` | **x86 stack:** `0B` | [Microsoft Learn](https://learn.microsoft.com/en-us/cpp/c-runtime-library/reference/atoi-atoi-l-wtoi-wtoi-l)
 
-Converts between numeric values (integers or IEEE-754 floats) and text strings.
+Converts the leading decimal integer in a narrow string to an int. Conversion uses the current CRT locale. Returns the parsed value and ignores trailing text. Zero can mean either zero or no conversion.
 
-- **Internal Behavior / Modes:** Validates nullable/required pointer parameter(s) before body execution.
+- **Observed behavior:** The x64 and Win32 tests use the C locale by default, clear errno before each conversion and record the status, end position and output before the next call.
+- **Observed behavior:** On x64 build 26340 this entry shares RVA 0x37BD0 with atol.
+- **Internal Behavior / Modes:** On build 26340, atoi(null input) returned 0, errno EINVAL, one invalid-parameter callback.; On build 26340, atoi("  -42!") returned -42, errno 0.; On build 26340, atoi("+17") returned 17, errno 0.; On build 26340, atoi("  +?") returned 0, errno 0.; On build 26340, atoi("0x2a") returned 0, errno 0.; On build 26340, atoi("2147483647") returned 2147483647, errno 0.; On build 26340, atoi("2147483648!") returned 2147483647, errno ERANGE.; On build 26340, atoi("-2147483648") returned -2147483648, errno 0.; On build 26340, atoi("-2147483649!") returned -2147483648, errno ERANGE..
 - **Direct Callees:** `ucrtbase!__crt_strtox::parse_integer<unsigned long,__crt_strtox::`, `ucrtbase!__crt_cached_ptd_host::~__crt_cached_ptd_host`
 - **Callers (38 across corpus):** `dbgeng!ProcessInfo::ProcessInfo`, `dbgeng!TargetInfo::TargetInfo`, `dbgeng!UserFull32DumpTargetInfo::VerifyModules`, `dxilconv!hlsl::Semantic::DecomposeNameAndIndex`, `dxilconv!atoi_0`, `libomp140.x86_64!__kmp_str_loc_init`
-- **Signature:** `std::int32_t __cdecl atoi(const char* string)`
+- **Signature:** `int __cdecl atoi(const char* text)`
 
 | # | Parameter | Type | Dir | Size (x64/x86) | Description |
 | ---: | :--- | :--- | :---: | :---: | :--- |
-| 0 | `string` | `const char*` | `in` | `8/4B` | Pointer to a null-terminated narrow/ANSI/UTF-8 string specifying string. |
+| 0 | `text` | `const char*` | `in` | `8/4B` | Null-terminated narrow input. Leading white space and an optional sign precede the numeric prefix. |
 
-- **Returns:** Converted numeric value, buffer pointer, or `errno_t` for `*_s` variants.
-- **Possible Error / Status Codes:** `EINVAL`, `ERANGE`
+- **Returns:** Returns the parsed value and ignores trailing text. Zero can mean either zero or no conversion.
+- **Status and boundary behavior** Out-of-range decimal integers saturated at the type limit with ERANGE. No digits produced zero without a range error. With a returning invalid-parameter handler, a null string produced one callback, zero and EINVAL.
 ```cpp
-const auto res = CbNt::Layers::UcrtBase::Invokeatoi("");
-if (res.has_value() && (*res != 0)) { /* consume *res */ }
+const auto result = CbNt::Layers::UcrtBase::Invokeatoi("12.5").value();
 ```
 
 ### `ucrtbase!atol`
 
-**Kind:** `Function` | **Ordinal:** `2061` | **RVA:** `0x37BD0` | **CC:** `cdecl` | **x86 stack:** `0B`
+**Kind:** `Function` | **Ordinal:** `2061` | **RVA:** `0x37BD0` | **CC:** `cdecl` | **x86 stack:** `0B` | [Microsoft Learn](https://learn.microsoft.com/en-us/cpp/c-runtime-library/reference/atol-atol-l-wtol-wtol-l)
 
-Converts between numeric values (integers or IEEE-754 floats) and text strings.
+Converts the leading decimal integer in a narrow string to a long. Conversion uses the current CRT locale. Returns the parsed value and ignores trailing text. Zero can mean either zero or no conversion.
 
-- **Internal Behavior / Modes:** Validates nullable/required pointer parameter(s) before body execution.
+- **Observed behavior:** The x64 and Win32 tests use the C locale by default, clear errno before each conversion and record the status, end position and output before the next call.
+- **Observed behavior:** On x64 build 26340 this entry shares RVA 0x37BD0 with atoi.
+- **Internal Behavior / Modes:** On build 26340, atol(null input) returned 0, errno EINVAL, one invalid-parameter callback.; On build 26340, atol("  -42!") returned -42, errno 0.; On build 26340, atol("+17") returned 17, errno 0.; On build 26340, atol("  +?") returned 0, errno 0.; On build 26340, atol("0x2a") returned 0, errno 0.; On build 26340, atol("2147483647") returned 2147483647, errno 0.; On build 26340, atol("2147483648!") returned 2147483647, errno ERANGE.; On build 26340, atol("-2147483648") returned -2147483648, errno 0.; On build 26340, atol("-2147483649!") returned -2147483648, errno ERANGE..
 - **Direct Callees:** `ucrtbase!__crt_strtox::parse_integer<unsigned long,__crt_strtox::`, `ucrtbase!__crt_cached_ptd_host::~__crt_cached_ptd_host`
 - **Callers (38 across corpus):** `dbgeng!ProcessInfo::ProcessInfo`, `dbgeng!TargetInfo::TargetInfo`, `dbgeng!UserFull32DumpTargetInfo::VerifyModules`, `dxilconv!hlsl::Semantic::DecomposeNameAndIndex`, `dxilconv!atoi_0`, `libomp140.x86_64!__kmp_str_loc_init`
-- **Signature:** `std::int32_t __cdecl atol(const char* string)`
+- **Signature:** `long __cdecl atol(const char* text)`
 
 | # | Parameter | Type | Dir | Size (x64/x86) | Description |
 | ---: | :--- | :--- | :---: | :---: | :--- |
-| 0 | `string` | `const char*` | `in` | `8/4B` | Pointer to a null-terminated narrow/ANSI/UTF-8 string specifying string. |
+| 0 | `text` | `const char*` | `in` | `8/4B` | Null-terminated narrow input. Leading white space and an optional sign precede the numeric prefix. |
 
-- **Returns:** Converted numeric value, buffer pointer, or `errno_t` for `*_s` variants.
-- **Possible Error / Status Codes:** `EINVAL`, `ERANGE`
+- **Returns:** Returns the parsed value and ignores trailing text. Zero can mean either zero or no conversion.
+- **Status and boundary behavior** Out-of-range decimal integers saturated at the type limit with ERANGE. No digits produced zero without a range error. With a returning invalid-parameter handler, a null string produced one callback, zero and EINVAL.
 ```cpp
-const auto res = CbNt::Layers::UcrtBase::Invokeatol("");
-if (res.has_value() && (*res != 0)) { /* consume *res */ }
+const auto result = CbNt::Layers::UcrtBase::Invokeatol("12.5").value();
 ```
 
 ### `ucrtbase!atoll`
 
-**Kind:** `Function` | **Ordinal:** `2062` | **RVA:** `0x81A40` | **CC:** `cdecl` | **x86 stack:** `0B`
+**Kind:** `Function` | **Ordinal:** `2062` | **RVA:** `0x81A40` | **CC:** `cdecl` | **x86 stack:** `0B` | [Microsoft Learn](https://learn.microsoft.com/en-us/cpp/c-runtime-library/reference/atoll-atoll-l-wtoll-wtoll-l)
 
-Converts between numeric values (integers or IEEE-754 floats) and text strings.
+Converts the leading decimal integer in a narrow string to a long long. Conversion uses the current CRT locale. Returns the parsed value and ignores trailing text. Zero can mean either zero or no conversion.
 
-- **Internal Behavior / Modes:** Validates nullable/required pointer parameter(s) before body execution.
+- **Observed behavior:** The x64 and Win32 tests use the C locale by default, clear errno before each conversion and record the status, end position and output before the next call.
+- **Observed behavior:** On x64 build 26340 this entry shares RVA 0x81A40 with _atoi64.
+- **Internal Behavior / Modes:** On build 26340, atoll(null input) returned 0, errno EINVAL, one invalid-parameter callback.; On build 26340, atoll("  -42!") returned -42, errno 0.; On build 26340, atoll("+17") returned 17, errno 0.; On build 26340, atoll("  +?") returned 0, errno 0.; On build 26340, atoll("0x2a") returned 0, errno 0.; On build 26340, atoll("9223372036854775807") returned 9223372036854775807, errno 0.; On build 26340, atoll("9223372036854775808!") returned 9223372036854775807, errno ERANGE.; On build 26340, atoll("-9223372036854775808") returned -9223372036854775808, errno 0.; On build 26340, atoll("-9223372036854775809!") returned -9223372036854775808, errno ERANGE..
 - **Direct Callees:** `ucrtbase!__crt_strtox::parse_integer<unsigned __int64,__crt_strto`, `ucrtbase!__crt_cached_ptd_host::~__crt_cached_ptd_host`
-- **Signature:** `std::int64_t __cdecl atoll(const char* string)`
+- **Signature:** `long long __cdecl atoll(const char* text)`
 
 | # | Parameter | Type | Dir | Size (x64/x86) | Description |
 | ---: | :--- | :--- | :---: | :---: | :--- |
-| 0 | `string` | `const char*` | `in` | `8/4B` | Pointer to a null-terminated narrow/ANSI/UTF-8 string specifying string. |
+| 0 | `text` | `const char*` | `in` | `8/4B` | Null-terminated narrow input. Leading white space and an optional sign precede the numeric prefix. |
 
-- **Returns:** Converted numeric value, buffer pointer, or `errno_t` for `*_s` variants.
-- **Possible Error / Status Codes:** `EINVAL`, `ERANGE`
+- **Returns:** Returns the parsed value and ignores trailing text. Zero can mean either zero or no conversion.
+- **Status and boundary behavior** Out-of-range decimal integers saturated at the type limit with ERANGE. No digits produced zero without a range error. With a returning invalid-parameter handler, a null string produced one callback, zero and EINVAL.
 ```cpp
-const auto res = CbNt::Layers::UcrtBase::Invokeatoll("");
-if (res.has_value()) { /* consume *res */ }
+const auto result = CbNt::Layers::UcrtBase::Invokeatoll("12.5").value();
 ```
 
 ### `ucrtbase!bsearch`
@@ -54709,75 +54839,77 @@ if (res.has_value() && (*res != nullptr)) { /* consume *res */ }
 
 ### `ucrtbase!strtod`
 
-**Kind:** `Function` | **Ordinal:** `2404` | **RVA:** `0x790A0` | **CC:** `cdecl` | **x86 stack:** `0B`
+**Kind:** `Function` | **Ordinal:** `2404` | **RVA:** `0x790A0` | **CC:** `cdecl` | **x86 stack:** `0B` | [Microsoft Learn](https://learn.microsoft.com/en-us/cpp/c-runtime-library/reference/strtod-strtod-l-wcstod-wcstod-l)
 
-Converts between numeric values (integers or IEEE-754 floats) and text strings.
+Parses the leading number in a narrow string as a double. The locale supplies the decimal separator. Conversion uses the current CRT locale. Returns the converted value or zero if no digits were converted. An end pointer can distinguish these cases.
 
-- **Internal Behavior / Modes:** Straight-line execution (~8 decompiled lines, zero internal branches).
+- **Observed behavior:** The x64 and Win32 tests use the C locale by default, clear errno before each conversion and record the status, end position and output before the next call.
+- **Observed behavior:** On x64 build 26340 this entry shares RVA 0x790A0 with strtold.
+- **Internal Behavior / Modes:** On build 26340, strtod(null input, end omitted) returned 0, errno EINVAL, one invalid-parameter callback.; On build 26340, strtod(" -3.25x", end at 6) returned -3.25, errno 0.; On build 26340, strtod("+25e-1!", end at 6) returned 2.5, errno 0.; On build 26340, strtod("-0.5", end omitted) returned -0.5, errno 0.; On build 26340, strtod("no digits", end at 0) returned 0, errno 0.; On build 26340, strtod("12.5!", end at 4) returned 12.5, errno 0.; On build 26340, strtod("1e9000!", end at 6) returned infinity, errno ERANGE.; On build 26340, strtod("-1e-9000!", end at 8) returned -0, errno ERANGE..
 - **Direct Callees:** `ucrtbase!common_strtod_l<double,char>`
 - **Callers (16 across corpus):** `libomp140.x86_64!__kmp_query_cpuid`, `mfc140!CDHtmlDialog::DDX_DHtml_ElementTextFloatFormat`, `mfc140!CMFCToolBarFontSizeComboBox::GetTwipSize`, `msvcp140!std::money_get<char,std::istreambuf_iterator<char,st`, `msvcp140!std::money_get<unsigned short,std::istreambuf_iterat`, `msvcp140!std::money_get<wchar_t,std::istreambuf_iterator<wcha`
-- **Signature:** `double __cdecl strtod(const char* string, char** endPtr)`
+- **Signature:** `double __cdecl strtod(const char* text, char** end)`
 
 | # | Parameter | Type | Dir | Size (x64/x86) | Description |
 | ---: | :--- | :--- | :---: | :---: | :--- |
-| 0 | `string` | `const char*` | `in` | `8/4B` | Pointer to a null-terminated narrow/ANSI/UTF-8 string specifying string. |
-| 1 | `endPtr` | `char**` | `out` | `8/4B` | Address of a pointer variable (`char**`) that receives the returned end ptr. |
+| 0 | `text` | `const char*` | `in` | `8/4B` | Null-terminated narrow input. Leading white space and an optional sign precede the numeric prefix. |
+| 1 | `end` | `char**` | `out, opt` | `8/4B` | Optional output for the first unconsumed character, or the original input address if no number was found. |
 
-- **Returns:** Converted numeric value, buffer pointer, or `errno_t` for `*_s` variants.
-- **Possible Error / Status Codes:** `EINVAL`, `ERANGE`
+- **Returns:** Returns the converted value or zero if no digits were converted. An end pointer can distinguish these cases.
+- **Status and boundary behavior** On build 26340 overflow produced positive infinity and negative underflow produced signed zero. Both calls set errno to ERANGE. With a returning invalid-parameter handler, a null string produced one callback, zero and EINVAL.
 ```cpp
-char* endPtrOut = nullptr;
-const auto res = CbNt::Layers::UcrtBase::Invokestrtod("", &endPtrOut);
-if (res.has_value()) { /* consume *res */ }
+char* end{};
+const auto result = CbNt::Layers::UcrtBase::Invokestrtod("12.5", &end).value();
 ```
 
 ### `ucrtbase!strtof`
 
-**Kind:** `Function` | **Ordinal:** `2405` | **RVA:** `0x87B40` | **CC:** `cdecl` | **x86 stack:** `0B`
+**Kind:** `Function` | **Ordinal:** `2405` | **RVA:** `0x87B40` | **CC:** `cdecl` | **x86 stack:** `0B` | [Microsoft Learn](https://learn.microsoft.com/en-us/cpp/c-runtime-library/reference/strtof-strtof-l-wcstof-wcstof-l)
 
-Converts between numeric values (integers or IEEE-754 floats) and text strings.
+Parses the leading number in a narrow string as a float. The locale supplies the decimal separator. Conversion uses the current CRT locale. Returns the converted value or zero if no digits were converted. An end pointer can distinguish these cases.
 
-- **Internal Behavior / Modes:** Straight-line execution (~10 decompiled lines, zero internal branches).
+- **Observed behavior:** The x64 and Win32 tests use the C locale by default, clear errno before each conversion and record the status, end position and output before the next call.
+- **Internal Behavior / Modes:** On build 26340, strtof(null input, end omitted) returned 0, errno EINVAL, one invalid-parameter callback.; On build 26340, strtof(" -3.25x", end at 6) returned -3.25, errno 0.; On build 26340, strtof("+25e-1!", end at 6) returned 2.5, errno 0.; On build 26340, strtof("-0.5", end omitted) returned -0.5, errno 0.; On build 26340, strtof("no digits", end at 0) returned 0, errno 0.; On build 26340, strtof("12.5!", end at 4) returned 12.5, errno 0.; On build 26340, strtof("1e9000!", end at 6) returned infinity, errno ERANGE.; On build 26340, strtof("-1e-9000!", end at 8) returned -0, errno ERANGE..
 - **Direct Callees:** `ucrtbase!common_strtod_l<float,char>`
 - **Callers (6 across corpus):** `msvcp140!std::num_get<char,std::istreambuf_iterator<char,std:`, `msvcp140!std::num_get<unsigned short,std::istreambuf_iterator`, `msvcp140!std::num_get<wchar_t,std::istreambuf_iterator<wchar_`, `msvcp140!_Stofx`, `securityhealthagent!std::_Stofx_v3`, `ucrtbase!__crt_state_management::wrapped_invoke<...>`
-- **Signature:** `float __cdecl strtof(const char* string, char** endPtr)`
+- **Signature:** `float __cdecl strtof(const char* text, char** end)`
 
 | # | Parameter | Type | Dir | Size (x64/x86) | Description |
 | ---: | :--- | :--- | :---: | :---: | :--- |
-| 0 | `string` | `const char*` | `in` | `8/4B` | Pointer to a null-terminated narrow/ANSI/UTF-8 string specifying string. |
-| 1 | `endPtr` | `char**` | `out` | `8/4B` | Address of a pointer variable (`char**`) that receives the returned end ptr. |
+| 0 | `text` | `const char*` | `in` | `8/4B` | Null-terminated narrow input. Leading white space and an optional sign precede the numeric prefix. |
+| 1 | `end` | `char**` | `out, opt` | `8/4B` | Optional output for the first unconsumed character, or the original input address if no number was found. |
 
-- **Returns:** Converted numeric value, buffer pointer, or `errno_t` for `*_s` variants.
-- **Possible Error / Status Codes:** `EINVAL`, `ERANGE`
+- **Returns:** Returns the converted value or zero if no digits were converted. An end pointer can distinguish these cases.
+- **Status and boundary behavior** On build 26340 overflow produced positive infinity and negative underflow produced signed zero. Both calls set errno to ERANGE. With a returning invalid-parameter handler, a null string produced one callback, zero and EINVAL.
 ```cpp
-char* endPtrOut = nullptr;
-const auto res = CbNt::Layers::UcrtBase::Invokestrtof("", &endPtrOut);
-if (res.has_value()) { /* consume *res */ }
+char* end{};
+const auto result = CbNt::Layers::UcrtBase::Invokestrtof("12.5", &end).value();
 ```
 
 ### `ucrtbase!strtoimax`
 
-**Kind:** `Function` | **Ordinal:** `2406` | **RVA:** `0x79790` | **CC:** `cdecl` | **x86 stack:** `0B`
+**Kind:** `Function` | **Ordinal:** `2406` | **RVA:** `0x79790` | **CC:** `cdecl` | **x86 stack:** `0B` | [Microsoft Learn](https://learn.microsoft.com/en-us/cpp/c-runtime-library/reference/strtoimax-strtoimax-l-wcstoimax-wcstoimax-l)
 
-Converts between numeric values (integers or IEEE-754 floats) and text strings.
+Parses the leading number in a narrow string as a intmax_t. The radix selects the digit alphabet and optional base prefix. Conversion uses the current CRT locale. Returns the converted value or zero if no digits were converted. An end pointer can distinguish these cases.
 
-- **Internal Behavior / Modes:** Validates nullable/required pointer parameter(s) before body execution.
+- **Observed behavior:** The x64 and Win32 tests use the C locale by default, clear errno before each conversion and record the status, end position and output before the next call.
+- **Observed behavior:** On x64 build 26340 this entry shares RVA 0x79790 with _strtoi64, strtoll.
+- **Internal Behavior / Modes:** On build 26340, strtoimax(null input, end omitted, base 10) returned 0, errno EINVAL, one invalid-parameter callback.; On build 26340, strtoimax("  -42!", end at 5, base 10) returned -42, errno 0.; On build 26340, strtoimax("+17", end omitted, base 10) returned 17, errno 0.; On build 26340, strtoimax("  +?", end at 0, base 10) returned 0, errno 0.; On build 26340, strtoimax("0x2a", end at 1, base 10) returned 0, errno 0.; On build 26340, strtoimax("9223372036854775807", end at 19, base 10) returned 9223372036854775807, errno 0.; On build 26340, strtoimax("9223372036854775808!", end at 19, base 10) returned 9223372036854775807, errno ERANGE.; On build 26340, strtoimax("-9223372036854775808", end at 20, base 10) returned -9223372036854775808, errno 0.; On build 26340, strtoimax("-9223372036854775809!", end at 20, base 10) returned -9223372036854775808, errno ERANGE.; On build 26340, strtoimax("0x2a!", end at 4, base 0) returned 42, errno 0.; On build 26340, strtoimax("0778", end at 3, base 0) returned 63, errno 0.; On build 26340, strtoimax("10Z", end at 2, base 0) returned 10, errno 0.; On build 26340, strtoimax("+101?", end at 4, base 2) returned 5, errno 0.; On build 26340, strtoimax("fF?", end omitted, base 16) returned 255, errno 0.; On build 26340, strtoimax("Z!", end at 1, base 36) returned 35, errno 0.; On build 26340, strtoimax("14", end at 0, base 1) returned 0, errno EINVAL, one invalid-parameter callback.; On build 26340, strtoimax("14", end at 0, base 37) returned 0, errno EINVAL, one invalid-parameter callback..
 - **Direct Callees:** `ucrtbase!__crt_strtox::parse_integer<unsigned __int64,__crt_strto`, `ucrtbase!__crt_cached_ptd_host::~__crt_cached_ptd_host`
 - **Callers (2 across corpus):** `archiveint!string_to_number`, `archiveint!string_to_number_0`
-- **Signature:** `std::int64_t __cdecl strtoimax(const char* string, char** endPtr, std::int32_t radix)`
+- **Signature:** `std::intmax_t __cdecl strtoimax(const char* text, char** end, int radix)`
 
 | # | Parameter | Type | Dir | Size (x64/x86) | Description |
 | ---: | :--- | :--- | :---: | :---: | :--- |
-| 0 | `string` | `const char*` | `in` | `8/4B` | Pointer to a null-terminated narrow/ANSI/UTF-8 string specifying string. |
-| 1 | `endPtr` | `char**` | `out, opt` | `8/4B` | Address of a pointer variable (`char**`) that receives the returned end ptr. |
-| 2 | `radix` | `std::int32_t` | `in` | `4/4B` | Value parameter (`std::int32_t`) specifying radix. |
+| 0 | `text` | `const char*` | `in` | `8/4B` | Null-terminated narrow input. Leading white space and an optional sign precede the numeric prefix. |
+| 1 | `end` | `char**` | `out, opt` | `8/4B` | Optional output for the first unconsumed character, or the original input address if no number was found. |
+| 2 | `radix` | `int` | `in` | `4/4B` | Base from 2 through 36. Zero enables octal, decimal or hexadecimal prefix detection. |
 
-- **Returns:** Converted numeric value, buffer pointer, or `errno_t` for `*_s` variants.
-- **Possible Error / Status Codes:** `EINVAL`, `ERANGE`
+- **Returns:** Returns the converted value or zero if no digits were converted. An end pointer can distinguish these cases.
+- **Status and boundary behavior** Out-of-range input saturated at the type limit with ERANGE. Bases 1 and 37 returned zero, set EINVAL and wrote the original address to the supplied end pointer. With a returning invalid-parameter handler, a null string produced one callback, zero and EINVAL.
 ```cpp
-char* endPtrOut = nullptr;
-const auto res = CbNt::Layers::UcrtBase::Invokestrtoimax("", &endPtrOut, 0);
-if (res.has_value()) { /* consume *res */ }
+char* end{};
+const auto result = CbNt::Layers::UcrtBase::Invokestrtoimax("12.5", &end, 10).value();
 ```
 
 ### `ucrtbase!strtok`
@@ -54833,151 +54965,155 @@ if (res.has_value() && (*res != nullptr)) { /* consume *res */ }
 
 ### `ucrtbase!strtol`
 
-**Kind:** `Function` | **Ordinal:** `2409` | **RVA:** `0x38C20` | **CC:** `cdecl` | **x86 stack:** `0B`
+**Kind:** `Function` | **Ordinal:** `2409` | **RVA:** `0x38C20` | **CC:** `cdecl` | **x86 stack:** `0B` | [Microsoft Learn](https://learn.microsoft.com/en-us/cpp/c-runtime-library/reference/strtol-wcstol-strtol-l-wcstol-l)
 
-Converts between numeric values (integers or IEEE-754 floats) and text strings.
+Parses the leading number in a narrow string as a signed long. The radix selects the digit alphabet and optional base prefix. Conversion uses the current CRT locale. Returns the converted value or zero if no digits were converted. An end pointer can distinguish these cases.
 
-- **Internal Behavior / Modes:** Validates nullable/required pointer parameter(s) before body execution.
+- **Observed behavior:** The x64 and Win32 tests use the C locale by default, clear errno before each conversion and record the status, end position and output before the next call.
+- **Internal Behavior / Modes:** On build 26340, strtol(null input, end omitted, base 10) returned 0, errno EINVAL, one invalid-parameter callback.; On build 26340, strtol("  -42!", end at 5, base 10) returned -42, errno 0.; On build 26340, strtol("+17", end omitted, base 10) returned 17, errno 0.; On build 26340, strtol("  +?", end at 0, base 10) returned 0, errno 0.; On build 26340, strtol("0x2a", end at 1, base 10) returned 0, errno 0.; On build 26340, strtol("2147483647", end at 10, base 10) returned 2147483647, errno 0.; On build 26340, strtol("2147483648!", end at 10, base 10) returned 2147483647, errno ERANGE.; On build 26340, strtol("-2147483648", end at 11, base 10) returned -2147483648, errno 0.; On build 26340, strtol("-2147483649!", end at 11, base 10) returned -2147483648, errno ERANGE.; On build 26340, strtol("0x2a!", end at 4, base 0) returned 42, errno 0.; On build 26340, strtol("0778", end at 3, base 0) returned 63, errno 0.; On build 26340, strtol("10Z", end at 2, base 0) returned 10, errno 0.; On build 26340, strtol("+101?", end at 4, base 2) returned 5, errno 0.; On build 26340, strtol("fF?", end omitted, base 16) returned 255, errno 0.; On build 26340, strtol("Z!", end at 1, base 36) returned 35, errno 0.; On build 26340, strtol("14", end at 0, base 1) returned 0, errno EINVAL, one invalid-parameter callback.; On build 26340, strtol("14", end at 0, base 37) returned 0, errno EINVAL, one invalid-parameter callback..
 - **Direct Callees:** `ucrtbase!__crt_strtox::parse_integer<unsigned long,__crt_strtox::`, `ucrtbase!__crt_cached_ptd_host::~__crt_cached_ptd_host`
 - **Callers (3 across corpus):** `mfc140!CDHtmlDialog::DDX_DHtml_ElementTextWithFormat`, `mfc140!COleControlContainer::GetDlgItemInt`, `ucrtbase!__crt_state_management::wrapped_invoke<...>`
-- **Signature:** `std::int32_t __cdecl strtol(const char* string, char** endPtr, std::int32_t radix)`
+- **Signature:** `long __cdecl strtol(const char* text, char** end, int radix)`
 
 | # | Parameter | Type | Dir | Size (x64/x86) | Description |
 | ---: | :--- | :--- | :---: | :---: | :--- |
-| 0 | `string` | `const char*` | `in` | `8/4B` | Pointer to a null-terminated narrow/ANSI/UTF-8 string specifying string. |
-| 1 | `endPtr` | `char**` | `out, opt` | `8/4B` | Address of a pointer variable (`char**`) that receives the returned end ptr. |
-| 2 | `radix` | `std::int32_t` | `in` | `4/4B` | Value parameter (`std::int32_t`) specifying radix. |
+| 0 | `text` | `const char*` | `in` | `8/4B` | Null-terminated narrow input. Leading white space and an optional sign precede the numeric prefix. |
+| 1 | `end` | `char**` | `out, opt` | `8/4B` | Optional output for the first unconsumed character, or the original input address if no number was found. |
+| 2 | `radix` | `int` | `in` | `4/4B` | Base from 2 through 36. Zero enables octal, decimal or hexadecimal prefix detection. |
 
-- **Returns:** Converted numeric value, buffer pointer, or `errno_t` for `*_s` variants.
-- **Possible Error / Status Codes:** `EINVAL`, `ERANGE`
+- **Returns:** Returns the converted value or zero if no digits were converted. An end pointer can distinguish these cases.
+- **Status and boundary behavior** Out-of-range input saturated at the type limit with ERANGE. Bases 1 and 37 returned zero, set EINVAL and wrote the original address to the supplied end pointer. With a returning invalid-parameter handler, a null string produced one callback, zero and EINVAL.
 ```cpp
-char* endPtrOut = nullptr;
-const auto res = CbNt::Layers::UcrtBase::Invokestrtol("", &endPtrOut, 0);
-if (res.has_value() && (*res != 0)) { /* consume *res */ }
+char* end{};
+const auto result = CbNt::Layers::UcrtBase::Invokestrtol("12.5", &end, 10).value();
 ```
 
 ### `ucrtbase!strtold`
 
-**Kind:** `Function` | **Ordinal:** `2410` | **RVA:** `0x790A0` | **CC:** `cdecl` | **x86 stack:** `0B`
+**Kind:** `Function` | **Ordinal:** `2410` | **RVA:** `0x790A0` | **CC:** `cdecl` | **x86 stack:** `0B` | [Microsoft Learn](https://learn.microsoft.com/en-us/cpp/c-runtime-library/reference/strtold-strtold-l-wcstold-wcstold-l)
 
-Converts between numeric values (integers or IEEE-754 floats) and text strings.
+Parses the leading number in a narrow string as a long double. The locale supplies the decimal separator. Conversion uses the current CRT locale. Returns the converted value or zero if no digits were converted. An end pointer can distinguish these cases.
 
-- **Internal Behavior / Modes:** Straight-line execution (~8 decompiled lines, zero internal branches).
+- **Observed behavior:** The x64 and Win32 tests use the C locale by default, clear errno before each conversion and record the status, end position and output before the next call.
+- **Observed behavior:** On x64 build 26340 this entry shares RVA 0x790A0 with strtod.
+- **Internal Behavior / Modes:** On build 26340, strtold(null input, end omitted) returned 0, errno EINVAL, one invalid-parameter callback.; On build 26340, strtold(" -3.25x", end at 6) returned -3.25, errno 0.; On build 26340, strtold("+25e-1!", end at 6) returned 2.5, errno 0.; On build 26340, strtold("-0.5", end omitted) returned -0.5, errno 0.; On build 26340, strtold("no digits", end at 0) returned 0, errno 0.; On build 26340, strtold("12.5!", end at 4) returned 12.5, errno 0.; On build 26340, strtold("1e9000!", end at 6) returned infinity, errno ERANGE.; On build 26340, strtold("-1e-9000!", end at 8) returned -0, errno ERANGE..
 - **Direct Callees:** `ucrtbase!common_strtod_l<double,char>`
 - **Callers (16 across corpus):** `libomp140.x86_64!__kmp_query_cpuid`, `mfc140!CDHtmlDialog::DDX_DHtml_ElementTextFloatFormat`, `mfc140!CMFCToolBarFontSizeComboBox::GetTwipSize`, `msvcp140!std::money_get<char,std::istreambuf_iterator<char,st`, `msvcp140!std::money_get<unsigned short,std::istreambuf_iterat`, `msvcp140!std::money_get<wchar_t,std::istreambuf_iterator<wcha`
-- **Signature:** `double __cdecl strtold(const char* string, char** endPtr)`
+- **Signature:** `long double __cdecl strtold(const char* text, char** end)`
 
 | # | Parameter | Type | Dir | Size (x64/x86) | Description |
 | ---: | :--- | :--- | :---: | :---: | :--- |
-| 0 | `string` | `const char*` | `in` | `8/4B` | Pointer to a null-terminated narrow/ANSI/UTF-8 string specifying string. |
-| 1 | `endPtr` | `char**` | `out` | `8/4B` | Address of a pointer variable (`char**`) that receives the returned end ptr. |
+| 0 | `text` | `const char*` | `in` | `8/4B` | Null-terminated narrow input. Leading white space and an optional sign precede the numeric prefix. |
+| 1 | `end` | `char**` | `out, opt` | `8/4B` | Optional output for the first unconsumed character, or the original input address if no number was found. |
 
-- **Returns:** Converted numeric value, buffer pointer, or `errno_t` for `*_s` variants.
-- **Possible Error / Status Codes:** `EINVAL`, `ERANGE`
+- **Returns:** Returns the converted value or zero if no digits were converted. An end pointer can distinguish these cases.
+- **Status and boundary behavior** On build 26340 overflow produced positive infinity and negative underflow produced signed zero. Both calls set errno to ERANGE. With a returning invalid-parameter handler, a null string produced one callback, zero and EINVAL.
 ```cpp
-char* endPtrOut = nullptr;
-const auto res = CbNt::Layers::UcrtBase::Invokestrtold("", &endPtrOut);
-if (res.has_value()) { /* consume *res */ }
+char* end{};
+const auto result = CbNt::Layers::UcrtBase::Invokestrtold("12.5", &end).value();
 ```
 
 ### `ucrtbase!strtoll`
 
-**Kind:** `Function` | **Ordinal:** `2411` | **RVA:** `0x79790` | **CC:** `cdecl` | **x86 stack:** `0B`
+**Kind:** `Function` | **Ordinal:** `2411` | **RVA:** `0x79790` | **CC:** `cdecl` | **x86 stack:** `0B` | [Microsoft Learn](https://learn.microsoft.com/en-us/cpp/c-runtime-library/reference/strtoll-strtoll-l-wcstoll-wcstoll-l)
 
-Converts between numeric values (integers or IEEE-754 floats) and text strings.
+Parses the leading number in a narrow string as a signed long long. The radix selects the digit alphabet and optional base prefix. Conversion uses the current CRT locale. Returns the converted value or zero if no digits were converted. An end pointer can distinguish these cases.
 
-- **Internal Behavior / Modes:** Validates nullable/required pointer parameter(s) before body execution.
+- **Observed behavior:** The x64 and Win32 tests use the C locale by default, clear errno before each conversion and record the status, end position and output before the next call.
+- **Observed behavior:** On x64 build 26340 this entry shares RVA 0x79790 with _strtoi64, strtoimax.
+- **Internal Behavior / Modes:** On build 26340, strtoll(null input, end omitted, base 10) returned 0, errno EINVAL, one invalid-parameter callback.; On build 26340, strtoll("  -42!", end at 5, base 10) returned -42, errno 0.; On build 26340, strtoll("+17", end omitted, base 10) returned 17, errno 0.; On build 26340, strtoll("  +?", end at 0, base 10) returned 0, errno 0.; On build 26340, strtoll("0x2a", end at 1, base 10) returned 0, errno 0.; On build 26340, strtoll("9223372036854775807", end at 19, base 10) returned 9223372036854775807, errno 0.; On build 26340, strtoll("9223372036854775808!", end at 19, base 10) returned 9223372036854775807, errno ERANGE.; On build 26340, strtoll("-9223372036854775808", end at 20, base 10) returned -9223372036854775808, errno 0.; On build 26340, strtoll("-9223372036854775809!", end at 20, base 10) returned -9223372036854775808, errno ERANGE.; On build 26340, strtoll("0x2a!", end at 4, base 0) returned 42, errno 0.; On build 26340, strtoll("0778", end at 3, base 0) returned 63, errno 0.; On build 26340, strtoll("10Z", end at 2, base 0) returned 10, errno 0.; On build 26340, strtoll("+101?", end at 4, base 2) returned 5, errno 0.; On build 26340, strtoll("fF?", end omitted, base 16) returned 255, errno 0.; On build 26340, strtoll("Z!", end at 1, base 36) returned 35, errno 0.; On build 26340, strtoll("14", end at 0, base 1) returned 0, errno EINVAL, one invalid-parameter callback.; On build 26340, strtoll("14", end at 0, base 37) returned 0, errno EINVAL, one invalid-parameter callback..
 - **Direct Callees:** `ucrtbase!__crt_strtox::parse_integer<unsigned __int64,__crt_strto`, `ucrtbase!__crt_cached_ptd_host::~__crt_cached_ptd_host`
 - **Callers (2 across corpus):** `archiveint!string_to_number`, `archiveint!string_to_number_0`
-- **Signature:** `std::int64_t __cdecl strtoll(const char* string, char** endPtr, std::int32_t radix)`
+- **Signature:** `long long __cdecl strtoll(const char* text, char** end, int radix)`
 
 | # | Parameter | Type | Dir | Size (x64/x86) | Description |
 | ---: | :--- | :--- | :---: | :---: | :--- |
-| 0 | `string` | `const char*` | `in` | `8/4B` | Pointer to a null-terminated narrow/ANSI/UTF-8 string specifying string. |
-| 1 | `endPtr` | `char**` | `out, opt` | `8/4B` | Address of a pointer variable (`char**`) that receives the returned end ptr. |
-| 2 | `radix` | `std::int32_t` | `in` | `4/4B` | Value parameter (`std::int32_t`) specifying radix. |
+| 0 | `text` | `const char*` | `in` | `8/4B` | Null-terminated narrow input. Leading white space and an optional sign precede the numeric prefix. |
+| 1 | `end` | `char**` | `out, opt` | `8/4B` | Optional output for the first unconsumed character, or the original input address if no number was found. |
+| 2 | `radix` | `int` | `in` | `4/4B` | Base from 2 through 36. Zero enables octal, decimal or hexadecimal prefix detection. |
 
-- **Returns:** Converted numeric value, buffer pointer, or `errno_t` for `*_s` variants.
-- **Possible Error / Status Codes:** `EINVAL`, `ERANGE`
+- **Returns:** Returns the converted value or zero if no digits were converted. An end pointer can distinguish these cases.
+- **Status and boundary behavior** Out-of-range input saturated at the type limit with ERANGE. Bases 1 and 37 returned zero, set EINVAL and wrote the original address to the supplied end pointer. With a returning invalid-parameter handler, a null string produced one callback, zero and EINVAL.
 ```cpp
-char* endPtrOut = nullptr;
-const auto res = CbNt::Layers::UcrtBase::Invokestrtoll("", &endPtrOut, 0);
-if (res.has_value()) { /* consume *res */ }
+char* end{};
+const auto result = CbNt::Layers::UcrtBase::Invokestrtoll("12.5", &end, 10).value();
 ```
 
 ### `ucrtbase!strtoul`
 
-**Kind:** `Function` | **Ordinal:** `2412` | **RVA:** `0x37B10` | **CC:** `cdecl` | **x86 stack:** `0B`
+**Kind:** `Function` | **Ordinal:** `2412` | **RVA:** `0x37B10` | **CC:** `cdecl` | **x86 stack:** `0B` | [Microsoft Learn](https://learn.microsoft.com/en-us/cpp/c-runtime-library/reference/strtoul-strtoul-l-wcstoul-wcstoul-l)
 
-Converts between numeric values (integers or IEEE-754 floats) and text strings.
+Parses the leading number in a narrow string as a unsigned long. The radix selects the digit alphabet and optional base prefix. Conversion uses the current CRT locale. Returns the converted value or zero if no digits were converted. An end pointer can distinguish these cases.
 
-- **Internal Behavior / Modes:** Validates nullable/required pointer parameter(s) before body execution.
+- **Observed behavior:** The x64 and Win32 tests use the C locale by default, clear errno before each conversion and record the status, end position and output before the next call.
+- **Internal Behavior / Modes:** On build 26340, strtoul(null input, end omitted, base 10) returned 0, errno EINVAL, one invalid-parameter callback.; On build 26340, strtoul("  -42!", end at 5, base 10) returned 4294967254, errno 0.; On build 26340, strtoul("+17", end omitted, base 10) returned 17, errno 0.; On build 26340, strtoul("  +?", end at 0, base 10) returned 0, errno 0.; On build 26340, strtoul("0x2a", end at 1, base 10) returned 0, errno 0.; On build 26340, strtoul("4294967295", end at 10, base 10) returned 4294967295, errno 0.; On build 26340, strtoul("4294967296!", end at 10, base 10) returned 4294967295, errno ERANGE.; On build 26340, strtoul("0x2a!", end at 4, base 0) returned 42, errno 0.; On build 26340, strtoul("0778", end at 3, base 0) returned 63, errno 0.; On build 26340, strtoul("10Z", end at 2, base 0) returned 10, errno 0.; On build 26340, strtoul("+101?", end at 4, base 2) returned 5, errno 0.; On build 26340, strtoul("fF?", end omitted, base 16) returned 255, errno 0.; On build 26340, strtoul("Z!", end at 1, base 36) returned 35, errno 0.; On build 26340, strtoul("14", end at 0, base 1) returned 0, errno EINVAL, one invalid-parameter callback.; On build 26340, strtoul("14", end at 0, base 37) returned 0, errno EINVAL, one invalid-parameter callback..
 - **Direct Callees:** `ucrtbase!__crt_strtox::parse_integer<unsigned long,__crt_strtox::`, `ucrtbase!__crt_cached_ptd_host::~__crt_cached_ptd_host`
 - **Callers (6 across corpus):** `dwmcore!CCommonRegistryData::ParseGpuIdListKey`, `mfc140!CDHtmlDialog::DDX_DHtml_ElementTextWithFormat`, `mfc140!COleControlContainer::GetDlgItemInt`, `mfc140!CMFCPropertyGridProperty::TextToVar`, `osclient.api!fc::details::is_feature_node`, `ucrtbase!__crt_state_management::wrapped_invoke<...>`
-- **Signature:** `std::uint32_t __cdecl strtoul(const char* string, char** endPtr, std::int32_t radix)`
+- **Signature:** `unsigned long __cdecl strtoul(const char* text, char** end, int radix)`
 
 | # | Parameter | Type | Dir | Size (x64/x86) | Description |
 | ---: | :--- | :--- | :---: | :---: | :--- |
-| 0 | `string` | `const char*` | `in` | `8/4B` | Pointer to a null-terminated narrow/ANSI/UTF-8 string specifying string. |
-| 1 | `endPtr` | `char**` | `out, opt` | `8/4B` | Address of a pointer variable (`char**`) that receives the returned end ptr. |
-| 2 | `radix` | `std::int32_t` | `in` | `4/4B` | Value parameter (`std::int32_t`) specifying radix. |
+| 0 | `text` | `const char*` | `in` | `8/4B` | Null-terminated narrow input. Leading white space and an optional sign precede the numeric prefix. |
+| 1 | `end` | `char**` | `out, opt` | `8/4B` | Optional output for the first unconsumed character, or the original input address if no number was found. |
+| 2 | `radix` | `int` | `in` | `4/4B` | Base from 2 through 36. Zero enables octal, decimal or hexadecimal prefix detection. |
 
-- **Returns:** Converted numeric value, buffer pointer, or `errno_t` for `*_s` variants.
-- **Possible Error / Status Codes:** `EINVAL`, `ERANGE`
+- **Returns:** Returns the converted value or zero if no digits were converted. An end pointer can distinguish these cases.
+- **Status and boundary behavior** Out-of-range input saturated at the type limit with ERANGE. Bases 1 and 37 returned zero, set EINVAL and wrote the original address to the supplied end pointer. With a returning invalid-parameter handler, a null string produced one callback, zero and EINVAL.
 ```cpp
-char* endPtrOut = nullptr;
-const auto res = CbNt::Layers::UcrtBase::Invokestrtoul("", &endPtrOut, 0);
-if (res.has_value()) { /* consume *res */ }
+char* end{};
+const auto result = CbNt::Layers::UcrtBase::Invokestrtoul("12.5", &end, 10).value();
 ```
 
 ### `ucrtbase!strtoull`
 
-**Kind:** `Function` | **Ordinal:** `2413` | **RVA:** `0x39990` | **CC:** `cdecl` | **x86 stack:** `0B`
+**Kind:** `Function` | **Ordinal:** `2413` | **RVA:** `0x39990` | **CC:** `cdecl` | **x86 stack:** `0B` | [Microsoft Learn](https://learn.microsoft.com/en-us/cpp/c-runtime-library/reference/strtoull-strtoull-l-wcstoull-wcstoull-l)
 
-Converts between numeric values (integers or IEEE-754 floats) and text strings.
+Parses the leading number in a narrow string as a unsigned long long. The radix selects the digit alphabet and optional base prefix. Conversion uses the current CRT locale. Returns the converted value or zero if no digits were converted. An end pointer can distinguish these cases.
 
-- **Internal Behavior / Modes:** Validates nullable/required pointer parameter(s) before body execution.
+- **Observed behavior:** The x64 and Win32 tests use the C locale by default, clear errno before each conversion and record the status, end position and output before the next call.
+- **Observed behavior:** On x64 build 26340 this entry shares RVA 0x39990 with _strtoui64, strtoumax.
+- **Internal Behavior / Modes:** On build 26340, strtoull(null input, end omitted, base 10) returned 0, errno EINVAL, one invalid-parameter callback.; On build 26340, strtoull("  -42!", end at 5, base 10) returned 18446744073709551574, errno 0.; On build 26340, strtoull("+17", end omitted, base 10) returned 17, errno 0.; On build 26340, strtoull("  +?", end at 0, base 10) returned 0, errno 0.; On build 26340, strtoull("0x2a", end at 1, base 10) returned 0, errno 0.; On build 26340, strtoull("18446744073709551615", end at 20, base 10) returned 18446744073709551615, errno 0.; On build 26340, strtoull("18446744073709551616!", end at 20, base 10) returned 18446744073709551615, errno ERANGE.; On build 26340, strtoull("0x2a!", end at 4, base 0) returned 42, errno 0.; On build 26340, strtoull("0778", end at 3, base 0) returned 63, errno 0.; On build 26340, strtoull("10Z", end at 2, base 0) returned 10, errno 0.; On build 26340, strtoull("+101?", end at 4, base 2) returned 5, errno 0.; On build 26340, strtoull("fF?", end omitted, base 16) returned 255, errno 0.; On build 26340, strtoull("Z!", end at 1, base 36) returned 35, errno 0.; On build 26340, strtoull("14", end at 0, base 1) returned 0, errno EINVAL, one invalid-parameter callback.; On build 26340, strtoull("14", end at 0, base 37) returned 0, errno EINVAL, one invalid-parameter callback..
 - **Direct Callees:** `ucrtbase!__crt_strtox::parse_integer<unsigned __int64,__crt_strto`, `ucrtbase!__crt_cached_ptd_host::~__crt_cached_ptd_host`
 - **Callers (4 across corpus):** `archiveint!string_to_size`, `dbgeng!KdNetConnection::InitializeSocket`, `dbgeng!KdNetConnection::InitializeSocketIpv6`, `dbgeng!Debugger::TargetComposition::Services::ImageParsers:`
-- **Signature:** `std::uint64_t __cdecl strtoull(const char* string, char** endPtr, std::int32_t radix)`
+- **Signature:** `unsigned long long __cdecl strtoull(const char* text, char** end, int radix)`
 
 | # | Parameter | Type | Dir | Size (x64/x86) | Description |
 | ---: | :--- | :--- | :---: | :---: | :--- |
-| 0 | `string` | `const char*` | `in` | `8/4B` | Pointer to a null-terminated narrow/ANSI/UTF-8 string specifying string. |
-| 1 | `endPtr` | `char**` | `out, opt` | `8/4B` | Address of a pointer variable (`char**`) that receives the returned end ptr. |
-| 2 | `radix` | `std::int32_t` | `in` | `4/4B` | Value parameter (`std::int32_t`) specifying radix. |
+| 0 | `text` | `const char*` | `in` | `8/4B` | Null-terminated narrow input. Leading white space and an optional sign precede the numeric prefix. |
+| 1 | `end` | `char**` | `out, opt` | `8/4B` | Optional output for the first unconsumed character, or the original input address if no number was found. |
+| 2 | `radix` | `int` | `in` | `4/4B` | Base from 2 through 36. Zero enables octal, decimal or hexadecimal prefix detection. |
 
-- **Returns:** Converted numeric value, buffer pointer, or `errno_t` for `*_s` variants.
-- **Possible Error / Status Codes:** `EINVAL`, `ERANGE`
+- **Returns:** Returns the converted value or zero if no digits were converted. An end pointer can distinguish these cases.
+- **Status and boundary behavior** Out-of-range input saturated at the type limit with ERANGE. Bases 1 and 37 returned zero, set EINVAL and wrote the original address to the supplied end pointer. With a returning invalid-parameter handler, a null string produced one callback, zero and EINVAL.
 ```cpp
-char* endPtrOut = nullptr;
-const auto res = CbNt::Layers::UcrtBase::Invokestrtoull("", &endPtrOut, 0);
-if (res.has_value()) { /* consume *res */ }
+char* end{};
+const auto result = CbNt::Layers::UcrtBase::Invokestrtoull("12.5", &end, 10).value();
 ```
 
 ### `ucrtbase!strtoumax`
 
-**Kind:** `Function` | **Ordinal:** `2414` | **RVA:** `0x39990` | **CC:** `cdecl` | **x86 stack:** `0B`
+**Kind:** `Function` | **Ordinal:** `2414` | **RVA:** `0x39990` | **CC:** `cdecl` | **x86 stack:** `0B` | [Microsoft Learn](https://learn.microsoft.com/en-us/cpp/c-runtime-library/reference/strtoumax-strtoumax-l-wcstoumax-wcstoumax-l)
 
-Converts between numeric values (integers or IEEE-754 floats) and text strings.
+Parses the leading number in a narrow string as a uintmax_t. The radix selects the digit alphabet and optional base prefix. Conversion uses the current CRT locale. Returns the converted value or zero if no digits were converted. An end pointer can distinguish these cases.
 
-- **Internal Behavior / Modes:** Validates nullable/required pointer parameter(s) before body execution.
+- **Observed behavior:** The x64 and Win32 tests use the C locale by default, clear errno before each conversion and record the status, end position and output before the next call.
+- **Observed behavior:** On x64 build 26340 this entry shares RVA 0x39990 with _strtoui64, strtoull.
+- **Internal Behavior / Modes:** On build 26340, strtoumax(null input, end omitted, base 10) returned 0, errno EINVAL, one invalid-parameter callback.; On build 26340, strtoumax("  -42!", end at 5, base 10) returned 18446744073709551574, errno 0.; On build 26340, strtoumax("+17", end omitted, base 10) returned 17, errno 0.; On build 26340, strtoumax("  +?", end at 0, base 10) returned 0, errno 0.; On build 26340, strtoumax("0x2a", end at 1, base 10) returned 0, errno 0.; On build 26340, strtoumax("18446744073709551615", end at 20, base 10) returned 18446744073709551615, errno 0.; On build 26340, strtoumax("18446744073709551616!", end at 20, base 10) returned 18446744073709551615, errno ERANGE.; On build 26340, strtoumax("0x2a!", end at 4, base 0) returned 42, errno 0.; On build 26340, strtoumax("0778", end at 3, base 0) returned 63, errno 0.; On build 26340, strtoumax("10Z", end at 2, base 0) returned 10, errno 0.; On build 26340, strtoumax("+101?", end at 4, base 2) returned 5, errno 0.; On build 26340, strtoumax("fF?", end omitted, base 16) returned 255, errno 0.; On build 26340, strtoumax("Z!", end at 1, base 36) returned 35, errno 0.; On build 26340, strtoumax("14", end at 0, base 1) returned 0, errno EINVAL, one invalid-parameter callback.; On build 26340, strtoumax("14", end at 0, base 37) returned 0, errno EINVAL, one invalid-parameter callback..
 - **Direct Callees:** `ucrtbase!__crt_strtox::parse_integer<unsigned __int64,__crt_strto`, `ucrtbase!__crt_cached_ptd_host::~__crt_cached_ptd_host`
 - **Callers (4 across corpus):** `archiveint!string_to_size`, `dbgeng!KdNetConnection::InitializeSocket`, `dbgeng!KdNetConnection::InitializeSocketIpv6`, `dbgeng!Debugger::TargetComposition::Services::ImageParsers:`
-- **Signature:** `std::uint64_t __cdecl strtoumax(const char* string, char** endPtr, std::int32_t radix)`
+- **Signature:** `std::uintmax_t __cdecl strtoumax(const char* text, char** end, int radix)`
 
 | # | Parameter | Type | Dir | Size (x64/x86) | Description |
 | ---: | :--- | :--- | :---: | :---: | :--- |
-| 0 | `string` | `const char*` | `in` | `8/4B` | Pointer to a null-terminated narrow/ANSI/UTF-8 string specifying string. |
-| 1 | `endPtr` | `char**` | `out, opt` | `8/4B` | Address of a pointer variable (`char**`) that receives the returned end ptr. |
-| 2 | `radix` | `std::int32_t` | `in` | `4/4B` | Value parameter (`std::int32_t`) specifying radix. |
+| 0 | `text` | `const char*` | `in` | `8/4B` | Null-terminated narrow input. Leading white space and an optional sign precede the numeric prefix. |
+| 1 | `end` | `char**` | `out, opt` | `8/4B` | Optional output for the first unconsumed character, or the original input address if no number was found. |
+| 2 | `radix` | `int` | `in` | `4/4B` | Base from 2 through 36. Zero enables octal, decimal or hexadecimal prefix detection. |
 
-- **Returns:** Converted numeric value, buffer pointer, or `errno_t` for `*_s` variants.
-- **Possible Error / Status Codes:** `EINVAL`, `ERANGE`
+- **Returns:** Returns the converted value or zero if no digits were converted. An end pointer can distinguish these cases.
+- **Status and boundary behavior** Out-of-range input saturated at the type limit with ERANGE. Bases 1 and 37 returned zero, set EINVAL and wrote the original address to the supplied end pointer. With a returning invalid-parameter handler, a null string produced one callback, zero and EINVAL.
 ```cpp
-char* endPtrOut = nullptr;
-const auto res = CbNt::Layers::UcrtBase::Invokestrtoumax("", &endPtrOut, 0);
-if (res.has_value()) { /* consume *res */ }
+char* end{};
+const auto result = CbNt::Layers::UcrtBase::Invokestrtoumax("12.5", &end, 10).value();
 ```
 
 ### `ucrtbase!strxfrm`
@@ -56100,74 +56236,76 @@ if (res.has_value() && (*res != nullptr)) { /* consume *res */ }
 
 ### `ucrtbase!wcstod`
 
-**Kind:** `Function` | **Ordinal:** `2464` | **RVA:** `0x87BD0` | **CC:** `cdecl` | **x86 stack:** `0B`
+**Kind:** `Function` | **Ordinal:** `2464` | **RVA:** `0x87BD0` | **CC:** `cdecl` | **x86 stack:** `0B` | [Microsoft Learn](https://learn.microsoft.com/en-us/cpp/c-runtime-library/reference/strtod-strtod-l-wcstod-wcstod-l)
 
-Converts between numeric values (integers or IEEE-754 floats) and text strings.
+Parses the leading number in a wide string as a double. The locale supplies the decimal separator. Conversion uses the current CRT locale. Returns the converted value or zero if no digits were converted. An end pointer can distinguish these cases.
 
-- **Internal Behavior / Modes:** Straight-line execution (~11 decompiled lines, zero internal branches).
+- **Observed behavior:** The x64 and Win32 tests use the C locale by default, clear errno before each conversion and record the status, end position and output before the next call.
+- **Observed behavior:** On x64 build 26340 this entry shares RVA 0x87BD0 with wcstold.
+- **Internal Behavior / Modes:** On build 26340, wcstod(null input, end omitted) returned 0, errno EINVAL, one invalid-parameter callback.; On build 26340, wcstod(" -3.25x", end at 6) returned -3.25, errno 0.; On build 26340, wcstod("+25e-1!", end at 6) returned 2.5, errno 0.; On build 26340, wcstod("-0.5", end omitted) returned -0.5, errno 0.; On build 26340, wcstod("no digits", end at 0) returned 0, errno 0.; On build 26340, wcstod("12.5!", end at 4) returned 12.5, errno 0.; On build 26340, wcstod("1e9000!", end at 6) returned infinity, errno ERANGE.; On build 26340, wcstod("-1e-9000!", end at 8) returned -0, errno ERANGE..
 - **Direct Callees:** `ucrtbase!common_strtod_l<double,wchar_t>`
 - **Callers (6 across corpus):** `dbgeng!DebuggerSettings::RecursiveReadFromXML`, `mfc140u!CDHtmlDialog::DDX_DHtml_ElementTextFloatFormat`, `mfc140u!CMFCToolBarFontSizeComboBox::GetTwipSize`, `msvcp140!_WStod`, `msvcp140!_WStodx`, `ucrtbase!__crt_state_management::wrapped_invoke<...>`
-- **Signature:** `double __cdecl wcstod(const wchar_t* string, wchar_t** endPtr)`
+- **Signature:** `double __cdecl wcstod(const wchar_t* text, wchar_t** end)`
 
 | # | Parameter | Type | Dir | Size (x64/x86) | Description |
 | ---: | :--- | :--- | :---: | :---: | :--- |
-| 0 | `string` | `const wchar_t*` | `in` | `8/4B` | Pointer to a null-terminated UTF-16LE wide string specifying string. |
-| 1 | `endPtr` | `wchar_t**` | `out` | `8/4B` | Address of a pointer variable (`wchar_t**`) that receives the returned end ptr. |
+| 0 | `text` | `const wchar_t*` | `in` | `8/4B` | Null-terminated wide input. Leading white space and an optional sign precede the numeric prefix. |
+| 1 | `end` | `wchar_t**` | `out, opt` | `8/4B` | Optional output for the first unconsumed character, or the original input address if no number was found. |
 
-- **Returns:** Converted numeric value, buffer pointer, or `errno_t` for `*_s` variants.
-- **Possible Error / Status Codes:** `EINVAL`, `ERANGE`
+- **Returns:** Returns the converted value or zero if no digits were converted. An end pointer can distinguish these cases.
+- **Status and boundary behavior** On build 26340 overflow produced positive infinity and negative underflow produced signed zero. Both calls set errno to ERANGE. With a returning invalid-parameter handler, a null string produced one callback, zero and EINVAL.
 ```cpp
-wchar_t* endPtrOut = nullptr;
-const auto res = CbNt::Layers::UcrtBase::Invokewcstod(L"", &endPtrOut);
-if (res.has_value()) { /* consume *res */ }
+wchar_t* end{};
+const auto result = CbNt::Layers::UcrtBase::Invokewcstod(L"12.5", &end).value();
 ```
 
 ### `ucrtbase!wcstof`
 
-**Kind:** `Function` | **Ordinal:** `2465` | **RVA:** `0x84180` | **CC:** `cdecl` | **x86 stack:** `0B`
+**Kind:** `Function` | **Ordinal:** `2465` | **RVA:** `0x84180` | **CC:** `cdecl` | **x86 stack:** `0B` | [Microsoft Learn](https://learn.microsoft.com/en-us/cpp/c-runtime-library/reference/strtof-strtof-l-wcstof-wcstof-l)
 
-Converts between numeric values (integers or IEEE-754 floats) and text strings.
+Parses the leading number in a wide string as a float. The locale supplies the decimal separator. Conversion uses the current CRT locale. Returns the converted value or zero if no digits were converted. An end pointer can distinguish these cases.
 
-- **Internal Behavior / Modes:** Straight-line execution (~13 decompiled lines, zero internal branches).
+- **Observed behavior:** The x64 and Win32 tests use the C locale by default, clear errno before each conversion and record the status, end position and output before the next call.
+- **Internal Behavior / Modes:** On build 26340, wcstof(null input, end omitted) returned 0, errno EINVAL, one invalid-parameter callback.; On build 26340, wcstof(" -3.25x", end at 6) returned -3.25, errno 0.; On build 26340, wcstof("+25e-1!", end at 6) returned 2.5, errno 0.; On build 26340, wcstof("-0.5", end omitted) returned -0.5, errno 0.; On build 26340, wcstof("no digits", end at 0) returned 0, errno 0.; On build 26340, wcstof("12.5!", end at 4) returned 12.5, errno 0.; On build 26340, wcstof("1e9000!", end at 6) returned infinity, errno ERANGE.; On build 26340, wcstof("-1e-9000!", end at 8) returned -0, errno ERANGE..
 - **Direct Callees:** `ucrtbase!common_strtod_l<float,wchar_t>`
 - **Callers (2 across corpus):** `msvcp140!_WStofx`, `ucrtbase!__crt_state_management::wrapped_invoke<...>`
-- **Signature:** `float __cdecl wcstof(const wchar_t* string, wchar_t** endPtr)`
+- **Signature:** `float __cdecl wcstof(const wchar_t* text, wchar_t** end)`
 
 | # | Parameter | Type | Dir | Size (x64/x86) | Description |
 | ---: | :--- | :--- | :---: | :---: | :--- |
-| 0 | `string` | `const wchar_t*` | `in` | `8/4B` | Pointer to a null-terminated UTF-16LE wide string specifying string. |
-| 1 | `endPtr` | `wchar_t**` | `out` | `8/4B` | Address of a pointer variable (`wchar_t**`) that receives the returned end ptr. |
+| 0 | `text` | `const wchar_t*` | `in` | `8/4B` | Null-terminated wide input. Leading white space and an optional sign precede the numeric prefix. |
+| 1 | `end` | `wchar_t**` | `out, opt` | `8/4B` | Optional output for the first unconsumed character, or the original input address if no number was found. |
 
-- **Returns:** Converted numeric value, buffer pointer, or `errno_t` for `*_s` variants.
-- **Possible Error / Status Codes:** `EINVAL`, `ERANGE`
+- **Returns:** Returns the converted value or zero if no digits were converted. An end pointer can distinguish these cases.
+- **Status and boundary behavior** On build 26340 overflow produced positive infinity and negative underflow produced signed zero. Both calls set errno to ERANGE. With a returning invalid-parameter handler, a null string produced one callback, zero and EINVAL.
 ```cpp
-wchar_t* endPtrOut = nullptr;
-const auto res = CbNt::Layers::UcrtBase::Invokewcstof(L"", &endPtrOut);
-if (res.has_value()) { /* consume *res */ }
+wchar_t* end{};
+const auto result = CbNt::Layers::UcrtBase::Invokewcstof(L"12.5", &end).value();
 ```
 
 ### `ucrtbase!wcstoimax`
 
-**Kind:** `Function` | **Ordinal:** `2466` | **RVA:** `0x5B580` | **CC:** `cdecl` | **x86 stack:** `0B`
+**Kind:** `Function` | **Ordinal:** `2466` | **RVA:** `0x5B580` | **CC:** `cdecl` | **x86 stack:** `0B` | [Microsoft Learn](https://learn.microsoft.com/en-us/cpp/c-runtime-library/reference/strtoimax-strtoimax-l-wcstoimax-wcstoimax-l)
 
-Converts between numeric values (integers or IEEE-754 floats) and text strings.
+Parses the leading number in a wide string as a intmax_t. The radix selects the digit alphabet and optional base prefix. Conversion uses the current CRT locale. Returns the converted value or zero if no digits were converted. An end pointer can distinguish these cases.
 
-- **Internal Behavior / Modes:** Validates nullable/required pointer parameter(s) before body execution.
+- **Observed behavior:** The x64 and Win32 tests use the C locale by default, clear errno before each conversion and record the status, end position and output before the next call.
+- **Observed behavior:** On x64 build 26340 this entry shares RVA 0x5B580 with _wcstoi64, wcstoll.
+- **Internal Behavior / Modes:** On build 26340, wcstoimax(null input, end omitted, base 10) returned 0, errno EINVAL, one invalid-parameter callback.; On build 26340, wcstoimax("  -42!", end at 5, base 10) returned -42, errno 0.; On build 26340, wcstoimax("+17", end omitted, base 10) returned 17, errno 0.; On build 26340, wcstoimax("  +?", end at 0, base 10) returned 0, errno 0.; On build 26340, wcstoimax("0x2a", end at 1, base 10) returned 0, errno 0.; On build 26340, wcstoimax("9223372036854775807", end at 19, base 10) returned 9223372036854775807, errno 0.; On build 26340, wcstoimax("9223372036854775808!", end at 19, base 10) returned 9223372036854775807, errno ERANGE.; On build 26340, wcstoimax("-9223372036854775808", end at 20, base 10) returned -9223372036854775808, errno 0.; On build 26340, wcstoimax("-9223372036854775809!", end at 20, base 10) returned -9223372036854775808, errno ERANGE.; On build 26340, wcstoimax("0x2a!", end at 4, base 0) returned 42, errno 0.; On build 26340, wcstoimax("0778", end at 3, base 0) returned 63, errno 0.; On build 26340, wcstoimax("10Z", end at 2, base 0) returned 10, errno 0.; On build 26340, wcstoimax("+101?", end at 4, base 2) returned 5, errno 0.; On build 26340, wcstoimax("fF?", end omitted, base 16) returned 255, errno 0.; On build 26340, wcstoimax("Z!", end at 1, base 36) returned 35, errno 0.; On build 26340, wcstoimax("14", end at 0, base 1) returned 0, errno EINVAL, one invalid-parameter callback.; On build 26340, wcstoimax("14", end at 0, base 37) returned 0, errno EINVAL, one invalid-parameter callback..
 - **Direct Callees:** `ucrtbase!__crt_strtox::parse_integer<unsigned __int64,__crt_strto`, `ucrtbase!__crt_cached_ptd_host::~__crt_cached_ptd_host`
-- **Signature:** `std::int64_t __cdecl wcstoimax(const wchar_t* string, wchar_t** endPtr, std::int32_t radix)`
+- **Signature:** `std::intmax_t __cdecl wcstoimax(const wchar_t* text, wchar_t** end, int radix)`
 
 | # | Parameter | Type | Dir | Size (x64/x86) | Description |
 | ---: | :--- | :--- | :---: | :---: | :--- |
-| 0 | `string` | `const wchar_t*` | `in` | `8/4B` | Pointer to a null-terminated UTF-16LE wide string specifying string. |
-| 1 | `endPtr` | `wchar_t**` | `out, opt` | `8/4B` | Address of a pointer variable (`wchar_t**`) that receives the returned end ptr. |
-| 2 | `radix` | `std::int32_t` | `in` | `4/4B` | Value parameter (`std::int32_t`) specifying radix. |
+| 0 | `text` | `const wchar_t*` | `in` | `8/4B` | Null-terminated wide input. Leading white space and an optional sign precede the numeric prefix. |
+| 1 | `end` | `wchar_t**` | `out, opt` | `8/4B` | Optional output for the first unconsumed character, or the original input address if no number was found. |
+| 2 | `radix` | `int` | `in` | `4/4B` | Base from 2 through 36. Zero enables octal, decimal or hexadecimal prefix detection. |
 
-- **Returns:** Converted numeric value, buffer pointer, or `errno_t` for `*_s` variants.
-- **Possible Error / Status Codes:** `EINVAL`, `ERANGE`
+- **Returns:** Returns the converted value or zero if no digits were converted. An end pointer can distinguish these cases.
+- **Status and boundary behavior** Out-of-range input saturated at the type limit with ERANGE. Bases 1 and 37 returned zero, set EINVAL and wrote the original address to the supplied end pointer. With a returning invalid-parameter handler, a null string produced one callback, zero and EINVAL.
 ```cpp
-wchar_t* endPtrOut = nullptr;
-const auto res = CbNt::Layers::UcrtBase::Invokewcstoimax(L"", &endPtrOut, 0);
-if (res.has_value()) { /* consume *res */ }
+wchar_t* end{};
+const auto result = CbNt::Layers::UcrtBase::Invokewcstoimax(L"12.5", &end, 10).value();
 ```
 
 ### `ucrtbase!wcstok`
@@ -56224,75 +56362,77 @@ if (res.has_value() && (*res != nullptr)) { /* consume *res */ }
 
 ### `ucrtbase!wcstol`
 
-**Kind:** `Function` | **Ordinal:** `2469` | **RVA:** `0x743A0` | **CC:** `cdecl` | **x86 stack:** `0B`
+**Kind:** `Function` | **Ordinal:** `2469` | **RVA:** `0x743A0` | **CC:** `cdecl` | **x86 stack:** `0B` | [Microsoft Learn](https://learn.microsoft.com/en-us/cpp/c-runtime-library/reference/strtol-wcstol-strtol-l-wcstol-l)
 
-Converts between numeric values (integers or IEEE-754 floats) and text strings.
+Parses the leading number in a wide string as a signed long. The radix selects the digit alphabet and optional base prefix. Conversion uses the current CRT locale. Returns the converted value or zero if no digits were converted. An end pointer can distinguish these cases.
 
-- **Internal Behavior / Modes:** Validates nullable/required pointer parameter(s) before body execution.
+- **Observed behavior:** The x64 and Win32 tests use the C locale by default, clear errno before each conversion and record the status, end position and output before the next call.
+- **Internal Behavior / Modes:** On build 26340, wcstol(null input, end omitted, base 10) returned 0, errno EINVAL, one invalid-parameter callback.; On build 26340, wcstol("  -42!", end at 5, base 10) returned -42, errno 0.; On build 26340, wcstol("+17", end omitted, base 10) returned 17, errno 0.; On build 26340, wcstol("  +?", end at 0, base 10) returned 0, errno 0.; On build 26340, wcstol("0x2a", end at 1, base 10) returned 0, errno 0.; On build 26340, wcstol("2147483647", end at 10, base 10) returned 2147483647, errno 0.; On build 26340, wcstol("2147483648!", end at 10, base 10) returned 2147483647, errno ERANGE.; On build 26340, wcstol("-2147483648", end at 11, base 10) returned -2147483648, errno 0.; On build 26340, wcstol("-2147483649!", end at 11, base 10) returned -2147483648, errno ERANGE.; On build 26340, wcstol("0x2a!", end at 4, base 0) returned 42, errno 0.; On build 26340, wcstol("0778", end at 3, base 0) returned 63, errno 0.; On build 26340, wcstol("10Z", end at 2, base 0) returned 10, errno 0.; On build 26340, wcstol("+101?", end at 4, base 2) returned 5, errno 0.; On build 26340, wcstol("fF?", end omitted, base 16) returned 255, errno 0.; On build 26340, wcstol("Z!", end at 1, base 36) returned 35, errno 0.; On build 26340, wcstol("14", end at 0, base 1) returned 0, errno EINVAL, one invalid-parameter callback.; On build 26340, wcstol("14", end at 0, base 37) returned 0, errno EINVAL, one invalid-parameter callback..
 - **Direct Callees:** `ucrtbase!__crt_strtox::parse_integer<unsigned long,__crt_strtox::`, `ucrtbase!__crt_cached_ptd_host::~__crt_cached_ptd_host`
 - **Callers (9 across corpus):** `dbgeng!Debugger::DataModel::Host::VTableDecoder::ParseNameO`, `dbgeng!DebuggerSettings::ReadSettings`, `dbgeng!DebuggerSettings::RecursiveReadFromXML`, `mfc140u!CDHtmlDialog::DDX_DHtml_ElementTextWithFormat`, `mfc140u!COleControlContainer::GetDlgItemInt`, `securityhealthagent!web::http::client::details::parse_status_code`
-- **Signature:** `std::int32_t __cdecl wcstol(const wchar_t* string, wchar_t** endPtr, std::int32_t radix)`
+- **Signature:** `long __cdecl wcstol(const wchar_t* text, wchar_t** end, int radix)`
 
 | # | Parameter | Type | Dir | Size (x64/x86) | Description |
 | ---: | :--- | :--- | :---: | :---: | :--- |
-| 0 | `string` | `const wchar_t*` | `in` | `8/4B` | Pointer to a null-terminated UTF-16LE wide string specifying string. |
-| 1 | `endPtr` | `wchar_t**` | `out, opt` | `8/4B` | Address of a pointer variable (`wchar_t**`) that receives the returned end ptr. |
-| 2 | `radix` | `std::int32_t` | `in` | `4/4B` | Value parameter (`std::int32_t`) specifying radix. |
+| 0 | `text` | `const wchar_t*` | `in` | `8/4B` | Null-terminated wide input. Leading white space and an optional sign precede the numeric prefix. |
+| 1 | `end` | `wchar_t**` | `out, opt` | `8/4B` | Optional output for the first unconsumed character, or the original input address if no number was found. |
+| 2 | `radix` | `int` | `in` | `4/4B` | Base from 2 through 36. Zero enables octal, decimal or hexadecimal prefix detection. |
 
-- **Returns:** Converted numeric value, buffer pointer, or `errno_t` for `*_s` variants.
-- **Possible Error / Status Codes:** `EINVAL`, `ERANGE`
+- **Returns:** Returns the converted value or zero if no digits were converted. An end pointer can distinguish these cases.
+- **Status and boundary behavior** Out-of-range input saturated at the type limit with ERANGE. Bases 1 and 37 returned zero, set EINVAL and wrote the original address to the supplied end pointer. With a returning invalid-parameter handler, a null string produced one callback, zero and EINVAL.
 ```cpp
-wchar_t* endPtrOut = nullptr;
-const auto res = CbNt::Layers::UcrtBase::Invokewcstol(L"", &endPtrOut, 0);
-if (res.has_value() && (*res != 0)) { /* consume *res */ }
+wchar_t* end{};
+const auto result = CbNt::Layers::UcrtBase::Invokewcstol(L"12.5", &end, 10).value();
 ```
 
 ### `ucrtbase!wcstold`
 
-**Kind:** `Function` | **Ordinal:** `2470` | **RVA:** `0x87BD0` | **CC:** `cdecl` | **x86 stack:** `0B`
+**Kind:** `Function` | **Ordinal:** `2470` | **RVA:** `0x87BD0` | **CC:** `cdecl` | **x86 stack:** `0B` | [Microsoft Learn](https://learn.microsoft.com/en-us/cpp/c-runtime-library/reference/strtold-strtold-l-wcstold-wcstold-l)
 
-Converts between numeric values (integers or IEEE-754 floats) and text strings.
+Parses the leading number in a wide string as a long double. The locale supplies the decimal separator. Conversion uses the current CRT locale. Returns the converted value or zero if no digits were converted. An end pointer can distinguish these cases.
 
-- **Internal Behavior / Modes:** Straight-line execution (~11 decompiled lines, zero internal branches).
+- **Observed behavior:** The x64 and Win32 tests use the C locale by default, clear errno before each conversion and record the status, end position and output before the next call.
+- **Observed behavior:** On x64 build 26340 this entry shares RVA 0x87BD0 with wcstod.
+- **Internal Behavior / Modes:** On build 26340, wcstold(null input, end omitted) returned 0, errno EINVAL, one invalid-parameter callback.; On build 26340, wcstold(" -3.25x", end at 6) returned -3.25, errno 0.; On build 26340, wcstold("+25e-1!", end at 6) returned 2.5, errno 0.; On build 26340, wcstold("-0.5", end omitted) returned -0.5, errno 0.; On build 26340, wcstold("no digits", end at 0) returned 0, errno 0.; On build 26340, wcstold("12.5!", end at 4) returned 12.5, errno 0.; On build 26340, wcstold("1e9000!", end at 6) returned infinity, errno ERANGE.; On build 26340, wcstold("-1e-9000!", end at 8) returned -0, errno ERANGE..
 - **Direct Callees:** `ucrtbase!common_strtod_l<double,wchar_t>`
 - **Callers (6 across corpus):** `dbgeng!DebuggerSettings::RecursiveReadFromXML`, `mfc140u!CDHtmlDialog::DDX_DHtml_ElementTextFloatFormat`, `mfc140u!CMFCToolBarFontSizeComboBox::GetTwipSize`, `msvcp140!_WStod`, `msvcp140!_WStodx`, `ucrtbase!__crt_state_management::wrapped_invoke<...>`
-- **Signature:** `double __cdecl wcstold(const wchar_t* string, wchar_t** endPtr)`
+- **Signature:** `long double __cdecl wcstold(const wchar_t* text, wchar_t** end)`
 
 | # | Parameter | Type | Dir | Size (x64/x86) | Description |
 | ---: | :--- | :--- | :---: | :---: | :--- |
-| 0 | `string` | `const wchar_t*` | `in` | `8/4B` | Pointer to a null-terminated UTF-16LE wide string specifying string. |
-| 1 | `endPtr` | `wchar_t**` | `out` | `8/4B` | Address of a pointer variable (`wchar_t**`) that receives the returned end ptr. |
+| 0 | `text` | `const wchar_t*` | `in` | `8/4B` | Null-terminated wide input. Leading white space and an optional sign precede the numeric prefix. |
+| 1 | `end` | `wchar_t**` | `out, opt` | `8/4B` | Optional output for the first unconsumed character, or the original input address if no number was found. |
 
-- **Returns:** Converted numeric value, buffer pointer, or `errno_t` for `*_s` variants.
-- **Possible Error / Status Codes:** `EINVAL`, `ERANGE`
+- **Returns:** Returns the converted value or zero if no digits were converted. An end pointer can distinguish these cases.
+- **Status and boundary behavior** On build 26340 overflow produced positive infinity and negative underflow produced signed zero. Both calls set errno to ERANGE. With a returning invalid-parameter handler, a null string produced one callback, zero and EINVAL.
 ```cpp
-wchar_t* endPtrOut = nullptr;
-const auto res = CbNt::Layers::UcrtBase::Invokewcstold(L"", &endPtrOut);
-if (res.has_value()) { /* consume *res */ }
+wchar_t* end{};
+const auto result = CbNt::Layers::UcrtBase::Invokewcstold(L"12.5", &end).value();
 ```
 
 ### `ucrtbase!wcstoll`
 
-**Kind:** `Function` | **Ordinal:** `2471` | **RVA:** `0x5B580` | **CC:** `cdecl` | **x86 stack:** `0B`
+**Kind:** `Function` | **Ordinal:** `2471` | **RVA:** `0x5B580` | **CC:** `cdecl` | **x86 stack:** `0B` | [Microsoft Learn](https://learn.microsoft.com/en-us/cpp/c-runtime-library/reference/strtoll-strtoll-l-wcstoll-wcstoll-l)
 
-Converts between numeric values (integers or IEEE-754 floats) and text strings.
+Parses the leading number in a wide string as a signed long long. The radix selects the digit alphabet and optional base prefix. Conversion uses the current CRT locale. Returns the converted value or zero if no digits were converted. An end pointer can distinguish these cases.
 
-- **Internal Behavior / Modes:** Validates nullable/required pointer parameter(s) before body execution.
+- **Observed behavior:** The x64 and Win32 tests use the C locale by default, clear errno before each conversion and record the status, end position and output before the next call.
+- **Observed behavior:** On x64 build 26340 this entry shares RVA 0x5B580 with _wcstoi64, wcstoimax.
+- **Internal Behavior / Modes:** On build 26340, wcstoll(null input, end omitted, base 10) returned 0, errno EINVAL, one invalid-parameter callback.; On build 26340, wcstoll("  -42!", end at 5, base 10) returned -42, errno 0.; On build 26340, wcstoll("+17", end omitted, base 10) returned 17, errno 0.; On build 26340, wcstoll("  +?", end at 0, base 10) returned 0, errno 0.; On build 26340, wcstoll("0x2a", end at 1, base 10) returned 0, errno 0.; On build 26340, wcstoll("9223372036854775807", end at 19, base 10) returned 9223372036854775807, errno 0.; On build 26340, wcstoll("9223372036854775808!", end at 19, base 10) returned 9223372036854775807, errno ERANGE.; On build 26340, wcstoll("-9223372036854775808", end at 20, base 10) returned -9223372036854775808, errno 0.; On build 26340, wcstoll("-9223372036854775809!", end at 20, base 10) returned -9223372036854775808, errno ERANGE.; On build 26340, wcstoll("0x2a!", end at 4, base 0) returned 42, errno 0.; On build 26340, wcstoll("0778", end at 3, base 0) returned 63, errno 0.; On build 26340, wcstoll("10Z", end at 2, base 0) returned 10, errno 0.; On build 26340, wcstoll("+101?", end at 4, base 2) returned 5, errno 0.; On build 26340, wcstoll("fF?", end omitted, base 16) returned 255, errno 0.; On build 26340, wcstoll("Z!", end at 1, base 36) returned 35, errno 0.; On build 26340, wcstoll("14", end at 0, base 1) returned 0, errno EINVAL, one invalid-parameter callback.; On build 26340, wcstoll("14", end at 0, base 37) returned 0, errno EINVAL, one invalid-parameter callback..
 - **Direct Callees:** `ucrtbase!__crt_strtox::parse_integer<unsigned __int64,__crt_strto`, `ucrtbase!__crt_cached_ptd_host::~__crt_cached_ptd_host`
-- **Signature:** `std::int64_t __cdecl wcstoll(const wchar_t* string, wchar_t** endPtr, std::int32_t radix)`
+- **Signature:** `long long __cdecl wcstoll(const wchar_t* text, wchar_t** end, int radix)`
 
 | # | Parameter | Type | Dir | Size (x64/x86) | Description |
 | ---: | :--- | :--- | :---: | :---: | :--- |
-| 0 | `string` | `const wchar_t*` | `in` | `8/4B` | Pointer to a null-terminated UTF-16LE wide string specifying string. |
-| 1 | `endPtr` | `wchar_t**` | `out, opt` | `8/4B` | Address of a pointer variable (`wchar_t**`) that receives the returned end ptr. |
-| 2 | `radix` | `std::int32_t` | `in` | `4/4B` | Value parameter (`std::int32_t`) specifying radix. |
+| 0 | `text` | `const wchar_t*` | `in` | `8/4B` | Null-terminated wide input. Leading white space and an optional sign precede the numeric prefix. |
+| 1 | `end` | `wchar_t**` | `out, opt` | `8/4B` | Optional output for the first unconsumed character, or the original input address if no number was found. |
+| 2 | `radix` | `int` | `in` | `4/4B` | Base from 2 through 36. Zero enables octal, decimal or hexadecimal prefix detection. |
 
-- **Returns:** Converted numeric value, buffer pointer, or `errno_t` for `*_s` variants.
-- **Possible Error / Status Codes:** `EINVAL`, `ERANGE`
+- **Returns:** Returns the converted value or zero if no digits were converted. An end pointer can distinguish these cases.
+- **Status and boundary behavior** Out-of-range input saturated at the type limit with ERANGE. Bases 1 and 37 returned zero, set EINVAL and wrote the original address to the supplied end pointer. With a returning invalid-parameter handler, a null string produced one callback, zero and EINVAL.
 ```cpp
-wchar_t* endPtrOut = nullptr;
-const auto res = CbNt::Layers::UcrtBase::Invokewcstoll(L"", &endPtrOut, 0);
-if (res.has_value()) { /* consume *res */ }
+wchar_t* end{};
+const auto result = CbNt::Layers::UcrtBase::Invokewcstoll(L"12.5", &end, 10).value();
 ```
 
 ### `ucrtbase!wcstombs`
@@ -56350,77 +56490,79 @@ if (res.has_value() && (*res != 0)) { /* consume *res */ }
 
 ### `ucrtbase!wcstoul`
 
-**Kind:** `Function` | **Ordinal:** `2474` | **RVA:** `0xDAC0` | **CC:** `cdecl` | **x86 stack:** `0B`
+**Kind:** `Function` | **Ordinal:** `2474` | **RVA:** `0xDAC0` | **CC:** `cdecl` | **x86 stack:** `0B` | [Microsoft Learn](https://learn.microsoft.com/en-us/cpp/c-runtime-library/reference/strtoul-strtoul-l-wcstoul-wcstoul-l)
 
-Converts between numeric values (integers or IEEE-754 floats) and text strings.
+Parses the leading number in a wide string as a unsigned long. The radix selects the digit alphabet and optional base prefix. Conversion uses the current CRT locale. Returns the converted value or zero if no digits were converted. An end pointer can distinguish these cases.
 
-- **Internal Behavior / Modes:** Validates nullable/required pointer parameter(s) before body execution.
+- **Observed behavior:** The x64 and Win32 tests use the C locale by default, clear errno before each conversion and record the status, end position and output before the next call.
+- **Internal Behavior / Modes:** On build 26340, wcstoul(null input, end omitted, base 10) returned 0, errno EINVAL, one invalid-parameter callback.; On build 26340, wcstoul("  -42!", end at 5, base 10) returned 4294967254, errno 0.; On build 26340, wcstoul("+17", end omitted, base 10) returned 17, errno 0.; On build 26340, wcstoul("  +?", end at 0, base 10) returned 0, errno 0.; On build 26340, wcstoul("0x2a", end at 1, base 10) returned 0, errno 0.; On build 26340, wcstoul("4294967295", end at 10, base 10) returned 4294967295, errno 0.; On build 26340, wcstoul("4294967296!", end at 10, base 10) returned 4294967295, errno ERANGE.; On build 26340, wcstoul("0x2a!", end at 4, base 0) returned 42, errno 0.; On build 26340, wcstoul("0778", end at 3, base 0) returned 63, errno 0.; On build 26340, wcstoul("10Z", end at 2, base 0) returned 10, errno 0.; On build 26340, wcstoul("+101?", end at 4, base 2) returned 5, errno 0.; On build 26340, wcstoul("fF?", end omitted, base 16) returned 255, errno 0.; On build 26340, wcstoul("Z!", end at 1, base 36) returned 35, errno 0.; On build 26340, wcstoul("14", end at 0, base 1) returned 0, errno EINVAL, one invalid-parameter callback.; On build 26340, wcstoul("14", end at 0, base 37) returned 0, errno EINVAL, one invalid-parameter callback..
 - **Direct Callees:** `ucrtbase!__crt_strtox::parse_integer<unsigned long,__crt_strtox::`, `ucrtbase!__crt_cached_ptd_host::~__crt_cached_ptd_host`
 - **Callers (15 across corpus):** `dbgeng!DbsDemandMappedDataSource::DbsDemandMappedDataSource`, `dbgeng!DbgRpcValidateSystemServerRegistry`, `dbgeng!EvalDxFlags`, `dbgeng!GetEscapedChar`, `dbgeng!GetOffsetFromLine`, `dbgeng!VDMRegCmd`
-- **Signature:** `std::uint32_t __cdecl wcstoul(const wchar_t* string, wchar_t** endPtr, std::int32_t radix)`
+- **Signature:** `unsigned long __cdecl wcstoul(const wchar_t* text, wchar_t** end, int radix)`
 
 | # | Parameter | Type | Dir | Size (x64/x86) | Description |
 | ---: | :--- | :--- | :---: | :---: | :--- |
-| 0 | `string` | `const wchar_t*` | `in` | `8/4B` | Pointer to a null-terminated UTF-16LE wide string specifying string. |
-| 1 | `endPtr` | `wchar_t**` | `out, opt` | `8/4B` | Address of a pointer variable (`wchar_t**`) that receives the returned end ptr. |
-| 2 | `radix` | `std::int32_t` | `in` | `4/4B` | Value parameter (`std::int32_t`) specifying radix. |
+| 0 | `text` | `const wchar_t*` | `in` | `8/4B` | Null-terminated wide input. Leading white space and an optional sign precede the numeric prefix. |
+| 1 | `end` | `wchar_t**` | `out, opt` | `8/4B` | Optional output for the first unconsumed character, or the original input address if no number was found. |
+| 2 | `radix` | `int` | `in` | `4/4B` | Base from 2 through 36. Zero enables octal, decimal or hexadecimal prefix detection. |
 
-- **Returns:** Converted numeric value, buffer pointer, or `errno_t` for `*_s` variants.
-- **Possible Error / Status Codes:** `EINVAL`, `ERANGE`
+- **Returns:** Returns the converted value or zero if no digits were converted. An end pointer can distinguish these cases.
+- **Status and boundary behavior** Out-of-range input saturated at the type limit with ERANGE. Bases 1 and 37 returned zero, set EINVAL and wrote the original address to the supplied end pointer. With a returning invalid-parameter handler, a null string produced one callback, zero and EINVAL.
 ```cpp
-wchar_t* endPtrOut = nullptr;
-const auto res = CbNt::Layers::UcrtBase::Invokewcstoul(L"", &endPtrOut, 0);
-if (res.has_value()) { /* consume *res */ }
+wchar_t* end{};
+const auto result = CbNt::Layers::UcrtBase::Invokewcstoul(L"12.5", &end, 10).value();
 ```
 
 ### `ucrtbase!wcstoull`
 
-**Kind:** `Function` | **Ordinal:** `2475` | **RVA:** `0x5B600` | **CC:** `cdecl` | **x86 stack:** `0B`
+**Kind:** `Function` | **Ordinal:** `2475` | **RVA:** `0x5B600` | **CC:** `cdecl` | **x86 stack:** `0B` | [Microsoft Learn](https://learn.microsoft.com/en-us/cpp/c-runtime-library/reference/strtoull-strtoull-l-wcstoull-wcstoull-l)
 
-Converts between numeric values (integers or IEEE-754 floats) and text strings.
+Parses the leading number in a wide string as a unsigned long long. The radix selects the digit alphabet and optional base prefix. Conversion uses the current CRT locale. Returns the converted value or zero if no digits were converted. An end pointer can distinguish these cases.
 
-- **Internal Behavior / Modes:** Validates nullable/required pointer parameter(s) before body execution.
+- **Observed behavior:** The x64 and Win32 tests use the C locale by default, clear errno before each conversion and record the status, end position and output before the next call.
+- **Observed behavior:** On x64 build 26340 this entry shares RVA 0x5B600 with _wcstoui64, wcstoumax.
+- **Internal Behavior / Modes:** On build 26340, wcstoull(null input, end omitted, base 10) returned 0, errno EINVAL, one invalid-parameter callback.; On build 26340, wcstoull("  -42!", end at 5, base 10) returned 18446744073709551574, errno 0.; On build 26340, wcstoull("+17", end omitted, base 10) returned 17, errno 0.; On build 26340, wcstoull("  +?", end at 0, base 10) returned 0, errno 0.; On build 26340, wcstoull("0x2a", end at 1, base 10) returned 0, errno 0.; On build 26340, wcstoull("18446744073709551615", end at 20, base 10) returned 18446744073709551615, errno 0.; On build 26340, wcstoull("18446744073709551616!", end at 20, base 10) returned 18446744073709551615, errno ERANGE.; On build 26340, wcstoull("0x2a!", end at 4, base 0) returned 42, errno 0.; On build 26340, wcstoull("0778", end at 3, base 0) returned 63, errno 0.; On build 26340, wcstoull("10Z", end at 2, base 0) returned 10, errno 0.; On build 26340, wcstoull("+101?", end at 4, base 2) returned 5, errno 0.; On build 26340, wcstoull("fF?", end omitted, base 16) returned 255, errno 0.; On build 26340, wcstoull("Z!", end at 1, base 36) returned 35, errno 0.; On build 26340, wcstoull("14", end at 0, base 1) returned 0, errno EINVAL, one invalid-parameter callback.; On build 26340, wcstoull("14", end at 0, base 37) returned 0, errno EINVAL, one invalid-parameter callback..
 - **Direct Callees:** `ucrtbase!__crt_strtox::parse_integer<unsigned __int64,__crt_strto`, `ucrtbase!__crt_cached_ptd_host::~__crt_cached_ptd_host`
 - **Callers (7 across corpus):** `dbgeng!EvalDxFlags`, `dbgeng!KdNetConnection::SetParameter`, `ttdrecord!TTD::TryParseUnsignedInteger<unsigned char>`, `ttdrecord!TTD::TryParseUnsignedInteger<unsigned short>`, `ttdrecord!TTD::TryParseUnsignedInteger<unsigned int>`, `ttdrecord!TTD::TryParseUnsignedInteger<unsigned __int64>`
-- **Signature:** `std::uint64_t __cdecl wcstoull(const wchar_t* string, wchar_t** endPtr, std::int32_t radix)`
+- **Signature:** `unsigned long long __cdecl wcstoull(const wchar_t* text, wchar_t** end, int radix)`
 
 | # | Parameter | Type | Dir | Size (x64/x86) | Description |
 | ---: | :--- | :--- | :---: | :---: | :--- |
-| 0 | `string` | `const wchar_t*` | `in` | `8/4B` | Pointer to a null-terminated UTF-16LE wide string specifying string. |
-| 1 | `endPtr` | `wchar_t**` | `out, opt` | `8/4B` | Address of a pointer variable (`wchar_t**`) that receives the returned end ptr. |
-| 2 | `radix` | `std::int32_t` | `in` | `4/4B` | Value parameter (`std::int32_t`) specifying radix. |
+| 0 | `text` | `const wchar_t*` | `in` | `8/4B` | Null-terminated wide input. Leading white space and an optional sign precede the numeric prefix. |
+| 1 | `end` | `wchar_t**` | `out, opt` | `8/4B` | Optional output for the first unconsumed character, or the original input address if no number was found. |
+| 2 | `radix` | `int` | `in` | `4/4B` | Base from 2 through 36. Zero enables octal, decimal or hexadecimal prefix detection. |
 
-- **Returns:** Converted numeric value, buffer pointer, or `errno_t` for `*_s` variants.
-- **Possible Error / Status Codes:** `EINVAL`, `ERANGE`
+- **Returns:** Returns the converted value or zero if no digits were converted. An end pointer can distinguish these cases.
+- **Status and boundary behavior** Out-of-range input saturated at the type limit with ERANGE. Bases 1 and 37 returned zero, set EINVAL and wrote the original address to the supplied end pointer. With a returning invalid-parameter handler, a null string produced one callback, zero and EINVAL.
 ```cpp
-wchar_t* endPtrOut = nullptr;
-const auto res = CbNt::Layers::UcrtBase::Invokewcstoull(L"", &endPtrOut, 0);
-if (res.has_value()) { /* consume *res */ }
+wchar_t* end{};
+const auto result = CbNt::Layers::UcrtBase::Invokewcstoull(L"12.5", &end, 10).value();
 ```
 
 ### `ucrtbase!wcstoumax`
 
-**Kind:** `Function` | **Ordinal:** `2476` | **RVA:** `0x5B600` | **CC:** `cdecl` | **x86 stack:** `0B`
+**Kind:** `Function` | **Ordinal:** `2476` | **RVA:** `0x5B600` | **CC:** `cdecl` | **x86 stack:** `0B` | [Microsoft Learn](https://learn.microsoft.com/en-us/cpp/c-runtime-library/reference/strtoumax-strtoumax-l-wcstoumax-wcstoumax-l)
 
-Converts between numeric values (integers or IEEE-754 floats) and text strings.
+Parses the leading number in a wide string as a uintmax_t. The radix selects the digit alphabet and optional base prefix. Conversion uses the current CRT locale. Returns the converted value or zero if no digits were converted. An end pointer can distinguish these cases.
 
-- **Internal Behavior / Modes:** Validates nullable/required pointer parameter(s) before body execution.
+- **Observed behavior:** The x64 and Win32 tests use the C locale by default, clear errno before each conversion and record the status, end position and output before the next call.
+- **Observed behavior:** On x64 build 26340 this entry shares RVA 0x5B600 with _wcstoui64, wcstoull.
+- **Internal Behavior / Modes:** On build 26340, wcstoumax(null input, end omitted, base 10) returned 0, errno EINVAL, one invalid-parameter callback.; On build 26340, wcstoumax("  -42!", end at 5, base 10) returned 18446744073709551574, errno 0.; On build 26340, wcstoumax("+17", end omitted, base 10) returned 17, errno 0.; On build 26340, wcstoumax("  +?", end at 0, base 10) returned 0, errno 0.; On build 26340, wcstoumax("0x2a", end at 1, base 10) returned 0, errno 0.; On build 26340, wcstoumax("18446744073709551615", end at 20, base 10) returned 18446744073709551615, errno 0.; On build 26340, wcstoumax("18446744073709551616!", end at 20, base 10) returned 18446744073709551615, errno ERANGE.; On build 26340, wcstoumax("0x2a!", end at 4, base 0) returned 42, errno 0.; On build 26340, wcstoumax("0778", end at 3, base 0) returned 63, errno 0.; On build 26340, wcstoumax("10Z", end at 2, base 0) returned 10, errno 0.; On build 26340, wcstoumax("+101?", end at 4, base 2) returned 5, errno 0.; On build 26340, wcstoumax("fF?", end omitted, base 16) returned 255, errno 0.; On build 26340, wcstoumax("Z!", end at 1, base 36) returned 35, errno 0.; On build 26340, wcstoumax("14", end at 0, base 1) returned 0, errno EINVAL, one invalid-parameter callback.; On build 26340, wcstoumax("14", end at 0, base 37) returned 0, errno EINVAL, one invalid-parameter callback..
 - **Direct Callees:** `ucrtbase!__crt_strtox::parse_integer<unsigned __int64,__crt_strto`, `ucrtbase!__crt_cached_ptd_host::~__crt_cached_ptd_host`
 - **Callers (7 across corpus):** `dbgeng!EvalDxFlags`, `dbgeng!KdNetConnection::SetParameter`, `ttdrecord!TTD::TryParseUnsignedInteger<unsigned char>`, `ttdrecord!TTD::TryParseUnsignedInteger<unsigned short>`, `ttdrecord!TTD::TryParseUnsignedInteger<unsigned int>`, `ttdrecord!TTD::TryParseUnsignedInteger<unsigned __int64>`
-- **Signature:** `std::uint64_t __cdecl wcstoumax(const wchar_t* string, wchar_t** endPtr, std::int32_t radix)`
+- **Signature:** `std::uintmax_t __cdecl wcstoumax(const wchar_t* text, wchar_t** end, int radix)`
 
 | # | Parameter | Type | Dir | Size (x64/x86) | Description |
 | ---: | :--- | :--- | :---: | :---: | :--- |
-| 0 | `string` | `const wchar_t*` | `in` | `8/4B` | Pointer to a null-terminated UTF-16LE wide string specifying string. |
-| 1 | `endPtr` | `wchar_t**` | `out, opt` | `8/4B` | Address of a pointer variable (`wchar_t**`) that receives the returned end ptr. |
-| 2 | `radix` | `std::int32_t` | `in` | `4/4B` | Value parameter (`std::int32_t`) specifying radix. |
+| 0 | `text` | `const wchar_t*` | `in` | `8/4B` | Null-terminated wide input. Leading white space and an optional sign precede the numeric prefix. |
+| 1 | `end` | `wchar_t**` | `out, opt` | `8/4B` | Optional output for the first unconsumed character, or the original input address if no number was found. |
+| 2 | `radix` | `int` | `in` | `4/4B` | Base from 2 through 36. Zero enables octal, decimal or hexadecimal prefix detection. |
 
-- **Returns:** Converted numeric value, buffer pointer, or `errno_t` for `*_s` variants.
-- **Possible Error / Status Codes:** `EINVAL`, `ERANGE`
+- **Returns:** Returns the converted value or zero if no digits were converted. An end pointer can distinguish these cases.
+- **Status and boundary behavior** Out-of-range input saturated at the type limit with ERANGE. Bases 1 and 37 returned zero, set EINVAL and wrote the original address to the supplied end pointer. With a returning invalid-parameter handler, a null string produced one callback, zero and EINVAL.
 ```cpp
-wchar_t* endPtrOut = nullptr;
-const auto res = CbNt::Layers::UcrtBase::Invokewcstoumax(L"", &endPtrOut, 0);
-if (res.has_value()) { /* consume *res */ }
+wchar_t* end{};
+const auto result = CbNt::Layers::UcrtBase::Invokewcstoumax(L"12.5", &end, 10).value();
 ```
 
 ### `ucrtbase!wcsxfrm`

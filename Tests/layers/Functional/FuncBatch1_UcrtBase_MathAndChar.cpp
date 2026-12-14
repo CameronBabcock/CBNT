@@ -618,8 +618,8 @@ TEST(Func_UcrtBase_MathAndChar, FloatStringParsingAndFormattingRoundTrips)
     { char* end = nullptr; EXPECT_NEAR(Invoke_o_strtod("42.25xyz", &end).value(), 42.25, 1e-5); ASSERT_NE(end, nullptr); EXPECT_EQ(*end, 'x'); }
     { char* end = nullptr; EXPECT_NEAR(Invokestrtof("42.25xyz", &end).value(), 42.25f, 1e-5f); ASSERT_NE(end, nullptr); EXPECT_EQ(*end, 'x'); }
     { char* end = nullptr; EXPECT_NEAR(Invoke_o_strtof("42.25xyz", &end).value(), 42.25f, 1e-5f); ASSERT_NE(end, nullptr); EXPECT_EQ(*end, 'x'); }
-    { char* end = nullptr; EXPECT_NEAR(Invokestrtold("42.25xyz", &end).value(), 42.25, 1e-5); ASSERT_NE(end, nullptr); EXPECT_EQ(*end, 'x'); }
-    { char* end = nullptr; EXPECT_NEAR(Invoke_o_strtold("42.25xyz", &end).value(), 42.25, 1e-5); ASSERT_NE(end, nullptr); EXPECT_EQ(*end, 'x'); }
+    { char* end = nullptr; EXPECT_EQ(Invokestrtold("42.25xyz", &end).value(), 42.25L); ASSERT_NE(end, nullptr); EXPECT_EQ(*end, 'x'); }
+    { char* end = nullptr; EXPECT_EQ(Invoke_o_strtold("42.25xyz", &end).value(), 42.25L); ASSERT_NE(end, nullptr); EXPECT_EQ(*end, 'x'); }
     { char* end = nullptr; EXPECT_NEAR(Invoke_strtod_l("42.25xyz", &end, loc.Get()).value(), 42.25, 1e-5); ASSERT_NE(end, nullptr); EXPECT_EQ(*end, 'x'); }
     { char* end = nullptr; EXPECT_NEAR(Invoke_o_strtod_l("42.25xyz", &end, loc.Get()).value(), 42.25, 1e-5); ASSERT_NE(end, nullptr); EXPECT_EQ(*end, 'x'); }
     { char* end = nullptr; EXPECT_NEAR(Invoke_strtof_l("42.25xyz", &end, loc.Get()).value(), 42.25f, 1e-5f); ASSERT_NE(end, nullptr); EXPECT_EQ(*end, 'x'); }
@@ -630,8 +630,8 @@ TEST(Func_UcrtBase_MathAndChar, FloatStringParsingAndFormattingRoundTrips)
     { wchar_t* end = nullptr; EXPECT_NEAR(Invoke_o_wcstod(L"42.25xyz", &end).value(), 42.25, 1e-5); ASSERT_NE(end, nullptr); EXPECT_EQ(*end, L'x'); }
     { wchar_t* end = nullptr; EXPECT_NEAR(Invokewcstof(L"42.25xyz", &end).value(), 42.25f, 1e-5f); ASSERT_NE(end, nullptr); EXPECT_EQ(*end, L'x'); }
     { wchar_t* end = nullptr; EXPECT_NEAR(Invoke_o_wcstof(L"42.25xyz", &end).value(), 42.25f, 1e-5f); ASSERT_NE(end, nullptr); EXPECT_EQ(*end, L'x'); }
-    { wchar_t* end = nullptr; EXPECT_NEAR(Invokewcstold(L"42.25xyz", &end).value(), 42.25, 1e-5); ASSERT_NE(end, nullptr); EXPECT_EQ(*end, L'x'); }
-    { wchar_t* end = nullptr; EXPECT_NEAR(Invoke_o_wcstold(L"42.25xyz", &end).value(), 42.25, 1e-5); ASSERT_NE(end, nullptr); EXPECT_EQ(*end, L'x'); }
+    { wchar_t* end = nullptr; EXPECT_EQ(Invokewcstold(L"42.25xyz", &end).value(), 42.25L); ASSERT_NE(end, nullptr); EXPECT_EQ(*end, L'x'); }
+    { wchar_t* end = nullptr; EXPECT_EQ(Invoke_o_wcstold(L"42.25xyz", &end).value(), 42.25L); ASSERT_NE(end, nullptr); EXPECT_EQ(*end, L'x'); }
     { wchar_t* end = nullptr; EXPECT_NEAR(Invoke_wcstod_l(L"42.25xyz", &end, loc.Get()).value(), 42.25, 1e-5); ASSERT_NE(end, nullptr); EXPECT_EQ(*end, L'x'); }
     { wchar_t* end = nullptr; EXPECT_NEAR(Invoke_o_wcstod_l(L"42.25xyz", &end, loc.Get()).value(), 42.25, 1e-5); ASSERT_NE(end, nullptr); EXPECT_EQ(*end, L'x'); }
     { wchar_t* end = nullptr; EXPECT_NEAR(Invoke_wcstof_l(L"42.25xyz", &end, loc.Get()).value(), 42.25f, 1e-5f); ASSERT_NE(end, nullptr); EXPECT_EQ(*end, L'x'); }

@@ -49,12 +49,16 @@ static_assert(requires { static_cast<Ucrt::TFn_stdio_common_vswprintf_p>(&::__st
 static_assert(requires { static_cast<Ucrt::TFn_stdio_common_vswprintf_s>(&::__stdio_common_vswprintf_s); });
 static_assert(requires { static_cast<Ucrt::TFn_stdio_common_vswscanf>(&::__stdio_common_vswscanf); });
 static_assert(requires { static_cast<Ucrt::TFn_toascii>(&::__toascii); });
+static_assert(requires { static_cast<Ucrt::TFn_atodbl>(&::_atodbl); });
 static_assert(requires { static_cast<Ucrt::TFn_atodbl_l>(&::_atodbl_l); });
 static_assert(requires { static_cast<Ucrt::TFn_atof_l>(&::_atof_l); });
+static_assert(requires { static_cast<Ucrt::TFn_atoflt>(&::_atoflt); });
 static_assert(requires { static_cast<Ucrt::TFn_atoflt_l>(&::_atoflt_l); });
+static_assert(requires { static_cast<Ucrt::TFn_atoi64>(&::_atoi64); });
 static_assert(requires { static_cast<Ucrt::TFn_atoi64_l>(&::_atoi64_l); });
 static_assert(requires { static_cast<Ucrt::TFn_atoi_l>(&::_atoi_l); });
 static_assert(requires { static_cast<Ucrt::TFn_atol_l>(&::_atol_l); });
+static_assert(requires { static_cast<Ucrt::TFn_atoldbl>(&::_atoldbl); });
 static_assert(requires { static_cast<Ucrt::TFn_atoldbl_l>(&::_atoldbl_l); });
 static_assert(requires { static_cast<Ucrt::TFn_atoll_l>(&::_atoll_l); });
 static_assert(requires { static_cast<Ucrt::TFn_create_locale>(&::_create_locale); });
@@ -245,12 +249,16 @@ static_assert(requires { static_cast<Ucrt::TFn_o_stdio_common_vswprintf>(&::__st
 static_assert(requires { static_cast<Ucrt::TFn_o_stdio_common_vswprintf_p>(&::__stdio_common_vswprintf_p); });
 static_assert(requires { static_cast<Ucrt::TFn_o_stdio_common_vswprintf_s>(&::__stdio_common_vswprintf_s); });
 static_assert(requires { static_cast<Ucrt::TFn_o_stdio_common_vswscanf>(&::__stdio_common_vswscanf); });
+static_assert(requires { static_cast<Ucrt::TFn_o_atodbl>(&::_atodbl); });
 static_assert(requires { static_cast<Ucrt::TFn_o_atodbl_l>(&::_atodbl_l); });
 static_assert(requires { static_cast<Ucrt::TFn_o_atof_l>(&::_atof_l); });
+static_assert(requires { static_cast<Ucrt::TFn_o_atoflt>(&::_atoflt); });
 static_assert(requires { static_cast<Ucrt::TFn_o_atoflt_l>(&::_atoflt_l); });
+static_assert(requires { static_cast<Ucrt::TFn_o_atoi64>(&::_atoi64); });
 static_assert(requires { static_cast<Ucrt::TFn_o_atoi64_l>(&::_atoi64_l); });
 static_assert(requires { static_cast<Ucrt::TFn_o_atoi_l>(&::_atoi_l); });
 static_assert(requires { static_cast<Ucrt::TFn_o_atol_l>(&::_atol_l); });
+static_assert(requires { static_cast<Ucrt::TFn_o_atoldbl>(&::_atoldbl); });
 static_assert(requires { static_cast<Ucrt::TFn_o_atoldbl_l>(&::_atoldbl_l); });
 static_assert(requires { static_cast<Ucrt::TFn_o_atoll_l>(&::_atoll_l); });
 static_assert(requires { static_cast<Ucrt::TFn_o_create_locale>(&::_create_locale); });
@@ -398,10 +406,12 @@ static_assert(requires { static_cast<Ucrt::TFn_o_strnicmp_l>(&::_strnicmp_l); })
 static_assert(requires { static_cast<Ucrt::TFn_o_strnicoll_l>(&::_strnicoll_l); });
 static_assert(requires { static_cast<Ucrt::TFn_o_strtod_l>(&::_strtod_l); });
 static_assert(requires { static_cast<Ucrt::TFn_o_strtof_l>(&::_strtof_l); });
+static_assert(requires { static_cast<Ucrt::TFn_o_strtoi64>(&::_strtoi64); });
 static_assert(requires { static_cast<Ucrt::TFn_o_strtoi64_l>(&::_strtoi64_l); });
 static_assert(requires { static_cast<Ucrt::TFn_o_strtol_l>(&::_strtol_l); });
 static_assert(requires { static_cast<Ucrt::TFn_o_strtold_l>(&::_strtold_l); });
 static_assert(requires { static_cast<Ucrt::TFn_o_strtoll_l>(&::_strtoll_l); });
+static_assert(requires { static_cast<Ucrt::TFn_o_strtoui64>(&::_strtoui64); });
 static_assert(requires { static_cast<Ucrt::TFn_o_strtoui64_l>(&::_strtoui64_l); });
 static_assert(requires { static_cast<Ucrt::TFn_o_strtoul_l>(&::_strtoul_l); });
 static_assert(requires { static_cast<Ucrt::TFn_o_strtoull_l>(&::_strtoull_l); });
@@ -424,11 +434,13 @@ static_assert(requires { static_cast<Ucrt::TFn_o_wcsnicmp_l>(&::_wcsnicmp_l); })
 static_assert(requires { static_cast<Ucrt::TFn_o_wcsnicoll_l>(&::_wcsnicoll_l); });
 static_assert(requires { static_cast<Ucrt::TFn_o_wcstod_l>(&::_wcstod_l); });
 static_assert(requires { static_cast<Ucrt::TFn_o_wcstof_l>(&::_wcstof_l); });
+static_assert(requires { static_cast<Ucrt::TFn_o_wcstoi64>(&::_wcstoi64); });
 static_assert(requires { static_cast<Ucrt::TFn_o_wcstoi64_l>(&::_wcstoi64_l); });
 static_assert(requires { static_cast<Ucrt::TFn_o_wcstol_l>(&::_wcstol_l); });
 static_assert(requires { static_cast<Ucrt::TFn_o_wcstold_l>(&::_wcstold_l); });
 static_assert(requires { static_cast<Ucrt::TFn_o_wcstoll_l>(&::_wcstoll_l); });
 static_assert(requires { static_cast<Ucrt::TFn_o_wcstombs_s_l>(&::_wcstombs_s_l); });
+static_assert(requires { static_cast<Ucrt::TFn_o_wcstoui64>(&::_wcstoui64); });
 static_assert(requires { static_cast<Ucrt::TFn_o_wcstoui64_l>(&::_wcstoui64_l); });
 static_assert(requires { static_cast<Ucrt::TFn_o_wcstoul_l>(&::_wcstoul_l); });
 static_assert(requires { static_cast<Ucrt::TFn_o_wcstoull_l>(&::_wcstoull_l); });
@@ -436,11 +448,20 @@ static_assert(requires { static_cast<Ucrt::TFn_o_wcsupr_s_l>(&::_wcsupr_s_l); })
 static_assert(requires { static_cast<Ucrt::TFn_o_wcsxfrm_l>(&::_wcsxfrm_l); });
 static_assert(requires { static_cast<Ucrt::TFn_o_wctomb_l>(&::_wctomb_l); });
 static_assert(requires { static_cast<Ucrt::TFn_o_wctomb_s_l>(&::_wctomb_s_l); });
+static_assert(requires { static_cast<Ucrt::TFn_o_wtof>(&::_wtof); });
 static_assert(requires { static_cast<Ucrt::TFn_o_wtof_l>(&::_wtof_l); });
+static_assert(requires { static_cast<Ucrt::TFn_o_wtoi>(&::_wtoi); });
+static_assert(requires { static_cast<Ucrt::TFn_o_wtoi64>(&::_wtoi64); });
 static_assert(requires { static_cast<Ucrt::TFn_o_wtoi64_l>(&::_wtoi64_l); });
 static_assert(requires { static_cast<Ucrt::TFn_o_wtoi_l>(&::_wtoi_l); });
+static_assert(requires { static_cast<Ucrt::TFn_o_wtol>(&::_wtol); });
 static_assert(requires { static_cast<Ucrt::TFn_o_wtol_l>(&::_wtol_l); });
+static_assert(requires { static_cast<Ucrt::TFn_o_wtoll>(&::_wtoll); });
 static_assert(requires { static_cast<Ucrt::TFn_o_wtoll_l>(&::_wtoll_l); });
+static_assert(requires { static_cast<Ucrt::TFn_o_atof>(&::atof); });
+static_assert(requires { static_cast<Ucrt::TFn_o_atoi>(&::atoi); });
+static_assert(requires { static_cast<Ucrt::TFn_o_atol>(&::atol); });
+static_assert(requires { static_cast<Ucrt::TFn_o_atoll>(&::atoll); });
 static_assert(requires { static_cast<Ucrt::TFn_o_btowc>(&::btowc); });
 static_assert(requires { static_cast<Ucrt::TFn_o_is_wctype>(&::is_wctype); });
 static_assert(requires { static_cast<Ucrt::TFn_o_isalnum>(&::isalnum); });
@@ -471,10 +492,24 @@ static_assert(requires { static_cast<Ucrt::TFn_o_iswupper>(&::iswupper); });
 static_assert(requires { static_cast<Ucrt::TFn_o_iswxdigit>(&::iswxdigit); });
 static_assert(requires { static_cast<Ucrt::TFn_o_isxdigit>(&::isxdigit); });
 static_assert(requires { static_cast<Ucrt::TFn_o_localeconv>(&::localeconv); });
+static_assert(requires { static_cast<Ucrt::TFn_o_strtod>(&::strtod); });
+static_assert(requires { static_cast<Ucrt::TFn_o_strtof>(&::strtof); });
+static_assert(requires { static_cast<Ucrt::TFn_o_strtol>(&::strtol); });
+static_assert(requires { static_cast<Ucrt::TFn_o_strtold>(&::strtold); });
+static_assert(requires { static_cast<Ucrt::TFn_o_strtoll>(&::strtoll); });
+static_assert(requires { static_cast<Ucrt::TFn_o_strtoul>(&::strtoul); });
+static_assert(requires { static_cast<Ucrt::TFn_o_strtoull>(&::strtoull); });
 static_assert(requires { static_cast<Ucrt::TFn_o_tolower_Ord1700>(&::tolower); });
 static_assert(requires { static_cast<Ucrt::TFn_o_toupper_Ord1701>(&::toupper); });
 static_assert(requires { static_cast<Ucrt::TFn_o_towlower>(&::towlower); });
 static_assert(requires { static_cast<Ucrt::TFn_o_towupper>(&::towupper); });
+static_assert(requires { static_cast<Ucrt::TFn_o_wcstod>(&::wcstod); });
+static_assert(requires { static_cast<Ucrt::TFn_o_wcstof>(&::wcstof); });
+static_assert(requires { static_cast<Ucrt::TFn_o_wcstol>(&::wcstol); });
+static_assert(requires { static_cast<Ucrt::TFn_o_wcstold>(&::wcstold); });
+static_assert(requires { static_cast<Ucrt::TFn_o_wcstoll>(&::wcstoll); });
+static_assert(requires { static_cast<Ucrt::TFn_o_wcstoul>(&::wcstoul); });
+static_assert(requires { static_cast<Ucrt::TFn_o_wcstoull>(&::wcstoull); });
 static_assert(requires { static_cast<Ucrt::TFn_o_wctob>(&::wctob); });
 static_assert(requires { static_cast<Ucrt::TFn_strcoll_l>(&::_strcoll_l); });
 static_assert(requires { static_cast<Ucrt::TFn_strftime_l>(&::_strftime_l); });
@@ -486,11 +521,13 @@ static_assert(requires { static_cast<Ucrt::TFn_strnicmp_l>(&::_strnicmp_l); });
 static_assert(requires { static_cast<Ucrt::TFn_strnicoll_l>(&::_strnicoll_l); });
 static_assert(requires { static_cast<Ucrt::TFn_strtod_l>(&::_strtod_l); });
 static_assert(requires { static_cast<Ucrt::TFn_strtof_l>(&::_strtof_l); });
+static_assert(requires { static_cast<Ucrt::TFn_strtoi64>(&::_strtoi64); });
 static_assert(requires { static_cast<Ucrt::TFn_strtoi64_l>(&::_strtoi64_l); });
 static_assert(requires { static_cast<Ucrt::TFn_strtoimax_l>(&::_strtoimax_l); });
 static_assert(requires { static_cast<Ucrt::TFn_strtol_l>(&::_strtol_l); });
 static_assert(requires { static_cast<Ucrt::TFn_strtold_l>(&::_strtold_l); });
 static_assert(requires { static_cast<Ucrt::TFn_strtoll_l>(&::_strtoll_l); });
+static_assert(requires { static_cast<Ucrt::TFn_strtoui64>(&::_strtoui64); });
 static_assert(requires { static_cast<Ucrt::TFn_strtoui64_l>(&::_strtoui64_l); });
 static_assert(requires { static_cast<Ucrt::TFn_strtoul_l>(&::_strtoul_l); });
 static_assert(requires { static_cast<Ucrt::TFn_strtoull_l>(&::_strtoull_l); });
@@ -514,12 +551,14 @@ static_assert(requires { static_cast<Ucrt::TFn_wcsnicmp_l>(&::_wcsnicmp_l); });
 static_assert(requires { static_cast<Ucrt::TFn_wcsnicoll_l>(&::_wcsnicoll_l); });
 static_assert(requires { static_cast<Ucrt::TFn_wcstod_l>(&::_wcstod_l); });
 static_assert(requires { static_cast<Ucrt::TFn_wcstof_l>(&::_wcstof_l); });
+static_assert(requires { static_cast<Ucrt::TFn_wcstoi64>(&::_wcstoi64); });
 static_assert(requires { static_cast<Ucrt::TFn_wcstoi64_l>(&::_wcstoi64_l); });
 static_assert(requires { static_cast<Ucrt::TFn_wcstoimax_l>(&::_wcstoimax_l); });
 static_assert(requires { static_cast<Ucrt::TFn_wcstol_l>(&::_wcstol_l); });
 static_assert(requires { static_cast<Ucrt::TFn_wcstold_l>(&::_wcstold_l); });
 static_assert(requires { static_cast<Ucrt::TFn_wcstoll_l>(&::_wcstoll_l); });
 static_assert(requires { static_cast<Ucrt::TFn_wcstombs_s_l>(&::_wcstombs_s_l); });
+static_assert(requires { static_cast<Ucrt::TFn_wcstoui64>(&::_wcstoui64); });
 static_assert(requires { static_cast<Ucrt::TFn_wcstoui64_l>(&::_wcstoui64_l); });
 static_assert(requires { static_cast<Ucrt::TFn_wcstoul_l>(&::_wcstoul_l); });
 static_assert(requires { static_cast<Ucrt::TFn_wcstoull_l>(&::_wcstoull_l); });
@@ -528,11 +567,20 @@ static_assert(requires { static_cast<Ucrt::TFn_wcsupr_s_l>(&::_wcsupr_s_l); });
 static_assert(requires { static_cast<Ucrt::TFn_wcsxfrm_l>(&::_wcsxfrm_l); });
 static_assert(requires { static_cast<Ucrt::TFn_wctomb_l>(&::_wctomb_l); });
 static_assert(requires { static_cast<Ucrt::TFn_wctomb_s_l>(&::_wctomb_s_l); });
+static_assert(requires { static_cast<Ucrt::TFn_wtof>(&::_wtof); });
 static_assert(requires { static_cast<Ucrt::TFn_wtof_l>(&::_wtof_l); });
+static_assert(requires { static_cast<Ucrt::TFn_wtoi>(&::_wtoi); });
+static_assert(requires { static_cast<Ucrt::TFn_wtoi64>(&::_wtoi64); });
 static_assert(requires { static_cast<Ucrt::TFn_wtoi64_l>(&::_wtoi64_l); });
 static_assert(requires { static_cast<Ucrt::TFn_wtoi_l>(&::_wtoi_l); });
+static_assert(requires { static_cast<Ucrt::TFn_wtol>(&::_wtol); });
 static_assert(requires { static_cast<Ucrt::TFn_wtol_l>(&::_wtol_l); });
+static_assert(requires { static_cast<Ucrt::TFn_wtoll>(&::_wtoll); });
 static_assert(requires { static_cast<Ucrt::TFn_wtoll_l>(&::_wtoll_l); });
+static_assert(requires { static_cast<Ucrt::TFnatof>(&::atof); });
+static_assert(requires { static_cast<Ucrt::TFnatoi>(&::atoi); });
+static_assert(requires { static_cast<Ucrt::TFnatol>(&::atol); });
+static_assert(requires { static_cast<Ucrt::TFnatoll>(&::atoll); });
 static_assert(requires { static_cast<Ucrt::TFnbtowc>(&::btowc); });
 static_assert(requires { static_cast<Ucrt::TFnis_wctype>(&::is_wctype); });
 static_assert(requires { static_cast<Ucrt::TFnisalnum>(&::isalnum); });
@@ -563,11 +611,29 @@ static_assert(requires { static_cast<Ucrt::TFniswupper>(&::iswupper); });
 static_assert(requires { static_cast<Ucrt::TFniswxdigit>(&::iswxdigit); });
 static_assert(requires { static_cast<Ucrt::TFnisxdigit>(&::isxdigit); });
 static_assert(requires { static_cast<Ucrt::TFnlocaleconv>(&::localeconv); });
+static_assert(requires { static_cast<Ucrt::TFnstrtod>(&::strtod); });
+static_assert(requires { static_cast<Ucrt::TFnstrtof>(&::strtof); });
+static_assert(requires { static_cast<Ucrt::TFnstrtoimax>(&::strtoimax); });
+static_assert(requires { static_cast<Ucrt::TFnstrtol>(&::strtol); });
+static_assert(requires { static_cast<Ucrt::TFnstrtold>(&::strtold); });
+static_assert(requires { static_cast<Ucrt::TFnstrtoll>(&::strtoll); });
+static_assert(requires { static_cast<Ucrt::TFnstrtoul>(&::strtoul); });
+static_assert(requires { static_cast<Ucrt::TFnstrtoull>(&::strtoull); });
+static_assert(requires { static_cast<Ucrt::TFnstrtoumax>(&::strtoumax); });
 static_assert(requires { static_cast<Ucrt::TFntolower>(&::tolower); });
 static_assert(requires { static_cast<Ucrt::TFntoupper>(&::toupper); });
 static_assert(requires { static_cast<Ucrt::TFntowctrans>(&::towctrans); });
 static_assert(requires { static_cast<Ucrt::TFntowlower>(&::towlower); });
 static_assert(requires { static_cast<Ucrt::TFntowupper>(&::towupper); });
+static_assert(requires { static_cast<Ucrt::TFnwcstod>(&::wcstod); });
+static_assert(requires { static_cast<Ucrt::TFnwcstof>(&::wcstof); });
+static_assert(requires { static_cast<Ucrt::TFnwcstoimax>(&::wcstoimax); });
+static_assert(requires { static_cast<Ucrt::TFnwcstol>(&::wcstol); });
+static_assert(requires { static_cast<Ucrt::TFnwcstold>(&::wcstold); });
+static_assert(requires { static_cast<Ucrt::TFnwcstoll>(&::wcstoll); });
+static_assert(requires { static_cast<Ucrt::TFnwcstoul>(&::wcstoul); });
+static_assert(requires { static_cast<Ucrt::TFnwcstoull>(&::wcstoull); });
+static_assert(requires { static_cast<Ucrt::TFnwcstoumax>(&::wcstoumax); });
 static_assert(requires { static_cast<Ucrt::TFnwctob>(&::wctob); });
 static_assert(requires { static_cast<Ucrt::TFnwctrans>(&::wctrans); });
 static_assert(requires { static_cast<Ucrt::TFnwctype>(&::wctype); });
@@ -700,6 +766,11 @@ static_assert(requires { static_cast<Ucrt::TFnwctype>(&::wctype); });
     { // __toascii
         [[maybe_unused]] const auto result = CbNt::Layers::UcrtBase::Invoke_toascii(0xC1).value();
     }
+    { // _atodbl
+        _CRT_DOUBLE converted{};
+        char text[] = "12.5";
+        [[maybe_unused]] const auto result = CbNt::Layers::UcrtBase::Invoke_atodbl(&converted, text).value();
+    }
     { // _atodbl_l
         _CRT_DOUBLE converted{};
         char text[] = "12.5";
@@ -708,9 +779,16 @@ static_assert(requires { static_cast<Ucrt::TFnwctype>(&::wctype); });
     { // _atof_l
         [[maybe_unused]] const auto result = CbNt::Layers::UcrtBase::Invoke_atof_l("12.5", nullptr).value();
     }
+    { // _atoflt
+        _CRT_FLOAT converted{};
+        [[maybe_unused]] const auto result = CbNt::Layers::UcrtBase::Invoke_atoflt(&converted, "12.5").value();
+    }
     { // _atoflt_l
         _CRT_FLOAT converted{};
         [[maybe_unused]] const auto result = CbNt::Layers::UcrtBase::Invoke_atoflt_l(&converted, "12.5", nullptr).value();
+    }
+    { // _atoi64
+        [[maybe_unused]] const auto result = CbNt::Layers::UcrtBase::Invoke_atoi64("12.5").value();
     }
     { // _atoi64_l
         [[maybe_unused]] const auto result = CbNt::Layers::UcrtBase::Invoke_atoi64_l("12.5", nullptr).value();
@@ -720,6 +798,11 @@ static_assert(requires { static_cast<Ucrt::TFnwctype>(&::wctype); });
     }
     { // _atol_l
         [[maybe_unused]] const auto result = CbNt::Layers::UcrtBase::Invoke_atol_l("12.5", nullptr).value();
+    }
+    { // _atoldbl
+        _LDOUBLE converted{};
+        char text[] = "12.5";
+        [[maybe_unused]] const auto result = CbNt::Layers::UcrtBase::Invoke_atoldbl(&converted, text).value();
     }
     { // _atoldbl_l
         _LDOUBLE converted{};
@@ -1478,6 +1561,11 @@ static_assert(requires { static_cast<Ucrt::TFnwctype>(&::wctype); });
         // Resolve before entering the variadic function that owns the va_list.
         [[maybe_unused]] const auto formatFunction = CbNt::Layers::UcrtBase::Resolve_o_stdio_common_vswscanf().value();
     }
+    { // _o__atodbl
+        _CRT_DOUBLE converted{};
+        char text[] = "12.5";
+        [[maybe_unused]] const auto result = CbNt::Layers::UcrtBase::Invoke_o_atodbl(&converted, text).value();
+    }
     { // _o__atodbl_l
         _CRT_DOUBLE converted{};
         char text[] = "12.5";
@@ -1486,9 +1574,16 @@ static_assert(requires { static_cast<Ucrt::TFnwctype>(&::wctype); });
     { // _o__atof_l
         [[maybe_unused]] const auto result = CbNt::Layers::UcrtBase::Invoke_o_atof_l("12.5", nullptr).value();
     }
+    { // _o__atoflt
+        _CRT_FLOAT converted{};
+        [[maybe_unused]] const auto result = CbNt::Layers::UcrtBase::Invoke_o_atoflt(&converted, "12.5").value();
+    }
     { // _o__atoflt_l
         _CRT_FLOAT converted{};
         [[maybe_unused]] const auto result = CbNt::Layers::UcrtBase::Invoke_o_atoflt_l(&converted, "12.5", nullptr).value();
+    }
+    { // _o__atoi64
+        [[maybe_unused]] const auto result = CbNt::Layers::UcrtBase::Invoke_o_atoi64("12.5").value();
     }
     { // _o__atoi64_l
         [[maybe_unused]] const auto result = CbNt::Layers::UcrtBase::Invoke_o_atoi64_l("12.5", nullptr).value();
@@ -1498,6 +1593,11 @@ static_assert(requires { static_cast<Ucrt::TFnwctype>(&::wctype); });
     }
     { // _o__atol_l
         [[maybe_unused]] const auto result = CbNt::Layers::UcrtBase::Invoke_o_atol_l("12.5", nullptr).value();
+    }
+    { // _o__atoldbl
+        _LDOUBLE converted{};
+        char text[] = "12.5";
+        [[maybe_unused]] const auto result = CbNt::Layers::UcrtBase::Invoke_o_atoldbl(&converted, text).value();
     }
     { // _o__atoldbl_l
         _LDOUBLE converted{};
@@ -2107,6 +2207,10 @@ static_assert(requires { static_cast<Ucrt::TFnwctype>(&::wctype); });
         char* end{};
         [[maybe_unused]] const auto result = CbNt::Layers::UcrtBase::Invoke_o_strtof_l("12.5", &end, nullptr).value();
     }
+    { // _o__strtoi64
+        char* end{};
+        [[maybe_unused]] const auto result = CbNt::Layers::UcrtBase::Invoke_o_strtoi64("12.5", &end, 10).value();
+    }
     { // _o__strtoi64_l
         char* end{};
         [[maybe_unused]] const auto result = CbNt::Layers::UcrtBase::Invoke_o_strtoi64_l("12.5", &end, 10, nullptr).value();
@@ -2122,6 +2226,10 @@ static_assert(requires { static_cast<Ucrt::TFnwctype>(&::wctype); });
     { // _o__strtoll_l
         char* end{};
         [[maybe_unused]] const auto result = CbNt::Layers::UcrtBase::Invoke_o_strtoll_l("12.5", &end, 10, nullptr).value();
+    }
+    { // _o__strtoui64
+        char* end{};
+        [[maybe_unused]] const auto result = CbNt::Layers::UcrtBase::Invoke_o_strtoui64("12.5", &end, 10).value();
     }
     { // _o__strtoui64_l
         char* end{};
@@ -2202,6 +2310,10 @@ static_assert(requires { static_cast<Ucrt::TFnwctype>(&::wctype); });
         wchar_t* end{};
         [[maybe_unused]] const auto result = CbNt::Layers::UcrtBase::Invoke_o_wcstof_l(L"12.5", &end, nullptr).value();
     }
+    { // _o__wcstoi64
+        wchar_t* end{};
+        [[maybe_unused]] const auto result = CbNt::Layers::UcrtBase::Invoke_o_wcstoi64(L"12.5", &end, 10).value();
+    }
     { // _o__wcstoi64_l
         wchar_t* end{};
         [[maybe_unused]] const auto result = CbNt::Layers::UcrtBase::Invoke_o_wcstoi64_l(L"12.5", &end, 10, nullptr).value();
@@ -2222,6 +2334,10 @@ static_assert(requires { static_cast<Ucrt::TFnwctype>(&::wctype); });
         std::size_t converted{};
         char destination[32] = "Ab,12";
         [[maybe_unused]] const auto result = CbNt::Layers::UcrtBase::Invoke_o_wcstombs_s_l(&converted, destination, 32U, L"Ab", 2U, nullptr).value();
+    }
+    { // _o__wcstoui64
+        wchar_t* end{};
+        [[maybe_unused]] const auto result = CbNt::Layers::UcrtBase::Invoke_o_wcstoui64(L"12.5", &end, 10).value();
     }
     { // _o__wcstoui64_l
         wchar_t* end{};
@@ -2252,8 +2368,17 @@ static_assert(requires { static_cast<Ucrt::TFnwctype>(&::wctype); });
         char destination[32] = "Ab,12";
         [[maybe_unused]] const auto result = CbNt::Layers::UcrtBase::Invoke_o_wctomb_s_l(&bytesWritten, destination, 32U, L'A', nullptr).value();
     }
+    { // _o__wtof
+        [[maybe_unused]] const auto result = CbNt::Layers::UcrtBase::Invoke_o_wtof(L"12.5").value();
+    }
     { // _o__wtof_l
         [[maybe_unused]] const auto result = CbNt::Layers::UcrtBase::Invoke_o_wtof_l(L"12.5", nullptr).value();
+    }
+    { // _o__wtoi
+        [[maybe_unused]] const auto result = CbNt::Layers::UcrtBase::Invoke_o_wtoi(L"12.5").value();
+    }
+    { // _o__wtoi64
+        [[maybe_unused]] const auto result = CbNt::Layers::UcrtBase::Invoke_o_wtoi64(L"12.5").value();
     }
     { // _o__wtoi64_l
         [[maybe_unused]] const auto result = CbNt::Layers::UcrtBase::Invoke_o_wtoi64_l(L"12.5", nullptr).value();
@@ -2261,11 +2386,29 @@ static_assert(requires { static_cast<Ucrt::TFnwctype>(&::wctype); });
     { // _o__wtoi_l
         [[maybe_unused]] const auto result = CbNt::Layers::UcrtBase::Invoke_o_wtoi_l(L"12.5", nullptr).value();
     }
+    { // _o__wtol
+        [[maybe_unused]] const auto result = CbNt::Layers::UcrtBase::Invoke_o_wtol(L"12.5").value();
+    }
     { // _o__wtol_l
         [[maybe_unused]] const auto result = CbNt::Layers::UcrtBase::Invoke_o_wtol_l(L"12.5", nullptr).value();
     }
+    { // _o__wtoll
+        [[maybe_unused]] const auto result = CbNt::Layers::UcrtBase::Invoke_o_wtoll(L"12.5").value();
+    }
     { // _o__wtoll_l
         [[maybe_unused]] const auto result = CbNt::Layers::UcrtBase::Invoke_o_wtoll_l(L"12.5", nullptr).value();
+    }
+    { // _o_atof
+        [[maybe_unused]] const auto result = CbNt::Layers::UcrtBase::Invoke_o_atof("12.5").value();
+    }
+    { // _o_atoi
+        [[maybe_unused]] const auto result = CbNt::Layers::UcrtBase::Invoke_o_atoi("12.5").value();
+    }
+    { // _o_atol
+        [[maybe_unused]] const auto result = CbNt::Layers::UcrtBase::Invoke_o_atol("12.5").value();
+    }
+    { // _o_atoll
+        [[maybe_unused]] const auto result = CbNt::Layers::UcrtBase::Invoke_o_atoll("12.5").value();
     }
     { // _o_btowc
         [[maybe_unused]] const auto result = CbNt::Layers::UcrtBase::Invoke_o_btowc(-1).value();
@@ -2358,6 +2501,34 @@ static_assert(requires { static_cast<Ucrt::TFnwctype>(&::wctype); });
     { // _o_localeconv
         [[maybe_unused]] const auto result = CbNt::Layers::UcrtBase::Invoke_o_localeconv().value();
     }
+    { // _o_strtod
+        char* end{};
+        [[maybe_unused]] const auto result = CbNt::Layers::UcrtBase::Invoke_o_strtod("12.5", &end).value();
+    }
+    { // _o_strtof
+        char* end{};
+        [[maybe_unused]] const auto result = CbNt::Layers::UcrtBase::Invoke_o_strtof("12.5", &end).value();
+    }
+    { // _o_strtol
+        char* end{};
+        [[maybe_unused]] const auto result = CbNt::Layers::UcrtBase::Invoke_o_strtol("12.5", &end, 10).value();
+    }
+    { // _o_strtold
+        char* end{};
+        [[maybe_unused]] const auto result = CbNt::Layers::UcrtBase::Invoke_o_strtold("12.5", &end).value();
+    }
+    { // _o_strtoll
+        char* end{};
+        [[maybe_unused]] const auto result = CbNt::Layers::UcrtBase::Invoke_o_strtoll("12.5", &end, 10).value();
+    }
+    { // _o_strtoul
+        char* end{};
+        [[maybe_unused]] const auto result = CbNt::Layers::UcrtBase::Invoke_o_strtoul("12.5", &end, 10).value();
+    }
+    { // _o_strtoull
+        char* end{};
+        [[maybe_unused]] const auto result = CbNt::Layers::UcrtBase::Invoke_o_strtoull("12.5", &end, 10).value();
+    }
     { // _o_tolower
         [[maybe_unused]] const auto result = CbNt::Layers::UcrtBase::Invoke_o_tolower_Ord1700(65).value();
     }
@@ -2369,6 +2540,34 @@ static_assert(requires { static_cast<Ucrt::TFnwctype>(&::wctype); });
     }
     { // _o_towupper
         [[maybe_unused]] const auto result = CbNt::Layers::UcrtBase::Invoke_o_towupper(98).value();
+    }
+    { // _o_wcstod
+        wchar_t* end{};
+        [[maybe_unused]] const auto result = CbNt::Layers::UcrtBase::Invoke_o_wcstod(L"12.5", &end).value();
+    }
+    { // _o_wcstof
+        wchar_t* end{};
+        [[maybe_unused]] const auto result = CbNt::Layers::UcrtBase::Invoke_o_wcstof(L"12.5", &end).value();
+    }
+    { // _o_wcstol
+        wchar_t* end{};
+        [[maybe_unused]] const auto result = CbNt::Layers::UcrtBase::Invoke_o_wcstol(L"12.5", &end, 10).value();
+    }
+    { // _o_wcstold
+        wchar_t* end{};
+        [[maybe_unused]] const auto result = CbNt::Layers::UcrtBase::Invoke_o_wcstold(L"12.5", &end).value();
+    }
+    { // _o_wcstoll
+        wchar_t* end{};
+        [[maybe_unused]] const auto result = CbNt::Layers::UcrtBase::Invoke_o_wcstoll(L"12.5", &end, 10).value();
+    }
+    { // _o_wcstoul
+        wchar_t* end{};
+        [[maybe_unused]] const auto result = CbNt::Layers::UcrtBase::Invoke_o_wcstoul(L"12.5", &end, 10).value();
+    }
+    { // _o_wcstoull
+        wchar_t* end{};
+        [[maybe_unused]] const auto result = CbNt::Layers::UcrtBase::Invoke_o_wcstoull(L"12.5", &end, 10).value();
     }
     { // _o_wctob
         [[maybe_unused]] const auto result = CbNt::Layers::UcrtBase::Invoke_o_wctob(0xFFFF).value();
@@ -2410,6 +2609,10 @@ static_assert(requires { static_cast<Ucrt::TFnwctype>(&::wctype); });
         char* end{};
         [[maybe_unused]] const auto result = CbNt::Layers::UcrtBase::Invoke_strtof_l("12.5", &end, nullptr).value();
     }
+    { // _strtoi64
+        char* end{};
+        [[maybe_unused]] const auto result = CbNt::Layers::UcrtBase::Invoke_strtoi64("12.5", &end, 10).value();
+    }
     { // _strtoi64_l
         char* end{};
         [[maybe_unused]] const auto result = CbNt::Layers::UcrtBase::Invoke_strtoi64_l("12.5", &end, 10, nullptr).value();
@@ -2429,6 +2632,10 @@ static_assert(requires { static_cast<Ucrt::TFnwctype>(&::wctype); });
     { // _strtoll_l
         char* end{};
         [[maybe_unused]] const auto result = CbNt::Layers::UcrtBase::Invoke_strtoll_l("12.5", &end, 10, nullptr).value();
+    }
+    { // _strtoui64
+        char* end{};
+        [[maybe_unused]] const auto result = CbNt::Layers::UcrtBase::Invoke_strtoui64("12.5", &end, 10).value();
     }
     { // _strtoui64_l
         char* end{};
@@ -2513,6 +2720,10 @@ static_assert(requires { static_cast<Ucrt::TFnwctype>(&::wctype); });
         wchar_t* end{};
         [[maybe_unused]] const auto result = CbNt::Layers::UcrtBase::Invoke_wcstof_l(L"12.5", &end, nullptr).value();
     }
+    { // _wcstoi64
+        wchar_t* end{};
+        [[maybe_unused]] const auto result = CbNt::Layers::UcrtBase::Invoke_wcstoi64(L"12.5", &end, 10).value();
+    }
     { // _wcstoi64_l
         wchar_t* end{};
         [[maybe_unused]] const auto result = CbNt::Layers::UcrtBase::Invoke_wcstoi64_l(L"12.5", &end, 10, nullptr).value();
@@ -2537,6 +2748,10 @@ static_assert(requires { static_cast<Ucrt::TFnwctype>(&::wctype); });
         std::size_t converted{};
         char destination[32] = "Ab,12";
         [[maybe_unused]] const auto result = CbNt::Layers::UcrtBase::Invoke_wcstombs_s_l(&converted, destination, 32U, L"Ab", 2U, nullptr).value();
+    }
+    { // _wcstoui64
+        wchar_t* end{};
+        [[maybe_unused]] const auto result = CbNt::Layers::UcrtBase::Invoke_wcstoui64(L"12.5", &end, 10).value();
     }
     { // _wcstoui64_l
         wchar_t* end{};
@@ -2571,8 +2786,17 @@ static_assert(requires { static_cast<Ucrt::TFnwctype>(&::wctype); });
         char destination[32] = "Ab,12";
         [[maybe_unused]] const auto result = CbNt::Layers::UcrtBase::Invoke_wctomb_s_l(&bytesWritten, destination, 32U, L'A', nullptr).value();
     }
+    { // _wtof
+        [[maybe_unused]] const auto result = CbNt::Layers::UcrtBase::Invoke_wtof(L"12.5").value();
+    }
     { // _wtof_l
         [[maybe_unused]] const auto result = CbNt::Layers::UcrtBase::Invoke_wtof_l(L"12.5", nullptr).value();
+    }
+    { // _wtoi
+        [[maybe_unused]] const auto result = CbNt::Layers::UcrtBase::Invoke_wtoi(L"12.5").value();
+    }
+    { // _wtoi64
+        [[maybe_unused]] const auto result = CbNt::Layers::UcrtBase::Invoke_wtoi64(L"12.5").value();
     }
     { // _wtoi64_l
         [[maybe_unused]] const auto result = CbNt::Layers::UcrtBase::Invoke_wtoi64_l(L"12.5", nullptr).value();
@@ -2580,11 +2804,29 @@ static_assert(requires { static_cast<Ucrt::TFnwctype>(&::wctype); });
     { // _wtoi_l
         [[maybe_unused]] const auto result = CbNt::Layers::UcrtBase::Invoke_wtoi_l(L"12.5", nullptr).value();
     }
+    { // _wtol
+        [[maybe_unused]] const auto result = CbNt::Layers::UcrtBase::Invoke_wtol(L"12.5").value();
+    }
     { // _wtol_l
         [[maybe_unused]] const auto result = CbNt::Layers::UcrtBase::Invoke_wtol_l(L"12.5", nullptr).value();
     }
+    { // _wtoll
+        [[maybe_unused]] const auto result = CbNt::Layers::UcrtBase::Invoke_wtoll(L"12.5").value();
+    }
     { // _wtoll_l
         [[maybe_unused]] const auto result = CbNt::Layers::UcrtBase::Invoke_wtoll_l(L"12.5", nullptr).value();
+    }
+    { // atof
+        [[maybe_unused]] const auto result = CbNt::Layers::UcrtBase::Invokeatof("12.5").value();
+    }
+    { // atoi
+        [[maybe_unused]] const auto result = CbNt::Layers::UcrtBase::Invokeatoi("12.5").value();
+    }
+    { // atol
+        [[maybe_unused]] const auto result = CbNt::Layers::UcrtBase::Invokeatol("12.5").value();
+    }
+    { // atoll
+        [[maybe_unused]] const auto result = CbNt::Layers::UcrtBase::Invokeatoll("12.5").value();
     }
     { // btowc
         [[maybe_unused]] const auto result = CbNt::Layers::UcrtBase::Invokebtowc(-1).value();
@@ -2677,6 +2919,42 @@ static_assert(requires { static_cast<Ucrt::TFnwctype>(&::wctype); });
     { // localeconv
         [[maybe_unused]] const auto result = CbNt::Layers::UcrtBase::Invokelocaleconv().value();
     }
+    { // strtod
+        char* end{};
+        [[maybe_unused]] const auto result = CbNt::Layers::UcrtBase::Invokestrtod("12.5", &end).value();
+    }
+    { // strtof
+        char* end{};
+        [[maybe_unused]] const auto result = CbNt::Layers::UcrtBase::Invokestrtof("12.5", &end).value();
+    }
+    { // strtoimax
+        char* end{};
+        [[maybe_unused]] const auto result = CbNt::Layers::UcrtBase::Invokestrtoimax("12.5", &end, 10).value();
+    }
+    { // strtol
+        char* end{};
+        [[maybe_unused]] const auto result = CbNt::Layers::UcrtBase::Invokestrtol("12.5", &end, 10).value();
+    }
+    { // strtold
+        char* end{};
+        [[maybe_unused]] const auto result = CbNt::Layers::UcrtBase::Invokestrtold("12.5", &end).value();
+    }
+    { // strtoll
+        char* end{};
+        [[maybe_unused]] const auto result = CbNt::Layers::UcrtBase::Invokestrtoll("12.5", &end, 10).value();
+    }
+    { // strtoul
+        char* end{};
+        [[maybe_unused]] const auto result = CbNt::Layers::UcrtBase::Invokestrtoul("12.5", &end, 10).value();
+    }
+    { // strtoull
+        char* end{};
+        [[maybe_unused]] const auto result = CbNt::Layers::UcrtBase::Invokestrtoull("12.5", &end, 10).value();
+    }
+    { // strtoumax
+        char* end{};
+        [[maybe_unused]] const auto result = CbNt::Layers::UcrtBase::Invokestrtoumax("12.5", &end, 10).value();
+    }
     { // tolower
         [[maybe_unused]] const auto result = CbNt::Layers::UcrtBase::Invoketolower(65).value();
     }
@@ -2691,6 +2969,42 @@ static_assert(requires { static_cast<Ucrt::TFnwctype>(&::wctype); });
     }
     { // towupper
         [[maybe_unused]] const auto result = CbNt::Layers::UcrtBase::Invoketowupper(98).value();
+    }
+    { // wcstod
+        wchar_t* end{};
+        [[maybe_unused]] const auto result = CbNt::Layers::UcrtBase::Invokewcstod(L"12.5", &end).value();
+    }
+    { // wcstof
+        wchar_t* end{};
+        [[maybe_unused]] const auto result = CbNt::Layers::UcrtBase::Invokewcstof(L"12.5", &end).value();
+    }
+    { // wcstoimax
+        wchar_t* end{};
+        [[maybe_unused]] const auto result = CbNt::Layers::UcrtBase::Invokewcstoimax(L"12.5", &end, 10).value();
+    }
+    { // wcstol
+        wchar_t* end{};
+        [[maybe_unused]] const auto result = CbNt::Layers::UcrtBase::Invokewcstol(L"12.5", &end, 10).value();
+    }
+    { // wcstold
+        wchar_t* end{};
+        [[maybe_unused]] const auto result = CbNt::Layers::UcrtBase::Invokewcstold(L"12.5", &end).value();
+    }
+    { // wcstoll
+        wchar_t* end{};
+        [[maybe_unused]] const auto result = CbNt::Layers::UcrtBase::Invokewcstoll(L"12.5", &end, 10).value();
+    }
+    { // wcstoul
+        wchar_t* end{};
+        [[maybe_unused]] const auto result = CbNt::Layers::UcrtBase::Invokewcstoul(L"12.5", &end, 10).value();
+    }
+    { // wcstoull
+        wchar_t* end{};
+        [[maybe_unused]] const auto result = CbNt::Layers::UcrtBase::Invokewcstoull(L"12.5", &end, 10).value();
+    }
+    { // wcstoumax
+        wchar_t* end{};
+        [[maybe_unused]] const auto result = CbNt::Layers::UcrtBase::Invokewcstoumax(L"12.5", &end, 10).value();
     }
     { // wctob
         [[maybe_unused]] const auto result = CbNt::Layers::UcrtBase::Invokewctob(0xFFFF).value();

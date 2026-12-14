@@ -5809,26 +5809,28 @@ if (res.has_value() && (*res != 0)) { /* consume *res */ }
 
 **Kind:** `Function` | **Ordinal:** `1262` | **RVA:** `0x5FDD0` | **CC:** `stdcall` | **x86 stack:** `16B`
 
-Executes GDI graphics `printer thunk` operation in `gdi32full.dll`; delegates to `win32u!NtGdiSetPUMPDOBJ`, `gdi32full!FindDriverForCookie`, `win32u!NtGdiBRUSHOBJ_DeleteRbrush`, `ntdll!RtlDecodePointer`; reaches syscall(s) `NtGdiSetPUMPDOBJ`, `NtGdiBRUSHOBJ_DeleteRbrush`, `NtQueryInformationProcess`.
+Passes a printer request and its byte count to GDI with a separate reply buffer and capacity. On build 26340 an unbound driver request returned UINT32_MAX without writing a reply.
 
-- **Internal Behavior / Modes:** Straight-line execution (~1 decompiled lines, zero internal branches).
+- **Observed behavior:** Both x64 and Win32 implementations on builds 26100 and 26340 use argument two as the input byte count and argument three as the reply address.
+- **Observed behavior:** The isolated child had no active printer device object. On build 26340 neither request changed the input or output buffer, and the cleared last-error value remained zero.
+- **Internal Behavior / Modes:** Zero-filled 256-byte request and 16-byte reply capacity; Zero-filled 512-byte request and 256-byte reply capacity.
 - **Direct Callees:** `win32u!NtGdiSetPUMPDOBJ`, `gdi32full!FindDriverForCookie`, `win32u!NtGdiBRUSHOBJ_DeleteRbrush`, `ntdll!RtlDecodePointer`, `gdi32full!PointerFromOffsetHelper`, `gdi32full!ValidateDevModeBuffer`, `gdi32full!StringLengthWorkerW`, `gdi32full!UMPDStringPointerFromOffset`, `ntdll!RtlEnterCriticalSection`, `ntdll!RtlLeaveCriticalSection`
 - **Syscall Reach:** `NtGdiSetPUMPDOBJ`, `NtGdiBRUSHOBJ_DeleteRbrush`, `NtQueryInformationProcess`, `NtAllocateVirtualMemory`, `NtClose`, `NtContinueEx`, `NtSetInformationThread`, `NtTerminateProcess`
 - **Callers (1 across corpus):** `gdi32!GdiPrinterThunk`
-- **Signature:** `std::uint32_t CBNT_WINAPI GdiPrinterThunk(void* inputBuffer, void* outputBuffer, std::uint32_t outputBytes, std::uint32_t reserved)`
+- **Signature:** `std::uint32_t CBNT_WINAPI GdiPrinterThunk(std::byte* inputBuffer, std::uint32_t inputBytes, std::byte* outputBuffer, std::uint32_t outputBytes)`
 
 | # | Parameter | Type | Dir | Size (x64/x86) | Description |
 | ---: | :--- | :--- | :---: | :---: | :--- |
-| 0 | `inputBuffer` | `void*` | `in` | `8/4B` | Pointer (`void*`) referencing input buffer storage. |
-| 1 | `outputBuffer` | `void*` | `inout` | `8/4B` | Pointer (`void*`) to caller-supplied storage receiving output buffer on output. |
-| 2 | `outputBytes` | `std::uint32_t` | `in` | `4/4B` | Count or size value (`std::uint32_t`) specifying the extent of output bytes. |
-| 3 | `reserved` | `std::uint32_t` | `in, opt` | `4/4B` | Reserved ABI parameter (`std::uint32_t`); ignored by the retired stub. |
+| 0 | `inputBuffer` | `std::byte*` | `inout` | `8/4B` | Caller-owned printer request packet. Preserve its backing storage throughout the driver call. |
+| 1 | `inputBytes` | `std::uint32_t` | `in` | `4/4B` | Size of the entire request packet in bytes. This slot contains a count on both architectures. |
+| 2 | `outputBuffer` | `std::byte*` | `out` | `8/4B` | Writable storage for the driver reply. The tests verify that rejection leaves this buffer unchanged. |
+| 3 | `outputBytes` | `std::uint32_t` | `in` | `4/4B` | Capacity of the reply buffer in bytes. The layout of the reply depends on the request. |
 
-- **Returns:** Returns `std::uint32_t`.
-- **Possible Error / Status Codes:** `STATUS_SUCCESS`, `STATUS_INFO_LENGTH_MISMATCH`, `STATUS_PROCESS_IS_TERMINATING`, `STATUS_NOT_SUPPORTED`, `STATUS_INVALID_INFO_CLASS`, `STATUS_INVALID_PARAMETER`, `STATUS_OBJECT_NAME_EXISTS`, `STATUS_ACCESS_DENIED`
+- **Returns:** The observed rejection result is UINT32_MAX. A successful driver-specific result has not been established.
+- **Status and boundary behavior** Missing driver context returned UINT32_MAX. GetLastError alone did not indicate failure.
 ```cpp
-const auto res = CbNt::Layers::Gdi32Full::InvokeGdiPrinterThunk(nullptr, nullptr, 0U, 0U);
-if (res.has_value()) { /* consume *res */ }
+// Resolve the entry only. A live request requires an active printer driver context.
+const auto thunk = CbNt::Layers::Gdi32Full::ResolveGdiPrinterThunk().value();
 ```
 
 ### `gdi32full!GdiProcessSetup`
@@ -20442,26 +20444,27 @@ if (res.has_value() && (*res != 0)) { /* consume *res */ }
 
 **Kind:** `Function` | **Ordinal:** `1854` | **RVA:** `0x20850` | **CC:** `stdcall` | **x86 stack:** `16B` | [Microsoft Learn](https://learn.microsoft.com/en-us/windows/win32/api/wingdi/nf-wingdi-playmetafilerecord)
 
-The PlayMetaFileRecord function plays a Windows-format metafile record by executing the graphics device interface (GDI) function contained within that record.
+Executes one Windows metafile record on a drawing context using the enumeration handle table. The return value is nonzero on success and zero on failure.
 
-- **Internal Behavior / Modes:** Straight-line execution (~1 decompiled lines, zero internal branches).
+- **Observed behavior:** On x64 and Win32, META_SETBKMODE switched an owned memory DC from opaque to transparent and back. META_SETROP2 changed the drawing mode to R2_XORPEN while preserving the opaque background.
+- **Internal Behavior / Modes:** TRANSPARENT; OPAQUE; R2_XORPEN; Null HDC with a complete record and handle table.
 - **Direct Callees:** `gdi32full!GditPushCallerInfo`, `gdi32full!ULongLongToULong`, `gdi32full!PlayIntoAMetafile`, `gdi32full!IsAllowedWmfEscape`, `gdi32full!GditPopCallerInfo`, `gdi32!DeleteObject`, `gdi32!SelectObject`, `gdi32full!GetObjectType`, `gdi32!SelectClipRgn`, `kernelbase!LocalAlloc`
 - **Syscall Reach:** `NtGdiGetDCDword`, `NtAlertThreadByThreadIdEx`, `NtAllocateVirtualMemory`, `NtContinueEx`, `NtProtectVirtualMemory`, `NtQueryInformationToken`, `NtQueryPerformanceCounter`, `NtQueryVirtualMemory`
 - **Callers (2 across corpus):** `gdi32!PlayMetaFileRecord`, `gdi32full!CommonEnumMetaFile`
-- **Signature:** `std::int32_t CBNT_WINAPI PlayMetaFileRecord(HDC hdc, void* handleTable, void* mr, std::uint32_t noObjs)`
+- **Signature:** `std::int32_t CBNT_WINAPI PlayMetaFileRecord(HDC hdc, LPHANDLETABLE handleTable, LPMETARECORD record, UINT objectCount)`
 
 | # | Parameter | Type | Dir | Size (x64/x86) | Description |
 | ---: | :--- | :--- | :---: | :---: | :--- |
-| 0 | `hdc` | `HDC` | `in` | `8/4B` | A handle to a device context. |
-| 1 | `handleTable` | `void*` | `in` | `8/4B` | A pointer to a HANDLETABLE structure representing the table of handles to GDI objects used when playing the metafile. |
-| 2 | `mr` | `void*` | `in` | `8/4B` | A pointer to the Windows-format metafile record. |
-| 3 | `noObjs` | `std::uint32_t` | `in` | `4/4B` | The number of handles in the handle table. |
+| 0 | `hdc` | `HDC` | `in` | `8/4B` | Borrowed drawing context that receives the effects of the record. |
+| 1 | `handleTable` | `LPHANDLETABLE` | `in` | `8/4B` | Table of GDI object handles supplied by the metafile enumeration callback. |
+| 2 | `record` | `LPMETARECORD` | `in` | `8/4B` | Windows metafile record to execute. Its rdSize field counts 16-bit words, including the record header. |
+| 3 | `objectCount` | `UINT` | `in` | `4/4B` | Number of entries in the object handle table, independent of the record length. |
 
-- **Returns:** If the function succeeds, the return value is nonzero. If the function fails, the return value is zero.
-- **Possible Error / Status Codes:** `ERROR_INVALID_PARAMETER`, `ERROR_NOT_ENOUGH_MEMORY`, `ERROR_INVALID_HANDLE`, `STATUS_NO_MEMORY`, `STATUS_SUCCESS`, `STATUS_INVALID_CID`, `STATUS_ACCESS_DENIED`, `STATUS_INFO_LENGTH_MISMATCH`, `STATUS_INVALID_PARAMETER`, `STATUS_PRIVILEGE_NOT_HELD`, `STATUS_PROCESS_IS_TERMINATING`
+- **Returns:** Returns nonzero on success. Check the resulting device context state to establish which drawing operation ran.
+- **Status and boundary behavior** A null drawing context returned zero and set ERROR_INVALID_HANDLE (6) on build 26340.
 ```cpp
-const auto res = CbNt::Layers::Gdi32Full::InvokePlayMetaFileRecord(nullptr, nullptr, nullptr, 0U);
-if (res.has_value() && (*res != 0)) { /* consume *res */ }
+// Use the HDC, table, record and count provided by the enumeration callback.
+const auto played = CbNt::Layers::Gdi32Full::InvokePlayMetaFileRecord(hdc, handleTable, record, objectCount).value();
 ```
 
 ### `gdi32full!PlgBlt`

@@ -4,7 +4,7 @@
   "third_party_sources": 0,
   "total_documented_entries": 25566,
   "total_parameters_documented": 65256,
-  "total_msdn_backed": 9557,
+  "total_msdn_backed": 9592,
   "domains": {
     "hypercalls": {
       "count": 228,
@@ -81,20 +81,20 @@
     "ucrtbase": {
       "count": 2484,
       "params": 5052,
-      "msdn_backed": 486,
+      "msdn_backed": 521,
       "json_gz": "layers/ucrtbase_docs.json.gz",
-      "json_gz_bytes": 373027,
+      "json_gz_bytes": 399940,
       "md": "layers/ucrtbase.md",
-      "md_bytes": 4009934
+      "md_bytes": 4283988
     },
     "kernelbase": {
       "count": 2037,
       "params": 5969,
       "msdn_backed": 1401,
       "json_gz": "layers/kernelbase_docs.json.gz",
-      "json_gz_bytes": 633249,
+      "json_gz_bytes": 633428,
       "md": "layers/kernelbase.md",
-      "md_bytes": 4613059
+      "md_bytes": 4613635
     },
     "sechost": {
       "count": 246,
@@ -110,9 +110,9 @@
       "params": 4931,
       "msdn_backed": 1270,
       "json_gz": "layers/kernel32_docs.json.gz",
-      "json_gz_bytes": 494482,
+      "json_gz_bytes": 494667,
       "md": "layers/kernel32.md",
-      "md_bytes": 3773298
+      "md_bytes": 3773874
     },
     "advapi32": {
       "count": 854,
@@ -155,18 +155,18 @@
       "params": 3305,
       "msdn_backed": 394,
       "json_gz": "layers/gdi32full_docs.json.gz",
-      "json_gz_bytes": 199750,
+      "json_gz_bytes": 185548,
       "md": "layers/gdi32full.md",
-      "md_bytes": 1758375
+      "md_bytes": 1758940
     },
     "user32": {
       "count": 1211,
       "params": 3065,
       "msdn_backed": 737,
       "json_gz": "layers/user32_docs.json.gz",
-      "json_gz_bytes": 322753,
+      "json_gz_bytes": 322967,
       "md": "layers/user32.md",
-      "md_bytes": 2284627
+      "md_bytes": 2285138
     },
     "ws2_32": {
       "count": 196,

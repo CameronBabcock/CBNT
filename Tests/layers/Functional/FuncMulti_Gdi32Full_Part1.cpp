@@ -1,7 +1,6 @@
 /// @file FuncMulti_Gdi32Full_Part1.cpp
 /// @brief Dual-arch (x64 + Win32) multi-mode direct-invoke functional verification for `gdi32full.dll`.
-///        Every parameterized export executes >= 2 distinct verified calling vectors directly through
-///        `CbNt::Layers::Gdi32Full::Invoke*` with zero `reinterpret_cast`/`const_cast` and exact outcome checks.
+///        Metafile playback and printer packets are checked in Func_Arguments_GdiRecords.
 
 #include "Layers/Gdi32FullExports.h"
 #include "../../Common/OutcomeAssertions.h"
@@ -736,10 +735,6 @@ TEST(FuncMulti_Gdi32Full_Part1, Group_04)
     ExpectCalibratedOutcome(API::InvokeGdiPlayScript(arena.LayerArg<std::uintptr_t>(0U, 25U), arena.LayerArg<std::uintptr_t>(1U, 25U), arena.LayerArg<std::uintptr_t>(2U, 25U), arena.LayerArg<std::uintptr_t>(3U, 25U), arena.LayerArg<std::uintptr_t>(4U, 25U), arena.LayerArg<std::uintptr_t>(5U, 25U), arena.LayerArg<std::uintptr_t>(6U, 25U)), 0x0ULL, false, 0x0U, "GdiPlayScript[alt_flags_invalid]");
     arena.PrepareCall();
     ExpectCalibratedOutcome(API::InvokeGdiPlayScript(arena.LayerArg<std::uintptr_t>(0U, 0U), arena.LayerArg<std::uintptr_t>(1U, 0U), arena.LayerArg<std::uintptr_t>(2U, 0U), arena.LayerArg<std::uintptr_t>(3U, 0U), arena.LayerArg<std::uintptr_t>(4U, 0U), arena.LayerArg<std::uintptr_t>(5U, 0U), arena.LayerArg<std::uintptr_t>(6U, 0U)), 0x0ULL, false, 0x0U, "GdiPlayScript[calib_null_zero]");
-    arena.PrepareCall();
-    ExpectCalibratedOutcome(API::InvokeGdiPrinterThunk(arena.LayerArg<void*>(0U, 2U), arena.LayerArg<void*>(1U, 2U), arena.LayerArg<std::uint32_t>(2U, 27U), arena.LayerArg<std::uint32_t>(3U, 0U)), 0xFFFFFFFFULL, false, 0x0U, "GdiPrinterThunk[calib_typed_alpha_cap256]");
-    arena.PrepareCall();
-    ExpectCalibratedOutcome(API::InvokeGdiPrinterThunk(arena.LayerArg<void*>(0U, 2U), arena.LayerArg<void*>(1U, 2U), arena.LayerArg<std::uint32_t>(2U, 40U), arena.LayerArg<std::uint32_t>(3U, 0U)), 0xFFFFFFFFULL, false, 0x0U, "GdiPrinterThunk[calib_typed_scratch]");
     arena.PrepareCall();
     ExpectCalibratedOutcome(API::InvokeGdiProcessSetup(), 0x0ULL, false, 0x0U, "GdiProcessSetup[zero_arg_idempotent]");
     arena.PrepareCall();

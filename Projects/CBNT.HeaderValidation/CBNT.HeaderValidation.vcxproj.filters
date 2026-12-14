@@ -18,6 +18,9 @@
     <ClCompile Include="GeneratedChecks\Validate_crypt32_h.cpp">
       <Filter>Source Files\GeneratedChecks</Filter>
     </ClCompile>
+    <ClCompile Include="GeneratedChecks\Validate_DelayImports.cpp">
+      <Filter>Source Files\GeneratedChecks</Filter>
+    </ClCompile>
     <ClCompile Include="GeneratedChecks\Validate_kernel32_h.cpp">
       <Filter>Source Files\GeneratedChecks</Filter>
     </ClCompile>

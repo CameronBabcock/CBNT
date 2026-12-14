@@ -4,7 +4,7 @@
 /// @file UcrtBaseExports.h
 /// @brief Complete Build 10.0.26340.10032 C++23 export catalog & oracle-verified dynamic resolvers for ucrtbase.dll.
 /// @note Universal C Runtime (above kernelbase.dll + ntdll.dll).
-///       Total exports: 2484 | Typed wrappers: 2481/2481 (100.0%: 2481 semantic + 0 guarded oracle slot-count) | SysWOW64 oracle-verified: 258 | Data: 3 | Untyped: 0 | Forwarded: 0 | Undocumented: 2007 | Added in 26340: 0.
+///       Total exports: 2484 | Typed wrappers: 2481/2481 (100.0%: 2481 semantic + 0 guarded oracle slot-count) | SysWOW64 oracle-verified: 258 | Data: 3 | Untyped: 0 | Forwarded: 0 | Undocumented: 1973 | Added in 26340: 0.
 
 #include "LayerCommon.h"
 
@@ -32,7 +32,7 @@ inline constexpr std::size_t kDataExportCount = 3U;
 inline constexpr std::size_t kRetiredForwarderCount = 0U;
 inline constexpr std::size_t kUntypedExportCount = 0U;
 inline constexpr std::size_t kForwardedCount = 0U;
-inline constexpr std::size_t kUndocumentedCount = 2007U;
+inline constexpr std::size_t kUndocumentedCount = 1973U;
 inline constexpr std::size_t kAddedIn26340Count = 0U;
 
 inline constexpr std::array<ExportDescriptor, 2484U> kExports{{
@@ -188,16 +188,16 @@ inline constexpr std::array<ExportDescriptor, 2484U> kExports{{
     ExportDescriptor{ "_aligned_realloc", 150U, ExportKind::Function, DocStatus::Undocumented, 26100U, 3, true, "", "HeapAndAlloc", AbiSource::PdbIpiVerified, 0, false },
     ExportDescriptor{ "_aligned_recalloc", 151U, ExportKind::Function, DocStatus::Undocumented, 26100U, 4, true, "", "HeapAndAlloc", AbiSource::PdbIpiVerified, 0, false },
     ExportDescriptor{ "_assert", 152U, ExportKind::Function, DocStatus::Undocumented, 26100U, 3, true, "", "GeneralExports", AbiSource::ManualOracleVerified, 0, false },
-    ExportDescriptor{ "_atodbl", 153U, ExportKind::Function, DocStatus::Undocumented, 26100U, 2, true, "", "GeneralExports", AbiSource::UcrtSdkHeader, 0, false },
+    ExportDescriptor{ "_atodbl", 153U, ExportKind::Function, DocStatus::Documented, 26100U, 2, true, "", "GeneralExports", AbiSource::UcrtSdkHeader, 0, false },
     ExportDescriptor{ "_atodbl_l", 154U, ExportKind::Function, DocStatus::Documented, 26100U, 3, true, "", "GeneralExports", AbiSource::UcrtSdkHeader, 0, false },
     ExportDescriptor{ "_atof_l", 155U, ExportKind::Function, DocStatus::Documented, 26100U, 2, true, "", "GeneralExports", AbiSource::UcrtSdkHeader, 0, false },
-    ExportDescriptor{ "_atoflt", 156U, ExportKind::Function, DocStatus::Undocumented, 26100U, 2, true, "", "GeneralExports", AbiSource::UcrtSdkHeader, 0, false },
+    ExportDescriptor{ "_atoflt", 156U, ExportKind::Function, DocStatus::Documented, 26100U, 2, true, "", "GeneralExports", AbiSource::UcrtSdkHeader, 0, false },
     ExportDescriptor{ "_atoflt_l", 157U, ExportKind::Function, DocStatus::Documented, 26100U, 3, true, "", "GeneralExports", AbiSource::UcrtSdkHeader, 0, false },
-    ExportDescriptor{ "_atoi64", 158U, ExportKind::Function, DocStatus::Undocumented, 26100U, 1, true, "", "GeneralExports", AbiSource::UcrtSdkHeader, 0, false },
+    ExportDescriptor{ "_atoi64", 158U, ExportKind::Function, DocStatus::Documented, 26100U, 1, true, "", "GeneralExports", AbiSource::UcrtSdkHeader, 0, false },
     ExportDescriptor{ "_atoi64_l", 159U, ExportKind::Function, DocStatus::Documented, 26100U, 2, true, "", "GeneralExports", AbiSource::UcrtSdkHeader, 0, false },
     ExportDescriptor{ "_atoi_l", 160U, ExportKind::Function, DocStatus::Documented, 26100U, 2, true, "", "GeneralExports", AbiSource::UcrtSdkHeader, 0, false },
     ExportDescriptor{ "_atol_l", 161U, ExportKind::Function, DocStatus::Documented, 26100U, 2, true, "", "GeneralExports", AbiSource::UcrtSdkHeader, 0, false },
-    ExportDescriptor{ "_atoldbl", 162U, ExportKind::Function, DocStatus::Undocumented, 26100U, 2, true, "", "GeneralExports", AbiSource::UcrtSdkHeader, 0, false },
+    ExportDescriptor{ "_atoldbl", 162U, ExportKind::Function, DocStatus::Documented, 26100U, 2, true, "", "GeneralExports", AbiSource::UcrtSdkHeader, 0, false },
     ExportDescriptor{ "_atoldbl_l", 163U, ExportKind::Function, DocStatus::Documented, 26100U, 3, true, "", "GeneralExports", AbiSource::UcrtSdkHeader, 0, false },
     ExportDescriptor{ "_atoll_l", 164U, ExportKind::Function, DocStatus::Documented, 26100U, 2, true, "", "GeneralExports", AbiSource::UcrtSdkHeader, 0, false },
     ExportDescriptor{ "_beep", 165U, ExportKind::Function, DocStatus::Undocumented, 26100U, 2, true, "", "GeneralExports", AbiSource::UcrtSdkHeader, 0, false },
@@ -1874,13 +1874,13 @@ inline constexpr std::array<ExportDescriptor, 2484U> kExports{{
     ExportDescriptor{ "_strtime_s", 1836U, ExportKind::Function, DocStatus::Undocumented, 26100U, 2, true, "", "StringAndMemory", AbiSource::UcrtSdkHeader, 0, false },
     ExportDescriptor{ "_strtod_l", 1837U, ExportKind::Function, DocStatus::Documented, 26100U, 3, true, "", "StringAndMemory", AbiSource::UcrtSdkHeader, 0, false },
     ExportDescriptor{ "_strtof_l", 1838U, ExportKind::Function, DocStatus::Documented, 26100U, 3, true, "", "StringAndMemory", AbiSource::UcrtSdkHeader, 0, false },
-    ExportDescriptor{ "_strtoi64", 1839U, ExportKind::Function, DocStatus::Undocumented, 26100U, 3, true, "", "StringAndMemory", AbiSource::UcrtSdkHeader, 0, false },
+    ExportDescriptor{ "_strtoi64", 1839U, ExportKind::Function, DocStatus::Documented, 26100U, 3, true, "", "StringAndMemory", AbiSource::UcrtSdkHeader, 0, false },
     ExportDescriptor{ "_strtoi64_l", 1840U, ExportKind::Function, DocStatus::Documented, 26100U, 4, true, "", "StringAndMemory", AbiSource::UcrtSdkHeader, 0, false },
     ExportDescriptor{ "_strtoimax_l", 1841U, ExportKind::Function, DocStatus::Documented, 26100U, 4, true, "", "StringAndMemory", AbiSource::UcrtSdkHeader, 0, false },
     ExportDescriptor{ "_strtol_l", 1842U, ExportKind::Function, DocStatus::Documented, 26100U, 4, true, "", "StringAndMemory", AbiSource::UcrtSdkHeader, 0, false },
     ExportDescriptor{ "_strtold_l", 1843U, ExportKind::Function, DocStatus::Documented, 26100U, 3, true, "", "StringAndMemory", AbiSource::UcrtSdkHeader, 0, false },
     ExportDescriptor{ "_strtoll_l", 1844U, ExportKind::Function, DocStatus::Documented, 26100U, 4, true, "", "StringAndMemory", AbiSource::UcrtSdkHeader, 0, false },
-    ExportDescriptor{ "_strtoui64", 1845U, ExportKind::Function, DocStatus::Undocumented, 26100U, 3, true, "", "StringAndMemory", AbiSource::UcrtSdkHeader, 0, false },
+    ExportDescriptor{ "_strtoui64", 1845U, ExportKind::Function, DocStatus::Documented, 26100U, 3, true, "", "StringAndMemory", AbiSource::UcrtSdkHeader, 0, false },
     ExportDescriptor{ "_strtoui64_l", 1846U, ExportKind::Function, DocStatus::Documented, 26100U, 4, true, "", "StringAndMemory", AbiSource::UcrtSdkHeader, 0, false },
     ExportDescriptor{ "_strtoul_l", 1847U, ExportKind::Function, DocStatus::Documented, 26100U, 4, true, "", "StringAndMemory", AbiSource::UcrtSdkHeader, 0, false },
     ExportDescriptor{ "_strtoull_l", 1848U, ExportKind::Function, DocStatus::Documented, 26100U, 4, true, "", "StringAndMemory", AbiSource::UcrtSdkHeader, 0, false },
@@ -1962,7 +1962,7 @@ inline constexpr std::array<ExportDescriptor, 2484U> kExports{{
     ExportDescriptor{ "_wcsset_s", 1924U, ExportKind::Function, DocStatus::Undocumented, 26100U, 3, true, "", "StringAndMemory", AbiSource::UcrtSdkHeader, 0, false },
     ExportDescriptor{ "_wcstod_l", 1925U, ExportKind::Function, DocStatus::Documented, 26100U, 3, true, "", "StringAndMemory", AbiSource::UcrtSdkHeader, 0, false },
     ExportDescriptor{ "_wcstof_l", 1926U, ExportKind::Function, DocStatus::Documented, 26100U, 3, true, "", "StringAndMemory", AbiSource::UcrtSdkHeader, 0, false },
-    ExportDescriptor{ "_wcstoi64", 1927U, ExportKind::Function, DocStatus::Undocumented, 26100U, 3, true, "", "StringAndMemory", AbiSource::UcrtSdkHeader, 0, false },
+    ExportDescriptor{ "_wcstoi64", 1927U, ExportKind::Function, DocStatus::Documented, 26100U, 3, true, "", "StringAndMemory", AbiSource::UcrtSdkHeader, 0, false },
     ExportDescriptor{ "_wcstoi64_l", 1928U, ExportKind::Function, DocStatus::Documented, 26100U, 4, true, "", "StringAndMemory", AbiSource::UcrtSdkHeader, 0, false },
     ExportDescriptor{ "_wcstoimax_l", 1929U, ExportKind::Function, DocStatus::Documented, 26100U, 4, true, "", "StringAndMemory", AbiSource::UcrtSdkHeader, 0, false },
     ExportDescriptor{ "_wcstol_l", 1930U, ExportKind::Function, DocStatus::Documented, 26100U, 4, true, "", "StringAndMemory", AbiSource::UcrtSdkHeader, 0, false },
@@ -1970,7 +1970,7 @@ inline constexpr std::array<ExportDescriptor, 2484U> kExports{{
     ExportDescriptor{ "_wcstoll_l", 1932U, ExportKind::Function, DocStatus::Documented, 26100U, 4, true, "", "StringAndMemory", AbiSource::UcrtSdkHeader, 0, false },
     ExportDescriptor{ "_wcstombs_l", 1933U, ExportKind::Function, DocStatus::Undocumented, 26100U, 4, true, "", "StringAndMemory", AbiSource::PdbIpiVerified, 0, false },
     ExportDescriptor{ "_wcstombs_s_l", 1934U, ExportKind::Function, DocStatus::Documented, 26100U, 6, true, "", "StringAndMemory", AbiSource::PdbIpiVerified, 0, false },
-    ExportDescriptor{ "_wcstoui64", 1935U, ExportKind::Function, DocStatus::Undocumented, 26100U, 3, true, "", "StringAndMemory", AbiSource::UcrtSdkHeader, 0, false },
+    ExportDescriptor{ "_wcstoui64", 1935U, ExportKind::Function, DocStatus::Documented, 26100U, 3, true, "", "StringAndMemory", AbiSource::UcrtSdkHeader, 0, false },
     ExportDescriptor{ "_wcstoui64_l", 1936U, ExportKind::Function, DocStatus::Documented, 26100U, 4, true, "", "StringAndMemory", AbiSource::UcrtSdkHeader, 0, false },
     ExportDescriptor{ "_wcstoul_l", 1937U, ExportKind::Function, DocStatus::Documented, 26100U, 4, true, "", "StringAndMemory", AbiSource::UcrtSdkHeader, 0, false },
     ExportDescriptor{ "_wcstoull_l", 1938U, ExportKind::Function, DocStatus::Documented, 26100U, 4, true, "", "StringAndMemory", AbiSource::UcrtSdkHeader, 0, false },
@@ -2057,15 +2057,15 @@ inline constexpr std::array<ExportDescriptor, 2484U> kExports{{
     ExportDescriptor{ "_wtempnam", 2019U, ExportKind::Function, DocStatus::Undocumented, 26100U, 2, true, "", "GeneralExports", AbiSource::UcrtSdkHeader, 0, false },
     ExportDescriptor{ "_wtmpnam", 2020U, ExportKind::Function, DocStatus::Undocumented, 26100U, 1, true, "", "GeneralExports", AbiSource::PdbIpiVerified, 0, false },
     ExportDescriptor{ "_wtmpnam_s", 2021U, ExportKind::Function, DocStatus::Undocumented, 26100U, 2, true, "", "GeneralExports", AbiSource::UcrtSdkHeader, 0, false },
-    ExportDescriptor{ "_wtof", 2022U, ExportKind::Function, DocStatus::Undocumented, 26100U, 1, true, "", "GeneralExports", AbiSource::UcrtSdkHeader, 0, false },
+    ExportDescriptor{ "_wtof", 2022U, ExportKind::Function, DocStatus::Documented, 26100U, 1, true, "", "GeneralExports", AbiSource::UcrtSdkHeader, 0, false },
     ExportDescriptor{ "_wtof_l", 2023U, ExportKind::Function, DocStatus::Documented, 26100U, 2, true, "", "GeneralExports", AbiSource::UcrtSdkHeader, 0, false },
-    ExportDescriptor{ "_wtoi", 2024U, ExportKind::Function, DocStatus::Undocumented, 26100U, 1, true, "", "GeneralExports", AbiSource::UcrtSdkHeader, 0, false },
-    ExportDescriptor{ "_wtoi64", 2025U, ExportKind::Function, DocStatus::Undocumented, 26100U, 1, true, "", "GeneralExports", AbiSource::UcrtSdkHeader, 0, false },
+    ExportDescriptor{ "_wtoi", 2024U, ExportKind::Function, DocStatus::Documented, 26100U, 1, true, "", "GeneralExports", AbiSource::UcrtSdkHeader, 0, false },
+    ExportDescriptor{ "_wtoi64", 2025U, ExportKind::Function, DocStatus::Documented, 26100U, 1, true, "", "GeneralExports", AbiSource::UcrtSdkHeader, 0, false },
     ExportDescriptor{ "_wtoi64_l", 2026U, ExportKind::Function, DocStatus::Documented, 26100U, 2, true, "", "GeneralExports", AbiSource::UcrtSdkHeader, 0, false },
     ExportDescriptor{ "_wtoi_l", 2027U, ExportKind::Function, DocStatus::Documented, 26100U, 2, true, "", "GeneralExports", AbiSource::UcrtSdkHeader, 0, false },
-    ExportDescriptor{ "_wtol", 2028U, ExportKind::Function, DocStatus::Undocumented, 26100U, 1, true, "", "GeneralExports", AbiSource::UcrtSdkHeader, 0, false },
+    ExportDescriptor{ "_wtol", 2028U, ExportKind::Function, DocStatus::Documented, 26100U, 1, true, "", "GeneralExports", AbiSource::UcrtSdkHeader, 0, false },
     ExportDescriptor{ "_wtol_l", 2029U, ExportKind::Function, DocStatus::Documented, 26100U, 2, true, "", "GeneralExports", AbiSource::UcrtSdkHeader, 0, false },
-    ExportDescriptor{ "_wtoll", 2030U, ExportKind::Function, DocStatus::Undocumented, 26100U, 1, true, "", "GeneralExports", AbiSource::UcrtSdkHeader, 0, false },
+    ExportDescriptor{ "_wtoll", 2030U, ExportKind::Function, DocStatus::Documented, 26100U, 1, true, "", "GeneralExports", AbiSource::UcrtSdkHeader, 0, false },
     ExportDescriptor{ "_wtoll_l", 2031U, ExportKind::Function, DocStatus::Documented, 26100U, 2, true, "", "GeneralExports", AbiSource::UcrtSdkHeader, 0, false },
     ExportDescriptor{ "_wunlink", 2032U, ExportKind::Function, DocStatus::Undocumented, 26100U, 1, true, "", "GeneralExports", AbiSource::UcrtSdkHeader, 0, false },
     ExportDescriptor{ "_wutime32", 2033U, ExportKind::Function, DocStatus::Undocumented, 26100U, 2, true, "", "StdioAndLocale", AbiSource::UcrtSdkHeader, 0, false },
@@ -2094,10 +2094,10 @@ inline constexpr std::array<ExportDescriptor, 2484U> kExports{{
     ExportDescriptor{ "atanh", 2056U, ExportKind::Function, DocStatus::Documented, 26100U, 1, true, "", "Math", AbiSource::UcrtSdkHeader, 0, false },
     ExportDescriptor{ "atanhf", 2057U, ExportKind::Function, DocStatus::Documented, 26100U, 1, true, "", "Math", AbiSource::UcrtSdkHeader, 0, false },
     ExportDescriptor{ "atanhl", 2058U, ExportKind::Function, DocStatus::Documented, 26100U, 1, true, "", "Math", AbiSource::UcrtSdkHeader, 0, false },
-    ExportDescriptor{ "atof", 2059U, ExportKind::Function, DocStatus::Undocumented, 26100U, 1, true, "", "GeneralExports", AbiSource::UcrtSdkHeader, 0, false },
-    ExportDescriptor{ "atoi", 2060U, ExportKind::Function, DocStatus::Undocumented, 26100U, 1, true, "", "GeneralExports", AbiSource::UcrtSdkHeader, 0, false },
-    ExportDescriptor{ "atol", 2061U, ExportKind::Function, DocStatus::Undocumented, 26100U, 1, true, "", "GeneralExports", AbiSource::UcrtSdkHeader, 0, false },
-    ExportDescriptor{ "atoll", 2062U, ExportKind::Function, DocStatus::Undocumented, 26100U, 1, true, "", "GeneralExports", AbiSource::UcrtSdkHeader, 0, false },
+    ExportDescriptor{ "atof", 2059U, ExportKind::Function, DocStatus::Documented, 26100U, 1, true, "", "GeneralExports", AbiSource::UcrtSdkHeader, 0, false },
+    ExportDescriptor{ "atoi", 2060U, ExportKind::Function, DocStatus::Documented, 26100U, 1, true, "", "GeneralExports", AbiSource::UcrtSdkHeader, 0, false },
+    ExportDescriptor{ "atol", 2061U, ExportKind::Function, DocStatus::Documented, 26100U, 1, true, "", "GeneralExports", AbiSource::UcrtSdkHeader, 0, false },
+    ExportDescriptor{ "atoll", 2062U, ExportKind::Function, DocStatus::Documented, 26100U, 1, true, "", "GeneralExports", AbiSource::UcrtSdkHeader, 0, false },
     ExportDescriptor{ "bsearch", 2063U, ExportKind::Function, DocStatus::Undocumented, 26100U, 5, true, "", "StringAndMemory", AbiSource::PdbIpiVerified, 0, false },
     ExportDescriptor{ "bsearch_s", 2064U, ExportKind::Function, DocStatus::Undocumented, 26100U, 6, true, "", "StringAndMemory", AbiSource::PdbIpiVerified, 0, false },
     ExportDescriptor{ "btowc", 2065U, ExportKind::Function, DocStatus::Documented, 26100U, 1, true, "", "GeneralExports", AbiSource::UcrtSdkHeader, 0, false },
@@ -2439,17 +2439,17 @@ inline constexpr std::array<ExportDescriptor, 2484U> kExports{{
     ExportDescriptor{ "strrchr", 2401U, ExportKind::Function, DocStatus::Undocumented, 26100U, 2, true, "", "StringAndMemory", AbiSource::UcrtSdkHeader, 0, false },
     ExportDescriptor{ "strspn", 2402U, ExportKind::Function, DocStatus::Undocumented, 26100U, 2, true, "", "StringAndMemory", AbiSource::UcrtSdkHeader, 0, false },
     ExportDescriptor{ "strstr", 2403U, ExportKind::Function, DocStatus::Undocumented, 26100U, 2, true, "", "StringAndMemory", AbiSource::UcrtSdkHeader, 0, false },
-    ExportDescriptor{ "strtod", 2404U, ExportKind::Function, DocStatus::Undocumented, 26100U, 2, true, "", "StringAndMemory", AbiSource::UcrtSdkHeader, 0, false },
-    ExportDescriptor{ "strtof", 2405U, ExportKind::Function, DocStatus::Undocumented, 26100U, 2, true, "", "StringAndMemory", AbiSource::UcrtSdkHeader, 0, false },
-    ExportDescriptor{ "strtoimax", 2406U, ExportKind::Function, DocStatus::Undocumented, 26100U, 3, true, "", "StringAndMemory", AbiSource::UcrtSdkHeader, 0, false },
+    ExportDescriptor{ "strtod", 2404U, ExportKind::Function, DocStatus::Documented, 26100U, 2, true, "", "StringAndMemory", AbiSource::UcrtSdkHeader, 0, false },
+    ExportDescriptor{ "strtof", 2405U, ExportKind::Function, DocStatus::Documented, 26100U, 2, true, "", "StringAndMemory", AbiSource::UcrtSdkHeader, 0, false },
+    ExportDescriptor{ "strtoimax", 2406U, ExportKind::Function, DocStatus::Documented, 26100U, 3, true, "", "StringAndMemory", AbiSource::UcrtSdkHeader, 0, false },
     ExportDescriptor{ "strtok", 2407U, ExportKind::Function, DocStatus::Undocumented, 26100U, 2, true, "", "StringAndMemory", AbiSource::UcrtSdkHeader, 0, false },
     ExportDescriptor{ "strtok_s", 2408U, ExportKind::Function, DocStatus::Undocumented, 26100U, 3, true, "", "StringAndMemory", AbiSource::UcrtSdkHeader, 0, false },
     ExportDescriptor{ "strtol", 2409U, ExportKind::Function, DocStatus::Documented, 26100U, 3, true, "", "StringAndMemory", AbiSource::UcrtSdkHeader, 0, false },
-    ExportDescriptor{ "strtold", 2410U, ExportKind::Function, DocStatus::Undocumented, 26100U, 2, true, "", "StringAndMemory", AbiSource::UcrtSdkHeader, 0, false },
-    ExportDescriptor{ "strtoll", 2411U, ExportKind::Function, DocStatus::Undocumented, 26100U, 3, true, "", "StringAndMemory", AbiSource::UcrtSdkHeader, 0, false },
-    ExportDescriptor{ "strtoul", 2412U, ExportKind::Function, DocStatus::Undocumented, 26100U, 3, true, "", "StringAndMemory", AbiSource::UcrtSdkHeader, 0, false },
-    ExportDescriptor{ "strtoull", 2413U, ExportKind::Function, DocStatus::Undocumented, 26100U, 3, true, "", "StringAndMemory", AbiSource::UcrtSdkHeader, 0, false },
-    ExportDescriptor{ "strtoumax", 2414U, ExportKind::Function, DocStatus::Undocumented, 26100U, 3, true, "", "StringAndMemory", AbiSource::UcrtSdkHeader, 0, false },
+    ExportDescriptor{ "strtold", 2410U, ExportKind::Function, DocStatus::Documented, 26100U, 2, true, "", "StringAndMemory", AbiSource::UcrtSdkHeader, 0, false },
+    ExportDescriptor{ "strtoll", 2411U, ExportKind::Function, DocStatus::Documented, 26100U, 3, true, "", "StringAndMemory", AbiSource::UcrtSdkHeader, 0, false },
+    ExportDescriptor{ "strtoul", 2412U, ExportKind::Function, DocStatus::Documented, 26100U, 3, true, "", "StringAndMemory", AbiSource::UcrtSdkHeader, 0, false },
+    ExportDescriptor{ "strtoull", 2413U, ExportKind::Function, DocStatus::Documented, 26100U, 3, true, "", "StringAndMemory", AbiSource::UcrtSdkHeader, 0, false },
+    ExportDescriptor{ "strtoumax", 2414U, ExportKind::Function, DocStatus::Documented, 26100U, 3, true, "", "StringAndMemory", AbiSource::UcrtSdkHeader, 0, false },
     ExportDescriptor{ "strxfrm", 2415U, ExportKind::Function, DocStatus::Undocumented, 26100U, 3, true, "", "StringAndMemory", AbiSource::UcrtSdkHeader, 0, false },
     ExportDescriptor{ "system", 2416U, ExportKind::Function, DocStatus::Documented, 26100U, 1, true, "", "GeneralExports", AbiSource::UcrtSdkHeader, 0, false },
     ExportDescriptor{ "tan", 2417U, ExportKind::Function, DocStatus::Documented, 26100U, 1, true, "", "Math", AbiSource::UcrtSdkHeader, 0, false },
@@ -2499,19 +2499,19 @@ inline constexpr std::array<ExportDescriptor, 2484U> kExports{{
     ExportDescriptor{ "wcsrtombs_s", 2461U, ExportKind::Function, DocStatus::Undocumented, 26100U, 6, true, "", "StringAndMemory", AbiSource::PdbIpiVerified, 0, false },
     ExportDescriptor{ "wcsspn", 2462U, ExportKind::Function, DocStatus::Undocumented, 26100U, 2, true, "", "StringAndMemory", AbiSource::UcrtSdkHeader, 0, false },
     ExportDescriptor{ "wcsstr", 2463U, ExportKind::Function, DocStatus::Undocumented, 26100U, 2, true, "", "StringAndMemory", AbiSource::UcrtSdkHeader, 0, false },
-    ExportDescriptor{ "wcstod", 2464U, ExportKind::Function, DocStatus::Undocumented, 26100U, 2, true, "", "StringAndMemory", AbiSource::UcrtSdkHeader, 0, false },
-    ExportDescriptor{ "wcstof", 2465U, ExportKind::Function, DocStatus::Undocumented, 26100U, 2, true, "", "StringAndMemory", AbiSource::UcrtSdkHeader, 0, false },
-    ExportDescriptor{ "wcstoimax", 2466U, ExportKind::Function, DocStatus::Undocumented, 26100U, 3, true, "", "StringAndMemory", AbiSource::UcrtSdkHeader, 0, false },
+    ExportDescriptor{ "wcstod", 2464U, ExportKind::Function, DocStatus::Documented, 26100U, 2, true, "", "StringAndMemory", AbiSource::UcrtSdkHeader, 0, false },
+    ExportDescriptor{ "wcstof", 2465U, ExportKind::Function, DocStatus::Documented, 26100U, 2, true, "", "StringAndMemory", AbiSource::UcrtSdkHeader, 0, false },
+    ExportDescriptor{ "wcstoimax", 2466U, ExportKind::Function, DocStatus::Documented, 26100U, 3, true, "", "StringAndMemory", AbiSource::UcrtSdkHeader, 0, false },
     ExportDescriptor{ "wcstok", 2467U, ExportKind::Function, DocStatus::Undocumented, 26100U, 3, true, "", "StringAndMemory", AbiSource::UcrtSdkHeader, 0, false },
     ExportDescriptor{ "wcstok_s", 2468U, ExportKind::Function, DocStatus::Undocumented, 26100U, 3, true, "", "StringAndMemory", AbiSource::UcrtSdkHeader, 0, false },
-    ExportDescriptor{ "wcstol", 2469U, ExportKind::Function, DocStatus::Undocumented, 26100U, 3, true, "", "StringAndMemory", AbiSource::UcrtSdkHeader, 0, false },
-    ExportDescriptor{ "wcstold", 2470U, ExportKind::Function, DocStatus::Undocumented, 26100U, 2, true, "", "StringAndMemory", AbiSource::UcrtSdkHeader, 0, false },
-    ExportDescriptor{ "wcstoll", 2471U, ExportKind::Function, DocStatus::Undocumented, 26100U, 3, true, "", "StringAndMemory", AbiSource::UcrtSdkHeader, 0, false },
+    ExportDescriptor{ "wcstol", 2469U, ExportKind::Function, DocStatus::Documented, 26100U, 3, true, "", "StringAndMemory", AbiSource::UcrtSdkHeader, 0, false },
+    ExportDescriptor{ "wcstold", 2470U, ExportKind::Function, DocStatus::Documented, 26100U, 2, true, "", "StringAndMemory", AbiSource::UcrtSdkHeader, 0, false },
+    ExportDescriptor{ "wcstoll", 2471U, ExportKind::Function, DocStatus::Documented, 26100U, 3, true, "", "StringAndMemory", AbiSource::UcrtSdkHeader, 0, false },
     ExportDescriptor{ "wcstombs", 2472U, ExportKind::Function, DocStatus::Undocumented, 26100U, 3, true, "", "StringAndMemory", AbiSource::PdbIpiVerified, 0, false },
     ExportDescriptor{ "wcstombs_s", 2473U, ExportKind::Function, DocStatus::Undocumented, 26100U, 5, true, "", "StringAndMemory", AbiSource::UcrtSdkHeader, 0, false },
-    ExportDescriptor{ "wcstoul", 2474U, ExportKind::Function, DocStatus::Undocumented, 26100U, 3, true, "", "StringAndMemory", AbiSource::UcrtSdkHeader, 0, false },
-    ExportDescriptor{ "wcstoull", 2475U, ExportKind::Function, DocStatus::Undocumented, 26100U, 3, true, "", "StringAndMemory", AbiSource::UcrtSdkHeader, 0, false },
-    ExportDescriptor{ "wcstoumax", 2476U, ExportKind::Function, DocStatus::Undocumented, 26100U, 3, true, "", "StringAndMemory", AbiSource::UcrtSdkHeader, 0, false },
+    ExportDescriptor{ "wcstoul", 2474U, ExportKind::Function, DocStatus::Documented, 26100U, 3, true, "", "StringAndMemory", AbiSource::UcrtSdkHeader, 0, false },
+    ExportDescriptor{ "wcstoull", 2475U, ExportKind::Function, DocStatus::Documented, 26100U, 3, true, "", "StringAndMemory", AbiSource::UcrtSdkHeader, 0, false },
+    ExportDescriptor{ "wcstoumax", 2476U, ExportKind::Function, DocStatus::Documented, 26100U, 3, true, "", "StringAndMemory", AbiSource::UcrtSdkHeader, 0, false },
     ExportDescriptor{ "wcsxfrm", 2477U, ExportKind::Function, DocStatus::Undocumented, 26100U, 3, true, "", "StringAndMemory", AbiSource::UcrtSdkHeader, 0, false },
     ExportDescriptor{ "wctob", 2478U, ExportKind::Function, DocStatus::Documented, 26100U, 1, true, "", "GeneralExports", AbiSource::PdbIpiVerified, 0, false },
     ExportDescriptor{ "wctomb", 2479U, ExportKind::Function, DocStatus::Undocumented, 26100U, 2, true, "", "GeneralExports", AbiSource::PdbIpiVerified, 0, false },
@@ -4968,21 +4968,21 @@ using TFn_assert = void(__cdecl*)(const char* message, const char* file, std::ui
     (*fn)(message, file, line);
     return {};
 }
-/// @brief Dynamic wrapper for `_atodbl` (ord=153 | minBuild=26100 | abi=ucrt_sdk_header | syswow64Ret=0B).
-using TFn_atodbl = std::int32_t(__cdecl*)(void* result, char* string);
+/// @brief Converts a narrow decimal string to a double-precision value using the locale's decimal separator. Conversion uses the current CRT locale. (ord=153 | minBuild=26100 | abi=ucrt_sdk_header | syswow64Ret=0B)
+using TFn_atodbl = int(__cdecl*)(_CRT_DOUBLE* result, char* text);
 [[nodiscard]] inline std::expected<TFn_atodbl, LoadError> Resolve_atodbl() noexcept
 {
     static std::atomic<void*> s_cache{ nullptr };
     return ResolveLayerExportCached<TFn_atodbl>(s_cache, ModuleName, "_atodbl");
 }
-[[nodiscard]] inline std::expected<std::int32_t, LoadError> Invoke_atodbl(void* result, char* string) noexcept
+[[nodiscard]] inline std::expected<int, LoadError> Invoke_atodbl(_CRT_DOUBLE* result, char* text) noexcept
 {
     const auto fn = Resolve_atodbl();
     if (!fn)
     {
         return std::unexpected{ fn.error() };
     }
-    return (*fn)(result, string);
+    return (*fn)(result, text);
 }
 /// @brief Converts a narrow decimal string to a double-precision value using the locale's decimal separator. A null locale uses the current CRT setting. (ord=154 | minBuild=26100 | abi=ucrt_sdk_header | syswow64Ret=0B)
 using TFn_atodbl_l = int(__cdecl*)(_CRT_DOUBLE* result, char* text, _locale_t locale);
@@ -5016,21 +5016,21 @@ using TFn_atof_l = double(__cdecl*)(const char* text, _locale_t locale);
     }
     return (*fn)(text, locale);
 }
-/// @brief Dynamic wrapper for `_atoflt` (ord=156 | minBuild=26100 | abi=ucrt_sdk_header | syswow64Ret=0B).
-using TFn_atoflt = std::int32_t(__cdecl*)(void* result, const char* string);
+/// @brief Converts a narrow decimal string to a single-precision value using the locale's decimal separator. Conversion uses the current CRT locale. (ord=156 | minBuild=26100 | abi=ucrt_sdk_header | syswow64Ret=0B)
+using TFn_atoflt = int(__cdecl*)(_CRT_FLOAT* result, const char* text);
 [[nodiscard]] inline std::expected<TFn_atoflt, LoadError> Resolve_atoflt() noexcept
 {
     static std::atomic<void*> s_cache{ nullptr };
     return ResolveLayerExportCached<TFn_atoflt>(s_cache, ModuleName, "_atoflt");
 }
-[[nodiscard]] inline std::expected<std::int32_t, LoadError> Invoke_atoflt(void* result, const char* string) noexcept
+[[nodiscard]] inline std::expected<int, LoadError> Invoke_atoflt(_CRT_FLOAT* result, const char* text) noexcept
 {
     const auto fn = Resolve_atoflt();
     if (!fn)
     {
         return std::unexpected{ fn.error() };
     }
-    return (*fn)(result, string);
+    return (*fn)(result, text);
 }
 /// @brief Converts a narrow decimal string to a single-precision value using the locale's decimal separator. A null locale uses the current CRT setting. (ord=157 | minBuild=26100 | abi=ucrt_sdk_header | syswow64Ret=0B)
 using TFn_atoflt_l = int(__cdecl*)(_CRT_FLOAT* result, const char* text, _locale_t locale);
@@ -5048,21 +5048,21 @@ using TFn_atoflt_l = int(__cdecl*)(_CRT_FLOAT* result, const char* text, _locale
     }
     return (*fn)(result, text, locale);
 }
-/// @brief Dynamic wrapper for `_atoi64` (ord=158 | minBuild=26100 | abi=ucrt_sdk_header | syswow64Ret=0B).
-using TFn_atoi64 = std::int64_t(__cdecl*)(const char* string);
+/// @brief Converts the leading decimal integer in a narrow string to a signed 64-bit integer. Conversion uses the current CRT locale. (ord=158 | minBuild=26100 | abi=ucrt_sdk_header | syswow64Ret=0B)
+using TFn_atoi64 = std::int64_t(__cdecl*)(const char* text);
 [[nodiscard]] inline std::expected<TFn_atoi64, LoadError> Resolve_atoi64() noexcept
 {
     static std::atomic<void*> s_cache{ nullptr };
     return ResolveLayerExportCached<TFn_atoi64>(s_cache, ModuleName, "_atoi64");
 }
-[[nodiscard]] inline std::expected<std::int64_t, LoadError> Invoke_atoi64(const char* string) noexcept
+[[nodiscard]] inline std::expected<std::int64_t, LoadError> Invoke_atoi64(const char* text) noexcept
 {
     const auto fn = Resolve_atoi64();
     if (!fn)
     {
         return std::unexpected{ fn.error() };
     }
-    return (*fn)(string);
+    return (*fn)(text);
 }
 /// @brief Converts the leading decimal integer in a narrow string to a signed 64-bit integer. A null locale uses the current CRT setting. (ord=159 | minBuild=26100 | abi=ucrt_sdk_header | syswow64Ret=0B)
 using TFn_atoi64_l = std::int64_t(__cdecl*)(const char* text, _locale_t locale);
@@ -5112,21 +5112,21 @@ using TFn_atol_l = long(__cdecl*)(const char* text, _locale_t locale);
     }
     return (*fn)(text, locale);
 }
-/// @brief Dynamic wrapper for `_atoldbl` (ord=162 | minBuild=26100 | abi=ucrt_sdk_header | syswow64Ret=0B).
-using TFn_atoldbl = std::int32_t(__cdecl*)(void* result, char* string);
+/// @brief Converts a narrow decimal string to a extended-precision value using the locale's decimal separator. Conversion uses the current CRT locale. (ord=162 | minBuild=26100 | abi=ucrt_sdk_header | syswow64Ret=0B)
+using TFn_atoldbl = int(__cdecl*)(_LDOUBLE* result, char* text);
 [[nodiscard]] inline std::expected<TFn_atoldbl, LoadError> Resolve_atoldbl() noexcept
 {
     static std::atomic<void*> s_cache{ nullptr };
     return ResolveLayerExportCached<TFn_atoldbl>(s_cache, ModuleName, "_atoldbl");
 }
-[[nodiscard]] inline std::expected<std::int32_t, LoadError> Invoke_atoldbl(void* result, char* string) noexcept
+[[nodiscard]] inline std::expected<int, LoadError> Invoke_atoldbl(_LDOUBLE* result, char* text) noexcept
 {
     const auto fn = Resolve_atoldbl();
     if (!fn)
     {
         return std::unexpected{ fn.error() };
     }
-    return (*fn)(result, string);
+    return (*fn)(result, text);
 }
 /// @brief Converts a narrow decimal string to a extended-precision value using the locale's decimal separator. A null locale uses the current CRT setting. (ord=163 | minBuild=26100 | abi=ucrt_sdk_header | syswow64Ret=0B)
 using TFn_atoldbl_l = int(__cdecl*)(_LDOUBLE* result, char* text, _locale_t locale);
@@ -14480,21 +14480,21 @@ using TFn_o_aligned_recalloc = void*(__cdecl*)(void* block, std::size_t count, s
     }
     return (*fn)(block, count, size, alignment);
 }
-/// @brief Dynamic wrapper for `_o__atodbl` (ord=746 | minBuild=26100 | abi=ucrt_o_alias | syswow64Ret=0B).
-using TFn_o_atodbl = std::int32_t(__cdecl*)(void* result, char* string);
+/// @brief Converts a narrow decimal string to a double-precision value using the locale's decimal separator. Conversion uses the current CRT locale. The OneCore entry selects CRT state and dispatches to _atodbl on build 26340. (ord=746 | minBuild=26100 | abi=ucrt_o_alias | syswow64Ret=0B)
+using TFn_o_atodbl = int(__cdecl*)(_CRT_DOUBLE* result, char* text);
 [[nodiscard]] inline std::expected<TFn_o_atodbl, LoadError> Resolve_o_atodbl() noexcept
 {
     static std::atomic<void*> s_cache{ nullptr };
     return ResolveLayerExportCached<TFn_o_atodbl>(s_cache, ModuleName, "_o__atodbl");
 }
-[[nodiscard]] inline std::expected<std::int32_t, LoadError> Invoke_o_atodbl(void* result, char* string) noexcept
+[[nodiscard]] inline std::expected<int, LoadError> Invoke_o_atodbl(_CRT_DOUBLE* result, char* text) noexcept
 {
     const auto fn = Resolve_o_atodbl();
     if (!fn)
     {
         return std::unexpected{ fn.error() };
     }
-    return (*fn)(result, string);
+    return (*fn)(result, text);
 }
 /// @brief Converts a narrow decimal string to a double-precision value using the locale's decimal separator. A null locale uses the current CRT setting. The OneCore entry selects CRT state and dispatches to _atodbl_l on build 26340. (ord=747 | minBuild=26100 | abi=ucrt_o_alias | syswow64Ret=0B)
 using TFn_o_atodbl_l = int(__cdecl*)(_CRT_DOUBLE* result, char* text, _locale_t locale);
@@ -14528,21 +14528,21 @@ using TFn_o_atof_l = double(__cdecl*)(const char* text, _locale_t locale);
     }
     return (*fn)(text, locale);
 }
-/// @brief Dynamic wrapper for `_o__atoflt` (ord=749 | minBuild=26100 | abi=ucrt_o_alias | syswow64Ret=0B).
-using TFn_o_atoflt = std::int32_t(__cdecl*)(void* result, const char* string);
+/// @brief Converts a narrow decimal string to a single-precision value using the locale's decimal separator. Conversion uses the current CRT locale. The OneCore entry selects CRT state and dispatches to _atoflt on build 26340. (ord=749 | minBuild=26100 | abi=ucrt_o_alias | syswow64Ret=0B)
+using TFn_o_atoflt = int(__cdecl*)(_CRT_FLOAT* result, const char* text);
 [[nodiscard]] inline std::expected<TFn_o_atoflt, LoadError> Resolve_o_atoflt() noexcept
 {
     static std::atomic<void*> s_cache{ nullptr };
     return ResolveLayerExportCached<TFn_o_atoflt>(s_cache, ModuleName, "_o__atoflt");
 }
-[[nodiscard]] inline std::expected<std::int32_t, LoadError> Invoke_o_atoflt(void* result, const char* string) noexcept
+[[nodiscard]] inline std::expected<int, LoadError> Invoke_o_atoflt(_CRT_FLOAT* result, const char* text) noexcept
 {
     const auto fn = Resolve_o_atoflt();
     if (!fn)
     {
         return std::unexpected{ fn.error() };
     }
-    return (*fn)(result, string);
+    return (*fn)(result, text);
 }
 /// @brief Converts a narrow decimal string to a single-precision value using the locale's decimal separator. A null locale uses the current CRT setting. The OneCore entry selects CRT state and dispatches to _atoflt_l on build 26340. (ord=750 | minBuild=26100 | abi=ucrt_o_alias | syswow64Ret=0B)
 using TFn_o_atoflt_l = int(__cdecl*)(_CRT_FLOAT* result, const char* text, _locale_t locale);
@@ -14560,21 +14560,21 @@ using TFn_o_atoflt_l = int(__cdecl*)(_CRT_FLOAT* result, const char* text, _loca
     }
     return (*fn)(result, text, locale);
 }
-/// @brief Dynamic wrapper for `_o__atoi64` (ord=751 | minBuild=26100 | abi=ucrt_o_alias | syswow64Ret=0B).
-using TFn_o_atoi64 = std::int64_t(__cdecl*)(const char* string);
+/// @brief Converts the leading decimal integer in a narrow string to a signed 64-bit integer. Conversion uses the current CRT locale. The OneCore entry selects CRT state and dispatches to _atoi64 on build 26340. (ord=751 | minBuild=26100 | abi=ucrt_o_alias | syswow64Ret=0B)
+using TFn_o_atoi64 = std::int64_t(__cdecl*)(const char* text);
 [[nodiscard]] inline std::expected<TFn_o_atoi64, LoadError> Resolve_o_atoi64() noexcept
 {
     static std::atomic<void*> s_cache{ nullptr };
     return ResolveLayerExportCached<TFn_o_atoi64>(s_cache, ModuleName, "_o__atoi64");
 }
-[[nodiscard]] inline std::expected<std::int64_t, LoadError> Invoke_o_atoi64(const char* string) noexcept
+[[nodiscard]] inline std::expected<std::int64_t, LoadError> Invoke_o_atoi64(const char* text) noexcept
 {
     const auto fn = Resolve_o_atoi64();
     if (!fn)
     {
         return std::unexpected{ fn.error() };
     }
-    return (*fn)(string);
+    return (*fn)(text);
 }
 /// @brief Converts the leading decimal integer in a narrow string to a signed 64-bit integer. A null locale uses the current CRT setting. The OneCore entry selects CRT state and dispatches to _atoi64_l on build 26340. (ord=752 | minBuild=26100 | abi=ucrt_o_alias | syswow64Ret=0B)
 using TFn_o_atoi64_l = std::int64_t(__cdecl*)(const char* text, _locale_t locale);
@@ -14624,21 +14624,21 @@ using TFn_o_atol_l = long(__cdecl*)(const char* text, _locale_t locale);
     }
     return (*fn)(text, locale);
 }
-/// @brief Dynamic wrapper for `_o__atoldbl` (ord=755 | minBuild=26100 | abi=ucrt_o_alias | syswow64Ret=0B).
-using TFn_o_atoldbl = std::int32_t(__cdecl*)(void* result, char* string);
+/// @brief Converts a narrow decimal string to a extended-precision value using the locale's decimal separator. Conversion uses the current CRT locale. The OneCore entry selects CRT state and dispatches to _atoldbl on build 26340. (ord=755 | minBuild=26100 | abi=ucrt_o_alias | syswow64Ret=0B)
+using TFn_o_atoldbl = int(__cdecl*)(_LDOUBLE* result, char* text);
 [[nodiscard]] inline std::expected<TFn_o_atoldbl, LoadError> Resolve_o_atoldbl() noexcept
 {
     static std::atomic<void*> s_cache{ nullptr };
     return ResolveLayerExportCached<TFn_o_atoldbl>(s_cache, ModuleName, "_o__atoldbl");
 }
-[[nodiscard]] inline std::expected<std::int32_t, LoadError> Invoke_o_atoldbl(void* result, char* string) noexcept
+[[nodiscard]] inline std::expected<int, LoadError> Invoke_o_atoldbl(_LDOUBLE* result, char* text) noexcept
 {
     const auto fn = Resolve_o_atoldbl();
     if (!fn)
     {
         return std::unexpected{ fn.error() };
     }
-    return (*fn)(result, string);
+    return (*fn)(result, text);
 }
 /// @brief Converts a narrow decimal string to a extended-precision value using the locale's decimal separator. A null locale uses the current CRT setting. The OneCore entry selects CRT state and dispatches to _atoldbl_l on build 26340. (ord=756 | minBuild=26100 | abi=ucrt_o_alias | syswow64Ret=0B)
 using TFn_o_atoldbl_l = int(__cdecl*)(_LDOUBLE* result, char* text, _locale_t locale);
@@ -22949,21 +22949,21 @@ using TFn_o_strtof_l = float(__cdecl*)(const char* text, char** end, _locale_t l
     }
     return (*fn)(text, end, locale);
 }
-/// @brief Dynamic wrapper for `_o__strtoi64` (ord=1274 | minBuild=26100 | abi=ucrt_o_alias | syswow64Ret=0B).
-using TFn_o_strtoi64 = std::int64_t(__cdecl*)(const char* string, char** endPtr, std::int32_t radix);
+/// @brief Parses the leading number in a narrow string as a signed 64-bit integer. The radix selects the digit alphabet and optional base prefix. Conversion uses the current CRT locale. The OneCore entry selects CRT state and dispatches to _strtoi64 on build 26340. (ord=1274 | minBuild=26100 | abi=ucrt_o_alias | syswow64Ret=0B)
+using TFn_o_strtoi64 = std::int64_t(__cdecl*)(const char* text, char** end, int radix);
 [[nodiscard]] inline std::expected<TFn_o_strtoi64, LoadError> Resolve_o_strtoi64() noexcept
 {
     static std::atomic<void*> s_cache{ nullptr };
     return ResolveLayerExportCached<TFn_o_strtoi64>(s_cache, ModuleName, "_o__strtoi64");
 }
-[[nodiscard]] inline std::expected<std::int64_t, LoadError> Invoke_o_strtoi64(const char* string, char** endPtr, std::int32_t radix) noexcept
+[[nodiscard]] inline std::expected<std::int64_t, LoadError> Invoke_o_strtoi64(const char* text, char** end, int radix) noexcept
 {
     const auto fn = Resolve_o_strtoi64();
     if (!fn)
     {
         return std::unexpected{ fn.error() };
     }
-    return (*fn)(string, endPtr, radix);
+    return (*fn)(text, end, radix);
 }
 /// @brief Parses the leading number in a narrow string as a signed 64-bit integer. The radix selects the digit alphabet and optional base prefix. A null locale uses the current CRT setting. The OneCore entry selects CRT state and dispatches to _strtoi64_l on build 26340. (ord=1275 | minBuild=26100 | abi=ucrt_o_alias | syswow64Ret=0B)
 using TFn_o_strtoi64_l = std::int64_t(__cdecl*)(const char* text, char** end, int radix, _locale_t locale);
@@ -23029,21 +23029,21 @@ using TFn_o_strtoll_l = long long(__cdecl*)(const char* text, char** end, int ra
     }
     return (*fn)(text, end, radix, locale);
 }
-/// @brief Dynamic wrapper for `_o__strtoui64` (ord=1279 | minBuild=26100 | abi=ucrt_o_alias | syswow64Ret=0B).
-using TFn_o_strtoui64 = std::uint64_t(__cdecl*)(const char* string, char** endPtr, std::int32_t radix);
+/// @brief Parses the leading number in a narrow string as a unsigned 64-bit integer. The radix selects the digit alphabet and optional base prefix. Conversion uses the current CRT locale. The OneCore entry selects CRT state and dispatches to _strtoui64 on build 26340. (ord=1279 | minBuild=26100 | abi=ucrt_o_alias | syswow64Ret=0B)
+using TFn_o_strtoui64 = std::uint64_t(__cdecl*)(const char* text, char** end, int radix);
 [[nodiscard]] inline std::expected<TFn_o_strtoui64, LoadError> Resolve_o_strtoui64() noexcept
 {
     static std::atomic<void*> s_cache{ nullptr };
     return ResolveLayerExportCached<TFn_o_strtoui64>(s_cache, ModuleName, "_o__strtoui64");
 }
-[[nodiscard]] inline std::expected<std::uint64_t, LoadError> Invoke_o_strtoui64(const char* string, char** endPtr, std::int32_t radix) noexcept
+[[nodiscard]] inline std::expected<std::uint64_t, LoadError> Invoke_o_strtoui64(const char* text, char** end, int radix) noexcept
 {
     const auto fn = Resolve_o_strtoui64();
     if (!fn)
     {
         return std::unexpected{ fn.error() };
     }
-    return (*fn)(string, endPtr, radix);
+    return (*fn)(text, end, radix);
 }
 /// @brief Parses the leading number in a narrow string as a unsigned 64-bit integer. The radix selects the digit alphabet and optional base prefix. A null locale uses the current CRT setting. The OneCore entry selects CRT state and dispatches to _strtoui64_l on build 26340. (ord=1280 | minBuild=26100 | abi=ucrt_o_alias | syswow64Ret=0B)
 using TFn_o_strtoui64_l = std::uint64_t(__cdecl*)(const char* text, char** end, int radix, _locale_t locale);
@@ -24232,21 +24232,21 @@ using TFn_o_wcstof_l = float(__cdecl*)(const wchar_t* text, wchar_t** end, _loca
     }
     return (*fn)(text, end, locale);
 }
-/// @brief Dynamic wrapper for `_o__wcstoi64` (ord=1354 | minBuild=26100 | abi=ucrt_o_alias | syswow64Ret=0B).
-using TFn_o_wcstoi64 = std::int64_t(__cdecl*)(const wchar_t* string, wchar_t** endPtr, std::int32_t radix);
+/// @brief Parses the leading number in a wide string as a signed 64-bit integer. The radix selects the digit alphabet and optional base prefix. Conversion uses the current CRT locale. The OneCore entry selects CRT state and dispatches to _wcstoi64 on build 26340. (ord=1354 | minBuild=26100 | abi=ucrt_o_alias | syswow64Ret=0B)
+using TFn_o_wcstoi64 = std::int64_t(__cdecl*)(const wchar_t* text, wchar_t** end, int radix);
 [[nodiscard]] inline std::expected<TFn_o_wcstoi64, LoadError> Resolve_o_wcstoi64() noexcept
 {
     static std::atomic<void*> s_cache{ nullptr };
     return ResolveLayerExportCached<TFn_o_wcstoi64>(s_cache, ModuleName, "_o__wcstoi64");
 }
-[[nodiscard]] inline std::expected<std::int64_t, LoadError> Invoke_o_wcstoi64(const wchar_t* string, wchar_t** endPtr, std::int32_t radix) noexcept
+[[nodiscard]] inline std::expected<std::int64_t, LoadError> Invoke_o_wcstoi64(const wchar_t* text, wchar_t** end, int radix) noexcept
 {
     const auto fn = Resolve_o_wcstoi64();
     if (!fn)
     {
         return std::unexpected{ fn.error() };
     }
-    return (*fn)(string, endPtr, radix);
+    return (*fn)(text, end, radix);
 }
 /// @brief Parses the leading number in a wide string as a signed 64-bit integer. The radix selects the digit alphabet and optional base prefix. A null locale uses the current CRT setting. The OneCore entry selects CRT state and dispatches to _wcstoi64_l on build 26340. (ord=1355 | minBuild=26100 | abi=ucrt_o_alias | syswow64Ret=0B)
 using TFn_o_wcstoi64_l = std::int64_t(__cdecl*)(const wchar_t* text, wchar_t** end, int radix, _locale_t locale);
@@ -24344,21 +24344,21 @@ using TFn_o_wcstombs_s_l = errno_t(__cdecl*)(std::size_t* converted, char* desti
     }
     return (*fn)(converted, destination, capacity, source, limit, locale);
 }
-/// @brief Dynamic wrapper for `_o__wcstoui64` (ord=1361 | minBuild=26100 | abi=ucrt_o_alias | syswow64Ret=0B).
-using TFn_o_wcstoui64 = std::uint64_t(__cdecl*)(const wchar_t* string, wchar_t** endPtr, std::int32_t radix);
+/// @brief Parses the leading number in a wide string as a unsigned 64-bit integer. The radix selects the digit alphabet and optional base prefix. Conversion uses the current CRT locale. The OneCore entry selects CRT state and dispatches to _wcstoui64 on build 26340. (ord=1361 | minBuild=26100 | abi=ucrt_o_alias | syswow64Ret=0B)
+using TFn_o_wcstoui64 = std::uint64_t(__cdecl*)(const wchar_t* text, wchar_t** end, int radix);
 [[nodiscard]] inline std::expected<TFn_o_wcstoui64, LoadError> Resolve_o_wcstoui64() noexcept
 {
     static std::atomic<void*> s_cache{ nullptr };
     return ResolveLayerExportCached<TFn_o_wcstoui64>(s_cache, ModuleName, "_o__wcstoui64");
 }
-[[nodiscard]] inline std::expected<std::uint64_t, LoadError> Invoke_o_wcstoui64(const wchar_t* string, wchar_t** endPtr, std::int32_t radix) noexcept
+[[nodiscard]] inline std::expected<std::uint64_t, LoadError> Invoke_o_wcstoui64(const wchar_t* text, wchar_t** end, int radix) noexcept
 {
     const auto fn = Resolve_o_wcstoui64();
     if (!fn)
     {
         return std::unexpected{ fn.error() };
     }
-    return (*fn)(string, endPtr, radix);
+    return (*fn)(text, end, radix);
 }
 /// @brief Parses the leading number in a wide string as a unsigned 64-bit integer. The radix selects the digit alphabet and optional base prefix. A null locale uses the current CRT setting. The OneCore entry selects CRT state and dispatches to _wcstoui64_l on build 26340. (ord=1362 | minBuild=26100 | abi=ucrt_o_alias | syswow64Ret=0B)
 using TFn_o_wcstoui64_l = std::uint64_t(__cdecl*)(const wchar_t* text, wchar_t** end, int radix, _locale_t locale);
@@ -25516,21 +25516,21 @@ using TFn_o_wtmpnam_s = std::int32_t(__cdecl*)(wchar_t* buffer, std::size_t buff
     }
     return (*fn)(buffer, bufferCount);
 }
-/// @brief Dynamic wrapper for `_o__wtof` (ord=1434 | minBuild=26100 | abi=ucrt_o_alias | syswow64Ret=0B).
-using TFn_o_wtof = double(__cdecl*)(const wchar_t* string);
+/// @brief Converts the leading floating-point number in a wide string to a double. Conversion uses the current CRT locale. The OneCore entry selects CRT state and dispatches to _wtof on build 26340. (ord=1434 | minBuild=26100 | abi=ucrt_o_alias | syswow64Ret=0B)
+using TFn_o_wtof = double(__cdecl*)(const wchar_t* text);
 [[nodiscard]] inline std::expected<TFn_o_wtof, LoadError> Resolve_o_wtof() noexcept
 {
     static std::atomic<void*> s_cache{ nullptr };
     return ResolveLayerExportCached<TFn_o_wtof>(s_cache, ModuleName, "_o__wtof");
 }
-[[nodiscard]] inline std::expected<double, LoadError> Invoke_o_wtof(const wchar_t* string) noexcept
+[[nodiscard]] inline std::expected<double, LoadError> Invoke_o_wtof(const wchar_t* text) noexcept
 {
     const auto fn = Resolve_o_wtof();
     if (!fn)
     {
         return std::unexpected{ fn.error() };
     }
-    return (*fn)(string);
+    return (*fn)(text);
 }
 /// @brief Converts the leading floating-point number in a wide string to a double. A null locale uses the current CRT setting. The OneCore entry selects CRT state and dispatches to _wtof_l on build 26340. (ord=1435 | minBuild=26100 | abi=ucrt_o_alias | syswow64Ret=0B)
 using TFn_o_wtof_l = double(__cdecl*)(const wchar_t* text, _locale_t locale);
@@ -25548,37 +25548,37 @@ using TFn_o_wtof_l = double(__cdecl*)(const wchar_t* text, _locale_t locale);
     }
     return (*fn)(text, locale);
 }
-/// @brief Dynamic wrapper for `_o__wtoi` (ord=1436 | minBuild=26100 | abi=ucrt_o_alias | syswow64Ret=0B).
-using TFn_o_wtoi = std::int32_t(__cdecl*)(const wchar_t* string);
+/// @brief Converts the leading decimal integer in a wide string to an int. Conversion uses the current CRT locale. The OneCore entry selects CRT state and dispatches to _wtoi on build 26340. (ord=1436 | minBuild=26100 | abi=ucrt_o_alias | syswow64Ret=0B)
+using TFn_o_wtoi = int(__cdecl*)(const wchar_t* text);
 [[nodiscard]] inline std::expected<TFn_o_wtoi, LoadError> Resolve_o_wtoi() noexcept
 {
     static std::atomic<void*> s_cache{ nullptr };
     return ResolveLayerExportCached<TFn_o_wtoi>(s_cache, ModuleName, "_o__wtoi");
 }
-[[nodiscard]] inline std::expected<std::int32_t, LoadError> Invoke_o_wtoi(const wchar_t* string) noexcept
+[[nodiscard]] inline std::expected<int, LoadError> Invoke_o_wtoi(const wchar_t* text) noexcept
 {
     const auto fn = Resolve_o_wtoi();
     if (!fn)
     {
         return std::unexpected{ fn.error() };
     }
-    return (*fn)(string);
+    return (*fn)(text);
 }
-/// @brief Dynamic wrapper for `_o__wtoi64` (ord=1437 | minBuild=26100 | abi=ucrt_o_alias | syswow64Ret=0B).
-using TFn_o_wtoi64 = std::int64_t(__cdecl*)(const wchar_t* string);
+/// @brief Converts the leading decimal integer in a wide string to a signed 64-bit integer. Conversion uses the current CRT locale. The OneCore entry selects CRT state and dispatches to _wtoi64 on build 26340. (ord=1437 | minBuild=26100 | abi=ucrt_o_alias | syswow64Ret=0B)
+using TFn_o_wtoi64 = std::int64_t(__cdecl*)(const wchar_t* text);
 [[nodiscard]] inline std::expected<TFn_o_wtoi64, LoadError> Resolve_o_wtoi64() noexcept
 {
     static std::atomic<void*> s_cache{ nullptr };
     return ResolveLayerExportCached<TFn_o_wtoi64>(s_cache, ModuleName, "_o__wtoi64");
 }
-[[nodiscard]] inline std::expected<std::int64_t, LoadError> Invoke_o_wtoi64(const wchar_t* string) noexcept
+[[nodiscard]] inline std::expected<std::int64_t, LoadError> Invoke_o_wtoi64(const wchar_t* text) noexcept
 {
     const auto fn = Resolve_o_wtoi64();
     if (!fn)
     {
         return std::unexpected{ fn.error() };
     }
-    return (*fn)(string);
+    return (*fn)(text);
 }
 /// @brief Converts the leading decimal integer in a wide string to a signed 64-bit integer. A null locale uses the current CRT setting. The OneCore entry selects CRT state and dispatches to _wtoi64_l on build 26340. (ord=1438 | minBuild=26100 | abi=ucrt_o_alias | syswow64Ret=0B)
 using TFn_o_wtoi64_l = std::int64_t(__cdecl*)(const wchar_t* text, _locale_t locale);
@@ -25612,21 +25612,21 @@ using TFn_o_wtoi_l = int(__cdecl*)(const wchar_t* text, _locale_t locale);
     }
     return (*fn)(text, locale);
 }
-/// @brief Dynamic wrapper for `_o__wtol` (ord=1440 | minBuild=26100 | abi=ucrt_o_alias | syswow64Ret=0B).
-using TFn_o_wtol = std::int32_t(__cdecl*)(const wchar_t* string);
+/// @brief Converts the leading decimal integer in a wide string to a long. Conversion uses the current CRT locale. The OneCore entry selects CRT state and dispatches to _wtol on build 26340. (ord=1440 | minBuild=26100 | abi=ucrt_o_alias | syswow64Ret=0B)
+using TFn_o_wtol = long(__cdecl*)(const wchar_t* text);
 [[nodiscard]] inline std::expected<TFn_o_wtol, LoadError> Resolve_o_wtol() noexcept
 {
     static std::atomic<void*> s_cache{ nullptr };
     return ResolveLayerExportCached<TFn_o_wtol>(s_cache, ModuleName, "_o__wtol");
 }
-[[nodiscard]] inline std::expected<std::int32_t, LoadError> Invoke_o_wtol(const wchar_t* string) noexcept
+[[nodiscard]] inline std::expected<long, LoadError> Invoke_o_wtol(const wchar_t* text) noexcept
 {
     const auto fn = Resolve_o_wtol();
     if (!fn)
     {
         return std::unexpected{ fn.error() };
     }
-    return (*fn)(string);
+    return (*fn)(text);
 }
 /// @brief Converts the leading decimal integer in a wide string to a long. A null locale uses the current CRT setting. The OneCore entry selects CRT state and dispatches to _wtol_l on build 26340. (ord=1441 | minBuild=26100 | abi=ucrt_o_alias | syswow64Ret=0B)
 using TFn_o_wtol_l = long(__cdecl*)(const wchar_t* text, _locale_t locale);
@@ -25644,21 +25644,21 @@ using TFn_o_wtol_l = long(__cdecl*)(const wchar_t* text, _locale_t locale);
     }
     return (*fn)(text, locale);
 }
-/// @brief Dynamic wrapper for `_o__wtoll` (ord=1442 | minBuild=26100 | abi=ucrt_o_alias | syswow64Ret=0B).
-using TFn_o_wtoll = std::int64_t(__cdecl*)(const wchar_t* string);
+/// @brief Converts the leading decimal integer in a wide string to a long long. Conversion uses the current CRT locale. The OneCore entry selects CRT state and dispatches to _wtoll on build 26340. (ord=1442 | minBuild=26100 | abi=ucrt_o_alias | syswow64Ret=0B)
+using TFn_o_wtoll = long long(__cdecl*)(const wchar_t* text);
 [[nodiscard]] inline std::expected<TFn_o_wtoll, LoadError> Resolve_o_wtoll() noexcept
 {
     static std::atomic<void*> s_cache{ nullptr };
     return ResolveLayerExportCached<TFn_o_wtoll>(s_cache, ModuleName, "_o__wtoll");
 }
-[[nodiscard]] inline std::expected<std::int64_t, LoadError> Invoke_o_wtoll(const wchar_t* string) noexcept
+[[nodiscard]] inline std::expected<long long, LoadError> Invoke_o_wtoll(const wchar_t* text) noexcept
 {
     const auto fn = Resolve_o_wtoll();
     if (!fn)
     {
         return std::unexpected{ fn.error() };
     }
-    return (*fn)(string);
+    return (*fn)(text);
 }
 /// @brief Converts the leading decimal integer in a wide string to a long long. A null locale uses the current CRT setting. The OneCore entry selects CRT state and dispatches to _wtoll_l on build 26340. (ord=1443 | minBuild=26100 | abi=ucrt_o_alias | syswow64Ret=0B)
 using TFn_o_wtoll_l = long long(__cdecl*)(const wchar_t* text, _locale_t locale);
@@ -26093,69 +26093,69 @@ using TFn_o_atanhl = double(__cdecl*)(double hyperbolicTangent);
     }
     return (*fn)(hyperbolicTangent);
 }
-/// @brief Dynamic wrapper for `_o_atof` (ord=1470 | minBuild=26100 | abi=ucrt_o_alias | syswow64Ret=0B).
-using TFn_o_atof = double(__cdecl*)(const char* string);
+/// @brief Converts the leading floating-point number in a narrow string to a double. Conversion uses the current CRT locale. The OneCore entry selects CRT state and dispatches to atof on build 26340. (ord=1470 | minBuild=26100 | abi=ucrt_o_alias | syswow64Ret=0B)
+using TFn_o_atof = double(__cdecl*)(const char* text);
 [[nodiscard]] inline std::expected<TFn_o_atof, LoadError> Resolve_o_atof() noexcept
 {
     static std::atomic<void*> s_cache{ nullptr };
     return ResolveLayerExportCached<TFn_o_atof>(s_cache, ModuleName, "_o_atof");
 }
-[[nodiscard]] inline std::expected<double, LoadError> Invoke_o_atof(const char* string) noexcept
+[[nodiscard]] inline std::expected<double, LoadError> Invoke_o_atof(const char* text) noexcept
 {
     const auto fn = Resolve_o_atof();
     if (!fn)
     {
         return std::unexpected{ fn.error() };
     }
-    return (*fn)(string);
+    return (*fn)(text);
 }
-/// @brief Dynamic wrapper for `_o_atoi` (ord=1471 | minBuild=26100 | abi=ucrt_o_alias | syswow64Ret=0B).
-using TFn_o_atoi = std::int32_t(__cdecl*)(const char* string);
+/// @brief Converts the leading decimal integer in a narrow string to an int. Conversion uses the current CRT locale. The OneCore entry selects CRT state and dispatches to atoi on build 26340. (ord=1471 | minBuild=26100 | abi=ucrt_o_alias | syswow64Ret=0B)
+using TFn_o_atoi = int(__cdecl*)(const char* text);
 [[nodiscard]] inline std::expected<TFn_o_atoi, LoadError> Resolve_o_atoi() noexcept
 {
     static std::atomic<void*> s_cache{ nullptr };
     return ResolveLayerExportCached<TFn_o_atoi>(s_cache, ModuleName, "_o_atoi");
 }
-[[nodiscard]] inline std::expected<std::int32_t, LoadError> Invoke_o_atoi(const char* string) noexcept
+[[nodiscard]] inline std::expected<int, LoadError> Invoke_o_atoi(const char* text) noexcept
 {
     const auto fn = Resolve_o_atoi();
     if (!fn)
     {
         return std::unexpected{ fn.error() };
     }
-    return (*fn)(string);
+    return (*fn)(text);
 }
-/// @brief Dynamic wrapper for `_o_atol` (ord=1472 | minBuild=26100 | abi=ucrt_o_alias | syswow64Ret=0B).
-using TFn_o_atol = std::int32_t(__cdecl*)(const char* string);
+/// @brief Converts the leading decimal integer in a narrow string to a long. Conversion uses the current CRT locale. The OneCore entry selects CRT state and dispatches to atol on build 26340. (ord=1472 | minBuild=26100 | abi=ucrt_o_alias | syswow64Ret=0B)
+using TFn_o_atol = long(__cdecl*)(const char* text);
 [[nodiscard]] inline std::expected<TFn_o_atol, LoadError> Resolve_o_atol() noexcept
 {
     static std::atomic<void*> s_cache{ nullptr };
     return ResolveLayerExportCached<TFn_o_atol>(s_cache, ModuleName, "_o_atol");
 }
-[[nodiscard]] inline std::expected<std::int32_t, LoadError> Invoke_o_atol(const char* string) noexcept
+[[nodiscard]] inline std::expected<long, LoadError> Invoke_o_atol(const char* text) noexcept
 {
     const auto fn = Resolve_o_atol();
     if (!fn)
     {
         return std::unexpected{ fn.error() };
     }
-    return (*fn)(string);
+    return (*fn)(text);
 }
-/// @brief Dynamic wrapper for `_o_atoll` (ord=1473 | minBuild=26100 | abi=ucrt_o_alias | syswow64Ret=0B).
-using TFn_o_atoll = std::int64_t(__cdecl*)(const char* string);
+/// @brief Converts the leading decimal integer in a narrow string to a long long. Conversion uses the current CRT locale. The OneCore entry selects CRT state and dispatches to atoll on build 26340. (ord=1473 | minBuild=26100 | abi=ucrt_o_alias | syswow64Ret=0B)
+using TFn_o_atoll = long long(__cdecl*)(const char* text);
 [[nodiscard]] inline std::expected<TFn_o_atoll, LoadError> Resolve_o_atoll() noexcept
 {
     static std::atomic<void*> s_cache{ nullptr };
     return ResolveLayerExportCached<TFn_o_atoll>(s_cache, ModuleName, "_o_atoll");
 }
-[[nodiscard]] inline std::expected<std::int64_t, LoadError> Invoke_o_atoll(const char* string) noexcept
+[[nodiscard]] inline std::expected<long long, LoadError> Invoke_o_atoll(const char* text) noexcept
 {
     const auto fn = Resolve_o_atoll();
     if (!fn)
     {
         return std::unexpected{ fn.error() };
     }
-    return (*fn)(string);
+    return (*fn)(text);
 }
 /// @brief Official Microsoft Build 26340 PDB LF_FUNC_ID (ucrtbased.pdb). (ord=1474 | minBuild=26100 | abi=pdb_ipi_verified | syswow64Ret=0B)
 using TFn_o_bsearch = void*(__cdecl*)(const void* key, const void* base, std::size_t numOfElements, std::size_t sizeOfElements, void* compareFunction);
@@ -29461,37 +29461,37 @@ using TFn_o_strncpy_s = std::int32_t(__cdecl*)(char* destination, std::size_t si
     }
     return (*fn)(destination, sizeInBytes, source, maxCount);
 }
-/// @brief Dynamic wrapper for `_o_strtod` (ord=1680 | minBuild=26100 | abi=ucrt_o_alias | syswow64Ret=0B).
-using TFn_o_strtod = double(__cdecl*)(const char* string, char** endPtr);
+/// @brief Parses the leading number in a narrow string as a double. The locale supplies the decimal separator. Conversion uses the current CRT locale. The OneCore entry selects CRT state and dispatches to strtod on build 26340. (ord=1680 | minBuild=26100 | abi=ucrt_o_alias | syswow64Ret=0B)
+using TFn_o_strtod = double(__cdecl*)(const char* text, char** end);
 [[nodiscard]] inline std::expected<TFn_o_strtod, LoadError> Resolve_o_strtod() noexcept
 {
     static std::atomic<void*> s_cache{ nullptr };
     return ResolveLayerExportCached<TFn_o_strtod>(s_cache, ModuleName, "_o_strtod");
 }
-[[nodiscard]] inline std::expected<double, LoadError> Invoke_o_strtod(const char* string, char** endPtr) noexcept
+[[nodiscard]] inline std::expected<double, LoadError> Invoke_o_strtod(const char* text, char** end) noexcept
 {
     const auto fn = Resolve_o_strtod();
     if (!fn)
     {
         return std::unexpected{ fn.error() };
     }
-    return (*fn)(string, endPtr);
+    return (*fn)(text, end);
 }
-/// @brief Dynamic wrapper for `_o_strtof` (ord=1681 | minBuild=26100 | abi=ucrt_o_alias | syswow64Ret=0B).
-using TFn_o_strtof = float(__cdecl*)(const char* string, char** endPtr);
+/// @brief Parses the leading number in a narrow string as a float. The locale supplies the decimal separator. Conversion uses the current CRT locale. The OneCore entry selects CRT state and dispatches to strtof on build 26340. (ord=1681 | minBuild=26100 | abi=ucrt_o_alias | syswow64Ret=0B)
+using TFn_o_strtof = float(__cdecl*)(const char* text, char** end);
 [[nodiscard]] inline std::expected<TFn_o_strtof, LoadError> Resolve_o_strtof() noexcept
 {
     static std::atomic<void*> s_cache{ nullptr };
     return ResolveLayerExportCached<TFn_o_strtof>(s_cache, ModuleName, "_o_strtof");
 }
-[[nodiscard]] inline std::expected<float, LoadError> Invoke_o_strtof(const char* string, char** endPtr) noexcept
+[[nodiscard]] inline std::expected<float, LoadError> Invoke_o_strtof(const char* text, char** end) noexcept
 {
     const auto fn = Resolve_o_strtof();
     if (!fn)
     {
         return std::unexpected{ fn.error() };
     }
-    return (*fn)(string, endPtr);
+    return (*fn)(text, end);
 }
 /// @brief Dynamic wrapper for `_o_strtok` (ord=1682 | minBuild=26100 | abi=ucrt_o_alias | syswow64Ret=0B).
 using TFn_o_strtok = char*(__cdecl*)(char* string, const char* delimiter);
@@ -29525,85 +29525,85 @@ using TFn_o_strtok_s = char*(__cdecl*)(char* string, const char* delimiter, char
     }
     return (*fn)(string, delimiter, context);
 }
-/// @brief Dynamic wrapper for `_o_strtol` (ord=1684 | minBuild=26100 | abi=ucrt_o_alias | syswow64Ret=0B).
-using TFn_o_strtol = std::int32_t(__cdecl*)(const char* string, char** endPtr, std::int32_t radix);
+/// @brief Parses the leading number in a narrow string as a signed long. The radix selects the digit alphabet and optional base prefix. Conversion uses the current CRT locale. The OneCore entry selects CRT state and dispatches to strtol on build 26340. (ord=1684 | minBuild=26100 | abi=ucrt_o_alias | syswow64Ret=0B)
+using TFn_o_strtol = long(__cdecl*)(const char* text, char** end, int radix);
 [[nodiscard]] inline std::expected<TFn_o_strtol, LoadError> Resolve_o_strtol() noexcept
 {
     static std::atomic<void*> s_cache{ nullptr };
     return ResolveLayerExportCached<TFn_o_strtol>(s_cache, ModuleName, "_o_strtol");
 }
-[[nodiscard]] inline std::expected<std::int32_t, LoadError> Invoke_o_strtol(const char* string, char** endPtr, std::int32_t radix) noexcept
+[[nodiscard]] inline std::expected<long, LoadError> Invoke_o_strtol(const char* text, char** end, int radix) noexcept
 {
     const auto fn = Resolve_o_strtol();
     if (!fn)
     {
         return std::unexpected{ fn.error() };
     }
-    return (*fn)(string, endPtr, radix);
+    return (*fn)(text, end, radix);
 }
-/// @brief Dynamic wrapper for `_o_strtold` (ord=1685 | minBuild=26100 | abi=ucrt_o_alias | syswow64Ret=0B).
-using TFn_o_strtold = double(__cdecl*)(const char* string, char** endPtr);
+/// @brief Parses the leading number in a narrow string as a long double. The locale supplies the decimal separator. Conversion uses the current CRT locale. The OneCore entry selects CRT state and dispatches to strtold on build 26340. (ord=1685 | minBuild=26100 | abi=ucrt_o_alias | syswow64Ret=0B)
+using TFn_o_strtold = long double(__cdecl*)(const char* text, char** end);
 [[nodiscard]] inline std::expected<TFn_o_strtold, LoadError> Resolve_o_strtold() noexcept
 {
     static std::atomic<void*> s_cache{ nullptr };
     return ResolveLayerExportCached<TFn_o_strtold>(s_cache, ModuleName, "_o_strtold");
 }
-[[nodiscard]] inline std::expected<double, LoadError> Invoke_o_strtold(const char* string, char** endPtr) noexcept
+[[nodiscard]] inline std::expected<long double, LoadError> Invoke_o_strtold(const char* text, char** end) noexcept
 {
     const auto fn = Resolve_o_strtold();
     if (!fn)
     {
         return std::unexpected{ fn.error() };
     }
-    return (*fn)(string, endPtr);
+    return (*fn)(text, end);
 }
-/// @brief Dynamic wrapper for `_o_strtoll` (ord=1686 | minBuild=26100 | abi=ucrt_o_alias | syswow64Ret=0B).
-using TFn_o_strtoll = std::int64_t(__cdecl*)(const char* string, char** endPtr, std::int32_t radix);
+/// @brief Parses the leading number in a narrow string as a signed long long. The radix selects the digit alphabet and optional base prefix. Conversion uses the current CRT locale. The OneCore entry selects CRT state and dispatches to strtoll on build 26340. (ord=1686 | minBuild=26100 | abi=ucrt_o_alias | syswow64Ret=0B)
+using TFn_o_strtoll = long long(__cdecl*)(const char* text, char** end, int radix);
 [[nodiscard]] inline std::expected<TFn_o_strtoll, LoadError> Resolve_o_strtoll() noexcept
 {
     static std::atomic<void*> s_cache{ nullptr };
     return ResolveLayerExportCached<TFn_o_strtoll>(s_cache, ModuleName, "_o_strtoll");
 }
-[[nodiscard]] inline std::expected<std::int64_t, LoadError> Invoke_o_strtoll(const char* string, char** endPtr, std::int32_t radix) noexcept
+[[nodiscard]] inline std::expected<long long, LoadError> Invoke_o_strtoll(const char* text, char** end, int radix) noexcept
 {
     const auto fn = Resolve_o_strtoll();
     if (!fn)
     {
         return std::unexpected{ fn.error() };
     }
-    return (*fn)(string, endPtr, radix);
+    return (*fn)(text, end, radix);
 }
-/// @brief Dynamic wrapper for `_o_strtoul` (ord=1687 | minBuild=26100 | abi=ucrt_o_alias | syswow64Ret=0B).
-using TFn_o_strtoul = std::uint32_t(__cdecl*)(const char* string, char** endPtr, std::int32_t radix);
+/// @brief Parses the leading number in a narrow string as a unsigned long. The radix selects the digit alphabet and optional base prefix. Conversion uses the current CRT locale. The OneCore entry selects CRT state and dispatches to strtoul on build 26340. (ord=1687 | minBuild=26100 | abi=ucrt_o_alias | syswow64Ret=0B)
+using TFn_o_strtoul = unsigned long(__cdecl*)(const char* text, char** end, int radix);
 [[nodiscard]] inline std::expected<TFn_o_strtoul, LoadError> Resolve_o_strtoul() noexcept
 {
     static std::atomic<void*> s_cache{ nullptr };
     return ResolveLayerExportCached<TFn_o_strtoul>(s_cache, ModuleName, "_o_strtoul");
 }
-[[nodiscard]] inline std::expected<std::uint32_t, LoadError> Invoke_o_strtoul(const char* string, char** endPtr, std::int32_t radix) noexcept
+[[nodiscard]] inline std::expected<unsigned long, LoadError> Invoke_o_strtoul(const char* text, char** end, int radix) noexcept
 {
     const auto fn = Resolve_o_strtoul();
     if (!fn)
     {
         return std::unexpected{ fn.error() };
     }
-    return (*fn)(string, endPtr, radix);
+    return (*fn)(text, end, radix);
 }
-/// @brief Dynamic wrapper for `_o_strtoull` (ord=1688 | minBuild=26100 | abi=ucrt_o_alias | syswow64Ret=0B).
-using TFn_o_strtoull = std::uint64_t(__cdecl*)(const char* string, char** endPtr, std::int32_t radix);
+/// @brief Parses the leading number in a narrow string as a unsigned long long. The radix selects the digit alphabet and optional base prefix. Conversion uses the current CRT locale. The OneCore entry selects CRT state and dispatches to strtoull on build 26340. (ord=1688 | minBuild=26100 | abi=ucrt_o_alias | syswow64Ret=0B)
+using TFn_o_strtoull = unsigned long long(__cdecl*)(const char* text, char** end, int radix);
 [[nodiscard]] inline std::expected<TFn_o_strtoull, LoadError> Resolve_o_strtoull() noexcept
 {
     static std::atomic<void*> s_cache{ nullptr };
     return ResolveLayerExportCached<TFn_o_strtoull>(s_cache, ModuleName, "_o_strtoull");
 }
-[[nodiscard]] inline std::expected<std::uint64_t, LoadError> Invoke_o_strtoull(const char* string, char** endPtr, std::int32_t radix) noexcept
+[[nodiscard]] inline std::expected<unsigned long long, LoadError> Invoke_o_strtoull(const char* text, char** end, int radix) noexcept
 {
     const auto fn = Resolve_o_strtoull();
     if (!fn)
     {
         return std::unexpected{ fn.error() };
     }
-    return (*fn)(string, endPtr, radix);
+    return (*fn)(text, end, radix);
 }
 /// @brief Dynamic wrapper for `_o_system` (ord=1689 | minBuild=26100 | abi=ucrt_o_alias | syswow64Ret=0B).
 using TFn_o_system = std::int32_t(__cdecl*)(const char* command);
@@ -30054,37 +30054,37 @@ using TFn_o_wcsrtombs_s = std::int32_t(__cdecl*)(std::size_t* retval, char* buff
     }
     return (*fn)(retval, buffer, sizeInBytes, src, size, mbstatet);
 }
-/// @brief Dynamic wrapper for `_o_wcstod` (ord=1717 | minBuild=26100 | abi=ucrt_o_alias | syswow64Ret=0B).
-using TFn_o_wcstod = double(__cdecl*)(const wchar_t* string, wchar_t** endPtr);
+/// @brief Parses the leading number in a wide string as a double. The locale supplies the decimal separator. Conversion uses the current CRT locale. The OneCore entry selects CRT state and dispatches to wcstod on build 26340. (ord=1717 | minBuild=26100 | abi=ucrt_o_alias | syswow64Ret=0B)
+using TFn_o_wcstod = double(__cdecl*)(const wchar_t* text, wchar_t** end);
 [[nodiscard]] inline std::expected<TFn_o_wcstod, LoadError> Resolve_o_wcstod() noexcept
 {
     static std::atomic<void*> s_cache{ nullptr };
     return ResolveLayerExportCached<TFn_o_wcstod>(s_cache, ModuleName, "_o_wcstod");
 }
-[[nodiscard]] inline std::expected<double, LoadError> Invoke_o_wcstod(const wchar_t* string, wchar_t** endPtr) noexcept
+[[nodiscard]] inline std::expected<double, LoadError> Invoke_o_wcstod(const wchar_t* text, wchar_t** end) noexcept
 {
     const auto fn = Resolve_o_wcstod();
     if (!fn)
     {
         return std::unexpected{ fn.error() };
     }
-    return (*fn)(string, endPtr);
+    return (*fn)(text, end);
 }
-/// @brief Dynamic wrapper for `_o_wcstof` (ord=1718 | minBuild=26100 | abi=ucrt_o_alias | syswow64Ret=0B).
-using TFn_o_wcstof = float(__cdecl*)(const wchar_t* string, wchar_t** endPtr);
+/// @brief Parses the leading number in a wide string as a float. The locale supplies the decimal separator. Conversion uses the current CRT locale. The OneCore entry selects CRT state and dispatches to wcstof on build 26340. (ord=1718 | minBuild=26100 | abi=ucrt_o_alias | syswow64Ret=0B)
+using TFn_o_wcstof = float(__cdecl*)(const wchar_t* text, wchar_t** end);
 [[nodiscard]] inline std::expected<TFn_o_wcstof, LoadError> Resolve_o_wcstof() noexcept
 {
     static std::atomic<void*> s_cache{ nullptr };
     return ResolveLayerExportCached<TFn_o_wcstof>(s_cache, ModuleName, "_o_wcstof");
 }
-[[nodiscard]] inline std::expected<float, LoadError> Invoke_o_wcstof(const wchar_t* string, wchar_t** endPtr) noexcept
+[[nodiscard]] inline std::expected<float, LoadError> Invoke_o_wcstof(const wchar_t* text, wchar_t** end) noexcept
 {
     const auto fn = Resolve_o_wcstof();
     if (!fn)
     {
         return std::unexpected{ fn.error() };
     }
-    return (*fn)(string, endPtr);
+    return (*fn)(text, end);
 }
 /// @brief Dynamic wrapper for `_o_wcstok` (ord=1719 | minBuild=26100 | abi=ucrt_o_alias | syswow64Ret=0B).
 using TFn_o_wcstok = wchar_t*(__cdecl*)(wchar_t* string, const wchar_t* delimiter, wchar_t** context);
@@ -30118,53 +30118,53 @@ using TFn_o_wcstok_s = wchar_t*(__cdecl*)(wchar_t* string, const wchar_t* delimi
     }
     return (*fn)(string, delimiter, context);
 }
-/// @brief Dynamic wrapper for `_o_wcstol` (ord=1721 | minBuild=26100 | abi=ucrt_o_alias | syswow64Ret=0B).
-using TFn_o_wcstol = std::int32_t(__cdecl*)(const wchar_t* string, wchar_t** endPtr, std::int32_t radix);
+/// @brief Parses the leading number in a wide string as a signed long. The radix selects the digit alphabet and optional base prefix. Conversion uses the current CRT locale. The OneCore entry selects CRT state and dispatches to wcstol on build 26340. (ord=1721 | minBuild=26100 | abi=ucrt_o_alias | syswow64Ret=0B)
+using TFn_o_wcstol = long(__cdecl*)(const wchar_t* text, wchar_t** end, int radix);
 [[nodiscard]] inline std::expected<TFn_o_wcstol, LoadError> Resolve_o_wcstol() noexcept
 {
     static std::atomic<void*> s_cache{ nullptr };
     return ResolveLayerExportCached<TFn_o_wcstol>(s_cache, ModuleName, "_o_wcstol");
 }
-[[nodiscard]] inline std::expected<std::int32_t, LoadError> Invoke_o_wcstol(const wchar_t* string, wchar_t** endPtr, std::int32_t radix) noexcept
+[[nodiscard]] inline std::expected<long, LoadError> Invoke_o_wcstol(const wchar_t* text, wchar_t** end, int radix) noexcept
 {
     const auto fn = Resolve_o_wcstol();
     if (!fn)
     {
         return std::unexpected{ fn.error() };
     }
-    return (*fn)(string, endPtr, radix);
+    return (*fn)(text, end, radix);
 }
-/// @brief Dynamic wrapper for `_o_wcstold` (ord=1722 | minBuild=26100 | abi=ucrt_o_alias | syswow64Ret=0B).
-using TFn_o_wcstold = double(__cdecl*)(const wchar_t* string, wchar_t** endPtr);
+/// @brief Parses the leading number in a wide string as a long double. The locale supplies the decimal separator. Conversion uses the current CRT locale. The OneCore entry selects CRT state and dispatches to wcstold on build 26340. (ord=1722 | minBuild=26100 | abi=ucrt_o_alias | syswow64Ret=0B)
+using TFn_o_wcstold = long double(__cdecl*)(const wchar_t* text, wchar_t** end);
 [[nodiscard]] inline std::expected<TFn_o_wcstold, LoadError> Resolve_o_wcstold() noexcept
 {
     static std::atomic<void*> s_cache{ nullptr };
     return ResolveLayerExportCached<TFn_o_wcstold>(s_cache, ModuleName, "_o_wcstold");
 }
-[[nodiscard]] inline std::expected<double, LoadError> Invoke_o_wcstold(const wchar_t* string, wchar_t** endPtr) noexcept
+[[nodiscard]] inline std::expected<long double, LoadError> Invoke_o_wcstold(const wchar_t* text, wchar_t** end) noexcept
 {
     const auto fn = Resolve_o_wcstold();
     if (!fn)
     {
         return std::unexpected{ fn.error() };
     }
-    return (*fn)(string, endPtr);
+    return (*fn)(text, end);
 }
-/// @brief Dynamic wrapper for `_o_wcstoll` (ord=1723 | minBuild=26100 | abi=ucrt_o_alias | syswow64Ret=0B).
-using TFn_o_wcstoll = std::int64_t(__cdecl*)(const wchar_t* string, wchar_t** endPtr, std::int32_t radix);
+/// @brief Parses the leading number in a wide string as a signed long long. The radix selects the digit alphabet and optional base prefix. Conversion uses the current CRT locale. The OneCore entry selects CRT state and dispatches to wcstoll on build 26340. (ord=1723 | minBuild=26100 | abi=ucrt_o_alias | syswow64Ret=0B)
+using TFn_o_wcstoll = long long(__cdecl*)(const wchar_t* text, wchar_t** end, int radix);
 [[nodiscard]] inline std::expected<TFn_o_wcstoll, LoadError> Resolve_o_wcstoll() noexcept
 {
     static std::atomic<void*> s_cache{ nullptr };
     return ResolveLayerExportCached<TFn_o_wcstoll>(s_cache, ModuleName, "_o_wcstoll");
 }
-[[nodiscard]] inline std::expected<std::int64_t, LoadError> Invoke_o_wcstoll(const wchar_t* string, wchar_t** endPtr, std::int32_t radix) noexcept
+[[nodiscard]] inline std::expected<long long, LoadError> Invoke_o_wcstoll(const wchar_t* text, wchar_t** end, int radix) noexcept
 {
     const auto fn = Resolve_o_wcstoll();
     if (!fn)
     {
         return std::unexpected{ fn.error() };
     }
-    return (*fn)(string, endPtr, radix);
+    return (*fn)(text, end, radix);
 }
 /// @brief Official Microsoft Build 26340 PDB LF_FUNC_ID (ucrtbased.pdb). (ord=1724 | minBuild=26100 | abi=pdb_ipi_verified | syswow64Ret=0B)
 using TFn_o_wcstombs = std::size_t(__cdecl*)(char* buffer, const wchar_t* str, std::size_t count);
@@ -30198,37 +30198,37 @@ using TFn_o_wcstombs_s = std::int32_t(__cdecl*)(std::size_t* ptNumOfCharConverte
     }
     return (*fn)(ptNumOfCharConverted, dst, dstSizeInBytes, src, maxCountInBytes);
 }
-/// @brief Dynamic wrapper for `_o_wcstoul` (ord=1726 | minBuild=26100 | abi=ucrt_o_alias | syswow64Ret=0B).
-using TFn_o_wcstoul = std::uint32_t(__cdecl*)(const wchar_t* string, wchar_t** endPtr, std::int32_t radix);
+/// @brief Parses the leading number in a wide string as a unsigned long. The radix selects the digit alphabet and optional base prefix. Conversion uses the current CRT locale. The OneCore entry selects CRT state and dispatches to wcstoul on build 26340. (ord=1726 | minBuild=26100 | abi=ucrt_o_alias | syswow64Ret=0B)
+using TFn_o_wcstoul = unsigned long(__cdecl*)(const wchar_t* text, wchar_t** end, int radix);
 [[nodiscard]] inline std::expected<TFn_o_wcstoul, LoadError> Resolve_o_wcstoul() noexcept
 {
     static std::atomic<void*> s_cache{ nullptr };
     return ResolveLayerExportCached<TFn_o_wcstoul>(s_cache, ModuleName, "_o_wcstoul");
 }
-[[nodiscard]] inline std::expected<std::uint32_t, LoadError> Invoke_o_wcstoul(const wchar_t* string, wchar_t** endPtr, std::int32_t radix) noexcept
+[[nodiscard]] inline std::expected<unsigned long, LoadError> Invoke_o_wcstoul(const wchar_t* text, wchar_t** end, int radix) noexcept
 {
     const auto fn = Resolve_o_wcstoul();
     if (!fn)
     {
         return std::unexpected{ fn.error() };
     }
-    return (*fn)(string, endPtr, radix);
+    return (*fn)(text, end, radix);
 }
-/// @brief Dynamic wrapper for `_o_wcstoull` (ord=1727 | minBuild=26100 | abi=ucrt_o_alias | syswow64Ret=0B).
-using TFn_o_wcstoull = std::uint64_t(__cdecl*)(const wchar_t* string, wchar_t** endPtr, std::int32_t radix);
+/// @brief Parses the leading number in a wide string as a unsigned long long. The radix selects the digit alphabet and optional base prefix. Conversion uses the current CRT locale. The OneCore entry selects CRT state and dispatches to wcstoull on build 26340. (ord=1727 | minBuild=26100 | abi=ucrt_o_alias | syswow64Ret=0B)
+using TFn_o_wcstoull = unsigned long long(__cdecl*)(const wchar_t* text, wchar_t** end, int radix);
 [[nodiscard]] inline std::expected<TFn_o_wcstoull, LoadError> Resolve_o_wcstoull() noexcept
 {
     static std::atomic<void*> s_cache{ nullptr };
     return ResolveLayerExportCached<TFn_o_wcstoull>(s_cache, ModuleName, "_o_wcstoull");
 }
-[[nodiscard]] inline std::expected<std::uint64_t, LoadError> Invoke_o_wcstoull(const wchar_t* string, wchar_t** endPtr, std::int32_t radix) noexcept
+[[nodiscard]] inline std::expected<unsigned long long, LoadError> Invoke_o_wcstoull(const wchar_t* text, wchar_t** end, int radix) noexcept
 {
     const auto fn = Resolve_o_wcstoull();
     if (!fn)
     {
         return std::unexpected{ fn.error() };
     }
-    return (*fn)(string, endPtr, radix);
+    return (*fn)(text, end, radix);
 }
 /// @brief Encodes a wide character when it fits in one byte in the initial conversion state. The OneCore entry selects CRT state and dispatches to wctob on build 26340. (ord=1728 | minBuild=26100 | abi=pdb_ipi_verified | syswow64Ret=0B)
 using TFn_o_wctob = int(__cdecl*)(wint_t wideCharacter);
@@ -32019,21 +32019,21 @@ using TFn_strtof_l = float(__cdecl*)(const char* text, char** end, _locale_t loc
     }
     return (*fn)(text, end, locale);
 }
-/// @brief Dynamic wrapper for `_strtoi64` (ord=1839 | minBuild=26100 | abi=ucrt_sdk_header | syswow64Ret=0B).
-using TFn_strtoi64 = std::int64_t(__cdecl*)(const char* string, char** endPtr, std::int32_t radix);
+/// @brief Parses the leading number in a narrow string as a signed 64-bit integer. The radix selects the digit alphabet and optional base prefix. Conversion uses the current CRT locale. (ord=1839 | minBuild=26100 | abi=ucrt_sdk_header | syswow64Ret=0B)
+using TFn_strtoi64 = std::int64_t(__cdecl*)(const char* text, char** end, int radix);
 [[nodiscard]] inline std::expected<TFn_strtoi64, LoadError> Resolve_strtoi64() noexcept
 {
     static std::atomic<void*> s_cache{ nullptr };
     return ResolveLayerExportCached<TFn_strtoi64>(s_cache, ModuleName, "_strtoi64");
 }
-[[nodiscard]] inline std::expected<std::int64_t, LoadError> Invoke_strtoi64(const char* string, char** endPtr, std::int32_t radix) noexcept
+[[nodiscard]] inline std::expected<std::int64_t, LoadError> Invoke_strtoi64(const char* text, char** end, int radix) noexcept
 {
     const auto fn = Resolve_strtoi64();
     if (!fn)
     {
         return std::unexpected{ fn.error() };
     }
-    return (*fn)(string, endPtr, radix);
+    return (*fn)(text, end, radix);
 }
 /// @brief Parses the leading number in a narrow string as a signed 64-bit integer. The radix selects the digit alphabet and optional base prefix. A null locale uses the current CRT setting. (ord=1840 | minBuild=26100 | abi=ucrt_sdk_header | syswow64Ret=0B)
 using TFn_strtoi64_l = std::int64_t(__cdecl*)(const char* text, char** end, int radix, _locale_t locale);
@@ -32115,21 +32115,21 @@ using TFn_strtoll_l = long long(__cdecl*)(const char* text, char** end, int radi
     }
     return (*fn)(text, end, radix, locale);
 }
-/// @brief Dynamic wrapper for `_strtoui64` (ord=1845 | minBuild=26100 | abi=ucrt_sdk_header | syswow64Ret=0B).
-using TFn_strtoui64 = std::uint64_t(__cdecl*)(const char* string, char** endPtr, std::int32_t radix);
+/// @brief Parses the leading number in a narrow string as a unsigned 64-bit integer. The radix selects the digit alphabet and optional base prefix. Conversion uses the current CRT locale. (ord=1845 | minBuild=26100 | abi=ucrt_sdk_header | syswow64Ret=0B)
+using TFn_strtoui64 = std::uint64_t(__cdecl*)(const char* text, char** end, int radix);
 [[nodiscard]] inline std::expected<TFn_strtoui64, LoadError> Resolve_strtoui64() noexcept
 {
     static std::atomic<void*> s_cache{ nullptr };
     return ResolveLayerExportCached<TFn_strtoui64>(s_cache, ModuleName, "_strtoui64");
 }
-[[nodiscard]] inline std::expected<std::uint64_t, LoadError> Invoke_strtoui64(const char* string, char** endPtr, std::int32_t radix) noexcept
+[[nodiscard]] inline std::expected<std::uint64_t, LoadError> Invoke_strtoui64(const char* text, char** end, int radix) noexcept
 {
     const auto fn = Resolve_strtoui64();
     if (!fn)
     {
         return std::unexpected{ fn.error() };
     }
-    return (*fn)(string, endPtr, radix);
+    return (*fn)(text, end, radix);
 }
 /// @brief Parses the leading number in a narrow string as a unsigned 64-bit integer. The radix selects the digit alphabet and optional base prefix. A null locale uses the current CRT setting. (ord=1846 | minBuild=26100 | abi=ucrt_sdk_header | syswow64Ret=0B)
 using TFn_strtoui64_l = std::uint64_t(__cdecl*)(const char* text, char** end, int radix, _locale_t locale);
@@ -33432,21 +33432,21 @@ using TFn_wcstof_l = float(__cdecl*)(const wchar_t* text, wchar_t** end, _locale
     }
     return (*fn)(text, end, locale);
 }
-/// @brief Dynamic wrapper for `_wcstoi64` (ord=1927 | minBuild=26100 | abi=ucrt_sdk_header | syswow64Ret=0B).
-using TFn_wcstoi64 = std::int64_t(__cdecl*)(const wchar_t* string, wchar_t** endPtr, std::int32_t radix);
+/// @brief Parses the leading number in a wide string as a signed 64-bit integer. The radix selects the digit alphabet and optional base prefix. Conversion uses the current CRT locale. (ord=1927 | minBuild=26100 | abi=ucrt_sdk_header | syswow64Ret=0B)
+using TFn_wcstoi64 = std::int64_t(__cdecl*)(const wchar_t* text, wchar_t** end, int radix);
 [[nodiscard]] inline std::expected<TFn_wcstoi64, LoadError> Resolve_wcstoi64() noexcept
 {
     static std::atomic<void*> s_cache{ nullptr };
     return ResolveLayerExportCached<TFn_wcstoi64>(s_cache, ModuleName, "_wcstoi64");
 }
-[[nodiscard]] inline std::expected<std::int64_t, LoadError> Invoke_wcstoi64(const wchar_t* string, wchar_t** endPtr, std::int32_t radix) noexcept
+[[nodiscard]] inline std::expected<std::int64_t, LoadError> Invoke_wcstoi64(const wchar_t* text, wchar_t** end, int radix) noexcept
 {
     const auto fn = Resolve_wcstoi64();
     if (!fn)
     {
         return std::unexpected{ fn.error() };
     }
-    return (*fn)(string, endPtr, radix);
+    return (*fn)(text, end, radix);
 }
 /// @brief Parses the leading number in a wide string as a signed 64-bit integer. The radix selects the digit alphabet and optional base prefix. A null locale uses the current CRT setting. (ord=1928 | minBuild=26100 | abi=ucrt_sdk_header | syswow64Ret=0B)
 using TFn_wcstoi64_l = std::int64_t(__cdecl*)(const wchar_t* text, wchar_t** end, int radix, _locale_t locale);
@@ -33560,21 +33560,21 @@ using TFn_wcstombs_s_l = errno_t(__cdecl*)(std::size_t* converted, char* destina
     }
     return (*fn)(converted, destination, capacity, source, limit, locale);
 }
-/// @brief Dynamic wrapper for `_wcstoui64` (ord=1935 | minBuild=26100 | abi=ucrt_sdk_header | syswow64Ret=0B).
-using TFn_wcstoui64 = std::uint64_t(__cdecl*)(const wchar_t* string, wchar_t** endPtr, std::int32_t radix);
+/// @brief Parses the leading number in a wide string as a unsigned 64-bit integer. The radix selects the digit alphabet and optional base prefix. Conversion uses the current CRT locale. (ord=1935 | minBuild=26100 | abi=ucrt_sdk_header | syswow64Ret=0B)
+using TFn_wcstoui64 = std::uint64_t(__cdecl*)(const wchar_t* text, wchar_t** end, int radix);
 [[nodiscard]] inline std::expected<TFn_wcstoui64, LoadError> Resolve_wcstoui64() noexcept
 {
     static std::atomic<void*> s_cache{ nullptr };
     return ResolveLayerExportCached<TFn_wcstoui64>(s_cache, ModuleName, "_wcstoui64");
 }
-[[nodiscard]] inline std::expected<std::uint64_t, LoadError> Invoke_wcstoui64(const wchar_t* string, wchar_t** endPtr, std::int32_t radix) noexcept
+[[nodiscard]] inline std::expected<std::uint64_t, LoadError> Invoke_wcstoui64(const wchar_t* text, wchar_t** end, int radix) noexcept
 {
     const auto fn = Resolve_wcstoui64();
     if (!fn)
     {
         return std::unexpected{ fn.error() };
     }
-    return (*fn)(string, endPtr, radix);
+    return (*fn)(text, end, radix);
 }
 /// @brief Parses the leading number in a wide string as a unsigned 64-bit integer. The radix selects the digit alphabet and optional base prefix. A null locale uses the current CRT setting. (ord=1936 | minBuild=26100 | abi=ucrt_sdk_header | syswow64Ret=0B)
 using TFn_wcstoui64_l = std::uint64_t(__cdecl*)(const wchar_t* text, wchar_t** end, int radix, _locale_t locale);
@@ -34961,21 +34961,21 @@ using TFn_wtmpnam_s = std::int32_t(__cdecl*)(wchar_t* buffer, std::size_t buffer
     }
     return (*fn)(buffer, bufferCount);
 }
-/// @brief Dynamic wrapper for `_wtof` (ord=2022 | minBuild=26100 | abi=ucrt_sdk_header | syswow64Ret=0B).
-using TFn_wtof = double(__cdecl*)(const wchar_t* string);
+/// @brief Converts the leading floating-point number in a wide string to a double. Conversion uses the current CRT locale. (ord=2022 | minBuild=26100 | abi=ucrt_sdk_header | syswow64Ret=0B)
+using TFn_wtof = double(__cdecl*)(const wchar_t* text);
 [[nodiscard]] inline std::expected<TFn_wtof, LoadError> Resolve_wtof() noexcept
 {
     static std::atomic<void*> s_cache{ nullptr };
     return ResolveLayerExportCached<TFn_wtof>(s_cache, ModuleName, "_wtof");
 }
-[[nodiscard]] inline std::expected<double, LoadError> Invoke_wtof(const wchar_t* string) noexcept
+[[nodiscard]] inline std::expected<double, LoadError> Invoke_wtof(const wchar_t* text) noexcept
 {
     const auto fn = Resolve_wtof();
     if (!fn)
     {
         return std::unexpected{ fn.error() };
     }
-    return (*fn)(string);
+    return (*fn)(text);
 }
 /// @brief Converts the leading floating-point number in a wide string to a double. A null locale uses the current CRT setting. (ord=2023 | minBuild=26100 | abi=ucrt_sdk_header | syswow64Ret=0B)
 using TFn_wtof_l = double(__cdecl*)(const wchar_t* text, _locale_t locale);
@@ -34993,37 +34993,37 @@ using TFn_wtof_l = double(__cdecl*)(const wchar_t* text, _locale_t locale);
     }
     return (*fn)(text, locale);
 }
-/// @brief Dynamic wrapper for `_wtoi` (ord=2024 | minBuild=26100 | abi=ucrt_sdk_header | syswow64Ret=0B).
-using TFn_wtoi = std::int32_t(__cdecl*)(const wchar_t* string);
+/// @brief Converts the leading decimal integer in a wide string to an int. Conversion uses the current CRT locale. (ord=2024 | minBuild=26100 | abi=ucrt_sdk_header | syswow64Ret=0B)
+using TFn_wtoi = int(__cdecl*)(const wchar_t* text);
 [[nodiscard]] inline std::expected<TFn_wtoi, LoadError> Resolve_wtoi() noexcept
 {
     static std::atomic<void*> s_cache{ nullptr };
     return ResolveLayerExportCached<TFn_wtoi>(s_cache, ModuleName, "_wtoi");
 }
-[[nodiscard]] inline std::expected<std::int32_t, LoadError> Invoke_wtoi(const wchar_t* string) noexcept
+[[nodiscard]] inline std::expected<int, LoadError> Invoke_wtoi(const wchar_t* text) noexcept
 {
     const auto fn = Resolve_wtoi();
     if (!fn)
     {
         return std::unexpected{ fn.error() };
     }
-    return (*fn)(string);
+    return (*fn)(text);
 }
-/// @brief Dynamic wrapper for `_wtoi64` (ord=2025 | minBuild=26100 | abi=ucrt_sdk_header | syswow64Ret=0B).
-using TFn_wtoi64 = std::int64_t(__cdecl*)(const wchar_t* string);
+/// @brief Converts the leading decimal integer in a wide string to a signed 64-bit integer. Conversion uses the current CRT locale. (ord=2025 | minBuild=26100 | abi=ucrt_sdk_header | syswow64Ret=0B)
+using TFn_wtoi64 = std::int64_t(__cdecl*)(const wchar_t* text);
 [[nodiscard]] inline std::expected<TFn_wtoi64, LoadError> Resolve_wtoi64() noexcept
 {
     static std::atomic<void*> s_cache{ nullptr };
     return ResolveLayerExportCached<TFn_wtoi64>(s_cache, ModuleName, "_wtoi64");
 }
-[[nodiscard]] inline std::expected<std::int64_t, LoadError> Invoke_wtoi64(const wchar_t* string) noexcept
+[[nodiscard]] inline std::expected<std::int64_t, LoadError> Invoke_wtoi64(const wchar_t* text) noexcept
 {
     const auto fn = Resolve_wtoi64();
     if (!fn)
     {
         return std::unexpected{ fn.error() };
     }
-    return (*fn)(string);
+    return (*fn)(text);
 }
 /// @brief Converts the leading decimal integer in a wide string to a signed 64-bit integer. A null locale uses the current CRT setting. (ord=2026 | minBuild=26100 | abi=ucrt_sdk_header | syswow64Ret=0B)
 using TFn_wtoi64_l = std::int64_t(__cdecl*)(const wchar_t* text, _locale_t locale);
@@ -35057,21 +35057,21 @@ using TFn_wtoi_l = int(__cdecl*)(const wchar_t* text, _locale_t locale);
     }
     return (*fn)(text, locale);
 }
-/// @brief Dynamic wrapper for `_wtol` (ord=2028 | minBuild=26100 | abi=ucrt_sdk_header | syswow64Ret=0B).
-using TFn_wtol = std::int32_t(__cdecl*)(const wchar_t* string);
+/// @brief Converts the leading decimal integer in a wide string to a long. Conversion uses the current CRT locale. (ord=2028 | minBuild=26100 | abi=ucrt_sdk_header | syswow64Ret=0B)
+using TFn_wtol = long(__cdecl*)(const wchar_t* text);
 [[nodiscard]] inline std::expected<TFn_wtol, LoadError> Resolve_wtol() noexcept
 {
     static std::atomic<void*> s_cache{ nullptr };
     return ResolveLayerExportCached<TFn_wtol>(s_cache, ModuleName, "_wtol");
 }
-[[nodiscard]] inline std::expected<std::int32_t, LoadError> Invoke_wtol(const wchar_t* string) noexcept
+[[nodiscard]] inline std::expected<long, LoadError> Invoke_wtol(const wchar_t* text) noexcept
 {
     const auto fn = Resolve_wtol();
     if (!fn)
     {
         return std::unexpected{ fn.error() };
     }
-    return (*fn)(string);
+    return (*fn)(text);
 }
 /// @brief Converts the leading decimal integer in a wide string to a long. A null locale uses the current CRT setting. (ord=2029 | minBuild=26100 | abi=ucrt_sdk_header | syswow64Ret=0B)
 using TFn_wtol_l = long(__cdecl*)(const wchar_t* text, _locale_t locale);
@@ -35089,21 +35089,21 @@ using TFn_wtol_l = long(__cdecl*)(const wchar_t* text, _locale_t locale);
     }
     return (*fn)(text, locale);
 }
-/// @brief Dynamic wrapper for `_wtoll` (ord=2030 | minBuild=26100 | abi=ucrt_sdk_header | syswow64Ret=0B).
-using TFn_wtoll = std::int64_t(__cdecl*)(const wchar_t* string);
+/// @brief Converts the leading decimal integer in a wide string to a long long. Conversion uses the current CRT locale. (ord=2030 | minBuild=26100 | abi=ucrt_sdk_header | syswow64Ret=0B)
+using TFn_wtoll = long long(__cdecl*)(const wchar_t* text);
 [[nodiscard]] inline std::expected<TFn_wtoll, LoadError> Resolve_wtoll() noexcept
 {
     static std::atomic<void*> s_cache{ nullptr };
     return ResolveLayerExportCached<TFn_wtoll>(s_cache, ModuleName, "_wtoll");
 }
-[[nodiscard]] inline std::expected<std::int64_t, LoadError> Invoke_wtoll(const wchar_t* string) noexcept
+[[nodiscard]] inline std::expected<long long, LoadError> Invoke_wtoll(const wchar_t* text) noexcept
 {
     const auto fn = Resolve_wtoll();
     if (!fn)
     {
         return std::unexpected{ fn.error() };
     }
-    return (*fn)(string);
+    return (*fn)(text);
 }
 /// @brief Converts the leading decimal integer in a wide string to a long long. A null locale uses the current CRT setting. (ord=2031 | minBuild=26100 | abi=ucrt_sdk_header | syswow64Ret=0B)
 using TFn_wtoll_l = long long(__cdecl*)(const wchar_t* text, _locale_t locale);
@@ -35554,69 +35554,69 @@ using TFnatanhl = double(__cdecl*)(double hyperbolicTangent);
     }
     return (*fn)(hyperbolicTangent);
 }
-/// @brief Dynamic wrapper for `atof` (ord=2059 | minBuild=26100 | abi=ucrt_sdk_header | syswow64Ret=0B).
-using TFnatof = double(__cdecl*)(const char* string);
+/// @brief Converts the leading floating-point number in a narrow string to a double. Conversion uses the current CRT locale. (ord=2059 | minBuild=26100 | abi=ucrt_sdk_header | syswow64Ret=0B)
+using TFnatof = double(__cdecl*)(const char* text);
 [[nodiscard]] inline std::expected<TFnatof, LoadError> Resolveatof() noexcept
 {
     static std::atomic<void*> s_cache{ nullptr };
     return ResolveLayerExportCached<TFnatof>(s_cache, ModuleName, "atof");
 }
-[[nodiscard]] inline std::expected<double, LoadError> Invokeatof(const char* string) noexcept
+[[nodiscard]] inline std::expected<double, LoadError> Invokeatof(const char* text) noexcept
 {
     const auto fn = Resolveatof();
     if (!fn)
     {
         return std::unexpected{ fn.error() };
     }
-    return (*fn)(string);
+    return (*fn)(text);
 }
-/// @brief Dynamic wrapper for `atoi` (ord=2060 | minBuild=26100 | abi=ucrt_sdk_header | syswow64Ret=0B).
-using TFnatoi = std::int32_t(__cdecl*)(const char* string);
+/// @brief Converts the leading decimal integer in a narrow string to an int. Conversion uses the current CRT locale. (ord=2060 | minBuild=26100 | abi=ucrt_sdk_header | syswow64Ret=0B)
+using TFnatoi = int(__cdecl*)(const char* text);
 [[nodiscard]] inline std::expected<TFnatoi, LoadError> Resolveatoi() noexcept
 {
     static std::atomic<void*> s_cache{ nullptr };
     return ResolveLayerExportCached<TFnatoi>(s_cache, ModuleName, "atoi");
 }
-[[nodiscard]] inline std::expected<std::int32_t, LoadError> Invokeatoi(const char* string) noexcept
+[[nodiscard]] inline std::expected<int, LoadError> Invokeatoi(const char* text) noexcept
 {
     const auto fn = Resolveatoi();
     if (!fn)
     {
         return std::unexpected{ fn.error() };
     }
-    return (*fn)(string);
+    return (*fn)(text);
 }
-/// @brief Dynamic wrapper for `atol` (ord=2061 | minBuild=26100 | abi=ucrt_sdk_header | syswow64Ret=0B).
-using TFnatol = std::int32_t(__cdecl*)(const char* string);
+/// @brief Converts the leading decimal integer in a narrow string to a long. Conversion uses the current CRT locale. (ord=2061 | minBuild=26100 | abi=ucrt_sdk_header | syswow64Ret=0B)
+using TFnatol = long(__cdecl*)(const char* text);
 [[nodiscard]] inline std::expected<TFnatol, LoadError> Resolveatol() noexcept
 {
     static std::atomic<void*> s_cache{ nullptr };
     return ResolveLayerExportCached<TFnatol>(s_cache, ModuleName, "atol");
 }
-[[nodiscard]] inline std::expected<std::int32_t, LoadError> Invokeatol(const char* string) noexcept
+[[nodiscard]] inline std::expected<long, LoadError> Invokeatol(const char* text) noexcept
 {
     const auto fn = Resolveatol();
     if (!fn)
     {
         return std::unexpected{ fn.error() };
     }
-    return (*fn)(string);
+    return (*fn)(text);
 }
-/// @brief Dynamic wrapper for `atoll` (ord=2062 | minBuild=26100 | abi=ucrt_sdk_header | syswow64Ret=0B).
-using TFnatoll = std::int64_t(__cdecl*)(const char* string);
+/// @brief Converts the leading decimal integer in a narrow string to a long long. Conversion uses the current CRT locale. (ord=2062 | minBuild=26100 | abi=ucrt_sdk_header | syswow64Ret=0B)
+using TFnatoll = long long(__cdecl*)(const char* text);
 [[nodiscard]] inline std::expected<TFnatoll, LoadError> Resolveatoll() noexcept
 {
     static std::atomic<void*> s_cache{ nullptr };
     return ResolveLayerExportCached<TFnatoll>(s_cache, ModuleName, "atoll");
 }
-[[nodiscard]] inline std::expected<std::int64_t, LoadError> Invokeatoll(const char* string) noexcept
+[[nodiscard]] inline std::expected<long long, LoadError> Invokeatoll(const char* text) noexcept
 {
     const auto fn = Resolveatoll();
     if (!fn)
     {
         return std::unexpected{ fn.error() };
     }
-    return (*fn)(string);
+    return (*fn)(text);
 }
 /// @brief Official Microsoft Build 26340 PDB LF_FUNC_ID (ucrtbased.pdb). (ord=2063 | minBuild=26100 | abi=pdb_ipi_verified | syswow64Ret=0B)
 using TFnbsearch = void*(__cdecl*)(const void* key, const void* base, std::size_t numOfElements, std::size_t sizeOfElements, void* compareFunction);
@@ -41085,53 +41085,53 @@ using TFnstrstr = void*(__cdecl*)(const char* str, const char* subStr);
     }
     return (*fn)(str, subStr);
 }
-/// @brief Dynamic wrapper for `strtod` (ord=2404 | minBuild=26100 | abi=ucrt_sdk_header | syswow64Ret=0B).
-using TFnstrtod = double(__cdecl*)(const char* string, char** endPtr);
+/// @brief Parses the leading number in a narrow string as a double. The locale supplies the decimal separator. Conversion uses the current CRT locale. (ord=2404 | minBuild=26100 | abi=ucrt_sdk_header | syswow64Ret=0B)
+using TFnstrtod = double(__cdecl*)(const char* text, char** end);
 [[nodiscard]] inline std::expected<TFnstrtod, LoadError> Resolvestrtod() noexcept
 {
     static std::atomic<void*> s_cache{ nullptr };
     return ResolveLayerExportCached<TFnstrtod>(s_cache, ModuleName, "strtod");
 }
-[[nodiscard]] inline std::expected<double, LoadError> Invokestrtod(const char* string, char** endPtr) noexcept
+[[nodiscard]] inline std::expected<double, LoadError> Invokestrtod(const char* text, char** end) noexcept
 {
     const auto fn = Resolvestrtod();
     if (!fn)
     {
         return std::unexpected{ fn.error() };
     }
-    return (*fn)(string, endPtr);
+    return (*fn)(text, end);
 }
-/// @brief Dynamic wrapper for `strtof` (ord=2405 | minBuild=26100 | abi=ucrt_sdk_header | syswow64Ret=0B).
-using TFnstrtof = float(__cdecl*)(const char* string, char** endPtr);
+/// @brief Parses the leading number in a narrow string as a float. The locale supplies the decimal separator. Conversion uses the current CRT locale. (ord=2405 | minBuild=26100 | abi=ucrt_sdk_header | syswow64Ret=0B)
+using TFnstrtof = float(__cdecl*)(const char* text, char** end);
 [[nodiscard]] inline std::expected<TFnstrtof, LoadError> Resolvestrtof() noexcept
 {
     static std::atomic<void*> s_cache{ nullptr };
     return ResolveLayerExportCached<TFnstrtof>(s_cache, ModuleName, "strtof");
 }
-[[nodiscard]] inline std::expected<float, LoadError> Invokestrtof(const char* string, char** endPtr) noexcept
+[[nodiscard]] inline std::expected<float, LoadError> Invokestrtof(const char* text, char** end) noexcept
 {
     const auto fn = Resolvestrtof();
     if (!fn)
     {
         return std::unexpected{ fn.error() };
     }
-    return (*fn)(string, endPtr);
+    return (*fn)(text, end);
 }
-/// @brief Dynamic wrapper for `strtoimax` (ord=2406 | minBuild=26100 | abi=ucrt_sdk_header | syswow64Ret=0B).
-using TFnstrtoimax = std::int64_t(__cdecl*)(const char* string, char** endPtr, std::int32_t radix);
+/// @brief Parses the leading number in a narrow string as a intmax_t. The radix selects the digit alphabet and optional base prefix. Conversion uses the current CRT locale. (ord=2406 | minBuild=26100 | abi=ucrt_sdk_header | syswow64Ret=0B)
+using TFnstrtoimax = std::intmax_t(__cdecl*)(const char* text, char** end, int radix);
 [[nodiscard]] inline std::expected<TFnstrtoimax, LoadError> Resolvestrtoimax() noexcept
 {
     static std::atomic<void*> s_cache{ nullptr };
     return ResolveLayerExportCached<TFnstrtoimax>(s_cache, ModuleName, "strtoimax");
 }
-[[nodiscard]] inline std::expected<std::int64_t, LoadError> Invokestrtoimax(const char* string, char** endPtr, std::int32_t radix) noexcept
+[[nodiscard]] inline std::expected<std::intmax_t, LoadError> Invokestrtoimax(const char* text, char** end, int radix) noexcept
 {
     const auto fn = Resolvestrtoimax();
     if (!fn)
     {
         return std::unexpected{ fn.error() };
     }
-    return (*fn)(string, endPtr, radix);
+    return (*fn)(text, end, radix);
 }
 /// @brief Dynamic wrapper for `strtok` (ord=2407 | minBuild=26100 | abi=ucrt_sdk_header | syswow64Ret=0B).
 using TFnstrtok = char*(__cdecl*)(char* string, const char* delimiter);
@@ -41165,101 +41165,101 @@ using TFnstrtok_s = char*(__cdecl*)(char* string, const char* delimiter, char** 
     }
     return (*fn)(string, delimiter, context);
 }
-/// @brief Dynamic wrapper for `strtol` (ord=2409 | minBuild=26100 | abi=ucrt_sdk_header | syswow64Ret=0B).
-using TFnstrtol = std::int32_t(__cdecl*)(const char* string, char** endPtr, std::int32_t radix);
+/// @brief Parses the leading number in a narrow string as a signed long. The radix selects the digit alphabet and optional base prefix. Conversion uses the current CRT locale. (ord=2409 | minBuild=26100 | abi=ucrt_sdk_header | syswow64Ret=0B)
+using TFnstrtol = long(__cdecl*)(const char* text, char** end, int radix);
 [[nodiscard]] inline std::expected<TFnstrtol, LoadError> Resolvestrtol() noexcept
 {
     static std::atomic<void*> s_cache{ nullptr };
     return ResolveLayerExportCached<TFnstrtol>(s_cache, ModuleName, "strtol");
 }
-[[nodiscard]] inline std::expected<std::int32_t, LoadError> Invokestrtol(const char* string, char** endPtr, std::int32_t radix) noexcept
+[[nodiscard]] inline std::expected<long, LoadError> Invokestrtol(const char* text, char** end, int radix) noexcept
 {
     const auto fn = Resolvestrtol();
     if (!fn)
     {
         return std::unexpected{ fn.error() };
     }
-    return (*fn)(string, endPtr, radix);
+    return (*fn)(text, end, radix);
 }
-/// @brief Dynamic wrapper for `strtold` (ord=2410 | minBuild=26100 | abi=ucrt_sdk_header | syswow64Ret=0B).
-using TFnstrtold = double(__cdecl*)(const char* string, char** endPtr);
+/// @brief Parses the leading number in a narrow string as a long double. The locale supplies the decimal separator. Conversion uses the current CRT locale. (ord=2410 | minBuild=26100 | abi=ucrt_sdk_header | syswow64Ret=0B)
+using TFnstrtold = long double(__cdecl*)(const char* text, char** end);
 [[nodiscard]] inline std::expected<TFnstrtold, LoadError> Resolvestrtold() noexcept
 {
     static std::atomic<void*> s_cache{ nullptr };
     return ResolveLayerExportCached<TFnstrtold>(s_cache, ModuleName, "strtold");
 }
-[[nodiscard]] inline std::expected<double, LoadError> Invokestrtold(const char* string, char** endPtr) noexcept
+[[nodiscard]] inline std::expected<long double, LoadError> Invokestrtold(const char* text, char** end) noexcept
 {
     const auto fn = Resolvestrtold();
     if (!fn)
     {
         return std::unexpected{ fn.error() };
     }
-    return (*fn)(string, endPtr);
+    return (*fn)(text, end);
 }
-/// @brief Dynamic wrapper for `strtoll` (ord=2411 | minBuild=26100 | abi=ucrt_sdk_header | syswow64Ret=0B).
-using TFnstrtoll = std::int64_t(__cdecl*)(const char* string, char** endPtr, std::int32_t radix);
+/// @brief Parses the leading number in a narrow string as a signed long long. The radix selects the digit alphabet and optional base prefix. Conversion uses the current CRT locale. (ord=2411 | minBuild=26100 | abi=ucrt_sdk_header | syswow64Ret=0B)
+using TFnstrtoll = long long(__cdecl*)(const char* text, char** end, int radix);
 [[nodiscard]] inline std::expected<TFnstrtoll, LoadError> Resolvestrtoll() noexcept
 {
     static std::atomic<void*> s_cache{ nullptr };
     return ResolveLayerExportCached<TFnstrtoll>(s_cache, ModuleName, "strtoll");
 }
-[[nodiscard]] inline std::expected<std::int64_t, LoadError> Invokestrtoll(const char* string, char** endPtr, std::int32_t radix) noexcept
+[[nodiscard]] inline std::expected<long long, LoadError> Invokestrtoll(const char* text, char** end, int radix) noexcept
 {
     const auto fn = Resolvestrtoll();
     if (!fn)
     {
         return std::unexpected{ fn.error() };
     }
-    return (*fn)(string, endPtr, radix);
+    return (*fn)(text, end, radix);
 }
-/// @brief Dynamic wrapper for `strtoul` (ord=2412 | minBuild=26100 | abi=ucrt_sdk_header | syswow64Ret=0B).
-using TFnstrtoul = std::uint32_t(__cdecl*)(const char* string, char** endPtr, std::int32_t radix);
+/// @brief Parses the leading number in a narrow string as a unsigned long. The radix selects the digit alphabet and optional base prefix. Conversion uses the current CRT locale. (ord=2412 | minBuild=26100 | abi=ucrt_sdk_header | syswow64Ret=0B)
+using TFnstrtoul = unsigned long(__cdecl*)(const char* text, char** end, int radix);
 [[nodiscard]] inline std::expected<TFnstrtoul, LoadError> Resolvestrtoul() noexcept
 {
     static std::atomic<void*> s_cache{ nullptr };
     return ResolveLayerExportCached<TFnstrtoul>(s_cache, ModuleName, "strtoul");
 }
-[[nodiscard]] inline std::expected<std::uint32_t, LoadError> Invokestrtoul(const char* string, char** endPtr, std::int32_t radix) noexcept
+[[nodiscard]] inline std::expected<unsigned long, LoadError> Invokestrtoul(const char* text, char** end, int radix) noexcept
 {
     const auto fn = Resolvestrtoul();
     if (!fn)
     {
         return std::unexpected{ fn.error() };
     }
-    return (*fn)(string, endPtr, radix);
+    return (*fn)(text, end, radix);
 }
-/// @brief Dynamic wrapper for `strtoull` (ord=2413 | minBuild=26100 | abi=ucrt_sdk_header | syswow64Ret=0B).
-using TFnstrtoull = std::uint64_t(__cdecl*)(const char* string, char** endPtr, std::int32_t radix);
+/// @brief Parses the leading number in a narrow string as a unsigned long long. The radix selects the digit alphabet and optional base prefix. Conversion uses the current CRT locale. (ord=2413 | minBuild=26100 | abi=ucrt_sdk_header | syswow64Ret=0B)
+using TFnstrtoull = unsigned long long(__cdecl*)(const char* text, char** end, int radix);
 [[nodiscard]] inline std::expected<TFnstrtoull, LoadError> Resolvestrtoull() noexcept
 {
     static std::atomic<void*> s_cache{ nullptr };
     return ResolveLayerExportCached<TFnstrtoull>(s_cache, ModuleName, "strtoull");
 }
-[[nodiscard]] inline std::expected<std::uint64_t, LoadError> Invokestrtoull(const char* string, char** endPtr, std::int32_t radix) noexcept
+[[nodiscard]] inline std::expected<unsigned long long, LoadError> Invokestrtoull(const char* text, char** end, int radix) noexcept
 {
     const auto fn = Resolvestrtoull();
     if (!fn)
     {
         return std::unexpected{ fn.error() };
     }
-    return (*fn)(string, endPtr, radix);
+    return (*fn)(text, end, radix);
 }
-/// @brief Dynamic wrapper for `strtoumax` (ord=2414 | minBuild=26100 | abi=ucrt_sdk_header | syswow64Ret=0B).
-using TFnstrtoumax = std::uint64_t(__cdecl*)(const char* string, char** endPtr, std::int32_t radix);
+/// @brief Parses the leading number in a narrow string as a uintmax_t. The radix selects the digit alphabet and optional base prefix. Conversion uses the current CRT locale. (ord=2414 | minBuild=26100 | abi=ucrt_sdk_header | syswow64Ret=0B)
+using TFnstrtoumax = std::uintmax_t(__cdecl*)(const char* text, char** end, int radix);
 [[nodiscard]] inline std::expected<TFnstrtoumax, LoadError> Resolvestrtoumax() noexcept
 {
     static std::atomic<void*> s_cache{ nullptr };
     return ResolveLayerExportCached<TFnstrtoumax>(s_cache, ModuleName, "strtoumax");
 }
-[[nodiscard]] inline std::expected<std::uint64_t, LoadError> Invokestrtoumax(const char* string, char** endPtr, std::int32_t radix) noexcept
+[[nodiscard]] inline std::expected<std::uintmax_t, LoadError> Invokestrtoumax(const char* text, char** end, int radix) noexcept
 {
     const auto fn = Resolvestrtoumax();
     if (!fn)
     {
         return std::unexpected{ fn.error() };
     }
-    return (*fn)(string, endPtr, radix);
+    return (*fn)(text, end, radix);
 }
 /// @brief Dynamic wrapper for `strxfrm` (ord=2415 | minBuild=26100 | abi=ucrt_sdk_header | syswow64Ret=0B).
 using TFnstrxfrm = std::size_t(__cdecl*)(char* destination, const char* source, std::size_t maxCount);
@@ -42047,53 +42047,53 @@ using TFnwcsstr = void*(__cdecl*)(const wchar_t* str, const wchar_t* subStr);
     }
     return (*fn)(str, subStr);
 }
-/// @brief Dynamic wrapper for `wcstod` (ord=2464 | minBuild=26100 | abi=ucrt_sdk_header | syswow64Ret=0B).
-using TFnwcstod = double(__cdecl*)(const wchar_t* string, wchar_t** endPtr);
+/// @brief Parses the leading number in a wide string as a double. The locale supplies the decimal separator. Conversion uses the current CRT locale. (ord=2464 | minBuild=26100 | abi=ucrt_sdk_header | syswow64Ret=0B)
+using TFnwcstod = double(__cdecl*)(const wchar_t* text, wchar_t** end);
 [[nodiscard]] inline std::expected<TFnwcstod, LoadError> Resolvewcstod() noexcept
 {
     static std::atomic<void*> s_cache{ nullptr };
     return ResolveLayerExportCached<TFnwcstod>(s_cache, ModuleName, "wcstod");
 }
-[[nodiscard]] inline std::expected<double, LoadError> Invokewcstod(const wchar_t* string, wchar_t** endPtr) noexcept
+[[nodiscard]] inline std::expected<double, LoadError> Invokewcstod(const wchar_t* text, wchar_t** end) noexcept
 {
     const auto fn = Resolvewcstod();
     if (!fn)
     {
         return std::unexpected{ fn.error() };
     }
-    return (*fn)(string, endPtr);
+    return (*fn)(text, end);
 }
-/// @brief Dynamic wrapper for `wcstof` (ord=2465 | minBuild=26100 | abi=ucrt_sdk_header | syswow64Ret=0B).
-using TFnwcstof = float(__cdecl*)(const wchar_t* string, wchar_t** endPtr);
+/// @brief Parses the leading number in a wide string as a float. The locale supplies the decimal separator. Conversion uses the current CRT locale. (ord=2465 | minBuild=26100 | abi=ucrt_sdk_header | syswow64Ret=0B)
+using TFnwcstof = float(__cdecl*)(const wchar_t* text, wchar_t** end);
 [[nodiscard]] inline std::expected<TFnwcstof, LoadError> Resolvewcstof() noexcept
 {
     static std::atomic<void*> s_cache{ nullptr };
     return ResolveLayerExportCached<TFnwcstof>(s_cache, ModuleName, "wcstof");
 }
-[[nodiscard]] inline std::expected<float, LoadError> Invokewcstof(const wchar_t* string, wchar_t** endPtr) noexcept
+[[nodiscard]] inline std::expected<float, LoadError> Invokewcstof(const wchar_t* text, wchar_t** end) noexcept
 {
     const auto fn = Resolvewcstof();
     if (!fn)
     {
         return std::unexpected{ fn.error() };
     }
-    return (*fn)(string, endPtr);
+    return (*fn)(text, end);
 }
-/// @brief Dynamic wrapper for `wcstoimax` (ord=2466 | minBuild=26100 | abi=ucrt_sdk_header | syswow64Ret=0B).
-using TFnwcstoimax = std::int64_t(__cdecl*)(const wchar_t* string, wchar_t** endPtr, std::int32_t radix);
+/// @brief Parses the leading number in a wide string as a intmax_t. The radix selects the digit alphabet and optional base prefix. Conversion uses the current CRT locale. (ord=2466 | minBuild=26100 | abi=ucrt_sdk_header | syswow64Ret=0B)
+using TFnwcstoimax = std::intmax_t(__cdecl*)(const wchar_t* text, wchar_t** end, int radix);
 [[nodiscard]] inline std::expected<TFnwcstoimax, LoadError> Resolvewcstoimax() noexcept
 {
     static std::atomic<void*> s_cache{ nullptr };
     return ResolveLayerExportCached<TFnwcstoimax>(s_cache, ModuleName, "wcstoimax");
 }
-[[nodiscard]] inline std::expected<std::int64_t, LoadError> Invokewcstoimax(const wchar_t* string, wchar_t** endPtr, std::int32_t radix) noexcept
+[[nodiscard]] inline std::expected<std::intmax_t, LoadError> Invokewcstoimax(const wchar_t* text, wchar_t** end, int radix) noexcept
 {
     const auto fn = Resolvewcstoimax();
     if (!fn)
     {
         return std::unexpected{ fn.error() };
     }
-    return (*fn)(string, endPtr, radix);
+    return (*fn)(text, end, radix);
 }
 /// @brief Dynamic wrapper for `wcstok` (ord=2467 | minBuild=26100 | abi=ucrt_sdk_header | syswow64Ret=0B).
 using TFnwcstok = wchar_t*(__cdecl*)(wchar_t* string, const wchar_t* delimiter, wchar_t** context);
@@ -42127,53 +42127,53 @@ using TFnwcstok_s = wchar_t*(__cdecl*)(wchar_t* string, const wchar_t* delimiter
     }
     return (*fn)(string, delimiter, context);
 }
-/// @brief Dynamic wrapper for `wcstol` (ord=2469 | minBuild=26100 | abi=ucrt_sdk_header | syswow64Ret=0B).
-using TFnwcstol = std::int32_t(__cdecl*)(const wchar_t* string, wchar_t** endPtr, std::int32_t radix);
+/// @brief Parses the leading number in a wide string as a signed long. The radix selects the digit alphabet and optional base prefix. Conversion uses the current CRT locale. (ord=2469 | minBuild=26100 | abi=ucrt_sdk_header | syswow64Ret=0B)
+using TFnwcstol = long(__cdecl*)(const wchar_t* text, wchar_t** end, int radix);
 [[nodiscard]] inline std::expected<TFnwcstol, LoadError> Resolvewcstol() noexcept
 {
     static std::atomic<void*> s_cache{ nullptr };
     return ResolveLayerExportCached<TFnwcstol>(s_cache, ModuleName, "wcstol");
 }
-[[nodiscard]] inline std::expected<std::int32_t, LoadError> Invokewcstol(const wchar_t* string, wchar_t** endPtr, std::int32_t radix) noexcept
+[[nodiscard]] inline std::expected<long, LoadError> Invokewcstol(const wchar_t* text, wchar_t** end, int radix) noexcept
 {
     const auto fn = Resolvewcstol();
     if (!fn)
     {
         return std::unexpected{ fn.error() };
     }
-    return (*fn)(string, endPtr, radix);
+    return (*fn)(text, end, radix);
 }
-/// @brief Dynamic wrapper for `wcstold` (ord=2470 | minBuild=26100 | abi=ucrt_sdk_header | syswow64Ret=0B).
-using TFnwcstold = double(__cdecl*)(const wchar_t* string, wchar_t** endPtr);
+/// @brief Parses the leading number in a wide string as a long double. The locale supplies the decimal separator. Conversion uses the current CRT locale. (ord=2470 | minBuild=26100 | abi=ucrt_sdk_header | syswow64Ret=0B)
+using TFnwcstold = long double(__cdecl*)(const wchar_t* text, wchar_t** end);
 [[nodiscard]] inline std::expected<TFnwcstold, LoadError> Resolvewcstold() noexcept
 {
     static std::atomic<void*> s_cache{ nullptr };
     return ResolveLayerExportCached<TFnwcstold>(s_cache, ModuleName, "wcstold");
 }
-[[nodiscard]] inline std::expected<double, LoadError> Invokewcstold(const wchar_t* string, wchar_t** endPtr) noexcept
+[[nodiscard]] inline std::expected<long double, LoadError> Invokewcstold(const wchar_t* text, wchar_t** end) noexcept
 {
     const auto fn = Resolvewcstold();
     if (!fn)
     {
         return std::unexpected{ fn.error() };
     }
-    return (*fn)(string, endPtr);
+    return (*fn)(text, end);
 }
-/// @brief Dynamic wrapper for `wcstoll` (ord=2471 | minBuild=26100 | abi=ucrt_sdk_header | syswow64Ret=0B).
-using TFnwcstoll = std::int64_t(__cdecl*)(const wchar_t* string, wchar_t** endPtr, std::int32_t radix);
+/// @brief Parses the leading number in a wide string as a signed long long. The radix selects the digit alphabet and optional base prefix. Conversion uses the current CRT locale. (ord=2471 | minBuild=26100 | abi=ucrt_sdk_header | syswow64Ret=0B)
+using TFnwcstoll = long long(__cdecl*)(const wchar_t* text, wchar_t** end, int radix);
 [[nodiscard]] inline std::expected<TFnwcstoll, LoadError> Resolvewcstoll() noexcept
 {
     static std::atomic<void*> s_cache{ nullptr };
     return ResolveLayerExportCached<TFnwcstoll>(s_cache, ModuleName, "wcstoll");
 }
-[[nodiscard]] inline std::expected<std::int64_t, LoadError> Invokewcstoll(const wchar_t* string, wchar_t** endPtr, std::int32_t radix) noexcept
+[[nodiscard]] inline std::expected<long long, LoadError> Invokewcstoll(const wchar_t* text, wchar_t** end, int radix) noexcept
 {
     const auto fn = Resolvewcstoll();
     if (!fn)
     {
         return std::unexpected{ fn.error() };
     }
-    return (*fn)(string, endPtr, radix);
+    return (*fn)(text, end, radix);
 }
 /// @brief Official Microsoft Build 26340 PDB LF_FUNC_ID (ucrtbased.pdb). (ord=2472 | minBuild=26100 | abi=pdb_ipi_verified | syswow64Ret=0B)
 using TFnwcstombs = std::size_t(__cdecl*)(char* buffer, const wchar_t* str, std::size_t count);
@@ -42207,53 +42207,53 @@ using TFnwcstombs_s = std::int32_t(__cdecl*)(std::size_t* ptNumOfCharConverted, 
     }
     return (*fn)(ptNumOfCharConverted, dst, dstSizeInBytes, src, maxCountInBytes);
 }
-/// @brief Dynamic wrapper for `wcstoul` (ord=2474 | minBuild=26100 | abi=ucrt_sdk_header | syswow64Ret=0B).
-using TFnwcstoul = std::uint32_t(__cdecl*)(const wchar_t* string, wchar_t** endPtr, std::int32_t radix);
+/// @brief Parses the leading number in a wide string as a unsigned long. The radix selects the digit alphabet and optional base prefix. Conversion uses the current CRT locale. (ord=2474 | minBuild=26100 | abi=ucrt_sdk_header | syswow64Ret=0B)
+using TFnwcstoul = unsigned long(__cdecl*)(const wchar_t* text, wchar_t** end, int radix);
 [[nodiscard]] inline std::expected<TFnwcstoul, LoadError> Resolvewcstoul() noexcept
 {
     static std::atomic<void*> s_cache{ nullptr };
     return ResolveLayerExportCached<TFnwcstoul>(s_cache, ModuleName, "wcstoul");
 }
-[[nodiscard]] inline std::expected<std::uint32_t, LoadError> Invokewcstoul(const wchar_t* string, wchar_t** endPtr, std::int32_t radix) noexcept
+[[nodiscard]] inline std::expected<unsigned long, LoadError> Invokewcstoul(const wchar_t* text, wchar_t** end, int radix) noexcept
 {
     const auto fn = Resolvewcstoul();
     if (!fn)
     {
         return std::unexpected{ fn.error() };
     }
-    return (*fn)(string, endPtr, radix);
+    return (*fn)(text, end, radix);
 }
-/// @brief Dynamic wrapper for `wcstoull` (ord=2475 | minBuild=26100 | abi=ucrt_sdk_header | syswow64Ret=0B).
-using TFnwcstoull = std::uint64_t(__cdecl*)(const wchar_t* string, wchar_t** endPtr, std::int32_t radix);
+/// @brief Parses the leading number in a wide string as a unsigned long long. The radix selects the digit alphabet and optional base prefix. Conversion uses the current CRT locale. (ord=2475 | minBuild=26100 | abi=ucrt_sdk_header | syswow64Ret=0B)
+using TFnwcstoull = unsigned long long(__cdecl*)(const wchar_t* text, wchar_t** end, int radix);
 [[nodiscard]] inline std::expected<TFnwcstoull, LoadError> Resolvewcstoull() noexcept
 {
     static std::atomic<void*> s_cache{ nullptr };
     return ResolveLayerExportCached<TFnwcstoull>(s_cache, ModuleName, "wcstoull");
 }
-[[nodiscard]] inline std::expected<std::uint64_t, LoadError> Invokewcstoull(const wchar_t* string, wchar_t** endPtr, std::int32_t radix) noexcept
+[[nodiscard]] inline std::expected<unsigned long long, LoadError> Invokewcstoull(const wchar_t* text, wchar_t** end, int radix) noexcept
 {
     const auto fn = Resolvewcstoull();
     if (!fn)
     {
         return std::unexpected{ fn.error() };
     }
-    return (*fn)(string, endPtr, radix);
+    return (*fn)(text, end, radix);
 }
-/// @brief Dynamic wrapper for `wcstoumax` (ord=2476 | minBuild=26100 | abi=ucrt_sdk_header | syswow64Ret=0B).
-using TFnwcstoumax = std::uint64_t(__cdecl*)(const wchar_t* string, wchar_t** endPtr, std::int32_t radix);
+/// @brief Parses the leading number in a wide string as a uintmax_t. The radix selects the digit alphabet and optional base prefix. Conversion uses the current CRT locale. (ord=2476 | minBuild=26100 | abi=ucrt_sdk_header | syswow64Ret=0B)
+using TFnwcstoumax = std::uintmax_t(__cdecl*)(const wchar_t* text, wchar_t** end, int radix);
 [[nodiscard]] inline std::expected<TFnwcstoumax, LoadError> Resolvewcstoumax() noexcept
 {
     static std::atomic<void*> s_cache{ nullptr };
     return ResolveLayerExportCached<TFnwcstoumax>(s_cache, ModuleName, "wcstoumax");
 }
-[[nodiscard]] inline std::expected<std::uint64_t, LoadError> Invokewcstoumax(const wchar_t* string, wchar_t** endPtr, std::int32_t radix) noexcept
+[[nodiscard]] inline std::expected<std::uintmax_t, LoadError> Invokewcstoumax(const wchar_t* text, wchar_t** end, int radix) noexcept
 {
     const auto fn = Resolvewcstoumax();
     if (!fn)
     {
         return std::unexpected{ fn.error() };
     }
-    return (*fn)(string, endPtr, radix);
+    return (*fn)(text, end, radix);
 }
 /// @brief Dynamic wrapper for `wcsxfrm` (ord=2477 | minBuild=26100 | abi=ucrt_sdk_header | syswow64Ret=0B).
 using TFnwcsxfrm = std::size_t(__cdecl*)(wchar_t* destination, const wchar_t* source, std::size_t maxCount);

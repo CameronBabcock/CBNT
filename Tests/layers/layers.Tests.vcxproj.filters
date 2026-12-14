@@ -22,7 +22,13 @@
   <ItemGroup>
     <ClCompile Include="LayerCoexistenceAndAbiTests.cpp"><Filter>Source Files</Filter></ClCompile>
     <ClCompile Include="SdkAbiProofTests.cpp"><Filter>Source Files</Filter></ClCompile>
+    <ClCompile Include="Functional\Func_Arguments_GdiRecords.cpp">
+      <Filter>Source Files</Filter>
+    </ClCompile>
     <ClCompile Include="Functional\Func_Arguments_UcrtCharacters.cpp">
+      <Filter>Source Files</Filter>
+    </ClCompile>
+    <ClCompile Include="Functional\Func_Arguments_UcrtNumbers.cpp">
       <Filter>Source Files</Filter>
     </ClCompile>
     <ClCompile Include="Functional\Func_Arguments_WindowControls.cpp">

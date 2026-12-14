@@ -1,5 +1,7 @@
 {
   "schema": "cbnt.negative_only_justifications.v2",
-  "count": 0,
-  "justifications": {}
+  "count": 1,
+  "justifications": {
+    "gdi32full:GdiPrinterThunk": "GdiPrinterThunk requires an active printer-driver device context supplied by the print subsystem. A standalone process has no driver-created packet or device object for a successful request. The isolated child checks rejection, last error and both buffers at two independent capacities."
+  }
 }

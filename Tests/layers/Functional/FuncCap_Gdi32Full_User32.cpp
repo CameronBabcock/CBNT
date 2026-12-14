@@ -148,7 +148,7 @@ std::int32_t CALLBACK CountEmfCallback(HDC hdc, void* htbl, const void* rec, std
     return 1;
 }
 
-std::int32_t CALLBACK CountWmfCallback(HDC hdc, void* htbl, void* rec, std::int32_t nObj, std::intptr_t lp)
+std::int32_t CALLBACK CountWmfCallback(HDC hdc, LPHANDLETABLE htbl, LPMETARECORD rec, std::int32_t nObj, std::intptr_t lp)
 {
     auto* cnt = std::bit_cast<std::uint32_t*>(lp);
     if (cnt != nullptr) ++(*cnt);

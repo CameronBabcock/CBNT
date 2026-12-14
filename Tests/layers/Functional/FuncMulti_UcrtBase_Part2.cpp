@@ -1,6 +1,6 @@
 /// @file FuncMulti_UcrtBase_Part2.cpp
 /// @brief Dual-arch (x64 + Win32) multi-mode direct-invoke functional verification for `ucrtbase.dll`.
-///        Character calls are checked in Func_Arguments_UcrtCharacters with owned locales.
+///        See Func_Arguments_UcrtCharacters and Func_Arguments_UcrtNumbers for locale-specific cases.
 
 #include "Layers/UcrtBaseExports.h"
 #include "../../Common/OutcomeAssertions.h"
@@ -379,22 +379,6 @@ TEST(FuncMulti_UcrtBase_Part2, Group_02)
     arena.PrepareCall();
     ExpectCalibratedOutcome(API::Invoke_o_strncpy_s(arena.LayerArg<char*>(0U, 2U), arena.LayerArg<std::size_t>(1U, 0U), arena.LayerArg<const char*>(2U, 42U), arena.LayerArg<std::size_t>(3U, 0U)), 0x16ULL, false, 0x0U, "_o_strncpy_s[calib_typed_alpha_cap256]");
     arena.PrepareCall();
-    ExpectCalibratedOutcome(API::Invoke_o_strtol(arena.LayerArg<const char*>(0U, 6U), arena.LayerArg<char**>(1U, 2U), arena.LayerArg<std::int32_t>(2U, 10U)), 0x1BULL, false, 0x0U, "_o_strtol[calib_UcrtPure]");
-    arena.PrepareCall();
-    ExpectCalibratedOutcome(API::Invoke_o_strtol(arena.LayerArg<const char*>(0U, 0U), arena.LayerArg<char**>(1U, 0U), arena.LayerArg<std::int32_t>(2U, 0U)), 0x0ULL, false, 0x0U, "_o_strtol[calib_null_zero]");
-    arena.PrepareCall();
-    ExpectCalibratedOutcome(API::Invoke_o_strtoll(arena.LayerArg<const char*>(0U, 6U), arena.LayerArg<char**>(1U, 2U), arena.LayerArg<std::int32_t>(2U, 10U)), 0x1BULL, false, 0x0U, "_o_strtoll[calib_UcrtPure]");
-    arena.PrepareCall();
-    ExpectCalibratedOutcome(API::Invoke_o_strtoll(arena.LayerArg<const char*>(0U, 0U), arena.LayerArg<char**>(1U, 0U), arena.LayerArg<std::int32_t>(2U, 0U)), 0x0ULL, false, 0x0U, "_o_strtoll[calib_null_zero]");
-    arena.PrepareCall();
-    ExpectCalibratedOutcome(API::Invoke_o_strtoul(arena.LayerArg<const char*>(0U, 6U), arena.LayerArg<char**>(1U, 2U), arena.LayerArg<std::int32_t>(2U, 10U)), 0x1BULL, false, 0x0U, "_o_strtoul[calib_UcrtPure]");
-    arena.PrepareCall();
-    ExpectCalibratedOutcome(API::Invoke_o_strtoul(arena.LayerArg<const char*>(0U, 0U), arena.LayerArg<char**>(1U, 0U), arena.LayerArg<std::int32_t>(2U, 0U)), 0x0ULL, false, 0x0U, "_o_strtoul[calib_null_zero]");
-    arena.PrepareCall();
-    ExpectCalibratedOutcome(API::Invoke_o_strtoull(arena.LayerArg<const char*>(0U, 6U), arena.LayerArg<char**>(1U, 2U), arena.LayerArg<std::int32_t>(2U, 10U)), 0x1BULL, false, 0x0U, "_o_strtoull[calib_UcrtPure]");
-    arena.PrepareCall();
-    ExpectCalibratedOutcome(API::Invoke_o_strtoull(arena.LayerArg<const char*>(0U, 0U), arena.LayerArg<char**>(1U, 0U), arena.LayerArg<std::int32_t>(2U, 0U)), 0x0ULL, false, 0x0U, "_o_strtoull[calib_null_zero]");
-    arena.PrepareCall();
     ExpectCalibratedOutcome(API::Invoke_o_tan(arena.LayerArg<double>(0U, 12U)), 0x3FF8EB245CBEE3A6ULL, false, 0x0U, "_o_tan[calib_UcrtMathD1]");
     arena.PrepareCall();
     ExpectCalibratedOutcome(API::Invoke_o_tan(arena.LayerArg<double>(0U, 14U)), 0x3FE17B4F5BF3474AULL, false, 0x0U, "_o_tan[calib_fp_half]");
@@ -484,14 +468,6 @@ TEST(FuncMulti_UcrtBase_Part2, Group_03)
     arena.PrepareCall();
     ExpectCalibratedOutcome(API::Invoke_o_wcsrtombs_s(arena.LayerArg<std::size_t*>(0U, 29U), arena.LayerArg<char*>(1U, 2U), arena.LayerArg<std::size_t>(2U, 0U), arena.LayerArg<void**>(3U, 29U), arena.LayerArg<std::size_t>(4U, 0U), arena.LayerArg<void*>(5U, 29U)), 0x16ULL, false, 0x0U, "_o_wcsrtombs_s[calib_typed_scratch]");
     arena.PrepareCall();
-    ExpectCalibratedOutcome(API::Invoke_o_wcstol(arena.LayerArg<const wchar_t*>(0U, 7U), arena.LayerArg<wchar_t**>(1U, 2U), arena.LayerArg<std::int32_t>(2U, 10U)), 0x1BULL, false, 0x0U, "_o_wcstol[calib_UcrtPure]");
-    arena.PrepareCall();
-    ExpectCalibratedOutcome(API::Invoke_o_wcstol(arena.LayerArg<const wchar_t*>(0U, 0U), arena.LayerArg<wchar_t**>(1U, 0U), arena.LayerArg<std::int32_t>(2U, 0U)), 0x0ULL, false, 0x0U, "_o_wcstol[calib_null_zero]");
-    arena.PrepareCall();
-    ExpectCalibratedOutcome(API::Invoke_o_wcstoll(arena.LayerArg<const wchar_t*>(0U, 7U), arena.LayerArg<wchar_t**>(1U, 2U), arena.LayerArg<std::int32_t>(2U, 10U)), 0x1BULL, false, 0x0U, "_o_wcstoll[calib_UcrtPure]");
-    arena.PrepareCall();
-    ExpectCalibratedOutcome(API::Invoke_o_wcstoll(arena.LayerArg<const wchar_t*>(0U, 0U), arena.LayerArg<wchar_t**>(1U, 0U), arena.LayerArg<std::int32_t>(2U, 0U)), 0x0ULL, false, 0x0U, "_o_wcstoll[calib_null_zero]");
-    arena.PrepareCall();
     ExpectCalibratedOutcome(API::Invoke_o_wcstombs(arena.LayerArg<char*>(0U, 2U), arena.LayerArg<const wchar_t*>(1U, 5U), arena.LayerArg<std::size_t>(2U, 0U)), 0x0ULL, false, 0x0U, "_o_wcstombs[calib_empty_str]");
     arena.PrepareCall();
     ExpectCalibratedOneOf(API::Invoke_o_wcstombs(arena.LayerArg<char*>(0U, 0U), arena.LayerArg<const wchar_t*>(1U, 0U), arena.LayerArg<std::size_t>(2U, 0U)), { 0xFFFFFFFFFFFFFFFFULL, 0xFFFFFFFFULL }, "_o_wcstombs[calib_null_zero]");
@@ -499,14 +475,6 @@ TEST(FuncMulti_UcrtBase_Part2, Group_03)
     ExpectCalibratedOutcome(API::Invoke_o_wcstombs_s(arena.LayerArg<std::size_t*>(0U, 2U), arena.LayerArg<char*>(1U, 2U), arena.LayerArg<std::size_t>(2U, 0U), arena.LayerArg<const wchar_t*>(3U, 5U), arena.LayerArg<std::size_t>(4U, 0U)), 0x16ULL, false, 0x0U, "_o_wcstombs_s[calib_empty_str]");
     arena.PrepareCall();
     ExpectCalibratedOutcome(API::Invoke_o_wcstombs_s(arena.LayerArg<std::size_t*>(0U, 0U), arena.LayerArg<char*>(1U, 0U), arena.LayerArg<std::size_t>(2U, 0U), arena.LayerArg<const wchar_t*>(3U, 0U), arena.LayerArg<std::size_t>(4U, 0U)), 0x16ULL, false, 0x0U, "_o_wcstombs_s[calib_null_zero]");
-    arena.PrepareCall();
-    ExpectCalibratedOutcome(API::Invoke_o_wcstoul(arena.LayerArg<const wchar_t*>(0U, 7U), arena.LayerArg<wchar_t**>(1U, 2U), arena.LayerArg<std::int32_t>(2U, 10U)), 0x1BULL, false, 0x0U, "_o_wcstoul[calib_UcrtPure]");
-    arena.PrepareCall();
-    ExpectCalibratedOutcome(API::Invoke_o_wcstoul(arena.LayerArg<const wchar_t*>(0U, 0U), arena.LayerArg<wchar_t**>(1U, 0U), arena.LayerArg<std::int32_t>(2U, 0U)), 0x0ULL, false, 0x0U, "_o_wcstoul[calib_null_zero]");
-    arena.PrepareCall();
-    ExpectCalibratedOutcome(API::Invoke_o_wcstoull(arena.LayerArg<const wchar_t*>(0U, 7U), arena.LayerArg<wchar_t**>(1U, 2U), arena.LayerArg<std::int32_t>(2U, 10U)), 0x1BULL, false, 0x0U, "_o_wcstoull[calib_UcrtPure]");
-    arena.PrepareCall();
-    ExpectCalibratedOutcome(API::Invoke_o_wcstoull(arena.LayerArg<const wchar_t*>(0U, 0U), arena.LayerArg<wchar_t**>(1U, 0U), arena.LayerArg<std::int32_t>(2U, 0U)), 0x0ULL, false, 0x0U, "_o_wcstoull[calib_null_zero]");
     arena.PrepareCall();
     ExpectCalibratedOutcome(API::Invoke_o_wctomb(arena.LayerArg<char*>(0U, 2U), arena.LayerArg<wchar_t>(1U, 26U)), 0x1ULL, false, 0x0U, "_o_wctomb[alt_flags_1]");
     arena.PrepareCall();
@@ -641,14 +609,6 @@ TEST(FuncMulti_UcrtBase_Part2, Group_04)
     arena.PrepareCall();
     ExpectCalibratedOutcome(API::Invoke_strtime_s(arena.LayerArg<char*>(0U, 2U), arena.LayerArg<std::size_t>(1U, 40U)), 0x0ULL, false, 0x0U, "_strtime_s[opt_null_out]");
     arena.PrepareCall();
-    ExpectCalibratedOutcome(API::Invoke_strtoi64(arena.LayerArg<const char*>(0U, 6U), arena.LayerArg<char**>(1U, 0U), arena.LayerArg<std::int32_t>(2U, 0U)), 0x7BULL, false, 0x0U, "_strtoi64[size_query_zero_buf]");
-    arena.PrepareCall();
-    ExpectCalibratedOutcome(API::Invoke_strtoi64(arena.LayerArg<const char*>(0U, 6U), arena.LayerArg<char**>(1U, 2U), arena.LayerArg<std::int32_t>(2U, 0U)), 0x7BULL, false, 0x0U, "_strtoi64[calib_sample_str]");
-    arena.PrepareCall();
-    ExpectCalibratedOutcome(API::Invoke_strtoui64(arena.LayerArg<const char*>(0U, 6U), arena.LayerArg<char**>(1U, 0U), arena.LayerArg<std::int32_t>(2U, 0U)), 0x7BULL, false, 0x0U, "_strtoui64[size_query_zero_buf]");
-    arena.PrepareCall();
-    ExpectCalibratedOutcome(API::Invoke_strtoui64(arena.LayerArg<const char*>(0U, 6U), arena.LayerArg<char**>(1U, 2U), arena.LayerArg<std::int32_t>(2U, 0U)), 0x7BULL, false, 0x0U, "_strtoui64[calib_sample_str]");
-    arena.PrepareCall();
     ExpectCalibratedOutcome(API::Invoke_strupr_s(arena.LayerArg<char*>(0U, 2U), arena.LayerArg<std::size_t>(1U, 27U)), 0x0ULL, false, 0x0U, "_strupr_s[sized_scratch_buf]");
     arena.PrepareCall();
     ExpectCalibratedOutcome(API::Invoke_strupr_s(arena.LayerArg<char*>(0U, 2U), arena.LayerArg<std::size_t>(1U, 40U)), 0x0ULL, false, 0x0U, "_strupr_s[opt_null_out]");
@@ -729,49 +689,9 @@ TEST(FuncMulti_UcrtBase_Part2, Group_04)
     arena.PrepareCall();
     ExpectCalibratedOutcome(API::Invoke_wcsset_s(arena.LayerArg<wchar_t*>(0U, 2U), arena.LayerArg<std::size_t>(1U, 40U), arena.LayerArg<wchar_t>(2U, 26U)), 0x0ULL, false, 0x0U, "_wcsset_s[opt_null_out]");
     arena.PrepareCall();
-    ExpectCalibratedOutcome(API::Invoke_wcstoi64(arena.LayerArg<const wchar_t*>(0U, 7U), arena.LayerArg<wchar_t**>(1U, 0U), arena.LayerArg<std::int32_t>(2U, 0U)), 0x7BULL, false, 0x0U, "_wcstoi64[size_query_zero_buf]");
-    arena.PrepareCall();
-    ExpectCalibratedOutcome(API::Invoke_wcstoi64(arena.LayerArg<const wchar_t*>(0U, 7U), arena.LayerArg<wchar_t**>(1U, 2U), arena.LayerArg<std::int32_t>(2U, 0U)), 0x7BULL, false, 0x0U, "_wcstoi64[calib_sample_str]");
-    arena.PrepareCall();
-    ExpectCalibratedOutcome(API::Invoke_wcstoi64_l(arena.LayerArg<const wchar_t*>(0U, 7U), arena.LayerArg<wchar_t**>(1U, 0U), arena.LayerArg<std::int32_t>(2U, 0U), nullptr), 0x7BULL, false, 0x0U, "_wcstoi64_l[size_query_zero_buf]");
-    arena.PrepareCall();
-    ExpectCalibratedOutcome(API::Invoke_wcstoi64_l(arena.LayerArg<const wchar_t*>(0U, 7U), arena.LayerArg<wchar_t**>(1U, 2U), arena.LayerArg<std::int32_t>(2U, 0U), locale.get()), 0x7BULL, false, 0x0U, "_wcstoi64_l[calib_sample_str]");
-    arena.PrepareCall();
-    ExpectCalibratedOutcome(API::Invoke_wcstoimax_l(arena.LayerArg<const wchar_t*>(0U, 7U), arena.LayerArg<wchar_t**>(1U, 0U), arena.LayerArg<std::int32_t>(2U, 0U), nullptr), 0x7BULL, false, 0x0U, "_wcstoimax_l[size_query_zero_buf]");
-    arena.PrepareCall();
-    ExpectCalibratedOutcome(API::Invoke_wcstoimax_l(arena.LayerArg<const wchar_t*>(0U, 7U), arena.LayerArg<wchar_t**>(1U, 2U), arena.LayerArg<std::int32_t>(2U, 0U), locale.get()), 0x7BULL, false, 0x0U, "_wcstoimax_l[calib_sample_str]");
-    arena.PrepareCall();
-    ExpectCalibratedOutcome(API::Invoke_wcstol_l(arena.LayerArg<const wchar_t*>(0U, 7U), arena.LayerArg<wchar_t**>(1U, 2U), arena.LayerArg<std::int32_t>(2U, 10U), locale.get()), 0x1BULL, false, 0x0U, "_wcstol_l[calib_UcrtPure]");
-    arena.PrepareCall();
-    ExpectCalibratedOutcome(API::Invoke_wcstol_l(arena.LayerArg<const wchar_t*>(0U, 7U), arena.LayerArg<wchar_t**>(1U, 2U), arena.LayerArg<std::int32_t>(2U, 0U), locale.get()), 0x7BULL, false, 0x0U, "_wcstol_l[calib_typed_scratch]");
-    arena.PrepareCall();
-    ExpectCalibratedOutcome(API::Invoke_wcstoll_l(arena.LayerArg<const wchar_t*>(0U, 7U), arena.LayerArg<wchar_t**>(1U, 2U), arena.LayerArg<std::int32_t>(2U, 10U), locale.get()), 0x1BULL, false, 0x0U, "_wcstoll_l[calib_UcrtPure]");
-    arena.PrepareCall();
-    ExpectCalibratedOutcome(API::Invoke_wcstoll_l(arena.LayerArg<const wchar_t*>(0U, 7U), arena.LayerArg<wchar_t**>(1U, 2U), arena.LayerArg<std::int32_t>(2U, 0U), locale.get()), 0x7BULL, false, 0x0U, "_wcstoll_l[calib_typed_scratch]");
-    arena.PrepareCall();
     ExpectCalibratedOutcome(API::Invoke_wcstombs_l(arena.LayerArg<char*>(0U, 2U), arena.LayerArg<const wchar_t*>(1U, 7U), arena.LayerArg<std::size_t>(2U, 0U), arena.LayerArg<void*>(3U, 2U)), 0x0ULL, false, 0x0U, "_wcstombs_l[calib_sample_str]");
     arena.PrepareCall();
     ExpectCalibratedOutcome(API::Invoke_wcstombs_l(arena.LayerArg<char*>(0U, 2U), arena.LayerArg<const wchar_t*>(1U, 5U), arena.LayerArg<std::size_t>(2U, 0U), arena.LayerArg<void*>(3U, 2U)), 0x0ULL, false, 0x0U, "_wcstombs_l[calib_scratch_zero_len]");
-    arena.PrepareCall();
-    ExpectCalibratedOutcome(API::Invoke_wcstoui64(arena.LayerArg<const wchar_t*>(0U, 7U), arena.LayerArg<wchar_t**>(1U, 0U), arena.LayerArg<std::int32_t>(2U, 0U)), 0x7BULL, false, 0x0U, "_wcstoui64[size_query_zero_buf]");
-    arena.PrepareCall();
-    ExpectCalibratedOutcome(API::Invoke_wcstoui64(arena.LayerArg<const wchar_t*>(0U, 7U), arena.LayerArg<wchar_t**>(1U, 2U), arena.LayerArg<std::int32_t>(2U, 0U)), 0x7BULL, false, 0x0U, "_wcstoui64[calib_sample_str]");
-    arena.PrepareCall();
-    ExpectCalibratedOutcome(API::Invoke_wcstoui64_l(arena.LayerArg<const wchar_t*>(0U, 7U), arena.LayerArg<wchar_t**>(1U, 0U), arena.LayerArg<std::int32_t>(2U, 0U), nullptr), 0x7BULL, false, 0x0U, "_wcstoui64_l[size_query_zero_buf]");
-    arena.PrepareCall();
-    ExpectCalibratedOutcome(API::Invoke_wcstoui64_l(arena.LayerArg<const wchar_t*>(0U, 7U), arena.LayerArg<wchar_t**>(1U, 2U), arena.LayerArg<std::int32_t>(2U, 0U), locale.get()), 0x7BULL, false, 0x0U, "_wcstoui64_l[calib_sample_str]");
-    arena.PrepareCall();
-    ExpectCalibratedOutcome(API::Invoke_wcstoul_l(arena.LayerArg<const wchar_t*>(0U, 7U), arena.LayerArg<wchar_t**>(1U, 2U), arena.LayerArg<std::int32_t>(2U, 10U), locale.get()), 0x1BULL, false, 0x0U, "_wcstoul_l[calib_UcrtPure]");
-    arena.PrepareCall();
-    ExpectCalibratedOutcome(API::Invoke_wcstoul_l(arena.LayerArg<const wchar_t*>(0U, 7U), arena.LayerArg<wchar_t**>(1U, 2U), arena.LayerArg<std::int32_t>(2U, 0U), locale.get()), 0x7BULL, false, 0x0U, "_wcstoul_l[calib_typed_scratch]");
-    arena.PrepareCall();
-    ExpectCalibratedOutcome(API::Invoke_wcstoull_l(arena.LayerArg<const wchar_t*>(0U, 7U), arena.LayerArg<wchar_t**>(1U, 2U), arena.LayerArg<std::int32_t>(2U, 10U), locale.get()), 0x1BULL, false, 0x0U, "_wcstoull_l[calib_UcrtPure]");
-    arena.PrepareCall();
-    ExpectCalibratedOutcome(API::Invoke_wcstoull_l(arena.LayerArg<const wchar_t*>(0U, 7U), arena.LayerArg<wchar_t**>(1U, 2U), arena.LayerArg<std::int32_t>(2U, 0U), locale.get()), 0x7BULL, false, 0x0U, "_wcstoull_l[calib_typed_scratch]");
-    arena.PrepareCall();
-    ExpectCalibratedOutcome(API::Invoke_wcstoumax_l(arena.LayerArg<const wchar_t*>(0U, 7U), arena.LayerArg<wchar_t**>(1U, 0U), arena.LayerArg<std::int32_t>(2U, 0U), nullptr), 0x7BULL, false, 0x0U, "_wcstoumax_l[size_query_zero_buf]");
-    arena.PrepareCall();
-    ExpectCalibratedOutcome(API::Invoke_wcstoumax_l(arena.LayerArg<const wchar_t*>(0U, 7U), arena.LayerArg<wchar_t**>(1U, 2U), arena.LayerArg<std::int32_t>(2U, 0U), locale.get()), 0x7BULL, false, 0x0U, "_wcstoumax_l[calib_sample_str]");
     arena.PrepareCall();
     ExpectCalibratedOutcome(API::Invoke_wcsupr_s(arena.LayerArg<wchar_t*>(0U, 2U), arena.LayerArg<std::size_t>(1U, 27U)), 0x0ULL, false, 0x0U, "_wcsupr_s[sized_scratch_buf]");
     arena.PrepareCall();
@@ -814,47 +734,11 @@ TEST(FuncMulti_UcrtBase_Part2, Group_04)
     ExpectCalibratedOutcome(API::Invoke_wstrtime_s(arena.LayerArg<wchar_t*>(0U, 2U), arena.LayerArg<std::size_t>(1U, 27U)), 0x0ULL, false, 0x0U, "_wstrtime_s[sized_scratch_buf]");
     arena.PrepareCall();
     ExpectCalibratedOutcome(API::Invoke_wstrtime_s(arena.LayerArg<wchar_t*>(0U, 2U), arena.LayerArg<std::size_t>(1U, 40U)), 0x0ULL, false, 0x0U, "_wstrtime_s[opt_null_out]");
-    arena.PrepareCall();
-    ExpectCalibratedOutcome(API::Invoke_wtoi(arena.LayerArg<const wchar_t*>(0U, 43U)), 0x0ULL, false, 0x0U, "_wtoi[sized_scratch_buf]");
-    arena.PrepareCall();
-    ExpectCalibratedOutcome(API::Invoke_wtoi(arena.LayerArg<const wchar_t*>(0U, 7U)), 0x7BULL, false, 0x0U, "_wtoi[calib_UcrtPure]");
-    arena.PrepareCall();
-    ExpectCalibratedOutcome(API::Invoke_wtoi64(arena.LayerArg<const wchar_t*>(0U, 43U)), 0x0ULL, false, 0x0U, "_wtoi64[sized_scratch_buf]");
-    arena.PrepareCall();
-    ExpectCalibratedOutcome(API::Invoke_wtoi64(arena.LayerArg<const wchar_t*>(0U, 7U)), 0x7BULL, false, 0x0U, "_wtoi64[calib_UcrtPure]");
-    arena.PrepareCall();
-    ExpectCalibratedOutcome(API::Invoke_wtoi64_l(arena.LayerArg<const wchar_t*>(0U, 7U), nullptr), 0x7BULL, false, 0x0U, "_wtoi64_l[size_query_zero_buf]");
-    arena.PrepareCall();
-    ExpectCalibratedOutcome(API::Invoke_wtoi64_l(arena.LayerArg<const wchar_t*>(0U, 7U), locale.get()), 0x7BULL, false, 0x0U, "_wtoi64_l[calib_UcrtPure]");
 }
 
 TEST(FuncMulti_UcrtBase_Part2, Group_05)
 {
-    const auto release = [](_locale_t handle) { API::Invoke_free_locale(handle).value(); };
-    const std::unique_ptr<std::remove_pointer_t<_locale_t>, decltype(release)> locale(
-        API::Invoke_create_locale(LC_ALL, "C").value(), release);
-    ASSERT_NE(locale.get(), nullptr);
     TypedSlotArena arena;
-    arena.PrepareCall();
-    ExpectCalibratedOutcome(API::Invoke_wtoi_l(arena.LayerArg<const wchar_t*>(0U, 7U), nullptr), 0x7BULL, false, 0x0U, "_wtoi_l[size_query_zero_buf]");
-    arena.PrepareCall();
-    ExpectCalibratedOutcome(API::Invoke_wtoi_l(arena.LayerArg<const wchar_t*>(0U, 7U), locale.get()), 0x7BULL, false, 0x0U, "_wtoi_l[calib_UcrtPure]");
-    arena.PrepareCall();
-    ExpectCalibratedOutcome(API::Invoke_wtol(arena.LayerArg<const wchar_t*>(0U, 43U)), 0x0ULL, false, 0x0U, "_wtol[sized_scratch_buf]");
-    arena.PrepareCall();
-    ExpectCalibratedOutcome(API::Invoke_wtol(arena.LayerArg<const wchar_t*>(0U, 7U)), 0x7BULL, false, 0x0U, "_wtol[calib_UcrtPure]");
-    arena.PrepareCall();
-    ExpectCalibratedOutcome(API::Invoke_wtol_l(arena.LayerArg<const wchar_t*>(0U, 7U), nullptr), 0x7BULL, false, 0x0U, "_wtol_l[size_query_zero_buf]");
-    arena.PrepareCall();
-    ExpectCalibratedOutcome(API::Invoke_wtol_l(arena.LayerArg<const wchar_t*>(0U, 7U), locale.get()), 0x7BULL, false, 0x0U, "_wtol_l[calib_UcrtPure]");
-    arena.PrepareCall();
-    ExpectCalibratedOutcome(API::Invoke_wtoll(arena.LayerArg<const wchar_t*>(0U, 43U)), 0x0ULL, false, 0x0U, "_wtoll[sized_scratch_buf]");
-    arena.PrepareCall();
-    ExpectCalibratedOutcome(API::Invoke_wtoll(arena.LayerArg<const wchar_t*>(0U, 7U)), 0x7BULL, false, 0x0U, "_wtoll[calib_UcrtPure]");
-    arena.PrepareCall();
-    ExpectCalibratedOutcome(API::Invoke_wtoll_l(arena.LayerArg<const wchar_t*>(0U, 7U), nullptr), 0x7BULL, false, 0x0U, "_wtoll_l[size_query_zero_buf]");
-    arena.PrepareCall();
-    ExpectCalibratedOutcome(API::Invoke_wtoll_l(arena.LayerArg<const wchar_t*>(0U, 7U), locale.get()), 0x7BULL, false, 0x0U, "_wtoll_l[calib_UcrtPure]");
     arena.PrepareCall();
     ExpectCalibratedOutcome(API::Invoke_y0(arena.LayerArg<double>(0U, 12U)), 0x3FB6980226F358DEULL, false, 0x0U, "_y0[calib_UcrtMathD1]");
     arena.PrepareCall();
@@ -967,18 +851,6 @@ TEST(FuncMulti_UcrtBase_Part2, Group_05)
     ExpectCalibratedOutcome(API::Invokeatanhl(arena.LayerArg<double>(0U, 14U)), 0x3FE193EA7AAD030BULL, false, 0x0U, "atanhl[calib_fp_half]");
     arena.PrepareCall();
     ExpectCalibratedOutcome(API::Invokeatanhl(arena.LayerArg<double>(0U, 16U)), 0x7FF0000000000000ULL, false, 0x0U, "atanhl[calib_fp_one]");
-    arena.PrepareCall();
-    ExpectCalibratedOutcome(API::Invokeatoi(arena.LayerArg<const char*>(0U, 42U)), 0x0ULL, false, 0x0U, "atoi[sized_scratch_buf]");
-    arena.PrepareCall();
-    ExpectCalibratedOutcome(API::Invokeatoi(arena.LayerArg<const char*>(0U, 6U)), 0x7BULL, false, 0x0U, "atoi[calib_UcrtPure]");
-    arena.PrepareCall();
-    ExpectCalibratedOutcome(API::Invokeatol(arena.LayerArg<const char*>(0U, 42U)), 0x0ULL, false, 0x0U, "atol[sized_scratch_buf]");
-    arena.PrepareCall();
-    ExpectCalibratedOutcome(API::Invokeatol(arena.LayerArg<const char*>(0U, 6U)), 0x7BULL, false, 0x0U, "atol[calib_UcrtPure]");
-    arena.PrepareCall();
-    ExpectCalibratedOutcome(API::Invokeatoll(arena.LayerArg<const char*>(0U, 42U)), 0x0ULL, false, 0x0U, "atoll[sized_scratch_buf]");
-    arena.PrepareCall();
-    ExpectCalibratedOutcome(API::Invokeatoll(arena.LayerArg<const char*>(0U, 6U)), 0x7BULL, false, 0x0U, "atoll[calib_UcrtPure]");
     arena.PrepareCall();
     ExpectCalibratedOutcome(API::Invokec16rtomb(arena.LayerArg<char*>(0U, 2U), arena.LayerArg<char16_t>(1U, 26U), arena.LayerArg<std::uint64_t*>(2U, 2U)), 0x1ULL, false, 0x0U, "c16rtomb[alt_flags_1]");
     arena.PrepareCall();
@@ -1565,30 +1437,6 @@ TEST(FuncMulti_UcrtBase_Part2, Group_08)
     arena.PrepareCall();
     ExpectCalibratedOneOf(API::Invokestrstr(arena.LayerArg<const char*>(0U, 42U), arena.LayerArg<const char*>(1U, 42U)), { 0x7FF7C2924A40ULL, 0xACF608ULL }, "strstr[sized_scratch_buf]");
     arena.PrepareCall();
-    ExpectCalibratedOutcome(API::Invokestrtoimax(arena.LayerArg<const char*>(0U, 6U), arena.LayerArg<char**>(1U, 2U), arena.LayerArg<std::int32_t>(2U, 10U)), 0x1BULL, false, 0x0U, "strtoimax[calib_UcrtPure]");
-    arena.PrepareCall();
-    ExpectCalibratedOutcome(API::Invokestrtoimax(arena.LayerArg<const char*>(0U, 6U), arena.LayerArg<char**>(1U, 2U), arena.LayerArg<std::int32_t>(2U, 0U)), 0x7BULL, false, 0x0U, "strtoimax[calib_sample_str]");
-    arena.PrepareCall();
-    ExpectCalibratedOutcome(API::Invokestrtol(arena.LayerArg<const char*>(0U, 6U), arena.LayerArg<char**>(1U, 2U), arena.LayerArg<std::int32_t>(2U, 10U)), 0x1BULL, false, 0x0U, "strtol[calib_UcrtPure]");
-    arena.PrepareCall();
-    ExpectCalibratedOutcome(API::Invokestrtol(arena.LayerArg<const char*>(0U, 6U), arena.LayerArg<char**>(1U, 2U), arena.LayerArg<std::int32_t>(2U, 0U)), 0x7BULL, false, 0x0U, "strtol[calib_sample_str]");
-    arena.PrepareCall();
-    ExpectCalibratedOutcome(API::Invokestrtoll(arena.LayerArg<const char*>(0U, 6U), arena.LayerArg<char**>(1U, 2U), arena.LayerArg<std::int32_t>(2U, 10U)), 0x1BULL, false, 0x0U, "strtoll[calib_UcrtPure]");
-    arena.PrepareCall();
-    ExpectCalibratedOutcome(API::Invokestrtoll(arena.LayerArg<const char*>(0U, 6U), arena.LayerArg<char**>(1U, 2U), arena.LayerArg<std::int32_t>(2U, 0U)), 0x7BULL, false, 0x0U, "strtoll[calib_sample_str]");
-    arena.PrepareCall();
-    ExpectCalibratedOutcome(API::Invokestrtoul(arena.LayerArg<const char*>(0U, 6U), arena.LayerArg<char**>(1U, 2U), arena.LayerArg<std::int32_t>(2U, 10U)), 0x1BULL, false, 0x0U, "strtoul[calib_UcrtPure]");
-    arena.PrepareCall();
-    ExpectCalibratedOutcome(API::Invokestrtoul(arena.LayerArg<const char*>(0U, 6U), arena.LayerArg<char**>(1U, 2U), arena.LayerArg<std::int32_t>(2U, 0U)), 0x7BULL, false, 0x0U, "strtoul[calib_sample_str]");
-    arena.PrepareCall();
-    ExpectCalibratedOutcome(API::Invokestrtoull(arena.LayerArg<const char*>(0U, 6U), arena.LayerArg<char**>(1U, 2U), arena.LayerArg<std::int32_t>(2U, 10U)), 0x1BULL, false, 0x0U, "strtoull[calib_UcrtPure]");
-    arena.PrepareCall();
-    ExpectCalibratedOutcome(API::Invokestrtoull(arena.LayerArg<const char*>(0U, 6U), arena.LayerArg<char**>(1U, 2U), arena.LayerArg<std::int32_t>(2U, 0U)), 0x7BULL, false, 0x0U, "strtoull[calib_sample_str]");
-    arena.PrepareCall();
-    ExpectCalibratedOutcome(API::Invokestrtoumax(arena.LayerArg<const char*>(0U, 6U), arena.LayerArg<char**>(1U, 2U), arena.LayerArg<std::int32_t>(2U, 10U)), 0x1BULL, false, 0x0U, "strtoumax[calib_UcrtPure]");
-    arena.PrepareCall();
-    ExpectCalibratedOutcome(API::Invokestrtoumax(arena.LayerArg<const char*>(0U, 6U), arena.LayerArg<char**>(1U, 2U), arena.LayerArg<std::int32_t>(2U, 0U)), 0x7BULL, false, 0x0U, "strtoumax[calib_sample_str]");
-    arena.PrepareCall();
     ExpectCalibratedOutcome(API::Invokestrxfrm(arena.LayerArg<char*>(0U, 0U), arena.LayerArg<const char*>(1U, 6U), arena.LayerArg<std::size_t>(2U, 0U)), 0x3ULL, false, 0x0U, "strxfrm[size_query_zero_buf]");
     arena.PrepareCall();
     ExpectCalibratedOutcome(API::Invokestrxfrm(arena.LayerArg<char*>(0U, 2U), arena.LayerArg<const char*>(1U, 6U), arena.LayerArg<std::size_t>(2U, 0U)), 0x3ULL, false, 0x0U, "strxfrm[calib_sample_str]");
@@ -1716,23 +1564,11 @@ TEST(FuncMulti_UcrtBase_Part2, Group_08)
     ExpectCalibratedOneOf(API::Invokewcsstr(arena.LayerArg<const wchar_t*>(0U, 7U), arena.LayerArg<const wchar_t*>(1U, 7U)), { 0x7FF7C2924908ULL, 0xACF4ECULL }, "wcsstr[size_query_zero_buf]");
     arena.PrepareCall();
     ExpectCalibratedOneOf(API::Invokewcsstr(arena.LayerArg<const wchar_t*>(0U, 43U), arena.LayerArg<const wchar_t*>(1U, 43U)), { 0x7FF7C2924A58ULL, 0xACF61CULL }, "wcsstr[sized_scratch_buf]");
-    arena.PrepareCall();
-    ExpectCalibratedOutcome(API::Invokewcstoimax(arena.LayerArg<const wchar_t*>(0U, 7U), arena.LayerArg<wchar_t**>(1U, 2U), arena.LayerArg<std::int32_t>(2U, 10U)), 0x1BULL, false, 0x0U, "wcstoimax[calib_UcrtPure]");
-    arena.PrepareCall();
-    ExpectCalibratedOutcome(API::Invokewcstoimax(arena.LayerArg<const wchar_t*>(0U, 7U), arena.LayerArg<wchar_t**>(1U, 2U), arena.LayerArg<std::int32_t>(2U, 0U)), 0x7BULL, false, 0x0U, "wcstoimax[calib_sample_str]");
 }
 
 TEST(FuncMulti_UcrtBase_Part2, Group_09)
 {
     TypedSlotArena arena;
-    arena.PrepareCall();
-    ExpectCalibratedOutcome(API::Invokewcstol(arena.LayerArg<const wchar_t*>(0U, 7U), arena.LayerArg<wchar_t**>(1U, 2U), arena.LayerArg<std::int32_t>(2U, 10U)), 0x1BULL, false, 0x0U, "wcstol[calib_UcrtPure]");
-    arena.PrepareCall();
-    ExpectCalibratedOutcome(API::Invokewcstol(arena.LayerArg<const wchar_t*>(0U, 7U), arena.LayerArg<wchar_t**>(1U, 2U), arena.LayerArg<std::int32_t>(2U, 0U)), 0x7BULL, false, 0x0U, "wcstol[calib_sample_str]");
-    arena.PrepareCall();
-    ExpectCalibratedOutcome(API::Invokewcstoll(arena.LayerArg<const wchar_t*>(0U, 7U), arena.LayerArg<wchar_t**>(1U, 2U), arena.LayerArg<std::int32_t>(2U, 10U)), 0x1BULL, false, 0x0U, "wcstoll[calib_UcrtPure]");
-    arena.PrepareCall();
-    ExpectCalibratedOutcome(API::Invokewcstoll(arena.LayerArg<const wchar_t*>(0U, 7U), arena.LayerArg<wchar_t**>(1U, 2U), arena.LayerArg<std::int32_t>(2U, 0U)), 0x7BULL, false, 0x0U, "wcstoll[calib_sample_str]");
     arena.PrepareCall();
     ExpectCalibratedOutcome(API::Invokewcstombs(arena.LayerArg<char*>(0U, 0U), arena.LayerArg<const wchar_t*>(1U, 7U), arena.LayerArg<std::size_t>(2U, 0U)), 0x3ULL, false, 0x0U, "wcstombs[size_query_zero_buf]");
     arena.PrepareCall();
@@ -1741,18 +1577,6 @@ TEST(FuncMulti_UcrtBase_Part2, Group_09)
     ExpectCalibratedOutcome(API::Invokewcstombs_s(arena.LayerArg<std::size_t*>(0U, 0U), arena.LayerArg<char*>(1U, 0U), arena.LayerArg<std::size_t>(2U, 0U), arena.LayerArg<const wchar_t*>(3U, 7U), arena.LayerArg<std::size_t>(4U, 0U)), 0x0ULL, false, 0x0U, "wcstombs_s[size_query_zero_buf]");
     arena.PrepareCall();
     ExpectCalibratedOutcome(API::Invokewcstombs_s(arena.LayerArg<std::size_t*>(0U, 2U), arena.LayerArg<char*>(1U, 2U), arena.LayerArg<std::size_t>(2U, 27U), arena.LayerArg<const wchar_t*>(3U, 43U), arena.LayerArg<std::size_t>(4U, 27U)), 0x0ULL, false, 0x0U, "wcstombs_s[sized_scratch_buf]");
-    arena.PrepareCall();
-    ExpectCalibratedOutcome(API::Invokewcstoul(arena.LayerArg<const wchar_t*>(0U, 7U), arena.LayerArg<wchar_t**>(1U, 2U), arena.LayerArg<std::int32_t>(2U, 10U)), 0x1BULL, false, 0x0U, "wcstoul[calib_UcrtPure]");
-    arena.PrepareCall();
-    ExpectCalibratedOutcome(API::Invokewcstoul(arena.LayerArg<const wchar_t*>(0U, 7U), arena.LayerArg<wchar_t**>(1U, 2U), arena.LayerArg<std::int32_t>(2U, 0U)), 0x7BULL, false, 0x0U, "wcstoul[calib_sample_str]");
-    arena.PrepareCall();
-    ExpectCalibratedOutcome(API::Invokewcstoull(arena.LayerArg<const wchar_t*>(0U, 7U), arena.LayerArg<wchar_t**>(1U, 2U), arena.LayerArg<std::int32_t>(2U, 10U)), 0x1BULL, false, 0x0U, "wcstoull[calib_UcrtPure]");
-    arena.PrepareCall();
-    ExpectCalibratedOutcome(API::Invokewcstoull(arena.LayerArg<const wchar_t*>(0U, 7U), arena.LayerArg<wchar_t**>(1U, 2U), arena.LayerArg<std::int32_t>(2U, 0U)), 0x7BULL, false, 0x0U, "wcstoull[calib_sample_str]");
-    arena.PrepareCall();
-    ExpectCalibratedOutcome(API::Invokewcstoumax(arena.LayerArg<const wchar_t*>(0U, 7U), arena.LayerArg<wchar_t**>(1U, 2U), arena.LayerArg<std::int32_t>(2U, 10U)), 0x1BULL, false, 0x0U, "wcstoumax[calib_UcrtPure]");
-    arena.PrepareCall();
-    ExpectCalibratedOutcome(API::Invokewcstoumax(arena.LayerArg<const wchar_t*>(0U, 7U), arena.LayerArg<wchar_t**>(1U, 2U), arena.LayerArg<std::int32_t>(2U, 0U)), 0x7BULL, false, 0x0U, "wcstoumax[calib_sample_str]");
     arena.PrepareCall();
     ExpectCalibratedOutcome(API::Invokewcsxfrm(arena.LayerArg<wchar_t*>(0U, 0U), arena.LayerArg<const wchar_t*>(1U, 7U), arena.LayerArg<std::size_t>(2U, 0U)), 0x3ULL, false, 0x0U, "wcsxfrm[size_query_zero_buf]");
     arena.PrepareCall();

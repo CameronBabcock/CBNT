@@ -1046,16 +1046,36 @@ void ConsoleGeometry()
     CONSOLE_SCREEN_BUFFER_INFO restored{};
     ASSERT_NE(::GetConsoleScreenBufferInfo(view, &restored), FALSE);
     compare(restored.srWindow, original);
+    // Some hosts shrink a private buffer to the viewport on an absolute
+    // request. Recreate the initial extent before replaying the relative move.
+    if (restored.dwSize.X != initial.dwSize.X || restored.dwSize.Y != initial.dwSize.Y)
+    {
+        ASSERT_NE(::SetConsoleScreenBufferSize(view, initial.dwSize), FALSE);
+    }
+    ASSERT_NE(::SetConsoleCursorPosition(view, cursor), FALSE);
+    CONSOLE_SCREEN_BUFFER_INFO replay{};
+    ASSERT_NE(::GetConsoleScreenBufferInfo(view, &replay), FALSE);
+    ASSERT_EQ(replay.dwSize.X, initial.dwSize.X);
+    ASSERT_EQ(replay.dwSize.Y, initial.dwSize.Y);
+    compare(replay.srWindow, original);
+    ASSERT_EQ(replay.dwCursorPosition.X, cursor.X);
+    ASSERT_EQ(replay.dwCursorPosition.Y, cursor.Y);
 
     ASSERT_TRUE(Returned(C::SetConsoleWindowInfo(view, FALSE, &shift), TRUE));
     CONSOLE_SCREEN_BUFFER_INFO moved{};
     ASSERT_TRUE(Returned(C::GetConsoleScreenBufferInfo(view, &moved), TRUE));
     compare(moved.srWindow, referenceMove.srWindow);
-    EXPECT_EQ(moved.dwSize.X, initial.dwSize.X);
-    EXPECT_EQ(moved.dwSize.Y, initial.dwSize.Y);
+    EXPECT_EQ(moved.dwSize.X, referenceMove.dwSize.X);
+    EXPECT_EQ(moved.dwSize.Y, referenceMove.dwSize.Y);
+    EXPECT_EQ(moved.dwCursorPosition.X, referenceMove.dwCursorPosition.X);
+    EXPECT_EQ(moved.dwCursorPosition.Y, referenceMove.dwCursorPosition.Y);
     ASSERT_TRUE(Returned(C::SetConsoleWindowInfo(view, TRUE, &original), TRUE));
     ASSERT_TRUE(Returned(C::GetConsoleScreenBufferInfo(view, &moved), TRUE));
     compare(moved.srWindow, original);
+    EXPECT_EQ(moved.dwSize.X, restored.dwSize.X);
+    EXPECT_EQ(moved.dwSize.Y, restored.dwSize.Y);
+    EXPECT_EQ(moved.dwCursorPosition.X, restored.dwCursorPosition.X);
+    EXPECT_EQ(moved.dwCursorPosition.Y, restored.dwCursorPosition.Y);
 
     CONSOLE_SCREEN_BUFFER_INFOEX edit{};
     ASSERT_TRUE(Returned(C::SetConsoleScreenBufferInfoEx(h, &edit), FALSE, ERROR_INVALID_PARAMETER));
