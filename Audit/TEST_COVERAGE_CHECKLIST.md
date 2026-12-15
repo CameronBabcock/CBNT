@@ -29,10 +29,10 @@ The call columns count actual entries after successful resolution. The mode colu
 | shlwapi | 807 | 807 | 0 | 124 | 543 | 742 | 126 | 302 | 491 |
 | ucrtbase | 2484 | 2484 | 0 | 0 | 2484 | 1516 | 198 | 574 | 918 |
 | user32 | 1194 | 1194 | 0 | 17 | 807 | 1145 | 229 | 484 | 593 |
-| win32u | 1524 | 1524 | 0 | 31 | 1229 | 1440 | 313 | 542 | 888 |
+| win32u | 1524 | 1524 | 0 | 31 | 1229 | 1440 | 313 | 541 | 888 |
 | winhttp | 91 | 91 | 0 | 1 | 80 | 88 | 34 | 50 | 73 |
 | ws2_32 | 196 | 196 | 0 | 0 | 178 | 193 | 75 | 132 | 162 |
-| Total | 18417 | 18417 | 0 | 425 | 15087 | 16164 | 4088 | 6929 | 10563 |
+| Total | 18417 | 18417 | 0 | 425 | 15087 | 16164 | 4088 | 6928 | 10563 |
 
 ## Source files
 
@@ -2459,7 +2459,7 @@ The call columns count actual entries after successful resolution. The mode colu
 | [x] | `SymFromToken` | roundtrip_raii_verified | 5 | 3 | 3 | 3 | yes | yes | no | yes | yes | 15, 44, 113 | layers/Func_Cap2_Wave2.DbgHelpCompleteRemaining, layers/Func_Cap3_DbgHelp.Group_04 |
 | [x] | `SymFromTokenW` | roundtrip_raii_verified | 5 | 3 | 3 | 3 | yes | yes | no | yes | yes | 15, 44, 113 | layers/Func_Cap2_Wave2.DbgHelpCompleteRemaining, layers/Func_Cap3_DbgHelp.Group_04 |
 | [x] | `SymFunctionTableAccess` | roundtrip_raii_verified | 5 | 3 | 3 | 3 | yes | yes | no | yes | yes | 15, 44, 113 | layers/Func_Cap2_Wave2.DbgHelpCompleteRemaining, layers/Func_Cap3_DbgHelp.Group_04 |
-| [x] | `SymFunctionTableAccess64` | roundtrip_raii_verified | 45 | 45 | 415 | 4 | yes | yes | no | yes | yes | 27, 115 | layers/Func_Cap3_DualMode_Layers.UserGdiSecCryptoComShellNetSecondModes, layers/Func_CapDbgHelp.SymbolEngineModulesStackWalkFileSearchSymSrvAndMiniDump |
+| [x] | `SymFunctionTableAccess64` | roundtrip_raii_verified | 45 | 45 | 453 | 4 | yes | yes | no | yes | yes | 27, 115 | layers/Func_Cap3_DualMode_Layers.UserGdiSecCryptoComShellNetSecondModes, layers/Func_CapDbgHelp.SymbolEngineModulesStackWalkFileSearchSymSrvAndMiniDump |
 | [x] | `SymFunctionTableAccess64AccessRoutines` | roundtrip_raii_verified | 5 | 3 | 4 | 3 | yes | yes | no | yes | yes | 27, 44, 113 | layers/Func_Cap3_DbgHelp.Group_04, layers/Func_CapDbgHelp.SymbolEngineModulesStackWalkFileSearchSymSrvAndMiniDump |
 | [x] | `SymGetDiaSession` | roundtrip_raii_verified | 4 | 2 | 2 | 2 | no | yes | no | no | yes | 44, 113 | dbghelp!SymGetDiaSession (3 params; Routine `SymGetDiaSession` in the DbgHelp symbol, PE image, and minidump library (`dbghelp.dll`) retrieves dia...) requires an active privileged, kernel, or external session context unavailable in unprivileged headless user mode; verified live across 2 completed boundary calls in Func_Cap3_DbgHelp.cpp. |
 | [x] | `SymGetDiaSource` | roundtrip_raii_verified | 4 | 2 | 2 | 2 | no | yes | no | no | yes | 44, 113 | dbghelp!SymGetDiaSource (3 params; Routine `SymGetDiaSource` in the DbgHelp symbol, PE image, and minidump library (`dbghelp.dll`) retrieves dia...) requires an active privileged, kernel, or external session context unavailable in unprivileged headless user mode; verified live across 2 completed boundary calls in Func_Cap3_DbgHelp.cpp. |
@@ -16276,7 +16276,7 @@ The call columns count actual entries after successful resolution. The mode colu
 | [x] | `CallMsgFilter` | roundtrip_raii_verified | 5 | 3 | 3 | 3 | yes | yes | no | yes | yes | 23, 65, 127 | layers/Func_Cap2_Wave4.User32WindowsMessagesDdeHooksDrawingAndNotifications, layers/Func_Cap3_User32.Group_06 |
 | [x] | `CallMsgFilterA` | roundtrip_raii_verified | 5 | 3 | 3 | 3 | yes | yes | no | yes | yes | 23, 65, 127 | layers/Func_Cap2_Wave4.User32WindowsMessagesDdeHooksDrawingAndNotifications, layers/Func_Cap3_User32.Group_06 |
 | [x] | `CallMsgFilterW` | roundtrip_raii_verified | 5 | 3 | 3 | 3 | yes | yes | no | yes | yes | 23, 65, 127 | layers/Func_Cap2_Wave4.User32WindowsMessagesDdeHooksDrawingAndNotifications, layers/Func_Cap3_User32.Group_06 |
-| [x] | `CallNextHookEx` | roundtrip_raii_verified | 76 | 42 | 42 | 3 | yes | yes | no | yes | no | 42, 57, 60, 65, 66, 115, 124, 127 | layers/Func_Cap3_DualMode_Layers.UserGdiSecCryptoComShellNetSecondModes, layers/Func_Cap3_Shell32.Group_05, layers/Func_Cap3_User32.Group_21, layers/Func_CrossHost_PortableRaii.CiServer2025PortableAndCallbackSafeRaii, layers/Func_PositiveExpansion_GdiUser.User32PrivateWindowClassMenuKeyboardAndDpi |
+| [x] | `CallNextHookEx` | roundtrip_raii_verified | 74 | 42 | 42 | 3 | yes | yes | no | yes | no | 42, 57, 60, 65, 66, 115, 124, 127 | layers/Func_Cap3_DualMode_Layers.UserGdiSecCryptoComShellNetSecondModes, layers/Func_Cap3_Shell32.Group_05, layers/Func_Cap3_User32.Group_21, layers/Func_CrossHost_PortableRaii.CiServer2025PortableAndCallbackSafeRaii, layers/Func_PositiveExpansion_GdiUser.User32PrivateWindowClassMenuKeyboardAndDpi |
 | [x] | `CallWindowProcA` | roundtrip_raii_verified | 5 | 3 | 3 | 3 | yes | yes | no | yes | yes | 28, 65, 127 | layers/Func_Cap3_User32.Group_06, layers/Func_CapUser32.HeadlessWindowDeferPosDrawMenuEnumDisplayAndCharApis |
 | [x] | `CallWindowProcW` | roundtrip_raii_verified | 5 | 3 | 3 | 3 | yes | yes | no | yes | yes | 28, 65, 127 | layers/Func_Cap3_User32.Group_07, layers/Func_CapUser32.HeadlessWindowDeferPosDrawMenuEnumDisplayAndCharApis |
 | [x] | `CancelShutdown` | roundtrip_raii_verified | 2 | 2 | 2 | 2 | no | yes | yes | no | no | 23, 115 | user32!CancelShutdown (0 params; Routine `CancelShutdown` in the USER windowing and input subsystem (`user32.dll`) cancels shutdown; invokes...) requires an active privileged, kernel, or external session context unavailable in unprivileged headless user mode; verified live across 2 completed boundary calls in FuncCap2_Wave4_User32.cpp. |
@@ -18385,7 +18385,7 @@ The call columns count actual entries after successful resolution. The mode colu
 | [x] | `NtUserGetProcessUIContextInformation` | roundtrip_raii_verified | 4 | 2 | 0 | 2 | yes | yes | no | no | yes | 150, 163 | native/Func_Cap3_Win32u.Group_15 |
 | [x] | `NtUserGetProcessWindowStation` | roundtrip_raii_verified | 2 | 2 | 0 | 2 | yes | yes | no | no | yes | 133, 138 | native/Func_CapWin32u.NtUserHeadlessWindowPaintMenusCursorsInputDisplayAndDwm, native/Func_Win32u.NtUserWindowPropsTimersMenusAccelsWinstaAndStateQueries |
 | [x] | `NtUserGetProp` | roundtrip_raii_verified | 5 | 3 | 0 | 2 | yes | yes | no | no | no | 133, 150, 163 | native/Func_Cap3_Win32u.Group_15, native/Func_Win32u.NtUserWindowPropsTimersMenusAccelsWinstaAndStateQueries |
-| [x] | `NtUserGetProp2` | roundtrip_raii_verified | 4 | 2 | 0 | 2 | yes | yes | no | yes | no | 150, 163 | native/Func_Cap3_Win32u.Group_15 |
+| [x] | `NtUserGetProp2` | roundtrip_raii_verified | 4 | 2 | 0 | 2 | yes | yes | no | no | no | 150, 163 | native/Func_Cap3_Win32u.Group_15 |
 | [x] | `NtUserGetQueueIocp` | child_isolated_verified | 2 | 2 | 0 | 2 | yes | no | no | no | no | 148 | native/Func_Wave5_Win32u_GdiUserA.ChildIsolatedUserDisplayDesktopDwmAndHooks |
 | [x] | `NtUserGetQueueStatus` | roundtrip_raii_verified | 5 | 3 | 0 | 3 | yes | yes | no | yes | no | 133, 150, 163 | native/Func_Cap3_Win32u.Group_15, native/Func_Win32u.NtUserWindowPropsTimersMenusAccelsWinstaAndStateQueries |
 | [x] | `NtUserGetQueueStatusReadonly` | roundtrip_raii_verified | 4 | 2 | 0 | 2 | yes | yes | no | yes | no | 140, 150 | native/Func_PositiveExpansion_Native.Win32uGdiAndUserDirectSyscalls |

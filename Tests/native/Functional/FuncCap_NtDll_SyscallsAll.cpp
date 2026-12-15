@@ -478,8 +478,10 @@ TEST(Func_CapNtDll, SyscallPairsObjectsDirsSymlinksJobsAlpcTxAndMemory)
     ULARGE_INTEGER uuidTime{};
     std::uint32_t uuidRange = 0U, uuidSeq = 0U;
     std::array<std::uint8_t, 6> uuidSeed{};
-    EXPECT_EQ(InvokeNtAllocateUuids(&uuidTime, &uuidRange, &uuidSeq, uuidSeed.data()).value_or(-1), 0);
-    EXPECT_EQ(InvokeZwAllocateUuids(&uuidTime, &uuidRange, &uuidSeq, uuidSeed.data()).value_or(-1), 0);
+    CbNt::Testing::ExpectNtOk(InvokeNtAllocateUuids(&uuidTime, &uuidRange, &uuidSeq, uuidSeed.data()), "InvokeNtAllocateUuids");
+    EXPECT_GT(uuidRange, 0U);
+    CbNt::Testing::ExpectNtOk(InvokeZwAllocateUuids(&uuidTime, &uuidRange, &uuidSeq, uuidSeed.data()), "InvokeZwAllocateUuids");
+    EXPECT_GT(uuidRange, 0U);
 
     std::wstring licName = L"Kernel-ProductInfo";
     UnicodeString licUs = MakeUs(licName.data(), licName.size());

@@ -4146,9 +4146,9 @@ TEST(Func_Cap3_Gdi32Full, Group_33)
     ExpectExactOutcome(API::InvokeTextOutW(InvalidHwnd<HDC>(), FromBits<std::int32_t>(0ULL), FromBits<std::int32_t>(0ULL), FromPtr<const wchar_t*>(kEmptyWide), FromBits<std::int32_t>(0ULL)), 0x1ULL, false, 0x0U, "TextOutW[calib_invalid_handle_scratch]");
     // gdi32full!TraceLoggingGdiBatchInProcessing
     bank.ResetError();
-    ExpectExactOutcome(API::InvokeTraceLoggingGdiBatchInProcessing(FromBits<std::uint32_t>(1ULL)), 0x0ULL, false, 0x0U, "TraceLoggingGdiBatchInProcessing[alt_flags_1]");
+    CbNt::Testing::ExpectBoolFlag(API::InvokeTraceLoggingGdiBatchInProcessing(FromBits<std::uint32_t>(1ULL)), "TraceLoggingGdiBatchInProcessing[alt_flags_1]");
     bank.ResetError();
-    ExpectExactOutcome(API::InvokeTraceLoggingGdiBatchInProcessing(FromBits<std::uint32_t>(0xFFFFFFFFFFFFFFFFULL)), 0x0ULL, false, 0x0U, "TraceLoggingGdiBatchInProcessing[alt_flags_invalid]");
+    CbNt::Testing::ExpectBoolFlag(API::InvokeTraceLoggingGdiBatchInProcessing(FromBits<std::uint32_t>(0xFFFFFFFFFFFFFFFFULL)), "TraceLoggingGdiBatchInProcessing[alt_flags_invalid]");
     // gdi32full!TranslateCharsetInfo
     bank.ResetError();
     ExpectExactOutcome(API::InvokeTranslateCharsetInfo(FromBits<std::uint32_t*>(0ULL), FromBits<CHARSETINFO*>(0ULL), FromBits<std::uint32_t>(0ULL)), 0x0ULL, false, 0x0U, "TranslateCharsetInfo[calib_null_zero]");

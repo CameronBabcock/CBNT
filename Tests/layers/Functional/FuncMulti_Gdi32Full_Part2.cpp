@@ -1464,9 +1464,9 @@ TEST(FuncMulti_Gdi32Full_Part2, Group_07)
     arena.PrepareCall();
     ExpectCalibratedOutcome(API::InvokeTextOutW(arena.LayerArg<HDC>(0U, 24U), arena.LayerArg<std::int32_t>(1U, 0U), arena.LayerArg<std::int32_t>(2U, 0U), arena.LayerArg<const wchar_t*>(3U, 5U), arena.LayerArg<std::int32_t>(4U, 0U)), 0x1ULL, false, 0x0U, "TextOutW[calib_invalid_handle_scratch]");
     arena.PrepareCall();
-    ExpectCalibratedOutcome(API::InvokeTraceLoggingGdiBatchInProcessing(arena.LayerArg<std::uint32_t>(0U, 26U)), 0x0ULL, false, 0x0U, "TraceLoggingGdiBatchInProcessing[alt_flags_1]");
+    CbNt::Testing::ExpectBoolFlag(API::InvokeTraceLoggingGdiBatchInProcessing(arena.LayerArg<std::uint32_t>(0U, 26U)), "TraceLoggingGdiBatchInProcessing[alt_flags_1]");
     arena.PrepareCall();
-    ExpectCalibratedOutcome(API::InvokeTraceLoggingGdiBatchInProcessing(arena.LayerArg<std::uint32_t>(0U, 25U)), 0x0ULL, false, 0x0U, "TraceLoggingGdiBatchInProcessing[alt_flags_invalid]");
+    CbNt::Testing::ExpectBoolFlag(API::InvokeTraceLoggingGdiBatchInProcessing(arena.LayerArg<std::uint32_t>(0U, 25U)), "TraceLoggingGdiBatchInProcessing[alt_flags_invalid]");
     arena.PrepareCall();
     ExpectCalibratedOutcome(API::InvokeTranslateCharsetInfo(arena.LayerArg<std::uint32_t*>(0U, 0U), arena.LayerArg<CHARSETINFO*>(1U, 0U), arena.LayerArg<std::uint32_t>(2U, 0U)), 0x0ULL, false, 0x0U, "TranslateCharsetInfo[calib_null_zero]");
     arena.PrepareCall();

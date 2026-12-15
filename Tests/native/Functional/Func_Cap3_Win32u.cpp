@@ -1924,9 +1924,13 @@ TEST(Func_Cap3_Win32u, Group_15)
     ExpectExactOutcome(NT::InvokeNtUserGetProp2(InvalidHandle<HWND>(), bank.EmptyAnsiBuf<const char*>()), 0x0ULL, false, 0x0U, "NtUserGetProp2[invalid_handle_scratch]");
     // win32u!NtUserGetQueueStatus
     bank.ResetError();
-    ExpectExactOutcome(NT::InvokeNtUserGetQueueStatus(FromBits<std::uint32_t>(1ULL)), 0x0ULL, false, 0x0U, "NtUserGetQueueStatus[alt_flags_1]");
+    ExpectExactOutcome(NT::InvokeNtUserGetQueueStatus(0U), 0x0ULL, false, 0x0U, "NtUserGetQueueStatus[zero_mask]");
     bank.ResetError();
-    ExpectExactOutcome(NT::InvokeNtUserGetQueueStatus(FromBits<std::uint32_t>(0x7FFFFFFFULL)), 0x0ULL, false, 0x0U, "NtUserGetQueueStatus[alt_flags_invalid]");
+    {
+        const auto qsAll = NT::InvokeNtUserGetQueueStatus(0x04FFU);
+        ASSERT_TRUE(qsAll.has_value()) << "NtUserGetQueueStatus[all_input_mask]";
+        EXPECT_EQ(static_cast<std::uint32_t>(*qsAll) & ~0x04FF04FFU, 0U) << "NtUserGetQueueStatus[all_input_mask]";
+    }
     // win32u!NtUserGetResizeDCompositionSynchronizationObject
     bank.ResetError();
     ExpectExactOutcome(NT::InvokeNtUserGetResizeDCompositionSynchronizationObject(FromBits<HWND>(0ULL), FromBits<void*>(0ULL)), 0x0ULL, false, 0x0U, "NtUserGetResizeDCompositionSynchronizationObject[null_zero]");

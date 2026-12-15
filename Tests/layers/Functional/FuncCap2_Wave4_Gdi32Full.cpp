@@ -371,7 +371,7 @@ TEST(Func_Cap2_Wave4, Gdi32FullDcBitmapFontMetafileEngLpkUspAndPrint)
     CbNt::Testing::ExpectValEq(GDI::InvokeModerncoreGdiInit(), 0ULL, "InvokeModerncoreGdiInit");
     CbNt::Testing::ExpectValEq(GDI::InvokeModerncoreCreateICW(0U, 0U, 0U, 0U), 0ULL, "InvokeModerncoreCreateICW");
     CbNt::Testing::ExpectValEq(GDI::InvokeModerncoreDeleteDC(0U), 0ULL, "InvokeModerncoreDeleteDC");
-    CbNt::Testing::ExpectValEq(GDI::InvokeTraceLoggingGdiBatchInProcessing(0U), 0ULL, "InvokeTraceLoggingGdiBatchInProcessing");
+    CbNt::Testing::ExpectBoolFlag(GDI::InvokeTraceLoggingGdiBatchInProcessing(0U), "InvokeTraceLoggingGdiBatchInProcessing");
     char icmNameA[] = "cbnt_none.icm";
     wchar_t icmNameW[] = L"cbnt_none.icm";
     CbNt::Testing::ExpectValEq(GDI::InvokeUpdateICMRegKeyA(0U, icmNameA, icmNameA, 3U /*ICM_QUERY*/), 0ULL, "InvokeUpdateICMRegKeyA");

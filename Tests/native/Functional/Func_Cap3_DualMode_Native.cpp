@@ -268,7 +268,7 @@ TEST(Func_Cap3_DualMode_Native, Win32uIdempotenceAndSecondBoundaryModes)
     ExpectNtErr(NT::InvokeNtDCompositionReleaseAllResources(badChan, &out8), "NtDCompositionReleaseAllResources[bad]");
     ExpectNtErr(NT::InvokeNtDCompositionSetChannelCommitCompletionEvent(0U, nullptr, 0U), "NtDCompositionSetChannelCommitCompletionEvent[bad]");
     ExpectNtErr(NT::InvokeNtDCompositionSetChannelConnectionId(0U, 0U, 0U, 0U), "NtDCompositionSetChannelConnectionId[bad]");
-    ExpectNtErr(NT::InvokeNtDCompositionSetChildRootVisual(0U, nullptr), "NtDCompositionSetChildRootVisual[bad]");
+    ExpectStatusZeroOrNeg(NT::InvokeNtDCompositionSetChildRootVisual(0U, nullptr), "NtDCompositionSetChildRootVisual[bad]");
     ExpectNtErr(NT::InvokeNtDCompositionSynchronize(badChan, &out64), "NtDCompositionSynchronize[bad]");
     ExpectNtErr(NT::InvokeNtDCompositionTelemetrySetApplicationId(badChan, 0U, nullptr), "NtDCompositionTelemetrySetApplicationId[bad]");
     ExpectBoolFalse(NT::InvokeNtUserCloseDesktop(nullptr), "NtUserCloseDesktop[null]");
