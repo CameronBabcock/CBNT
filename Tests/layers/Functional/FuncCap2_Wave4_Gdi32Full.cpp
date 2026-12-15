@@ -88,8 +88,13 @@ TEST(Func_Cap2_Wave4, Gdi32FullDcBitmapFontMetafileEngLpkUspAndPrint)
     Fix::ScopedMemoryDc memDc(16, 16);
     ASSERT_TRUE(memDc.Valid());
 
-    // A. Ordinal_1005 (DwmQueryCompositionId) + Display DC creation/deletion (A/W/Impl/ExW/hdcCreateDCW)
-    CbNt::Testing::ExpectBoolFlag(GDI::InvokeOrdinal_1005(), "InvokeOrdinal_1005");
+    // A. Ordinal_1005 (DwmQueryCompositionId: 32-bit composition counter from pGdiSharedMemory)
+    //    + Display DC creation/deletion (A/W/Impl/ExW/hdcCreateDCW)
+    {
+        const auto compId = GDI::InvokeOrdinal_1005();
+        ASSERT_TRUE(compId.has_value()) << "InvokeOrdinal_1005";
+        EXPECT_EQ(static_cast<std::uint64_t>(*compId) >> 32U, 0ULL) << "InvokeOrdinal_1005";
+    }
 
     HDC hDispA = GDI::InvokeCreateDCA("DISPLAY", nullptr, nullptr, nullptr).value_or(nullptr);
     if (hDispA != nullptr) ::DeleteDC(hDispA);

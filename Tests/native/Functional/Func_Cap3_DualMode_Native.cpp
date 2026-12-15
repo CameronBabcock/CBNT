@@ -190,8 +190,8 @@ TEST(Func_Cap3_DualMode_Native, Win32uIdempotenceAndSecondBoundaryModes)
     }
     ExpectBoolFlag(NT::InvokeNtUserCreateSystemThreads(), "NtUserCreateSystemThreads[2]");
     ExpectBoolFlag(NT::InvokeNtUserDestroyCaret(), "NtUserDestroyCaret[2]");
-    ExpectStatusZeroOrNeg(NT::InvokeNtUserDwmGetRemoteSessionOcclusionEvent(), "NtUserDwmGetRemoteSessionOcclusionEvent[2]");
-    ExpectStatusZeroOrNeg(NT::InvokeNtUserDwmGetRemoteSessionOcclusionState(), "NtUserDwmGetRemoteSessionOcclusionState[2]");
+    ExpectValNe(NT::InvokeNtUserDwmGetRemoteSessionOcclusionEvent(), 0xFFFFFFFFFFFFFFFFULL, "NtUserDwmGetRemoteSessionOcclusionEvent[2]");
+    ExpectBoolFlag(NT::InvokeNtUserDwmGetRemoteSessionOcclusionState(), "NtUserDwmGetRemoteSessionOcclusionState[2]");
     ExpectStatusZeroOrNeg(NT::InvokeNtUserDwmKernelShutdown(), "NtUserDwmKernelShutdown[2]");
     ExpectStatusZeroOrNeg(NT::InvokeNtUserDwmKernelStartup(), "NtUserDwmKernelStartup[2]");
     ExpectBoolFalse(NT::InvokeNtUserEmptyClipboard(), "NtUserEmptyClipboard[2]");

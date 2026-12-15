@@ -245,17 +245,17 @@
     "single_mode_parameterized_total": 0,
     "dimension_totals": {
       "buffer_sizing_verified": 4088,
-      "flags_enum_matrix_verified": 6927,
+      "flags_enum_matrix_verified": 6929,
       "negative_boundary_verified": 16164,
-      "optional_param_verified": 10565,
-      "positive_verified": 15088
+      "optional_param_verified": 10563,
+      "positive_verified": 15087
     },
     "flow_coverage_totals": {
       "data_content": 27,
       "hard_barrier": 425,
-      "negative_only": 3141,
+      "negative_only": 3142,
       "positive": 2038,
-      "positive_and_negative": 13023,
+      "positive_and_negative": 13022,
       "retired_status": 143,
       "terminal_status": 45
     }

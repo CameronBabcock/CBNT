@@ -4460,8 +4460,11 @@ TEST(Func_CrossHost_PortableRaii, CiServer2025PortableAndCallbackSafeRaii)
                 const auto r1005a = Gdi32Full::InvokeOrdinal_1005();
                 const auto r1005b = Gdi32Full::InvokeOrdinal_1005();
                 ASSERT_TRUE(r1005a.has_value() && r1005b.has_value());
-                EXPECT_LE(*r1005a, 1U);
-                EXPECT_EQ(*r1005a, *r1005b);
+                const std::uint64_t idA = static_cast<std::uint64_t>(*r1005a);
+                const std::uint64_t idB = static_cast<std::uint64_t>(*r1005b);
+                EXPECT_EQ(idA >> 32U, 0ULL);
+                EXPECT_EQ(idB >> 32U, 0ULL);
+                EXPECT_GE(idB, idA);
 
                 std::uint32_t fontCount = 0U;
                 std::uint32_t reqBytes = 0U;
