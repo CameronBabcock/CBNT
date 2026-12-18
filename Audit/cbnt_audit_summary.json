@@ -246,15 +246,15 @@
     "dimension_totals": {
       "buffer_sizing_verified": 551,
       "flags_enum_matrix_verified": 1511,
-      "negative_boundary_verified": 10592,
+      "negative_boundary_verified": 10591,
       "optional_param_verified": 3257,
-      "positive_verified": 14048
+      "positive_verified": 14049
     },
     "flow_coverage_totals": {
       "data_content": 27,
       "hard_barrier": 425,
-      "negative_only": 4181,
-      "positive": 7610,
+      "negative_only": 4180,
+      "positive": 7611,
       "positive_and_negative": 6411,
       "retired_status": 143,
       "terminal_status": 45

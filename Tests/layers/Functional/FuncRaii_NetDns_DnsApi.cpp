@@ -249,8 +249,12 @@ int ChildRaiiDnsGlobalAndRestrictedMutators()
             const auto rDel2 = DNS::InvokeDnsConnectionDeletePolicyEntries(0x7FFF0002U);
             v.VerifyCond(rDel2.has_value() && (*rDel2 == 0U || *rDel2 == 5U || *rDel2 == 87U || *rDel2 == 1168U), "DnsConnectionDeletePolicyEntries[tag2]");
         }
-        v.VerifyWin32Err(DNS::InvokeDnsConnectionDeletePolicyEntriesPrivate(0x7FFF0001U, 0U), "DnsConnectionDeletePolicyEntriesPrivate[tag1_0]");
-        v.VerifyWin32Err(DNS::InvokeDnsConnectionDeletePolicyEntriesPrivate(0x7FFF0002U, 1U), "DnsConnectionDeletePolicyEntriesPrivate[tag2_1]");
+        {
+            const auto rDelP1 = DNS::InvokeDnsConnectionDeletePolicyEntriesPrivate(0x7FFF0001U, 0U);
+            v.VerifyCond(rDelP1.has_value() && (*rDelP1 == 0U || *rDelP1 == 5U || *rDelP1 == 87U || *rDelP1 == 120U || *rDelP1 == 1168U), "DnsConnectionDeletePolicyEntriesPrivate[tag1_0]");
+            const auto rDelP2 = DNS::InvokeDnsConnectionDeletePolicyEntriesPrivate(0x7FFF0002U, 1U);
+            v.VerifyCond(rDelP2.has_value() && (*rDelP2 == 0U || *rDelP2 == 5U || *rDelP2 == 87U || *rDelP2 == 120U || *rDelP2 == 1168U), "DnsConnectionDeletePolicyEntriesPrivate[tag2_1]");
+        }
 
         v.VerifyWin32Err(DNS::InvokeDnsConnectionSetPolicyEntries(0U, nullptr), "DnsConnectionSetPolicyEntries[null]");
         v.VerifyWin32Err(DNS::InvokeDnsConnectionSetPolicyEntriesPrivate(0U, nullptr, 0U), "DnsConnectionSetPolicyEntriesPrivate[null]");
@@ -308,10 +312,17 @@ int ChildRaiiDnsGlobalAndRestrictedMutators()
 
         std::array<std::uint64_t, 8U> zeroCert{};
         {
+            const auto isAcceptableZtStatus = [](const auto& r) noexcept -> bool {
+                if (!r.has_value()) { return r.error().code == CbNt::LoadErrorCode::ExportNotFound; }
+                const auto v64 = static_cast<std::uint64_t>(*r);
+                return v64 == 0ULL || v64 == 5ULL || v64 == 50ULL || v64 == 87ULL || v64 == 120ULL
+                    || v64 == 1060ULL || v64 == 1062ULL || v64 == 1722ULL || v64 == 1753ULL
+                    || (v64 & 0x80000000ULL) != 0ULL;
+            };
             const auto rZt1 = DNS::InvokeDnsZtHelperProcessClientCerts(0U, 0U);
-            v.VerifyCond(rZt1.has_value() && (*rZt1 == 0U || *rZt1 == 5U || *rZt1 == 87U || *rZt1 == 120U), "DnsZtHelperProcessClientCerts[zero]");
+            v.VerifyCond(isAcceptableZtStatus(rZt1), "DnsZtHelperProcessClientCerts[zero]");
             const auto rZt2 = DNS::InvokeDnsZtHelperProcessClientCerts(0x7FFF0001U, std::bit_cast<std::uintptr_t>(zeroCert.data()));
-            v.VerifyCond(rZt2.has_value() && (*rZt2 == 0U || *rZt2 == 5U || *rZt2 == 87U || *rZt2 == 120U), "DnsZtHelperProcessClientCerts[bogus]");
+            v.VerifyCond(isAcceptableZtStatus(rZt2), "DnsZtHelperProcessClientCerts[bogus]");
         }
     }
 

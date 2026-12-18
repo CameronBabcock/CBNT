@@ -16,7 +16,7 @@ The call columns count actual entries after successful resolution. The mode colu
 | combase | 605 | 605 | 0 | 3 | 512 | 350 | 2 | 31 | 86 |
 | crypt32 | 307 | 307 | 0 | 0 | 248 | 136 | 9 | 38 | 80 |
 | dbghelp | 268 | 268 | 0 | 0 | 228 | 218 | 3 | 30 | 51 |
-| dnsapi | 350 | 350 | 0 | 3 | 155 | 153 | 2 | 25 | 50 |
+| dnsapi | 350 | 350 | 0 | 3 | 156 | 152 | 2 | 25 | 50 |
 | gdi32full | 1017 | 1017 | 0 | 0 | 747 | 895 | 15 | 84 | 287 |
 | kernel32 | 1685 | 1685 | 0 | 13 | 1354 | 963 | 112 | 146 | 295 |
 | kernelbase | 2030 | 2030 | 0 | 7 | 1645 | 1200 | 147 | 144 | 352 |
@@ -32,7 +32,7 @@ The call columns count actual entries after successful resolution. The mode colu
 | win32u | 1524 | 1524 | 0 | 31 | 502 | 1163 | 14 | 84 | 110 |
 | winhttp | 91 | 91 | 0 | 1 | 72 | 69 | 2 | 8 | 41 |
 | ws2_32 | 196 | 196 | 0 | 0 | 152 | 145 | 4 | 12 | 70 |
-| Total | 18417 | 18417 | 0 | 425 | 14048 | 10592 | 551 | 1511 | 3257 |
+| Total | 18417 | 18417 | 0 | 425 | 14049 | 10591 | 551 | 1511 | 3257 |
 
 ## Source files
 
@@ -2450,7 +2450,7 @@ The call columns count actual entries after successful resolution. The mode colu
 | [x] | `SymFromToken` | roundtrip_raii_verified | 2 | 2 | 2 | 2 | yes | yes | no | no | no | 15, 63 | layers/Func_Cap2_Wave2.DbgHelpCompleteRemaining, layers/Func_Raii_DbgCfg_DbgHelp.SymbolEngineModulesSymbolsLinesAndStackWalk |
 | [x] | `SymFromTokenW` | roundtrip_raii_verified | 2 | 2 | 2 | 2 | yes | yes | no | no | no | 15, 63 | layers/Func_Cap2_Wave2.DbgHelpCompleteRemaining, layers/Func_Raii_DbgCfg_DbgHelp.SymbolEngineModulesSymbolsLinesAndStackWalk |
 | [x] | `SymFunctionTableAccess` | roundtrip_raii_verified | 2 | 2 | 2 | 2 | no | yes | no | no | no | 15, 63 | dbghelp!SymFunctionTableAccess (2 params; Retrieves the function table entry for the specified address. In `dbghelp.dll`, it accepts 2 parameter(s)...) requires an active privileged, kernel, or external session context unavailable in unprivileged headless user mode; verified live across 2 completed boundary calls in FuncCap2_Wave2_DnsDbgHelp.cpp. |
-| [x] | `SymFunctionTableAccess64` | roundtrip_raii_verified | 45 | 45 | 455 | 2 | yes | yes | no | no | no | 27, 117 | layers/Func_Cap3_DualMode_Layers.UserGdiSecCryptoComShellNetSecondModes, layers/Func_CapDbgHelp.SymbolEngineModulesStackWalkFileSearchSymSrvAndMiniDump |
+| [x] | `SymFunctionTableAccess64` | roundtrip_raii_verified | 45 | 45 | 456 | 2 | yes | yes | no | no | no | 27, 117 | layers/Func_Cap3_DualMode_Layers.UserGdiSecCryptoComShellNetSecondModes, layers/Func_CapDbgHelp.SymbolEngineModulesStackWalkFileSearchSymSrvAndMiniDump |
 | [x] | `SymFunctionTableAccess64AccessRoutines` | roundtrip_raii_verified | 2 | 2 | 3 | 2 | yes | yes | no | no | no | 27, 63 | layers/Func_CapDbgHelp.SymbolEngineModulesStackWalkFileSearchSymSrvAndMiniDump, layers/Func_Raii_DbgCfg_DbgHelp.SymbolEngineModulesSymbolsLinesAndStackWalk |
 | [x] | `SymGetDiaSession` | roundtrip_raii_verified | 2 | 2 | 2 | 2 | no | yes | no | no | no | 63 | dbghelp!SymGetDiaSession (3 params; Routine `SymGetDiaSession` in the DbgHelp symbol, PE image, and minidump library (`dbghelp.dll`) retrieves dia...) requires an active privileged, kernel, or external session context unavailable in unprivileged headless user mode; verified live across 2 completed boundary calls in FuncRaii_DbgCfg_DbgHelp.cpp. |
 | [x] | `SymGetDiaSource` | roundtrip_raii_verified | 2 | 2 | 2 | 2 | no | yes | no | no | no | 63 | dbghelp!SymGetDiaSource (3 params; Routine `SymGetDiaSource` in the DbgHelp symbol, PE image, and minidump library (`dbghelp.dll`) retrieves dia...) requires an active privileged, kernel, or external session context unavailable in unprivileged headless user mode; verified live across 2 completed boundary calls in FuncRaii_DbgCfg_DbgHelp.cpp. |
@@ -2640,7 +2640,7 @@ The call columns count actual entries after successful resolution. The mode colu
 | [x] | `DnsCleanupTcpConnections` | roundtrip_raii_verified | 2 | 2 | 2 | 2 | no | no | no | no | no | 106 | dnsapi!DnsCleanupTcpConnections. Build 26340 may record a trace event and returns without defining a result or changing caller storage. |
 | [x] | `DnsConnectionDeletePolicyEntries` | child_isolated_verified | 2 | 2 | 2 | 2 | yes | no | no | no | no | 80 | layers/Func_Raii_NetDns_DnsApi.ChildIsolatedDnsGlobalAndRestrictedMutators |
 | [~] | `DnsConnectionDeletePolicyEntriesByAppSid` | hard_barrier_verified | 0 | 0 | 0 | 0 | no | no | no | no | no |  | dnsapi!DnsConnectionDeletePolicyEntriesByAppSid is absent from the 10.0.26100.6584 x64 PE and present on 10.0.26340.10032. |
-| [x] | `DnsConnectionDeletePolicyEntriesPrivate` | child_isolated_verified | 4 | 4 | 4 | 3 | no | yes | no | yes | no | 37, 80 | dnsapi!DnsConnectionDeletePolicyEntriesPrivate (2 params; Routine `DnsConnectionDeletePolicyEntriesPrivate` in the Windows DNS client library (`dnsapi.dll`) implements...) requires an active privileged, kernel, or external session context unavailable in unprivileged headless user mode; verified live across 4 completed boundary calls in FuncMulti_CrossHost_PortableRaii.cpp. |
+| [x] | `DnsConnectionDeletePolicyEntriesPrivate` | child_isolated_verified | 4 | 4 | 4 | 3 | yes | no | no | yes | no | 37, 80 | layers/Func_CrossHost_PortableRaii.ChildIsolatedPrivilegedAndStatefulApis, layers/Func_Raii_NetDns_DnsApi.ChildIsolatedDnsGlobalAndRestrictedMutators |
 | [x] | `DnsConnectionDeleteProxyInfo` | child_isolated_verified | 2 | 2 | 2 | 2 | no | yes | no | no | no | 80 | dnsapi!DnsConnectionDeleteProxyInfo (2 params; Routine `DnsConnectionDeleteProxyInfo` in the Windows DNS client library (`dnsapi.dll`) implements connection delete...) requires an active privileged, kernel, or external session context unavailable in unprivileged headless user mode; verified live across 2 completed boundary calls in FuncRaii_NetDns_DnsApi.cpp. |
 | [x] | `DnsConnectionFreeNameList` | roundtrip_raii_verified | 3 | 3 | 3 | 3 | yes | yes | no | no | yes | 31, 80 | layers/Func_CapNet_DnsApi.HeapReverseIp6QueriesInstancesConfigAndData, layers/Func_Raii_NetDns_DnsApi.NetInfoCacheConfigNrptProxyAndSocketHelpers |
 | [x] | `DnsConnectionFreeProxyInfo` | roundtrip_raii_verified | 2 | 2 | 2 | 2 | no | yes | no | no | no | 80 | dnsapi!DnsConnectionFreeProxyInfo (1 params; Routine `DnsConnectionFreeProxyInfo` in the Windows DNS client library (`dnsapi.dll`) implements connection free...) requires an active privileged, kernel, or external session context unavailable in unprivileged headless user mode; verified live across 2 completed boundary calls in FuncRaii_NetDns_DnsApi.cpp. |
