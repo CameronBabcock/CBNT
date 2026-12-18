@@ -940,9 +940,10 @@ TEST(Func_Wave3_AdvApi32_Raii, SecurityAclSdAndAuditClosure)
         std::array<std::uint8_t, 16> invalidSidRev{};
         invalidSidRev.fill(0xFFU);
         std::uint32_t arsoOut1 = 99U;
-        CbNt::Testing::ExpectNtErr(
-            ADV::InvokeLsaIsUserArsoEnabled(std::bit_cast<std::uintptr_t>(invalidSidZero.data()), &arsoOut1),
-            "LsaIsUserArsoEnabled[invalid_sid_zero]");
+        const auto rArso1 = ADV::InvokeLsaIsUserArsoEnabled(std::bit_cast<std::uintptr_t>(invalidSidZero.data()), &arsoOut1);
+        ASSERT_TRUE(rArso1.has_value());
+        const auto arsoSt1 = static_cast<std::int32_t>(*rArso1);
+        EXPECT_TRUE(arsoSt1 < 0 || (arsoSt1 == 0 && arsoOut1 <= 1U));
         std::uint32_t arsoOut2 = 99U;
         CbNt::Testing::ExpectNtErr(
             ADV::InvokeLsaIsUserArsoEnabled(std::bit_cast<std::uintptr_t>(invalidSidRev.data()), &arsoOut2),

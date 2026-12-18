@@ -1229,7 +1229,7 @@ TEST(Func_Cap2_Wave3, Shell32PathsPidlsIconsStorageAndOrdinals)
     EXPECT_LT(SH32::InvokeOrdinal_884(msgWin.Get(), nullptr, nullptr, 0, &ddEff).value_or(0), 0);
     CbNt::Testing::ExpectVoidOk(SH32::InvokeSHChangeNotify(0, 0U, nullptr, nullptr), "InvokeSHChangeNotify");
     EXPECT_EQ(SH32::InvokeSHChangeNotifyRegister(msgWin.Get(), 0, 0, WM_USER + 20U, 0, nullptr).value_or(1U), 0U);
-    CbNt::Testing::ExpectBoolFalse(SH32::InvokeSHChangeNotifyDeregister(0U), "InvokeSHChangeNotifyDeregister");
+    CbNt::Testing::ExpectBoolFalse(SH32::InvokeSHChangeNotifyDeregister(0x7FFF9999U), "InvokeSHChangeNotifyDeregister");
     CbNt::Testing::ExpectVoidOk(SH32::InvokeSHChangeNotifyRegisterThread(1U /*SCNRT_ENABLE*/), "InvokeSHChangeNotifyRegisterThread_Enable");
     CbNt::Testing::ExpectVoidOk(SH32::InvokeSHChangeNotifyRegisterThread(0U /*SCNRT_DISABLE*/), "InvokeSHChangeNotifyRegisterThread_Disable");
     CbNt::Testing::ExpectValEq(SH32::InvokeSHChangeNotifySuspendResume(0, nullptr, 0, 0U), 0ULL, "InvokeSHChangeNotifySuspendResume");

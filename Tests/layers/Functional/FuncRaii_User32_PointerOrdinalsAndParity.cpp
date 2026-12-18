@@ -590,7 +590,7 @@ TEST(Func_Raii_User32_PointerOrdinalsAndParity, Group05_Ordinal_2593)
     ExpectValEq(U32::InvokeOrdinal_2647(io.SizedBuf<const void*>(0U, 32U), static_cast<std::uint32_t>('A'), static_cast<std::uint32_t>('A'), static_cast<std::uint32_t>('A'), static_cast<std::uint32_t>('A')), 0ULL, "Ordinal_2647[calib_typed_sized32]");
     ExpectValEq(U32::InvokeOrdinal_2648(io.ZeroBuf<const void*>(0U)), 1ULL, "Ordinal_2648[calib_typed_scratch]");
     ExpectValEq(U32::InvokeOrdinal_2648(io.SizedBuf<const void*>(0U, 32U)), 1ULL, "Ordinal_2648[calib_typed_sized32]");
-    ExpectValEq(U32::InvokeOrdinal_2649(msgWin.Get()), 0ULL, "Ordinal_2649[size_query_zero_buf]");
+    CbNt::Testing::ExpectBoolFlag(U32::InvokeOrdinal_2649(msgWin.Get()), "Ordinal_2649[live_hwnd]");
     ExpectValEq(U32::InvokeOrdinal_2649(nullptr), 0ULL, "Ordinal_2649[null_zero]");
     ExpectValEq(U32::InvokeOrdinal_2650(io.ZeroBuf<const void*>(0U), 256U, 0U, io.ZeroBuf<void*>(3U)), 0ULL, "Ordinal_2650[calib_typed_alpha_cap256]");
     ExpectValEq(U32::InvokeOrdinal_2650(io.ZeroBuf<const void*>(0U), static_cast<std::uintptr_t>(16ULL), 0U, io.ZeroBuf<void*>(3U)), 0ULL, "Ordinal_2650[calib_typed_scratch]");

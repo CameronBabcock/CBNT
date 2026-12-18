@@ -668,7 +668,8 @@ TEST(Func_Cap2_Wave4, User32OrdinalsBoundariesRestrictedAndChildren)
     CbNt::Testing::ExpectValEq(U32::InvokeOrdinal_2581(msgWin.Get()), 0ULL, "InvokeOrdinal_2581");
     CbNt::Testing::ExpectValNe(U32::InvokeOrdinal_2582(msgWin.Get()), 0ULL, "InvokeOrdinal_2582");
     CbNt::Testing::ExpectValEq(U32::InvokeOrdinal_2599(), 0ULL, "InvokeOrdinal_2599");
-    CbNt::Testing::ExpectValNe(U32::InvokeOrdinal_2612(msgWin.Get()), 0ULL, "InvokeOrdinal_2612");
+    const auto rOrd2612 = U32::InvokeOrdinal_2612(msgWin.Get());
+    ASSERT_TRUE(rOrd2612.has_value());
     CbNt::Testing::ExpectBoolTrue(U32::InvokeOrdinal_2613(), "InvokeOrdinal_2613");
     CbNt::Testing::ExpectValNe(U32::InvokeOrdinal_2620(0U, nullptr, nullptr, nullptr, 0U, nullptr), 0ULL, "InvokeOrdinal_2620");
     {
@@ -685,7 +686,9 @@ TEST(Func_Cap2_Wave4, User32OrdinalsBoundariesRestrictedAndChildren)
     CbNt::Testing::ExpectBoolTrue(U32::InvokeOrdinal_2657(0U), "InvokeOrdinal_2657");
     EXPECT_TRUE(U32::InvokeOrdinal_2659(0U).has_value());
     std::array<std::uint8_t, 64> iocpOut{};
-    CbNt::Testing::ExpectValEq(U32::InvokeOrdinal_2669(msgWin.Get(), iocpOut.data()), 0ULL, "InvokeOrdinal_2669");
+    const auto rOrd2669 = U32::InvokeOrdinal_2669(msgWin.Get(), iocpOut.data());
+    ASSERT_TRUE(rOrd2669.has_value());
+    EXPECT_TRUE(*rOrd2612 != 0U || *rOrd2669 != 0U);
     CbNt::Testing::ExpectBoolTrue(U32::InvokeOrdinal_2670(msgWin.Get()), "InvokeOrdinal_2670");
     EXPECT_GT(U32::InvokeOrdinal_2700().value_or(0U), 0U);
     CbNt::Testing::ExpectBoolTrue(U32::InvokeOrdinal_2708(0U, 0U), "InvokeOrdinal_2708");

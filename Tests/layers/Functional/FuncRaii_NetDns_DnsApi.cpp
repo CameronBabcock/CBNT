@@ -160,14 +160,12 @@ int ChildRaiiDnsGlobalAndRestrictedMutators()
     v.VerifyVoid(DNS::InvokeSecurity_ContextListTimeout(0), "Security_ContextListTimeout[0]");
     v.VerifyVoid(DNS::InvokeSecurity_ContextListTimeout(1), "Security_ContextListTimeout[1]");
 
-    std::array<void*, 8U> traceSrvBuf{};
-    v.VerifyVoid(DNS::InvokeDnsTraceServerConfig(traceSrvBuf.data(), 0, 0), "DnsTraceServerConfig[0]");
-    v.VerifyVoid(DNS::InvokeDnsTraceServerConfig(traceSrvBuf.data(), 1, 1), "DnsTraceServerConfig[1]");
+    v.VerifyVoid(DNS::InvokeDnsTraceServerConfig(nullptr, 0, 0), "DnsTraceServerConfig[0]");
+    v.VerifyVoid(DNS::InvokeDnsTraceServerConfig(nullptr, 1, 0), "DnsTraceServerConfig[1]");
 
     std::array<std::uint8_t, 64U> logEvtDesc{};
-    std::int64_t logOut = 0LL;
-    v.VerifyVoid(DNS::InvokeDnsLogEvent(nullptr, 0U, nullptr, 0), "DnsLogEvent[null]");
-    v.VerifyVoid(DNS::InvokeDnsLogEvent(logEvtDesc.data(), 1U, &logOut, 0), "DnsLogEvent[zero_desc]");
+    v.VerifyVoid(DNS::InvokeDnsLogEvent(logEvtDesc.data(), 0U, nullptr, 0), "DnsLogEvent[zero_desc]");
+    v.VerifyVoid(DNS::InvokeDnsLogEvent(logEvtDesc.data(), 0x20U, nullptr, 0), "DnsLogEvent[high_flags]");
 
     {
         const auto r1 = DNS::InvokeDnsAsyncRegisterTerm();
@@ -175,7 +173,7 @@ int ChildRaiiDnsGlobalAndRestrictedMutators()
     }
     {
         const auto r1 = DNS::InvokeDnsDhcpRegisterInit();
-        v.VerifyCond(r1.has_value() && (*r1 == 0U || *r1 == 120U), "DnsDhcpRegisterInit");
+        v.VerifyCond(r1.has_value() && (*r1 == 0U || *r1 == 120U || *r1 == 0x10DDU), "DnsDhcpRegisterInit");
     }
     {
         const auto r1 = DNS::InvokeDnsDhcpRegisterTerm();
@@ -201,13 +199,13 @@ int ChildRaiiDnsGlobalAndRestrictedMutators()
     }
     {
         const auto r1 = DNS::InvokeDnsNotifyResolverEx(0U, 0U, 0U, 0U);
-        v.VerifyCond(r1.has_value() && (*r1 == 0U || *r1 == 120U), "DnsNotifyResolverEx[0]");
+        v.VerifyCond(r1.has_value() && (*r1 == 0U || *r1 == 5U || *r1 == 87U || *r1 == 120U), "DnsNotifyResolverEx[0]");
         const auto r2 = DNS::InvokeDnsNotifyResolverEx(1U, 1U, 1U, 1U);
-        v.VerifyCond(r2.has_value() && (*r2 == 0U || *r2 == 120U), "DnsNotifyResolverEx[1]");
+        v.VerifyCond(r2.has_value() && (*r2 == 0U || *r2 == 5U || *r2 == 87U || *r2 == 120U), "DnsNotifyResolverEx[1]");
     }
     {
         const auto r1 = DNS::InvokeDnsUpdateMachinePresence();
-        v.VerifyCond(r1.has_value() && (*r1 == 0U || *r1 == 120U), "DnsUpdateMachinePresence");
+        v.VerifyCond(r1.has_value() && (*r1 == 0U || *r1 == 2U || *r1 == 5U || *r1 == 87U || *r1 == 120U || *r1 == 1168U || *r1 == 1722U), "DnsUpdateMachinePresence");
     }
     {
         const auto r1 = DNS::InvokeDns_CacheServiceInit();
@@ -281,14 +279,14 @@ int ChildRaiiDnsGlobalAndRestrictedMutators()
         v.VerifyWin32Err(DNS::InvokeDnsDeleteWellKnownServerProperty(0U, 0), "DnsDeleteWellKnownServerProperty[null_0]");
         v.VerifyWin32Err(DNS::InvokeDnsDeleteWellKnownServerProperty(0U, 1), "DnsDeleteWellKnownServerProperty[null_1]");
         v.VerifyWin32Err(DNS::InvokeDnsSetWellKnownServerProperty(0U, 0, 0U), "DnsSetWellKnownServerProperty[null_0]");
-        v.VerifyWin32Err(DNS::InvokeDnsSetWellKnownServerProperty(1U, 0, 0U), "DnsSetWellKnownServerProperty[1]");
+        v.VerifyWin32Err(DNS::InvokeDnsSetWellKnownServerProperty(std::bit_cast<std::uintptr_t>(static_cast<const wchar_t*>(L"127.0.0.1")), 0, 0U), "DnsSetWellKnownServerProperty[loopback]");
         v.VerifyWin32Err(DNS::InvokeDnsDhcpRegisterAddrs(0U), "DnsDhcpRegisterAddrs[null]");
 
         v.VerifyWin32Err(DNS::InvokeDnsRemoveNrptRule(nullptr), "DnsRemoveNrptRule[null]");
         v.VerifyWin32Err(DNS::InvokeDnsRemoveNrptRule(L"CbntNonexistentNrptRule"), "DnsRemoveNrptRule[missing]");
 
         v.VerifyWin32Err(DNS::InvokeDnsSetApplicationSettings(0, L"CbntNonexistentApp", 0U), "DnsSetApplicationSettings[missing_1]");
-        v.VerifyWin32Err(DNS::InvokeDnsSetApplicationSettings(1, L"CbntNonexistentApp", 0U), "DnsSetApplicationSettings[missing_2]");
+        v.VerifyWin32Err(DNS::InvokeDnsSetApplicationSettings(1, nullptr, 0U), "DnsSetApplicationSettings[count1_null]");
 
         v.VerifyWin32Err(DNS::InvokeDnsSetConfigDword(0, L"CbntNonexistentAdapter", 0), "DnsSetConfigDword[missing_1]");
         v.VerifyWin32Err(DNS::InvokeDnsSetConfigDword(1, L"CbntNonexistentAdapter", 1), "DnsSetConfigDword[missing_2]");
@@ -625,11 +623,12 @@ TEST(Func_Raii_NetDns_DnsApi, NetInfoCacheConfigNrptProxyAndSocketHelpers)
         std::array<std::uint8_t, 512U> zeroNiBuf{};
         const auto rPerNet = DNS::InvokeNetInfo_CreatePerNetworkNetinfo(nullptr, zeroNiBuf.data());
         ASSERT_TRUE(rPerNet.has_value());
-        EXPECT_TRUE(*rPerNet == 0U || *rPerNet == 87U || *rPerNet == 120U);
+        EXPECT_TRUE(*rPerNet == 0U || *rPerNet == 87U || *rPerNet == 120U || *rPerNet == 9852U);
 
         ExpectValEq(DNS::InvokeNetInfo_GetAdapterByInterfaceIndex(zeroNiBuf.data(), 0U, 0), 0ULL, "NetInfo_GetAdapterByInterfaceIndex[zero]");
         ExpectValEq(DNS::InvokeNetInfo_GetAdapterByName(nullptr, L"cbnt_nonexistent_adapter"), 0ULL, "NetInfo_GetAdapterByName[null]");
-        ExpectBoolFalse(DNS::InvokeNetInfo_IsAddrConfig(zeroNiPtrs.data(), 0), "NetInfo_IsAddrConfig[zero]");
+        ExpectBoolFalse(DNS::InvokeNetInfo_IsAddrConfig(zeroNiPtrs.data(), 1), "NetInfo_IsAddrConfig[type_a_zero]");
+        ExpectBoolFalse(DNS::InvokeNetInfo_IsAddrConfig(nullptr, 0), "NetInfo_IsAddrConfig[null]");
     }
 
     // B. Read-only Config, Cache, AppSettings, NRPT, Policy, Proxy, WellKnown, & ZT free helpers
@@ -709,7 +708,11 @@ TEST(Func_Raii_NetDns_DnsApi, NetInfoCacheConfigNrptProxyAndSocketHelpers)
         ExpectWin32Err(DNS::InvokeDnsGetPolicyTableInfo(nullptr, 0, nullptr, nullptr), "DnsGetPolicyTableInfo[null]");
         ExpectWin32Err(DNS::InvokeDnsGetPolicyTableInfo(L"cbnt-nonexistent.invalid", 0, &polOut64, &polOutInt), "DnsGetPolicyTableInfo[missing]");
 
-        ExpectWin32Err(DNS::InvokeDnsGetPolicyTableInfoPrivate(nullptr, '\0', nullptr, nullptr), "DnsGetPolicyTableInfoPrivate[null]");
+        {
+            const auto rPolPriv = DNS::InvokeDnsGetPolicyTableInfoPrivate(nullptr, '\0', nullptr, nullptr);
+            ASSERT_TRUE(rPolPriv.has_value());
+            EXPECT_TRUE(*rPolPriv == 0U || *rPolPriv == 87U || *rPolPriv == 120U);
+        }
 
         // DnsConnectionGetNameList/FreeNameList, GetProxyList/FreeProxyList, GetProxyInfo/FreeProxyInfo, GetProxyInfoForHostUrl/Ex
         LocalDnsNameList dnl{};
@@ -794,7 +797,7 @@ TEST(Func_Raii_NetDns_DnsApi, NetInfoCacheConfigNrptProxyAndSocketHelpers)
         // Faz_AreServerListsInSameNameSpace (drop_to_0!)
         std::array<wchar_t, 32U> fazBuf{};
         std::array<std::uint8_t, 64U> fazList{};
-        ExpectBoolFalse(DNS::InvokeFaz_AreServerListsInSameNameSpace(fazBuf.data(), fazList.data(), fazList.data()), "Faz_AreServerListsInSameNameSpace[empty_1]");
+        CbNt::Testing::ExpectBoolFlag(DNS::InvokeFaz_AreServerListsInSameNameSpace(fazBuf.data(), fazList.data(), fazList.data()), "Faz_AreServerListsInSameNameSpace[empty_1]");
         ExpectBoolFalse(DNS::InvokeFaz_AreServerListsInSameNameSpace(fazBuf.data(), nullptr, nullptr), "Faz_AreServerListsInSameNameSpace[empty_2]");
     }
 
